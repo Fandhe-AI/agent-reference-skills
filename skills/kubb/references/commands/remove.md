@@ -1,13 +1,18 @@
 # kubb remove
 
-Run `kubb remove` to delete a plugin or parser from `kubb.config.ts` and uninstall its package. It shows the lines it removes and asks before it changes anything.
-
 ## Signature / Usage
 
-Remove a plugin:
+`kubb remove` deletes plugins or parsers from `kubb.config.ts`, after a preview and confirmation, and uninstalls their packages. See [Extension commands](../helpers/cli.md).
+
+```shell [Usage]
+kubb remove [ids...] [options]
+```
+
+### Examples
 
 ```shell [Terminal]
-kubb remove plugin-zod
+kubb remove plugin-zod plugin-faker     # two plugins, one after the other
+kubb remove plugin-zod --no-uninstall   # keep the package installed
 ```
 
 ```text [Output]
@@ -16,79 +21,71 @@ kubb remove plugin-zod
 │    - import { pluginZod } from '@kubb/plugin-zod'
 │    - pluginZod({ output: { path: 'zod' } }),
 │  Uninstalls @kubb/plugin-zod
-│
-◆  Remove it?
-│  Yes
-│
-◇  pluginZod() removed from kubb.config.ts
-
-✓ Plugin removed  3.42s
-
-  Packages  @kubb/plugin-zod uninstalled with pnpm
-
-Next     kubb generate
-```
-
-Files the plugin generated stay on disk until the next `kubb generate`.
-
-Keep the package installed:
-
-```shell [Terminal]
-kubb remove plugin-zod --no-uninstall
 ```
 
 ## Options / Props
 
-| Option                | Default          | Description |
-| --------------------- | ---------------- | ----------- |
-| `--config`, `-c`      |                  | Path to the Kubb config to edit. Without it, the CLI looks for the same config files as `kubb generate`, in the current directory and then in each parent directory. |
-| `--yes`, `-y`         | `false`          | Remove without asking. |
-| `--no-uninstall`      |                  | Edit the config only and keep the package installed. |
-| `--dry-run`           | `false`          | Print the config lines and the package the command would remove, then stop. Nothing is uninstalled or written. |
+### Arguments
+
+| Argument   | What it does                                                                                                            |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `[ids...]` | The [registry ids](../helpers/cli.md). Without ids, the CLI asks you to pick extensions. |
+
+Several ids are removed in turn, each before the plugins it needs, with its own preview and summary. Other ids keep your order. Answering no keeps that plugin and skips the ids it needs. Ctrl+C or Esc stops the run.
+
+### Options
+
+| Flag             | Default | What it does                                          |
+| ---------------- | ------- | ----------------------------------------------------- |
+| `--config`, `-c` |         | Path to the Kubb config to edit.                      |
+| `--yes`, `-y`    | `false` | Skip the confirmation. Needs an id.                   |
+| `--no-uninstall` |         | Edit the config only and keep the package installed.  |
+| `--dry-run`      | `false` | Show what would be uninstalled or written, then stop. |
 
 ## Notes
 
+- Migration (5.40 → 5.42): only a plugin that another plugin lists in `dependencies` blocks removal; being the only provider of a capability no longer does (5.41.6, #5010).
 - Migration (5.11 → 5.20): `kubb remove <id>` and the Studio `--allow-remove` permission were added in 5.13.1 (@kubb/cli, #4431). The 5.13.x changelog (#4435) says `kubb remove` ignores plugins Studio switched off, while the 5.20.0 docs state that it deletes a plugin or parser from the config also when Studio switched it off; both statements are kept as published, and the 5.20.0 docs describe the current behavior
-- Studio: using it from Studio needs the `--allow-remove` permission (and `--allow-config-edit`); see [studio](./studio.md)
 - Migration (5.20 → 5.40): `kubb remove` takes several ids, and without ids opens a searchable list to pick several installed extensions (5.33.1, @kubb/cli, #4909). Exit code 2 now covers an id that is not `owner/slug` or `slug`, a missing id with `--yes` or outside a terminal, and an unknown flag (5.33.0, #4905).
-- Source: https://kubb.dev/docs/5.x/reference/commands/remove (kubb@5.40.0, docs/5.x/reference/commands/remove.md, retrieved 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/reference/commands/remove (kubb@5.42.0 docs/5.x/reference/commands/remove.md, retrieved 2026-12-23)
 
-### Arguments
+### Pick extensions
 
-| Argument | Required | Description |
-| -------- | -------- | ----------- |
-| `[ids...]` | `false` | Registry ids, as `<owner>/<slug>` or a bare `<slug>` for `kubb-labs/<slug>`. Without ids, the CLI lists the installed extensions that the registry has (official first, then community; adapters and the extensions that ship with `kubb` are left out). Tab picks, Enter removes the picked ones in turn. Picking nothing ends with `Remove canceled`. The list needs a terminal. |
+Without ids, `kubb remove` lists installed registry extensions like the [`kubb add` picker](add.md), except adapters and those that ship with `kubb`. Picking nothing ends with `Remove canceled`, and with nothing to pick the summary says `No installed extensions to remove`.
 
-With several ids, `kubb remove` removes them in turn, each before the plugins it needs. Each one gets its own preview, confirmation, and summary. Answering no keeps that plugin, and the ids it needs are skipped without an error. Ctrl+C or Esc stops the run.
-
-```shell
-kubb remove plugin-zod plugin-faker     # two plugins, one after the other
-```
+The list needs a terminal. Without ids, `--yes` or a run outside a terminal, such as in CI, exits with code 2.
 
 ### What it removes
 
-`kubb remove` deletes the plugin or parser from the config, also when Kubb Studio switched it off, and drops its unused import. With several config entries, it edits the first one.
+`kubb remove` drops the call and its unused import, and leaves the generated files on disk. With [`output.clean`](../reference/configuration.md), the next `kubb generate` removes them.
 
-It does not remove:
+| It refuses to remove                   | Why, and the fix                       |
+| -------------------------------------- | -------------------------------------- |
+| The adapter                            | A config needs one. Change it by hand. |
+| The last parser                        | A config needs at least one.           |
+| An extension another plugin depends on | Remove that plugin first.              |
 
-- the adapter. A config needs one.
-- the last parser. A config needs at least one.
-- an extension another one depends on. Remove that one first.
+A plugin that only [`requires`](../kit/manifest.md) a capability does not block removing the plugin that provides it. Check that another plugin in the config still provides it.
 
-`@kubb/adapter-oas`, `@kubb/parser-ts`, `@kubb/parser-md`, and `@kubb/plugin-barrel` ship with `kubb`. They leave the config but stay installed.
-
-### Environment variables
-
-| Variable        | Default                     | Description |
-| --------------- | --------------------------- | ----------- |
-| `KUBB_REGISTRY` | `https://kubb.dev/registry` | Base URL of the registry to read. See [Host your own registry](../reference/registry.md). |
+Only plugins that run count, so a plugin Kubb Studio switched off does not block.
 
 ### Exit codes
 
-`kubb remove` exits with code 1 when an id is not in the registry, no config is found, it cannot remove the extension, or the uninstall fails. It exits with code 2 when an id is not `owner/slug` or `slug` (nothing is removed), no id is passed with `--yes` or outside a terminal, or a flag is unknown. It exits with code 0 when the extensions are removed, are not in the project, or you cancel. With several ids, an id that fails sets the exit code, and the ids after it still run. A package that another config entry still imports stays installed, and only plugins that run count as dependents.
+| Code | When                                                                                                                                |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `0`  | The extensions are removed, are not in the project, or a prompt was canceled.                                                       |
+| `1`  | An id is not in the registry, no config is found, an extension cannot be removed, or the uninstall fails.                           |
+| `2`  | An id is not `owner/slug` or `slug` (nothing is removed), no id is passed with `--yes` or outside a terminal, or a flag is unknown. |
+
+With several ids, a failing id sets the exit code, and later ids still run.
+
+### Less common cases
+
+- `@kubb/parser-ts`, `@kubb/parser-md`, and `@kubb/plugin-barrel` ship with `kubb`, so they leave the config but stay installed.
+- A package that another config entry still imports stays installed.
+- `kubb remove` also removes a call that Kubb Studio switched off.
 
 ## Related
 
 - [add](./add.md)
-- [list](./list.md)
-- [studio](./studio.md)
+- [update](./update.md)

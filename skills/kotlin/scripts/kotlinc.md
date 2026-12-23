@@ -4,7 +4,7 @@ source: https://kotlinlang.org/docs/command-line.html
 
 # kotlinc
 
-Compile, run, REPL, script execution, and compiler options with `kotlinc` / `kotlinr` (Kotlin 2.4.21).
+Compile, run, script execution, and compiler options with `kotlinc` / `kotlinr` (Kotlin 2.5.0, retrieved 2026-12-23).
 
 ## Compile and run an application
 
@@ -36,14 +36,6 @@ kotlinr -classpath hello.jar HelloKt
 ```sh
 kotlinc -help
 ```
-
-## Start the REPL
-
-```sh
-kotlinc -Xrepl
-```
-
-Enter Kotlin code in the interactive shell and see the results.
 
 ## Run a script (.kts)
 

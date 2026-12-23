@@ -69,7 +69,7 @@ To go back, use: /resume a7c85357-8648-4cf4-b0d1-54d32f828f1c
 
 ## Notes
 
-- Available on: Antigravity App (version 2.36.0 and later), Antigravity CLI. Forking is for local sessions only and isn't supported in remote conversations yet.
+- Available on: Antigravity App (version 2.36.0 and later), Antigravity CLI. Forking is for local sessions only and isn't supported in remote conversations yet, according to the fork page. The App v2.43.0 changelog (December 22, 2026, https://antigravity.google/docs/changelog) instead lists conversation forking as added to Remote Agents on the web for personal Google Accounts.
 - "Fork" and "branch" here refer to Antigravity conversations; this is separate from Claude Code (anthropic-claude-code-* skills), OpenAI Codex (openai-codex), and OpenCode (opencode-usage) session handling.
 
 ### Antigravity App
@@ -93,7 +93,7 @@ To go back, use: /resume a7c85357-8648-4cf4-b0d1-54d32f828f1c
 - Git worktree prerequisites: **Fork in New Git Worktree** requires a single-folder workspace whose Git repository has at least one commit. For multi-folder workspaces or repositories with no commits yet, use **Fork in Current Folder** (or make an initial commit first).
 - Custom executable agents: in the App, conversations driven directly by an executable custom agent can't be forked. In the CLI, `/fork` starts a fresh agent process without carrying over in-memory process state.
 - Concurrent CLI sessions: if you open a conversation that's already active in another CLI window on the same machine, the CLI displays a banner suggesting `/fork` so the two terminals don't write to the same conversation.
-- Source: https://antigravity.google/docs/fork (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/fork (retrieved 2026-12-23)
 
 ## Related
 

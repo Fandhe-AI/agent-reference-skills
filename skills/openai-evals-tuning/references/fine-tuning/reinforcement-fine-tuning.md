@@ -4,6 +4,8 @@ Adapts a reasoning model using a programmable grader instead of predetermined co
 
 Supported models: o-series reasoning models only; currently only `o4-mini` (`o4-mini-2025-04-16`).
 
+> **Shut down (December 15, 2026):** the self-serve fine-tuning API and the Fine-tuning dashboard tab are no longer available. `/v1/fine_tuning/jobs` (and subpaths) returns HTTP 410, so jobs can't be created or looked up and job history is gone. Existing fine-tuned models (list them with `GET /v1/models`) keep serving inference until their base model shuts down. The procedure below is kept as historical reference. Source: https://developers.openai.com/api/docs/deprecations (retrieved 2026-12-23).
+
 ## Signature / Usage
 
 Workflow: implement a grader that returns a numeric reward, upload train/validation JSONL datasets, create the job, monitor checkpoints, deploy the resulting model via the standard API.

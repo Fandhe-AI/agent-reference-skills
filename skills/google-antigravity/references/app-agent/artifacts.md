@@ -14,11 +14,11 @@ Interactive HTML widgets that the agent builds can be opened in the side panel, 
 /generative_ui
 ```
 
-Artifacts are primarily generated during the agent's Planning mode and are accessible across both the Antigravity App and the Antigravity CLI.
+Artifacts are primarily generated during the agent's Planning mode and are accessible across the Antigravity App, Antigravity Mobile, and Antigravity CLI.
 
 ## Notes
 
-- Available on: Antigravity App, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE.
+- Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE.
 - As agents become more autonomous and execute complex tasks over longer periods, artifacts enable asynchronous collaboration. You don't need to carefully monitor every individual tool call or step synchronously; instead, you review high-level deliverables at key milestones.
 
 ### Reviewing artifacts across surfaces
@@ -33,7 +33,7 @@ Depending on your configuration, the agent pauses at intermediate milestones and
 - Steering the agent: if an artifact (such as an implementation plan) doesn't align with your goal, you can provide inline text feedback to steer the agent's thinking in the proper direction before it modifies any local files.
 - Granular control: this approval loop ensures that you remain in the driver's seat, allowing the agent to operate with high autonomy while maintaining strict human-in-the-loop validation.
 
-- Source: https://antigravity.google/docs/artifacts (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/artifacts (retrieved 2026-12-23)
 
 ## Related
 

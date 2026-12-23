@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3vectors/service/2025-07-15/s3vectors-2025-07-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/s3vectors/service/2025-07-15/s3vectors-2025-07-15.json
 ---
 
 # Amazon S3 Vectors data types (s3vectors)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `s3vectors`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3vectors/service/2025-07-15/s3vectors-2025-07-15.json#L271-L281 (shape `DataType`, lines 271-281 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/s3vectors/service/2025-07-15/s3vectors-2025-07-15.json#L271-L281 (shape `DataType`, lines 271-281 of the model file, verbatim):
 
 ```json
     "com.amazonaws.s3vectors#DataType": {
@@ -215,6 +215,17 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `data` | [VectorData](shapes-1.md#vectordata) | no |  | The vector data of the vector. |
 | `metadata` | document | no |  | Metadata about the vector. |
 
+### LoggingEnabled
+
+- Kind: structure
+- Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a vector bucket.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `targetBucket` | string | yes | length 3..63 | The name of the general purpose bucket that logs are delivered to. The bucket must be in the same Amazon Web Services Region and owned by the same Amazon Web Services account as the vector bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption and can't have S3 Object Lock enabled.<br>The bucket also can't have Requester Pays enabled. S3 Vectors doesn't check for Requester Pays when you enable or update logging. If the target bucket has Requester Pays enabled, log records can't be delivered and are lost.<br>You can deliver logs from multiple vector buckets to the same target bucket. In this case, choose a different `targetPrefix` for each vector bucket so that you can tell their log objects apart. |
+| `targetPrefix` | string | yes |  | The prefix for the keys of the log objects that are delivered to the target bucket. Specify an empty string if you don't want to add a prefix. The prefix can be up to 800 bytes in UTF-8 encoding. |
+| `targetObjectKeyFormat` | [TargetObjectKeyFormat](shapes-1.md#targetobjectkeyformat) | yes |  | The key format of the log objects. Log object keys are always partitioned by date. |
+
 ### MetadataConfiguration
 
 - Kind: structure
@@ -251,6 +262,24 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `message` | string | yes |  |  |
+
+### PartitionDateSource
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `EventTime` |  |
+| `DeliveryTime` |  |
+
+### PartitionedPrefix
+
+- Kind: structure
+- Amazon S3 keys for log objects are partitioned in the following format: `[DestinationPrefix][SourceAccountId]/[SourceRegion]/[SourceBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]`<br>`DestinationPrefix` is the value of `targetPrefix`, and `SourceBucket` is the name of the source vector bucket.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `partitionDateSource` | [PartitionDateSource](shapes-1.md#partitiondatesource) | yes |  | The date to use for the log object key partitions. Valid values are `EventTime`, the time that the requests in the log were made, and `DeliveryTime`, the time that the log was delivered. |
 
 ### PutInputVector
 
@@ -332,6 +361,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `AES256` |  |
 | `aws:kms` |  |
 
+### TargetObjectKeyFormat
+
+- Kind: structure
+- The key format of the log objects. Only `partitionedPrefix` is supported.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `partitionedPrefix` | [PartitionedPrefix](shapes-1.md#partitionedprefix) | yes |  | Partitions log object keys by date. |
+
 ### TextSearchConfiguration
 
 - Kind: structure
@@ -394,6 +432,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `encryptionConfiguration` | [EncryptionConfiguration](shapes-1.md#encryptionconfiguration) | no |  | The encryption configuration for the vector bucket. |
 | `defaultIndexMode` | [IndexMode](shapes-1.md#indexmode) | no |  | The mode that is automatically assigned to new vector indexes in the vector bucket. Changing the default index mode doesn't affect existing vector indexes. |
 
+### VectorBucketLoggingStatus
+
+- Kind: structure
+- The server access logging status of a vector bucket. To enable logging, specify `loggingEnabled`. To disable logging, specify an empty `vectorBucketLoggingStatus`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `loggingEnabled` | [LoggingEnabled](shapes-1.md#loggingenabled) | no |  | Where logs for the vector bucket are delivered and how the log objects are named. Must be populated to enable logging. |
+
 ### VectorBucketSummary
 
 - Kind: structure
@@ -416,7 +463,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3vectors/service/2025-07-15/s3vectors-2025-07-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/s3vectors/service/2025-07-15/s3vectors-2025-07-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

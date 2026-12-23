@@ -194,6 +194,7 @@ This example policy shows an S3 Storage Lens IAM `permissions.json` file without
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3LensHelperFilesCLI.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3LensHelperFilesCLI.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the Include and Exclude examples listed Storage Lens group ARNs from two different accounts (`111122223333` and `444455556666`); both ARNs now use the dashboard-owning account `{{111122223333}}`, since a Storage Lens group must be in the same account and home Region as the dashboard.
 - Omitted: the "S3 Storage Lens example configuration in JSON" section (the Organizations-level advanced metrics and recommendations `config.json` example and its introductory text), because the example contains `//` comments, so it is not valid JSON as written.
+- The `permissions.json` examples grant `s3:PutStorageLensConfiguration` on a `storage-lens` ARN with an `aws:ResourceTag` condition, as in the official docs. The Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, retrieved 2026-12-23) lists no resource type and no `aws:ResourceTag` condition key for this action, so these statements may not allow it; the examples are not changed.
 
 ## Related
 

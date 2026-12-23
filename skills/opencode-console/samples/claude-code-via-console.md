@@ -33,10 +33,18 @@ Go base URL (key from a workspace with a Go subscription):
   "env": {
     "ANTHROPIC_BASE_URL": "https://opencode.ai/inference/go/anthropic",
     "ANTHROPIC_AUTH_TOKEN": "oc_sk_...",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "minimax-m3",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-haiku-5-5"
+    "ANTHROPIC_MODEL": "glm-5.3",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-5.3",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "kimi-k3.1-pro",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "hy4-flash"
   }
 }
+```
+
+Or let the Console CLI set the same Go aliases:
+
+```bash
+npx @opencode/console setup claude-code --go
 ```
 
 Pick a model for one run, and add the Console MCP server for all projects:
@@ -51,4 +59,5 @@ claude mcp add --transport http --scope user opencode-console https://opencode.a
 - Replace `oc_sk_...` with a personal API key; keep real keys out of version control.
 - Claude Code appends `/v1/messages` to the base URL, so leave that path off. Run `/status` to confirm the base URL and token.
 - Use `ANTHROPIC_AUTH_TOKEN`, not `ANTHROPIC_API_KEY`. If signed in to a Claude account, run `/logout` first.
+- On Go, keep every alias on Go's models. Background tasks run on the `haiku` alias, so give it a Go model with a large allowance; once a model's monthly Go allowance is spent, its requests are refused, or bill your balance when **Use balance** is on.
 - Claude Code itself is covered by the anthropic-claude-code skill; this sample only covers pointing it at Console. After `claude mcp add`, run `/mcp`, select `opencode-console`, and sign in from the browser.

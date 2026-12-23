@@ -57,8 +57,9 @@ class RequestError extends MSSQLError {
 ## Notes
 
 - With the `msnodesqlv8` driver, a `ConnectionError` from a failed connect has the ODBC native error number as its `code`. A request timeout (`ETIMEOUT`) has the ODBC SQLSTATE `HYT00` as its `state`.
-- `EALREADYCONNECTED` and `EALREADYCONNECTING` are no longer in the v12.8.4 README table and are not raised by its `lib/` sources.
-- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.4/README.md (tag v12.8.4, fetched 2026-12-10)
+- `EALREADYCONNECTED` and `EALREADYCONNECTING` are no longer in the v12.8.9 README table and are not raised by its `lib/` sources.
+- For the detailed conditions of `EALREADYBEGUN` and `EREQINPROG` on a transaction, see [begin](../transactions/begin.md), [commit](../transactions/commit.md) and [rollback](../transactions/rollback.md).
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.9/README.md (tag v12.8.9, fetched 2026-12-23)
 
 ## Related
 

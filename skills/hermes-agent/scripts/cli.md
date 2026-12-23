@@ -203,13 +203,14 @@ hermes webapp password --username admin
 
 ```bash
 hermes cloud list
-hermes cloud transfer --new my-agent --yes
-hermes cloud undo --agent my-agent --archive <the undo point the transfer printed>
+hermes cloud transfer --agent my-cloud --only default=laptop --only work --yes
+hermes cloud undo --agent my-cloud --transfer <the id the transfer printed>
+hermes cloud transfer --replace --new my-agent --yes
 ```
 
-このインストールの Nous Portal サインイン（Cloud 権限が必要: `hermes auth add nous`）で、Hermes を Hermes Cloud エージェントへ `hermes import --keep-host --messaging-off --routines-paused` 相当で移す。クラウド側は変更前に自分でバックアップを取り、undo point を表示する。メッセージング bot は off、スケジュールジョブは pause の状態で届く。
+このインストールの Nous Portal サインイン（Cloud 権限が必要: `hermes auth add nous`）で、このマシンのエージェント（profile）を Hermes Cloud マシンへ既存のエージェントと並べてコピーする（v1.0.8、取得 2026-12-23）。メッセージング bot は off、スケジュールジョブは pause の状態で届く。
 
-> **警告**: `transfer` は既存のクラウドエージェントを置き換える（`--agent <name or id>`）。`--yes` を付けると確認なしで実行される。
+> **警告**: `--replace` はクラウドエージェント全体をこの Hermes で置き換える（事前にクラウド側がバックアップし、undo point を表示）。`--yes` を付けると確認なしで実行される。
 
 ## 注記
 

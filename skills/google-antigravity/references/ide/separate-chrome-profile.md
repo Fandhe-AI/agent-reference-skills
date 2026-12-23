@@ -30,8 +30,8 @@ When the subagent connects, Chrome asks whether to allow remote debugging—clic
 ## Notes
 
 - Because the Chrome-based `/browser` subagent works in your own Chrome, it shares the same cookies and sign-ins as your normal Chrome browsing. It can open pages on sites where you're signed in, so allow only the sites that you want it to act on.
-- The Antigravity App's built-in browser opens web pages in the side panel with its own cookies and sign-ins for each account that you use in Antigravity, persisting across tabs and app restarts. To clear visited URLs and autocomplete suggestions, go to **Settings** > **Browser** (`v2.30.0+`) > **Built-in Browser** and click **Clear** next to **Browsing History**. To clear cookies and storage for a specific site, click the connection security icon in the address bar and select **Delete cookies and site data**. The Antigravity IDE doesn't include a built-in browser.
-- Source: https://antigravity.google/docs/ide/separate-chrome-profile (retrieved 2026-12-07)
+- The Antigravity App's built-in browser opens web pages in the side panel with its own cookies and sign-ins for each account that you use in Antigravity, persisting across tabs and app restarts. To manage cookies by site or clear browsing history, cookies, and site data for your signed-in account, go to **Settings** > **Browser** (`v2.30.0+`) > **Built-in Browser** and click **Manage** or **Clear** next to **Browsing data**. To clear cookies and storage for a specific open site, click the connection security icon in the address bar and select **Cookies and site data** > **Clear cookies and site data**. The Antigravity IDE doesn't include a built-in browser.
+- Source: https://antigravity.google/docs/ide/separate-chrome-profile (retrieved 2026-12-23)
 
 ## Related
 

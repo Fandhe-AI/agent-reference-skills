@@ -1,18 +1,19 @@
 ---
 name: openai-codex
 description: >
-  OpenAI Codex (CLI / IDE / cloud / desktop app) リファレンス。
-  codex exec, スラッシュコマンド, AGENTS.md, rules, subagents, approvals, sandbox,
-  permission profiles, config.toml, MCP 設定, GPT-6.2 Astra/Sol, GPT-6.1 Terra, git worktrees, GitHub Action, SDK,
-  App Server, Codex skills, plugins, scheduled tasks, Browser, WebMCP,
-  Computer Use, administration, compliance API, Codex Security 脆弱性スキャン (SARIF)。
+  OpenAI Codex (CLI / IDE / cloud / desktop app)。
+  codex exec,スラッシュコマンド,AGENTS.md,rules,subagents,approvals,sandbox,
+  permission profiles,config.toml,MCP 設定,GPT-6.3 Astra,GPT-6.2 Astra/Sol,GPT-6.1 Terra,Persistent mode,Skydive,git worktrees,GitHub Action,SDK,
+  App Server,Codex skills,plugins,scheduled tasks,Browser,WebMCP,
+  Computer Use,administration,compliance API,Codex Security 脆弱性スキャン (SARIF)。
 user-invocable: false
 ---
 
 # openai-codex
 
 OpenAI Codex — `codex` CLI / IDE 拡張 / ChatGPT desktop app（公式表記は Codex in the ChatGPT desktop app）/ cloud からなる OpenAI 公式のコーディングエージェント製品。
-対象は learn.chatgpt.com/docs の取得日 2026-11-14 時点を基準とし、2026-12-10 に models / model-selection / speed / CLI slash commands / workspace-model-availability / subagents ほかを再取得した（URL に版なし。対象モデル世代は GPT-6 系: gpt-6.2-astra / gpt-6.2-sol（2026-11-17 公開）/ gpt-6-astra / gpt-6.1-sol / gpt-6.1-terra / gpt-6-sol / gpt-6-luna。GPT-6.1 Terra は CLI 0.159.0 以降。実測した `@openai/codex` の npm latest は 0.175.0、2026-12-09）。
+対象は learn.chatgpt.com/docs の取得日 2026-11-14 時点を基準とし、2026-12-10 に models / model-selection / speed / CLI slash commands / workspace-model-availability / subagents ほかを再取得した（URL に版なし。対象モデル世代は GPT-6 系: gpt-6.3-astra（2026-12-11 公開）/ gpt-6.2-astra / gpt-6.2-sol（2026-11-17 公開）/ gpt-6-astra / gpt-6.1-sol / gpt-6.1-terra / gpt-6-sol / gpt-6-luna。GPT-6.1 Terra は CLI 0.159.0 以降。2026-12-23 時点の Codex CLI 最新リリースは 0.180.0）。
+2026-12-23 に GPT-6.3 Astra・Persistent mode・Skydive と CLI 0.176.0〜0.180.0 のリリースノートの差分を該当ページへ反映した（該当箇所のみ。全ページの再照合はしていない）。
 既存ページのうち 2026-12-10 に再取得したのは models / model-selection / speed / cli-slash-commands / workspace-model-availability（GPT-6.2 節）/ subagents（モデル選択）/ browser / computer-use のみで、他は取得日 2026-10〜11 のまま（未追従の差分がありうる。特に config-reference / config-sample / app-server / hooks / enterprise 系は本回未照合）。
 pricing・security-cookbook（enterprise）・dots / sites / space / ChatGPT Work 系は未収録。
 CLI・IDE・desktop app・cloud への導入、CLI / IDE / desktop app のコマンドと設定、AGENTS.md/rules/subagents/memories によるエージェント設定、
@@ -188,6 +189,7 @@ skills/openai-codex/
       computer-use.md
       web-search.md
       record-and-replay.md
+      skydive.md
       webmcp.md
       chrome-extension.md
       annotations-extensibility.md
@@ -272,7 +274,7 @@ skills/openai-codex/
 | 新 Cloud environments と Legacy の違いを知りたい | environments | [references/environments/README.md](references/environments/README.md) |
 | plugins・Codex skills 作成（.agents/skills）・scheduled tasks（automations）・Browser・Computer Use・web search を使いたい | extend | [references/extend/README.md](references/extend/README.md) |
 | ワークフローを録画してスキル化したい（Record & Replay） | extend | [references/extend/README.md](references/extend/README.md) |
-| Site tools（WebMCP）・Chrome 拡張・ブラウザ annotation API・Appshots・画像生成 / 入力・long-running work（`/goal`）・Visualizations・pets・Voice を使いたい | extend | [references/extend/README.md](references/extend/README.md) |
+| Site tools（WebMCP）・Chrome 拡張・ブラウザ annotation API・Appshots・画像生成 / 入力・long-running work（`/goal`）・Visualizations・pets・Voice・Skydive を使いたい | extend | [references/extend/README.md](references/extend/README.md) |
 | GitHub / GitLab / Linear / Slack（ChatGPT in Slack）から Codex を呼び出したい | third-party | [references/third-party/README.md](references/third-party/README.md) |
 | GitLab MR レビュー・code review 全般を設定したい | third-party | [references/third-party/README.md](references/third-party/README.md) |
 | 典型的な使い方を知りたい | samples | [samples/README.md](samples/README.md) |

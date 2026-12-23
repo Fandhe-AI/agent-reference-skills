@@ -81,7 +81,7 @@ fun main() {
 - New experimental compilation scheme: the compiler handles common source sets consistently with the IDE, so common code cannot resolve to platform-specific declarations.
 - New publication format (Experimental, library authors only): platform artifacts other than JVM / Android are published as one `.kar` archive (ZIP + XZ). Consuming such artifacts is already supported everywhere.
 - Experimental incremental compilation of common code for JVM / Android targets: `kotlin.jvm.enableIncrementalCompilationOfCommonSources=true`.
-- Xcode 27.0 supported. `watchosArm32` deprecation raised to error; the compiler now errors on `macosX64`, `tvosX64`, `watchosX64`.
+- Xcode 27.0 supported. `watchosArm32` deprecation raised to error; the compiler now errors on `macosX64`, `tvosX64`, `watchosX64`. macOS on Intel chips (x86_64) is no longer a supported host for the Kotlin/Native compiler: build Apple targets on an Apple silicon (ARM64) macOS host, or stay on earlier Kotlin versions.
 - Swift export is Beta. New DSL: `swiftExport {}` becomes `export { swift {} }`; `flattenPackage` becomes `rootPackage`; declared dependencies are exported automatically (no `export()`); per-dependency overrides move to `xcodeIntegration { configure(dep) {} }`; the `freeCompilerArgs` configure block is removed. Swift package generation: `export.swift.swiftPackageIntegration` (not yet usable in projects that import Swift packages; planned for 2.5.20, KT-90005).
 
 ```kotlin
@@ -156,12 +156,13 @@ kotlin {
 
 ## Notes
 
-- Source: https://kotlinlang.org/docs/whatsnew25.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, `docs/topics/whatsnew/whatsnew25.md`, retrieved 2026-12-10). Kotlin 2.5.0 is the latest non-prerelease tag (`v2.5.0`, 2026-12-02).
+- Source: https://kotlinlang.org/docs/whatsnew25.html (`JetBrains/kotlin-web-site` commit `a0c743f34a7408bb00adfbd40f390d728e17ba93`, `docs/topics/whatsnew/whatsnew25.md`, retrieved 2026-12-23). Kotlin 2.5.0 is the latest non-prerelease tag (`v2.5.0`, 2026-12-02).
 - Breaking changes and deprecations (full list: `compatibility-guide-25.md`):
   - The compiler reports an error when run on a JDK older than 17 (step toward making JDK 17 the minimum). `-Xallow-pre-17-runtime-jdk` bypasses it and is removed in Kotlin 2.5.20.
   - `-language-version=2.0` and `-language-version=2.1` are no longer supported.
   - Direct integration with the Android Gradle plugin is deprecated for every AGP version: with `kotlin-android` move to AGP 9.0+ built-in Kotlin support; in KMP rename `androidTarget` to `android` and migrate library modules to Google's plugin for Android targets.
   - Kotlin/Native prebuilt archives use the naming `kotlin-native-prebuilt-<version>-<platform>` on GitHub Releases and Maven Central (the only naming from Kotlin 2.6.0).
+  - The Kotlin/Native compiler no longer supports macOS on Intel chips (x86_64) as a host; use a macOS host on Apple silicon (ARM64), or stay on earlier Kotlin versions.
   - Android NDK targets (`androidNativeArm32` / `androidNativeArm64` / `androidNativeX86` / `androidNativeX64`) are deprecated.
   - Kotlin/Wasm: a separate `COMPANION_OBJECT_IN_EXTERNAL_INTERFACE` error replaces `NESTED_CLASS_IN_EXTERNAL_INTERFACE` for companion objects in external interfaces.
   - The compiler no longer consumes klibs produced by compilers older than 1.6.0 (ABI 1.5.0 and earlier).

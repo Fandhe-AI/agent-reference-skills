@@ -32,6 +32,10 @@ CreateUSBKeyMacOS.sh
 
 7. Select "[START RECOVERY]" at the warning screen, monitor progress, and press Enter on the final screen to restart.
 
+## Reset a locked NVMe SSD (lost TCG Storage password)
+
+PSID revert は SSD の全データを消去する。手順と警告は [system-recovery.md](../references/system-update/system-recovery.md) を参照。
+
 ## Remove a previous field diagnostic software version
 
 ```sh

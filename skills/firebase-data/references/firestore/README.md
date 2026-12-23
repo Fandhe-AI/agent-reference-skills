@@ -25,3 +25,16 @@
 | Presence | Online presence with Realtime Database and Cloud Functions | [solutions-presence.md](./solutions-presence.md) |
 | Functions triggers (1st gen) | onCreate, onUpdate, onDelete, onWrite | [extend-with-functions.md](./extend-with-functions.md) |
 | Functions triggers (2nd gen) | onDocumentCreated and related triggers, auth context | [extend-with-functions-2nd-gen.md](./extend-with-functions-2nd-gen.md) |
+| Quickstart | Create a database and add / read data with the web SDK | [quickstart.md](./quickstart.md) |
+| Real-time queries at scale | How snapshot listeners work and how to scale them | [real-time_queries_at_scale.md](./real-time_queries_at_scale.md) |
+| Firestore vs Realtime Database | Choosing a database | [rtdb-vs-firestore.md](./rtdb-vs-firestore.md) |
+| Solutions | Index of solution guides | [solutions.md](./solutions.md) |
+| Delete collections | Recursive delete with a callable function | [solutions-delete-collections.md](./solutions-delete-collections.md) |
+| Firestore Lite | Lightweight REST-only web SDK | [solutions-firestore-lite.md](./solutions-firestore-lite.md) |
+| Geo queries | Geohash queries with geofire-common | [solutions-geoqueries.md](./solutions-geoqueries.md) |
+| Role-based access | Roles enforced with Security Rules | [solutions-role-based-access.md](./solutions-role-based-access.md) |
+| Sharded timestamps | Raise the write rate of sequential indexed fields | [solutions-shard-timestamp.md](./solutions-shard-timestamp.md) |
+| Standard edition | Features, indexing and billing | [standard-edition.md](./standard-edition.md) |
+| Firebase console | View, query and manage data | [using-console.md](./using-console.md) |
+| Vector search | Vector fields, indexes and findNearest | [vector-search.md](./vector-search.md) |
+| Index configuration file | firestore.indexes.json format and TTL | [query-data-configure-indexes-json.md](./query-data-configure-indexes-json.md) |

@@ -33,15 +33,15 @@
 | `GetTags` | Queries for available tag keys and tag values for a specified period. | [operations-1.md](operations-1.md#gettags) |
 | `GetUsageForecast` | Retrieves a forecast for how much Amazon Web Services predicts that you will use over the forecast time period that you ... | [operations-1.md](operations-1.md#getusageforecast) |
 | `ListCommitmentPurchaseAnalyses` | Lists the commitment purchase analyses for your account. | [operations-1.md](operations-1.md#listcommitmentpurchaseanalyses) |
-| `ListCostAllocationTagBackfillHistory` | Retrieves a list of your historical cost allocation tag backfill requests. | [operations-1.md](operations-1.md#listcostallocationtagbackfillhistory) |
-| `ListCostAllocationTags` | Get a list of cost allocation tags. | [operations-1.md](operations-1.md#listcostallocationtags) |
+| `ListCostAllocationTagBackfillHistory` | Retrieves a list of your historical cost allocation tag backfill requests, starting with the most recent request. | [operations-1.md](operations-1.md#listcostallocationtagbackfillhistory) |
+| `ListCostAllocationTags` | Lists cost allocation tags. | [operations-1.md](operations-1.md#listcostallocationtags) |
 | `ListCostCategoryDefinitions` | Returns the name, Amazon Resource Name (ARN), `NumberOfRules` and effective dates of all cost categories defined in the ... | [operations-1.md](operations-1.md#listcostcategorydefinitions) |
 | `ListCostCategoryResourceAssociations` | Returns resource associations of all cost categories defined in the account. | [operations-1.md](operations-1.md#listcostcategoryresourceassociations) |
 | `ListSavingsPlansPurchaseRecommendationGeneration` | Retrieves a list of your historical recommendation generations within the past 30 days. | [operations-1.md](operations-1.md#listsavingsplanspurchaserecommendationgeneration) |
 | `ListTagsForResource` | Returns a list of resource tags associated with the resource specified by the Amazon Resource Name (ARN). | [operations-1.md](operations-1.md#listtagsforresource) |
 | `ProvideAnomalyFeedback` | Modifies the feedback property of a given cost anomaly. | [operations-1.md](operations-1.md#provideanomalyfeedback) |
 | `StartCommitmentPurchaseAnalysis` | Specifies the parameters of a planned commitment purchase and starts the generation of the analysis. | [operations-1.md](operations-1.md#startcommitmentpurchaseanalysis) |
-| `StartCostAllocationTagBackfill` | Request a cost allocation tag backfill. | [operations-1.md](operations-1.md#startcostallocationtagbackfill) |
+| `StartCostAllocationTagBackfill` | Backfills the activation status (either `active` or `inactive`) of all tag keys from `BackfillFrom` up to the time that ... | [operations-1.md](operations-1.md#startcostallocationtagbackfill) |
 | `StartSavingsPlansPurchaseRecommendationGeneration` | Requests a Savings Plans recommendation generation. | [operations-1.md](operations-1.md#startsavingsplanspurchaserecommendationgeneration) |
 | `TagResource` | An API operation for adding one or more tags (key-value pairs) to a resource. | [operations-1.md](operations-1.md#tagresource) |
 | `UntagResource` | Removes one or more tags from a resource. | [operations-1.md](operations-1.md#untagresource) |

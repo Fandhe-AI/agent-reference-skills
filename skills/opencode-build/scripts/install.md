@@ -2,7 +2,7 @@
 source: https://opencode.ai/docs/build/sdk/
 ---
 
-# Install client and SDK packages
+# Install client, SDK, and AI packages
 
 Commands to add the OpenCode network client (`@opencode/client`), the embedded SDK (`@opencode/sdk`), the model library (`@opencode/ai`, Rust crate `opencode-ai`), and their Effect variants.
 

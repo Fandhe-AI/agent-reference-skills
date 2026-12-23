@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cost-explorer/service/2017-10-25/cost-explorer-2017-10-25.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cost-explorer/service/2017-10-25/cost-explorer-2017-10-25.json
 ---
 
 # AWS Cost Explorer Service data types (cost-explorer) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `cost-explorer`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cost-explorer/service/2017-10-25/cost-explorer-2017-10-25.json#L3221-L3231 (shape `CostCategorySplitChargeRuleParameterType`, lines 3221-3231 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cost-explorer/service/2017-10-25/cost-explorer-2017-10-25.json#L3224-L3234 (shape `CostCategorySplitChargeRuleParameterType`, lines 3224-3234 of the model file, verbatim):
 
 ```json
     "com.amazonaws.costexplorer#CostCategorySplitChargeRuleParameterType": {
@@ -142,7 +142,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### BackfillLimitExceededException
 
 - Kind: structure (error, client, HTTP 400)
-- A request to backfill is already in progress. Once the previous request is complete, you can create another request.
+- The error that's returned when a backfill request is already in progress or was made less than 24 hours ago. Wait until the current request finishes and 24 hours have passed since your last request, then try again.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -196,9 +196,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `TagKey` | string | yes | length 0..1024; pattern `^[\S\s]*$` | The key for the cost allocation tag. |
-| `Type` | [CostAllocationTagType](shapes-1.md#costallocationtagtype) | yes |  | The type of cost allocation tag. You can use `AWSGenerated` or `UserDefined` type tags. `AWSGenerated` type tags are tags that Amazon Web Services defines and applies to support Amazon Web Services resources for cost allocation purposes. `UserDefined` type tags are tags that you define, create, and apply to resources. |
+| `Type` | [CostAllocationTagType](shapes-1.md#costallocationtagtype) | yes |  | The tag type depends on the key:<br>AWSGenerated<br>The key starts with `aws:`. Amazon Web Services defines and applies these tags to supported Amazon Web Services resources for cost allocation purposes.<br>UserDefined<br>The key doesn't start with `aws:`. |
 | `Status` | [CostAllocationTagStatus](shapes-1.md#costallocationtagstatus) | yes |  | The status of a cost allocation tag. |
-| `LastUpdatedDate` | string | no | length 20..25; pattern `^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(([+-]\d\d:\d\d)\|Z)$` | The last date that the tag was either activated or deactivated. |
+| `LastUpdatedDate` | string | no | length 20..25; pattern `^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(([+-]\d\d:\d\d)\|Z)$` | The tag status last changed on this date. This field is empty if the tag status has never changed. |
 | `LastUsedDate` | string | no | length 20..25; pattern `^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(([+-]\d\d:\d\d)\|Z)$` | The last month that the tag was used on an Amazon Web Services resource. |
 
 ### CostAllocationTagBackfillRequest
@@ -240,7 +240,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `TagKey` | string | yes | length 0..1024; pattern `^[\S\s]*$` | The key for the cost allocation tag. |
+| `TagKey` | string | yes | length 0..1024; pattern `^[\S\s]*$` | The key identifies the cost allocation tag. Use the key exactly as `ListCostAllocationTags` returns it. Tag keys are case sensitive, and some tag types have a prefix in the key. |
 | `Status` | [CostAllocationTagStatus](shapes-1.md#costallocationtagstatus) | yes |  | The status of a cost allocation tag. |
 
 ### CostAllocationTagType
@@ -260,7 +260,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `DimensionName` | [CostCategoryInheritedValueDimensionName](shapes-1.md#costcategoryinheritedvaluedimensionname) | no |  | The name of the dimension that's used to group costs.<br>If you specify `LINKED_ACCOUNT_NAME`, the cost category value is based on account name. If you specify `TAG`, the cost category value is based on the value of the specified tag key. |
-| `DimensionKey` | string | no | length 0..1024; pattern `^[\S\s]*$` | The key to extract cost category values. |
+| `DimensionKey` | string | no | length 0..1024; pattern `^[\S\s]*$` | The key to extract cost category values. When `DimensionName` is `TAG`, you must specify `DimensionKey` as the tag key. The tag key can be up to 128 characters. Don't specify `DimensionKey` when `DimensionName` is `LINKED_ACCOUNT_NAME`. |
 
 ### CostCategoryInheritedValueDimensionName
 
@@ -284,7 +284,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### CostCategoryReference
 
 - Kind: structure
-- A reference to a cost category containing only enough information to identify the Cost Category.<br>You can use this information to retrieve the full cost category information using `DescribeCostCategory`.
+- A reference to a cost category containing only enough information to identify the Cost Category.<br>You can use this information to retrieve the full cost category information using `DescribeCostCategoryDefinition`.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -296,7 +296,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ProcessingStatus` | list<[CostCategoryProcessingStatus](shapes-1.md#costcategoryprocessingstatus)> | no |  | The list of processing statuses for Cost Management products for a specific cost category. |
 | `Values` | list<string> | no |  | A list of unique cost category values in a specific cost category. |
 | `DefaultValue` | string | no | length 1..50; pattern `^(?! )[\p{L}\p{N}\p{Z}-_]*(?<! )$` |  |
-| `SupportedResourceTypes` | list<string> | no |  | The resource types supported by a specific cost category. |
+| `SupportedResourceTypes` | list<string> | no |  | The resource types supported by a specific cost category. The valid values are `billing:rispgroupsharing`, `billing:billingview`, `billing:creditsharing`, `billing:benefitlevelsharing`, and `billing:benefitgroupsharing`. |
 
 ### CostCategoryResourceAssociation
 
@@ -305,7 +305,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `ResourceArn` | string | no | length 20..2048; pattern `^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+$` | The unique identifier for an associated resource. |
+| `ResourceArn` | string | no | length 20..2048; pattern `^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+$` | The unique identifier for an associated resource. For benefit level sharing, the ARN is `arn:aws:billing::<accountId>:benefitlevelsharing/<ri\|sp>/<benefitId>/<prioritized\|restricted>` or `arn:aws:billing::<payerAccountId>:benefitlevelsharing/credit/<creditId>`. For a Reserved Instance, `<accountId>` is the management account. For a Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing, the ARN is `arn:aws:billing::<payerAccountId>:benefitgroupsharing/<risp\|credit>/<payerAccountId>`. |
 | `CostCategoryName` | string | no | length 1..50; pattern `^(?! )[\p{L}\p{N}\p{Z}-_]*(?<! )$` |  |
 | `CostCategoryArn` | string | no | length 20..2048; pattern `^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+$` | The unique identifier for your cost category. |
 
@@ -346,8 +346,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `Source` | string | yes | length 0..1024; pattern `^[\S\s]*$` | The cost category value that you want to split. That value can't be used as a source or a target in other split charge rules. To indicate uncategorized costs, you can use an empty string as the source. |
 | `Targets` | list<string> | yes | length 1..500 | The cost category values that you want to split costs across. These values can't be used as a source in other split charge rules. |
-| `Method` | [CostCategorySplitChargeMethod](shapes-1.md#costcategorysplitchargemethod) | yes |  | The method that's used to define how to split your source costs across your targets.<br>`Proportional` - Allocates charges across your targets based on the proportional weighted cost of each target.<br>`Fixed` - Allocates charges across your targets based on your defined allocation percentage.<br>>`Even` - Allocates costs evenly across all targets. |
-| `Parameters` | list<[CostCategorySplitChargeRuleParameter](shapes-1.md#costcategorysplitchargeruleparameter)> | no | length 1..10 | The parameters for a split charge method. This is only required for the `FIXED` method. |
+| `Method` | [CostCategorySplitChargeMethod](shapes-1.md#costcategorysplitchargemethod) | yes |  | The method that's used to define how to split your source costs across your targets.<br>`Proportional` – Allocates charges across your targets based on the proportional weighted cost of each target.<br>`Fixed` – Allocates charges across your targets based on your defined allocation percentage.<br>`Even` – Allocates costs evenly across all targets. |
+| `Parameters` | list<[CostCategorySplitChargeRuleParameter](shapes-1.md#costcategorysplitchargeruleparameter)> | no | length 1..10 | The parameters for a split charge method. This is only required for the `FIXED` method.<br>For the `FIXED` method, specify one `ALLOCATION_PERCENTAGES` parameter with one value for each target, in the same order as `Targets`. Each value must be a positive number, and the values must add up to 100. Use `ALLOCATION_PERCENTAGES` only with the `FIXED` method. |
 
 ### CostCategorySplitChargeRuleParameter
 
@@ -357,7 +357,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Type` | [CostCategorySplitChargeRuleParameterType](shapes-1.md#costcategorysplitchargeruleparametertype) | yes |  | The parameter type. |
-| `Values` | list<string> | yes | length 1..500 | The parameter values. |
+| `Values` | list<string> | yes | length 1..500 | The parameter values. For `ALLOCATION_PERCENTAGES`, specify one percentage for each target, in the same order as `Targets`. The percentages must add up to 100. |
 
 ### CostCategorySplitChargeRuleParameterType
 
@@ -387,13 +387,13 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### CostCategoryValues
 
 - Kind: structure
-- The Cost Categories values used for filtering the costs.<br>If `Values` and `Key` are not specified, the `ABSENT` `MatchOption` is applied to all Cost Categories. That is, it filters on resources that aren't mapped to any Cost Categories.<br>If `Values` is provided and `Key` isn't specified, the `ABSENT` `MatchOption` is applied to the Cost Categories `Key` only. That is, it filters on resources without the given Cost Categories key.
+- The Cost Categories values used for filtering the costs.<br>In operations that support `ABSENT`, such as `GetCostAndUsage`, you can filter on resources that aren't mapped to any Cost Categories. Set `MatchOptions` to `ABSENT` and omit `Key` and `Values`. Not all operations support `ABSENT`. For example, `GetReservationCoverage`, `GetSavingsPlansCoverage`, and cost category rules don't.<br>To filter on resources without a given Cost Categories key, set `MatchOptions` to `ABSENT`, specify the `Key`, and omit `Values`.<br>A `Key` without `Values` doesn't apply `ABSENT`. In Cost Explorer operations such as `GetCostAndUsage`, unless `MatchOptions` includes `ABSENT`, you must specify both `Key` and `Values`, or the request fails with a `ValidationException`.<br>If `MatchOptions` includes `ABSENT` and you also specify `Values`, the request fails with a `ValidationException`.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Key` | string | no | length 1..50; pattern `^(?! )[\p{L}\p{N}\p{Z}-_]*(?<! )$` |  |
 | `Values` | list<string> | no |  | The specific value of the cost category. |
-| `MatchOptions` | list<[MatchOption](shapes-1.md#matchoption)> | no |  | The match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for `MatchOptions` is `EQUALS` and `CASE_SENSITIVE`. |
+| `MatchOptions` | list<[MatchOption](shapes-1.md#matchoption)> | no |  | The match options that you can use to filter your results. The supported values depend on the operation. Refer to the documentation for each specific API to see what is supported. For example, `GetCostAndUsage` supports the following values:<br>- `EQUALS` - Matches values exactly.<br>- `ABSENT` - Matches costs that don't have a value for the key.<br>- `CASE_SENSITIVE` - Matches values with case sensitivity.<br>The default values for `MatchOptions` are `EQUALS` and `CASE_SENSITIVE`. |
 
 ### CostDriver
 
@@ -415,7 +415,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `CoverageHours` | [CoverageHours](shapes-1.md#coveragehours) | no |  | The amount of instance usage that the reservation covered, in hours. |
 | `CoverageNormalizedUnits` | [CoverageNormalizedUnits](shapes-1.md#coveragenormalizedunits) | no |  | The amount of instance usage that the reservation covered, in normalized units. |
-| `CoverageCost` | [CoverageCost](shapes-1.md#coveragecost) | no |  | The amount of cost that the reservation covered. |
+| `CoverageCost` | [CoverageCost](shapes-1.md#coveragecost) | no |  | The cost of the On-Demand Instance usage that reservations didn't cover, at public On-Demand rates. |
 
 ### CoverageByTime
 
@@ -431,11 +431,11 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### CoverageCost
 
 - Kind: structure
-- How much it costs to run an instance.
+- The cost of the On-Demand Instance usage that reservations didn't cover.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `OnDemandCost` | string | no |  | How much an On-Demand Instance costs. |
+| `OnDemandCost` | string | no |  | The cost of the On-Demand Instance usage that reservations didn't cover (the usage in `OnDemandHours`), at public On-Demand rates. It doesn't include Spot usage or usage that Savings Plans covered. This isn't your billed cost. It's 0 for usage that has no public On-Demand rate. |
 
 ### CoverageHours
 
@@ -522,6 +522,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ANOMALY_TOTAL_IMPACT_ABSOLUTE` |  |
 | `ANOMALY_TOTAL_IMPACT_PERCENTAGE` |  |
 | `PRODUCT_ATTRIBUTE` |  |
+| `IDENTITY_CENTER_USER` |  |
+| `IAM_PRINCIPAL` |  |
+| `IDENTITY_CENTER_GROUP` |  |
 
 ### DimensionValues
 
@@ -532,7 +535,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `Key` | [Dimension](shapes-1.md#dimension) | no |  | The names of the metadata types that you can use to filter and group your results. For example, `AZ` returns a list of Availability Zones.<br>Not all dimensions are supported in each API. Refer to the documentation for each specific API to see what is supported.<br>`LINKED_ACCOUNT_NAME` and `SERVICE_CODE` can only be used in [CostCategoryRule](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html).<br>`ANOMALY_TOTAL_IMPACT_ABSOLUTE` and `ANOMALY_TOTAL_IMPACT_PERCENTAGE` can only be used in [AnomalySubscriptions](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AnomalySubscription.html).<br>Use `PRODUCT_ATTRIBUTE` only as the `Dimension` in `GetDimensionValues`. To filter or group by product attributes, use the `ProductAttributes` field of `Expression` or the `PRODUCT_ATTRIBUTE` group type. |
 | `Values` | list<string> | no |  | The metadata values that you can use to filter and group your results. You can use `GetDimensionValues` to find specific values. |
-| `MatchOptions` | list<[MatchOption](shapes-1.md#matchoption)> | no |  | The match options that you can use to filter your results.<br>`MatchOptions` is only applicable for actions related to cost category and Anomaly Subscriptions. Refer to the documentation for each specific API to see what is supported.<br>The default values for `MatchOptions` are `EQUALS` and `CASE_SENSITIVE`. |
+| `MatchOptions` | list<[MatchOption](shapes-1.md#matchoption)> | no |  | The match options that you can use to filter your results.<br>The supported `MatchOptions` values depend on the operation. Refer to the documentation for each specific API to see what is supported. For example, for `Dimensions` filters, `GetCostAndUsage` supports only `EQUALS` and `CASE_SENSITIVE`. Other match options are supported only by specific operations, such as cost category rules and anomaly subscriptions.<br>The default values for `MatchOptions` are `EQUALS` and `CASE_SENSITIVE`. |
 
 ### DimensionValuesWithAttributes
 
@@ -882,6 +885,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `BILLED_COST` |  |
 | `PUBLIC_EQUIVALENT_BILLED_COST` |  |
 | `PUBLIC_ON_DEMAND_COST` |  |
+| `ESTIMATED_CONTRACTED_COST` |  |
 
 ### MetricValue
 
@@ -975,7 +979,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ProductAttributeValues
 
 - Kind: structure
-- The product attribute values that you can use to filter the costs of supported services. Currently, Amazon Bedrock is the only supported service.<br>The following product attribute keys are available for each supported service:<br>- Amazon Bedrock<br>- `provider` - The model provider, such as `Anthropic`, `Cohere`, or `OpenAI`.<br>- `model` - The model, such as `Claude Sonnet 5` or `Claude Haiku 4.5`.<br>- `inferenceType` - The type of inference usage, such as `Input tokens` or `Output tokens`.<br>- `feature` - The feature that was used, such as `On-demand Inference` or `Reranker`.<br>The following operations support product attributes: `GetCostAndUsage`, `GetCostAndUsageWithResources`, `GetDimensionValues` (in the `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`.<br>Product attribute data is available for time periods that start on or after September 1, 2026. Requests for earlier time periods that use product attributes fail with a `DataUnavailableException`.<br>The `SERVICE` filter rules for product attributes depend on the operation:<br>- `GetCostAndUsage` and `GetCostAndUsageWithResources` - Optional.<br>- `GetDimensionValues` - Required when the filter includes `ProductAttributes`, for any `Dimension`. Otherwise, optional.<br>- `GetTags` and `GetCostCategories` - Required when the filter includes `ProductAttributes`.<br>A `SERVICE` filter must contain only supported services, or the request fails with a `ValidationException`. Service names are matched exactly. To list them, use `GetDimensionValues` with `Dimension` set to `SERVICE` and the same `TimePeriod`, for example with `SearchString` set to `Bedrock`.<br>The costs of a supported service can appear under multiple service names. When the `SERVICE` filter is optional, omit it so that your results include all of those costs.<br>For example, the following `Expression` filters for the costs of one model: `{ "ProductAttributes": { "Key": "model", "Values": [ "Claude Sonnet 5" ], "MatchOptions": [ "EQUALS" ] } }`
+- The product attribute values that you can use to filter the costs of supported services. Currently, Amazon Bedrock is the only supported service.<br>The following product attribute keys are available for each supported service:<br>- Amazon Bedrock<br>- `provider` - The model provider, such as `Anthropic`, `Cohere`, or `OpenAI`.<br>- `model` - The model, such as `Claude Sonnet 5` or `Claude Haiku 4.5`.<br>- `inferenceType` - The type of inference usage, such as `Input tokens` or `Output tokens`.<br>- `feature` - The feature that was used, such as `On-demand Inference` or `Reranker`.<br>The following operations support product attributes: `GetCostAndUsage`, `GetCostAndUsageWithResources`, `GetDimensionValues` (in the `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`. Cost category rules also support product attributes. For more information, see [CostCategoryRule](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html).<br>Product attribute data is available for time periods that start on or after September 1, 2026. Requests for earlier time periods that use product attributes fail with a `DataUnavailableException`.<br>The `SERVICE` filter rules for product attributes depend on the operation:<br>- `GetCostAndUsage` and `GetCostAndUsageWithResources` - Optional.<br>- `GetDimensionValues` - Required when the filter includes `ProductAttributes`, for any `Dimension`. Otherwise, optional.<br>- `GetTags` and `GetCostCategories` - Required when the filter includes `ProductAttributes`.<br>A `SERVICE` filter must contain only supported services, or the request fails with a `ValidationException`. Service names are matched exactly. To list them, use `GetDimensionValues` with `Dimension` set to `SERVICE` and the same `TimePeriod`, for example with `SearchString` set to `Bedrock`.<br>The costs of a supported service can appear under multiple service names. When the `SERVICE` filter is optional, omit it so that your results include all of those costs.<br>For example, the following `Expression` filters for the costs of one model: `{ "ProductAttributes": { "Key": "model", "Values": [ "Claude Sonnet 5" ], "MatchOptions": [ "EQUALS" ] } }`
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1459,7 +1463,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cost-explorer/service/2017-10-25/cost-explorer-2017-10-25.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cost-explorer/service/2017-10-25/cost-explorer-2017-10-25.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

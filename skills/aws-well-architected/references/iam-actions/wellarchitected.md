@@ -127,6 +127,7 @@ Use `wellarchitected:<Action>` in the `Action` element of an IAM policy. The tab
 | `wellarchitected:UpgradeProfileVersion` | Grants permission to upgrade the specified workload to use the latest version of the associated profile | Write | profile\*, workload\* | `aws:ResourceTag/${TagKey}` |
 | `wellarchitected:UpgradeReviewTemplateLensReview` | Grants permission to upgrade the specified lens review of the specified review template | Write | review-template\* | `aws:ResourceTag/${TagKey}` |
 | `wellarchitected:ConfigureIntegration` | Grants permission to configure the integration | Write | not listed | not listed |
+| `wellarchitected:ListAgentContextSuggestions` | Grants permission to list application context suggestions for the calling account in the AWS Well-Architected Agent console | List | not listed | not listed |
 
 ### Resource types
 
@@ -267,7 +268,7 @@ Use `wellarchitected:<Action>` in the `Action` element of an IAM policy. The tab
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_wellarchitected.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_wellarchitected.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `wellarchitected:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 

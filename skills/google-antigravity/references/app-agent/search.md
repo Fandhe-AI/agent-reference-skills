@@ -4,7 +4,7 @@ source: https://antigravity.google/docs/search
 
 # Search and command palette
 
-Find a past conversation, a file, or a command without leaving the keyboard. In the Antigravity App, the command palette searches the full text of your conversations. In the Antigravity CLI, `/resume` finds past conversations and `/codesearch` searches the code in your workspace.
+Find a past conversation, a file, or a command without leaving the keyboard. In the Antigravity App, the command palette searches the full text of your conversations. In the Antigravity CLI, `/resume` finds past conversations. The `/codesearch` command was removed in Antigravity CLI `v1.5.28`; ask the agent to search your workspace instead.
 
 ## Signature / Usage
 
@@ -12,12 +12,6 @@ In the Antigravity CLI, open the conversation picker:
 
 ```text
 /resume
-```
-
-Search the code in your workspace:
-
-```text
-/codesearch requireApiKey
 ```
 
 ## Options / Props
@@ -69,9 +63,10 @@ Search the code in your workspace:
 
 - Run `/resume` (or its aliases `/switch` and `/conversation`). Type to filter by conversation title, the first line of your first prompt, or conversation ID. The picker doesn't search the full text of your conversations. Press Enter to resume the selected conversation.
 - To find a conversation that you started in the Antigravity App, press Tab to switch to the **Other** tab, select the conversation, press Enter, and then press Y to import a copy into the CLI.
+- To run full-text search across past conversation messages and filter by status or workspace (CLI `v1.6.0` and later), open Agent View with `agy agentview` and press /, or pass a query directly (for example, `agy agentview webhook`).
 - Resume when starting the CLI: `agy -c` resumes the most recent conversation in the current folder; `agy --conversation <conversation-id>` resumes a specific conversation.
-- Run `/codesearch` (aliases `/cs` and `/search`) followed by your query; the **Code Search** panel lists matches grouped by file, and Enter opens the selected match in the file viewer at the matching line.
-- Source: https://antigravity.google/docs/search (retrieved 2026-12-07)
+- The `/codesearch` slash command (and its aliases `/cs` and `/search`) was removed in Antigravity CLI `v1.5.28`; the upstream page remains as reference for older CLI versions.
+- Source: https://antigravity.google/docs/search (retrieved 2026-12-23)
 
 ## Related
 

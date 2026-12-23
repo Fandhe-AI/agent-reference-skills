@@ -44,7 +44,7 @@ Copy and continue the current conversation in a different project:
 
 ## Notes
 
-- Available on: Antigravity App, Antigravity CLI, Web.
+- Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web. (On mobile, multi-folder project definitions and per-project permission overrides are configured on the desktop App.)
 - In Remote Agents, projects attach external **Resources** (GitHub repositories, Google Drive files, and uploaded files) instead of local folders, and support repeatable environment setup with `/env-setup`.
 
 ### Antigravity App
@@ -52,14 +52,15 @@ Copy and continue the current conversation in a different project:
 - A project is a configuration of folders defining the environment and the scope of your agent. A project can work with one folder or multiple folders (for example, a frontend and a backend repository). All projects have their own isolated agent settings.
 - Folders: **Local folders** (a folder that doesn't have Git configured) and **Local Git checkout** (a folder that is a Git repository checkout). To create projects whose folders and Git worktrees live on a remote Linux machine, click **+** next to **Projects** and choose **SSH Host…**.
 - Worktree selection when starting a new conversation: **Local mode** (the agent works directly in your active local folders or Git checkouts; best for quick, interactive edits) and **New worktree mode** (creates a new Git worktree for the conversation; best for complex tasks, keeping your active working folder untouched and preventing parallel subagents from conflicting). In the **Knowledge Work** interface layout (`v2.30.0+`), new conversations run directly in your project's folders without showing the worktree selector.
-- Scoped settings and permissions: a new project starts with the **Inherit Global** permission preset, with read and write access to all of the project's folders. Under **Default**, terminal commands run without prompting inside the terminal sandbox and require approval to run outside it (under **Auto**, commands outside the sandbox are evaluated automatically so only risky or irreversible actions pause for your approval). With the previous permission settings, the agent asks for permission to run terminal commands. Projects inherit global permissions, and you can augment them at the project level.
+- Scoped settings and permissions: a new project starts with the **Inherit Global** permission preset, with read and write access to all of the project's folders. Under the **Request Review** preset (`v2.39.0+`; previously **Default**), terminal commands run without prompting inside the terminal sandbox when available and require approval to run outside it (under **Auto**, commands outside the sandbox are evaluated automatically so only risky or irreversible actions pause for your approval). With the previous permission settings, the agent asks for permission to run terminal commands. Projects inherit global permissions, and you can augment them at the project level.
+- Workspace trust: local projects with repository-level executable customizations run in Restricted Mode until you explicitly trust every folder in the project.
 - Workflows: single folder (create a project with a folder and configure its settings); multiple folders (add all related folders into one project); parallel agents on the same folder (**Local Mode**); isolating concurrent agents (**New Worktree Mode**, separate isolated Git worktrees per session); mixed checkouts and local folders (**New Worktree Mode** spawns a new Git worktree for all active Git checkouts while operating inside the existing non-Git local folders simultaneously).
 
 ### Antigravity CLI
 
 - If you resume a conversation (on startup using `--conversation=<conv_id>` or during a session using `/resume`), the CLI automatically uses the conversation's associated project.
 - `/fork <project_id>` forks your current conversation and associates the newly created conversation with `<project_id>`.
-- Source: https://antigravity.google/docs/projects (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/projects (retrieved 2026-12-23)
 
 ## Related
 

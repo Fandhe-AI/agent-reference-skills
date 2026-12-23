@@ -19,6 +19,7 @@ Use `s3tables:<Action>` in the `Action` element of an IAM policy. The tables bel
 | `s3tables:CreateTable` | Grants permission to create a table | Write | TableBucket\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `s3tables:KMSKeyArn`, `s3tables:namespace`, `s3tables:SSEAlgorithm`, `s3tables:TableBucketTag/${TagKey}` |
 | `s3tables:CreateTableBucket` | Grants permission to create a table bucket | Write | TableBucket\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `s3tables:KMSKeyArn`, `s3tables:SSEAlgorithm`, `s3tables:TableBucketTag/${TagKey}` |
 | `s3tables:DeleteNamespace` | Grants permission to delete a namespace | Write | TableBucket\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}` |
+| `s3tables:DeleteStorageLensConfiguration` | Grants permission to delete an Amazon S3 Storage Lens for Tables configuration | Write | StorageLens\* | `aws:ResourceTag/${TagKey}` |
 | `s3tables:DeleteTable` | Grants permission to delete a table | Write | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
 | `s3tables:DeleteTableBucket` | Grants permission to delete a table bucket | Write | TableBucket\* | `aws:ResourceTag/${TagKey}`, `s3tables:TableBucketTag/${TagKey}` |
 | `s3tables:DeleteTableBucketEncryption` | Grants permission to delete encryption configuration on a table bucket | Write | TableBucket\* | `aws:ResourceTag/${TagKey}`, `s3tables:TableBucketTag/${TagKey}` |
@@ -28,7 +29,9 @@ Use `s3tables:<Action>` in the `Action` element of an IAM policy. The tables bel
 | `s3tables:DeleteTablePolicy` | Grants permission to delete a policy on a table | Permissions management, Write | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
 | `s3tables:DeleteTableReplication` | Grants permission to delete table replication configuration on a table | Write | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
 | `s3tables:DisassociateTableReplication` | Grants permission to disassociate table replication on a table | Write | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
+| `s3tables:GetChannel` | Grants permission to get the current state of a table's channel | Read | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
 | `s3tables:GetNamespace` | Grants permission to get a namespace | Read | TableBucket\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}` |
+| `s3tables:GetStorageLensConfiguration` | Grants permission to get an Amazon S3 Storage Lens for Tables configuration | Read | StorageLens\* | `aws:ResourceTag/${TagKey}` |
 | `s3tables:GetTable` | Grants permission to retrieve a table | Read | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
 | `s3tables:GetTableBucket` | Grants permission to retrieve a table bucket | Read | TableBucket\* | `aws:ResourceTag/${TagKey}`, `s3tables:TableBucketTag/${TagKey}` |
 | `s3tables:GetTableBucketEncryption` | Grants permission to retrieve encryption configuration on a table bucket | Read | TableBucket\* | `aws:ResourceTag/${TagKey}`, `s3tables:TableBucketTag/${TagKey}` |
@@ -50,10 +53,12 @@ Use `s3tables:<Action>` in the `Action` element of an IAM policy. The tables bel
 | `s3tables:GetTableReplicationStatus` | Grants permission to retrieve a table replication status on a table | Read | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
 | `s3tables:GetTableStorageClass` | Grants permission to retrieve the storage class configuration for a specific table | Read | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
 | `s3tables:ListNamespaces` | Grants permission to list namespaces | List | TableBucket\* | `aws:ResourceTag/${TagKey}`, `s3tables:TableBucketTag/${TagKey}` |
+| `s3tables:ListStorageLensConfigurations` | Grants permission to list Amazon S3 Storage Lens for Tables configurations | List | not listed | not listed |
 | `s3tables:ListTableBuckets` | Grants permission to list table buckets | List | not listed | not listed |
 | `s3tables:ListTableMigrations` | Grants permission to list table migrations | List | Table, TableBucket | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
 | `s3tables:ListTables` | Grants permission to list tables | List | TableBucket\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}` |
-| `s3tables:ListTagsForResource` | Grants permission to list the tags for an S3 Tables resource | List | Table, TableBucket | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
+| `s3tables:ListTagsForResource` | Grants permission to list the tags for an S3 Tables resource | List | StorageLens, Table, TableBucket | `aws:ResourceTag/${TagKey}`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:namespace`, `s3tables:tableName` |
+| `s3tables:PutStorageLensConfiguration` | Grants permission to create or update an Amazon S3 Storage Lens for Tables configuration | Write | StorageLens\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `s3tables:PutTableBucketEncryption` | Grants permission to put or overwrite encryption configuration on a table bucket | Write | TableBucket\* | `aws:ResourceTag/${TagKey}`, `s3tables:KMSKeyArn`, `s3tables:SSEAlgorithm`, `s3tables:TableBucketTag/${TagKey}` |
 | `s3tables:PutTableBucketLogging` | Grants permission to set, update, or remove the server access logging configuration for a table bucket | Write | TableBucket\* | `aws:ResourceTag/${TagKey}`, `s3tables:TableBucketTag/${TagKey}` |
 | `s3tables:PutTableBucketMaintenanceConfiguration` | Grants permission to put a maintenance configuration on a table bucket | Write | TableBucket\* | `aws:ResourceTag/${TagKey}`, `s3tables:TableBucketTag/${TagKey}` |
@@ -65,22 +70,24 @@ Use `s3tables:<Action>` in the `Action` element of an IAM policy. The tables bel
 | `s3tables:PutTablePolicy` | Grants permission to create or overwrite a policy on a table | Permissions management, Write | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
 | `s3tables:PutTableRecordExpirationConfiguration` | Grants permission to put a table record expiration configuration on a system table | Write | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
 | `s3tables:PutTableReplication` | Grants permission to put table replication configuration on a table | Write | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
-| `s3tables:PutTableStorageClass` | Grants permission to set or update the storage class configuration for a table | Write | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:StorageClass`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
 | `s3tables:RenameTable` | Grants permission to rename a table or move a table across namespaces | Write | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
 | `s3tables:StartTableMigration` | Grants permission to start a migration of a table into a table bucket | Write | TableBucket\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}` |
 | `s3tables:SyncTableMigration` | Grants permission to sync a migrated table with its source | Write | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
-| `s3tables:TagResource` | Grants permission to tag a S3 Tables resource | Tagging, Write | Table, TableBucket | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
-| `s3tables:UntagResource` | Grants permission to untag a S3 Tables resource | Tagging, Write | Table, TableBucket | `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
+| `s3tables:TagResource` | Grants permission to tag a S3 Tables resource | Tagging, Write | StorageLens, Table, TableBucket | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:namespace`, `s3tables:tableName` |
+| `s3tables:UntagResource` | Grants permission to untag a S3 Tables resource | Tagging, Write | StorageLens, Table, TableBucket | `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:namespace`, `s3tables:tableName` |
 | `s3tables:UpdateTableMetadataLocation` | Grants permission to update the metadata location of a table | Write | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
 | `s3tables:UpdateTableMigration` | Grants permission to update a table migration | Write | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
+| `s3tables:GetStorageLensDashboard` | Grants permission to get an Amazon S3 Storage Lens for Tables dashboard | Read | StorageLens\* | `aws:ResourceTag/${TagKey}` |
 | `s3tables:GetTableData` | Grants permission to read metadata and data objects from a table storage endpoint using S3 APIs | Read | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
 | `s3tables:PutTableData` | Grants permission to write metadata and data objects to a table storage endpoint using S3 APIs | Write | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
 | `s3tables:PutTableEncryption` | Grants permission to put encryption configuration on a table | Write | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:KMSKeyArn`, `s3tables:namespace`, `s3tables:SSEAlgorithm`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
+| `s3tables:PutTableStorageClass` | Grants permission to set or update the storage class configuration for a table | Write | Table\* | `aws:ResourceTag/${TagKey}`, `s3tables:namespace`, `s3tables:StorageClass`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:tableName` |
 
 ### Resource types
 
 | Resource type | ARN | Condition keys |
 |---|---|---|
+| `StorageLens` | `arn:${Partition}:s3tables:${Region}:${Account}:storage-lens/${StorageLensId}` | `aws:ResourceTag/${TagKey}` |
 | `Table` | `arn:${Partition}:s3tables:${Region}:${Account}:bucket/${TableBucketName}/table/${TableID}` | `aws:ResourceTag/${TagKey}`, `s3tables:TableBucketTag/${TagKey}`, `s3tables:namespace`, `s3tables:tableName` |
 | `TableBucket` | `arn:${Partition}:s3tables:${Region}:${Account}:bucket/${TableBucketName}` | `aws:ResourceTag/${TagKey}`, `s3tables:TableBucketTag/${TagKey}` |
 
@@ -107,6 +114,7 @@ Use `s3tables:<Action>` in the `Action` element of an IAM policy. The tables bel
 | `CreateTable` | not listed | `s3tables:CreateTable`, `s3tables:PutTableEncryption`, `s3tables:PutTableStorageClass`, `s3tables:TagResource` |
 | `CreateTableBucket` | not listed | `s3tables:CreateTableBucket`, `s3tables:PutTableBucketEncryption`, `s3tables:PutTableBucketPolicy`, `s3tables:PutTableBucketStorageClass`, `s3tables:TagResource` |
 | `DeleteNamespace` | not listed | `s3tables:DeleteNamespace` |
+| `DeleteStorageLensConfiguration` | not listed | `s3tables:DeleteStorageLensConfiguration` |
 | `DeleteTable` | not listed | `s3tables:DeleteTable` |
 | `DeleteTableBucket` | not listed | `s3tables:DeleteTableBucket` |
 | `DeleteTableBucketEncryption` | not listed | `s3tables:DeleteTableBucketEncryption` |
@@ -117,6 +125,7 @@ Use `s3tables:<Action>` in the `Action` element of an IAM policy. The tables bel
 | `DeleteTableReplication` | not listed | `s3tables:DeleteTableReplication` |
 | `DisassociateTableReplication` | not listed | `s3tables:DisassociateTableReplication` |
 | `GetNamespace` | not listed | `s3tables:GetNamespace` |
+| `GetStorageLensConfiguration` | not listed | `s3tables:GetStorageLensConfiguration` |
 | `GetTable` | not listed | `s3tables:GetTable` |
 | `GetTableBucket` | not listed | `s3tables:GetTableBucket` |
 | `GetTableBucketEncryption` | not listed | `s3tables:GetTableBucketEncryption` |
@@ -138,10 +147,12 @@ Use `s3tables:<Action>` in the `Action` element of an IAM policy. The tables bel
 | `GetTableReplicationStatus` | not listed | `s3tables:GetTableReplicationStatus` |
 | `GetTableStorageClass` | not listed | `s3tables:GetTableStorageClass` |
 | `ListNamespaces` | not listed | `s3tables:ListNamespaces` |
+| `ListStorageLensConfigurations` | not listed | `s3tables:ListStorageLensConfigurations` |
 | `ListTableBuckets` | not listed | `s3tables:ListTableBuckets` |
 | `ListTableMigrations` | not listed | `s3tables:ListTableMigrations` |
 | `ListTables` | not listed | `s3tables:ListTables` |
 | `ListTagsForResource` | not listed | `s3tables:ListTagsForResource` |
+| `PutStorageLensConfiguration` | not listed | `s3tables:PutStorageLensConfiguration`, `s3tables:TagResource`, `s3tables:UntagResource` |
 | `PutTableBucketEncryption` | not listed | `s3tables:PutTableBucketEncryption` |
 | `PutTableBucketLogging` | not listed | `s3tables:PutTableBucketLogging` |
 | `PutTableBucketMaintenanceConfiguration` | not listed | `s3tables:PutTableBucketMaintenanceConfiguration` |
@@ -163,9 +174,10 @@ Use `s3tables:<Action>` in the `Action` element of an IAM policy. The tables bel
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `s3tables:`.
-- Not published: the Service Authorization Reference JSON lists 6 actions, 3 action/resource-type pairs, 1 resource types for this prefix that the documentation page does not list. They are not on this page: the JSON states no license, so it is used only for a local cross-check (counts only).
+- Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
+- API operations without an entry: the "API operations defined by" section of the reference has 62 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
 ## Related
 

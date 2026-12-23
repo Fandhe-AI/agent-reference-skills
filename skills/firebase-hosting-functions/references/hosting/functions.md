@@ -8,7 +8,7 @@ Pair Cloud Functions for Firebase with Firebase Hosting to generate dynamic cont
 
 ## Signature / Usage
 
-See the [serverless overview](https://firebase.google.com/docs/hosting/serverless-overview) for use cases and samples.
+See the [serverless overview](./serverless-overview.md) for use cases and samples.
 
 ### Set up Cloud Functions
 
@@ -46,7 +46,7 @@ exports.bigben = onRequest((req, res) => {
 });
 ```
 
-Test with the [Local Emulator Suite](https://firebase.google.com/docs/emulator-suite), then open the URL that the CLI prints, for example `http://localhost:5001/PROJECT_ID/us-central1/bigben`:
+Test with the [Local Emulator Suite](../emulator-suite/overview.md), then open the URL that the CLI prints, for example `http://localhost:5001/PROJECT_ID/us-central1/bigben`:
 
 ```
 firebase emulators:start

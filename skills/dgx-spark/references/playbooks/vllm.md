@@ -6,16 +6,22 @@ Playbook "Serve LLMs with vLLM on One Device": a locally accessible model API (v
 
 Intermediate path, 128GB DGX Spark, Qwen3.8 Flash-Next: download the image and model, add the pinned launch script as a Sync Custom App, then check the API from the laptop.
 
+On the DGX Spark:
+
 ```bash
-# Step 4: on the DGX Spark
 docker pull eugr/spark-vllm-b12x:nightly-20261015
 hf download nvidia/Qwen3.8-Flash-Next-FP4-Local
-# Step 5: NVIDIA Sync > Custom > + Add New: Name=vLLM-Qwen3.8-Flash-Next, Port=8000,
-#   paste the script into Launch Script, then Add
-#   (https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/30883150541743d580c9c347700c6ac99fc396d2/nvidia/playbook-vllm/assets/sync-vllm-spark-128gb-qwen38-flash-next.sh)
-# Step 6: click the app name in NVIDIA Sync, then watch startup on the device
+```
+
+In NVIDIA Sync, select **Custom** > **+ Add New**, enter `vLLM-Qwen3.8-Flash-Next` in **Name** and `8000` in **Port**, paste the full [launch script](https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/c2de3cef48dad40df22556dec43e08798bcd731e/nvidia/playbook-vllm/assets/sync-vllm-spark-128gb-qwen38-flash-next.sh) into **Launch Script**, and select **Add**. Click the app name to start it, then watch startup on the device:
+
+```bash
 docker logs --tail 50 --follow vllm-spark-128gb-qwen38-flash-next
-# Step 7: from a local terminal on the laptop
+```
+
+From a local terminal on the laptop:
+
+```bash
 curl --fail-with-body -i http://localhost:8000/health
 curl --fail-with-body -sS http://localhost:8000/v1/models
 ```
@@ -40,7 +46,7 @@ Draft models for speculative decoding (download in addition):
 | Qwen3.8 27B (either Spark memory size) | `hf download z-lab/Qwen3.8-27B-DFlash2` |
 | Nemotron 3.5 Bolt 74B A9B | `hf download nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-LiLiCorr` |
 
-Scripts are under `https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/30883150541743d580c9c347700c6ac99fc396d2/nvidia/playbook-vllm/assets/`. Container names for `docker logs`: `vllm-spark-64gb-qwen38-27b`, `vllm-spark-64gb-nemotron35-bolt`, `vllm-spark-128gb-qwen38-flash-next`, `vllm-spark-128gb-qwen38-27b`, `vllm-station-qwen38-flash-next`, `vllm-station-nemotron3-super`.
+Scripts are under `https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/c2de3cef48dad40df22556dec43e08798bcd731e/nvidia/playbook-vllm/assets/`. Container names for `docker logs`: `vllm-spark-64gb-qwen38-27b`, `vllm-spark-64gb-nemotron35-bolt`, `vllm-spark-128gb-qwen38-flash-next`, `vllm-spark-128gb-qwen38-27b`, `vllm-station-qwen38-flash-next`, `vllm-station-nemotron3-super`.
 
 Advanced path recommended recipes (NVIDIA Local AI Inference Recipes, nvidia.github.io/local-ai-inference-recipes):
 
@@ -52,10 +58,10 @@ Advanced path recommended recipes (NVIDIA Local AI Inference Recipes, nvidia.git
 
 ## Notes
 
-- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/3088315/nvidia/playbook-vllm/README.md (commit 3088315, 2026-10-23)
-- Supported hardware (one device): DGX Spark (DGX OS, 64 GB or 128 GB Unified Memory) and DGX Station (Ubuntu, large HBM + Grace DRAM). Prerequisites: Docker available to the user, Hugging Face CLI on the device; NVIDIA Sync on the laptop for Intermediate; SSH access for Advanced.
-- Playbook Last Updated 10/19/2026. Duration: Intermediate 15 to 30 minutes depending on network speed, Advanced about 30 minutes more; Risk: Low. The Qwen3.8 27B and Nemotron 3.5 Bolt scripts also need the draft model listed above (speculative decoding).
-- The README has no Beginner path and no Ray-based multi-node section any more; the cluster flow is the separate vllm-cluster playbook ([vllm-cluster.md](./vllm-cluster.md)). Earlier single-script names (`sync-vllm-single-spark-64gb.sh`, `sync-vllm-single-spark-128gb.sh`, `sync-vllm-single-station.sh`) and the Qwen3.6-35B-A3B / Nemotron 3 Ultra recipes do not exist at this commit.
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-vllm/README.md (commit c2de3ce, 2026-12-18)
+- Supported hardware (one device): DGX Spark (DGX OS, 64 GB or 128 GB Unified Memory) and DGX Station (Linux, or Windows (WSL) with the Advanced path only). Prerequisites: Docker available to the user, Hugging Face CLI on the device; NVIDIA Sync on the laptop for Intermediate; SSH access for Advanced.
+- Playbook Last Updated 12/07/2026 (DGX Station on Windows (WSL) instructions updated). Duration: Intermediate 15 to 30 minutes depending on network speed, Advanced about 30 minutes more; Risk: Low. The Qwen3.8 27B and Nemotron 3.5 Bolt scripts also need the draft model listed above (speculative decoding).
+- The playbook covers the Intermediate and Advanced paths for one device; the cluster flow is the separate vllm-cluster playbook ([vllm-cluster.md](./vllm-cluster.md))
 - Port 8000 busy: stop the Sync app, set the app **Port** and `PORT=8000` near the top of the launch script to a free port (for example `8001`), start again, and use that port in the laptop URLs. All Intermediate scripts use Docker host networking, so `PORT` is vLLM's port on the device and Sync forwards the same port.
 - Advanced Station: if the recipe uses `--gpus all` and the Station has more than one GPU, select the GB300 (`nvidia-smi --query-gpu=uuid,name`) and use `--gpus "device=${GB300_UUID}"`, otherwise vLLM may pick the RTX PRO 6000 and hit `torch.OutOfMemoryError`. First-run FlashInfer autotune can need a larger `VLLM_ENGINE_READY_TIMEOUT_S` (for example `7200`).
 - Unified Memory Architecture note: `sudo sh -c 'sync; echo 3 > /proc/sys/vm/drop_caches'` can free memory; with unified memory `nvidia-smi --query-gpu` memory fields report `N/A`, use plain `nvidia-smi`.

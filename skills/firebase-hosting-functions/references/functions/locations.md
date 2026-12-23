@@ -101,7 +101,7 @@ Optimal region recommendations differ by event trigger type:
 | Cloud Firestore | Closest region to the Cloud Firestore instance location (see next section) |
 | Realtime Database | Same region as the Realtime Database instance |
 | Cloud Storage | Closest region to the Cloud Storage bucket location (see next section) |
-| Others | If you are interacting with a Realtime Database instance, a Cloud Firestore instance, or a Cloud Storage bucket inside of the function, then the recommended region is the same as if you had a function triggered by one of those resources. Functions connected to Firebase Hosting can be in any region, but see [the hosting serverless overview](https://firebase.google.com/docs/hosting/serverless-overview#choosing_a_serverless_option) for recommendations. |
+| Others | If you are interacting with a Realtime Database instance, a Cloud Firestore instance, or a Cloud Storage bucket inside of the function, then the recommended region is the same as if you had a function triggered by one of those resources. Functions connected to Firebase Hosting can be in any region, but see [the hosting serverless overview](../hosting/serverless-overview.md) for recommendations. |
 
 ### Selecting regions based on Cloud Firestore and Cloud Storage locations
 

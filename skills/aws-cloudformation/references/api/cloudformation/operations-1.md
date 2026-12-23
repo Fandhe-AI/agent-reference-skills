@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json
 ---
 
 # AWS CloudFormation operations (cloudformation) (part 1/2)
@@ -196,7 +196,7 @@ Response (`CreateGeneratedTemplateOutput`):
 
 Errors: [`AlreadyExistsException`](shapes-1.md#alreadyexistsexception), [`ConcurrentResourcesLimitExceededException`](shapes-1.md#concurrentresourceslimitexceededexception), [`LimitExceededException`](shapes-1.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `CreateGeneratedTemplate`, lines 3156-3179 of the model file, verbatim): To create a generated template
+Example from the model (`smithy.api#examples` of `CreateGeneratedTemplate`, lines 3174-3197 of the model file, verbatim): To create a generated template
 
 ```json
           {
@@ -438,7 +438,7 @@ Response: none
 
 Errors: [`ConcurrentResourcesLimitExceededException`](shapes-1.md#concurrentresourceslimitexceededexception), [`GeneratedTemplateNotFoundException`](shapes-1.md#generatedtemplatenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DeleteGeneratedTemplate`, lines 3925-3931 of the model file, verbatim): To delete a generated template
+Example from the model (`smithy.api#examples` of `DeleteGeneratedTemplate`, lines 3943-3949 of the model file, verbatim): To delete a generated template
 
 ```json
           {
@@ -1259,7 +1259,7 @@ Response (`GetGeneratedTemplateOutput`):
 
 Errors: [`GeneratedTemplateNotFoundException`](shapes-1.md#generatedtemplatenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `GetGeneratedTemplate`, lines 7464-7474 of the model file, verbatim): To get a generated template in JSON format
+Example from the model (`smithy.api#examples` of `GetGeneratedTemplate`, lines 7534-7544 of the model file, verbatim): To get a generated template in JSON format
 
 ```json
           {
@@ -1275,7 +1275,7 @@ Example from the model (`smithy.api#examples` of `GetGeneratedTemplate`, lines 7
           },
 ```
 
-Example from the model (`smithy.api#examples` of `GetGeneratedTemplate`, lines 7475-7486 of the model file, verbatim): To get a generated template in YAML format
+Example from the model (`smithy.api#examples` of `GetGeneratedTemplate`, lines 7545-7556 of the model file, verbatim): To get a generated template in YAML format
 
 ```json
           {
@@ -1461,10 +1461,10 @@ Response (`ListChangeSetsOutput`):
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Mentions deprecation: the model description of the operation `DeregisterType` says "Marks an extension or extension version as DEPRECATED in the CloudFormation registry, removing it from active use. Deprecated extensions or extension versions cannot be used in CloudFormation operations." and "To deregister an entire extension, you must individually deregister all active versions of that extension. If an extension has only a single active version, deregistering that version results in the extension itself being deregistered and marked as deprecated in the registry." and "You can't deregister the default version of an extension if there are other active version of that extension. If you do deregister the default version of an extension, the extension type itself is deregistered as well and marked as deprecated." and "To view the deprecation status of an extension or extension version, use DescribeType." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudcontrol.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/cloudformation/2010-05-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudcontrol.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/cloudformation/2010-05-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Corrected from the official docs: the model documentation of `GetGeneratedTemplate` says "If the template is in an InProgress or Pending status"; the enum `GeneratedTemplateStatus` in the same model has the values `CREATE_PENDING`, `UPDATE_PENDING`, `DELETE_PENDING`, `CREATE_IN_PROGRESS`, `UPDATE_IN_PROGRESS`, `DELETE_IN_PROGRESS`, `FAILED` and `COMPLETE`; `InProgress`, `Pending` and `Complete` are not values of it. The AWS CloudFormation API Reference (GetGeneratedTemplate, response element `Status`) (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_GetGeneratedTemplate.html, retrieved 2026-12-03) states "Valid Values: `CREATE_PENDING | UPDATE_PENDING | DELETE_PENDING | CREATE_IN_PROGRESS | UPDATE_IN_PROGRESS | DELETE_IN_PROGRESS | FAILED | COMPLETE`". The table keeps the model text.
 - Corrected from the official docs: the model documentation of `CancelUpdateStackInput.StackName` says "the API returns a response that describes all resources in the account."; that note and its IAM policy example (`cloudformation:DescribeStacks`) belong to `DescribeStacksInput.StackName`, where the same model has them; `CancelUpdateStackInput.StackName` is required and names the stack whose update is cancelled. The AWS CloudFormation API Reference (CancelUpdateStack) (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_CancelUpdateStack.html, retrieved 2026-12-03) states "The name or the unique stack ID that's associated with the stack.". The table keeps the model text.
@@ -1475,7 +1475,7 @@ Response (`ListChangeSetsOutput`):
 - Corrected from the official docs: the model documentation of `GetGeneratedTemplateOutput.Status` says "CreatePending - the creation of the template is pending."; the enum `GeneratedTemplateStatus` (the member's type) in the same model has the values `CREATE_PENDING`, `UPDATE_PENDING`, `DELETE_PENDING`, `CREATE_IN_PROGRESS`, `UPDATE_IN_PROGRESS`, `DELETE_IN_PROGRESS`, `FAILED` and `COMPLETE`; the names in the list (`CreatePending`, `CreateInProgress`, `Complete` and so on) are not the wire values. The AWS CloudFormation API Reference (GetGeneratedTemplate, response element `Status`) (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_GetGeneratedTemplate.html, retrieved 2026-12-03) states "Valid Values: `CREATE_PENDING | UPDATE_PENDING | DELETE_PENDING | CREATE_IN_PROGRESS | UPDATE_IN_PROGRESS | DELETE_IN_PROGRESS | FAILED | COMPLETE`". The table keeps the model text.
 - Corrected from the official docs: the model documentation of `GetGeneratedTemplateOutput.TemplateBody` says "in the language specified by the Language parameter."; the input `GetGeneratedTemplateInput` in the same model has the members `Format` and `GeneratedTemplateName`; the language is set by `Format` (there is no `Language` parameter). The AWS CloudFormation API Reference (GetGeneratedTemplate, request parameter `Format`) (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_GetGeneratedTemplate.html, retrieved 2026-12-03) states "The language to use to retrieve for the generated template. Supported values are:". The table keeps the model text.
 - Corrected from the official docs: the model documentation of `GetTemplateSummaryOutput.ResourceTypes` says `AWS::Dynamo::Table`; the DynamoDB table resource type is `AWS::DynamoDB::Table`; there is no resource type `AWS::Dynamo::Table`. The AWS CloudFormation Template Reference (AWS::DynamoDB::Table) (https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-dynamodb-table.html, retrieved 2026-12-03) states "The `AWS::DynamoDB::Table` resource creates a DynamoDB table.". The table keeps the model text.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

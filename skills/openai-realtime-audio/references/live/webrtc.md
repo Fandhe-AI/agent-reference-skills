@@ -109,6 +109,7 @@ Response (HTTP 201):
 |------|-------------|
 | `POST /v1/live/sessions` body | `session` (config) and `transport: { type: "webrtc", sdp }` |
 | Data channel label | `oai-events` |
+| Video (`gpt-live-1.2`) | Send H.264 video with microphone audio in `transport.sdp`; call `connection.addTransceiver("video", { direction: "sendonly" })` before `createOffer()` |
 | Prerequisites | Project API key with GPT-Live access; Node.js 22.6+ for the Node example; browser with microphone permission on HTTPS or localhost |
 
 ## Notes
@@ -124,7 +125,10 @@ Response (HTTP 201):
 - Keep the API key and session configuration on the trusted server. The example server is local-only; protect `/api/session` with authentication, authorization, request limits, and HTTPS before exposing it.
 - To reduce startup latency, the docs point to a "WebRTC with WARP" guide.
 - This page is the GPT-Live variant; the Realtime API WebRTC flow (`/v1/realtime/calls`) is a different API.
-- Source: https://developers.openai.com/api/docs/guides/voice-webrtc
+- Share video (`gpt-live-1.2`): negotiate the video transceiver before the offer (the camera stays closed); after `session.started`, request camera access from a user action and call `sender.replaceTrack(videoTrack)`; to stop, `sender.replaceTrack(null)` and stop only the camera track. If the original offer had only audio and data, start a new session with video in the offer. Screen (`getDisplayMedia`) and canvas (`captureStream`) sources use the same sender.
+- GPT-Live samples and resizes frames: brief movements or small text can be missed. Stopping does not remove earlier images, and recent buffered frames can still reach a delegation; tell the model with `session.instructions.append` (`delegation_id: null`) when sharing stops or resumes.
+- Video troubleshooting: the offer includes `m=video` with H.264, the answer accepts incoming video, `sender.track` is live, and outbound video bytes increase. If camera access is denied, continue by voice.
+- Source: https://developers.openai.com/api/docs/guides/voice-webrtc (share video section fetched 2026-12-23)
 
 ## Related
 

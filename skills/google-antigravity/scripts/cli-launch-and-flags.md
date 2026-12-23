@@ -13,7 +13,8 @@ Commands to start `agy` sessions, pick modes, models, projects, and sandboxing, 
 Create or navigate to a project directory and launch the TUI:
 
 ```bash
-mkdir agy-demo && cd agy-demo
+mkdir agy-demo
+cd agy-demo
 agy
 ```
 
@@ -79,8 +80,15 @@ agy models
 ```
 
 ```bash
-agy --model "Orchestrator (Neon)"
-agy -p "Add input validation to the signup form and run the tests." --model "Orchestrator (Carbon)"
+agy --model gemini-pro-orchestrator
+agy -p "Add input validation to the signup form and run the tests." --model gemini-pro-orchestrator
+```
+
+### Open Agent View (v1.6.0+)
+
+```bash
+agy agentview
+agy agentview --needs-you
 ```
 
 ### Set the reasoning effort for one run
@@ -161,7 +169,7 @@ agy usage
 agy usage --json
 ```
 
-`agy usage` is not available when you sign in with a Gemini API key.
+`agy usage` requires `v1.5.22` or later and is not available when you sign in with a Gemini API key.
 
 ### Customize the status line
 
@@ -199,7 +207,7 @@ Startup flags for `agy`:
 
 | Flag | Default | Description |
 | --- | --- | --- |
-| `--mode` | `""` | Set the agent execution mode for this session: `accept-edits`, `auto`, or `plan` (`auto` requires the terminal sandbox and is not available for business or enterprise accounts). |
+| `--mode` | `""` | Set the agent execution mode for this session: `accept-edits`, `auto`, or `plan` (`auto` needs `v1.3.5+` on macOS and Linux or `v1.4.4+` on Windows, and requires the terminal sandbox; where it isn't available, the CLI runs in `default` mode). See Notes for business accounts. |
 | `--model` | — | Select the model for the current CLI session (refer to `agy models`). |
 | `--effort` | — | Set the reasoning effort for the current CLI session (`low` through `max`, depending on the model). |
 | `--agent` | — | Select the agent for the current CLI session (refer to `agy agents`). |
@@ -213,21 +221,25 @@ Startup flags for `agy`:
 | `--json-schema` | — | JSON schema string or path to a schema file to enforce structured output in print mode. |
 | `--print-timeout` | `0s` | Optional time limit for print mode (`0` waits until the turn completes). |
 | `--disable-slash-commands` | `false` | Disable slash command and skill expansion in print mode. |
-| `--sandbox` | `false` | Run in a terminal sandbox with OS containment restrictions enabled (no effect if the sandbox isn't available on your machine). |
+| `--sandbox` | `false` | Run in a terminal sandbox with OS containment restrictions enabled (in `v1.4.4+`, no effect if the sandbox isn't available on your machine). |
+| `--settings` | `""` | Override `settings.json` keys for this session only (never saved to disk). Pass an inline JSON object starting with `{` or a path to a JSON file. |
 | `--dangerously-skip-permissions` | `false` | Auto-approve all tool permission requests without prompting. |
 | `--remote-control` | `false` | Create a Remote Control connection for the CLI session on startup. |
-| `--remote-agent` | `false` | Run the session's conversations on Remote Agents. |
+| `--server` | `false` | Attach to a running shared local CLI server, and fail if none is running (`v1.6.0+`). Cannot be combined with `--no-server`. |
+| `--no-server` | `false` | Run with an embedded local server instead of attaching to or starting a shared one (`v1.6.0+`). Pass before a subcommand, such as `agy --no-server agentview`. |
+| `--remote-agent` | `false` | Run the session's conversations on Remote Agents. With `--project`, they open in the remote project with that name or ID; otherwise, in this machine's default remote project. |
 | `--project` | — | Project ID or project name for the current CLI session. |
 | `--new-project` | `false` | Create a new project for this session. |
 | `--log-file` | — | Override the CLI log file path. |
 
-Standalone subcommands: `agy acp`, `agy agents` (`agent`), `agy changelog`, `agy conversations`, `agy help`, `agy install`, `agy mcp`, `agy mic-serve`, `agy models`, `agy plugin` (`plugins`), `agy remote-control`, `agy update`, `agy usage`.
+Standalone subcommands: `agy acp`, `agy agents` (`agent`), `agy agentview`, `agy changelog`, `agy conversations`, `agy help`, `agy install`, `agy login`, `agy logout`, `agy mcp`, `agy mic-serve`, `agy models`, `agy plugin` (`plugins`), `agy remote-control`, `agy server`, `agy update`, `agy usage`.
 
 ## Notes
 
 - `--dangerously-skip-permissions` approves all tool calls, including file writes and command execution; prefer scoped `permissions.allow` rules.
+- The CLI commands page says that `auto` is not available for business or enterprise accounts; the Permissions page is more specific: it is available from `v1.5.6` with Google Cloud project pay-as-you-go, but not yet on org-managed Google Workspace or Gemini Enterprise accounts.
 - Antigravity CLI (`agy`) is Google's product and is separate from Claude Code (anthropic-claude-code-* skills), OpenAI Codex (openai-codex), OpenCode (opencode-usage), and the Gemini CLI (`gemini`).
-- Source: https://antigravity.google/docs/cli/reference (retrieved 2026-12-07); getting-started, modes, sandbox, settings, models, projects, resume, effort, changelog, usage, agents, statusline pages under https://antigravity.google/docs/ (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/cli/reference, https://antigravity.google/docs/models, https://antigravity.google/docs/cli/agent-view, https://antigravity.google/docs/cli/commands/effort, https://antigravity.google/docs/cli/commands/usage, https://antigravity.google/docs/cli/commands/changelog, https://antigravity.google/docs/cli/commands/agents, https://antigravity.google/docs/cli/commands/statusline, https://antigravity.google/docs/cli/statusline, https://antigravity.google/docs/getting-started, https://antigravity.google/docs/sandbox, https://antigravity.google/docs/settings, https://antigravity.google/docs/cli/modes, https://antigravity.google/docs/projects, https://antigravity.google/docs/cli/commands/resume, https://antigravity.google/docs/plugins (retrieved 2026-12-23)
 
 ## Related
 

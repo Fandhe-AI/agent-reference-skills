@@ -5,16 +5,22 @@ Install VS Code directly on DGX Spark (ARM64) for local development, or use NVID
 ## Signature / Usage
 
 ```bash
-sudo apt install ./code_arm64.deb
-# or via NVIDIA Sync: launch VS Code from the Sync dashboard
+wget 'https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-arm64' -O ~/vscode-arm64.deb
 ```
+
+```bash
+sudo apt install ~/vscode-arm64.deb
+```
+
+Or launch VS Code from the NVIDIA Sync dashboard on the client laptop.
 
 ## Notes
 
 - Direct install requires admin privileges, internet access, ARM64 GUI support
 - NVIDIA Sync approach requires VS Code pre-installed on the client laptop
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-vscode/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
 
-- [Set Up Local Network Access](./connect-to-your-spark.md)
+- [Connect Remotely to Your AI Compute](./connect-to-your-spark.md)
 - [Vibe Coding in VS Code](./vibe-coding.md)

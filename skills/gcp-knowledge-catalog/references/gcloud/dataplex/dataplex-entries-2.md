@@ -165,18 +165,6 @@ SYNOPSIS
           --entry-source-update-time=DATE_TIME] [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud alpha dataplex entries create ENTRY_ID \
-    --entry-group=ENTRY_GROUP \
-    --location=LOCATION \
-    --entry-type=ENTRY_TYPE \
-    --entry-type-location=ENTRY_TYPE_LOCATION \
-    --entry-type-project=ENTRY_TYPE_PROJECT \
-    --project=PROJECT_ID
-```
-
 ### gcloud alpha dataplex entries delete
 
 ```text
@@ -187,15 +175,6 @@ SYNOPSIS
     gcloud alpha dataplex entries delete
         (ENTRY : --entry-group=ENTRY_GROUP --location=LOCATION)
         [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud alpha dataplex entries delete ENTRY_ID \
-    --entry-group=ENTRY_GROUP \
-    --location=LOCATION \
-    --project=PROJECT_ID
 ```
 
 ### gcloud alpha dataplex entries describe
@@ -211,15 +190,6 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
-
-```bash
-gcloud alpha dataplex entries describe ENTRY_ID \
-    --entry-group=ENTRY_GROUP \
-    --location=LOCATION \
-    --project=PROJECT_ID
-```
-
 ### gcloud alpha dataplex entries list
 
 ```text
@@ -233,15 +203,6 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
-
-```bash
-gcloud alpha dataplex entries list \
-    --entry-group=ENTRY_GROUP \
-    --location=LOCATION \
-    --project=PROJECT_ID
-```
-
 ### gcloud alpha dataplex entries lookup
 
 ```text
@@ -253,15 +214,6 @@ SYNOPSIS
         (ENTRY : --entry-group=ENTRY_GROUP --location=LOCATION)
         [--aspect-types=[ASPECT_TYPES,...]] [--paths=[PATHS,...]] [--view=VIEW]
         [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
-
-```bash
-gcloud alpha dataplex entries lookup ENTRY_ID \
-    --entry-group=ENTRY_GROUP \
-    --location=LOCATION \
-    --project=PROJECT_ID
 ```
 
 ### gcloud alpha dataplex entries modify
@@ -291,15 +243,6 @@ SYNOPSIS
           | --entry-source-system=SYSTEM_NAME] [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud alpha dataplex entries modify ENTRY_ID \
-    --entry-group=ENTRY_GROUP \
-    --location=LOCATION \
-    --project=PROJECT_ID
-```
-
 ### gcloud alpha dataplex entries remove-aspects
 
 ```text
@@ -323,13 +266,6 @@ SYNOPSIS
     gcloud alpha dataplex entries search QUERY --project=PROJECT
         [--limit=LIMIT] [--order-by=ORDER_BY] [--page-size=PAGE_SIZE]
         [--scope=SCOPE] [--semantic-search] [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders (`QUERY` is the search query string, not a resource ID; the required `--project` is given once, as `--project=PROJECT_ID`).
-
-```bash
-gcloud alpha dataplex entries search QUERY \
-    --project=PROJECT_ID
 ```
 
 ### gcloud alpha dataplex entries update
@@ -359,16 +295,6 @@ SYNOPSIS
           | --entry-source-system=SYSTEM_NAME] [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; it also passes `--update-aspects=YAML_OR_JSON_FILE`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud alpha dataplex entries update ENTRY_ID \
-    --entry-group=ENTRY_GROUP \
-    --location=LOCATION \
-    --update-aspects=YAML_OR_JSON_FILE \
-    --project=PROJECT_ID
-```
-
 ### gcloud alpha dataplex entries update-aspects
 
 ```text
@@ -394,10 +320,10 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Adapted from the official docs: the help of `gcloud alpha dataplex entries create` / `gcloud alpha dataplex entries delete` / `gcloud alpha dataplex entries describe` / `gcloud alpha dataplex entries list` / `gcloud alpha dataplex entries lookup` / `gcloud alpha dataplex entries modify` / `gcloud alpha dataplex entries search` / `gcloud alpha dataplex entries update` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID`; optional arguments are left out. Before running `gcloud alpha dataplex entries create` / `gcloud alpha dataplex entries delete` / `gcloud alpha dataplex entries modify` / `gcloud alpha dataplex entries update`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The minimal example of `gcloud alpha dataplex entries update` also passes `--update-aspects=YAML_OR_JSON_FILE`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; use the update flags on this page for other fields.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update-aspects` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- The alpha / beta commands on this page have GA versions; the help text and EXAMPLES of the GA commands (including their runnable forms) are on [dataplex-entries-1.md](./dataplex-entries-1.md).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/dataplex/entries (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

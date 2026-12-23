@@ -118,8 +118,10 @@ npm run lint:editorconfig
 
 ### Docker で実行
 
+Adapted (not in the official docs): the volume option is quoted.
+
 ```sh
-docker run --rm --volume=$PWD:/check ghcr.io/editorconfig-checker/editorconfig-checker:4.0.2
+docker run --rm --volume="$PWD:/check" ghcr.io/editorconfig-checker/editorconfig-checker:4.1.0
 ```
 
 ### バージョン表示（editorconfig-checker）
@@ -144,12 +146,32 @@ editorconfig-checker -format github-actions
 
 ## Notes
 
-- Based on the editorconfig-checker v4.0.2 (`0adfdb0`) README, fetched 2026-11-14.
+- Based on the editorconfig-checker v4.1.0 (`1cfc846`) README, release notes and source, fetched 2026-12-23.
 - `-exclude` takes a single regular expression; combine patterns with `|` (`-exclude "vendor|testdata"`). Repeating `--exclude` is not shown in the README.
 - `-f` and `-format` both select the output format (`default`, `codeclimate`, `gcc`, `github-actions`).
-- The README gives the Docker image with the version tag `4.0.2`. `-fix` handles only `trim_trailing_whitespace = true`, `end_of_line` and `insert_final_newline`; indentation, `indent_size`, `max_line_length` and `charset` violations are check-only (the README writes the flag as `--fix`).
-- The `ec` alias mentioned in an earlier version of this page is not in the v4.0.2 README and was removed (not confirmed upstream).
-- `-fix` rewrites files in place; run it on a committed working tree so changes can be reviewed.- Source: https://github.com/editorconfig-checker/editorconfig-checker/blob/v4.0.2/README.md (fetched 2026-11-14)
+- The README gives the Docker image with the version tag `4.1.0`.
+- Adapted: the README writes `--volume=$PWD:/check` without quotes, which a POSIX shell splits when the path contains spaces.
+- `-fix` (written `--fix` in the README) fixes `trim_trailing_whitespace = true`, `end_of_line` and `insert_final_newline`. Since v4.1.0 it also adds or removes the BOM of UTF-8 files to match `charset` (`utf-8-bom` / `utf-8`), unless `-disable-charset` is given. The "Fixing files" section of the v4.1.0 README still says `charset` violations are check-only; the release notes ("honor charset when applying --fix", #647) and `internal/fix/fix.go` contradict it. Indentation, `indent_size` and `max_line_length` violations are check-only.
+- `-fix` rewrites files in place; run it on a committed working tree so changes can be reviewed.
+- `ec` is an alias provided by the npm wrapper (stated in its README); the v4.1.0 README of editorconfig-checker itself does not mention it.
+- Source: https://github.com/editorconfig-checker/editorconfig-checker/blob/v4.1.0/README.md (fetched 2026-12-23)
+- Source: https://github.com/editorconfig-checker/editorconfig-checker/releases/tag/v4.1.0 (fetched 2026-12-23)
+- Source: https://github.com/editorconfig-checker/editorconfig-checker/blob/v4.1.0/internal/files/files.go (fetched 2026-12-23)
+- Source: https://github.com/editorconfig-checker/editorconfig-checker/blob/v4.1.0/internal/fix/fix.go (fetched 2026-12-23)
+- Source: https://github.com/editorconfig-checker/editorconfig-checker/blob/v4.1.0/internal/validation/validation.go (fetched 2026-12-23)
+- Source: https://github.com/editorconfig-checker/editorconfig-checker.javascript/blob/683d5e588f1e77217a544fccac39593db320d02a/README.md (fetched 2026-12-23)
+- Source: https://github.com/editorconfig/editorconfig/wiki/EditorConfig-Properties (fetched 2026-12-23)
+
+### Changes in v4.1.0
+
+- A file passed explicitly that matches an exclude pattern is now reported as `skipped: <path> (excluded by pattern <regex>)`; skipping alone leaves the exit status at 0. Excluded files inside a directory argument are not reported. `--ignore-defaults` checks files that only the default excludes would skip.
+- A `max_line_length` value that is not a whole number (other than empty, `off` or `unset`) is now an error, once per file, with exit status 1. It used to turn the check off silently, so CI can start failing after the upgrade. `off` is accepted by the checker; the EditorConfig wiki lists `unset`.
+- Property values are matched case-insensitively (`TRUE`, `LF`).
+- With `end_of_line = cr`, each line is checked separately. In other files, a lone CR inside an LF line is no longer treated as a line break.
+- Default excludes now come from `binary-extensions.json` (matched case-sensitively) plus the project rules, so more binary extensions are skipped; `.github/workflows/actions.lock` and `.ansible/` are excluded too.
+- git-managed files with non-ASCII names are now checked.
+- Content after a line longer than 64 KiB is now checked, and an unreadable file is reported as an error instead of panicking.
+- The `github-actions` output format escapes file paths and messages.
 
 ## Related
 

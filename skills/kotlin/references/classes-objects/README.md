@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 |------|-------------|------|
-| Classes | Kotlin classes encapsulate data (properties) and behavior (functions). | [classes.md](./classes.md) |
+| Classes | Kotlin classes encapsulate data (properties) and behavior (member functions). | [classes.md](./classes.md) |
 | Data classes | Data classes (`data` modifier) hold data; the compiler derives `equals()`/`hashCode()`, `toString()`, `componentN()` and `copy()` from the primary constructor properties. | [data-classes.md](./data-classes.md) |
 | Delegated properties | A delegated property hands its `get()` / `set()` to a delegate's `getValue()` / `setValue()`. | [delegated-properties.md](./delegated-properties.md) |
 | Delegation | Kotlin supports the delegation pattern natively (class delegation with the `by` clause), as an alternative to implementation inheritance, with zero boilerplate. | [delegation.md](./delegation.md) |

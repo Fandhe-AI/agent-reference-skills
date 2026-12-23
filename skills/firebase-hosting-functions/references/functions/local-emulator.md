@@ -72,7 +72,7 @@ To trigger background events, modify back-end resources using the Emulator Suite
 
 To test custom event handlers for extensions that emit events, you must install the Cloud Functions and Eventarc emulators.
 
-The Cloud Functions runtime sets the `EVENTARC_EMULATOR` environment variable to `localhost:9299` in the current process if the Eventarc emulator is running. The Firebase Admin SDKs automatically connect to the Eventarc emulator when the `EVENTARC_EMULATOR` environment variable is set. You can modify the default port as discussed under [Configure Local Emulator Suite](https://firebase.google.com/docs/emulator-suite/install_and_configure#configure_emulator_suite).
+The Cloud Functions runtime sets the `EVENTARC_EMULATOR` environment variable to `localhost:9299` in the current process if the Eventarc emulator is running. The Firebase Admin SDKs automatically connect to the Eventarc emulator when the `EVENTARC_EMULATOR` environment variable is set. You can modify the default port as discussed under [Configure Local Emulator Suite](../emulator-suite/install_and_configure.md).
 
 When environment variables are properly configured, the Firebase Admin SDK automatically sends events to the Eventarc emulator. In turn, the Eventarc emulator makes a call back to the Cloud Functions emulator to trigger any registered handlers.
 ### Cross-emulator behavior

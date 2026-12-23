@@ -47,7 +47,7 @@ CLI suggestion-list keys:
 
 ## Notes
 
-- Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE.
+- Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE.
 - Subagents here are Antigravity subagents; this is a separate product from Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
 
 ### Antigravity App
@@ -67,7 +67,7 @@ CLI suggestion-list keys:
 - To mention a path outside your workspace, start the query with `~/` or `/`, for example `@~/Develop/`. Mentioning a path doesn't grant access to it: your permission settings still decide whether the agent can read files outside your workspace.
 - Message a subagent: the suggestions list shows each running or finished subagent by its `<type>:<role>` name, followed by its status, such as `[running]` or `[done]`, and the start of its task. Press Enter to send. The CLI confirms with **Sent message to** followed by the subagent's name and your message. A subagent that already finished picks up the message and continues with the context from its earlier work. The name must match a listed subagent exactly (case doesn't matter); otherwise, the CLI sends the prompt to the parent agent. If you send only the name, the CLI asks you to enter a message.
 
-- Source: https://antigravity.google/docs/at-mentions (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/at-mentions (retrieved 2026-12-23)
 
 ## Related
 

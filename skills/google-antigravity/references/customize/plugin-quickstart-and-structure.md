@@ -71,19 +71,24 @@ plugins/<plugin-name>/
 │       └── references/       # Optional reference docs loaded on demand
 ├── agents/                   # Optional custom agent and subagent templates
 │   └── <agent-name>.md
-└── rules/                    # Optional rules directory
-    ├── AGENTS.md             # Optional always-on plugin rule
-    └── <rule-name>.md        # Optional frontmatter-configured rule
+├── rules/                    # Optional rules directory
+│   ├── AGENTS.md             # Optional always-on plugin rule
+│   └── <rule-name>.md        # Optional frontmatter-configured rule
+├── themes/                   # Optional Antigravity App UI theme definitions
+│   └── <theme-id>.json       # JSONC palette, syntax, and wallpaper config
+└── sidecars/                 # Optional background sidecars (Antigravity App only)
+    └── <sidecar-name>/
+        └── sidecar.json
 ```
 
 ## Notes
 
 - Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE.
-- Once installed, invoke `/hello` in chat, or click the starter prompt chip on the plugin's detail page under **Customizations > Installed**.
-- Manifest location: place `plugin.json` at `<plugin-root>/plugin.json` for standalone plugins, or inside `<plugin-root>/.antigravity-plugin/plugin.json` for multi-provider repositories that also ship `.claude-plugin/plugin.json` or `.cursor-plugin/plugin.json` (`.antigravity-plugin/plugin.json` takes precedence over root `plugin.json`). Keep component directories (`skills/`, `agents/`, `rules/`, `scripts/`, `mcp_config.json`, and `hooks.json`) at `<plugin-root>`.
+- Once installed, invoke `/hello` in chat, or click the starter prompt chip on the plugin's detail page under **Plugins > Installed**.
+- Manifest location: place `plugin.json` at `<plugin-root>/plugin.json` for standalone plugins, or inside `<plugin-root>/.antigravity-plugin/plugin.json` for multi-provider repositories that also ship `.claude-plugin/plugin.json` or `.cursor-plugin/plugin.json` (`.antigravity-plugin/plugin.json` takes precedence over root `plugin.json`). Keep component directories (`skills/`, `agents/`, `rules/`, `themes/`, `sidecars/`, `scripts/`, `mcp_config.json`, and `hooks.json`) at `<plugin-root>`.
 - Include a `README.md` at `<plugin-root>/README.md` (or `.antigravity-plugin/README.md`) to document setup prerequisites, included tools, and example workflows in the Marketplace detail view before installation.
 - Antigravity plugins are distinct from Claude Code plugins (anthropic-claude-code-extend), OpenAI Codex plugins (openai-codex), OpenCode plugins (opencode-usage), and Gemini CLI extensions (google-gemini-cli), though multi-provider repositories can ship several manifests side by side.
-- Source: https://antigravity.google/docs/build-plugins (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/build-plugins (retrieved 2026-12-23)
 
 ## Related
 

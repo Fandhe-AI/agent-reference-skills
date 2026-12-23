@@ -62,7 +62,7 @@ agy plugin uninstall <plugin-name>
 
 ### Bring over other tools' settings in the App
 
-The built-in App skill imports MCP servers, skills, rules, and instructions from Claude Code, Codex, and Cursor into one reversible plugin:
+The built-in App skill imports MCP servers, skills, rules, and instructions from Claude Code, Codex, Cursor, and Gemini CLI into one reversible plugin:
 
 ```text
 /migrate-agent-settings
@@ -90,15 +90,13 @@ mv .agents/workflows/deploy-staging.md .agents/skills/deploy-staging/SKILL.md
 
 ### Update a legacy remote MCP definition
 
-Gemini CLI declared servers inline in `~/.gemini/settings.json`; Antigravity uses `~/.gemini/config/mcp_config.json` (global) or `.agents/mcp_config.json` (workspace) and the `serverUrl` key instead of `url` or `httpUrl`:
-
-Adapted (not in the official docs): the token is sent with `headers` (`Authorization: Bearer YOUR_API_TOKEN`, the form of the MCP configuration page) instead of `env`, which only applies to local `stdio` servers.
+Gemini CLI declared servers inline in `~/.gemini/settings.json`; Antigravity uses `~/.gemini/config/mcp_config.json` (global) or `.agents/mcp_config.json` (workspace) and the `serverUrl` (or `url`) key, pointing to a Streamable HTTP endpoint, instead of `httpUrl` or `sseUrl`:
 
 ```json
 {
     "mcpServers": {
         "remote-indexer": {
-            "serverUrl": "https://mcp.internal.enterprise.com/sse",
+            "serverUrl": "https://mcp.example.com/mcp",
             "headers": {
                 "Authorization": "Bearer YOUR_API_TOKEN"
             }
@@ -115,13 +113,13 @@ npx firebase-tools@latest studio:export <path>
 
 ## Notes
 
-- Adapted from the official docs: the Gemini CLI migration page puts `"AUTH_TOKEN": "secure_alpha_token"` under `env` for a remote `serverUrl` server, but the MCP configuration page defines `env` as environment variables for local `stdio` server processes and `headers` as the HTTP headers sent with remote `serverUrl` connections, so the example uses `headers`. Keep real tokens out of committed workspace files.
+- Legacy HTTP+SSE endpoints (`httpUrl`, `sseUrl`, or `/sse` URLs) are not supported. If a server only exposes `/sse`, wrap it as a stdio server with `npx -y mcp-remote <url>`.
 - Gemini CLI workspace skills move from `.gemini/skills/` to `.agents/skills/`; the source tells you to rename or relocate the folder manually and gives no command. `.agents/skills/` is also where `npx skills add` places skills for Codex and OpenCode (see this skill's `SKILL.md`), so skills there can be read by those tools as well.
 - `GEMINI.md`, `AGENTS.md`, and `~/.gemini/GEMINI.md` context files need no changes.
 - `studio:export` is optimized for Next.js, Flutter, and Angular workspaces; other types may not migrate fully.
-- The Cursor and Codex migration guides in the source use the App-side `/migrate-agent-settings` flow and contain no separate shell commands.
+- The Cursor and Codex migration guides in the source use the App-side `/migrate-agent-settings` flow and have no import shell command; their only `agy plugin` commands list, disable, or uninstall the resulting plugin.
 - `YOUR_API_TOKEN` above is a placeholder; do not commit real tokens.
-- Source: https://antigravity.google/docs/cli/gcli-migration (retrieved 2026-12-07); https://antigravity.google/docs/migration/claude-code, https://antigravity.google/docs/plugins, https://antigravity.google/docs/migration/workflows-to-skills, https://antigravity.google/docs/firebase-studio-migration (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/cli/gcli-migration (retrieved 2026-12-23); https://antigravity.google/docs/migration/claude-code, https://antigravity.google/docs/plugins, https://antigravity.google/docs/migration/workflows-to-skills, https://antigravity.google/docs/firebase-studio-migration (retrieved 2026-12-23)
 
 ## Related
 

@@ -36,7 +36,6 @@ The tables follow the official page (the Deprecated column is the deprecated API
 | `Exclude` and `Include` types | `Filter` |
 | `runHook`, `HookResult`, `RunHookOptions` | `runCommand`, `CommandResult`, `RunCommandOptions` |
 | `KubbHookStartContext`, `KubbHookLineContext`, `KubbHookEndContext` types | `KubbCommandStartContext`, `KubbCommandLineContext`, `KubbCommandEndContext` |
-| `kubb:hooks:start`, `kubb:hook:start`, `kubb:hook:line`, `kubb:hook:end`, `kubb:hooks:end` events, which still fire | `kubb:commands:start`, `kubb:command:start`, `kubb:command:line`, `kubb:command:end`, `kubb:commands:end` |
 
 ### @kubb/kit
 
@@ -114,6 +113,7 @@ In Kubb v6, a template's `ctx.printer` is typed as possibly `undefined`, as it a
 
 ## Notes
 
+- Partial update (5.40 → 5.42, retrieved 2026-12-23): only the parts named here follow kubb@5.42.0; the rest of the page is as retrieved at the version in its Source line. The `kubb:hooks:*` / `kubb:hook:*` event row was removed from the table because 5.42.0 removed those events (#5041); use `kubb:commands:*` / `kubb:command:*`.
 - Source: https://kubb.dev/docs/5.x/reference/deprecations (kubb@5.40.0, docs/5.x/reference/deprecations.md, retrieved 2026-12-10)
 - Snippet taken from https://kubb.dev/docs/5.x/reference/kit (kubb@5.40.0, docs/5.x/reference/kit.md): the `casing.camel` example above
 - Migration (5.20 → 5.40): this page is new; it is not in the 5.20.0 docs. The items were introduced roughly as follows: `defineTemplate` / `addTemplate` and the deprecation of `defineGenerator` / `addGenerator` (5.23.5, #4741), the move of resolver / generator / macro helpers from `@kubb/core` to `@kubb/kit` (5.23.2, #4698), the deprecation of `File.Source` and the addition of `Code` / `Raw` / `Origin` (5.23.3, #4725), the deprecation of `driver.inputNode` and `runHook` (5.29.0, #4833, #4837), and the addition of `ast.ref` / `ast.graph` / `ast.schema` and others (#4583). The other rows of the tables come from the docs diff 5.20 → 5.40

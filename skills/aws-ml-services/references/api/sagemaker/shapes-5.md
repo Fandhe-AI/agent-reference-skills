@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
 ---
 
 # Amazon SageMaker Service data types (sagemaker) (part 5/12)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `sagemaker`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L50608-L50618 (shape `InferenceExperimentType`, lines 50608-50618 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L51433-L51443 (shape `InferenceExperimentType`, lines 51433-51443 of the model file, verbatim):
 
 ```json
     "com.amazonaws.sagemaker#InferenceExperimentType": {
@@ -1054,10 +1054,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `ModelRef` | string | yes | length 1..2048; pattern `^\S{1,2048}$` | A reference to the model that was evaluated, such as the ARN of a SageMaker model package or a model identifier. |
-| `DatasetArn` | string | no | length 8..2048; pattern `^(arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]+:([0-9]{12}\|aws):hub-content/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}/DataSet/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}(/[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4})?\|s3://[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9](/[^\s\p{Cc}\p{Cf}]*)?)$` | The dataset the candidate was evaluated on: the ARN of a SageMaker hub content DataSet, or the S3 URI of the dataset. Optional. |
+| `DatasetArn` | string | no | length 8..2048; pattern `^(arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]+:([0-9]{12}\|aws):hub-content/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}/DataSet/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}(/[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4})?\|s3://[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9](/[^\s\p{Cc}\p{Cf}]*)?)$` | The dataset that the candidate was evaluated on. Optional. Specify the ARN of a SageMaker hub content `DataSet`, or the Amazon S3 URI of the dataset. |
 | `EvalCriteriaArn` | string | yes | length 20..2048; pattern `^arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]+:([0-9]{12}\|aws):hub-content/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}/JsonDoc/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}(/[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4})?$` | The ARN of the evaluation criteria that the candidate was evaluated with. Specify the ARN of a SageMaker hub content document of type `JsonDoc`, optionally with its version, for example `arn:aws:sagemaker:aa-example-3:111122223333:hub-content/my-hub/JsonDoc/my-criteria/1.0.0`. For content in a public hub, the account is `aws`. |
 | `PromptTemplateArn` | string | no | length 20..2048; pattern `^(arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]+:([0-9]{12}\|aws):hub-content/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}/[a-zA-Z]+/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}(/[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4})?\|arn:aws[a-z\-]*:bedrock:[a-z0-9\-]+:[0-9]{12}:prompt/[^\s\p{Cc}\p{Cf}]+)$` | The Amazon Resource Name (ARN) of the prompt template that you use with the model. Optional. Specify the ARN of a SageMaker hub content document or of an Amazon Bedrock prompt, such as a prompt version ARN. |
-| `Dimensions` | list<[LeaderboardCandidateDimension](shapes-5.md#leaderboardcandidatedimension)> | no | length 0..50 | Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) Knowledge Base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once. |
+| `Dimensions` | list<[LeaderboardCandidateDimension](shapes-5.md#leaderboardcandidatedimension)> | no | length 0..50 | Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) knowledge base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once. |
 
 ### LeaderboardEvaluationResult
 
@@ -1118,14 +1118,14 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### LeaderboardSummary
 
 - Kind: structure
-- A leaderboard in a ListLeaderboards response.
+- A leaderboard in a `ListLeaderboards` response.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Arn` | string | no | length 20..2048; pattern `^arn:(aws\|aws-cn\|aws-us-gov):sagemaker:[a-z0-9-]+:[0-9]{12}:leaderboard/[a-zA-Z0-9/_-]+$` | The ARN of the leaderboard. |
+| `Arn` | string | no | length 20..2048; pattern `^arn:(aws\|aws-cn\|aws-us-gov):sagemaker:[a-z0-9-]+:[0-9]{12}:leaderboard/[a-zA-Z0-9/_-]+$` | The Amazon Resource Name (ARN) of the leaderboard. |
 | `Name` | string | no | length 1..63; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` | The name of the leaderboard. |
-| `CreationTime` | timestamp | no |  | When the leaderboard was created. |
-| `LastModifiedTime` | timestamp | no |  | When the leaderboard was last modified. |
+| `CreationTime` | timestamp | no |  | The time when the leaderboard was created. |
+| `LastModifiedTime` | timestamp | no |  | The time when the leaderboard was last modified. |
 
 ### LeaderboardType
 
@@ -1458,7 +1458,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
 ---
 
 # Amazon SageMaker Service data types (sagemaker) (part 8/12)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `sagemaker`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L82027-L82037 (shape `RecommendationStepType`, lines 82027-82037 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L82937-L82947 (shape `RecommendationStepType`, lines 82937-82947 of the model file, verbatim):
 
 ```json
     "com.amazonaws.sagemaker#RecommendationStepType": {
@@ -785,7 +785,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `RepositoryConfig` | [RepositoryConfig](shapes-8.md#repositoryconfig) | no |  | The source code repository for the project. |
 | `RepositoryUrl` | string | no | length 1..2048 | The HTTPS clone URL of the project's source code repository. |
 | `LeaderboardArn` | string | no | length 20..2048; pattern `^arn:(aws\|aws-cn\|aws-us-gov):sagemaker:[a-z0-9-]+:[0-9]{12}:leaderboard/[a-zA-Z0-9/_-]+$` | The Amazon Resource Name (ARN) of the project's leaderboard. |
-| `StatusMessage` | string | no | length 0..1024 | Why creating the project failed. Set only when creation fails. |
+| `StatusMessage` | string | no | length 0..1024 | The reason that the project failed to be created. SageMaker returns this only when project creation fails. |
 
 ### ProjectSortBy
 
@@ -1279,6 +1279,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `InstanceType` | [ReservedCapacityInstanceType](shapes-8.md#reservedcapacityinstancetype) | yes |  | The instance type for the reserved capacity offering. |
 | `InstanceCount` | integer | yes | range 0..256 | The number of instances in the reserved capacity offering. |
 | `AvailabilityZone` | string | no | length 1..32; pattern `^[a-z]+\-[0-9a-z\-]+$` | The availability zone for the reserved capacity offering. |
+| `AvailabilityZoneId` | string | no | pattern `^[a-z]{3}\d-az\d$` | The ID of the Availability Zone for the reserved capacity offering, for example `usw2-az1`. |
 | `DurationHours` | long | no | range 0..87600 | The number of whole hours in the total duration for this reserved capacity offering. |
 | `DurationMinutes` | long | no | range 0..59 | The additional minutes beyond whole hours in the total duration for this reserved capacity offering. |
 | `StartTime` | timestamp | no |  | The start time of the reserved capacity offering. |
@@ -1461,7 +1462,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/compute-optimizer/service/2019-11-01/compute-optimizer-2019-11-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/compute-optimizer/service/2019-11-01/compute-optimizer-2019-11-01.json
 ---
 
 # AWS Compute Optimizer data types (compute-optimizer) (part 2/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `compute-optimizer`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/compute-optimizer/service/2019-11-01/compute-optimizer-2019-11-01.json#L10109-L10119 (shape `LicenseName`, lines 10109-10119 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/compute-optimizer/service/2019-11-01/compute-optimizer-2019-11-01.json#L10133-L10143 (shape `LicenseName`, lines 10133-10143 of the model file, verbatim):
 
 ```json
     "com.amazonaws.computeoptimizer#LicenseName": {
@@ -114,7 +114,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `name` | [EBSMetricName](shapes-1.md#ebsmetricname) | no |  | The name of the utilization metric.<br>The following utilization metrics are available:<br>- `VolumeReadOpsPerSecond` - The completed read operations per second from the volume in a specified period of time.<br>Unit: Count<br>- `VolumeWriteOpsPerSecond` - The completed write operations per second to the volume in a specified period of time.<br>Unit: Count<br>- `VolumeReadBytesPerSecond` - The bytes read per second from the volume in a specified period of time.<br>Unit: Bytes<br>- `VolumeWriteBytesPerSecond` - The bytes written to the volume in a specified period of time.<br>Unit: Bytes<br>- `VolumeIOPSExceeded` - Indicates whether the volume's provisioned IOPS performance was exceeded in a specified period of time. A value of `1` means the provisioned IOPS were exceeded; a value of `0` means they were not.<br>Unit: None<br>- `VolumeThroughputExceeded` - Indicates whether the volume's provisioned throughput performance was exceeded in a specified period of time. A value of `1` means the provisioned throughput was exceeded; a value of `0` means it was not.<br>Unit: None |
+| `name` | [EBSMetricName](shapes-1.md#ebsmetricname) | no |  | The name of the utilization metric.<br>The following utilization metrics are available:<br>- `VolumeReadOpsPerSecond` - The completed read operations per second from the volume in a specified period of time.<br>Unit: Count<br>- `VolumeWriteOpsPerSecond` - The completed write operations per second to the volume in a specified period of time.<br>Unit: Count<br>- `VolumeReadBytesPerSecond` - The bytes read per second from the volume in a specified period of time.<br>Unit: Bytes<br>- `VolumeWriteBytesPerSecond` - The bytes written to the volume in a specified period of time.<br>Unit: Bytes<br>- `VolumeIOPSExceeded` - Indicates whether the volume's provisioned IOPS performance was exceeded in a specified period of time. A value of `1` means the provisioned IOPS were exceeded; a value of `0` means they were not.<br>Unit: None<br>- `VolumeThroughputExceeded` - Indicates whether the volume's provisioned throughput performance was exceeded in a specified period of time. A value of `1` means the provisioned throughput was exceeded; a value of `0` means it was not.<br>Unit: None<br>- `VolumeConsumedBytes` - The peak bytes consumed on the volume in a specified period of time.<br>Unit: Bytes |
 | `statistic` | [MetricStatistic](shapes-2.md#metricstatistic) | no |  | The statistic of the utilization metric.<br>The Compute Optimizer API, Command Line Interface (CLI), and SDKs return utilization metrics using only the `Maximum` statistic, which is the highest value observed during the specified period.<br>The Compute Optimizer console displays graphs for some utilization metrics using the `Average` statistic, which is the value of `Sum` / `SampleCount` during the specified period. For more information, see [Viewing resource recommendations](https://docs.aws.amazon.com/compute-optimizer/latest/ug/viewing-recommendations.html) in the Compute Optimizer User Guide. You can also get averaged utilization metric data for your resources using Amazon CloudWatch. For more information, see the [Amazon CloudWatch User Guide](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html). |
 | `value` | double | no | model default `0` | The value of the utilization metric. |
 
@@ -1246,7 +1246,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `volumeType` | string | no |  | The volume type.<br>The volume types can be the following:<br>- General Purpose SSD `gp2` and `gp3`<br>- Provisioned IOPS SSD `io1`, `io2`, and `io2 Block Express`<br>- Throughput Optimized HDD `st1`<br>- Cold HDD `sc1`<br>- Magnetic volumes `standard` |
+| `volumeType` | string | no |  | The volume type.<br>The volume types can be the following:<br>- General Purpose SSD `gp2`, `gp3`, and `gp3a`<br>- Provisioned IOPS SSD `io1`, `io2`, `io2 Block Express`, and `io2a`<br>- Throughput Optimized HDD `st1`<br>- Cold HDD `sc1`<br>- Magnetic volumes `standard` |
 | `volumeSize` | integer | no | model default `0` | The size of the volume, in GiB. |
 | `volumeBaselineIOPS` | integer | no | model default `0` | The baseline IOPS of the volume. |
 | `volumeBurstIOPS` | integer | no | model default `0` | The burst IOPS of the volume. |
@@ -1264,7 +1264,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `volumeArn` | string | no |  | The Amazon Resource Name (ARN) of the current volume. |
 | `accountId` | string | no |  | The Amazon Web Services account ID of the volume. |
 | `currentConfiguration` | [VolumeConfiguration](shapes-2.md#volumeconfiguration) | no |  | An array of objects that describe the current configuration of the volume. |
-| `finding` | [EBSFinding](shapes-1.md#ebsfinding) | no |  | The finding classification of the volume.<br>Findings for volumes include:<br>- `NotOptimized` —A volume is considered not optimized when Compute Optimizer identifies a recommendation that can provide better performance for your workload.<br>- `Optimized` —An volume is considered optimized when Compute Optimizer determines that the volume is correctly provisioned to run your workload based on the chosen volume type. For optimized resources, Compute Optimizer might recommend a new generation volume type. |
+| `finding` | [EBSFinding](shapes-1.md#ebsfinding) | no |  | The finding classification of the volume.<br>Findings for volumes include:<br>- `NotOptimized` - A volume is considered not optimized when Compute Optimizer identifies a recommendation that can provide better performance or cost for your workload. If the top recommendation for a volume is `gp3a` or `io2a`, the finding is `NotOptimized`.<br>- `Optimized` —An volume is considered optimized when Compute Optimizer determines that the volume is correctly provisioned to run your workload based on the chosen volume type. For optimized resources, Compute Optimizer might recommend a new generation volume type. |
 | `utilizationMetrics` | list<[EBSUtilizationMetric](shapes-2.md#ebsutilizationmetric)> | no |  | An array of objects that describe the utilization metrics of the volume. |
 | `lookBackPeriodInDays` | double | no | model default `0` | The number of days for which utilization metrics were analyzed for the volume. |
 | `volumeRecommendationOptions` | list<[VolumeRecommendationOption](shapes-2.md#volumerecommendationoption)> | no |  | An array of objects that describe the recommendation options for the volume. |
@@ -1288,7 +1288,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/compute-optimizer/service/2019-11-01/compute-optimizer-2019-11-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/compute-optimizer/service/2019-11-01/compute-optimizer-2019-11-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

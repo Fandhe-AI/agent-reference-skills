@@ -6,7 +6,7 @@ source: https://opencode.ai/docs/console/api/management/
 
 The Management API lets scripts and agents manage a workspace: its members, tags, roles, and invitations. Every request is JSON over HTTPS at `https://opencode.ai/console/api/v2/...` and authenticated with an API key.
 
-The other Console API endpoints in `openapi.json` have their own pages: [Budget policies](https://opencode.ai/docs/console/api/budget-policies/) for spend limits, [Usage export](./usage-export.md) for daily usage, and [Models](./models.md) for the model catalog.
+The other Console API endpoints in `openapi.json` have their own pages: [Budget policies](./budget-policies.md) for spend limits, [Usage export](./usage-export.md) for daily usage, and [Models](./models.md) for the model catalog.
 
 Call `GET /api/v2/me` first. It works with any valid key, and it reports who the key acts as and what it may do.
 
@@ -473,6 +473,7 @@ Every failure returns the same JSON envelope:
 ## Related
 
 - [API Overview](./overview.md)
+- [Budget policies API](./budget-policies.md)
 - [Usage export API](./usage-export.md)
 - [Members](../workspace/members.md)
 - [Directory sync](../workspace/scim.md)

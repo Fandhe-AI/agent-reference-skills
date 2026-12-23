@@ -18,6 +18,7 @@ General
 | --- | --- | --- |
 | `MLX_DISABLE_COMPILE` | unset | Disable compilation globally. Enabled by presence (setting `0` also disables). `mlx.core.enable_compile()` overrides it |
 | `MLX_ENABLE_TF32` | `1` | Allow reduced-precision `float32` matmul-family ops on supported hardware; `0` keeps full `float32` |
+| `MLX_ENABLE_INT8_QMM` | `0` | Allow `mlx.core.quantized_matmul` to quantize the input to 8-bit integers on supported hardware; `1` uses that lower precision path (see Numerical Precision) |
 
 Distributed (formats and `mlx.launch` behavior are in the distributed docs)
 
@@ -61,6 +62,7 @@ CUDA
 | `MLX_SAVE_CUDA_GRAPHS_DOT_FILE` | unset | Filename prefix for numbered DOT files of captured CUDA graphs; unset or empty disables |
 | `MLX_PTX_CACHE_DIR` | `mlx/<version>/ptx` under the system temp dir | Directory for runtime-compiled PTX cache |
 | `MLX_CUDA_USE_CUDNN_SDPA` | `1` | Allow cuDNN scaled dot-product attention when supported |
+| `MLX_CUDA_CACHE_CUSTOM_KERNELS` | `0` | Cache custom CUDA kernels on disk. Clear the cache when an external header changes |
 | `MLX_CUDA_CONV_CACHE_SIZE` | `128` | CUDA convolution cache capacity |
 | `MLX_CUDA_FFT_CACHE_SIZE` | `128` | CUDA FFT plan cache capacity |
 | `MLX_CUDA_GRAPH_CACHE_SIZE` | `400` | CUDA graph cache capacity |
@@ -72,7 +74,7 @@ CPU
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `MLX_CPU_CACHE_DIR` | `mlx/<version>/cpu` under the system temp dir | Override the directory used to cache runtime-compiled CPU kernels; unset or empty uses the default |
+| `MLX_CPU_CACHE_DIR` | `mlx/<version>/cpu/<arch>` under the system temp dir | Override the directory used to cache runtime-compiled CPU kernels; unset or empty uses the default |
 
 Runtime configuration (`mlx.core.config`, new in 0.32.5; names are the variables above)
 
@@ -86,9 +88,11 @@ Runtime configuration (`mlx.core.config`, new in 0.32.5; names are the variables
 
 - The NCCL backend also requires `NCCL_HOST_IP` and `NCCL_PORT`; `NCCL_DEBUG=INFO` enables extra bootstrap logging. `CUDA_VISIBLE_DEVICES` selects the local CUDA device and is handled by the CUDA runtime. MLX uses `CUDA_HOME` or `CUDA_PATH` to find CUDA headers for runtime kernel compilation.
 - `MLX_METAL_RESIDENCY_REFRESH_INTERVAL_MS` does not change the wired limit set by `mx.set_wired_limit` or submit GPU work, and can keep memory wired during long idle periods.
-- `MLX_METAL_FAST_SYNCH` is unreliable and can lead to deadlock and leave the GPU wedged (issue #3142); it is best left unset. See the distributed docs for MLX `v0.32.4` (`docs/src/usage/distributed.rst`, unchanged in v0.32.5).
-- `mlx.core.config` signatures are from the docstrings in `python/src/config.cpp` (v0.32.5); the official page `docs/src/python/config.rst` lists only the three function names and has no code example, so none is shown here. Page: https://ml-explore.github.io/mlx/build/html/python/config.html (pinned source: https://github.com/ml-explore/mlx/blob/v0.32.5/docs/src/python/config.rst).
-- Source: https://ml-explore.github.io/mlx/build/html/usage/environment_variables.html (pinned source: https://github.com/ml-explore/mlx/blob/v0.32.5/docs/src/usage/environment_variables.rst, MLX v0.32.5, retrieved 2026-12-10; `MLX_RING_SOURCE_IPS`, `MLX_METAL_RUNTIME_COMPILE` and `MLX_CPU_CACHE_DIR` are new in 0.32.5). Issue: https://github.com/ml-explore/mlx/issues/3142
+- `MLX_METAL_FAST_SYNCH` is unreliable and can lead to deadlock and leave the GPU wedged (issue #3142); it is best left unset. See the distributed docs for MLX `v0.33.0` (`docs/src/usage/distributed.rst`).
+- `mlx.core.config` signatures are from the docstrings in `python/src/config.cpp` (v0.33.0); the official page `docs/src/python/config.rst` lists only the three function names and has no code example, so none is shown here. Page: https://ml-explore.github.io/mlx/build/html/python/config.html (pinned source: https://github.com/ml-explore/mlx/blob/v0.33.0/docs/src/python/config.rst).
+- `MLX_COMPILE_RECOMPUTE` (default `0`, experimental) is not listed in the official environment variables page. See [Compilation](./compilation.md) for its effect and sources.
+- The `mx.config.update` docstring in v0.33.0 says configurations already accessed in other threads are not updated. The implementation in the same tag does propagate the new value: `mlx/config.cpp` uses a generation counter (PR #5143), and with mlx 0.33.0 a thread that had already read a key saw the updated value on its next read. Source: https://github.com/ml-explore/mlx/blob/v0.33.0/mlx/config.cpp, https://github.com/ml-explore/mlx/pull/5143
+- Source: https://ml-explore.github.io/mlx/build/html/usage/environment_variables.html (pinned source: https://github.com/ml-explore/mlx/blob/v0.33.0/docs/src/usage/environment_variables.rst, MLX v0.33.0, retrieved 2026-12-23; `MLX_RING_SOURCE_IPS`, `MLX_METAL_RUNTIME_COMPILE` and `MLX_CPU_CACHE_DIR` are new in 0.32.5; `MLX_ENABLE_INT8_QMM`, `MLX_CUDA_CACHE_CUSTOM_KERNELS` and the `<arch>` directory level are new in 0.33.0). Issue: https://github.com/ml-explore/mlx/issues/3142
 
 ## Related
 
