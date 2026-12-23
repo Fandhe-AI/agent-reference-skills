@@ -66,7 +66,9 @@ Manage marketplaces:
 - Changelog 2.1.325: the add-marketplace confirmations, plugin recommendation prompts and plugin install warning now say that plugins can run code on your computer, with access to your files and shell. In VS Code, the install link's marketplace confirmation button reads "Trust marketplace and continue". Marketplace and plugin downloads use a CONNECT tunnel when `ALL_PROXY` is the only proxy set; a proxy that refuses CONNECT now fails them.
 - Changelog 2.1.323: `claude plugin install --json` includes `unsetOptionCount` (how many `userConfig` options are not yet set); `claude plugin install` and `/plugin` show a warning instead of success when a plugin's install command writes to stderr; installs fail when a git submodule isn't on the commit its repository records. Changelog 2.1.319: in VS Code, removing a plugin marketplace first checks which of its plugins are installed at that moment.
 - Changelog 2.1.319: `claude plugin update` and `/plugin` "Update now" install dependencies added by the new plugin version, and background auto-update does the same.
+- Changelog 2.1.349: **Claude Platform**, a built-in plugin that searches the Claude API docs as you build, on Pro, Max and Ultra in interactive terminal sessions; turn it off in `/plugin`.
 - Source: https://code.claude.com/docs/en/plugins/install.md (retrieved 2026-12-10)
+- Source: https://code.claude.com/docs/en/plugins/install.md and https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (2.1.349, retrieved 2026-12-23; only the items above that changed were re-checked, so last verified is unchanged)
 - Source: https://code.claude.com/docs/en/changelog.md (2.1.319, 2.1.323, 2.1.325, 2.1.337, 2.1.339, retrieved 2026-12-10)
 
 ## Related

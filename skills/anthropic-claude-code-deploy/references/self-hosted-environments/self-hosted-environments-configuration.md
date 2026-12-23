@@ -243,6 +243,13 @@ exec "$CLAUDE_RUNNER_CLAUDE_BIN" "$@" --permission-mode auto
 }
 ```
 
+### Agent Proxy and v2.1.345-2.1.354 changes
+
+- With a self-hosted Agent Proxy, start the orchestrator with `--agent-proxy-url https://<proxy-host>:8443`. The `spawn-runner` hook receives the address as `SELF_HOSTED_RUNNER_AGENT_PROXY_URL` and must set it on each runner it starts; on a new setup, put the runner egress rule in place before the first runner starts. See [self-hosted-agent-proxy-setup.md](./self-hosted-agent-proxy-setup.md).
+- Behind the Agent Proxy a session token works only through the proxy: register the runner directly to verify or exchange `CLAUDE_CODE_SESSION_ACCESS_TOKEN`, to send it elsewhere, or for `decode-token`.
+- From the changelog only: with workspace trust, `EnterWorktree` refuses a submodule or a repository the session didn't start with (use `cd`, or `--add-dir <path>` in the wrapper; v2.1.352, breaking). Changes to `--base-dir`, `--hooks-dir`, and `--push-outcome-on-release` behavior are listed in [self-hosted-environments-deploy.md](./self-hosted-environments-deploy.md). The orchestrator picks up a rotated secret from `--environment-secret-file` (v2.1.347).
+- Sources: https://code.claude.com/docs/en/self-hosted-environments-configuration.md and https://code.claude.com/docs/en/changelog.md, fetched 2026-12-23
+
 ## Related
 
 - [Self-hosted environments](./self-hosted-environments.md)
