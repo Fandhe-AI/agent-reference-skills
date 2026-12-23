@@ -78,7 +78,7 @@ let response = try await session.respond(
 | Works offline | yes | no |
 | Usage limits | Unlimited | Limit per day |
 | Reasoning | Not supported | Multiple levels |
-| Context size | 4K | 32K |
+| Context size | 4-8K | 32K |
 
 Reasoning levels: `ContextOptions.ReasoningLevel.light`, `.moderate`, `.deep`.
 
@@ -93,6 +93,7 @@ Reasoning levels: `ContextOptions.ReasoningLevel.light`, `.moderate`, `.deep`.
 - Quota: use `quotaUsage.status` to determine whether a person is below, approaching, or over quota, and show UI instead of a dismissible alert. When the daily quota is exhausted the framework throws `PrivateCloudComputeLanguageModel.Error.quotaLimitReached(_:)`; unlike rate limiting, the person waits for refresh or upgrades. `resetDate` is empty when the reset date is unknown or the person is well below the limit.
 - To simulate quota states in Xcode: Product > Scheme > Edit Scheme, Run page, Options tab, "Simulated Apple Foundation Models Availability" set to "Approaching Quota Usage Limit" or "Quota Usage Limit Reached".
 - Reasoning: lower effort reduces latency; deeper reasoning trades latency for analysis of complex multi-step problems. Start with `.moderate`, use `.deep` when the task needs it. More reasoning uses more of the context window. Reasoning segments do not appear in final response content; reviewing them helps debugging.
+- Source fetched 2026-12-23 (DocC JSON; no version in URL).
 
 ## Related
 

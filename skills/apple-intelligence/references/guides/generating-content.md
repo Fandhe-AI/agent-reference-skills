@@ -86,6 +86,8 @@ Capabilities to avoid:
 - A session can only handle a single request at a time and causes a runtime error if called again before the previous request finishes. Check `isResponding`.
 - Context window: the system model supports up to 4,096 tokens per session; the sum of instructions, all prompts, and all outputs counts. Exceeding it throws `LanguageModelError.contextSizeExceeded(_:)`; remove entries from the transcript and retry, or split data across sessions.
 - Use Xcode Instruments to inspect request timing; `Transcript` entries describe the actions the model takes.
+- The 4,096-token figure is what this article states. The newer device article gives 8K for AFM 3 Core in 27.2 and later on newer chips and for AFM 3 Core Advanced; read `contextSize` at runtime. Source: https://developer.apple.com/documentation/foundationmodels/detecting-available-apple-foundation-models (fetched 2026-12-23).
+- Source fetched 2026-12-23 (DocC JSON; no version in URL).
 
 ## Related
 
