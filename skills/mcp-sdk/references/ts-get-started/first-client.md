@@ -36,7 +36,7 @@ await client.connect(transport);
 
 Never start `src/index.ts` yourself — `connect()` does. A `spawn npx ENOENT` error here means `command` is not an executable on your `PATH`.
 
-stdio is the transport local hosts use; [Connect to a server](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/clients/connect.md) covers HTTP for remote servers.
+stdio is the transport local hosts use; [Connect to a server](../ts-clients/connect.md) covers HTTP for remote servers.
 
 ### List the server's tools
 

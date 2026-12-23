@@ -73,7 +73,7 @@ The low-level `Server` refuses to send a notification its capabilities do not co
 
 ### Publish a resource update through the handler
 
-On a 2026-07-28 connection, change notifications reach a client only on a [`subscriptions/listen`](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/clients/subscriptions.md) stream the client opens — see [Protocol versions](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/protocol-versions.md). Behind [`createMcpHandler`](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/http.md) the `McpServer` instance is per-request, so publish through the handler, not the instance: `notify` is a typed facade over the handler's open subscription streams.
+On a 2026-07-28 connection, change notifications reach a client only on a [`subscriptions/listen`](../ts-clients/subscriptions.md) stream the client opens — see [Protocol versions](../ts-advanced/protocol-versions.md). Behind [`createMcpHandler`](../ts-serving/http.md) the `McpServer` instance is per-request, so publish through the handler, not the instance: `notify` is a typed facade over the handler's open subscription streams.
 
 ```ts
 const handler = createMcpHandler(() => buildJobsServer());
@@ -94,14 +94,14 @@ const bus = new InMemoryServerEventBus();
 const shared = createMcpHandler(() => buildJobsServer(), { bus });
 ```
 
-The in-memory bus never leaves the process, so one process needs nothing more. Run more than one and you implement the two-method `ServerEventBus` interface — `publish` and `subscribe` — over your own pub/sub backend, then pass the same instance to every handler; see [Sessions, state, and scaling](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/sessions-state-scaling.md).
+The in-memory bus never leaves the process, so one process needs nothing more. Run more than one and you implement the two-method `ServerEventBus` interface — `publish` and `subscribe` — over your own pub/sub backend, then pass the same instance to every handler; see [Sessions, state, and scaling](../ts-serving/sessions-state-scaling.md).
 
 When forwarding another server's notifications, include their params on the event: `bus.publish({ kind: 'tools_list_changed', params: notification.params })`. The router preserves custom `_meta` and extension params while replacing the subscription ID with the receiving stream's ID. For `resource_updated`, the event's `uri` controls both filtering and the delivered URI.
 
 ## Notes
 
-- **Tip**: On stdio, [`serveStdio`](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/stdio.md) routes the instance's own `send*ListChanged()` and `sendResourceUpdated()` calls onto its open subscription stream — no `notify` facade needed.
-- **Info (Coming from 2025-era subscriptions)**: A 2025-era connection delivers per-resource updates without a listen stream — [Resources](./resources.md#serve-per-resource-subscriptions) covers the server's subscription bookkeeping, [Subscriptions](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/clients/subscriptions.md#fall-back-to-legacy-per-resource-subscribe) the client call, and [Protocol versions](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/protocol-versions.md) the era split.
+- **Tip**: On stdio, [`serveStdio`](../ts-serving/stdio.md) routes the instance's own `send*ListChanged()` and `sendResourceUpdated()` calls onto its open subscription stream — no `notify` facade needed.
+- **Info (Coming from 2025-era subscriptions)**: A 2025-era connection delivers per-resource updates without a listen stream — [Resources](./resources.md#serve-per-resource-subscriptions) covers the server's subscription bookkeeping, [Subscriptions](../ts-clients/subscriptions.md#fall-back-to-legacy-per-resource-subscribe) the client call, and [Protocol versions](../ts-advanced/protocol-versions.md) the era split.
 - Omitted: the Recap section.
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/notifications.md (pinned to v2.6.0, retrieved 2026-12-23)
 
