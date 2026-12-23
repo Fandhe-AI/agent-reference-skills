@@ -42,7 +42,7 @@ Constructor: `new PositionalAudio( listener : AudioListener )` — the global au
 | `getMaxDistance()` | number | Current max distance |
 | `getRefDistance()` | number | Current reference distance |
 | `getRolloffFactor()` | number | Current rolloff factor |
-| `setDirectionalCone( coneInnerAngle, coneOuterAngle, coneOuterGain )` | PositionalAudio | Sets the directional cone in which the audio can be listened. `coneInnerAngle`: angle in degrees of a cone inside of which there is no volume reduction. `coneOuterAngle`: angle in degrees of a cone outside of which volume is reduced by a constant value defined by `coneOuterGain`. `coneOuterGain`: volume reduction outside the outer cone; `0` means no sound can be heard |
+| `setDirectionalCone( coneInnerAngle, coneOuterAngle, coneOuterGain )` | PositionalAudio | Sets the directional cone in which the audio can be listened. `coneInnerAngle`: angle in degrees of a cone inside of which there is no volume reduction. `coneOuterAngle`: angle in degrees of a cone outside of which volume is reduced by a constant value defined by `coneOuterGain`. `coneOuterGain`: gain (linear, `[0, 1]`) applied outside the outer cone; `1` means no volume reduction, `0` means no sound can be heard |
 | `setDistanceModel( value )` | PositionalAudio | Algorithm used to reduce volume with distance: `'linear'`, `'inverse'` or `'exponential'` |
 | `setMaxDistance( value : number )` | PositionalAudio | Maximum distance after which volume is not reduced any further |
 | `setRefDistance( value : number )` | PositionalAudio | Distance at which volume reduction starts taking effect |
@@ -53,7 +53,7 @@ Constructor: `new PositionalAudio( listener : AudioListener )` — the global au
 - `setMaxDistance` is used only by the `linear` distance model.
 - Inherits all `Audio` properties and methods.
 - Distance model details: https://www.w3.org/TR/webaudio-1.1/#enumdef-distancemodeltype
-- Source: https://threejs.org/docs/pages/PositionalAudio.html (three.js r186, `src/audio/PositionalAudio.js`)
+- Source: https://threejs.org/docs/pages/PositionalAudio.html (three.js r188, `src/audio/PositionalAudio.js`)
 
 ## Related
 

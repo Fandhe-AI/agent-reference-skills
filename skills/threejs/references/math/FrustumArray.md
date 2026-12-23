@@ -14,7 +14,7 @@ const visible = frustumArray.intersectsObject( object );
 
 | Name | Type | Description |
 |------|------|-------------|
-| coordinateSystem | WebGLCoordinateSystem \| WebGPUCoordinateSystem | The coordinate system to use. Default is `WebGLCoordinateSystem`. |
+| coordinateSystem | WebGLCoordinateSystem \| WebGPUCoordinateSystem | The coordinate system. Not used by the culling tests: each frustum uses the coordinate system of its sub camera. Default is `WebGLCoordinateSystem`. |
 
 ## Methods
 
@@ -33,7 +33,7 @@ const visible = frustumArray.intersectsObject( object );
 ## Notes
 
 - `setFromArrayCamera` must be called once per render before `containsPoint` / `intersectsBox` / `intersectsObject` / `intersectsSphere` / `intersectsSprite`.
-- Source: `src/math/FrustumArray.js`. Official docs: https://threejs.org/docs/pages/FrustumArray.html
+- Source: https://threejs.org/docs/pages/FrustumArray.html (three.js r188, `src/math/FrustumArray.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

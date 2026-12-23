@@ -21,7 +21,7 @@ new RenderPipeline( renderer: Renderer, outputNode: Node<vec4> )
 | renderer | Renderer | A reference to the renderer (constructor parameter; also a property). |
 | outputNode | Node<vec4> | Optional output node (constructor parameter). As a property: defines the final output of the pipeline, usually the last node in a chain of effect nodes. |
 | isRenderPipeline | boolean (readonly) | Type-test flag. Default `true`. |
-| needsUpdate | boolean | Must be set to `true` when the output node changes. |
+| needsUpdate | boolean | Must be set to `true` when the output node or `outputColorTransform` changes. Default `true`. |
 | outputColorTransform | boolean | Whether the default output tone mapping and color space transformation is enabled. Enabled by default. |
 
 ## Methods
@@ -43,8 +43,8 @@ const outputPass = renderOutput( scenePass );
 
 - `renderAsync()` is marked deprecated in r186.
 - `PostProcessing` (see PostProcessing.md) is deprecated since r183 in favor of this class.
-- The r186 docs list the type of `needsUpdate` as `Node<vec4>`, which contradicts its description (set to `true`); documented here as `boolean`.
-- Source: https://threejs.org/docs/pages/RenderPipeline.html (three.js r186, `src/renderers/common/RenderPipeline.js`)
+- The r186 docs listed the type of `needsUpdate` as `Node<vec4>`; the r188 docs correct it to `boolean`.
+- Source: https://threejs.org/docs/pages/RenderPipeline.html (three.js r188, `src/renderers/common/RenderPipeline.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

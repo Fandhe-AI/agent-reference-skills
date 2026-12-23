@@ -1,6 +1,6 @@
 # DirectRenderPipeline
 
-An alternative render pipeline (extends `RenderPipeline`) that applies output processing directly in material shaders. This avoids the intermediate framebuffer and output pass used by `Renderer`, but changes blending and is not compatible with materials that sample the framebuffer, such as transmissive materials.
+An alternative render pipeline (extends `RenderPipeline`) that applies output processing directly in material shaders. This avoids the intermediate framebuffer and output pass used by `Renderer`.
 
 ## Signature / Usage
 
@@ -31,7 +31,11 @@ new DirectRenderPipeline( renderer: Renderer, outputNode: Node<vec4> )
 
 - This module can only be used with `WebGPURenderer`.
 - Inherits from `RenderPipeline`.
-- Source: https://threejs.org/docs/pages/DirectRenderPipeline.html (three.js r186, `src/renderers/common/DirectRenderPipeline.js`)
+- Limitation: blending of transparent materials is incorrect since it happens after output processing.
+- Limitation: materials that sample the framebuffer, such as transmissive materials, are not supported.
+- Limitation: with the WebGL backend, `antialias` has no effect.
+- Limitation: `Renderer#compileAsync` does not compile the pipelines used by this module.
+- Source: https://threejs.org/docs/pages/DirectRenderPipeline.html (three.js r188, `src/renderers/common/DirectRenderPipeline.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

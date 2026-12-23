@@ -19,13 +19,13 @@ const material = new THREE.MeshLambertMaterial({
 | `color` | Color | `(1,1,1)` | Material color |
 | `map` | Texture | `null` | Color/diffuse map; may include alpha channel |
 | `alphaMap` | Texture | `null` | Grayscale opacity map |
-| `aoMap` | Texture | `null` | Ambient occlusion map (red channel); requires second UV set |
+| `aoMap` | Texture | `null` | Ambient occlusion map (red channel; `0` fully occludes ambient light, `1` does not); uses `uv` by default, set `Texture.channel` to use a different set of UVs |
 | `aoMapIntensity` | number | `1` | AO intensity `[0,1]` |
 | `bumpMap` | Texture | `null` | Bump map for perceived depth; ignored if `normalMap` set |
 | `bumpScale` | number | `1` | Bump intensity `[0,1]` |
 | `normalMap` | Texture | `null` | Normal map; does not change actual geometry |
 | `normalMapType` | Constant | `TangentSpaceNormalMap` | `TangentSpaceNormalMap` or `ObjectSpaceNormalMap` |
-| `normalScale` | Vector2 | `(1,1)` | Normal map influence `[0,1]` |
+| `normalScale` | Vector2 | `(1,1)` | Normal map influence `[0,1]`. Only affects tangent space normal maps. |
 | `displacementMap` | Texture | `null` | Vertex displacement; displaced vertices cast shadows |
 | `displacementScale` | number | `1` | Displacement intensity |
 | `displacementBias` | number | `0` | Displacement offset |
@@ -33,14 +33,14 @@ const material = new THREE.MeshLambertMaterial({
 | `emissiveIntensity` | number | `1` | Emissive brightness |
 | `emissiveMap` | Texture | `null` | Emissive map |
 | `envMap` | Texture | `null` | Environment map |
-| `envMapIntensity` | number | `1` | Environment map scale |
-| `envMapRotation` | Euler | `(0,0,0)` | Environment map rotation |
+| `envMapIntensity` | number | `1` | Scales the diffuse image-based lighting of the environment map. `WebGLRenderer` only, with a PMREM `envMap`; does not affect the reflection blended in via `combine`. With `Scene.environment`, `Scene.environmentIntensity` is used instead |
+| `envMapRotation` | Euler | `(0,0,0)` | Environment map rotation in radians. Only applies to `envMap`; with `Scene.environment`, `Scene.environmentRotation` is used instead |
 | `combine` | Constant | `MultiplyOperation` | How surface color combines with env map |
 | `reflectivity` | number | `1` | Env map effect strength `[0,1]` |
 | `refractionRatio` | number | `0.98` | IOR ratio for refraction mapping |
-| `lightMap` | Texture | `null` | Baked light map; requires second UV set |
+| `lightMap` | Texture | `null` | Baked light map; uses `uv` by default, set `Texture.channel` to use a different set of UVs |
 | `lightMapIntensity` | number | `1` | Baked light intensity |
-| `specularMap` | Texture | `null` | Specular map |
+| `specularMap` | Texture | `null` | Red channel is a scalar strength affecting how much of the environment map reflection blended in via `combine` affects the surface |
 | `flatShading` | boolean | `false` | Enable flat shading |
 | `fog` | boolean | `true` | Affected by fog |
 | `wireframe` | boolean | `false` | Render as wireframe |
@@ -58,7 +58,7 @@ const material = new THREE.MeshLambertMaterial({
 - Does not produce specular highlights
 - Inherits all properties from [Material](./material.md)
 - Corrected from the JSDoc: `displacementScale` default is `1` (the r186 JSDoc said `0`; the constructor has always set `1`).
-- Source: https://threejs.org/docs/pages/MeshLambertMaterial.html (three.js r187, `src/materials/MeshLambertMaterial.js`; JSDoc from tag r187 / commit 7e89746)
+- Source: https://threejs.org/docs/pages/MeshLambertMaterial.html (three.js r188, `src/materials/MeshLambertMaterial.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

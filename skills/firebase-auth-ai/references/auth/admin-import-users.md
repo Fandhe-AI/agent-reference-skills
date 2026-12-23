@@ -155,7 +155,7 @@ getAuth()
 - No duplicate checking is done for speed. Importing an existing `uid` **replaces** that user; a duplicated `email` or other field creates an additional user. Ensure unique fields are unique.
 - The whole list is attempted even if some users fail.
 - In `providerData`, `uid` is the ID at the provider (for example Google), not the Firebase `uid`.
-- The Firebase CLI offers `auth:import` for file-based imports: <https://firebase.google.com/docs/auth/import-export-users-cli>
+- The Firebase CLI offers `auth:import` for file-based imports: [import and export users with the CLI](./import-export-users-cli.md)
 
 ## Related
 
