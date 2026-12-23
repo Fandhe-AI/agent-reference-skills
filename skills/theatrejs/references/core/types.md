@@ -40,7 +40,7 @@ Groups multiple props into a nested object.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `props` | `Record<string, PropType>` | Child prop definitions |
+| `props` | `UnknownShorthandCompoundProps` | Child prop definitions |
 | `opts.label` | `string` | Display label in Studio |
 
 ### `types.rgba(default?, opts?)`
@@ -92,7 +92,7 @@ Asset handle prop for arbitrary files. `default` is the id of the default asset 
 
 - Plain object literals in `sheet.object()` config are automatically treated as `types.compound`; explicit `types.compound` is needed only when passing `opts`
 - `types.rgba` channels are normalized 0–1, not 0–255
-- Asset prop values (`image`, `file`) are handle objects `{ type: 'image' \| 'file', id }`, not strings; use `project.getAssetUrl(handle)` to resolve to a URL
+- Asset prop values (`image`, `file`) are handle objects `{ type: 'image' | 'file', id }`, not strings; use `project.getAssetUrl(handle)` to resolve to a URL
 - Source: https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts (fetched 2026-12-24), https://www.theatrejs.com/docs/latest/api/core and https://www.theatrejs.com/docs/latest/manual/prop-types
 
 ## Related

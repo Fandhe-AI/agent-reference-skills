@@ -23,7 +23,7 @@ refreshSnapshot()
 - `RefreshSnapshot` is a React component with no props that calls `refreshSnapshot()` on mount
 - Neither checks whether Studio is loaded: `refreshSnapshot()` clones the current r3f scene for the snapshot editor (a no-op only when no scene is bound)
 - Primarily relevant during development with `@theatre/studio` active
-- Source: https://www.theatrejs.com/docs/latest/api/r3f (fetched 2026-12-24) and https://github.com/theatre-js/theatre/blob/0.7.1/packages/r3f/src/main/store.ts (the 0.7.2 build differs from 0.7.1 only in the version string)
+- Source: https://www.theatrejs.com/docs/latest/api/r3f (fetched 2026-12-24) and https://unpkg.com/@theatre/r3f@0.7.2/dist/index.esm.js
 
 ## Related
 

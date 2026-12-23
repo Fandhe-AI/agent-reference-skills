@@ -25,7 +25,7 @@ onChange(atom.pointer.intensity, (v) => {
 atom.setByPointer(atom.pointer.intensity, 0.8)
 ```
 
-## API Overview
+## Options / Props
 
 ### `Atom`
 

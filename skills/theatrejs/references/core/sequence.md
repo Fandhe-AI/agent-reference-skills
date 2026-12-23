@@ -40,8 +40,8 @@ Returns `Promise<boolean>`: resolves `true` when playback completes, `false` if 
 | --- | --- | --- |
 | `sequence.pause()` | `() => void` | Stops playback at current position |
 | `sequence.position` | `number` | Current playhead position in seconds (readable and writable) |
-| `sequence.pointer` | `Pointer<SequenceState>` | Reactive pointer to sequence state (position, playing, length, subUnitsPerUnit) |
-| `sequence.attachAudio(opts)` | `(AttachAudioOpts) => Promise<AudioGraph>` | Attaches an audio source synced to the sequence |
+| `sequence.pointer` | `Pointer<{ playing, length, position, subUnitsPerUnit }>` | Reactive pointer to sequence state (position, playing, length, subUnitsPerUnit) |
+| `sequence.attachAudio(opts)` | `(args: IAttachAudioArgs) => Promise<{ decodedBuffer, audioContext, destinationNode, gainNode }>` | Attaches an audio source synced to the sequence |
 
 ### `sequence.attachAudio(opts)` options
 
@@ -73,7 +73,7 @@ pointer: Pointer<{
 }>;
 ```
 
-- Source: https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts (fetched 2026-11-14); `subUnitsPerUnit` is absent from the 0.7.1 declaration
+- Source: https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts (fetched 2026-12-24); `subUnitsPerUnit` is absent from the 0.7.1 declaration
 
 ## Related
 

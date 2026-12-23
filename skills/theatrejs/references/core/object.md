@@ -33,9 +33,9 @@ const unsubscribe = obj.onValuesChange((newValues) => {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `obj.value` | `Values` | Current snapshot of all prop values |
+| `obj.value` | `this['value']` | Current snapshot of all prop values |
 | `obj.props` | `Pointer<this['value']>` | Reactive pointer to the object's props (for use with `val` / `onChange`) |
-| `obj.initialValue` | `DeepPartialOfSerializableValue<Values>` (write-only) | Overrides default prop values without creating keyframes; accepts a partial value |
+| `obj.initialValue` | `DeepPartialOfSerializableValue<this['value']>` (write-only) | Overrides default prop values without creating keyframes; accepts a partial value |
 | `obj.sheet` | `ISheet` | Parent sheet reference |
 | `obj.project` | `IProject` | Parent project reference |
 | `obj.address` | `{ projectId, sheetId, sheetInstanceId, objectKey }` | Unique identifier |

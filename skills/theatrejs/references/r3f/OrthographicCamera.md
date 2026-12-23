@@ -1,6 +1,6 @@
 # OrthographicCamera
 
-Pre-built editable orthographic camera component for Theatre.js + React Three Fiber. Implemented by `@theatre/r3f` itself (it does not depend on `@react-three/drei`).
+Pre-built editable orthographic camera component for Theatre.js + React Three Fiber. Implemented by `@theatre/r3f` itself (`@react-three/drei` is not a runtime or peer dependency).
 
 ## Signature / Usage
 

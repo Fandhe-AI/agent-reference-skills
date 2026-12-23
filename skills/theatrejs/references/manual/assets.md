@@ -48,6 +48,8 @@ obj.onValuesChange(({ texture }) => {
 - Once assets are served from `baseUrl`, Studio removes them from IndexedDB to save space
 - An empty string or `undefined` value means no asset is assigned
 - Custom asset types require forking the Theatre.js repo and adding a new prop editor
+- `assets.baseUrl` default: the Assets manual says `'/'`, while the 0.7.2 core build concatenates `config.assets?.baseUrl` with no fallback of its own. Set it explicitly.
+- Source: https://www.theatrejs.com/docs/latest/manual/assets (fetched 2026-12-24) and https://unpkg.com/@theatre/core@0.7.2/dist/index.js
 
 ## Related
 
