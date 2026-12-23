@@ -239,14 +239,14 @@ usage: codex-security publish scan [SCAN_DIR] --to linear
                                    [--dry-run] [--json]
 ```
 
-Publishes selected findings from a completed, sealed scan to Linear or a custom findings service; repeat `--finding-id ID` to select a subset for Linear. `--linear-team` (or `CODEX_SECURITY_LINEAR_TEAM`) is required, `--project` and `--linear-api-key` fall back to `CODEX_SECURITY_LINEAR_PROJECT` / `CODEX_SECURITY_LINEAR_API_KEY`, and `--linear-assignee` requires an API key. Without an API key the command starts Codex with your connected Linear app (run `login` first); prefer the environment variable over the flag. Each non-dry-run invocation attempts a new issue for every selected finding unless `--skip-existing` finds a recorded success for that occurrence, team, and project; it does not inspect remote issues. Failures keep created issues and exit `2` (review `--json` results before retrying). Issue descriptions and dry-run output can include source snippets and vulnerability details, so check who can view the destination.
+The usage line above (from the official page) shows the Linear form only. Publishes selected findings from a completed, sealed scan to Linear or a custom findings service; repeat `--finding-id ID` to select a subset for Linear. `--linear-team` (or `CODEX_SECURITY_LINEAR_TEAM`) is required, `--project` and `--linear-api-key` fall back to `CODEX_SECURITY_LINEAR_PROJECT` / `CODEX_SECURITY_LINEAR_API_KEY`, and `--linear-assignee` requires an API key. Without an API key the command starts Codex with your connected Linear app (run `login` first); prefer the environment variable over the flag. Each non-dry-run invocation attempts a new issue for every selected finding unless `--skip-existing` finds a recorded success for that occurrence, team, and project; it does not inspect remote issues. Failures keep created issues and exit `2` (review `--json` results before retrying). Issue descriptions and dry-run output can include source snippets and vulnerability details, so check who can view the destination.
 
 ```bash
 npx @openai/codex-security publish scan --scan latest \
   --to custom --findings-url http://localhost:3000
 ```
 
-A custom service receives the complete sealed findings and repository target ID. Use HTTPS for services outside your local machine and inspect the payload with `--dry-run --json` first; the CLI does not send model credentials to it.
+The plain `http://localhost` URL above is for a service on your own machine only. A custom service receives the complete sealed findings and repository target ID. Use HTTPS for services outside your local machine and inspect the payload with `--dry-run --json` first; the CLI does not send model credentials to it.
 
 ## `publish findings`
 

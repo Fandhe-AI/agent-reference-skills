@@ -69,7 +69,7 @@ client_id = "YOUR_PUBLIC_CLIENT_ID"
 
 When OAuth is your only credential, keep `requires_openai_auth = false` and remove the previous `env_key`, `experimental_bearer_token`, or `auth` settings used for the gateway credential. Codex sends `Authorization: Bearer <gateway access token>` by default (CLI 0.166.0 and later), so remove any `Authorization` entry from `http_headers` / `env_http_headers`. For SSH or a terminal without a browser, set `device_authorization_url`.
 
-Credential export command (a helper that supplies a gateway token alongside ChatGPT sign-in; omit the provider's `auth` table and set `requires_openai_auth = true`, and omit the OAuth client ID and endpoint settings):
+Credential export command (a helper that supplies a gateway token alongside ChatGPT sign-in; omit the provider's `auth` table, remove any `env_key` or `experimental_bearer_token`, set `requires_openai_auth = true`, and omit the OAuth client ID and endpoint settings):
 
 ```toml
 [model_providers.enterprise-gateway.gateway_oauth]
@@ -80,7 +80,7 @@ command = "/usr/local/bin/fetch-codex-gateway-token"
 args = ["print-token"]
 ```
 
-With ChatGPT sign-in, Codex sends both the gateway token and your ChatGPT token to the gateway with each model request. This is supported only for first-party OpenAI inference: the gateway must send model requests to `https://chatgpt.com/backend-api/codex`, so use it only with a gateway your organization trusts and that redacts credentials from logs. To keep the gateway token in `Authorization` (CLI 0.178.0 or later):
+With ChatGPT sign-in, Codex sends both the gateway token and your ChatGPT token to the gateway with each model request. This is supported only for first-party OpenAI inference: the gateway must send model requests to `https://chatgpt.com/backend-api/codex`, so use it only with a gateway your organization trusts and that redacts credentials from logs. To keep the gateway token in `Authorization` (CLI 0.178.0 or later), first set `requires_openai_auth = true` and remove any `env_key`, `experimental_bearer_token`, and provider `auth` settings. Then put this line inside the `[model_providers.enterprise-gateway.gateway_oauth]` table itself, before any `credential_export` subtable header, replacing an existing `delivery` line:
 
 ```toml
 # Authorization: Bearer <gateway token>
