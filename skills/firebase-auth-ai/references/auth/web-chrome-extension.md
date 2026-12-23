@@ -173,7 +173,7 @@ function handleChromeMessages(message, sender, sendResponse) {
 
 #### 4. Set it up from the service worker
 
-Adapted (not in the official docs): remove the unused `getAuth` import, which collides with the `getAuth` function declared below, and declare the `creating` variable that the code uses.
+Adapted (not in the official docs): remove the unused `getAuth` import, which collides with the `getAuth` function declared below, and declare the `creating` variable that the code uses. Also don't log the authentication result, and log only the error code.
 
 ```javascript
 const OFFSCREEN_DOCUMENT_PATH = '/offscreen.html';
@@ -233,17 +233,13 @@ async function firebaseAuth() {
   await setupOffscreenDocument(OFFSCREEN_DOCUMENT_PATH);
 
   const auth = await getAuth()
-    .then((auth) => {
-      console.log('User Authenticated', auth);
-      return auth;
-    })
     .catch(err => {
       if (err.code === 'auth/operation-not-allowed') {
         console.error('You must enable an OAuth provider in the Firebase' +
                       ' console in order to use signInWithPopup. This sample' +
                       ' uses Google by default.');
       } else {
-        console.error(err);
+        console.error(err.code);
         return err;
       }
     })
@@ -267,7 +263,8 @@ Calling `firebaseAuth()` in the service worker creates the offscreen document, l
 - Source: https://firebase.google.com/docs/auth/web/chrome-extension (retrieved 2026-12-23)
 - `CHROME_EXTENSION_ID` and `https://example.com/signInWithPopupExample` are placeholders.
 - Enable every provider that you use in the Firebase console; `auth/operation-not-allowed` means none is enabled for the flow.
-- The result posted to the extension contains user data and tokens. Don't post it to `*`. The official service worker sample logs it with `console.log('User Authenticated', auth)`; remove that line in production.
+- The result posted to the extension contains user data and tokens. Don't post it to `*`. Don't log it either.
+- Adapted: the official service worker sample logs the whole authentication result and error object; the result log is removed and only `err.code` is logged.
 - Adapted: the official iframe script acts on any `message` event and replies to whatever origin embedded the page, and the offscreen script does not check the sender. Both now verify the origin and source.
 - Adapted: the official manifest is not valid JSON without the colon, and the official service worker script has a duplicate `getAuth` declaration and assigns the undeclared `creating` variable.
 

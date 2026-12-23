@@ -8,7 +8,7 @@ Customize the account management emails (address verification, password reset, e
 
 ## Signature / Usage
 
-To handle the emails on your own server, set a custom action URL (**Customize action URL** on a template). It applies to all templates, and Firebase appends query parameters such as `mode`, `oobCode`, `apiKey`, `continueUrl`, and `lang`:
+To handle the emails on your own server, set a custom action URL (**Customize action URL** on a template). It applies to all templates, and Firebase appends query parameters such as `mode`, `oobCode`, `apiKey`, `continueUrl`, and `lang` (the example URL does not show `continueUrl`):
 
 Adapted (not in the official docs): remove the stray trailing backtick.
 

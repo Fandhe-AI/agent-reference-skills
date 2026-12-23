@@ -43,12 +43,14 @@ firebase auth:export ACCOUNT_FILE --format=FILE_FORMAT
 
 ### JSON file format
 
+Adapted (not in the official docs): add the two missing commas.
+
 ```text
 {
   "users": [
     {
       "localId": UID,
-      "email": EMAIL_ADDRESS
+      "email": EMAIL_ADDRESS,
       "emailVerified": EMAIL_VERIFIED,
       "passwordHash": BASE64_ENCODED_PASSWORD_HASH,
       "salt": BASE64_ENCODED_PASSWORD_SALT,
@@ -56,7 +58,7 @@ firebase auth:export ACCOUNT_FILE --format=FILE_FORMAT
       "photoUrl": PHOTO_URL,
       "createdAt": CREATED_AT_IN_MILLIS,
       "lastSignedInAt": LAST_SIGNEDIN_AT_IN_MILLIS,
-      "phoneNumber": PHONE_NUMBER
+      "phoneNumber": PHONE_NUMBER,
       "providerUserInfo": [
         {
           "providerId": PROVIDER_ID,
@@ -114,7 +116,7 @@ CSV columns, in order:
 - `SCRYPT` is Firebase's modified scrypt and `STANDARD_SCRYPT` is the standard algorithm. Specify `SCRYPT` when migrating between Firebase projects.
 - `auth:export` exports only scrypt password hashes; other accounts have empty `passwordHash` and `salt`. Imported users are re-hashed with scrypt when they first sign in.
 - `auth:export` writes standard Base64, while the Admin SDK `listUsers` returns URL-safe Base64. Before importing `listUsers` data, use a CLI version that accepts URL-safe Base64 or convert `-` to `+` and `_` to `/`.
-- The JSON block shows the format, not a valid file: the placeholders need values, and the official block omits commas after `EMAIL_ADDRESS` and after `PHONE_NUMBER`.
+- The JSON block shows the format, not a valid file: the placeholders need values, and this page adds the commas that the official block omits after `EMAIL_ADDRESS` and after `PHONE_NUMBER`.
 - You can also import users with the [Admin SDK](./admin-import-users.md), without intermediate files.
 
 ## Related

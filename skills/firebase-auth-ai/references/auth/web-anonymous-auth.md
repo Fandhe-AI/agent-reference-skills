@@ -68,6 +68,8 @@ import { EmailAuthProvider } from "firebase/auth";
 const credential = EmailAuthProvider.credential(email, password);
 ```
 
+Adapted (not in the official docs): don't log the user object, and log only the error code.
+
 ```javascript
 import { getAuth, linkWithCredential } from "firebase/auth";
 
@@ -75,9 +77,9 @@ const auth = getAuth();
 linkWithCredential(auth.currentUser, credential)
   .then((usercred) => {
     const user = usercred.user;
-    console.log("Anonymous account successfully upgraded", user);
+    // Anonymous account upgraded.
   }).catch((error) => {
-    console.log("Error upgrading anonymous account", error);
+    console.log("Error upgrading anonymous account", error.code);
   });
 ```
 
@@ -95,6 +97,7 @@ linkWithCredential(auth.currentUser, credential)
 - Firebase limits new email/password and anonymous sign-ups from the same IP address in a short period. Temporary quota changes can be requested in the console.
 - Automatic clean-up of anonymous accounts older than 30 days requires upgrading to [Firebase Authentication with Identity Platform](https://firebase.google.com/docs/auth#identity-platform). With it enabled, anonymous authentication does not count toward usage limits or billing quotas. Accounts created before enabling become eligible 30 days after enabling; turning it off does not cancel already scheduled deletions; linked ("upgraded") accounts are not deleted.
 - Linking also works for any two accounts: [account linking](./web-account-linking.md)
+- Adapted: the official upgrade example logs the user object and the whole error. These can carry ID, refresh, or provider tokens, so only `error.code` is logged.
 
 ## Related
 

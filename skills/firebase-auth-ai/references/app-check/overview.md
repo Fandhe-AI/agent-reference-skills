@@ -16,19 +16,13 @@ A protected service accepts only requests that carry a current, valid App Check 
 
 For Cloud Functions, enforcement is a runtime option of a callable function.
 
-Snippet taken from <https://firebase.google.com/docs/app-check/cloud-functions>.
+Snippet excerpted and condensed from <https://firebase.google.com/docs/app-check/cloud-functions>.
 
 ```javascript
-const { onCall } = require("firebase-functions/v2/https");
-
 exports.yourV2CallableFunction = onCall(
-  {
-enforceAppCheck: true, // Reject requests with missing or invalid App Check tokens.
-},
+  { enforceAppCheck: true },
   (request) => {
-    // request.app contains data from App Check, including the app ID.
     // Your function logic follows.
-    ...
   }
 );
 ```

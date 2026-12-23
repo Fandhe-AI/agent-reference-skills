@@ -10,22 +10,11 @@ Frequency and account limits of Firebase Authentication operations. If you need 
 
 Operations such as sending phone verification codes are subject to these limits.
 
-Snippet taken from <https://firebase.google.com/docs/auth/web/phone-auth>.
+Snippet excerpted from <https://firebase.google.com/docs/auth/web/phone-auth>: each call requests a verification SMS, which counts toward the SMS limits below.
 
 ```javascript
-import { getAuth, signInWithPhoneNumber } from "firebase/auth";
-
-const phoneNumber = getPhoneNumberFromUserInput();
-const appVerifier = window.recaptchaVerifier;
-
-const auth = getAuth();
 signInWithPhoneNumber(auth, phoneNumber, appVerifier)
-    .then((confirmationResult) => {
-      // SMS sent. Prompt user to type the code from the message, then sign the
-      // user in with confirmationResult.confirm(code).
-      window.confirmationResult = confirmationResult;
-      // ...
-    }).catch((error) => {
+    .catch((error) => {
       // Error; SMS not sent
       // ...
     });

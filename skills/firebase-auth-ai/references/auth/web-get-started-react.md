@@ -93,6 +93,8 @@ export function AuthProvider({ children }) {
 
 `src/App.jsx`:
 
+Adapted (not in the official docs): log only the error code.
+
 ```jsx
 import { useState } from 'react';
 import {
@@ -126,7 +128,7 @@ function AuthForm() {
     try {
       await authFn(auth, data.get('email'), data.get('password'));
     } catch (err) {
-      console.error(err);
+      console.error(err.code);
       setError(ERRORS[err.code] ?? 'Authentication failed. Try again.');
     } finally {
       setSubmitting(false);
@@ -242,6 +244,7 @@ firebase deploy --only hosting
 - The `auth/invalid-credential` error message works with email enumeration protection, which is enabled by default in new projects.
 - The commands install the latest `firebase-tools` and Vite template; the versions this skill was verified against are listed in the skill's `SKILL.md`.
 - Firebase automatically authorizes the default `web.app` and `firebaseapp.com` domains.
+- Adapted: the official sign-up / sign-in handler logs the whole error object, which can carry account data or credentials; only `err.code` is logged.
 
 ## Related
 

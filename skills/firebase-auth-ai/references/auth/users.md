@@ -10,23 +10,12 @@ A user object represents an account that has signed up for an app in your projec
 
 Read the basic profile properties from the current user (Web).
 
-Snippet taken from <https://firebase.google.com/docs/auth/web/manage-users>.
+Snippet excerpted and condensed from <https://firebase.google.com/docs/auth/web/manage-users>.
 
 ```javascript
-import { getAuth } from "firebase/auth";
-
-const auth = getAuth();
-const user = auth.currentUser;
+const user = getAuth().currentUser;
 if (user !== null) {
-  // The user object has basic properties such as display name, email, etc.
-  const displayName = user.displayName;
-  const email = user.email;
-  const photoURL = user.photoURL;
-  const emailVerified = user.emailVerified;
-
-  // The user's ID, unique to the Firebase project. Do NOT use
-  // this value to authenticate with your backend server, if
-  // you have one. Use User.getToken() instead.
+  // The user's ID, unique to the Firebase project.
   const uid = user.uid;
 }
 ```

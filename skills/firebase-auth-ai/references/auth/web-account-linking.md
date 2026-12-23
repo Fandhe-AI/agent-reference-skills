@@ -70,6 +70,8 @@ getRedirectResult(auth).then((result) => {
 
 Linking fails if the credential already belongs to another user. Merge the accounts and their data as your app requires:
 
+Adapted (not in the official docs): don't log the sign-in result, and log only the error code.
+
 ```javascript
 import { getAuth, signInWithCredential, deleteUser } from "firebase/auth";
 
@@ -87,7 +89,6 @@ const prevUserData = repo.get(prevUser);
 try {
   // Sign in user with the account you want to link to
   const result = await signInWithCredential(auth, newCredential);
-  console.log("Sign In Success", result);
   const currentUser = result.user;
   const currentUserData = repo.get(currentUser);
 
@@ -102,7 +103,7 @@ try {
   await deleteUser(prevUser);
   repo.delete(prevUser);
 } catch (error) {
-  console.log("Sign In Error", error);
+  console.log("Sign In Error", error.code);
 }
 ```
 
@@ -114,6 +115,8 @@ import { EmailAuthProvider } from "firebase/auth";
 const credential = EmailAuthProvider.credential(email, password);
 ```
 
+Adapted (not in the official docs): don't log the user object, and log only the error code.
+
 ```javascript
 import { getAuth, linkWithCredential } from "firebase/auth";
 
@@ -121,9 +124,9 @@ const auth = getAuth();
 linkWithCredential(auth.currentUser, credential)
   .then((usercred) => {
     const user = usercred.user;
-    console.log("Account linking success", user);
+    // Account linking succeeded.
   }).catch((error) => {
-    console.log("Account linking error", error);
+    console.log("Account linking error", error.code);
   });
 ```
 
@@ -160,6 +163,7 @@ unlink(auth.currentUser, providerId).then(() => {
 - Follow the [redirect best practices](./web-redirect-best-practices.md) when using `linkWithRedirect`.
 - Adapted: `getRedirectResult` resolves to `null` when no redirect took place (<https://firebase.google.com/docs/reference/js/auth#getredirectresult_c35dc1f>).
 - See [verified email addresses](./users.md) if linking accounts causes errors.
+- Adapted: the official examples log the sign-in result, the user object, and the whole error. These can carry ID, refresh, or provider tokens, so they are removed from the logs and only `error.code` is logged.
 
 ## Related
 

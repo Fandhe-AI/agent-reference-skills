@@ -25,12 +25,16 @@ const auth = getAuth();
 signInWithRedirect(auth, provider);
 ```
 
+Adapted (not in the official docs): return early when there is no redirect result.
+
 ```javascript
 import { getAuth, getRedirectResult, SAMLAuthProvider } from "firebase/auth";
 
 const auth = getAuth();
 getRedirectResult(auth)
   .then((result) => {
+    if (result === null) return;
+
     // User is signed in.
 
     // Provider data available using getAdditionalUserInfo()
@@ -81,6 +85,7 @@ The ID token and `UserInfo` contain the email address only if the identity provi
 - A comment mentions `result.additionalUserInfo.profile`. The modular `UserCredential` has no such property; use `getAdditionalUserInfo(result)`, or read the ID token from `result.user.getIdToken()`.
 - The same pattern links a SAML provider (`linkWithPopup`, `linkWithRedirect`) and re-authenticates a user.
 - Verify the ID token on your server before trusting SAML attributes (see [verify ID tokens](./admin-verify-id-tokens.md)).
+- Adapted: `getRedirectResult` resolves to `null` when no redirect sign-in took place (<https://firebase.google.com/docs/reference/js/auth#getredirectresult_c35dc1f>).
 
 ## Related
 
