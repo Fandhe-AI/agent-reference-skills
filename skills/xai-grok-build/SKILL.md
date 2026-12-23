@@ -20,7 +20,7 @@ xAI の AI コーディングエージェント Grok Build のリファレンス
 - `grok` CLI の版数は `references/terminal-ui/whats-new.md` に記載が無い。版数は推測せず、各ページの原文に従う
 - Grok Build SDK（`@cursor/sdk` / `cursor-sdk`）は `references/sdk-api/sdk-changelog.md` に 1.0.20 から 1.5.4（Dec 3, 2026）の記載がある
 - Agent SDK（`@grok/agent-sdk`）の変更履歴は `references/agent-sdk/changelog.md`（0.8.7 まで。2026-12-23 追補）
-- **追従の状況**（2026-12-23）: Agent SDK の 0.8.x で変わった主なページ（OpenTelemetry・memory・sessions・channels・hooks・HTTP API・evals・deployment・cloud agents・webhooks・per-user connections・connections など）は公式の 2026-12-23 時点へ更新し、hosted results・egress IPs・Origin・Linear の 4 ページを追加した。別の更新で、未収録だった 24 ページ（Origin CI・gt CLI・Claude Opus 5.6 / Sonnet 5.6・GPT-6.3 Astra・Muse Ember 1.1 など）を追加した。残りの Agent SDK ページ（Slack・GitHub・Teams・Bitbucket など）と他の既存ページは、各ページの `Source:` の取得日時点。Origin API のページは `api-endpoints.md`・`api-scopes.md` の注記以外は未追従で、`references/origin/api-changelog.md` を確認する
+- **追従の状況**（2026-12-23）: Agent SDK の各ページ（0.8.x の変更を含む）、Origin API の操作索引、Cloud Agents API の 8 ページ、キー割り当て、OTel wire、未収録だった 24 ページ、hosted results・egress IPs・Origin・Linear の 4 ページは公式の 2026-12-23 時点。quickstart・evals など意図的に改変・省略した内容を持つページと、上記以外のページは、各ページの `Source:` の取得日時点の要約。Origin API のエンドポイント別の本文は収録せず、変更は `references/origin/api-changelog.md` を確認する
 
 ## 収録範囲と対象外
 
