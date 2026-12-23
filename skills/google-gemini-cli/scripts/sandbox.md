@@ -119,12 +119,13 @@ gemini -s -p "run shell command: mount | grep workspace"
 
 ## Notes
 
+- The default container sandbox image includes Node.js 22 without global `npm` / `npx`; `npx`-based MCP servers and `npm` commands need a custom image or a `--build-arg INCLUDE_NPM=true` source build (see the sandbox reference page).
 - Precedence: command flag, then `GEMINI_SANDBOX=true|docker|podman|sandbox-exec|runsc|lxc`, then `tools.sandbox` in `settings.json`.
 - macOS Seatbelt profiles are selected with `SEATBELT_PROFILE`; the default is `permissive-open`.
 - `SANDBOX_FLAGS` can disable container security features such as SELinux labeling; use sparingly.
 - Sandboxing reduces but does not eliminate risk. Automatic `BUILD_SANDBOX` builds require running from source.
 - Gemini CLI's sandbox is separate from the Claude Code, OpenAI Codex, and OpenCode sandboxes.
-- Source: https://geminicli.com/docs/cli/sandbox/ (v0.72.1)
+- Source: https://geminicli.com/docs/cli/sandbox/ (v0.74.1, retrieved 2026-12-23)
 
 ## Related
 

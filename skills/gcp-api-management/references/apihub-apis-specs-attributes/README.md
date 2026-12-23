@@ -6,7 +6,7 @@
 | Manage API versions | Add, list, get, edit and delete API versions | [manage-versions.md](./manage-versions.md) |
 | Manage API specifications | Add, list, get, edit, delete and read specification contents | [manage-specifications.md](./manage-specifications.md) |
 | Validate API specifications | Specification linter add-on (Preview) and custom style guides | [validate-spec.md](./validate-spec.md) |
-| Specification boost | AI-powered specification boost add-on (Preview) | [spec-boost.md](./spec-boost.md) |
+| Specification boost | Boost specifications and generate them from Apigee X traffic (Preview) | [spec-boost.md](./spec-boost.md) |
 | Manage API operations | Create, edit, delete, list and get API operations | [manage-operations.md](./manage-operations.md) |
 | Manage API deployments | Create, link, unlink, edit and delete deployments | [manage-api-deployments.md](./manage-api-deployments.md) |
 | Manage attributes | System and user defined attributes, filtering by attributes | [manage-attributes.md](./manage-attributes.md) |

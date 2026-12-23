@@ -80,7 +80,7 @@ servers:
 | Area | Limitation |
 |---|---|
 | Scopes | Accepted in a security scheme object but not checked or enforced. |
-| API key requirements | No alternative (logical OR) requirements if one scheme is an API key; conjunctions (logical AND) are supported, for example API key plus OAuth2 token. |
+| API key requirements | Alternative (logical OR) requirements with an API key are supported only if every alternative includes an API key; if any alternative includes an OAuth2 scheme, every alternative must also include one (examples below). Conjunctions (logical AND) are supported, for example API key plus OAuth2 token. |
 | OAuth2 requirements | Alternative (logical OR) requirements are supported for different OAuth2 schemes. Conjunctions (logical AND) are not supported unless the additional security requirement is an API key. |
 | Optional security | An empty requirement (`- {}`) makes security optional for an API key; not supported for OAuth. |
 | Security definition validation | A specification that uses a security requirement without a corresponding definition in the `securityDefinitions` section is rejected. |
@@ -90,12 +90,21 @@ servers:
 | Custom port | Custom ports are not allowed in `servers.url`. |
 | YAML aliases | Maximum of 200 YAML alias nodes per submitted OpenAPI document. |
 
+### API key requirement examples
+
+| Security requirement | Result |
+|---|---|
+| `[{api_key: [], firebase: []}, {api_key: [], google_id: []}]` | Supported. |
+| `[{api_key: []}, {firebase: []}]` | Unsupported. API Gateway rejects this configuration. |
+| `[{api_key: [], firebase: []}, {api_key: []}]` | Unsupported. API Gateway accepts this configuration without an error, but requires both an API key and a `firebase` token on every request. |
+
 ## Notes
 
+- OpenAPI 2.0 differs for `[{api_key: []}, {firebase: []}]`: it is accepted without an error and the API key requirement is ignored (see [openapi-limitations.md](./openapi-limitations.md)).
 - The MCP limitations apply "During Public Preview".
 - An empty security requirement (`- {}`) lets callers reach an operation without an API key; unenforced parameters and types mean the backend must validate input.
 - Source inconsistency: the "Security definition validation" row refers to the `securityDefinitions` section, which is the OpenAPI 2.0 name; OpenAPI 3.x documents define schemes under `components.securitySchemes` (as the OpenAPI 3.x extensions page uses for `tools-list` security). The text is kept as the source writes it.
-- Source: https://docs.cloud.google.com/api-gateway/docs/openapi-v3-limitations (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/api-gateway/docs/openapi-v3-limitations (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

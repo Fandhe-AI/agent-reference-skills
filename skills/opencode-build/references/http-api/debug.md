@@ -14,7 +14,7 @@ Heap snapshot and loaded-location management endpoints.
 | GET | `/api/debug/location` | `debug.location.list` | List loaded locations |
 | DELETE | `/api/debug/location` | `debug.location.evict` | Evict a loaded location |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -122,6 +122,7 @@ Dispose the requested location's cached services so its next use boots them fres
 ## Notes
 
 - A heap snapshot can contain credentials, prompts, and file contents; write it only to a directory you control and delete it after use.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

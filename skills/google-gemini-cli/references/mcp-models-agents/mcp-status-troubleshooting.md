@@ -104,7 +104,7 @@ You can also use `gemini mcp list` from your shell to see connection errors for 
 - **Server won't connect** (status `DISCONNECTED`): check `command`, `args`, and `cwd`; test the server command manually; check dependencies; review error messages in the CLI output; verify the CLI can execute the server command.
 - **No tools discovered** (server connects but no tools): verify your server actually registers tools; confirm it implements MCP tool listing correctly; check stderr output for server-side errors; manually test the tool discovery endpoint.
 - **Tools not executing** (discovered but fail during execution): ensure the tool accepts the expected parameters; verify input schemas are valid JSON Schema; check for unhandled exceptions; consider increasing the `timeout` setting.
-- **Sandbox compatibility** (servers fail when sandboxing is enabled): use Docker containers that include all dependencies; ensure server executables are available in the sandbox; configure the sandbox to allow necessary network connections; verify required environment variables are passed through.
+- **Sandbox compatibility** (servers fail when sandboxing is enabled): use Docker containers that include all dependencies; ensure server executables are available in the sandbox (the default container sandbox image includes Node.js 22 without global `npm`/`npx`; if your MCP server uses `npx`, build a custom image with them, see [Using npm or npx inside the container sandbox](../features/sandbox.md#using-npm-or-npx-inside-the-container-sandbox), or invoke the server entrypoint directly with `node`); configure the sandbox to allow necessary network connections; verify required environment variables are passed through.
 
 ### Debugging tips
 
@@ -123,7 +123,7 @@ You can also use `gemini mcp list` from your shell to see connection errors for 
 - The `/mcp` display shows disabled servers as "Disabled" (see the MCP CLI management page).
 - Distinct from MCP status commands in Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
 - Adapted from the official docs: the fence language of the in-session slash command / `@` prompt examples on this page is changed from `bash` to `text` because they are typed into the interactive Gemini CLI session, not a shell.
-- Source: https://geminicli.com/docs/tools/mcp-server (v0.72.1, retrieved 2026-12-07)
+- Source: https://geminicli.com/docs/tools/mcp-server (v0.74.1, retrieved 2026-12-23)
 
 ## Related
 

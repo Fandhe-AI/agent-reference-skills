@@ -43,6 +43,9 @@ if (PushNotificationManager::IsSupported())
 - `Register()` must be called before `Microsoft.Windows.AppLifecycle.AppInstance.GetActivatedEventArgs`.
 - Push notifications require a Microsoft Entra ID (Azure AD) multi-tenant app registration; packaged apps additionally require mapping their Package Family Name to their Azure AppId. Not supported with Microsoft Partner Center identities.
 - WNS Channel URIs expire after 30 days; request a fresh channel on every app launch instead of caching one.
+- A framework-dependent packaged app, including one packaged with external location, declares the Framework dependency statically with `<PackageDependency>`. Establishing the Framework dependency doesn't deploy additional packages such as Singleton.
+- Packaged apps (MSIX or external location) need a COM activator in `Package.appxmanifest` and PFN mapping (requested by email, processed weekly). Truly unpackaged apps need neither but have limited functionality; package identity is required for background delivery and COM activation.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/notifications/push-notifications/push-quickstart (docs commit 9faccce, page ms.date 11/18/2026; fetched 2026-12-23)
 
 ## Related
 
