@@ -264,12 +264,14 @@ private fun FileDialog(
 
 Window and dialog API v2 (`androidx.compose.ui.window.v2`):
 
+Adapted (not in the official docs): `CenteredOnScreen` is replaced with `CenteredInScreenBounds`, its name in Compose Multiplatform 1.13.0.
+
 ```kotlin
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() = application {
     val windowState = rememberWindowState(
         initialBoundsProvider = WindowBoundsProvider(
-            positionProvider = WindowPositionProvider.CenteredOnScreen,
+            positionProvider = WindowPositionProvider.CenteredInScreenBounds,
             sizeProvider = WindowSizeProvider.Fixed(DpSize(400.dp, 200.dp))
         )
     )
@@ -285,6 +287,8 @@ fun main() = application {
 
 Request state changes and observe the actual state (v2):
 
+Adapted (not in the official docs): `CenteredOnScreen` is replaced with `CenteredInScreenBounds`, its name in Compose Multiplatform 1.13.0.
+
 ```kotlin
 windowState.requestScreen { defaultScreen }
 windowState.requestSize(DpSize(1024.dp, 768.dp))
@@ -292,7 +296,7 @@ windowState.requestPosition(DpOffset(100.dp, 100.dp))
 
 windowState.requestBounds(
     WindowBoundsProvider(
-        positionProvider = WindowPositionProvider.CenteredOnScreen,
+        positionProvider = WindowPositionProvider.CenteredInScreenBounds,
         sizeProvider = WindowSizeProvider.Fixed(DpSize(1024.dp, 768.dp))
     )
 )
@@ -319,10 +323,10 @@ Window v2 position providers (`WindowPositionProvider`):
 | --- | --- |
 | `Default` | Applies the operating system's standard cascading behavior. |
 | `Current` | Maintains the current position of the window. |
-| `CenteredOnScreen` | Centers the window within the screen. |
+| `CenteredInScreenBounds` | Centers the window on the screen, ignoring screen insets. |
 | `CenteredInParentWindow` | Centers the window within its parent window. |
 | `Absolute()` | Places the window starting corner at specified `x` and `y` coordinates. |
-| `AlignedToScreen()` | Aligns the window relative to the screen; optional `offset` (for example `alignment = Alignment.Center, offset = DpOffset(x = 16.dp, y = 16.dp)`). |
+| `AlignedToScreenAvailableBounds()` | Aligns the window within the screen's available bounds (excluding insets); optional `offset` (for example `alignment = Alignment.Center, offset = DpOffset(x = 16.dp, y = 16.dp)`). |
 | `AlignedToParentWindow()` | Anchors the window to the parent window, typically for dialogs (`anchor = Alignment.TopStart, alignment = Alignment.Center`). |
 
 Window v2 size providers (`WindowSizeProvider`):
@@ -342,6 +346,7 @@ Window v2 size providers (`WindowSizeProvider`):
 - Setting one or both dimensions to `Dp.Unspecified` makes Compose Multiplatform adjust the initial window size to fit the content.
 - `WindowDraggableArea()` works only inside `singleWindowApplication()`, `Window()`, and `DialogWindow()` (or a `WindowScope` receiver).
 - A transparent window must be undecorated because a transparent window cannot be decorated.
+- Renamed in Compose Multiplatform 1.13.0: `CenteredOnScreen` is now `CenteredInScreenBounds` and `AlignedToScreen` is now `AlignedToScreenAvailableBounds`; the official windows-management page still uses the old names. The new centering ignores system insets; to keep the previous placement use `WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)`. Sources: https://github.com/JetBrains/compose-multiplatform/releases/tag/v1.13.0 and https://github.com/JetBrains/compose-multiplatform-core/blob/v1.13.0/compose/ui/ui/src/desktopMain/kotlin/androidx/compose/ui/window/v2/WindowGeometryProviders.desktop.kt
 - By default, closing the window exits the application; intercept `onCloseRequest` to change that.
 - `DialogWindow()` is a separate OS-level window with its own title bar; for overlay UI inside the current window (dropdowns, tooltips, custom overlays) use the multiplatform `Popup()` composable.
 - Distance line: top-level windows here are Compose for Desktop (JVM/Swing) windows. Native Windows windowing (AppWindow, WinUI) belongs to windows-winui-ui and native macOS windows (NSWindow) to apple-appkit.
