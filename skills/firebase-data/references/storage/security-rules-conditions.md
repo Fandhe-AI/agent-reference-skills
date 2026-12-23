@@ -59,12 +59,14 @@ service firebase.storage {
 
 Members of a club:
 
+Adapted (not in the official docs): the missing semicolon after the condition is added.
+
 ```
 service firebase.storage {
   match /b/{bucket}/o {
     match /users/{club}/files/{fileId} {
       allow read: if club in
-        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.memberships
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.memberships;
     }
   }
 }
@@ -72,12 +74,14 @@ service firebase.storage {
 
 Friends of a user:
 
+Adapted (not in the official docs): the missing semicolon after the condition is added.
+
 ```
 service firebase.storage {
   match /b/{bucket}/o {
     match /users/{userId}/photos/{fileId} {
       allow read: if
-        firestore.exists(/databases/(default)/documents/users/$(userId)/friends/$(request.auth.uid))
+        firestore.exists(/databases/(default)/documents/users/$(userId)/friends/$(request.auth.uid));
     }
   }
 }
@@ -108,11 +112,13 @@ service firebase.storage {
 
 | `request` property | Meaning |
 | --- | --- |
-| `auth` | `uid` and `token` of the user, or `null` |
-| `params` | Query parameters |
-| `path` | Path of the request |
-| `resource` | New file metadata; only on writes |
-| `time` | Server time |
+| `request.auth` | `uid` and `token` of the user, or `null` |
+| `request.params` | Query parameters |
+| `request.path` | Path of the request |
+| `request.resource` | Metadata of the file being uploaded; only on writes |
+| `request.time` | Server time |
+
+`resource` is the file that already exists in the bucket. `request.resource` has the same properties, except where noted:
 
 | `resource` property | Type |
 | --- | --- |

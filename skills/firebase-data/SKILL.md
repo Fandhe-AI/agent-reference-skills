@@ -1,10 +1,10 @@
 ---
 name: firebase-data
 description: >
-  Firebase データ系リファレンス。Cloud Firestore・Realtime Database(RTDB)・Cloud Storage・SQL Connect(Data Connect)・Security Rules を Web SDK(modular)・Admin SDK(Node.js)・CLI から使う。
-  setDoc / getDocs / onSnapshot、onValue / push / .indexOn、uploadBytes / getDownloadURL、GraphQL の @auth / @table、
-  match / allow / request.auth、rules-unit-testing、Cloud Functions トリガー
-  (onDocumentWritten / onObjectFinalized)、ベクトル検索。
+  Firebase データ系。Firestore・Realtime Database(RTDB)・Cloud Storage・SQL Connect(Data Connect)・Security Rules を Web SDK(modular)・Admin SDK(Node.js)・REST・CLI で使う。
+  setDoc / onSnapshot / where / runTransaction、onValue / push / onDisconnect / .indexOn、uploadBytes / getDownloadURL、
+  GraphQL @auth、request.auth、rules-unit-testing、onDocumentWritten / onValueWritten / onObjectFinalized、
+  索引、料金、集計、プレゼンス、findNearest。
 user-invocable: false
 ---
 
@@ -81,6 +81,7 @@ references/
 | RTDB の制限・料金・監視・分割・バックアップ | database | [README](references/database/README.md)（`usage-*` / backups） |
 | RTDB の Cloud Functions トリガー | database | [README](references/database/README.md)（extend-with-functions） |
 | RTDB の FAQ・監査ログ | database | [README](references/database/README.md)（faq-and-troubleshooting / cloud-audit-logs） |
+| Storage の概要・バケット名・ロケーション・無料枠 | storage | [README](references/storage/README.md)（overview） |
 | ファイルのアップロード・取得・一覧・削除(Web) | storage | [README](references/storage/README.md)（`web-*`） |
 | バケットをサーバーや gcloud から操作・自動削除・版管理 | storage | [README](references/storage/README.md)（admin-start / gcp-integration） |
 | Storage の Security Rules | storage | [README](references/storage/README.md)（`security*`） |
