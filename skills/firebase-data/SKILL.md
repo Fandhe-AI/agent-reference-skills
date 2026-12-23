@@ -45,7 +45,12 @@ references/
     gcp-integration.md / monitor-storage.md / extend-with-functions.md / custom-constraints.md / faq-and-troubleshooting.md
   sql-connect/
     README.md                         索引
-    overview.md / admin-sdk.md / authorization-and-security.md / cel-reference.md / configuration-reference.md
+    overview.md / quickstart.md / schemas-guide.md / queries-guide-1.md / queries-guide-2.md / mutations-guide.md / native-sql.md
+    web-sdk.md / realtime.md / admin-sdk.md / data-seeding-bulk-operations.md
+    authorization-and-security.md / cel-reference.md / iam-configuration.md / cloud-audit-logs.md
+    solutions-full-text-search.md / solutions-vector-similarity-search.md / custom-resolvers.md / extend-data-connect-with-functions.md
+    configuration-reference.md / cli-reference.md / data-connect-emulator-suite.md / manage-schemas-and-connectors.md
+    manage-services-and-databases.md / pricing.md / ai-assistance.md
   rules/
     README.md                         索引
     overview.md / get-started.md / basics.md / rules-language.md / rules-behavior.md / rules-and-auth.md
@@ -87,9 +92,15 @@ references/
 | Storage の Security Rules | storage | [README](references/storage/README.md)（`security*`） |
 | Storage の Cloud Functions トリガー | storage | [README](references/storage/README.md)（extend-with-functions） |
 | Storage の監視・組織ポリシー・Blaze 必須化とエラー | storage | [README](references/storage/README.md)（monitor-storage / custom-constraints / faq-and-troubleshooting） |
-| SQL Connect の概要・設定ファイル | sql-connect | [README](references/sql-connect/README.md)（overview / configuration-reference） |
+| SQL Connect の概要・始め方・設定ファイル | sql-connect | [README](references/sql-connect/README.md)（overview / quickstart / configuration-reference） |
+| SQL Connect のスキーマ・クエリ・ミューテーション | sql-connect | [README](references/sql-connect/README.md)（schemas-guide / `queries-guide-*` / mutations-guide / native-sql） |
+| SQL Connect を Web アプリから使う・リアルタイム更新 | sql-connect | [README](references/sql-connect/README.md)（web-sdk / realtime） |
+| SQL Connect の全文検索・ベクトル検索 | sql-connect | [README](references/sql-connect/README.md)（`solutions-*`） |
+| SQL Connect を Cloud Functions で拡張 | sql-connect | [README](references/sql-connect/README.md)（custom-resolvers / extend-data-connect-with-functions） |
+| SQL Connect の配備・移行・CLI・エミュレータ | sql-connect | [README](references/sql-connect/README.md)（manage-schemas-and-connectors / cli-reference / data-connect-emulator-suite） |
+| SQL Connect の Cloud SQL・IAM・料金・監査ログ | sql-connect | [README](references/sql-connect/README.md)（manage-services-and-databases / iam-configuration / pricing / cloud-audit-logs） |
 | SQL Connect の認可と式 | sql-connect | [README](references/sql-connect/README.md)（authorization-and-security / cel-reference） |
-| SQL Connect をサーバーから操作 | sql-connect | [README](references/sql-connect/README.md)（admin-sdk） |
+| SQL Connect をサーバーから操作 | sql-connect | [README](references/sql-connect/README.md)（admin-sdk / data-seeding-bulk-operations） |
 | Rules の言語と挙動・基本形 | rules | [README](references/rules/README.md)（overview / rules-language / rules-behavior / basics） |
 | 認証連携・データ検証・危険な設定 | rules | [README](references/rules/README.md)（rules-and-auth / data-validation / insecure-rules） |
 | Rules の管理とデプロイ | rules | [README](references/rules/README.md)（get-started / manage-deploy） |
@@ -107,7 +118,7 @@ references/
 ## 対象外
 
 - Apple / Android / Flutter / Unity / C++ の専用ページと言語タブ、Node.js 以外のサーバー言語のコード例。
-- SQL Connect の残りのページ（スキーマ・クエリ・ミューテーション・Web SDK など）と、Security Rules の型・関数リファレンスは未収録。
+- SQL Connect の索引・トラブルシューティングと、Security Rules の型・関数リファレンスは未収録。
 
 ## 鮮度・ライセンス
 
