@@ -160,15 +160,15 @@ node --import consumer.inst.otlp.js consumer.js
 
 ## トレースの構造
 
-Producer の `addBulk` スパンがルートとなり、5つのジョブが追加されます。Consumer 側では concurrency が5以上なので全ジョブが同時に処理されます。初回失敗後、backoff delay を経てリトライされ、最終的に完了します:
+Producer の `addBulk myQueue` スパンがルートとなり、5つのジョブが追加されます。Consumer 側では concurrency が5以上なので全ジョブが同時に処理されます。初回失敗後、backoff delay を経てリトライされ、最終的に完了します:
 
 ```
-├─ myQueue.addBulk (PRODUCER)
-│  ├─ myQueue.myJob 0 (CONSUMER) - fail → delay → process → complete
-│  ├─ myQueue.myJob 1 (CONSUMER) - fail → delay → process → complete
-│  ├─ myQueue.myJob 2 (CONSUMER) - fail → delay → process → complete
-│  ├─ myQueue.myJob 3 (CONSUMER) - fail → delay → process → complete
-│  └─ myQueue.myJob 4 (CONSUMER) - fail → delay → process → complete
+addBulk myQueue (PRODUCER)
+├─ job 0: process myQueue (CONSUMER) - fail → delay myQueue → process myQueue → complete
+├─ job 1: process myQueue (CONSUMER) - fail → delay myQueue → process myQueue → complete
+├─ job 2: process myQueue (CONSUMER) - fail → delay myQueue → process myQueue → complete
+├─ job 3: process myQueue (CONSUMER) - fail → delay myQueue → process myQueue → complete
+└─ job 4: process myQueue (CONSUMER) - fail → delay myQueue → process myQueue → complete
 ```
 
 ## 注意点

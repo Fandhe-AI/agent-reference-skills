@@ -6,7 +6,7 @@ An overview of how BullMQ is implemented, from the lifecycle of a job to the bac
 
 A BullMQ job moves through a fixed set of states. It starts in **wait**, **prioritized** or **delayed** (or **waiting-children** if it is the parent of a flow), becomes **active** when a worker picks it up, and ends as **completed** or **failed**. Every transition is atomic, whether the jobs are stored in Redis or in PostgreSQL.
 
-When a job is added to a queue it can be in one of three states:
+When a job is added to a queue with `add` (not as the parent of a flow, see [FlowProducer lifecycle](#flowproducer-lifecycle)) it can be in one of three states:
 
 | State | Description |
 |-------|-------------|

@@ -6,7 +6,7 @@
 
 | Goal | Where | API |
 |------|-------|-----|
-| Enqueue many independent jobs efficiently / atomically | Open source | `Queue.addBulk` ([Adding jobs in bulk](./adding-bulks.md)) |
+| Enqueue many independent jobs efficiently | Open source | `Queue.addBulk` ([Adding jobs in bulk](./adding-bulks.md)) |
 | Enqueue many parent/child trees at once | Open source | `FlowProducer.addBulk` ([Adding flows in bulk](../flows/adding-bulks.md)) |
 | Process many waiting jobs in one worker callback | BullMQ Pro | Pro batches |
 
@@ -114,6 +114,7 @@ const worker = new WorkerPro(
 ## Notes
 
 - Worker `concurrency` runs several jobs in parallel, but each processor call still receives one job. That is not the same as Pro batch processing, where `job.getBatch()` returns up to `batch.size` jobs together.
+- Deviation from source: the official v6.9.1 table says "efficiently / atomically" for `Queue.addBulk`. "atomically" is omitted here because the v6.9.1 adding-bulks page says atomicity depends on the SDK and backend (see [Adding jobs in bulk](./adding-bulks.md)).
 - Prefer `addBulk` (or flows) when each item needs independent retries or per-item failure tracking.
 - Pro batches have different failure and event semantics (a dummy wrapper job, `setAsFailed`, `QueueEventsPro`, `minSize` / `timeout`, group affinity). Read the BullMQ Pro Batches page before enabling them.
 - Whether you used `addBulk`, a single batch job, or Pro batches, live UIs should listen with `QueueEvents` so one process can observe completions and `progress` from every worker.

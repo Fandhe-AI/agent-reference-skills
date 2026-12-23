@@ -2,8 +2,6 @@
 
 BullMQ は 4 つのコアクラスを中心に構築されたジョブキューライブラリである。Queue でジョブを登録し、Worker で処理し、QueueEvents でイベントを監視し、FlowProducer で親子関係のあるワークフローを構築する。
 
-BullMQ is an open source library for running background jobs and message queues on top of Redis or PostgreSQL. One part of your application adds jobs to a queue, and workers, in the same process or in any number of other processes and machines, process them. BullMQ takes care of delivering every job, retrying the ones that fail, and of delays, priorities, rate limits and schedules.
-
 ## コアクラス
 
 ### Queue
