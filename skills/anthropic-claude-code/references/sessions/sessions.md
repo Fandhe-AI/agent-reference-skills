@@ -42,6 +42,10 @@ claude --continue --fork-session  # branch from the CLI
 - Transcripts are stored as JSONL at `~/.claude/projects/<project>/<session-id>.jsonl`. The entry format is internal and can change between releases — use `/export` or the script interfaces (`claude -p --output-format json`, `claude -p --resume`, hook `transcript_path`, or the Agent SDK) instead of parsing JSONL directly.
 - Agent SDK session persistence (mirroring transcripts to S3/Redis/custom backends, resuming across hosts) is a separate topic — see the `anthropic-agent-sdk` skill.
 - `/export <file>` on v2.1.327 or later refuses to overwrite: the file can't already exist. Source: https://code.claude.com/docs/en/sessions (retrieved 2026-12-10)
+- Resuming a running background session also works from inside a session: `/resume` moves the current conversation to the background and attaches to the running one. A prompt starting with `/` or `!`, or sent while the session waits on a question, is not sent. Use `--fork-session` to resume a copy, or `claude stop <id>` and repeat the command to apply your own flags.
+- Flags to pass again on an ordinary resume also include `--tools`, `--allowedTools`, and `--disallowedTools`; don't repeat launch flags when reopening a background session that is still running.
+- When `claude -p` with `--resume` / `--continue` stops with a `This session was started with` message, `--allow-account-switch` continues on the current sign-in (v2.1.341+).
+- Source: https://code.claude.com/docs/en/sessions.md (retrieved 2026-12-23; only the items above that changed were re-checked, so `last verified` is unchanged)
 
 ## Related
 
