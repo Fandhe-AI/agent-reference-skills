@@ -8,7 +8,7 @@ The `media_resolution` parameter controls how the Gemini API processes images, v
 
 ## Signature / Usage
 
-Per-content-item resolution (Gemini 3 only), Python:
+Per-content-item resolution (Gemini 4 and Gemini 3 models), Python:
 
 ```python
 from google import genai
@@ -18,7 +18,7 @@ client = genai.Client()
 myfile = client.files.upload(file="path/to/image.jpg")
 
 interaction = client.interactions.create(
-    model="gemini-3.8-flash",
+    model="gemini-helium",
     input=[
         {"type": "text", "text": "Describe this image:"},
         {
@@ -46,7 +46,7 @@ async function main() {
   });
 
   const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-helium",
     input: [
       { type: "text", text: "Describe this image:" },
       {
@@ -70,8 +70,9 @@ REST:
 curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
+  -H "Api-Revision: 2026-05-20" \
   -d '{
-    "model": "gemini-3.8-flash",
+    "model": "gemini-helium",
     "input": [
       {"type": "text", "text": "Describe this image:"},
       {
@@ -90,13 +91,13 @@ Available resolution values:
 
 | Value | Description |
 |---|---|
-| `unspecified` | The default setting. The token count for this level varies significantly between Gemini 3 and earlier Gemini models. |
+| `unspecified` | The default setting. The token count for this level varies significantly between Gemini 4/3 and earlier Gemini models. |
 | `low` | Lower token count, faster processing and lower cost, but less detail. |
 | `medium` | A balance between detail, cost, and latency. |
 | `high` | Higher token count, more detail, at the expense of increased latency and cost. |
 | `ultra_high` | (Per content item only) Highest token count, required for specific use cases such as computer use. |
 
-Approximate token counts, Gemini 3 models:
+Approximate token counts, Gemini 4 and Gemini 3 models:
 
 | MediaResolution | Image | Video | Audio | PDF |
 |---|---|---|---|---|
@@ -118,15 +119,15 @@ Recommended settings:
 
 ## Notes
 
-- Setting `resolution` on individual content items is exclusive to Gemini 3 models; levels can be mixed in a single request (for example `high` for a complex diagram and `low` for a simple contextual image).
+- Setting `resolution` on individual content items is supported on Gemini 4 and Gemini 3 models; levels can be mixed in a single request (for example `high` for a complex diagram and `low` for a simple contextual image).
 - Exact token counts depend on both the media type and the model version. `high` provides the optimal performance for most use cases. Always test the impact of different settings.
 - `ultra_high` is only available for per content item setting; recommended for computer use or where testing shows a clear enhancement over `high`.
 - Relationship with video processing: `media_resolution` controls the resolution of each frame (tokens per frame); `processing` / `media_processing` controls which content from the video is loaded into context. Both can be set on the same video input (for example agentic processing with low media resolution).
-- The source JS upload example uses `config.mime_type`; changed to `mimeType`, the upload config field used by other official examples and the JS SDK.
-- In the Interactions OpenAPI the `MediaResolution` enum is `low` / `medium` / `high` / `ultra_high`; `unspecified` in the tables above means omitting the `resolution` field. Only `ImageContent` and `VideoContent` carry a `resolution` field; the PDF and Audio columns are the page's stated token counts, not a per-item setting. In the Interactions API the per-item field is `resolution`; `media_resolution` is the name of the setting.
-- The fixed rates on other pages (audio 32 tokens/s, 258 tokens per image or PDF page, 66/258 tokens per video frame) differ from the Gemini 3 figures above; the source pages do not reconcile them. Treat these figures as Gemini 3 specific.
-- Page also has Java and Go examples; not reproduced here.
-- API availability: Interactions API (per-content-item `resolution`). Docs fetched 2026-10-16.
+- In the Interactions OpenAPI the `MediaResolution` enum is `low` / `medium` / `high` / `ultra_high`; `unspecified` in the tables above means omitting the `resolution` field. `ImageContent`, `VideoContent` and `DocumentContent` carry a `resolution` field; audio has none. In the Interactions API the per-item field is `resolution`; `media_resolution` is the name of the setting.
+- Some other pages give different fixed rates (audio 32 tokens/s, 258 tokens per small image or image tile, 66/258 tokens per video frame); the source pages do not reconcile them. For PDFs, the document processing guide gives a flat 258 tokens per page for Gemini 2.5 models only, and the per-level counts above for Gemini 4 and Gemini 3.
+- Page also has Java, Go and C# examples; not reproduced here.
+- API availability: Interactions API (per-content-item `resolution`).
+- Source: https://aistudio.google.com/docs/media-resolution (fetched 2026-12-23).
 
 ## Related
 
