@@ -33,8 +33,8 @@ Ring 5: replace the hand-written loop with the Tool Runner SDK abstraction
 - Ring 3: with multiple independent tools, Claude may return several `tool_use` blocks in one response; iterate all of them (not just the first) and send all corresponding `tool_result` blocks together in a single user message.
 - Ring 4: tools fail (for example a calendar API rejecting too many attendees or a malformed date); send the error message back with `is_error: true` and Claude can retry with corrected input, ask the user, or explain the limitation.
 - Ring 5: define each tool as a function (Python `beta_tool`, schema derived from the signature), pass the list to the runner (typescript `client.beta.messages.toolRunner()`, go `client.Beta.Messages.NewToolRunner()`), and read the final message.
-- Tutorial code uses `model="claude-opus-5-5"`; rings 1 and 2 pass `tool_choice={"type": "auto", "disable_parallel_tool_use": True}`, and the tool schema uses nested objects, arrays and optional fields. The API key is read from `ANTHROPIC_API_KEY`.
-- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent (fetched 2026-11-14)
+- Tutorial code uses `model="claude-opus-5-6"`; rings 1 and 2 pass `tool_choice={"type": "auto", "disable_parallel_tool_use": True}`, and the tool schema uses nested objects, arrays and optional fields. The API key is read from `ANTHROPIC_API_KEY`.
+- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent (fetched 2026-11-14) (model, platform or error-code details updated 2026-12-23)
 - Every ring is self-contained and runnable independently, so any ring can be copied into a fresh file without code from earlier rings.
 - The tutorial concludes by replacing the hand-rolled loop with the Tool Runner SDK.
 
