@@ -1,7 +1,7 @@
 ---
 name: aws-amplify
 description: >
-  AWS (Amazon Web Services) の AWS Amplify 系 API。amplify の CreateApp・CreateBranch・StartJob・CreateWebhook・CreateDomainAssociation、amplifybackend (Amplify Admin API) の CreateBackend・CreateBackendAuth・CreateBackendAPI・CloneBackend、amplifyuibuilder (Amplify UI Builder) の CreateComponent・CreateForm・StartCodegenJob。各 operation の IAM アクション・AWS CLI・boto3 行、データ型・エラー型。IAM アクション一覧（amplifygen3 含む）。ガイドは未収録。
+  AWS (Amazon Web Services) の AWS Amplify 系 API。amplify の CreateApp・CreateBranch・StartJob・CreateWebhook・CreateDomainAssociation、amplifybackend (Amplify Admin API) の CreateBackend・CreateBackendAuth・CreateBackendAPI・CloneBackend、amplifyuibuilder (Amplify UI Builder) の CreateComponent・CreateForm・StartCodegenJob。各 operation の IAM アクション・AWS CLI・boto3 行、データ型・エラー型。amplifygen3 のデータ型・エラー型と IAM アクション一覧。ガイドは未収録。
 user-invocable: false
 ---
 
@@ -90,7 +90,7 @@ skills/aws-amplify/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。`models/amplify/service/2017-07-25/amplify-2017-07-25.json` と `models/amplifybackend/service/2020-08-11/amplifybackend-2020-08-11.json`、`models/amplifyuibuilder/service/2021-08-11/amplifyuibuilder-2021-08-11.json`、`models/amplifygen3/` 配下のモデル（版は各ページの `source:`）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。`models/amplify/service/2017-07-25/amplify-2017-07-25.json` と `models/amplifybackend/service/2020-08-11/amplifybackend-2020-08-11.json`、`models/amplifyuibuilder/service/2021-08-11/amplifyuibuilder-2021-08-11.json`、`models/amplifygen3/service/2025-09-18/amplifygen3-2025-09-18.json`
 - IAM アクション・リソース型・condition key（`references/iam-actions/`）と operation の IAM アクション行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_amplify.html`・`list_amplifybackend.html`・`list_amplifygen3.html`・`list_amplifyuibuilder.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - ポリシー例（`iam-actions/` の `amplify.md`・`amplifygen3.md`）: Amplify User Guide（`https://docs.aws.amazon.com/amplify/latest/userguide/`）の `security_iam_id-based-policy-examples` の Markdown twin、取得 2026-12-01（MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `service-2.json` から `xform_name` で導出
