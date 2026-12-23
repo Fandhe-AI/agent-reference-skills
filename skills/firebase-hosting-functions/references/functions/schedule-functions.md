@@ -50,6 +50,8 @@ exports.accountcleanup = onSchedule("every day 00:00", async (event) => {
 });
 ```
 
+`onSchedule` takes a schedule string or a `ScheduleOptions` object (which also accepts the standard 2nd gen options); the options are listed below.
+
 Both Unix Crontab and App Engine syntax are supported by Cloud Scheduler:
 
 ```javascript
@@ -73,8 +75,6 @@ At the scheduled time, the default compute service account invokes the associate
 > **Important:** Do not manually delete or modify the function or scheduler job in the console. Doing this could cause errors in the execution of your scheduled function.
 
 ## Options / Props
-
-`onSchedule` takes a schedule string or a `ScheduleOptions` object (which also accepts the standard 2nd gen options):
 
 | Option | Description |
 |---|---|

@@ -10,7 +10,7 @@ Hosting reserves URLs that begin with `/__`, available when deployed and on a lo
 
 ### SDK scripts
 
-The namespaced SDK is served from `/__/firebase/JS_SDK_VERSION/FIREBASE_SDK_NAME.js`. Load only the libraries that you use, `firebase-app.js` first:
+The namespaced SDK is served from `/__/firebase/JS_SDK_VERSION/FIREBASE_SDK_NAME.js`. Load only the libraries that you use (file names are listed below), `firebase-app.js` first:
 
 ```
 <body>
@@ -58,8 +58,6 @@ Disable navigation fallbacks for the `/__` namespace in Progressive Web Apps. Wi
 In general, do not intercept requests to the double-underscore namespace in your service worker.
 
 ## Options / Props
-
-Libraries at `/__/firebase/8.10.1/<file>`:
 
 | Product | File |
 |---|---|

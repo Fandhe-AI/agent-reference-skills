@@ -154,10 +154,18 @@ Static files in the `public` directory take precedence over rewrites.
 npm install --save cors
 ```
 
-Adapted (not in the official docs): CORS allows only your own origin instead of every origin (`origin: true`).
+Express runs middleware and routes in registration order, so add `cors` after `const app = express();` and before the `app.get` routes of the previous example.
+
+Adapted (not in the official docs): the lines are shown before the routes, and CORS allows only your own origin instead of every origin (`origin: true`).
 ```javascript
+const app = express();
+
 const cors = require('cors')({origin: ['https://example.com']});
 app.use(cors);
+
+app.get('/api', (req, res) => {
+  // ...
+});
 ```
 
 ## Notes
@@ -165,6 +173,7 @@ app.use(cors);
 - `onRequest` functions behind Hosting are public. Authenticate and authorize requests in the function; CORS is not access control.
 - Adapted: the official walk-through imports `firebase-functions/v1`. `pinTag` is rejected for 1st gen functions by `firebase-tools` 16.0.1, and it also rejects `pinTag` for a function that sets `minInstances`.
 - Corrected: the official JSON lacks a comma after `"region"`, and writes `PROFIND` for `PROPFIND`. The official function puts `;` inside a `//` comment, so the statement has no terminator.
+- Corrected: the official step adds `app.use(cors)` to the app without saying where. Placed after the routes of the previous example, which respond without calling `next`, it has no effect on them.
 - Omitted: the official note that Node.js 10 and higher require the Blaze plan, and the warning about Firebase CLI versions older than 7.7.0 creating private functions.
 - Source: https://firebase.google.com/docs/hosting/functions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

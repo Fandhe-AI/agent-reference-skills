@@ -49,19 +49,21 @@ In the console, hover over an earlier entry of the live channel's **Release hist
 firebase hosting:channel:delete CHANNEL_ID
 ```
 
+### Channel commands and deploy targets
+
+Channel commands accept [deploy targets](./multisites.md).
+
 ## Options / Props
 
 | Command | Effect |
 |---|---|
 | `firebase hosting:channel:create CHANNEL_ID` | Creates a preview channel in the ***default*** site without deploying. |
 | `firebase hosting:channel:delete CHANNEL_ID` | Deletes a preview channel (not the live channel). |
-| `firebase hosting:channel:deploy CHANNEL_ID` | Deploys to the preview channel, creating it if needed. |
-| `firebase hosting:channel:list` | Lists all channels, including "live". |
+| `firebase hosting:channel:deploy CHANNEL_ID` | Deploys to the preview channel; if it does not exist, creates it in the ***default*** site first. |
+| `firebase hosting:channel:list` | Lists all channels, including "live", in the ***default*** site. |
 | `firebase hosting:channel:open CHANNEL_ID` | Opens the channel URL. |
 | `firebase hosting:clone SOURCE_SITE_ID:SOURCE_CHANNEL_ID TARGET_SITE_ID:TARGET_CHANNEL_ID` | Clones the latest version of the source channel and deploys it to the target. |
 | `firebase hosting:clone SOURCE_SITE_ID:@VERSION_ID TARGET_SITE_ID:TARGET_CHANNEL_ID` | Clones a specific version (find the ID in the console). |
-
-Channel commands accept [deploy targets](./multisites.md).
 
 ## Notes
 

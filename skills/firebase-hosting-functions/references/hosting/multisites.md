@@ -89,6 +89,10 @@ With one site, an object is enough:
 }
 ```
 
+### Serve and deploy a specific site
+
+`firebase serve --only hosting[:TARGET_NAME]` also serves locally, but `emulators:start` is recommended.
+
 ## Options / Props
 
 | Command | Effect |
@@ -99,8 +103,6 @@ With one site, an object is enough:
 | `firebase hosting:channel:deploy CHANNEL_ID --only TARGET_NAME` | Deploys the specified site to a preview URL |
 | `firebase deploy --only hosting` | Deploys ***all*** sites in `firebase.json` to their live channels |
 | `firebase deploy --only hosting:TARGET_NAME` | Deploys the specified site to its live channel |
-
-`firebase serve --only hosting[:TARGET_NAME]` also serves locally, but `emulators:start` is recommended.
 
 ## Notes
 

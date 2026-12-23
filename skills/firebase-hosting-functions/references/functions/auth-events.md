@@ -51,9 +51,13 @@ A Cloud Functions event is *not* triggered when a user signs in for the first ti
 
 Pass an options object (`AuthOptions`) as the first parameter. With [Identity Platform multi-tenancy](https://cloud.google.com/identity-platform/docs/multi-tenancy), scope the trigger with `tenantId`:
 
-Adapted (not in the official docs): the imports that the snippet needs, including `IS_NOT_TENANT`, are added, and users without an email address are skipped.
+Adapted (not in the official docs): the imports and the secret definition that the snippet needs, including `IS_NOT_TENANT`, are added, and users without an email address are skipped.
 ```javascript
 const {onUserCreated, IS_NOT_TENANT} = require("firebase-functions/identity");
+const {defineSecret} = require("firebase-functions/params");
+const {sendWelcomeEmail} = require("./utils/myEmailService");
+
+const emailApiKey = defineSecret("EMAIL_API_KEY");
 
 /**
  * Sends a welcome email scoped to a specific tenant in Identity Platform.
@@ -93,6 +97,8 @@ exports.sendWelcomeEmailNoTenant = onUserCreated(
 - **Default project (no tenant)**: set `tenantId` to `IS_NOT_TENANT`.
 - **Specific tenant**: provide the full tenant ID string, or a parameterized value (`defineString`).
 - **All tenants and users**: omit `tenantId`.
+
+`onUserCreated` and `onUserDeleted` accept the options below in addition to the standard 2nd gen options.
 
 ### Trigger a function on user deletion
 
@@ -141,8 +147,6 @@ practices in mind:
 - **Use Firebase CLI v15.34.1 or later for local emulation** : When testing 2nd gen Authentication triggers locally with the Firebase Local Emulator Suite, use `firebase-tools` version `15.34.1` or later to ensure the Auth Emulator emits the 2nd gen CloudEvent payload format.
 
 ## Options / Props
-
-Options of `onUserCreated` and `onUserDeleted`, in addition to standard 2nd gen options:
 
 | Option | Description |
 |---|---|

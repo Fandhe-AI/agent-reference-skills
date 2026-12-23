@@ -124,12 +124,13 @@ and Cloud Storage, for cases where the same region is *not* supported:
 | `asia-south2` (Delhi) | `asia-east2` |
 | `australia-southeast2` (Melbourne) | `australia-southeast1` |
 
+### Pricing tiers
+
+Cloud Functions is available with [Tier 1 pricing](https://cloud.google.com/functions/pricing) and [Tier 2 pricing](https://cloud.google.com/functions/pricing); the tables below list the regions of each tier.
+
 ## Options / Props
 
 ### Tier 1 pricing
-
-Cloud Functions is available in the following regions with
-[Tier 1 pricing](https://cloud.google.com/functions/pricing):
 
 | Region | Location | Supported product versions | CO~2~ emissions |
 |---|---|---|---|
@@ -154,9 +155,6 @@ Cloud Functions is available in the following regions with
 | `us-west1` | Oregon | 1st gen, 2nd gen | energy_savings_leaf |
 
 ### Tier 2 pricing
-
-Cloud Functions is available in the following regions with
-[Tier 2 pricing](https://firebase.google.com/functions/pricing):
 
 | Region | Location | Supported product versions | CO~2~ emissions |
 |---|---|---|---|
@@ -184,15 +182,12 @@ Cloud Functions is available in the following regions with
 | `us-west3` | Salt Lake City | 1st gen, 2nd gen |   |
 | `us-west4` | Las Vegas | 1st gen, 2nd gen |   |
 
-Functions in a given region in a given project must have unique (case
-insensitive) names, but functions across regions or across projects may share
-the same name.
-
 ## Notes
 
 - The "Low CO~2~" marker (shown by the official page as an icon) appears as the text `energy_savings_leaf`.
 - The official page is internally inconsistent: the region mapping table lists `europe-west4`, `asia-south1`, `asia-south2`, and `australia-southeast2` as not supported by functions, while the tier tables list all four as supported for 2nd gen. The mapping is kept as published; prefer the same region when the tier tables list it for 2nd gen.
 - Functions in a given region in a given project must have unique (case insensitive) names, but functions in different regions or projects may share a name.
+- Corrected: the official Tier 2 link `https://firebase.google.com/functions/pricing` returns 404 (checked 2026-12-23); the page's Tier 1 link `https://cloud.google.com/functions/pricing` is used for both tiers.
 - `firebaseConfig` in the client snippet is your app configuration object.
 - Source: https://firebase.google.com/docs/functions/locations (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
