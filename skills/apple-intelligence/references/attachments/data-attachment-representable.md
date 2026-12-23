@@ -20,15 +20,15 @@ A `LanguageModel` advertises which content types it accepts through `supportsDat
 
 | Name | Signature | Description |
 |------|-----------|-------------|
-| `init(_:)` | `init(Transcript.DataAttachment) throws` | Rehydrates this content from its transcript representation. Beta. |
-| `transcriptRepresentation` | `var transcriptRepresentation: Transcript.DataAttachment` | The transcript representation of this content. Beta. |
+| `init(_:)` | `init(Transcript.DataAttachment) throws` | Rehydrates this content from its transcript representation. |
+| `transcriptRepresentation` | `var transcriptRepresentation: Transcript.DataAttachment` | The transcript representation of this content. |
 
 ## Notes
 
-- Availability: Beta: iOS 27.2+, iPadOS 27.2+, Mac Catalyst 27.2+, macOS 27.2+, visionOS 27.2+, watchOS 27.2+.
+- Availability: iOS 27.2+, iPadOS 27.2+, Mac Catalyst 27.2+, macOS 27.2+, visionOS 27.2+, watchOS 27.2+.
 - `supportsDataAttachmentType(_:)` is declared as `func supportsDataAttachmentType(UTType) async throws -> Bool` on `LanguageModel`.
 - `Transcript.DataAttachment` exposes `content: Data` and `contentType: UTType`.
-- Source fetched 2026-10-16 (DocC JSON; no version in URL). The page carries no code listing, so the declaration above is the only snippet.
+- Source fetched 2026-12-23 (DocC JSON; no version in URL). The page carries no code listing, so the declaration above is the only snippet.
 
 ## Related
 

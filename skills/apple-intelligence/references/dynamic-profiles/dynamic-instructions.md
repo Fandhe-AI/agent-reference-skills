@@ -1,5 +1,5 @@
 ---
-source: https://developer.apple.com/documentation/foundationmodels/dynamicinstructions, https://developer.apple.com/documentation/foundationmodels/dynamicinstructionsbuilder
+source: https://developer.apple.com/documentation/foundationmodels/dynamicinstructions, https://developer.apple.com/documentation/foundationmodels/dynamicinstructionsbuilder, https://developer.apple.com/documentation/foundationmodels/dynamicinstructions/onactivate(perform:)
 ---
 
 # DynamicInstructions
@@ -34,6 +34,19 @@ struct PresentationInstructions: DynamicInstructions {
 }
 ```
 
+Run an action when instructions become active (iOS 27.2+):
+
+```swift
+struct MyInstructions: DynamicInstructions {
+  var body: some DynamicInstructions {
+    Instructions("You are a helpful assistant.")
+      .onActivate {
+        activeInstructions = "assistant"
+      }
+  }
+}
+```
+
 ### DynamicInstructionsBuilder
 
 ```swift
@@ -52,6 +65,9 @@ A result builder that combines tools and other content into dynamic instructions
 | Body | `associatedtype Body : DynamicInstructions` | The type of dynamic instructions that represent these instructions. |
 | DynamicInstructions.ForEach | `typealias ForEach = DynamicInstructionsForEach` | A shorthand for producing content for each element of a collection. |
 | DynamicInstructions.SessionProperty | `typealias SessionProperty = LanguageModelSession.SessionProperty` | A property wrapper that provides access to a session property within dynamic instructions. |
+| DynamicInstructions.Group | `typealias Group = DynamicInstructionsGroup` | Alias for `DynamicInstructionsGroup` (iOS 27.2+). |
+| onActivate(perform:) | `func onActivate(perform action: sending @escaping @isolated(any) () async -> Void) -> some DynamicInstructions` | Runs an action when these dynamic instructions become active (iOS 27.2+). |
+| onDeactivate(perform:) | `func onDeactivate(perform action: sending @escaping @isolated(any) () async -> Void) -> some DynamicInstructions` | Runs an action when these dynamic instructions become inactive (iOS 27.2+). |
 
 ### DynamicInstructionsBuilder Methods
 
@@ -70,6 +86,9 @@ A result builder that combines tools and other content into dynamic instructions
 - Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, visionOS 27.0+, watchOS 27.0+ (`DynamicInstructions` and `DynamicInstructionsBuilder`).
 - The framework evaluates dynamic instructions before every request to the model, so the body can contain conditional logic that is based on current app state.
 - The builder's supporting types (`EmptyDynamicInstructions`, `ConditionalDynamicInstructions`, `AnyDynamicInstructions`, `TupleDynamicInstructions`) are on the dynamic-instructions-types page.
+- `DynamicInstructions.Group`, `onActivate(perform:)`, and `onDeactivate(perform:)` require iOS 27.2+, iPadOS 27.2+, Mac Catalyst 27.2+, macOS 27.2+, visionOS 27.2+, watchOS 27.2+.
+- Instructions become active when first included in the session's resolved configuration or re-included after being absent, and inactive when no longer included.
+- Source fetched 2026-12-23 (DocC JSON; no version in URL).
 
 ## Related
 
