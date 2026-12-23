@@ -69,10 +69,18 @@ kubb studio permissions
 
 > **警告**: `--allow-write` / `--allow-config-edit` / `--allow-add` / `--allow-update` / `--allow-remove` / `--allow-input-edit` / `--allow-exec` は Studio にローカルのファイル書き込み・設定変更・パッケージ操作・コマンド実行を許可する。信頼できるプロジェクトでのみ付与する。
 
-CI 向けの build と push（`KUBB_TOKEN` はシークレットから渡し、コマンドに直書きしない）:
+`build` と `push` は `KUBB_TOKEN` に入れるキーの種別が異なる（いずれもシークレットから渡し、コマンドに直書きしない）。
+
+build（`KUBB_TOKEN` はプロジェクトの CI トークン）。前提として `@kubb/build` を `kubb` と同じ版で追加する:
 
 ```sh
+npm i -D @kubb/build
 kubb studio build --json
+```
+
+push（`KUBB_TOKEN` は `runner:push` を持つ organization の `api` キー。CI キーは使えない）:
+
+```sh
 kubb studio push ./openapi.yaml --runner "${KUBB_RUNNER_ID}"
 ```
 

@@ -24,6 +24,7 @@ Snippet taken from https://kubb.studio/docs/integrations/mcp
 - AI agents are detected through environment variables such as `AI_AGENT` / `CLAUDECODE` / `CURSOR_AGENT` / `CODEX_SANDBOX` (the source is the `generate` page).
 - Migration (5.20 → 5.40): the former `ai/` list of the Claude Code plugin, `kubb mcp` and the Claude Desktop steps became the table above when 5.32.0 removed them (#4895). The records of the removed pages are [claude.md](./claude.md) / [mcp.md](./mcp.md).
 - Source: https://kubb.dev/docs/5.x/ai (kubb@5.40.0, docs/5.x/ai.md, retrieved 2026-12-10)
+- Source (`claude mcp add` snippet): https://kubb.studio/docs/integrations/mcp (retrieved 2026-12-23)
 
 ## Related
 
