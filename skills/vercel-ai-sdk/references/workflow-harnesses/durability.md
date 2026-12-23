@@ -74,7 +74,7 @@ The AI SDK ecosystem offers integrations with different execution runtimes:
 | Approach                                                                           | Agent integration                                                                                                                                                                             | Runtime and hosting                                                                                                                    |
 | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | [WorkflowAgent](https://ai-sdk.dev/docs/agents/workflow-agent) from `@ai-sdk/workflow`               | A workflow-aware agent with durable model calls, tool steps, approvals, and streaming. Use `WorkflowChatTransport` for `useChat` reconnection.                                                | Workflow DevKit (`workflow`), with workflow functions and durable step functions. Choose a supported deployment backend.               |
-| [Azure Durable Task](https://ai-sdk.dev/docs/agents/azure-durable-task), `ai-sdk-azure-durable-task` | Wrap `ToolLoopAgent` with `attachDurability`, or define a `DurableTaskAgent`. Executes AI SDK `generateText` and `streamText` on a worker; connects `useChat` through `DurableChatTransport`. | Azure Durable Task Scheduler or its local emulator, plus a separate long-lived Node.js worker. Node.js web routes act as clients only. |
+| [Azure Durable Task](https://ai-sdk.dev/providers/adapters/azure-durable-task), `ai-sdk-azure-durable-task` | Wrap `ToolLoopAgent` with `attachDurability`, or define a `DurableTaskAgent`. Executes AI SDK `generateText` and `streamText` on a worker; connects `useChat` through `DurableChatTransport`. | Azure Durable Task Scheduler or its local emulator, plus a separate long-lived Node.js worker. Node.js web routes act as clients only. |
 | [eve](https://ai-sdk.dev/docs/agents/eve)                                                            | An AI SDK-based agent framework with durable runs, checkpoints, approvals, and chat channels.                                                                                                 | A production agent framework for durable, long-running work. See its deployment documentation.                                         |
 
 With Workflow DevKit, mark tool execution functions with `'use step'` to give them
@@ -131,7 +131,7 @@ export async function chat(prompt: string) {
 
 Register the returned Azure agent on a worker and invoke it through a durable
 client. Start the WorkflowAgent function through the Workflow runtime. The
-[Azure Durable Task reference](https://ai-sdk.dev/docs/agents/azure-durable-task) and
+[Azure Durable Task reference](https://ai-sdk.dev/providers/adapters/azure-durable-task) and
 [WorkflowAgent reference](https://ai-sdk.dev/docs/agents/workflow-agent) explain that wiring; the
 [Next.js cookbook](https://ai-sdk.dev/cookbook/guides/durable-agent-dts) builds a complete chat
 with shared PostgreSQL history, Redis streams, and approvals.
@@ -153,7 +153,7 @@ with shared PostgreSQL history, Redis streams, and approvals.
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/agents/durability (ai@7.1.4, retrieved 2026-12-10)
+- Source: https://ai-sdk.dev/docs/agents/durability (ai@7.1.19, retrieved 2026-12-24)
 - New in ai@7.1.4. The official page shows the two integration examples side by side in an HTML table; here they are two labeled code blocks with the same code.
 - The Azure example relies on `ToolLoopAgent.settings`, a public getter that ai@7.1.4 declares as `get settings(): Readonly<ToolLoopAgentSettings<...>>` (checked in the published `.d.ts`). The `ai-sdk-azure-durable-task` package itself was not inspected.
 - Distinct from other skills: this is AI SDK agent durability (`@ai-sdk/workflow`, `ai-sdk-azure-durable-task`, eve). Workflow DevKit and platform deployment are covered by the vercel skill; durable-step engines such as Inngest by the inngest skill; Cloudflare Workflows by cloudflare-stateful.
