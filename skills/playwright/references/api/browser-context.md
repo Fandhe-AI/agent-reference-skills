@@ -260,6 +260,8 @@ const page = await browser.newPage({ locale: "fr-FR" });
 | `launchServer` | `(options?: LaunchOptions & { allowedHosts?: string[]; host?: string; port?: number; wsPath?: string }) => Promise<BrowserServer>` (`allowedHosts` v1.66) |
 | `name` | `() => string` |
 
+`ConnectLaunchOptions` is the name of the object type in the API docs; `types.d.ts` (v1.66.1) has no type with this name, so do not import it.
+
 ### Key Launch Options
 
 | Option | Type | Description |
@@ -276,6 +278,32 @@ const page = await browser.newPage({ locale: "fr-FR" });
 | `tracesDir` | `string` | Directory for traces |
 
 `locateOnlyVisible` (v1.66, `boolean`, default `false`) is accepted by `Browser.newContext`, `Browser.newPage` and `BrowserType.launchPersistentContext`: locators in the context find only visible elements (see `../core-concepts/locators.md`).
+
+```ts
+import { chromium, firefox, webkit } from "@playwright/test";
+
+// Launch a browser directly (outside of test fixtures)
+const browser = await chromium.launch({ headless: false, slowMo: 50 });
+const page = await browser.newPage();
+await page.goto("https://example.com");
+await browser.close();
+
+// Launch with a specific channel
+const browser2 = await chromium.launch({ channel: "chrome" });
+
+// Launch persistent context (retains user data between runs)
+const context = await chromium.launchPersistentContext("/tmp/user-data", {
+  headless: false,
+});
+const page2 = context.pages()[0] || (await context.newPage());
+
+// Connect to a remote browser
+const browser3 = await chromium.connect("ws://localhost:3000");
+
+// Get browser name and path
+console.log(chromium.name()); // "chromium"
+console.log(chromium.executablePath());
+```
 
 ### Connecting to a running browser or server (v1.66)
 
@@ -312,32 +340,6 @@ Both forms accept a URL-encoded `userDataDir` parameter; `extension://` also acc
 
 > **Warning**: The Browser Server has no authentication. A client that can reach the listening port and knows the `wsPath` gets full control of the browser and can act as the OS user that started the server. When you pass an explicit `host`, restrict access to the port with your network configuration (firewall, private network or authenticating proxy). Do not rely on the `wsPath` alone; it is sent in plain text over `ws://`.
 
-```ts
-import { chromium, firefox, webkit } from "@playwright/test";
-
-// Launch a browser directly (outside of test fixtures)
-const browser = await chromium.launch({ headless: false, slowMo: 50 });
-const page = await browser.newPage();
-await page.goto("https://example.com");
-await browser.close();
-
-// Launch with a specific channel
-const browser2 = await chromium.launch({ channel: "chrome" });
-
-// Launch persistent context (retains user data between runs)
-const context = await chromium.launchPersistentContext("/tmp/user-data", {
-  headless: false,
-});
-const page2 = context.pages()[0] || (await context.newPage());
-
-// Connect to a remote browser
-const browser3 = await chromium.connect("ws://localhost:3000");
-
-// Get browser name and path
-console.log(chromium.name()); // "chromium"
-console.log(chromium.executablePath());
-```
-
 ## Notes
 
 - Without `page.on('dialog')` or `context.on('dialog')` listeners, dialogs are automatically dismissed, except `beforeunload` dialogs, which are automatically accepted.
@@ -353,6 +355,12 @@ Removed in v1.60 (release notes "Breaking changes"):
 `recordVideo` object fields (`recordVideo` context option, JS): `dir?` (defaults to `artifactsDir`), `size?`, `fps?` (default `25`), `showActions?` (`duration`, `position`, `fontSize` (deprecated, use `style.title`), `cursor`, `style` with `point` / `highlight` / `title` CSS declarations). In Python / Java / C# the flat options are `recordVideoDir`, `recordVideoSize` and `recordVideoFps` (also accepted by `launchPersistentContext`). Make sure to await `BrowserContext.close()` for videos to be saved.
 
 Added in v1.59–v1.60: `BrowserType.launch` `artifactsDir` (v1.59), `connectOverCDP` `noDefaults` (v1.60) and `artifactsDir` (v1.61), `Browser` `context` event (v1.60), `Tracing.startHar` / `stopHar` (v1.60).
+
+- Source: https://playwright.dev/docs/api/class-cdpsession (microsoft/playwright v1.65.1 `docs/src/api/class-cdpsession.md`)
+- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.66.1 `docs/src/release-notes-js.md`)
+- Source: https://playwright.dev/docs/api/class-browsertype (microsoft/playwright v1.66.1 `docs/src/api/class-browsertype.md`)
+- Source: https://playwright.dev/docs/api/class-browsercontext (microsoft/playwright v1.66.1 `docs/src/api/class-browsercontext.md`)
+
 ### Changes in v1.65
 
 - `CDPSession.send()` accepts `timeout` (milliseconds to wait for the response, default `0` = no timeout) and, in JavaScript, `signal` (an `AbortSignal` that cancels the operation and makes it throw).
@@ -363,8 +371,3 @@ Added in v1.59–v1.60: `BrowserType.launch` `artifactsDir` (v1.59), `connectOve
 ### Changes in v1.66
 
 - Cookies added with a `url` use the RFC 6265 default path, without its final slash: `https://example.com/api/login` produces a cookie with path `/api` instead of `/api/`. Set `path` and `domain` explicitly if you need a specific scope (breaking change).
-
-- Source: https://playwright.dev/docs/api/class-cdpsession (microsoft/playwright v1.65.1 `docs/src/api/class-cdpsession.md`)
-- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.66.1 `docs/src/release-notes-js.md`)
-- Source: https://playwright.dev/docs/api/class-browsertype (microsoft/playwright v1.66.1 `docs/src/api/class-browsertype.md`)
-- Source: https://playwright.dev/docs/api/class-browsercontext (microsoft/playwright v1.66.1 `docs/src/api/class-browsercontext.md`)

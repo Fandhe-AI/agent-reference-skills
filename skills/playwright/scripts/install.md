@@ -127,3 +127,7 @@ npx playwright clear-cache
 ```sh
 npx playwright --version
 ```
+
+## Notes
+
+- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.66.1 `docs/src/release-notes-js.md`) — Linux arm64 の Google Chrome インストール。
