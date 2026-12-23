@@ -99,7 +99,7 @@ npm i -D drizzle-kit@rc
 ```
 
 ```ts
-// Make sure to install the '@neondatabase/serverless' package 
+// Make sure to install the '@neondatabase/serverless' package
 import { drizzle } from 'drizzle-orm/neon-http';
 
 const db = drizzle(process.env.DATABASE_URL);
@@ -108,7 +108,7 @@ const result = await db.execute('select 1');
 ```
 
 ```ts
-// Make sure to install the '@neondatabase/serverless' package 
+// Make sure to install the '@neondatabase/serverless' package
 import { drizzle } from 'drizzle-orm/neon-serverless';
 
 const db = drizzle(process.env.DATABASE_URL);
@@ -134,7 +134,7 @@ const result = await db.execute('select 1');
 Providing an existing driver instance:
 
 ```ts
-// Make sure to install the '@neondatabase/serverless' package 
+// Make sure to install the '@neondatabase/serverless' package
 import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
 
@@ -145,7 +145,7 @@ const result = await db.execute('select 1');
 ```
 
 ```ts
-// Make sure to install the '@neondatabase/serverless' package 
+// Make sure to install the '@neondatabase/serverless' package
 import { Pool } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-serverless';
 
