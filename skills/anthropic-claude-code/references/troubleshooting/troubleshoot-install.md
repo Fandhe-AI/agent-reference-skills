@@ -37,7 +37,8 @@ winget install Anthropic.ClaudeCode    # Windows
 | `Illegal instruction` | Wrong CPU architecture, or missing AVX (pre-2013 CPU / hypervisor not passing AVX through) |
 | `dyld: cannot load` / `Symbol not found ... libicucore` (macOS) | macOS older than 13.0 — update macOS |
 | `Exec format error` (WSL1) | Native-binary regression on WSL1 — convert to WSL2 (`wsl --set-version <Distro> 2`) or wrap with `ld-linux` |
-| `Error: claude native binary not installed` | npm optional dependency/postinstall skipped — remove `--omit=optional`/`--ignore-scripts`, or run `install.cjs` manually |
+| `Error: claude native binary not installed` | npm optional dependency/postinstall skipped — remove `--omit=optional`/`--ignore-scripts`, or run `install.cjs` manually; on npm 12 see Notes |
+| `npm skipped the install script` | npm 12 skips install scripts by default — see Notes |
 | `OAuth error: Invalid code` | Login code expired/truncated — retry, or press `c` to copy the URL |
 | `This organization has been disabled` despite active subscription | A stale `ANTHROPIC_API_KEY` env var overrides subscription OAuth — `unset ANTHROPIC_API_KEY` |
 | OAuth login fails in WSL2/SSH/containers | Browser redirect can't reach the local callback — paste the printed code, or set `BROWSER` |
@@ -53,6 +54,10 @@ winget install Anthropic.ClaudeCode    # Windows
 - `claude update` / `claude doctor` can hang (pre-v2.1.214) if a shell rc file path (`~/.zshrc`, `~/.bashrc`, etc.) is actually a directory.
 - Prebuilt binaries exist only for `darwin-arm64`, `darwin-x64`, `linux-x64`/`arm64` (glibc and musl), and `win32-x64`/`arm64` — other platforms (e.g. FreeBSD) are unsupported.
 - Parallel local sessions share and coordinate OAuth token renewal; on macOS, login can also fail if the Keychain is locked or out of sync (`claude doctor` checks this).
+- npm 12 and later skip Claude Code's postinstall step unless your npm config allows it (`npm --version` starting with `12`). Switch to the native installer (then uninstall the npm package), or, for a global install, add `@anthropic-ai/claude-code` to `allow-scripts` in your user npm config (update 12.0.x to 12.1+ first; keep any packages `npm config get allow-scripts` already lists, because setting it replaces the whole value) and reinstall. If that fails with `EACCES`, use the native installer rather than `sudo`.
+- Changelog 2.1.346: when npm skips the install script, the error gives the command that fixes it and `claude` exits with status 126.
+- Source: https://code.claude.com/docs/en/troubleshoot-install.md (retrieved 2026-12-23; only the npm 12 items were re-checked, so `last verified` is unchanged)
+- Source: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (retrieved 2026-12-23)
 
 ## Related
 

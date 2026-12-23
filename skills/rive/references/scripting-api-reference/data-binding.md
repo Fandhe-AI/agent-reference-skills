@@ -30,7 +30,7 @@ return function(): Node<MyNode>
 end
 ```
 
-A script can access a View Model three ways: through `Context` (`context:viewModel()` / `context:rootViewModel()`), by declaring a View Model as an [Input](./script-inputs.md#view-model-inputs), or by data-binding a View Model property to an input.
+A script can access a View Model three ways: through `Context` (`context:viewModel()` / `context:rootViewModel()`), by declaring a View Model as an [Input](./script-inputs.md), or by data-binding a View Model property to an input.
 
 ## Options / Props
 
@@ -57,4 +57,3 @@ A script can access a View Model three ways: through `Context` (`context:viewMod
 - [Script Inputs](./script-inputs.md)
 - [interface-view-model.md](./interface-view-model.md)
 - [property.md](./property.md)
-- [listener.md](./listener.md)

@@ -77,6 +77,8 @@ public fun CurvedScope.curvedColumn(
 - `curvedRow` stacks children along the arc (angular axis); `curvedColumn` stacks children along the radial axis, outermost child first.
 - These are the primitives `TimeText` is built on; most apps use `TimeText` directly rather than `CurvedLayout` from scratch.
 - Package: `androidx.wear.compose.foundation` for `CurvedLayout` / `curvedRow` / `curvedColumn` / `CurvedModifier` (artifact `androidx.wear.compose:compose-foundation`); `curvedText` lives in `androidx.wear.compose.material3` (artifact `androidx.wear.compose:compose-material3`) as a themed wrapper.
+- Next version (1.8.0-beta01, API locked, not available in the stable release): adds `Modifier.drawCurvedToEdge`, which warps a whole component into an arc around the border of its circular parent.
+- Source: https://developer.android.com/jetpack/androidx/releases/wear-compose (retrieved 2026-12-23)
 
 ## Related
 

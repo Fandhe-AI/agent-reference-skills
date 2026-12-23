@@ -42,6 +42,7 @@ public class MyModule: Module {
 - Platforms: Android, iOS and web are supported; macOS and tvOS have experimental support (see additional-platform-support.md).
 - Most apps do not need to write native code; use the Expo Modules API when no existing library does what you need (for example wrapping a mandated third-party SDK).
 - The native code here is Swift and Kotlin written with the Expo Modules API; it is distinct from the apple-swift skill (Swift language and Apple frameworks) and from the android-architecture skill (Android app architecture).
+- This page covers the module definition DSL (Expo Modules API 1.0). Expo Modules API 2.0 (beta) requires SDK 59 or later; see [Modules API 2.0](../modules-api-v2/overview.md).
 - Source modificationDate: September 25, 2026 (unversioned guide page, fetched 2026-10-17).
 
 ## Related

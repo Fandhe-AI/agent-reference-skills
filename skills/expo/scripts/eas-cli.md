@@ -4,7 +4,7 @@ source: https://docs.expo.dev/eas/cli/
 
 # EAS CLI
 
-EAS CLI commands. Targets eas-cli 28.2.0 (npm latest, 2026-12-05; measured 2026-12-10), which is versioned separately from the Expo SDK (not tied to SDK 58). Since 27.0.0, the reason a command failed is written to stderr instead of stdout. In 28.0.0, `eas whoami` / `eas account:view` gained `--json` and `--non-interactive` and now reject unknown flags and extra arguments.
+EAS CLI commands. Targets eas-cli 28.5.0 (npm latest, checked 2026-12-23), which is versioned separately from the Expo SDK (not tied to SDK 58). Since 27.0.0, the reason a command failed is written to stderr instead of stdout. In 28.0.0, `eas whoami` / `eas account:view` gained `--json` and `--non-interactive` and now reject unknown flags and extra arguments.
 
 > **Warning**: The `eas` commands in this file modify resources on EAS (builds, updates, environment variables, store submissions). Run them against a throwaway test project and account, and verify the impact before running them on a production project. Authenticate with an interactive login, or in CI set the `EXPO_TOKEN` environment variable (never write its value into the repository).
 
@@ -255,6 +255,54 @@ eas env:push production --path .env.local --force
 eas env:delete production --variable-name MY_VAR
 ```
 
+## Connect a GitHub repository
+
+> **Warning**: `integrations:github:connect` links a GitHub repository to your EAS project. Verify with a throwaway project before running it. The command requires eas-cli 28.3.0 or later, and the Expo GitHub app must already be installed and linked to the Expo account that owns the project.
+
+```sh
+eas integrations:github:connect --repo owner/repo
+eas integrations:github:status
+```
+
+For a repository that holds several projects, add `--base-directory` (for example `--base-directory apps/mobile`).
+
+## Read user feedback (Expo Observe)
+
+```sh
+eas observe:feedback --days 7
+eas observe:feedback --all-reports --status new
+eas observe:feedback:view 123e4567-e89b-42d3-a456-426614174000
+```
+
+Requires eas-cli 28.5.0 or later. Without arguments or report filters, `observe:feedback` returns a summary per feedback ID.
+
+## Set the status of a feedback report
+
+> **Warning**: `observe:feedback:set-status` changes shared data on the report (`new` also clears who reviewed or finished it, when, and the notes). Verify on a test report first.
+
+```sh
+eas observe:feedback:set-status 123e4567-e89b-42d3-a456-426614174000 done --notes "Fixed in 1.2.0"
+```
+
+## Run a cloud simulator (Expo Simulators)
+
+> **Warning**: `simulator:start` creates a billed remote device that keeps running until stopped, and `.env.eas-simulator` holds its access token (add it to `.gitignore`). Start with `--max-duration-minutes`, and stop it when done. Sessions are shared project resources; stop only your own. The commands are experimental.
+
+```sh
+eas simulator:availability --json
+eas simulator:start --platform ios --type agent-device --name "Smoke test" --max-duration-minutes 30 --non-interactive
+eas simulator:list --status in-progress
+eas simulator:stop --id <session-id>
+```
+
+## Query Expo Observe
+
+```sh
+eas observe:metrics tti --sort slowest --days 7 --limit 20
+eas observe:errors --severity fatal --days 7
+eas observe:traces --days 7
+```
+
 ## Validate and create workflows
 
 ```sh
@@ -299,6 +347,7 @@ eas workflow:cancel
 
 ## Notes
 
-- Command names, flags, and descriptions follow the generated EAS CLI reference (eas-cli 28.2.0, docs main commit baaa7e6, retrieved 2026-12-10); `workflow:run --git-branch` / `--git-commit-hash` and `workflow:ssh` are in that reference, and the version-by-version changes are in the eas-cli CHANGELOG.
-- Source: https://docs.expo.dev/eas/cli/ (docs/pages/eas/cli.mdx and docs/ui/components/EASCLIReference/data/eas-cli-commands.json at main commit baaa7e6, retrieved 2026-12-10).
-- Source: https://github.com/expo/eas-cli/blob/main/CHANGELOG.md (28.0.0: `whoami` / `account:view` `--json` and strict flags; 27.0.0: failure reasons are written to stderr; 27.7.0: `--git-branch` / `--git-commit-hash`; 25.0.0: browser-based `eas login` default, `--environment` required for `eas update` on SDK 55+).
+- Command names, flags, and descriptions follow the generated EAS CLI reference (eas-cli 28.5.0, docs main commit 6c77f16, retrieved 2026-12-23) and `oclif.manifest.json` of the published eas-cli 28.5.0 (the GitHub and feedback examples); `workflow:run --git-branch` / `--git-commit-hash` and `workflow:ssh` are in that reference, and the version-by-version changes are in the eas-cli CHANGELOG.
+- Simulator and Observe commands: see the eas-simulators and eas-observe references (flags checked against `oclif.manifest.json` of eas-cli 28.5.0).
+- Source: https://docs.expo.dev/eas/cli/ (docs/pages/eas/cli.mdx and docs/ui/components/EASCLIReference/data/eas-cli-commands.json at main commit 6c77f16, retrieved 2026-12-23).
+- Source: https://github.com/expo/eas-cli/blob/v28.5.0/CHANGELOG.md (28.3.0: `integrations:github:*`; 28.5.0: `observe:feedback*`; 28.0.0: `whoami` / `account:view` `--json` and strict flags; 27.0.0: failure reasons are written to stderr; 27.7.0: `--git-branch` / `--git-commit-hash`; 25.0.0: browser-based `eas login` default, `--environment` required for `eas update` on SDK 55+).

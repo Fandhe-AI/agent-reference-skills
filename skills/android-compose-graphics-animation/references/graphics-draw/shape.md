@@ -53,8 +53,10 @@ val triangle = GenericShape { size, _ ->
 - `RoundedCornerShape` and `CutCornerShape` automatically mirror corner sizes in `LayoutDirection.Rtl`; use `AbsoluteRoundedCornerShape` / `AbsoluteCutCornerShape` to opt out.
 - `CircleShape` is defined as `RoundedCornerShape(50)` (50% corner radius on all sides).
 - `Outline` returned by `createOutline` is one of `Outline.Rectangle`, `Outline.Rounded`, or `Outline.Generic` (arbitrary `Path`).
-- The separate `androidx.graphics:graphics-shapes` library (`RoundedPolygon`, `Morph`, `CornerRounding`) builds and morphs polygonal shapes; wrap the resulting `Path` in a custom `Shape` implementation to use with `Modifier.clip`. See [RoundedPolygon / Morph / CornerRounding](./rounded-polygon-morph.md).
-- Package: `androidx.compose.ui.graphics` (`Shape`, `GenericShape`) / `androidx.compose.foundation.shape` (`RoundedCornerShape`, `CutCornerShape`, `CircleShape`).
+- The separate `androidx.graphics:graphics-shapes` library (`RoundedPolygon`, `Morph`, `CornerRounding`) builds and morphs polygonal shapes; when using it directly, wrap the resulting `Path` in a custom `Shape` implementation to use with `Modifier.clip`. See [RoundedPolygon / Morph / CornerRounding](./rounded-polygon-morph.md).
+- Package: `androidx.compose.ui.graphics` (`Shape`) / `androidx.compose.foundation.shape` (`GenericShape`, `RoundedCornerShape`, `CutCornerShape`, `CircleShape`).
+- For polygons, stars, pills, and morphing, Compose Foundation 1.13.0 added `PolygonShape` / `MorphPolygonShape`, which are `Shape`s already; see [PolygonShape](./polygon-shape.md).
+- Source: https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-android/1.13.1/foundation-android-1.13.1-sources.jar (`shape/GenericShape.kt`, Compose Foundation 1.13.1, retrieved 2026-12-23)
 
 ## Related
 
@@ -62,3 +64,5 @@ val triangle = GenericShape { size, _ ->
 - [Path](./path.md)
 - [Modifier.shadow](./modifier-shadow.md)
 - [RoundedPolygon / Morph / CornerRounding](./rounded-polygon-morph.md)
+- [PolygonShape](./polygon-shape.md)
+- [Modifier.border](./modifier-border.md)

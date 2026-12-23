@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api / last verified: 2026-12-23 -->
 
 # Usage and Cost Analytics API
 
@@ -147,7 +147,7 @@ limit=25" \
 | `order_by`, `order` | Rank metric; `order=asc` reverses the default largest-first. For a time series set `time_bucket_width` and `order_by=time` (newest bucket first by default; within a bucket largest rows first) |
 | `limit` | Rows per page, 1 to 1,000, default 20 |
 | `page` | Cursor from `next_page` |
-| Filters (bracket notation) | Repeat to pass several values, up to 100; same filter OR, different filters AND. Named in the guide: `models[]`, `workspace_ids[]`, `api_key_ids[]`, `actor_ids[]`, `actor_types[]`, `products[]`, `context_windows[]`, `inference_geos[]` |
+| Filters (bracket notation) | Work with or without grouping; repeat to pass several values, up to 100; same filter OR, different filters AND; a misspelled model name matches nothing without an error. Named in the guide: `models[]`, `workspace_ids[]`, `api_key_ids[]`, `actor_ids[]`, `actor_types[]`, `products[]`, `context_windows[]`, `inference_geos[]` |
 
 The usage and cost API reference pages list every dimension, filter and value.
 
@@ -226,6 +226,7 @@ Neither counts toward the five-dimension limit, and `limit` doesn't apply to the
 - Priority Tier: requests served under a commitment show `service_tier: "priority"` on usage but contribute zero token cost to `amount` and `list_amount`; the commitment fee is billed separately and isn't in this data; web search on those requests is billed at the standard rate; requests beyond committed capacity are priced at the standard tier.
 - Date ranges: both ends are rounded down to a UTC bucket boundary (to the hour when `time_bucket_width` isn't set), so with `1h` a `starting_at` of `2026-09-01T10:43:00Z` is treated as `2026-09-01T10:00:00Z`. A request spans at most 31 days.
 - Data freshness: `data_refreshed_at` is on every response (`null` with empty `data` when no data is available yet). Typically refreshes within 4 hours, up to 24 hours; values can change later, and there is no fixed date after which a month's values are final. For stable repeated calls set `ending_at` at or before a seen `data_refreshed_at`. All pages of a query read the same snapshot.
+- Costs shown during the month: Some costs now show in cost and usage reports during the month instead of after it closes (release note of December 22, 2026). They aren't new charges. November and December 2026 totals can be higher than in reports you saved earlier: request both months again and replace your saved rows.
 - Default workspace: it has its own `wrkspc_` ID like every other workspace; List Workspaces leaves it out unless `include_default=true`; Get Workspace returns `"name": "Default"` for it.
 - Per-user Claude Code cost: call the cost endpoint with `products[]=claude_code&group_by[]=actor`. Console organizations can also use the Claude Code Analytics API.
 - Integrations should set a User-Agent header such as `User-Agent: YourApp/1.0.0 (https://yourapp.com)`.
@@ -243,8 +244,12 @@ limit=100" \
   -H "x-api-key: $ANTHROPIC_API_KEY"
 ```
 
-- Source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api (retrieved 2026-12-10)
+- Rows with no model or product (both Analytics APIs): grouped by `model`, usage or cost not attributed to a model has `model: null` (`context_window` can be `null` too); before 2026-11-01 (UTC) some of these rows have `model: "no-model"`, so treat both the same. Grouped by `product`, rows not attributed to a known product have `product: null`; some recent hours can be in them, without a user (so `user_usage_report` / `user_cost_report` leave it out) until a later data refresh. When you request recent days again, replace your stored rows instead of merging.
+- Claude Enterprise organizations with project tags can also group and filter by project and tag: see usage-cost-by-project.
+- Source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api (retrieved 2026-12-23)
+- Source: https://platform.claude.com/docs/en/release-notes/overview (entry for December 22, 2026; retrieved 2026-12-23)
 
 ## Related
 
+- [usage-cost-by-project.md](./usage-cost-by-project.md)
 - [usage-cost-api.md](./usage-cost-api.md)

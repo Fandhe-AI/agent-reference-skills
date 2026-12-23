@@ -40,6 +40,21 @@ Credential Broker encrypts cached credentials at rest with an AWS owned key by d
 **Retrieve credentials at run time.**  
 Your agent retrieves credentials when it needs them, instead of keeping them in its code, configuration, or environment variables.
 
+**Topics**
+- [How AWS IAM Credential Broker works](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker.html#credential-broker-how-it-works)
+- [Credential Broker resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker.html#credential-broker-resources)
+- [What type of credential do you need?](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker.html#credential-broker-choose-credential)
+- [Related resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker.html#credential-broker-related)
+- [AWS IAM Credential Broker concepts and terminology](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-concepts.html)
+- [Getting started: Set up your first credential provider](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-setup.html)
+- [Obtain a token for your application with the client credentials grant](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-m2m.html)
+- [Use an API key with Credential Broker](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-api-keys.html)
+- [Obtain a token on behalf of a user with the authorization code grant](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-3lo.html)
+- [Obtain a token with the token exchange grant](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-obo.html)
+- [Understand session binding](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-session-binding.html)
+- [Control access to AWS IAM Credential Broker](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-permissions.html)
+- [Security in Credential Broker](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-security.html)
+
 ### How AWS IAM Credential Broker works
 
 Credential Broker works in two phases: a one-time setup, and retrieval of credentials at run time.
@@ -109,10 +124,15 @@ An OAuth token provider obtains tokens with one of three flows: the client crede
 | Operation timing | Background, scheduled, or batch work. | Interactive, with a one-time consent step before the first token. | No prompt for the user. Works wherever the caller's session carries the user's identity and a subject token exists for that user. | 
 | Permission scope | Permissions are fixed at the application level. | Permissions follow the scopes the user consented to. | Permissions derive from the signed-in user's identity and the provider configuration. | 
 
+### Related resources
+
+- [Credential Broker API Reference](https://docs.aws.amazon.com/credentialbroker/latest/APIReference/)
+- [AWS CLI commands for Credential Broker](https://docs.aws.amazon.com/cli/latest/reference/credentialbroker/)
+
 ## Notes
 
 - Corrected from the official docs: the source page's commands use the service name `credential-broker`, options `--pool-id` / `--provider-id` / `--grant-type` / `--provider-config-input` / `--kms-key-arn`, and omit the required `grantType` of `GetOAuthToken`; the AWS CLI / API model uses `credentialbroker` and `credentialbroker-control`, `--credential-provider-pool-identifier`, `--credential-provider-identifier`, `--provider-configuration-input` (`oauthConfiguration.allowedGrantTypes` and `vendorConfigurationInput`), `--encryption-configuration` (`customerManaged.kmsKeyIdentifier`), and a required `--grant-type` on `get-o-auth-token`.
-- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker.md; retrieved 2026-12-23; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-setup.html (retrieved 2026-12-02): the getting-started page for Credential Broker; the command creates the credential provider pool described on this page.
 - Distance line: the page names Amazon Bedrock AgentCore; for Amazon Bedrock access from Claude Code, see the anthropic-claude-code-deploy skill.
 

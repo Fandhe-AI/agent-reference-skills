@@ -48,8 +48,8 @@ export default function DynamicLayout({ segment }) {
 - In-app navigation keeps the current group. A page reload, bookmark, shared URL and deep link are cold links with no current group, so Expo Router renders the first alphabetical match; the same URL can render different screens after in-app navigation versus a reload.
 - Do not use shared routes to give different user roles a different version of a screen: the URL does not carry the role and protected routes do not change that. Declare the screen once and control access with `Stack.Protected`.
 - Array syntax is unique to native app development and is an advanced concept.
-- Key points: groups can only be provided for the current navigator; with `(one)/(two)` only the last group's segment is used for matching; with at least two group anchors and no default `anchor`, the first group's anchor is used.
-- Source fetched 2026-10-17.
+- Key points: groups can only be provided for the current navigator; with `(one)/(two)` only the last group's segment is used for matching; if the current group does not have its own `anchor`, the default `anchor` is used; if there is no default `anchor`, the group has no anchor. Anchors of other groups are not used.
+- Source: https://docs.expo.dev/router/advanced/shared-routes/ (docs/pages/router/advanced/shared-routes.mdx at main commit 6c77f16 (retrieved 2026-12-23)).
 
 ## Related
 

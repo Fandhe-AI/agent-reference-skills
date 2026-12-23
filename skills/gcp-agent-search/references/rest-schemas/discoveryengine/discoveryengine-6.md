@@ -5,7 +5,7 @@ source:
   - https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha
 ---
 
-# Discovery Engine API message schemas (discoveryengine) (part 6/12)
+# Discovery Engine API message schemas (discoveryengine) (part 6/13)
 
 ## Signature / Usage
 
@@ -893,6 +893,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `actionConfig` | GoogleCloudDiscoveryengineV1alphaActionConfig | Optional. Action configurations to make the connector support actions. |
 | `actionState` | string enum | Output only. State of the action connector. This reflects whether the action connector is initializing, active or has encountered errors. Values: `STATE_UNSPECIFIED`, `CREATING`, `ACTIVE`, `FAILED`, `RUNNING`, `WARNING`, `INITIALIZATION_FAILED`, `UPDATING`. |
 | `alertPolicyConfigs` | `array<GoogleCloudDiscoveryengineV1alphaAlertPolicyConfig>` | Optional. The connector level alert config. |
+| `authProvider` | string | Optional. Existing Agent Identity `AuthProvider` resource name bound to this connector's MCP server instead of a Gemini Enterprise-managed provider. Supported only when `data_source` is `"custom_mcp"`. The `AuthProvider` must be in the same project and location as the `DataConnector` and in the `ENABLED` state. Its lifecycle is owned by the caller; Discovery Engine never mutates or deletes it. Format: `projects/{project}/locations/{location}/authProviders/{auth_provider}` |
 | `autoRunDisabled` | boolean | Optional. Indicates whether the connector is disabled for auto run. It can be used to pause periodical and real time sync. Update: with the introduction of incremental_sync_disabled, auto_run_disabled is used to pause/disable only full syncs |
 | `bapConfig` | GoogleCloudDiscoveryengineV1alphaBAPConfig | Optional. The configuration for establishing a BAP connection. |
 | `blockingReasons` | `array<string enum>` | Output only. User actions that must be completed before the connector can start syncing data. Values: `BLOCKING_REASON_UNSPECIFIED`, `ALLOWLIST_STATIC_IP`, `ALLOWLIST_IN_SERVICE_ATTACHMENT`, `ALLOWLIST_SERVICE_ACCOUNT`. |
@@ -1355,7 +1356,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `description` | string | Optional. The description of the tool. |
 | `displayName` | string | Optional. The display name of the tool. |
-| `enabled` | boolean | Optional. Whether the tool is enabled. |
+| `enabled` | boolean | Optional. Whether the tool is enabled. Because this is a proto3 `bool`, omitting it defaults to `false` (disabled), so callers declaring tools must pass `enabled: true` explicitly for the tool to be active. |
 | `name` | string | Required. The name of the tool. |
 | `readonly` | boolean | Optional. Indicates whether the tool is read-only and does not perform write operations. |
 
@@ -1443,7 +1444,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `allowedMembers` | `array<GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicyMember>` | Optional. Members who may use the feature. |
-| `defaultAccess` | string enum | Optional. Access for users who match neither list. Values: `DEFAULT_ACCESS_UNSPECIFIED`, `ALLOW`, `DENY`. |
+| `defaultAccess` | string enum | Optional. Access for users who match neither list. If unset, a policy with `allowed_members` denies everyone else, and a policy with only `denied_members` allows everyone else. Values: `DEFAULT_ACCESS_UNSPECIFIED`, `ALLOW`, `DENY`. |
 | `deniedMembers` | `array<GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicyMember>` | Optional. Members who may not use the feature. Takes precedence over `allowed_members`. |
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicyMember` fields
@@ -1939,7 +1940,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Replaced links: the Discovery descriptions of these fields link Cloud Retail API guides (https://cloud.google.com/retail/docs/boosting#boost and https://cloud.google.com/retail/docs/filter-and-order), which describe the Retail API (Vertex AI Search for commerce); this page points to the Agent Search guides of this skill instead. Check the boost, order and filter syntax there before you build a request.
 - Corrected from the Discovery document: the `suggestions` field of `ImportCompletionSuggestionsRequest.InlineSource` reads "A list of all denylist entries to import.", the text of `ImportSuggestionDenyListEntriesRequest.InlineSource.entries`; its items are `CompletionSuggestion`, so this page writes completion suggestions (deny list entries are imported with `ImportSuggestionDenyListEntriesRequest`).
 - Corrected from the Discovery document: the `projectId` field of the `FirestoreSource` schemas (v1, v1alpha and v1beta) reads "The project ID that the Cloud SQL source is in", the text of `CloudSqlSource.projectId`; this page writes "the Firestore source", the source that `FirestoreSource` describes.

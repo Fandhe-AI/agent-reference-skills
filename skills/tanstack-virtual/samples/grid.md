@@ -71,3 +71,5 @@ function GridVirtualizerFixed() {
 - The spacer div's `height`/`width` come from `rowVirtualizer.getTotalSize()` / `columnVirtualizer.getTotalSize()` respectively.
 - Each cell combines `translateX` (from the column) and `translateY` (from the row) in one `transform`.
 - For masonry-style layouts (variable-height items packed into fixed columns) use a single virtualizer's `lanes` option and `virtualRow.lane` instead of two independent virtualizers — see the `lanes`/`laneAssignmentMode` options on [Virtualizer](../references/api/virtualizer.md).
+- If both virtualizers measure the same cell, give each its own `indexAttribute` (for example `data-row-index` / `data-column-index`).
+- Source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.15.4/docs/api/virtualizer.md (fetched 2026-12-23)

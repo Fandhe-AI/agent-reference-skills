@@ -13,8 +13,8 @@ CSF 4 is supported in React, Vue, Angular, Web Components, Svelte, and SolidJS p
 
 The preview file contains the configuration for every story in the project (addons, decorators, parameters, and other annotations). It is created with `definePreview` and must default export the `preview` object. Most annotations defined here can be overridden in story files.
 
-```ts filename=".storybook/preview.tsx" renderer="react" language="ts" tabTitle="CSF 4"
-// Replace your-framework with the framework you are using (e.g., react-vite, nextjs, nextjs-vite)
+```ts filename=".storybook/preview.ts|tsx" renderer="common" language="ts" tabTitle="CSF 4"
+// Replace your-framework with the framework you are using (e.g., react-vite, vue3-vite, angular, sveltekit, etc.)
 import { definePreview } from '@storybook/your-framework';
 
 export default definePreview({
@@ -201,7 +201,7 @@ import preview from '../../../.storybook/preview';
 
 ## Notes
 
-- Source: https://storybook.js.org/docs/writing-stories/csf (storybookjs/storybook tag v11.0.3, `docs/writing-stories/csf/index.mdx`, retrieved 2026-12-10). In v10.6 this page lived at `docs/api/csf/index.mdx` (`/docs/api/csf`); in v11 it moved to `writing-stories/csf` and documents CSF 4 only.
+- Source: https://storybook.js.org/docs/writing-stories/csf (storybookjs/storybook tag v11.1.0, `docs/writing-stories/csf/index.mdx`, retrieved 2026-12-23). In v10.6 this page lived at `docs/api/csf/index.mdx` (`/docs/api/csf`); in v11 it moved to `writing-stories/csf` and documents CSF 4 only.
 - Earlier formats (CSF 1, 2, 3) are documented in the Storybook 10 docs (tag v10.6.7, `docs/api/csf/index.mdx`; CSF 2: Storybook 6.5 docs). Storybook continues to support CSF 1, 2, and 3 and none of them is deprecated, but the v11 code samples carry the warning "CSF versions 1, 2, and 3 will be removed in a future version of Storybook". Older formats can be used while CSF 4 is in use, as long as they are not mixed in the same file.
 - Custom arg types: use `preview.type` (all stories of a file) or `meta.type` (a single story); see [CSF API](./csf-api.md#previewtypemeta).
 - Doc blocks used to reference stories in MDX support CSF 4 with no changes.

@@ -48,8 +48,9 @@ claude --resume auth-refactor
 | `claude plugin` (alias `claude plugins`) | Manage plugins |
 | `claude purge [path]` | Delete all local state for a project: transcripts, task lists, debug logs, file-edit history, prompt history lines, and the project's entry in `~/.claude.json`. Omit `[path]` to pick from a list (`--dry-run`, `-y`/`--yes`, `-i`/`--interactive`, `--all`) |
 | `claude remote-control` | Start a Remote Control server (server mode, no local interactive session) |
-| `claude respawn <id>` | Restart a background session, keeping conversation intact (`--all`) |
+| `claude respawn <id>` | Restart a background session, running or stopped. `--all` restarts running sessions, for example to pick up an updated binary |
 | `claude rm <id>` | Remove a background session from the list (transcript stays on disk). A refusal over the session's worktree prints the exact flag to pass: `--discard-unpushed <commit>@<worktree-id>` (v2.1.260+) or `--force-remove-worktree <worktree-id>` (v2.1.268+) |
+| `claude self-hosted-agent-proxy` | Run a self-hosted Agent Proxy, which adds saved credentials to requests from sessions in your self-hosted environment (`run`, `download`, `status`, `doctor`). Linux only, in public beta. v2.1.352+ |
 | `claude self-hosted-runner` | Start a runner process that registers this machine or container with a self-hosted environment and hosts cloud sessions on your infrastructure. `setup` (guided walkthrough), `doctor` (diagnose a deployed runner), `orchestrator` (spawn on-demand runners). Requires v2.1.224 or later |
 | `claude setup-token` | Generate a long-lived OAuth token for CI/scripts |
 | `claude stop <id>` (alias `claude kill`) | Stop a background session |
@@ -62,9 +63,10 @@ If you mistype a subcommand, Claude Code suggests the closest match and exits wi
 | Flag | Description |
 | --- | --- |
 | `--add-dir` | Add additional working directories (file access only, not config discovery); persist via `permissions.additionalDirectories`. Validates that each path exists as a directory |
-| `--advisor <model>` | Enable the server-side advisor for this session (`opus`/`sonnet`/full ID; not `fable`) |
+| `--advisor <model>` | Deprecated (the advisor turns off starting in January 2027). Enable the server-side advisor for this session with `fable`, `opus`, `sonnet`, or a full model ID; takes precedence over `advisorModel`. `fable` requires Fable access |
 | `--agent` | Specify an agent for the session (overrides `agent` setting) |
 | `--agents` | Define custom subagents via JSON (same fields as frontmatter, plus `prompt`) |
+| `--allow-account-switch` | If `claude -p` with `--resume` or `--continue` stops with a `This session was started with` message, add this flag to continue on your current sign-in. v2.1.341+ |
 | `--allow-dangerously-skip-permissions` | Add `bypassPermissions` to the Shift+Tab cycle without starting in it |
 | `--allowedTools`, `--allowed-tools` | Tools that execute without prompting |
 | `--append-subagent-system-prompt` | Append text to every subagent's system prompt (print mode only; v2.1.205+) |
@@ -85,7 +87,7 @@ If you mistype a subcommand, Claude Code suggests the closest match and exits wi
 | `--dangerously-skip-permissions` | Skip permission prompts; equivalent to `--permission-mode bypassPermissions` |
 | `--debug` | Debug mode with optional category filter, e.g. `--debug='mcp,startup'` or `--debug='!1p'` |
 | `--debug-file <path>` | Write debug logs to a specific path; implicitly enables debug mode |
-| `--desktop` | Open the Claude Desktop app on the current directory and exit without starting a terminal session. Add `--continue`, or `--resume` with a session ID, to open that session in Desktop. Takes no prompt and no other flags except `--verbose` and the `--debug` flags. macOS and x64 Windows with a Claude subscription; v2.1.285+ |
+| `--desktop` | Open the Claude Desktop app on the current directory and exit without starting a terminal session. With a Claude subscription, add `--continue`, or `--resume` with a session ID, to open that session in Desktop. Takes no prompt and no other flags except `--verbose` and the `--debug` flags. v2.1.285+. Same requirements as `/desktop`: macOS, Windows (ARM64 v2.1.334+), or Linux outside WSL (v2.1.335+, graphical desktop; not in Docker, over SSH, or in a background session); Claude subscription, or Console account or API key (v2.1.347+, or v2.1.339+ with feature-flag fetching on; not through an LLM gateway); not on third-party providers or a Claude apps gateway |
 | `--disable-slash-commands` | Disable all skills and commands for this session |
 | `--disallowedTools`, `--disallowed-tools` | Deny rules; bare tool name removes the tool, `"*"` removes all, `"mcp__*"` removes MCP tools |
 | `--effort` | Effort level for the session: `low`/`medium`/`high`/`xhigh`/`max`/`ultracode` |
@@ -106,7 +108,7 @@ If you mistype a subcommand, Claude Code suggests the closest match and exits wi
 | `--maintenance` | Run Setup hooks with the `maintenance` matcher before the session (print mode only) |
 | `--max-budget-usd` | Max USD spend on API calls before stopping (print mode only; subagent spend counts) |
 | `--max-turns` | Limit agentic turns (print mode only); errors when reached |
-| `--mcp-config` | Load MCP servers from JSON files/strings (space-separated) |
+| `--mcp-config` | Load MCP servers from JSON files or strings (space-separated). With `-p`, the first turn waits for still-pending servers up to the `MCP_TIMEOUT` startup timeout (30 seconds by default; v2.1.221+); a server with a cached tool list skips the wait |
 | `--metadata <key=value>` | With `--environment`, label the new session for the orchestrator's `--hook-label`. Repeatable. Don't put secrets in labels. Requires Claude Code v2.1.328 or later |
 | `--model` | Model alias (`sonnet`/`opus`/`haiku`/`fable`) or full name for this session |
 | `--name`, `-n` | Set a display name for the session (shown in `/resume`, terminal title) |
@@ -123,7 +125,7 @@ If you mistype a subcommand, Claude Code suggests the closest match and exits wi
 | `--remote` | Deprecated alias for `--cloud` |
 | `--remote-control`, `--rc` | Start an interactive session with Remote Control enabled |
 | `--remote-control-session-name-prefix <prefix>` | Prefix for auto-generated Remote Control session names (default: hostname) |
-| `--replay-user-messages` | Re-emit stdin user messages on stdout for acknowledgment |
+| `--replay-user-messages` | Re-emit most user messages from stdin back on stdout for acknowledgment (requires `--input-format stream-json` and `--output-format stream-json`) |
 | `--restricted` | Start in restricted mode, for an evaluation harness driving `claude` on a shared machine: removes built-in tools that run commands or code and WebFetch (unless named in `--tools`), confines file tools to the working directories, loads only managed settings and `--settings`, refuses `bypassPermissions` and cloud-session creation. v2.1.248+ |
 | `--resume`, `-r` | Resume a session by ID/name (or absolute path of a `.jsonl` transcript), or show a picker. Resuming a still-running background session opens it in this terminal through `claude attach` (before v2.1.285 Claude Code refused and printed the command) |
 | `--safe-mode` | Disable all customizations to troubleshoot a broken configuration; sets `CLAUDE_CODE_SAFE_MODE` |
@@ -157,6 +159,13 @@ By default Claude Code builds the system prompt once, on a conversation's first 
 - `--permission-mode auto` (or `auto` from a settings file or the built-in default) starts the session in Manual when auto mode isn't available to the session. Source: https://code.claude.com/docs/en/permission-modes.md (retrieved 2026-11-14).
 - Source: https://code.claude.com/docs/en/cli-reference.md and https://code.claude.com/docs/en/changelog.md (retrieved 2026-12-10; 2.1.326-2.1.341 changelog entries below, changelog-only items are not on the cli-reference page)
 - Changelog 2.1.341 (2026-12-09): `claude -p` stops before continuing another account's or API key's session (rolling out); `--allow-account-switch` or `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` lets it continue (the variable is from changelog 2.1.339; it is not in the env-vars page). MCP sign-in picks its local port differently; if your provider accepts only one port, set it with `--callback-port` (changelog only).
+- Changelog-only items (not on the cli-reference page):
+  - 2.1.353: `claude -p --output-format json` adds `earlier_results`, the answers of earlier turns when background work starts another turn.
+  - 2.1.347: `/remote-control <message>` turns Remote Control on and sends the message to Claude (name the session with `/rename`); `/remote-control off` turns it off.
+  - 2.1.346: `claude mcp get` hides secret header and environment values (`[REDACTED]`); `claude -p` with text or JSON output exits with status 1, not 0, when a skill or custom command can't build its prompt.
+  - 2.1.345: `/release-notes` is now `/changelog` (the old name still works); `claude login` / `claude logout` point you to `claude auth login` / `claude auth logout` instead of starting a session.
+- Source: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (retrieved 2026-12-23)
+- Source: https://code.claude.com/docs/en/cli-reference.md (retrieved 2026-12-23; commands, flags, and changed rows were re-checked, not every description, so `last verified` is unchanged)
 - Changelog 2.1.340: accept edits mode asks before every `mv`; headless, background, and scheduled runs in that mode need an allow rule such as `Bash(mv *)`.
 
 ## Related

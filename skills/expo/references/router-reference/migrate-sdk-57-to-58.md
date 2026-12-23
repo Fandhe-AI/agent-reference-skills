@@ -187,9 +187,13 @@ export default function TabLayout() {
 }
 ```
 
+For JavaScript tabs, declare screens with `href: null` to keep them in the tabs layout while hiding their buttons. Links, programmatic navigation, and deep links still open these screens in SDK 58.
+
 #### Protected routes
 
-Protected routes remain registered in their navigator in SDK 58. A route whose guard fails renders a redirect instead of being removed from the route tree. Set `redirectTo` on `Protected` only to control the destination; otherwise Expo Router uses the navigator's accessible anchor or initial route, then its first accessible route.
+Protected routes remain registered in their navigator in SDK 58. A route whose guard fails renders a redirect instead of being removed from the route tree. Without `redirectTo`, a navigation to a protected route does nothing if its navigator is already mounted. When Expo Router needs to choose a fallback for a protected screen, it uses the navigator's anchor if it is accessible, otherwise another accessible route.
+
+> **Warning**: If your app relied on `Screen` declaration order to choose a fallback in SDK 57, it can open a different screen in SDK 58. To specify the destination, set `redirectTo` on the `Protected` component to the name of an accessible route in the same navigator.
 
 #### Web modals, `freezeOnBlur`
 
@@ -462,7 +466,7 @@ Import base and native stack helpers from `expo-router`; navigator-specific help
 
 - Expo Router tests: see the Testing page for SDK 58 helpers.
 - Original page lists a pull request number per removed API; omitted here.
-- Source: https://docs.expo.dev/router/migrate/sdk-57-to-58/ (docs/pages/router/migrate/sdk-57-to-58.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
+- Source: https://docs.expo.dev/router/migrate/sdk-57-to-58/ (docs/pages/router/migrate/sdk-57-to-58.mdx at main commit 6c77f16 (retrieved 2026-12-23)).
 
 ## Related
 

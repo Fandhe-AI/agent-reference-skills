@@ -26,7 +26,7 @@ fun slideInVertically(
 ): EnterTransition
 
 fun scaleIn(
-    animationSpec: FiniteAnimationSpec<Float> = spring(stiffness = Spring.StiffnessMediumLow, visibilityThreshold = 0.01f),
+    animationSpec: FiniteAnimationSpec<Float> = spring(stiffness = Spring.StiffnessMediumLow, visibilityThreshold = 0.002f),
     initialScale: Float = 0f,
     transformOrigin: TransformOrigin = TransformOrigin.Center,
 ): EnterTransition
@@ -70,6 +70,88 @@ AnimatedVisibility(
 }
 ```
 
+Veil (color overlay) transitions and the read-only configuration of a combined transition:
+
+```kotlin
+public fun unveilIn(
+    animationSpec: FiniteAnimationSpec<Color> = spring(stiffness = Spring.StiffnessMediumLow),
+    initialColor: Color = Color.Black.copy(alpha = 0.5f),
+    matchParentSize: Boolean = false,
+): EnterTransition
+
+public fun veilOut(
+    animationSpec: FiniteAnimationSpec<Color> = spring(stiffness = Spring.StiffnessMediumLow),
+    targetColor: Color = Color.Black.copy(alpha = 0.5f),
+    matchParentSize: Boolean = false,
+): ExitTransition
+
+// Member of EnterTransition and ExitTransition
+public abstract val config: EnterExitTransitionConfig
+
+public class FadeConfig
+internal constructor(
+    public val alpha: Float,
+    public val animationSpec: FiniteAnimationSpec<Float>,
+)
+
+public class SlideConfig
+internal constructor(
+    public val slideOffset: (fullSize: IntSize) -> IntOffset,
+    public val animationSpec: FiniteAnimationSpec<IntOffset>,
+)
+
+public class ChangeSizeConfig
+internal constructor(
+    public val alignment: Alignment,
+    public val size: (fullSize: IntSize) -> IntSize = { IntSize(0, 0) },
+    public val animationSpec: FiniteAnimationSpec<IntSize>,
+    @get:Suppress("GetterSetterNames") public val clip: Boolean = true,
+)
+
+public class ScaleConfig
+internal constructor(
+    public val scale: Float,
+    public val transformOrigin: TransformOrigin,
+    public val animationSpec: FiniteAnimationSpec<Float>,
+)
+
+public class VeilConfig
+internal constructor(
+    public val initialColor: Color,
+    public val targetColor: Color,
+    public val animationSpec: FiniteAnimationSpec<Color>,
+    @get:Suppress("GetterSetterNames") public val matchParentSize: Boolean,
+)
+
+public class EnterExitTransitionConfig
+internal constructor(
+    public val fade: FadeConfig? = null,
+    public val slide: SlideConfig? = null,
+    public val changeSize: ChangeSizeConfig? = null,
+    public val scale: ScaleConfig? = null,
+    @get:Suppress("GetterSetterNames") public val veil: VeilConfig? = null,
+    internal val hold: Boolean = false,
+    internal val effectsMap: Map<TransitionEffectKey<*>, TransitionEffect> = emptyMap(),
+)
+```
+
+```kotlin
+@Composable
+fun AnimatedVisibilityVeil() {
+    var visible by remember { mutableStateOf(true) }
+    Column(modifier = Modifier.background(Color.White)) {
+        Button(onClick = { visible = !visible }) { Text("Toggle") }
+        AnimatedVisibility(
+            visible = visible,
+            enter = unveilIn(initialColor = Color.White),
+            exit = veilOut(targetColor = Color.White),
+        ) {
+            Box(Modifier.fillMaxSize().padding(30.dp).background(Color.Blue)) { Text("Content") }
+        }
+    }
+}
+```
+
 ## Options / Props
 
 | Name | Type | Default | Description |
@@ -81,14 +163,23 @@ AnimatedVisibility(
 | `clip` | `Boolean` | `true` | Whether to clip content to the animated bounds. |
 | `initialScale` / `targetScale` | `Float` | `0f` | Starting/ending scale for `scaleIn` / `scaleOut`. |
 | `transformOrigin` | `TransformOrigin` | `TransformOrigin.Center` | Pivot point for the scale animation. |
+| `initialColor` / `targetColor` | `Color` | `Color.Black.copy(alpha = 0.5f)` | Scrim color at the start of `unveilIn` / end of `veilOut`. |
+| `matchParentSize` | `Boolean` | `false` | Whether the veil matches the parent size instead of being transformed with the content. |
+| `animationSpec` (veil) | `FiniteAnimationSpec<Color>` | `spring(stiffness = Spring.StiffnessMediumLow)` | Spec for the veil color. |
 
 ## Notes
 
 - `+` combines multiple `EnterTransition`s (or `ExitTransition`s) so they all run together.
 - `slideIntoContainer` / `slideOutOfContainer` are container-size-aware variants available only inside `AnimatedContentTransitionScope` — see [AnimatedContent](./animatedcontent.md).
+- Default values in the first block are written expanded. The `scaleIn` / `scaleOut` default is the private `DefaultScaleSpring`, `spring(stiffness = Spring.StiffnessMediumLow, visibilityThreshold = 0.002f)`.
+- `unveilIn` / `veilOut` are stable since 1.13.0; no opt-in required. The veil may be clipped if a clip modifier is used on the same layout, even with `matchParentSize = true`.
+- `config` and the `*Config` classes are public since 1.13.0, for inspecting a transition. Their constructors are `internal`; a property is `null` when that effect is not part of the transition.
 - Package: `androidx.compose.animation`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.13.1/animation-android-1.13.1-sources.jar (`EnterExitTransition.kt`, Compose Animation 1.13.1, retrieved 2026-12-23)
+- Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.13.1/animation-android-1.13.1-samples-sources.jar (`AnimatedVisibilitySamples.kt`, retrieved 2026-12-23)
 
 ## Related
 
 - [AnimatedVisibility](./animatedvisibility.md)
 - [AnimatedContent](./animatedcontent.md)
+- [DeferredTransitionState](./deferredtransition.md)

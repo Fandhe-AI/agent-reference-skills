@@ -9,6 +9,7 @@
 | Unit and Snapshot Tests with jest-expo | Set up the `jest-expo` preset and write a unit test and a snapshot test with React Native Testing Library. | [jest-expo-unit-testing.md](./jest-expo-unit-testing.md) |
 | Inline Module | Write a native module directly in the app's `app` directory (Kotlin and Swift) without a separate package. | [module-inline.md](./module-inline.md) |
 | Native Module with Events and Enums | Create an Expo module (`expo-settings`) that stores a theme preference in SharedPreferences / UserDefaults, emits change events, and restricts values with an enum. | [module-native-settings.md](./module-native-settings.md) |
+| Native Module with Events and Enums (Modules API 2.0) | The `expo-settings` module written with `@ExpoModule`, `@JS`, and `@Event` (beta, SDK 59+). | [module-native-settings-v2.md](./module-native-settings-v2.md) |
 | Create a Modal with an Emoji List | Build a reusable bottom-sheet style `Modal` that hosts a horizontal `FlatList` of selectable images. | [tutorial-emoji-modal.md](./tutorial-emoji-modal.md) |
 | Add Tap and Pan Gestures | Make a sticker scale on double tap and move with a drag using React Native Gesture Handler and Reanimated. | [tutorial-gestures.md](./tutorial-gestures.md) |
 | Pick an Image with expo-image-picker | Select an image from the device media library with `launchImageLibraryAsync()` and show the chosen `uri` in an `expo-image` component. | [tutorial-image-picker.md](./tutorial-image-picker.md) |

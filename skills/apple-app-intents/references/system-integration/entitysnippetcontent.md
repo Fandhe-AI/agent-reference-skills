@@ -37,16 +37,17 @@ static func buildExpression(_ expression: some EntitySnippetContent<Entity>) -> 
 | --- | --- | --- |
 | `EntitySnippetContent.Entity` | `associatedtype Entity : AppEntity` | An entity type that the snippet content represents. |
 | `EntitySnippetContent.Input` / `Output` | `typealias Input` / `typealias Output` | Type aliases; no abstract on their pages. |
+| `contentMarginsDisabled(_:)` | `func contentMarginsDisabled(_ disabled: Bool = true) -> some EntitySnippetContent<Self.Entity>` | Disables the default content margins, drawing the view edge to edge; you are then responsible for any padding. |
 | `buildBlock(_:)` | single declaration | Creates a snippet from a single view declaration. |
 | `buildBlock(_:_:)` | two declarations | Creates a snippet by combining two snippet declarations into a single representation. |
 | `buildExpression(_:)` | expression | No abstract on the page. |
 
 ## Notes
 
-- iOS 27.3+ (beta), iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, tvOS 27.3+, visionOS 27.3+, watchOS 27.3+
+- iOS 27.3+, iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, tvOS 27.3+, visionOS 27.3+, watchOS 27.3+
 - You do not conform to `EntitySnippetContent` directly. Build an entity's presentation from a type that already conforms to it, such as `CardSnippet`, and return it from the `snippet` property of a `SnippetRepresentableEntity` type. The only conforming type listed is `CardSnippet`.
 - The builder backs the `snippet` property; providing a `CardSnippet` instance there applies the builder implicitly.
-- Source: https://developer.apple.com/documentation/appintents/entitysnippetcontent and https://developer.apple.com/documentation/appintents/entitysnippetcontentbuilder (fetched 2026-11-14)
+- Source: https://developer.apple.com/documentation/appintents/entitysnippetcontent, https://developer.apple.com/documentation/appintents/entitysnippetcontent/contentmarginsdisabled(_:) and https://developer.apple.com/documentation/appintents/entitysnippetcontentbuilder (fetched 2026-12-23)
 
 ## Related
 

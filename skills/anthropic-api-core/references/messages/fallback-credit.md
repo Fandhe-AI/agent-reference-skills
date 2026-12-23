@@ -1,53 +1,71 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/fallback-credit / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/fallback-credit / last verified: 2026-12-23 -->
 
 # Fallback credit
 
-Avoid paying the prompt-cache write cost twice when manually retrying a refused Claude Fable 5 (or Claude Opus 5) request on another model. Server-side fallback and the SDK middleware apply this automatically — this page is only for hand-rolled retries over raw HTTP.
+Avoid paying the prompt-cache write cost twice when you retry a refused request on another model yourself (beta). Server-side and client-side fallback apply the credit for you; with Resumable Messages the resumption token replaces the fallback credit token.
 
 ## Signature / Usage
 
+Send the beta on the first request and on the retry:
+
+Adapted (not in the official docs): the imports are added.
+
 ```python
-# 1. Send with the beta header
-response = client.beta.messages.create(
-    model="claude-fable-5", betas=["fallback-credit-2026-07-01"],
-    max_tokens=1024, messages=[{"role": "user", "content": "Hello, Claude"}],
-)
+import anthropic
+from anthropic.types.beta import BetaMessage, BetaMessageParam
 
-# 2. On refusal, read the credit fields from stop_details
-if response.stop_reason == "refusal":
-    token = response.stop_details.fallback_credit_token
-    has_prefill = response.stop_details.fallback_has_prefill_claim
+client = anthropic.Anthropic()
+messages: list[BetaMessageParam] = [
+    {"role": "user", "content": "How do I prevent buffer overflows in C?"}
+]
 
-# 3. Build the retry: same body + model swap + fallback_credit_token
-retry_body = {**original_request, "fallback_credit_token": token}
-if has_prefill is not False:
-    retry_body["messages"] = [*original_request["messages"],
-        {"role": "assistant", "content": echoed_content}]  # echo response.content
 
-# 4. Send with the SAME beta header
-response = client.beta.messages.create(model="claude-opus-4-8", betas=["fallback-credit-2026-07-01"], **retry_body)
+def send(
+    model: str, messages: list[BetaMessageParam], token: str | None = None
+) -> BetaMessage:
+    return client.beta.messages.create(
+        model=model,
+        max_tokens=1024,
+        cache_control={"type": "ephemeral"},
+        messages=messages,
+        fallback_credit_token=token or anthropic.omit,
+        betas=["fallback-credit-2026-07-01"],
+    )
+
+
+response = send("claude-opus-5-5", messages)
+details = response.stop_details
+if details and details.type == "refusal":
+    token = details.fallback_credit_token
+    response = send("claude-opus-4-8", messages, token)
+print(response.model)
 ```
 
 ## Options / Props
 
-| Field (on refusal, in `stop_details`) | Type | Description |
+| Field | Type | Description |
 |---|---|---|
-| `fallback_credit_token` | string \| null | Opaque one-time credit; `null` if no credit available |
-| `fallback_has_prefill_claim` | boolean \| null | `true`: append echoed assistant content to continue; `false`/absent: retry with unchanged body |
+| `stop_details.fallback_credit_token` | string \| null | One-time credit; `null` when there is nothing to credit |
+| `stop_details.fallback_has_prefill_claim` | boolean \| null | `true`: the retry can continue the partial response with the refused `content` as one assistant message |
+| `fallback_credit_token` (retry) | string or `{"token": ..., "mode": "strict" \| "best_effort"}` | `strict` (default): a failed token returns 400. `best_effort`: the retry is served at the normal price |
+| `usage.fallback_credit` | object | Outcome of the retry (`redeemed`, or a reason such as `body_mismatch`, `invalid_target_model`, `expired`) |
 
 ## Notes
 
-- **Rejection ladder** on 400 error: (1) continuation shape rejected → resend unchanged body with token; (2) unchanged body also rejected (error names `fallback_credit_token`) → drop token, retry without it (forfeits credit, but if server tools already executed, this re-runs and re-bills them — surface the error instead of silently retrying in that case); (3) `"redemption temporarily unavailable"` is transient — retry same shape/token within the 5-minute window, don't move down the ladder.
-- Retry model must be a permitted fallback target of the refused model (Claude Fable 5 → `claude-opus-4-8` or `claude-opus-5`); discoverable via `allowed_fallback_models` on Models API entries when `server-side-fallback-2026-07-01` beta header is set (Claude API / Claude Platform on AWS only).
-- **Must match exactly between refused request and retry:** `system`, `messages` (except the one appended assistant message in continuation shape), `tools`, `tool_choice`, `thinking`, `cache_control`, `output_config`, `mcp_servers`, `context_management`, `container`, and all `anthropic-beta` headers (except `server-side-fallback-*` which must be dropped, and `fallback-credit-*` which must be kept). **May change:** `model`, `max_tokens`, `stop_sequences`, `temperature`, `top_p`, `top_k`, `stream`, `metadata`, `service_tier`.
-- Token expires 5 minutes after the refusal, is stateless (no inspect/revoke endpoint), and is scoped to the org+workspace that received the refusal (or platform caller identity on Bedrock/Google Cloud, which lack workspaces).
-- Verify the refund in the retry's `usage`: `cache_creation_input_tokens` lower, `cache_read_input_tokens` higher by the same amount (zero shift is fine if there was nothing to reprice).
-- Beta on Claude API, Amazon Bedrock, Claude Platform on AWS, Google Cloud, Microsoft Foundry. Not available in Message Batches — a token sent on a batch request is accepted but ignored.
-- If the request forced tool use (`tool_choice`) or used `output_config.format` *and* the refusal arrived after server tools already executed, the token may be unredeemable by either shape — discard it and surface cost/error rather than silently retrying (this re-runs and re-bills completed server tools).
+- Retry within 5 minutes on a permitted fallback model: Opus 5.6 → `claude-opus-5-5` / `claude-opus-5` / `claude-opus-4-8`; Sonnet 5.6 → `claude-sonnet-5-5` / `claude-sonnet-5`; Opus 5.5 → `claude-opus-5` / `claude-opus-4-8`; Sonnet 5.5 → `claude-sonnet-5`; Fable 5.2 → `claude-fable-5-1` / `claude-opus-5` / `claude-opus-4-8`; Fable 5.1 / 5 → `claude-opus-5` / `claude-opus-4-8`; Opus 5 → `claude-opus-4-8`. Haiku 5.5 has no fallback credit.
+- **Must match:** `system`, `messages`, `tools`, `tool_choice`, `thinking`, `cache_control`, `output_config`, `mcp_servers`, `context_management`, `container`, and the betas (except `server-side-fallback` / `fallback-credit` betas and a few others). **Can change:** `model`, `max_tokens`, `stop_sequences`, `stream`, `metadata`, `service_tier`. `speed: "fast"` can be removed, not added; `fallbacks` must be removed. On some platforms and betas the retry can also change `output_config.effort` or drop `thinking`; see the official redemption page.
+- To continue a partial response, leave out client `tool_use` blocks without a `tool_result` and earlier `fallback` blocks, and strip trailing whitespace from a final `text` block.
+- Scope: the organization and workspace that received the refusal (caller identity on Amazon Bedrock and Google Cloud Google managed). A token from a message thread is single-use.
+- After server tools have run, the token works only when the retry continues the response; a retry without it runs and bills the tools again.
+- A request that enables `resumption` can't send a token, and its refusals return `null` token fields. Message Batches neither return nor redeem tokens.
+- Beta header `fallback-credit-2026-07-01`; on Amazon Bedrock `bedrock-runtime` the listed models are Fable 5.2, Opus 5.6, and Sonnet 5.6. Check the official Availability tables.
+- Adapted (not in the official docs): the Python examples import the types they use in annotations; without the imports the function definitions raise `NameError` on Python 3.13 and earlier.
+- Source: https://platform.claude.com/docs/en/build-with-claude/fallback-credit, https://platform.claude.com/docs/en/build-with-claude/fallback-credit/redemption, https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models (retrieved 2026-12-23)
 
 ## Related
 
 - [Refusals and fallback](./refusals-and-fallback.md)
 - [Handling stop reasons](./handling-stop-reasons.md)
+- [Resumable Messages](./resumable-messages.md)
 
 Tool use・Agent Skills・MCP の詳細は anthropic-api-tools-mcp スキルを参照（server tools 実行後の refusal 挙動を含む）。

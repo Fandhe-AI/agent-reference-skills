@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/vision , https://platform.claude.com/docs/en/build-with-claude/pdf-support , https://platform.claude.com/docs/en/build-with-claude/files / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/vision , https://platform.claude.com/docs/en/build-with-claude/pdf-support , https://platform.claude.com/docs/en/build-with-claude/files / last verified: 2026-12-23 -->
 
 # Vision and PDF Input
 
@@ -10,7 +10,7 @@ image1_media_type = "image/png"
 
 client = anthropic.Anthropic()
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -35,7 +35,7 @@ print(message)
 ```python
 client = anthropic.Anthropic()
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {

@@ -36,7 +36,7 @@ Resource types allow you to model and automate third-party resources or custom r
 The CloudFormation registry in your specific AWS account includes three types of activated extensions:
 - **AWS extensions** – All AWS public extensions are automatically activated.
 - **Activated third-party** – These are local copies of third-party public extensions that you have explicitly activated for your account and Region. When you activate a third-party public extension, CloudFormation creates a local copy in your account's registry. For more information, see [Use third-party public extensions from the CloudFormation registry](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-public.html).
-- **Privately registered** – These are private extensions that aren't listed in the public CloudFormation registry. These may be extensions you've created yourself or ones shared with you by your organization or other third parties. To use such a private extension in your account, you must first register it. Registering the extension uploads a copy to the CloudFormation registry in your account and activates it. For more information, see [Use third-party private extensions that have been shared with you](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-private.html).
+- **Privately registered** – These are private extensions that aren't listed in the public CloudFormation registry. These may be extensions you've created yourself or ones shared with you by your organization or other third parties. To use such a private extension in your account, you must first register it. Registering the extension uploads a copy to the CloudFormation registry in your account and activates it. For more information, see [Use third-party private extensions that have been shared with you](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-private.html). For information about security for private resource types that are shared with your organization, see [Security considerations for resource types shared with your organization](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-org-shared-security.html).
 
 Using privately registered extensions and activated public extensions from third-party publishers in your account is like using them in a sandbox environment. Extensions are managed with version control, so their provisioning behavior is tied to a specific version. As a result, these extensions function in the same way as public extensions, adhering to the same version-specific rules.
 
@@ -53,7 +53,7 @@ aws cloudformation register-type --type {{RESOURCE}} \
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-concepts.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-concepts.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-concepts.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-concepts.md; retrieved 2026-12-23; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-register-private-extension.html (retrieved 2026-12-02): the source page has no code, so the register-type command from the related private extension page is borrowed because the page introduces privately registered extensions.
 
 ## Related
@@ -69,4 +69,6 @@ aws cloudformation register-type --type {{RESOURCE}} \
 - [Remove third-party private extensions from your account](./registry-private-deregister-extension.md)
 - [Edit configuration data for extensions in your account](./registry-set-configuration.md)
 - [Record resource types in AWS Config](./registry-config-record.md)
+- [Share a private resource type with your organization](./registry-org-shared.md)
+- [Security considerations for resource types shared with your organization](./registry-org-shared-security.md)
 - [registry](../overview/registry.md)

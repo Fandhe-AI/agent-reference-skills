@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/messages/create.md / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/api/messages/create.md / last verified: 2026-12-23 -->
 
 # Create a Message
 
@@ -40,7 +40,7 @@ curl https://api.anthropic.com/v1/messages \
 |------|------|-------------|
 | `max_tokens` | number | Max tokens to generate. Set to `0` to pre-warm the prompt cache without generating a response. Max value varies per model |
 | `messages` | array of `MessageParam` | Input conversation turns. Each item: `role` (`"user"` \| `"assistant"` \| `"system"`), `content` (string or array of content blocks: `text`, `image`, `document`, `search_result`, `thinking`, `redacted_thinking`, `tool_use`, `tool_result`, `server_tool_use`, `web_search_tool_result`, `web_fetch_tool_result`, `code_execution_tool_result`, `bash_code_execution_tool_result`, `text_editor_code_execution_tool_result`, `tool_search_tool_result`, `container_upload`, `mid_conv_system`). Limit: 100,000 messages per request |
-| `model` | `Model` (string) | Model ID, e.g. `"claude-fable-5-2"`, `"claude-mythos-5-2"`, `"claude-haiku-5-5"`, `"claude-sonnet-5-5"`, `"claude-fable-5-1"`, `"claude-opus-5-5"`, `"claude-mythos-5-1"`, `"claude-sonnet-5"`, `"claude-fable-5"`, `"claude-mythos-5"`, `"claude-opus-5"`, `"claude-opus-4-8"`, `"claude-opus-4-7"`, `"claude-opus-4-6"`, `"claude-sonnet-4-6"`, `"claude-haiku-4-5"`, `"claude-opus-4-5"`, `"claude-mythos-preview"` (deprecated), `"claude-sonnet-4-5"` (deprecated) (+ dated aliases), or any string |
+| `model` | `Model` (string) | Model ID, e.g. `"claude-opus-5-6"`, `"claude-sonnet-5-6"`, `"claude-fable-5-2"`, `"claude-mythos-5-2"`, `"claude-haiku-5-5"`, `"claude-sonnet-5-5"`, `"claude-fable-5-1"`, `"claude-opus-5-5"`, `"claude-mythos-5-1"`, `"claude-sonnet-5"`, `"claude-fable-5"`, `"claude-mythos-5"`, `"claude-opus-5"`, `"claude-opus-4-8"`, `"claude-opus-4-7"`, `"claude-opus-4-6"`, `"claude-sonnet-4-6"`, `"claude-haiku-4-5"`, `"claude-opus-4-5"`, `"claude-mythos-preview"` (deprecated), `"claude-sonnet-4-5"` (deprecated) (+ dated aliases), or any string |
 | `cache_control` | optional `CacheControlEphemeral` | Applies a cache_control marker to the last cacheable block in the request. `{ type: "ephemeral", ttl: "5m" \| "1h" }` (default `5m`) |
 | `container` | optional string | Container identifier for reuse across requests (code execution tool) |
 | `inference_geo` | optional string | Geographic region for inference; defaults to workspace's `default_inference_geo` |
@@ -65,8 +65,8 @@ curl https://api.anthropic.com/v1/messages \
 | `content` | array of `ContentBlock` | Discriminated by `type`: `text` (with `citations`), `thinking`, `redacted_thinking`, `tool_use`, `server_tool_use`, `web_search_tool_result`, `web_fetch_tool_result`, `code_execution_tool_result`, `bash_code_execution_tool_result`, `text_editor_code_execution_tool_result`, `tool_search_tool_result`, `container_upload` |
 | `model` | `Model` | Model that generated the response |
 | `role` | `"assistant"` | Always `"assistant"` |
-| `stop_details` | optional object | `{ category: "cyber" \| "bio" \| "frontier_llm" \| "reasoning_extraction" \| "general_harms", explanation, type: "refusal" }` |
-| `stop_reason` | `StopReason` | `"end_turn"`, `"max_tokens"`, `"stop_sequence"`, `"tool_use"`, `"pause_turn"`, `"refusal"`, `"model_context_window_exceeded"` |
+| `stop_details` | optional object | `{ category: "cyber" \| "bio" \| "frontier_llm" \| "reasoning_extraction" \| "general_harms" \| "cryptanalysis", explanation, type: "refusal" }` |
+| `stop_reason` | `StopReason` | `"end_turn"`, `"max_tokens"`, `"stop_sequence"`, `"tool_use"`, `"pause_turn"`, `"refusal"`, `"model_context_window_exceeded"`, `"schema_enforcement_failed"` |
 | `stop_sequence` | string or null | Which custom stop sequence matched, if any |
 | `type` | `"message"` | Always `"message"` |
 | `usage` | object | `{ cache_creation: { ephemeral_1h_input_tokens, ephemeral_5m_input_tokens }, cache_creation_input_tokens, cache_read_input_tokens, inference_geo, input_tokens, output_tokens, output_tokens_details: { thinking_tokens }, server_tool_use: { web_fetch_requests, web_search_requests }, service_tier: "standard" \| "priority" \| "batch", speed: "standard" \| "fast" \| null }` |
@@ -79,6 +79,11 @@ curl https://api.anthropic.com/v1/messages \
 - Tool objects share a repeated `allowed_callers: array of "direct" | "code_execution_20250825" | "code_execution_20260120" | "code_execution_20260521"` field — omitted per-tool above for brevity.
 - There are two tool categories: client tools (returned as `tool_use`, executed by caller) and server tools (e.g. `web_search`, `web_fetch`, `code_execution` — executed by Anthropic).
 - `total input tokens = input_tokens + cache_creation_input_tokens + cache_read_input_tokens`.
+
+- `schema_enforcement_failed`: the output didn't match the schema of your output format or strict tool; discard the response and don't run its tool calls.
+- `stop_details.category` `frontier_llm` covers work that could speed up frontier AI development; `cryptanalysis` covers research aimed at breaking widely used cryptography.
+- `thinking.display`: the endpoint reference lists `summarized` / `omitted`; beta values `updates` and `titles` need their beta headers (see ../thinking/thinking.md).
+- Source: https://platform.claude.com/docs/en/api/messages/create, https://platform.claude.com/docs/en/build-with-claude/thinking/titles (retrieved 2026-12-23)
 
 ## Related
 

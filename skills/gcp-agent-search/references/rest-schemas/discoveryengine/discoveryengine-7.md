@@ -5,7 +5,7 @@ source:
   - https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha
 ---
 
-# Discovery Engine API message schemas (discoveryengine) (part 7/12)
+# Discovery Engine API message schemas (discoveryengine) (part 7/13)
 
 ## Signature / Usage
 
@@ -299,11 +299,6 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaListTargetSitesResponse`
 
 - Response message for SiteSearchEngineService.ListTargetSites method.
-- Version: v1alpha
-
-### `GoogleCloudDiscoveryengineV1alphaListUserAvailabilitiesResponse`
-
-- Response message for UserStoreService.ListUserAvailabilities method.
 - Version: v1alpha
 
 ### `GoogleCloudDiscoveryengineV1alphaListUserLicensesResponse`
@@ -1281,13 +1276,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `targetSites` | `array<GoogleCloudDiscoveryengineV1alphaTargetSite>` | List of TargetSites. |
 | `totalSize` | integer (int32) | The total number of items matching the request. This will always be populated in the response. |
 
-### `GoogleCloudDiscoveryengineV1alphaListUserAvailabilitiesResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
-| `userAvailabilities` | `array<GoogleCloudDiscoveryengineV1alphaUserAvailability>` | The UserAvailabilitys matching the request. |
-
 ### `GoogleCloudDiscoveryengineV1alphaListUserLicensesResponse` fields
 
 | Field | Type | Description |
@@ -1320,8 +1308,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `artifactGcsBucket` | string | Optional. The Cloud Storage bucket that agent artifacts are written to. Artifacts are the multi-modal content (e.g. generated images and files) that an agent produces while handling an invocation. Persisting them makes them available for inspection alongside the observability traces and logs emitted for the same invocation. This must be a bucket URI without an object path. Example value: `gs://my-observability-bucket`. The bucket must be owned by the same project as the resource, and the Gemini Enterprise service agent must be able to write to it. Otherwise an `INVALID_ARGUMENT` or `PERMISSION_DENIED` error is returned. If unset, artifacts are only held for the duration of the invocation and are not persisted. This field has no effect when set on a Project; setting it there returns an `INVALID_ARGUMENT` error. Configure it on an Engine or an Agent instead. When set on both, the agent-level value takes precedence. |
 | `observabilityEnabled` | boolean | Optional. Enables observability. If `false`, all other flags are ignored. |
 | `sensitiveLoggingEnabled` | boolean | Optional. Enables sensitive logging. Sensitive logging includes customer core content (e.g. prompts, responses). If `false`, will sanitize all sensitive fields. |
+| `userPrincipalLoggingEnabled` | boolean | Optional. Logs the end user's identity on activity log entries even when `sensitive_logging_enabled` is `false`. Prompt and response content stays redacted. Has no effect when `sensitive_logging_enabled` is `true`. Setting this field on a Project returns an `INVALID_ARGUMENT` error. Configure it on an Engine or an Agent instead. |
 
 ### `GoogleCloudDiscoveryengineV1alphaObtainCrawlRateRequest` fields
 
@@ -1403,6 +1393,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `customerProvidedConfig` | GoogleCloudDiscoveryengineV1alphaProjectCustomerProvidedConfig | Optional. Customer provided configurations. |
 | `experienceState` | string enum | Output only. The current experience state of the project. Values: `EXPERIENCE_STATE_UNSPECIFIED`, `SOBI_ONLY`, `LEGACY_ONLY`, `LEGACY_AND_SOBI`. |
 | `name` | string | Output only. Full resource name of the project, for example `projects/{project}`. Note that when making requests, project number and project id are both acceptable, but the server will always respond in project number. |
+| `ownerDirectoryCustomerId` | string | Output only. Obfuscated Cloud Identity customer ID of the organization that owns this project, for example `C01abc23d`. This is the `directoryCustomerId` form used by organization policies (distinct from a decimal Google Workspace customer ID). Populated on `GetProject` responses; empty if not populated, if the organization has none, or if it cannot be resolved. |
+| `ownerOrganizationId` | string | Output only. Numeric ID of the Google Cloud organization that owns this project, for example `123456789012`. Administrators of another organization need it to permit this project's principals under the Domain Restricted Sharing constraint, as `is:principalSet://iam.googleapis.com/organizations/{id}`. Populated on `GetProject` responses; empty if not populated or if the organization cannot be resolved. |
 | `provisionCompletionTime` | string (google-datetime) | Output only. The timestamp when this project is successfully provisioned. Empty value means this project is still provisioning and is not ready for use. |
 | `serviceTermsMap` | `map<string, GoogleCloudDiscoveryengineV1alphaProjectServiceTerms>` | Output only. A map of terms of services. The key is the `id` of ServiceTerms. |
 
@@ -1488,7 +1480,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `acceptDataUseTerms` | boolean | Required. Set to `true` to specify that caller has read and would like to give consent to the Terms for data use (https://cloud.google.com/retail/data-use-terms). |
 | `dataUseTermsVersion` | string | Required. The version of the Terms for data use (https://cloud.google.com/retail/data-use-terms) that caller has read and would like to give consent to. Acceptable version is `2022-11-23`, and this may change over time. |
 | `idpConfig` | GoogleCloudDiscoveryengineV1alphaIdpConfig | Optional. The identity provider for this location. When provided, the location's AclConfig is set from it as part of provisioning. |
-| `provisionIntent` | string enum | Optional. The caller states whether the provisioning is for the new or the classic Gemini Enterprise experience. Values: `PROVISION_INTENT_UNSPECIFIED`, `PROVISION_INTENT_SOBI`, `PROVISION_INTENT_LEGACY`. |
+| `preProvisionMode` | boolean | Optional. Runs only the common project-level pre-provisioning steps (agent identity pools, project-scoped extension bindings, App Hub registry, and Sobi agent default identity) without reading or writing the Customer, Collection, or UserStore tables, CapabilityConfig, tenant project, default engine, or trial licenses when `true`. Assumes no customer exists yet unless `provision_intent` is `PROVISION_INTENT_AGENT_INFRA`, which also runs when a Customer row already exists and ensures the project's `AGENT_MANAGEMENT` `CapabilityConfig`, service agents, and Sobi default Model Armor template. Customer-level or non-SOBI fields (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`, `idp_config`, and `PROVISION_INTENT_LEGACY`) are rejected with `INVALID_ARGUMENT`, and the returned completed `Operation` has an empty response. |
+| `provisionIntent` | string enum | Optional. The caller states whether the provisioning is for the new or the classic Gemini Enterprise experience. Values: `PROVISION_INTENT_UNSPECIFIED`, `PROVISION_INTENT_SOBI`, `PROVISION_INTENT_LEGACY`, `PROVISION_INTENT_AGENT_INFRA`. |
 | `saasParams` | GoogleCloudDiscoveryengineV1alphaProvisionProjectRequestSaasParams | Optional. Parameters for Agentspace. |
 
 ### `GoogleCloudDiscoveryengineV1alphaProvisionProjectRequestSaasParams` fields
@@ -2007,7 +2000,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Added to the Discovery description: the `nextPageToken` rows of 22 types (`GoogleCloudDiscoveryengineV1alphaListAgentsResponse` … `GoogleCloudDiscoveryengineV1alphaListUserLicensesResponse`) end with "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; the Discovery descriptions do not say this. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
 - Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; search this category's pages for that exact type name (README.md lists only the first and last type of each page), if it is not there, search the `schemas` of the pinned Discovery document that the referencing type came from (its `Version` line and the `Generated from` line) for the full `$ref` name, and do not assume that a type of another version applies to the method.
 - Source inconsistency: the `filter` description of `RecommendRequest` says that when the filter blocks all results "the API returns generic (unfiltered) popular Documents" unless `strictFiltering` is set to `true`, while its `params` description says "`strictFiltering`: Boolean. True by default. If set to `false`, the service returns generic (unfiltered) popular Documents instead of empty"; which applies when `params` is omitted is not stated, so set `params.strictFiltering` to `true` when you want only results that match the filter, or `false` when you want popular documents as a fallback.
 - Source inconsistency: the `model` description of `RankRequest` lists only `semantic-ranker-512@latest` and calls it the default, while the ranking guide (https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking, see `ranking.md`) uses `semantic-ranker-default@latest` as the default and in its request examples; set `model` explicitly.

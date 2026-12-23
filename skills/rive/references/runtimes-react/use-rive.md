@@ -120,7 +120,7 @@ The default-exported `<RiveComponent />` always plays with `autoplay: true`; for
 ## Notes
 
 - Deprecated props (`stateMachines`, `animations`, `automaticallyHandleEvents`) still work; `automaticallyHandleEvents` is deprecated along with the Rive Events surface.
-- `enableSettling` and `deferDecoding` require v4.40.0+. The docs say `onRiveReady` is invoked when JS emits `RiveEvent.Load`; in `@rive-app/webgl2` 2.59.0 `rive.d.ts` the load event is `EventType.Load` (`"load"`); there is no `RiveEvent.Load` member (Source inconsistency).
+- `enableSettling` and `deferDecoding` require v4.40.0+. The docs say `onRiveReady` is invoked when JS emits `RiveEvent.Load`; in `@rive-app/webgl2` 2.61.0 `rive.d.ts` the load event is `EventType.Load` (`"load"`); there is no `RiveEvent.Load` member (Source inconsistency).
 - Source: https://rive.app/docs/runtimes/react/parameters-and-return-values.md (fetched 2026-12-10)
 - Other web runtime parameters (e.g. `enablePerfMarks` per the web parameters page) are passed through to the underlying `Rive` object.
 - Any `canvas` attributes (`role`, `aria-*`, event handlers) passed to `RiveComponent` are spread onto the `<canvas>`; children can serve as fallback content.

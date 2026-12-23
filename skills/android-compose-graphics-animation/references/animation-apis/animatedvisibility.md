@@ -74,3 +74,5 @@ There are also `RowScope.AnimatedVisibility` and `ColumnScope.AnimatedVisibility
 - [EnterTransition / ExitTransition](./enterexittransition.md)
 - [AnimatedContent](./animatedcontent.md)
 - [Transition](./transition.md)
+- [CapturedAnimatedVisibility](./capturedanimatedvisibility.md)
+- [DeferredAnimatedVisibility](./deferredtransition.md)

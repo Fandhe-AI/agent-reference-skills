@@ -58,6 +58,7 @@ export default function HomeScreen() {
 - Yarn, pnpm and bun equivalents exist for each command (for example `yarn create expo-module --local`, `bun create expo-module my-module`).
 - Full CLI options: see create-expo-module.md. Adding the API to an existing library: see existing-library.md.
 - Distinct from the apple-swift and android-architecture skills (this page covers the Expo module scaffolding only).
+- This page covers the module definition DSL (Expo Modules API 1.0). Expo Modules API 2.0 (beta) requires SDK 59 or later; see [Modules API 2.0](../modules-api-v2/overview.md).
 - Source modificationDate: July 27, 2026 (unversioned guide page, fetched 2026-10-17).
 
 ## Related

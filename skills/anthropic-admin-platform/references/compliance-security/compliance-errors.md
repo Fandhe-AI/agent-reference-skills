@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-errors / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-errors / last verified: 2026-12-23 -->
 
 # Handle Compliance API errors
 
@@ -36,7 +36,7 @@ Every Compliance API error response, organized by HTTP status code, with cause a
 - 404: chat/file/project/project-document/remote-session/organization/role/group not found, or organization settings not yet enabled for the parent. Remote session messages 404 transiently while `status` is `pending`.
 - 400 (sessions): the local session list (`GET /v1/compliance/apps/sessions/local`) returns 400 `invalid_request_error` when a lower bound (`created_at.gte` / `created_at.gt`) and an upper bound (`created_at.lt` / `created_at.lte`) are both supplied and the upper bound is not after the lower one (equal bounds allowed only for `created_at.gte` with `created_at.lte`). The transcript endpoints (local and remote `.../messages`) accept `tool_use_input_max_bytes` and `tool_result_max_bytes` as a positive byte count or `-1` (server maximum); `0` returns 400. "Transcript page too large": a page of a very large session can return 400 from the local session messages endpoint only even when every parameter is valid; identify it by error code, do not retry; if `order=desc`, re-read oldest first (omit `order` and `page`, follow `next_page`, dedupe on message `id`).
 - 404 (sessions): local session endpoints return `Local sessions are not available.` while they are unavailable to your parent organization (can be temporary); `Local session not found.` / `Remote session not found.` otherwise. A remote session that no longer appears in the list was deleted.
-- 409: project delete blocked while chats remain attached.
+- 409: project delete blocked while chats remain attached; for a new-projects-experience project, when it has sessions this API cannot delete (for example a thread connected to the owner's computer, a thread session another user owns or started, or more than 5,000 sessions). Nothing is deleted.
 - 429: shared budget of 600 req/min per parent organization across all keys and endpoints; remote session endpoints carry an additional budget. Honor `retry-after`; do not advance cursor on 429 (failed request returned no data).
 - 429 (sessions): on a very large session the local session messages endpoint can return "Server busy reading large transcripts" (not a rate limit; retry after the `retry-after` seconds).
 - 500: check `x-should-retry` header before retrying; a value of `false` means the failure is deterministic.
@@ -52,9 +52,12 @@ Every Compliance API error response, organized by HTTP status code, with cause a
 - 400 Invalid file ID (`Invalid claude_gen_file_id format: ...` / `Invalid claude_file_id format: ...`): generated-file endpoints accept only `claude_gen_file_...` IDs; file endpoints accept `claude_file_...` and new-experience `claude_proj_file_...` IDs. Pick the endpoint by ID prefix, not by the array it came from (`generated_files` can hold both).
 - 401 covers deactivated or expired keys as well as invalid ones. A request with no key, or a key of another type (for example `sk-ant-api03-...`), returns 404 `not_found_error` with the bare message `Not found` on every endpoint except organization settings and Security posture; check the `x-api-key` header and prefix (`sk-ant-api01-` / `sk-ant-admin01-`). On Google Cloud (Anthropic managed) and Claude Platform on AWS, use the platform's credentials.
 - 404 Project not found: `No project is found with the provided id.` (detail, attachments, collaborators) or `No project found with provided id, or it has already been deleted.` (DELETE). Reconcile against `claude_project_created` / `claude_project_deleted` activities (retention-policy deletions record none).
-- Delete not run (`overloaded_error`, `error.details.error_code` = `deletion_not_run`, `The delete was not run, and nothing was deleted.`): `DELETE .../projects/{project_id}` on a new-experience project, or `DELETE .../chats/files/{claude_file_id}` on one of its files. Do not retry (`x-should-retry: false`); contact your Anthropic representative.
+- Delete not run (503 `overloaded_error`, `error.details.error_code` = `deletion_not_run`, `The delete was not run, and nothing was deleted.`): a Delete project on a new-experience project, or Delete file on one of its files, could not run; with `x-should-retry: false` do not retry. A 503 with no error code on these deletes means the delete might have run in part or in full: retry as after a timeout.
+- 403 Delete refused by organization settings (`permission_error`, `organization_requires_own_api_key` or `organization_compliance_restricted`) on these two deletes: for `organization_requires_own_api_key`, use a Compliance Access Key that covers only the project's organization; for `organization_compliance_restricted`, do not retry and contact your Anthropic representative. A 403 without an error code starting `Your API key can delete this kind of` also means to use a key of the project's own organization. A key created in claude.ai after June 2026 deletes these projects only in its own organization.
+- 400 `api_key_not_restricted_to_organization`: the key was created in a linked Console organization with Enterprise Frontier Safeguards before the Compliance API turned on for that organization alone; create a new key.
+- Flagged message reads use an access token, not a key: 401 for an invalid, expired or revoked token; 403 / 404 causes are in the Safety Cases API troubleshooting page.
 - Transcript page too large carries `error.details.error_code` = `transcript_page_read_limit_exceeded`.
-- Source: https://platform.claude.com/docs/en/manage-claude/compliance-errors (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/manage-claude/compliance-errors (retrieved 2026-12-23)
 
 ## Related
 

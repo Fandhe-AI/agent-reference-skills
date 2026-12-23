@@ -107,6 +107,8 @@ Runs through Git Bash if installed, else PowerShell. Use forward slashes in `com
 - Community projects `ccstatusline` and `starship-claude` provide pre-built configurations.
 - `subagentStatusLine` was removed in Claude Code v2.1.323 (changelog: "Removed the `subagentStatusLine` setting: subagent rows always use the default look, and settings files that still hold the key load as before"). The "Subagent status lines" section above describes the behavior up to v2.1.322 and is no longer on the official statusline page. Source: https://code.claude.com/docs/en/changelog.md (retrieved 2026-11-14).
 - In a local session, `context_window.used_percentage` is `total_input_tokens` as a percentage of your auto-compact window, or of `context_window_size` when auto-compact is off; to track usage against the full window use `total_input_tokens * 100 / context_window_size`. Before v2.1.336 it was a percentage of `context_window_size`. Source: https://code.claude.com/docs/en/statusline.md (retrieved 2026-12-10)
+- Terminal size: Claude Code puts the width in `COLUMNS` and the height in `LINES` and updates both on each run (`stty size` can fail because the script isn't connected to the terminal). Keep a line at least four columns narrower than the terminal (official example `max_width=$((COLUMNS - 4))`, also subtracting twice any `padding`); count an emoji as two columns.
+- Source: https://code.claude.com/docs/en/statusline.md (retrieved 2026-12-23; only the items above that changed were re-checked, so `last verified` is unchanged)
 
 ## Related
 

@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-sessions / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-sessions / last verified: 2026-12-23 -->
 
 # Retrieve session transcripts
 
@@ -100,9 +100,12 @@ curl --fail-with-body -sS -G \
   --data-urlencode "updated_at.gte=2026-12-03T08:00:00Z"
 ```
 
-- Claude Tag transcripts: other Claude sessions' messages and other bots' Slack posts can arrive as `user` messages with a `delivery` object; not every `user` message is from a person. Retention is unlimited by default but they are deleted when the channel is removed from Claude Tag or deleted in Slack, or the Slack workspace or Enterprise Grid is disconnected, or the Slack app is uninstalled; export first. Deleting a new-experience project deletes its sessions. Sessions Claude starts from a chat are deleted with the chat.
+- Claude Tag transcripts: other Claude sessions' messages and other bots' Slack posts can arrive as `user` messages with a `delivery` object; not every `user` message is from a person. Retention is unlimited by default but they are deleted when the channel is removed from Claude Tag or deleted in Slack, or the Slack workspace or Enterprise Grid is disconnected, or the Slack app is uninstalled (a channel removal can leave some content, see the Claude Tag page); export first. Deleting a new-experience project deletes its sessions. Sessions Claude starts from a chat are deleted with the chat.
+- Tags: both remote session endpoints return `tags` for user-owned sessions outside a project (eligible Claude Enterprise organizations; `session.tags` in the transcript response). `{}` can also mean the tags are not served (in a project, customer-managed key, ineligible organization); a `503` means they could not be read. Polling by `updated_at` can miss a tag change: follow `ccr_session_tags_updated` in the Activity Feed (`claude_chat_tags_updated` when a chat continues in the session; moving in or out of a project records nothing).
+- Text Anthropic adds to `user` messages: in Claude Tag and the new projects experience some of it sits in `<system-note>` or `<session-context nonce="...">` tags inside a `text` block; the transcript can omit text between the tags without a marker. People can type these tags too, so include the text between them when scanning.
+- Claude Duet (beta): remote endpoints return these sessions with `product_surface` `claude_duet`; transcripts leave out some content (such as Claude's side of voice calls, memory and many tools' inputs and results), and a session can gain messages without `updated_at` changing, so refetch periodically.
 - Scheduled tasks: no endpoint lists, retrieves, or deletes them; the Activity Feed does not record creating, editing, or deleting one; deleting a task deletes the sessions its runs started. Claude Code cloud scheduled task runs are not returned (except within new-experience projects).
-- Source: https://platform.claude.com/docs/en/manage-claude/compliance-sessions (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/manage-claude/compliance-sessions (retrieved 2026-12-23)
 
 ## Related
 
