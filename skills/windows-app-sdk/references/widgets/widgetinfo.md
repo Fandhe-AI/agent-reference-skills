@@ -34,7 +34,6 @@ foreach (var widgetInfo in runningWidgets)
 
 - Package: `Microsoft.Windows.Widgets.Providers`.
 - Obtained via `WidgetManager.GetWidgetInfo(String)` or `WidgetManager.GetWidgetInfos()`.
-- `IsPlaceholderContent` was added in Windows App SDK 1.6.6.
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/widgets/widget-providers (docs commit 9faccce, page ms.date 10/23/2026; fetched 2026-12-23)
 
 ## Related

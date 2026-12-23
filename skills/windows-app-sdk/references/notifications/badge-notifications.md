@@ -4,17 +4,29 @@ A badge conveys summary or status information specific to an app (e.g. unread ma
 
 ## Signature / Usage
 
+Windows App SDK badge API (add a `using Microsoft.Windows.BadgeNotifications;` directive):
+
 ```csharp
-using Microsoft.Windows.BadgeNotifications;
+private void SetBadgeCountButton_Click(object sender, RoutedEventArgs e)
+{
+    // Show the number 5 on the app's taskbar icon.
+    BadgeNotificationManager.Current.SetBadgeAsCount(5);
+}
+```
 
-// Set a numeric badge
-BadgeNotificationManager.Current.SetBadgeAsCount(20);
+```csharp
+private void SetBadgeGlyphButton_Click(object sender, RoutedEventArgs e)
+{
+    // Show the alert glyph on the app's taskbar icon.
+    BadgeNotificationManager.Current.SetBadgeAsGlyph(BadgeNotificationGlyph.Alert);
+}
+```
 
-// Set a glyph badge
-BadgeNotificationManager.Current.SetBadgeAsGlyph(BadgeNotificationGlyph.Alert);
-
-// Clear the badge
-BadgeNotificationManager.Current.ClearBadge();
+```csharp
+private void ClearBadgeButton_Click(object sender, RoutedEventArgs e)
+{
+    BadgeNotificationManager.Current.ClearBadge();
+}
 ```
 
 UWP badge API (`Windows.UI.Notifications`):

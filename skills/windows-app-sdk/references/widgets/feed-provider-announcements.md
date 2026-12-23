@@ -54,7 +54,7 @@ public sealed class FeedProvider : IFeedProvider, IFeedAnnouncementInvokedTarget
 
 | Name | Description |
 |------|-------------|
-| `FeedAnnouncement(announcementId, primaryText, secondaryText, lightModeIconUri, darkModeIconUri)` | Announcement data: a unique ID, primary and secondary text, and light and dark mode icon URIs. |
+| `FeedAnnouncement(id, primaryText, secondaryText, lightModeIcon, darkModeIcon)` | Announcement data: a unique ID, primary and secondary text, and light and dark mode icon URIs. |
 | `CustomAccessibilityText` | Optional screen reader description. |
 | `PrimaryTextColor`, `SecondaryTextColor`, `IsSecondaryTextSubtle`, `Duration`, `ExpirationTime` | Optional presentation and lifetime settings. |
 | `ShowBadgeIfUserNotEngaged` | Whether a badge should be displayed if the user has not engaged with the announcement. Default `false`. |
@@ -70,6 +70,7 @@ public sealed class FeedProvider : IFeedProvider, IFeedAnnouncementInvokedTarget
 - The Widgets Board applies daily limits to announcements and badges. Don't assume an announcement or badge is shown, and keep the content reachable through the normal dashboard.
 - When the user engages with the announcement, the Widgets Board opens the dashboard of that feed provider.
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/feeds/feed-provider-announcements (docs commit 9faccce, page ms.date 08/28/2026; fetched 2026-12-23)
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/feeds/feed-providers (page updated_at 2026-06-25; fetched 2026-12-23)
 - Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.widgets.notifications (winapps-winrt-api commit a554305; fetched 2026-12-23)
 
 ## Related

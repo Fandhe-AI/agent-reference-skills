@@ -28,7 +28,7 @@ manager.SetCustomQueryParameters(updateOptions);
 | `GetEnabledFeedProviders()` | Gets `FeedProviderInfo` objects for all of the calling app's currently enabled feed providers, including `EnabledFeedDefinitionIds`. |
 | `SetCustomQueryParameters(CustomQueryParametersUpdateOptions)` | Registers a query string (built from a `FeedProviderDefinitionId` and a parameter string) with the Widgets Board, to be appended to the feed's `ContentUri` — typically used to pass authentication tokens. |
 | `TryShowAnnouncement(String feedProviderDefinitionId, String feedDefinitionId, FeedAnnouncement)` | Requests that an announcement be shown in the taskbar (Windows App SDK 1.5.2+); the feeds host may or may not show it, based on its policies. |
-| `TryRemoveAnnouncementById(String feedProviderDefinitionId, String feedDefinitionId, String announcementId)` | Requests that an announcement be removed from the feeds host. |
+| `TryRemoveAnnouncementById(String feedProviderDefinitionId, String feedDefinitionId, String announcementId)` | Requests that an announcement be removed from the feeds host (Windows App SDK 1.8+). |
 
 ## Notes
 
