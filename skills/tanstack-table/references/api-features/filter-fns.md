@@ -65,7 +65,7 @@ type BuiltInFilterFn = keyof typeof filterFns;
 - Since 9.3.6, `filterFn_greaterThanOrEqualTo`, `filterFn_lessThan`, `between`, and `betweenInclusive` compare equal values the same way `filterFn_greaterThan` does: `30` equals `'30'`, two `Date`s with the same time are equal, and strings that differ only in case are equal. A blank row value is not equal to `0`.
 - Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/packages/table-core/CHANGELOG.md
 - Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/packages/table-core/src/features/column-filtering/filterFns.ts
-- Source: tanstack-table docs reference for table-core 9.3.7.
+- Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/docs/reference/index/variables/filterFns.md
 
 ## Related
 

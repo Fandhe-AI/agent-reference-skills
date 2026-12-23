@@ -58,7 +58,7 @@ type BuiltInSortFn = keyof typeof sortFns;
 - Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/packages/table-core/CHANGELOG.md
 - Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/packages/table-core/src/features/row-sorting/sortFns.ts
 - Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/packages/table-core/src/features/row-sorting/createSortedRowModel.ts
-- Source: tanstack-table docs reference for table-core 9.3.7.
+- Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/docs/reference/index/variables/sortFns.md
 
 ## Related
 

@@ -78,7 +78,7 @@ type BuiltInAggregationFn = keyof typeof aggregationFns;
 - Since 9.3.6, `aggregationFn: 'auto'` is inferred from the first non-nullish core row value: a number resolves to the registered `sum`, a valid `Date` to the registered `extent`, and other values resolve nothing. Previously only the first row was checked, so a leading `null` or `undefined` turned off automatic aggregation for the whole column.
 - Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/packages/table-core/CHANGELOG.md
 - Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/packages/table-core/src/features/row-aggregation/aggregationFns.ts
-- Source: tanstack-table docs reference for table-core 9.3.7.
+- Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/docs/reference/index/variables/aggregationFns.md
 
 ## Related
 
