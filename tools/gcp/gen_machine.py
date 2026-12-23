@@ -3091,7 +3091,7 @@ def pagetoken_notes(text):
     for fld, rx, quote in _PT_ADDS:
         owners, cur = [], None
         for ln in text.split('\n'):
-            mh = re.match(r'### `([^`]+)`(?: parameters| fields)?(?: \([^)]*\))?$', ln)
+            mh = re.match(r'### `([^`]+)`(?: \([^)]*\))?(?: parameters| fields)?(?: \([^)]*\))?$', ln)
             if mh: cur = mh.group(1); continue
             if cur and ln.startswith(f'| `{fld}` |') and rx.search(ln) and cur not in owners: owners.append(cur)
         if not owners: continue
@@ -3109,7 +3109,7 @@ def pagetoken_notes(text):
     # 非推奨のフィールドの行に足した移行先の REST JSON の名前（rest_name_note）も開示する（networksecurity の `wildfireInlineMlSettings`）
     owners, cur = [], None
     for ln in text.split('\n'):
-        mh = re.match(r'### `([^`]+)` fields(?: \([^)]*\))?$', ln)
+        mh = re.match(r'### `([^`]+)`(?: \([^)]*\))? fields(?: \([^)]*\))?$', ln)
         if mh: cur = mh.group(1); continue
         mr = re.match(r'\| `([^`]+)` \|', ln)
         if cur and mr and ' REST JSON field name of the replacement' in ln and f'{cur}.{mr.group(1)}' not in owners: owners.append(f'{cur}.{mr.group(1)}')

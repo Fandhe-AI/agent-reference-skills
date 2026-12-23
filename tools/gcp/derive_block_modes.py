@@ -44,7 +44,7 @@ for lst in a.lists:
             modes[key][ok[0] if len(ok) == 1 else '|'.join(ok)] += 1
 out = {}
 for key, c in sorted(modes.items()):
-    # 一意のモードを決められる（複数ブロックで矛盾しない）ものだけ採用
+    # 1 つのモードに決まればそれを採る。ブロックで割れる場合は件数の多いモード（同数は先に数えた方）
     singles = collections.Counter()  # `noproj` と `noproj~` は同じモードなので件数を合算する
     for m, n in c.items():
         if '|' not in m: singles[m.rstrip('~')] += n

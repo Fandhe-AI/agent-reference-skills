@@ -98,8 +98,8 @@ PY
 
 ### 再生成の流れ
 
-1. 復元手順のあと、gcloud 593.0.0 を scratch に展開し（`<SCRATCH>/gcp/sdk593/google-cloud-sdk/`）、`gcloud meta generate-help-docs --help-text-dir <dir>` で help を出す（`durable/bin/g1.sh` 経由。`HOME` を scratch に向ける）
-2. `google-api-python-client` v2.202.0 の Discovery document を `data/discovery/` に、IAM の roles-permissions の twin を `data/iam_pages/` に置き、`gcloud` のコマンド一覧を `data/cmds.txt` に作る（`check_gcp_coverage.py` の docstring）
+1. 復元手順のあと、gcloud 596.0.1 を scratch に展開し（`<SCRATCH>/gcp/sdk596/google-cloud-sdk/`）、`gcloud meta generate-help-docs --help-text-dir <dir>` で help を出す（`HOME` と `CLOUDSDK_CONFIG` を scratch に向ける。`durable/bin/g1.sh` は 593.0.0 用のラッパー）
+2. `google-api-python-client` v2.204.1 の Discovery document を `data/discovery/` に、IAM の roles-permissions の twin を `data/iam_pages/` に置き、`gcloud` のコマンド一覧を `data/cmds.txt` に作る（`check_gcp_coverage.py` の docstring）
 3. `HELP=<help dir> python3 -I gen_machine.py <skill> <out root>`（全スキルは `durable/regen/bin/gen_all.sh <out root>`）→ `add_runnable.py` → `add_options_table.py` → `gcloud_readme_counts.py`。収録済みページの割り付けを保つときは `gen_machine.py` に `GCP_PIN_ROOT=<反映前の skills/<skill>/references>` を渡す（未設定だとページを詰め直す）
 4. `check_gcp_skills.py`・`check_gcp_coverage.py`・秘密情報ゲート・markdownlint で検査し、`skills/gcp-*` と差分を取って `pr_plan.py` → `make_pr.py` で分割 PR にする
 
@@ -107,9 +107,9 @@ PY
 
 | 対象 | 除外理由 | 再取得・再生成 |
 | --- | --- | --- |
-| `data/discovery/`（約 100 MB） | pin した `google-api-python-client` 同梱の Discovery document | v2.202.0（commit `ff24987`）の `googleapiclient/discovery_cache/documents/` を写す。名前の一覧 `data/discovery_names.txt` は収録 |
+| `data/discovery/`（約 100 MB） | pin した `google-api-python-client` 同梱の Discovery document | v2.204.1（commit `e891d4c`）の `googleapiclient/discovery_cache/documents/` を写す。名前の一覧 `data/discovery_names.txt` は収録 |
 | `data/iam_pages/`（約 34 MB） | roles-permissions の twin の取得物 | `fetch_guides.sh` と同じ方法で `iam/docs/roles-permissions/<service>` を取り直す（一覧 `data/iam_names.txt` は収録） |
-| `data/cmds.txt`（約 0.9 MB） | 同梱 gcloud のコマンド一覧（大きな派生物） | 同梱 gcloud 593.0.0 の help から作り直す（グループ別の件数 `data/groups.tsv` は収録） |
+| `data/cmds.txt`（約 0.9 MB） | 同梱 gcloud のコマンド一覧（大きな派生物） | 同梱 gcloud 596.0.1 の help から作り直す（グループ別の件数 `data/groups.tsv` は収録） |
 | `durable/help593/`・`durable/surface593/`・`durable/*/help/`・`durable/*/prevhelp*/` | 同梱 gcloud の help と surface の取得物 | 上の手順 1 |
 | `durable/*/*-twin*/`・`durable/*/*-nav/`・`durable/*/*-pool/`・`durable/guides/`・`durable/sap/sap-twin/` | 手書きガイドの twin・ナビゲーション・候補の取得物 | `fetch_guides.sh`、各 `*-tools/fetch_twins.sh` |
 | `hand/`・`handA/` | 公開済みの手書きページの原本（`skills/gcp-*` に同じ内容がある） | 不要 |
