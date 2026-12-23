@@ -90,6 +90,8 @@ Depending on your setup:
 
 The maintenance window starts here. Stop sandboxes while the server is still running, or they lose any memory store files that they haven't saved.
 
+Steps 1 and 2 apply to both platforms; then follow steps 3 and 4 for yours.
+
 1. Stop your clients from sending messages. In a second terminal that points to your server, run `ant beta:sessions list --status running` until no session is running; interrupt the agent if a session doesn't finish.
 2. Gracefully stop each session of any worker that you run outside the sandbox chart or stack, sending the requests to your server, and wait until no work item is `stopping`.
 
