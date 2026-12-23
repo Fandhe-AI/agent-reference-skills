@@ -43,6 +43,10 @@ skills/anthropic-claude-code-admin/
       claude-security.md
       sandbox-environments.md
       sandboxing.md
+      sandbox-setup.md
+      sandbox-reference.md
+      sandbox-admin-config.md
+      sandbox-troubleshooting.md
       zero-data-retention.md
       data-usage.md
       legal-and-compliance.md
@@ -83,7 +87,7 @@ skills/anthropic-claude-code-admin/
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
-| 権限ルール（allow / ask / deny）・permission modes・auto mode・auto mode classifier 課金通知（CLAUDE_CODE_AUTO_MODE_SERVER）・サンドボックス環境選択・sandboxed Bash・zero data retention・データ使用ポリシー・HIPAA 対応設定（local mode）・脆弱性スキャン（Claude Security）・法的コンプライアンスを知りたい | permissions-security | [references/permissions-security/README.md](references/permissions-security/README.md) |
+| 権限ルール（allow / ask / deny）・permission modes・auto mode・auto mode classifier 課金通知（CLAUDE_CODE_AUTO_MODE_SERVER）・サンドボックス環境選択・sandboxed Bash（セットアップ・組織への強制・トラブルシューティング）・zero data retention・データ使用ポリシー・HIPAA 対応設定（local mode）・脆弱性スキャン（Claude Security）・法的コンプライアンスを知りたい | permissions-security | [references/permissions-security/README.md](references/permissions-security/README.md) |
 | 組織向け導入設定・authentication（SSO / OAuth / API キー）・企業ネットワーク設定（プロキシ / CA / mTLS）・managed settings の配布（MDM / plist / registry / managed-settings.json、managed sources の組み合わせ、policyHelper、managed-only keys）・allowedProviders・server-managed settings・corporate launcher 経由での運用・組織単位の MCP サーバーアクセス制御（managed MCP）・プラットフォーム別統合を知りたい | enterprise-setup | [references/enterprise-setup/README.md](references/enterprise-setup/README.md) |
 | チーム利用状況の analytics・OpenTelemetry monitoring・コスト管理・モノレポ/大規模コードベースでの運用設定を知りたい | usage-analytics | [references/usage-analytics/README.md](references/usage-analytics/README.md) |
 | 社内ロールアウト告知・drip campaign メッセージ・FAQ 返信・champion 向けプレイブック・30 日プランを知りたい | adoption | [references/adoption/README.md](references/adoption/README.md) |

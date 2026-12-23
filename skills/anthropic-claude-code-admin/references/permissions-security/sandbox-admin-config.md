@@ -1,0 +1,86 @@
+<!-- source: https://code.claude.com/docs/en/sandbox-admin-config.md / last verified: 2026-12-23 -->
+
+# Require Bash sandboxing for your organization
+
+Require Bash sandboxing with managed settings, limit which settings developers and repositories can change, and test the policy.
+
+## Signature / Usage
+
+Example policy (replace hosts and credential entries with your own):
+
+```json
+{
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": false,
+    "enableWeakerNestedSandbox": false,
+    "enableWeakerNetworkIsolation": false,
+    "allowAppleEvents": false,
+    "allowNestedUserNamespaces": false,
+    "allowNewRepositories": false,
+    "filesystem": { "disabled": false },
+    "network": {
+      "allowManagedDomainsOnly": true,
+      "allowedDomains": ["git.example.com", "packages.example.com"],
+      "allowAllUnixSockets": false,
+      "allowLocalBinding": false
+    },
+    "credentials": {
+      "files": [
+        { "path": "~/.aws/credentials", "mode": "deny" },
+        { "path": "~/.ssh", "mode": "deny" }
+      ],
+      "envVars": [{ "name": "GITHUB_TOKEN", "mode": "deny" }]
+    }
+  }
+}
+```
+
+## Options / Props
+
+What each key in the example policy does:
+
+| Key | Result |
+| --- | --- |
+| `enabled` | Turns sandboxing on; the managed value wins over developer values |
+| `failIfUnavailable` | Claude Code exits when sandboxing fails its startup check, and refuses sandboxed commands if it fails later (excluded and `!` commands can still run) |
+| `allowUnsandboxedCommands` | Ignores Claude's requests to run a command unsandboxed |
+| `autoAllowBashIfSandboxed` | Sandboxed commands follow permission rules and mode; `true` turns on auto-allow |
+| `network.allowManagedDomainsOnly`, `network.allowedDomains` | The proxy refuses hosts you have not allowed, including hosts Claude names in auto mode |
+| `credentials` | Blocks reads of the listed paths and removes the listed variables (denying `~/.ssh` can break git over SSH) |
+
+Locking developer settings (keys relative to `sandbox`):
+
+| Setting | Lock in managed settings |
+| --- | --- |
+| `network.allowedDomains`, `WebFetch(domain:...)` allow rules, `network.httpProxyPort`, `network.socksProxyPort` | `network.allowManagedDomainsOnly: true` |
+| `filesystem.allowRead` | `filesystem.allowManagedReadPathsOnly: true` |
+| `credentials.preset` | `"standard"` (v2.1.341+; developers can still open a hidden location, for example with `allowRead`) |
+| `filesystem.disabled`, `enableWeakerNestedSandbox`, `enableWeakerNetworkIsolation`, `allowAppleEvents`, `allowNestedUserNamespaces`, `allowNewRepositories`, `network.allowAllUnixSockets`, `network.allowLocalBinding` | `false` |
+
+Developers can still add entries to `excludedCommands`, `filesystem.allowWrite`, `filesystem.ask`, `network.allowUnixSockets`, `network.allowMachLookup` and `ignoreViolations`, and add write paths with `Edit` allow rules, `permissions.additionalDirectories` and `--add-dir`.
+
+## Notes
+
+- Sandboxing is not a security boundary. Some tools and commands run unsandboxed under the policy, and developers can exclude more commands with `excludedCommands`.
+- Linux and WSL2 need `bubblewrap` and `socat`; on Ubuntu check whether an AppArmor profile is needed ([troubleshooting](./sandbox-troubleshooting.md)).
+- Windows: set `wslInheritsWindowsSettings` to `true` (HKLM or the Windows managed settings file) so WSL2 reads the policy. With `enabled` and `failIfUnavailable`, Claude Code exits on native Windows: move developers to WSL2, or deliver the policy through MDM or `managed-settings.json` to macOS and Linux only. With `failIfUnavailable` off, native Windows runs Bash unsandboxed, and PowerShell commands don't run when `allowUnsandboxedCommands` is `false` (apart from some excluded commands).
+- On Claude Desktop v5.1231.0+ the example policy also turns off the iOS Simulator tools; `allowMobileSimulatorToolsOutsideSandbox` keeps them, and builds started with them run unsandboxed.
+- Corporate proxy: set `HTTPS_PROXY` / `HTTP_PROXY` to an `http://` or `https://` URL; the sandbox proxy filters hosts and forwards allowed traffic through it.
+- Test on one computer per platform: `/status` should list `Enterprise managed settings` under `Setting sources`; run `claude --permission-mode manual` and confirm `touch ~/sandbox-probe` fails.
+- Repository loosening (v2.1.285+): with `sandbox.enabled: true` plus `allowManagedDomainsOnly: true` or `allowUnsandboxedCommands: false` in managed settings (the latter can also come from `--settings` unless managed settings set `true`), Claude Code ignores these entries from `.claude/settings.json` and `.claude/settings.local.json`: list entries of `excludedCommands`, `ignoreViolations`, `allowedDomains`, `allowUnixSockets`, `allowMachLookup`; proxy ports; write paths from `allowWrite`, `Edit` allow rules and `additionalDirectories`; `WebFetch` allow rule hosts; `true` for `enableWeakerNestedSandbox`, `enableWeakerNetworkIsolation`, `allowAllUnixSockets`, `allowLocalBinding`; `false` for `enabled` / `failIfUnavailable` when user settings say `true`; `allowRead` network paths, wildcard paths other than a trailing `/**`, and paths under a denied path. Repository deny entries and `autoAllowBashIfSandboxed` still apply.
+- Locks that apply without an admin-required sandbox (v2.1.285+ for the proxy ports): a managed or `--settings` network deny, `strictAllowlist`, or read deny narrows what a repository can loosen. Once a custom proxy port applies, that proxy must filter everything sent to it.
+- Separate controls for unsandboxed tools: `Read` deny rules for file tools, `allowManagedHooksOnly` for hooks, managed MCP for local MCP servers.
+- Excluded commands and `!` commands can reach the developer's files, credentials and hosts. A session in an Anthropic-hosted environment can start with sandboxing dependencies missing and then runs without your `sandbox` rules.
+- v2.1.345 (changelog only; not on the live page as of 2026-12-23): added the managed setting `sandbox.allowManagedExcludedCommandsOnly` so that only admins can exclude commands.
+- v2.1.352 (changelog only; not on the live page as of 2026-12-23): added `sandbox.network.allowLocalPorts` to let sandboxed commands on macOS connect to specific localhost ports.
+- Managed `sandbox` settings with an invalid value are no longer ignored and can restrict commands or stop startup (v2.1.283+, noted in the v2.1.345 changelog); `claude doctor` lists most such values.
+- Source: https://code.claude.com/docs/en/sandbox-admin-config.md, https://code.claude.com/docs/en/changelog.md (2.1.345, 2.1.352) (fetched 2026-12-23)
+
+## Related
+
+- [sandboxing](./sandboxing.md)
+- [sandbox-reference](./sandbox-reference.md)
+- [managed-settings](../enterprise-setup/managed-settings.md)
