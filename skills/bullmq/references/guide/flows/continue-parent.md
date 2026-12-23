@@ -58,37 +58,11 @@ const failedChildren = await job.getIgnoredChildrenFailures();
 
 失敗した子がない場合は空オブジェクトを返します。
 
-## 親 Worker での分岐処理（定義と Processor の全体例）
+## 親 Worker での分岐処理
+
+フロー定義は上の `continueParentOnFailure` の節と同じ。
 
 ```typescript
-const { FlowProducer } = require('bullmq');
-const flow = new FlowProducer({ connection });
-
-// Define the flow
-const originalTree = await flow.add({
-  name: 'root-job',
-  queueName: 'topQueueName',
-  data: {},
-  children: [
-    {
-      name: 'child-job-1',
-      data: { idx: 0, foo: 'bar' },
-      queueName: 'childrenQueueName',
-      opts: { continueParentOnFailure: true }, // Parent processes if this child fails
-    },
-    {
-      name: 'child-job-2',
-      data: { idx: 1, foo: 'baz' },
-      queueName: 'childrenQueueName',
-    },
-    {
-      name: 'child-job-3',
-      data: { idx: 2, foo: 'qux' },
-      queueName: 'childrenQueueName',
-    },
-  ],
-});
-
 // Processor for the parent job
 const processor = async job => {
   // Check if any children failed

@@ -75,6 +75,8 @@ if __name__ == "__main__":
 - In the official Python section, the Flow Producer, Job Scheduler, Lock Manager, Global Concurrency and Rate Limit, Job Cancellation and Queue Events pages are stubs that point to the language tabs of the shared guides (`guide/flows`, `guide/job-schedulers`, `guide/workers/cancelling-jobs` and `stalled-jobs`, `guide/queues/global-concurrency` and `global-rate-limit`, `guide/events`). For Python-specific implementation see the official repository's `python/bullmq/*.py` (`flow_producer.py`, `job_scheduler.py`, `lock_manager.py`, `queue.py`, `abort_controller.py`, `worker.py`, `queue_events.py`, `queue_events_producer.py`).
 
 - Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/python/introduction.md (tag v6.9.1, fetched 2026-12-23). The v6.3.15 page described Python as "an experimental python package"; v6.9.1 describes it as native, with the sections below added.
+- Changelog: 3.7.0 adds `FlowProducer.getFlow`, `getIgnoredChildrenFailures` and `RateLimitError`; 3.8.0 adds queue count getters.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/python/changelog.md (tag v6.9.1, fetched 2026-12-23).
 
 ### Redis Cluster
 
@@ -115,8 +117,6 @@ worker = Worker("myQueue", process, opts)
 ```
 
 All BullMQ objects live in a dedicated schema (`bullmq` by default), and the required tables and functions are migrated automatically on first use. Note that the `prefix` option is not supported on PostgreSQL, use `schema` to namespace your queues instead. Read more about this backend in the PostgreSQL backend category of this skill's guide.
-- Changelog: 3.7.0 adds `FlowProducer.getFlow`, `getIgnoredChildrenFailures` and `RateLimitError`; 3.8.0 adds queue count getters.
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/python/changelog.md (tag v6.9.1, fetched 2026-12-23).
 
 ## Related
 
