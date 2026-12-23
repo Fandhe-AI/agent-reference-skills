@@ -220,18 +220,19 @@ Enable the Database Migration Service, Compute Engine, Cloud SQL Admin and Netwo
 | Destination | User running the migration | `roles/datamigration.admin`, `roles/cloudsql.admin`, `roles/browser` |
 | Destination | DMS service agent | `roles/datamigration.serviceAgent` (granted when the API is enabled) |
 
-### Cloud SQL source flags
+### Source flags
 
-Set `cloudsql.logical_decoding` to `on`, `wal_sender_timeout` to `0`, and size `max_replication_slots`, `max_wal_senders` and `max_worker_processes` as below, then restart the instance.
+On Cloud SQL sources, set `cloudsql.logical_decoding` to `on` and `wal_sender_timeout` to `0` as database flags, then restart the instance. Size these parameters as below on both Cloud SQL and self-managed sources.
 
 | Parameter | Minimum value |
 |---|---|
-| `max_replication_slots` | Databases migrated per job times jobs on the source, plus slots already used (5 databases, 2 jobs: 10 plus used) |
+| `max_replication_slots` | At least the databases migrated per job, plus some reserves for table synchronization; the source's example is 5 databases times 2 jobs = 10, plus slots already used |
 | `max_wal_senders` | At least `max_replication_slots`, plus senders already used |
 | `max_worker_processes` | Databases to migrate, plus processes already used |
 
 ## Notes
 
+- Adapted from the official docs: replaced `--password=SOURCE_PASSWORD` and `--password=DEST_PASSWORD` with `--prompt-for-password` so passwords aren't stored in shell history (the flag is in the `gcloud database-migration connection-profiles create postgresql` help).
 - Encryption: the console offers None or Required for the source, and Required doesn't verify the server certificate; the gcloud commands above set no SSL option. Not from the source: over a public IP path, prefer private connectivity, or a standard migration with TLS or mTLS, which verify the server.
 - The source profile command names a private IP (`SOURCE_PRIVATE_IP`) and the guide shows no separate command for the public IP path; its console steps say to enter the public IP address of the source there.
 - A destination must have a private IP, through private services access or Private Service Connect (for example `--enable-private-service-connect`).

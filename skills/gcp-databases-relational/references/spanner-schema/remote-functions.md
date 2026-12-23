@@ -135,6 +135,8 @@ Success is HTTP 200. Any other code is a failure that Spanner retries until the 
 - Source inconsistency: the guide says Spanner determines the batch size automatically when `max_batching_rows` isn't specified (https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function); the GoogleSQL DDL reference says the default is 50 (https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_function).
 - Source inconsistency: the release note says remote functions are generally available (https://docs.cloud.google.com/spanner/docs/release-notes); the quotas page still labels them Preview (https://docs.cloud.google.com/spanner/quotas).
 - The default quota is 20 remote function calls per second per project per region (see [quotas.md](../spanner-overview/quotas.md)). To run functions locally with the emulator see [emulator.md](../spanner-operations/emulator.md).
+- Source: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_function (retrieved 2026-12-24; GoogleSQL clauses and `max_batching_rows` range)
+- Source: https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#create_function (retrieved 2026-12-24; PostgreSQL clauses)
 - Source: https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function (rendered HTML, retrieved 2026-12-24; the Markdown twin is outdated; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
