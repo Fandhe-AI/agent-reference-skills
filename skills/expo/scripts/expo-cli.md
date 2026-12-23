@@ -195,10 +195,33 @@ npx expo logout
 
 Credentials are shared between Expo CLI and EAS CLI.
 
+## Host the production server locally
+
+```sh
+npx expo serve
+```
+
+## Inspect command sessions (SDK 58 and later)
+
+```sh
+npx expo command:ps --active
+npx expo command:events <pid> --filter metro --tail
+```
+
+`command:ps --json` lists recent sessions with their IDs, and `npx expo command:events <session-id> --since 5m` replays one.
+
+## Debug output
+
+```sh
+LOG_DEBUG=metro:* npx expo start
+```
+
+`LOG_DEBUG` (SDK 58+) writes debug events to stderr; `DEBUG=expo:*` or `EXPO_DEBUG=1` enables CLI debug output.
+
 ## Environment variables
 
 ```sh
 EXPO_NO_TELEMETRY=1 npx expo start
 ```
 
-Main variables: `EXPO_OFFLINE` / `EXPO_NO_TELEMETRY` / `EXPO_DEBUG` / `CI` / `EXPO_EDITOR` / `EXPO_NO_GIT_STATUS` (suppresses the git warning on `prebuild --clean`). For the full list, see the environment variable table in `references/workflow/expo-cli.md`.
+Main variables: `EXPO_OFFLINE` / `EXPO_NO_TELEMETRY` / `EXPO_DEBUG` / `LOG_DEBUG` / `CI` / `EXPO_EDITOR` / `EXPO_NO_GIT_STATUS` (suppresses the git warning on `prebuild --clean`). For the full list, see the environment variable table in `references/workflow/expo-cli.md`.

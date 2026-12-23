@@ -29,7 +29,7 @@ Sections of the official page that hold each key's entry (the Topic column below
 
 | Key | Description | Topic | Scope |
 | --- | --- | --- | --- |
-| `advisorModel` | Pick which model answers when Claude asks the advisor tool | Model and responses | Any file |
+| `advisorModel` | Deprecated, turns off starting in January 2027. Pick which model answers when Claude asks the advisor tool | Model and responses | Any file |
 | `agent` | Start every session as a named subagent with its prompt, tools, and model | Agents, sessions, and worktrees | Any file |
 | `agentPushNotifEnabled` | Let Claude send a push notification to your phone when it decides to | Remote, desktop, and notifications | Any file |
 | `allowAllClaudeAiMcps` | Load the claude.ai connectors Claude Code fetches itself alongside a deployed `managed-mcp.json` | MCP | Managed |
@@ -41,7 +41,9 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `allowedProviders` | Limit which API providers a machine may use | Authentication and providers | Managed |
 | `allowManagedHooksOnly` | Run only the hooks your organization deploys | Hooks and automation | Managed |
 | `allowManagedMcpServersOnly` | Make the managed MCP allowlist the only one that applies | MCP | Managed |
-| `allowManagedPermissionRulesOnly` | Make managed settings the only settings source of permission rules | Permission settings | Managed |
+| `allowManagedPermissionRulesOnly` | Limit which permission rules from developers' settings apply | Permission settings | Managed |
+| `allowMobileSimulatorToolsOutsideSandbox` | Let Claude use the desktop iOS Simulator pane where managed settings require the sandbox | Tools | Managed |
+| `allowNestedModelAccessUnderForceLogin` | Allow `--nested-model-access` on a self-hosted runner host that restricts login | Authentication and providers | Managed |
 | `alwaysThinkingEnabled` | Turn extended thinking off for every session | Model and responses | Any file |
 | `apiKeyHelper` | Generate the API credential with your own command | Authentication and providers | Any file |
 | `askUserQuestionTimeout` | Let an unanswered question auto-continue after idle time | Interface and terminal | User or managed |
@@ -56,7 +58,7 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `autoCompactWindow` | Set how full the context gets before Claude Code compacts | Memory and context | Any file |
 | `autoConnectIde` | Connect to a running VS Code or JetBrains IDE automatically from an external terminal | Global config settings | Global config |
 | `autoContinueAtUsageLimit` | Wait in the open session and continue the task automatically after a claude.ai usage limit resets | Interface and terminal | User or managed |
-| `autoInstallIdeExtension` | Turn off automatic install of the IDE extension from a VS Code terminal | Global config settings | Global config |
+| `autoInstallIdeExtension` | Let `/ide` install the IDE extension from an external terminal | Global config settings | Global config |
 | `autoMemoryDirectory` | Store auto memory in a directory you choose | Memory and context | Any file |
 | `autoMemoryEnabled` | Turn auto memory off or on | Memory and context | Any file |
 | `autoMode` | Add your own allow and deny rules to the auto mode classifier | Permission settings | User or managed |
@@ -68,7 +70,7 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `awaySummaryEnabled` | Turn off the session recap shown when you come back to the terminal | Remote, desktop, and notifications | Any file |
 | `awsAuthRefresh` | Refresh expired Bedrock credentials in `.aws` with your own command | Authentication and providers | Any file |
 | `awsCredentialExport` | Supply Bedrock credentials as JSON from your own command | Authentication and providers | Any file |
-| `axScreenReader` | Render screen-reader friendly output | Interface and terminal | Any file |
+| `axScreenReader` | Render screen-reader friendly output | Interface and terminal | User or managed |
 | `bashEditDiffEnabled` | Record the files that changed while a Bash command ran in every permission mode | Interface and terminal | User or managed |
 | `bashOutputMaxChars` | Set how much of a successful command's output Claude receives inline | Memory and context | Any file |
 | `blockedMarketplaces` | Block plugin marketplace sources for your organization | Plugins and skills | Managed |
@@ -126,7 +128,7 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `fallbackModel` | Name backup models for when the primary is overloaded | Model and responses | Any file |
 | `fastMode` | Turn fast mode on for sessions where it's available | Model and responses | Any file |
 | `fastModePerSessionOptIn` | Require people to turn fast mode on each session | Model and responses | Any file |
-| `feedbackDrafts` | Control whether Claude queues feedback drafts for you to review | Privacy and telemetry | User or managed |
+| `feedbackDrafts` | Removed on December 7, 2026, together with Claude-drafted feedback | Privacy and telemetry | User or managed |
 | `feedbackSurveyRate` | Change how often the session quality survey appears | Privacy and telemetry | Any file |
 | `fileCheckpointingEnabled` | Turn off or on the file snapshots that `/rewind` restores | Memory and context | Any file |
 | `fileSuggestion` | Supply `@` file autocomplete from your own command | Interface and terminal | Any file |
@@ -142,6 +144,7 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `idleCompaction` | Stop Claude Code from compacting a long conversation while your terminal session is idle | Memory and context | Any file |
 | `includeCoAuthoredBy` | Deprecated; use `attribution` to hide or change commit and PR attribution | Git and attribution | Any file |
 | `includeGitInstructions` | Remove the built-in commit and PR instructions from Claude's context | Git and attribution | Any file |
+| `inferenceIdpOidc` | Have developers sign in to your LLM gateway with their company accounts | Authentication and providers | Managed |
 | `inputNeededNotifEnabled` | Get a push notification when Claude is waiting on you | Remote, desktop, and notifications | Any file |
 | `isolatePeerMachines` | Ask you before Claude messages one of your sessions on another machine | Agents, sessions, and worktrees | Any file |
 | `keybindingFlavor` | Deprecated and has no effect; the word-editing shortcuts always follow readline conventions | Interface and terminal | Any file |
@@ -179,6 +182,7 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `policyHelper.path` | Name the helper executable Claude Code runs | Enterprise and managed settings | Managed |
 | `policyHelper.refreshIntervalMs` | Re-run the helper in the background on an interval | Enterprise and managed settings | Managed |
 | `policyHelper.timeoutMs` | Set how long Claude Code waits for the helper | Enterprise and managed settings | Managed |
+| `precomputeCompactionEnabled` | Stop Claude Code from writing the compaction summary in the background before your context fills up | Memory and context | Any file |
 | `preferredNotifChannel` | Choose a terminal bell or desktop notification for task completion | Remote, desktop, and notifications | Any file |
 | `prefersReducedMotion` | Reduce or turn off spinner, shimmer, and flash animations | Interface and terminal | Any file |
 | `prependPlugins` | Run your organization's mods before every mod a user installs | Plugins and skills | User or managed |
@@ -196,6 +200,7 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `sandbox` | Isolate Bash commands from your filesystem and network on macOS, Linux, and WSL2 | Sandbox settings | Any file |
 | `sandbox.allowAppleEvents` | Let sandboxed commands send Apple Events on macOS | Sandbox settings | User or managed |
 | `sandbox.allowNestedUserNamespaces` | Let sandboxed commands create user namespaces on Linux and WSL2 | Sandbox settings | User or managed |
+| `sandbox.allowNewRepositories` | Let sandboxed commands clone or create Git repositories in your working directory on macOS | Sandbox settings | User or managed |
 | `sandbox.allowUnsandboxedCommands` | Let Claude retry a blocked command outside the sandbox, or forbid it | Sandbox settings | Any file |
 | `sandbox.autoAllowBashIfSandboxed` | Run sandboxed commands without a permission prompt | Sandbox settings | Any file |
 | `sandbox.bwrapPath` | Point the sandbox at a bubblewrap binary outside `PATH` | Sandbox settings | Managed |
@@ -210,11 +215,12 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `sandbox.enableWeakerNestedSandbox` | Run the Linux sandbox inside an unprivileged container | Sandbox settings | Any file |
 | `sandbox.enableWeakerNetworkIsolation` | Let `gh`, `gcloud`, and `terraform` verify TLS behind a MITM proxy inside the sandbox on macOS | Sandbox settings | Any file |
 | `sandbox.excludedCommands` | Name commands Claude Code can run outside the sandbox | Sandbox settings | Any file |
-| `sandbox.failIfUnavailable` | Refuse to start when the sandbox can't, instead of running unsandboxed | Sandbox settings | Any file |
+| `sandbox.failIfUnavailable` | Refuse to start when the sandbox can't, instead of running unsandboxed, except in an Anthropic-hosted environment | Sandbox settings | Any file |
 | `sandbox.filesystem` | Control which paths sandboxed commands can read and write | Sandbox settings | Any file |
 | `sandbox.filesystem.allowManagedReadPathsOnly` | Stop developers from re-opening read paths your organization blocked | Sandbox settings | Managed |
-| `sandbox.filesystem.allowRead` | Re-open reading inside a region `denyRead` blocks | Sandbox settings | Any file |
+| `sandbox.filesystem.allowRead` | Re-open reading inside a region that `denyRead` blocks or that's hidden by default | Sandbox settings | Any file |
 | `sandbox.filesystem.allowWrite` | Add paths sandboxed commands can write to | Sandbox settings | Any file |
+| `sandbox.filesystem.ask` | List paths to approve before sandboxed commands use them | Sandbox settings | Any file |
 | `sandbox.filesystem.denyRead` | Block sandboxed commands from reading specific paths | Sandbox settings | Any file |
 | `sandbox.filesystem.denyWrite` | Block sandboxed commands from writing to specific paths | Sandbox settings | Any file |
 | `sandbox.filesystem.disabled` | Turn off filesystem isolation while keeping network isolation | Sandbox settings | User or managed |
@@ -234,12 +240,13 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `sandbox.ripgrep` | Use your own ripgrep binary inside the sandbox | Sandbox settings | User or managed |
 | `sandbox.socatPath` | Point the sandbox proxy at a `socat` binary outside `PATH` | Sandbox settings | Managed |
 | `showClearContextOnPlanAccept` | Show a "clear context" option on the plan accept screen | Interface and terminal | Any file |
+| `showNotificationPreviews` | Choose whether desktop notifications preview the conversation | Global config settings | Global config |
 | `showThinkingSummaries` | See summaries of Claude's thinking instead of a collapsed stub | Model and responses | Any file |
 | `showTurnDuration` | Hide the "Cooked for" duration after each response | Interface and terminal | Any file |
 | `skillListingBudgetFraction` | Reserve more or less context for the skill listing | Memory and context | Any file |
 | `skillListingMaxDescChars` | Cap each skill's description length in the skill listing | Memory and context | Any file |
 | `skillOverrides` | Hide or collapse a skill without editing its SKILL.md | Plugins and skills | Any file |
-| `skipAutoPermissionPrompt` | Skip the one-time notice Claude Code shows when you first enter auto mode yourself rather than through the built-in default | Permission settings | User or managed |
+| `skipAutoPermissionPrompt` | Does nothing in v2.1.353 and later | Permission settings | User or managed |
 | `skipDangerousModePermissionPrompt` | Skip the confirmation dialog before bypassPermissions mode | Permission settings | User, local, or managed |
 | `skipWebFetchPreflight` | Skip the WebFetch hostname check when Anthropic is unreachable | Privacy and telemetry | Any file |
 | `spellcheck` | Underline misspelled words in the prompt input with a spell checker you install | Interface and terminal | User or managed |
@@ -252,15 +259,15 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `statusLine` | Run your own command to render a status line below the prompt | Interface and terminal | Any file |
 | `strictKnownMarketplaces` | Allowlist the marketplace sources users can add and install from | Plugins and skills | Managed |
 | `strictPluginOnlyCustomization` | Block skills, agents, hooks, and MCP servers from user and project sources | Plugins and skills | Managed |
-| `strictPluginOnlyCustomization.agents` | Lock agents to plugin and managed sources | Plugins and skills | Managed |
-| `strictPluginOnlyCustomization.hooks` | Lock hooks to plugin and managed sources | Plugins and skills | Managed |
-| `strictPluginOnlyCustomization.mcp` | Lock MCP servers to plugin and managed sources | Plugins and skills | Managed |
-| `strictPluginOnlyCustomization.skills` | Lock skills to plugin and managed sources | Plugins and skills | Managed |
+| `strictPluginOnlyCustomization.agents` | Block agents from user and project sources | Plugins and skills | Managed |
+| `strictPluginOnlyCustomization.hooks` | Block hooks from user and project sources | Plugins and skills | Managed |
+| `strictPluginOnlyCustomization.mcp` | Block MCP servers from user and project sources | Plugins and skills | Managed |
+| `strictPluginOnlyCustomization.skills` | Block skills from user and project sources | Plugins and skills | Managed |
 | `subagentPromptCacheTtl` | Choose the prompt cache lifetime for subagents and other requests outside the main conversation | Model and responses | Any file |
 | `subagentStatusLine` | Rewrite rows in the subagent task display with your own command (removed in v2.1.323; see Notes) | Interface and terminal | Any file |
 | `switchModelsOnFlag` | Switch models automatically or pause when a safety classifier flags a request | Model and responses | Any file |
-| `syncClaudeAiPlugins` | Stop loading the plugins enabled on your claude.ai account and stop downloading new ones | Plugins and skills | User, local, or managed |
-| `syncClaudeAiSkills` | Stop loading the skills enabled on your claude.ai account and stop downloading new ones | Plugins and skills | User, local, or managed |
+| `syncClaudeAiPlugins` | In terminal sessions, stop loading the plugins enabled on your claude.ai account and stop downloading new ones | Plugins and skills | User, local, or managed |
+| `syncClaudeAiSkills` | In terminal sessions, stop downloading the skills enabled on your claude.ai account | Plugins and skills | User, local, or managed |
 | `syntaxHighlightingDisabled` | Turn off syntax highlighting in diffs and code blocks | Interface and terminal | Any file |
 | `taskOutputMaxChars` | Removed in v2.1.277, together with the `TaskOutput` tool it sized | Memory and context | Any file |
 | `teammateDefaultModel` | Removed in v2.1.234; see "Specify teammates and models" in the agent teams docs for how Claude Code picks a teammate's model | Global config settings | Global config |
@@ -311,7 +318,7 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `modelOverrides` | object mapping model ID to provider model ID | unset |
 | `modelPicker` | object with `options` array and optional `replaceBuiltInOptions` Boolean | unset (built-in lineup) |
 | `modelPricing` | object with optional `multiplier` and optional `overrides` map | unset (list price) |
-| `modelSettings` | object mapping a model name to an object with `effortLevel` (`"low"`/`"medium"`/`"high"`/`"xhigh"`), `maxEffortLevel`, `autoCompactWindow` (100000 to 1000000, or `"auto"`; v2.1.288+) | unset |
+| `modelSettings` | object mapping a model name to an object with `effortLevel` (`"low"`/`"medium"`/`"high"`/`"xhigh"`), `maxEffortLevel`, `autoCompactWindow` (`100000` or more, or `"auto"`; v2.1.288+) | unset |
 | `outputStyle` | string, name of a built-in or custom output style | unset (default style) |
 | `promptCacheTtl` | string: `"5m"` or `"1h"` | unset |
 | `showThinkingSummaries` | Boolean | `false` |
@@ -331,16 +338,17 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `permissions.defaultMode` | string: `"default"`, `"acceptEdits"`, `"plan"`, `"auto"`, `"dontAsk"`, `"bypassPermissions"`, `"manual"` (alias for `"default"`) | unset |
 | `permissions.denyInsteadOfPrompting` | Boolean | unset |
 | `permissions.disableBypassPermissionsMode` | the string `"disable"` | unset |
-| `skipAutoPermissionPrompt` | Boolean | unset (notice appears once) |
+| `skipAutoPermissionPrompt` | Boolean (no effect in v2.1.353+) | unset |
 | `skipDangerousModePermissionPrompt` | Boolean | unset (dialog appears) |
-| `sandbox` | object with `enabled`, `failIfUnavailable`, `autoAllowBashIfSandboxed`, `excludedCommands`, `allowUnsandboxedCommands`, `enableWeakerNestedSandbox`, `enableWeakerNetworkIsolation`, `allowAppleEvents`, `allowNestedUserNamespaces`, `bwrapPath`, `socatPath`, `ignoreViolations`, `ripgrep`, plus `filesystem`, `network`, `credentials` objects | unset (no sandbox) |
+| `sandbox` | object with `enabled`, `failIfUnavailable`, `autoAllowBashIfSandboxed`, `excludedCommands`, `allowUnsandboxedCommands`, `enableWeakerNestedSandbox`, `enableWeakerNetworkIsolation`, `allowAppleEvents`, `allowNestedUserNamespaces`, `allowNewRepositories`, `bwrapPath`, `socatPath`, `ignoreViolations`, `ripgrep`, plus `filesystem`, `network`, `credentials` objects | unset (no sandbox) |
 | `sandbox.enabled` | Boolean | `false` |
 | `sandbox.failIfUnavailable` | Boolean | `false` |
-| `sandbox.autoAllowBashIfSandboxed` | Boolean | `false` (before v2.1.324: `true`) |
+| `sandbox.autoAllowBashIfSandboxed` | Boolean (v2.1.345+: doesn't approve commands in auto mode) | `false` (before v2.1.324: `true`) |
 | `sandbox.excludedCommands` | array of command patterns | unset |
 | `sandbox.allowUnsandboxedCommands` | Boolean | `true` |
-| `sandbox.filesystem` | object with `allowWrite`, `denyWrite`, `denyRead`, `allowRead` arrays, plus `allowManagedReadPathsOnly` and `disabled` Booleans | unset |
-| `sandbox.filesystem.allowWrite` / `.denyWrite` / `.denyRead` / `.allowRead` | array of path strings using the sandbox path prefixes | unset |
+| `sandbox.filesystem` | object with `allowWrite`, `denyWrite`, `denyRead`, `allowRead`, `ask` arrays, plus `allowManagedReadPathsOnly` and `disabled` Booleans | unset |
+| `sandbox.filesystem.allowWrite` / `.denyWrite` / `.denyRead` / `.allowRead` | array of path strings using the sandbox path prefixes | unset (`denyRead`: default read access, which excludes common credential locations) |
+| `sandbox.filesystem.ask` | array of path strings or `{path, access?, reason?, yesLasts?}` (v2.1.354+) | unset |
 | `sandbox.filesystem.allowManagedReadPathsOnly` | Boolean | `false` |
 | `sandbox.filesystem.disabled` | Boolean | `false` (filesystem isolation stays on) |
 | `sandbox.ignoreViolations` | object mapping a command substring to an array of violation substrings | unset |
@@ -348,6 +356,7 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `sandbox.enableWeakerNetworkIsolation` | Boolean | `false` |
 | `sandbox.allowAppleEvents` | Boolean | `false` |
 | `sandbox.allowNestedUserNamespaces` | Boolean | `false` |
+| `sandbox.allowNewRepositories` | Boolean (v2.1.346+, macOS; turning it on weakens the sandbox) | `false` |
 | `sandbox.ripgrep` | object with `command` (path to ripgrep binary) and optional `args` array | unset |
 | `sandbox.bwrapPath` / `sandbox.socatPath` | string, an absolute path (relative path dropped; falls back to `PATH` lookup) | unset |
 | `sandbox.credentials` | object with `files`, `envVars`, `allowPlaintextInject`, `awsPairs`, `sigv4` | unset |
@@ -365,7 +374,8 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `sandbox.network.httpProxyPort` / `.socksProxyPort` | number, a local TCP port | unset (own proxy) |
 | `sandbox.network.tlsTerminate` | object with optional `caCertPath` and `caKeyPath` strings | unset |
 | `autoCompactEnabled` | Boolean | `true` |
-| `autoCompactWindow` | number of tokens, 100000 to 1000000 (capped at the model's context window) | unset |
+| `autoCompactWindow` | number of tokens, at least 100000 (capped at the model's context window) | unset |
+| `precomputeCompactionEnabled` | Boolean | unset (on for Pro, Max, Ultra, and Team where available; from v2.1.219 until v2.1.283: `false`) |
 | `autoMemoryDirectory` | string, absolute or `~/`-prefixed directory path | unset (`~/.claude/projects/<project>/memory/`) |
 | `autoMemoryEnabled` | Boolean | `true` |
 | `bashOutputMaxChars` | positive integer, clamped to 4000 to 128000 | unset (up to 30,000 characters inline) |
@@ -457,6 +467,7 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `disableArtifact` / `enableArtifact` | Boolean | unset (follows account availability) |
 | `disableDeepLinkRegistration` | the string `"disable"` | unset |
 | `disableDesktopLocalSessions` | Boolean; only JSON `true` takes effect | unset |
+| `disableRemotePreviewScripts` | Boolean (only `true` takes effect) | unset (no effect) |
 | `preferredNotifChannel` | string: `"auto"`, `"terminal_bell"`, `"iterm2"`, `"iterm2_with_bell"`, `"kitty"`, `"ghostty"`, `"notifications_disabled"` | `"auto"` |
 | `remote.defaultEnvironmentId` | string, an environment ID such as `env_...` or `ccpool_...` | unset |
 | `remoteControlAtStartup` | Boolean | unset |
@@ -464,19 +475,22 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `sshHostCommands` | array of objects with required `id`, `name`, `command`, optional `sshIdentityFile`, `startDirectory` | unset |
 | `sshHostAllowlist` | array of hostname patterns | unset (any host allowed) |
 | `allowedProviders` | array of strings: `"anthropic"`, `"bedrock"`, `"vertex"`, `"foundry"`, `"anthropicAws"`, `"mantle"`, `"customEndpoint"`, `"gateway"` | unset (any provider) |
+| `allowNestedModelAccessUnderForceLogin` | Boolean (v2.1.327+; runner hosts only: with `true`, `forceLoginOrgUUID` / `forceLoginMethod` aren't a security boundary) | unset |
 | `apiKeyHelper` / `awsAuthRefresh` / `awsCredentialExport` / `gcpAuthRefresh` | string, a shell command line | unset |
 | `otelHeadersHelper` | string, an executable path or shell command line | unset |
 | `forceLoginMethod` | string: `"claudeai"`, `"console"`, `"gateway"` | unset |
 | `forceLoginGatewayUrl` | string, a full URL including the scheme | unset |
 | `forceLoginOrgUUID` | string (one UUID) or array of strings | unset |
 | `gatewayInternalNetworks` | array of at most four IPv4 CIDR blocks, `/8` to `/32`, non-overlapping | unset |
+| `inferenceIdpOidc` | object `{clientId, issuer, ...}` (v2.1.347+; machine-local managed sources only) | unset (gateway credential) |
 | `autoUpdatesChannel` | string: `"latest"` or `"stable"` | unset (follows `"latest"`) |
 | `minimumVersion` / `requiredMaximumVersion` / `requiredMinimumVersion` | string version number such as `"2.1.100"` (invalid value ignored) | unset |
 | `browserExternalPageTools` | string `"disabled"` (desktop app also accepts `"disable"`) | unset |
 | `disableBrowserExternalNavigation` / `disableMobileSimulatorTools` | Boolean; only JSON `true` takes effect | unset |
+| `allowMobileSimulatorToolsOutsideSandbox` | Boolean (only `true` takes effect; requires Claude Desktop v5.1231.0+, the terminal CLI ignores it; lets those tools run outside the sandbox) | unset (tools off where managed settings require the sandbox) |
 | `cleanupPeriodDays` | whole number of days, minimum 1 | `30` |
 | `desktopSessionCleanupPeriodDays` | whole number of days, minimum 0 | `0` (no age limit) |
-| `feedbackDrafts` | string: `"notify"`, `"quiet"`, `"off"` | `"notify"` |
+| `feedbackDrafts` | removed on December 7, 2026 | — |
 | `feedbackSurveyRate` | number between 0 and 1 | unset (remote rate; 0.005 on Bedrock, Agent Platform, Foundry) |
 | `skipWebFetchPreflight` | Boolean | unset (check runs) |
 | `disableSideloadFlags` / `forceRemoteSettingsRefresh` | Boolean | `false` |
@@ -493,6 +507,7 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `copyFullResponse` / `defaultToAgentsView` / `externalEditorContext` | Boolean | `false` |
 | `copyOnSelect` / `leftArrowOpensAgents` / `prStatusFooterEnabled` | Boolean | `true` |
 | `diffTool` | string: `"auto"` or `"terminal"` | `"auto"` |
+| `showNotificationPreviews` | Boolean (v2.1.348+; `~/.claude.json` only; rolling out gradually) | `true` |
 | `permissionExplainerEnabled` | Boolean (removed in v2.1.257) | `true` |
 | `teammateDefaultModel` | string (model alias or ID) or `null` (removed in v2.1.234) | unset |
 | `allowedAdminConsoleOrgUUIDs` | string (one UUID) or array of strings | unset |
@@ -510,12 +525,20 @@ Type and Default per key, copied from each key's entry on the official page. `un
 - Source: https://code.claude.com/docs/en/settings-reference.md (retrieved 2026-12-10). Rows for `allowedAdminConsoleOrgUUIDs` (v2.1.336+), `attributionProject` / `attributionProjectPolicy` (v2.1.305+), `customHeadersHelper` (v2.1.341+), `desktopMcpServersListScope`, `disableDirectMcpSkills` (v2.1.331+), `disableWindowsBashCommandSplit` (v2.1.319+), `enforceAnthropicSignIn` (v2.1.329+), and `sandbox.credentials.preset` (v2.1.341+) were added from the official index and key entries.
 - Changed in v2.1.341 (changelog): sandboxed commands no longer read saved SSH, cloud, and similar logins by default. Allow one location with `sandbox.filesystem.allowRead`, or all of them with `sandbox.credentials.preset` set to `"none"`. `customHeadersHelper` also arrives in v2.1.341; its refresh interval is `CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS` (default 300000).
 - Changed in v2.1.341 (changelog): `"defaultMode": "default"` under `permissions` (`permissions.defaultMode`, not a top-level key) in managed or user settings now starts sessions in manual mode instead of auto mode; MDM and `managed-settings.json` rules (except `cleanupPeriodDays`) are no longer ignored when server settings hold nothing valid.
-- Global config keys (`autoConnectIde`, `autoInstallIdeExtension`, `claudeInChromeDefaultEnabled`, `copyFullResponse`, `copyOnSelect`, `defaultToAgentsView`, `diffTool`, `externalEditorContext`, `leftArrowOpensAgents`, `prStatusFooterEnabled`, plus removed `permissionExplainerEnabled` and `teammateDefaultModel`) go in `~/.claude.json`, not a settings file; Claude Code ignores them in `settings.json`. Claude Code and `/config` write most of them for you.
+- Global config keys (`autoConnectIde`, `autoInstallIdeExtension`, `claudeInChromeDefaultEnabled`, `copyFullResponse`, `copyOnSelect`, `defaultToAgentsView`, `diffTool`, `externalEditorContext`, `leftArrowOpensAgents`, `prStatusFooterEnabled`, `showNotificationPreviews`, plus removed `permissionExplainerEnabled` and `teammateDefaultModel`) go in `~/.claude.json`, not a settings file; Claude Code ignores them in `settings.json`. Claude Code and `/config` write most of them for you.
 - Removed keys: `permissionExplainerEnabled` removed in v2.1.257 (with the `Ctrl+E` command explanation on Bash and PowerShell permission prompts); `teammateDefaultModel` removed in v2.1.234 (with its `/config` row); `taskOutputMaxChars` removed in v2.1.277 (with the `TaskOutput` tool it sized). Setting them has no effect on current versions.
 - Removed key: `subagentStatusLine` is no longer a setting as of v2.1.323: subagent rows always use the default look, and settings files that still hold the key load as before. The key is no longer listed on the official settings page.
 - New keys (2026-11-14): `permissions.denyInsteadOfPrompting` (v2.1.319+, `User or managed` scope; denies calls that would wait on a permission prompt, also leaves out `AskUserQuestion` / `EnterPlanMode` / `ExitPlanMode` and cancels MCP elicitation unless an `Elicitation` hook answers; `--permission-prompts none` with `-p` does the same for one run), `permissions.blockWritesOutsideWorkingDirectories` (v2.1.314+; `Write` / `Edit` / `NotebookEdit` refuse paths outside the working directories in every permission mode; does not limit shell commands, MCP tools or hooks; also removes `EnterWorktree` / `ExitWorktree`), `sandbox.allowNestedUserNamespaces` (v2.1.305+; `User or managed`; turns off a security boundary, so prefer `excludedCommands` for rootless Podman / Buildah), `disableRemotePreviewScripts` (Managed; desktop app only, Claude Desktop v5.1231.0+), `sshHostCommands` (Desktop only; `command` is not read as shell syntax).
 - `sandbox.autoAllowBashIfSandboxed` default: the official settings page states the default is `false` and "Before v2.1.324, the default was `true`", while the 2.1.325 changelog entry (2026-11-13) lists the same change ("Changed sandboxed Bash commands to follow the normal permission flow by default"). Both are kept as published. To set `true` in managed settings, put it in the `sandbox` block of the highest-ranked managed source.
 - Source: https://code.claude.com/docs/en/settings-reference.md (retrieved 2026-11-14); https://code.claude.com/docs/en/changelog.md (2.1.319 to 2.1.325, retrieved 2026-11-14)
+- `disableAllHooks` reach: in managed settings it disables every configured hook, including managed ones (hooks the Agent SDK registers in process keep running); in any other settings file it disables project and local hooks and in most cases user and plugin hooks, while managed hooks, SDK hooks, and force-enabled plugins' hooks keep running. It also stops mods (in managed settings all installed ones; otherwise the ones you installed).
+- Precedence change (changelog 2.1.353): `disableAllHooks`, `disableSkillShellExecution`, and `"skipWebFetchPreflight": false` in user settings win over a project's `.claude/settings.json`, but not over `settings.local.json`.
+- `advisorModel`: set `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` (v2.1.353+) to keep the deprecated advisor after it turns off.
+- `sandbox.filesystem.ask` (v2.1.354+): a blocked command that names the path prompts after Claude finishes responding; approval lasts for the session, or "always" saves an allow rule.
+- The `sandbox` row in Value types lists `allowNewRepositories` (v2.1.346+) although the official `sandbox` Type omits it; the key has its own entry on the official page.
+- Changelog-only keys, not on the official page: `permissions.webFetchAllowRulesSkipAsk` and `sandbox.allowManagedExcludedCommandsOnly` (2.1.345), `sandbox.network.allowLocalPorts` and `pluginRedirects` (2.1.352).
+- Source: https://code.claude.com/docs/en/settings-reference.md (retrieved 2026-12-23; keys, changed rows, and the entries for the new keys were re-checked, not every description, so `last verified` is unchanged)
+- Source: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (retrieved 2026-12-23)
 - Deprecated keys: `disableArtifact` (use `enableArtifact`), `includeCoAuthoredBy` (use `attribution`), `keybindingFlavor` (no effect; word-editing shortcuts always follow readline conventions).
 - `permissions` object: nests `allow`, `ask`, `deny`, `additionalDirectories`, `blockReadsOutsideWorkingDirectories`, `blockWritesOutsideWorkingDirectories`, `defaultMode`, `denyInsteadOfPrompting`, `disableBypassPermissionsMode`, and `disableAutoMode`. The three rule arrays share one syntax; permission rules merge across scopes rather than override.
 - `permissions.allow` entries: in an MCP rule, `*` can appear only in the tool name after the `mcp__<server>__` prefix (such as `mcp__github__get_*`), never in the server name. `--allowedTools` adds allow rules for one session; a deny rule from any settings file still blocks a tool it names.

@@ -2,5 +2,5 @@
 
 | Name | Description | Path |
 |------|-------------|------|
-| Champion kit | A playbook for engineers advocating Claude Code internally: what to share, how to answer questions, and how to grow adoption on your team. | [champion-kit.md](./champion-kit.md) |
-| Communications kit | Launch announcements, drip-campaign messages, and FAQ responses for rolling Claude Code out to your engineering organization. | [communications-kit.md](./communications-kit.md) |
+| Champion kit | Demos, a playbook, a plugin and a lead report for the engineer everyone asks about Claude Code. | [champion-kit.md](./champion-kit.md) |
+| Communications kit | Ready-to-send launch announcements, a twenty-message drip campaign and FAQ replies for Slack, Teams and email. | [communications-kit.md](./communications-kit.md) |

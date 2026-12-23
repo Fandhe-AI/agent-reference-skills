@@ -56,7 +56,8 @@ const router = createBrowserRouter(routes, {
 - If an in-progress `patchRoutesOnNavigation` is interrupted by a later navigation, remaining `patch` calls do not update the route tree.
 - `hydrationData` partial data: a route `loader` runs during hydration if no hydration data is provided for it (its `HydrateFallback` renders) or if `loader.hydrate` is `true`.
 - Data Mode only (not Framework / Declarative Mode).
-- Source: https://reactrouter.com/api/data-routers/createBrowserRouter (docs/api/data-routers/createBrowserRouter.md at tag react-router@8.5.1: https://github.com/remix-run/react-router/blob/react-router@8.5.1/docs/api/data-routers/createBrowserRouter.md)
+- 8.5.4 ([CHANGELOG](https://github.com/remix-run/react-router/blob/react-router@8.5.5/CHANGELOG.md), [PR #15718](https://github.com/remix-run/react-router/pull/15718)): a navigation interrupted while awaiting `getContext` no longer commits after the newer navigation or leaves `navigation.state` stuck at `"loading"`
+- Source: https://reactrouter.com/api/data-routers/createBrowserRouter (docs/api/data-routers/createBrowserRouter.md at tag react-router@8.5.5: https://github.com/remix-run/react-router/blob/react-router@8.5.5/docs/api/data-routers/createBrowserRouter.md)
 
 ## Related
 

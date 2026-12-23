@@ -1,8 +1,8 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/api/organization/telemetry_destinations / last verified: 2026-12-23 -->
 
-# Telemetry Destinations Admin API (Beta)
+# Telemetry Destinations Admin API
 
-Register OpenTelemetry (OTLP/HTTP) destinations for the organization, choose which workspaces they cover, and test delivery. Beta header: `telemetry-destinations-2026-08-11`.
+Register OpenTelemetry (OTLP/HTTP) destinations for the organization, choose which workspaces they cover, and test delivery. No beta header is required.
 
 ## Signature / Usage
 
@@ -21,11 +21,10 @@ Register OpenTelemetry (OTLP/HTTP) destinations for the organization, choose whi
 ```bash
 curl https://api.anthropic.com/v1/organizations/telemetry_destinations \
     -H 'Content-Type: application/json' \
-    -H 'anthropic-version: 2023-06-01' \
-    -H 'anthropic-beta: telemetry-destinations-2026-08-11' \
-    -H "X-Api-Key: $ANTHROPIC_API_KEY" \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "endpoint_url": "https://gateway.example.com/otlp",
+          "endpoint_url": "https://gateway.example.com",
           "workspaces": {
             "type": "all"
           }
@@ -34,12 +33,12 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations \
 
 ## Options / Props
 
-### Header (required for all endpoints)
+### Headers
 
 | Name | Type | Description |
 |------|------|-------------|
-| anthropic-beta | array containing `"telemetry-destinations-2026-08-11"` | Required beta header |
-| anthropic-version | optional string | Claude API version |
+| anthropic-version | string | Claude API version (examples use `2026-10-21`) |
+| anthropic-beta | optional | `telemetry-destinations-2026-08-11` still works and keeps the beta's response field names |
 
 ### Body Parameters (Create; Update takes the same fields, all optional)
 
@@ -78,14 +77,16 @@ List Workspaces takes `limit` (1 to 1,000, default 20) and `page`.
 | state | `{ type: "enabled" }` or `{ type: "disabled", reason }` | `reason.type`: `caller`, `sustained_failure`, `invalid_address`, `redirect` (read-only) |
 | traces | object | `content_mode`, `enabled`, `endpoint_url`, `max_content_bytes` |
 | workspaces | `{ type: "all" / "include" / "exclude" }` | Coverage |
-| delivery_health | object | `last_error`, `last_error_at`, `last_success_at` (nullable) |
+| delivery_health | object | `traces`: `{ last_error, last_error_at, last_success_at }` (nullable) |
 
-Other objects: Test returns `{ type: "telemetry_destination_test", result: { type: "success" } | { type: "failure", error } }`; Delete returns `{ type: "telemetry_destination_deleted", id }`; workspace entry is `{ type: "telemetry_destination_workspace", telemetry_destination_id, workspace_id, created_at }`; remove returns `{ type: "telemetry_destination_workspace_deleted", telemetry_destination_id, workspace_id }`.
+Other objects: Test returns `{ type: "telemetry_destination_test", result: { type: "success" } | { type: "failure", error } }`; Delete returns `{ type: "telemetry_destination_deleted", telemetry_destination_id }`; workspace entry is `{ type: "telemetry_destination_workspace", telemetry_destination_id, workspace_id, created_at }`; remove returns `{ type: "telemetry_destination_workspace_deleted", telemetry_destination_id, workspace_id }`.
 
 ## Notes
 
-- From 2026-12-09, API keys from the Claude Console, including Admin API keys, can only view and test destinations (List, Retrieve, List Workspaces, Test). Create, Update, Delete, and Add / Remove Workspace require the Console, an admin sign-in to the `ant` CLI (`ant auth login --profile admin --admin`, then send the access token as a bearer token), or a service account `org:admin` token; leave `ANTHROPIC_API_KEY` unset when using a sign-in or token. The Create example above uses an API key, as in the API reference; with a Console key it now returns an error. Source: https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#admin-api-and-cli (retrieved 2026-12-10)
-- The API reference example uses a placeholder `endpoint_url`; replaced with an illustrative https URL that satisfies the documented constraints.
+- From 2026-12-09, API keys from the Claude Console, including Admin API keys, can only view and test destinations (List, Retrieve, List Workspaces, Test). Create, Update, Delete, and Add / Remove Workspace require the Console, an admin sign-in to the `ant` CLI (`ant auth login --profile admin --admin`, then send the access token as a bearer token), or a service account `org:admin` token; leave `ANTHROPIC_API_KEY` unset when using a sign-in or token. The Create example above uses an API key, as in the API reference; with a Console key it now returns an error. Source: https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#admin-api-and-cli (retrieved 2026-12-23)
+- With the beta header, responses keep the beta field names: `delivery_health.last_error` / `last_success_at` / `last_error_at` instead of `delivery_health.traces.*`, and `id` instead of `telemetry_destination_id` in the delete response. Source: https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#migrate-from-the-beta (retrieved 2026-12-23)
+- The API is also served on Claude Platform on AWS (SigV4) and Claude Models on Google Cloud (Anthropic managed); see the API reference for those request forms.
+- Source: https://platform.claude.com/docs/en/api/organization/telemetry_destinations (and sibling pages; retrieved 2026-12-23)
 - Create: the destination starts `enabled`; an organization can have at most 10 destinations, including disabled ones. A workspace's spans go to every enabled destination that covers it.
 - `content` mode: an organization with a data-handling restriction such as HIPAA cannot choose it; the API exports only metadata for such an organization, even to a destination already set to `content`.
 - Update: send at least one field. Omitted fields keep their values, except registered headers, which a change of the endpoint hostname or port removes (send the new headers in the same request; if `traces.endpoint_url` is set, also set it to a URL with the new host and port, or `null`). A request that sets a header value must also include `endpoint_url`. A concurrent change returns 409 `conflict_error`: read again, then retry. Only `display_name`, `traces`, `traces.endpoint_url`, `traces.content_mode`, `traces.max_content_bytes` and individual `headers` values accept `null`.

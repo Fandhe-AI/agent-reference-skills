@@ -9,9 +9,9 @@ Guide for migrating a Wear Compose app from Material 2.5 (`androidx.wear.compose
 implementation("androidx.wear.compose:compose-material:1.4.0")
 
 // M3
-implementation("androidx.wear.compose:compose-material3:1.7.1")
-implementation("androidx.wear.compose:compose-foundation:1.7.1")
-implementation("androidx.wear.compose:compose-navigation:1.7.1")
+implementation("androidx.wear.compose:compose-material3:1.7.2")
+implementation("androidx.wear.compose:compose-foundation:1.7.2")
+implementation("androidx.wear.compose:compose-navigation:1.7.2")
 ```
 
 ```kotlin
@@ -52,14 +52,16 @@ MaterialTheme(
 
 ## Notes
 
-- Versions: the stable release is 1.7.1; the migration guide shows `1.8.0-alpha01` (alpha) for `compose-material3` / `compose-foundation` / `compose-navigation`. M2.5 `compose-material` stays at `1.4.0`.
-- Foundation 1.8.0-alpha01 introduced new components designed to work with M3, and `SwipeDismissableNavHost` (Wear Compose Navigation) has an updated animation on Wear OS 6 (API level 36) or higher; the guide suggests updating Foundation and Navigation together with Material 3.
+- Versions: the stable release is 1.7.2, which the migration guide shows for `compose-material3` / `compose-foundation` / `compose-navigation`. M2.5 `compose-material` stays at `1.4.0`.
+- Foundation has new components designed to work with M3, and `SwipeDismissableNavHost` (Wear Compose Navigation) has an updated animation on Wear OS 6 (API level 36) or higher; the guide suggests updating Foundation and Navigation together with Material 3.
+- The migration guide says Foundation 1.7.2 introduced these components, but the [1.7.2 release notes](https://developer.android.com/jetpack/androidx/releases/wear-compose#1.7.2) list only a `Modifier.oneHandedGesture` bug fix, so no introducing version is stated here.
 - Don't run M2.5 (`androidx.wear.compose.material`) and M3 (`androidx.wear.compose.material3`) in one app long term; migrate in a phased approach and also drop Horologist Compose Layout/Material composables in favor of M3 equivalents.
 - `ColorScheme` (M3) has 28 named color roles vs `Colors`' 13 and adds dynamic theming: `dynamicColorScheme(LocalContext.current) ?: myBrandColors`, matching the current watch face.
 - `MaterialTheme` in M3 gains a required `motionScheme: MotionScheme` parameter (`MotionScheme.standard()` / `.expressive()`) not present in M2.5.
 - M3 typography adds nine new text styles built on flex fonts (`numeral*`, `arc*` scales, plus `bodyExtraSmall`) and `AnimatedText`.
 - M3 introduces shape morphing on button components in response to interaction, via `IconButtonDefaults.animatedShape()`, `TextButtonDefaults.animatedShape()`, and the toggle-button `animatedShapes()` / `variantAnimatedShapes()` variants.
 - New M3-only components have no M2.5 equivalent: `AlertDialog`, `ConfirmationDialog`, `OpenOnPhoneDialog`, `EdgeButton`, `ButtonGroup`, `DatePicker`/`Picker`/`PickerGroup`, `LevelIndicator`, `SegmentedCircularProgressIndicator`, `HorizontalPagerScaffold`/`VerticalPagerScaffold`, `ListHeader`/`ListSubHeader`.
+- Source: https://developer.android.com/training/wearables/compose/migrate-to-material3 (retrieved 2026-12-23)
 
 ## Related
 

@@ -12,7 +12,8 @@ user-invocable: false
 # React Router v8 リファレンス
 
 React Router v8 の全 API ドキュメントを網羅したスキル。Declarative / Data / Framework の3モードを扱うが、`start/` 配下の導入手順は Framework Mode を中心に記述している。
-対象: react-router 8.5.1（GitHub タグ `react-router@8.5.1` の docs/ 原本）、`@react-router/dev` 8.5.1。
+対象: react-router 8.5.5（GitHub タグ `react-router@8.5.5` の docs/ 原本）、`@react-router/dev` 8.5.5。
+出典に `8.5.1` タグが残るページは、公式ページが 8.5.5 まで同一のもの。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
 ## ディレクトリ構成
@@ -73,6 +74,8 @@ skills/react-router/
       routeRSCServerRequest.md
       RSCHydratedRouter.md
       RSCStaticRouter.md
+      responseHeaders.md
+      responseStatus.md
     hooks/
       README.md
       useActionData.md
@@ -99,6 +102,7 @@ skills/react-router/
       usePrompt.md
       useResolvedPath.md
       useRevalidator.md
+      useRoute.md
       useRouteDiscovery.md
       useRouteError.md
       useRouteLoaderData.md
@@ -245,10 +249,10 @@ skills/react-router/
 | Data Mode のルーター（createBrowserRouter / createHashRouter / createMemoryRouter / RouterProvider） | data-routers | [references/data-routers/README.md](references/data-routers/README.md) |
 | Data Mode の SSR（createStaticHandler / createStaticRouter / StaticRouterProvider）・unstable_preloadRoutePattern | data-routers | [references/data-routers/README.md](references/data-routers/README.md) |
 | Declarative Mode のルーター（BrowserRouter / HashRouter / MemoryRouter / StaticRouter / Router / unstable_HistoryRouter） | declarative-routers | [references/declarative-routers/README.md](references/declarative-routers/README.md) |
-| RSC 低レベル API（unstable_matchRSCServerRequest / routeRSCServerRequest / RSCHydratedRouter / RSCStaticRouter / createCallServer / getRSCStream）。RSC の概要は how-to | rsc | [references/rsc/README.md](references/rsc/README.md) |
+| RSC 低レベル API（unstable_matchRSCServerRequest / routeRSCServerRequest / RSCHydratedRouter / RSCStaticRouter / createCallServer / getRSCStream / unstable_responseHeaders / unstable_responseStatus）。RSC の概要は how-to | rsc | [references/rsc/README.md](references/rsc/README.md) |
 | useLoaderData / useActionData / useFetcher 等のフック | hooks | [references/hooks/README.md](references/hooks/README.md) |
 | useNavigate / useNavigation / useParams / useSearchParams 等 | hooks | [references/hooks/README.md](references/hooks/README.md) |
-| useBlocker / useRevalidator / useRouteError 等 | hooks | [references/hooks/README.md](references/hooks/README.md) |
+| useBlocker / useRevalidator / useRouteError / unstable_useRoute 等 | hooks | [references/hooks/README.md](references/hooks/README.md) |
 | useRoutes / useOutlet / useResolvedPath 等 Declarative・Data Mode 向けフック | hooks | [references/hooks/README.md](references/hooks/README.md) |
 | Form / Link / NavLink / Outlet / Await 等のコンポーネント | components | [references/components/README.md](references/components/README.md) |
 | Links / Meta / Scripts / ScrollRestoration / PrefetchPageLinks | components | [references/components/README.md](references/components/README.md) |

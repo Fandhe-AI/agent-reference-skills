@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta-headers / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta-headers / last verified: 2026-12-23 -->
 
 # Beta headers
 
@@ -12,20 +12,37 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "anthropic-beta: context-management-2025-06-27" \
   -H "content-type: application/json" \
-  -d '{"model": "claude-opus-5-5", "max_tokens": 1024, "messages": [{"role":"user","content":"Hello, Claude"}]}'
+  -d '{
+    "model": "claude-opus-5-6",
+    "max_tokens": 1024,
+    "messages": [
+      {"role": "user", "content": "Hello, Claude"}
+    ]
+  }'
 ```
 
 ```python
 client = Anthropic()
+
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
     betas=["context-management-2025-06-27"],
 )
+
+print(response.content)
 ```
 
-CLI: `ant beta:messages create --beta context-management-2025-06-27 --model claude-opus-5-5 --max-tokens 1024 --message '{role: user, content: "Hello, Claude"}'`.
+CLI:
+
+```bash
+ant beta:messages create \
+  --beta context-management-2025-06-27 \
+  --model claude-opus-5-6 \
+  --max-tokens 1024 \
+  --message '{role: user, content: "Hello, Claude"}'
+```
 
 Multiple beta features: comma-separate in the header (`anthropic-beta: feature1,feature2,feature3`), send the `anthropic-beta` header more than once (the Claude API reads every one, equivalent to the comma-separated form), or pass a list to `betas=[...]` in the SDKs. With the CLI, pass one `--beta feature1,feature2` or repeat `--beta feature1 --beta feature2`.
 
@@ -47,7 +64,10 @@ Multiple beta features: comma-separate in the header (`anthropic-beta: feature1,
 - SDKs expose a `beta` namespace that sends the header for you automatically; add endpoint-specific headers yourself only for raw HTTP requests.
 - Beta feature names follow `feature-name-YYYY-MM-DD`; use the exact documented name.
 - Invalid/inaccessible beta name → 400 `invalid_request_error`.
+- Beta headers added around 2026-12: `resumption-2026-10-08` (Resumable Messages), `thinking-display-titles-2026-12-01` (thinking titles), `mcp-client-2026-11-21` (images from MCP tools; see the tools / MCP skill).
 - Beta features may have breaking changes, be deprecated/removed, have different rate limits/pricing, or be region-restricted.
+
+- Source: https://platform.claude.com/docs/en/api/beta-headers, https://platform.claude.com/docs/en/release-notes/overview (retrieved 2026-12-23)
 
 ## Related
 

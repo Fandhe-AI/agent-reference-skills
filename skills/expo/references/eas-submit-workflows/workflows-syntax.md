@@ -164,7 +164,7 @@ eas workflow:run .eas/workflows/deploy.yml -F environment=production -F debug=tr
 | `name` | Human-friendly job name |
 | `type` | Pre-packaged job type: `build`, `deploy`, `fingerprint`, `get-build`, `submit`, `testflight`, `update`, `update-rollout`, `branch-delete`, `maestro`, `maestro-cloud`, `slack`, `email`, `github-comment`, `github-pull-request`, `appdrop`, `apple-device-registration-request`, `require-approval`, `doc`, `repack` |
 | `params` | Parameters of the pre-packaged job |
-| `environment` | Expo Services environment: `production`, `preview`, or `development` |
+| `environment` | Expo Services environment: `production`, `preview`, or `development`. When omitted: `build` infers it from the build profile (a `build` job with `builder: gradle` or `builder: xcode` uses `production` for `store` builds and `preview` for other builds), `submit` inherits it from the submitted build, `maestro` / `maestro-cloud` use `preview`, all other jobs `production` |
 | `env` | Job environment variables (not available on `apple-device-registration-request`, `branch-delete`, `doc`, `email`, `get-build`, `github-comment`, `github-pull-request`, `require-approval`, `slack`, `update-rollout`) |
 | `permissions` | `account.role` (`runner`, `developer`, `release_manager`): the role the job acts with; overrides the workflow's `permissions`. The role sets the job's `EXPO_TOKEN` (commands such as `eas update` in jobs that run on a VM) and gates environment variables: if the role is lower than Release Manager and the job's environment has protected environment variables, the job fails when it loads its variables (jobs that run on a VM always load them) |
 | `hooks` | Steps before/after the main action for `build`, `deploy`, `fingerprint`, `maestro`, `maestro-cloud`, `repack`, `submit`, `testflight`, `update`; hook names are job-specific. `defaults.hooks` sets defaults; a job-level key overrides the same default key; an empty array opts a job out |
@@ -179,7 +179,11 @@ eas workflow:run .eas/workflows/deploy.yml -F environment=production -F debug=tr
 | `runs_on` | Custom jobs and `build`, `maestro`, `maestro-cloud`, `repack`: `linux-medium` (default), `linux-large`, `linux-medium-nested-virtualization`, `linux-large-nested-virtualization`, `macos-medium`, `macos-large` |
 | `defaults.run.working_directory` | Directory for all steps in the job |
 
-Workers: `linux-medium` 4 vCPU / 16 GiB / 14 GiB SSD; `linux-large` 8 vCPU / 32 GiB / 28 GiB; `linux-medium-nested-virtualization` 4 vCPU / 16 GiB / 14 GiB; `linux-large-nested-virtualization` 4 vCPU / 32 GiB / 28 GiB; `macos-medium` 5 efficiency cores / 20 GiB / 125 GiB; `macos-large` 10 / 40 GiB / 125 GiB. Android Emulator jobs need a `linux-*-nested-virtualization` worker; iOS builds and simulator jobs need a `macos-*` worker.
+Workers: `linux-medium` 4 vCPU / 16 GiB / 28 GiB SSD; `linux-large` 8 vCPU / 32 GiB / 28 GiB; `linux-medium-nested-virtualization` 8 vCPU / 16 GiB / 28 GiB; `linux-large-nested-virtualization` 22 vCPU / 44 GiB / 28 GiB; `macos-medium` 5 efficiency cores / 20 GiB / 125 GiB; `macos-large` 10 / 40 GiB / 125 GiB. Android Emulator jobs need a `linux-*-nested-virtualization` worker; iOS builds and simulator jobs need a `macos-*` worker.
+
+### `build` job with a Gradle or Xcode project
+
+The `build` job also accepts `builder: gradle` (`platform: android`) or `builder: xcode` (`platform: ios`). This form takes its build settings from `params` instead of a build profile and supports the `after_checkout` hook. The profile-based form also supports `after_checkout`. See the pre-packaged jobs page for the syntax and parameters.
 
 ### Permissions
 
@@ -331,7 +335,7 @@ jobs:
 - Custom function call steps accept `id`, `name`, `with`, `if`, `env`; the path must be a static literal without `${{ }}` or backslashes; do not set `working_directory` on the call step.
 - Per-job parameters and outputs of the pre-packaged jobs are documented in the pre-packaged jobs page. The `github` and `app_store_connect` context field lists are in the environment page; this page lists them only by name.
 - The built-in function details for `eas/*` (inputs of cache, artifact, Slack, npm token, and PostHog functions) are not reproduced here; see the official page.
-- Source: https://docs.expo.dev/eas/workflows/syntax/ (docs/pages/eas/workflows/syntax.mdx at main commit baaa7e6 (retrieved 2026-12-10)). Sections used: on.workflow_call, Workflow call jobs, concurrency, Interpolation (Operators, Context availability, always / never), on.pull_request, on.app_store_connect.beta_feedback.types.
+- Source: https://docs.expo.dev/eas/workflows/syntax/ (docs/pages/eas/workflows/syntax.mdx at main commit 6c77f16 (retrieved 2026-12-23)). Sections used: jobs.<job_id>.environment, build, runs_on workers, on.workflow_call, Workflow call jobs, concurrency, Interpolation (Operators, Context availability, always / never), on.pull_request, on.app_store_connect.beta_feedback.types.
 
 ## Related
 

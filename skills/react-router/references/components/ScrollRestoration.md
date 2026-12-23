@@ -37,6 +37,8 @@ export default function Root() {
 - Must be placed before `<Scripts>` in the document.
 - Available in Framework and Data modes; **not** available in Declarative mode.
 - Scroll positions are stored in `sessionStorage` and survive page reloads within the same tab.
+- Scroll position is restored as soon as a navigation completes, so it applies to the initial render page height
+- Source: https://reactrouter.com/api/components/ScrollRestoration (docs/api/components/ScrollRestoration.md at tag react-router@8.5.5: https://github.com/remix-run/react-router/blob/react-router@8.5.5/docs/api/components/ScrollRestoration.md)
 
 ## Related
 

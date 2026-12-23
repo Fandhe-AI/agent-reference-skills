@@ -83,13 +83,13 @@ Run `/permissions` and select the **Auto mode** tab to view and edit classifier 
 
 Precedence inside the classifier: `hard_deny` (unconditional) > `soft_deny` (blocks unless overridden) > `allow` (exceptions to `soft_deny`) > explicit user intent (overrides remaining soft blocks only when the message directly and specifically names the exact action — general requests like "clean up the repo" don't count). **Omitting `"$defaults"` from an array discards the built-in rules for that section entirely** — only do this after reviewing `claude auto-mode defaults` output and copying what you still want.
 
-## Route all shell commands through the classifier
+## Suspend shell allow rules
 
 ```json
 { "autoMode": { "classifyAllShell": true } }
 ```
 
-By default, narrow Bash/PowerShell allow rules (e.g. `Bash(npm test)`) still resolve before the classifier in auto mode; only broad rules (`Bash(*)`, wildcarded interpreters) are suspended. Setting `classifyAllShell: true` suspends every shell allow rule, trading latency (each command becomes a classifier call) for coverage. Requires v2.1.193+; applies only while auto mode is active.
+By default, narrow Bash/PowerShell allow rules (e.g. `Bash(npm test)`) still resolve before the classifier in auto mode, unless the command carries per-command allowed domains; only broad rules (`Bash(*)`, wildcarded interpreters) are suspended. A narrow rule can still let a destructive argument through unseen. Setting `classifyAllShell: true` suspends your Bash and PowerShell allow rules while auto mode is active and in plan mode while the classifier reviews commands (commands only an allow rule would have approved take longer). In a Code Mode session the classifier reviews the code that runs the commands, even with this setting on. Requires v2.1.193+.
 
 ## Inspect the defaults and your effective config
 
@@ -102,7 +102,7 @@ By default, narrow Bash/PowerShell allow rules (e.g. `Bash(npm test)`) still res
 
 ## Review denials
 
-Denials appear under `/permissions` → **Recently denied**; press `r` to mark for retry. The shown reason is usually the fixed text `Blocked by classifier` (v2.1.208+); some sessions show a short model-written explanation instead. Fix a denial by adding the destination to `autoMode.environment`, adding an `allow` rule, or stating the one-off intent and retrying. Programmatic reaction: the `PermissionDenied` hook.
+If Claude stops at a `Blocked by auto mode` prompt for an action you intended, allow it from that prompt so Claude can retry; **Always allow** for a shell command can also add a permission rule for that exact command. Otherwise use `/permissions` → **Recently blocked** (not available in the desktop app). Fix a denial by adding the destination to `autoMode.environment`, adding an `allow` rule, or stating the one-off intent and retrying. Programmatic reaction: the `PermissionDenied` hook.
 
 ## Options / Props
 
@@ -120,6 +120,8 @@ Denials appear under `/permissions` → **Recently denied**; press `r` to mark f
 - Related variables (see env-vars.md): `CLAUDE_CODE_AUTO_MODE_MODEL` sets the model for the classifier requests (a full model ID such as `claude-sonnet-4-6`; requires v2.1.302+; changelog 2.1.323 adds support in managed settings for Claude Desktop sessions on third-party providers); `CLAUDE_CODE_AUTO_MODE_SERVER=0` makes Claude Code use its own classifier requests instead of asking the server to review auto mode actions (requires v2.1.271+).
 - When the `--permission-mode auto` flag, a settings file, or the built-in default selects `auto` but auto mode isn't available to the session, Claude Code starts the session in Manual instead (source: https://code.claude.com/docs/en/permission-modes.md, retrieved 2026-11-14).
 - Source: https://code.claude.com/docs/en/auto-mode-config.md and https://code.claude.com/docs/en/changelog.md (retrieved 2026-11-14)
+- **Claude can read your deny rules**: in auto mode Claude can read `autoMode.hard_deny` / `soft_deny` (user and managed settings) and `permissions.deny` (user, project, and managed settings) so it can avoid blocked actions, and it can quote a rule in replies. Keep secrets out of rule text.
+- Source: https://code.claude.com/docs/en/auto-mode-config.md (retrieved 2026-12-23; only the items above that changed were re-checked, so `last verified` is unchanged)
 
 ## Related
 

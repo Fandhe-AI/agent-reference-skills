@@ -33,7 +33,7 @@ Google Cloud (GCP) の Gemini Enterprise Agent Platform（以下 Agent Platform�
 skills/gcp-agent-platform/
   SKILL.md
   references/
-    gcloud/                          # 機械生成: gcloud 593.0.0 の help（8 グループ）
+    gcloud/                          # 機械生成: gcloud 593.0.0 / 596.0.1 の help（8 グループ。版は各ページの Notes）
       README.md
       ai/
         README.md
@@ -97,7 +97,7 @@ skills/gcp-agent-platform/
 
 手書きの 22 カテゴリが合計 158 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
-- `references/gcloud/` のコマンド数（リリーストラック合算）: `ai` 267 / `ai-platform` 91 / `gemini` 96 / `vector-search` 54 / `agent-identity` 99 / `agent-registry` 80 / `developer-knowledge` 9 / `mldiagnostics` 13（このほか `agent-registry` に、配下のコマンドがすべて hidden のコマンドグループの見出しが 1 件。`gcloud alpha agent-registry operations`）
+- `references/gcloud/` のコマンド数（リリーストラック合算）: `ai` 267 / `ai-platform` 91 / `gemini` 96 / `vector-search` 54 / `agent-identity` 100 / `agent-registry` 85 / `developer-knowledge` 9 / `mldiagnostics` 13（このほか `agent-registry` に、配下のコマンドがすべて hidden のコマンドグループの見出しが 1 件。`gcloud alpha agent-registry operations`）
 - `references/rest/` `references/rest-schemas/` の API（5）: `aiplatform`（Agent Platform API。スキーマ 3859）/ `agentregistry`（74）/ `deepreview`（28）/ `ml`（旧 AI Platform Training & Prediction。86）/ `datalabeling`（194）。各メソッドの `Versions` 行で v1 / v1beta1 等を確認する
 - `references/iam/` は Agent Platform（`aiplatform-1` ... `aiplatform-6`）、AutoML、Recommendations、Gemini for Google Cloud API、Gemini Cloud Assist、Gemini Code Assist Management、AI Platform、SecLM、Vector Search の事前定義ロールと権限
 
@@ -185,7 +185,8 @@ skills/gcp-agent-platform/
 ## 鮮度・ライセンス・既知の制約
 
 - 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions）
-- gcloud は 593.0.0 の help、REST は `google-api-python-client` 同梱の Discovery document（v2.202.0、commit `ff24987`）
+- gcloud は 593.0.0 の help（`agent-identity` と `agent-registry` のうち更新した 21 ページは 596.0.1、取得 2026-12-23）、REST は `google-api-python-client` 同梱の Discovery document（v2.202.0、commit `ff24987`）
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - SDK 名の照合に使った版（PyPI wheel）: google-genai 3.6.1、google-cloud-agentplatform 2.10.0、google-cloud-aiplatform 2.10.0、google-adk 2.15.0
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 22 カテゴリは公式ガイド由来の手書き

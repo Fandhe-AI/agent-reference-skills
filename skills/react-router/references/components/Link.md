@@ -44,10 +44,12 @@ import { Link } from "react-router";
 - `preventScrollReset` only suppresses scroll reset for new navigations; back/forward navigation still restores scroll normally.
 - `state` is client-side only (stored in `history.state`) and is not accessible on the server.
 - `mask` only works in SPA mode and SSR renders; sharing a masked URL loads only the masked location without context.
+- An absolute URL mask (i.e. `https://example.com/images/1`) is trimmed to its path, search and hash, without the `basename` if it already has one. It must have the same origin as the app: navigating with a cross-origin mask throws an error
 - `defaultShouldRevalidate={false}` skips loader revalidation for this navigation. Routes without a `shouldRevalidate` export use the value directly; routes that export one receive it as `defaultShouldRevalidate` and still decide. See [Revalidation Optimization](../how-to/optimize-revalidation.md).
 - `viewTransition` is deprecated in favor of React's `<ViewTransition>` component (React 19.3+); see [View Transitions](../how-to/view-transitions.md)
-- Source: https://reactrouter.com/api/components/Link (docs/api/components/Link.md at tag react-router@8.5.1: https://github.com/remix-run/react-router/blob/react-router@8.5.1/docs/api/components/Link.md)
+- Source: https://reactrouter.com/api/components/Link (docs/api/components/Link.md at tag react-router@8.5.5: https://github.com/remix-run/react-router/blob/react-router@8.5.5/docs/api/components/Link.md)
 - Source: https://github.com/remix-run/react-router/blob/react-router@8.5.1/packages/react-router/CHANGELOG.md (8.5.0 deprecation of view transition APIs, [PR #15493](https://github.com/remix-run/react-router/pull/15493))
+- 8.5.3 ([CHANGELOG](https://github.com/remix-run/react-router/blob/react-router@8.5.5/CHANGELOG.md), [PR #15815](https://github.com/remix-run/react-router/pull/15815)): the browser handles clicks on links with a `download` attribute, including `<Link download>`
 
 ## Related
 

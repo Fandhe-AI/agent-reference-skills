@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/organization/workspaces, https://platform.claude.com/docs/en/api/organization/workspaces/list, https://platform.claude.com/docs/en/api/organization/workspaces/retrieve, https://platform.claude.com/docs/en/api/organization/workspaces/create, https://platform.claude.com/docs/en/api/organization/workspaces/update, https://platform.claude.com/docs/en/api/organization/workspaces/archive, https://platform.claude.com/docs/en/api/organization/workspaces/members/add, https://platform.claude.com/docs/en/api/organization/workspaces/members/list, https://platform.claude.com/docs/en/api/organization/workspaces/members/retrieve, https://platform.claude.com/docs/en/api/organization/workspaces/members/update, https://platform.claude.com/docs/en/api/organization/workspaces/members/remove, https://platform.claude.com/docs/en/api/organization/workspaces/rate_limits/list, https://platform.claude.com/docs/en/api/organization/workspaces/service_accounts/list, https://platform.claude.com/docs/en/api/organization/workspaces/service_accounts/retrieve, https://platform.claude.com/docs/en/api/organization/workspaces/service_accounts/add, https://platform.claude.com/docs/en/api/organization/workspaces/service_accounts/update, https://platform.claude.com/docs/en/api/organization/workspaces/service_accounts/remove / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/api/organization/workspaces, https://platform.claude.com/docs/en/api/organization/workspaces/list, https://platform.claude.com/docs/en/api/organization/workspaces/retrieve, https://platform.claude.com/docs/en/api/organization/workspaces/create, https://platform.claude.com/docs/en/api/organization/workspaces/update, https://platform.claude.com/docs/en/api/organization/workspaces/archive, https://platform.claude.com/docs/en/api/organization/workspaces/members/add, https://platform.claude.com/docs/en/api/organization/workspaces/members/list, https://platform.claude.com/docs/en/api/organization/workspaces/members/retrieve, https://platform.claude.com/docs/en/api/organization/workspaces/members/update, https://platform.claude.com/docs/en/api/organization/workspaces/members/remove, https://platform.claude.com/docs/en/api/organization/workspaces/rate_limits/list, https://platform.claude.com/docs/en/api/organization/workspaces/service_accounts/list, https://platform.claude.com/docs/en/api/organization/workspaces/service_accounts/retrieve, https://platform.claude.com/docs/en/api/organization/workspaces/service_accounts/add, https://platform.claude.com/docs/en/api/organization/workspaces/service_accounts/update, https://platform.claude.com/docs/en/api/organization/workspaces/service_accounts/remove / last verified: 2026-12-23 -->
 
 # Workspaces Admin API
 
@@ -26,12 +26,21 @@ Manage Workspaces, their Members, workspace-level rate-limit overrides, and Serv
 | POST | `/v1/organizations/workspaces/{workspace_id}/service_accounts/{service_account_id}` | Update Service Account Workspace Member |
 | DELETE | `/v1/organizations/workspaces/{workspace_id}/service_accounts/{service_account_id}` | Delete Service Account Workspace Member |
 
-```http
+```bash
 curl https://api.anthropic.com/v1/organizations/workspaces \
     -H 'Content-Type: application/json' \
-    -H 'anthropic-version: 2023-06-01' \
-    -H "Authorization: Bearer $ANTHROPIC_OAUTH_TOKEN" \
-    -d '{"name": "x"}'
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d '{
+          "name": "Workspace Name",
+          "display_color": "#6C5BB9",
+          "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+          "tags": {
+            "env": "prod",
+            "team": "platform"
+          },
+          "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
+        }'
 ```
 
 ## Options / Props
@@ -129,7 +138,7 @@ WorkspaceRateLimit object:
 | models | array | Models in the group |
 | rate_limit_id | string | ID |
 | workspace_id | string | Workspace ID |
-| group_type | string | Deprecated in favor of `group.type` (always the same value) |
+| group_type | string | Deprecated (always equal to `group.type`) and not returned with `anthropic-version: 2026-10-21` |
 
 By default only overridden groups/limiters are listed (see `rate-limits.md`).
 
@@ -195,7 +204,8 @@ Delete response:
 - Set Workspace Rate Limits: a value above the organization's limit is stored but the lower of the two is enforced; changes take effect within about an hour; the request is validated as a whole first (a 400 changes nothing), then entries apply one at a time. Not available on Claude Platform on AWS.
 - Source: https://platform.claude.com/docs/en/manage-claude/rate-limits-api#set-workspace-rate-limits (retrieved 2026-12-10)
 - Errors (`error.details.error_code`): 400 `external_key_validation_failed`, `external_key_validation_timed_out` (wait and resend), `key_profile_mismatch` (key and Workspace must have the same user profile, or both none), `user_profile_not_found`, `workspace_policy_violation` (breaks the organization's Workspace Policy; the message names the rule), `baa_confirmation_required` (the organization's BAA does not cover Enterprise Frontier Safeguards, so nothing changed; use the Claude Console), `storage_profile_mismatch`, `user_profile_cleared` (a deleted user profile was removed from the Workspace and cannot be attached again; create a new Workspace), `workspace_member_limit_exceeded`; 409 `external_key_changed` (resend), `storage_attached_during_archive` (the Workspace was archived but External Storage attached during the archive is still attached; archive again as a caller with `data-controls:external-storage:attach`); 503 `workspace_created_incomplete` (do not resend the create; the message says what to do with the Workspace) and `change_outcome_unknown` (resend the same request); 403 `sandbox_egress_restricted`.
-- Source: https://platform.claude.com/docs/en/api/organization/workspaces/create (and sibling pages; retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/api/organization/workspaces/create (retrieved 2026-12-23; sibling pages retrieved 2026-12-10)
+- With `anthropic-version: 2026-10-21`, rate-limit entries no longer return `group_type`; use `group.type`. The `group_type` query parameter is not affected. Source: https://platform.claude.com/docs/en/api/versioning (retrieved 2026-12-23)
 - Archived workspaces return 400 for most sub-resource operations.
 - Every service account has an implicit `workspace_user` membership in the default workspace; it cannot be removed, only superseded by an explicit membership.
 - Deleting a service account's explicit default-workspace membership reverts it to the implicit `workspace_user` membership; removal is idempotent (returns 200 even if already removed).

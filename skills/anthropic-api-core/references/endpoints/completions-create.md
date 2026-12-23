@@ -62,6 +62,10 @@ curl https://api.anthropic.com/v1/complete \
 
 - **Deprecated / legacy surface.** Anthropic recommends the Messages API (`POST /v1/messages`, see [messages-create.md](./messages-create.md)) for all new development; future models and features will not be compatible with Text Completions.
 
+- The legacy Text Completions API is removed from the TypeScript, Go, Java, and Ruby SDKs and from the CLI. This statement covers the SDKs and CLI; removal of the HTTP endpoint itself is not confirmed.
+- The reference page `api/completions/create` now redirects to `api/messages/create`, so the request and response tables above could not be re-verified as of 2026-12-23.
+- Source: https://platform.claude.com/docs/en/api/migration-2026-10-21 (retrieved 2026-12-23)
+
 ## Related
 
 - [messages-create.md](./messages-create.md)

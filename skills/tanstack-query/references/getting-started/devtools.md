@@ -47,8 +47,9 @@ function App() {
 - Third-party browser extensions exist for Chrome/Firefox/Edge; a third-party native macOS app (`rn-better-dev-tools`) supports React Native
 - Data Explorer: select a query or mutation and use **Search data** to search nested property names and primitive values (case-insensitive, special characters treated as plain text). Up to 1,000 matches are highlighted at a time; **Clear** or **Escape** restores manual expansion, and selecting another query or mutation clears the search, unless the filter scope is **Data** or **All** (then the search starts with the filter text)
 - Filter: the **Filter** input above the query and mutation lists uses the **Key** scope by default; the scope button inside the input switches between **Key** (query hash, or mutation key and submission time), **Data** (query data, or mutation variables or data) and **All** (either). The selected scope is remembered across reloads
-- `styleNonce`, `shadowDOMTarget` and `trustedTypesPolicy` match the `@tanstack/react-query-devtools` 5.108.7 type definitions (`styleNonce` is marked `@deprecated`)
-- Source: https://raw.githubusercontent.com/TanStack/query/release-2026-12-08-0832/docs/framework/react/devtools.md (tag `release-2026-12-08-0832`, fetched 2026-12-10)
+- `styleNonce`, `shadowDOMTarget` and `trustedTypesPolicy` match the `@tanstack/react-query-devtools` 5.108.9 type definitions (`styleNonce` is marked `@deprecated`)
+- As of 5.108.8, removing the `buttonPosition` or `position` prop after mount resets the devtools to the default, instead of keeping the removed value ([react-query-devtools CHANGELOG](https://raw.githubusercontent.com/TanStack/query/release-2026-12-18-1846/packages/react-query-devtools/CHANGELOG.md))
+- Source: https://raw.githubusercontent.com/TanStack/query/release-2026-12-18-1846/docs/framework/react/devtools.md (tag `release-2026-12-18-1846`, fetched 2026-12-23)
 
 ## Related
 

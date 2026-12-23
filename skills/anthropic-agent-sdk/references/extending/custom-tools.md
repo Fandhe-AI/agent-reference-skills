@@ -100,6 +100,8 @@ options: {
 - Source: https://code.claude.com/docs/en/agent-sdk/custom-tools (fetched 2026-11-14)
 - A handler's uncaught exception becomes an error result with the raw message; catching it and returning `isError: true` lets you compose the message Claude reads.
 - This is Claude Agent SDK (library) functionality. The Claude Code CLI itself does not have a separate "custom tools" surface distinct from MCP; see MCP below. The Claude API (Messages API) tool-use / MCP connector equivalent is documented under anthropic-api-tools-mcp.
+- From the TypeScript SDK CHANGELOG, not on the official page (0.3.340, checked 2026-12-23): the MCP SDK v1 server in `createSdkMcpServer().instance` is deprecated; the release that moves to the MCP SDK v2 peer dependency makes it v2, with a new type. `createSdkMcpServer({ name, tools })` and `tool()` keep their arguments.
+- Source: https://raw.githubusercontent.com/anthropics/claude-agent-sdk-typescript/main/CHANGELOG.md (fetched 2026-12-23, up to 0.3.356).
 
 ## Related
 

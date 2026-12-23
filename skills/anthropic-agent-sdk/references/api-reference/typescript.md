@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/agent-sdk/typescript / last verified: 2026-12-10 -->
+<!-- source: https://code.claude.com/docs/en/agent-sdk/typescript / last verified: 2026-12-23 -->
 
 # Agent SDK reference - TypeScript
 
@@ -16,7 +16,7 @@ The SDK bundles a native Claude Code binary for your platform as an optional dep
 
 If your application bundles the Agent SDK together with its own dependencies, import from `@anthropic-ai/claude-agent-sdk/core` instead of the package root. The `/core` entry requires TypeScript Agent SDK v0.3.282 or later, and its types require TypeScript 5.0 or later.
 
-`/core` exports the same `query()`, `startup()`, `prewarm()`, `tool()`, `createSdkMcpServer()`, and `resolveSettings()` as the root entry, along with the functions that rename, tag, and delete sessions, `AbortError`, the runtime constants, and every type. Importing the alpha `prewarm()` from `/core` requires Agent SDK v0.3.314 or later. It leaves out some root exports, including the `InMemorySessionStore` class and the helpers that list, read, fork, import, and summarize sessions; use the root entry if you need one of them.
+`/core` exports the same `query()`, `startup()`, `tool()`, `createSdkMcpServer()`, `resolveSettings()`, and `matchDeniedModels()` as the root entry, along with the functions that rename, tag, archive, and delete sessions, `AbortError`, the runtime constants, and every type. It also exports the alpha `prewarm()` (Agent SDK v0.3.314+), `getSessionInfo()` (v0.3.326+), and the alpha functions for session forks, Remote Control, and usage stats (v0.3.354+). It leaves out some root exports, such as `getSessionMessages()` and the `InMemorySessionStore` class; use the root entry if you need one of them.
 
 The root entry inlines its own copies of `zod` and `@modelcontextprotocol/sdk`. The `/core` entry imports them from your `node_modules` at the ranges the SDK's `peerDependencies` declare. Import from either the root or `/core` in a given process, not both: they are separate bundles, and loading both gives you two copies of the SDK's classes and state.
 
@@ -76,6 +76,8 @@ function startup(params?: {
 ```
 
 `options` is the same configuration object as `query()`. `initializeTimeoutMs` is the maximum time to wait for subprocess initialization, defaulting to 60000ms; if initialization doesn't complete in time the promise rejects with a timeout error. Resolves once the subprocess has spawned and completed initialization. Slow `SessionStart` / `Setup` command hooks get extra time only when `initializeTimeoutMs` is unset: time they spend running doesn't count toward the 60-second default, up to 10 minutes in total (11 minutes at most); any value you set, including `60000`, is the limit even while a hook runs (requires TypeScript Agent SDK v0.3.304 or later). Of the `hook_progress` messages a `SessionStart` / `Setup` hook emits before the handshake completes you get only the newest; it, the `hook_started` message, and anything else emitted before the handshake are held until you call `.query()` on the `WarmQuery` and iterate the result. If you don't know the session's working directory yet, use `prewarm()`.
+
+If the promise rejects, check the error for an untyped `startupFailureReason` property holding a `startup_failure_reason` value (see `SDKResultMessage`); it requires Agent SDK v0.3.312 or later.
 
 ```typescript
 import { startup } from "@anthropic-ai/claude-agent-sdk";
@@ -265,7 +267,7 @@ function resolveSettings(
 ): Promise<ResolvedSettings>;
 ```
 
-All `options` fields are optional: `cwd` (default `process.cwd()`), `settingSources` (default all; `[]` skips user/project/local, endpoint-managed policy always loads), `managedSettings` (policy-tier `Settings` from the host; same rules as `Options.managedSettings` except no `policyHelper` is executed), `serverManagedSettings` (payload from `/api/claude_code/settings`; non-restrictive keys pass through unfiltered). `ResolvedSettings`: `effective` (`Settings`, merged in precedence order), `provenance` (`Partial<Record<keyof Settings, ProvenanceEntry>>`, which source supplied each top-level key), `sources` (`Array<{ source, settings, path?, policyOrigin? }>`, lowest to highest precedence).
+All `options` fields are optional: `cwd` (default `process.cwd()`), `settingSources` (default all; `[]` skips user/project/local, endpoint-managed policy always loads), `managedSettings` (policy-tier `Settings` from the host; same rules as `Options.managedSettings` except no `policyHelper` is executed), `serverManagedSettings` (payload from `/api/claude_code/settings`; non-restrictive keys pass through unfiltered), `readRegistryPolicy` (`() => { hklm: string | null; hkcu: string | null } | undefined`; on native Windows, a synchronous function that returns the string in the policy registry value named `Settings` from each hive, so the SDK doesn't start `reg.exe`; return `null` for a hive with no value, and if it returns `undefined` or throws, the SDK starts `reg.exe`; Agent SDK v0.3.345+). `ResolvedSettings`: `effective` (`Settings`, merged in precedence order), `provenance` (`Partial<Record<keyof Settings, ProvenanceEntry>>`, which source supplied each top-level key), `sources` (`Array<{ source, settings, path?, policyOrigin? }>`, lowest to highest precedence).
 
 ```typescript
 import { resolveSettings } from "@anthropic-ai/claude-agent-sdk";
@@ -278,6 +280,28 @@ const { effective, provenance } = await resolveSettings({
 console.log(`Cleanup period: ${effective.cleanupPeriodDays} days`);
 console.log(`Set by: ${provenance.cleanupPeriodDays?.source}`);
 ```
+
+### `matchDeniedModels()`
+
+Reports which of `models` a `deniedModels` list blocks. `denied` holds one Boolean per model, `true` when an entry blocks it. `warnings` flags ignored input and entries that block more or less than they appear to. A `false` doesn't mean the model is allowed, because Claude Code also checks aliases and model overrides. This function is alpha and requires Agent SDK v0.3.323 or later.
+
+```typescript
+function matchDeniedModels(
+  models: readonly string[],
+  deniedModels: readonly string[] | undefined
+): Promise<{ denied: boolean[]; warnings: string[] }>;
+```
+
+### Alpha functions for session forks, Remote Control, and usage stats
+
+The following alpha functions require Agent SDK v0.3.354 or later:
+
+| Function | Description |
+| :- | :- |
+| `copyTranscriptForFork()` | Copies a session's transcript for a fork into a writable stream that your application passes in. Use it in place of `forkSession()` to keep each message's UUID |
+| `copySubagentsForFork()` | Copies subagent transcripts from a session to its fork |
+| `loadRemoteControlHost()` | Returns functions for serving local folders over Remote Control from your application |
+| `readUsageStats()` | Counts sessions, messages, and tokens from local transcripts the way the `/stats` command does |
 
 ## Types
 
@@ -345,6 +369,7 @@ export declare type Options = {
     resumeDropsTurn?: string;
     sandbox?: SandboxSettings;
     settings?: string | Settings;
+    settingsDelivery?: 'argv' | 'initialize';
     managedSettings?: Settings;
     settingSources?: SettingSource[];
     skills?: string[] | 'all';
@@ -378,7 +403,7 @@ Selected fields (see the source JSDoc for the full description of each — this 
 | `agent` | `string` | Agent name for the main thread — applies that agent's system prompt, tool restrictions, and model to the main conversation. Equivalent to `--agent`. Must be defined in `agents` or in settings |
 | `agents` | `Record<string, AgentDefinition>` | Programmatically defined subagents invokable via the Agent tool |
 | `allowedTools` | `string[]` | Tools auto-approved without prompting, apart from reads from network paths. Does not restrict Claude to only these tools; naming a task-tracking tool here also opts the session in; other unlisted tools fall through to `permissionMode` and `canUseTool`. Use `disallowedTools` to block tools. Passing `'Skill'` here is deprecated — use `skills` instead |
-| `askWhenAutoModeCannotCheck` | `boolean` | Default `false`. When auto mode's safety check doesn't run for the session, send tool calls to your `canUseTool` callback instead of denying them. Set it only when a person answers the callback, because an allowed call runs unchecked. The calls stay denied if you or your administrator added auto mode block rules. Requires Agent SDK v0.3.339 or later |
+| `askWhenAutoModeCannotCheck` | `boolean` | Default `false`. When auto mode's safety check doesn't run for the session, send tool calls to your `canUseTool` callback instead of denying them. Set it only when a person answers the callback, because an allowed call runs unchecked. Claude Code still denies some calls itself, such as when the check times out, and denies all if the session loads any custom auto mode block rule. Requires Agent SDK v0.3.339 or later |
 | `canUseTool` | `CanUseTool` | Custom permission handler, invoked only when the permission flow falls through to a prompt; not invoked for calls auto-approved by `allowedTools`, allow rules, or `permissionMode`. An allow rule doesn't pre-approve the actions no mode auto-approves |
 | `continue` | `boolean` | Continue the most recent conversation in the current directory. Mutually exclusive with `resume` |
 | `cwd` | `string` | Current working directory; defaults to `process.cwd()` |
@@ -425,6 +450,7 @@ Selected fields (see the source JSDoc for the full description of each — this 
 | `sessionId` | `string` | Specific UUID to use for a new session; can't combine with `continue`/`resume` unless `forkSession` is also set |
 | `sandbox` | `SandboxSettings` | Configure sandbox behavior programmatically. See `SandboxSettings` below |
 | `settings` | `string \| Settings` | Inline settings object or path to a settings JSON file, loaded into the highest-priority "flag settings" layer. Equivalent to `--settings` |
+| `settingsDelivery` | `'argv' \| 'initialize'` | How the inline `settings` and `sandbox` options reach Claude Code. `'argv'` (default) passes them as a command-line argument; `'initialize'` sends them over stdin. Requires Agent SDK v0.3.345 or later; `'initialize'` also requires Claude Code v2.1.327 or later |
 | `settingSources` | `SettingSource[]` | Which filesystem settings to load (`'user' \| 'project' \| 'local'`). Omit for CLI defaults (all); pass `[]` to disable. Must include `'project'` to load `CLAUDE.md` |
 | `skills` | `string[] \| 'all'` | Skills enabled for the main session — omitted is not "off," it's "CLI defaults." `'all'` enables every discovered skill. Pass exact names only: on v0.3.221+ malformed and wildcard-form names are rejected before Claude Code starts. The SDK adds the Skill tool to `allowedTools` automatically (include `'Skill'` in `tools` if you pass it). Unlisted skills are hidden from the model's listing and the Skill tool but remain readable via Read/Bash — do not store secrets in skill files |
 | `strictMcpConfig` | `boolean` | Use only MCP servers passed via `mcpServers` (and agent-declared servers), ignoring project `.mcp.json`, user settings, plugins, claude.ai connectors, and on-disk agent frontmatter MCP |
@@ -652,7 +678,7 @@ export declare type AgentDefinition = {
     skills?: string[];
     initialPrompt?: string; // auto-submitted as first user turn when this agent is the main thread agent
     maxTurns?: number;
-    autoCompactWindow?: number; // 100000 to 1000000; lowers the auto-compact window when run as a subagent (TS SDK v0.3.296+)
+    autoCompactWindow?: number; // 100000 or more; lowers the auto-compact window when run as a subagent (TS SDK v0.3.296+)
     background?: boolean;
     omitClaudeMd?: boolean; // leave user/project/local CLAUDE.md out of initial context; managed policy files still load; ignored for the main thread agent (TS SDK v0.3.271+)
     memory?: 'user' | 'project' | 'local';
@@ -661,7 +687,7 @@ export declare type AgentDefinition = {
 };
 ```
 
-`tools`, if omitted, inherits every tool available to subagents (preload skills with `skills`, not `'Skill'`). `model` accepts an alias (`'fable'`, `'opus'`, `'sonnet'`, `'haiku'`, `'inherit'`) or a full model ID; `'inherit'` uses the model of the agent that spawned this one, and when omitted Claude Code follows the subagent model order. `autoCompactWindow` lowers the auto-compact window to a token count from `100000` to `1000000` (TypeScript Agent SDK v0.3.296+). `omitClaudeMd` requires v0.3.271+.
+`tools`, if omitted, inherits every tool available to subagents (preload skills with `skills`, not `'Skill'`). `model` accepts an alias (`'fable'`, `'opus'`, `'sonnet'`, `'haiku'`, `'inherit'`) or a full model ID; `'inherit'` uses the model of the agent that spawned this one, and when omitted Claude Code follows the subagent model order. `autoCompactWindow` lowers the auto-compact window to a token count of `100000` or more (TypeScript Agent SDK v0.3.296+). `omitClaudeMd` requires v0.3.271+.
 
 ### `AgentMcpServerSpec`
 
@@ -842,6 +868,36 @@ type HookCallback = (
 ) => Promise<HookJSONOutput>;
 ```
 
+### `BaseHookInput` and `UserPromptSubmitHookInput`
+
+```typescript
+type BaseHookInput = {
+  session_id: string;
+  transcript_path: string;
+  cwd: string;
+  prompt_id?: string;
+  permission_mode?: string;
+  effort?: { level: string };
+  model?: string;
+  context_window?: { context_window_size: number };
+  agent_id?: string;
+  agent_type?: string;
+};
+```
+
+```typescript
+type UserPromptSubmitHookInput = BaseHookInput & {
+  hook_event_name: "UserPromptSubmit";
+  prompt: string;
+  session_title?: string;
+  attachments?: {
+    type: "image" | "document";
+    media_type?: string;
+    file_path?: string;
+  }[]; // requires Claude Code v2.1.348 or later
+};
+```
+
 ### `ListSessionsOptions`
 
 ```typescript
@@ -932,6 +988,8 @@ export declare type ModelUsage = {
     thinkingTokens?: number;
     cacheReadInputTokens: number;
     cacheCreationInputTokens: number;
+    cacheCreationEphemeral5mInputTokens?: number;
+    cacheCreationEphemeral1hInputTokens?: number;
     webSearchRequests: number;
     costUSD: number;
     contextWindow: number;
@@ -942,7 +1000,7 @@ export declare type ModelUsage = {
 };
 ```
 
-`thinkingTokens` counts thinking tokens this model generated; `outputTokens` already includes them, so don't add the two (requires Agent SDK v0.3.257+; absent until a turn runs on a version that records it, so a resumed session reports a partial count). `canonicalModel` / `provider` require Claude Code v2.1.218+. `costBasis` names the price table that priced the model's latest request: `list`, `managed` (a `modelPricing` table), or `unknown` (Claude Code v2.1.246+).
+`thinkingTokens` counts thinking tokens this model generated; `outputTokens` already includes them, so don't add the two (requires Agent SDK v0.3.257+; absent until a turn runs on a version that records it, so a resumed session reports a partial count). `cacheCreationEphemeral5mInputTokens` and `cacheCreationEphemeral1hInputTokens` count cache-write tokens with 5-minute and 1-hour lifetimes. For the cache-write total, use `cacheCreationInputTokens`, which already includes the 5-minute and 1-hour counts and can exceed their sum. The 5-minute and 1-hour fields require Agent SDK v0.3.311 or later. `canonicalModel` / `provider` require Claude Code v2.1.218+. `costBasis` names the price table that priced the model's latest request: `list`, `managed` (a `modelPricing` table), or `unknown` (Claude Code v2.1.246+).
 
 ### `ModelInfo`
 
@@ -1338,6 +1396,7 @@ type SDKResultMessage =
       fast_mode_state?: FastModeState;
       fast_mode_disabled_reason?: FastModeDisabledReason;
       origin?: SDKMessageOrigin;
+      credential_expires_at?: string;
     }
   | {
       type: "result";
@@ -1368,17 +1427,19 @@ type SDKResultMessage =
       fast_mode_state?: FastModeState;
       fast_mode_disabled_reason?: FastModeDisabledReason;
       origin?: SDKMessageOrigin;
+      credential_expires_at?: string;
     };
 ```
 
 - `usage`: main agent loop only (excludes subagent and auxiliary calls). Prefer `modelUsage` for token/cost accounting; in streaming-input sessions `modelUsage` is cumulative across turns, so read the latest result rather than summing.
 - `total_cost_usd`: cumulative estimated cost in USD covering the same calls as `modelUsage`. An estimate, not a billing statement.
 - `terminal_reason`: one of `"completed"`, `"max_turns"`, `"tool_deferred"`, `"aborted_streaming"`, `"aborted_tools"`, `"hook_stopped"`, `"stop_hook_prevented"`, `"background_requested"`, `"blocking_limit"`, `"rapid_refill_breaker"`, `"prompt_too_long"`, `"image_error"`, `"model_error"`, `"api_error"`, `"malformed_tool_use_exhausted"`, `"budget_exhausted"`, `"structured_output_retry_exhausted"`, `"tool_deferred_unavailable"`, or `"turn_setup_failed"`.
+- `credential_expires_at`: the expected end of the stored claude.ai login or Enterprise Admin Console sign-in, whichever is first, as an ISO 8601 timestamp. The login can end up to three days before its date. Absent for other credentials or when no date is known. Requires Agent SDK v0.3.318 or later, or v0.3.347 or later for the Admin Console sign-in.
 - `fast_mode_state`: one of `"on"`, `"off"`, or `"cooldown"`.
 - `result_index` and `local_command` require Agent SDK v0.3.268 or later; `queued_turn_count` requires v0.3.242 or later; `first_content_frame_ms` requires v0.3.260 or later. `time_to_request_ms` (success arm only) is the time from turn start until the API request is sent (Claude Code v2.1.162+). `first_stream_post_ms` / `first_stream_post_ack_ms` / `first_stream_post_wall_ms` are recorded only in sessions streamed to claude.ai (e.g. cloud sessions); results `query()` yields don't carry them (v0.3.260+).
 - `fast_mode_disabled_reason` (Claude Code v2.1.219+) is absent when nothing blocks fast mode; codes: `free`, `preference`, `extra_usage_disabled`, `network_error`, `unknown`, `not_first_party`, `disabled_by_env`, `model_not_allowed`, `sdk_opt_in_required` (pass `fastMode: true` in `settings` or via `applyFlagSettings()`), `pending`. During the cooldown after a fast mode rate limit, `fast_mode_state` is `"cooldown"` with no reason code. The same pair appears on `SDKSystemMessage` and `SDKControlInitializeResponse`.
 - `user_message_uuid` echoes the `uuid` you set on the `SDKUserMessage` the turn answered (nothing is echoed if you set none; with merged messages it names only the last); `user_message_uuids` (v0.3.259+, at most 64 entries, always contains `user_message_uuid`) lists every message answered in the turn. Both are also set on the turn's first reply frames. `resume_reason` (v0.3.268+; a short lowercase token such as `interrupted_turn`) marks a turn that continues one a restart interrupted under `CLAUDE_CODE_RESUME_INTERRUPTED_TURN`. `queued_turn_count` counts messages you sent with `origin: { kind: "human" }` still queued (`0` does not rule out a following turn; absent after a crash or fatal startup error).
-- `startup_failure_reason` (v0.3.274+) is set on the `error_during_execution` result written before exit on a known startup failure (zeroed totals; message in `errors`). Without `CLAUDE_CODE_STARTUP_FAILURE_RESULTS=1` in `env` the result is written only for: a resume that can't return the session to its worktree (`worktree_unverified` / `worktree_resume_refused`), a refused `continue` of a conversation a background session holds (`session_held_by_background`), a start refused because `failIfUnavailable` is on and the sandbox can't start (`sandbox_required_unavailable`), and a start refused because `~/.claude.json` isn't valid JSON (`config_file_invalid`). Values of `SDKStartupFailureReason`: `org_pin_api_key_conflict`, `provider_not_allowed` (Claude Code v2.1.285+), `org_verify_failed`, `org_pin_mismatch`, `managed_settings_invalid`, `remote_settings_required_unavailable`, `gateway_signin_required`, `gateway_access_denied`, `proxy_invalid`, `temp_dir_unusable`, `cwd_unavailable`, `shell_tool_missing`, `session_held_by_background`, `worktree_resume_refused`, `worktree_unverified`, `cli_version_too_old`, `bypass_root`, `org_config_required_unavailable` and `org_config_refused` (v0.3.293+), `sandbox_required_unavailable` (v0.3.314+; `errors` ends with `Set sandbox.failIfUnavailable=false to allow unsandboxed execution.`), `config_file_invalid` (TypeScript SDK v0.3.318+ and Claude Code v2.1.318+; Claude Code leaves the file unchanged, so a retry fails until it is repaired), and `sideload_flags_disabled` (TypeScript SDK v0.3.331+ and Claude Code v2.1.331+; a flag or launch option violates managed `disableSideloadFlags`).
+- `startup_failure_reason` (v0.3.274+) is set on the `error_during_execution` result written before exit on a known startup failure (zeroed totals; message in `errors`). Without `CLAUDE_CODE_STARTUP_FAILURE_RESULTS=1` in `env` the result is written only for: a resume that can't return the session to its worktree (`worktree_unverified` / `worktree_resume_refused`), a refused `continue` of a conversation a background session holds (`session_held_by_background`), a start refused because `failIfUnavailable` is on and the sandbox can't start (`sandbox_required_unavailable`), and a start refused because `~/.claude.json` isn't valid JSON (`config_file_invalid`). Values of `SDKStartupFailureReason`: `org_pin_api_key_conflict`, `provider_not_allowed` (Claude Code v2.1.285+), `org_verify_failed`, `org_pin_mismatch`, `managed_settings_invalid`, `remote_settings_required_unavailable`, `gateway_signin_required`, `gateway_access_denied`, `proxy_invalid`, `temp_dir_unusable`, `cwd_unavailable`, `shell_tool_missing`, `session_held_by_background`, `worktree_resume_refused`, `worktree_unverified`, `cli_version_too_old`, `bypass_root`, `initialize_not_first` (Claude Code v2.1.317+), `initialize_fields_not_delivered` (the `settingsDelivery: 'initialize'` settings couldn't be used, such as when `extraArgs` also passes `--settings`; Agent SDK v0.3.345+), `org_config_required_unavailable` and `org_config_refused` (v0.3.293+), `sandbox_required_unavailable` (v0.3.314+; `errors` ends with `Set sandbox.failIfUnavailable=false to allow unsandboxed execution.`), `config_file_invalid` (TypeScript SDK v0.3.318+ and Claude Code v2.1.318+; Claude Code leaves the file unchanged, so a retry fails until it is repaired), and `sideload_flags_disabled` (TypeScript SDK v0.3.331+ and Claude Code v2.1.331+; a flag or launch option violates managed `disableSideloadFlags`).
 - `permission_denials` entries (`SDKPermissionDenial`: `tool_name`, `tool_use_id`, `tool_input`) carry `auto_mode_unchecked?: "no_check_in_session" | "no_verdict"` (v0.3.337+) when auto mode denied the call without a verdict from its safety check (`no_check_in_session`: the check doesn't run for the session; `no_verdict`: it gave no verdict on this call). A `success` result with such an entry has `is_error: true`; set `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` in `env` to keep `is_error` false.
 - When a `PreToolUse` hook returns `permissionDecision: "defer"`, the result has `stop_reason: "tool_deferred"` and `deferred_tool_use` carries the pending tool's `id`, `name`, and `input`.
 - `origin` forwards the `SDKMessageOrigin` of the triggering user message; synthetic follow-up turns (e.g. a finished background task) carry `origin: { kind: "task-notification" }`.
@@ -1664,6 +1725,8 @@ type FileReadOutput =
         totalLines: number;
         /** True when a whole-file read was auto-paginated because it exceeded the token cap (the content is a partial first page). */
         truncatedByTokenCap?: boolean;
+        /** Why the Edit tool would refuse the file. */
+        notText?: "utf16be" | "utf32le" | "not_utf8" | "nul" | "utf16le_odd_length";
       };
     }
   | {
@@ -1685,6 +1748,8 @@ type FileReadOutput =
       file: {
         filePath: string;
         cells: unknown[];
+        /** Set when cells holds only some of a notebook too large to read whole. */
+        part?: { firstCell: number; totalCells: number };
       };
     }
   | {
@@ -1802,8 +1867,16 @@ type SandboxFilesystemConfig = {
   allowWrite?: string[];
   denyWrite?: string[];
   denyRead?: string[];
+  allowRead?: string[];
 };
 ```
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `allowWrite` | `string[]` | `[]` | File path patterns to allow write access to |
+| `denyWrite` | `string[]` | `[]` | File path patterns to deny write access to. To block sandboxed writes to a file in the session's working directory, list its absolute path. |
+| `denyRead` | `string[]` | `[]` | File path patterns to deny read access to |
+| `allowRead` | `string[]` | `[]` | File path patterns to re-open for reading inside a `denyRead` path. If you set `denyRead` in the `sandbox` option, set `allowRead` in the same option |
 
 ## Notes
 
@@ -1814,8 +1887,16 @@ type SandboxFilesystemConfig = {
 - 2026-12-10 additions: `askWhenAutoModeCannotCheck` / `autoModeUnchecked` (v0.3.339+), `auto_mode_unchecked` on `permission_denials` (v0.3.337+), `task_notification` `unfinished_at_resume` / `task_type` / `duration_ms`, `sideload_flags_disabled`, the `autoAllowBashIfSandboxed` default now `false` (v0.3.324+; was `true`), and `PermissionResult.decisionClassification` accepting `"config"` (v0.3.336+; `PermissionDecisionClassification`).
 - Source inconsistency: the official `Query` declaration says `setPermissionMode(mode): Promise<void>`; `@anthropic-ai/claude-agent-sdk@0.3.337` `sdk.d.ts` declares `Promise<SDKControlSetPermissionModeResponse | undefined>` with `{ mode?: PermissionMode }`, the mode now in effect (changelog 0.3.332).
 - From the 0.3.337 `sdk.d.ts` and changelog but absent from the official page: `archiveSession(sessionId, { dir? })` / `unarchiveSession()` and an `archived?: boolean` field on `listSessions()` / `getSessionInfo()` results (0.3.325); `Options.mcpServersDelivery?: 'argv' | 'initialize'`, whose default became `'initialize'` in 0.3.333 (Breaking: an app that starts its own Claude Code older than 2.1.326 with stdio, HTTP or SSE `mcpServers` must update it or set `'argv'`); `Query.reloadPlugins({ refuseIfBusy })`. Version-specific breaking changes in 0.3.327: `query()` / `startup()` / `prewarm()` refuse options that can't be sent to Claude Code, and hook options require arrays (a hook event's value and a matcher's `hooks`).
-- 0.3.340 (changelog): `acceptEdits` no longer covers `mv`; the peer dependency `@modelcontextprotocol/sdk` (MCP SDK v1) is deprecated and a later 0.3.x replaces it with `@modelcontextprotocol/server` `^2.3.0`. The changelog entries after 0.3.337 are from the GitHub changelog only (npm `latest` is 0.3.337).
-- Not covered here (documented on the official page): the hook input types (`PreToolUseHookInput` etc.), `HookJSONOutput`, `SDKControlGetContextUsageResponse` field-by-field, `SDKContextUsage` / `SDKUsageReport` fields, the `SDKMessageOrigin` peer fields, and the remaining built-in tool input/output types (Edit, Write, Glob, Grep, `Cron*`, Workflow, `Task*`, etc.).
+- 0.3.340 (changelog): `acceptEdits` no longer covers `mv`; the peer dependency `@modelcontextprotocol/sdk` (MCP SDK v1) is deprecated and a later 0.3.x replaces it with `@modelcontextprotocol/server` `^2.3.0`. The `mv` change and the MCP SDK v1 deprecation are CHANGELOG entries; the peer dependencies of `@anthropic-ai/claude-agent-sdk@0.3.356` still name `@modelcontextprotocol/sdk` `^1.29.0`.
+- Not covered here (documented on the official page): the other hook input types (`PreToolUseHookInput` etc.), `HookJSONOutput`, `SDKControlGetContextUsageResponse` field-by-field, `SDKContextUsage` / `SDKUsageReport` fields, the `SDKMessageOrigin` peer fields, and the remaining built-in tool input/output types (Edit, Write, Glob, Grep, `Cron*`, Workflow, `Task*`, etc.).
+- Source: https://code.claude.com/docs/en/agent-sdk/typescript (Markdown twin, fetched 2026-12-23; npm `latest` 0.3.356, bundling Claude Code v2.1.356). Only the items listed in this and the following entries were reconciled on that date.
+- Reconciled against that twin on 2026-12-23: the `/core` export list; `startupFailureReason` on a rejected `startup()`; `resolveSettings()` `readRegistryPolicy`; `matchDeniedModels()`; the alpha functions for session forks, Remote Control and usage stats; `Options.settingsDelivery` and the `askWhenAutoModeCannotCheck` description; the `AgentDefinition.autoCompactWindow` range; `BaseHookInput` / `UserPromptSubmitHookInput`; the `ModelUsage` cache-write fields; `credential_expires_at`; the new `startup_failure_reason` values; `FileReadOutput` `notText` / `part`; and `SandboxFilesystemConfig` (`allowRead`, property table). The rest of the page was not re-reconciled.
+- Source: https://raw.githubusercontent.com/anthropics/claude-agent-sdk-typescript/main/CHANGELOG.md and the type definitions in https://registry.npmjs.org/@anthropic-ai/claude-agent-sdk/-/claude-agent-sdk-0.3.356.tgz (fetched 2026-12-23).
+- In the 0.3.356 `sdk.d.ts` / `sdk-tools.d.ts` or the CHANGELOG but not on the official page: `SDKAPIRetryMessage.usage_limit?: { rate_limit_type?: string; resets_at: number }`, present only while a retry waits for a usage limit to reset (0.3.348); `RewindFilesResult.skippedForFailedBackup?: number`, the files a rewind leaves as they are because a backup failed, also reported on a dry run (0.3.347); `SDKPermissionDenial.auto_mode_unchecked` also takes `'nobody_to_ask'` (the official page lists two values); `TerminalReason` also includes `'conversation_ended'` and `'five_hour_line_reached'` (the official page lists neither); `renameSession()` / `tagSession()` / `deleteSession()` errors carry `code: 'SESSION_NOT_FOUND'` for a session that was not found (0.3.352); the `TaskUpdate` tool's `tool_use_result` has an optional `openBlockers` (0.3.353).
+- `Settings` keys in the 0.3.356 `sdk.d.ts` but not on the official page: `lockedEffortLevel` (managed setting for an effort level people can't change; 0.3.340), `customHeadersHelper` (a command that prints HTTP headers as JSON, added to model requests; 0.3.341), `permissions.webFetchAllowRulesSkipAsk` and `sandbox.allowManagedExcludedCommandsOnly` (0.3.345), and `sandbox.allowNewRepositories` (macOS; lets sandboxed commands clone or create git repositories in the working directory; 0.3.346).
+- Breaking and behavior changes from the CHANGELOG (not on the official page): read-only or `acceptEdits` Bash commands with `$`, brackets, comments, assignments, newlines or non-ASCII letters go to `canUseTool`, and `dontAsk` or no callback denies them (0.3.347); prompt streams and `Query.streamInput()` refuse control messages with a `TypeError`, which ends a `query()` (0.3.346); passing `assistant` or `compact_boundary` messages to them is deprecated and warns (0.3.345; use `resume` to continue a chat); leaving `settingsDelivery` unset is deprecated, and a future release defaults to `'initialize'` (0.3.345); `query()`, `startup()` and `prewarm()` copy the options a session is sent, so later changes to those objects are not sent (0.3.349); `query()` starts no process when `options.abortController` is already aborted (0.3.349); `persistSession: false` removes a background task's `output_file` when the Claude Code process exits normally (0.3.354); `setMcpServers()` reports an invalid `command`, `args` or `url` in `errors` (0.3.349) and refuses an empty or null `type` (0.3.352). The `SendFeedbackInput` / `SendFeedbackOutput` (0.3.347) and `ClaudeDesignInput` / `ClaudeDesignOutput` (0.3.339) types were removed.
+- Letting `SubagentStop` hooks block structured output was added in 0.3.353 and reverted in 0.3.354; use a `PreToolUse` hook on `StructuredOutput`.
+- `Grep` and `Glob` output carries `stoppedByMessage?: boolean`, `true` along with `timedOut` when a new message stopped the search, so results may be incomplete (Claude Code v2.1.354+; `sdk-tools.d.ts` and CHANGELOG 0.3.354). `timedOut` is now also `true` for an interrupted search.
 - Types added on 2026-10-16 (SdkMcpToolDefinition, GetSessionMessagesOptions, SessionMessage, ToolConfig, SdkPluginConfig, SdkBeta, SlashCommand, Usage, CallToolResult, ThinkingConfig, SpawnedProcess, SpawnOptions, McpSetServersResult, McpServerStatus, RewindFilesResult, SDKMessage, SDKUserMessage, SDKResultMessage, SDKSystemMessage, SDKHook*Message, SDKTaskProgressMessage, SandboxSettings, SandboxNetworkConfig, SandboxFilesystemConfig) were transcribed from the Markdown twin of https://code.claude.com/docs/en/agent-sdk/typescript (fetched 2026-10-16), distinguishing them from the earlier sources above.
 - FastModeDisabledReason has no type declaration on the page (only the reason-code table under SDKResultMessage, summarized in the `SDKResultMessage` bullets above).
 - SDKControlReadFileResponse, SDKControlReloadPluginsResponse, SDKControlReloadSkillsResponse, SDKControlReloadOutputStylesResponse and SDKControlMcpReadResourceResponse are listed by name only; their fields are not documented here.

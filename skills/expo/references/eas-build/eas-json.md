@@ -108,6 +108,7 @@ Submit profile:
 | `gradleCommand` | string | Gradle task (e.g. `:app:assembleDebug`). Takes priority over `buildType` and `developmentClient`. |
 | `applicationArchivePath` | string | Glob for the application archive. Default `android/app/build/outputs/**/*.{apk,aab}`. |
 | `config` | string | Custom workflow file for Android builds. |
+| `uploadDebugSymbols` | boolean | Upload the R8 mapping file (**mapping.txt**) to Expo servers; Expo Observe uses it to deobfuscate native crash stack traces. Default `false`. Requires EAS CLI 28.3.0 or later (older versions report **eas.json** as invalid). Only for builds that run on Expo Build servers; local builds do not upload mapping files. |
 
 ### Build: iOS-specific
 
@@ -124,6 +125,7 @@ Submit profile:
 | `buildConfiguration` | string | Xcode Build Configuration. Expo projects: `"Release"` (default) or `"Debug"`. Takes priority over `developmentClient`. |
 | `applicationArchivePath` | string | Glob for the application archive. Default `ios/build/Build/Products/*-iphonesimulator/*.app` for simulator, `ios/build/*.ipa` otherwise. |
 | `config` | string | Custom workflow file for iOS builds. |
+| `uploadDebugSymbols` | boolean | Upload the debug symbol (dSYM) files to Expo servers; Expo Observe uses them to symbolicate native crash stack traces. Default `false`. Requires EAS CLI 28.1.0 or later (older versions report **eas.json** as invalid). Only for builds that run on Expo Build servers; local builds do not upload debug symbols. |
 
 ### Submit: Android-specific
 
@@ -159,6 +161,7 @@ Submit profile:
 - Source: https://docs.expo.dev/eas/json/ (docs/pages/eas/json.mdx and docs/public/static/schemas/unversioned/eas-json-cli-schema.js at tag expo@58.0.25).
 - The `cli` key table is new in the docs for expo@58.0.25. The permissions.account.role build profile key from the EAS CLI changelog is not documented on this page, so it is not listed here.
 - Descriptions for `uploadSourceMaps` and `environment` follow docs/public/static/schemas/unversioned/eas-json-build-common-schema.js at tag expo@58.0.25.
+- Descriptions for `uploadDebugSymbols` follow docs/public/static/schemas/unversioned/eas-json-build-android-schema.js and eas-json-build-ios-schema.js at main commit 6c77f16 (retrieved 2026-12-23).
 
 ## Related
 

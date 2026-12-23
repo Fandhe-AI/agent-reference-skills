@@ -6,7 +6,7 @@
 | gcloud ml speech operations | 6 commands (alpha, beta, ga); ml speech operations describe … | [ml-speech-operations.md](./ml-speech-operations.md) |
 | gcloud ml speech recognize | 3 commands (alpha, beta, ga); ml speech recognize … | [ml-speech-recognize.md](./ml-speech-recognize.md) |
 | gcloud ml speech recognize-long-running | 3 commands (alpha, beta, ga); ml speech recognize-long-running … | [ml-speech-recognize-long-running.md](./ml-speech-recognize-long-running.md) |
-| gcloud ml speech recognizers | 7 commands (alpha); alpha ml speech recognizers create … | [ml-speech-recognizers.md](./ml-speech-recognizers.md) |
+| gcloud ml speech recognizers | 14 commands (alpha, beta); beta ml speech recognizers create … | [ml-speech-recognizers.md](./ml-speech-recognizers.md) |
 | gcloud ml translate | 8 commands (alpha, beta); beta ml translate batch-translate-text … | [ml-translate.md](./ml-translate.md) |
 | gcloud ml video | 21 commands (alpha, beta, ga); ml video detect-explicit-content … | [ml-video.md](./ml-video.md) |
 | gcloud ml vision detect-document | 3 commands (alpha, beta, ga); ml vision detect-document … | [ml-vision-detect-document.md](./ml-vision-detect-document.md) |

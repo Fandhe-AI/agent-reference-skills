@@ -272,7 +272,7 @@ When ENABLE\_S3\_WRITE is set to "True", the conditional statement is included. 
 
 ### Additional Examples
 
-The following examples demonstrate common patterns for using policy templates in temporary delegation. They focus on creating IAM roles with permission boundaries for long-term access and show different strategies for scoping permissions to specific resources. These examples illustrate how to balance flexibility with security by using techniques such as ARN prefixes, resource tagging, and permission boundary updates.
+The following examples demonstrate common patterns for using policy templates in temporary delegation. They focus on creating IAM roles with permission boundaries for long-term access and show different strategies for scoping permissions to specific resources. These examples illustrate how to balance flexibility with security by using techniques such as ARN prefixes and resource tagging.
 
 #### Example 1: Granting Long-Term Access to Specific Resources
 
@@ -317,7 +317,6 @@ The following policy template is submitted for temporary access permissions:
             "Effect": "Allow",
             "Action": [
                 "iam:CreateRole",
-                "iam:PutRolePermissionsBoundary",
                 "iam:PutRolePolicy"
             ],
             "Resource": "arn:aws:iam::@{AccountId}:role/partner.com/SQSAccessor",
@@ -416,7 +415,6 @@ Policy template to tag pre-existing queues and create the role:
             "Effect": "Allow",
             "Action": [
                 "iam:CreateRole",
-                "iam:PutRolePermissionsBoundary",
                 "iam:PutRolePolicy"
             ],
             "Resource": "arn:aws:iam::@{AccountId}:role/partner.com/SQSAccessor",
@@ -432,59 +430,9 @@ Policy template to tag pre-existing queues and create the role:
 
 This approach allows customers to explicitly confirm which specific resources can be accessed long-term.
 
-#### Example 4: Updating the Permission Boundary
-
-To update a permission boundary, register a new version with a new date suffix and request permission to replace it.
-
-Updated permission boundary with additional permission:
-
-```json
-{
-    "Effect": "Allow",
-    "Action": [
-        "sqs:DeleteMessage",
-        "sqs:PurgeQueue",
-        "sqs:ReceiveMessage",
-        "sqs:SendMessage"
-    ],
-    "Resource": "arn:aws:sqs:*:*:*",
-    "Condition": {
-        "StringEquals": {
-            "aws:ResourceAccount": "${aws:PrincipalAccount}"
-        }
-    }
-}
-```
-
-As the second version, this policy has the ARN: arn:aws:iam::partner:policy/permissions-boundary/partner.com/SQSAccessorBoundary\_2025\_01\_20
-
-Policy template to update the permission boundary on the existing role:
-
-```json
-{
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Effect": "Allow",
-            "Action": [
-                "iam:PutRolePermissionsBoundary"
-            ],
-            "Resource": "arn:aws:iam::@{AccountId}:role/partner.com/SQSAccessor",
-            "Condition": {
-                "StringEquals": {
-                    "iam:PermissionsBoundary": "arn:aws:iam::partner:policy/permissions-boundary/partner.com/SQSAccessorBoundary_2025_01_20"
-                }
-            }
-        }
-    ]
-}
-```
-
-Customers must approve this delegation request to update the permission boundary on the existing role.
-
 ## Notes
 
-- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-policy-templates.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-policy-templates.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-policy-templates.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-policy-templates.md; retrieved 2026-12-23; guide Document history latest entry 2026-12-01)
 - Caution: some policy templates of the source page use `"Resource": "*"`; they are official examples that are intentionally broad to illustrate template substitution and should be narrowed for real use.
 - Corrected from the official docs: Example 2 of the source page uses `@{AccountId}` in a permission boundary, which contradicts the note of Example 1 that a boundary is shared across all customers and cannot be templated; the example restricts the account with an `aws:ResourceAccount` condition (`${aws:PrincipalAccount}` is used only in the condition value, because policy variables cannot appear in the account part of an ARN).
 

@@ -11,7 +11,7 @@ Google Cloud (GCP) の検索・アンサー生成・社内エージェント基�
 
 - Agent Search: app（engine）・data store・取り込み（website / 非構造化 / 構造化 / FHIR）・スキーマ・parse と chunk・ドメイン検証・search / `searchLite`・filter・boost・`streamAnswer`・check grounding・`summarySpec`・snippets・ranking API・custom ranking・serving controls・user events・autocomplete・CMEK・データソースのアクセス制御・VPC Service Controls・Organization Policy
 - Gemini Enterprise: エディションとライセンス・app 作成・Assistant 設定・コネクタと data store（Cloud Storage・BigQuery・Knowledge Catalog・custom MCP server）・ADK / A2A agent の登録と共有・`streamAssist` による agent 呼び出し（登録した ADK / A2A agent は非対応）・Agent Registry からの取り込み・app 単位の IAM policy・identity provider（Workforce Identity Federation）
-- 機械生成: REST（Discovery）`discoveryengine` 1 API、メッセージスキーマ 1688 件、IAM（`roles/discoveryengine.*`）
+- 機械生成: REST（Discovery）`discoveryengine` 1 API、メッセージスキーマ 1692 件、IAM（`roles/discoveryengine.*`）
 
 参照本文は英語（公式ドキュメントの原語）。**製品専用の gcloud グループはこれらのプロダクトに無い**ため本スキルは gcloud のカテゴリを持たず、手順の正は REST・クライアントライブラリ・コンソール。認証（ADC・サービスアカウント）・IAM・組織ポリシー・VPC Service Controls などの共通の gcloud コマンドは、使う手順のページに例として収録する（探索手順 2）。REST を `curl` で呼ぶ例は、`gcloud auth print-access-token` で得た bearer token を変数 `TOKEN` に入れ、`-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN")` で渡し、コマンド全体を `( set +x; set +a; ... )` のサブシェルで実行する（呼び出し元の `set -a`（allexport）を `set +a` で切り、サブシェル内で代入した値を自動 export させない。token を curl の引数に載せず、`set -x` のトレースにも出さず、`TOKEN` を呼び出し元のシェルに残さない。サブシェル先頭の `unset` で、代入する変数（`TOKEN`・入力・本文）の呼び出し元の `export` も外し、`curl` などの環境変数に token や本文を入れない。`curl` の第 1 引数は `-q` にして `.curlrc` を読ませない（`trace` / `trace-ascii` の設定で送信ヘッダーの token がファイルに記録されないため。curl のマニュアルは `-q, --disable` について「If used as the first parameter on the command line, the curlrc config file is not read or used.」と書く）。`-H @file` は curl 7.55.0 以降、HTTP 4xx/5xx で非ゼロ終了にする `--fail-with-body` は 7.76.0 以降、`<(...)` は bash / zsh が必要）。
 
@@ -27,12 +27,12 @@ skills/gcp-agent-search/
       README.md
       discoveryengine/
         README.md
-        discoveryengine-1.md ... discoveryengine-4.md   # 4 ページ
+        discoveryengine-1.md ... discoveryengine-5.md   # 5 ページ
     rest-schemas/                        # 機械生成: メッセージスキーマ
       README.md
       discoveryengine/
         README.md
-        discoveryengine-1.md ... discoveryengine-12.md  # 12 ページ
+        discoveryengine-1.md ... discoveryengine-13.md  # 13 ページ
     iam/                                 # 機械生成: IAM roles-permissions reference
       README.md
       discoveryengine-1.md ... discoveryengine-4.md     # 4 ページ
@@ -68,7 +68,7 @@ skills/gcp-agent-search/
       <page>.md
 ```
 
-収録ページ数は機械生成 20（rest 4・rest-schemas 12・iam 4）と手書き 68 の計 88。`references/rest/` `references/rest-schemas/` の API は `discoveryengine`（Discovery Engine API）のみ。メソッドは 4 分割（billingAccounts・projects。`projects.locations.collections.dataStores` / `engines`・`userEvents`・`rankingConfigs`・`sampleQuerySets` 等）、IAM は 4 分割（`discoveryengine-1` はロール 6、`discoveryengine-2` はロール 11 と権限、`discoveryengine-3` / `discoveryengine-4` は権限の続き）。
+収録ページ数は機械生成 22（rest 5・rest-schemas 13・iam 4）と手書き 68 の計 90。`references/rest/` `references/rest-schemas/` の API は `discoveryengine`（Discovery Engine API）のみ。メソッドは 5 分割（billingAccounts・projects。`projects.locations.collections.dataStores` / `engines`・`userEvents`・`rankingConfigs`・`sampleQuerySets` 等）、IAM は 4 分割（`discoveryengine-1` はロール 6、`discoveryengine-2` はロール 11 と権限、`discoveryengine-3` / `discoveryengine-4` は権限の続き）。
 
 ## 探索手順
 
@@ -91,7 +91,7 @@ skills/gcp-agent-search/
 | REST のメソッド・パスを調べたい | rest | [references/rest/README.md](references/rest/README.md) |
 | Discovery Engine API（`discoveryengine`）のメソッド（dataStores・engines・documents・userEvents・servingConfigs 等） | rest/discoveryengine | [references/rest/discoveryengine/README.md](references/rest/discoveryengine/README.md) |
 | REST のリクエスト・レスポンスのメッセージ型を調べたい | rest-schemas | [references/rest-schemas/README.md](references/rest-schemas/README.md) |
-| Discovery Engine API の各メッセージ型（1688 件） | rest-schemas/discoveryengine | [references/rest-schemas/discoveryengine/README.md](references/rest-schemas/discoveryengine/README.md) |
+| Discovery Engine API の各メッセージ型（1692 件） | rest-schemas/discoveryengine | [references/rest-schemas/discoveryengine/README.md](references/rest-schemas/discoveryengine/README.md) |
 | Agent Search の始め方（プロジェクト・課金・API の有効化）・カスタム検索のチェックリスト・Enterprise edition | agent-search-overview-setup | [references/agent-search-overview-setup/README.md](references/agent-search-overview-setup/README.md) |
 | 認証（ADC・API キー・impersonation）・IAM ロール・検索 app（engine）の作成・対応言語 | agent-search-overview-setup | [references/agent-search-overview-setup/README.md](references/agent-search-overview-setup/README.md) |
 | long-running operation の確認・Programmable Search Engine からの移行 | agent-search-overview-setup | [references/agent-search-overview-setup/README.md](references/agent-search-overview-setup/README.md) |
@@ -144,7 +144,7 @@ skills/gcp-agent-search/
 ## 鮮度・ライセンス・既知の制約
 
 - 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM。roles-permissions reference）
-- REST・スキーマは `google-api-python-client` 同梱の Discovery document（v2.202.0、commit `ff24987`）。製品専用の gcloud グループは無いため gcloud の機械生成ページは持たない。共通コマンドの例の一部は gcloud 593.0.0 の help から借り、そのページの Notes に `Snippet taken from` で出典を記す
+- REST・スキーマは `google-api-python-client` 同梱の Discovery document。版はページごとに異なり、`rest` の part 5 と `rest-schemas` の part 1〜8・13 は v2.204.1（commit `e891d4c`、revision 20261202）、`rest` の part 1〜4 と `rest-schemas` の part 9〜12 は v2.202.0（commit `ff24987`、revision 20261106。`rest` の part 4 からは、revision 20261202 で消えた `userAvailability` 系 3 メソッドを除いてある）。製品専用の gcloud グループは無いため gcloud の機械生成ページは持たない。共通コマンドの例の一部は gcloud 593.0.0 の help から借り、そのページの Notes に `Snippet taken from` で出典を記す
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 10 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` 等で理由を残す

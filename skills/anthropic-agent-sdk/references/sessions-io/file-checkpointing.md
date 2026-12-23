@@ -59,6 +59,8 @@ if checkpoint_id and session_id:
 - To rewind after the stream completes, resume the session with an empty prompt, then call `rewind_files()` / `rewindFiles()`. Calling it after the loop has fully completed without resuming raises "ProcessTransport is not ready for writing".
 - From the CLI (not the SDK), rewinding requires `CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING=true claude -p --resume <session-id> --rewind-files <checkpoint-uuid>`; the flag doesn't appear in `claude --help`.
 - Limitations: only Write/Edit/NotebookEdit tracked (not Bash); subagent edits untracked (except foreground `context: fork` skills, use git to revert); checkpoints tied to the creating session; directory creation/move/deletion not undone; only local files tracked.
+- From the TypeScript SDK CHANGELOG and the 0.3.356 type definitions, not on the official page (checked 2026-12-23): `rewindFiles()` leaves a file whose backup failed, and files created since, as they are. `RewindFilesResult.skippedForFailedBackup` counts them, also on a dry run; a real rewind also counts them in `skippedLinks`, and a dry run leaves them out of `filesChanged` (0.3.347).
+- Source: https://raw.githubusercontent.com/anthropics/claude-agent-sdk-typescript/main/CHANGELOG.md and `sdk.d.ts` in https://registry.npmjs.org/@anthropic-ai/claude-agent-sdk/-/claude-agent-sdk-0.3.356.tgz (fetched 2026-12-23).
 
 ## Related
 
