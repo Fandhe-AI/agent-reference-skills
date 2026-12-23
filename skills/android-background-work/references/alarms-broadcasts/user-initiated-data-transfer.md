@@ -5,31 +5,65 @@
 ## Signature / Usage
 
 ```kotlin
-val jobInfo = JobInfo.Builder(jobId, ComponentName(context, CustomTransferService::class.java))
-    .setUserInitiated(true)
-    .setRequiredNetwork(networkRequestBuilder.build())
-    .setEstimatedNetworkBytes(1024 * 1024 * 1024, 1024 * 1024 * 1024)
+val networkRequestBuilder = NetworkRequest.Builder()
+    // Add or remove capabilities based on your requirements.
+    // For example, this code specifies that the job won't run
+    // unless there's a connection to the internet (not just a local
+    // network), and the connection doesn't charge per-byte.
+    .addCapability(NET_CAPABILITY_INTERNET)
+    .addCapability(NET_CAPABILITY_NOT_METERED)
     .build()
 
-context.getSystemService(JobScheduler::class.java).schedule(jobInfo)
+val jobInfo = JobInfo.Builder(
+    jobId,
+    ComponentName(mContext, CustomTransferService::class.java)
+)
+    // ...
+    .setUserInitiated(true)
+    .setRequiredNetwork(networkRequestBuilder)
+    // Provide your estimate of the network traffic here.
+    .setEstimatedNetworkBytes(1024 * 1024 * 1024, 1024 * 1024 * 1024)
+    // ...
+    .build()
 ```
 
 ```kotlin
 class CustomTransferService : JobService() {
+    private val scope = CoroutineScope(Dispatchers.IO)
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     override fun onStartJob(params: JobParameters): Boolean {
-        val notification = Notification.Builder(applicationContext, NOTIFICATION_CHANNEL_ID)
+        val notification = Notification.Builder(
+            applicationContext,
+            NOTIFICATION_CHANNEL_ID
+        )
             .setContentTitle("My user-initiated data transfer job")
-            .setSmallIcon(android.R.mipmap.myicon)
+            .setSmallIcon(android.R.mipmap.sym_def_app_icon)
+            .setContentText("Job is running")
             .build()
-        setNotification(params, NOTIFICATION_ID, notification,
-            JobService.JOB_END_NOTIFICATION_POLICY_DETACH)
-        scope.launch { doDownload(params) }
+
+        setNotification(
+            params, NOTIFICATION_ID, notification,
+            JobService.JOB_END_NOTIFICATION_POLICY_DETACH
+        )
+        // Execute the work associated with this job asynchronously.
+        scope.launch {
+            doDownload(params)
+        }
         return true
     }
 
-    override fun onStopJob(params: JobParameters): Boolean {
-        val stopReason = params.stopReason
-        return true // reschedule
+    private suspend fun doDownload(params: JobParameters) {
+        // Run the relevant async download task, then call
+        // jobFinished once the task is completed.
+        jobFinished(params, false)
+    }
+
+    // Called when the system stops the job.
+    override fun onStopJob(params: JobParameters?): Boolean {
+        // Asynchronously record job-related data, such as the
+        // stop reason.
+        return true // or return false if job should end entirely.
     }
 }
 ```
@@ -50,6 +84,7 @@ class CustomTransferService : JobService() {
 - No Jetpack/WorkManager support as of this writing; apps must gate on `Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE` and fall back to a WorkManager long-running (foreground-service) worker on older versions. See [ForegroundInfo and Long-Running Workers](../workmanager/foreground-work.md) for that fallback.
 - Allowed `JobInfo.Builder` constraints are narrower than plain `JobScheduler` jobs: `setBackoffCriteria`, `setClipData`, `setEstimatedNetworkBytes`/`updateEstimatedNetworkBytes`, `setMinimumNetworkChunkBytes`, `setPersisted`, `setNamespace`, `setRequiredNetwork`/`setRequiredNetworkType`, `setRequiresBatteryNotLow`, `setRequiresCharging`, `setRequiresStorageNotLow`.
 - Test with `adb shell cmd jobscheduler run -f <package> <jobId>` to force-run, or `adb shell cmd jobscheduler timeout <package> <jobId>` to simulate a system-initiated stop.
+- Source: https://developer.android.com/develop/background-work/background-tasks/uidt (fetched 2026-12-23)
 
 ## Related
 
