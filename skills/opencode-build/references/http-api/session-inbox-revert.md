@@ -20,7 +20,7 @@ HTTP API operations of the `session` tag for the durable inbox, API-managed inst
 | DELETE | `/api/session/{sessionID}/revert` | `session.revert.clear` | Clear staged revert |
 | POST | `/api/session/{sessionID}/revert/commit` | `session.revert.commit` | Commit staged revert |
 
-Excerpt from openapi.json (v2.5.1), operation `session.inbox.cancel`:
+Excerpt from openapi.json (v2.6.7), operation `session.inbox.cancel`:
 
 ```json
   {
@@ -243,6 +243,7 @@ Request body (`application/json`, required):
 - The `experimental.session.instructions.entry.*` operations live under `/api/experimental/` and are described as experimental; see `experimental.md`.
 - Instruction entries are API-managed per-session entries, distinct from AGENTS.md instruction files and from the Codex AGENTS.md of openai-codex.
 - `$ref` schema names are defined under `components.schemas` of the OpenAPI document and are not expanded here.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

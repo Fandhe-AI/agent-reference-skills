@@ -10,7 +10,7 @@ XML format for registering a Win32 widget provider in the app package manifest. 
     <uap3:Properties>
       <WidgetProvider>
         <ProviderIcons>
-          <Icon Path="Images\StoreIcon.png" />
+            <Icon Path="Images\StoreIcon.png" />
         </ProviderIcons>
         <Activation>
           <!-- App exports COM interface which implements IWidgetProvider -->
@@ -22,20 +22,47 @@ XML format for registering a Win32 widget provider in the app package manifest. 
             DisplayName="Microsoft Weather Widget"
             Description="Weather Widget Description"
             AdditionalInfoUri="https://contoso.com/widgets/Weather"
-            ExclusiveRegions="US,UK"
+            ExclusiveRegions="US,GB"
             AllowMultiple="true">
             <Capabilities>
-              <Capability><Size Name="small" /></Capability>
-              <Capability><Size Name="medium" /></Capability>
-              <Capability><Size Name="large" /></Capability>
+              <Capability>
+                 <Size Name="small" />
+              </Capability>
+              <Capability>
+                 <Size Name="medium" />
+              </Capability>
+              <Capability>
+                 <Size Name="large" />
+              </Capability>
             </Capabilities>
+
             <ThemeResources>
               <Icons>
                 <Icon Path="Assets\icon.png" />
+                <Icon Path="Assets\icon.gif" />
               </Icons>
               <Screenshots>
-                <Screenshot Path="Assets\background.png" DisplayAltText="For accessibility"/>
+                <Screenshot Path="Assets\background.png" DisplayAltText ="For accessibility"/>
               </Screenshots>
+
+              <!-- DarkMode and LightMode are optional -->
+              <DarkMode>
+                <Icons>
+                  <Icon Path="Assets\dark.png" />
+                </Icons>
+                <Screenshots>
+                  <Screenshot Path="Assets\darkBackground.png" DisplayAltText ="For accessibility"/>
+                </Screenshots>
+              </DarkMode>
+
+              <LightMode>
+                <Icons>
+                  <Icon Path="Assets\light.png" />
+                </Icons>
+                <Screenshots>
+                  <Screenshot Path="Assets\lightBackground.png"/>
+                </Screenshots>
+              </LightMode>
             </ThemeResources>
           </Definition>
         </Definitions>
@@ -60,7 +87,8 @@ XML format for registering a Win32 widget provider in the app package manifest. 
 ## Notes
 
 - Only packaged Win32 apps can currently register as widget providers.
-- `Definition.Id` is used by the widget provider implementation (via `WidgetContext.DefinitionId`) to determine which widget an operation targets.
+- `Definition.Id` identifies a widget definition and is exposed to the provider as `WidgetContext.DefinitionId`. Each pinned instance has a separate `WidgetContext.Id`, used for instance-specific updates and messages.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/widgets/widget-provider-manifest (docs commit 9faccce, page ms.date 10/23/2026; fetched 2026-12-23)
 
 ## Related
 

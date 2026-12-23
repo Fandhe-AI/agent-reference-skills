@@ -18,7 +18,7 @@ HTTP API operations of the `pty` tag for creating and managing pseudo-terminal s
 | POST | `/api/pty/{ptyID}/connect-token` | `pty.connect.token` | Create PTY WebSocket token |
 | GET | `/api/pty/{ptyID}/connect` | `pty.connect` | Connect to PTY session (WebSocket) |
 
-Excerpt from openapi.json (v2.5.1), operation `pty.remove`:
+Excerpt from openapi.json (v2.6.7), operation `pty.remove`:
 
 ```json
   {
@@ -247,6 +247,7 @@ Request body (`application/json`, required):
 - Non-WebSocket operations return `{ location, data }` envelopes; the `ticket` from `pty.connect.token` is passed to `pty.connect` as the `ticket` query parameter. The spec does not state this flow in prose; it is inferred only from the parameter names and descriptions above.
 - The spec marks no `required` flag on the `pty.connect` query parameters, shown as `—`.
 - For server-side persistent terminals bound to a session, see `persistent-pty.md` (experimental).
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 
