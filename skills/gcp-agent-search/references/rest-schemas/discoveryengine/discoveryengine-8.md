@@ -5,7 +5,7 @@ source:
   - https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha
 ---
 
-# Discovery Engine API message schemas (discoveryengine) (part 8/12)
+# Discovery Engine API message schemas (discoveryengine) (part 8/13)
 
 ## Signature / Usage
 
@@ -592,6 +592,23 @@ Message types referenced by the methods listed under `references/rest/discoverye
 - A transaction represents the entire purchase transaction.
 - Version: v1alpha
 
+### `GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerRequest`
+
+- Request message for the AgentService.TransferAgentOwner method.
+- Version: v1alpha
+
+### `GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerRequestTransferToCurrentUser`
+
+- Transfers ownership to the caller. The caller must be an individual user, not a service account.
+- Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerResponse`
+
+- Response message for the AgentService.TransferAgentOwner method.
+- Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
 ### `GoogleCloudDiscoveryengineV1alphaTuneEngineMetadata`
 
 - Metadata associated with a tune operation.
@@ -633,16 +650,6 @@ Message types referenced by the methods listed under `references/rest/discoverye
 
 - Metadata related to the progress of the SiteSearchEngineService.UpdateTargetSite operation. This will be returned by the google.longrunning.Operation.metadata field.
 - Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
-
-### `GoogleCloudDiscoveryengineV1alphaUpdateUserAvailabilityRequest`
-
-- Request message for UserStoreService.UpdateUserAvailability method. Also nested within BatchUpdateUserAvailabilityRequest for the UserStoreService.BatchUpdateUserAvailability method. `parent` is a required field when this message is used for a single Update, but is optional when used for a BatchUpdate.
-- Version: v1alpha
-
-### `GoogleCloudDiscoveryengineV1alphaUserAvailability`
-
-- Tracks whether a resource is available for a given user (distinct from whether the user is allowed to use that resource by licensing, etc).
-- Version: v1alpha
 
 ### `GoogleCloudDiscoveryengineV1alphaUserEvent`
 
@@ -788,6 +795,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `personalizationSpec` | GoogleCloudDiscoveryengineV1alphaSearchRequestPersonalizationSpec | The specification for personalization. Notice that if both ServingConfig.personalization_spec and SearchRequest.personalization_spec are set, SearchRequest.personalization_spec overrides ServingConfig.personalization_spec. |
 | `query` | string | Raw search query. |
 | `queryExpansionSpec` | GoogleCloudDiscoveryengineV1alphaSearchRequestQueryExpansionSpec | The query expansion specification that specifies the conditions under which query expansion occurs. |
+| `queryKnowledgeEnhancement` | string enum | Optional. Selects the category of KG knowledge used to enhance the query before retrieval. Defaults to UNSPECIFIED, which disables enhancement. Values: `QUERY_KNOWLEDGE_ENHANCEMENT_UNSPECIFIED`, `QUERY_KNOWLEDGE_ENHANCEMENT_MEDIA`. |
 | `rankingExpression` | string | Optional. The ranking expression controls the customized ranking on retrieval documents. This overrides ServingConfig.ranking_expression. The syntax and supported features depend on the `ranking_expression_backend` value. If `ranking_expression_backend` is not provided, it defaults to `RANK_BY_EMBEDDING`. If ranking_expression_backend is not provided or set to `RANK_BY_EMBEDDING`, it should be a single function or multiple functions that are joined by "+". \* ranking_expression = function, { " + ", function }; Supported functions: `double * relevance_score` and `double * dotProduct(embedding_field_path)` (list restored from the source proto; each item is one product term; see Notes) Function variables: \* `relevance_score`: pre-defined keywords, used for measure relevance between query and document (the custom ranking guide writes it as `relevanceScore` for `RANK_BY_EMBEDDING`; which spelling the API accepts is not stated, see Notes). \* `embedding_field_path`: the document embedding field used with query embedding vector. \* `dotProduct`: embedding function between `embedding_field_path` and query embedding vector. Example ranking expression: If document has an embedding field doc_embedding, the ranking expression could be `0.5 * relevance_score + 0.3 * dotProduct(doc_embedding)`. If ranking_expression_backend is set to `RANK_BY_FORMULA`, the following expression types (and combinations of those chained using + or \* operators) are supported: \* `double` \* `signal` \* `log(signal)` \* `exp(signal)` \* `rr(signal, double > 0)` -- reciprocal rank transformation with second argument being a denominator constant. \* `is_nan(signal)` -- tests whether signal is NaN; the value it returns for a NaN signal is unconfirmed, because the Discovery text and the custom ranking guide give opposite values (rewritten; see Notes). \* `fill_nan(signal1, signal2 \| double)` -- if signal1 is NaN, returns signal2 \| double, else returns signal1. Here are a few examples of ranking formulas that use the supported ranking expression types: - `0.2 * semantic_similarity_score + 0.8 * log(keyword_similarity_score)` -- mostly rank by the logarithm of `keyword_similarity_score` with slight `semantic_similarity_score` (spelling corrected; see Notes) adjustment. - `0.2 * exp(fill_nan(semantic_similarity_score, 0)) + 0.3 * is_nan(keyword_similarity_score)` -- rank by the exponent of `semantic_similarity_score` filling the value with 0 if it's NaN, also add the term `0.3 * is_nan(keyword_similarity_score)`, which tests `keyword_similarity_score` (corrected; the Discovery text names `semantic_similarity_score`; whether the term adds 0.3 for a NaN or a non-NaN value depends on the `is_nan` return value, see Notes). - `0.2 * rr(semantic_similarity_score, 16) + 0.8 * rr(keyword_similarity_score, 16)` -- mostly rank by the reciprocal rank of `keyword_similarity_score` with slight adjustment of reciprocal rank of `semantic_similarity_score` (spelling corrected; see Notes). The following signals are supported: \* `semantic_similarity_score`: semantic similarity adjustment that is calculated using the embeddings generated by a proprietary Google model. This score determines how semantically similar a search query is to a document. \* `keyword_similarity_score`: keyword match adjustment uses the Best Match 25 (BM25) ranking function. This score is calculated using a probabilistic model to estimate the probability that a document is relevant to a given query. \* `relevance_score`: semantic relevance adjustment that uses a proprietary Google model to determine the meaning and intent behind a user's query in context with the content in the documents. \* `pctr_rank`: predicted conversion rate adjustment as a rank use predicted Click-through rate (pCTR) to gauge the relevance and attractiveness of a search result from a user's perspective. A higher pCTR suggests that the result is more likely to satisfy the user's query and intent, making it a valuable signal for ranking. \* `freshness_rank`: freshness adjustment as a rank \* `document_age`: The time in hours elapsed since the document was last updated, a floating-point number (e.g., 0.25 means 15 minutes). \* `topicality_rank`: topicality adjustment as a rank. Uses proprietary Google model to determine the keyword-based overlap between the query and the document. \* `base_rank`: the default rank of the result \* `media_actor_match`: whether the media actor matches the query \* `media_director_match`: whether the media director matches the query \* `media_genre_match`: whether the media genre matches the query \* `media_language_match`: whether the media language matches the query \* `media_title_match`: whether the media title matches the query \* `media_prefix_similarity_rank`: prefix similarity rank for media results \* `media_semantic_similarity_rank`: semantic similarity rank for media results |
 | `rankingExpressionBackend` | string enum | Optional. The backend to use for the ranking expression evaluation. Values: `RANKING_EXPRESSION_BACKEND_UNSPECIFIED`, `BYOE` (deprecated; use `RANK_BY_EMBEDDING`, see Notes), `CLEARBOX` (deprecated; use `RANK_BY_FORMULA`, see Notes), `RANK_BY_EMBEDDING`, `RANK_BY_FORMULA`. |
 | `regionCode` | string | The Unicode country/region code (CLDR) of a location, such as "US" and "419". For more information, see Standard fields (https://cloud.google.com/apis/design/standard_fields). If set, then results will be boosted based on the region_code provided. |
@@ -1067,6 +1075,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `nextPageToken` | string | A token that can be sent as SearchRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `oneBoxResults` | `array<GoogleCloudDiscoveryengineV1alphaSearchResponseOneBoxResult>` | A list of One Box results. There can be multiple One Box results of different types. |
 | `queryExpansionInfo` | GoogleCloudDiscoveryengineV1alphaSearchResponseQueryExpansionInfo | Query expansion information for the returned results. |
+| `queryKnowledgeEnhanced` | boolean | Output only. Whether the query was enhanced with Google's knowledge graph before retrieval (see SearchRequest.query_knowledge_enhancement). True only if enhancement was actually applied to this request. |
 | `redirectUri` | string | The URI of a customer-defined redirect page. If redirect action is triggered, no search is performed, and only redirect_uri and attribution_token are set in the response. |
 | `results` | `array<GoogleCloudDiscoveryengineV1alphaSearchResponseSearchResult>` | A list of matched documents. The order represents the ranking. |
 | `searchLinkPromotions` | `array<GoogleCloudDiscoveryengineV1alphaSearchLinkPromotion>` | Promotions for site search. |
@@ -1688,6 +1697,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `transactionId` | string | The transaction ID with a length limit of 128 characters. |
 | `value` | number (float) | Required. Total non-zero value associated with the transaction. This value may include shipping, tax, or other adjustments to the total value that you want to include. |
 
+### `GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `currentUser` | GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerRequestTransferToCurrentUser | Optional. Transfers ownership to the caller. |
+| `previousOwnerDisposition` | string enum | Optional. What happens to the previous owner after the transfer. If unspecified, the previous owner is removed and loses access. Values: `PREVIOUS_OWNER_DISPOSITION_UNSPECIFIED`, `REMOVE`, `KEEP_AS_AGENT_USER`. `PREVIOUS_OWNER_DISPOSITION_UNSPECIFIED` defaults to `REMOVE`. |
+| `targetPrincipal` | GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerRequestTransferToTargetPrincipal | Optional. Transfers ownership to a specific principal. |
+
 ### `GoogleCloudDiscoveryengineV1alphaTuneEngineMetadata` fields
 
 | Field | Type | Description |
@@ -1728,23 +1745,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `createTime` | string (google-datetime) | Operation create time. |
 | `updateTime` | string (google-datetime) | Operation last update time. If the operation is done, this is also the finish time. |
-
-### `GoogleCloudDiscoveryengineV1alphaUpdateUserAvailabilityRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `parent` | string | Optional. The parent UserStore resource name, format: `projects/{project}/locations/{location}/userStores/{user_store_id}`. |
-| `updateMask` | string (google-fieldmask) | Optional. The list of fields to update. Only 'state' is supported; if unset, defaults to 'state'. |
-| `userAvailability` | GoogleCloudDiscoveryengineV1alphaUserAvailability | Required. The UserAvailability to update. |
-
-### `GoogleCloudDiscoveryengineV1alphaUserAvailability` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `observeTime` | string (google-datetime) | Optional. Deprecated: use `update_time` only. REST JSON field name of the replacement (a separate field with its own type; see its row): `updateTime` (`update_time` in the description). |
-| `state` | string enum | Optional. Whether the user can currently use the resource. Set by the caller on update. If unspecified, defaults to `ACTIVE`. Values: `STATE_UNSPECIFIED`, `ACTIVE`, `INACTIVE`. |
-| `updateTime` | string (google-datetime) | Output only. Timestamp when the most recent update to `state` was saved. |
-| `userPrincipal` | string | Required. Immutable. User principal (IdP subject for Workforce Identity, email for Google sign-in). |
 
 ### `GoogleCloudDiscoveryengineV1alphaUserEvent` fields
 
@@ -1943,7 +1943,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Added to the Discovery description: the `nextPageToken` row of `GoogleCloudDiscoveryengineV1alphaSearchResponse` ends with "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; the Discovery description does not say this. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
+- Added to the Discovery description: the `GoogleCloudDiscoveryengineV1alphaSearchRequestContentSearchSpecSnippetSpec.maxSnippetCount` and `GoogleCloudDiscoveryengineV1alphaWidgetConfigAssistantSettings.googleSearchGroundingEnabled` rows end with a sentence that starts "REST JSON field name of the replacement" and names the REST JSON (camelCase) field of the replacement that the Discovery description names with its proto (snake_case) name; the Discovery description does not have this sentence.
 - Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; search this category's pages for that exact type name (README.md lists only the first and last type of each page), if it is not there, search the `schemas` of the pinned Discovery document that the referencing type came from (its `Version` line and the `Generated from` line) for the full `$ref` name, and do not assume that a type of another version applies to the method.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Source inconsistency: the `rankingExpression` descriptions say "`is_nan(signal)` -- returns 0 if signal is NaN, 1 otherwise.", while the custom ranking guide (https://docs.cloud.google.com/generative-ai-app-builder/docs/custom-ranking, see `custom-ranking.md`) says "`is_nan(expression)`: When the expression evaluates to being NaN, such as when a signal is missing for a document, `1` is returned. Otherwise, `0` is returned."; the two are opposite, and neither text says which is current, so check the return value with the API version you use before a formula relies on it (for example the `0.3 * is_nan(keyword_similarity_score)` term of the second formula example).
@@ -1966,7 +1968,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GoogleCloudDiscoveryengineV1alphaSearchRequestContentSearchSpecSnippetSpec.maxSnippetCount` (v1, v1beta, v1alpha) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "To control snippet return, use `return_snippet` field." REST JSON field name of the replacement (a separate field with its own type; see its row): `returnSnippet` (`return_snippet` in the description).
 - Deprecated: `GoogleCloudDiscoveryengineV1alphaSearchRequestContentSearchSpecSnippetSpec.referenceOnly` (v1, v1beta, v1alpha) (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
-- Deprecated: `GoogleCloudDiscoveryengineV1alphaUserAvailability.observeTime` (v1alpha) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: use `update_time` only." REST JSON field name of the replacement (a separate field with its own type; see its row): `updateTime` (`update_time` in the description).
 - Deprecated: `GoogleCloudDiscoveryengineV1alphaWidgetConfig.allowPublicAccess` (v1alpha) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDiscoveryengineV1alphaWidgetConfig.allowlistedDomains` (v1alpha) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDiscoveryengineV1alphaWidgetConfig.contentSearchSpec` (v1alpha) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.

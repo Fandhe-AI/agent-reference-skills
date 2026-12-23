@@ -5,7 +5,7 @@ source:
   - https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha
 ---
 
-# Discovery Engine API message schemas (discoveryengine) (part 5/12)
+# Discovery Engine API message schemas (discoveryengine) (part 5/13)
 
 ## Signature / Usage
 
@@ -415,16 +415,6 @@ Message types referenced by the methods listed under `references/rest/discoverye
 - The value of the matcher that was used to match the Document.
 - Version: v1alpha
 
-### `GoogleCloudDiscoveryengineV1alphaBatchUpdateUserAvailabilitiesRequest`
-
-- Request message for UserStoreService.BatchUpdateUserAvailabilities method.
-- Version: v1alpha
-
-### `GoogleCloudDiscoveryengineV1alphaBatchUpdateUserAvailabilitiesResponse`
-
-- Response message for UserStoreService.BatchUpdateUserAvailabilities method.
-- Version: v1alpha
-
 ### `GoogleCloudDiscoveryengineV1alphaBatchUpdateUserLicensesMetadata`
 
 - Metadata related to the progress of the UserLicenseService.BatchUpdateUserLicenses operation. This will be returned by the google.longrunning.Operation.metadata field.
@@ -726,6 +716,11 @@ Message types referenced by the methods listed under `references/rest/discoverye
 - Specified which products may be included in results. Uses same filter as boost.
 - Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
+### `GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction`
+
+- Creates a one-way mapping of terms in search query to synonyms. The specified synonyms will act as synonyms for each of the specified search terms. The search terms will not act as synonyms for each other. Example: Query with "shoes" will also be considered as query with "running shoes", but query with "running shoes" will not be considered as query with "shoes".
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
+
 ### `GoogleCloudDiscoveryengineV1alphaControlPromoteAction`
 
 - Promote certain links based on some trigger queries. Example: Promote shoe store link when searching for `shoe` keyword. The link can be outside of associated data store.
@@ -757,6 +752,7 @@ Generated from the Discovery schema (not in the official docs); values show each
   "safetySpec": "GoogleCloudDiscoveryengineV1alphaAnswerQueryRequestSafetySpec",
   "searchSpec": "GoogleCloudDiscoveryengineV1alphaAnswerQueryRequestSearchSpec",
   "session": "string",
+  "userInfo": "GoogleCloudDiscoveryengineV1alphaUserInfo",
   "userLabels": "map<string, string>",
   "userPseudoId": "string"
 }
@@ -777,6 +773,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
   "safetySpec": {},
   "searchSpec": {},
   "session": "",
+  "userInfo": {},
   "userLabels": {},
   "userPseudoId": ""
 }
@@ -798,8 +795,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `safetySpec` | GoogleCloudDiscoveryengineV1alphaAnswerQueryRequestSafetySpec | Model specification. |
 | `searchSpec` | GoogleCloudDiscoveryengineV1alphaAnswerQueryRequestSearchSpec | Search specification. |
 | `session` | string | The session resource name. Not required. When session field is not set, the API is in sessionless mode. We support auto session mode: users can use the wildcard symbol `-` as session ID. A new ID will be automatically generated and assigned. |
+| `userInfo` | GoogleCloudDiscoveryengineV1alphaUserInfo | Optional. Information about the end user. UserInfo.user_id is recorded in Cloud Audit Logs so that callers can correlate answer requests with their own user identifiers. It is not used to personalize the answer. |
 | `userLabels` | `map<string, string>` | The user labels applied to a resource must meet the following requirements: \* Each resource can have multiple labels, up to a maximum of 64. \* Each label must be a key-value pair. \* Keys have a minimum length of 1 character and a maximum length of 63 characters and cannot be empty. Values can be empty and have a maximum length of 63 characters. \* Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. All characters must use UTF-8 encoding, and international characters are allowed. \* The key portion of a label must be unique. However, you can use the same key with multiple resources. \* Keys must start with a lowercase letter or international character. See Google Cloud Document (https://cloud.google.com/resource-manager/docs/creating-managing-labels#requirements) for more details. |
-| `userPseudoId` | string | A unique identifier for tracking visitors. For example, this could be implemented with an HTTP cookie, which should be able to uniquely identify a visitor on a single device. This unique identifier should not change if the visitor logs in or out of the website. This field should NOT have a fixed value such as `unknown_visitor`. The field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an `INVALID_ARGUMENT` error is returned. |
+| `userPseudoId` | string | Optional. A unique identifier for tracking visitors. For example, this could be implemented with an HTTP cookie, which should be able to uniquely identify a visitor on a single device. This unique identifier should not change if the visitor logs in or out of the website. This field should NOT have a fixed value such as `unknown_visitor`. The field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an `INVALID_ARGUMENT` error is returned. |
 
 ### `GoogleCloudDiscoveryengineV1alphaAnswerQueryRequestAnswerGenerationSpec` fields
 
@@ -1431,18 +1429,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `fhirResource` | string | Format: projects/{project}/locations/{location}/datasets/{dataset}/fhirStores/{fhir_store}/fhir/{resource_type}/{fhir_resource_id} |
 | `uri` | string | If match by URI, the URI of the Document. |
 
-### `GoogleCloudDiscoveryengineV1alphaBatchUpdateUserAvailabilitiesRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `requests` | `array<GoogleCloudDiscoveryengineV1alphaUpdateUserAvailabilityRequest>` | Required. The UserAvailabilitys to update. Maximum of 1000 at a time: if more are passed in, returns INVALID_ARGUMENT. Batch is all or nothing; either all updates succeed or none. The `parent` field in each child request must either be empty, or match the `parent` field in the batch request. If there is a mismatch, that will also result in an INVALID_ARGUMENT being returned. |
-
-### `GoogleCloudDiscoveryengineV1alphaBatchUpdateUserAvailabilitiesResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `userAvailabilities` | `array<GoogleCloudDiscoveryengineV1alphaUserAvailability>` | The updated UserAvailabilitys. |
-
 ### `GoogleCloudDiscoveryengineV1alphaBatchUpdateUserLicensesMetadata` fields
 
 | Field | Type | Description |
@@ -1929,6 +1915,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | Required. Human readable name. The identifier used in UI views. Must be UTF-8 encoded string. Length limit is 128 characters. Otherwise an INVALID ARGUMENT error is thrown. |
 | `filterAction` | GoogleCloudDiscoveryengineV1alphaControlFilterAction | Defines a filter-type control Currently not supported by Recommendation |
 | `name` | string | Immutable. Fully qualified name `projects/*/locations/global/dataStores/*/controls/*` (corrected from the `Control` schema of the Discovery document, which writes `dataStore`; the `controls` routes take a variable location in their URL syntax, but neither source says which locations the service accepts; controls are also named under `projects/*/locations/*/collections/*/dataStores/*/controls/*` and `projects/*/locations/*/collections/*/engines/*/controls/*`; see Notes) |
+| `onewaySynonymsAction` | GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction | Treats specific term as a synonym with a group of terms. Group of terms will not be treated as synonyms with the specific term. |
 | `promoteAction` | GoogleCloudDiscoveryengineV1alphaControlPromoteAction | Promote certain links based on predefined trigger queries. |
 | `redirectAction` | GoogleCloudDiscoveryengineV1alphaControlRedirectAction | Defines a redirect-type control. |
 | `solutionType` | string enum | Required. Immutable. What solution the control belongs to. Must be compatible with vertical of resource. Otherwise an INVALID ARGUMENT error is thrown. Values: `SOLUTION_TYPE_UNSPECIFIED`, `SOLUTION_TYPE_RECOMMENDATION`, `SOLUTION_TYPE_SEARCH`, `SOLUTION_TYPE_CHAT`, `SOLUTION_TYPE_GENERATIVE_CHAT`, `SOLUTION_TYPE_AI_MODE`. |
@@ -1968,6 +1955,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `dataStore` | string | Required. Specifies which data store's documents can be filtered by this control. Full data store name e.g. projects/123/locations/global/collections/default_collection/dataStores/default_data_store |
 | `filter` | string | Required. A filter to apply on the matching condition results. Required Syntax documentation: `references/search-query-results/filter-search-metadata.md` and `references/ranking-serving-controls/configure-serving-controls.md` (the Discovery text links a Cloud Retail API guide; see Notes) Maximum length is 5000 characters. Otherwise an INVALID ARGUMENT error is thrown. |
 
+### `GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `synonyms` | `array<string>` | Required. Defines a set of synonyms. Cannot contain duplicates. Can specify up to 100 synonyms. |
+| `terms` | `array<string>` | Required. Terms from the search query. Will treat synonyms as their synonyms. Not themselves synonyms of the synonyms. Can specify up to 100 terms. |
+
 ### `GoogleCloudDiscoveryengineV1alphaControlPromoteAction` fields
 
 | Field | Type | Description |
@@ -1989,7 +1983,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Replaced links: the Discovery descriptions of these fields link Cloud Retail API guides (https://cloud.google.com/retail/docs/boosting#boost and https://cloud.google.com/retail/docs/filter-and-order), which describe the Retail API (Vertex AI Search for commerce); this page points to the Agent Search guides of this skill instead. Check the boost, order and filter syntax there before you build a request.
 - Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; search this category's pages for that exact type name (README.md lists only the first and last type of each page), if it is not there, search the `schemas` of the pinned Discovery document that the referencing type came from (its `Version` line and the `Generated from` line) for the full `$ref` name, and do not assume that a type of another version applies to the method.
 - Corrected from the Discovery document: the `name` field of the `Control` schemas (v1, v1beta and v1alpha) reads "Immutable. Fully qualified name `projects/*/locations/global/dataStore/*/controls/*`"; the `controls` routes of the same documents are `projects/{projectsId}/locations/{locationsId}/dataStores/{dataStoresId}/controls/{controlsId}`, `.../collections/{collectionsId}/dataStores/{dataStoresId}/controls/{controlsId}` and `.../collections/{collectionsId}/engines/{enginesId}/controls/{controlsId}` (their `flatPath`), with the plural `dataStores`, so the table writes `dataStores` and lists the other two forms; the schema names `locations/global` while the routes have a variable location (`locations/{locationsId}`), which shows the URL syntax only, not which locations the service accepts, so the table keeps `global` and states the difference.
