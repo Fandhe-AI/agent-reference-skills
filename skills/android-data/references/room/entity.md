@@ -8,8 +8,8 @@ Marks a class as a Room entity, representing a table in the database.
 @Entity(tableName = "users")
 data class User(
     @PrimaryKey val id: Int,
-    @ColumnInfo(name = "first_name") val firstName: String?,
-    @ColumnInfo(name = "last_name") val lastName: String?
+    @ColumnInfo(name = "first_name") val firstName: String,
+    @ColumnInfo(name = "last_name") val lastName: String
 )
 ```
 

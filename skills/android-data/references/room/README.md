@@ -3,7 +3,7 @@
 | Name | Description | Path |
 |------|-------------|------|
 | Async DAO Queries (Flow / suspend / LiveData) | Room disallows database access on the main thread; DAO methods return asynchronous types depending on the query kind and framework. | [async-queries.md](./async-queries.md) |
-| RoomDatabase.Callback / setDriver(SQLiteDriver) | `RoomDatabase.Callback` hooks into database creation/open/destructive-migration lifecycle events; `RoomDatabase.Builder.setDriver()` configures the `SQLiteDriver` (e.g. `BundledSQLiteDriver`, `AndroidSQLiteDriver`) that Room uses to access SQLite. In Room 3.0, `setDriver()` is optional on Android and required on other targets. | [callback-driver.md](./callback-driver.md) |
+| RoomDatabase.Callback / setDriver(SQLiteDriver) | `RoomDatabase.Callback` hooks into database creation/open/destructive-migration lifecycle events; `RoomDatabase.Builder.setDriver()` configures the `SQLiteDriver` (e.g. `BundledSQLiteDriver`, `AndroidSQLiteDriver`) that Room uses to access SQLite. In Room 3.0, `setDriver()` is optional on Android (the default is `AndroidSQLiteDriver`) and required on other targets. | [callback-driver.md](./callback-driver.md) |
 | @ColumnInfo | Customizes the column name and other column-specific settings for a field within an `@Entity`. | [column-info.md](./column-info.md) |
 | @Dao | Marks an interface or abstract class as a Data Access Object, providing methods to query, insert, update, and delete data. | [dao.md](./dao.md) |
 | @Database | Marks an abstract class extending `RoomDatabase` as the main access point to the persisted database, holding the entities and exposing DAOs. | [database.md](./database.md) |
@@ -11,7 +11,7 @@
 | @Embedded | Decomposes the fields of another class directly into the columns of the enclosing table, without creating a relationship. | [embedded.md](./embedded.md) |
 | @Entity | Marks a class as a Room entity, representing a table in the database. | [entity.md](./entity.md) |
 | @ForeignKey | Declares a foreign key constraint from an `@Entity` to another `@Entity`, via the `foreignKeys` parameter of `@Entity`. SQLite enforces the relationship at write time, unlike `@Relation` which only resolves reads. | [foreign-key.md](./foreign-key.md) |
-| @Fts4 / @Fts5 / @DatabaseView | `@Fts3` / `@Fts4` / `@Fts5` back an entity with a SQLite full-text-search virtual table; `@DatabaseView` backs a class with a read-only SQL view. | [fts-database-view.md](./fts-database-view.md) |
+| @Fts4 / @Fts5 / @DatabaseView | `@Fts3`, `@Fts4`, or `@Fts5` backs an entity with a SQLite full-text-search virtual table; `@DatabaseView` backs a class with a read-only SQL view. | [fts-database-view.md](./fts-database-view.md) |
 | @Ignore | Excludes a specific field (or, via `@Entity(ignoredColumns = [...])`, an inherited field) from being persisted. | [ignore.md](./ignore.md) |
 | @Insert | Defines a DAO method that inserts its parameters into the database. | [insert.md](./insert.md) |
 | Migration / Automated Migration Annotations | Handles Room database schema changes across versions, either manually with a `Migration` object or automatically via `@AutoMigration`. | [migration.md](./migration.md) |
@@ -25,4 +25,4 @@
 | @Transaction | Ensures a DAO method that requires Room to run multiple queries executes atomically. | [transaction.md](./transaction.md) |
 | @ColumnTypeConverter / @ColumnTypeConverters | `@ColumnTypeConverter` marks a function that converts a custom type to/from a type Room can persist; `@ColumnTypeConverters` registers converter classes with Room. | [type-converter.md](./type-converter.md) |
 | @Update | Defines a DAO method that updates rows matching the given entities. | [update.md](./update.md) |
-| @Upsert | Shortcut annotation that inserts an entity when there is no matching row, or updates it when a row with the same primary key exists. | [upsert.md](./upsert.md) |
+| @Upsert | Shortcut annotation that inserts an entity when there is no matching row, or updates it if a row already exists with the same primary key. | [upsert.md](./upsert.md) |

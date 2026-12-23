@@ -41,6 +41,7 @@ val request = Request.Builder().url(url).post(body).build()
 - Application interceptors run once per call; network interceptors run once per physical network request (including retries/redirects).
 - Retrofit uses `OkHttpClient` as its default networking layer; supply a custom client via `Retrofit.Builder().client(...)`.
 - Current release: `com.squareup.okhttp3:okhttp:5.5.1` (Android 5.0+ / API 21+, Java 8+). `Response.body` is non-null since OkHttp 5.
+- Adapted: the first snippet is a Kotlin rendering of the README's Java GET example, not an official Kotlin sample.
 - On Android, OkHttp uses AndroidX Startup. If the initializer is disabled in the manifest, call `OkHttp.initialize(applicationContext)` in `Application.onCreate`.
 - Since 5.5.0, Encrypted Client Hello is opt-in, through `DnsOverHttps` or `AndroidDns` (needs Android 17 / API 37). `AndroidDns` queries are not encrypted by default, which weakens the privacy benefit.
 - 5.5.1 blocks 8 compromised eMudhra intermediate certificates (relevant to JVMs and AOSP devices without Google Play services).

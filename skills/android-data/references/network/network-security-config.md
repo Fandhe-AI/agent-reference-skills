@@ -1,6 +1,6 @@
 # Network Security Configuration
 
-Declarative XML configuration (`res/xml/network_security_config.xml`) for customizing trusted CAs, cleartext traffic policy, and certificate pinning without code changes.
+Declarative XML configuration (`res/xml/network_security_config.xml`) for customizing trusted CAs, cleartext traffic policy, certificate pinning, certificate transparency, and Encrypted Client Hello without code changes.
 
 ## Signature / Usage
 

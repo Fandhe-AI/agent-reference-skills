@@ -44,7 +44,7 @@ Automatically backs up an app's shared preferences, internal storage files, and 
 | `android:fullBackupContent` | manifest attribute | — | Points to the `<full-backup-content>` XML used on API 30 and lower. |
 | `<cross-platform-transfer platform="ios">` | XML element (API 36.1+) | — | Rules for cross-platform transfers, inside `<data-extraction-rules>`. |
 | `disableIfNoEncryptionCapabilities` | attribute of `<cloud-backup>` | — | Back up to the cloud only if the backup can be encrypted; device-to-device transfers still run. |
-| `PackageManager.PROPERTY_USE_RESTRICTED_BACKUP_MODE` | manifest `<property>` in `<application>` (API 36+) | — | Set to `false` to opt out of restricted backup mode. |
+| `PackageManager.PROPERTY_USE_RESTRICTED_BACKUP_MODE` | manifest property inside `<application>` (API 36+) | — | Set to `false` to opt out of restricted backup mode. |
 | `domain` | attribute (`root` \| `file` \| `database` \| `sharedpref` \| `external` \| `device_*`) | — | Storage area an `<include>`/`<exclude>` rule applies to. |
 | `<include>` / `<exclude>` | XML element | — | If any `<include>` is present, only matching paths are backed up; `<exclude>` removes paths and takes precedence. |
 | `BackupAgent.onQuotaExceeded(backupDataBytes, quotaBytes)` | method (override) | — | Called when the app's data exceeds the 25 MB quota; no cloud backup occurs until data shrinks below it. |

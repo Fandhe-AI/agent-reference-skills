@@ -43,22 +43,35 @@ Migration test (Room 3.0, `androidx.room3.testing.MigrationTestHelper`):
 class MigrationTest {
     private val TEST_DB = "migration-test"
 
+    private val instrumentation = InstrumentationRegistry.getInstrumentation()
+
     @get:Rule
     val helper = MigrationTestHelper(
-        instrumentation = InstrumentationRegistry.getInstrumentation(),
+        instrumentation = instrumentation,
         databaseClass = MigrationDb::class,
         driver = AndroidSQLiteDriver(),
-        file = InstrumentationRegistry.getInstrumentation().targetContext.getDatabasePath(TEST_DB),
+        file = instrumentation.targetContext.getDatabasePath(TEST_DB),
     )
 
     @Test
     fun migrate1To2() = runTest {
         val connection = helper.createDatabase(1)
-        connection.execSQL(/* insert test data */ "")
+        // Database has schema version 1. Insert some data using SQL queries.
+        // You can't use DAO classes because they expect the latest schema.
+        connection.execSQL("INSERT INTO User (id, name) VALUES (1, 'John Doe')")
         connection.close()
 
-        val migrated = helper.runMigrationsAndValidate(2, listOf(MIGRATION_1_2))
-        migrated.close()
+        // Re-open the database with version 2 and provide MIGRATION_1_2
+        val migratedConnection = helper.runMigrationsAndValidate(2, listOf(MIGRATION_1_2))
+
+        // MigrationTestHelper automatically verifies the schema changes,
+        // but you need to validate that the data was migrated properly.
+        val hasData = migratedConnection.prepare("SELECT COUNT(*) FROM User").use {
+          it.step()
+          it.getLong(0) > 0
+        }
+        assertTrue("Expected data was not migrated", hasData)
+        migratedConnection.close()
     }
 }
 ```
@@ -74,6 +87,7 @@ class MigrationTest {
 - DAOs can be mocked directly in unit tests without instantiating a full database.
 - Android Studio's Database Inspector (4.1+) supports live querying/editing of a running app's Room database.
 - Source: https://developer.android.com/training/data-storage/room/testing-db (retrieved 2026-12-23)
+- Source: https://developer.android.com/training/data-storage/room/migrating-db-versions (retrieved 2026-12-23)
 
 ## Related
 
