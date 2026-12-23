@@ -48,7 +48,7 @@ Console.WriteLine($"Transcription: {transcription}");
 - Consent: when `factory.GetReadyState` returns `NotReady`, show a consent dialog and call `EnsureReadyAsync` only if the user agrees. The snippet above omits the dialog; add it before calling `EnsureReadyAsync`. If the user later removes the model (**Settings > System > AI Components**), `GetReadyState` returns `NotReady` again and the consent and download flow should be repeated.
 - Namespace: `Microsoft.Windows.AI.Speech`. Distinct from the legacy platform Speech Recognition APIs (`Windows.Media.SpeechRecognition`) — this on-device model is a separate, newer API surface; no page for the legacy platform API currently exists in this skill family.
 - Supported hardware: NPU (Copilot+ PC, preinstalled model) and CPU (downloaded on demand); **not supported on GPU**. Hardware selection is automatic — there is no developer/user opt-in.
-- For a good CPU experience, target 4+ physical cores, 3 GHz+ base clock, 32 MB+ L3 cache; see Video Super Resolution's CPU-spec check sample, which applies the same recommended-spec pattern.
+- For a good CPU experience, target 4+ physical cores, 3 GHz+ base clock, 32 MB+ L3 cache.
 - Apps must be packaged as MSIX with the `systemAIModels` capability declared in `Package.appxmanifest`, and `MaxVersionTested` set to a recent Windows version (e.g. `10.0.26226.0`+).
 - Requires Windows 11 version 24H2 (build 26100)+ and Windows App SDK 2.2.2-experimental9 (June 2026 Experimental) or later experimental release (previously documented as WinAppSDK 1.7.1+).
 - Important: the Speech Recognition API is currently experimental and **not supported** for use in production environments. Apps trying out this API should not be published to the Microsoft Store.

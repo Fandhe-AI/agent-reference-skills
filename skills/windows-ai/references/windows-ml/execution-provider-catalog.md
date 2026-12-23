@@ -56,6 +56,8 @@ for provider in providers:
 - Namespace: `Microsoft.Windows.AI.MachineLearning` (WinRT, Windows App SDK). C API equivalents are declared in `WinMLEpCatalog.h` (`WinMLEpCatalogCreate`, `WinMLEpCatalogFindProvider`, `WinMLEpCatalogEnumProviders`, `WinMLEpEnsureReady`).
 - Python must not call `EnsureAndRegisterCertifiedAsync()` / `RegisterCertifiedAsync()` — Python and native ORT environments are separate; register EPs individually via `ort.register_execution_provider_library()`.
 - On first run, `EnsureAndRegisterCertifiedAsync()` can take multiple seconds to minutes depending on network speed and EPs to download.
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/initialize-execution-providers (retrieved 2026-12-23; page updated 2026-12-14)
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/register-execution-providers (retrieved 2026-12-23; page updated 2026-12-14)
 
 ## Related
 

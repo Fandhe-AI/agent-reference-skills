@@ -70,7 +70,7 @@ winml perf -m .\Qwen3-0.6B-Q4_0.gguf --backend cgc -o .\gguf-perf.json
 
 - **Experimental**, not supported for production use. Requires Windows 11 version 24H2 or later, a compatible GPU and driver, and Python 3.11 x64. Windows ML CLI installs its Windows ML Python dependency automatically.
 - Use [validated models](./cgc-backend.md). `winml build` can also build with additional configuration.
-- Both LLM commands report time to first token and generation throughput and save JSON.
+- Both `winml perf` commands above (checkpoint folder and GGUF file) report time to first token and generation throughput and save JSON.
 - Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/getting-started/cgc-setup (retrieved 2026-12-23; page updated 2026-11-20)
 
 ## Related
