@@ -243,7 +243,7 @@ async def main() -> None:
 - One callback handles both modes. `params` is a union of `ElicitRequestFormParams` and `ElicitRequestURLParams`; `isinstance` is the branch.
 - For a URL, you show `params.url` to the user and return the action they chose. Never any `content`.
 - For a form, a real application renders `params.requested_schema` and returns the user's input as `content`. This one always says yes with a canned answer, which is exactly the callback you want in a test.
-- Passing the callback is also the **capability declaration**: it's how the server learns this client can be asked. The other things a client can answer for a server live in **[Client callbacks](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/client/callbacks.md)**.
+- Passing the callback is also the **capability declaration**: it's how the server learns this client can be asked. The other things a client can answer for a server live in **[Client callbacks](../py-client/callbacks.md)**.
 
 #### Try it
 

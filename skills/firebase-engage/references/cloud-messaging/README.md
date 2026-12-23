@@ -8,6 +8,7 @@
 | web-get-started | Web setup: VAPID keys, permission, registration, FID | [web-get-started.md](./web-get-started.md) |
 | web-receive-messages | Foreground and service worker message handling on web | [web-receive-messages.md](./web-receive-messages.md) |
 | manage-tokens | Storing, pruning, and recovering registrations | [manage-tokens.md](./manage-tokens.md) |
+| migrate-tokens-to-fids | Migration from registration tokens to FIDs, multiple senders | [migrate-tokens-to-fids.md](./migrate-tokens-to-fids.md) |
 | send-admin-sdk | Send from Node.js: single, multicast, batch | [send-admin-sdk.md](./send-admin-sdk.md) |
 | send-v1-api | HTTP v1 authorization and send requests | [send-v1-api.md](./send-v1-api.md) |
 | send-v2-api | AndroidConfigV2 (preview) send requests | [send-v2-api.md](./send-v2-api.md) |

@@ -36,7 +36,7 @@ is formatted as:
 
 ## Notes
 
-- Source: https://syncpack.dev/config/format-bugs/ (tag `15.5.0`)
+- Source: https://syncpack.dev/config/format-bugs/ (tag `15.6.0`, retrieved 2026-12-23)
 - Reported by `format --check` as `BugsPropertyIsNotFormatted`
 - Before 15.5.0, any `bugs` object which had a `url` was replaced by the URL alone, losing other properties such as `email`
 - Applies only to the `format` command

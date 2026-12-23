@@ -45,7 +45,7 @@ Specifier types can be used in Version Group configurations to apply rules based
 
 ## Notes
 
-- Source: https://syncpack.dev/reference/specifier-types/ (tag `15.5.0`, retrieved 2026-12-10)
+- Source: https://syncpack.dev/reference/specifier-types/ (tag `15.6.0`, retrieved 2026-12-23)
 - Specifiers such as `>=1.0.0-rc.1 <2.0.0` are parsed as `range-complex` instead of `unsupported` since 15.3.4
 
 ## Related

@@ -88,7 +88,7 @@ server = Server("Provisioner", on_list_tools=list_tools, on_call_tool=call_tool)
 - On the first call `params.input_responses` is `None`, so the guard fires and the handler asks instead of answering.
 - On the retry, the `ElicitResult` the client sent is sitting under the **same key** (`"region"`) that the server used in `input_requests`.
 
-Everything else in that file (the explicit `input_schema`, the hand-built `CallToolResult`) is the ordinary low-level `Server`, covered in **[The low-level Server](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/advanced/low-level-server.md)**. This page only adds the second return type.
+Everything else in that file (the explicit `input_schema`, the hand-built `CallToolResult`) is the ordinary low-level `Server`, covered in **[The low-level Server](../py-advanced/low-level-server.md)**. This page only adds the second return type.
 
 ### Beyond tools
 
@@ -311,7 +311,7 @@ A `request_state` you set yourself (returning `InputRequiredResult` from a tool,
 
 The one thing the SDK cannot pin for you, even when configured, is question identity: it doesn't know which of *your* questions an answer in your state belongs to. If you store answers keyed by question, include your own question identifier in the state and check it on the retry.
 
-The low-level `Server` is the no-batteries tier: unlike `MCPServer`, nothing is sealed until you append the boundary yourself, and your `request_state` crosses the wire exactly as written until you do. The one-line opt-in is shown in **[The low-level Server](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/advanced/low-level-server.md#the-other-handlers)**.
+The low-level `Server` is the no-batteries tier: unlike `MCPServer`, nothing is sealed until you append the boundary yourself, and your `request_state` crosses the wire exactly as written until you do. The one-line opt-in is shown in **[The low-level Server](../py-advanced/low-level-server.md#the-other-handlers)**.
 
 ### A 2026-07-28 result
 

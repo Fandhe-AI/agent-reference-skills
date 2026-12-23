@@ -24,7 +24,7 @@ Required keys per strategy: `name@version`, `version` and `versionsByName` need 
 | `name@version` | Name and version combined in a single string separated by `@` | `"pnpm@7.27.0"` |
 | `name~version` | Name and version stored at separate paths (each pointing to a string value) | `devEngines.runtime.name` + `devEngines.runtime.version` |
 | `version` | Bare version string; the custom type's key is used as the dependency name | `"engines": { "node": "22.11.0" }` |
-| `versionsByName` | Standard dependency object with package names as keys | `{ "pnpm": "10.10.0" }` |
+| `versionsByName` | Standard dependency object with dependency names as keys | `{ "pnpm": "10.10.0" }` |
 
 ## Default Configuration
 
@@ -143,9 +143,10 @@ Here the dependency is reported as `node` because that is the custom type's key.
 - Custom types can be referenced by name in the `--dependency-types` CLI option
 - Custom types work with `dependencyTypes` in Version Groups, Semver Groups, and Dependency Groups
 - Nested paths use dot notation (e.g., `"some.nested.property"`)
-- Source: https://syncpack.dev/config/custom-types/ (tag `15.5.0`)
+- Only two locations have their keys read as [pnpm override keys](../reference/dependency-types.md#pnpm-override-keys), such as `qar@1>zoo`: `pnpm.overrides` in `package.json` and `overrides` in `pnpm-workspace.yaml`. Keys anywhere else are read as dependency names. pnpm 11 and later ignore `pnpm.overrides` in `package.json` and read overrides only from `pnpm-workspace.yaml`, which the default `pnpmOverrides` type reads, so a custom type for `pnpm.overrides` matters only to projects on older pnpm
+- Source: https://syncpack.dev/config/custom-types/ (tag `15.6.0`, retrieved 2026-12-23)
 - A `strategy` which is not one of the four above, or a `name~version` type without a `namePath`, is a configuration error and exits `1`, naming the entry (since 15.3.4; earlier versions crashed)
-- Source inconsistency: the `schema.json` shipped in `syncpack@15.5.0` defines custom types with `additionalProperties: false` and no `source` property, while the 15.5.0 docs document `source`; `syncpack@15.5.0 format --check` accepts a config containing `source: "PnpmWorkspace"` without error (checked 2026-12-10), but IDE validation against `schema.json` may flag it
+- Source inconsistency: the `schema.json` shipped in `syncpack@15.6.0` defines custom types with `additionalProperties: false` and no `source` property, while the 15.6.0 docs document `source`; `syncpack@15.5.0 format --check` accepts a config containing `source: "PnpmWorkspace"` without error (checked 2026-12-10), but IDE validation against `schema.json` may flag it
 - `source: "PnpmWorkspace"` reads the custom type from `pnpm-workspace.yaml` instead of each `package.json`; this is how the built-in `pnpmOverrides` type is defined
 
 ### Reading from pnpm-workspace.yaml

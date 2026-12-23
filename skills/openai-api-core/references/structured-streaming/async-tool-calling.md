@@ -8,7 +8,7 @@ Lets the model continue working after it calls a tool, without waiting for that 
 import OpenAI from "openai";
 
 const client = new OpenAI();
-const model = "gpt-6.2-astra";
+const model = "gpt-6-astra";
 
 const tools = [
   {
@@ -94,6 +94,7 @@ response = await client.responses.create({
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/async-tool-calling (`.md` twin retrieved 2026-12-23).
 - Async tool calling is supported by GPT-6 Astra and later models.
 - Your application still executes the tool; async tools do not move execution to OpenAI or manage your background jobs. This differs from Background mode, which runs response generation asynchronously.
 - The response can contain both the async call and an answer. If other conversation turns happen before the job finishes, update `latest_response_id` to continue from the latest response while keeping the original tool `call_id`. Include the tools and instructions in the continuation request.

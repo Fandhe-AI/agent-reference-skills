@@ -47,10 +47,10 @@ npx @openai/codex-security bulk-scan repositories.csv \
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--workers` | `4` | Concurrent repository scans (not the independent standard-scan workers within each deep scan; configure those via `[deep_scan]`) |
+| `--workers` | `4` | Concurrent repository scans (not the independent standard-scan workers within each deep scan) |
 | `--mode` | — | Mode for rows without their own `mode` |
 | `--max-attempts` | `1` | Retries for temporary repository/scan errors |
-| `--model` / `--effort` | `gpt-5.6-sol` / `xhigh` | Model and reasoning effort (efforts `minimal`, `low`, `medium`, `high`, `xhigh`, `max`; GPT-6.1 Sol requires at least `low`) |
+| `--model` / `--effort` | `gpt-5.6-sol` / `xhigh` | Model and reasoning effort (use an effort supported by your model, provider, and Codex version) |
 | `--provider` | `openai` | `openrouter` (`OPENROUTER_API_KEY`), `fireworks` (`FIREWORKS_API_KEY`), `amazon-bedrock`; each needs an explicit `--model` |
 | `--knowledge-base PATH` | — | Architecture documents, threat models, or security policies shared by every scan (repeatable) |
 | `--scan-prompt-file FILE` / `--post-scan-prompt-file FILE` | — | Shared scan instructions / follow-up run after successful scans and scan errors (not after cancellation or a cost limit); paths resolve from the current directory |
@@ -77,7 +77,6 @@ security-scans/
         └── attempt-1/
             ├── scan-manifest.json
             ├── findings.json
-            ├── coverage.json
             └── report.md
 ```
 
@@ -111,12 +110,13 @@ Requires a Linux Docker host supporting unprivileged user namespace creation. Su
 
 ## Notes
 
-- Set `[deep_scan].max_time_hours` to limit worker execution for each deep scan in a campaign; the `--max-time-hours` flag works with `scan`, not `bulk-scan`. The CLI checks out each pinned revision, scans the selected target, records the result, and removes the temporary checkout.
+- The CLI checks out each pinned revision, scans the selected target, records the result, and removes the temporary checkout. `--recover` retries failed or interrupted attempts in a matching campaign (see cli-reference.md).
 - Interactive discovery requires a terminal and `GH_HOST` for GitHub Enterprise Server; it records the exact default-branch commit per selected repository in `<output-directory>/repositories.csv` and starts no scans until you confirm. For CI, containers, or a prepared list use a CSV inventory. To find a local repository's full commit SHA use `git -C /path/to/repository rev-parse HEAD`.
 - Resuming starts new attempts for eligible unfinished repositories and skips completed scans (including scans with coverage gaps); don't change the repository inventory or scan and follow-up instructions for an existing output directory (the CLI checks the pinned manifest and rejects a different campaign).
 
 - Don't change the repository inventory for an existing output directory — the CLI checks the pinned manifest and rejects a different campaign; use a new output directory when repositories, revisions, scopes, or modes change
 - Results can contain source excerpts and vulnerability details; keep the output directory private, outside scanned repositories, and subject to an appropriate retention policy
+- Updated 2026-12-23. Source: https://learn.chatgpt.com/docs/security/cli/bulk-scans (`.md` twin retrieved 2026-12-23).
 
 ## Related
 

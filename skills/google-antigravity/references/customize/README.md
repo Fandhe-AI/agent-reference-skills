@@ -40,6 +40,8 @@
 | Antigravity CLI settings file, panel, and rendering modes | Where preferences are stored, how they are read and saved, the /config panel, overrides, and rendering modes | [settings-cli.md](./settings-cli.md) |
 | Antigravity CLI configuration options | Options in the /config panel and settings.json: safety, display, editor, conversations, and AI credits | [settings-cli-options.md](./settings-cli-options.md) |
 | Antigravity CLI object settings: permissions, statusLine, title, sandboxProxy, customModelsConfig, gcp, orchestrator, voice | settings.json keys whose values are JSON objects | [settings-cli-object-settings.md](./settings-cli-object-settings.md) |
+| Custom themes: Antigravity App theme plugins | Create, apply, and edit App theme plugins (palettes, syntax, wallpapers) with `/theme` | [themes-app.md](./themes-app.md) |
+| Custom themes: Antigravity CLI color schemes | `/theme` commands, importable formats, native JSON theme keys, live reload, and adaptive mode | [themes-cli.md](./themes-cli.md) |
 | CLI keybindings configuration | Customize CLI keyboard shortcuts by mapping actions to hotkey sequences in keybindings.json | [keybindings.md](./keybindings.md) |
 | Customization discovery | Where rules, skills, agents, plugins, hooks, and MCP servers load from, scan depth, and precedence on name conflicts | [customization-discovery.md](./customization-discovery.md) |
 | Discovery manifests and personal customization folders | JSON manifests (skills.json, rules.json, agents.json, plugins.json) that load customizations from non-standard locations | [discovery-manifests.md](./discovery-manifests.md) |

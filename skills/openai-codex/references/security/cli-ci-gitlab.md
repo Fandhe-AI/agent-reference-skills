@@ -27,7 +27,7 @@ codex-security:
   before_script:
     - apt-get update -qq
     - apt-get install -y -qq --no-install-recommends ca-certificates git python3 ripgrep
-    - npm install --prefix /tmp/codex-security-cli --ignore-scripts --no-audit --no-fund @openai/codex-security@0.1.20
+    - npm install --prefix /tmp/codex-security-cli --ignore-scripts --no-audit --no-fund @openai/codex-security@0.8.1
   script:
     - |
       set -eu
@@ -49,13 +49,14 @@ codex-security:
           --head "$CI_COMMIT_SHA" \
           --auth api-key \
           --output-dir "$RESULTS_DIR" \
+          --fail-on-severity high \
           --json
       scan_exit="$?"
       set -e
       unset codex_security_api_key
 
       case "$scan_exit" in
-        0|1|2) ;;
+        0|1) ;;
         *) exit "$scan_exit" ;;
       esac
 
@@ -105,19 +106,20 @@ Scanner exit codes preserved by the final gate:
 
 | Exit | Meaning |
 |------|---------|
-| `0` | The scan completed with complete coverage and passed its policy. |
+| `0` | The scan completed and passed its policy. |
 | `1` | The scan completed and found an issue at or above the configured threshold. |
-| `2` | The scan had incomplete coverage or an input or runtime error. |
+| `2` | The scan had an input, runtime, target-integrity, or required-output error. |
+| `130` / `143` | The scan was interrupted or terminated. |
 
 Variables:
 
 | Variable | When needed | Default or purpose |
 |----------|-------------|--------------------|
 | `CODEX_SECURITY_API_KEY` | Every scan | Protected, masked, hidden; scope to `codex-security/openai` |
-| `CODEX_SECURITY_VERSION` | CLI upgrade | Pinned to `0.1.20`; retest before changing |
+| `CODEX_SECURITY_VERSION` | CLI upgrade | Pinned to `0.8.1`; retest before changing |
 | `CODEX_SECURITY_FULL_SCAN_DEFAULT_BRANCH` | Default-branch full scans | Explicit opt-in; off by default |
 | `CODEX_SECURITY_SCHEDULED_DEEP_SCAN` | Scheduled deep scans | Explicit opt-in; off by default |
-| `CODEX_SECURITY_DEEP_MAX_TIME_HOURS` | Scheduled deep scans | Required time budget greater than `0` and less than `8` |
+| `CODEX_SECURITY_DEEP_MAX_TIME_MINUTES` | Scheduled deep scans | Required minute budget greater than `0` and less than `480` |
 | `CODEX_SECURITY_DEEP_MAX_COST` | Scheduled deep scans | Required estimated USD cost guardrail greater than `0` |
 | `CODEX_SECURITY_ENABLE_REMEDIATION` | Patch generation | Protected opt-in; off by default |
 | `CODEX_SECURITY_VERIFICATION_COMMAND` | Patch generation | Protected regression test |
@@ -134,16 +136,16 @@ Variables:
 
 - The scan job runs by default only for same-project merge requests between protected branches. Fork pipelines and unprotected merge requests do not receive the scan credential.
 - Masking and hiding a variable do not make untrusted CI code safe. Review every change to `.gitlab-ci.yml` before running a secret-bearing job.
-- The production pipeline (`gitlab.yml`) publishes SARIF first and restores the policy in a separate `codex-security-gate` job. Its report job accepts exit codes `0` and `1`, and `2` only when the scan manifest proves completion, coverage is explicitly `partial`, and a non-empty SARIF report exists; other runtime, configuration, or export failures remain blocking. That example temporarily allows exit `2` while calibrating partial coverage; remove that allowance when incomplete coverage must block the pipeline. The scan-only example above performs no coverage check: its report job records `0`/`1`/`2` in `scan-exit-code.txt` and exits `0`, and `codex-security-gate` then fails the pipeline for `1` or `2`.
-- Expected job artifacts: `scan-manifest.json`, `findings.json`, `coverage.json`, `results.sarif`, `scan-exit-code.txt`. Restrict artifact access because results can contain vulnerable source snippets.
+- The pipeline publishes SARIF first and restores the policy in a separate `codex-security-gate` job. The report job exports findings only after exit codes `0` and `1`; any other code or an export failure blocks the pipeline. The example fails the gate on high and critical findings (`--fail-on-severity high`); for report-only scans remove it.
+- Expected job artifacts: `results/scan-manifest.json`, `results/findings.json`, `results/report.md`, `results.sarif`, `scan-exit-code.txt`. Read `scan.scope` and `scan.review.excludedPaths` in the manifest. Restrict artifact access because results can contain vulnerable source snippets.
 - Default-branch scans create project vulnerability records; merge request findings appear only in the pipeline Security tab or merge request security widget.
 - A completed diff scan applies only to that change and does not show the entire repository is clean.
-- The CLI is pinned to `@openai/codex-security` `0.1.20`; retest authentication, artifacts, SARIF ingestion, and policy gating before changing the pin. `--max-cost` is an estimated cost guardrail, not a hard billing cap.
+- The example pins `@openai/codex-security` to `0.8.1` (npm `latest` was 0.16.0 on 2026-12-23; the page was not verified against that release); retest authentication, artifacts, SARIF ingestion, and policy gating before changing the pin. `--max-cost` is an estimated cost guardrail, not a hard billing cap.
 - The pipeline manages `CODEX_SECURITY_BIN`, `CODEX_SECURITY_EFFORT`, `CODEX_SECURITY_MODE`, `CODEX_SECURITY_STATE_DIR`, and `CODEX_SECURITY_TARGET`; do not configure them as project variables.
-- Verified remediation is optional and runs only for protected default-branch pipelines. It requires complete coverage and a `high` or `critical` finding, confirms the regression test fails before patching, rejects changes to CI, credential, binary, or other protected files, and uses `verify-fix` (`fixed`, `still_vulnerable`, `inconclusive`); a patch is published only for `fixed`. The regression test must exit `1` before the fix and `0` afterward.
+- Verified remediation is optional and runs only for protected default-branch pipelines. It requires a completed scan manifest for the current revision and a `high` or `critical` finding, confirms the regression test fails before patching, rejects changes to CI, credential, binary, or other protected files, and uses `verify-fix` (`fixed`, `still_vulnerable`, `inconclusive`); a patch is published only for `fixed`. The regression test must exit `1` before the fix and `0` afterward.
 - Draft merge request publishing uses a Developer project access token (`api` and `write_repository` scopes) as protected, masked, hidden `GITLAB_REMEDIATION_TOKEN` scoped to the `codex-security/publish` environment. Do not substitute `CI_JOB_TOKEN`. It creates a `codex-security/fix-<finding-hash>` branch, reuses an existing open draft, and never merges automatically. Keep `CODEX_SECURITY_MR_TEST_COMMAND` unprotected.
 - Remediation and publishing run before the final policy gate, so a verified draft merge request can be produced even when the gate later fails the pipeline.
-- Source: https://learn.chatgpt.com/docs/security/cli/ci/gitlab (retrieved 2026-10).
+- Updated 2026-12-23. Source: https://learn.chatgpt.com/docs/security/cli/ci/gitlab (`.md` twin retrieved 2026-12-23).
 
 ## Related
 

@@ -24,7 +24,7 @@ Set `pinVersion` to the desired version specifier string.
 | Property | Required | Description |
 |----------|----------|-------------|
 | `pinVersion` | Yes | The version specifier to enforce. Can be any value supported by a package manager (e.g., `"18.14.2"`, `"^18.0.0"`, `"latest"`). |
-| `dependencies` | No | Array of dependency names (exact or glob patterns). Omitting matches every dependency. |
+| `dependencies` | No | Array of dependency names (exact or glob patterns). Omitting matches every dependency except scoped overrides. |
 | `dependencyTypes` | No | Restricts to specific `package.json` locations. Supports negation. Omitting matches all locations. |
 | `specifierTypes` | No | Filters by version specifier format. Supports negation. Omitting matches all. |
 | `label` | No | Display name in syncpack output. Defaults to `"Version Group N"`. |
@@ -74,3 +74,5 @@ Negation example: `["!dev", "!prod"]`
 
 - `pinVersion` accepts any package manager-supported specifier, not only exact versions. You can pin to ranges like `"^18.0.0"` or tags like `"latest"`.
 - Local packages cannot be pinned; syncpack will flag `RefuseToPinLocal`.
+- A [scoped override](../reference/dependency-types.md#pnpm-override-keys) such as `qar@1>zoo` is only selected by a `dependencies` pattern that matches its key, such as `"qar@1>zoo"` or `"**>zoo"`; omitting `dependencies`, or naming only `zoo`, leaves it out (15.6.0)
+- Source: https://syncpack.dev/version-groups/pinned/ (tag `15.6.0`, retrieved 2026-12-23)

@@ -103,7 +103,7 @@ Exception handlers need the same rename: the SDK now raises `httpx2` exceptions 
 
 Retry and error-classification logic keyed to HTTP status codes needs a look too: through the SDK's client, timeouts and non-2xx responses surface as `MCPError` with JSON-RPC codes, not `408`s or `httpx.HTTPStatusError` — see the client request timeouts section (`REQUEST_TIMEOUT`, `-32001`) under [Clients](./migration-2.md#clients) and [Streamable HTTP: non-2xx responses now surface as per-request JSON-RPC errors](./migration-2.md#streamable-http-non-2xx-responses-now-surface-as-per-request-json-rpc-errors).
 
-The SDK's own auth providers made the same move: `OAuthClientProvider`, `ClientCredentialsOAuthProvider`, `PrivateKeyJWTOAuthProvider`, and `IdentityAssertionOAuthProvider` now subclass `httpx2.Auth` (v1: `httpx.Auth`), so the client you attach one to must be an `httpx2.AsyncClient`. Unlike the silent `http_client` degradation, this direction fails loudly at construction: `httpx.AsyncClient(auth=provider)` raises `TypeError: Invalid "auth" argument`. See [OAuth clients](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/client/oauth-clients.md) for the `httpx2.AsyncClient(auth=...)` wiring.
+The SDK's own auth providers made the same move: `OAuthClientProvider`, `ClientCredentialsOAuthProvider`, `PrivateKeyJWTOAuthProvider`, and `IdentityAssertionOAuthProvider` now subclass `httpx2.Auth` (v1: `httpx.Auth`), so the client you attach one to must be an `httpx2.AsyncClient`. Unlike the silent `http_client` degradation, this direction fails loudly at construction: `httpx.AsyncClient(auth=provider)` raises `TypeError: Invalid "auth" argument`. See [OAuth clients](../py-client/oauth-clients.md) for the `httpx2.AsyncClient(auth=...)` wiring.
 
 The client also identifies itself differently: the default User-Agent is now `python-httpx2/<version>`, and log lines come from the `httpx2` and `httpcore2.*` loggers, so a `logging.getLogger("httpx")` or `logging.getLogger("httpcore")` suppression no longer matches anything — target `logging.getLogger("httpx2")` and `logging.getLogger("httpcore2")` instead. Telemetry integrations keyed to the `httpx` module (such as OpenTelemetry's httpx instrumentation) stop seeing the SDK's traffic as well.
 
@@ -496,7 +496,7 @@ app = Starlette(routes=[Mount("/", app=mcp.streamable_http_app(json_response=Tru
 
 Without `lifespan=lifespan` the app starts but every request to the mounted path fails with `RuntimeError: Task group is not initialized. Make sure to use run().` — `mcp.session_manager` is the same public property v1's `FastMCP.session_manager` was, and it still exists only after `streamable_http_app()` has been called, so build the routes at module level and touch the manager only inside the lifespan.
 
-**Note:** DNS rebinding protection is automatically enabled when `host` is `127.0.0.1`, `localhost`, or `::1` and no `transport_security` is passed. This now happens in `sse_app()` and `streamable_http_app()` instead of the constructor, and because those default to `host="127.0.0.1"`, a mounted app has protection on until you configure it. The auto-allowlist entries are `host:port` patterns (`127.0.0.1:*`, `localhost:*`, `[::1]:*`), so a request whose `Host` header carries no port (some in-process test clients send a bare `Host: localhost`) is rejected with `421 Invalid Host header`. To serve a real hostname, pass `transport_security=TransportSecuritySettings(allowed_hosts=[...], allowed_origins=[...])` (from `mcp.server.transport_security`); [Deploy & scale](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/deploy.md) and [Troubleshooting](./troubleshooting.md) cover the allowlist and the `421` in detail.
+**Note:** DNS rebinding protection is automatically enabled when `host` is `127.0.0.1`, `localhost`, or `::1` and no `transport_security` is passed. This now happens in `sse_app()` and `streamable_http_app()` instead of the constructor, and because those default to `host="127.0.0.1"`, a mounted app has protection on until you configure it. The auto-allowlist entries are `host:port` patterns (`127.0.0.1:*`, `localhost:*`, `[::1]:*`), so a request whose `Host` header carries no port (some in-process test clients send a bare `Host: localhost`) is rejected with `421 Invalid Host header`. To serve a real hostname, pass `transport_security=TransportSecuritySettings(allowed_hosts=[...], allowed_origins=[...])` (from `mcp.server.transport_security`); [Deploy & scale](../py-run/deploy.md) and [Troubleshooting](./troubleshooting.md) cover the allowlist and the `421` in detail.
 
 `Settings` (what `mcp.settings` holds) now has only the constructor-owned fields: `debug`, `log_level`, the `warn_on_duplicate_*` flags, `dependencies`, `lifespan`, and `auth`. If you were mutating transport values via `mcp.settings` after construction (e.g. `mcp.settings.port = 9000`), pass them to `run()` / `sse_app()` / `streamable_http_app()` instead: assigning a removed field now raises `ValueError: "Settings" object has no field "port"`. `settings.lifespan` is read once, at construction, so reassigning it afterwards has no effect.
 
@@ -573,7 +573,7 @@ If you call `MCPServer.call_tool()` directly, read `.content` and `.structured_c
 
 #### `MCPServer.get_prompt()` and `read_resource()` may return `InputRequiredResult`
 
-Like `call_tool()` above, `MCPServer.get_prompt()` now returns `GetPromptResult | InputRequiredResult` and `MCPServer.read_resource()` returns `Iterable[ReadResourceContents] | InputRequiredResult`: at 2026-07-28 an `@mcp.prompt()` function or an `@mcp.resource()` template function may answer with an `InputRequiredResult` to request client input first (see [Multi-round-trip requests](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/handlers/multi-round-trip.md)). If you call these methods directly, narrow with `isinstance` (or `assert not isinstance(result, InputRequiredResult)` when your prompt and resource functions never return one). `Prompt.render()` and `ResourceTemplate.create_resource()` carry the same union.
+Like `call_tool()` above, `MCPServer.get_prompt()` now returns `GetPromptResult | InputRequiredResult` and `MCPServer.read_resource()` returns `Iterable[ReadResourceContents] | InputRequiredResult`: at 2026-07-28 an `@mcp.prompt()` function or an `@mcp.resource()` template function may answer with an `InputRequiredResult` to request client input first (see [Multi-round-trip requests](../py-handlers/multi-round-trip.md)). If you call these methods directly, narrow with `isinstance` (or `assert not isinstance(result, InputRequiredResult)` when your prompt and resource functions never return one). `Prompt.render()` and `ResourceTemplate.create_resource()` carry the same union.
 
 `ctx.read_resource()` inside a handler is unchanged: it still returns content, and raises `RuntimeError` if the resource requests input.
 
@@ -665,7 +665,7 @@ async def recent_notes(ctx: Context, limit: int = 10) -> str: ...
 
 Such a resource is advertised by `resources/templates/list` rather than `resources/list`.
 
-See [URI templates](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/servers/uri-templates.md) for the full template syntax, security configuration, and filesystem safety utilities.
+See [URI templates](../py-servers/uri-templates.md) for the full template syntax, security configuration, and filesystem safety utilities.
 
 #### `MCPServer`'s `Context` logging: `message` renamed to `data`, `extra` removed
 
@@ -686,7 +686,7 @@ await ctx.log(level="info", data="hello")
 
 Positional calls (`await ctx.info("hello")`) are unaffected.
 
-These helpers are themselves deprecated by [SEP-2577](./migration-3.md#roots-sampling-and-logging-methods-deprecated-sep-2577) and emit `mcp.MCPDeprecationWarning` on every call, so treat the rename as a keep-it-working fix rather than a migration target: nothing in-protocol replaces pushing log messages to the client, so log with the standard `logging` module instead (see [Logging](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/handlers/logging.md)) and use `ctx.report_progress()` for progress the client should see.
+These helpers are themselves deprecated by [SEP-2577](./migration-3.md#roots-sampling-and-logging-methods-deprecated-sep-2577) and emit `mcp.MCPDeprecationWarning` on every call, so treat the rename as a keep-it-working fix rather than a migration target: nothing in-protocol replaces pushing log messages to the client, so log with the standard `logging` module instead (see [Logging](../py-handlers/logging.md)) and use `ctx.report_progress()` for progress the client should see.
 
 #### `Context.client_id` removed
 
@@ -740,7 +740,7 @@ A schema-mismatched *accepted* answer also fails differently: the call now raise
 
 #### `isinstance()` checks against `ElicitationResult` raise `TypeError`
 
-`ElicitationResult` is now a `TypeAliasType` instead of a plain union, so `ElicitationResult[Confirm]` works as an annotation (resolver dependency injection consumes it that way - see [Dependencies](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/handlers/dependencies.md)). The members are unchanged: `AcceptedElicitation[T] | DeclinedElicitation | CancelledElicitation`.
+`ElicitationResult` is now a `TypeAliasType` instead of a plain union, so `ElicitationResult[Confirm]` works as an annotation (resolver dependency injection consumes it that way - see [Dependencies](../py-handlers/dependencies.md)). The members are unchanged: `AcceptedElicitation[T] | DeclinedElicitation | CancelledElicitation`.
 
 The one behavioral change: a runtime `isinstance(result, ElicitationResult)` now raises `TypeError`. Check against the member classes directly instead:
 ```python
