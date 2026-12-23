@@ -3,6 +3,7 @@
 | Name | Description | Path |
 |------|-------------|------|
 | Compact Agent Context with prepareStep | Prune an agent's message history between steps by returning a new `messages` array from `prepareStep` (`pruneMessages`). | [agent-context-compaction.md](./agent-context-compaction.md) |
+| Compact Agent Context with Summaries | Replace older messages with a summary inside `prepareStep` using `tokenUsage`, `splitMessages`, `createSummaryMessage` and `validateModelMessages`. | [agent-context-compaction-with-summaries.md](./agent-context-compaction-with-summaries.md) |
 | Add Agent Skills to a ToolLoopAgent (loadSkill tool) | Discover `SKILL.md` folders at startup, list them in the instructions, and load a skill's body on demand with a `loadSkill` tool. | [agent-skills-load-skill-tool.md](./agent-skills-load-skill-tool.md) |
 | API Server: Express | Stream `streamText` output from an Express route using `pipeUIMessageStreamToResponse`, with custom data parts or a plain text stream. | [api-server-express.md](./api-server-express.md) |
 | API Server: Fastify | Send `streamText` output from a Fastify route by converting it with `toUIMessageStream` and passing the stream to `reply.send`. | [api-server-fastify.md](./api-server-fastify.md) |

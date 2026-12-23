@@ -62,8 +62,15 @@ const result = streamText({
 `prompt-cache-misses-with-stored-messages`: the conversation history is loaded from a database that does not keep the key order of JSON objects, and the first request of the next turn reads fewer tokens from the cache than expected when the previous turn had tool calls (visible in `usage.inputTokenDetails.cacheReadTokens`; no error is thrown).
 
 - Cause: providers such as OpenAI and Anthropic only read from the prompt cache when the start of a request is identical to an earlier request, and tool call inputs and JSON tool results are objects. Postgres `jsonb` "does not preserve the order of object keys" ([PostgreSQL documentation](https://www.postgresql.org/docs/current/datatype-json.html)); a DynamoDB map is "an unordered collection of name-value pairs" ([DynamoDB documentation](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html#HowItWorks.DataTypes.Document.Map)). After a round trip through such a store, a tool call or tool result can come back with its keys in another order, so the request text changes (for example `"arguments":"{\"query\":\"stackable mugs\",\"limit\":2}"` in turn 1 versus `"arguments":"{\"limit\":2,\"query\":\"stackable mugs\"}"` in turn 2 of an OpenAI Responses API request).
-- Solution 1 (preferred): store messages in a type that keeps the key order. In Postgres, use `json` or `text` instead of `jsonb`; in DynamoDB, store the serialized message as a string instead of a map. If you need `jsonb`, for example to index or query the stored messages, use solution 2.
-- Solution 2: sort the keys of tool call inputs and JSON tool results in a language model middleware so the request text is the same for every key order:
+- Solution 1 (preferred): store messages in a type that keeps the key order, so the model sees tool calls and results in their original key order. In Postgres, use `json` or `text` instead of `jsonb`; in DynamoDB, store the serialized message as a string instead of a map. You can still index and query a `json` column in Postgres through an expression index on `body::jsonb`; use the cast in the filter and read the original `body` column when loading the conversation (casting an existing `jsonb` value back to `json` cannot recover the original key order):
+
+```sql
+CREATE INDEX messages_body_idx ON messages USING gin ((body::jsonb));
+
+SELECT body FROM messages WHERE body::jsonb @> '{"role":"tool"}';
+```
+
+- Solution 2: if you cannot change how you store messages, sort keys in a language model middleware, applied on every request (including the first time a tool call or result is sent back to the model). Read the tradeoffs below before sorting tool call inputs:
 
 ```ts
 import type { LanguageModelMiddleware } from 'ai';
@@ -139,7 +146,7 @@ const model = wrapLanguageModel({
 });
 ```
 
-Sorting changes the key order that the model sees in its earlier tool calls, and models can repeat that order when they write later tool calls. If the input schema of a tool depends on key order, for example a `reasoning` property that the model should write before the other properties, change the storage type instead (see the [measurements in the GitHub issue](https://github.com/vercel/ai/issues/25698#issuecomment-7360200729)). Conversations that are in progress when you add the middleware miss the cache once, because their earlier requests were sent with the unsorted keys.
+Sorting tool call inputs can change the answers you get: models can copy the order of earlier calls and [write a `result` before working through the `steps`](https://github.com/vercel/ai/issues/25698#issuecomment-7360200729), and even with `strict: true` [an Anthropic user reported incorrect field values](https://github.com/vercel/ai/issues/25698#issuecomment-7426888762) when the key order in the history differed from the schema. Sorting inputs can also reduce cache hits between steps of the same turn, because [OpenAI can cache a tool call as the model generates it](https://github.com/vercel/ai/issues/25698#issuecomment-7355683577) and cannot reuse those tokens if the arguments are sent back in a different order. The example sorts both tool call inputs and JSON tool results; if you already preserve the order of tool call inputs, omit the `message.role === 'assistant'` block to sort only the results (sorting results alone cannot prevent a cache miss if the input keys also change order). If you add the middleware to a conversation in progress, the first request can miss the cache where the key order changes.
 
 Finding where the prompt changes: compare the last request of one turn with the first request of the next turn. The `include` option keeps the request body of each step in the result:
 
@@ -203,7 +210,7 @@ When the history is intact, the two request bodies first differ where the new me
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/troubleshooting/prompt-cache-misses-with-stored-messages (new in 7.1.4) and https://ai-sdk.dev/docs/troubleshooting/missing-tool-results-error (ai@7.1.4, retrieved 2026-12-10).
+- Source: https://ai-sdk.dev/docs/troubleshooting/prompt-cache-misses-with-stored-messages (new in 7.1.4; ai@7.1.19, retrieved 2026-12-24) and https://ai-sdk.dev/docs/troubleshooting/missing-tool-results-error (ai@7.1.4, retrieved 2026-12-10).
 - `prompt-cache-misses-with-stored-messages` (7.1.4): the code is copied verbatim from the official page, including `stepCountIs` (the stop-condition helper used elsewhere in this skill is `isStepCount`; `ai` 7.1.4 still exports both names). `specificationVersion: 'v4'` and the `include.requestBody` option match the `ai` 7.1.4 `.d.ts`; the model ID `gpt-6-luna` is transcribed as published.
 - `missing-tool-results-error` (7.1.4): the official examples now use `input` on the `tool-call` part and `output: { type: 'text', value: ... }` on the `tool-result` part (previously `args` / `result`); the row text above is unchanged because it carries no code.
 - Several rows reference removed or older APIs (for example the stream data protocol of SDK `3.0.20`, `LanguageModelV1`, `StreamingTextResponse`, `unsupported-model-version` for AI SDK 5); they are kept because the official page remains in the 7.1.4 documentation.
