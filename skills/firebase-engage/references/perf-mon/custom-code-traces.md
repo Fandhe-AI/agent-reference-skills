@@ -14,7 +14,7 @@ import { trace } from "firebase/performance";
 const t = trace(perf, "CUSTOM_TRACE_NAME");
 t.start();
 
-// Code that you want to trace 
+// Code that you want to trace
 // ...
 
 t.stop();
@@ -47,7 +47,7 @@ const performance = window.performance;
 
 performance.mark("measurementStart");
 
-// Code that you want to trace 
+// Code that you want to trace
 // ...
 
 performance.mark("measurementStop");
