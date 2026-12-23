@@ -73,7 +73,7 @@ await db.select().from(...);
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `database` | `string` | Required. Aurora database name |
+| `database` | `string` | Aurora database name. Required by `drizzle-orm/aws-data-api/pg` (AWS SDK); not required by `drizzle-orm/postgres/aurora` |
 | `secretArn` | `string` | Required. ARN of the Secrets Manager secret with DB credentials |
 | `resourceArn` | `string` | Required. ARN of the Aurora Serverless cluster |
 

@@ -53,6 +53,8 @@ await db.$cache.invalidate({ tables: ["usersTable", "postsTable"] });
 await db.$cache.invalidate({ tags: ["custom_key", "custom_key1"] });
 ```
 
+Relational-query caching, including the effect of `global: true` on relational queries, applies to rc.5 only: rc.4 and earlier do not cache relational queries.
+
 Relational queries use the same cache; set `withCache` in the root config of `findMany` or `findFirst`. With `global: false` (default), pass `withCache: true`:
 
 ```ts

@@ -64,7 +64,9 @@ await db.$replica.select().from(usersTable)
 - `db.$primary` is deprecated. It returns the primary instance, and `db` already sends every query to the primary.
 - A replica is picked each time you access `db.$replica`; a custom selection function (3rd argument) is called on each access.
 - The six dialect pages describe the same behavior; import `withReplicas` from the dialect's `drizzle-orm/<dialect>-core` entry (`pg-core`, `mysql-core`, `sqlite-core`, `singlestore-core`, `cockroach-core`, `mssql-core`).
+- Migration (rc.4 → rc.5): with `withReplicas()`, every query goes to the primary by default and reads opt in to a replica with `db.$replica`; before rc.5, reads such as `select()` were routed to a replica.
 - Migration (v0 → v1): 0.x routed reads to a replica automatically; this changed in 1.0.0-rc.5.
+- Source: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc5 and https://orm.drizzle.team/docs/v0-v1-changes (docs repo commit 55f7f9e, retrieved 2026-11-14)
 - Source: https://orm.drizzle.team/docs/read-replicas (docs repo commit db7f140, retrieved 2026-12-24; transcribed from pg/read-replicas.mdx)
 
 ## Related
