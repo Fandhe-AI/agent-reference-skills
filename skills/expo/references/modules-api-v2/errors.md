@@ -69,7 +69,7 @@ try {
 | Asynchronous function | Rejects the promise. In Swift, wrong arguments reject too; in Kotlin, some argument errors (such as wrong count) throw instead. |
 | Canceled Kotlin coroutine | Rejects with `ERR_CANCELED`. |
 | Kotlin `CodedException` without a code | `ERR_` plus the class name in upper snake case without `Exception`. Other `Throwable`s use the full class name. |
-| Swift `Exception` without a code | `ERR_` plus the class name without `Exception` / `Error`. Other Swift errors have no `code` unless they conform to `JavaScriptThrowable`. |
+| Swift `Exception` without a code | `ERR_` plus the class name in upper snake case without a trailing `Exception` or `Error`. Other Swift errors have no `code` unless they conform to `JavaScriptThrowable`. |
 
 ## Notes
 

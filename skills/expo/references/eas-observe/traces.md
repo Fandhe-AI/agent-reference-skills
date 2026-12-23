@@ -48,6 +48,21 @@ await Observe.withSpan('checkout', async checkout => {
 });
 ```
 
+### View traces from the CLI
+
+```sh
+# List span names with counts
+eas observe:traces
+
+# List individual spans with one name
+eas observe:traces --name checkout
+
+# Show every span of one trace as a tree
+eas observe:trace <trace-id>
+```
+
+`observe:traces` also filters with flags such as `--status` and `--min-duration` (milliseconds); run `eas observe:traces --help` for the rest. `eas observe:session` shows spans in the timeline of a session. In the dashboard, open **Observe > Traces**.
+
 ## Options / Props
 
 | API | Description |

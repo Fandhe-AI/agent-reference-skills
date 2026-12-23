@@ -207,7 +207,7 @@ npx expo run:ios
 
 ## Notes
 
-- Kotlin uses `commit()` and a `get()` property for preferences because `androidContext` is not available during construction.
+- Kotlin uses a `get()` property for preferences because `androidContext` is not available during construction.
 - Passing a string that isn't a `Theme` value from JavaScript throws.
 - Source: https://docs.expo.dev/modules/v2/tutorials/native-module/ (docs/pages/modules/v2/tutorials/native-module.mdx at main commit 6c77f16, retrieved 2026-12-23).
 

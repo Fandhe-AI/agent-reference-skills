@@ -102,8 +102,20 @@ Install the Expo plugin for Claude Code (`claude plugin install expo@claude-plug
 | `observe:feedback:set-status <id> <status>` | Set `new`, `reviewed`, or `done` (`--notes`) |
 | `observe:event <id>` | One metric, event, or error |
 | `observe:versions` | App versions, builds, and updates |
+| `observe:traces` | Span names and kinds with counts, or individual spans with `--all-spans` or a span filter such as `--name`, `--status`, `--min-duration` (ms) |
+| `observe:trace <trace-id>` | Every span of one trace as a tree |
 
-Common flags: `--platform android\|ios`, `--days`, `--start` / `--end`, `--environment`, `--project-id`, `--json` (implies `--non-interactive`), `--app-version`, `--build-number`, `--update-id`, `--after <cursor>`. Default range: last 60 days.
+Common flags (most commands): `--platform android\|ios`, `--days`, `--start` / `--end` (not with `--days`), `--environment`, `--project-id`, `--json` (implies `--non-interactive`), `--non-interactive`. Default range: last 60 days. Exceptions:
+
+- `observe:session` has no `--platform`.
+- `observe:event`, `observe:trace`, `observe:feedback:view`, and `observe:feedback:set-status` accept, of these flags, only `--project-id`, `--json`, and `--non-interactive`.
+
+Filters and pagination exist only on some commands:
+
+| Flags | Commands |
+| --- | --- |
+| `--app-version`, `--build-number`, `--update-id` | `observe:metrics`, `observe:routes`, `observe:events`, `observe:errors`, `observe:feedback`, `observe:traces` |
+| `--limit`, `--after <cursor>` | `observe:metrics`, `observe:routes`, `observe:events`, `observe:errors` (needs `--fingerprint`), `observe:feedback` (needs a feedback ID, `--all-reports`, or a report filter), `observe:traces` |
 
 Startup metric names: `tti`, `ttr`, `cold_launch`, `warm_launch`, `bundle_load`, `update_download`. Navigation names (SDK 56+): `nav_cold_ttr`, `nav_warm_ttr`, `nav_tti`.
 
@@ -113,9 +125,11 @@ Startup metric names: `tti`, `ttr`, `cold_launch`, `warm_launch`, `bundle_load`,
 - `observe:feedback*` needs EAS CLI 28.5.0 or later. Some data depends on the plan.
 - The Expo MCP Server tools are read-only, sign in with OAuth at `https://mcp.expo.dev/mcp`, count toward Expo MCP Server usage, and have no tool that lists errors. Review third-party plugins and skills before installing them.
 - Source: https://docs.expo.dev/eas/observe/eas-cli/ (docs/pages/eas/observe/eas-cli.mdx at main commit 6c77f16, retrieved 2026-12-23).
+- `observe:traces` / `observe:trace`: see [Traces](./traces.md). Their flags and the per-command flag lists were checked against `oclif.manifest.json` of eas-cli 28.5.0.
 - Source: https://docs.expo.dev/eas/observe/ai-agents/ (docs/pages/eas/observe/ai-agents.mdx at main commit 6c77f16, retrieved 2026-12-23).
 
 ## Related
 
 - [Feedback](./feedback.md)
+- [Traces](./traces.md)
 - [EAS CLI reference](../eas-submit-workflows/eas-cli.md)
