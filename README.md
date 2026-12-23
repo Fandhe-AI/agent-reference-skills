@@ -164,7 +164,7 @@ Claude Code 系 6 スキルは code.claude.com、Claude API 系 6 スキルは p
 | [anthropic-managed-agents](skills/anthropic-managed-agents/) | Claude Managed Agents (beta) — agents / sessions, environments / vaults, deployments / webhooks / dreams |
 | [anthropic-admin-platform](skills/anthropic-admin-platform/) | Claude API 管理 — Admin API, Compliance API, organization / workspace / API キー管理 |
 | [anthropic-prompt-eval](skills/anthropic-prompt-eval/) | Claude プロンプト・評価 — prompt engineering, モデル別プロンプティング, evals / grading, guardrails, ユースケース |
-| [anthropic-models-sdks](skills/anthropic-models-sdks/) | Claude モデル・SDK — モデル選択 / model ID, pricing / deprecation, SDK 7 言語, Claude API 用 CLI (ant) |
+| [anthropic-models-sdks](skills/anthropic-models-sdks/) | Claude モデル・SDK — モデル選択 / model ID, pricing / deprecation, SDK 8 言語 (Rust は beta), Claude API 用 CLI (ant) |
 
 ### OpenAI プラットフォーム
 
@@ -188,7 +188,7 @@ opencode-usage は OpenCode 本体の利用（設定・権限・セッション�
 | スキル | 説明 |
 | -------- | ------ |
 | [opencode-usage](skills/opencode-usage/) | OpenCode v2 — opencode.jsonc 設定, AGENTS.md instructions, permissions / policies, snapshots / compaction, V1 移行 |
-| [opencode-build](skills/opencode-build/) | OpenCode v2 拡張開発 — server plugin hooks / transforms / ctx API / RPC, @opencode/client, @opencode/sdk (workerd), TUI / GUI plugin (Desktop / Web), Effect 版, server HTTP API (openapi.json / session / PTY), V1 プラグイン移行 |
+| [opencode-build](skills/opencode-build/) | OpenCode v2 拡張開発 — server plugin hooks / transforms / ctx API / RPC, @opencode/client, @opencode/sdk (workerd), TUI / GUI plugin (Desktop), Effect 版, server HTTP API (openapi.json / session / PTY), V1 プラグイン移行 |
 | [opencode-console](skills/opencode-console/) | OpenCode Console — Inference / Providers API, API keys・service accounts, OpenCode Go, workspace (SSO / SCIM / budgets / billing), harnesses |
 
 ### Google プラットフォーム
@@ -286,7 +286,7 @@ react-native / expo / flutter / kotlin-multiplatform のネイティブ側 API �
 | [flutter](skills/flutter/) | Flutter 3.50 — Widget / BuildContext, Sliver, Material / Cupertino, flutter CLI, pubspec.yaml, platform channels / dart:ffi, Flutter Web |
 | [kotlin-multiplatform](skills/kotlin-multiplatform/) | Kotlin Multiplatform / Compose Multiplatform — expect/actual, source set, Compose Resources, Compose for iOS / Desktop / Web, iOS 統合 |
 | [tauri](skills/tauri/) | Tauri v2 — Rust + WebView, tauri.conf.json, command / invoke, capabilities / permissions, @tauri-apps/api, 公式プラグイン, 署名・配布 |
-| [electron](skills/electron/) | Electron v44 — main / renderer / preload, ipcMain / contextBridge, BrowserWindow / WebContentsView, Electron Forge, autoUpdater, code signing |
+| [electron](skills/electron/) | Electron v45 — main / renderer / preload, ipcMain / contextBridge, BrowserWindow / WebContentsView, Electron Forge, autoUpdater, code signing |
 
 ### ビルド / テスト / 品質
 

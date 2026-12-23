@@ -3,7 +3,7 @@
 対象スキルを作成・更新・レビューする前に読むこと。常時ロードされない。索引は [README.md](./README.md)。
 
 - `firebase-*` ファミリー（4 スキル）は `firebase.google.com/docs` を製品で分けて収録する: `firebase-auth-ai`（Authentication / App Check / AI Logic / Extensions の基本）・`firebase-data`（Cloud Firestore / Realtime Database / Cloud Storage / SQL Connect / Security Rules）・`firebase-hosting-functions`（Cloud Functions 2nd gen / Hosting / App Hosting / Emulator Suite / Firebase CLI / プロジェクト管理 / SDK の導入）・`firebase-engage`（Cloud Messaging / Remote Config / Crashlytics / Analytics / Performance Monitoring / App Distribution / A/B Testing / In-App Messaging / Test Lab / AdMob 連携）
-- 対象は Web（JavaScript / TypeScript）・Node.js・言語に依存しない内容。Apple / Android / Flutter / Unity / C++ のコード例は転記しない
+- 対象は Web（JavaScript / TypeScript）・Node.js・言語に依存しない内容。Apple / Android / Flutter / Unity / C++ と、Node.js 以外のサーバー言語のコード例は原則として転記しない（例外と詳細は各 SKILL.md の対象外の節）
 - 公式ページにタグが無いため、取得日 2026-12-23 と SDK の版（`firebase` 13.5.1 / `firebase-admin` 14.7.0 / `firebase-functions` 7.4.1 / `firebase-tools` 16.0.1）で pin する
 - Google Cloud 側の設定・運用は `gcp-*`（Firestore のサーバー側は `gcp-databases-nosql`、バケットは `gcp-storage`、Cloud Run functions は `gcp-run`、Identity Platform は `gcp-security`）、Gemini API の直接利用は `google-gemini-api` の担当
 
