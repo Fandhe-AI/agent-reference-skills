@@ -43,15 +43,7 @@ Observe.reportError(error, {
 
 ### Source maps for builds and updates
 
-```json eas.json
-{
-  "build": {
-    "production": {
-      "uploadSourceMaps": true
-    }
-  }
-}
-```
+Set `"uploadSourceMaps": true` on the build profile in `eas.json` for builds, and for updates:
 
 ```sh
 eas update --upload-source-maps

@@ -68,31 +68,7 @@ export default function App() {
 }
 ```
 
-Static configuration wraps the element in a provider:
-
-```tsx App.tsx
-import { createStaticNavigation, useNavigationContainerRef } from '@react-navigation/native';
-import { Observe } from 'expo-observe';
-import { ObserveNavigationProvider } from 'expo-observe/integrations/react-navigation';
-
-import { RootStack } from './navigation';
-
-Observe.configure({
-  integrations: { 'react-navigation': true },
-});
-
-const Navigation = createStaticNavigation(RootStack);
-
-export default function App() {
-  const navigationRef = useNavigationContainerRef();
-
-  return (
-    <ObserveNavigationProvider navigationRef={navigationRef}>
-      <Navigation ref={navigationRef} />
-    </ObserveNavigationProvider>
-  );
-}
-```
+Static configuration wraps `<Navigation ref={navigationRef} />` in `<ObserveNavigationProvider navigationRef={navigationRef}>`.
 
 ## Options / Props
 

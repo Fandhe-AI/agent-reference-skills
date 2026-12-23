@@ -69,24 +69,6 @@ func reverse(bytes: Data) -> Data {
 }
 ```
 
-```kotlin
-@JS
-fun getRandomValues(typedArray: TypedArray) {
-  val bytes = ByteArray(typedArray.byteLength)
-  secureRandom.nextBytes(bytes)
-  typedArray.write(bytes, 0, bytes.size)
-}
-```
-
-```swift
-@JS
-func fill(_ array: Float32Array, value: Float32) {
-  for index in 0..<array.length {
-    array[index] = value
-  }
-}
-```
-
 ## Options / Props
 
 | JavaScript | Kotlin | Swift |
@@ -124,14 +106,7 @@ Records, unions, and shared objects have their own pages.
 | Swift `Date` argument | Also accepts epoch milliseconds or a string the JavaScript `Date` constructor parses. |
 | Swift color | Accepts hex, `rgb()`, `hsl()`, `hwb()`, named colors, numbers, `PlatformColor`, `DynamicColorIOS`; returns `#rrggbbaa`. |
 
-### Types of the module definition DSL (Swift build errors)
-
-| DSL type | Use instead |
-| --- | --- |
-| `CGPoint`, `UnitPoint`, `CGSize`, `CGVector`, `CGRect` | A record with the same fields, or a labeled tuple |
-| `CMTime` | `Double` seconds, or a custom conversion |
-| `ValueOrUndefined` | Optional type, default value, or `JavaScriptValue` |
-| `Promise` argument | An asynchronous function |
+DSL-only types (`CGPoint`, `CGSize`, `CGRect`, `CMTime`, `ValueOrUndefined`, a `Promise` argument) are Swift build errors: use a record, a labeled tuple, `Double` seconds, an optional, or an asynchronous function instead.
 
 ### Tuples (Kotlin and Swift)
 

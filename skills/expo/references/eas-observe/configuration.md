@@ -39,19 +39,7 @@ Observe.configure({
 
 OTLP over HTTP (JSON) to `<endpointUrl>/<project-id>/v1/metrics`, `/v1/logs`, and `/v1/traces`:
 
-```json app.json
-{
-  "expo": {
-    "extra": {
-      "eas": {
-        "observe": {
-          "endpointUrl": "https://your-custom-endpoint.com"
-        }
-      }
-    }
-  }
-}
-```
+Set it as `extra.eas.observe.endpointUrl` in the app config.
 
 ### Network traces (SDK 58 and later)
 

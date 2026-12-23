@@ -48,19 +48,6 @@ await Observe.withSpan('checkout', async checkout => {
 });
 ```
 
-### CLI
-
-```sh
-# List span names with counts
-eas observe:traces
-
-# List individual spans with one name
-eas observe:traces --name checkout
-
-# Show every span of one trace as a tree
-eas observe:trace <trace-id>
-```
-
 ## Options / Props
 
 | API | Description |

@@ -122,15 +122,6 @@ MyModule.formatPrice(5, 0, null); // fractionDigits: 0, currency: nil
 MyModule.formatPrice(5, undefined, 'EUR'); // Throws, because fractionDigits isn't optional
 ```
 
-### Symbol keys (Swift only)
-
-```swift
-@JS(symbol: .toStringTag)
-var tag: String {
-  "MyModule"
-}
-```
-
 ## Notes
 
 - Two `@JS` members with the same JavaScript name on one object are a build error. Two members under the same symbol are too, and an initializer can't have a symbol.

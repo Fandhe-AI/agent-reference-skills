@@ -48,15 +48,6 @@ registerObserveIntegration<YourPackageIntegrationConfig>({
 });
 ```
 
-```ts observe.ts
-observe.reportError({
-  type: 'your-package.error',
-  message: error.message,
-  stacktrace: error.stack,
-  code: error.code,
-});
-```
-
 ### SDK 57 and 58: `Observe.registerIntegration()`
 
 Packages that support SDK 57 / 58 can't use `expo-observe-interface`. Add `expo-observe` as an optional peer dependency and load it in `try` / `catch`:

@@ -16,22 +16,9 @@ npx expo install --fix
 npx expo install expo-observe
 ```
 
-### 2. Wrap the root layout (SDK 56 and later)
+### 2. Wrap the root layout and mark interactive (SDK 56 and later)
 
 The higher-order component measures Time to First Render.
-
-```tsx app/_layout.tsx
-import { Stack } from 'expo-router';
-import { ObserveRoot } from 'expo-observe';
-
-function RootLayout() {
-  return <Stack />;
-}
-
-export default ObserveRoot.wrap(RootLayout);
-```
-
-### 3. Mark interactive (SDK 56 and later)
 
 Call `markInteractive()` after the work behind the splash screen (update check, authentication, initial data) completes:
 
@@ -80,7 +67,7 @@ function RootLayout() {
 export default ObserveRoot.wrap(RootLayout);
 ```
 
-### 4. Build and view
+### 3. Build and view
 
 ```sh
 eas build

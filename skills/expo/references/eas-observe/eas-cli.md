@@ -85,17 +85,7 @@ eas observe:feedback:set-status <report-id> new
 
 ### AI agents
 
-```sh
-claude plugin install expo@claude-plugins-official
-```
-
-```sh
-codex plugin add expo2@openai-curated-remote
-```
-
-```sh
-npx skills add expo/skills
-```
+Install the Expo plugin for Claude Code (`claude plugin install expo@claude-plugins-official`) or Codex (`codex plugin add expo2@openai-curated-remote`), or `npx skills add expo/skills`.
 
 ## Options / Props
 
@@ -116,13 +106,6 @@ npx skills add expo/skills
 Common flags: `--platform android\|ios`, `--days`, `--start` / `--end`, `--environment`, `--project-id`, `--json` (implies `--non-interactive`), `--app-version`, `--build-number`, `--update-id`, `--after <cursor>`. Default range: last 60 days.
 
 Startup metric names: `tti`, `ttr`, `cold_launch`, `warm_launch`, `bundle_load`, `update_download`. Navigation names (SDK 56+): `nav_cold_ttr`, `nav_warm_ttr`, `nav_tti`.
-
-### Example prompts
-
-```text Investigate a slow launch
-TTI on iOS got slower in 2.4.0. Find the slowest samples, tell me whether the
-cause looks like code or conditions, and show me one session that explains it.
-```
 
 ## Notes
 
