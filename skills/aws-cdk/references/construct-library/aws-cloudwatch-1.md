@@ -2,7 +2,7 @@
 source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_cloudwatch-readme.html
 ---
 
-# Amazon CloudWatch Construct Library
+# Amazon CloudWatch Construct Library (part 1 of 2)
 
 ## Signature / Usage
 
@@ -406,6 +406,40 @@ Please note that it is **not possible** to:
   used to evaluate the Alarm doesn't have a `SampleCount` field anymore ("[When CloudWatch evaluates alarms, periods are aggregated into single data points](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create-alarm-on-metric-math-expression.html)"). The result is that the Alarm cannot evaluate at all.
 - Create a cross-Region alarm ([source](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Cross-Account-Cross-Region.html)).
 
+#### Alarm warm-up periods
+
+A warm-up period delays alarm evaluation after an alarm is created. This reduces noise while a new
+resource or service starts to publish data: during warm-up the alarm stays in `INSUFFICIENT_DATA` and
+does not perform alarm actions. By default the warm-up ends early as soon as enough metric data is
+available to fill the evaluation window (`period` x `evaluationPeriods`); set
+`onlyStartEvaluatingAfterWarmUpPeriodEnds` to wait for the whole warm-up period instead.
+
+```ts
+declare const fn: lambda.Function;
+
+new cloudwatch.Alarm(this, 'Alarm', {
+  metric: fn.metricErrors(),
+  threshold: 100,
+  evaluationPeriods: 2,
+  warmUpConfiguration: {
+    warmUpPeriod: Duration.minutes(10),
+    onlyStartEvaluatingAfterWarmUpPeriodEnds: true,
+  },
+});
+```
+
+`warmUpPeriod` must be a whole number of minutes between 1 minute and 2 days (2880 minutes).
+
+Warm-up applies once, when the alarm is created. Changing `warmUpConfiguration` on an alarm that is still
+in its warm-up period changes or ends the warm-up; other updates to the alarm leave the warm-up in progress.
+Adding or changing `warmUpConfiguration` on an alarm whose warm-up has already ended updates the stored
+configuration but does not start a new warm-up period.
+
+Warm-up is available for metric alarms, including metric math, Metrics Insights queries (with or without
+`GROUP BY`) and `AnomalyDetectionAlarm`. It is not available for `PromQLAlarm` or `CompositeAlarm`.
+See [Alarm warm-up periods](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-warm-up.html)
+in the CloudWatch User Guide.
+
 #### Alarm Actions
 
 To add actions to an alarm, use the integration classes from the
@@ -502,6 +536,39 @@ myCompositeAlarm.addOkAction(onOkAction);
 
 In the provided example, if `actionsSuppressor` is in `ALARM` state, `onAlarmAction` won't be triggered even if `myCompositeAlarm` goes into `ALARM` state.
 Similar, if `actionsSuppressor` is in `ALARM` state and `myCompositeAlarm` goes from `ALARM` into `OK` state, `onOkAction` won't be triggered.
+
+#### Wall clock evaluation windows
+
+By default, an alarm evaluates the most recent data points as they arrive (a *sliding window*).
+You can instead align the evaluated range to fixed clock boundaries that match the alarm's period,
+such as the top of the hour, midnight, or the start of the calendar week (a *wall clock window*).
+Choose a wall clock window when monitoring is tied to a business or calendar period; it also avoids
+false alarms that can occur when events span rolling window boundaries.
+
+```ts
+declare const metric: cloudwatch.Metric;
+
+new cloudwatch.Alarm(this, 'WallClockAlarm', {
+  metric: metric.with({ period: Duration.hours(1) }),
+  threshold: 100,
+  evaluationPeriods: 1,
+  evaluationWindow: cloudwatch.EvaluationWindow.wallClockWindow({ timeZone: TimeZone.AMERICA_NEW_YORK }),
+});
+```
+
+The optional `timeZone` determines where the clock boundaries fall. Use a predefined IANA zone such as
+`TimeZone.AMERICA_NEW_YORK` or `TimeZone.ASIA_KOLKATA`, or `TimeZone.of()` with a fixed UTC offset
+(`'+05:30'`, `'-08:00'`, `'Z'`) or an offset-prefixed identifier (`'UTC+05:30'`, `'GMT-08:00'`); the
+offset must be a multiple of 5 minutes. Only IANA zones follow daylight saving time transitions. If not
+specified, UTC is used. `EvaluationWindow.slidingWindow()` selects the default behavior explicitly.
+
+Wall clock windows work with single-metric alarms, metric math alarms, Metrics Insights alarms,
+and anomaly detection alarms. They are not available for high-resolution alarms, composite alarms,
+or PromQL alarms, and all metric periods must be one of 1 minute, 5 minutes, 1 hour, 1 day, or
+1 week. For Metrics Insights alarms, CloudWatch reserves one extra period to align a wall clock
+window, so `period x (evaluationPeriods + 1)` must be 3 hours or less (a 1-hour period allows at most
+2 evaluation periods). See [Alarm evaluation window](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation-window.html)
+in the CloudWatch User Guide.
 
 #### A note on units
 
@@ -1277,9 +1344,10 @@ dashboard.addWidgets(new cloudwatch.LogQueryWidget({
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_cloudwatch-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
-- Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
-- L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAccessGrant ↔ AWS::CloudWatch::AccessGrant, CfnAccessProfile ↔ AWS::CloudWatch::AccessProfile, CfnAlarm ↔ AWS::CloudWatch::Alarm, CfnAlarmMuteRule ↔ AWS::CloudWatch::AlarmMuteRule, CfnAlert ↔ AWS::CloudWatch::Alert, CfnAnomalyDetector ↔ AWS::CloudWatch::AnomalyDetector, CfnCompositeAlarm ↔ AWS::CloudWatch::CompositeAlarm, CfnDashboard ↔ AWS::CloudWatch::Dashboard, CfnDomain ↔ AWS::CloudWatch::Domain, CfnDomainAccessGrantForOrganization ↔ AWS::CloudWatch::DomainAccessGrantForOrganization, CfnDomainForOrganization ↔ AWS::CloudWatch::DomainForOrganization, CfnInsightRule ↔ AWS::CloudWatch::InsightRule, CfnIntegration ↔ AWS::CloudWatch::Integration, CfnLogAlarm ↔ AWS::CloudWatch::LogAlarm, CfnMetricDataQueryDefinition ↔ AWS::CloudWatch::MetricDataQueryDefinition, CfnMetricStream ↔ AWS::CloudWatch::MetricStream, CfnOTelEnrichment ↔ AWS::CloudWatch::OTelEnrichment, CfnOmniDashboard ↔ AWS::CloudWatch::OmniDashboard, CfnResourceMetricsConfiguration ↔ AWS::CloudWatch::ResourceMetricsConfiguration, CfnSpace ↔ AWS::CloudWatch::Space, CfnView ↔ AWS::CloudWatch::View
+- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_cloudwatch-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.279.0, tarball SHA-256 cf72720f30a837c4b0ab5ca59ca36ca7157dc6ecf9d8ad9c2d6c1538346559ca; https://github.com/aws/aws-cdk tag v2.279.0; retrieved 2026-12-24)
+- Part 1 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_cloudwatch-readme.html
+- Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged. Part 1 holds the source lines 1-1333 (up to the end of the "Dashboards" section); part 2 holds the rest.
+- L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAccessGrant ↔ AWS::CloudWatch::AccessGrant, CfnAccessProfile ↔ AWS::CloudWatch::AccessProfile, CfnAlarm ↔ AWS::CloudWatch::Alarm, CfnAlarmMuteRule ↔ AWS::CloudWatch::AlarmMuteRule, CfnAlert ↔ AWS::CloudWatch::Alert, CfnAnomalyDetector ↔ AWS::CloudWatch::AnomalyDetector, CfnCompositeAlarm ↔ AWS::CloudWatch::CompositeAlarm, CfnDashboard ↔ AWS::CloudWatch::Dashboard, CfnDomain ↔ AWS::CloudWatch::Domain, CfnDomainAccessGrantForOrganization ↔ AWS::CloudWatch::DomainAccessGrantForOrganization, CfnDomainForOrganization ↔ AWS::CloudWatch::DomainForOrganization, CfnExperiment ↔ AWS::CloudWatch::Experiment, CfnInsightRule ↔ AWS::CloudWatch::InsightRule, CfnIntegration ↔ AWS::CloudWatch::Integration, CfnLogAlarm ↔ AWS::CloudWatch::LogAlarm, CfnMetricDataQueryDefinition ↔ AWS::CloudWatch::MetricDataQueryDefinition, CfnMetricStream ↔ AWS::CloudWatch::MetricStream, CfnOTelEnrichment ↔ AWS::CloudWatch::OTelEnrichment, CfnOmniDashboard ↔ AWS::CloudWatch::OmniDashboard, CfnResourceMetricsConfiguration ↔ AWS::CloudWatch::ResourceMetricsConfiguration, CfnSpace ↔ AWS::CloudWatch::Space, CfnView ↔ AWS::CloudWatch::View
 - Corrected from the official docs: the source says that widgets are added to a Dashboard by calling `add(widget1, widget2, ...)`; the method is `addWidgets(widget1, widget2, ...)`, as in the code examples.
 - Adapted from the official docs: the metric-ID math expression example passes both metrics to `usingMetrics`, and the SEARCH expression period is 300 seconds (5 minutes) to match the text.
 <!-- markdownlint-disable-next-line MD049 -->
@@ -1289,6 +1357,7 @@ dashboard.addWidgets(new cloudwatch.LogQueryWidget({
 ## Related
 
 - [construct-library](./README.md)
+- [Amazon CloudWatch Construct Library (part 2 of 2)](./aws-cloudwatch-2.md)
 - [CloudWatch Alarm Actions library](./aws-cloudwatch-actions.md)
 - [AWS CloudTrail Construct Library](./aws-cloudtrail.md)
 - [The CloudFormation layer (L1 constructs)](../developing-cdk-applications/cfn-layer.md)

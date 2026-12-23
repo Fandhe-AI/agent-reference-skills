@@ -1019,7 +1019,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `networkInterfaces` | `array<NetworkInterface>` | List of NICs connected to this VM. |
 | `networkTags` | `array<string>` | A list of network tags to associate with the VM. |
 | `secureBoot` | boolean | Defines whether the instance has Secure Boot enabled. This can be set to true only if the VM boot option is EFI. |
-| `serviceAccount` | string | Optional. The service account to associate the VM with. |
+| `serviceAccount` | string | Optional. The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account. |
 | `storagePool` | string | Optional. If specified this will be the storage pool in which the disk is created. This is the full path of the storage pool resource, for example: "projects/my-project/zones/us-central1-a/storagePools/my-storage-pool". The storage pool must be in the same project and zone as the target disks. The storage pool's type must match the disk type. |
 | `targetProject` | string | The full path of the resource of type TargetProject which represents the Compute Engine project in which to create this VM. |
 | `vmName` | string | The name of the VM to create. |
@@ -1050,7 +1050,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `networkTags` | `array<string>` | A list of network tags to associate with the VM. |
 | `project` | string | The Google Cloud target project ID or project name. |
 | `secureBoot` | boolean | Defines whether the instance has Secure Boot enabled. This can be set to true only if the VM boot option is EFI. |
-| `serviceAccount` | string | The service account to associate the VM with. |
+| `serviceAccount` | string | The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account. |
 | `storagePool` | string | Optional. The storage pool used for the VM disks. If specified this will be the storage pool in which the disk is created. This is the full path of the storage pool resource, for example: "projects/my-project/zones/us-central1-a/storagePools/my-storage-pool". The storage pool must be in the same project and zone as the target disks. The storage pool's type must match the disk type. |
 | `vmName` | string | The name of the VM to create. |
 | `zone` | string | The zone in which to create the VM. |
@@ -1241,7 +1241,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `networkInterfaces` | `array<NetworkInterface>` | Optional. NICs to attach to the VM. |
 | `networkTags` | `array<string>` | Optional. A list of network tags to associate with the VM. |
 | `secureBoot` | boolean | Optional. Defines whether the instance has Secure Boot enabled. This can be set to true only if the VM boot option is EFI. |
-| `serviceAccount` | string | Optional. The service account to associate the VM with. |
+| `serviceAccount` | string | Optional. The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account. |
 | `vmName` | string | Required. The name of the VM to create. |
 
 ### `DisksMigrationVmTargetDetails` fields
@@ -1494,7 +1494,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `machineImageParametersOverrides` | MachineImageParametersOverrides | Optional. Parameters overriding decisions based on the source machine image configurations. |
 | `networkInterfaces` | `array<NetworkInterface>` | Optional. The network interfaces to create with the instance created by the machine image. Internal and external IP addresses, and network tiers are ignored for machine image import. |
 | `osAdaptationParameters` | ImageImportOsAdaptationParameters | Optional. Use to set the parameters relevant for the OS adaptation process. |
-| `serviceAccount` | ServiceAccount | Optional. The service account to assign to the instance created by the machine image. |
+| `serviceAccount` | ServiceAccount | Optional. The service account to assign to the instance created by the machine image. The caller must have the `iam.serviceAccounts.actAs` permission on this service account. |
 | `shieldedInstanceConfig` | ShieldedInstanceConfig | Optional. Shielded instance configuration. |
 | `singleRegionStorage` | boolean | Optional. Set to true to set the machine image storageLocations to the single region of the import job. When false, the closest multi-region is selected. |
 | `skipOsAdaptation` | SkipOsAdaptation | Optional. Use to skip OS adaptation process. |
@@ -1811,7 +1811,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `networkTags` | `array<string>` | A list of network tags to associate with the VM. |
 | `project` | string | Output only. The project in which to create the VM. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
 | `secureBoot` | boolean | Defines whether the instance has Secure Boot enabled. This can be set to true only if the vm boot option is EFI. |
-| `serviceAccount` | string | The service account to associate the VM with. |
+| `serviceAccount` | string | The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account. |
 | `subnetwork` | string | The subnetwork to connect the VM to. |
 | `targetProject` | string | The full path of the resource of type TargetProject which represents the Compute Engine project in which to create this VM. |
 | `zone` | string | The zone in which to create the VM. |
@@ -1886,7 +1886,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1alpha1 of `vmmigration` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/vmmigration.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260521) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/vmmigration.v1.json, v1alpha1 (revision 20260521) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/vmmigration.v1alpha1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1alpha1 of `vmmigration` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/vmmigration.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/vmmigration.v1.json, v1alpha1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/vmmigration.v1alpha1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - Deprecated: `CloneJob.computeEngineVmDetails` (v1alpha1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use compute_engine_target_details instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `computeEngineTargetDetails` (`compute_engine_target_details` in the description).
 - Deprecated: `CloneJob.targetDetails` (v1alpha1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use compute_engine_target_details instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `computeEngineTargetDetails` (`compute_engine_target_details` in the description).

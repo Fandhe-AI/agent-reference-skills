@@ -15,11 +15,11 @@ Wrangler CLI・設定ファイル (wrangler.jsonc / wrangler.toml)・ローカ�
 
 ## 対象バージョン
 
-- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため `cloudflare/cloudflare-docs` production SHA `e254aca919db605088bd70e31ec03d57115a13cc` と取得日 2026-12-10 で pin（旧 pin `34d908a` / 2026-11-14 から更新。今回再取得していないページの Source は旧 pin のまま＝未追従。例中の `compatibility_date: 2026-11-03` は公式例の値のまま）
-- wrangler 4.172.1（npm latest、旧 pin 4.162.0。miniflare 依存 5.20261207.1、miniflare の npm latest は 5.20261208.0）。公式 docs に載っていないリリースノートのみ根拠の差分（`CLOUDFLARE_AUTH_PROFILE` / `d1 export --compatibility` / `wrangler types --include-main-module` 等）は該当ページの Notes に記載
-- @cloudflare/vite-plugin 2.0.1（v2 GA。v1 から v2 への移行は `vite-plugin/v2-migration.md`、既存 Worker への導入は `existing-worker.md`。他の vite-plugin ページは v1 記述のまま＝一部未追従。peer の vite は ^7 または ^8）
-- @cloudflare/vitest-plugin 1.11.1（Vitest 4.1 以降と 5 に対応。公式移行ガイドに「`@cloudflare/vitest-plugin` replaces `@cloudflare/vitest-pool-workers`」と明記。旧パッケージ 0.23.0。`/config` サブパスは無く、ヘルパーはパッケージルートから import）
-- 統合テストは公式で test harness から test server に改称（`/workers/testing/test-server/`）。`createTestHarness()`（wrangler）は 4.172.1 でも提供され `test-harness-*` ページが対応、`createTestServer()`（`@cloudflare/test-server` 0.1.6、experimental）は `miniflare/test-server-cf.md` と `miniflare/test-server-migrate-from-create-test-harness.md`
+- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため `cloudflare/cloudflare-docs` production SHA `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466` と取得日 2026-12-24 で pin（旧 pin `e254aca` / 2026-12-10、`34d908a` / 2026-11-14。今回更新・再確認していないページの Source は旧 pin のまま（全ページの逐語再照合はしていない）。例中の `compatibility_date: 2026-11-03` は公式例の値のまま）
+- wrangler 4.177.0（npm latest、旧 pin 4.172.1。Node.js 22.19.0 以上。miniflare 依存 5.20261217.1＝miniflare の npm latest と一致）。公式 docs に載っていないリリースノートのみ根拠の差分（`ratelimits` の `scope`、Containers の image `jurisdictions`、`wrangler init` の挙動等）は該当ページの Notes に記載
+- @cloudflare/vite-plugin 2.2.3（v2。v1 から v2 への移行は `vite-plugin/v2-migration.md`、既存 Worker への導入は `existing-worker.md`。他の vite-plugin ページは v1 記述のまま＝一部未追従。peer の vite は ^7 または ^8）
+- @cloudflare/vitest-plugin 1.13.2（Vitest 4.1 以降と 5 に対応。公式移行ガイドに「`@cloudflare/vitest-plugin` replaces `@cloudflare/vitest-pool-workers`」と明記。旧パッケージ 0.23.0。`/config` サブパスは無く、ヘルパーはパッケージルートから import）
+- 統合テストは公式で test harness から test server に改称（`/workers/testing/test-server/`）。`createTestHarness()`（wrangler）は 4.177.0 でも提供され `test-harness-*` ページが対応、`createTestServer()`（`@cloudflare/test-server` 0.3.2、experimental）は `miniflare/test-server-cf.md` と `miniflare/test-server-migrate-from-create-test-harness.md`
 - `cf` コマンド（npm `cf`、`cloudflare.config.ts`）は別スキル `cloudflare-cli` が担当し、本スキルは `wrangler` コマンドと `wrangler.jsonc` / `wrangler.toml` を扱う。`cf` のコマンド表は公式サイトで生成されるため、Builds / observability tail / Previews 等の周辺で触れる箇所だけ該当ページの Notes に記載
 
 ## 他スキルとの使い分け
@@ -88,6 +88,7 @@ skills/cloudflare-wrangler/
       bindings-queues.md
       bindings-services-dispatch.md
       bindings-misc.md
+      bindings-identity.md
       containers.md
       containers-durable-object-policy.md
       custom-builds.md
@@ -270,7 +271,8 @@ skills/cloudflare-wrangler/
 | wrangler.jsonc / wrangler.toml のトップレベルキーを調べたい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | environments (`env.<name>`) の継承・上書きルールを知りたい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | bindings 設定（KV / D1 / R2 / DO / Queues / Workflows / services）の記述形式を知りたい | configuration | [references/configuration/README.md](references/configuration/README.md) |
-| routes / triggers / assets / limits / observability 設定キーを調べたい | configuration | [references/configuration/README.md](references/configuration/README.md) |
+| Federated credentials / OIDC tokens（`federated_credentials` / `oidc_tokens`）を設定したい | configuration | [references/configuration/README.md](references/configuration/README.md) |
+| routes / triggers / assets / limits / observability（logs / traces / `redact_query_string`）設定キーを調べたい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | bundling・custom build・module aliasing・Containers 設定を知りたい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | Wrangler のインストール・更新、v1 / v2 / v3 からの移行、非推奨項目を確認したい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | `wrangler dev` のローカル実行・ローカルデータ・remote bindings を扱いたい | local-development | [references/local-development/README.md](references/local-development/README.md) |

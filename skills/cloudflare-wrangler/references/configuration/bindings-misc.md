@@ -120,6 +120,25 @@ certificate_id = "<CERTIFICATE_ID1>"
 - Flagship, AI Search, Agent Memory resources can be auto-provisioned; see [automatic-provisioning.md](./automatic-provisioning.md).
 - Source: https://developers.cloudflare.com/workers/wrangler/configuration/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
+### Rate limit bindings: global scope
+
+wrangler 4.174.0 added an optional `scope` field to `ratelimits` entries. By default each Cloudflare location counts requests on its own; `scope: "global"` counts across every location. It is only available to accounts that have been given access (for other accounts the deploy fails with an API error), `scope` must be `"global"` when set, and local development ignores the field.
+
+```jsonc
+{
+	"ratelimits": [
+		{
+			"name": "MY_RATE_LIMITER",
+			"namespace_id": "1001",
+			"simple": { "limit": 100, "period": 60 },
+			"scope": "global",
+		},
+	],
+}
+```
+
+- Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.174.0
+
 ## Related
 
 - [secrets.md](./secrets.md)

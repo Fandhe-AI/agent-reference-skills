@@ -149,7 +149,7 @@ Descriptions:
 | Flag | Type | Description |
 | --- | --- | --- |
 | `<NAME>` | string (required) | The name of the Vectorize index. |
-| `--propertyName` | string (required) | The name of the metadata property to index. |
+| `--property-name` | string (required) | The name of the metadata property to index. |
 | `--type` | string (required) | The type of metadata property to index. Valid types are 'string', 'number' and 'boolean'. |
 
 ### `vectorize list-metadata-index`
@@ -164,13 +164,14 @@ Descriptions:
 | Flag | Type | Description |
 | --- | --- | --- |
 | `<NAME>` | string (required) | The name of the Vectorize index. |
-| `--propertyName` | string (required) | The name of the metadata property to index. |
+| `--property-name` | string (required) | The name of the metadata property to index. |
 
 ## Notes
 
 - Vectorize binding API (`env.INDEX.query`) belongs to the cloudflare-storage skill.
-- The official `--vector` flag is typed `number`; the `delete-metadata-index` `--propertyName` description says "to index" (kept verbatim).
+- The official `--vector` flag is typed `number`; the `delete-metadata-index` `--property-name` description says "to index" (kept verbatim).
 - Each command also accepts the global flags; see the global flags page.
+- Source: https://developers.cloudflare.com/workers/wrangler/commands/vectorize/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 
