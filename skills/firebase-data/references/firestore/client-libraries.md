@@ -10,7 +10,7 @@ Firestore offers mobile / web SDKs and server client libraries. HTTP and RPC cal
 
 Web SDK initialization. Snippet taken from <https://firebase.google.com/docs/firestore/quickstart>.
 
-```javascript
+```
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 

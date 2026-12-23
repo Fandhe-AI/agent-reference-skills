@@ -10,7 +10,7 @@ You are charged for document reads / writes / deletes, index entries read by que
 
 A vector search with `limit: 5` that returns 5 documents and reads 1550 kNN index entries is billed as 5 document reads plus 16 reads for index entries:
 
-```javascript
+```
 // Requires single-field vector index
 const vectorQuery: VectorQuery = db.collection('cities').findNearest('embedding_field', FieldValue.vector([3.0, 1.0, 2.0]), {
   limit: 5,

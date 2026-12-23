@@ -10,7 +10,7 @@ Firestore caches the data your app actively uses, so you can write, read, listen
 
 Choose the cache at initialization (Web):
 
-```javascript
+```
 // Memory cache is the default if no config is specified.
 initializeFirestore(app);
 

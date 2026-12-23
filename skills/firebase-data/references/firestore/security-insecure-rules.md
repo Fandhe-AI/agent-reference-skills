@@ -12,7 +12,7 @@ Default rules for a console-created instance deny all access. Loosening them for
 
 Anyone who guesses the project ID can read, modify or delete the data. Never deploy this.
 
-```javascript
+```
 // Allow read/write access to all users under any conditions
 // Warning: **NEVER** use this rule set in production; it allows
 // anyone to overwrite your entire database.
@@ -28,7 +28,7 @@ service cloud.firestore {
 
 Fix: restrict by data hierarchy, for example content owner only.
 
-```javascript
+```
 service cloud.firestore {
   match /databases/{database}/documents {
     // Allow only authenticated content owners access
@@ -48,7 +48,7 @@ service cloud.firestore {
 
 Or public read with owner-only writes:
 
-```javascript
+```
 service cloud.firestore {
   match /databases/{database}/documents {
     // Allow public read access, but only content owners can write
@@ -71,7 +71,7 @@ service cloud.firestore {
 
 Any signed-in user gets read and write access.
 
-```javascript
+```
 service cloud.firestore {
   match /databases/{database}/documents {
     match /some_collection/{document} {
@@ -83,7 +83,7 @@ service cloud.firestore {
 
 Fix: add conditions, for example role-based access (`get` / `exists` in rules are billed as reads).
 
-```javascript
+```
 service cloud.firestore {
   match /databases/{database}/documents {
     // Assign roles to all users and refine access based on user roles
@@ -102,7 +102,7 @@ Attribute-based access:
 
 Adapted (not in the official docs): `allow read: true;` is changed to `allow read: if true;`.
 
-```javascript
+```
 // Give each user in your database a particular attribute
 // and set it to true/false
 // Then, use that attribute to grant access to subsets of data
@@ -123,15 +123,15 @@ service cloud.firestore {
 
 Any user can sign up with an arbitrary email, so a domain check alone is unsafe (not recommended):
 
-Adapted (not in the official docs): `request.auth.email` is changed to `request.auth.token.email`.
+Adapted (not in the official docs): `request.auth.email.endsWith(...)` is changed to `request.auth.token.email.matches(...)`.
 
-```javascript
+```
 service cloud.firestore {
   match /databases/{database}/documents {
     // Allow access based on email domain
     match /some_collection/{document} {
      allow read: if request.auth != null
-                 && request.auth.token.email.endsWith('@example.com')
+                 && request.auth.token.email.matches('.*@example[.]com')
     }
   }
 }
@@ -139,16 +139,16 @@ service cloud.firestore {
 
 Fix: require a verified email.
 
-Adapted (not in the official docs): `request.auth.email_verified` and `request.auth.email` are changed to `request.auth.token.*`.
+Adapted (not in the official docs): `request.auth.email_verified` and `request.auth.email` are changed to `request.auth.token.*`, and `endsWith(...)` to `matches(...)`.
 
-```javascript
+```
 service cloud.firestore {
   match /databases/{database}/documents {
     // Allow access based on email domain
     match /some_collection/{document} {
      allow read: if request.auth != null
                  && request.auth.token.email_verified
-                 && request.auth.token.email.endsWith('@example.com')
+                 && request.auth.token.email.matches('.*@example[.]com')
     }
   }
 }
@@ -158,7 +158,7 @@ service cloud.firestore {
 
 Use for server-only backends:
 
-```javascript
+```
 // Deny read/write access to all users under any conditions
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -180,9 +180,10 @@ service cloud.firestore {
 
 - Adapted: `allow read: true;` lacks `if`; the documented form is `allow <methods> : if <condition>`.
 - Adapted: `request.auth.email` / `email_verified` are not request fields; they are claims under `request.auth.token`.
+- Adapted: the Rules reference for `rules.String` lists no `endsWith` method; `matches()` tests the whole string against an RE2 expression.
 - **The Admin SDKs and Cloud Functions bypass Security Rules** and can still access the database when rules deny clients.
 - Confirm that you really want every signed-in user to have access whenever a rule only checks `request.auth != null`.
-- The `allow` syntax is `allow <methods> : if <condition>`; `request.auth.token` holds `email` and `email_verified` (Rules reference for `rules.firestore.Request`), which is the basis for the adaptations above.
+- The `allow` syntax is `allow <methods> : if <condition>`; `request.auth.token` holds `email` and `email_verified` (Rules reference for `rules.firestore.Request`).
 - Several official examples omit the trailing `;` after `allow` statements; they are kept as published.
 - Rules conditions, query rules and IAM for server access are covered by the `gcp-databases-nosql` skill; see also the official [rules conditions](https://firebase.google.com/docs/firestore/security/rules-conditions) page.
 - Source: https://firebase.google.com/docs/firestore/security/insecure-rules (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

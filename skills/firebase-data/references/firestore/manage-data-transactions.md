@@ -136,7 +136,7 @@ await batch.commit();
 
 `getAfter()` checks the state after all operations complete but before commit. Here a city update must also update the country's `last_updated`:
 
-```javascript
+```
 service cloud.firestore {
   match /databases/{database}/documents {
     // If you update a city doc, you must also

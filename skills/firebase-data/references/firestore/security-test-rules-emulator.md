@@ -30,7 +30,7 @@ firebase emulators:exec --only firestore "./my-test-script.sh"
 
 Change the port in `firebase.json`:
 
-```javascript
+```
 {
   // ...
   "emulators": {
@@ -56,7 +56,7 @@ import {
 
 Create the environment:
 
-```javascript
+```
 let testEnv = await initializeTestEnvironment({
   projectId: "demo-project-1234",
   firestore: {
@@ -67,24 +67,24 @@ let testEnv = await initializeTestEnvironment({
 
 Act as a signed-in user:
 
-Adapted (not in the official docs): the `setDoc` call is rewritten to take a document reference made with `doc()`.
+Adapted (not in the official docs): the `setDoc` call is rewritten to take a document reference made with `doc()`, and the `{ ... }` placeholders are written as comments.
 
 ```javascript
 // Assuming a Firestore app and the Firestore emulator for this example
 import { doc, setDoc } from "firebase/firestore";
 
-const alice = testEnv.authenticatedContext("alice", { ... });
+const alice = testEnv.authenticatedContext("alice", { /* ... */ });
 // Use the Firestore instance associated with this context
-await assertSucceeds(setDoc(doc(alice.firestore(), '/users/alice'), { ... }));
+await assertSucceeds(setDoc(doc(alice.firestore(), '/users/alice'), { /* ... */ }));
 ```
 
 Assertions:
 
-Adapted (not in the official docs): the parentheses and `doc()` argument of the official `setDoc` calls are fixed.
+Adapted (not in the official docs): the parentheses and `doc()` argument of the official `setDoc` calls are fixed, and the `{ ... }` placeholders are written as comments.
 
 ```javascript
-await assertSucceeds(setDoc(doc(alice.firestore(), '/users/alice'), { ... }));
-await assertFails(setDoc(doc(alice.firestore(), '/users/bob'), { ... }));
+await assertSucceeds(setDoc(doc(alice.firestore(), '/users/alice'), { /* ... */ }));
+await assertFails(setDoc(doc(alice.firestore(), '/users/bob'), { /* ... */ }));
 ```
 
 ## Options / Props
@@ -104,12 +104,12 @@ await assertFails(setDoc(doc(alice.firestore(), '/users/bob'), { ... }));
 
 - Adapted: the official `setDoc(alice.firestore(), '/users/alice')` and `setDoc(alice.firestore().doc(...), ...)` calls have misplaced parentheses or arguments. The modular form is `setDoc(doc(firestore, path), data)`, and the 6.0.0 type comments use `doc(alice.firestore(), path)`.
 - The official heading writes `authenticatedContext({ user_id, tokenOptions })`; in `@firebase/rules-unit-testing` 6.0.0 the signature is `authenticatedContext(user_id: string, tokenOptions?: TokenOptions)`, used above.
-- Data persists between test runs on one emulator process; clear it between tests (`clearFirestore()`; the official note mentions `clearFirestoreData`, which belongs to the older library) or use unique project IDs / collections.
+- Data persists between test runs on one emulator process; clear it between tests (`clearFirestore()`; the official note mentions `clearFirestoreData`, which 6.0.0 does not export) or use unique project IDs / collections.
 - Rules come from `firestore.rules` in `firebase.json`; without a rules file or `loadFirestoreRules`, the emulator treats projects as open.
 - The emulator also accepts production Auth tokens from client SDKs. Only `@firebase/rules-unit-testing` can mock `auth` in rules.
-- A `demo-` project ID keeps tests away from real resources.
+- A `demo-*` project ID is strongly recommended, especially for unit testing (6.0.0 type documentation).
 - Coverage report: `http://localhost:8080/emulator/v1/projects/<project_id>:ruleCoverage.html` (raw JSON without `.html`). The Emulator UI shows request evaluation traces.
-- Differences from production: projects need not be created; the normal Auth flow is not used (the official text mentions the older `initializeTestApp()` with an `auth` field).
+- Differences from production: projects need not be created; the normal Auth flow is not used (the official text mentions `initializeTestApp()` with an `auth` field, which 6.0.0 does not export; use `authenticatedContext`).
 - Flaky tests: check that asynchronous setup and assertions are awaited. `ECONNREFUSED` or timeouts: the emulator is not running.
 - Source: https://firebase.google.com/docs/firestore/security/test-rules-emulator (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

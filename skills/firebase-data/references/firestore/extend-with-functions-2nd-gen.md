@@ -179,9 +179,13 @@ const { getFirestore, Timestamp, FieldValue } = require('firebase-admin/firestor
 
 initializeApp();
 const db = getFirestore();
+```
 
-exports.writetofirestore = onDocumentWritten("some/doc", (event) => {
-    db.doc('some/otherdoc').set({ ... });
+```javascript
+  exports.writetofirestore = onDocumentWritten('users/{userId}', (event) => {
+    db.doc('some/otherdoc').set({
+      // Update otherdoc
+    });
   });
 ```
 
@@ -202,7 +206,7 @@ exports.writetofirestore = onDocumentWritten("some/doc", (event) => {
 - `event.data.before` / `event.data.after` give the state before / after. A path must point to a document; a wildcard does not fire for changes in subcollections.
 - **Writing to the triggering document risks an infinite loop**; exit early when nothing changes.
 - `authId` is optional in the `firebase-functions` 7.4.1 types. The official example derives a `verified` flag from it for `unauthenticated` / `unknown` principals by email domain; do not use such a check for authorization decisions.
-- The official text lists `remove()` among the document reference methods; the Admin SDK reference uses `delete()`.
+- The official text lists `remove()` among the document reference methods; the Admin SDK `DocumentReference` types define `delete()`, not `remove()`.
 - Events are delivered **at least once** and ordering is not guaranteed; make functions idempotent. Reads and writes in functions are **not** controlled by Security Rules.
 - One trigger covers one database; deleting a database does not delete its triggers. The function and trigger must be in the same project. 1st gen (not 2nd gen) requires a `(default)` Native mode database and does not support Datastore mode.
 - For Cloud Run functions themselves, see the `gcp-run` skill.

@@ -16,7 +16,7 @@ const populationQuery = citiesRef.where("population", "<", 100000);
 const nameQuery = citiesRef.where("name", ">=", "San Francisco");
 ```
 
-```javascript
+```
 citiesRef.where("regions", "array-contains", "west_coast")
 // array-contains-any and array-contains use the same indexes
 citiesRef.where("regions", "array-contains-any", ["west_coast", "east_coast"])
@@ -24,7 +24,7 @@ citiesRef.where("regions", "array-contains-any", ["west_coast", "east_coast"])
 
 Queries that need a manual index:
 
-```javascript
+```
 citiesRef.where("country", "==", "USA").orderBy("population", "asc")
 citiesRef.where("country", "==", "USA").where("population", "<", 3800000)
 citiesRef.where("country", "==", "USA").where("population", ">", 690000)
@@ -35,7 +35,7 @@ citiesRef.where("country", "in", ["USA", "Japan", "China"])
 
 Combining `array-contains` with other clauses (create a combined index to avoid index merging cost):
 
-```javascript
+```
 citiesRef.where("regions", "array-contains", "east_coast")
          .where("capital", "==", true)
 
@@ -46,7 +46,7 @@ citiesRef.where("regions", "array-contains-any", ["west_coast", "east_coast"])
 
 Collection group query on a `landmarks` subcollection (needs a collection group scope index):
 
-```javascript
+```
 var landmarksGroupRef = db.collectionGroup("landmarks");
 
 landmarksGroupRef.where("category", "==", "park")
@@ -55,7 +55,7 @@ landmarksGroupRef.where("category", "in", ["park", "museum"])
 
 Index merging: for these queries, indexes on `(category, star_rating)`, `(city, star_rating)` and `(editors_pick, star_rating)` are enough.
 
-```javascript
+```
 db.collection("restaurants").where("category", "==", "burgers")
                             .orderBy("star_rating")
 

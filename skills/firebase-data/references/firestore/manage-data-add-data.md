@@ -10,7 +10,7 @@ Set, add or update individual documents. For bulk or atomic writes see [transact
 
 Initialize (Web). Replace `FIREBASE_CONFIGURATION` with your app's `firebaseConfig`.
 
-```javascript
+```
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 
@@ -234,7 +234,7 @@ await updateDoc(frankDocRef, {
 
 Without dot notation the whole map field is overwritten (the official page shows this only with the namespaced API):
 
-```javascript
+```
 // Create our initial doc
 db.collection("users").doc("frank").set({
   name: "Frank",

@@ -108,11 +108,13 @@ import { query, where } from "firebase/firestore";
 const q = query(citiesRef, where('country', 'not-in', ['USA', 'Japan']));
 ```
 
+Adapted (not in the official docs): the nested arrays `[['west_coast'], ['east_coast']]` are changed to the flat list `['west_coast', 'east_coast']`.
+
 ```javascript
 import { query, where } from "firebase/firestore";
 
 const q = query(citiesRef,
-  where('regions', 'array-contains-any', [['west_coast'], ['east_coast']]));
+  where('regions', 'array-contains-any', ['west_coast', 'east_coast']));
 ```
 
 `in` with array values matches exact length, order and values:
@@ -134,7 +136,7 @@ const q2 = query(citiesRef, where("state", "==", "CA"), where("population", "<",
 
 `OR` queries:
 
-```javascript
+```
 const q = query(citiesRef,
   or(where('capital', '==', true),
      where('population', '>=', 1000000)
@@ -196,6 +198,7 @@ querySnapshot.forEach((doc) => {
 
 ## Notes
 
+- Adapted: the official Web example passes `[['west_coast'], ['east_coast']]` to `array-contains-any`, which compares array elements with arrays. The official Node.js example and the description (arrays containing `west_coast` or `east_coast`) use a flat list.
 - `!=` and `not-in` can match many documents; bound them with `limit` or pagination.
 - A field "exists" when set to any value, including `""`, `null` and `NaN`.
 - Combining equality with `<`, `<=`, `>`, `!=` requires a composite index.

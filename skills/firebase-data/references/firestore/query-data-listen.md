@@ -55,6 +55,8 @@ const unsub = onSnapshot(
 
 Listen only to the local cache:
 
+Adapted (not in the official docs): the callback body `{//...}` is changed to `{ /* ... */ }`, because `//` comments out the closing brace.
+
 ```javascript
 const unsubscribe = onSnapshot(
    doc(db, "cities", "SF"),
@@ -62,7 +64,7 @@ const unsubscribe = onSnapshot(
       includeMetadataChanges: true,
       source:'cache'
      },
-    (documentSnapshot) => {//...}
+    (documentSnapshot) => { /* ... */ }
   );
 ```
 
@@ -153,6 +155,7 @@ db.collection('cities')
 
 ## Notes
 
+- Adapted: the official local-cache listener example does not parse as published (the line comment swallows the closing brace).
 - Local writes invoke listeners immediately ("latency compensation"), before the data reaches the backend. To learn when a write completes, use the write's `Promise`.
 - The first query snapshot contains `added` events for all matching documents; it may be served from the local cache first and then updated from the server.
 - After an error the listener receives no more events and need not be detached.

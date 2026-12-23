@@ -130,7 +130,7 @@ exports.countNameChanges = functions.firestore
 - **Writing to the triggering document risks an infinite loop**; exit early when nothing needs changing.
 - Events are delivered **at least once** and ordering is not guaranteed; make functions idempotent.
 - Reads and writes in functions are **not** controlled by Security Rules.
-- The official text lists `remove()` as a `DocumentReference` method; the Admin SDK reference uses `delete()`.
+- The official text lists `remove()` as a `DocumentReference` method; the Admin SDK `DocumentReference` types define `delete()`, not `remove()`.
 - 1st gen needs an existing `(default)` database in Native mode (no named databases, no Datastore mode). The trigger and function must be in the same project; one trigger covers one database. Deleting a database does not delete its triggers.
 - Oversized events may not be delivered (logged in platform logs); migrate to 2nd gen or reduce the document size.
 - For Cloud Run functions themselves, see the `gcp-run` skill.
