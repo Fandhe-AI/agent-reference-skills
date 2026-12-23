@@ -1,8 +1,8 @@
-<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/overview / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/overview / last verified: 2026-12-23 -->
 
 # SDK install
 
-Claude API 公式クライアント SDK 7 言語のインストールコマンドと最小初期化スニペット。
+Claude API 公式クライアント SDK 8 言語（Rust は beta）のインストールコマンドと最小初期化スニペット。
 
 ## Python
 
@@ -22,7 +22,7 @@ client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
 message = client.messages.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 )
 ```
 
@@ -40,7 +40,7 @@ const client = new Anthropic({
 const message = await client.messages.create({
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5"
+  model: "claude-opus-5-6"
 });
 ```
 
@@ -48,7 +48,7 @@ const message = await client.messages.create({
 
 ```kotlin
 // Gradle
-implementation("com.anthropic:anthropic-java:3.19.0")
+implementation("com.anthropic:anthropic-java:3.27.0")
 ```
 
 ```java
@@ -62,7 +62,7 @@ AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 MessageCreateParams params = MessageCreateParams.builder()
   .maxTokens(1024L)
   .addUserMessage("Hello, Claude")
-  .model(Model.CLAUDE_OPUS_5_5)
+  .model(Model.CLAUDE_OPUS_5_6)
   .build();
 
 client.messages().create(params);
@@ -94,7 +94,7 @@ func main() {
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
 		},
-		Model: anthropic.ModelClaudeOpus5_5,
+		Model: anthropic.ModelClaudeOpus5_6,
 	})
 	if err != nil {
 		panic(err.Error())
@@ -117,7 +117,7 @@ anthropic = Anthropic::Client.new(
 message = anthropic.messages.create(
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello, Claude"}],
-  model: :"claude-opus-5-5"
+  model: Anthropic::Model::CLAUDE_OPUS_5_6
 )
 ```
 
@@ -137,7 +137,7 @@ MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
     Messages = [ new() { Role = Role.User, Content = "Hello, Claude" } ],
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
 };
 
 var message = await client.Messages.Create(parameters);
@@ -153,10 +153,38 @@ composer require "anthropic-ai/sdk" "guzzlehttp/guzzle:^7"
 $client = new Client();
 
 $message = $client->messages->create(
-  maxTokens: 1024,
-  messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-  model: 'claude-opus-5-5',
+    maxTokens: 1024,
+    messages: [['role' => 'user', 'content' => 'Hello, Claude']],
+    model: 'claude-opus-5-6',
 );
+```
+
+## Rust (beta)
+
+Rust 1.94.1 以降が必要。1.0 未満のマイナーリリースには破壊的変更が含まれ得る。
+
+```bash
+cargo add anthropic
+cargo add tokio --features macros,rt-multi-thread
+```
+
+```rust
+use anthropic::Client;
+use anthropic::types::messages::{MessageCreateParams, MessageParam};
+
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
+
+    let params = MessageCreateParams::new(
+        "claude-opus-5-6",
+        [MessageParam::user("Hello, Claude")],
+        1024, // max_tokens
+    );
+    let message = client.messages().create(params).await?;
+    println!("{}", message.text());
+    Ok(())
+}
 ```
 
 ## Notes
@@ -164,7 +192,8 @@ $message = $client->messages->create(
 - Java / C#: API key is read from `ANTHROPIC_API_KEY` (or `AuthToken`/`ANTHROPIC_AUTH_TOKEN` as an alternative); Java also accepts the `anthropic.apiKey` system property.
 - Go: `option.WithAPIKey` defaults to `ANTHROPIC_API_KEY` when omitted.
 - Python / TypeScript / Ruby: the constructor shown above reads `ANTHROPIC_API_KEY` explicitly from the environment (`os.environ`, `process.env`, `ENV`).
-- C# and PHP SDKs are currently in beta; APIs may change between versions.
-- Latest versions (official SDK overview, 2026-12-10): ant CLI 2.18.0, Python 2.19.0, TypeScript 1.19.0, C# 13.19.0, Go 2.20.0 (`github.com/anthropics/anthropic-sdk-go/v2`), Java 3.19.0, PHP 1.19.0, Ruby 2.19.0. Each SDK major version sends one API version by default; the first majors that use API version `2026-10-21` are Python 2.0.0, TypeScript 1.0.0, C# 13.0.0, Go 2.0.0, Java 3.0.0, PHP 1.0.0, Ruby 2.0.0 (see `https://platform.claude.com/docs/en/api/migration-2026-10-21`).
+- The Rust SDK is in beta.
+- The Go SDK requires Go 1.25+.
+- Latest versions (official SDK overview and `sdk-versions.json`, 2026-12-23): ant CLI 2.24.0, Python 2.25.0, TypeScript 1.25.0, C# 13.25.0, Go 2.27.0 (`github.com/anthropics/anthropic-sdk-go/v2`), Java 3.27.0, PHP 1.25.0, Ruby 2.25.0, Rust 0.5.0. Each SDK major version sends one API version by default; the first majors that use API version `2026-10-21` are Python 2.0.0, TypeScript 1.0.0, C# 13.0.0, Go 2.0.0, Java 3.0.0, PHP 1.0.0, Ruby 2.0.0 (see `https://platform.claude.com/docs/en/api/migration-2026-10-21`).
 - Go: the old path `github.com/anthropics/anthropic-sdk-go` keeps resolving to the latest v1; change every import to start with `/v2`. PHP: `composer update` alone stays within the current constraint; run `composer require "anthropic-ai/sdk"`.
 - Starting with those majors the SDKs and the `ant` CLI are licensed under Apache 2.0 (earlier versions remain MIT).

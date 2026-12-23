@@ -25,10 +25,10 @@ Enable rules via `linter.rules.<group>.<rule>` in `biome.json`. The following is
 | a11y | 1 |
 | complexity | 2 |
 | correctness | 12 |
-| nursery | 18 |
+| nursery | 19 |
 | style | 4 |
 | suspicious | 15 |
-| Total | 52 |
+| Total | 53 |
 
 ### a11y（アクセシビリティ）
 
@@ -74,6 +74,7 @@ Enable rules via `linter.rules.<group>.<rule>` in `biome.json`. The following is
 | noSelfNestedLayer | — | Disallow nesting a layer inside a cascade layer of the same name |
 | noShortTimeValues | — | Disallow animation / transition durations shorter than the configured minimum |
 | noUndeclaredCustomProperties | — | 宣言のない `var()` カスタムプロパティを検出 |
+| noUnknownAtRuleDescriptor | — | Disallow unknown descriptors in at-rules. |
 | noUnusedClasses | — | JSX / HTML から参照されない CSS クラスセレクタを検出 |
 | noZeroLengthUnit | — | Disallow units on zero lengths |
 | useConsistentFontWeightNotation | — | Enforce a consistent font-weight notation |
@@ -114,11 +115,14 @@ Enable rules via `linter.rules.<group>.<rule>` in `biome.json`. The following is
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The old URL (`/linter/css/rules/`) redirects to `/linter/rules/#css` on the new site
-- Targets Biome 2.6.10. Rows in the CSS section counted by group: a11y 1 / complexity 2 / correctness 12 / nursery 18 / style 4 / suspicious 15, total 52 (the individual `rules/*/css.mdx` pages also number 52). There are no CSS rules in the performance / security groups
-- Recommended flags follow the official rules list (`noImportantStyles` and `noUselessEscapeInString` are recommended). The 18 nursery rules are not included in recommended
+- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit b83164e00b, retrieved 2026-12-23). The old URL (`/linter/css/rules/`) redirects to `/linter/rules/#css` on the new site
+- Targets Biome 2.6.12. Rows in the CSS section counted by group: a11y 1 / complexity 2 / correctness 12 / nursery 19 / style 4 / suspicious 15, total 53 (the individual `rules/*/css.mdx` pages also number 53). There are no CSS rules in the performance / security groups
+- Recommended flags follow the official rules list (`noImportantStyles` and `noUselessEscapeInString` are recommended). The 19 nursery rules are not included in recommended
 - Differences from the 2.5.15 list: `noExcessiveSelectorClasses` moved from nursery to complexity, and `noDuplicateSelectors` and `useBaseline` moved from nursery to suspicious. 12 rules were added to nursery (`noExcessiveNestedBlocks` / `noExcessiveSelectorComplexity` / `noMissingScssInterpolation` / `noPseudoElementInFunctionalPseudoClass` / `noScssDeprecatedColorFunctions` / `noScssNullComparison` / `noSelfNestedLayer` / `noShortTimeValues` / `noZeroLengthUnit` / `useConsistentFontWeightNotation` / `useConsistentLightnessNotation` / `useConsistentUnicodeBom`). `noExcessiveLinesPerFile` remains in style, and `noImportantStyles` remains in complexity
 - `noDeprecatedMediaType` was described on the old page as "promoted from nursery" (the promotion timing is not confirmed in the official docs)
+- `noUnknownAtRuleDescriptor` (nursery, default severity error) was added in 2.6.11 ([#13068](https://github.com/biomejs/biome/pull/13068))
+- Behavior changes in 2.6.12: `noInvalidDirectionInLinearGradient` no longer checks a direction that contains a function call, a Sass variable or interpolation ([#12944](https://github.com/biomejs/biome/pull/12944)); `noUselessEscapeInString` no longer reports `\#{` in SCSS strings ([#12943](https://github.com/biomejs/biome/pull/12943)); `noUnusedClasses` now checks classes built from an SCSS parent selector suffix such as `&__element` ([#12972](https://github.com/biomejs/biome/pull/12972))
+- Behavior changes in 2.6.12 (duplicates): `noDuplicateProperties` joins SCSS nested property names the way Sass does ([#12971](https://github.com/biomejs/biome/pull/12971)); `noDuplicateProperties` / `noDuplicateCustomProperties` now check SCSS `@mixin` bodies and top-level `@include` content blocks, and `noDuplicateProperties` no longer reports repeated CSS Modules `composes` declarations ([#12970](https://github.com/biomejs/biome/pull/12970))
 
 ## Related
 

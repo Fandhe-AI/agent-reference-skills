@@ -4,7 +4,7 @@ source: https://opencode.ai/docs/build/api/#tag-experimental
 
 # Automation API (experimental)
 
-HTTP API operations for automations: prompts, Code Mode programs or shell commands that run at a time, every interval, on a cron, or when an event arrives. They are not in v2.3.0, whose session schedule operations (`experimental.schedule.*`) are absent from v2.5.1.
+HTTP API operations for automations: prompts, Code Mode programs or shell commands that run at a time, every interval, on a cron, or when an event arrives. They are not in v2.3.0, whose session schedule operations (`experimental.schedule.*`) are absent since v2.5.1.
 
 ## Signature / Usage
 
@@ -13,12 +13,13 @@ HTTP API operations for automations: prompts, Code Mode programs or shell comman
 | POST | `/api/experimental/automation` | `experimental.automation.create` | Create automation |
 | GET | `/api/experimental/automation` | `experimental.automation.list` | List automations |
 | GET | `/api/experimental/automation/{automationID}` | `experimental.automation.get` | Get automation |
+| PATCH | `/api/experimental/automation/{automationID}` | `experimental.automation.update` | Update automation |
 | DELETE | `/api/experimental/automation/{automationID}` | `experimental.automation.delete` | Delete automation |
 | POST | `/api/experimental/automation/{automationID}/pause` | `experimental.automation.pause` | Pause automation |
 | POST | `/api/experimental/automation/{automationID}/resume` | `experimental.automation.resume` | Resume automation |
 | POST | `/api/experimental/automation/{automationID}/run` | `experimental.automation.run` | Run automation now |
 
-Excerpt from openapi.json (v2.5.1), operation `experimental.automation.create`:
+Excerpt from openapi.json (v2.6.7), operation `experimental.automation.create`:
 
 ```json
   {
@@ -121,7 +122,9 @@ Request body (`application/json`, required): Automation.CreatePayload
 | name | string (minLength 1) | yes | A short label shown in lists. |
 | trigger | Automation.Trigger | yes | — |
 | action | Automation.ActionInput | yes | — |
-| expires | string | no | — |
+| expires | string | no | When it stops for good: an instant, a wall-clock time in tz, or "in 8 hours". |
+| timeout | string | no | Max run duration for code and shell only, like "10 minutes" (no limit if unset). |
+| state | any JSON value | no | Initial JSON state (`input.state` for code actions). Defaults to `null`. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -163,6 +166,33 @@ Request body (`application/json`, required): Automation.CreatePayload
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 | 403 | ForbiddenError | ForbiddenErrorEncoded |
 | 404 | AutomationNotFoundError | AutomationNotFoundErrorEncoded |
+
+### experimental.automation.update
+
+`PATCH /api/experimental/automation/{automationID}` — Update an automation in place, keeping its id, session, run count, and omitted fields. A new trigger or expires reactivates a done automation (a paused one stays paused), and runs in progress finish with the old settings. Updating an MCP event watch requires the automation_update tool in a local session. Experimental: may change without compatibility guarantees. Set automations to false in the directory's config to disable access.
+
+| Parameter | In | Type | Required | Description |
+|-----------|----|------|----------|-------------|
+| automationID | path | Automation.ID | yes | — |
+
+Request body (`application/json`, required): Automation.UpdatePayload
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| name | string (minLength 1) | no | A short label shown in lists. |
+| trigger | Automation.Trigger | no | — |
+| action | Automation.ActionInput | no | — |
+| expires | string \| `false` | no | When it stops for good: an instant, a wall-clock time in tz, "in 8 hours", or false to remove. |
+| timeout | string \| `false` | no | Max run duration for code and shell only, like "10 minutes", or false to remove. |
+| state | any JSON value | no | — |
+
+| Status | Description | Schema |
+|--------|-------------|--------|
+| 200 | Success | object `{ data: Automation.Info }` |
+| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
+| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
+| 403 | ForbiddenError | ForbiddenErrorEncoded |
+| 404 | AutomationNotFoundError \| SessionNotFoundError | AutomationNotFoundErrorEncoded \| SessionNotFoundErrorEncoded |
 
 ### experimental.automation.delete
 
@@ -232,9 +262,11 @@ Request body (`application/json`, required): Automation.CreatePayload
 
 - Unstable API: every operation here is under `/api/experimental/` and the spec marks them as changing without compatibility guarantees. Set `automations` to false in the directory's config to disable access.
 - `$ref` schema names are defined under `components.schemas` of the OpenAPI document and are not expanded here.
-- The `experimental.schedule.*` operations of v2.3.0 are absent from the v2.5.1 `openapi.json`.
+- The `experimental.schedule.*` operations of v2.3.0 are absent since the v2.5.1 `openapi.json`.
+- Added after v2.5.1: `experimental.automation.update`, and the `timeout` and `state` fields of `Automation.CreatePayload`. `Automation.Info` also gained an optional `timeout` (`Automation.Duration`, a duration such as "90 seconds", "5 minutes" or "2 hours").
+- `trigger.tz` defaults to the configured timezone, then the server's local zone (`Automation.Trigger.At`, `.Every`, `.Cron`). The `to` field of a prompt action takes `{ session }`, or `{ subagent, model? }` to start a new child of the creating Session each run; it defaults to the creating Session.
 - OpenCode automations are distinct from Claude Code routines and scheduled tasks (anthropic-claude-code-extend).
-- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.5.1, tag `v2.5.1`, retrieved 2026-12-10); added after v2.3.0.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23); added after v2.3.0.
 
 ## Related
 

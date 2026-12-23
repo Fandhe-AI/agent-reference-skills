@@ -5,7 +5,7 @@ source:
   - https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha
 ---
 
-# Discovery Engine API REST API (discoveryengine) (part 1/5)
+# Discovery Engine API REST API (discoveryengine) (part 1/4)
 
 ## Signature / Usage
 
@@ -167,7 +167,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 ### `discoveryengine.projects.locations.collections.dataConnector.mcp`
 
 - Versions: v1, v1alpha
-- `DELETE https://discoveryengine.googleapis.com/v1/projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataConnector/mcp`
+- `DELETE https://discoveryengine.googleapis.com/v1/{+name}/mcp`
 - ServeMcpDeleteRequest serves a MCP DELETE request.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleApiHttpBody`
@@ -1160,12 +1160,10 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `projectsId` | path | string | yes | — |
-| `locationsId` | path | string | yes | — |
-| `collectionsId` | path | string | yes | — |
-| `contentType` | query | string | no | The HTTP Content-Type header value specifying the content type of the body. |
-| `data` | query | string (byte) | no | The HTTP request/response body as raw binary. |
-| `extensions` | query | `repeated map<string, any>` | no | Application specific response metadata. Must be set in the first response for streaming APIs. |
+| `name` | path | string | yes | Required. The DataConnector the MCP request is for. Format: `projects/{project}/locations/{location}/collections/{collection}/dataConnector`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataConnector`. |
+| `httpBody.contentType` | query | string | no | The HTTP Content-Type header value specifying the content type of the body. |
+| `httpBody.data` | query | string (byte) | no | The HTTP request/response body as raw binary. |
+| `httpBody.extensions` | query | `repeated map<string, any>` | no | Application specific response metadata. Must be set in the first response for streaming APIs. |
 
 ### `discoveryengine.projects.locations.collections.dataConnector.operations.get` parameters
 
@@ -1891,7 +1889,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json). Resources on this page: billingAccounts, projects.
+- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json). Resources on this page: billingAccounts, projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/discoveryengine/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Deprecated methods (`deprecated: true` in Discovery): `discoveryengine.projects.locations.collections.dataConnector.checkRefreshToken`. Avoid them in new code.
@@ -1902,7 +1900,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the description of `name` in `discoveryengine.projects.locations.collections.dataStores.servingConfigs.get` gives the resource name format `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/servingConfigs/{serving_config_id}`, but the path pattern of `name` is `^projects/[^/]+/locations/[^/]+/collections/[^/]+/dataStores/[^/]+/servingConfigs/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `parent` in `discoveryengine.projects.locations.collections.dataStores.servingConfigs.list` gives the resource name format `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}`, but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/collections/[^/]+/dataStores/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `name` in `discoveryengine.projects.locations.collections.dataStores.sessions.answers.get` gives the resource name format `projects/{project}/locations/{location}/collections/{collection}/engines/{engine_id}/sessions/{session_id}/answers/{answer_id}`, but the path pattern of `name` is `^projects/[^/]+/locations/[^/]+/collections/[^/]+/dataStores/[^/]+/sessions/[^/]+/answers/[^/]+$`; a value must match the pattern to reach the route.
-- Regional endpoints: the Discovery documents (`discoveryengine` v1 revision 20261106, v1beta revision 20261106, v1alpha revision 20261106) each list 1 endpoint of the form `https://discoveryengine.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `us`. The method URLs above use the global host `https://discoveryengine.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://discoveryengine.us.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery documents (`discoveryengine` v1 revision 20261202, v1beta revision 20261202, v1alpha revision 20261202) each list 1 endpoint of the form `https://discoveryengine.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `us`. The method URLs above use the global host `https://discoveryengine.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://discoveryengine.us.rep.googleapis.com/`) and keep the path.
 - Corrected from the Discovery document: the `parent` description of `siteSearchEngine.targetSites.batchCreate` says "The parent field in the CreateBookRequest messages must either be empty or match this field.", but the `requests` field of `BatchCreateTargetSitesRequest` is an array of `CreateTargetSiteRequest` (v1, v1beta and v1alpha), and no `CreateBookRequest` type exists in these Discovery documents.
 - Corrected from the Discovery document: the `parent` description of `suggestionDenyListEntries.purge` says "The parent data store resource name for which to import denylist entries.", but the method description is "Permanently deletes all SuggestionDenyListEntry for a DataStore.", so `parent` names the data store whose entries are deleted; the import wording is copied from `suggestionDenyListEntries.import`.
 - Corrected from the Discovery document: the `chunks.get` description says "Gets a Document.", but the response is `GoogleCloudDiscoveryengineV1alphaChunk` and the `name` path pattern ends in `/documents/[^/]+/chunks/[^/]+$` (v1alpha), so the method gets one chunk of a document.

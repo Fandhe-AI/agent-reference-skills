@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview / last verified: 2026-12-23 -->
 
 # Prompt engineering overview
 
@@ -25,6 +25,7 @@ Interactive learners can use the GitHub prompting tutorial (`github.com/anthropi
 
 ## Notes
 
+- Source: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview> (retrieved 2026-12-23).
 - This page assumes success criteria and evaluations already exist; see `develop-tests.md` in the test-evaluate category for that prerequisite step.
 
 ## Related

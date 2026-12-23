@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5 / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5 / last verified: 2026-12-23 -->
 
 # Prompting Claude Sonnet 5
 
@@ -42,7 +42,7 @@ Interprets prompts literally, especially at lower effort — does not silently g
 
 ## Tone and writing style
 
-Re-evaluate style prompts against the new baseline if a specific voice is required, for example: `"Use a warm, collaborative tone. Acknowledge the user's framing before answering."` Setting `temperature`, `top_p`, or `top_k` to a non-default value now returns a **400 error** (new constraint for Sonnet-class models) — remove these parameters and use system-prompt instructions for tone/variety instead.
+Re-evaluate style prompts against the new baseline if a specific voice is required, for example: `"Use a warm, collaborative tone. Acknowledge the user's framing before answering."` Setting `temperature`, `top_p`, or `top_k` now returns a **400 error** (new constraint for Sonnet-class models) — remove these parameters and use system-prompt instructions for tone/variety instead.
 
 ## Design and frontend defaults
 
@@ -69,11 +69,13 @@ If self-filtering in a single pass, use concrete criteria rather than qualitativ
 
 ## Computer use
 
-Claude Sonnet 5 supports the `computer_toolset_20260801` toolset (on the Claude API and Google Cloud) and the earlier `computer_20251124` tool version. On the Claude API and Google Cloud, it also supports the browser use tool (`browser_toolset_20260801`) for tasks inside webpages. [Computer use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) works up to 2576px / 3.75MP; 1080p balances performance and cost, 720p or 1366×768 lower cost for cost-sensitive workloads.
+Claude Sonnet 5 supports the `computer_toolset_20260801` toolset and the `computer_20251124` tool version. It also supports the browser use tool (`browser_toolset_20260801`) for tasks inside webpages. [Computer use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) works up to 2576px / 3.75MP; 1080p balances performance and cost, 720p or 1366×768 lower cost for cost-sensitive workloads.
 
 ## Notes
 
 - Full `effort`/`thinking`/sampling-parameter schema (including the new tokenizer and the `temperature`/`top_p`/`top_k` 400-error constraint) is an anthropic-api-core topic.
+
+- Source: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5> (retrieved 2026-12-23).
 
 ## Related
 

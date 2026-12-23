@@ -1,6 +1,6 @@
 # CLI
 
-Targets Biome 2.6.10. Commands: `version` / `upgrade` / `rage` / `start` / `stop` / `check` / `lint` / `format` / `ci` / `init` / `inspect` (`plugins` / `config` / `file`) / `lsp-proxy` / `migrate` (`prettier` / `eslint` / `stylelint`) / `search` / `explain` / `clean`. Check usage with `biome --help` or `biome <command> --help`.
+Targets Biome 2.6.12. Commands: `version` / `upgrade` / `rage` / `start` / `stop` / `check` / `lint` / `format` / `ci` / `init` / `inspect` (`plugins` / `config` / `file`) / `lsp-proxy` / `migrate` (`prettier` / `eslint` / `stylelint`) / `search` / `explain` / `clean`. Check usage with `biome --help` or `biome <command> --help`.
 
 ## Signature / Usage
 
@@ -102,7 +102,7 @@ biome migrate prettier --write  # Prettier から移行
 biome migrate stylelint --write # Migrate from Stylelint (--include-inspired / --include-nursery)
 ```
 
-`--include-nursery` (include nursery rules in the migration) is accepted by `migrate eslint` and `migrate stylelint` (not by `migrate prettier`; confirmed with `--help` of 2.6.10).
+`--include-nursery` (include nursery rules in the migration) is accepted by `migrate eslint` and `migrate stylelint` (not by `migrate prettier`; confirmed with `--help` of 2.6.12).
 
 ### biome inspect - inspect state (does not modify files)
 A subcommand is required.
@@ -184,9 +184,9 @@ biome ci --reporter=default --reporter=rdjson --reporter-file=report.json
 
 ## Notes
 
-- Changes in 2.6.x: `biome inspect` (`plugins` / `config` / `file`), `biome migrate stylelint`, and `--include-nursery` of `migrate eslint` / `migrate stylelint` appear on the official CLI page. The flags of each `inspect` subcommand and `migrate stylelint [--include-inspired] [--include-nursery]` were verified by running `--help` of `biome 2.6.10`
-- Source inconsistency: the description in `biome migrate --help` mentions only "`prettier` and `eslint` subcommands", but the `stylelint` subcommand does exist in 2.6.10 (confirmed by the official CLI page and `biome migrate stylelint --help`)
-- Source: https://biomejs.dev/reference/cli/ (biomejs/website commit `7e55b3de`, retrieved 2026-12-10; cross-checked with `--help` of `@biomejs/biome@2.6.10`)
+- Changes in 2.6.x: `biome inspect` (`plugins` / `config` / `file`), `biome migrate stylelint`, and `--include-nursery` of `migrate eslint` / `migrate stylelint` appear on the official CLI page. The flags of each `inspect` subcommand and `migrate stylelint [--include-inspired] [--include-nursery]` were verified by running `--help` of `biome 2.6.10` (the `--help` output of 2.6.12 is identical, checked 2026-12-23)
+- Source inconsistency: the description in `biome migrate --help` mentions only "`prettier` and `eslint` subcommands", but the `stylelint` subcommand does exist in 2.6.12 (confirmed by the official CLI page and `biome migrate stylelint --help`)
+- Source: https://biomejs.dev/reference/cli/ (biomejs/website commit `7e55b3de`, retrieved 2026-12-10; cross-checked with `--help` of `@biomejs/biome@2.6.10`; the output for the CLI and its subcommands is identical in 2.6.12, checked 2026-12-23)
 
 ## Related
 

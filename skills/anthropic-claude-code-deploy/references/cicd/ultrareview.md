@@ -64,6 +64,11 @@ claude ultrareview 1234 --trust-workspace
 | Cost | counts toward normal usage | free runs, then roughly $5 to $25 per review as usage credits |
 | Best for | quick feedback while iterating | pre-merge confidence on substantial changes |
 
+### Folder trust question (v2.1.352)
+
+- The changelog says the folder trust question in `claude ultrareview` and `claude remote-control` changed to a menu that starts on **No**, while the official ultrareview page still shows `Trust <folder>? [y/N]`. Both are recorded here.
+- Source: https://code.claude.com/docs/en/changelog.md, fetched 2026-12-23
+
 ## Related
 
 - [Code Review](./code-review.md)

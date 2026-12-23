@@ -102,6 +102,19 @@ claude -p "Continue that review" --resume "$session_id"
 - On v2.1.257+, `--continue` opens a finished background session but not one still running. `--resume` finds the session ID in any project on the machine and also accepts an absolute path to a session `.jsonl` transcript.
 - If `--json-schema` isn't a valid JSON Schema, `claude` exits with `Error: --json-schema is not a valid JSON Schema`; `format` keywords are accepted but treated as annotations.
 
+### Answers from earlier turns (v2.1.353+)
+
+- When background work starts another turn, the `result` field in `json` output holds only the last turn's text. The `earlier_results` array lists Claude's answers from earlier turns as strings, oldest first; it is included only when Claude answered in an earlier turn. With the default `text` output, each turn's result is printed (before v2.1.295, only the last).
+
+```bash
+claude -p "Run the test suite in the background and report the result" \
+  --allowedTools "Bash" \
+  --output-format json \
+  | jq -r '.earlier_results[]?, .result'
+```
+
+- Source: https://code.claude.com/docs/en/headless.md, fetched 2026-12-23
+
 ## Related
 
 - [cloud-environments.md](./cloud-environments.md)

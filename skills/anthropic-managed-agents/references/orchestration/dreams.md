@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/dreams / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/dreams / last verified: 2026-12-10 (model IDs updated 2026-12-23) -->
 
 # Dreams
 
@@ -14,7 +14,7 @@ dream = client.beta.dreams.create(
         {"type": "memory_store", "memory_store_id": store_id},
         {"type": "sessions", "session_ids": [session_a, session_b]},
     ],
-    model="claude-opus-4-8",
+    model="claude-opus-5-6",
     instructions="Focus on coding-style preferences; ignore one-off debugging notes.",
 )
 print(dream.id)  # drm_01...
@@ -27,7 +27,7 @@ Requires both `managed-agents-2026-04-01` and `dreaming-2026-04-21` beta headers
 | Field | Description |
 |-------|-------------|
 | `inputs` | Array combining exactly one `memory_store` input and one `sessions` input (1-100 session IDs). |
-| `model` | One of `claude-opus-5-5`, `claude-fable-5-2`, `claude-fable-5-1`, `claude-opus-5`, `claude-fable-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-sonnet-4-6`. |
+| `model` | One of `claude-opus-5-6`, `claude-opus-5-5`, `claude-fable-5-2`, `claude-fable-5-1`, `claude-opus-5`, `claude-fable-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-sonnet-5-6`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-sonnet-5`, `claude-sonnet-4-6`. |
 | `instructions` | Optional, max 4,096 chars. High-level synthesis guidance (focus areas, what to preserve, output conventions) — not an imperative line-editor; targeted edits use the Memory Stores API directly on the output store. |
 
 Dream `status` lifecycle:

@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/code-review-local.md / last verified: 2026-12-10 -->
+<!-- source: https://code.claude.com/docs/en/code-review-local.md / last verified: 2026-12-23 -->
 
 # Review locally with /code-review
 
@@ -14,13 +14,14 @@ Run `/code-review` in a Claude Code session to find bugs in your branch's change
 /code-review main...my-feature
 /code-review 1234
 /code-review src/auth
+/code-review --include-nits --include-pre-existing
 ```
 
 ## Options / Props
 
 | Name | Type | Description |
 |------|------|-------------|
-| (no target) | target | Reviews your branch's commits ahead of its upstream plus uncommitted changes. With no upstream, compares against `main`, or against the previous commit |
+| (no target) | target | Reviews your branch's commits ahead of the `origin` remote's default branch plus uncommitted changes to tracked files (exceptions in Notes) |
 | `HEAD~15..HEAD` | target | Last 15 commits |
 | `main...my-feature` | target | One branch against another |
 | `abc1234^..abc1234` | target | A single commit (`abc1234` is the commit hash) |
@@ -30,10 +31,16 @@ Run `/code-review` in a Claude Code session to find bugs in your branch's change
 | `--comment` | flag | Posts findings on a GitHub pull request as inline comments, or on a GitLab merge request as a single note |
 | `--post` | flag | On an `ultra` cloud review of a `github.com` pull request, preselects posting the finished findings to the PR in the launch dialog. Requires Claude Code v2.1.227 or later |
 | `--max-findings <n>` / `all` / `default` | flag | Reports up to `n` findings, or every finding with `all`, in place of the usual limit (32 where the review reports through the findings tool). Later reviews reuse the typed value until `default`; a value passed in a non-interactive `-p` run isn't remembered. Requires v2.1.288 or later |
+| `--include-nits` / `--include-pre-existing` | flag | Shows the nits and pre-existing bugs a review hides by default. Pass one or both. Requires v2.1.339 or later |
+| `--stack` | flag | Reviews a branch and those it is stacked on in one run, grouping findings by branch; with `--comment`, each finding goes to its own branch's pull request (v2.1.352+, from the changelog) |
 | effort level (`low` to `max`) | argument | `low` reports only the most confident findings (fewer false positives); `medium` through `max` broaden coverage. With no level typed, the last level typed is reused, even from an earlier session |
 
 ## Notes
 
+- Default comparison with no target: a branch stacked with Graphite or git-town is compared against its parent branch when detected (v2.1.347+). On Claude Opus 5 at `medium` or `high` effort, other cases compare against the branch's upstream, so pushed commits are skipped; pass a target such as `main...my-feature` to review the whole branch. Changelog (v2.1.347): for the whole stack use `/code-review origin/main...HEAD plus uncommitted changes`.
+- Severities, most to least severe: **Important** (a bug to fix before merging because the reviewed change adds it or makes it worse), **Pre-existing** (a bug already in the codebase that the change leaves as it was), **Nit** (a minor issue worth fixing, such as code that breaks a `CLAUDE.md` rule or a bug that harms nobody). The v2.1.347 changelog says the "Important" label is gone because any finding with no label is important, while the official Code Review pages still use Important; both are recorded here.
+- Below `max` effort on Fable models and Claude Opus 5.5 or later, `/code-review` hides pre-existing bugs and nits by default. This applies in the terminal, from v2.1.347 with `claude -p` and the Agent SDK, and from v2.1.348 in the VS Code extension, desktop app, and cloud sessions. A hidden finding still appears if Claude marks it as a security problem or a `REVIEW.md` violation (marked with `category` `security` or `review-md` in `-p` text or JSON replies).
+- To measure which past bugs `/code-review` catches, or to test a `REVIEW.md` change, use [`/eval-builder`](./eval-builder.md).
 - `/review` is an alias of `/code-review`. Before v2.1.223, `/review` was a separate command that ran a single-pass, read-only review of a GitHub pull request.
 - The review runs as a background subagent with its own context window; findings arrive in the conversation when complete. Before v2.1.218, the review ran inside your conversation.
 - Without `--fix` the review asks Claude for a report only. A background review's `--fix` edits are applied outside the session's checkpoints, so `/rewind` restores only files already edited in the conversation; use git to revert the rest.
@@ -59,10 +66,11 @@ To stop Claude and scheduled tasks from starting the review while keeping it ava
 }
 ```
 
-- Source: https://code.claude.com/docs/en/code-review-local.md, fetched 2026-12-10
+- Sources: https://code.claude.com/docs/en/code-review-local.md and https://code.claude.com/docs/en/changelog.md, fetched 2026-12-23
 
 ## Related
 
+- [Test and tune code review with /eval-builder](./eval-builder.md)
 - [Code Review](./code-review.md)
 - [Ultrareview](./ultrareview.md)
 - [Customize Code Review](./code-review-customize.md)

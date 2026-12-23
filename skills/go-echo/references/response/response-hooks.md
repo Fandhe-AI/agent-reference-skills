@@ -30,6 +30,7 @@ func(c *echo.Context) error {
 ## Notes
 
 - `After` only fires when the response `Content-Length` is known ahead of time.
+- Since v5.5.0, a `Flush` called from a `Before` callback no longer runs the `Before` callbacks again (this overflowed the stack since v5.4.7); the flush runs once the header is written. Source: https://github.com/labstack/echo/releases/tag/v5.5.0 and https://github.com/labstack/echo/blob/v5.5.0/response.go (fetched 2026-12-23).
 
 ## Related
 

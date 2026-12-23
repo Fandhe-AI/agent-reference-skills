@@ -185,6 +185,8 @@ Joins perform multiple queries in a single request (50+ endpoints). When disable
 - Drizzle ORM
 - Kysely (built-in)
 
+For database adapters maintained by the community, see [Community Adapters](../adapters/community-adapters.md).
+
 ### Key features
 
 - **Secondary storage**: Implement a key-value store like Redis for session data or short-lived records to reduce load on the primary database
@@ -204,7 +206,7 @@ Joins perform multiple queries in a single request (50+ endpoints). When disable
 - Additional configuration is required for client-side type inference of custom fields
 - The additional-field `role` example sets `input: false` so users cannot set their own role at sign-up (security) (Adapted from the official docs)
 - Schema Validation (condensed in v1.7.23 docs): the check runs when the auth instance is first used and requests fail with a fix-it error on mismatch; the longer v1.7.10 text on caching, logger output, and warnings for adapters without validation was dropped from the official page
-- Source: https://www.better-auth.com/docs/concepts/database (better-auth v1.7.30 docs)
+- Source: https://www.better-auth.com/docs/concepts/database (better-auth v1.7.31 docs)
 
 ## Related
 

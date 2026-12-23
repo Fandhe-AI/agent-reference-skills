@@ -130,6 +130,7 @@ curl -X POST https://docs.x.ai/api/mcp \
 
 ## Notes
 
+- As of 2026-12-23 the official page gives the docs MCP server URL as `https://docs.grok.com/api/mcp`. This skill keeps `https://docs.x.ai/api/mcp`; no announcement of a change was found. Source: https://docs.grok.com/developers/docs-mcp.md
 - This is a hosted docs server for the xAI documentation. It is a different thing from the MCP support of Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex) and OpenCode (opencode-usage); those skills cover each product's own MCP configuration. The `grok mcp add` command belongs to Grok Build (xai-grok-build skill).
 - Run `grok mcp doctor xai-docs` to verify the connection in Grok Build. See MCP Servers (https://docs.grok.com/build/features/mcp-servers) for project-scoped configuration and troubleshooting.
 - Cursor: go to **Settings → MCP** and add a new server with Type `url` (Streamable HTTP) and URL `https://docs.x.ai/api/mcp`. Windsurf: go to **Settings → MCP** and add a new server using the same endpoint URL. Zed: go to `agent: open settings` -> Model Context Protocol (MCP) Servers and add the configuration above to a new server.

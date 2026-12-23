@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5 / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5 / last verified: 2026-12-23 -->
 
 # Prompting Claude Sonnet 5.5
 
@@ -28,7 +28,7 @@ Carrying work through (at `low` / `medium` the model sometimes pauses to confirm
 ```text
 Keep working until everything the user asked for is done, and only stop to ask when you can't go on without the user or before a risky step.
 
-When the work the user asked for is done and checked, stop and report. Don't add features, tests, files, docs or refactors that weren't asked for. If you think one would help, mention it at the end instead of doing it.
+When the work the user asked for is done and checked, stop and report. Don't add features, tests, files, docs, or refactors that weren't asked for. If you think one would help, mention it at the end instead of doing it.
 ```
 
 - This makes `low` / `medium` sessions run longer and cost more; keep your own rules for risky or irreversible actions.
@@ -36,7 +36,7 @@ When the work the user asked for is done and checked, stop and report. Don't add
 - Thoroughness at `xhigh` / `max`: it can start its own review rounds, sometimes with subagents, and make related fixes. Run routine work at `high` or below, or add:
 
 ```text
-When the work the user asked for is done and its checks pass, stop and report. Don't start extra rounds of review or hardening on your own, and don't launch reviewer sub-agents unless the user asked for a review. If you think a deeper review is worth doing, say so at the end.
+When the work the user asked for is done and its checks pass, stop and report. Don't start extra rounds of review or hardening on your own, and don't launch reviewer subagents unless the user asked for a review. If you think a deeper review is worth doing, say so at the end.
 ```
 
 At `max` this stopped reviewer subagents and cut session cost by about a third with no quality change.
@@ -44,7 +44,7 @@ At `max` this stopped reviewer subagents and cut session cost by about a third w
 - Open-ended requests ("show me what you can do with this") may start building. Add:
 
 ```text
-When the user asks for ideas, options or a plan, give them that and stop. Don't start building or changing anything until they say to go ahead.
+When the user asks for ideas, options, or a plan, give them that and stop. Don't start building or changing anything until they say to go ahead.
 ```
 
 ## Running without up-front thinking
@@ -77,7 +77,7 @@ Notes longer than a sentence or two come back as progress-update `thinking` bloc
 - If turns stay quiet, count consecutive silent tool-calling steps (e.g. five) and append a one-turn reminder as a turn-scoped system message (beta); stop after the second or third:
 
 ```text
-The user hasn't heard from you in a while — say in a few words what you're doing, then continue.
+The user hasn't heard from you in a while: say in a few words what you're doing, then continue.
 ```
 
 Frequent harness text after tool results can make the model suspect prompt injection. Leave each reminder in `messages` on later requests so the prompt cache and preserved thinking stay intact.
@@ -87,7 +87,7 @@ Frequent harness text after tool results can make the model suspect prompt injec
 The model sometimes answers from training knowledge when a search would catch changes (what is allowed, required, or charged). Remove language discouraging tool use ("only use tools when strictly necessary", "minimize tool calls"), then add:
 
 ```text
-Use the search tool to check specifics that may have changed since your training, such as what is allowed, required or charged, even when you feel confident. For researched work such as a report or a comparison, gather current sources rather than writing from your training knowledge.
+Use the search tool to check specifics that may have changed since your training, such as what is allowed, required, or charged, even when you feel confident. For researched work such as a report or a comparison, gather current sources rather than writing from your training knowledge.
 ```
 
 ## Mid-turn user messages
@@ -104,7 +104,7 @@ Trained to resist indirect prompt injection, it sometimes treats a genuine user 
 It generally checks work before reporting done, but at `low` effort sometimes skips a real check (e.g. dependencies not installed). Add to the system prompt:
 
 ```text
-When you change code that can be run, built, or type-checked, run a real check that exercises the change before reporting it done: the project's tests, type-checker, or build, or the changed command itself. A syntax-only check, or a check command that failed to start, does not count; if all that is missing is the project's declared dependencies, install them with its own package manager and lockfile (e.g. npm install, pip install -r requirements.txt), never via sudo or the system package manager, unless told not to. Only if no real check can run here, say which one you did not run and why instead of reporting the change as done.
+When you change code that can be run, built, or type-checked, run a real check that exercises the change before reporting it done: the project's tests, type-checker, or build, or the changed command itself. A syntax-only check, or a check command that failed to start, does not count; if all that is missing is the project's declared dependencies, install them with its own package manager and lockfile (for example, npm install or pip install -r requirements.txt), never through sudo or the system package manager, unless told not to. Only if no real check can run here, say which one you did not run and why instead of reporting the change as done.
 ```
 
 At `low` this makes skipped or superficial checks rare, with no measurable quality change and slightly higher cost.
@@ -125,20 +125,22 @@ Safety classifiers can decline a request: `stop_reason: "refusal"` with `stop_de
 | --- | --- |
 | `cyber` | Could enable cyber harm; finding vulnerabilities in source code allowed, high-risk dual-use not |
 | `bio` | Could enable biological harm; everyday health and educational questions unaffected |
-| `frontier_llm` | Could assist development of competing AI models |
+| `frontier_llm` | Might involve work that could speed up frontier AI development |
 | `reasoning_extraction` | Asks the model to reproduce its internal reasoning in the response text |
 | `general_harms` | Another usage-policy area; benign work can also trigger it |
 
 - Legitimate blocked work: Cyber Verification Program (`cyber`), Life Sciences Verification Program (`bio`).
-- Server-side fallback (beta) retries `cyber` and `frontier_llm` declines on Claude Sonnet 5; it doesn't retry `bio`, `reasoning_extraction`, or `general_harms`.
+- Server-side fallback (beta) can retry a declined request on another model. With `fallbacks: "default"` the API retries `cyber` and `frontier_llm` declines on Claude Sonnet 5; it doesn't retry `bio`, `reasoning_extraction`, or `general_harms`.
 - Remove prompts asking for reasoning in the response; with adaptive thinking read `display: "summarized"` thinking blocks. Short explanations or action summaries are still fine.
 
 ## Notes
 
 - The five breaking API changes from Sonnet 5 are in the model migration guide (not on this page); `effort`, `thinking` types (`adaptive`, `between_tools`), `max_tokens` and structured outputs API details are an anthropic-api-core topic.
 - Beta header names above are stated as on the source page.
+- Source: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5> (retrieved 2026-12-23).
 
 ## Related
 
 - [prompting-claude-sonnet-5](./prompting-claude-sonnet-5.md)
+- [prompting-claude-sonnet-5-6](./prompting-claude-sonnet-5-6.md)
 - [claude-prompting-best-practices](./claude-prompting-best-practices.md)

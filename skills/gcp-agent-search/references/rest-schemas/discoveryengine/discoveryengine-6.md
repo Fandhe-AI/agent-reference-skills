@@ -5,7 +5,7 @@ source:
   - https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha
 ---
 
-# Discovery Engine API message schemas (discoveryengine) (part 6/13)
+# Discovery Engine API message schemas (discoveryengine) (part 6/12)
 
 ## Signature / Usage
 

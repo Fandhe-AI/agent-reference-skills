@@ -54,7 +54,7 @@ Get-Content biome-install.ps1
 ./biome-install.ps1
 ```
 
-版の指定は `bash biome-install.sh --version 2.6.10`（`-v`）、PowerShell は `$env:BIOME_VERSION = "2.6.10"` を設定してから実行する。ほかのオプション: `BIOME_INSTALL_DIR`（インストール先）、`--no-modify-path` / `-NoModifyPath`（`PATH` を変更しない）、`--force` / `-Force`（再インストール）。実行後はシェルの再起動が必要な場合がある。
+版の指定は `bash biome-install.sh --version 2.6.12`（`-v`）、PowerShell は `$env:BIOME_VERSION = "2.6.12"` を設定してから実行する。ほかのオプション: `BIOME_INSTALL_DIR`（インストール先）、`--no-modify-path` / `-NoModifyPath`（`PATH` を変更しない）、`--force` / `-Force`（再インストール）。実行後はシェルの再起動が必要な場合がある。
 
 ## Homebrew でのインストール（macOS / Linux）
 
@@ -103,21 +103,21 @@ Homebrew 経由かスタンドアロンかを自動判定する。誤判定時�
 ## バイナリを直接ダウンロード（macOS ARM64）
 
 ```sh
-curl -L https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.10/biome-darwin-arm64 -o biome
+curl -L https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.12/biome-darwin-arm64 -o biome
 chmod +x biome
 ```
 
 ## バイナリを直接ダウンロード（Linux x86_64）
 
 ```sh
-curl -L https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.10/biome-linux-x64 -o biome
+curl -L https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.12/biome-linux-x64 -o biome
 chmod +x biome
 ```
 
 ## バイナリを直接ダウンロード（Windows x86_64、PowerShell）
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.10/biome-win32-x64.exe" -OutFile "biome.exe"
+Invoke-WebRequest -Uri "https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.12/biome-win32-x64.exe" -OutFile "biome.exe"
 ```
 
-URL 中のバージョン（`2.6.10`）は取得日（2026-12-10）時点の最新 stable（macOS ARM64 の URL は HTTP 200 を確認済み）。他プラットフォームは `darwin-x64` / `linux-arm64` / `linux-x64-musl` / `linux-arm64-musl` / `win32-arm64`（Android / Termux は `android-arm64` / `android-x64`）が存在する。
+URL 中のバージョン（`2.6.12`）は取得日（2026-12-23）時点の最新 stable（macOS ARM64 の URL は HTTP 200 を確認済み）。他プラットフォームは `darwin-x64` / `linux-arm64` / `linux-x64-musl` / `linux-arm64-musl` / `win32-arm64`（Android / Termux は `android-arm64` / `android-x64`）が存在する。

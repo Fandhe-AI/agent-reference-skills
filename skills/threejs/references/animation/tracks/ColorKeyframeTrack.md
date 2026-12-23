@@ -24,7 +24,7 @@ new ColorKeyframeTrack(name, times, values, interpolation)
 | name | string | Track name / property path |
 | times | Array\<number\> | Keyframe times in seconds |
 | values | Array\<number\> | Keyframe RGB values (3 numbers per keyframe) |
-| interpolation | InterpolateLinear \| InterpolateDiscrete \| InterpolateSmooth | Interpolation type |
+| interpolation | InterpolateLinear \| InterpolateDiscrete \| InterpolateSmooth \| InterpolateBezier | Interpolation type |
 
 ## Properties
 
@@ -36,6 +36,7 @@ new ColorKeyframeTrack(name, times, values, interpolation)
 
 - Values array has 3 elements per keyframe (R, G, B).
 - Inherits all methods from `KeyframeTrack`.
+- Source: https://threejs.org/docs/pages/ColorKeyframeTrack.html (three.js r188, `src/animation/tracks/ColorKeyframeTrack.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

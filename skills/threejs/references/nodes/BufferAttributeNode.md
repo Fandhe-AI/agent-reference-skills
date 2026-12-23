@@ -46,7 +46,7 @@ class BufferAttributeNode extends InputNode {
 |--------|---------|-------------|
 | `generate(builder)` | `string` | Generates the code snippet |
 | `generateNodeType(builder)` | `string` | Node type inferred from the buffer attribute |
-| `getHash(builder)` | `string` | Overridden so shared attribute data shares the hash |
+| `getHash(builder)` | `number` | Overridden so shared attribute data shares the hash |
 | `getInputType(builder)` | `string` | Fixed value `'bufferAttribute'` |
 | `getObjectAttribute(object)` | `?(BufferAttribute \| InterleavedBufferAttribute)` | Returns the buffer attribute to bind when rendering the given object; nodes that bind attributes of the rendered object, like `ReferenceAttributeNode`, overwrite it |
 | `setInstanced(value)` | `BufferAttributeNode` | Sets `instanced` |
@@ -55,8 +55,8 @@ class BufferAttributeNode extends InputNode {
 
 ## Notes
 
-- The r186/r187 docs example uses the undefined variable `position.count`; corrected here to `positionAttribute.count`.
-- Source: https://threejs.org/docs/pages/BufferAttributeNode.html (three.js r187, `src/nodes/accessors/BufferAttributeNode.js`; JSDoc from tag r187 / commit 7e89746)
+- The r186/r187 docs example used the undefined variable `position.count`; r188 uses `positionAttribute.count`.
+- Source: https://threejs.org/docs/pages/BufferAttributeNode.html (three.js r188, `src/nodes/accessors/BufferAttributeNode.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

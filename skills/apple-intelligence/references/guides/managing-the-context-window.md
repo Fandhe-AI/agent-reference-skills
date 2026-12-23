@@ -88,7 +88,8 @@ let finalSummary = try await finalSession.respond(to: prompt).content
 ## Notes
 
 - Article in the Foundation Models framework (iOS 26.0+, iPadOS 26.0+, macOS 26.0+, Mac Catalyst 26.0+, visionOS 26.0+, watchOS 27.0+).
-- Apple's on-device foundation model has a context window of 4096 tokens per session. The window is consumed by all prompts, instructions, tool definitions and their input and output, generable type schemas, and all model responses.
+- The context window size depends on the model, device, and system version: AFM 3 Core has 4K tokens in 27.0 / 27.1, and 8K in 27.2 and later except on the M1 family (4K); AFM 3 Core Advanced has 8K. Read `contextSize` at runtime. Source: https://developer.apple.com/documentation/foundationmodels/detecting-available-apple-foundation-models (fetched 2026-12-23).
+- The window is consumed by all prompts, instructions, tool definitions and their input and output, generable type schemas, and all model responses.
 - In Latin alphabet languages a token typically represents three to four characters; in Chinese, Japanese, Korean, and Vietnamese a token typically represents one character.
 - Use `SystemLanguageModel.tokenCount(for:)` to measure how many tokens a prompt, instruction, or tool uses, and `SystemLanguageModel.contextSize` for the maximum supported size.
 - After reaching the limit the session throws `LanguageModelError.contextSizeExceeded(_:)`. Trim the session history or create a new session with `init(model:tools:transcript:)` that includes the necessary state, then retry.
@@ -98,6 +99,7 @@ let finalSummary = try await finalSession.respond(to: prompt).content
 - Generable types are converted to a JSON schema sent to the model, and `@Guide` descriptions also consume tokens. Keep types simple, use short descriptive property names, use `@Guide` only where necessary, and test without `@Guide` first.
 - Tools: tool definitions (names, descriptions, parameters) are sent to the model. Keep descriptions short, provide no more than three to five tools per request, and skip tool calling when the model always needs the same information (include it in the prompt instead).
 - When creating a new session after an error, either summarize the original transcript or seed with key entries (the first entry often has instructions; the last has the most recent context).
+- Source fetched 2026-12-23 (DocC JSON; no version in URL).
 
 ## Related
 
