@@ -213,14 +213,20 @@ Use the CLI to download an environment’s variables to a `.env` file for local 
 
 The following AWS CLI command writes the `preview` environment’s variables to `.env`, and replaces the file if it exists:
 
+Adapted (not in the official docs): the file is written to a folder outside your repository that only you can read, because it can contain sensitive values.
+
 ```bash
-aws amplifygen3 var download
+mkdir -p -m 700 "$HOME/amplify-env"
+aws amplifygen3 var download "$HOME/amplify-env/.env"
 ```
 
 The following AWS CLI command writes the `production` environment’s variables to `.env.local`:
 
+Adapted (not in the official docs): the file is written to a folder outside your repository that only you can read, because it can contain sensitive values.
+
 ```bash
-aws amplifygen3 var download .env.local --env production
+mkdir -p -m 700 "$HOME/amplify-env"
+aws amplifygen3 var download "$HOME/amplify-env/.env.local" --env production
 ```
 
 ## Notes
@@ -228,6 +234,7 @@ aws amplifygen3 var download .env.local --env production
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/environment-variables.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/environment-variables.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
 - Source inconsistency: this page says that the outer `aws` command doesn’t pass `--output` and runs `amplifygen3 deployment get ... --output json`; https://docs.aws.amazon.com/amplify/latest/userguide/skew-protection.html and https://docs.aws.amazon.com/amplify/latest/userguide/continuous-deployment.html (retrieved 2026-12-24) run `aws amplifygen3 env get ... --output json`.
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; the wording is unchanged.
+- Adapted: the source writes the downloaded `.env` and `.env.local` files to the current folder. The files hold the values of plain variables, including those that integrations provide, and this page says "Don’t commit `.env` files to version control". The examples use `$HOME/amplify-env` instead.
 - Omitted: the **Next steps** link list at the end of the source page.
 
 ## Related
