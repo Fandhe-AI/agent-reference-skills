@@ -109,7 +109,7 @@ curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 | **Accreditation** | Accreditation status of the API version. For example, `ISO 27001`, `PCI DSS 4.0.1`, or `CIS Benchmark 1.1`. Mutable. | Version | No |
 | **API Functional Requirements Doc** | Link to the document outlining the functional requirements of the API. | API | No |
 | **API Requirements Doc** | Link to the overall requirements document for the API. | API | No |
-| **API Style** | API design style. Predefined values: `REST`, `gRPC`, `AyncAPI`, `SOAP`, `GraphQL`, `Model Context Protocol (MCP)`. Immutable. | API | No |
+| **API Style** | API design style. Predefined values: `REST`, `gRPC`, `AyncAPI`, `SOAP`, `GraphQL`, `Model Context Protocol (MCP)`, `A2A` (Preview). Immutable. | API | No |
 | **API Technical Requirements Doc** | Link to the document detailing the technical requirements for the API. | API | No |
 | **Business Unit** | Business unit responsible for or using the API. For example, `Finance`, `Supply chain`, or `Customer support`. Mutable. | API | No |
 | **Compliance** | Compliance standards or regulations applicable to the API version. Mutable. | Version | No |
@@ -122,7 +122,7 @@ curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 | **Service Type** | Classifies what a service is, where **API Style** describes how you call it. Predefined values: `Code`, `Model`, `Agent`, `Skill`. An API can have only one service type. Immutable. | API | No |
 | **SLO** | Service Level Objectives for the API deployment. Mutable. | Deployment | No |
 | **Source URI** | The URI of the source code or definition for the deployment. | Deployment | No |
-| **Spec Type** | Specification format. Predefined values: `OpenAPI`, `Proto`, `WSDL`. Immutable. | Specification | Yes |
+| **Spec Type** | Specification format. Predefined values: `OpenAPI`, `Proto`, `WSDL`, `A2A Agent Card` (Preview). Immutable. | Specification | Yes |
 | **Target Users** | Intended audience for the API. Mutable. | API | No |
 | **Team** | Development team responsible for the API. For example, `Front end`, `Back end`, or `Data science`. Mutable. | API | No |
 
@@ -138,7 +138,7 @@ curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/apigee/docs/apihub/manage-attributes (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/apihub/manage-attributes (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - You can't change the name of a system attribute. Avoid adding sensitive data to system attributes or user defined attributes.
 - How API hub interprets the `UpdateAttribute` payload: a value already present is overwritten if updated; a value that is not in the payload is deleted from API hub; a new value in the payload is added. Send the full list of values you want to keep.
 - Limitations: you can't change the **API style** attribute to `MCP` while existing API operations are present in the API resource (delete all API operations first). Specification files are not parsed or validated automatically for API versions with the `MCP` API style.

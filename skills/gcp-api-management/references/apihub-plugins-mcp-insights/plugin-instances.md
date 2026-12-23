@@ -42,6 +42,8 @@ gcloud apihub plugins instances update my-instance \
 | Apigee Edge Private Cloud (OPDK) | Read about the API hub connector integration (Apigee Edge documentation). |
 | AWS API Gateway (Preview) | Create a dedicated AWS IAM user with **read-only** access to API Gateway and generate an access key for that user. Store the AWS Secret Access Key in Google Cloud Secret Manager, and grant the API hub service agent (P4SA) the `roles/secretmanager.secretAccessor` role on the secret. |
 | Azure API Management (Preview) | Create a dedicated Microsoft Entra service principal and assign it only the built-in **API Management Service Reader** role, scoped to the specific APIM service. Store the Azure client secret in Google Cloud Secret Manager, and grant the API hub service agent (P4SA) the `roles/secretmanager.secretAccessor` role on the secret. |
+| AWS Bedrock AgentCore (Preview) | Create a dedicated AWS IAM user with an access key, and give it only these **read-only** permissions: `bedrock-agentcore:ListAgentRuntimes`, `bedrock-agentcore:GetAgentRuntime`, `bedrock-agentcore:ListAgentRuntimeEndpoints`, `bedrock-agentcore:ListTagsForResource`, `bedrock-agentcore:GetAgentCard`. Store the AWS Secret Access Key in Secret Manager and grant the P4SA `roles/secretmanager.secretAccessor` on the secret. |
+| Azure AI Foundry (Preview) | Create a dedicated Microsoft Entra service principal and assign it a custom role with only the `Microsoft.CognitiveServices/accounts/AIServices/agents/read` data action, scoped to the Azure AI Foundry project to sync (least-privileged). The built-in **Foundry User** role also works but grants data actions to build in the project, such as creating and updating agents. Store the Azure client secret in Secret Manager and grant the P4SA `roles/secretmanager.secretAccessor` on the secret. |
 
 ### Fields in the Create a plugin instance pane
 
@@ -66,20 +68,40 @@ gcloud apihub plugins instances update my-instance \
 | Azure API Management | **Client ID** | Your Microsoft Entra service principal application ID. |
 | Azure API Management | **Client secret** | The Secret Manager resource name of the secret version that stores your Azure client secret (for example, `projects/PROJECT_ID/secrets/SECRET_ID/versions/1`). |
 | Azure API Management | **Schedule** | How often API hub runs the scheduled sync; defaults to every **6 hours**. |
+| AWS Bedrock AgentCore | **AWS account ID** | The 12-digit AWS account ID that owns the Bedrock AgentCore agents to sync. |
+| AWS Bedrock AgentCore | **AWS region** | The AWS region to sync from (for example, `us-east-1`). |
+| AWS Bedrock AgentCore | **Parallel agents to fetch** | Optional. Number of agent runtimes to enrich in parallel; defaults to `10`, maximum `50`. |
+| AWS Bedrock AgentCore | **Auth type** | **OAuth 2.0 Client Credentials**, the only supported authentication type. |
+| AWS Bedrock AgentCore | **Client ID** | Your AWS Access Key ID. |
+| AWS Bedrock AgentCore | **Client secret** | Secret Manager resource name of the secret version that stores your AWS Secret Access Key. |
+| AWS Bedrock AgentCore | **Schedule** | How often API hub runs the scheduled sync of agents; defaults to every **6 hours**. |
+| Azure AI Foundry | **Azure tenant ID** | Microsoft Entra tenant ID (GUID). |
+| Azure AI Foundry | **Azure subscription ID** | Azure subscription ID (GUID) that contains the Azure AI Foundry project. |
+| Azure AI Foundry | **Azure resource group name** | Resource group that contains the Azure AI Foundry account. |
+| Azure AI Foundry | **Azure AI Foundry account name** | Account that contains the project to sync from. |
+| Azure AI Foundry | **Azure AI Foundry project name** | Project to sync from. |
+| Azure AI Foundry | **Parallel agents to fetch** | Optional. Number of agents to enrich in parallel; defaults to `10`, maximum `50`. |
+| Azure AI Foundry | **Auth type** | **OAuth 2.0 Client Credentials**, the only supported authentication type. |
+| Azure AI Foundry | **Client ID** | Your Microsoft Entra service principal application ID. |
+| Azure AI Foundry | **Client secret** | Secret Manager resource name of the secret version that stores your Azure client secret. |
+| Azure AI Foundry | **Schedule** | How often API hub runs the scheduled sync of agents; defaults to every **6 hours**. |
 | Custom plugin | **Source project ID** | The unique identifier of the source project from which the plugin imports the data. |
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/apigee/docs/apihub/create-plugin-instances (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/apihub/create-plugin-instances (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/apihub/manage-third-party-plugins (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/apigee/docs/apihub/manage-plugin-instances (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/apihub/plugins/instances/update (gcloud 593.0.0 help)
-- The AWS API Gateway plugin and the Azure API Management plugin are marked "(Preview)" in the source.
+- The AWS API Gateway, Azure API Management, AWS Bedrock AgentCore and Azure AI Foundry plugins are marked "(Preview)" in the source.
+- Caution: metadata that the third-party plugins import is stored in API hub and visible to users who have access to your API hub instance, including API and agent names, descriptions, specifications, full A2A agent cards, skills and resource tags. Don't include sensitive or personal data in this metadata in the source gateway or platform.
+- The agent plugins are read-only: agents are never invoked and nothing is written back to AWS or Azure. AWS Bedrock AgentCore imports A2A agent cards for A2A agents and metadata only for MCP or HTTP agents; Azure AI Foundry imports metadata only for MCP, HTTP or WebSocket agents, and an agent that exposes multiple protocols as a separate agent per protocol.
 - For Apigee Edge Private Cloud (OPDK) instances: if your OPDK organization is within a project protected by a VPC Service Controls perimeter, add the service account to the VPC SC ingress policy; if it is not allowlisted, the plugin fails to sync proxy data to API hub. VPC Service Controls itself is covered by `gcp-security`.
 - Destructive: "Deleting a plugin instance also deletes all the associated data from API hub." Try it in a disposable project first.
 - Keep AWS and Azure secrets in Secret Manager as the source describes; the instance stores only the secret version resource name.
 - On success the instance status is shown as **Active** in the **Plugins** tab under **Manage instances**.
 - The source also shows the Console steps and an image of the Active status. Apigee Edge behavior is documented separately and is not described here.
-- Deprecated: "Pull-based ingestion is no longer supported for Apigee and Apigee hybrid plugins as of **July 31, 2025**", and existing pull-based Apigee and hybrid plugins "will be automatically migrated to the push-based type starting **August, 2025**"; "The **AWS API Gateway** and **Azure API Management** plugins use pull-based ingestion by default" (https://docs.cloud.google.com/apigee/docs/apihub/plugins; see [plugins.md](../apihub-overview-provision/plugins.md)).
+- Deprecated: "Pull-based ingestion is no longer supported for Apigee and Apigee hybrid plugins as of **July 31, 2025**", and existing pull-based Apigee and hybrid plugins "will be automatically migrated to the push-based type starting **August, 2025**"; "The **AWS API Gateway**, **Azure API Management**, **AWS Bedrock AgentCore**, and **Azure AI Foundry** plugins use pull-based ingestion by default" (https://docs.cloud.google.com/apigee/docs/apihub/plugins; see [plugins.md](../apihub-overview-provision/plugins.md)).
 
 ## Related
 

@@ -114,14 +114,16 @@ curl "https://apihub.googleapis.com/v1/projects/HUB_PROJECT/locations/HUB_LOCATI
 | `SPEC_ID` | Optional on create (system-generated if omitted). 4-500 characters; valid characters `/[A-Z][a-z][0-9]-/.`. Last part of `projects/PROJECT/locations/LOCATION/apis/API_ID/versions/VERSION_ID/specs/SPEC_ID`; the full resource name is limited to 1000 characters. |
 | `DATA_FILE` | A JSON file holding the Spec resource shown above (the source describes the body as "Either a Base64-encoded file containing a valid API spec or a link to a spec"; see Notes). |
 | `DISPLAY_NAME` | Display name of the spec; it can contain the file name of the spec. |
-| `SPEC_TYPE_ID` | The ID of an allowed value of the `system-spec-type` attribute (the manage-attributes page lists the predefined values `OpenAPI`, `Proto` and `WSDL`); list the value IDs with the system attributes request in `manage-attributes.md`. |
+| `SPEC_TYPE_ID` | The ID of an allowed value of the `system-spec-type` attribute (the manage-attributes page lists the predefined values `OpenAPI`, `Proto`, `WSDL` and `A2A Agent Card` (Preview); an A2A agent card uses `a2a-agent-card`, see [register-agents.md](../apihub-plugins-mcp-insights/register-agents.md)); list the value IDs with the system attributes request in `manage-attributes.md`. |
 | `BASE64_ENCODED_SPEC` | The spec file encoded in Base64. |
 | `MIME_TYPE` | The MIME type of the spec, for example `application/json` or `application/yaml`. |
 
 ## Notes
 
 - Source: https://docs.cloud.google.com/apigee/docs/apihub/manage-specifications (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Specification parsing is only supported for OpenAPI specifications (v2.0, v3.0 and v3.1) in JSON and YAML formats. On upload API hub parses the spec and creates a spec entity with descriptive metadata plus operation and definition entities.
+- Source: https://docs.cloud.google.com/apigee/docs/apihub/specs-intro (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/apihub/manage-attributes (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- API specification parsing for the `REST` API style is only supported for OpenAPI specifications (v2.0, v3.0 and v3.1) in JSON and YAML formats. MCP schemas (`MCP` API style) and A2A agent cards (`A2A` API style, Preview) are parsed into tools and skills. On upload API hub parses the spec and creates a spec entity with descriptive metadata plus operation and definition entities.
 - Console only: add a spec while creating a version, and the **Restrict upload of spec file containing errors** checkbox (by default specs containing errors are uploaded). Specification type is a configurable system attribute.
 - Deleting a spec also deletes the associated operations from the version: try it in a disposable project first.
 - Lint results are shown in the Console (**See Results** in the Lint results column); see validate-spec.md.
