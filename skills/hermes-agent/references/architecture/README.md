@@ -29,3 +29,7 @@
 | Streaming TTS Internals | Hermes streams TTS audio as it arrives from the provider (voice mode, dashboard speak-stream WebSocket, gateway platform adapters that opt in) so replies start speaking after the first clause. | [streaming-tts.md](./streaming-tts.md) |
 | Tools Runtime | Hermes tools are self-registering functions grouped into toolsets and executed through a central registry and dispatch system. | [tools-runtime.md](./tools-runtime.md) |
 | Trajectory Format | Hermes Agent saves conversation trajectories in ShareGPT-compatible JSONL for training data, debugging artifacts and RL datasets. | [trajectory-format.md](./trajectory-format.md) |
+| Billing Lifecycle (TUI) | Billing and subscription states, typed refusal codes, settlement and recovery | [billing-lifecycle.md](./billing-lifecycle.md) |
+| Chronos Managed-Cron Contract | Agent-to-NAS wire contract for the scale-to-zero Chronos cron provider | [chronos-managed-cron-contract.md](./chronos-managed-cron-contract.md) |
+| Relay Connector Contract | Experimental gateway-to-connector wire contract: descriptor, events, outbound ops, trust boundary | [relay-connector-contract.md](./relay-connector-contract.md) |
+| Relay Shared Metrics | NeMo Relay shared metrics: consent, sending, retention and process-wide plugin policy | [relay-shared-metrics.md](./relay-shared-metrics.md) |

@@ -1,3 +1,7 @@
+---
+source: https://hermesagent.com/docs/guides/use-mcp-with-hermes
+---
+
 # Using MCP with Hermes Agent
 
 Guide for integrating Model Context Protocol (MCP) servers with Hermes, including setup, filtering strategies, and common patterns.
@@ -171,6 +175,8 @@ Then start a fresh session or run `/reload mcp`.
 Good starting choices: filesystem, git, GitHub, documentation servers, narrow internal APIs.
 
 Avoid initially: large enterprise systems with destructive actions and no filtering options.
+
+- Source: https://hermesagent.com/docs/guides/use-mcp-with-hermes (unchanged between v1.0.3 and v1.0.8, checked 2026-12-24)
 
 ## Related
 

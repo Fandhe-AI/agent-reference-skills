@@ -24,7 +24,7 @@ hermes chat --provider xai-oauth
 model:
   default: grok-4.6
   provider: xai-oauth
-  base_url: https://api.x.ai/v1
+  base_url: https://cli-chat-proxy.grok.com/v1
 ```
 
 API-key fallback:
