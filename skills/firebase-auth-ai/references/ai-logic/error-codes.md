@@ -35,7 +35,7 @@ curl -X POST -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Co
 - Source: https://firebase.google.com/docs/ai-logic/error-codes (retrieved 2026-12-23)
 - Firebase API keys identify the project or app; they do not authorize calls. Keep API restrictions on them.
 - `$(gcloud auth print-access-token)` expands to a live access token. Do not paste the expanded command into logs or issues.
-- For service incidents, see the [status dashboards](https://firebase.google.com/docs/ai-logic/faq-and-troubleshooting#status-dashboards).
+- For service incidents, see the [status dashboards](./faq-and-troubleshooting-1.md#status-dashboards).
 
 ### 403: App Check is required
 
