@@ -34,6 +34,7 @@ What a well-specified prompt controls:
 - The MCP server provides structured data; what your agent does with it depends on what you ask
 - When output seems wrong, try being explicit about which tool to invoke (see [Trigger Specific Tools](./trigger-specific-tools.md))
 - Reusable team guidelines belong in custom rules (see [Add Custom Rules](./add-custom-rules.md))
+- Source: https://developers.figma.com/docs/figma-mcp-server/write-effective-prompts/ (fetched 2026-12-24)
 
 ## Related
 

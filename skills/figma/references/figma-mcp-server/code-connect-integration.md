@@ -58,6 +58,9 @@ If a component is connected to more than one framework (for example React and Sw
 - Keep mappings synchronized with codebase changes to prevent stale suggestions
 - Test and refine instructions using the Code Connect UI preview before rolling out
 - With write to canvas, components must be published manually before Code Connect mappings can be completed
+- Source: https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/ (fetched 2026-12-24)
+- Source: https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/ (fetched 2026-12-24)
+- Source: https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/ (fetched 2026-12-24)
 
 ## Related
 
