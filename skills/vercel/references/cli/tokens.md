@@ -23,7 +23,7 @@ vercel tokens revoke tok_abc123
 |------|-------------|
 | `list` (default) `--json / --limit <NUMBER> / --next <CURSOR>` | List personal tokens. `--limit` default 20, range 1-100; `--next` shows the next page (with `--json` the cursor is in `pagination.next`) |
 | `create <name> --json --project <PROJECT_ID>` | Create a token; plaintext value is printed once (with `--json` read `bearerToken`). `--project` scopes it to one project ID (forwarded to the API as-is; names are not resolved) |
-| `revoke <id> --json --confirm-name <token-id>` | Revoke a token by ID. In a terminal asks to confirm; pass `--confirm-name` with the token ID to approve in a script. `--json` controls output only |
+| `revoke <id> --json --confirm-name <token-id>` | Revoke a token by ID. In a terminal asks to confirm; pass `--confirm-name` with the token ID to approve in a script. **Without `--confirm-name`, agents are stopped, but non-agent scripts without a terminal, or with `--json`, still revoke immediately** with a deprecation warning, until the next major version. `--json` is not an approval for agents |
 
 ## Notes
 

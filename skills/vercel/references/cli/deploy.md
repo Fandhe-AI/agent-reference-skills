@@ -33,6 +33,7 @@ vercel index.html --temporary  # unauthenticated, .html only
 | `--skip-domain` | | With `--prod`: skip custom domain assignment (use `vercel promote` later) |
 | `--regions` | | Region IDs for Vercel Functions |
 | `--no-wait` | | Do not wait for the deployment to finish before exiting |
+| `wait <deployment>` | | Subcommand: follow an existing deployment by ID or URL; takes `--timeout` (default `45m`) and `--json` |
 | `--force` | | Force new deployment ignoring build cache |
 | `--with-cache` | | Retain build cache when using `--force` |
 | `--archive` | | Compress deployment before upload; value: `tgz` |
