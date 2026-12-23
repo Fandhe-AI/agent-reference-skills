@@ -133,58 +133,9 @@ python3 flatpak-builder-tools/cargo/flatpak-cargo-generator.py -o cargo-sources.
 }
 ```
 
-4. Create the manifest:
+4. Create the manifest. Its structure: `org.gnome.Platform` runtime 51; `finish-args` for wayland, fallback-x11, dri and ipc; the SDK extensions `node20` and `rust-stable`; one module whose sources are the git tag plus `cargo-sources.json` and `node-sources.json`; an offline `yarn install` and `yarn run tauri build -- -b deb`; then `install` commands for the binary, desktop file, icons and metainfo from the extracted deb.
 
-```yaml
-id: org.your.id
-
-runtime: org.gnome.Platform
-runtime-version: '51'
-sdk: org.gnome.Sdk
-
-command: tauri-app
-finish-args:
-  - --socket=wayland # Permission needed to show the window
-  - --socket=fallback-x11 # Permission needed to show the window on legacy windowing systems
-  - --device=dri # OpenGL, not necessary for all projects
-  - --share=ipc
-sdk-extensions:
-  - org.freedesktop.Sdk.Extension.node20
-  - org.freedesktop.Sdk.Extension.rust-stable
-build-options:
-  append-path: /usr/lib/sdk/node20/bin:/usr/lib/sdk/rust-stable/bin
-
-modules:
-  - name: your-command
-    buildsystem: simple
-    env:
-      HOME: /run/build/your-module
-      CARGO_HOME: /run/build/your-module/src-tauri
-      XDG_CACHE_HOME: /run/build/your-module/flatpak-node/cache
-      yarn_config_offline: 'true'
-      yarn_config_cache: /run/build/your-module/flatpak-node/yarn-cache
-    sources:
-      - type: git
-        url: https://github.com/Your-Github-Username/Your-Git-Repo.git
-        tag: v1.2.2
-      - cargo-sources.json
-      - node-sources.json
-    build-commands:
-      - echo -e 'yarn-offline-mirror "/run/build/your-module/flatpak-node/yarn-mirror"\nyarn-offline-mirror-pruning true' > /run/build/your-module/.yarnrc
-      - mkdir -p src-tauri/.cargo && echo -e '[source.crates-io]\nreplace-with = "vendored-sources"\n\n[source.vendored-sources]\ndirectory = "/run/build/your-module/cargo/vendor"' > src-tauri/.cargo/config.toml
-      - yarn install --offline --immutable --immutable-cache --inline-builds
-      - yarn run tauri build -- -b deb
-      - ar -x src-tauri/target/release/bundle/deb/*.deb
-      - tar -xf src-tauri/target/release/bundle/deb/your-app/data.tar.gz
-      - install -Dm755 src-tauri/target/release/bundle/deb/your-app/data/usr/bin/your-command /app/bin/your-command
-      - install -Dm644 src-tauri/target/release/bundle/deb/your-app/data/usr/share/applications/your-app.desktop /app/share/applications/org.your.id.desktop
-      - install -Dm644 src-tauri/target/release/bundle/deb/your-app/data/usr/share/icons/hicolor/128x128/apps/your-app.png /app/share/icons/hicolor/128x128/apps/your-app.png
-      - install -Dm644 src-tauri/target/release/bundle/deb/your-app/data/usr/share/icons/hicolor/32x32/apps/your-app.png /app/share/icons/hicolor/32x32/apps/your-app.png
-      - install -Dm644 src-tauri/target/release/bundle/deb/your-app/data/usr/share/icons/hicolor/256x256@2/apps/your-app.png /app/share/icons/hicolor/512x512/apps/your-app.png
-      - install -Dm644 src-tauri/target/release/bundle/deb/your-app/data/usr/share/icons/hicolor/scalable/apps/your-app.svg /app/share/icons/hicolor/scalable/apps/your-app.svg
-
-      - install -Dm644 src-tauri/target/release/bundle/deb/your-app/data/usr/share/metainfo/org.your.id /app/share/metainfo/org.your.id
-```
+Omitted: the official YAML of this step, because it cannot build or start as written (see Notes). For the extract and install steps, use the ones in the Closed Source manifest above.
 
 5. Submit to Flathub: same fork / `new-pr` branch pull-request flow as above.
 
@@ -199,7 +150,12 @@ modules:
 - The source uses `find ... -exec chmod 644`, which strips execute bits from bundled helper executables; `chmod -R u+rwX,go+rX,go-w` keeps them.
 - Runtime 51 (and the `node20` SDK extension) is what the source uses; GNOME runtimes are supported for about a year, so check the currently supported version with `flatpak remote-info flathub org.gnome.Platform//<version>` and bump `runtime-version` / the install command before submitting to Flathub.
 - The source names the binary `<executable_name>` in the install line but `<main_binary_name>` elsewhere; unified to `<main_binary_name>` so `command` resolves.
-- The Open Source manifest above is the official one, unmodified and not build-verified. It does not agree with itself in places: the module is named `your-command` while its paths use `/run/build/your-module`, `command` is `tauri-app` while the install line writes `/app/bin/your-command`, and `ar -x` is given a `.deb` path without an output directory, so the archive members are not extracted to the `deb/your-app/` paths used by the next lines. Check these before use; the Closed Source manifest is a separate starting point.
+- Reasons for omitting the official Open Source manifest (tauri-docs@6856fac):
+  - `env` is a direct child of the module; flatpak-builder reads environment variables from `build-options` ([command reference](https://docs.flatpak.org/en/latest/flatpak-builder-command-reference.html)).
+  - The module is named `your-command`, but its paths use `/run/build/your-module`.
+  - `ar -x` and `tar -xf` have no output directory, so the files are not in the `deb/your-app/` paths that the `install` lines read.
+  - `command` is `tauri-app`, but the binary is installed as `/app/bin/your-command`.
+  - Step 3 adds `org.your.id.metainfo.xml` to the deb, but the `install` line reads `org.your.id`.
 - The Flatpak card is commented out of the official distribute overview page, but this page exists.
 - Source: https://github.com/tauri-apps/tauri-docs/blob/6856fac941d56366b3f6dc72436674b9427b05fb/src/content/docs/distribute/flatpak.mdx — tauri-apps/tauri-docs@6856fac (fetched 2026-12-23)
 

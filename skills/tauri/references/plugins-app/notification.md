@@ -122,7 +122,7 @@ await registerActionTypes([
 ]);
 ```
 
-Rust:
+Rust (an excerpt for a function body, such as the `setup` hook, where `app` is the `App` or an `AppHandle`):
 
 ```rust
 use tauri_plugin_notification::{Action, ActionType, NotificationExt};
