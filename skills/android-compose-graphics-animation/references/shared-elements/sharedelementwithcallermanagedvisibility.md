@@ -62,10 +62,14 @@ SharedTransitionLayout(Modifier.fillMaxSize()) {
 
 ## Notes
 
-- `@ExperimentalSharedTransitionApi`.
+- Stable since Compose Animation 1.10.0; no opt-in is required. Versions before 1.10.0 require `@OptIn(ExperimentalSharedTransitionApi::class)`.
+- In 1.9.0, the `placeholderSize: PlaceholderSize` parameter is named `placeHolderSize: PlaceHolderSize`, and `ContentSize` / `AnimatedSize` are `contentSize` / `animatedSize`. `SharedTransitionDefaults` does not exist in 1.9.0.
 - The element remains in the composition tree even when `visible == false`. Remove it from the tree once the transition completes by observing `SharedTransitionScope.isTransitionActive`, to avoid keeping invisible content alive indefinitely.
 - Prefer `sharedElement()` / `sharedBounds()` with `AnimatedVisibilityScope` when visibility is already driven by `AnimatedContent`/`AnimatedVisibility`/`NavHost`; use this API only when visibility must be managed outside those APIs.
 - Package: `androidx.compose.animation` (member of `SharedTransitionScope`).
+- Source: https://developer.android.com/jetpack/androidx/releases/compose-animation#1.10.0 (retrieved 2026-12-23)
+- Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.13.1/animation-android-1.13.1-sources.jar (`SharedTransitionScope.kt`, Compose Animation 1.13.1, retrieved 2026-12-23)
+- Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.9.0/animation-android-1.9.0-sources.jar (`SharedTransitionScope.kt`, Compose Animation 1.9.0, retrieved 2026-12-23)
 
 ## Related
 

@@ -171,6 +171,7 @@ Rationale given: (Developer) components are designed with strong isolation in mi
 | aria-checked | boolean, 'mixed' | false | | State of a checkable element. |
 | aria-disabled | boolean | false | | Element is perceivable but disabled. |
 | aria-expanded | boolean | false | | Whether an expandable element is expanded or collapsed. |
+| aria-hidden | boolean | false | | Indicates whether the element is hidden from assistive technologies. |
 | aria-label | string | | | String value that labels an interactive element. |
 | aria-selected | boolean | | | Whether a selectable element is selected. |
 | dataDetectorType | enum(`'phoneNumber'`, `'link'`, `'email'`, `'none'`, `'all'`) | `'none'` | Android | Types of data converted to clickable URLs in the text element. Only one type can be provided. |
@@ -193,6 +194,7 @@ Rationale given: (Developer) components are designed with strong isolation in mi
 | onResponderRelease | `({nativeEvent: PressEvent}) => void` | | | Fired at the end of the touch. |
 | onResponderTerminate | `({nativeEvent: PressEvent}) => void` | | | The responder has been taken from the `View`. |
 | onResponderTerminationRequest | `({nativeEvent: PressEvent}) => boolean` | | | Some other `View` wants to become a responder; returning `true` allows its release. |
+| onStartShouldSetResponder | `({nativeEvent: PressEvent}) => boolean` | | | Returns `true` if the `Text` element wants to become the responder on the start of a touch. |
 | onStartShouldSetResponderCapture | `({nativeEvent: PressEvent}) => boolean` | | | A parent `View` can prevent a child from becoming a responder on a touch start by returning `true`. |
 | onTextLayout | `(TextLayoutEvent) => mixed` | | | Invoked on Text layout change. |
 | pressRetentionOffset | Rect, number | | | When the scroll view is disabled, how far your touch may move off of the button before deactivating it. Pass in a constant to reduce memory allocations. |

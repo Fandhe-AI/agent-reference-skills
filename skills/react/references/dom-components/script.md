@@ -40,7 +40,7 @@ function Map({lat, long}) {
 | integrity | string | A cryptographic hash of the script, to verify its authenticity. |
 | noModule | boolean | Disables the script in browsers that support ES modules, allowing for a fallback script for browsers that do not. |
 | nonce | string | A cryptographic nonce to allow the resource when using a strict Content Security Policy. |
-| referrerPolicy | string | The referrer policy string (e.g. `no-referrer`, `origin`, `strict-origin-when-cross-origin`) that controls which Referer header is sent when fetching the script. |
+| referrerPolicy | string | Specifies the referrer policy (e.g. `no-referrer`, `origin`, `strict-origin-when-cross-origin`) for fetching the script and any modules it imports. |
 | type | string | Says whether the script is a classic script, ES module, or import map. |
 | onError | function | Called when the script fails to load. Disables React's special treatment of scripts. |
 | onLoad | function | Called when the script finishes being loaded. Disables React's special treatment of scripts. |
@@ -56,9 +56,11 @@ function Map({lat, long}) {
 - The component might be committed before the script has finished loading. You can start depending on the script content once the `load` event is fired, e.g. by using the `onLoad` prop.
 - Inline scripts are not de-duplicated or moved to the document `<head>`.
 - Calling `preinit` may allow the browser to start fetching the script earlier than rendering a `<script>` component, for example by sending an HTTP Early Hints response.
-- The official `<script>` page lists this prop as `referrer`, but the linked HTML attribute is `referrerpolicy` (React prop `referrerPolicy`).
+- If you need to set a `referrerPolicy`, skip `preinit` for that script. An earlier `preinit` call for the same URL can start fetching the script without the policy set on `<script>`.
+- Earlier revisions of the source page (commit `46a54e0`) listed this prop as `referrer`; the page now says `referrerPolicy`.
 - The official page describes `async` as deferring execution until the document is processed; per the HTML spec / MDN, that describes `defer`, not `async`.
 - Built-in DOM element, distinct from framework script components: see nextjs-app (`next/script`) and react-router.
+- Source: https://react.dev/reference/react-dom/components/script (react.dev commit `3d9862bce9612a3aefb110d6e1f623e907e8bce2`, fetched 2026-12-23).
 
 ## Related
 

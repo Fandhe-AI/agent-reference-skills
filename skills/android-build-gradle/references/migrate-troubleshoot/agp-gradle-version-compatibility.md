@@ -35,10 +35,11 @@ distributionUrl = https\://services.gradle.org/distributions/gradle-9.6.0-bin.zi
 - If the wrapper command fails (e.g. right after bumping AGP to an incompatible version), edit `gradle/wrapper/gradle-wrapper.properties` directly.
 - The Gradle version can also be set via Android Studio's **File > Project Structure > Project** menu.
 - Best practice: use the latest possible combination of Gradle and AGP for best performance.
-- AGP 9.5.0 and 9.5.1 are stable on Google Maven (fetched 2026-11-14); the 9.5 release notes list the same minimums as 9.4 (Gradle 9.6.0, SDK Build Tools 36.0.0, JDK 17, max API level 37). Newer Gradle releases than the minimum were not verified with AGP 9.5.
-- Minimum Android Studio / AGP versions by Android API level (about-agp): API 37.0 needs Android Studio Panda 3 (2025.3.3 Patch 1) / AGP 9.1.1; 36.1 needs Narwhal 3 Feature Drop (2025.1.3) / AGP 8.13.0; 36 needs Meerkat (2024.3.1 Patch 1) / AGP 8.9.1; 35 needs Koala Feature Drop (2024.2.1) / AGP 8.6.0; 34 needs Hedgehog (2023.1.1) / AGP 8.1.1; 33 needs Flamingo (2022.2.1) / AGP 7.2.
+- AGP 9.5.0 to 9.5.3 are stable on Google Maven (fetched 2026-12-23); the 9.5 release notes list the same minimums as 9.4 (Gradle 9.6.0, SDK Build Tools 36.0.0, JDK 17, max API level 37). Newer Gradle releases than the minimum were not verified with AGP 9.5.
+- Minimum Android Studio / AGP versions by Android API level (about-agp): API 37.2 needs Android Studio Quail 4 (2026.1.4) / AGP 9.4.0; 37.1 needs Quail 4 (2026.1.4) / AGP 9.3.1; API 37.0 needs Android Studio Panda 3 (2025.3.3 Patch 1) / AGP 9.1.1; 36.1 needs Narwhal 3 Feature Drop (2025.1.3) / AGP 8.13.0; 36 needs Meerkat (2024.3.1 Patch 1) / AGP 8.9.1; 35 needs Koala Feature Drop (2024.2.1) / AGP 8.6.0; 34 needs Hedgehog (2023.1.1) / AGP 8.1.1; 33 needs Flamingo (2022.2.1) / AGP 7.2.
 - Table values are current as of AGP 9.5; check `developer.android.com/build/releases/gradle-plugin` for the latest release's table before relying on older entries.
-- Source: `developer.android.com/build/releases/about-agp`, `developer.android.com/build/releases/gradle-plugin`.
+- Source: https://developer.android.com/build/releases/about-agp (fetched 2026-12-23; page last updated 2026-12-22 UTC).
+- Source: https://developer.android.com/build/releases/gradle-plugin (fetched 2026-12-23; redirects to the AGP 9.5.0 release notes, so only the 9.5 row was checked against it; older rows were not re-checked).
 
 ## Related
 

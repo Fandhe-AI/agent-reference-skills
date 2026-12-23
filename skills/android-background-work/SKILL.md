@@ -133,7 +133,7 @@ skills/android-background-work/
 | AlarmManager で時刻指定・正確なアラームをスケジュールしたい | alarms-broadcasts | [references/alarms-broadcasts/README.md](references/alarms-broadcasts/README.md) |
 | PendingIntent / BroadcastReceiver でブロードキャストを送受信したい | alarms-broadcasts | [references/alarms-broadcasts/README.md](references/alarms-broadcasts/README.md) |
 | Doze / App Standby / JobScheduler / BOOT_COMPLETED を扱いたい | alarms-broadcasts | [references/alarms-broadcasts/README.md](references/alarms-broadcasts/README.md) |
-| 端末をスリープさせない API の選択・画面点灯維持 (FLAG_KEEP_SCREEN_ON) を行いたい | alarms-broadcasts | [references/alarms-broadcasts/README.md](references/alarms-broadcasts/README.md) |
+| 端末をスリープさせない API の選択・画面点灯維持 (Modifier.keepScreenOn / FLAG_KEEP_SCREEN_ON) を行いたい | alarms-broadcasts | [references/alarms-broadcasts/README.md](references/alarms-broadcasts/README.md) |
 | Kotlin コルーチン (launch, async, Job, Dispatchers) の基本を知りたい | coroutines-flow | [references/coroutines-flow/README.md](references/coroutines-flow/README.md) |
 | Flow / StateFlow / SharedFlow / Channel でリアクティブなデータストリームを扱いたい | coroutines-flow | [references/coroutines-flow/README.md](references/coroutines-flow/README.md) |
 | コルーチンの例外処理・キャンセル・テストを行いたい | coroutines-flow | [references/coroutines-flow/README.md](references/coroutines-flow/README.md) |

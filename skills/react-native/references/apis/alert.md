@@ -54,7 +54,7 @@ static prompt: (
 | --- | --- | --- | --- |
 | title | string | Yes | The dialog's title. |
 | message | string | No | An optional message that appears above the text input. |
-| callbackOrButtons | function \| AlertButton[] | No | A function is called with the prompt's value `(text: string) => void` when the user taps 'OK'. An array configures buttons. |
+| callbackOrButtons | function \| AlertButton[] | No | A function is called with the prompt's value `(text: string) => void` when the user taps 'OK'. An array configures buttons. With the `'login-password'` type the value is `{login: string, password: string}`. |
 | type | AlertType | No | Configures the text input. |
 | defaultValue | string | No | The default text in text input. |
 | keyboardType | string | No | The keyboard type of first text field (if exists). One of TextInput keyboardTypes. |
@@ -65,7 +65,7 @@ static prompt: (
 | Name | Platform | Type | Description |
 | --- | --- | --- | --- |
 | text | All | string | Button label. |
-| onPress | All | function | Callback function when button is pressed. |
+| onPress | All | function | Callback function when button is pressed. For `login-password` prompts, it receives `{login, password}`. |
 | style | iOS | AlertButtonStyle | Button style, on Android this property will be ignored. |
 | isPreferred | iOS | boolean | Whether button should be emphasized, on Android this property will be ignored. |
 
@@ -85,7 +85,8 @@ static prompt: (
 
 - Works on both Android and iOS and can show static alerts. An alert that prompts the user to enter information (`prompt()`) is available on iOS only.
 - iOS: any number of buttons can be specified; each can optionally specify a style or be emphasized (`isPreferred`).
-- Android: at most three buttons. One button is the 'positive' one (such as 'OK'); two buttons mean 'negative', 'positive' (such as 'Cancel', 'OK'); three buttons mean 'neutral', 'negative', 'positive' (such as 'Later', 'Cancel', 'OK').
+- Android: at most three buttons. One button is the 'positive' one (such as 'OK'); two buttons mean 'negative', 'positive' (such as 'Cancel', 'OK'); three buttons mean 'neutral', 'negative', 'positive' (such as 'Later', 'Cancel', 'OK'). If you specify more than three buttons, only the first three are used and the rest are ignored.
+- With the `'login-password'` type, the callback and the `onPress` of each button receive an object `{login: string, password: string}` instead of a string.
 - Android: alerts can be dismissed by tapping outside the alert box. Disabled by default; enable with `{cancelable: true}` in `AlertOptions`. Handle the cancel event with an `onDismiss` callback in `options`.
 
 Android dismissable example:

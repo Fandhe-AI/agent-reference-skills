@@ -59,13 +59,13 @@ Return:
 
 | Name | Type | Description |
 |------|------|-------------|
-| `fields` | `(object & { id: string })[]` | Entries containing the `defaultValue` and `key` for each row. Since 7.80.0, with hook-level `disabled`, every entry's `disabled` reflects it, but it is not forwarded to the registered input automatically. |
-| `append` | `(obj: object \| object[], focusOptions) => void` | Append to the end and focus. Data is required and cannot be partial. `focusOptions`: `{ shouldFocus?: boolean = true, focusIndex?: number, focusName?: string }` (since 7.0.0). |
-| `prepend` | `(obj: object \| object[], focusOptions) => void` | Prepend to the start and focus. Data is required and cannot be partial. |
-| `insert` | `(index: number, value: object \| object[], focusOptions) => void` | Insert at a position and focus. Data is required and cannot be partial. |
+| `fields` | `(object & { id: string })[]` | An array of row data with a generated identifier (`id` by default) for use as the React `key`. Treat it as the structure/default data for rendering rows, not as a subscription to current input values; use [`useWatch`](./usewatch.md) to read live values. Since 7.80.0, with hook-level `disabled`, every entry's `disabled` reflects it, but it is not forwarded to the registered input automatically. |
+| `append` | `(obj: object \| object[], focusOptions?) => void` | Append to the end and focus. Data is required and cannot be partial. `focusOptions`: `{ shouldFocus?: boolean = true, focusIndex?: number, focusName?: string }` (since 7.0.0). |
+| `prepend` | `(obj: object \| object[], focusOptions?) => void` | Prepend to the start and focus. Data is required and cannot be partial. |
+| `insert` | `(index: number, value: object \| object[], focusOptions?) => void` | Insert at a position and focus. Data is required and cannot be partial. |
 | `swap` | `(from: number, to: number) => void` | Swap the positions of inputs. |
-| `move` | `(from: number, to: number) => void` | Move an input to another position. |
-| `update` | `(index: number, obj: object) => void` | Since 7.11.0. Update at a position; updated fields are unmounted and remounted (use `setValue` to avoid this). Data is required and cannot be partial. |
+| `move` | `(from: number, to: number) => void` | Move one row from one position to another. |
+| `update` | `(index: number, obj: object) => void` | Since 7.11.0. Replace the row at `index` with a new object. The row is unmounted and remounted (to change a value without remounting the row, use `setValue`). Data is required and cannot be partial. |
 | `replace` | `(obj: object[]) => void` | Since 7.15.0. Replace the entire field array's values. |
 | `remove` | `(index?: number \| number[]) => void` | Remove at a position, or remove all if no index is provided. |
 
@@ -76,14 +76,14 @@ Return:
 - Do not use multiple `useFieldArray` instances with the same `name`. Each input name must be unique; for checkbox/radio with the same name use `useController` or `Controller`.
 - Flat field arrays are not supported: each entry must be an object (`{ test: [{ value: 'a' }] }`, not `{ test: ['a', 'b'] }`).
 - `shouldUnregister: true` is not supported: newly added fields are unregistered on re-render and their values lost.
-- There is no per-entry `disabled`; it mirrors the hook-level `disabled`. Wire it up yourself: `<input key={field.id} disabled={field.disabled} {...register(`test.${index}.value`)} />`.
+- There is no per-entry `disabled`; it mirrors the hook-level `disabled`. Wire it up yourself: `<input key={field.id} {...register(`test.${index}.value`)} disabled={field.disabled} />`.
 - `append`/`prepend`/`insert`/`update` cannot take empty or `{}` objects; supply all inputs' default values: `append({ firstName: "bill", lastName: "luo" })`.
 - TypeScript: cast input names as const (`` register(`test.${index}.test` as const) ``); circular references are not supported; for nested field arrays cast the name: `` useFieldArray({ name: `test.${index}.keyValue` as 'test.0.keyValue' }) ``.
 - Focus options example: `prepend({ value: "" }, { focusIndex: 1 })`, `append({ value: "" }, { focusName: "test.0.value" })`.
 - Controlled field array: merge `watch("fieldArray")` into `fields` (`{ ...field, ...watchFieldArray[index] }`).
 
 - If you only need to display values from the array, such as a live total, read them with [`useWatch`](./usewatch.md) (`useWatch({ control, name: "fieldArray" })`) in a child component instead, so only that component re-renders.
-- Source: https://react-hook-form.com/docs/usefieldarray (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/usefieldarray (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Nested Field Array
 
@@ -221,6 +221,14 @@ return fields.map((field, index) => (
 - v7.93.0: "Fix `useFieldArray` losing per-row dirty state when validation rules are provided (#14065)"
 - v7.93.0: "Fix `useFieldArray` losing remaining row registrations after removal when validation rules are provided (#14094)"
 - v7.93.0: "Fix field array dirty state when updating values from a parent field (#14095)"
+- v7.94.0: "Fix `setValues` unnecessarily remounting unchanged field array rows (#14110)"
+- v7.94.0: "Fix `useFieldArray` displaying resolver errors on newly appended untouched rows (#14114)"
+- v7.94.0: "Fix `useFieldArray` validation rules not being applied after remounting (#14127)"
+- v7.94.0: "Fix `useFieldArray` resolving negative removal indexes against updated rows (#14129)"
+- v7.94.0: "Fix `reset` dropping field array names when registrations are retained (#14136)"
+- v7.94.0: "Fix `setValues` changing row IDs when validating an unchanged field array (#14139)"
+- v7.94.0: "Fix `reset` with `keepDirtyValues` not updating untouched field array rows when validation rules are provided (#14147)"
+- v7.94.0: "Fix `useFieldArray` retaining stale rows when the array is set to `null` (#14149)"
 
 ## Related
 
