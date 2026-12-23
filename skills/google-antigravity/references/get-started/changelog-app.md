@@ -4,7 +4,7 @@ source: https://antigravity.google/docs/changelog
 
 # Changelog: Antigravity App
 
-Release index for the Antigravity App (v2.0.1 to v2.38.0): version, date, and the release headline as published.
+Release index for the Antigravity App (v2.0.1 to v2.43.0): version, date, and the release headline as published.
 
 ## Signature / Usage
 
@@ -15,13 +15,21 @@ Snippet taken from https://antigravity.google/docs/changelog (inline code spans 
 ~/.gemini
 ```
 
-New versions roll out gradually and may take a few days to reach all users. The latest release is v2.38.0 (December 3, 2026).
+New versions roll out gradually and may take a few days to reach all users. The latest release is v2.43.0 (December 22, 2026).
 
 ## Options / Props
 
 | Version | Date | Headline |
 | --- | --- | --- |
-| v2.38.0 (Latest) | December 3, 2026 | Continuing automations, account privacy toggle, and context quota indicator |
+| v2.43.0 (Latest) | December 22, 2026 | Enhanced file viewer, custom themes, and Remote Agents on all personal plans |
+| v2.42.0 | December 17, 2026 | Sectioned settings, browser picker Add to Chat, and image pinch zoom |
+| v2.41.3 | December 17, 2026 | Restores inline HTML and artifact previews in the desktop app |
+| v2.41.2 | December 15, 2026 | Fixes an issue that could cause unexpected sign-outs |
+| v2.41.1 | December 15, 2026 | Manual plan refresh, Overview browser launcher, and new partner plugins |
+| v2.40.1 | December 14, 2026 | Reduces excessive background disk writes. |
+| v2.40.0 | December 11, 2026 | Built-in browser tab mute toggle, scroll to top, and new partner plugins |
+| v2.39.0 | December 8, 2026 | Conversation forking, personal Gemini API keys, redesigned sidebar, and consolidated permissions |
+| v2.38.0 | December 3, 2026 | Continuing automations, account privacy toggle, and context quota indicator |
 | v2.37.0 | November 30, 2026 | Model selector upgrade prompts and drag-in links and conversations |
 | v2.36.0 | November 27, 2026 | Floating composer in maximized panels, Auto mode edits, and voice context |
 | v2.35.2 | November 25, 2026 | Switch models while a turn is running |
@@ -82,7 +90,7 @@ New versions roll out gradually and may take a few days to reach all users. The 
 - Individual Improvements / Fixes bullets and the per-release model announcement sub-sections (Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Carbon, Gemini 4 Argon, Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash) are not collected here; the source has about 280 releases across five surfaces and thousands of bullets. Read the source page for them.
 - Each version heading links to the release page (`/releases?tab=hub&version=<version>`); the headline column is the heading shown under the date.
 - Antigravity's changelog is separate from Claude Code, OpenAI Codex, OpenCode and Gemini CLI release notes.
-- Source: https://antigravity.google/docs/changelog (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/changelog (retrieved 2026-12-23)
 
 ## Related
 
