@@ -81,8 +81,6 @@ With a full JSON policy, you can also deny access to specific accounts within an
 
 For simple use cases, you can use `add-permission` with the `principal-org-id` option. The following command grants invocation access to all users in organization `o-a1b2c3d4e5f`:
 
-Adapted (not in the official docs): `--principal *` is quoted as `--principal '*'` so that the shell does not expand the glob.
-
 ```
 aws lambda add-permission \
   --function-name my-function \
@@ -99,10 +97,9 @@ For more information, see [aws:PrincipalOrgID](https://docs.aws.amazon.com/IAM/l
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/permissions-function-organization.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/permissions-function-organization.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/permissions-function-organization.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/permissions-function-organization.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - The example uses `"Principal": "*"` (restricted by the `aws:PrincipalOrgID` condition) as in the source; it is intentionally broad / public and must be narrowed to the principals you intend for real use.
-- Adapted from the official docs: `--principal *` is quoted as `--principal '*'` so that the shell does not expand the glob.
 
 ## Related
 

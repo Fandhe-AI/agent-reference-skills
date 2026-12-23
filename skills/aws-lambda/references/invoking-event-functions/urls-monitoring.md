@@ -34,7 +34,7 @@ Function URLs support the following invocation metrics. We recommend viewing the
 - `Url4xxCount` – The number of requests that returned a 4XX HTTP status code. 4XX series codes indicate client-side errors, such as bad requests.
 - `Url5xxCount` – The number of requests that returned a 5XX HTTP status code. 5XX series codes indicate server-side errors, such as function errors and timeouts.
 
-Function URLs also support the following performance metric. We recommend viewing this metric with the `Average` or `Max` statistics.
+Function URLs also support the following performance metric. We recommend viewing this metric with the `Average` or `Maximum` statistics.
 - `UrlRequestLatency` – The time between when the function URL receives a request and when the function URL returns a response.
 
 Each of these invocation and performance metrics supports the following dimensions:
@@ -50,7 +50,7 @@ https://<url-id>.lambda-url.<region>.on.aws
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/urls-monitoring.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/urls-monitoring.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/urls-monitoring.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/urls-monitoring.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Mechanical change (MD051): the in-page fragment links (`#urls-cloudtrail`, `#urls-cloudwatch`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/urls-monitoring.html#<fragment>); the wording is unchanged.
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html (retrieved 2026-12-02): the source page has no code; the monitored CloudTrail events and CloudWatch metrics belong to function URLs, and the borrowed snippet is the function URL endpoint format.
 

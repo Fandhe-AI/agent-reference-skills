@@ -104,15 +104,15 @@ The `X-aws-proxy-*` header namespace is reserved by Lambda for request metadata,
 
 #### Request/response bandwidth
 
-Each Lambda MicroVM has an ingress bandwidth that scales with its size at 2 MB/s per vCPU, with a burst allowance of 10 MB per vCPU. This bandwidth applies to all traffic through the MicroVM endpoint, both inbound requests and outbound responses.
+Each Lambda MicroVM has an ingress bandwidth that scales with its peak vCPU size at 2 MB/s per vCPU, with a burst allowance of 10 MB per vCPU. This bandwidth applies to all traffic through the MicroVM endpoint, both inbound requests and outbound responses.
 
-| MicroVM size (baseline) | Sustained bandwidth | Burst bandwidth |
-| --- | --- | --- |
-| 0.5 GB, 0.25 vCPU | 0.5 MB/s | 2.5 MB |
-| 1 GB, 0.5 vCPU | 1 MB/s | 5 MB |
-| 2 GB, 1 vCPU | 2 MB/s | 10 MB |
-| 4 GB, 2 vCPU | 4 MB/s | 20 MB |
-| 8 GB, 4 vCPU | 8 MB/s | 40 MB |
+| MicroVM size (baseline) | Peak vCPU | Sustained bandwidth | Burst allowance |
+| --- | --- | --- | --- |
+| 0.5 GB, 0.25 vCPU | 1 vCPU | 2 MB/s | 10 MB |
+| 1 GB, 0.5 vCPU | 2 vCPU | 4 MB/s | 20 MB |
+| 2 GB, 1 vCPU | 4 vCPU | 8 MB/s | 40 MB |
+| 4 GB, 2 vCPU | 8 vCPU | 16 MB/s | 80 MB |
+| 8 GB, 4 vCPU | 16 vCPU | 32 MB/s | 160 MB |
 
 If you experience increased request latency due to network saturation, either reduce your request concurrency or payload size, or select a larger MicroVM size to increase the available bandwidth.
 
@@ -230,6 +230,9 @@ Lambda manages these addresses for you. They appear in Amazon EC2 `DescribeAddre
 To use service-managed Elastic IP addresses, you must meet the following requirements:
 - The VPC of the connector subnets must have an internet gateway attached, or the connector will fail with `InternetGatewayNotAttached`. For traffic to reach the internet through the Elastic IP addresses, the connector subnets also need a route to the internet gateway.
 - The operator role must allow `ec2:AllocateAddress` and `ec2:AssociateAddress`. For more information, see [Prerequisites](https://docs.aws.amazon.com/lambda/latest/dg/microvms-networking.html#microvms-networking-connectors-prereqs).
+- If VPC Block Public Access is turned on for your account in the connector's Region, the connector subnets must have a bidirectional exclusion. Without one, the connector still creates successfully, but outbound connections through its Elastic IP addresses time out. An egress-only exclusion isn't enough: it allows outbound traffic only through NAT gateways and egress-only internet gateways, and the connector's Elastic IP addresses send traffic directly through the internet gateway.
+
+  A bidirectional exclusion also allows inbound internet traffic to other resources in the excluded subnets, so use subnets dedicated to the connector. For more information, see [Create and delete exclusions](https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa-basics.html#security-vpc-bpa-exclusions) in the *Amazon VPC User Guide*.
 
 The following AWS CLI command creates a connector with service-managed Elastic IP addresses. Replace the subnet ID, security group ID, and account ID with your own values.
 
@@ -474,7 +477,7 @@ The following endpoint policy allows connections through the endpoint only to Mi
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/microvms-networking.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/microvms-networking.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/microvms-networking.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/microvms-networking.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The example endpoint policies use `"Resource": "*"`; endpoint policies for the VPC endpoint filter the actions and conditions that are allowed through the endpoint, so scope the actions and conditions to what your workload needs. The page states that `Principal` must be `"*"` for the `lambda:ConnectMicrovm` policy.
 - Omitted: the paragraph after the two ARN forms under "Network connector versioning" ("A MicroVM moves to a new version only when you change the ARN it references, ..."), because a review raised as P1 that it contradicts the unqualified ARN item just above it, which picks up configuration changes automatically; the two items keep the behavior of each form.
 - Corrected from the official docs: the source says "outbound"; the security groups chosen in this step are associated with the endpoint network interfaces, and the AWS PrivateLink Guide (https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html, retrieved 2026-12-08) states that the security group for the endpoint network interface must allow inbound HTTPS traffic from the resources that use it.
