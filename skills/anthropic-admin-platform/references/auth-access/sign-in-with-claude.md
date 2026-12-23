@@ -87,4 +87,4 @@ JSON
 ## Related
 
 - [authentication](./authentication.md)
-- [oidc-federation](./oidc-federation.md)
+- [workload-identity-federation](./workload-identity-federation.md)
