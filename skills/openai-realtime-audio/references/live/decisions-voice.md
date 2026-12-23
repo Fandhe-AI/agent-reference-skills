@@ -148,6 +148,7 @@ Trigger result:
 
 ## Notes
 
+- The delegation example keeps `gpt-live-1.1`, as the official guide does (`.md` twin retrieved 2026-12-23).
 - The Decisions API is generally available (changelog, Oct 22, 2026); `gpt-6-luna` is currently the only supported model. Requires `api.decisions.write` permission; the Responses call in the example needs `api.responses.write`. No Decisions-specific alpha header is needed.
 - Native delegation skips the round trip through your app; with custom (client) delegation, Live notifies your app, which then calls Decisions.
 - Save `delegation.id` from `session.delegation.created`; on the `decision.event` with that `delegation_id`, read `event.decision.answers` by question name. An answer of `none` is a no-op for that action. Report results with `session.commentary.append` and the delegation ID.
