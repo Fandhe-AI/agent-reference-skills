@@ -73,7 +73,7 @@ python bench_swiglu.py
 ## Notes
 
 - Requires Docker with GPU support, CUDA Toolkit 13.x (provided by the container), at least 16 GB GPU memory for LLM inference, and 50 GB of storage for model downloads
-- End-to-end inference (Qwen2-7B, DeepSeek-V2-Lite) is a separate path: mount the Hugging Face cache too, `export HF_TOKEN=<your_huggingface_token>` inside the container, then run `./bench_qwen.sh` or `./bench_deepseek.sh` from `/workspace/TileGym/modeling/transformers`
+- End-to-end inference (Qwen2-7B, DeepSeek-V2-Lite) is a separate path: mount the Hugging Face cache too, export `HF_TOKEN` inside the container, then run `./bench_qwen.sh` or `./bench_deepseek.sh` from `/workspace/TileGym/modeling/transformers`
 - `--rm` removes the container on exit, including the installed packages; only `/workspace/TileGym` (mounted from `~/TileGym`) persists on the host
 - Same cuTile code compiles for both DGX Spark and B300 architectures
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-cutile-kernels/README.md (commit c2de3ce, 2026-12-18)

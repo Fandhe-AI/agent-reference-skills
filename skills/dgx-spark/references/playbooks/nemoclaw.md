@@ -90,7 +90,7 @@ nemoclaw <sandbox-name> policy add telegram
 - The Web UI port is auto-assigned (commonly 18789 or 18790); tunnel from a remote machine with `ssh -L <port>:127.0.0.1:<port> <your-user>@<your-host-ip>` and keep the tokenized URL private. A stale forward is restored with `nemoclaw my-assistant recover`
 - `nemoclaw update` updates the host CLI only; it does not rebuild sandboxes
 - Uninstall removes all sandboxes, the OpenShell gateway, related containers, images, volumes, and the CLI; Docker, Node.js, the vLLM image, and `~/.nemoclaw/` user data are preserved unless `--destroy-user-data` is passed
-- Add web search later with `BRAVE_API_KEY=<your-brave-search-api-key> nemoclaw onboard --name <sandbox-name>`; NemoClaw recreates the sandbox
+- Add web search later by setting `BRAVE_API_KEY` for `nemoclaw onboard --name <sandbox-name>`; NemoClaw recreates the sandbox
 - Telegram is optional and uses long-polling (no public tunnel needed). A cloudflared tunnel exposes the Web UI publicly and is only for remote Web UI access
 - Four isolation layers: filesystem, network, process, inference
 - The playbook also has coding-agent setup, DGX Station, Windows (WSL), and multi-node steps, which are not reproduced here
