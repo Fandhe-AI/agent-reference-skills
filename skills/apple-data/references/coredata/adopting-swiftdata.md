@@ -114,6 +114,7 @@ private func findTransactions(after historyToken: DefaultHistoryToken?, author: 
 - The sample lists three ways for the main app to learn about widget changes: a shared `UserDefaults` suite, an extra attribute on the model, or consuming the store history that SwiftData generates by default. It chooses the history option with `HistoryDescriptor<DefaultHistoryTransaction>`, `DefaultHistoryToken` and `fetchHistory(_:)`
 - The SwiftData-Inheritance version splits `Trip` into `PersonalTrip` and `BusinessTrip` subclasses
 - The official page elides function bodies with `...` in `Trip`, `CDTrip`, `findTransactions` and the store description snippet, and part of the fetch initializer signature with `/* ... */`; they are kept as published
+- The published fetch example does not type-check against the 27.3 SDK: the `Query` initializers that take `sectionBy` require a non-optional key path and produce `SectionedResults<Element, String>`, not `[Trip]`. It is kept verbatim; declare `@Query var trips: [Trip]` without `sectionBy`, or use a `SectionedResults` query (see Query)
 - Before building the sample, set the developer team for all targets and replace the App Group identifier `group.com.example.apple-samplecode.SampleTrips` with one specific to your team
 - Source: https://developer.apple.com/documentation/coredata/adopting-swiftdata-for-a-core-data-app (fetched 2026-12-23, DocC JSON, iOS 27.3 SDK)
 
