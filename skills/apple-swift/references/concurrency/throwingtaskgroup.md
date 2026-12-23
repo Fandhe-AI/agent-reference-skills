@@ -16,7 +16,9 @@ Conforms to `AsyncSequence`. Use `withThrowingTaskGroup(of:returning:isolation:b
 - **Availability:** iOS 13.0+, macOS 10.15+, tvOS 13.0+, watchOS 6.0+, visionOS 1.0+
 - The group always waits for all child tasks before the enclosing `withThrowingTaskGroup` call returns.
 - If an error is thrown from the group body, all remaining tasks are cancelled.
-- Use `nextResult(isolation:)` to receive child results as `Result` values without propagating throws immediately.
+- Use `nextResult()` to receive child results as `Result` values without propagating throws immediately.
+- Deprecated: `nextResult(isolation:)`; deprecation message: "Replaced by nonisolated(nonsending) overload".
+- Source: https://developer.apple.com/documentation/swift/throwingtaskgroup/nextresult() ; https://developer.apple.com/documentation/swift/throwingtaskgroup/nextresult(isolation:) (fetched 2026-12-23)
 - `addImmediateTaskUnlessCancelled(...)` starts the child task on the calling context and does not suspend; it returns `false` when the task was not added. Source: https://developer.apple.com/documentation/swift/throwingtaskgroup/addimmediatetaskunlesscancelled(name:priority:executorpreference:operation:) (fetched 2026-11-14)
 
 ### Adding tasks
@@ -33,7 +35,7 @@ Conforms to `AsyncSequence`. Use `withThrowingTaskGroup(of:returning:isolation:b
 | Member | Description |
 |---|---|
 | `next()` | Awaits the next completed result; rethrows child errors |
-| `nextResult(isolation:)` | Awaits next result as `Result<ChildTaskResult, Failure>` |
+| `nextResult()` | Awaits next result as `Result<ChildTaskResult, Failure>` |
 | `waitForAll()` | Awaits all remaining tasks |
 | `isEmpty` | `true` when no child tasks remain |
 

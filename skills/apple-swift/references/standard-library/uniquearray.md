@@ -8,7 +8,7 @@ A dynamically self-resizing, heap allocated, noncopyable array of potentially no
 @frozen struct UniqueArray<Element> where Element : ~Copyable
 ```
 
-Adapted (not in the official docs): minimal usage composed from the member declarations below (compiled and run with Swift 6.4.2 against the macOS 27.2 SDK).
+Adapted (not in the official docs): minimal usage composed from the member declarations below (compiled and run with Swift 6.4.4 against the macOS 27.3 SDK).
 
 ```swift
 @available(macOS 27.0, *)
@@ -57,9 +57,9 @@ func demo() {
 - Storage grows automatically on a geometric curve, so an individual `append` can occasionally cost O(n); Apple states this makes the type less suitable where every operation needs predictable cost.
 - Apple's overview points to `RigidArray` for a fixed-capacity variant and to the copy-on-write `Array` for copyable elements. A `RigidArray` documentation page was not available at the pinned fetch date (404), so it is not covered here.
 - Conforms to `Equatable`, `Hashable`, `Iterable`, `Sendable`, `SendableMetatype`. It is not implicitly copyable; when `Element` is `Copyable`, use `clone()` for an explicit copy.
-- The `Element: Copyable` requirement on the copying members is not shown in the DocC declarations; it was confirmed with `swiftc` 6.4.2 (macOS 27.2 SDK), which rejects `clone()`, `init(repeating:count:)` and `append(copying:)` for a noncopyable `Element`. Other `copying:` overloads (`init(capacity:copying:)`, `insert(copying:at:)`, `replaceSubrange(_:copying:)`) were not individually compiled and are assumed to share the requirement.
+- The `Element: Copyable` requirement on the copying members is not shown in the DocC declarations; it was confirmed with `swiftc` 6.4.4 (macOS 27.3 SDK), which rejects `clone()`, `init(repeating:count:)` and `append(copying:)` for a noncopyable `Element`. Other `copying:` overloads (`init(capacity:copying:)`, `insert(copying:at:)`, `replaceSubrange(_:copying:)`) were not individually compiled and are assumed to share the requirement.
 - Only commonly used members are listed. The full member list (index offsetting, `insert(copying:at:)`, `replaceSubrange` overloads, `removeSubrange`, `isTriviallyIdentical(to:)` etc.) is on the official page.
-- Source: https://developer.apple.com/documentation/swift/uniquearray (fetched 2026-11-14)
+- Source: https://developer.apple.com/documentation/swift/uniquearray (fetched 2026-12-23)
 
 ## Related
 
