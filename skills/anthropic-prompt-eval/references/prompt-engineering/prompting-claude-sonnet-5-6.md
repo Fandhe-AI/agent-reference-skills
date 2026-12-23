@@ -16,7 +16,7 @@ Finish the whole task before you reply. If a detail is unclear, choose the most 
 
 ## Notes
 
-- Source: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6> (retrieved 2026-12-23). The measured effects above are Anthropic's own testing as stated on that page.
+- Source: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6> (retrieved 2026-12-23). The measured effects below are Anthropic's own testing as stated on that page.
 - Change your system prompt in new conversations only: editing it mid-conversation can fail the prefix check and return a 400 error. In a started conversation, add the instructions in a new message.
 - `effort`, `thinking`, `max_tokens`, structured outputs, compaction, citations, and tool-change API details are an anthropic-api-core topic.
 

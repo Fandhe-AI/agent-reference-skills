@@ -23,6 +23,8 @@ data: {"type":"message_stop"}
 
 Check the stop reason when the stream ends. On a refusal, replace the partial text with a message and remove the declined turn from the history:
 
+Adapted (not in the official docs): the text is buffered and printed only after the stop reason is known, so declined text is never shown.
+
 ```python
 client = anthropic.Anthropic()
 messages: list[anthropic.types.MessageParam] = [
@@ -34,14 +36,14 @@ with client.messages.stream(
     max_tokens=1024,
     messages=messages,
 ) as stream:
-    for text in stream.text_stream:
-        print(text, end="", flush=True)
+    chunks = list(stream.text_stream)
     response = stream.get_final_message()
 
 if response.stop_reason == "refusal":
     messages.pop()
-    print("\n[This response was stopped. Try rephrasing your message.]")
+    print("[This response was stopped. Try rephrasing your message.]")
 else:
+    print("".join(chunks))
     messages.append({"role": "assistant", "content": response.content})
 ```
 
@@ -53,6 +55,8 @@ else:
 | Managed Agents (beta) | A refused turn ends with a `session.status_idle` event and the session goes idle; treat the turn as refused if `stop_details.type` or `stop_reason.type` is `"refusal"` |
 
 ## Notes
+
+- Adapted (not in the official docs): the source example prints each chunk as it arrives and then appends a notice, which leaves the declined text on screen, although the same page says to discard it (<https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals>). An app that shows text live must instead replace what it has already shown.
 
 ### What streaming refusals do
 
