@@ -90,7 +90,7 @@ Route keys: `model`, `provider`, `base_url`, `api_key`, `api_mode`, `request_ove
 
 ### v1.0.8 additions
 
-- A route's `instructions` go into the child's system prompt; its `toolsets` list can only narrow the parent's tools.
+- A route's `instructions` go into the child's system prompt; its `toolsets` list can only narrow the parent's tools. Both are ignored on an agent route and on a profile route.
 
 ## Related
 

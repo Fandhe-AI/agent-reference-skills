@@ -36,7 +36,7 @@ hermes pairing approve bluebubbles <CODE>
 ## Notes
 
 - Requires an always-on Mac with Messages.app signed in and BlueBubbles Server v1.0.0+.
-- Two URLs point in opposite directions: `BLUEBUBBLES_SERVER_URL` (Hermes calls BlueBubbles) and the webhook (BlueBubbles POSTs to Hermes). Hermes registers the `new-message` / `updated-message` webhook itself via `/api/v1/webhook` (password sent as a `?password=` query parameter) and removes it on clean shutdown. If on different machines, set `BLUEBUBBLES_WEBHOOK_HOST` to an address the Mac can reach.
+- Two URLs point in opposite directions: `BLUEBUBBLES_SERVER_URL` (Hermes calls BlueBubbles) and the webhook (BlueBubbles POSTs to Hermes). Hermes registers the `new-message` / `updated-message` webhook itself via `/api/v1/webhook` (with a callback token derived from the password as the `?password=` query parameter; v1.0.8) and removes it on clean shutdown. If on different machines, set `BLUEBUBBLES_WEBHOOK_HOST` to an address the Mac can reach.
 - Setup does not write `platforms.bluebubbles.enabled`; an explicit `enabled: false` wins over credentials (`hermes config get platforms.bluebubbles.enabled`).
 - Private API helper is required for tapback reactions, typing indicators, read receipts and creating chats by address; basic text and media work without it unless the Mac is at the login screen or on another user session.
 - Markdown is stripped to plain text. Chats can be addressed by email or phone number.

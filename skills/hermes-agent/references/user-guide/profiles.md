@@ -80,6 +80,7 @@ terminal:
 ### Migration (v0.22 -> v0.23)
 
 - Migration (v0.22 -> v0.23): the s6 per-profile service slot path in the Docker image moved from `/run/service/gateway-<name>/` to `/run/hermes-service/gateway-<name>/`.
+
 ### v1.0.8 additions
 
 - One gateway per machine serves every agent: install and start it from the default agent. `coder gateway install` / `start` is refused; a separate `hermes-gateway-<name>` service is only for fleets split across UNIX users or a `HERMES_HOME` outside `profiles/`.
