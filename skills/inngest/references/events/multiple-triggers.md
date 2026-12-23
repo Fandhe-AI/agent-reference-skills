@@ -16,7 +16,7 @@ inngest.createFunction(
     ],
   },
   async ({ event, step }) => {
-    // event.name to distinguish which trigger fired
+    // event.name (or event.is()) to distinguish which trigger fired
   },
 );
 
@@ -53,7 +53,7 @@ inngest.createFunction(
 
 - Maximum 10 triggers per function.
 - Wildcards (`*`) are only valid **after** `/` or `.` — not after arbitrary characters and not in the middle of a segment.
-- Use `event.name` inside the handler to determine which trigger fired. TypeScript narrows the event type automatically based on the name check.
+- When a function has multiple event triggers, use `event.is()` to narrow the type. It takes one event type or an array. Checking `event.name` works too. Source: https://www.inngest.com/docs-markdown/reference/typescript/v4/functions/triggers (retrieved 2026-12-24)
 - Only one execution fires per overlapping cron schedule per second — no duplicate cron runs.
 - In the TypeScript SDK 4.27.0+, `event.is(eventTypeOrArray)` narrows `event` and types `event.data` for the matched trigger (see example above); `is()` takes exact event types, not wildcard ones, and does not validate `data`. Source: https://www.inngest.com/docs-markdown/durable-execution/guides-and-advanced/events-and-triggers/event-payloads-and-schemas (retrieved 2026-12-10)
 - Wildcard triggers require explicit TypeScript `eventType()` definitions for proper type narrowing.
