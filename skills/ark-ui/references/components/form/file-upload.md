@@ -58,7 +58,8 @@ import { FileUpload } from '@ark-ui/react/file-upload'
 - Access clipboard files via `setClipboardFiles()`
 - When used via Chakra UI v3, import from `@chakra-ui/react` instead; Chakra adds `size` / `variant` / `colorPalette` props.
 - 5.40.0: `Field.Root readOnly` now makes the file upload read-only; `Field` helper and error text are now announced.
-- Source: https://github.com/chakra-ui/ark/blob/9a3f857e79d5e891afb928781c2c8a0559f49181/packages/react/CHANGELOG.md (@ark-ui/react 5.40.0, fetched 2026-11-14)
+- 5.40.2: when a drop or selection exceeds `maxFiles`, the files that fit are kept and only the rest are rejected with `TOO_MANY_FILES`.
+- Source: https://github.com/chakra-ui/ark/blob/8ba3f39d38cc5dfcd9b0b7c0f0135911d0e8e215/packages/react/CHANGELOG.md (@ark-ui/react 5.40.3, fetched 2026-12-23)
 
 ## Related
 

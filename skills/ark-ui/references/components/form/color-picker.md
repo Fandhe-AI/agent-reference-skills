@@ -69,7 +69,9 @@ import { ColorPicker } from '@ark-ui/react/color-picker'
 - `initialFocusEl` may return `false` to open without moving focus; returning `null` still uses the default (5.39.3).
 - When used via Chakra UI v3, import from `@chakra-ui/react` instead; Chakra adds `size` / `variant` / `colorPalette` props.
 - 5.40.0: fixed `api.setFormat` not changing the format; `Field` helper and error text are now announced.
-- Source: https://github.com/chakra-ui/ark/blob/9a3f857e79d5e891afb928781c2c8a0559f49181/packages/react/CHANGELOG.md (@ark-ui/react 5.40.0, fetched 2026-11-14)
+- 5.40.1: supports the space-separated color syntax, e.g. `rgb(255 0 0 / 50%)` and `hsl(120deg 50% 50%)`. Also fixed `rgb()` percentage channels and alpha being parsed as `0`; invalid `rgb()`, `hsl()` and `hsb()` values are now rejected.
+- 5.40.2: fixed the popup having no accessible name, and the trigger losing its own name when a label is rendered.
+- Source: https://github.com/chakra-ui/ark/blob/8ba3f39d38cc5dfcd9b0b7c0f0135911d0e8e215/packages/react/CHANGELOG.md (@ark-ui/react 5.40.3, fetched 2026-12-23)
 
 ## Related
 
