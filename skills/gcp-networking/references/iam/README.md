@@ -3,6 +3,7 @@
 | Name | Description | Path |
 |---|---|---|
 | API Management | 3 roles, permission index: 23 rows | [apim.md](./apim.md) |
+| Cloud Number Registry | 2 roles, permission index: 28 rows | [cloudnumberregistry.md](./cloudnumberregistry.md) |
 | Cloud DNS | 6 roles, permission index: 59 rows | [dns.md](./dns.md) |
 | Distributed Cloud Edge Container | 23 roles, permission index: 68 rows | [edgecontainer.md](./edgecontainer.md) |
 | Distributed Cloud Edge Network | 3 roles, permission index: 50 rows | [edgenetwork.md](./edgenetwork.md) |
@@ -16,4 +17,5 @@
 | Network Services part 1 | 6 roles, permission index: 109 rows | [networkservices-1.md](./networkservices-1.md) |
 | Network Services part 2 | permission index: 23 rows | [networkservices-2.md](./networkservices-2.md) |
 | Service Directory | 6 roles, permission index: 28 rows | [servicedirectory.md](./servicedirectory.md) |
+| Service Extensions | 4 roles, permission index: 3 rows | [serviceextensions.md](./serviceextensions.md) |
 | Serverless VPC Access | 4 roles, permission index: 8 rows | [vpcaccess.md](./vpcaccess.md) |

@@ -13,7 +13,7 @@ Google Cloud (GCP) の API 管理（Apigee 本体を除く）のスキル。収�
 - Cloud Endpoints（OpenAPI / gRPC の構成とデプロイ、ESP / ESPv2、ESPv2 の起動オプションと認証、CORS、ESP から ESPv2 への移行、監視・トレース・ログ、Endpoints Frameworks）
 - API hub（Apigee API hub。プロビジョニング、API・version・spec・operation・deployment・attribute、plugin・curation、MCP proxy / tool、A2A agent 登録（Preview）、依存関係、Insights（旧 API insights）・security score・observation、spec 生成（Preview））
 - Service Infrastructure（Service Management API・Service Control API・Service Consumer Management。Endpoints と API Gateway の基盤）
-- 機械生成の層として、gcloud 3 グループ（`api-gateway` / `apihub` / `endpoints`）、REST 2 API（`apigateway` / `apihub`）、メッセージスキーマ、IAM ロール・権限 5 サービス（`apigateway` / `apigeeregistry` / `apihub` / `endpoints` / `servicebroker`）
+- 機械生成の層として、gcloud 3 グループ（`api-gateway` / `apihub` / `endpoints`）、REST 2 API（`apigateway` / `apihub`）、メッセージスキーマ、IAM ロール・権限 6 サービス（`apigateway` / `apigeeregistry` / `apihub` / `endpoints` / `servicebroker` / `cloudapiregistry`）
 
 製品名: API hub のガイドは Apigee のドキュメント配下にあり、本文では「Apigee API hub」と呼ぶ。API 名は `apihub.googleapis.com`、gcloud グループは `apihub`。Apigee Registry（`apigeeregistry`）は IAM ページのみを持つ。
 
@@ -55,9 +55,9 @@ skills/gcp-api-management/
     rest-schemas/                      # 機械生成: メッセージスキーマ（2 API）
       README.md
       apigateway/ apihub/
-    iam/                               # 機械生成: IAM roles-permissions（5 ファイル）
+    iam/                               # 機械生成: IAM roles-permissions（6 ファイル）
       README.md
-      apigateway.md apigeeregistry.md apihub.md endpoints.md servicebroker.md
+      apigateway.md apigeeregistry.md apihub.md endpoints.md servicebroker.md cloudapiregistry.md
     api-gateway-overview-deploy/       # 11 ページ
     api-gateway-openapi-grpc/          # 12 ページ
     api-gateway-auth-ops/              # 10 ページ
@@ -77,7 +77,7 @@ skills/gcp-api-management/
 
 - `references/gcloud/` のコマンド数（リリーストラック合算）: `api-gateway` 75（api-configs 15 / apis 24 / gateways 24 / operations 12）、`apihub` 168（alpha と GA）、`endpoints` 46（configs 6 / operations 9 / quota 4（alpha のみ）/ services 27）。`apihub` の長いコマンド群は `-1` / `-2`（`apis update`・`specs`・`deployments`・`plugins instances`）に分割されている
 - `references/rest/` `references/rest-schemas/` は `apigateway`（v1 / v1beta）と `apihub`（v1）。`rest-schemas/apihub/` は `apihub-1.md` / `apihub-2.md` の 2 ファイル
-- `references/iam/` の件数: API Gateway 5 ロール、Apigee Registry 4 ロール、API Hub 10 ロール、Cloud Endpoints 1 ロール（service agent）、Open Service Broker for Google Cloud 2 ロール
+- `references/iam/` の件数: API Gateway 5 ロール、Apigee Registry 4 ロール、API Hub 10 ロール、Cloud Endpoints 1 ロール（service agent）、Open Service Broker for Google Cloud 2 ロール、Cloud API Registry 2 ロール
 
 `samples/` と `scripts/` は本スキルに無い。コードは各ガイドのコードブロックを引く。
 
@@ -154,7 +154,7 @@ skills/gcp-api-management/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: ガイドは 2026-11-30、更新したページは 2026-12-23（`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）。IAM roles-permissions は 2026-11-14、`apigateway.md` は 2026-12-23
+- 取得日: ガイドは 2026-11-30、更新したページは 2026-12-23（`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）。IAM roles-permissions は 2026-11-14、`apigateway.md` と `cloudapiregistry.md` は 2026-12-23
 - gcloud は 593.0.0 の help（2026-11-30 生成。グループ `api-gateway` / `apihub` / `endpoints`。`apihub` は GA と alpha）。`api-gateway-gateways.md` は 596.0.1（取得 2026-12-23）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）

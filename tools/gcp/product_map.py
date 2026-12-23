@@ -88,3 +88,10 @@ def skill_for_api(api):
 
 # 2026-12-23 追加分。製品ページで所属を確認できないサービスは、生成ページの Notes に推定と記す
 a('gcp-agent-platform','agentgateway agentidentity iamconnectors agentregistry mcp generativelanguage businessaicode')
+
+# 2026-12-23 追加分。製品ページで所属を確認できないサービスは、生成ページの Notes に推定と記す
+a('gcp-api-management','cloudapiregistry')
+a('gcp-databases-relational','mcptoolbox')
+a('gcp-networking','cloudnumberregistry serviceextensions')
+a('gcp-devops','appoptimize apphubendpoint devicerun saasconfig')
+a('gcp-observability','apptopology telemetrymanagement firebasetelemetry firebasetelemetryadmin')

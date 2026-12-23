@@ -54,7 +54,7 @@ skills/gcp-networking/
         zone-management-<group>.md  # GA は gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS
     iam/                          # 機械生成: IAM roles-permissions reference、取得日は各ページの Notes
       README.md
-      <service>.md                # apim / dns / edgecontainer / edgenetwork / firewallinsights / ids / networkactions（Service Extensions）/ networkconnectivity / networkmanagement / networksecurity-1・2 / networkservices-1・2 / servicedirectory / vpcaccess
+      <service>.md                # apim / dns / edgecontainer / edgenetwork / firewallinsights / ids / networkactions（Service Extensions）/ networkconnectivity / networkmanagement / networksecurity-1・2 / networkservices-1・2 / servicedirectory / vpcaccess / cloudnumberregistry / serviceextensions
     rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
@@ -131,7 +131,7 @@ skills/gcp-networking/
 
 `references/rest/` `references/rest-schemas/` の API（10）: `apim`（API Management API。README の説明は既存インフラの shadow API の検出）/ `dns` / `ids` / `networkconnectivity` / `networkmanagement` / `networksecurity` / `networkservices` / `servicedirectory` / `trafficdirector`（Traffic Director API）/ `vpcaccess`（Serverless VPC Access API。README の説明は VPC access connector の管理）。
 
-`references/iam/` のサービス: `apim` / `dns` / `edgecontainer`（Distributed Cloud Edge Container）/ `edgenetwork`（Distributed Cloud Edge Network）/ `firewallinsights` / `ids` / `networkactions`（Service Extensions）/ `networkconnectivity` / `networkmanagement` / `networksecurity`（2 分割）/ `networkservices`（2 分割）/ `servicedirectory` / `vpcaccess`。
+`references/iam/` のサービス: `apim` / `dns` / `edgecontainer`（Distributed Cloud Edge Container）/ `edgenetwork`（Distributed Cloud Edge Network）/ `firewallinsights` / `ids` / `networkactions`（Service Extensions）/ `networkconnectivity` / `networkmanagement` / `networksecurity`（2 分割）/ `networkservices`（2 分割）/ `servicedirectory` / `vpcaccess` / `cloudnumberregistry` / `serviceextensions`。
 
 ## 探索手順
 
