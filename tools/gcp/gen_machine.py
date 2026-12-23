@@ -3127,6 +3127,12 @@ def page_notes(text, name=''):
     # 2026-12 の gcp-networking 再生成のレビュー: networksecurity）
     if not re.search(r'[Cc]mekConfig', text):
         n = [x.replace(', or for a single resource such as `cmekConfig` the matching `get...` / `update...` method', '') for x in n]
+    if name == 'servicemanagement':
+        # 経路の説明(flatPath の name)が当てはまらないので、Notes の理由を差し替える
+        n = [x.replace('On those routes the example value does not match the method\'s `flatPath` (the form of `name` in the table), so it does not fit the route',
+                       'The path of this method (`v1/operations`) has no project or location and its `name` query parameter is marked "Not used.", so the example value does not fit it')
+             .replace('whether these routes support reading', 'whether this method supports reading')
+             .replace('description of the `operations.list` methods marked', 'description of `operations.list` marked') for x in n]
     if name == 'aiplatform' and 'a2aEndpoint' in text:
         _an = _a2a_note(text)
         if _an:
@@ -3423,6 +3429,22 @@ def gen_rest():
                             else:
                                 # flatPath に合う例は残すが、共通の google.longrunning の文であり、この API が `-` を受け付ける根拠ではない（#1240 の Codex P1）
                                 _pt += ' The example `projects/example/locations/-` is the common `google.longrunning` text; whether this API supports `-` (reading across locations) is not documented, see Notes.'
+                        # 上の条件に当たらない 2 つの形(2026-12-24 の照合): 説明にバッククォートが無いもの(dataplex の organizations の operations.list)と、
+                        # `name` がクエリ引数で使わないもの(servicemanagement の operations.list)
+                        if pn == 'returnPartialSuccess' and 'parent' not in m['parameters']:
+                            _d = p.get('description') or ''
+                            _np = m['parameters'].get('name') or {}
+                            _bare = ' For example, when parent is set to "projects/example/locations/-".'
+                            _tick = ' For example, when `parent` is set to `"projects/example/locations/-"`.'
+                            if _np.get('location') == 'path' and _bare in _d and not re.fullmatch(r'projects/\{[^}]+\}/locations/\{[^}]+\}', flat_form(m, 'name') or ''):
+                                p = dict(p, description=_d.replace(_bare, '').replace('field.This ', 'field. This ').replace('collections.This ', 'collections. This '))
+                                _pt = (' (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` '
+                                       'of the text is omitted because `name` on this route takes the form above; whether this method supports reading across collections is not documented, see Notes.)')
+                            elif _np.get('location') == 'query' and _np.get('description') == 'Not used.' and _tick in _d and 'projects/' not in (m.get('flatPath') or m.get('path') or ''):
+                                p = dict(p, description=_d.replace(_tick, ''))
+                                _pt = (' (Corrected from the Discovery document: the text says `parent`; the method has no `parent`, and its `name` query parameter is marked "Not used." '
+                                       'The generic example `projects/example/locations/-` of the text is omitted because the path of this method (`' + (m.get('flatPath') or m.get('path')) + '`) has no project or location; '
+                                       'whether this method supports reading across collections is not documented, see Notes.)')
                         # 説明が proto のフィールド名（`next_page` / `next_page_token`）で次ページのトークンを指すものは、REST JSON の名前を補う
                         _rsn = (m.get('response') or {}).get('$ref')
                         # 説明にバッククォートが無い API（ces）と、pageSize の説明で同じ名前を使う API（contactcenterinsights）も対象にする（#1251 の Codex P1）
