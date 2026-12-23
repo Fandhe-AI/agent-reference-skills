@@ -32,7 +32,7 @@ Two beeps signal recording completion. The agent can reply with text or spoken a
 | xAI | Grok STT | — | Paid | `XAI_API_KEY` |
 | Gemini | Gemini Transcribe | — | Paid | `GEMINI_API_KEY` / `GOOGLE_API_KEY` |
 
-Local processing uses Faster-Whisper, which PM prepares on supported targets (the `voice` extra; no STT API key needed; ~150 MB model download for `base`). It is excluded on native Windows ARM64 and Intel macOS, where a cloud or command-based STT provider is needed. Also available: ElevenLabs, DeepInfra, and `stt.streaming: true` live transcription (openai with `gpt-live-transcribe`, xai, elevenlabs; local whisper, Groq, Mistral, DeepInfra and Gemini keep using the file path). Automatic fallback order: local, groq, openai.
+Local processing uses Faster-Whisper, which PM prepares on supported targets (the `voice` extra; no STT API key needed; ~150 MB model download for `base`). It is excluded on native Windows ARM64 and Intel macOS, where a cloud or command-based STT provider is needed. Also available: ElevenLabs, DeepInfra, and `stt.streaming: true` live transcription (openai with `gpt-live-transcribe`, xai, elevenlabs; local whisper, Groq, Mistral, DeepInfra and Gemini keep using the file path). With no `stt.provider` selected, Hermes uses the Nous Subscription route when eligible, else local Whisper; a cloud API key alone never selects a paid provider (v1.0.8).
 
 ## Text-to-Speech (TTS) Providers
 

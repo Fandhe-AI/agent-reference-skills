@@ -51,7 +51,8 @@ hermes gateway start
 - Replies are threaded (NIP-10 aware: reply to the thread root); inbound attachments (NIP-94 `imeta`) are downloaded only after authorization, must be HTTPS with declared size and SHA-256, and redirects / URL credentials are rejected.
 - WebSocket watchdog reconnects after five quiet minutes; gateway health reports `retrying` meanwhile. Channel history is not replayed on reconnect; the private key never appears in argv or logs.
 - `BUZZ_*` env vars are passed to terminal subprocesses only for Buzz sessions or Buzz Desktop managed agents.
-- Source: https://hermesagent.com/docs/user-guide/messaging/buzz (pinned to v1.0.3, retrieved 2026-12-13)
+- Also: `BUZZ_REQUIRE_MENTION` (default `true`; DMs always dispatch), `BUZZ_REPLY_TO_MODE` (`first` default / `all` / `off`), `BUZZ_REACTION_ONLY_USERS` (npubs or hex pubkeys outside `BUZZ_ALLOWED_USERS` that get a reaction but no reply).
+- Source: https://hermesagent.com/docs/user-guide/messaging/buzz (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ## Related
 
