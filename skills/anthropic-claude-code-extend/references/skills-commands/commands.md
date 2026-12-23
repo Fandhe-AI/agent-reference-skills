@@ -19,7 +19,7 @@ Selected commands (not exhaustive — see the official page for the full alphabe
 | Name | Description |
 | --- | --- |
 | `/access` | Open a read-only list of the verification programs your account is in, such as the Cyber Verification Program. Requires a Claude subscription and v2.1.334+ |
-| `/advisor [model\|off]` | Enable/disable the advisor tool; accepts `fable`, `opus`, `sonnet`, a full model ID (`fable` requires Fable access). No argument opens a picker; without an interactive terminal (`-p`, Remote Control) pass the model or `off`, and no argument prints the current advisor (v2.1.260+) |
+| `/advisor [model\|off]` | **Deprecated**: the advisor turns off starting in January 2027 (see [advisor.md](../tools/advisor.md)). Enable/disable the advisor tool; accepts `fable`, `opus`, `sonnet`, a full model ID (`fable` requires Fable access). No argument opens a picker; without an interactive terminal (`-p`, Remote Control) pass the model or `off`, and no argument prints the current advisor (v2.1.260+) |
 | `/agents` | Reminder to ask Claude to create/manage subagents (v2.1.198+); interactive UI on older versions |
 | `/autocompact [auto\|<tokens>]` | Set the auto-compact window (e.g. `500k`, or `auto`); saved to user settings. No argument opens a dialog. v2.1.221+ |
 | `/batch <instruction>` | **Skill.** Decomposes a large change into 5–30 units, one background subagent per git worktree, each opening a PR |
@@ -30,7 +30,7 @@ Selected commands (not exhaustive — see the official page for the full alphabe
 | `/buddy` | From December 15 through January 3 UTC, hatch or pick a virtual pet beside the message box. Pro, Max or Ultra plan; in the terminal v2.1.347+ and fullscreen mode |
 | `/changelog` | Browse and search the release notes for each version; v2.1.345+. Alias `/release-notes` |
 | `/clear [name]` | Start a new conversation with empty context; keeps project memory |
-| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | **Skill.** Reviews the current diff/PR/branch/path for correctness bugs; `--comment` posts findings on the GitHub PR or GitLab merge request (GitLab requires v2.1.257+); `ultra` runs a cloud multi-agent review (see `ultrareview.md`), and with `ultra` on a `github.com` PR `--post` preselects posting the findings to the PR (v2.1.227+). Alias `/review` (before v2.1.223 `/review` was a separate single-pass command) |
+| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--include-nits] [--include-pre-existing] [--max-findings n\|all\|default] [pr#\|branch\|path]` | **Skill.** Reviews the current diff/PR/branch/path for correctness bugs; `--comment` posts findings on the GitHub PR or GitLab merge request (GitLab requires v2.1.257+); `ultra` runs a cloud multi-agent review (see `ultrareview.md`), and with `ultra` on a `github.com` PR `--post` preselects posting the findings to the PR (v2.1.227+). Below `max` effort on Fable models and Claude Opus 5.5 or later, nits and pre-existing bugs are hidden by default; `--include-nits` / `--include-pre-existing` (v2.1.339+) show them (see Notes). `--stack` (v2.1.352+, changelog only) reviews a branch and those it is stacked on in one run, grouped by branch; with `--comment` each finding goes to its own branch's PR. Alias `/review` (before v2.1.223 `/review` was a separate single-pass command) |
 | `/compact [instructions]` | Summarize the conversation so far to free context |
 | `/config [key=value ...]` | Open Settings UI, or set a key directly, e.g. `/config model=sonnet` |
 | `/context [all]` | Visualize context window usage as a colored grid |
@@ -88,8 +88,10 @@ Two annotations appear in the full table:
 - 2.1.323: `/security-review` is now confirmed with you before Claude runs it, and skills' inline git commands stop in bare-repository worktrees and similar folders until you allow them (outside auto mode and bypass). 2.1.325: `/security-review` and skills' inline git commands no longer fail with an error in worktrees of bare repositories, `--separate-git-dir` checkouts and Android `repo` checkouts.
 - Source: https://code.claude.com/docs/en/commands.md (retrieved 2026-12-10)
 - Source: https://code.claude.com/docs/en/changelog.md (2.1.307, 2.1.319, 2.1.323, 2.1.325, 2.1.335, 2.1.337, 2.1.339, retrieved 2026-12-10)
+- `/code-review` hiding nits and pre-existing bugs: the changelog lists it for the terminal and cloud in 2.1.348 and for `claude -p` and VS Code in 2.1.352; code-review-local.md says it applies from v2.1.347 with `claude -p` and the Agent SDK, and from v2.1.348 in the VS Code extension, desktop app and cloud sessions. `--stack` is in the changelog (2.1.352) but not in commands.md or code-review-local.md.
 - `/design consent`, `/design revoke` and `/design-login` were removed in v2.1.349 because standalone Claude Design at claude.ai/design has closed; `/design-sync` no longer needs them.
 - Source: https://code.claude.com/docs/en/commands.md (retrieved 2026-12-23; only the items above that changed were re-checked, so last verified is unchanged)
+- Source: https://code.claude.com/docs/en/code-review-local.md and https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (2.1.348, 2.1.352, retrieved 2026-12-23; only the items above that changed were re-checked, so last verified is unchanged)
 - To add custom commands, write a skill (see `skills.md`).
 - This is a Claude Code CLI feature. For the Agent SDK equivalent, see anthropic-agent-sdk. For the Claude API (Messages API) Agent Skills / tool use, see anthropic-api-tools-mcp.
 
