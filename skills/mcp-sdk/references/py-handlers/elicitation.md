@@ -171,9 +171,13 @@ A refusal is not an error. The tool decides what declining means (here, no booki
 
 Some things must not go through the model or the client: credentials, card numbers, OAuth consent. For those you don't ask for data; you ask the user to go somewhere:
 
+Adapted (not in the official docs): `quote()` encodes `booking_id` before it goes into the link.
+
 `server.py`:
 
 ```python
+from urllib.parse import quote
+
 from mcp.server import MCPServer
 from mcp.server.mcpserver import Context
 
@@ -185,7 +189,7 @@ async def pay_deposit(booking_id: str, ctx: Context) -> str:
     """Take the deposit that confirms a booking."""
     result = await ctx.elicit_url(
         message="A 20 EUR deposit confirms your booking.",
-        url=f"https://pay.example.com/deposit/{booking_id}",
+        url=f"https://pay.example.com/deposit/{quote(booking_id, safe='')}",
         elicitation_id=f"deposit-{booking_id}",
     )
     if result.action == "accept":
@@ -292,7 +296,7 @@ Everything underneath that return (the retry loop, protecting `requestState`, dr
 
   A client that registered no callback never declared the `elicitation` capability, so there is nobody to ask. Your tool didn't get a `"decline"`; it got an exception. Design for it: every elicitation needs a sensible answer to "what if I can't ask?".
 - Corrected from the official docs: the page says a resolver works on every connection. On a legacy connection it still needs the server-to-client channel, so it fails with `NoBackChannelError` when the server runs with `stateless_http=True` or `json_response=True`, as `ctx.elicit()` does (https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/src/mcp/server/connection.py; see [Troubleshooting](../py-get-started/troubleshooting.md)).
-- `confirm_deposit` is a stand-in for the payment provider's callback. Do not expose payment confirmation as a tool: any client could mark a booking as paid. Confirm it in a webhook that verifies the provider's signature, check that the caller owns `booking_id`, and URL-encode the value before you put it in a link.
+- `confirm_deposit` is a stand-in for the payment provider's callback. Do not expose payment confirmation as a tool: any client could mark a booking as paid. Confirm it in a webhook that verifies the provider's signature, and check that the caller owns `booking_id`. The official example puts `booking_id` in the link without encoding it.
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/handlers/elicitation.md (pinned to v2.4.1, retrieved 2026-12-23)
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs_src/elicitation/tutorial004.py (pinned to v2.4.1, retrieved 2026-12-23)
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs_src/elicitation/tutorial001.py (pinned to v2.4.1, retrieved 2026-12-23)
