@@ -52,7 +52,7 @@ Describes TypeScript SDK v0.3.219 / Python SDK v0.2.127 and later (bundling Clau
 | Limit | Set it with | Default | At the limit |
 |------|------|------|------|
 | Depth | `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` | `3` layers; `1` stops your subagents from spawning their own | A bottom-layer subagent cannot spawn and does the work itself |
-| Concurrency | `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | `64` (`32` on machines with 4 GB of memory or less; Claude Code v2.1.349+) | Spawn refused with `Concurrent subagent limit reached` until the count drops; ultracode sessions are exempt |
+| Concurrency | `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | `64` (`32` on machines with 4 GB of memory or less; Claude Code v2.1.349+; `20` before that) | Spawn refused with `Concurrent subagent limit reached` until the count drops; ultracode sessions are exempt |
 | Spend | `maxBudgetUsd` / `max_budget_usd` | No limit (subagent requests count) | Refuses to spawn (`Budget limit reached`), stops running background subagents, ends the query with `error_max_budget_usd` |
 
 ```typescript
