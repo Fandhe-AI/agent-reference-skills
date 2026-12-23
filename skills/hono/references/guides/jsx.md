@@ -187,6 +187,7 @@ declare module 'hono/jsx' {
 - `Suspense` and `ErrorBoundary` are experimental features.
 - For CSP nonce support with streaming, use `StreamingContext` from `hono/jsx/streaming`.
 - Source: https://hono.dev/docs/guides/jsx (honojs/website@b82c004, retrieved 2026-12-10)
+- Since v5.0.5 `Suspense` and `ErrorBoundary` escape `scriptNonce` in the scripts they write. Source: https://github.com/honojs/hono/releases/tag/v5.0.5
 
 ## Related
 

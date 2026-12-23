@@ -108,6 +108,8 @@ app.post('/author', sValidator('json', schema), (c) => {
 - Header names must be **lowercase** when used as validation keys (e.g., `'idempotency-key'`, not `'Idempotency-Key'`).
 - Validated data is accessed via `c.req.valid(target)` in the handler — not `c.req.json()` or `c.req.formData()`.
 - Since v4.13.16 / v4.13.18 `validator('form')` and `validator('json')` decide by the media type alone (as `c.req.parseBody()` does), so a `Content-Type` with extra parameters, whitespace before `;`, or a trailing `;` no longer skips validation (GHSA-4h7h-rv7c-7m2v, GHSA-92p4-j3wq-jmqx). Source: https://github.com/honojs/hono/releases/tag/v4.13.16, https://github.com/honojs/hono/releases/tag/v4.13.18
+- Security (GHSA-j3r2-rrfw-mq2r): `validator('json')` / `validator('form')` did not read the body when `Content-Type` held more than one media type (for example a header sent twice), so a validation function accepting an empty object let unvalidated fields through. Affected: `hono` >= 5.0.0, < 5.0.3 (fixed in 5.0.3) and < 4.13.27 (fixed in 4.13.27). Such a request now gets `400`. Source: https://github.com/honojs/hono/security/advisories/GHSA-j3r2-rrfw-mq2r
+- Security (GHSA-fp85-3h2p-83r3): the check added by that fix took quadratic time on a crafted `Content-Type` with many unclosed quotes. Affected: `hono` >= 5.0.3, < 5.0.5 (fixed in 5.0.5) and = 4.13.27 (fixed in 4.13.28). Use 5.0.5 / 4.13.28 or later to get both fixes. Source: https://github.com/honojs/hono/security/advisories/GHSA-fp85-3h2p-83r3
 
 ## Related
 

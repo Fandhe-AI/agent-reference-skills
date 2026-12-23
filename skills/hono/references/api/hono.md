@@ -152,6 +152,8 @@ Automatically added a global `fetch` event listener for Service Worker environme
 - `app.mount()` is deprecated since v4.13.13 (use `mount()` from `hono/mount`, see [mount.md](../middleware/mount.md)); it is removed in v5 (the official API page at honojs/website@b82c004 still lists it as deprecated, but the v5 migration guide removes it and `hono@5.0.0` has no `mount` in `hono-base.js`)
 - v5: `app.mount()` and `app.fire()` are removed (use `fire()` from `@hono/service-worker`); a non-Error value thrown from a handler or middleware now reaches `onError()` wrapped in an `Error` (original in `err.cause`). `onError((err, c) => ...)` and `notFound((c) => ...)` keep their v4 signatures in 5.0.0 (the release-candidate guide briefly described routable `(c, next)` middleware; that was removed before GA). See guides/migrating-to-v5.md.
 - Source: https://hono.dev/docs/api/hono (honojs/website@b82c004, retrieved 2026-12-10)
+- Security (GHSA-mw99-gmf7-9h45): a `HEAD` request is answered by running the `GET` handler, and the streaming response body was dropped without being cancelled, so the handler kept running (`stream.onAbort()` was not called). Repeated `HEAD` requests could exhaust the server. Affected: `hono` >= 5.0.0, < 5.0.5 (fixed in 5.0.5) and < 4.13.28 (fixed in 4.13.28). Source: https://github.com/honojs/hono/security/advisories/GHSA-mw99-gmf7-9h45
+- Security (GHSA-35wx-x9pq-979x): `app.mount()` with a mount path ending in `/*` (or `*`) removed one path segment too many, which could bypass middleware scoped inside the mount prefix. Affected: `hono` < 4.13.27 (fixed in 4.13.27); `mount()` from `hono/mount` and v5 are not affected. Source: https://github.com/honojs/hono/security/advisories/GHSA-35wx-x9pq-979x
 
 ## Related
 

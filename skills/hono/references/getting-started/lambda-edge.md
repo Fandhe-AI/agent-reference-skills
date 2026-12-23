@@ -32,6 +32,7 @@ app.get('/', async (c, next) => {
 - Recommended CDK runtime: `NODEJS_20_X`
 - Use CDK to manage CloudFront distributions, IAM roles, and API Gateway automatically
 - The `callback` mechanism in `c.env` allows conditional request continuation after middleware
+- Security (GHSA-fchq-xxfc-3c5m): when the event had no `requestContext.domainName` (for example behind an Application Load Balancer), the `Host` header was put into the request URL unchecked, so a value such as `x/admin#` changed the routed path and could get around path rules in front of the application. API Gateway is not affected; the adapter now answers `400` for an invalid host. Affected: `@hono/aws-lambda` and `@hono/lambda-edge` <= 1.0.2 (fixed in 1.0.3), and `hono` < 4.13.26 (fixed in 4.13.26). Source: https://github.com/honojs/hono/security/advisories/GHSA-fchq-xxfc-3c5m
 
 ## Related
 

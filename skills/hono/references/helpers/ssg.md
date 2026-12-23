@@ -38,6 +38,26 @@ Must implement:
 - `writeFile(path, data): Promise<void>`
 - `mkdir(path, { recursive }): Promise<void | string>`
 
+Optional (v5.0.3+ / v5.0.5+):
+- `realpath(path): Promise<string>` — when given, files are not written through a symlink that points outside the output directory
+- `lstat(path): Promise<{ isSymbolicLink(): boolean }>` — used with `realpath` to cover a file that is itself such a symlink
+
+### Plugin hook types
+
+```ts
+export type BeforeRequestHook = (
+  req: Request
+) => Request | false | Promise<Request | false>
+export type AfterResponseHook = (
+  res: Response
+) => Response | false | Promise<Response | false>
+export type AfterGenerateHook = (
+  result: ToSSGResult,
+  fsModule: FileSystemModule,
+  options?: ToSSGOptions
+) => void | Promise<void>
+```
+
 ### Return value
 
 `{ success: boolean; files: string[]; error?: Error }`
@@ -50,7 +70,8 @@ Must implement:
 - Custom plugins must explicitly include `defaultPlugin()` to retain the default skip behavior
 - `defaultPlugin` is a function: write `plugins: [defaultPlugin()]` (the official examples were corrected from `defaultPlugin` to `defaultPlugin()`).
 - v5: the `beforeRequestHook`, `afterResponseHook`, and `afterGenerateHook` options of `toSSG()` are removed; pass them as a plugin, e.g. `{ plugins: [{ beforeRequestHook }, defaultPlugin()] }`. `SSG_DISABLED_RESPONSE` is removed in favor of `X_HONO_DISABLE_SSG_HEADER_KEY`. See guides/migrating-to-v5.md.
-- Source: https://hono.dev/docs/helpers/ssg (honojs/website@b82c004, retrieved 2026-12-10)
+- Source: https://hono.dev/docs/helpers/ssg (honojs/website@7b9e9a7, retrieved 2026-12-23)
+- With `node:fs/promises` the symlink checks work as is. `@hono/bun` 1.0.3 and `@hono/deno` 1.0.6 pass `realpath` / `lstat`; the check itself is in `hono` (v5.0.3 for directories, v5.0.5 for file symlinks). Sources: https://github.com/honojs/hono/releases/tag/v5.0.3, https://github.com/honojs/hono/releases/tag/v5.0.5
 
 ## Related
 

@@ -204,9 +204,9 @@ toSSG(app, fs, { plugins: [{ beforeRequestHook }, defaultPlugin()] })
 
 ## Notes
 
-- Hono v5.0.0 is stable (published 2026-12-08, npm `latest`; `engines.node` is `>=22.12.0`). The latest 4.x release is v4.13.24 (also 2026-12-08, npm `view hono time`). Pages other than this one describe v5, and mention the v4 behaviour in their Notes where it differs.
+- Hono v5.0.0 is stable (published 2026-12-08; npm `latest` is 5.0.5, 2026-12-22; `engines.node` is `>=22.12.0`). The latest 4.x release is v4.13.28 (2026-12-22, npm dist-tag `latest-4`; `npm i hono@latest-4`). Hono v4 gets security fixes only, until the end of April 2027 (https://github.com/honojs/hono/releases/tag/v4.13.27). Pages other than this one describe v5, and mention the v4 behaviour in their Notes where it differs.
 - The v5 release candidate documented `onError()` / `notFound()` as routable middleware (`(c, next)` signature, read the error from `c.error`); that section was removed from the official guide before GA, and `hono@5.0.0` still has the single-handler `onError((err, c) => ...)` / `notFound((c) => ...)`. Do not use the RC form.
-- Runtime adapters are published with their own versions: `@hono/aws-lambda` 1.0.2, `@hono/bun` 1.0.1, `@hono/cloudflare-workers` 1.0.1, `@hono/deno` 1.0.3, `@hono/lambda-edge` 1.0.2, `@hono/netlify` 1.0.2, `@hono/service-worker` 1.0.1, `@hono/vercel` 1.0.1 (npm `latest`, checked 2026-12-10).
+- Runtime adapters are published with their own versions: `@hono/aws-lambda` 1.0.3, `@hono/bun` 1.0.3, `@hono/cloudflare-workers` 1.0.1, `@hono/deno` 1.0.6, `@hono/lambda-edge` 1.0.3, `@hono/netlify` 1.0.2, `@hono/service-worker` 1.0.1, `@hono/vercel` 1.0.1 (npm `latest`, checked 2026-12-23).
 - The official release notes also list `hono/handler` (`defineHandler()` / `defineMiddleware()` / `composeHandlers()`) and `hono/jsx/signal`; see [Handler Helper](../helpers/handler.md) and [JSX Signals](./jsx-signal.md). `createMiddleware()` and `factory.createHandlers()` still exist in v5 but are deprecated.
 - Source: https://hono.dev/docs/guides/migrating-to-v5 (honojs/website@b82c004, retrieved 2026-12-10)
 - Source: https://github.com/honojs/hono/releases/tag/v5.0.0

@@ -34,6 +34,8 @@ const res = await client.api.posts.$get({ query: { page: "1" } })
 - The endpoint type must be derived from a **declared variable**, not an inline expression
 - Integrates naturally with React Query and other client-side data fetching libraries for full-stack React applications
 - Designed for serverless deployments (demonstrated on Cloudflare Pages)
+- The RPC client returns a fetch-compatible response, so an unsuccessful HTTP status does not reject the promise. With React Query, check `res.ok` and throw in the mutation function so that `onError` is called instead of `onSuccess`.
+- Source: https://hono.dev/docs/concepts/stacks (honojs/website@7b9e9a7, retrieved 2026-12-23)
 
 ## Related
 

@@ -34,6 +34,7 @@ export default {
 - Source: https://github.com/honojs/hono/releases/tag/v4.13.14
 - Source: https://github.com/honojs/hono/releases/tag/v4.13.18
 - v5: `hono/bun` is removed; import from `@hono/bun`. See guides/migrating-to-v5.md.
+- Since Hono v5.0.3 `serveStatic()` also checks the path returned by `rewriteRequestPath` for `..` segments and backslashes and treats it as not found (404 if nothing else handles it). Source: https://github.com/honojs/hono/releases/tag/v5.0.3
 
 ## Related
 

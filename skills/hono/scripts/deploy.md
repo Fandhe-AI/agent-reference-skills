@@ -100,3 +100,24 @@ touch lambda/index.ts
 ```sh
 wrangler kv namespace create MY_KV --preview
 ```
+
+## Fly.io へのデプロイ
+
+> **警告**: `fly launch` / `fly deploy` はクラウド上にアプリを作成・更新する。`fly launch` が提示する設定を確認してから進める。
+
+```sh
+fly launch
+fly deploy
+```
+
+## Prisma Compute へのデプロイ
+
+> **警告**: `prisma deploy` はクラウド上にリソースを作成・更新する。
+
+`deploy` はビルドしないため、先にビルドする。
+
+```sh
+npx prisma auth login
+bun run build
+npx prisma deploy
+```
