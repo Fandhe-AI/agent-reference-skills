@@ -28,7 +28,7 @@ supabase db diff
 | `-o, --output <path>` | `--from` / `--to` の差分 SQL をレビュー用ファイルへ出力（適用用スクリプトではない） |
 | `--strict-coverage` | pg-delta が管理できないオブジェクトを検出したら失敗にする |
 
-比較の基準は `supabase/migrations` から組んだ shadow DB で、`supabase/schemas` の宣言ファイルは含まれない。
+pg-delta（既定）では比較の基準は `supabase/migrations` から組んだ shadow DB で、`supabase/schemas` の宣言ファイルは含まれない。legacy `migra` エンジンでは `db diff` が宣言ファイルを読み、`supabase/schemas/` にファイルがあれば live DB ではなく migrations と比較する（[宣言的スキーマ](../local-dev/declarative-schemas.md)）。
 
 ### 使用例
 

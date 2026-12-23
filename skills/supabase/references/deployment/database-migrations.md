@@ -158,6 +158,7 @@ psql "postgresql://postgres:<password>@db.<ref>.supabase.co:5432/postgres" \
 
 - CLI v3 の対象指定: ローカルが既定、リモートは `--remote`。CI のような非対話の実行で確認を通すには `--yes`
 - Source: https://supabase.com/docs/guides/deployment/database-migrations.md 、 https://supabase.com/docs/guides/deployment/managing-environments.md 、 https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）
+- Adapted workflow: `supabase/setup-cli` is moved from the official `@v1` to the v3.2.0 commit SHA, and the project ref variable is quoted.
 
 ## 関連
 

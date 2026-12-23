@@ -125,6 +125,8 @@ supabase functions delete hello-world
 - 関数の version は、ソースが変わるか `forceBundle=true` のときだけ上がる
 - Source: https://supabase.com/changelog/edge-functions-skip-unchanged-deploys.md （2026-12-14 公開、取得日 2026-12-24）
 - Source: https://supabase.com/docs/guides/functions/deploy.md 、 https://supabase.com/docs/guides/functions/limits.md 、 https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）
+- Adapted workflow (deploy all functions): `supabase/setup-cli` is moved from the official `@v1` to the v3.2.0 commit SHA, `PROJECT_ID` comes from the `SUPABASE_PROJECT_ID` secret, and the variable is quoted.
+- Adapted workflow (deploy a specific function): in addition to the changes above, adds a `paths:` filter and a function name and renames the workflow.
 
 ## 関連
 

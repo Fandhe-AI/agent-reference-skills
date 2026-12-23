@@ -195,6 +195,7 @@ const environment = Deno.env.get('ENVIRONMENT') || 'development'
 
 - CLI v3 では `db push` はローカルが既定で、リモートには `--remote` が必要。非対話の実行では `--yes` も必要（`secrets set` を含む）
 - Source: https://supabase.com/docs/guides/deployment/managing-environments.md 、 https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）
+- Adapted workflows (staging and production): `supabase/setup-cli` is moved from the official `@v1` to the v3.2.0 commit SHA, and the project ref variable is quoted.
 
 ## 関連
 

@@ -86,7 +86,7 @@ supabase db pull --remote
 
 ## リモートスキーマを宣言型スキーマのツリーとして取得
 
-> **警告**: pg-delta を有効化していないプロジェクト（legacy `migra` エンジン）では実行しない。`[db.migrations].schema_paths` が書き出したツリーを指すようになり、次回の `db diff` が依存順序を解決できず失敗する。
+> **警告**: pg-delta を opt out しているプロジェクト（legacy `migra` エンジン）では実行しない。`[db.migrations].schema_paths` が書き出したツリーを指すようになり、次回の `db diff` が依存順序を解決できず失敗する。
 
 ```sh
 supabase db pull --remote --declarative

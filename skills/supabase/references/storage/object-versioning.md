@@ -36,6 +36,8 @@ await supabase.storage.from('avatars').move('public/avatar1.png', 'public/avatar
 })
 ```
 
+復元したオブジェクトは新しい版 ID を持つ現行の版になり、`move` は復元元の版を完全に削除する。保存していた復元元の版 ID は以後使えない。
+
 版の削除。`versionId` を指定した削除は完全削除で復元できないため、ID を確かめてから呼ぶ:
 
 ```js

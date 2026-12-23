@@ -72,7 +72,7 @@ wss://<project-ref>.supabase.co/realtime/v1/websocket?apikey=<anon-key>&vsn=2.0.
 
 ### Broadcast の `persist` とエラーコード
 
-protocol `2.0.0` の Broadcast は metadata に `persist`（`true` は 72 時間、`{"ttl": <seconds>}` は 1〜259200）を指定できる。`ack` を有効にした送信が失敗すると、応答にエラーコードが返る。
+protocol `2.0.0` の Broadcast は metadata に `persist`（`true` は 72 時間、`{"ttl": <seconds>}` は 1〜259200）を指定できる。`persist` が有効なのは private チャネルの binary フレームだけで、それ以外では保存せずに配信し、エラーも返さない（下のコード例の text フレームに足しても保存されない）。`ack` を有効にした送信が失敗すると、応答にエラーコードが返る。
 
 | コード | 意味 |
 |--------|------|
@@ -186,7 +186,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     params: {
       eventsPerSecond: 10, // 1秒あたりの最大イベント数
     },
-    heartbeatIntervalMs: 30000, // heartbeat 間隔（ミリ秒）
+    heartbeatIntervalMs: 25000, // heartbeat 間隔（ミリ秒）
     timeout: 10000,             // タイムアウト（ミリ秒）
   },
 })

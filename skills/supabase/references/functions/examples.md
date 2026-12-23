@@ -685,6 +685,7 @@ Deno.serve(async (req: Request) => {
 - 画像処理系は CPU/メモリを多く消費するため、[制限](./limits.md)（最大メモリ 256MB、CPU Time 2 秒）に収まるよう処理対象のサイズを抑えること
 - レート制限は外部ストレージ（Redis 等）を使うことで、Edge Functions のステートレス性に対応する
 - MCP サーバーは実験的な機能であり、仕様が変更される可能性がある
+- Adapted workflow (github-actions): written for this page, not copied from the official docs; third-party actions are pinned to commit SHAs, and `supabase/setup-cli` uses v3.2.0 where the official Edge Functions GitHub Actions guide uses `@v1`.
 
 ## 関連
 

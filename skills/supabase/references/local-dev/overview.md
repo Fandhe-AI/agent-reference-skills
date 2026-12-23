@@ -208,6 +208,7 @@ supabase db reset
 - Source: https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）
 - 既定のポートでは `supabase start` はマシンあたり 1 プロジェクトのみ。実験的な `supabase stack` コマンドで複数のローカルプロジェクトを同時に実行できる（[複数ローカルプロジェクトの同時実行](./running-multiple-local-projects.md)）
 - Linux と Apple silicon の macOS では、`supabase stack` により Docker なしで（プロセスとして）実行できる（[Docker とネイティブランタイム](./docker-and-native-runtimes.md)）
+- 「ローカル URL / API キー」の表の `Mailpit URL` という表示ラベルは未確認（移行ガイドが示すのは `status` の出力の `MAILPIT_URL`）
 
 ## Related
 
