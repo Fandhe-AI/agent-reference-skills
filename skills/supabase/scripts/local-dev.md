@@ -16,7 +16,7 @@ supabase init
 supabase init --interactive
 ```
 
-CLI 3.6.0 の `supabase init -h` に `--with-vscode-settings` / `--with-intellij-settings` は無い（v2 系のフラグ）。`init` は v3.4.0 から `supabase/config.jsonc` を生成する。
+CLI 3.8.0 の `supabase init -h` に `--with-vscode-settings` / `--with-intellij-settings` は無い（v2 系のフラグ）。`init` は v3.4.0 から `supabase/config.jsonc` を生成する。
 
 ## config.toml を維持して初期化
 

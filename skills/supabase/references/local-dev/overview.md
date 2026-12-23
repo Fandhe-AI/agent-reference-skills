@@ -81,7 +81,7 @@ supabase stop --no-backup
 | GraphQL URL | http://localhost:54321/graphql/v1 |
 | DB URL | postgresql://postgres:postgres@localhost:54322/postgres |
 | Studio URL | http://localhost:54323 |
-| Inbucket URL | http://localhost:54324 |
+| Mailpit URL | http://localhost:54324 |
 
 | キー | 用途 |
 |------|------|

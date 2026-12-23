@@ -228,6 +228,8 @@ type UserUpdate = TablesUpdate<"users">
 
 ### GitHub Actions 例
 
+Adapted (not in the official docs): third-party actions are pinned to commit SHAs and the project ref variable is quoted.
+
 ```yaml
 name: Generate Types
 on:
@@ -239,11 +241,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
-      - run: supabase gen types typescript --remote=${{ secrets.SUPABASE_PROJECT_REF }} > src/types/database.types.ts
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+      - run: supabase gen types typescript --remote="$PROJECT_ID" > src/types/database.types.ts
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-      - uses: stefanzweifel/git-auto-commit-action@v5
+          PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_REF }}
+      - uses: stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403 # v5
         with:
           commit_message: "chore: update database types"
 ```
