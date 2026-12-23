@@ -75,7 +75,7 @@ Migration (v0.22 -> v0.23): the built-in `yuanbao` toolset and the `hermes-yuanb
 
 ### v1.0.8 additions
 
-- Toolsets include `connections` (`manage_connections`) and `mobile_device` (Hermes Mobile plugin). `onboarding` is internal and not enabled by hand; there is no `config.yaml` key for a named toolset bundle.
+- Toolsets include `connections` (`manage_connections`) and `mobile_device` (Hermes Mobile plugin). `onboarding` is internal and not enabled by hand; custom bundles are defined under `custom_toolsets`.
 
 ## Related
 
