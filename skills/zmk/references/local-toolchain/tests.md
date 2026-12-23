@@ -167,7 +167,8 @@ For BLE tests, follow the same process but name the keymap `nrf52_bsim.keymap`, 
 
 ### Version differences and source
 
-- In the v0.3.0 release, `run-test.sh` looks for `native_posix_64.keymap` and builds for the `native_posix_64` board. Source: <https://github.com/zmkfirmware/zmk/blob/v0.3.0/app/run-test.sh>
+- In the v0.3.0 release, `run-test.sh` looks for `native_posix_64.keymap` and builds for the `native_posix_64` board.
+- Source: https://github.com/zmkfirmware/zmk/blob/v0.3.0/app/run-test.sh (tag v0.3.0, fetched 2026-12-23).
 - Source: https://zmk.dev/docs/development/local-toolchain/tests (zmkfirmware/zmk `main`, pinned commit 603bc3c75759ae59ead26d7e772f91157833a2e8, committed 2026-12-06, fetched 2026-12-23; not tied to a release tag, latest release v0.3.0).
 
 ## Related
