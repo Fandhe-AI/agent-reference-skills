@@ -8,6 +8,8 @@ Blue-green deployments (GA, Cloud SQL for MySQL only) stage a major version upgr
 
 ## Signature / Usage
 
+Snippets taken from https://docs.cloud.google.com/sql/docs/mysql/create-blue-green-deployment.
+
 Create a deployment for a major version upgrade (`TARGET_DATABASE_VERSION` is `MYSQL_8_4`):
 
 ```bash

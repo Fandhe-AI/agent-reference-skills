@@ -207,5 +207,5 @@ skills/gcp-databases-relational/
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）
 - Cloud SQL の 3 エンジンで共通のページは PostgreSQL 版から 1 度だけ収録している。MySQL / SQL Server に固有の差分は `cloud-sql-mysql` / `cloud-sql-sqlserver`。共通ページ内の PostgreSQL 固有の記述（`psql`・`pg_*`・PostgreSQL のロールなど）をそのまま他エンジンへ当てはめない
 - Database Migration Service は PostgreSQL → Cloud SQL の移行を中心に収録（他ソース・Oracle 変換などの詳細は gcloud / REST の機械生成分を参照）
-- 料金ページ・リリースノート（一覧ページ）は未収録。公式ページを確認する
+- 料金ページ・リリースノートは未収録。公式ページを確認する
 - gcloud は頻繁に更新される。新しいバージョンのフラグは `gcloud help` と公式 reference で確認する

@@ -10,6 +10,8 @@ Microsoft Distributed Transaction Coordinator (MSDTC) coordinates transactions t
 
 ## Signature / Usage
 
+Snippets taken from https://docs.cloud.google.com/sql/docs/sqlserver/configure-msdtc.
+
 Enable MSDTC on an existing instance. This restarts SQL Server, which causes a short period of downtime:
 
 ```bash
