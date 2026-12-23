@@ -514,7 +514,7 @@ Base URL: `https://saasservicemgmt.googleapis.com`. Methods are listed by `id`; 
 - Create a new unit.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/saasservicemgmt.read-write`
 - Request: [`Unit` (v1)](../../rest-schemas/saasservicemgmt/saasservicemgmt.md#unit), [`Unit` (v1beta1)](../../rest-schemas/saasservicemgmt/saasservicemgmt.md#unit-v1beta1); Response: [`Unit` (v1)](../../rest-schemas/saasservicemgmt/saasservicemgmt.md#unit), [`Unit` (v1beta1)](../../rest-schemas/saasservicemgmt/saasservicemgmt.md#unit-v1beta1)
-- Request body fields that not every version has (Discovery documents): `deploymentLocation`, `engine`, `flagConfigName`, `flagRevisions`, `unitGroup` (v1beta1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `deploymentLocation` (v1beta1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `engine`, `flagConfigName`, `flagRevisions`, `unitGroup` (v1beta1 only; defined as `Output only` in the v1beta1 schema, so do not send them in a request body).
 
 ### `saasservicemgmt.projects.locations.units.delete`
 
@@ -547,7 +547,7 @@ Base URL: `https://saasservicemgmt.googleapis.com`. Methods are listed by `id`; 
 - Update a single unit.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/saasservicemgmt.read-write`
 - Request: [`Unit` (v1)](../../rest-schemas/saasservicemgmt/saasservicemgmt.md#unit), [`Unit` (v1beta1)](../../rest-schemas/saasservicemgmt/saasservicemgmt.md#unit-v1beta1); Response: [`Unit` (v1)](../../rest-schemas/saasservicemgmt/saasservicemgmt.md#unit), [`Unit` (v1beta1)](../../rest-schemas/saasservicemgmt/saasservicemgmt.md#unit-v1beta1)
-- Request body fields that not every version has (Discovery documents): `deploymentLocation`, `engine`, `flagConfigName`, `flagRevisions`, `unitGroup` (v1beta1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `deploymentLocation` (v1beta1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `engine`, `flagConfigName`, `flagRevisions`, `unitGroup` (v1beta1 only; defined as `Output only` in the v1beta1 schema, so do not send them in a request body).
 
 ### Example request
 
