@@ -46,7 +46,8 @@ fun DiceRollScreen(viewModel: DiceRollViewModel = viewModel()) {
 - Package: `androidx.lifecycle.viewmodel.compose` (module `lifecycle-viewmodel-compose`).
 - Throws if no `LocalViewModelStoreOwner` is provided and `viewModelStoreOwner` is not passed explicitly.
 - Use `key` to host multiple instances of the same ViewModel class (e.g. per list item).
-- Source: release notes https://developer.android.com/jetpack/androidx/releases/lifecycle (2.11.0-alpha01, Kotlin Multiplatform support). The `lifecycle-viewmodel-compose` sources jar was not downloaded, and the API reference pages on developer.android.com are not fetchable, so the release notes are the only cited basis for the 2.11.0 note above.
+- Source (primary, signatures): Google Maven sources jar https://dl.google.com/android/maven2/androidx/lifecycle/lifecycle-viewmodel-compose/2.11.1/lifecycle-viewmodel-compose-2.11.1-sources.jar (`commonMain/androidx/lifecycle/viewmodel/compose/ViewModel.kt`).
+- Release notes: https://developer.android.com/jetpack/androidx/releases/lifecycle (2.11.0-alpha01, Kotlin Multiplatform support; the basis for the 2.11.0 note above).
 
 ## Related
 

@@ -132,7 +132,7 @@ That dictionary is your server's declared **capabilities**. It's the first thing
 
 `MCPServer` serves all three primitives, so all three are always declared.
 
-Notice what isn't there. `completions` (argument autocomplete for resource templates and prompts) needs a handler you write, this server doesn't have one, so the capability is absent and a well-behaved client won't ask. That's the rule for everything optional: register the thing and the capability appears; **[Completions](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/servers/completions.md)** proves it.
+Notice what isn't there. `completions` (argument autocomplete for resource templates and prompts) needs a handler you write, this server doesn't have one, so the capability is absent and a well-behaved client won't ask. That's the rule for everything optional: register the thing and the capability appears; **[Completions](../py-servers/completions.md)** proves it.
 
 ### What you did not write
 
@@ -148,7 +148,7 @@ That ratio is the whole point of the SDK.
 
 - Info (section: The three primitives): If you've built a web API you already have most of the intuition: a **resource** is a `GET` (it loads data and changes nothing) and a **tool** is a `POST` (it does work and may have side effects). A **prompt** has no HTTP analogue; it's closer to a saved query the user runs by name.
 - Tip (section: One server, all three): The two halves of the SDK have two import paths: `from mcp import Client` and `from mcp.server import MCPServer`. There is no `from mcp import MCPServer`.
-- Info (section: Capabilities): That `client.py` is a complete MCP client, and **[The Client](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/client/index.md)** is its page. In a test you skip the terminal and the port and hand `Client` the server object itself, `Client(mcp)`. That gets a whole page too: **[Testing](./testing.md)**.
+- Info (section: Capabilities): That `client.py` is a complete MCP client, and **[The Client](../py-client/overview.md)** is its page. In a test you skip the terminal and the port and hand `Client` the server object itself, `Client(mcp)`. That gets a whole page too: **[Testing](./testing.md)**.
 - Omitted: the Recap section.
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/get-started/first-steps.md (pinned to v2.4.1, retrieved 2026-12-23)
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs_src/first_steps/tutorial001.py (pinned to v2.4.1, retrieved 2026-12-23)

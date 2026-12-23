@@ -149,6 +149,8 @@ Lambda uses the same partition key from the original record when producing to th
 - **Same cluster only** – The destination topic must exist in the same Kafka cluster as your source topics.
 - **Topic permissions** – Your event source mapping must have write permissions to the destination topic. Example:
 
+  Corrected (not in the official docs): `kafka:GetBootstrapBrokers` is in its own statement with `"Resource": "*"` (see Notes).
+
   ```json
   {
       "Version": "2012-10-17",
@@ -182,10 +184,16 @@ Lambda uses the same partition key from the original record when producing to th
           {
               "Effect": "Allow",
               "Action": [
-                  "kafka:DescribeCluster",
-                  "kafka:GetBootstrapBrokers"
+                  "kafka:DescribeCluster"
               ],
               "Resource": "arn:aws:kafka:*:*:cluster/*"
+          },
+          {
+              "Effect": "Allow",
+              "Action": [
+                  "kafka:GetBootstrapBrokers"
+              ],
+              "Resource": "*"
           },
           {
               "Effect": "Allow",
@@ -208,6 +216,7 @@ Lambda uses the same partition key from the original record when producing to th
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/kafka-on-failure-destination.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/kafka-on-failure-destination.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted (not in the official docs): the example policy listed `kafka:Produce`, which is not an IAM action of Amazon MSK; it was removed. Write access to the destination topic is granted by `kafka-cluster:WriteData` on the topic ARN (`TopicPermissions` statement), as documented in the Amazon MSK IAM access control actions.
 - Intentionally broad: the example policies use wildcard Kafka ARNs (`arn:aws:kafka:*:*:cluster/*`, `arn:aws:kafka:*:*:topic/*/*`) and `"Resource": "*"` for the Amazon EC2 network-interface actions, as in the source; replace the wildcards with the ARNs of your own cluster and topic wherever the action supports resource-level permissions.
+- Corrected from the official docs: in the example policy, `kafka:GetBootstrapBrokers` is moved into its own statement with `"Resource": "*"`. The Service Authorization Reference lists no resource type for it (https://docs.aws.amazon.com/service-authorization/latest/reference/list_kafka.html, retrieved 2026-12-23), and an action with an empty resource types column must be given all resources (https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html, retrieved 2026-12-23).
 
 ## Related
 

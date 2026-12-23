@@ -144,7 +144,7 @@ try {
 - Image output is supported by Nano Banana models (such as `gemini-nano-banana-3`), not by general-use Gemini models. Keep all turns of a chat on the same model; thought signatures of `gemini-nano-banana-3` are not compatible with earlier Nano Banana models.
 - Code here uses the Gemini Developer API. For the Agent Platform Gemini API, the official page replaces `GoogleAIBackend` with `AgentPlatformBackend`.
 - The image editing excerpt also needs `ResponseModality`, imported from `firebase/ai` together with `getAI`, `getGenerativeModel`, and `GoogleAIBackend`.
-- The excerpts above reuse `model`, `chat`, `msg`, `prompt`, and `imagePart` from the surrounding code. Complete setup: [get started](https://firebase.google.com/docs/ai-logic/get-started).
+- The excerpts above reuse `model`, `chat`, `msg`, `prompt`, and `imagePart` from the surrounding code. Complete setup: [get started](./get-started.md).
 - [Enforce App Check](./app-check.md) as early as possible.
 
 ## Related

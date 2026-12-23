@@ -15,7 +15,7 @@ export OPENAI_API_KEY="sk-..."
 
 # Basic request
 openai responses create \
-  --model "gpt-6.2-astra" \
+  --model "gpt-6.3-astra" \
   --input "Write a one-sentence bedtime story about a unicorn." \
   --raw-output \
   --transform 'output.#(type=="message").content.0.text'
@@ -34,6 +34,7 @@ openai responses create \
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/libraries/openai-cli (`.md` twin retrieved 2026-12-23).
 - Legacy Python SDK installs also created an `openai` command; if the CLI behavior does not match this guide, an old shell hash may still resolve the legacy binary. Fresh installs are unaffected.
 - Responses output can contain non-message items (e.g. reasoning) before the assistant message — select the message item by type (`output.#(type=="message").content.0.text`) rather than assuming `output[0]`.
 - Multiline prompts, tool definitions, and nested request bodies are best passed as a YAML heredoc rather than flags, to avoid the flag parser misreading `:`/`{}` in prompt text as YAML structure.

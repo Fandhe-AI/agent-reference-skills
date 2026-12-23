@@ -33,7 +33,7 @@ Python (event loop excerpt):
 initial_response_id = None
 async with client.responses.connect() as connection:
     await connection.response.create(
-        model="gpt-6.2-astra",
+        model="gpt-6-astra",
         reasoning={"effort": "medium"},
         input="Draft a project plan for building a task-tracking app.",
     )
@@ -69,6 +69,7 @@ Common `response.steer.failed` error codes:
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/steering (`.md` twin retrieved 2026-12-23).
 - Available with the GPT-6 model family over a WebSocket connection to the Responses API. GPT-5.6 and earlier models do not support steering.
 - Steering does not rewrite output already sent to your application, undo earlier actions, or cancel tools that have already started.
 - Acceptance means the input is queued, not that the model has acted on it. The API automatically creates a new response with your update unless it needs a tool result or approval from your application. Before creating this continuation, the server finishes the current output item and any hosted tool work already running. Keep reading events; do not send another `response.create`.

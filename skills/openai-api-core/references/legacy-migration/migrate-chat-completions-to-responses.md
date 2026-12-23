@@ -11,8 +11,8 @@ context = [
     {"role": "user", "content": "Hello!"},
 ]
 
-completion = client.chat.completions.create(model="gpt-6.2-astra", messages=context)
-response = client.responses.create(model="gpt-6.2-astra", input=context)
+completion = client.chat.completions.create(model="gpt-6.3-astra", messages=context)
+response = client.responses.create(model="gpt-6.3-astra", input=context)
 ```
 
 ## Options / Props
@@ -25,6 +25,8 @@ response = client.responses.create(model="gpt-6.2-astra", input=context)
 | text.format | object | — | Replaces `response_format` for Structured Outputs |
 
 ## Notes
+
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/migrate-to-responses (`.md` twin retrieved 2026-12-23).
 
 ### Migration steps
 

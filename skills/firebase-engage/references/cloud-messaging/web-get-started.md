@@ -126,7 +126,7 @@ getToken(messaging, { vapidKey: '<YOUR_PUBLIC_VAPID_KEY_HERE>' }).then((currentT
 - Upgrading to Web SDK 6.7.0 or later requires enabling the FCM Registration API (`fcmregistrations.googleapis.com`); new projects have it enabled.
 - VAPID keys: in the console, Cloud Messaging tab, Web configuration, Web Push certificates, click Generate Key Pair, or import an existing pair (owner-level access required, base64 URL-safe form).
 - Test message: keep the app in the background, then create a notification campaign in the Messaging page and use Send test message with the registration token.
-- Migration to FIDs: [Migrate from registration tokens to FIDs](https://firebase.google.com/docs/cloud-messaging/migrate/tokens-to-fids).
+- Migration to FIDs: [Migrate from registration tokens to FIDs](./migrate-tokens-to-fids.md).
 - Official example correction: the VAPID snippet calls `register()` without an `onRegistered()` handler. `@firebase/messaging` 0.13.4 (`firebase` 13.5.1) then always rejects with `messaging/invalid-on-registered-handler`.
 - `register()` calls `Notification.requestPermission()` when the permission is `default`, and rejects with `messaging/permission-blocked` when it is not granted. Browsers may require a user gesture for the prompt, so request permission from a click handler first.
 - `sendRegistrationToServer()` is your own function, as in the official example.
