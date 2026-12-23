@@ -7,7 +7,6 @@ A generic class representing an asynchronous model training session. Provides Co
 ```swift
 let job = try MLImageClassifier.train(
     trainingData: .labeledDirectories(at: url),
-    parameters: .init(),
     sessionParameters: .init()
 )
 
@@ -45,7 +44,8 @@ job.cancel()
 
 - macOS 11.0+, iOS 15.0+, iPadOS 15.0+, Mac Catalyst 15.0+, tvOS 16.0+, visionOS 1.0+
 - Conforms to `Cancellable`; calling `cancel()` stops training immediately
-- Use `job.result.async()` (via `async/await` bridge) to await the result in an async context
+- `result` is a Combine publisher (`AnyPublisher<Result, any Error>`); in an async context, iterate `job.result.values`, or subscribe with `sink`
+- Source: https://developer.apple.com/documentation/createml/mljob (retrieved 2026-12-24)
 
 ## Related
 

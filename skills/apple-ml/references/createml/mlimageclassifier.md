@@ -6,20 +6,21 @@ A struct for training machine learning models that classify images into discrete
 
 ```swift
 // Synchronous training
-let classifier = MLImageClassifier(
-    trainingData: .labeledDirectories(at: trainingURL),
-    parameters: MLImageClassifier.ModelParameters()
+let classifier = try MLImageClassifier(
+    trainingData: .labeledDirectories(at: trainingURL)
 )
 
 // Asynchronous training
 let job = try MLImageClassifier.train(
     trainingData: .labeledDirectories(at: trainingURL),
-    parameters: .init(),
     sessionParameters: MLTrainingSessionParameters()
 )
-let classifier = try await job.result.async()
+// `result` is a Combine publisher
+for try await trained in job.result.values {
+    try trained.write(to: modelURL, metadata: nil)
+}
 
-// Export
+// Export the synchronously trained model
 try classifier.write(to: modelURL, metadata: nil)
 ```
 
@@ -38,6 +39,7 @@ try classifier.write(to: modelURL, metadata: nil)
 - Use `train(trainingData:parameters:sessionParameters:)` for async training with progress and checkpointing
 - Use `makeTrainingSession` + `resume` for full session control (pause/resume across launches)
 - `prediction(from:)` returns the predicted label string; `predictionWithConfidence(from:)` is not available on this type — use `evaluation(on:)` for metrics
+- Source: https://developer.apple.com/documentation/createml/mlimageclassifier (retrieved 2026-12-24)
 
 ## Related
 
