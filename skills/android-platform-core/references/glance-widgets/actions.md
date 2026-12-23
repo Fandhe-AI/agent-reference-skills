@@ -59,6 +59,8 @@ class RefreshAction : ActionCallback {
 }
 ```
 
+To refresh the widget from the callback, implement `onAction` like this (replaces the stub above):
+
 ```kotlin
 class RefreshAction : ActionCallback {
     override suspend fun onAction(

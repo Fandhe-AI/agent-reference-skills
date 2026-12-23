@@ -4,12 +4,12 @@ Lightweight unit-test API for Glance composables that runs without inflating vie
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the `...` placeholder lines of the guide example are removed.
+
 ```groovy
 // Other Glance and Compose runtime dependencies.
-...
 testImplementation 'androidx.glance:glance-testing:1.2.0'
 testImplementation 'androidx.glance:glance-appwidget-testing:1.2.0'
-...
 // You may include additional dependencies, such as Robolectric, if your test
 // needs to set a LocalContext.
 ```
@@ -62,6 +62,7 @@ class MyGlanceComposableTest {
 - Matchers include `hasTestTag`, `hasContentDescriptionEqualTo`, `isChecked`; apply `testTag` via `GlanceModifier.semantics { testTag = "..." }` on the composable under test.
 - May be combined with Robolectric if a test needs to set a `LocalContext` in a JVM (non-instrumented) test.
 
+- The dependency example is adapted from the guide by removing its `...` placeholder lines.
 - Source: https://developer.android.com/develop/ui/compose/glance/testing (fetched 2026-12-23).
 
 ## Related

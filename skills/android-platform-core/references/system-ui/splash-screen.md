@@ -26,15 +26,17 @@ dependencies {
 }
 ```
 
+Adapted (not in the official docs): the guide's `@color/...` and `@drawable/...` placeholders are replaced with example resource names; use your own resources.
+
 ```xml
 <style name="Theme.App.Starting" parent="Theme.SplashScreen">
    <!-- Set the splash screen background, animated icon, and animation
    duration. -->
-   <item name="windowSplashScreenBackground">@color/...</item>
+   <item name="windowSplashScreenBackground">@color/splash_background</item>
 
    <!-- Use windowSplashScreenAnimatedIcon to add a drawable or an animated
         drawable. One of these is required. -->
-   <item name="windowSplashScreenAnimatedIcon">@drawable/...</item>
+   <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
    <!-- Required for animated icons. -->
    <item name="windowSplashScreenAnimationDuration">200</item>
 
@@ -44,12 +46,22 @@ dependencies {
 </style>
 ```
 
+Adapted (not in the official docs): the guide shows an unclosed excerpt with the theme on `<application>` or `<activity>`; this version sets it on the starting activity, closes the elements, and adds the namespace, the activity name, and the launcher intent filter.
+
 ```xml
-<manifest>
-   <application android:theme="@style/Theme.App.Starting">
-    <!-- or -->
-        <activity android:theme="@style/Theme.App.Starting">
-...
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.App.Starting">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
 ```
 
 ## Options / Props
@@ -71,7 +83,7 @@ dependencies {
 - Animated icon dimensions: 432 dp container (4x adaptive icon size), 288 dp visible inner area.
 - Max delayed start for the icon animation is 166 ms.
 
-- The theme and manifest snippets are kept as published and are not complete files: replace `@color/...` and `@drawable/...` with your own resources and `Theme.App` with your app theme, set the starting theme on either `<application>` or `<activity>`, and close the elements.
+- The theme and manifest examples are adapted from the guide: placeholders are replaced with example names and the manifest is completed. Replace `Theme.App` with your app theme. The guide also allows setting the starting theme on `<application>`.
 - Set the starting theme (parent `Theme.SplashScreen`, with `postSplashScreenTheme`) in the manifest, and call `installSplashScreen()` before `super.onCreate()`.
 - Source: https://developer.android.com/develop/ui/views/launch/splash-screen (fetched 2026-12-23).
 - Source: https://developer.android.com/develop/ui/views/launch/splash-screen/migrate (theme and manifest snippets; fetched 2026-12-23).

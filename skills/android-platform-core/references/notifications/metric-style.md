@@ -22,10 +22,11 @@ public Metric(@NonNull MetricValue value, @NonNull CharSequence label,
         @SemanticStyle int semanticStyle)
 ```
 
-Adapted (not in the official docs): based on the `NotificationCompat.MetricStyle` Javadoc example, with an API 37 check, a channel ID, a small icon, a shorter label, `FORMAT_CHRONOMETER` (the Javadoc's `FORMAT_CHRONOMETER_AUTOMATIC` does not exist in the class), and a closing `build()`.
+Adapted (not in the official docs): based on the `NotificationCompat.MetricStyle` Javadoc example, with an API 37 check, a `startTime` value, a channel ID, a small icon, a shorter label, `FORMAT_CHRONOMETER` (the Javadoc's `FORMAT_CHRONOMETER_AUTOMATIC` does not exist in the class), and a closing `build()`.
 
 ```java
 if (Build.VERSION.SDK_INT >= 37) {
+    long startTime = SystemClock.elapsedRealtime();
     Notification notif = new NotificationCompat.Builder(context, CHANNEL_ID)
         .setSmallIcon(R.drawable.ic_run)
         .setStyle(new NotificationCompat.MetricStyle()
@@ -58,7 +59,7 @@ if (Build.VERSION.SDK_INT >= 37) {
 - `FixedText` is shown as plain text (spans are stripped) and is neither localized nor reformatted to fit; keep value and unit brief, and prefer typed values for numeric or time data.
 - As a Live Update, `setContentTitle()` is not required (the metric value is used instead; without a title the app name is shown), `setSubText()` appears in the header line, and action buttons render as pills. The Live Update guide instead lists `contentTitle` as required for promotion; setting a title satisfies both guides.
 - Status bar chip text precedence for promoted notifications: (1) `setShortCriticalText` (an empty string forces an icon-only chip, `null` falls through), (2) the critical metric unless `METRIC_INDEX_NONE` is set, (3) the `when` timestamp or chronometer if enabled.
-- Lower Android versions: the guide and the Javadoc say the notification falls back to the standard layout without metrics. The source also annotates the `MetricStyle()` constructor and the `TimeDifference` factories with `@RequiresApi(37)` (the class itself is `@RequiresApi(26)`).
+- Lower Android versions: the guide and the Javadoc say the notification falls back to the standard layout without metrics. The source also annotates the `MetricStyle()` constructor and the `TimeDifference` factories with `@RequiresApi(37)` (the class itself is `@RequiresApi(26)`), so the example keeps an API 37 check; build a standard notification in the other branch.
 - The signatures above are those of the compat classes; platform `Notification.MetricStyle` and `Notification.Metric` sources were not checked.
 - The Javadoc example uses `FORMAT_CHRONOMETER_AUTOMATIC`, which `core` 1.20.0 does not define, and omits `build()`; the example above is adapted accordingly.
 - Source: https://developer.android.com/develop/ui/views/notifications/metric-style (fetched 2026-12-23).
