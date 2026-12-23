@@ -50,7 +50,7 @@ yarn add @theatre/core@0.7.2 @theatre/studio@0.7.2 @theatre/r3f@0.7.2
 yarn add --dev @types/three
 ```
 
-`@theatre/r3f` 0.7.2 の peer 依存は `@react-three/fiber ^8.13.6` と `three >=0.155.0`、`@react-three/fiber` 8 系は React 18 が前提。
+`@theatre/r3f` 0.7.2 の peer 依存は `react` / `react-dom >=17.0.2`、`three >=0.155.0`、`@react-three/fiber ^8.13.6`、`@theatre/core`、`@theatre/studio`。`@react-three/fiber` 8.13.6 は `react >=18.0` を要求するため、React 18 を使う。
 
 ## theatric（React 向けコントロール UI）のインストール
 
@@ -91,4 +91,5 @@ npm run dev
 
 ## Notes
 
-- Source: https://www.theatrejs.com/docs/latest/getting-started/with-react-three-fiber, https://www.theatrejs.com/docs/latest/getting-started/with-html-svg and https://registry.npmjs.org/@theatre/r3f/0.7.2 (fetched 2026-12-24)
+- Adapted: the version pins are updated to 0.7.2, and React 18 and `@react-three/fiber` 8 are pinned to match the peer dependencies of `@theatre/r3f` 0.7.2.
+- Source: https://www.theatrejs.com/docs/latest/getting-started/with-react-three-fiber, https://www.theatrejs.com/docs/latest/getting-started/with-html-svg, https://registry.npmjs.org/@theatre/r3f/0.7.2 (fetched 2026-12-24) and https://registry.npmjs.org/@react-three/fiber/8.13.6

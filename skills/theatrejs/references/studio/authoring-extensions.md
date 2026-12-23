@@ -105,6 +105,8 @@ studio.extend({
 
 ### Reacting to Selection
 
+Adapted (not in the official docs): composed from the 0.7.2 type declarations; `updateMyEditor` stands for your own function.
+
 ```ts
 studio.onSelectionChange((selection) => {
   const obj = selection.find((item) => 'props' in item)
@@ -113,6 +115,8 @@ studio.onSelectionChange((selection) => {
 ```
 
 ### Persisting Extension State
+
+Adapted (not in the official docs): composed from the 0.7.2 type declarations; `applyTheme` stands for your own function.
 
 ```ts
 import { types } from '@theatre/core'
@@ -139,7 +143,7 @@ studio.extend(extension, { __experimental_reconfigure: true })
 - Render a registered toolbar inside a pane's DOM node: `studio.ui.renderToolset(toolsetId, node)`
 - The `mount` function's return value (cleanup) is called when the pane is closed
 - The Hello World snippet of the manual omits `onClick` and the cleanup return that the `IExtension` type requires, so it is not reproduced here
-- Adapted: import lines and `studio.extend()` wrappers are added to the manual examples.
+- Adapted: import lines and `studio.extend()` wrappers are added to the manual examples. The selection and state examples are not in the manual; they are composed from the type declarations.
 - Source: https://www.theatrejs.com/docs/latest/manual/authoring-extensions (fetched 2026-12-24), https://www.theatrejs.com/docs/latest/getting-started/with-react-three-fiber and https://unpkg.com/@theatre/studio@0.7.2/dist/index.d.ts
 
 ## Related
