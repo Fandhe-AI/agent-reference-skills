@@ -6,8 +6,6 @@ Run Code sessions inside a WSL 2 distribution on Windows. The session's Claude C
 
 ## Signature / Usage
 
-Adapted (not in the official docs): outline of the official UI steps, not a command or config file.
-
 ```text
 1. Start a new session in the Code tab
 2. Pick a WSL 2 distribution (centered prompt box: Runs on menu > Other machines, or folder menu > Environments > Other machines;

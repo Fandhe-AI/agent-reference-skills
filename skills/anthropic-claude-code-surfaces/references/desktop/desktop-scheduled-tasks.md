@@ -6,8 +6,6 @@ Set up scheduled tasks in Claude Code Desktop to run Claude automatically on a r
 
 ## Signature / Usage
 
-Adapted (not in the official docs): outline of the official UI steps, not a command or config file.
-
 ```text
 Code tab -> Scheduled (sidebar or More menu) -> New task (or New) -> Set up manually
 Fields: Name, instructions, Only on this computer (Advanced settings), Local folder, Trigger

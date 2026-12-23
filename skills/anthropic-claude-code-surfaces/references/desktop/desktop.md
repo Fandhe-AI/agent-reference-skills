@@ -8,8 +8,6 @@ Full reference for the **Code** tab of Claude Desktop: parallel sessions with Gi
 
 Each conversation in the Code tab is a **session**: its own chat history, project folder, and code changes. Configure four things before sending the first message: **Environment** (Local / Cloud / SSH / WSL), **Project folder**, **Model**, and **Permission mode**. If the prompt box is in the middle of the window, use the menus under it instead (see Centered prompt box below).
 
-Adapted (not in the official docs): outline of the official UI steps, not a command or config file.
-
 ```text
 Environment: Local | Cloud | SSH connection | WSL (Windows)
 Project folder: <path or repo>
@@ -75,7 +73,7 @@ A mode you pick in a local session is remembered per folder and outranks a `defa
 | `disableBrowserExternalNavigation` | `true` (JSON boolean) blocks all external navigation in the Browser pane for users and Claude; localhost previews unaffected; HTML previews in SSH/WSL sessions don't run scripts |
 | `disableRemotePreviewScripts` | `true` (JSON boolean) turns off only scripts in HTML previews in SSH and WSL sessions. Not read from the remote machine or WSL distribution. Requires Claude Desktop v5.1231.0+ |
 | `sshConfigs` | Pre-configure SSH connections (details in `desktop-ssh-admin.md`) |
-| `sshHostCommands` | SSH connections whose host comes from a command; ignored in server-managed settings. Requires Desktop v3.6556.0+ (macOS/Linux) or v4.16336.0+ (Windows), Claude account sign-in (details in `desktop-ssh-admin.md`) |
+| `sshHostCommands` | SSH connections whose host comes from a command; ignored in server-managed settings. Requires Desktop v3.6556.0+ (macOS/Linux) or v4.16336.0+ (Windows, where Desktop must also connect through the OpenSSH client), Claude account sign-in (details in `desktop-ssh-admin.md`) |
 | `sshHostAllowlist` | Restrict SSH sessions to hostname patterns; empty array disables SSH sessions. Managed settings only (details in `desktop-ssh-admin.md`) |
 | `disableDesktopLocalSessions` | `true` (JSON boolean) turns off Code sessions that run on the device, leaving SSH and cloud sessions. Managed settings only. Requires Claude Desktop v1.37937.0+ |
 | `disableSshSavedPasswords` | JSON boolean `true` stops Desktop offering to remember SSH passwords and from using saved ones (does not delete them). Managed settings only; with server-managed settings set it in both places. Requires Claude Desktop v1.49585.0+ |
