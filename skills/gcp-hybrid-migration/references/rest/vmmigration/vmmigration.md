@@ -178,7 +178,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - Creates a new Source in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Source` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#source), [`Source` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#source-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `error` (v1alpha1 only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `error` (v1alpha1 only; defined as `Output only` in the v1alpha1 schema, so do not send it in a request body).
 
 ### `vmmigration.projects.locations.sources.datacenterConnectors.create`
 
@@ -331,7 +331,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - Initiates a Clone of a specific migrating VM.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`CloneJob` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#clonejob), [`CloneJob` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#clonejob-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `computeEngineVmDetails`, `targetDetails` (v1alpha1 only). Send only the fields of the version you call.
+- Output-only response fields that not every version has (Discovery documents): `computeEngineVmDetails`, `targetDetails` (v1alpha1 only; defined as `Output only` in the v1alpha1 schema, so do not send them in a request body).
 
 ### `vmmigration.projects.locations.sources.migratingVms.cloneJobs.get`
 
@@ -373,7 +373,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - Initiates a Cutover of a specific migrating VM. The returned LRO is completed when the cutover job resource is created and the job is initiated.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`CutoverJob` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#cutoverjob), [`CutoverJob` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#cutoverjob-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `computeEngineVmDetails`, `progress`, `targetDetails` (v1alpha1 only). Send only the fields of the version you call.
+- Output-only response fields that not every version has (Discovery documents): `computeEngineVmDetails`, `progress`, `targetDetails` (v1alpha1 only; defined as `Output only` in the v1alpha1 schema, so do not send them in a request body).
 
 ### `vmmigration.projects.locations.sources.migratingVms.cutoverJobs.get`
 
@@ -487,7 +487,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - Updates the parameters of a single Source.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Source` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#source), [`Source` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#source-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `error` (v1alpha1 only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `error` (v1alpha1 only; defined as `Output only` in the v1alpha1 schema, so do not send it in a request body).
 
 ### `vmmigration.projects.locations.sources.utilizationReports.create`
 
@@ -496,7 +496,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - Creates a new UtilizationReport.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`UtilizationReport` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#utilizationreport), [`UtilizationReport` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#utilizationreport-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `vmsCount` (v1alpha1 only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `vmsCount` (v1alpha1 only; defined as `Output only` in the v1alpha1 schema, so do not send it in a request body).
 
 ### `vmmigration.projects.locations.sources.utilizationReports.delete`
 
