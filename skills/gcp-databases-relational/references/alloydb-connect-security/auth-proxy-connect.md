@@ -188,7 +188,7 @@ const createTcpPool = async config => {
 | `--port INITIAL_PORT_NUMBER` | Starting local port; default `5432`, incremented by one per additional instance. |
 | `--address LOCAL_LISTENER_ADDRESS` | Listener address; default `127.0.0.1`. |
 | `--auto-iam-authn` | Authenticate automatically; works only for the database user matching the IAM account running the proxy. |
-| `--psc` | Connect to a Private Service Connect instance (needs an endpoint and resolution of the instance's DNS name). |
+| `--psc` | Connect to a Private Service Connect instance (needs an endpoint and a matching private DNS record). |
 | `--public-ip` | Connect to the instance's public IP (Public IP must be enabled; no authorized network entry needed). |
 | `--disable-built-in-telemetry` | Opt out of connection and network health metrics reported to the `alloydb.googleapis.com` metric prefix. |
 | `--gcloud-auth` | Use `gcloud auth login` credentials; not recommended. |
@@ -199,7 +199,7 @@ Requirements:
 
 | Requirement | Detail |
 |-------------|--------|
-| Network path | Private services access: VPC visibility (in-VPC host, or external network via Cloud VPN / Dedicated Interconnect / Partner Interconnect). PSC: endpoint + resolution of the instance's DNS name + `--psc`. Public IP: enabled + `--public-ip`. |
+| Network path | Private services access: VPC visibility (in-VPC host, or external network via Cloud VPN / Dedicated Interconnect / Partner Interconnect). PSC: endpoint + matching private DNS record + `--psc`. Public IP: enabled + `--public-ip`. |
 | Outbound firewall | Port `5433` to instance IPs and port `443` to all IP addresses. |
 | Compute Engine host | Needs access scope `https://www.googleapis.com/auth/cloud-platform`. |
 | IAM roles | `roles/alloydb.client` and `roles/serviceusage.serviceUsageConsumer` (`roles/alloydb.admin` also provides the permissions). |
@@ -208,7 +208,7 @@ Requirements:
 ## Notes
 
 - Warning from the source: be careful when binding the client to an external interface; anyone with access to that interface or port is authorized to connect. Keep the default `127.0.0.1`. `--address 0.0.0.0` exposes the proxy on all interfaces; the Docker examples use it only inside the container, with `--publish 127.0.0.1:PORT:PORT` on the host.
-- For Private Service Connect, `about-private-service-connect.md` describes when a manual DNS record for `pscDnsName` isn't required.
+- Source inconsistency: this page requires a private DNS record for Private Service Connect without exceptions, while https://docs.cloud.google.com/alloydb/docs/about-private-service-connect (retrieved 2026-12-24) says that newer versions "(such as the Go connector v1.20.0 and later)" fall back to the automatically created `alloydb.goog.` name, so a manual record isn't required when automatic DNS record creation is enabled. That page doesn't name the Auth Proxy version that does this and recommends a manual record for the most robust configuration (see `about-private-service-connect.md`).
 - Use the latest client; releases are monthly (https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/releases). Run it as a persistent service in production.
 - Preferred IAM principal in production: an attached service account (no key). Your user account suits development. A user-managed service account fits hosts outside Google Cloud. Service account keys are a security risk; consider alternatives (https://docs.cloud.google.com/iam/docs/migrate-from-service-account-keys). Prefer ADC over `--gcloud-auth`.
 - Adapted from the official docs: the macOS download was `curl -o alloydb-auth-proxy https://storage.googleapis.com/...darwin.arm64` (no `-f`, so an HTTP error page could be saved as the binary).

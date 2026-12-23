@@ -38,7 +38,7 @@ Connectivity paths:
 | Path | How |
 |------|-----|
 | Private services access (default) | Internal IP in a peered VPC |
-| Private Service Connect | Pass `--psc`; needs a PSC endpoint and resolution of the instance's DNS name (see `about-private-service-connect.md` for when a manual record isn't required) |
+| Private Service Connect | Pass `--psc`; needs a PSC endpoint and private DNS record (see Notes) |
 | Public IP | Pass `--public-ip`; no need to add the client IP to Authorized external networks |
 
 Credential sources:
@@ -57,6 +57,8 @@ Credential sources:
 - Prefer a dedicated user-managed service account granted only `roles/alloydb.client` and `roles/serviceusage.serviceUsageConsumer` over the default compute service account (`gcp-foundation` covers service accounts).
 - The Auth Proxy is the AlloyDB proxy (`alloydb-auth-proxy`); the Cloud SQL Auth Proxy is a separate binary for Cloud SQL (see the Cloud SQL category).
 - AlloyDB is managed PostgreSQL on Google Cloud, distinct from Supabase Postgres (`supabase`), Cloudflare D1 / Hyperdrive (`cloudflare-storage`), and the Node.js client `mssql` / ORM `drizzle`. ADC, service accounts and workload identity federation concepts are in `gcp-foundation`; `gcloud auth` setup is in `gcp-cli`.
+- Source inconsistency: this page requires a private DNS record for Private Service Connect without exceptions, while https://docs.cloud.google.com/alloydb/docs/about-private-service-connect (retrieved 2026-12-24) says that newer versions "(such as the Go connector v1.20.0 and later)" fall back to the automatically created `alloydb.goog.` name, so a manual record isn't required when automatic DNS record creation is enabled. That page doesn't name the Auth Proxy version that does this and recommends a manual record for the most robust configuration (see `about-private-service-connect.md`).
+- Source: https://docs.cloud.google.com/alloydb/docs/auth-proxy/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the Private Service Connect requirement)
 - Source: https://docs.cloud.google.com/alloydb/docs/auth-proxy/overview (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/alloydb/docs/auth-proxy/connect (snippets)
 

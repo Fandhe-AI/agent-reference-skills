@@ -60,6 +60,7 @@ https://sqladmin.googleapis.com/v1/projects/PROJECT_ID/instances/REPLICA_NAME/st
 
 ### Before you begin
 
+- Your user account needs the Cloud SQL Admin, Storage Admin and Compute Viewer roles.
 - The external server must meet the requirements for replication (Set up the external server for replication: https://docs.cloud.google.com/sql/docs/mysql/replication/configure-replication-from-external#set_up_the_external_server_for_replication).
 - Create a replication user account on the external server if there isn't one; its user name and password are needed for the source representation instance.
 - The user that runs the backup (`--user=USERNAME`) must have the `BACKUP_ADMIN` privilege on the source database.

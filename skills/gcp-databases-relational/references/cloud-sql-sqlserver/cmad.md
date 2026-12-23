@@ -42,7 +42,7 @@ This applies to the Cloud SQL Admin API, gcloud CLI, console and Terraform. With
 - Private Service Connect instances aren't supported; use private services access.
 - Domain local groups, NTLM authentication, read pools (including autoscaling), instance names longer than 63 characters, and logins by IP address from trusted domains aren't supported.
 - Trusted domains need a two-way trust; one-way and external trusts aren't supported.
-- Use short domain names for logins (`ad\user`) and FQDNs to reach the instance; NetBIOS and short names aren't supported.
+- Use short domain names for logins (`ad\user`) and FQDNs to reach the instance; NetBIOS names aren't supported, nor are short names if DNS suffixes are omitted.
 - Users created through SQL Server (including AD users) can't be granted `SQLAgentUserRole` or use SQL Server Agent.
 - AD logins can't be managed from the console. The latest secret version is always used; it must be active.
 - Customer-managed domains with fewer than eight characters are unsupported.

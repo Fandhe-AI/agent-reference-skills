@@ -121,7 +121,7 @@ Console machine series and vCPUs: C4A 1, 2, 4, 8, 16, 32, 48, 64, 72; N2 (defaul
 
 ## Notes
 
-- The source prose also lists `19` (Preview): use `gcloud beta alloydb clusters create` because the GA `gcloud alloydb` command doesn't accept `POSTGRES_19`, and it isn't available in the console or Terraform during Preview (see `db-version-policies.md`).
+- Source inconsistency: the source prose lists the version values as `14`–`19`, but `--database-version` takes the enum form (`POSTGRES_14`–`POSTGRES_18` on the GA track, gcloud 593.0.0 `gcloud alloydb clusters create --help`). For `19` (Preview), use `gcloud beta alloydb clusters create` because the GA `gcloud alloydb` command doesn't accept `POSTGRES_19`, and it isn't available in the console or Terraform during Preview (see `db-version-policies.md`).
 - The console option "Create an IAM database user" (selected by default) enables the `alloydb.iam_authentication` flag on the primary and creates an IAM database user.
 - C4A (Axion, Arm) is offered at 1, 2, 4, 8, 16, 32, 48, 64 and 72 vCPUs with up to 576 GB DDR5, in `asia-east1`, `asia-southeast1`, `europe-west1`, `europe-west2`, `europe-west3`, `europe-west4`, `us-central1`, `us-east1`, `us-east4`. To move an N2 instance to C4A, modify its `machine_type`; do not delete the N2 instance and create a C4A instance in the same cluster.
 - 1 vCPU (C4A, 8 GB, no ultra-fast cache) is for development and testing only. HA can be configured but no uptime SLA is offered. Use 2+ vCPUs for production.

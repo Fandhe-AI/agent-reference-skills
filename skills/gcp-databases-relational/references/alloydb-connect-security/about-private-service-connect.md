@@ -35,8 +35,9 @@ To connect through PSC, start the Auth Proxy with its `--psc` flag; the instance
 
 DNS usage:
 
+- Create a private DNS zone and a record for `pscDnsName` manually in each consumer VPC network if you create endpoints manually, disable automatic DNS configuration, or connect with the Auth Proxy or Language Connectors (see the next item for the exception).
 - Auth Proxy and Language Connectors connect by using `pscDnsName`. Newer versions (such as the Go connector v1.20.0 and later) fall back to the automatic `alloydb.goog.` name if `pscDnsName` doesn't resolve or refuses the connection, so no manual record is needed there when automatic DNS record creation is enabled. For earlier versions and other Language Connectors, create the record for `pscDnsName` manually. The source recommends a manual record for the most robust configuration.
-- Direct connections (such as `psql`): use the automatic `alloydb.goog.` name, a manual `pscDnsName` record, or the endpoint IP directly; a DNS name is recommended.
+- Direct connections (such as `psql`): use the automatic `alloydb.goog.` name (only where automatic DNS record creation applies), a manual `pscDnsName` record, or the endpoint IP directly; a DNS name is recommended.
 
 ## Notes
 

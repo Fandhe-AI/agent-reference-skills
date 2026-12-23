@@ -20,7 +20,7 @@ gcloud sql instances patch INSTANCE_NAME \
     --msdtc-rpc-auth-mode=turn-off-rpc-security
 ```
 
-Disable it (also restarts SQL Server):
+Disable it (also restarts SQL Server; distributed transactions that involve the instance fail afterwards):
 
 ```bash
 gcloud sql instances patch INSTANCE_NAME \
@@ -125,6 +125,9 @@ Here `REGION` is the region of the instances, `NETWORK` is the short network nam
 - You can't create a read replica or a read pool for an instance that has MSDTC enabled.
 - On-premises SQL Server and SQL Server on Compute Engine can't be resource managers in the same distributed transaction as a Cloud SQL instance.
 - Client-coordinated transactions need a client that uses MSDTC on Windows; .NET (formerly .NET Core) on Linux doesn't support MSDTC. The client machine name must be 15 characters or fewer and must not end with a hyphen.
+- A client that coordinates transactions must be in the same VPC network and region as the Cloud SQL instances and needs MSDTC configuration on Windows that isn't copied here. The source's steps turn off RPC authentication for MSDTC on the client and relax the Windows RPC policy, so restrict access to the client with firewall rules and back up the `HKLM\SOFTWARE\Microsoft\MSDTC` and `HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Rpc` registry keys first. Follow "Configure MSDTC on the Windows client" in https://docs.cloud.google.com/sql/docs/sqlserver/configure-msdtc.
+- Java XA transactions (Microsoft JDBC Driver) need XA stored procedures on the instance and membership of the `SqlJDBCXAUser` role: run `EXEC msdb.dbo.gcloudsql_sqljdbc_xa_install;` and then `EXEC msdb.dbo.gcloudsql_sqljdbc_xa_add_member @login_name = N'USER_NAME';`. These procedures exist only while MSDTC is enabled.
+- Permissions: `cloudsql.instances.update` to enable or disable MSDTC and `compute.firewalls.create` for the firewall rules; the private DNS zone needs `dns.managedZones.create`, `dns.changes.create` and `servicenetworking.services.createPeeredDnsDomain`.
 - With Managed Microsoft AD, instances use the AD domain controllers for DNS; create a `REGION.msdtc-vpc-psa.goog` zone in Active Directory DNS with records for each participant.
 - If the private IP address changes, the DNS records aren't updated automatically; run `gcloud sql instances patch` with `--reconcile-psa-networking` (no SQL Server restart).
 - Known issue: a clone, restore or point-in-time recovery copy inherits the source's MSDTC identity if the source had MSDTC enabled and had run at least one distributed transaction before the clone or backup; the same applies when you restore a backup onto an existing instance. Linked server distributed transactions between two instances sharing an identity fail with error `7391`; don't run them between an instance and its copy. Client-coordinated transactions aren't affected.
@@ -132,7 +135,7 @@ Here `REGION` is the region of the instances, `NETWORK` is the short network nam
 - Organizations that don't allow unauthenticated MSDTC can block it with a custom organization policy constraint.
 - There's no additional charge for enabling MSDTC.
 - Source: https://docs.cloud.google.com/sql/docs/sqlserver/about-msdtc (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sql/docs/sqlserver/configure-msdtc (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the gcloud commands and placeholder definitions)
+- Source: https://docs.cloud.google.com/sql/docs/sqlserver/configure-msdtc (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the gcloud commands, placeholder definitions, permissions, client requirements and XA procedures)
 - Source: https://docs.cloud.google.com/sql/docs/release-notes (retrieved 2026-12-24; CC BY 4.0; the December 15, 2026 GA entry)
 
 ## Related
