@@ -48,7 +48,8 @@ const appCheck = initializeAppCheck(app, {
 - Source: https://firebase.google.com/docs/app-check/web/recaptcha-provider (retrieved 2026-12-23)
 - The secret key goes into the Firebase console only; the app code uses the site key.
 - The comments in the official example mention passing the key to `activate()`, which is the namespaced API; the modular API passes it to `ReCaptchaV3Provider`.
-- Before raising the app risk threshold, consider temporarily unenforcing App Check for all enforced services, and monitor request metrics before resuming enforcement. A threshold of 1.0 can deny legitimate users and 0.0 disables abuse protection.
+- Raising the app risk threshold can block legitimate users. The official reCAPTCHA v3 page says to consider temporarily unenforcing App Check for all enforced services before raising it, and to check the [request metrics](https://firebase.google.com/docs/app-check/monitor-metrics) before resuming enforcement. Those services are unprotected while App Check is unenforced. For Firebase AI Logic, unenforcing is strongly not recommended and is only possible until January 21, 2027 (see [App Check for AI Logic](../ai-logic/app-check.md)).
+- A threshold of 1.0 can deny legitimate users, and 0.0 disables abuse protection.
 - Shorter TTLs are more secure but attest more often, which adds latency and uses quota or cost faster.
 - reCAPTCHA Enterprise gives up to 10,000 assessments per month at no cost. See the [comparison of features](https://cloud.google.com/recaptcha-enterprise/docs/compare-versions).
 - You usually need to register all apps of the project, because only registered apps can access an enforced product.
