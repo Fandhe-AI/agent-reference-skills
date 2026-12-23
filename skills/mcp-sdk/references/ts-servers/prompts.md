@@ -234,7 +234,7 @@ The client sends `completion/complete` with the characters typed so far; the SDK
 ## Notes
 
 - **Tip**: `.describe()` survives the conversion: `prompts/list` carries `The code to review` as the `code` argument's `description` — what a client shows next to the input field.
-- Omitted: the Recap section; the "Coming from v1?" note (migration is out of scope here).
+- Omitted: the Recap section; the "Coming from v1?" note (see the [migration guides](../ts-migration/overview.md)).
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/prompts.md (pinned to v2.6.0, retrieved 2026-12-23)
 
 ## Related

@@ -7,7 +7,6 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/row-pinn
 Pin rows to the top or bottom of the table with `rowPinningFeature` and render them from `getTopRows` / `getCenterRows` / `getBottomRows`.
 
 ```tsx
-import React from 'react'
 import {
   createColumnHelper,
   createExpandedRowModel,
@@ -18,14 +17,15 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
+import React from 'react'
 import { makeData } from './makeData'
-import type { Person } from './makeData'
 import type {
   ExpandedState,
   ReactTable,
   Row,
   RowPinningState,
 } from '@tanstack/react-table'
+import type { Person } from './makeData'
 
 const features = tableFeatures({
   rowPinningFeature,

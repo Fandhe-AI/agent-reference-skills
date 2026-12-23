@@ -37,9 +37,9 @@ struct DeleteNotesIntent: DeleteIntent {
 
 ## Notes
 
-- iOS 27.3+ (beta), iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, tvOS 27.3+, visionOS 27.3+, watchOS 27.3+
+- iOS 27.3+, iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, tvOS 27.3+, visionOS 27.3+, watchOS 27.3+
 - Use the protocol to accept any of an array, a set or an `EntityCollection`, such as for the target of a delete intent. `DeleteIntent` declares `associatedtype Target : AppEntityCollectionValue = [Self.Entity]`.
-- Source: https://developer.apple.com/documentation/appintents/appentitycollectionvalue and https://developer.apple.com/documentation/appintents/deleteintent/target-1cesv (fetched 2026-11-14)
+- Source: https://developer.apple.com/documentation/appintents/appentitycollectionvalue and https://developer.apple.com/documentation/appintents/deleteintent/target-1cesv (fetched 2026-12-23)
 
 ## Related
 

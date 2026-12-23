@@ -61,3 +61,5 @@ function Example() {
 - `scrollMargin` corrects for any page content rendered above the virtualized list (headers, other sections) so offsets are computed relative to the window, not the list's own top; without it, rows are pushed down by the list's `offsetTop`.
 - Every `translateY` subtracts `virtualizer.options.scrollMargin` to convert the item's window-relative `start` back into a position relative to the list container itself.
 - This sample stores `offsetTop` in `useState` (not `useRef`, as the upstream example does) so the update actually triggers a re-render and `scrollMargin` reflects the real offset instead of staying `0` on first paint; it only measures once on mount, so if content above the list can resize after mount, re-measure `offsetTop` (e.g. via `ResizeObserver`) and call `setListOffset` again.
+- The virtualizer does not correct the scroll position when `scrollMargin` changes.
+- Source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.15.4/docs/api/virtualizer.md (fetched 2026-12-23)

@@ -14,8 +14,7 @@ In Lambda, tags work on the following resources:
 - Functions–For more information on tagging functions see, [Using tags on Lambda Event Functions](https://docs.aws.amazon.com/lambda/latest/dg/configuration-tags.html).
 - Code signing configurations–For more information on tagging code signing configurations, see [Using tags on code signing configurations](https://docs.aws.amazon.com/lambda/latest/dg/tags-csc.html).
 - Event source mappings–For more information on tagging event source mappings, see [Using tags on event source mappings](https://docs.aws.amazon.com/lambda/latest/dg/tags-esm.html).
-
-Tags aren't supported for layers.
+- Layers–You apply tags to the layer. You can't tag a layer version. When a policy has a tag condition, Lambda checks the tags on the layer for actions on the layer and on each of its layer versions. For tag-based policies to work as you intend, create the layer first. For more information about tagging layers and using tags to control access to layers and layer versions, see [Using tags to control access to layers](https://docs.aws.amazon.com/lambda/latest/dg/layers-permissions.html#layers-permissions-tags).
 
 You can use the following condition keys to write IAM policy rules based on tags:
 - [aws:ResourceTag/tag-key](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag): Control access based on the tags that are attached to a Lambda resource.
@@ -53,7 +52,7 @@ Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/attribute-based-
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/attribute-based-access-control.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/attribute-based-access-control.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/attribute-based-access-control.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/attribute-based-access-control.md; retrieved 2026-12-23; guide Document history latest entry 2026-12-17)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/attribute-based-access-control-example.html (retrieved 2026-12-02): an IAM policy that uses the `aws:ResourceTag` condition key, the mechanism of attribute-based access control.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 

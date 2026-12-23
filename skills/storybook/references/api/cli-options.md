@@ -86,7 +86,7 @@ storybook[@version] init [options]
 | `-t, --type` | Framework type (`react`, `angular`, `vue`, etc.) |
 | `-y, --yes` | Skip prompts and auto-install |
 | `--features [...values]` | Install specific features, skipping the prompt (`docs`, `test`, `a11y`, `ai`; `ai` adds agent skills, plus the setup prompt on Vite projects with React, Vue, or Angular) |
-| `--install-typescript` | Add `typescript@^6` to devDependencies without asking, when the project has none (used to read component types for Controls and the Docs args table). Without the flag, init asks, or adds it with `--yes`, in CI and without a terminal |
+| `--install-typescript` | Add `typescript` to devDependencies without asking, when the project has none: `typescript@^7.1` for React, `typescript@^6` for the other renderers. Also upgrades a React project from TypeScript 7.0 to `typescript@^7.1` (used to read component types for Controls and the Docs args table). Without the flag, init asks, or adds it with `--yes`, in CI and without a terminal |
 | `--no-install-typescript` | Do not add or upgrade `typescript`, and do not ask |
 | `--package-manager` | Package manager (`npm`, `yarn`, `pnpm`) |
 | `--no-dev` | Complete init without running dev server |
@@ -310,7 +310,8 @@ storybook[@version] sandbox [framework-filter] [options]
 - Telemetry collects anonymous usage data; opt out with `--disable-telemetry` on any command
 - `storybook init` is also available as `create storybook[@version]`
 - The official `upgrade --yes` row says 'use `--features` to include them', but `--features` only covers experimental feature flag automigrations (see the `--features` row and releases/upgrading).
-- Source: https://storybook.js.org/docs/api/cli-options (Storybook v11.0.3, retrieved 2026-12-10)
+- Source inconsistency: the `--install-typescript` row names `typescript@^7.1` for React only, while the `typescript-dependency` automigration in the migration guide and `MIGRATION.md` (https://github.com/storybookjs/storybook/blob/v11.1.0/MIGRATION.md) also covers Svelte.
+- Source: https://storybook.js.org/docs/api/cli-options (Storybook v11.1.0, retrieved 2026-12-23)
 
 ## Related
 
