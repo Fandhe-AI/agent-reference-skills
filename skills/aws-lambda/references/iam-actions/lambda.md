@@ -8,6 +8,21 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `lambda` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-security.html (lines 29-38 of its Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-security.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "lambda:PassCapacityProvider",
+      "Resource": "arn:aws:lambda:*:*:capacity-provider:trusted-workloads-*"
+    }
+  ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -397,7 +412,7 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" below. "not listed" means the documentation has no value.
-- No policy example: the only examples found in the AWS documentation (https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html) illustrate policies that are flagged as problematic (the page says: "Using unsupported tag condition keys in the `Condition` element of a policy with `"Effect": "Deny"` can be overly permissive, because the condition is ignored for that service."), so none is shown.
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-security.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-security.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - Checked against the actions table: the "API operations defined by" entry of the reference lists same-named operations of several APIs under one item. For the rows of `DeleteResourcePolicy` (SDK client `lambda-web`), `GetResourcePolicy` (SDK client `lambda-web`), `ListTags` (SDK client `lambda-microvms`), `ListTags` (SDK client `lambda-web`), `PutResourcePolicy` (SDK client `lambda-web`), `TagResource` (SDK client `lambda-microvms`), `TagResource` (SDK client `lambda-web`), `UntagResource` (SDK client `lambda-microvms`), `UntagResource` (SDK client `lambda-web`), the entry lists actions whose own entries in the actions table link to an operation of another API. Those actions are left out of these rows, the other actions of the entry are kept, and actions whose entries in the actions table link to this API's operation are added (the same mapping as the API reference pages generated from the service models). "not listed" in these rows means that no action remains.
 
