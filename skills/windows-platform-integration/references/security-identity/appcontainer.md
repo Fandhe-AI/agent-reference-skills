@@ -23,7 +23,8 @@ AppContainer is the process-isolation sandbox that packaged Windows apps run in:
 ## Notes
 
 - UWP apps are always packaged and always run in an AppContainer; this configuration cannot be changed. Desktop apps (WPF, WinForms, WinUI 3, Win32) can independently choose packaged-vs-unpackaged and AppContainer-vs-Medium-IL.
-- Credential storage APIs are scoped by this boundary: `PasswordVault` limits AppContainer apps to their own locker, while non-AppContainer (Medium IL) desktop apps can see all users' lockers on the device, including those written by AppContainer apps.
+- Credential storage APIs are scoped by this boundary: `PasswordVault` limits AppContainer apps to their own locker, while non-AppContainer (Medium IL) desktop apps can access all of the current user's lockers, including those of AppContainer apps. MSIX packaging alone doesn't put an app in an AppContainer.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/security/credential-locker (ms.date 2026-12-15; fetched 2026-12-23).
 - App capabilities (see `app-capabilities`) are the mechanism by which an AppContainer app is granted access beyond its default sandboxed resource set.
 
 ## Related

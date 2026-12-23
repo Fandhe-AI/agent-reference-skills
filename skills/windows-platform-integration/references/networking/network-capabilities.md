@@ -1,6 +1,6 @@
 # Network capability declarations
 
-App manifest capabilities that gate network API access for packaged Windows apps: `internetClient`, `internetClientServer`, and `privateNetworkClientServer`.
+App manifest capabilities that gate network API access for AppContainer apps, such as UWP apps: `internetClient`, `internetClientServer`, and `privateNetworkClientServer`.
 
 ## Signature / Usage
 
@@ -24,9 +24,12 @@ App manifest capabilities that gate network API access for packaged Windows apps
 ## Notes
 
 - Declared under `<Capabilities>` in the app package manifest (`Package.appxmanifest`).
-- `StreamSocket` / `StreamSocketListener` used over TCP or LAN need `internetClient` (client-only) or `internetClientServer` (listening) plus `privateNetworkClientServer` for LAN reachability; Bluetooth RFCOMM additionally needs the `bluetooth.rfcomm` device capability.
-- `DatagramSocket`, `MessageWebSocket`, `StreamWebSocket` typically need `internetClient` and `privateNetworkClientServer`.
-- `BackgroundDownloader` / `BackgroundUploader` typically need `internetClient`, `internetClientServer`, and `privateNetworkClientServer`.
+- In AppContainer apps, `StreamSocket` / `StreamSocketListener` used over TCP or LAN need `internetClient` (client-only) or `internetClientServer` (listening) plus `privateNetworkClientServer` for LAN reachability; Bluetooth RFCOMM additionally needs the `bluetooth.rfcomm` device capability.
+- In AppContainer apps, `DatagramSocket`, `MessageWebSocket`, `StreamWebSocket` typically need `internetClient` and `privateNetworkClientServer`.
+- `BackgroundDownloader` / `BackgroundUploader` require an AppContainer app with package identity; declare the network capabilities the scenario needs, such as `internetClient` for public internet access.
+- A WinUI 3 desktop app normally runs at full trust, even when packaged as MSIX, and doesn't require the AppContainer `internetClient` capability for ordinary network access.
+- The official pages disagree here: the [Windows.Networking.Sockets](https://learn.microsoft.com/en-us/uwp/api/windows.networking.sockets) namespace reference says packaged desktop apps use the same network capability declarations as UWP apps, while [Networking basics](https://learn.microsoft.com/en-us/windows/apps/develop/networking/networking-basics) says capability declarations apply to AppContainer apps and packaging alone doesn't place an app in one. This skill follows the latter, newer page.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/networking/networking-basics (ms.date 2026-12-15; fetched 2026-12-23).
 - Loopback (`localhost`) connections are blocked by default even with `privateNetworkClientServer` declared; see the loopback exemption notes for enabling them.
 
 ## Related

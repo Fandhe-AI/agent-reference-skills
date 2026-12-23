@@ -33,7 +33,9 @@ string httpResponseBody = await httpResponse.Content.ReadAsStringAsync();
 
 - Namespace: `Windows.Web.Http` (WinRT). Every `HttpClient` instance owns its own connection pool and setting collection; construct one instance per logical "session" and reuse it, do not create one per request.
 - The base filter applied to an `HttpClient` instance is an `HttpBaseProtocolFilter` unless a custom `IHttpFilter` is passed to the `HttpClient(IHttpFilter)` constructor.
-- For downloads of 50 MB or more, stream the response instead of relying on default buffering, or use `Windows.Networking.BackgroundTransfer.BackgroundDownloader`.
+- For downloads of 50 MB or more, stream the response instead of relying on default buffering, or, in an AppContainer app with package identity, use `Windows.Networking.BackgroundTransfer.BackgroundDownloader` (full-trust desktop apps: BITS).
+- Validate user input with `System.Uri.TryCreate` and require an absolute HTTP or HTTPS URI; successful parsing alone doesn't establish that the address is suitable for an HTTP request.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/networking/httpclient (ms.date 2026-12-15; fetched 2026-12-23).
 - Content types for requests/responses: `HttpBufferContent`, `HttpFormUrlEncodedContent`, `HttpMultipartContent`, `HttpMultipartFormDataContent`, `HttpStreamContent`, `HttpStringContent`, and the `IHttpContent` base interface.
 - See `windows-vs-dotnet-http.md` for guidance on choosing between this WinRT `HttpClient` and `System.Net.Http.HttpClient`.
 - Exceptions are thrown as HRESULT-backed errors (no built-in convenience method to map them); use `SocketError.GetStatus` / `WebErrorStatus` patterns from related namespaces where applicable.

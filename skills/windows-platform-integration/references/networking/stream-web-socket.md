@@ -29,7 +29,7 @@ await reader.LoadAsync(1024);
 
 ## Notes
 
-- Namespace: `Windows.Networking.Sockets` (WinRT). Requires `internetClient` and `privateNetworkClientServer` app capabilities.
+- Namespace: `Windows.Networking.Sockets` (WinRT). AppContainer apps require `internetClient` and `privateNetworkClientServer` app capabilities. Full-trust desktop apps (including MSIX-packaged ones) don't need network capabilities for ordinary network access; see [Networking basics](./networking-basics.md). The official pages disagree about packaged desktop apps; see the notes in [Network capability declarations](./network-capabilities.md).
 - Only supports binary messages; use `MessageWebSocket` for UTF-8 text messages.
 - On Windows Server 2012 / 2012 R2, the Media Foundation feature must be enabled or the sockets namespace fails to load.
 
