@@ -4,7 +4,7 @@ source: https://reactnative.dev/docs/0.89/viewtoken
 
 # ViewToken Object Type
 
-`ViewToken` object is returned as one of the properties in the `onViewableItemsChanged` callback (for example, in the `FlatList` component). It is exported by `ViewabilityHelper.js` in the React Native repository (`packages/react-native/Libraries/Lists/ViewabilityHelper.js`).
+`ViewToken` object is returned as one of the properties in the `onViewableItemsChanged` callback (for example, in the `FlatList` component). It is defined in `ViewabilityHelper.js` in the React Native repository (`packages/virtualized-lists/Lists/ViewabilityHelper.js`) and exported from the `react-native` package as `ListViewToken`.
 
 ## Signature / Usage
 

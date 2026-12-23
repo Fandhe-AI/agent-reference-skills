@@ -69,6 +69,7 @@ fastify.post('/url', { schema }, handler)
 
 - The Validation-and-Serialization reference page shows a `201` "contract syntax" that lists properties directly (without `type`/`properties` wrapping) as shorthand. However, per `Guides/Migration-Guide-V5.md`, Fastify v5 requires a **full JSON Schema** (`type: 'object'` + `properties`) for response schemas as well as for `querystring`/`params`/`body` — see [Schema Basics](./schema-basics.md). Treat the bare-properties shorthand as legacy/unsupported under v5 and prefer the full-schema form shown above.
 - To set a custom serializer for a specific part of the code, use `reply.serializer(...)` (see the Reply reference).
+- Migration (v5 → v6): with a per-content-type `content` response schema, a response `Content-Type` that is not declared (and no `*/*` key) fails with `500` `FST_ERR_MISSING_CONTENTTYPE_SERIALIZATION_FN` instead of being serialized with `JSON.stringify`. (v6 is a prerelease: 6.0.0-alpha.7, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-alpha.7/docs/Reference/Validation-and-Serialization.md (fetched 2026-12-23). See [migration-v6](../guides/migration-v6.md).
 
 ## Related
 

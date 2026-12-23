@@ -13,7 +13,7 @@ user-invocable: false
 Android Gradle Plugin (AGP) 公式ドキュメントの主要トピックを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象: Android Gradle Plugin 9.5（9.5.0 / 9.5.1 が Google Maven の最新安定版、9.6.0-alpha 系はプレビューで追跡対象外。docs のコード例中のプラグイン版は "9.4.0" のまま未追従で、各ページは 9.4 時点の記述）/ Gradle 9.6.0 / JDK 17 / SDK Build Tools 36.0.0 / 最大 API 37（9.4 から不変）。developer.android.com/build 取得日 2026-11-14（版付き URL なし。9.5 以前のページは 2026-10-16 取得のまま）。
+対象: Android Gradle Plugin 9.5（Google Maven の安定版は 9.5.0〜9.5.3。9.6.0-rc01 と 9.7.0-alpha01 はプレビューで追跡対象外）/ `androidx.test.backup` 1.0.0-alpha07 / 公式コード例のプラグイン版は "9.5.0" / Gradle 9.6.0 / JDK 17 / SDK Build Tools 36.0.0 / 最大 API 37（9.4 から不変）。developer.android.com 取得日 2026-12-23 は backup テスト、AGP 9.5 リリースノート、版互換性 2 ページ、plugins / root build / settings plugin の版例、Compose BOM、依存解決エラー、16 KB ページサイズ、built-in Kotlin / KSP 移行の各ページ（ビルド速度ページは GC の指針のみ）。それ以外のページは据え置きで未照合（各ページの取得日表記を参照）。
 
 ## ディレクトリ構成
 

@@ -62,7 +62,7 @@ export { getExampleData as GET } from '@/_app/api-routes';
 
 ## Notes
 
-- 公式（Usage with Next.js）: ルーターの種類に関わらず FSD の `app` と `pages` の **両方** を `_app` / `_pages` に改名する（Steiger の prefixed layers 対応と互換）
+- 公式（Usage with Next.js）: ルーターの種類に関わらず FSD の `app` と `pages` の **両方** を `_app` / `_pages` に改名する（Steiger の prefixed layers 対応と互換）。`_pages` のような接頭辞付きレイヤーで `typo-in-layer-name` が誤検出する問題は plugin 0.9.0 で修正済み
 - 旧方式（root に空の `pages/` フォルダと `README.md` を置く）は撤回され、現行ガイドでは `_app` / `_pages` への改名に置き換わっている
 - Next.js の `app/`（Pages Router では `pages/`）はプロジェクトルートに置くと `src` を FSD コード専用にできる（`src` 内でも可）。Middleware と `instrumentation.js` はプロジェクトルート（Next.js の `app` / `pages` と同じ階層）に置く必要がある
 - Pages Router の場合は `src/_app/custom-app/custom-app.tsx` に Custom App を置き、`pages/_app.tsx` から再エクスポートする（公式の例どおり）
@@ -70,4 +70,4 @@ export { getExampleData as GET } from '@/_app/api-routes';
 - 推奨: `shared` レイヤーの `db` セグメントにデータベースクエリを記述し、上位レイヤーで利用する。クエリのキャッシュ・再検証ロジックはクエリと同じ場所に置く
 - `widgets` レイヤーは公式ガイドで非推奨（ツリーの `widgets/` は旧来の構成）
 - 公式は `index.server.ts` のコード例を載せていないため、本サンプルも散文のみ。ツリーの `api-routes/index.ts` は原本のツリーに無く、`route.ts` の import（`@/_app/api-routes`）から補った
-- Source: https://fsd.how/docs/guides/tech/with-nextjs (documentation repository commit 3a5a3a3). 旧方式の比較元: https://github.com/feature-sliced/documentation/blob/4f5ae68/src/content/docs/docs/guides/tech/with-nextjs.mdx (commit 4f5ae68)
+- Source: https://fsd.how/docs/guides/tech/with-nextjs (documentation repository commit c944721). 旧方式の比較元: https://github.com/feature-sliced/documentation/blob/4f5ae68/src/content/docs/docs/guides/tech/with-nextjs.mdx (commit 4f5ae68). plugin の CHANGELOG: https://github.com/feature-sliced/steiger/blob/steiger%400.11.0/packages/steiger-plugin-fsd/CHANGELOG.md (tag steiger@0.11.0, commit 171e12e)

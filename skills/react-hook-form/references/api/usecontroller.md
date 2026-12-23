@@ -1,6 +1,6 @@
 # useController
 
-Custom hook that powers `Controller`. It shares the same props and methods as `Controller` and is useful for creating reusable controlled inputs.
+Custom hook that powers `Controller` and shares its props and field behavior. Use it when you want to build a reusable controlled input component with hooks.
 
 ## Signature / Usage
 
@@ -53,7 +53,7 @@ Arguments:
 | `name` | `FieldPath` | Yes | Unique name of your input. Reactive: the controller re-subscribes when this changes. |
 | `control` | `Control` | No | `control` object from `useForm`. Optional when using `FormProvider`. |
 | `rules` | `Object` | No | Validation rules in the same format as `register`: `required`, `min`, `max`, `minLength`, `maxLength`, `pattern`, `validate`. |
-| `shouldUnregister` | `boolean = false` | No | Input is unregistered after unmount and defaultValues are removed. Avoid with `useFieldArray`. |
+| `shouldUnregister` | `boolean = false` | No | When `true`, the input is unregistered on unmount and its `defaultValues` entry is removed. If `useForm({ shouldUnregister: true })` is set, a field-level `false` cannot opt out. Avoid with `useFieldArray`. |
 | `disabled` | `boolean = false` | No | Since 7.46.0. `disabled` is returned from `field`. Controlled input is disabled and its value is omitted from the submission data. |
 | `defaultValue` | `unknown` | No | Cannot be `undefined`. Set at field level or in `useForm`'s `defaultValues` (skip this prop if using `defaultValues`). Provide `defaultValues` to `useForm` if the form invokes `reset` with default values. If `field.value` is `undefined` on first render, the input starts uncontrolled and React warns when it later becomes controlled. |
 | `exact` | `boolean = true` | No | Since 7.68.0. Exact match for input name subscriptions. Since 7.81.0, with `true` the field is also updated when one of its ancestor paths is set (`setValue("users.0", { name: "Jane" })` updates `"users.0.name"`), but not when a nested child path changes. Pass `false` to also receive nested updates. |
@@ -63,7 +63,7 @@ Return:
 | Object | Name | Type | Description |
 |--------|------|------|-------------|
 | `field` | `onChange` | `(value: any) => void` | Sends the input's value to the library. Assign to the input's `onChange`; value must not be `undefined`. Avoid manually invoking `setValue` or other field-update APIs. It accepts either a change event or a value: given an event, it reads `target.checked` for checkboxes, `target.files` for file inputs and `target.value` otherwise. Any object with a `target` property is treated as an event. |
-| `field` | `onBlur` | `() => void` | Sends the input's blur event to the library. |
+| `field` | `onBlur` | `() => void` | Reports that the input was blurred so React Hook Form can update its touched state. |
 | `field` | `value` | `unknown` | The current value of the controlled component. |
 | `field` | `disabled` | `boolean` | The disabled state of the input. |
 | `field` | `name` | `string` | Input's name being registered. |
@@ -78,7 +78,7 @@ Return:
 ## Notes
 
 - This differs from `useWatch` and `useFormState`, which both default `exact` to `false`.
-- Each prop's responsibility with external controlled components (MUI, AntD, Chakra UI): `onChange` sends data back to hook form, `onBlur` reports interaction, `value` sets initial/updated value, `ref` allows focusing on error (only works if the component forwards refs, or exposes an equivalent like MUI's `inputRef`; otherwise omit `ref` and handle focus manually), `name` gives a unique name.
+- Each prop's responsibility with external controlled components (MUI, AntD, Chakra UI): `onChange` sends data back to hook form, `onBlur` reports that the input was blurred so React Hook Form can update its touched state, `value` sets initial/updated value, `ref` allows focusing on error (only works if the component forwards refs, or exposes an equivalent like MUI's `inputRef`; otherwise omit `ref` and handle focus manually), `name` gives a unique name.
 - It's fine to host your own state combined with `useController`:
 
   ```javascript
@@ -106,7 +106,7 @@ Return:
 - Do not `register` the input again: `<input {...field} />` is correct; `<input {...field} {...register('test')} />` doubles up the registration.
 - Use a single `useController` call per component (each call creates its own subscription). For multiple fields, rename the destructured `field` (`const { field: input } = useController(...)`) or use `Controller`.
 
-- Source: https://react-hook-form.com/docs/usecontroller (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/usecontroller (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Reusable typed input
 

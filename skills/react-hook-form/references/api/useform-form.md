@@ -233,7 +233,7 @@ function App() {
 
 ## Options / Props
 
-`Form: FormProps`. All props are optional. Any other `<form>` attributes, such as `id`, `className`, or `aria-*`, are passed to the rendered `<form>` element.
+`Form: FormProps`. All listed props are optional when `Form` is rendered inside a [`FormProvider`](./formprovider.md). Otherwise, pass `control`. Any other `<form>` attributes, such as `id`, `className`, or `aria-*`, are passed to the rendered `<form>` element.
 
 | Name | Type | Description |
 |------|------|-------------|
@@ -275,7 +275,7 @@ When values are encoded as `FormData`, nested objects and arrays use dot-notatio
 
 ## Notes
 
-- Source: https://react-hook-form.com/docs/useform/form (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/useform/form (documentation master 7126dbe, fetched 2026-12-23)
 - Adapted from the official docs: the `onSubmit` snippet under "To prepare or omit submission data" passes `control={control}` to `Form`.
 - The `createPost` Server Action above is verbatim and illustrative only: a real action must authenticate and authorize the caller and validate `title` (type, non-empty, length) on the server, because client-side `required` can be bypassed by calling the action directly.
 - By default a POST request is sent with the form submission data as `FormData`. Progressively enhanced form; supports both React Web and React Native.

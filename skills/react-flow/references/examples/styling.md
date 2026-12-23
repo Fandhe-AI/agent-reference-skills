@@ -91,7 +91,7 @@ const ColorModeFlow = () => {
 
 - Pass `'dark'` / `'light'` to the `forceColorMode` prop to pin it (the official page's example also offers `'system'`, but the `ColorMode` type is only `'light' | 'dark'`)
 - `useState<ColorMode>()` で現在のカラーモードを管理する
-- The official example manages state with the `ColorMode` type and also has `<option value="system">`, but in the v13.0.3 types `'system'` cannot be passed to `forceColorMode` (when unset it follows the site / OS)
+- The official example manages state with the `ColorMode` type and also has `<option value="system">`, but in the v13.1.0 types `'system'` cannot be passed to `forceColorMode` (when unset it follows the site / OS)
 
 ---
 

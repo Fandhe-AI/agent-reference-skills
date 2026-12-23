@@ -11,8 +11,8 @@ user-invocable: false
 # React
 
 対象バージョン: React 19.3.1 (npm `react` / `react-dom` latest、2026-10-14 公開。versions.md の表記は "Latest version: 19.3")。
-関連パッケージ: babel-plugin-react-compiler 1.0.0 / eslint-plugin-react-hooks 7.1.1 / @types/react 19.3.0 / react-devtools 8.0.0。
-ドキュメント出典: reactjs/react.dev（リリースタグなしのため main の commit `46a54e0592729712b7640308b53268e84fdc7c9f`（2026-11-11）に pin）。取得日 2026-11-14（requestFormReset・DevTools for agents・`<form>`・useActionState・useFormStatus・Server Functions ほか差分ページは 46a54e0 から再取得。その他のページは前 pin `046f17d` / 取得日 2026-10-16 のまま、`046f17d`→`46a54e0` の差分は typo・リンク修正のみ）。
+関連パッケージ: babel-plugin-react-compiler 1.0.0 / eslint-plugin-react-hooks 7.1.1 / @types/react 19.3.4 / react-devtools 8.0.1。
+ドキュメント出典: reactjs/react.dev（リリースタグなしのため main の commit `46a54e0592729712b7640308b53268e84fdc7c9f`（2026-11-11）を経て `3d9862bce9612a3aefb110d6e1f623e907e8bce2`（2026-12-07）に pin）。取得日 2026-12-23（`<script>` ページのみ 3d9862b から再取得。`46a54e0`→`3d9862b` の `src/content/` の差分はこの 1 ページのみ）。前回取得日 2026-11-14（requestFormReset・DevTools for agents・`<form>`・useActionState・useFormStatus・Server Functions ほか差分ページは 46a54e0 から再取得。その他のページは前 pin `046f17d` / 取得日 2026-10-16 のまま、`046f17d`→`46a54e0` の差分は typo・リンク修正のみ）。
 
 ## ディレクトリ構成
 

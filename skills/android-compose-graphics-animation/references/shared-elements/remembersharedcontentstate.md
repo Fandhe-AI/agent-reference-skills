@@ -57,10 +57,13 @@ Box(
 
 ## Notes
 
-- `@ExperimentalSharedTransitionApi`.
+- Stable since Compose Animation 1.10.0; no opt-in is required. Versions before 1.10.0 require `@OptIn(ExperimentalSharedTransitionApi::class)`.
+- `SharedContentConfig` (the `config` parameter) and `prepareTransitionWithInitialVelocity` were added in 1.10.0.
 - For items in a list, append a unique identifier to the key (e.g. item id) so each row gets a distinct match.
 - `SharedContentConfig.isEnabled` can dynamically toggle whether a given element participates in the shared transition; `shouldKeepEnabledForOngoingAnimation` (default `true`) controls whether an already-running animation is allowed to finish after being disabled.
 - Package: `androidx.compose.animation`.
+- Source: https://developer.android.com/jetpack/androidx/releases/compose-animation#1.10.0 (retrieved 2026-12-23)
+- Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.13.1/animation-android-1.13.1-sources.jar (`SharedTransitionScope.kt`, Compose Animation 1.13.1, retrieved 2026-12-23)
 
 ## Related
 
