@@ -20,7 +20,7 @@ DESCRIPTION
     selection and environment variables.
 
 CONFIGURING THE PYTHON INTERPRETER
-    The gcloud CLI requires a compatible Python version (3.10-3.15) to run. In
+    The gcloud CLI requires a compatible Python version (3.11-3.15) to run. In
     most gcloud CLI installations, the gcloud installer manages the Python
     installation (version 3.14) for the user. Configuring the Python
     interpreter is only supported in specific scenarios described below.
@@ -52,12 +52,12 @@ CONFIGURING THE PYTHON INTERPRETER
         $ export CLOUDSDK_PYTHON=/usr/local/my-custom-python-install/python
 
   Other Components
-    gsutil versions 5.0 and later support Python 3.10-3.14. To use a different
+    gsutil versions 5.0 and later support Python 3.11-3.14. To use a different
     interpreter for gsutil than for the other Python tools, set the
     CLOUDSDK_GSUTIL_PYTHON environment variable to the interpreter that you
     want.
 
-    bq versions 2.0.99 and later support Python 3.10-3.15. To use a different
+    bq versions 2.0.99 and later support Python 3.11-3.15. To use a different
     interpreter for bq than for the other Python tools, set the
     CLOUDSDK_BQ_PYTHON environment variable to the interpreter that you want.
 
@@ -100,7 +100,7 @@ NAME
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/topic/startup (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

@@ -31,7 +31,7 @@ skills/gcp-cli/
     shell-tutorials/              # 公式ガイド由来: Cloud Shell チュートリアル作成・DeployStack
       README.md
       <page>.md                   # 例: writing-tutorials.md / directives-layout.md / deploystack-overview.md
-    commands/                     # 機械生成: gcloud 593.0.0 の help、取得 2026-11-14
+    commands/                     # 機械生成: gcloud 593.0.0（取得 2026-11-14）/ 596.0.1（取得 2026-12-23）の help
       README.md
       <group>/
         README.md
@@ -135,9 +135,9 @@ skills/gcp-cli/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-14、gcloud 593.0.0
+- 取得日: 2026-11-14（gcloud 593.0.0）、2026-12-23（gcloud 596.0.1。版は各ページの Notes）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/commands/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help / Discovery、取得 2026-11-14）。`install-setup` `config-auth` `cloud-shell` `shell-tutorials` は公式ガイド由来の手書き
+- `references/commands/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help は取得 2026-11-14、596.0.1 の help は取得 2026-12-23。Discovery の版は各ページの Notes）。`install-setup` `config-auth` `cloud-shell` `shell-tutorials` は公式ガイド由来の手書き
 - alpha / beta トラックのコマンドは NAME + SYNOPSIS のみ（フラグ全文は GA のみ）
 - 変更ログ（gcloud release notes）は未収録
 - `shell-tutorials/` は Cloud Shell チュートリアル作成ページと DeployStack ページを収録（DeployStack はソリューション集の概要）
