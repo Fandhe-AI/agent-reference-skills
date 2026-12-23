@@ -64,6 +64,9 @@ When `additionalTransactionReason` isn't `nil`, evaluate every transaction in th
 - Source: <https://developer.apple.com/documentation/storekit/transaction/additionaltransactionreason-swift.property> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/storekit/transaction/revocationtype-swift.property> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/storekit/transaction/purchasedquantity> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/transaction/ownershiptype-swift.struct/assigned> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/transaction/billingplantype> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/transaction/commitmentinfo-swift.property> (fetched 2026-12-23)
 
 ## Related
 

@@ -42,11 +42,15 @@ Available iOS 15.0+, iPadOS 15.0+, macOS 12.0+, tvOS 15.0+, watchOS 8.0+, vision
 `AppStore.sync()` is equivalent to restoring purchases — call it in response to an explicit user action (e.g., "Restore Purchases" button), not automatically. `showManageSubscriptions(in:)` takes a `UIWindowScene` (iOS / iPadOS / Mac Catalyst 15.0+, visionOS 1.0+; the `subscriptionGroupID:` variant is iOS / iPadOS / Mac Catalyst 17.0+, visionOS 1.0+). On macOS use `showManageSubscriptions(from:)` (27.3+).
 
 - Source: <https://developer.apple.com/documentation/storekit/appstore/showmanagesubscriptions(in:subscriptiongroupid:)> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/appstore/showmanagesubscriptions(in:)> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/storekit/appstore/showmanagesubscriptions(from:)> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/appstore/showmanagesubscriptions(from:subscriptiongroupid:)> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/storekit/appstore/presentmerchandising(_:from:)-hkrd> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/storekit/appstore/presentmerchandising(_:from:)-8bblo> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/storekit/appstore/presentmultiseatinvitationsheet(from:originaltransactionid:)-297p2> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/appstore/presentmultiseatinvitationsheet(from:originaltransactionid:)-6bty5> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/storekit/appstore/presentmultiseatdatasharingconsentsheet(from:originaltransactionid:)-8pwjw> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/appstore/presentmultiseatdatasharingconsentsheet(from:originaltransactionid:)-4cvx8> (fetched 2026-12-23)
 
 ## Related
 
