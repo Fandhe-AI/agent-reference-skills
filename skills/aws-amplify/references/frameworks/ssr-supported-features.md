@@ -196,6 +196,7 @@ Server-side rendering is available in the following AWS Regions:
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/ssr-supported-features.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/ssr-supported-features.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; the wording is unchanged.
+- Source inconsistency: this page says that the build fails on a `headers()` rule with a `has` or `missing` condition that Amplify can’t apply; https://docs.aws.amazon.com/amplify/latest/userguide/custom-headers.html (retrieved 2026-12-24) says "If a `headers()` rule includes a `has` or `missing` condition, Amplify skips it, and the build prints a warning that names the rule."
 
 ## Related
 

@@ -103,6 +103,7 @@ With Amplify, you can’t use `customHttp.yml` or headers set in the Amplify Hos
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/custom-headers.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/custom-headers.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; the wording is unchanged.
+- Source inconsistency: this page says that Amplify skips a `headers()` rule with a `has` or `missing` condition and the build prints a warning; https://docs.aws.amazon.com/amplify/latest/userguide/ssr-supported-features.html (retrieved 2026-12-24) says "If a `headers()` rule uses an invalid header name or a `has` or `missing` condition that Amplify can’t apply, the build fails."
 
 ## Related
 

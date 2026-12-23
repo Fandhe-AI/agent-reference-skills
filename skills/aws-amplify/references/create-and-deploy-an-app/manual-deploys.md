@@ -25,8 +25,10 @@ To package your code into a .zip file, do the following:
 
 macOS or Linux (terminal)  
 
+Adapted (not in the official docs): the command runs inside the app folder, so that the files are at the top level of the `.zip` file.
+
 ```bash
-zip -r my-app my-app/
+(cd my-app && zip -r ../my-app.zip .)
 ```
 
 macOS or Windows Explorer desktop  
@@ -80,6 +82,7 @@ To update an app that you deployed without Git, create a new deployment the same
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/manual-deploys.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/manual-deploys.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; the wording is unchanged.
+- Adapted (not in the official docs): the source command is `zip -r my-app my-app/`, which puts the parent folder `my-app/` inside the `.zip` file. The same source page says "make sure you zip the files and subfolders themselves, rather than zipping the parent folder" for a `.zip` file made on the desktop, and its console steps keep the **Root directory** as `./`. The command is shown so that the app files are at the root of the `.zip` file.
 
 ## Related
 
