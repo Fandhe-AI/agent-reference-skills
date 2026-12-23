@@ -111,6 +111,7 @@ Adapted (not in the official docs): the official excerpt contained `...` and a t
 - `wrangler ai finetune` is not covered by the cloudflare-wrangler skill; run `npx wrangler ai finetune --help` for flags.
 - Fine-tuning here means LoRA adapters only (weights stay separate from the base model); it is unrelated to OpenAI / Anthropic fine-tuning (openai-evals-tuning).
 - `cf` CLI: `cf ai finetunes create --body '{"model": "@cf/mistral/mistral-7b-instruct-v0.2-lora", "name": "test-lora", "description": "My LoRA adapter"}'`, then per file `cf ai finetunes assets create <FINETUNE_ID> --file-name adapter_config.json --file ./adapter_config.json` (and `adapter_model.safetensors`), `cf ai finetunes list`, `cf ai finetunes delete <FINETUNE_ID>`. Inference: `cf ai run @cf/mistral/mistral-7b-instruct-v0.2-lora --body '{"messages": [{"role": "user", "content": "Hello world"}], "raw": true, "lora": "<FINETUNE_ID>"}'`. The model ID in the binding example is now `@cf/mistral/mistral-7b-instruct-v0.2-lora` (earlier `@cf/mistralai/...`). Source: https://developers.cloudflare.com/workers-ai/features/fine-tunes/loras/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
+- `@cf/meta-llama/llama-2-7b-chat-hf-lora`, which appears in the docs samples, was retired on 2026-11-20 (HTTP `410` / error `5028`). Source: https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ (fetched 2026-12-23).
 
 ## Related
 

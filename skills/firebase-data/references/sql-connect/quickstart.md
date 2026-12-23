@@ -176,7 +176,7 @@ npm run dev
 - Creating a Cloud SQL instance can take up to 15 minutes, and it is billed after the trial.
 - `firebase-tools` 16.0.1 needs Node.js 22 or later.
 - In VS Code, the SQL Connect extension runs the emulator and single operations with a click.
-- Omitted: the installer that pipes a downloaded script into `bash`. `npm install` does the same without running an unread script.
+- Omitted: the installer that pipes a downloaded script into `bash`. It installs the Firebase CLI and the SQL Connect VS Code extension, then runs `firebase init dataconnect`. The commands in step 1 do this without the extension, which you install separately.
 - Omitted: the plain React example of the quickstart page. It calls `listMovies.then(...)` without calling the function, and stores the whole response object where the list of movies is expected.
 - Source: https://firebase.google.com/docs/sql-connect/quickstart/react (React app and commands, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/sql-connect/cli-reference (instance creation time, retrieved 2026-12-23)

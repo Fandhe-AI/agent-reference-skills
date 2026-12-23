@@ -1,5 +1,5 @@
 ---
-source: https://developers.cloudflare.com/workers-ai/models/llava-1.5-7b-hf/, https://developers.cloudflare.com/workers-ai/models/moondream3.1-9B-A2B/, https://developers.cloudflare.com/workers-ai/guides/tutorials/explore-workers-ai-models-using-a-jupyter-notebook/
+source: https://developers.cloudflare.com/workers-ai/models/moondream3.1-9B-A2B/, https://developers.cloudflare.com/workers-ai/guides/tutorials/explore-workers-ai-models-using-a-jupyter-notebook/
 ---
 
 # Image-to-Text Models
@@ -8,7 +8,9 @@ Vision-language models that describe, answer questions about, caption, point at,
 
 ## Signature / Usage
 
-Neither model page has a usage example. Snippet taken from https://developers.cloudflare.com/workers-ai/guides/tutorials/explore-workers-ai-models-using-a-jupyter-notebook/ (Python SDK; `client`, `account_id`, and `requests` are set up earlier in that tutorial).
+The Moondream page has no usage example. The official tutorial snippet below calls `@cf/llava-hf/llava-1.5-7b-hf`, which was retired on 2026-11-20 and now fails (see Notes).
+
+Snippet taken from https://developers.cloudflare.com/workers-ai/guides/tutorials/explore-workers-ai-models-using-a-jupyter-notebook/ (Python SDK; `client`, `account_id`, and `requests` are set up earlier in that tutorial).
 
 ```python
 url = "https://blog.cloudflare.com/content/images/2017/11/lava-lamps.jpg"
@@ -34,15 +36,12 @@ print(data["description"])
 
 | Model ID | Provider | Properties as stated | Unit pricing |
 |----------|----------|----------------------|--------------|
-| `@cf/llava-hf/llava-1.5-7b-hf` | llava-hf | Beta; open-source chatbot fine-tuned from LLaMA/Vicuna on multimodal instruction data; Zero data retention; Planned deprecation 2026-11-20 | — |
 | `@cf/moondream/moondream3.1-9B-A2B` | moondream | Vision; 9B mixture-of-experts (2B active); Zero data retention | $0.30 per M input tokens, $1.00 per M output tokens |
 
 ### Input parameters
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| (input, option 1) | string (format: binary) | — | llava-1.5-7b-hf. Binary string representing the image contents. |
-| (input, option 2) | object | — | llava-1.5-7b-hf. Alternative object form; the tutorial call also passes `prompt` and `max_tokens`. Output has a `description` string. |
 | task | string | query | moondream. enum: query, caption, point, detect. Which Moondream skill to run. |
 | image | string | — | moondream. Public HTTPS URL or base64 data URI. Optional for `query`; required for `caption`, `point`, and `detect`. |
 | question | string | What's in this image? | moondream. Question for the `query` task. |
@@ -59,9 +58,9 @@ Moondream output fields: `finish_reason`, `metrics`, `answer` (query), `caption`
 
 ## Notes
 
-- Neither page documents a usage snippet; moondream's request is described only by its parameter list above.
-- Planned deprecation: `@cf/llava-hf/llava-1.5-7b-hf` is flagged for deprecation on 2026-11-20; after that date requests fail with HTTP `410` / error code `5028`. Source: https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ (pin 34d908a / fetched 2026-11-14).
-- The llava tutorial call uses the Python SDK's keyword arguments, not the `env.AI.run` binding form.
+- The Moondream page documents no usage snippet; its request is described only by its parameter list above.
+- Retired on 2026-11-20: `@cf/llava-hf/llava-1.5-7b-hf`. Requests fail with HTTP `410 Gone` and error code `5028` (see [errors.md](../workers-ai/errors.md)). The announcement suggests `@cf/moondream/moondream3.1-9B-A2B` as the replacement; its request shape differs. Source: https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ (fetched 2026-12-23).
+- The retired llava tutorial call uses the Python SDK's keyword arguments, not the `env.AI.run` binding form.
 
 ## Related
 

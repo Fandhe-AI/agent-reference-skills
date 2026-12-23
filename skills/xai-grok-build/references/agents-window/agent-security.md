@@ -33,9 +33,9 @@ To enable workspace trust, open your user settings.json file and add:
 - Always use version control so you can revert changes. If auto-reload is enabled, agent changes might execute before you can review them.
 - Run Modes range from a simple allowlist to the **Auto-review** classifier and are best-effort guardrails rather than a hard security boundary.
 - Organizations can enforce workspace trust through MDM solutions.
-- Responsible disclosure: email security-reports@cursor.com with details and steps to reproduce. Reports are acknowledged within 5 business days; for critical incidents all users are notified via email.
+- Responsible disclosure: submit a report with details and steps to reproduce through the public bug bounty program on HackerOne (https://hackerone.com/spacexsi); see the program policy for scope and response timelines. For critical incidents, Grok Build notifies all users via email.
 - Distinct from Claude Code, OpenAI Codex, and OpenCode permission and sandbox models; this page describes Grok Build only.
-- Source: https://docs.grok.com/build/agents-window/agent/security (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/agent/security (retrieved 2026-12-24)
 
 ## Related
 

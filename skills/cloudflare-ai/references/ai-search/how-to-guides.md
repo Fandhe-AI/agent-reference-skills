@@ -36,7 +36,7 @@ Snippet taken from https://developers.cloudflare.com/ai-search/how-to/nlweb/
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | Add search to your website | Beginner | — | Prebuilt UI snippets; see ui-snippets.md. https://developers.cloudflare.com/ai-search/how-to/add-search-to-your-website/ |
-| Search for Agents | Beginner | — | Beta. Zone-level toggle that creates a website-backed instance and a `/.well-known/search` endpoint for agents; see samples/search-for-agents.md. https://developers.cloudflare.com/ai-search/how-to/search-for-agents/ |
+| Search for Agents | Beginner | — | Beta. Zone-level toggle that creates a website-backed instance and a `/.well-known/search` endpoint for agents; can also be turned on with the API; see samples/search-for-agents.md. https://developers.cloudflare.com/ai-search/how-to/search-for-agents/ |
 | Connect to an MCP client | Beginner | — | See mcp.md. |
 | Create a simple search engine | Beginner | — | Query an instance with the binding; see get-started-workers.md. https://developers.cloudflare.com/ai-search/how-to/simple-search-engine/ |
 | Multitenancy | Intermediate | — | See multitenancy.md. |
@@ -52,6 +52,7 @@ Snippet taken from https://developers.cloudflare.com/ai-search/how-to/nlweb/
 
 - NLWeb is a public preview (contact nlweb@cloudflare.com for production). Enable via the instance **Settings** > **NLWeb Worker** with a Website data source; to customize, deploy the NLWeb Worker template and set `RAG_ID` to the AI Search instance name. NLWeb is an open Microsoft project defining `/ask` and `/mcp`.
 - Guides not distilled here (add-search-to-your-website, simple-search-engine, search-multiple-sources, fetch-and-index-web-pages, chunk-citations, talk-to-your-knowledge-base, human-in-the-loop-knowledge-base) were not reproduced to keep this category compact; consult the linked official pages for full code.
+- Source: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/ (pin 41582ade / fetched 2026-12-23).
 
 ## Related
 

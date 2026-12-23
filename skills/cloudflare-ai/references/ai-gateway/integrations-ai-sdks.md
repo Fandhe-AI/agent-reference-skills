@@ -65,7 +65,7 @@ await generateText({
 });
 ```
 
-Pi AI (needs `@earendil-works/pi-ai@~1.8.0`; install with `npm i agents @earendil-works/pi-ai`):
+Pi AI (needs `@earendil-works/pi-ai@~1.11.0`; install with `npm i agents @earendil-works/pi-ai`):
 
 ```ts
 import { createAI } from "agents/models/pi-ai";
@@ -117,6 +117,7 @@ const ai = createAI({
 - Model ids use the catalog spelling (`anthropic/claude-opus-5.5`, `openai/gpt-5.5`); dynamic routes are `dynamic/<route>`, e.g. `ai("dynamic/support")`. A vendor model object keeps the vendor's own id (e.g. `claude-opus-5-5`) and goes to the provider-native endpoint; the vendor `apiKey` is a placeholder because AI Gateway holds the credential.
 - Catalog models are billed through Unified Billing or use a key stored on the gateway; no vendor key is needed.
 - Pi AI sends the model's own format (Anthropic Messages or OpenAI Responses). It has no `fallback`-specific differences beyond the AI SDK form.
+- Source: https://developers.cloudflare.com/ai-gateway/integrations/pi-ai/ (pin 41582ade / fetched 2026-12-23).
 - Full references live in the cloudflare-agents skill (models; https://developers.cloudflare.com/agents/).
 - AI SDK concepts (`streamText`, `generateText`, provider packages) belong to the vercel-ai-sdk skill; this page covers only the gateway wiring.
 
