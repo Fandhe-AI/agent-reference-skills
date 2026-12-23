@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes , https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes/runc / last verified: 2026-11-14 (uninstall and runc sections: 2026-12-23) -->
 
 # Deploy on Kubernetes
 
@@ -157,11 +157,11 @@ echo "$ANTHROPIC_API_KEY" | ./cma-server-admin revoke-key \
   -key-id etok_01AbCdEfGhIjKlMnOpQrStUv -key-file -
 ```
 
-Uninstall (delete the sandboxes first):
+Uninstall. **These steps delete the `cma` and `cma-server` namespaces and everything in them, including Secrets, every session's `/workspace` volume, and any database there.** First save what you need: copy the sessions' files (see "Copy workspace files" in `./restore-a-backup.md`), and, to use an outside database again, copy its password, the encryption key, and any keys in `CMA_STORE__CREDENTIALS_ENCRYPTION_KEYS_RETIRING` from the `cma-server-db` and `cma-server-keys` Secrets. With Argo CD or a similar tool, turn off its automated sync permanently. Then delete the sandboxes before the charts, because `helm uninstall` doesn't stop them:
 
 ```bash
 kubectl -n cma scale deployment/cma-dispatcher --replicas=0
-kubectl -n cma delete sandboxwarmpool cma-sandbox
+kubectl -n cma delete sandboxwarmpools --all
 kubectl -n cma delete sandboxclaims --all
 ```
 
@@ -218,7 +218,7 @@ Freeing a session's volume (default 10 GiB per session for `/workspace`):
 
 ## Notes
 
-- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes.md (fetched 2026-11-14).
+- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes.md (fetched 2026-11-14; uninstall steps updated 2026-12-23).
 - Access to self-hosted Claude Managed Agents is requested through your Anthropic account team.
 - Distinction: this page deploys the whole self-hosted Claude Managed Agents service (server plus sandboxes) on your cluster. It is not `self_hosted` environments / self-hosted sandboxes (page family `../environments/self-hosted-sandboxes*.md`), where Anthropic hosts the service and you host only the tool-execution worker.
 - Prerequisites: Kubernetes 1.30 or later with the Agent Sandbox controller, nodes that run gVisor, and a network plugin that enforces NetworkPolicy; PostgreSQL 16 or later reachable from the cluster; a registry the cluster can pull from (you build the images); a Claude API key (for another provider see inference-provider); cluster-admin rights (the install creates namespaces, Roles, and a ClusterRoleBinding); `helm`, `kubectl`, `docker buildx`, `openssl`, and the `ant` CLI; and the release archive.
@@ -233,7 +233,21 @@ Freeing a session's volume (default 10 GiB per session for `/workspace`):
 - Freeing the volume of a session deleted without archiving: find the session ID in the dispatcher log with `kubectl -n cma logs deployment/cma-dispatcher --since=6m | grep "could not check the claim's session" | grep "403 Forbidden"` (written every 5 minutes; ID after `session_id`); confirm deletion with `ant --base-url http://127.0.0.1:8400 beta:sessions retrieve --session-id <session-id>` (proceed only on `404 Not Found` with `Session not found`); then `kubectl -n cma delete sandboxes -l anthropic.com/session-id=<session-id>`, which also deletes the session's files.
 - Renewal: an environment key is valid 365 days and the dispatcher certificate 825 days. In a key's last 30 days the server logs a warning starting `environment key is within 30 days of expiry` on each request that uses it. Inspect expiry with `kubectl -n cma describe secret cma-environment`. Only `helm upgrade` of the server chart renews the chart's key (when it expires within 60 days); restart the dispatcher so it reads the new key. To renew the dispatcher certificate, repeat the `openssl` command and the two `kubectl` commands of the namespace-and-certificate step, then `kubectl -n cma rollout restart deployment/cma-dispatcher`.
 - Charts renew only their own key. For a key you created (see call-the-api), a worker still using a revoked key gets a `401` and gives up its session. Find the old key's ID with `list-keys` using the same `-base-url`, `-env`, `-key-file` flags. The `mint-key` command prints the key on standard output and its ID and expiry on standard error.
-- Uninstall: `helm uninstall` deletes the network policies that confine sandboxes, but sandboxes made for sessions keep running, so delete them first. The steps do not touch your database but delete the Secrets; keep your copy of the encryption key.
+- Uninstall: `helm uninstall` deletes the network policies that confine sandboxes, but sandboxes made for sessions keep running, so delete them first. The steps do not touch a database outside the `cma` and `cma-server` namespaces, but they delete the Secrets; keep your copy of the encryption key.
+
+### Sandboxes under `runc`
+
+On clusters outside GKE (`platform` `eks`, `aks`, or `generic`) with nodes reserved for sandboxes, sandboxes can run under `runc`. **Agents' commands then share the node's kernel: a kernel flaw can give an agent control of the node and every pod on it.** Label and taint the nodes `cma.anthropic.com/sandbox-node=true`, apply a `runc` RuntimeClass (keep its `scheduling` block, or sandboxes can run beside other workloads), set these values, and run `helm upgrade`:
+
+```yaml
+runtimeClass:
+  name: runc
+  create: false
+```
+
+On an existing EKS install this removes the `gvisor` class, so finish the sessions that use it first. After moving back to gVisor or Kata, earlier sessions still run under `runc`: copy out the files you need and archive them.
+
+- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes/runc.md (fetched 2026-12-23).
 
 ## Related
 
