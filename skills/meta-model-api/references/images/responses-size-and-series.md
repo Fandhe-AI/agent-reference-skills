@@ -105,7 +105,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 - Each turn reads the earlier context again, so keep the chain to the anchors and images you need.
 - The recipe composes the layout first and adds lettering in a second turn.
 - An anchor that exists only as a file can be attached once as an `input_image` part; see [reference images](./responses-reference-images.md).
-- `bg_park` is the last anchor turn and `interview` the last panel turn; their code is omitted, as are `client`, `image_b64`, and `save_image`, which decode and write the `image_generation_call` result.
+- `bg_park` is the last anchor turn and `interview` the last panel turn; their code is omitted, as are `client`, `image_b64(response)`, which returns the base64 `result`, and `save_image(b64, path)`, which writes it. This `save_image` takes the base64 string, unlike the one in [Generate and refine images (Responses API)](./responses-generate-and-edit.md).
 - The [`/v1/images/*` endpoints](./generations.md) take `size` as a top-level field instead.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/05_muse_image/03_anchored_generation/README.md (commit a734562; retrieved 2026-12-23)
 

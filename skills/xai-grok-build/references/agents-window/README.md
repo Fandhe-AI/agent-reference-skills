@@ -37,9 +37,13 @@
 | Grok 4.6 | SpaceXSI frontier model for complex coding and knowledge work, improving on Grok 4.5 | [models-and-pricing.md#grok-46](./models-and-pricing.md#grok-46) |
 | Grok 4.7 | SpaceXSI frontier model with a larger base and stronger self-verification | [grok-4-7.md](./grok-4-7.md) |
 | Composer 2.5 | Grok Build's own agentic model with stronger performance on long agentic tasks | [composer-2-5.md](./composer-2-5.md) |
-| Claude Opus 5.5 | Anthropic's latest Opus model, recommended in its high thinking variant | [claude-opus-5-5.md](./claude-opus-5-5.md) |
-| Claude Sonnet 5.5 | Anthropic's latest medium-tier model, the successor to Sonnet 5 | [claude-sonnet-5-5.md](./claude-sonnet-5-5.md) |
+| Claude Opus 5.5 | Anthropic's Opus model before 5.6, recommended in its high thinking variant | [claude-opus-5-5.md](./claude-opus-5-5.md) |
+| Claude Sonnet 5.5 | Anthropic's medium-tier model before 5.6, the successor to Sonnet 5 | [claude-sonnet-5-5.md](./claude-sonnet-5-5.md) |
 | Gemini 4 Carbon | Google's most capable Gemini model, for complex engineering and long agentic coding tasks | [models-and-pricing.md#gemini-4-carbon](./models-and-pricing.md#gemini-4-carbon) |
-| GPT-6.2 Astra | OpenAI's most capable GPT-6 family model for the hardest end-to-end engineering work | [gpt-6-2-astra.md](./gpt-6-2-astra.md) |
+| GPT-6.2 Astra | OpenAI's GPT-6.2 model for the hardest end-to-end engineering work | [gpt-6-2-astra.md](./gpt-6-2-astra.md) |
 | GPT-6.2 Sol | OpenAI GPT-6 family model for complex coding, computer use, and professional work | [gpt-6-2-sol.md](./gpt-6-2-sol.md) |
 | Muse Wonder | Meta's flagship model, built for agentic coding over long tool-use chains | [models-and-pricing.md#muse-wonder](./models-and-pricing.md#muse-wonder) |
+| Claude Opus 5.6 | Anthropic's latest Opus model, successor to Opus 5.5 | [claude-opus-5-6.md](./claude-opus-5-6.md) |
+| Claude Sonnet 5.6 | Anthropic's Claude Sonnet 5.6 model in Grok Build | [claude-sonnet-5-6.md](./claude-sonnet-5-6.md) |
+| GPT-6.3 Astra | OpenAI's GPT-6.3 Astra model in Grok Build | [gpt-6-3-astra.md](./gpt-6-3-astra.md) |
+| Muse Ember 1.1 | Meta's fast, low-cost model for everyday coding and agentic subtasks | [muse-ember-1-1.md](./muse-ember-1-1.md) |

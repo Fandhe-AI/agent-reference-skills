@@ -61,7 +61,6 @@ npx @openai/codex-security scans show SCAN_ID
 - After a complete interactive scan with findings, the CLI also offers a finding browser; for saved findings use the validate and patch commands in cli-reference.md.
 - Choose the next scan: select paths or a diff, configure deep scans, add security context, change the model or reasoning effort, set an estimated cost limit, bulk scans (cli-bulk-scans.md), and CI (cli-ci.md); all flags are in cli-reference.md. For authentication problems, repeat-scan differences, or false-positive feedback see cli-faq.md. Package changes are listed in the CLI and SDK releases on GitHub.
 - Earlier revisions of this page also documented `--base`, `--diff`, `--working-tree`, `--path`, `--mode`, `--effort`, `--fail-on-severity`, `--knowledge-base`, and `CODEX_SECURITY_STATE_DIR`; the current quickstart doesn't cover them (see cli-reference.md).
-
 - Standard, deep, and diff scans save a threat model: `codex-security export "$SCAN_DIR" --artifact threat-model --output "$SCAN_DIR/exports/threatmodel.md"` exports it without signing in or calling a model.
 - Updated 2026-12-23. Source: https://learn.chatgpt.com/docs/security/cli (`.md` twin retrieved 2026-12-23).
 

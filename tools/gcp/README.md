@@ -69,6 +69,7 @@ PY
 | `add_options_table.py`・`gcloud_readme_counts.py`・`add_preview_examples.py` | gcloud ページの `## Options / Props` 表、README のコマンド数、alpha / beta の例 | 同上 |
 | `gen_index.py` | `gcp-services-index` の references（製品 → 担当スキル・gcloud グループ・IAM role prefix・旧名・Lifecycle・対象外） | `gcp-services-index` |
 | `gen_sqlref.py` | GoogleSQL の関数・構文・INFORMATION_SCHEMA・BigQuery ML の SQL・GQL・legacy SQL・bq CLI・Dataform CLI（訂正は `SQL_FIXES`） | `gcp-bigquery` |
+| `derive_block_modes.py`・`block_modes.json` | gcloud の例の書き換えモード表（`add_runnable.py` が読む）と、その作成 | gcloud ページの再生成 |
 | `gen_oneofs.py` | `data/oneofs.json`（proto の oneof → REST スキーマ表の「同時に指定できるのは 1 つまで」） | `gen_machine.py` の入力 |
 | `check_gcp_skills.py` | 構造検査（frontmatter・description・禁止 lead word・旧名・`source:` と fenced code・`.md.txt` 残存・ルート外リンク） | 全 `gcp-*` |
 | `check_gcp_coverage.py` | 網羅照合（gcloud コマンド・REST method id・IAM role の欠落、割り当て表の孤児） | 全 `gcp-*` |

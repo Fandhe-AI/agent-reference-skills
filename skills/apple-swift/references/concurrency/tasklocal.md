@@ -17,6 +17,8 @@ Conforms to `Sendable`, `CustomStringConvertible`.
 - `Task.detached` does **not** inherit task-local values.
 - Must be declared as `static` properties (or global properties, Swift 6.0+) with the `@TaskLocal` attribute.
 - Outside of any task context, reading falls back to thread-local storage and returns the default value.
+- Deprecated: `withValue(_:operation:isolation:file:line:)`; deprecation message: "Prefer the 'nonisolated(nonsending)' overload with stricter execution on caller context semantics: withValue(_:operation:file:line:)".
+- Source: https://developer.apple.com/documentation/swift/tasklocal/withvalue(_:operation:file:line:)-5oj8d ; https://developer.apple.com/documentation/swift/tasklocal/withvalue(_:operation:file:line:)-79atg ; https://developer.apple.com/documentation/swift/tasklocal/withvalue(_:operation:isolation:file:line:) (fetched 2026-12-23)
 
 ### Key members
 
@@ -24,8 +26,8 @@ Conforms to `Sendable`, `CustomStringConvertible`.
 |---|---|
 | `wrappedValue` | The value currently bound to this key in the running task |
 | `projectedValue` | The `TaskLocal` instance itself (accessed via `$` prefix) |
-| `withValue(_:operation:isolation:file:line:)` | Binds a value for the duration of an async closure |
-| `withValue(_:operation:file:line:)` | Synchronous variant |
+| `withValue(_:operation:file:line:)` | Binds a value for the duration of an async closure (`operation: nonisolated(nonsending) () async throws -> R`; the method is `nonisolated(nonsending)`) |
+| `withValue(_:operation:file:line:)` | Synchronous variant (`operation: () throws -> R`) |
 
 ## Usage
 
