@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json
 ---
 
 # AWS SecurityHub data types (securityhub) (part 2/9)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `securityhub`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json#L5528-L5541 (shape `AwsDmsReplicationInstanceReplicationSubnetGroupDetails`, lines 5528-5541 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json#L5626-L5639 (shape `AwsDmsReplicationInstanceReplicationSubnetGroupDetails`, lines 5626-5639 of the model file, verbatim):
 
 ```json
     "com.amazonaws.securityhub#AwsDmsReplicationInstanceReplicationSubnetGroupDetails": {
@@ -1471,7 +1471,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `AwsEc2LaunchTemplateDataInstanceMarketOptionsSpotOptionsDetails`: the model description of `BlockDurationMinutes` says "Deprecated.".
 - Corrected from the official docs: the model documentation of `AwsEc2LaunchTemplateDataDetails.DisableApiTermination` says "If set to true, you can."; the second sentence repeats `true`, so the two sentences contradict each other; for the launch template data of Amazon EC2 the value that lets you terminate the instance is `false`. The Security Hub API Reference page of `AwsEc2LaunchTemplateDataDetails` (https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_AwsEc2LaunchTemplateDataDetails.html, retrieved 2026-12-15) repeats the model text. The Amazon EC2 API Reference (RequestLaunchTemplateData, `DisableApiTermination`) (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestLaunchTemplateData.html, retrieved 2026-12-15) states "The default is `false`, which means that you can terminate the instance using the Amazon EC2 console, command line tools, or API.". The table shows the corrected text "If you set this parameter to `true`, you can't terminate the instance using the Amazon EC2 console, CLI, or API. If set to `false`, you can." instead of the model text.
 - Corrected from the official docs: the model documentation of `AwsEc2LaunchTemplateDataMetadataOptionsDetails.HttpEndpoint` says "the default state is enabled, and you won't be able to access your instance metadata."; the loss of access to the instance metadata belongs to the value `disabled` of the HTTP metadata endpoint, not to the default state `enabled`. The Security Hub API Reference page of `AwsEc2LaunchTemplateDataMetadataOptionsDetails` (https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_AwsEc2LaunchTemplateDataMetadataOptionsDetails.html, retrieved 2026-12-15) repeats the model text. The Amazon EC2 API Reference (LaunchTemplateInstanceMetadataOptionsRequest, `HttpEndpoint`) (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_LaunchTemplateInstanceMetadataOptionsRequest.html, retrieved 2026-12-15) states "If the parameter is not specified, the default state is `enabled`. If you specify a value of `disabled`, you will not be able to access your instance metadata.". The table shows the corrected text "Enables or disables the HTTP metadata endpoint on your instances. If the parameter is not specified, the default state is enabled. If you specify a value of `disabled`, you will not be able to access your instance metadata." instead of the model text.

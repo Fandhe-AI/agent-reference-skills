@@ -4,8 +4,9 @@
 |---|---|---|
 | `abuse` | IAM actions of AWS Abuse Signal API (3 actions, 0 resource types, 0 condition keys) | [abuse.md](abuse.md) |
 | `account` | IAM actions of AWS Account Management (20 actions, 2 resource types, 5 condition keys) | [account.md](account.md) |
+| `account-resolution-center` | IAM actions of AWS Account Resolution Center (14 actions, 0 resource types, 0 condition keys) | [account-resolution-center.md](account-resolution-center.md) |
 | `action-recommendations` | IAM actions of AWS Action Recommendations (1 actions, 0 resource types, 0 condition keys) | [action-recommendations.md](action-recommendations.md) |
-| `aidevops` | IAM actions of AWS DevOps Agent Service (106 actions, 7 resource types, 7 condition keys) | [aidevops.md](aidevops.md) |
+| `aidevops` | IAM actions of AWS DevOps Agent Service (113 actions, 7 resource types, 7 condition keys) | [aidevops.md](aidevops.md) |
 | `appconfig` | IAM actions of AWS AppConfig (58 actions, 11 resource types, 3 condition keys) | [appconfig.md](appconfig.md) |
 | `artifact` | IAM actions of AWS Artifact (24 actions, 4 resource types, 5 condition keys) | [artifact.md](artifact.md) |
 | `auditmanager` | IAM actions of AWS Audit Manager (62 actions, 4 resource types, 3 condition keys) | [auditmanager.md](auditmanager.md) |
@@ -23,7 +24,7 @@
 | `mpa` | IAM actions of Multi-party approval (25 actions, 3 resource types, 5 condition keys) | [mpa.md](mpa.md) |
 | `notifications` | IAM actions of AWS User Notifications (44 actions, 6 resource types, 3 condition keys) | [notifications.md](notifications.md) |
 | `notifications-contacts` | IAM actions of AWS User Notifications Contacts (9 actions, 1 resource types, 3 condition keys) | [notifications-contacts.md](notifications-contacts.md) |
-| `organizations` | IAM actions of AWS Organizations (63 actions, 9 resource types, 7 condition keys) | [organizations.md](organizations.md) |
+| `organizations` | IAM actions of AWS Organizations (64 actions, 9 resource types, 7 condition keys) | [organizations.md](organizations.md) |
 | `ram` | IAM actions of AWS Resource Access Manager (RAM) (39 actions, 4 resource types, 20 condition keys) | [ram.md](ram.md) |
 | `resiliencehub` | IAM actions of AWS Resilience Hub (133 actions, 8 resource types, 3 condition keys) | [resiliencehub.md](resiliencehub.md) |
 | `resource-explorer` | IAM actions of Tag Editor (3 actions, 0 resource types, 0 condition keys) | [resource-explorer.md](resource-explorer.md) |

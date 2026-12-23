@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud container clusters update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` examples (in EXAMPLES and in the `--autopilot-cluster-policies` and `--remove-autopilot-cluster-policies` descriptions) name the target project with the `PROJECT_ID` placeholder, and the policy list in the description examples is joined onto one line; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -20,6 +20,7 @@ NAME
 SYNOPSIS
     gcloud container clusters update NAME
         (--anonymous-authentication-config=ANONYMOUS_AUTHENTICATION_CONFIG
+          | --autopilot-cluster-policies=AUTOPILOT_CLUSTER_POLICIES
           | --autopilot-general-profile=AUTOPILOT_GENERAL_PROFILE
           | --autopilot-privileged-admission=[ALLOWLIST_PATHS,...]
           | --autopilot-workload-policies=WORKLOAD_POLICIES
@@ -39,8 +40,9 @@ SYNOPSIS
           | --enable-autoscaling
           | --[no-]enable-cilium-clusterwide-network-policy
           | --enable-cost-allocation | --[no-]enable-dataplane-v2
-          | --enable-fqdn-network-policy | --enable-identity-service
-          | --enable-image-streaming | --enable-insecure-kubelet-readonly-port
+          | --enable-fqdn-network-policy | --[no-]enable-granular-nat
+          | --enable-identity-service | --enable-image-streaming
+          | --enable-insecure-kubelet-readonly-port
           | --enable-intra-node-visibility
           | --enable-kernel-module-signature-enforcement
           | --enable-kubernetes-unstable-apis=API,[API,...]
@@ -54,15 +56,15 @@ SYNOPSIS
           | --in-transit-encryption=IN_TRANSIT_ENCRYPTION
           | --logging-variant=LOGGING_VARIANT | --maintenance-window=START_TIME
           | --network-performance-configs=[PROPERTY1=VALUE1,...]
+          | --network-suite=NETWORK_SUITE
           | --node-creation-mode=NODE_CREATION_MODE
           | --node-locations=ZONE,[ZONE,...]
           | --notification-config=[pubsub=ENABLED|DISABLED,
           pubsub-topic=TOPIC,...] | --patch-update=[PATCH_UPDATE]
           | --private-ipv6-google-access-type=PRIVATE_IPV6_GOOGLE_ACCESS_TYPE
           | --release-channel=CHANNEL
-          | --remove-autopilot-workload-policies=REMOVE_WORKLOAD_POLICIES
-          | --remove-labels=[KEY,...]
-          | --remove-workload-policies=REMOVE_WORKLOAD_POLICIES
+          | --remove-autopilot-cluster-policies=REMOVE_AUTOPILOT_CLUSTER_POLICIES | --remove-autopilot-workload-policies=REMOVE_WORKLOAD_POLICIES | --remove-labels=[KEY,
+          ...] | --remove-workload-policies=REMOVE_WORKLOAD_POLICIES
           | --security-group=SECURITY_GROUP
           | --security-posture=SECURITY_POSTURE | --set-password
           | --stack-type=STACK_TYPE | --start-credential-rotation
@@ -86,7 +88,7 @@ SYNOPSIS
           --fleet-project=PROJECT_ID_OR_NUMBER
           --membership-type=MEMBERSHIP_TYPE --unset-membership-type
           | --clear-maintenance-minor-version-disruption-interval
-          | --maintenance-minor-version-disruption-interval=MAINTENANCE_MINOR_VERSION_DISRUPTION_INTERVAL --clear-maintenance-patch-version-disruption-interval | --maintenance-patch-version-disruption-interval=MAINTENANCE_PATCH_VERSION_DISRUPTION_INTERVAL | --clear-maintenance-window | --remove-maintenance-exclusion=NAME | [(--add-maintenance-exclusion-end=TIME_STAMP | --add-maintenance-exclusion-until-end-of-support) : --add-maintenance-exclusion-name=NAME --add-maintenance-exclusion-scope=SCOPE --add-maintenance-exclusion-start=TIME_STAMP] | --maintenance-window-recurrence=RRULE --maintenance-window-start=TIME_STAMP (--maintenance-window-duration=PT1H23M45S | --maintenance-window-end=TIME_STAMP) | --clear-resource-usage-bigquery-dataset | --enable-network-egress-metering --enable-resource-consumption-metering --resource-usage-bigquery-dataset=RESOURCE_USAGE_BIGQUERY_DATASET | --cluster-dns=CLUSTER_DNS --cluster-dns-domain=CLUSTER_DNS_DOMAIN --cluster-dns-scope=CLUSTER_DNS_SCOPE --additive-vpc-scope-dns-domain=ADDITIVE_VPC_SCOPE_DNS_DOMAIN | --disable-additive-vpc-scope | --dataplane-v2-observability-mode=DATAPLANE_V2_OBSERVABILITY_MODE | --disable-dataplane-v2-flow-observability | --enable-dataplane-v2-flow-observability --disable-dataplane-v2-metrics | --enable-dataplane-v2-metrics | --default-compute-class=DEFAULT_COMPUTE_CLASS --enable-default-compute-class | --disable-auto-ipam | --enable-auto-ipam | --disable-l4-lb-firewall-reconciliation | --enable-l4-lb-firewall-reconciliation | --disable-pod-snapshots | --enable-pod-snapshots | --enable-authorized-networks-on-private-endpoint --enable-dns-access --enable-google-cloud-access --enable-ip-access --enable-k8s-certs-via-dns --enable-k8s-tokens-via-dns --enable-master-global-access --enable-private-endpoint --enable-master-authorized-networks --master-authorized-networks=NETWORK,
+          | --maintenance-minor-version-disruption-interval=MAINTENANCE_MINOR_VERSION_DISRUPTION_INTERVAL --clear-maintenance-patch-version-disruption-interval | --maintenance-patch-version-disruption-interval=MAINTENANCE_PATCH_VERSION_DISRUPTION_INTERVAL | --clear-maintenance-window | --remove-maintenance-exclusion=NAME | [(--add-maintenance-exclusion-end=TIME_STAMP | --add-maintenance-exclusion-until-end-of-support) : --add-maintenance-exclusion-name=NAME --add-maintenance-exclusion-scope=SCOPE --add-maintenance-exclusion-start=TIME_STAMP] | --maintenance-window-recurrence=RRULE --maintenance-window-start=TIME_STAMP (--maintenance-window-duration=PT1H23M45S | --maintenance-window-end=TIME_STAMP) | --clear-resource-usage-bigquery-dataset | --enable-network-egress-metering --enable-resource-consumption-metering --resource-usage-bigquery-dataset=RESOURCE_USAGE_BIGQUERY_DATASET | --cluster-dns=CLUSTER_DNS --cluster-dns-domain=CLUSTER_DNS_DOMAIN --cluster-dns-scope=CLUSTER_DNS_SCOPE --additive-vpc-scope-dns-domain=ADDITIVE_VPC_SCOPE_DNS_DOMAIN | --disable-additive-vpc-scope | --cluster-scale-to-zero-delay=DURATION --[no-]enable-cluster-scale-to-zero | --dataplane-v2-observability-mode=DATAPLANE_V2_OBSERVABILITY_MODE | --disable-dataplane-v2-flow-observability | --enable-dataplane-v2-flow-observability --disable-dataplane-v2-metrics | --enable-dataplane-v2-metrics | --default-compute-class=DEFAULT_COMPUTE_CLASS --enable-default-compute-class | --disable-auto-ipam | --enable-auto-ipam | --disable-l4-lb-firewall-reconciliation | --enable-l4-lb-firewall-reconciliation | --disable-pod-snapshots | --enable-pod-snapshots | --enable-authorized-networks-on-private-endpoint --enable-dns-access --enable-google-cloud-access --enable-ip-access --enable-k8s-certs-via-dns --enable-k8s-tokens-via-dns --enable-master-global-access --enable-private-endpoint --enable-master-authorized-networks --master-authorized-networks=NETWORK,
           [NETWORK,...] | --enable-autoprovisioning
           --autoprovisioning-config-file=PATH_TO_FILE
           | --autoprovisioning-image-type=AUTOPROVISIONING_IMAGE_TYPE
@@ -159,6 +161,20 @@ REQUIRED FLAGS
               'LIMITED' restricts anonymous access to the cluster. Only calls
               to the health check endpoints are allowed anonymously, all other
               calls will be rejected.
+
+       --autopilot-cluster-policies=AUTOPILOT_CLUSTER_POLICIES
+          Add Autopilot cluster policies to the cluster.
+
+          Examples:
+
+              $ gcloud container clusters update example-cluster \
+                  --autopilot-cluster-policies=no-system-mutation,no-system-impersonation \
+                  --project=PROJECT_ID
+
+          The only supported policies are 'no-system-mutation',
+          'no-system-impersonation', 'no-unsafe-webhooks',
+          'no-standard-node-pools'. Policies should be specified in a
+          comma-separated list.
 
        --autopilot-general-profile=AUTOPILOT_GENERAL_PROFILE
           Sets the Autopilot general profile for the cluster; possible values
@@ -488,6 +504,14 @@ REQUIRED FLAGS
           Enable FQDN Network Policies on the cluster. FQDN Network Policies
           are disabled by default.
 
+       --[no-]enable-granular-nat
+          Enable GKE Granular NAT to use Cloud NAT to set the source IP
+          addresses of outbound traffic per Kubernetes namespace. For more
+          information, see
+          https://cloud.google.com/kubernetes-engine/docs/concepts/about-granular-nat.
+          Use --enable-granular-nat to enable and --no-enable-granular-nat to
+          disable.
+
        --enable-identity-service
           Enable Identity Service component on the cluster.
 
@@ -689,6 +713,11 @@ REQUIRED FLAGS
               https://cloud.google.com/compute/docs/networking/configure-vm-with-high-bandwidth-configuration
               for more information.
 
+       --network-suite=NETWORK_SUITE
+          Sets the networking suite tier for the cluster. Choices are
+          'essentials', 'standard', or 'enterprise'. NETWORK_SUITE must be one
+          of: essentials, standard, enterprise.
+
        --node-creation-mode=NODE_CREATION_MODE
           Configures node creation mode for the cluster, either via kubelet or
           via control plane. NODE_CREATION_MODE must be one of:
@@ -818,6 +847,20 @@ REQUIRED FLAGS
            stable
               Clusters subscribed to 'stable' receive versions that are known
               to be stable and reliable in production.
+
+       --remove-autopilot-cluster-policies=REMOVE_AUTOPILOT_CLUSTER_POLICIES
+          Remove Autopilot cluster policies from the cluster.
+
+          Examples:
+
+              $ gcloud container clusters update example-cluster \
+                  --remove-autopilot-cluster-policies=no-system-mutation,no-system-impersonation \
+                  --project=PROJECT_ID
+
+          The only supported policies are 'no-system-mutation',
+          'no-system-impersonation', 'no-unsafe-webhooks',
+          'no-standard-node-pools'. Policies should be specified in a
+          comma-separated list.
 
        --remove-autopilot-workload-policies=REMOVE_WORKLOAD_POLICIES
           Remove Autopilot workload policies from the cluster.
@@ -1375,6 +1418,23 @@ REQUIRED FLAGS
 
            --disable-additive-vpc-scope
               Disables Additive VPC Scope.
+
+       Or at least one of these can be specified:
+
+         --cluster-scale-to-zero-delay=DURATION
+            Additional delay before the cluster is scaled to 0 nodes when there
+            are no non-daemonset workloads (e.g. 1h, 10m). Defaults to 3h when
+            scale-to-zero is enabled without an explicit delay. The maximum
+            allowed value is 3h. For Standard clusters, cluster scale-to-zero
+            must be enabled to set this delay.
+
+         --[no-]enable-cluster-scale-to-zero
+            Enable cluster scale-to-zero for Standard clusters. When enabled,
+            the cluster autoscaler can scale the cluster down to zero nodes
+            when only DaemonSet Pods and system Pods are running. Cluster
+            scale-to-zero is always enabled for Autopilot clusters and can't be
+            disabled. Use --enable-cluster-scale-to-zero to enable and
+            --no-enable-cluster-scale-to-zero to disable.
 
        Or at least one of these can be specified:
 
@@ -1970,25 +2030,29 @@ OPTIONAL FLAGS
         --node-pool (or default node pool if unspecified) can scale. Ignored
         unless --enable-autoscaling is also specified.
 
-     Flags for Wiz Sensor configuration:
+     Flags for Wiz Sensor configuration. On clusters update, Wiz Sensor
+     settings that you don't specify are kept from the cluster.
 
      --wiz-sensor-api-key-secret-uri=WIZ_SENSOR_API_KEY_SECRET_URI
         The Secret Manager URI for the Wiz API key secret, for example,
         projects/my-project/secrets/my-api-key/versions/1 or
         projects/my-project/secrets/my-api-key/versions/latest. Requires the
-        Wiz Sensor and Secret Sync addons to be enabled.
+        Wiz Sensor and Secret Sync addons to be enabled. To remove it on
+        update, set this flag to an empty string.
 
      --wiz-sensor-proxy-secret-uri=WIZ_SENSOR_PROXY_SECRET_URI
         The Secret Manager URI for the Wiz proxy configuration, for example,
         projects/my-project/secrets/my-proxy-secret/versions/1 or
         projects/my-project/secrets/my-proxy-secret/versions/latest. Requires
-        the Wiz Sensor and Secret Sync addons to be enabled.
+        the Wiz Sensor and Secret Sync addons to be enabled. To remove it on
+        update, set this flag to an empty string.
 
      --wiz-sensor-registry-secret-uri=WIZ_SENSOR_REGISTRY_SECRET_URI
         The Secret Manager URI for the Wiz registry secret, for example,
         projects/my-project/secrets/my-registry-secret/versions/1 or
         projects/my-project/secrets/my-registry-secret/versions/latest.
-        Requires the Wiz Sensor and Secret Sync addons to be enabled.
+        Requires the Wiz Sensor and Secret Sync addons to be enabled. To remove
+        it on update, set this flag to an empty string.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -2012,6 +2076,7 @@ NOTES
 | --- | --- | --- | --- |
 | `gcloud container clusters update` | `NAME` | POSITIONAL ARGUMENTS | The name of the cluster to update. |
 | `gcloud container clusters update` | `--anonymous-authentication-config=ANONYMOUS_AUTHENTICATION_CONFIG` | REQUIRED FLAGS | Enable or restrict anonymous access to the cluster. |
+| `gcloud container clusters update` | `--autopilot-cluster-policies=AUTOPILOT_CLUSTER_POLICIES` | REQUIRED FLAGS | Add Autopilot cluster policies to the cluster. |
 | `gcloud container clusters update` | `--autopilot-general-profile=AUTOPILOT_GENERAL_PROFILE` | REQUIRED FLAGS | Sets the Autopilot general profile for the cluster; possible values are none and no-performance. |
 | `gcloud container clusters update` | `--autopilot-privileged-admission=[ALLOWLIST_PATHS,...]` | REQUIRED FLAGS | Specifies which privileged workload allowlist paths can be referenced and installed by AllowlistSynchronizers in Autopilot modes. |
 | `gcloud container clusters update` | `--autopilot-workload-policies=WORKLOAD_POLICIES` | REQUIRED FLAGS | Add Autopilot workload policies to the cluster. |
@@ -2037,6 +2102,7 @@ NOTES
 | `gcloud container clusters update` | `--enable-cost-allocation` | REQUIRED FLAGS | Enable the cost allocation feature. |
 | `gcloud container clusters update` | `--[no-]enable-dataplane-v2` | REQUIRED FLAGS | Enabling Dataplane V2 causes a re-creation of all cluster nodes. |
 | `gcloud container clusters update` | `--enable-fqdn-network-policy` | REQUIRED FLAGS | Enable FQDN Network Policies on the cluster. |
+| `gcloud container clusters update` | `--[no-]enable-granular-nat` | REQUIRED FLAGS | Enable GKE Granular NAT to use Cloud NAT to set the source IP addresses of outbound traffic per Kubernetes namespace. |
 | `gcloud container clusters update` | `--enable-identity-service` | REQUIRED FLAGS | Enable Identity Service component on the cluster. |
 | `gcloud container clusters update` | `--enable-image-streaming` | REQUIRED FLAGS | Enable Image Streaming for the cluster, allowing nodes to stream container image data from Artifact Registry on demand to reduce container start times. |
 | `gcloud container clusters update` | `--enable-insecure-kubelet-readonly-port` | REQUIRED FLAGS | Enables the Kubelet's insecure read only port. |
@@ -2061,12 +2127,14 @@ NOTES
 | `gcloud container clusters update` | `--logging-variant=LOGGING_VARIANT` | REQUIRED FLAGS | Specifies the logging variant that will be deployed on all the nodes in the cluster. |
 | `gcloud container clusters update` | `--maintenance-window=START_TIME` | REQUIRED FLAGS | Set a time of day when you prefer maintenance to start on this cluster. |
 | `gcloud container clusters update` | `--network-performance-configs=[PROPERTY1=VALUE1,...]` | REQUIRED FLAGS | Configures network performance settings for the cluster. |
+| `gcloud container clusters update` | `--network-suite=NETWORK_SUITE` | REQUIRED FLAGS | Sets the networking suite tier for the cluster. |
 | `gcloud container clusters update` | `--node-creation-mode=NODE_CREATION_MODE` | REQUIRED FLAGS | Configures node creation mode for the cluster, either via kubelet or via control plane. |
 | `gcloud container clusters update` | `--node-locations=ZONE,[ZONE,...]` | REQUIRED FLAGS | The set of zones in which the specified node footprint should be replicated. |
 | `gcloud container clusters update` | `--notification-config=[pubsub=ENABLED\|DISABLED,pubsub-topic=TOPIC,...]` | REQUIRED FLAGS | The notification configuration of the cluster. |
 | `gcloud container clusters update` | `--patch-update=[PATCH_UPDATE]` | REQUIRED FLAGS | The patch update to use for the cluster. |
 | `gcloud container clusters update` | `--private-ipv6-google-access-type=PRIVATE_IPV6_GOOGLE_ACCESS_TYPE` | REQUIRED FLAGS | Sets the type of private access to Google services over IPv6. |
 | `gcloud container clusters update` | `--release-channel=CHANNEL` | REQUIRED FLAGS | Subscribe or unsubscribe this cluster to a release channel. |
+| `gcloud container clusters update` | `--remove-autopilot-cluster-policies=REMOVE_AUTOPILOT_CLUSTER_POLICIES` | REQUIRED FLAGS | Remove Autopilot cluster policies from the cluster. |
 | `gcloud container clusters update` | `--remove-autopilot-workload-policies=REMOVE_WORKLOAD_POLICIES` | REQUIRED FLAGS | Remove Autopilot workload policies from the cluster. |
 | `gcloud container clusters update` | `--remove-labels=[KEY,...]` | REQUIRED FLAGS | Labels to remove from the Google Cloud resources in use by the Kubernetes Engine cluster. |
 | `gcloud container clusters update` | `--remove-workload-policies=REMOVE_WORKLOAD_POLICIES` | REQUIRED FLAGS | Remove Autopilot workload policies from the cluster. |
@@ -2123,6 +2191,8 @@ NOTES
 | `gcloud container clusters update` | `--cluster-dns-scope=CLUSTER_DNS_SCOPE` | REQUIRED FLAGS | DNS scope for the Cloud DNS zone created - valid only with --cluster-dns=clouddns. |
 | `gcloud container clusters update` | `--additive-vpc-scope-dns-domain=ADDITIVE_VPC_SCOPE_DNS_DOMAIN` | REQUIRED FLAGS | The domain used in Additive VPC scope. |
 | `gcloud container clusters update` | `--disable-additive-vpc-scope` | REQUIRED FLAGS | Disables Additive VPC Scope. |
+| `gcloud container clusters update` | `--cluster-scale-to-zero-delay=DURATION` | REQUIRED FLAGS | Additional delay before the cluster is scaled to 0 nodes when there are no non-daemonset workloads (e.g. 1h, 10m). |
+| `gcloud container clusters update` | `--[no-]enable-cluster-scale-to-zero` | REQUIRED FLAGS | Enable cluster scale-to-zero for Standard clusters. |
 | `gcloud container clusters update` | `--dataplane-v2-observability-mode=DATAPLANE_V2_OBSERVABILITY_MODE` | REQUIRED FLAGS | (REMOVED) Select Advanced Datapath Observability mode for the cluster. |
 | `gcloud container clusters update` | `--disable-dataplane-v2-flow-observability` | REQUIRED FLAGS | Disables Advanced Datapath Observability. |
 | `gcloud container clusters update` | `--enable-dataplane-v2-flow-observability` | REQUIRED FLAGS | Enables Advanced Datapath Observability which allows for a real-time view into pod-to-pod traffic within your cluster. |
@@ -2199,11 +2269,11 @@ NOTES
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud container clusters update --enable-stackdriver-kubernetes`: "The --enable-stackdriver-kubernetes flag is deprecated and will be removed in an upcoming release. Please use --logging and --monitoring instead. For more information, please read: https://cloud.google.com/kubernetes-engine/docs/concepts/about-logs and https://cloud.google.com/kubernetes-engine/docs/how-to/configure-metrics."; `gcloud container clusters update --tier`: "The --tier flag is deprecated. More info: https://cloud.google.com/kubernetes-engine/docs/release-notes#September_02_2025."; `gcloud container clusters update --enable-binauthz`: "The --enable-binauthz flag is deprecated. Please use --binauthz-evaluation-mode instead."; `gcloud container clusters update --dataplane-v2-observability-mode`: "Flag --dataplane-v2-observability-mode has been removed."; `gcloud container clusters update --autoprovisioning-min-cpu-platform`: "The --autoprovisioning-min-cpu-platform flag is deprecated and will be removed in an upcoming release. More info: https://cloud.google.com/kubernetes-engine/docs/release-notes#March_08_2022"; `gcloud container clusters update --logging-service`: "The --logging-service flag is deprecated and will be removed in an upcoming release. Please use --logging instead. For more information, please read: https://cloud.google.com/kubernetes-engine/docs/concepts/about-logs."; `gcloud container clusters update --monitoring-service`: "The --monitoring-service flag is deprecated and will be removed in an upcoming release. Please use --monitoring instead. For more information, please read: https://cloud.google.com/kubernetes-engine/docs/how-to/configure-metrics.".
-- Corrected from the official docs (the help text above is verbatim): the `--autoprovisioning-standard-rollout-policy` description gives its examples as `--standard-rollout-policy=batch-node-count=3,batch-soak-duration=60s` and `--standard-rollout-policy=batch-percent=0.05,batch-soak-duration=180s`; for node auto-provisioning on this command the flag in the SYNOPSIS is `--autoprovisioning-standard-rollout-policy` (for example `--autoprovisioning-standard-rollout-policy=batch-node-count=3,batch-soak-duration=60s`). In addition, the `--node-locations` description of `gcloud container clusters update` says "if you specify --num-nodes=4 and choose two locations, 8 nodes will be created", but `--num-nodes` is not in this command's SYNOPSIS (gcloud 593.0.0: "unrecognized arguments: --num-nodes=4"); do not pass `--num-nodes` to `clusters update`.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud container clusters update --enable-stackdriver-kubernetes`: "The --enable-stackdriver-kubernetes flag is deprecated and will be removed in an upcoming release. Please use --logging and --monitoring instead. For more information, please read: https://cloud.google.com/kubernetes-engine/docs/concepts/about-logs and https://cloud.google.com/kubernetes-engine/docs/how-to/configure-metrics."; `gcloud container clusters update --tier`: "The --tier flag is deprecated. More info: https://cloud.google.com/kubernetes-engine/docs/release-notes#September_02_2025."; `gcloud container clusters update --enable-binauthz`: "The --enable-binauthz flag is deprecated. Please use --binauthz-evaluation-mode instead."; `gcloud container clusters update --dataplane-v2-observability-mode`: "Flag --dataplane-v2-observability-mode has been removed."; `gcloud container clusters update --autoprovisioning-min-cpu-platform`: "The --autoprovisioning-min-cpu-platform flag is deprecated and will be removed in an upcoming release. More info: https://cloud.google.com/kubernetes-engine/docs/release-notes#March_08_2022"; `gcloud container clusters update --logging-service`: "The --logging-service flag is deprecated and will be removed in an upcoming release. Please use --logging instead. For more information, please read: https://cloud.google.com/kubernetes-engine/docs/concepts/about-logs."; `gcloud container clusters update --monitoring-service`: "The --monitoring-service flag is deprecated and will be removed in an upcoming release. Please use --monitoring instead. For more information, please read: https://cloud.google.com/kubernetes-engine/docs/how-to/configure-metrics.".
+- Corrected from the official docs (the help text above is verbatim except the examples marked Adapted): the `--autoprovisioning-standard-rollout-policy` description gives its examples as `--standard-rollout-policy=batch-node-count=3,batch-soak-duration=60s` and `--standard-rollout-policy=batch-percent=0.05,batch-soak-duration=180s`; for node auto-provisioning on this command the flag in the SYNOPSIS is `--autoprovisioning-standard-rollout-policy` (for example `--autoprovisioning-standard-rollout-policy=batch-node-count=3,batch-soak-duration=60s`). In addition, the `--node-locations` description of `gcloud container clusters update` says "if you specify --num-nodes=4 and choose two locations, 8 nodes will be created", but `--num-nodes` is not in this command's SYNOPSIS (checked with gcloud 593.0.0: "unrecognized arguments: --num-nodes=4"); do not pass `--num-nodes` to `clusters update`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/clusters/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

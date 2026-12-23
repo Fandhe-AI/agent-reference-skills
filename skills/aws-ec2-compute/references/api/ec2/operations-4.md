@@ -720,7 +720,7 @@ Response (`CreateTransitGatewayMulticastDomainResult`):
 - HTTP: `POST /` with `Action=CreateTransitGatewayNetworkFunctionAttachment`
 - CLI: `aws ec2 create-transit-gateway-network-function-attachment`
 - boto3: `create_transit_gateway_network_function_attachment` (client `ec2`)
-- IAM actions: `ec2:CreateTags`
+- IAM actions: `ec2:CreateTags`, `ec2:CreateTransitGatewayNetworkFunctionAttachment`
 
 Request (`CreateTransitGatewayNetworkFunctionAttachmentRequest`):
 
@@ -1053,7 +1053,7 @@ Response (`CreateVerifiedAccessTrustProviderResult`):
 - HTTP: `POST /` with `Action=CreateVirtualEdgeNetworkGateway`
 - CLI: `aws ec2 create-virtual-edge-network-gateway`
 - boto3: `create_virtual_edge_network_gateway` (client `ec2`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ec2:CreateTags`
 
 Request (`CreateVirtualEdgeNetworkGatewayRequest`):
 
@@ -1133,7 +1133,7 @@ Example from the model (`smithy.api#examples` of `CreateVirtualEdgeNetworkGatewa
 - HTTP: `POST /` with `Action=CreateVirtualEdgeNetworkGatewayRouteTable`
 - CLI: `aws ec2 create-virtual-edge-network-gateway-route-table`
 - boto3: `create_virtual_edge_network_gateway_route_table` (client `ec2`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ec2:CreateTags`
 
 Request (`CreateVirtualEdgeNetworkGatewayRouteTableRequest`):
 
@@ -1158,7 +1158,7 @@ Response (`CreateVirtualEdgeNetworkGatewayRouteTableResult`):
 - HTTP: `POST /` with `Action=CreateVirtualEdgeNetworkGatewayRouteTableAssociation`
 - CLI: `aws ec2 create-virtual-edge-network-gateway-route-table-association`
 - boto3: `create_virtual_edge_network_gateway_route_table_association` (client `ec2`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ec2:CreateTags`
 
 Request (`CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest`):
 
@@ -1266,7 +1266,7 @@ Example from the model (`smithy.api#examples` of `CreateVirtualEdgeNetworkGatewa
 - HTTP: `POST /` with `Action=CreateVirtualEdgeNetworkRouteServerPeer`
 - CLI: `aws ec2 create-virtual-edge-network-route-server-peer`
 - boto3: `create_virtual_edge_network_route_server_peer` (client `ec2`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ec2:CreateTags`
 
 Request (`CreateVirtualEdgeNetworkRouteServerPeerRequest`):
 
@@ -1457,9 +1457,10 @@ Example from the model (`smithy.api#examples` of `CreateVpc`, lines 31506-31521 
 - Mentions deprecation: input members of the operation `CreateTransitGatewayMeteringPolicyEntry`: the model description of `SourceTransitGatewayAttachmentType` says "The type of the source transit gateway attachment for traffic matching. Note that the tgw-peering resource type has been deprecated. To configure metering policies for Connect, use the transport attachment type."; the model description of `DestinationTransitGatewayAttachmentType` says "The type of the destination transit gateway attachment for traffic matching. Note that the tgw-peering resource type has been deprecated. To configure metering policies for Connect, use the transport attachment type." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 5 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 5 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Interim update: the sections `CreateTransitGatewayNetworkFunctionAttachment`, `CreateVirtualEdgeNetworkGateway`, `CreateVirtualEdgeNetworkGatewayRouteTable`, `CreateVirtualEdgeNetworkGatewayRouteTableAssociation`, `CreateVirtualEdgeNetworkRouteServerPeer` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
 
 ## Related
 

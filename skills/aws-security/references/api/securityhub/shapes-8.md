@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json
 ---
 
 # AWS SecurityHub data types (securityhub) (part 8/9)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `securityhub`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json#L23390-L23403 (shape `ConfigurationPolicyAssociation`, lines 23390-23403 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json#L23509-L23522 (shape `ConfigurationPolicyAssociation`, lines 23509-23522 of the model file, verbatim):
 
 ```json
     "com.amazonaws.securityhub#ConfigurationPolicyAssociation": {
@@ -1370,7 +1370,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `AwsSecurityFindingFilters`: `SeverityProduct` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This filter is deprecated. Instead, use FindingProviderSeverityOriginal."); `SeverityNormalized` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This filter is deprecated. Instead, use SeverityLabel or FindingProviderFieldsSeverityLabel."); `ResourceAwsIamAccessKeyUserName` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This filter is deprecated. Instead, use ResourceAwsIamAccessKeyPrincipalName."); `Keyword` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "The Keyword property is deprecated.").
 - Mentions deprecation: members of the data type `AwsSecurityFindingFilters`: the model description of `WorkflowState` says "Note that this field is deprecated. To search for a finding based on its workflow status, use WorkflowStatus." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: members of the data type `UnprocessedSecurityControl`: the model description of `ErrorCode` says "The error code for the unprocessed security control. The NOT_FOUND value has been deprecated and replaced by the RESOURCE_NOT_FOUND value." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).

@@ -1,21 +1,21 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/continuum/service/2022-07-26/continuum-2022-07-26.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/continuum/service/2022-07-26/continuum-2022-07-26.json
 ---
 
-# AWS Continuum data types (continuum) (part 1/2)
+# AWS Continuum data types (continuum) (part 1/3)
 
 ## Signature / Usage
 
 Structures, unions, enums and errors referenced by the operations of `continuum`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/continuum/service/2022-07-26/continuum-2022-07-26.json#L8490-L8496 (shape `RemoveKubernetesClusterRole`, lines 8490-8496 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/continuum/service/2022-07-26/continuum-2022-07-26.json#L17895-L17901 (shape `RemoveKubernetesClusterRole`, lines 17895-17901 of the model file, verbatim):
 
 ```json
     "com.amazonaws.continuum#RemoveKubernetesClusterRole": {
       "type": "structure",
       "members": {},
       "traits": {
-        "smithy.api#documentation": "Empty marker selecting removal in KubernetesClusterRoleUpdate."
+        "smithy.api#documentation": "<p>The remove Kubernetes Cluster Role.</p>"
       }
     },
 ```
@@ -25,7 +25,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### AccessDeniedException
 
 - Kind: structure (error, client, HTTP 403)
-- The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
+- You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -41,7 +41,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `name` | string | yes | length 1..512 | The package name. |
 | `version` | string | no | length 1..256 | The affected version. |
 | `fixedInVersion` | string | no | length 1..256 | The earliest version that resolves the issue, when one is known. |
-| `packageManager` | string | no | length 1..128 | The ecosystem supplying the package. |
+| `packageManager` | string | no | length 1..128 | The package Manager. |
 
 ### ArtifactHttpMethod
 
@@ -61,67 +61,67 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### AssociatedCollector
 
 - Kind: structure
-- One Collector associated with an Environment.
+- The associated Collector.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `collectorId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The unique identifier of the associated Collector. |
-| `collectorArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:collectors/[a-z0-9]+$` | The ARN of the associated Collector. The account and Region encoded in this ARN identify cross-account and cross-Region associations. |
+| `collectorId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The identifier of the collector. |
+| `collectorArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:collectors/[a-z0-9]+$` | The Amazon Resource Name (ARN) of the collector. |
 
 ### AssociatedEnvironment
 
 - Kind: structure
-- A summary of one Environment associated with a Collector. This shape intentionally remains distinct from EnvironmentSummary so the two list operations can evolve independently.
+- The associated Environment.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `environmentId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The unique identifier of the associated Environment. |
-| `environmentArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:environments/[a-z0-9]+$` | The ARN of the associated Environment. The account encoded in this ARN identifies cross-account associations; association mutations require its Region to match the Collector's Region. |
-| `name` | string | yes | length 1..255; pattern `^[a-zA-Z0-9][a-zA-Z0-9 _.\-]{0,254}$` | The customer-visible name of the associated Environment. |
-| `status` | [EnvironmentStatus](shapes-1.md#environmentstatus) | yes |  | The current operational status of the associated Environment. |
-| `createdAt` | timestamp | yes |  | The timestamp when the associated Environment was created. |
+| `environmentId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The identifier of the environment. |
+| `environmentArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:environments/[a-z0-9]+$` | The Amazon Resource Name (ARN) of the environment. |
+| `name` | string | yes | length 1..255; pattern `^[a-zA-Z0-9][a-zA-Z0-9 _.\-]{0,254}$` | The name of the resource. |
+| `status` | [EnvironmentStatus](shapes-1.md#environmentstatus) | yes |  | The current status of the resource. |
+| `createdAt` | timestamp | yes |  | The timestamp when the resource was created. |
 
 ### CodeConfigurationDetails
 
 - Kind: structure
-- Code-specific environment properties. GetEnvironment returns the source and operating policy; UpdateEnvironment returns Collector details and the latest scan.
+- The code Configuration Details.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `collectorDetails` | [CollectorDetails](shapes-1.md#collectordetails) | no |  | Collector data access configuration. Omitted when no Collector data access role is configured. |
-| `sourceConfiguration` | [EnvironmentSourceConfiguration](shapes-1.md#environmentsourceconfiguration) | no |  | Sources in the shape accepted by CreateEnvironment and UpdateEnvironment. |
-| `environmentConfiguration` | [EnvironmentConfiguration](shapes-1.md#environmentconfiguration) | no |  | Operating policy in the shape accepted by CreateEnvironment and UpdateEnvironment. |
-| `latestScan` | [CodeScanSummary](shapes-1.md#codescansummary) | no |  | The newest scan requested for this environment, if one exists. |
+| `collectorDetails` | [CollectorDetails](shapes-1.md#collectordetails) | no |  | Collector data access configuration returned for an environment. |
+| `sourceConfiguration` | [EnvironmentSourceConfiguration](shapes-1.md#environmentsourceconfiguration) | no |  | GA source configuration for code and customer-authored context. |
+| `environmentConfiguration` | [EnvironmentConfiguration](shapes-1.md#environmentconfiguration) | no |  | Environment-level operating policy. |
+| `latestScan` | [CodeScanSummary](shapes-1.md#codescansummary) | no |  | The latest Scan. |
 
 ### CodeScanData
 
 - Kind: structure
-- Complete customer-visible data for one environment scan. Kept distinct from CodeScanSummary so GetCodeScan can grow independently of ListCodeScans without changing its response contract.
+- The code Scan Data.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `scanRunId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The unique scan identifier. |
-| `status` | [ScanStatus](shapes-1.md#scanstatus) | yes |  | Current customer-visible status. |
-| `origin` | [ScanOrigin](shapes-1.md#scanorigin) | yes |  | Why the scan was created. Always present. |
-| `createdAt` | timestamp | yes |  | Time at which Continuum accepted the scan request. |
-| `completedAt` | timestamp | no |  | Time at which a terminal result was recorded. |
-| `failureMessage` | string | no | length 1..1024 | Failure detail present for unsuccessful scans. |
-| `failureStage` | [ScanFailureStage](shapes-1.md#scanfailurestage) | no |  | Phase this scan failed in. Present only when `status` is FAILED, and absent for a scan that failed before this field existed. |
+| `scanRunId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The identifier of the scan Run. |
+| `status` | [ScanStatus](shapes-1.md#scanstatus) | yes |  | The current status of the resource. |
+| `origin` | [ScanOrigin](shapes-1.md#scanorigin) | yes |  | The origin. |
+| `createdAt` | timestamp | yes |  | The timestamp when the resource was created. |
+| `completedAt` | timestamp | no |  | The completed At. |
+| `failureMessage` | string | no | length 1..1024 | The failure Message. |
+| `failureStage` | [ScanFailureStage](shapes-1.md#scanfailurestage) | no |  | The failure Stage. |
 
 ### CodeScanSummary
 
 - Kind: structure
-- Customer-visible summary of one environment scan.
+- The code Scan Summary.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `scanRunId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The unique scan identifier. |
-| `status` | [ScanStatus](shapes-1.md#scanstatus) | yes |  | Current customer-visible status. |
-| `origin` | [ScanOrigin](shapes-1.md#scanorigin) | yes |  | Why the scan was created. Always present. |
-| `createdAt` | timestamp | yes |  | Time at which Continuum accepted the scan request. |
-| `completedAt` | timestamp | no |  | Time at which a terminal result was recorded. |
-| `failureMessage` | string | no | length 1..1024 | Failure detail present for unsuccessful scans. |
-| `failureStage` | [ScanFailureStage](shapes-1.md#scanfailurestage) | no |  | Phase this scan failed in. Present only when `status` is FAILED, and absent for a scan that failed before this field existed. |
+| `scanRunId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The identifier of the scan Run. |
+| `status` | [ScanStatus](shapes-1.md#scanstatus) | yes |  | The current status of the resource. |
+| `origin` | [ScanOrigin](shapes-1.md#scanorigin) | yes |  | The origin. |
+| `createdAt` | timestamp | yes |  | The timestamp when the resource was created. |
+| `completedAt` | timestamp | no |  | The completed At. |
+| `failureMessage` | string | no | length 1..1024 | The failure Message. |
+| `failureStage` | [ScanFailureStage](shapes-1.md#scanfailurestage) | no |  | The failure Stage. |
 
 ### CollectorDetails
 
@@ -130,7 +130,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `collectorDataAccessRoleArn` | string | no | length 1..1011; pattern `^arn:[a-z0-9-]+:iam::[0-9]{12}:role/[a-zA-Z0-9_+=,.@/-]+$` | IAM role that Continuum assumes to authorize its access to associated Collector inventory. Required for nonempty Collector inventory resolution, in the same account or across accounts. This is independent from any S3 source role. |
+| `collectorDataAccessRoleArn` | string | no | length 1..1011; pattern `^arn:[a-z0-9-]+:iam::[0-9]{12}:role/[a-zA-Z0-9_+=,.@/-]+$` | The Amazon Resource Name (ARN) of the collector Data Access Role. |
 
 ### CollectorStatus
 
@@ -145,15 +145,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### CollectorSummary
 
 - Kind: structure
-- A summary of a Collector returned in list responses.
+- The collector Summary.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `collectorId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The unique identifier of the Collector. |
-| `collectorArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:collectors/[a-z0-9]+$` | The ARN of the Collector. |
-| `type` | [CollectorType](shapes-1.md#collectortype) | yes |  | The source collected by this Collector. |
-| `status` | [CollectorStatus](shapes-1.md#collectorstatus) | yes |  | The current lifecycle status. |
-| `createdAt` | timestamp | yes |  | The timestamp when the Collector was created. |
+| `collectorId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The identifier of the collector. |
+| `collectorArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:collectors/[a-z0-9]+$` | The Amazon Resource Name (ARN) of the collector. |
+| `type` | [CollectorType](shapes-1.md#collectortype) | yes |  | The type. |
+| `status` | [CollectorStatus](shapes-1.md#collectorstatus) | yes |  | The current status of the resource. |
+| `createdAt` | timestamp | yes |  | The timestamp when the resource was created. |
 
 ### CollectorType
 
@@ -167,35 +167,36 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ConflictException
 
 - Kind: structure (error, client, HTTP 409)
-- The request could not be completed due to a conflict with the current state of the resource.
+- The request conflicts with the current state of the resource. Check the state of the resource and try again.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `message` | string | yes |  | Description of the conflict. |
+| `message` | string | yes |  | Error description. |
 
 ### CreateCodeConfiguration
 
 - Kind: structure
-- Source and operating-policy settings for a new code environment.
+- The create Code Configuration.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `sourceConfiguration` | [EnvironmentSourceConfiguration](shapes-1.md#environmentsourceconfiguration) | no |  | Source configuration for the environment. |
+| `sourceConfiguration` | [EnvironmentSourceConfiguration](shapes-1.md#environmentsourceconfiguration) | no |  | GA source configuration for code and customer-authored context. |
 | `environmentConfiguration` | [EnvironmentConfiguration](shapes-1.md#environmentconfiguration) | no |  | Environment-level operating policy. |
 
 ### CreateEnvironmentConfiguration
 
 - Kind: structure
-- Type-specific configuration for a new environment. Omission creates a code environment with the default operating policy and no sources.
+- The create Environment Configuration.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `codeConfiguration` | [CreateCodeConfiguration](shapes-1.md#createcodeconfiguration) | no |  | Configuration for a code-scanning environment. |
+| `codeConfiguration` | [CreateCodeConfiguration](shapes-1.md#createcodeconfiguration) | no |  | The code Configuration. |
+| `pentestConfiguration` | [PentestConfigurationInput](shapes-2.md#pentestconfigurationinput) | no |  | Configuration for pentesting. An empty object is rejected. |
 
 ### DeliveryReason
 
 - Kind: enum
-- Cause of a PATCH delivery's current state; used only by DeliveryState.reason. These are outcomes of one delivery lifecycle, not shared operation error enums. The two existing skip-code wire values are retained for compatibility.
+- Cause of a PATCH delivery's current state. Stored on DeliveryState.reason and summarized on IssuePatchDelivery for failed and skipped deliveries. These are outcomes of one delivery lifecycle, not shared operation error enums. The two existing skip-code wire values are retained for compatibility.
 
 | Value | Description |
 |---|---|
@@ -263,7 +264,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `MISSING_SOURCE_TARGET` |  |
 | `PATCH_NOT_APPLICABLE` | A hunk does not match the exact pinned file bytes it was generated against. |
 | `PATCH_STORAGE_IDENTITY_MISSING` |  |
-| `PATCH_UNSUPPORTED` | Rename, mode change, binary content, workflow file or unsafe path. |
+| `PATCH_UNSUPPORTED` | Rename, mode change, binary content, workflow file, unsafe path, or a symlink or submodule at a patched path. |
 | `PUBLICATION_OUTCOME_UNKNOWN_AFTER_RETRY_LIMIT` |  |
 | `PUBLISHER_DEADLINE_EXCEEDED` |  |
 | `RESULT_COMPLETED_MANIFEST_MISMATCH` |  |
@@ -280,6 +281,22 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `UNSUPPORTED_ENVIRONMENT_SCHEMA` |  |
 | `github_destination_not_enabled` |  |
 | `patch_creation_policy_disabled` |  |
+| `GITHUB_ACCESS_LOST` | Continuum's GitHub App installation no longer has access to the repository. |
+| `GITHUB_INSTALLATION_NOT_FOUND` | Miyu reported that the GitHub App installation no longer exists. |
+| `GITLAB_ACCESS_DENIED` |  |
+| `GITLAB_BASE_NOT_FOUND` |  |
+| `GITLAB_BRANCH_CONFLICT` |  |
+| `GITLAB_BRANCH_PROTECTED` | A protected-branch rule of the project covers the delivery branch, whose pipelines would get protected CI/CD variables and runners. |
+| `GITLAB_NOT_FOUND` |  |
+| `GITLAB_PROJECT_CHANGED` |  |
+| `GITLAB_PROJECT_NOT_FOUND` |  |
+| `GITLAB_RATE_LIMITED` |  |
+| `GITLAB_REQUEST_FAILED` |  |
+| `GITLAB_REQUEST_REJECTED` |  |
+| `GITLAB_RESPONSE_INVALID` |  |
+| `INVALID_GITLAB_PROVENANCE` |  |
+| `gitlab_destination_not_enabled` |  |
+| `GITHUB_BRANCH_CREATION_REFUSED` | GitHub refused to create the branch used to deliver the patch. |
 
 ### DeliveryStatus
 
@@ -296,12 +313,13 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### DestinationTarget
 
 - Kind: union
-- Identity only. Future providers may add union members without duplicating state.
+- The destination Target.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `s3` | [S3Target](shapes-1.md#s3target) | no |  | The S3 object the patch is delivered to. |
-| `github` | [GitHubTarget](shapes-1.md#githubtarget) | no |  | The GitHub repository the patch is delivered to, including the pull request once it is opened. |
+| `s3` | [S3Target](shapes-1.md#s3target) | no |  | The s3. |
+| `github` | [GitHubTarget](shapes-1.md#githubtarget) | no |  | The github. |
+| `gitlab` | [GitLabTarget](shapes-2.md#gitlabtarget) | no |  | The GitLab project the patch is delivered to, including the merge request once it is opened. |
 
 ### EnvironmentConfiguration
 
@@ -311,30 +329,33 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `network` | [EnvironmentNetworkConfiguration](shapes-1.md#environmentnetworkconfiguration) | no |  | Network policy for agent execution. |
-| `scanFrequency` | string | no | length 3..64; pattern `^P([0-9]+Y([0-9]+M)?([0-9]+D)?(T([0-9]+H([0-9]+M)?([0-9]+S)?\|[0-9]+M([0-9]+S)?\|[0-9]+S))?\|[0-9]+M([0-9]+D)?(T([0-9]+H([0-9]+M)?([0-9]+S)?\|[0-9]+M([0-9]+S)?\|[0-9]+S))?\|[0-9]+D(T([0-9]+H([0-9]+M)?([0-9]+S)?\|[0-9]+M([0-9]+S)?\|[0-9]+S))?\|T([0-9]+H([0-9]+M)?([0-9]+S)?\|[0-9]+M([0-9]+S)?\|[0-9]+S))$` | Recurring scan interval: P1D (1 day), P2D (2 days), or P7D (7 days). PT0H disables recurring scans. Defaults to P1D when creating an environment. |
-| `patchCreationPolicy` | [PatchCreationPolicy](shapes-1.md#patchcreationpolicy) | no |  | Whether Continuum creates a patch for a proposed remediation. Defaults to DISABLED. |
+| `scanFrequency` | string | no | length 3..64; pattern `^P([0-9]+Y([0-9]+M)?([0-9]+D)?(T([0-9]+H([0-9]+M)?([0-9]+S)?\|[0-9]+M([0-9]+S)?\|[0-9]+S))?\|[0-9]+M([0-9]+D)?(T([0-9]+H([0-9]+M)?([0-9]+S)?\|[0-9]+M([0-9]+S)?\|[0-9]+S))?\|[0-9]+D(T([0-9]+H([0-9]+M)?([0-9]+S)?\|[0-9]+M([0-9]+S)?\|[0-9]+S))?\|T([0-9]+H([0-9]+M)?([0-9]+S)?\|[0-9]+M([0-9]+S)?\|[0-9]+S))$` | The scan Frequency. |
+| `patchCreationPolicy` | [PatchCreationPolicy](shapes-1.md#patchcreationpolicy) | no |  | The patch Creation Policy. |
+| `focusMode` | [FocusMode](shapes-2.md#focusmode) | no |  | Which findings Continuum pursues, by the severity reported when the finding is created. Defaults to COMPREHENSIVE. |
+| `issueBudget` | [IssueBudget](shapes-2.md#issuebudget) | no |  | Caps the new issues each scan may start. Absent, or maxIssuesPerScan 0, means no cap. A change takes effect at the next scan. |
 
 ### EnvironmentConfigurationDetails
 
 - Kind: structure
-- Type-specific configuration and state returned by GetEnvironment and UpdateEnvironment.
+- The environment Configuration Details.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `codeConfiguration` | [CodeConfigurationDetails](shapes-1.md#codeconfigurationdetails) | no |  | Configuration and scan state for a code-scanning environment. |
+| `codeConfiguration` | [CodeConfigurationDetails](shapes-1.md#codeconfigurationdetails) | no |  | The code Configuration. |
+| `pentestConfiguration` | [PentestConfigurationDetails](shapes-2.md#pentestconfigurationdetails) | no |  | The environment's pentest configuration. Omitted when the environment has no pentest configuration. |
 
 ### EnvironmentListEntry
 
 - Kind: structure
-- Summary of an environment returned in list responses.
+- The environment List Entry.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `environmentId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The unique identifier of the environment. |
-| `environmentArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:environments/[a-z0-9]+$` | The ARN of the environment. |
-| `name` | string | yes | length 1..255; pattern `^[a-zA-Z0-9][a-zA-Z0-9 _.\-]{0,254}$` | The customer-visible name of the environment. |
-| `status` | [EnvironmentStatus](shapes-1.md#environmentstatus) | yes |  | The current operational status of the environment. |
-| `createdAt` | timestamp | yes |  | The timestamp when the environment was created. Preserve the existing EnvironmentSummary.createdAt date-time wire format. |
+| `environmentId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The identifier of the environment. |
+| `environmentArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:environments/[a-z0-9]+$` | The Amazon Resource Name (ARN) of the environment. |
+| `name` | string | yes | length 1..255; pattern `^[a-zA-Z0-9][a-zA-Z0-9 _.\-]{0,254}$` | The name of the resource. |
+| `status` | [EnvironmentStatus](shapes-1.md#environmentstatus) | yes |  | The current status of the resource. |
+| `createdAt` | timestamp | yes |  | The timestamp when the resource was created. |
 
 ### EnvironmentNetworkConfiguration
 
@@ -343,7 +364,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `allowedDomains` | list<string> | no | length 1..50 | Domains that an environment's agent execution may contact. |
+| `allowedDomains` | list<string> | no | length 1..50 | The allowed Domains. |
 
 ### EnvironmentRepositorySource
 
@@ -352,9 +373,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `integrationId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | Integration that provides the selected repository. |
-| `repository` | string | yes | length 1..255; pattern `^[a-zA-Z0-9_\-\.]+/[a-zA-Z0-9_\-\.]+$` | Repository selected from that integration in owner/repository form. |
-| `defaultBranch` | string | no | length 1..255 | Branch used when a scan does not choose a more specific revision. |
+| `integrationId` | string | yes | length 1..64; pattern `^[a-z0-9-]+$` | Integration that provides the selected repository. |
+| `repository` | string | yes | length 1..1024; pattern `^[a-zA-Z0-9_\-\.]+(/[a-zA-Z0-9_\-\.]+)+$` | The repository. |
+| `defaultBranch` | string | no | length 1..255 | The default Branch. |
 
 ### EnvironmentS3IntegrationSource
 
@@ -363,9 +384,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `integrationId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | Identifier of an S3 integration in the caller's account. The integration supplies the bucket, the read role, and the external ID Continuum uses to read the prefixes. |
-| `codePrefix` | string | no | length 1..1024; pattern `^.*/$` | Prefix containing source code. Defaults to code/ when omitted. |
-| `contextPrefix` | string | no | length 1..1024; pattern `^.*/$` | Prefix containing customer-authored context. Defaults to context/ when omitted. |
+| `integrationId` | string | yes | length 1..64; pattern `^[a-z0-9-]+$` | Identifier of an S3 integration in the caller's account. The integration supplies the bucket, the read role, and the external ID Continuum uses to read the prefixes. |
+| `codePrefix` | string | no | length 1..1024; pattern `^.*/$` | The code Prefix. |
+| `contextPrefix` | string | no | length 1..1024; pattern `^.*/$` | The context Prefix. |
 
 ### EnvironmentSourceConfiguration
 
@@ -374,8 +395,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `s3Sources` | list<[EnvironmentS3IntegrationSource](shapes-1.md#environments3integrationsource)> | no | length 1..1 | S3 sources backed by previously-created S3 integrations. |
-| `repositorySources` | list<[EnvironmentRepositorySource](shapes-1.md#environmentrepositorysource)> | no | length 1..100 | Explicit repository selections from previously-created integrations. |
+| `s3Sources` | list<[EnvironmentS3IntegrationSource](shapes-1.md#environments3integrationsource)> | no | length 1..1 | The s3 Sources. |
+| `repositorySources` | list<[EnvironmentRepositorySource](shapes-1.md#environmentrepositorysource)> | no | length 1..100 | The repository Sources. |
 
 ### EnvironmentStatus
 
@@ -431,9 +452,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `uid` | string | no | length 1..512 |  |
-| `name` | string | no | length 1..512 |  |
-| `description` | string | no | length 1..65536 |  |
+| `uid` | string | no | length 1..512 | The identifier of the uid. |
+| `name` | string | no | length 1..512 | The name of the resource. |
+| `description` | string | no | length 1..65536 | The description. |
 
 ### FindingDiscardReason
 
@@ -460,9 +481,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `file` | string | no | length 1..4096 | The file the evidence was found in. |
-| `line` | integer | no |  | The 1-indexed line, when known. |
-| `snippet` | string | no | length 1..32768 | The cited excerpt. |
+| `file` | string | no | length 1..4096 | The file. |
+| `line` | integer | no |  | The line. |
+| `snippet` | string | no | length 1..32768 | The snippet. |
 
 ### FindingLocation
 
@@ -471,9 +492,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `filePath` | string | no | length 1..4096 | Repository-relative path. |
-| `startLine` | integer | no |  | 1-indexed first line of the affected range. |
-| `endLine` | integer | no |  | 1-indexed last line, when the producer reported a range. |
+| `filePath` | string | no | length 1..4096 | The file Path. |
+| `startLine` | integer | no |  | The start Line. |
+| `endLine` | integer | no |  | The end Line. |
 
 ### FindingOcsfClass
 
@@ -492,18 +513,18 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `application` | string | no | length 1..512 | The application the posture was assessed against. |
-| `applicationUid` | string | no | length 1..512 |  |
-| `applicationVersion` | string | no | length 1..512 |  |
-| `control` | string | no | length 1..512 | The control assessed, and the producer's description of it. |
-| `description` | string | no | length 1..65536 |  |
-| `standards` | list<string> | no | length 0..256 | Standards and requirements the control maps to. |
-| `requirements` | list<string> | no | length 0..256 |  |
-| `checks` | list<[FindingComplianceCheck](shapes-1.md#findingcompliancecheck)> | no | length 0..256 | The individual checks performed. |
-| `status` | string | no | length 1..512 | The producer's compliance status, and the enum value behind it. |
-| `statusId` | integer | no |  | The producer's numeric enum value for `status`. |
-| `remediation` | string | no | length 1..65536 |  |
-| `remediationReferences` | list<string> | no | length 0..256 |  |
+| `application` | string | no | length 1..512 | The application. |
+| `applicationUid` | string | no | length 1..512 | The identifier of the application Uid. |
+| `applicationVersion` | string | no | length 1..512 | The application Version. |
+| `control` | string | no | length 1..512 | The control. |
+| `description` | string | no | length 1..65536 | The description. |
+| `standards` | list<string> | no | length 0..256 | The standards. |
+| `requirements` | list<string> | no | length 0..256 | The requirements. |
+| `checks` | list<[FindingComplianceCheck](shapes-1.md#findingcompliancecheck)> | no | length 0..256 | The checks. |
+| `status` | string | no | length 1..512 | The current status of the resource. |
+| `statusId` | integer | no |  | The identifier of the status. |
+| `remediation` | string | no | length 1..65536 | The remediation. |
+| `remediationReferences` | list<string> | no | length 0..256 | The remediation References. |
 
 ### FindingResource
 
@@ -512,10 +533,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `uid` | string | no | length 1..2048 |  |
-| `name` | string | no | length 1..512 |  |
-| `type` | string | no | length 1..512 |  |
-| `region` | string | no | length 1..512 |  |
+| `uid` | string | no | length 1..2048 | The identifier of the uid. |
+| `name` | string | no | length 1..512 | The name of the resource. |
+| `type` | string | no | length 1..512 | The type. |
+| `region` | string | no | length 1..512 | The region. |
 
 ### FindingSeverityAdjustment
 
@@ -550,7 +571,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### FindingStatus
 
 - Kind: enum
-- The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states -- a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.
+- The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that. Clients must tolerate status values added in the future.
 
 | Value | Description |
 |---|---|
@@ -558,35 +579,38 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `VALIDATING` | Continuum is actively checking exploitability. |
 | `CONFIRMED` | The finding has been confirmed as real and actionable. |
 | `DISCARDED` | The finding is not actionable (false positive, not applicable, or customer-discarded). |
+| `NOT_PURSUED` | The environment's focus mode excluded the finding's reported severity when it was created, so Continuum did not pursue it: no issue is created and no exploitability validation, severity scoring or remediation runs. The finding remains readable with the severity its producer assigned. A later focus mode change does not revisit it. |
 
 ### FindingSummary
 
 - Kind: structure
-- A summary of a finding returned in list responses. Shares FindingLifecycleFields with the read operations so the list and get projections cannot drift. Carries a lean content subset -- fetch the finding for its full contents.
+- A summary of a finding returned in list responses. Shares FindingLifecycleFields with the read operations so the list and get projections cannot drift. Carries a lean content subset — fetch the finding for its full contents.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `findingId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The unique identifier of the finding. |
-| `findingArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:environments/[a-z0-9]+/code-findings/[a-z0-9]+$` | The ARN of the finding. |
-| `environmentId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The environment that owns the finding. |
-| `source` | string | yes | length 1..256 | The system that produced the finding. |
-| `sourceFindingId` | string | yes | length 1..1024 | The producer's own identifier for the finding. |
-| `reportedAt` | timestamp | yes |  | When the producer reported the finding -- its own clock, which is not Continuum's ingestion time. `createdAt` is when Continuum accepted it; these are genuinely different instants and a reader usually wants this one. For CreateCodeFinding, this is the submitted OCSF document's own top-level `time`. For findings Continuum's scanner produces, it is the finding's own creation time. Continuum does not validate it for plausibility: a producer's value is echoed as given, so a `timestamp` here asserts the unit and format, not that the instant is genuine. |
-| `status` | [FindingStatus](shapes-1.md#findingstatus) | yes |  | The current lifecycle status of the finding. |
-| `statusUpdatedAt` | timestamp | yes |  | The timestamp when the status last transitioned. |
-| `createdAt` | timestamp | yes |  | The timestamp when the finding was ingested. |
-| `scanRunId` | string | no | length 1..64; pattern `^[a-z0-9]+$` | The scan that produced the finding, when it came from one. For a finding Continuum's scanner produced, this is the Continuum scan run (see GetCodeScan). For a finding submitted with CreateCodeFinding, it is the OCSF document's `metadata.correlation_uid`, when that value is a valid ScanRunId. Absent when the finding did not come from a scan. |
-| `statusMessage` | string | no | length 1..1024 | Human-readable context about the current status. |
-| `discardReason` | [FindingDiscardReason](shapes-1.md#findingdiscardreason) | no |  | Why the finding was not escalated. Present only when status is DISCARDED. |
-| `discardReasoning` | string | no | length 1..1024 | Customer-facing explanation accompanying `discardReason`. |
-| `duplicateOfIssueId` | string | no | length 1..64; pattern `^[a-z0-9]+$` | The existing issue this finding duplicates. Present only for the DUPLICATE_OF\_\* discard reasons. |
-| `createdIssueId` | string | no | length 1..64; pattern `^[a-z0-9]+$` | The issue Continuum created from this finding. |
-| `completedAt` | timestamp | no |  | When processing finished, whether by creating an issue or discarding. Absent while the finding is still in flight. |
-| `type` | [FindingType](shapes-1.md#findingtype) | yes |  | What kind of finding this is. |
-| `title` | string | yes | length 1..2048 | The producer's title for the finding. |
-| `severity` | [FindingSeverityId](shapes-1.md#findingseverityid) | yes |  | The finding's severity. |
-| `category` | string | no | length 1..512 | The producer's vulnerability category. |
-| `filePath` | string | no | length 1..4096 | The file the finding is about, when it has a code location. |
+| `findingId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The identifier of the finding. |
+| `findingArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:environments/[a-z0-9]+/code-findings/[a-z0-9]+$` | The Amazon Resource Name (ARN) of the finding. |
+| `environmentId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The identifier of the environment. |
+| `source` | string | yes | length 1..256 | The source. |
+| `sourceFindingId` | string | yes | length 1..1024 | The identifier of the source Finding. |
+| `reportedAt` | timestamp | yes |  | The reported At. |
+| `status` | [FindingStatus](shapes-1.md#findingstatus) | yes |  | The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that. |
+| `statusUpdatedAt` | timestamp | yes |  | The status Updated At. |
+| `createdAt` | timestamp | yes |  | The timestamp when the resource was created. |
+| `scanRunId` | string | no | length 1..64; pattern `^[a-z0-9]+$` | The identifier of the scan Run. |
+| `statusMessage` | string | no | length 1..1024 | The status Message. |
+| `discardReason` | [FindingDiscardReason](shapes-1.md#findingdiscardreason) | no |  | Why a finding was not escalated into an issue. Present only when status is DISCARDED. |
+| `discardReasoning` | string | no | length 1..1024 | The discard Reasoning. |
+| `duplicateOfIssueId` | string | no | length 1..64; pattern `^[a-z0-9]+$` | The identifier of the duplicate Of Issue. |
+| `createdIssueId` | string | no | length 1..64; pattern `^[a-z0-9]+$` | The identifier of the created Issue. |
+| `completedAt` | timestamp | no |  | The completed At. |
+| `sourceRepository` | [CodeSourceRepository](shapes-2.md#codesourcerepository) | no |  | The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance. |
+| `type` | [FindingType](shapes-1.md#findingtype) | yes |  | What kind of finding this is, and who produced it. |
+| `title` | string | yes | length 1..2048 | The title. |
+| `severity` | [FindingSeverityId](shapes-1.md#findingseverityid) | yes |  | The severity. |
+| `category` | string | no | length 1..512 | The category. |
+| `filePath` | string | no | length 1..4096 | The file Path. |
+| `notPursuedReason` | [NotPursuedReason](shapes-2.md#notpursuedreason) | no |  | May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are listed when not pursued, so in practice FOCUS_MODE. |
 
 ### FindingType
 
@@ -601,18 +625,18 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### FindingValidation
 
 - Kind: structure
-- A validator's assessment of a finding. Present only when validation actually ran -- absent for finding types that are ingested untested, rather than reporting a verdict Continuum did not reach.
+- A validator's assessment of a finding. Present only when validation actually ran — absent for finding types that are ingested untested, rather than reporting a verdict Continuum did not reach.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `verdict` | [FindingVerdict](shapes-1.md#findingverdict) | yes |  | The validator's conclusion. |
-| `blockingReason` | [FindingBlockingReason](shapes-1.md#findingblockingreason) | no |  | Why the validator reached that verdict. |
-| `confidence` | double | no |  | The validator's confidence, from 0.0 to 1.0 inclusive. Advisory: it does not drive Continuum's own routing decisions. The range is enforced server-side, not by a @range trait -- the smithy-rs server SDK does not support range constraints on double shapes (smithy-rs#2007). |
-| `rationale` | string | no | length 1..65536 | The validator's reasoning. |
-| `severityAdjustment` | [FindingSeverityAdjustment](shapes-1.md#findingseverityadjustment) | no |  | The validator's severity conclusion. |
-| `mitigatingControls` | list<string> | no | length 0..256 | Controls the validator found that reduce exploitability. |
-| `preconditions` | list<string> | no | length 0..256 | Conditions exploitation depends on, which bound the severity. |
-| `evidence` | list<[FindingEvidence](shapes-1.md#findingevidence)> | no | length 0..64 | Code citations supporting the verdict. |
+| `verdict` | [FindingVerdict](shapes-1.md#findingverdict) | yes |  | A validator's conclusion about whether a finding is real. |
+| `blockingReason` | [FindingBlockingReason](shapes-1.md#findingblockingreason) | no |  | Why a validator rejected a finding. NONE accompanies a true positive. |
+| `confidence` | double | no |  | The confidence. |
+| `rationale` | string | no | length 1..65536 | The rationale. |
+| `severityAdjustment` | [FindingSeverityAdjustment](shapes-1.md#findingseverityadjustment) | no |  | A validator's severity conclusion. UNCHANGED means the producer's reported severity stands. |
+| `mitigatingControls` | list<string> | no | length 0..256 | The mitigating Controls. |
+| `preconditions` | list<string> | no | length 0..256 | The preconditions. |
+| `evidence` | list<[FindingEvidence](shapes-1.md#findingevidence)> | no | length 0..64 | The evidence. |
 
 ### FindingVerdict
 
@@ -633,21 +657,21 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `title` | string | no | length 1..2048 |  |
-| `description` | string | no | length 1..65536 |  |
-| `cweId` | string | no | length 1..64 | Primary CWE for this vulnerability, e.g. "CWE-89". |
-| `cweCaption` | string | no | length 1..512 | The producer's human-readable caption for `cweId`. |
-| `additionalCweIds` | list<string> | no | length 0..64 | Further CWEs the producer attributed to this same vulnerability. |
-| `cveId` | string | no | length 1..64 |  |
-| `cvssBaseScore` | double | no |  | The CVSS base score for `cveId`, when the producer supplies one, from 0.0 to 10.0. |
-| `fixCoverage` | string | no | length 1..512 | The producer's description of how completely a fix is available. |
-| `fixCoverageId` | integer | no |  | The producer's enum value behind `fixCoverage`. |
-| `locations` | list<[FindingLocation](shapes-1.md#findinglocation)> | no | length 0..64 | Every location this vulnerability was reported at. |
-| `remediation` | string | no | length 1..65536 |  |
-| `remediationReferences` | list<string> | no | length 0..256 |  |
-| `code` | string | no | length 1..32768 | The vulnerable fragment, when the producer supplied one. |
-| `details` | string | no | length 1..65536 | The producer's extended analysis for this vulnerability. |
-| `affectedPackages` | list<[AffectedPackage](shapes-1.md#affectedpackage)> | no | length 0..256 |  |
+| `title` | string | no | length 1..2048 | The title. |
+| `description` | string | no | length 1..65536 | The description. |
+| `cweId` | string | no | length 1..64 | The identifier of the cwe. |
+| `cweCaption` | string | no | length 1..512 | The cwe Caption. |
+| `additionalCweIds` | list<string> | no | length 0..64 | The additional Cwe Ids. |
+| `cveId` | string | no | length 1..64 | The identifier of the cve. |
+| `cvssBaseScore` | double | no |  | The cvss Base Score. |
+| `fixCoverage` | string | no | length 1..512 | The fix Coverage. |
+| `fixCoverageId` | integer | no |  | The identifier of the fix Coverage. |
+| `locations` | list<[FindingLocation](shapes-1.md#findinglocation)> | no | length 0..64 | The locations. |
+| `remediation` | string | no | length 1..65536 | The remediation. |
+| `remediationReferences` | list<string> | no | length 0..256 | The remediation References. |
+| `code` | string | no | length 1..32768 | The code. |
+| `details` | string | no | length 1..65536 | The details. |
+| `affectedPackages` | list<[AffectedPackage](shapes-1.md#affectedpackage)> | no | length 0..256 | The affected Packages. |
 
 ### FlowVerdict
 
@@ -656,10 +680,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `flowId` | string | yes | length 1..256 | Identifier of the attack flow assessed. |
-| `verdict` | [FlowVerdictValue](shapes-1.md#flowverdictvalue) | yes |  | Outcome for this flow. |
-| `confidence` | double | no |  | Confidence in this flow's verdict. Absent when out of range. |
-| `evidence` | list<string> | no | length 1..50 | Citations supporting the verdict. |
+| `flowId` | string | yes | length 1..256 | The identifier of the flow. |
+| `verdict` | [FlowVerdictValue](shapes-1.md#flowverdictvalue) | yes |  | The verdict. |
+| `confidence` | double | no |  | The confidence. |
+| `evidence` | list<string> | no | length 1..50 | The evidence. |
 
 ### FlowVerdictValue
 
@@ -679,19 +703,20 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `authorizationCode` | string | yes | length 1..512; sensitive | The OAuth authorization code returned by GitHub after the user authorizes the application. |
-| `state` | string | yes | length 1..1024; sensitive | The `state` returned by GitHub in the OAuth callback. It must be the state that StartIntegrationAuthorization returned to the same AWS account, and the authorization request must have sent that call's codeChallenge. The state can be redeemed once. A stage that enforces authorization sessions rejects a missing, expired, already used, or other-account state with ValidationException; restart the authorization with StartIntegrationAuthorization. |
-| `redirectUrl` | string | no | length 9..2083; pattern `^https://` | The redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL is used. Not stored or returned after creation. |
+| `authorizationCode` | string | yes | length 1..512; sensitive | OAuth authorization code returned by GitHub after the user authorizes the application. |
+| `state` | string | yes | length 1..1024; sensitive | Opaque `state` echoed back by GitHub in its OAuth callback. Must match the state that StartIntegrationAuthorization returned to the same AWS account; the authorization request must have sent that call's codeChallenge. The state can be redeemed once. |
+| `redirectUrl` | string | no | length 9..2083; pattern `^https://(.*)$`; sensitive | Optional redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL is used. Not stored or returned. |
 
 ### GitHubConfiguration
 
 - Kind: structure
-- Configuration for a GitHub.com integration using the OAuth authorization code flow.
+- Configuration for a GitHub.com integration. Authorize it with either an OAuth authorization code or an organization owner's access token.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `authorization` | [GitHubAuthorizationConfiguration](shapes-1.md#githubauthorizationconfiguration) | yes |  | OAuth authorization used to establish the integration. Required on create; not returned on read operations. |
-| `organizationName` | string | no | length 1..39; pattern `^[a-zA-Z0-9]([a-zA-Z0-9\-]*[a-zA-Z0-9])?$` | The name of the GitHub organization to associate with the integration. If not specified, the integration is associated with the authenticated user's personal account. |
+| `authorization` | [GitHubAuthorizationConfiguration](shapes-1.md#githubauthorizationconfiguration) | no |  | OAuth authorization used to establish the integration. Optional when `accessToken` is set. Set exactly one of `authorization` and `accessToken`. Not returned on read operations. |
+| `organizationName` | string | no | length 1..39; pattern `^[a-zA-Z0-9]([a-zA-Z0-9\-]*[a-zA-Z0-9])?$` | Optional name of the GitHub organization to associate with the integration. If omitted, the integration is associated with the authenticated user's personal account. |
+| `accessToken` | string | no | length 1..4096; sensitive | A GitHub access token used to establish the integration in place of `authorization`. Set exactly one of `authorization` and `accessToken`. Requires `organizationName`. Write-only; not stored or returned after creation.<br>Use a fine-grained personal access token that an owner of the GitHub organization created, with read access to Organization Administration. The Continuum GitHub App must be installed on the organization. |
 
 ### GitHubDetails
 
@@ -705,14 +730,14 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### GitHubTarget
 
 - Kind: structure
-- The GitHub repository a patch is delivered to, and the pull request that carries it once opened.
+- The git Hub Target.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `owner` | string | yes | length 1..100 | The GitHub user or organization that owns the repository. |
-| `repository` | string | yes | length 1..100 | The repository name. |
-| `pullRequestNumber` | long | no | range 1.. | Repository-scoped pull request number assigned by GitHub. |
-| `headSha` | string | no | length 40..40; pattern `^[a-fA-F0-9]{40}$` | The head commit SHA of the pull request. Absent until the pull request is opened. |
+| `owner` | string | yes | length 1..100 | The owner. |
+| `repository` | string | yes | length 1..100 | The repository. |
+| `pullRequestNumber` | long | no | range 1.. | The pull Request Number. |
+| `headSha` | string | no | length 40..40; pattern `^[a-fA-F0-9]{40}$` | The head Sha. |
 
 ### GitLabConfiguration
 
@@ -721,10 +746,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `instanceUrl` | string | yes | length 9..2083; pattern `^https://\S+$` | The HTTPS base URL of the GitLab instance (gitlab.com or self-managed). |
+| `instanceUrl` | string | yes | length 9..2083; pattern `^https://\S+$` | HTTPS base URL of the GitLab instance (gitlab.com or self-managed). |
 | `targetType` | [GitLabTargetType](shapes-1.md#gitlabtargettype) | yes |  | Whether the integration targets a group or a single project. |
-| `targetPath` | string | yes | length 1..1024; pattern `^[A-Za-z0-9][A-Za-z0-9._\-]*(/[A-Za-z0-9][A-Za-z0-9._\-]*)*$` | The group or project path the integration targets. |
-| `accessToken` | string | yes | length 1..512; sensitive | The GitLab access token (personal, group or project). Write-only; not stored or returned after creation. If the token carries the self-rotate scope, rotation is opted in and Continuum manages the token thereafter. |
+| `targetPath` | string | yes | length 1..1024; pattern `^[A-Za-z0-9][A-Za-z0-9._\-]*(/[A-Za-z0-9][A-Za-z0-9._\-]*)*$` | Group or project path the integration targets. |
+| `accessToken` | string | yes | length 1..512; sensitive | GitLab access token. Write-only; not stored or returned after creation. |
 
 ### GitLabDetails
 
@@ -742,12 +767,12 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### GitLabTargetType
 
 - Kind: enum
-- Whether the GitLab integration targets an entire group or a single project.
+- Whether a GitLab integration targets an entire group or a single project.
 
 | Value | Description |
 |---|---|
-| `GROUP` |  |
-| `PROJECT` |  |
+| `GROUP` | The integration targets an entire GitLab group. |
+| `PROJECT` | The integration targets a single GitLab project. |
 
 ### GitLabTokenRotation
 
@@ -762,7 +787,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### IntegrationAuthorizationProviderType
 
 - Kind: enum
-- A provider whose OAuth authorization can be started with StartIntegrationAuthorization.
+- Provider accepted by StartIntegrationAuthorization. The authorization code the provider returns is redeemed by CreateIntegration's matching arm.
 
 | Value | Description |
 |---|---|
@@ -775,29 +800,30 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `integrationId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The unique identifier of the integration. |
-| `integrationArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9]+$` | The ARN of the integration. |
-| `name` | string | yes | length 1..255 | The name of the integration. |
+| `integrationId` | string | yes | length 1..64; pattern `^[a-z0-9-]+$` | The identifier of the integration. |
+| `integrationArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9-]+$` | The Amazon Resource Name (ARN) of the integration. |
+| `name` | string | yes | length 1..255 | The name of the resource. |
 | `integrationType` | [IntegrationType](shapes-1.md#integrationtype) | yes |  | The immutable provider type for the integration. |
-| `providerDetails` | [ProviderDetails](shapes-1.md#providerdetails) | yes |  | Provider-specific details for the integration. |
-| `createdAt` | timestamp | yes |  | The timestamp when the integration was created. |
-| `updatedAt` | timestamp | yes |  | The timestamp when the integration was last updated. |
+| `providerDetails` | [ProviderDetails](shapes-1.md#providerdetails) | yes |  | Provider-specific details for an integration. Only one member will be present. |
+| `createdAt` | timestamp | yes |  | The timestamp when the resource was created. |
+| `updatedAt` | timestamp | yes |  | The timestamp when the resource was last updated. |
+| `kmsKeyId` | string | no | length 1..2048 | ARN of the customer managed KMS key, if the integration was created with one. |
 
 ### IntegrationType
 
 - Kind: enum
-- The immutable provider type for an integration.
+- Provider type for a Continuum integration.
 
 | Value | Description |
 |---|---|
-| `GITHUB` |  |
-| `GITLAB` |  |
-| `S3` |  |
+| `GITHUB` | A GitHub.com integration. |
+| `GITLAB` | A GitLab integration. |
+| `S3` | A customer-managed Amazon S3 integration. |
 
 ### InternalServerException
 
 - Kind: structure (error, server, HTTP 500)
-- The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
+- An unexpected error occurred on the server. Try the request again.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -810,21 +836,21 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `artifactId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The unique identifier of the artifact. |
-| `artifactType` | [IssueArtifactType](shapes-1.md#issueartifacttype) | yes |  | Semantic category of the artifact. |
-| `mediaType` | string | yes | length 3..255 | MIME type of the artifact content. |
-| `producer` | [IssueArtifactProducerSummary](shapes-1.md#issueartifactproducersummary) | yes |  | The agent that produced the artifact. |
-| `contentSizeBytes` | long | yes |  | Size of the artifact content in bytes. The content itself is returned by GetCodeIssueArtifact. |
-| `createdAt` | timestamp | yes |  | The timestamp when the artifact was created. |
+| `artifactId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The identifier of the artifact. |
+| `artifactType` | [IssueArtifactType](shapes-1.md#issueartifacttype) | yes |  | The artifact Type. |
+| `mediaType` | string | yes | length 3..255 | The media Type. |
+| `producer` | [IssueArtifactProducerSummary](shapes-1.md#issueartifactproducersummary) | yes |  | The producer. |
+| `contentSizeBytes` | long | yes |  | The content Size Bytes. |
+| `createdAt` | timestamp | yes |  | The timestamp when the resource was created. |
 
 ### IssueArtifactProducerSummary
 
 - Kind: structure
-- The agent that produced an artifact.
+- The issue Artifact Producer Summary.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `agent` | string | yes | length 1..128; pattern `^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$` | Stable producer name, such as ContinuumValidation. |
+| `agent` | string | yes | length 1..128; pattern `^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$` | The agent. |
 
 ### IssueArtifactType
 
@@ -853,15 +879,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### IssuePatchDelivery
 
 - Kind: structure
-- Customer delivery of the patches Continuum produced for an issue, summarized across the issue's PATCH artifacts when the issue is read. Each artifact keeps its own `delivery.destination` with the full detail; this summary lets a caller see a failed delivery without listing artifacts.
+- The issue Patch Delivery.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `status` | [IssuePatchDeliveryStatus](shapes-1.md#issuepatchdeliverystatus) | yes |  | The overall result, in priority order: FAILED when any patch's destination delivery failed or exhausted its retries; otherwise PENDING while any is still in progress; otherwise SUCCEEDED when at least one was delivered; otherwise SKIPPED. |
-| `patchCount` | integer | yes | range 0.. | Number of the issue's patches that have a destination delivery. |
-| `succeededCount` | integer | yes | range 0.. | Number of those patches delivered to their destination. |
-| `failedCount` | integer | yes | range 0.. | Number of those patches whose delivery failed or exhausted its retries. |
-| `failureReasons` | list<[DeliveryReason](shapes-1.md#deliveryreason)> | no |  | Distinct reasons of the failed deliveries, in ascending order. Present only when failedCount is greater than zero. |
+| `status` | [IssuePatchDeliveryStatus](shapes-1.md#issuepatchdeliverystatus) | yes |  | The current status of the resource. |
+| `patchCount` | integer | yes | range 0.. | The patch Count. |
+| `succeededCount` | integer | yes | range 0.. | The succeeded Count. |
+| `failedCount` | integer | yes | range 0.. | The failed Count. |
+| `failureReasons` | list<[DeliveryReason](shapes-1.md#deliveryreason)> | no |  | The failure Reasons. |
+| `skippedReasons` | list<[DeliveryReason](shapes-1.md#deliveryreason)> | no |  | Distinct modeled reasons of the skipped deliveries, in ascending order. Absent when no skipped delivery has a reason. |
 
 ### IssuePatchDeliveryStatus
 
@@ -927,43 +954,44 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `issueId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The unique identifier of the issue. |
-| `issueArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:environments/[a-z0-9]+/code-issues/[a-z0-9]+$` | The ARN of the issue. |
-| `name` | string | yes | length 1..255 | The name of the issue. |
-| `severity` | [IssueSeverity](shapes-1.md#issueseverity) | no |  | Scanner-derived severity assigned to the issue. |
-| `confidence` | integer | no | range 0..100 | The likelihood that this issue is a true positive, expressed as a percentage (0-100). |
-| `status` | [IssueStatus](shapes-1.md#issuestatus) | yes |  | The current lifecycle status of the issue. |
-| `phase` | [IssuePhase](shapes-1.md#issuephase) | no |  | The part of the workflow the issue is in. Present when status is IN_PROGRESS, and when status is FAILED and the failing phase is known. |
-| `statusReason` | [IssueStatusReason](shapes-1.md#issuestatusreason) | no |  | Why the issue failed. Present only when status is FAILED. |
-| `statusMessage` | string | no | length 1..1024 | Customer-facing explanation of statusReason. Present only when status is FAILED. |
-| `statusUpdatedAt` | timestamp | yes |  | The timestamp when the status or phase last changed. |
-| `createdAt` | timestamp | yes |  | The timestamp when the issue was created. |
-| `updatedAt` | timestamp | no |  | The timestamp when any field of the issue last changed. Advances on every mutation (including score-only updates that do not transition status), so it is greater than or equal to statusUpdatedAt. |
+| `sourceRepository` | [CodeSourceRepository](shapes-2.md#codesourcerepository) | no |  | The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance. |
+| `issueId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The identifier of the issue. |
+| `issueArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:environments/[a-z0-9]+/code-issues/[a-z0-9]+$` | The Amazon Resource Name (ARN) of the issue. |
+| `name` | string | yes | length 1..255 | The name of the resource. |
+| `severity` | [IssueSeverity](shapes-1.md#issueseverity) | no |  | The severity. |
+| `confidence` | integer | no | range 0..100 | The confidence. |
+| `status` | [IssueStatus](shapes-1.md#issuestatus) | yes |  | The current status of the resource. |
+| `phase` | [IssuePhase](shapes-1.md#issuephase) | no |  | The phase. |
+| `statusReason` | [IssueStatusReason](shapes-1.md#issuestatusreason) | no |  | The status Reason. |
+| `statusMessage` | string | no | length 1..1024 | The status Message. |
+| `statusUpdatedAt` | timestamp | yes |  | The status Updated At. |
+| `createdAt` | timestamp | yes |  | The timestamp when the resource was created. |
+| `updatedAt` | timestamp | no |  | The timestamp when the resource was last updated. |
 
 ### KubernetesClusterRoleConfiguration
 
 - Kind: structure
-- Complete configuration for the IAM role Continuum assumes to collect Kubernetes cluster metadata.
+- The kubernetes Cluster Role Configuration.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `roleArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:iam::[0-9]{12}:role/[a-zA-Z0-9_+=,.@/-]+$` | IAM role the authenticated caller passes to Continuum. |
-| `externalId` | string | no | length 2..1224; pattern `^[\w+=,.@:\/-]+$`; sensitive | Optional external ID Continuum supplies when assuming roleArn. This must match the role trust policy when configured and does not replace the caller's iam:PassRole permission. |
+| `roleArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:iam::[0-9]{12}:role/[a-zA-Z0-9_+=,.@/-]+$` | The Amazon Resource Name (ARN) of the role. |
+| `externalId` | string | no | length 2..1224; pattern `^[\w+=,.@:\/-]+$`; sensitive | The identifier of the external. |
 
 ### KubernetesClusterRoleUpdate
 
 - Kind: union
-- One complete mutation of the Collector's Kubernetes IAM role configuration.
+- The kubernetes Cluster Role Update.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `set` | [KubernetesClusterRoleConfiguration](shapes-1.md#kubernetesclusterroleconfiguration) | no |  | Replace the complete role configuration. |
-| `remove` | [RemoveKubernetesClusterRole](shapes-1.md#removekubernetesclusterrole) | no |  | Remove the configured role and external ID. |
+| `set` | [KubernetesClusterRoleConfiguration](shapes-1.md#kubernetesclusterroleconfiguration) | no |  | The set. |
+| `remove` | [RemoveKubernetesClusterRole](shapes-1.md#removekubernetesclusterrole) | no |  | The remove. |
 
 ### OAuthCodeChallengeMethod
 
 - Kind: enum
-- The PKCE code challenge method (RFC 7636).
+- PKCE code challenge method.
 
 | Value | Description |
 |---|---|
@@ -976,12 +1004,12 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `patch` | string | yes | length 1..5242880 | The patch exactly as stored, unmodified. Control Plane accepted it only as a text unified diff, so `git apply` applies it. |
-| `format` | [PatchFormat](shapes-1.md#patchformat) | no |  | The patch's wire format, read from the patch itself, which determines how to apply it. Absent when the patch starts with neither a git mailbox header nor a `diff --git` header. |
-| `repositoryName` | string | no | length 1..128; pattern `^[a-zA-Z0-9_-]+$` | The repository the patch applies to, as named in the source snapshot it was generated against. |
-| `patchSha256` | string | yes | length 64..64; pattern `^[0-9a-f]{64}$` | SHA-256 of the patch's UTF-8 bytes in lowercase hex, computed by Control Plane when it stored the patch. Lets a caller confirm the patch it applies is byte-for-byte the one that was reviewed. Computed over the patch bytes, so it is verifiable against `patch` without trusting this value. |
-| `sizeBytes` | long | yes |  | Size of the patch in UTF-8 bytes, the unit the digest is computed over. |
-| `delivery` | [PatchDelivery](shapes-1.md#patchdelivery) | no |  | Delivery of the patch to the customer's bucket or repository. Absent when the artifact has no delivery destination. |
+| `patch` | string | yes | length 1..5242880 | The patch. |
+| `format` | [PatchFormat](shapes-1.md#patchformat) | no |  | The format. |
+| `repositoryName` | string | no | length 1..128; pattern `^[a-zA-Z0-9_-]+$` | The repository Name. |
+| `patchSha256` | string | yes | length 64..64; pattern `^[0-9a-f]{64}$` | The patch Sha256. |
+| `sizeBytes` | long | yes |  | The size Bytes. |
+| `delivery` | [PatchDelivery](shapes-1.md#patchdelivery) | no |  | Delivery of a patch to a destination the customer owns: an object in the environment's source bucket or a pull request in the source repository. |
 
 ### PatchCreationPolicy
 
@@ -1000,9 +1028,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `status` | [DeliveryStatus](shapes-1.md#deliverystatus) | yes |  | How far delivery to the destination has progressed. |
-| `target` | [DestinationTarget](shapes-1.md#destinationtarget) | no |  | Where the patch was or will be delivered. Absent while the destination is still being resolved, or when delivery was skipped before a destination was known. |
-| `updatedAt` | timestamp | yes |  | When the delivery status last changed. |
+| `status` | [DeliveryStatus](shapes-1.md#deliverystatus) | yes |  | The current status of the resource. |
+| `target` | [DestinationTarget](shapes-1.md#destinationtarget) | no |  | The target. |
+| `updatedAt` | timestamp | yes |  | The timestamp when the resource was last updated. |
+| `changeRequest` | [DeliveredChangeRequest](shapes-2.md#deliveredchangerequest) | no |  | The pull request (GitHub) or merge request (GitLab) this patch was delivered as, as Continuum last read it from the provider. Absent until Continuum first reads it, and for deliveries that are not a pull or merge request. |
 
 ### PatchFormat
 
@@ -1015,35 +1044,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `GIT_BINARY_DIFF` | A git diff carrying binary deltas. Applied with `git apply`. |
 | `GIT_DIFF` | A text git diff, as produced by `git diff`, with no mailbox header and no binary deltas. Applied with `git apply`. |
 
-### PrevalidationSignal
-
-- Kind: structure
-- One producer's conclusion about one subject on one scoring dimension.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `subjectRef` | string | no | length 1..1024 | What this signal is about, such as a finding or issue reference. |
-| `dimension` | [SignalDimension](shapes-1.md#signaldimension) | no |  | The axis this signal speaks to. Absent when the producer reported a dimension with no mapping yet. |
-| `signalStrength` | [SignalStrength](shapes-1.md#signalstrength) | no |  | The signal's own rating. This is an input to scoring and is NOT the finding's severity. |
-| `conclusion` | string | no | length 1..8192 | The producer's conclusion. |
-| `producerId` | string | no | length 1..128; pattern `^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$` | Stable name of the producer that emitted this signal. |
-| `producerVersion` | string | no | length 1..1024 | Version of that producer. |
-| `confidence` | double | no |  | The producer's confidence in this conclusion, on its native 0-1 scale. Absent when the stored value falls outside 0-1. |
-| `confidenceReasoning` | [SignalConfidenceReasoning](shapes-1.md#signalconfidencereasoning) | no |  | Why the producer is or is not sure, kept structured rather than prose. |
-| `computed` | [SignalComputation](shapes-1.md#signalcomputation) | no |  | The deterministic values the producer computed from its assessment. |
-| `preconditions` | [SignalPreconditions](shapes-1.md#signalpreconditions) | no |  | The four exploit preconditions a likelihood signal assessed, each with the basis the producer had for it. |
-| `impactDimensions` | [SignalImpactDimensions](shapes-1.md#signalimpactdimensions) | no |  | The three impact dimensions an impact signal assessed, each with the basis the producer had for it. These are what the computed impact band is derived from. |
-| `exploitability` | [SignalExploitability](shapes-1.md#signalexploitability) | no |  | What validation established about exploitability, on an exploitability signal. This summarizes the verdict the signal was derived from; the proof itself is the VALIDATION_EVIDENCE artifact it cites. |
-
 ### ProviderConfiguration
 
 - Kind: union
-- Provider-specific configuration for creating an integration. Only one member may be specified.
+- Provider-specific configuration for a Continuum integration. Exactly one member is set.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `github` | [GitHubConfiguration](shapes-1.md#githubconfiguration) | no |  | Configuration for a GitHub.com integration. |
-| `gitlab` | [GitLabConfiguration](shapes-1.md#gitlabconfiguration) | no |  | Configuration for a GitLab integration. |
+| `github` | [GitHubConfiguration](shapes-1.md#githubconfiguration) | no |  | Configuration for a GitHub.com integration. Authorize it with either an OAuth authorization code or an organization owner's access token. |
+| `gitlab` | [GitLabConfiguration](shapes-1.md#gitlabconfiguration) | no |  | Configuration for a GitLab integration using a pasted access token. |
 | `s3` | [S3Configuration](shapes-1.md#s3configuration) | no |  | Configuration for a customer-managed S3 integration. |
 
 ### ProviderDetails
@@ -1055,7 +1064,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `github` | [GitHubDetails](shapes-1.md#githubdetails) | no |  | Details for a GitHub.com integration. |
 | `gitlab` | [GitLabDetails](shapes-1.md#gitlabdetails) | no |  | Details for a GitLab integration. |
-| `s3` | [S3Details](shapes-1.md#s3details) | no |  | Public details for a customer-managed S3 integration. |
+| `s3` | [S3Details](shapes-1.md#s3details) | no |  | Public details for a customer-managed S3 integration. The sensitive external ID is intentionally omitted. |
 
 ### ReasoningStep
 
@@ -1064,10 +1073,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `step` | integer | yes |  | Position of this step in the chain. |
-| `claim` | string | yes | length 1..8192 | The claim or conclusion reached at this step. |
-| `source` | string | yes | length 1..1024 | Citation supporting the claim. |
-| `confidence` | double | no |  | Confidence in this individual claim, on the producer's native 0-1 scale. |
+| `step` | integer | yes |  | The step. |
+| `claim` | string | yes | length 1..8192 | The claim. |
+| `source` | string | yes | length 1..1024 | The source. |
+| `confidence` | double | no |  | The confidence. |
 
 ### RemediationProposalBody
 
@@ -1076,26 +1085,26 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `patch` | string | yes | length 1..5242880 | The patch exactly as the remediation agent produced it, unmodified. |
-| `format` | [PatchFormat](shapes-1.md#patchformat) | no |  | The patch's wire format, which determines how to apply it. Absent when the producer recorded a format with no mapping yet. |
-| `filename` | string | no | length 1..1024 | Filename the producer suggests for the patch, when it named one. |
-| `patchSha256` | string | no | length 64..64; pattern `^[0-9a-f]{64}$` | SHA-256 of the patch bytes in lowercase hex, as recorded by the producer. Lets a caller confirm the patch it applies is byte-for-byte the one that was reviewed. Computed over the patch bytes, so it is verifiable against `patch` without trusting this value. |
+| `patch` | string | yes | length 1..5242880 | The patch. |
+| `format` | [PatchFormat](shapes-1.md#patchformat) | no |  | The format. |
+| `filename` | string | no | length 1..1024 | The filename. |
+| `patchSha256` | string | no | length 64..64; pattern `^[0-9a-f]{64}$` | The patch Sha256. |
 
 ### RemoveKubernetesClusterRole
 
 - Kind: structure
-- Empty marker selecting removal in KubernetesClusterRoleUpdate.
+- The remove Kubernetes Cluster Role.
 
 (no members)
 
 ### ResourceNotFoundException
 
 - Kind: structure (error, client, HTTP 404)
-- The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
+- The resource you requested doesn't exist. Check the identifier and try again.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `message` | string | yes |  | Description of the resource that was not found. |
+| `message` | string | yes |  | Error description. |
 
 ### S3Configuration
 
@@ -1104,9 +1113,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `bucket` | string | yes | length 3..63; pattern `^[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9]$` | Customer-managed source bucket name. |
-| `roleArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:iam::[0-9]{12}:role/[a-zA-Z0-9_+=,.@/-]+$` | Role Continuum will assume to read from the source bucket. |
-| `externalId` | string | yes | length 2..1224; pattern `^[\w+=,.@:\/-]+$`; sensitive | Caller-provided external ID required by the role trust policy. |
+| `bucket` | string | yes | length 3..63; pattern `^[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9]$` | The bucket. |
+| `roleArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:iam::[0-9]{12}:role/[a-zA-Z0-9_+=,.@/-]+$` | The Amazon Resource Name (ARN) of the role. |
+| `externalId` | string | yes | length 2..1224; pattern `^[\w+=,.@:\/-]+$`; sensitive | The identifier of the external. |
 
 ### S3Details
 
@@ -1115,19 +1124,19 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `bucket` | string | yes | length 3..63; pattern `^[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9]$` |  |
-| `roleArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:iam::[0-9]{12}:role/[a-zA-Z0-9_+=,.@/-]+$` |  |
+| `bucket` | string | yes | length 3..63; pattern `^[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9]$` | The bucket. |
+| `roleArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:iam::[0-9]{12}:role/[a-zA-Z0-9_+=,.@/-]+$` | The Amazon Resource Name (ARN) of the role. |
 
 ### S3Target
 
 - Kind: structure
-- The S3 object a patch is delivered to.
+- The s3 Target.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `bucket` | string | yes | length 3..63; pattern `^[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9]$` |  |
-| `key` | string | yes | length 1..1024 | The object key of the delivered patch. |
-| `version` | string | no | length 1..1024 | The S3 version ID of the delivered object, when the bucket is versioned. |
+| `bucket` | string | yes | length 3..63; pattern `^[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9]$` | The bucket. |
+| `key` | string | yes | length 1..1024 | The key. |
+| `version` | string | no | length 1..1024 | The version. |
 
 ### ScanFailureStage
 
@@ -1170,13 +1179,13 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ServiceQuotaExceededException
 
 - Kind: structure (error, client, HTTP 402)
-- The request would exceed a service quota. Review your quota and request an increase if needed.
+- The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `message` | string | yes |  | Description of the quota that was exceeded. |
-| `quotaCode` | string | no |  | The quota code for the exceeded limit. |
-| `serviceCode` | string | no |  | The service code for the exceeded limit. |
+| `message` | string | yes |  | Error description. |
+| `quotaCode` | string | no |  | Code identifying the quota that would be exceeded. |
+| `serviceCode` | string | no |  | Code identifying the service that owns the quota. |
 
 ### SignalAccessLevel
 
@@ -1196,10 +1205,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `value` | [SignalAccessLevel](shapes-1.md#signalaccesslevel) | no |  | The level of access exploitation requires. Absent when the producer reported a level with no mapping yet. |
-| `basis` | [SignalBasis](shapes-1.md#signalbasis) | no |  | Where the producer's determination came from. |
-| `reason` | string | no | length 1..8192 | The producer's explanation. |
-| `missingInfo` | string | no | length 1..8192 | What the producer could not determine, when anything was missing. |
+| `value` | [SignalAccessLevel](shapes-1.md#signalaccesslevel) | no |  | The value. |
+| `basis` | [SignalBasis](shapes-1.md#signalbasis) | no |  | The basis. |
+| `reason` | string | no | length 1..8192 | The reason. |
+| `missingInfo` | string | no | length 1..8192 | The missing Info. |
 
 ### SignalAttackerGains
 
@@ -1222,10 +1231,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `value` | [SignalAttackerGains](shapes-1.md#signalattackergains) | no |  | The capability exploitation grants. Absent when the producer reported a value with no mapping yet. |
-| `basis` | [SignalBasis](shapes-1.md#signalbasis) | no |  | Where the producer's determination came from. |
-| `reason` | string | no | length 1..8192 | The producer's explanation. |
-| `missingInfo` | string | no | length 1..8192 | What the producer could not determine, when anything was missing. |
+| `value` | [SignalAttackerGains](shapes-1.md#signalattackergains) | no |  | The value. |
+| `basis` | [SignalBasis](shapes-1.md#signalbasis) | no |  | The basis. |
+| `reason` | string | no | length 1..8192 | The reason. |
+| `missingInfo` | string | no | length 1..8192 | The missing Info. |
 
 ### SignalBand
 
@@ -1270,10 +1279,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `value` | [SignalBlastRadius](shapes-1.md#signalblastradius) | no |  | How far the consequences reach. Absent when the producer reported a value with no mapping yet. |
-| `basis` | [SignalBasis](shapes-1.md#signalbasis) | no |  | Where the producer's determination came from. |
-| `reason` | string | no | length 1..8192 | The producer's explanation. |
-| `missingInfo` | string | no | length 1..8192 | What the producer could not determine, when anything was missing. |
+| `value` | [SignalBlastRadius](shapes-1.md#signalblastradius) | no |  | The value. |
+| `basis` | [SignalBasis](shapes-1.md#signalbasis) | no |  | The basis. |
+| `reason` | string | no | length 1..8192 | The reason. |
+| `missingInfo` | string | no | length 1..8192 | The missing Info. |
 
 ### SignalComputation
 
@@ -1282,9 +1291,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `likelihoodBand` | [SignalBand](shapes-1.md#signalband) | no |  | Computed likelihood band, on a likelihood signal. |
-| `impactBand` | [SignalBand](shapes-1.md#signalband) | no |  | Computed impact band, on an impact signal. |
-| `barriers` | integer | no |  | How many of the four exploit preconditions act as barriers (0-4). |
+| `likelihoodBand` | [SignalBand](shapes-1.md#signalband) | no |  | The likelihood Band. |
+| `impactBand` | [SignalBand](shapes-1.md#signalband) | no |  | The impact Band. |
+| `barriers` | integer | no |  | The barriers. |
 
 ### SignalConfidenceReasoning
 
@@ -1293,8 +1302,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `summary` | string | yes | length 1..8192 | One-line rationale. |
-| `factors` | list<string> | no | length 1..50 | The individual factors behind it. |
+| `summary` | string | yes | length 1..8192 | The summary. |
+| `factors` | list<string> | no | length 1..50 | The factors. |
 
 ### SignalDimension
 
@@ -1311,20 +1320,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `LIKELIHOOD_ASSESSMENT` |  |
 | `IMPACT_ASSESSMENT` |  |
 
-### SignalExploitability
-
-- Kind: structure
-- What validation established about exploitability, as summarized onto the scoring signal derived from it.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `verdict` | [ExploitabilityVerdict](shapes-1.md#exploitabilityverdict) | no |  | Validation's verdict. `UNCERTAIN` covers a run that was inconclusive — out of budget, an ambiguous failure, or no decisive layer reached — and is never a refutation. |
-| `reachedCrownJewels` | boolean | no |  | Whether validation reached the high-value sink the attack path posited. A Boolean rather than an enum: the sink was either reached or it was not, and how far the walk got when it was not is already carried, with more precision, by `highestLayerReached`. An unknown is the absent member. |
-| `highestLayerReached` | integer | no |  | The highest impact layer validation reached, 1-5, as a measure of how far the attack path was walked. |
-| `confidenceTier` | [ValidationConfidenceTier](shapes-1.md#validationconfidencetier) | no |  | How strong the evidence behind the verdict is. |
-| `scriptable` | boolean | no |  | Whether the proven exploit is automatable rather than one-off. A Boolean for the same reason as `SignalPrecondition.value`: validation records a bool, and an unknown is the absent member. |
-| `sourceValidationArtifactId` | string | no | length 1..64; pattern `^[a-z0-9]+$` | The VALIDATION_EVIDENCE artifact on this same issue holding the proof this verdict summarizes. Fetch it with GetCodeIssueArtifact for the full reasoning chain and exploit artifact. |
-
 ### SignalImpactDimensions
 
 - Kind: structure
@@ -1332,9 +1327,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `attackerGains` | [SignalAttackerGainsDimension](shapes-1.md#signalattackergainsdimension) | no |  | What the attacker gains from exploitation. |
-| `blastRadius` | [SignalBlastRadiusDimension](shapes-1.md#signalblastradiusdimension) | no |  | How far the consequences reach. |
-| `targetValue` | [SignalTargetValueDimension](shapes-1.md#signaltargetvaluedimension) | no |  | How valuable the target is, which can shift the band off its base value. |
+| `attackerGains` | [SignalAttackerGainsDimension](shapes-1.md#signalattackergainsdimension) | no |  | The assessed attacker-gains dimension with the basis behind it. |
+| `blastRadius` | [SignalBlastRadiusDimension](shapes-1.md#signalblastradiusdimension) | no |  | The assessed blast-radius dimension with the basis behind it. |
+| `targetValue` | [SignalTargetValueDimension](shapes-1.md#signaltargetvaluedimension) | no |  | The assessed target-value dimension with the basis behind it. |
 
 ### SignalPrecondition
 
@@ -1343,10 +1338,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `value` | boolean | no |  | The producer's determination. A Boolean rather than an enum, against the Common Terms preference for enums on extensibility grounds. The question each precondition answers is closed — is the code reachable, is configuration required, must a user other than the attacker interact — and the only third state, "not determined", is already expressed by omitting this member, which the projection does whenever the stored value is not a bool. An enum would give two ways to say the same thing, while `basis` and `missingInfo` already qualify how firm the answer is. |
-| `basis` | [SignalBasis](shapes-1.md#signalbasis) | no |  | Where the producer's determination came from. |
-| `reason` | string | no | length 1..8192 | The producer's explanation. |
-| `missingInfo` | string | no | length 1..8192 | What the producer could not determine, when anything was missing. |
+| `value` | boolean | no |  | The value. |
+| `basis` | [SignalBasis](shapes-1.md#signalbasis) | no |  | The basis. |
+| `reason` | string | no | length 1..8192 | The reason. |
+| `missingInfo` | string | no | length 1..8192 | The missing Info. |
 
 ### SignalPreconditions
 
@@ -1355,10 +1350,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `reachableFromAttacker` | [SignalPrecondition](shapes-1.md#signalprecondition) | no |  | Whether the vulnerable code path is reachable by an attacker. |
-| `configurationNeeded` | [SignalPrecondition](shapes-1.md#signalprecondition) | no |  | Whether exploitation depends on a non-default configuration. |
-| `accessLevel` | [SignalAccessPrecondition](shapes-1.md#signalaccessprecondition) | no |  | What level of access exploitation requires. |
-| `userInteractionRequired` | [SignalPrecondition](shapes-1.md#signalprecondition) | no |  | Whether exploitation requires a user other than the attacker to take part, for example by opening a link or a file (CVSS User Interaction). |
+| `reachableFromAttacker` | [SignalPrecondition](shapes-1.md#signalprecondition) | no |  | One assessed precondition with the basis behind it. |
+| `configurationNeeded` | [SignalPrecondition](shapes-1.md#signalprecondition) | no |  | One assessed precondition with the basis behind it. |
+| `accessLevel` | [SignalAccessPrecondition](shapes-1.md#signalaccessprecondition) | no |  | The assessed access-level precondition with the basis behind it. |
+| `userInteractionRequired` | [SignalPrecondition](shapes-1.md#signalprecondition) | no |  | One assessed precondition with the basis behind it. |
 
 ### SignalStrength
 
@@ -1390,10 +1385,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `value` | [SignalTargetValue](shapes-1.md#signaltargetvalue) | no |  | How valuable the target is. Absent when the producer reported a value with no mapping yet. |
-| `basis` | [SignalBasis](shapes-1.md#signalbasis) | no |  | Where the producer's determination came from. |
-| `reason` | string | no | length 1..8192 | The producer's explanation. |
-| `missingInfo` | string | no | length 1..8192 | What the producer could not determine, when anything was missing. |
+| `value` | [SignalTargetValue](shapes-1.md#signaltargetvalue) | no |  | The value. |
+| `basis` | [SignalBasis](shapes-1.md#signalbasis) | no |  | The basis. |
+| `reason` | string | no | length 1..8192 | The reason. |
+| `missingInfo` | string | no | length 1..8192 | The missing Info. |
 
 ### ThrottlingException
 
@@ -1407,30 +1402,31 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### UpdateCodeConfiguration
 
 - Kind: structure
-- Mutable source and operating-policy settings for a code environment.
+- The update Code Configuration.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `sourceConfiguration` | [EnvironmentSourceConfiguration](shapes-1.md#environmentsourceconfiguration) | no |  | Source changes. s3Sources replaces the environment's S3 source, and repositorySources replaces its repository selections. |
-| `environmentConfiguration` | [EnvironmentConfiguration](shapes-1.md#environmentconfiguration) | no |  | Operating-policy changes. network replaces the environment's network policy; a network without allowedDomains allows no domains. Builds accepted before the change keep the domains they were accepted with. patchCreationPolicy replaces the patch creation policy. scanFrequency updates scan cadence. Omitted members preserve their stored values. |
+| `sourceConfiguration` | [EnvironmentSourceConfiguration](shapes-1.md#environmentsourceconfiguration) | no |  | GA source configuration for code and customer-authored context. |
+| `environmentConfiguration` | [EnvironmentConfiguration](shapes-1.md#environmentconfiguration) | no |  | Environment-level operating policy. |
 
 ### UpdateEnvironmentConfiguration
 
 - Kind: structure
-- Type-specific changes to an environment. Omitted members preserve stored values.
+- The update Environment Configuration.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `codeConfiguration` | [UpdateCodeConfiguration](shapes-1.md#updatecodeconfiguration) | no |  | Changes to a code-scanning environment. |
+| `codeConfiguration` | [UpdateCodeConfiguration](shapes-1.md#updatecodeconfiguration) | no |  | The code Configuration. |
+| `pentestConfiguration` | [PentestConfigurationInput](shapes-2.md#pentestconfigurationinput) | no |  | Changes to the pentest configuration. Omission or null preserves it. An empty object, or an object whose members are all null, removes it. Each member that is set replaces the stored member; unset members keep their stored values. |
 
 ### UpdateProviderConfiguration
 
 - Kind: union
-- Provider-specific changes for updating an integration. Only S3 integrations can be updated, so S3 is the only member.
+- The update Provider Configuration.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `s3` | [UpdateS3Configuration](shapes-1.md#updates3configuration) | no |  | Replacement credentials for a customer-managed S3 integration. |
+| `s3` | [UpdateS3Configuration](shapes-1.md#updates3configuration) | no |  | Replacement credentials for a customer-managed S3 integration. The bucket cannot be changed. |
 
 ### UpdateS3Configuration
 
@@ -1439,8 +1435,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `roleArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:iam::[0-9]{12}:role/[a-zA-Z0-9_+=,.@/-]+$` | The role to use. Supply the current role when rotating only the external ID. The caller must be allowed to pass this exact role to Continuum. |
-| `externalId` | string | no | length 2..1224; pattern `^[\w+=,.@:\/-]+$`; sensitive | The replacement external ID used when assuming the supplied role. If omitted, the existing external ID is preserved. This value is sensitive and is never included in the public integration response. |
+| `roleArn` | string | yes | length 1..1011; pattern `^arn:[a-z0-9-]+:iam::[0-9]{12}:role/[a-zA-Z0-9_+=,.@/-]+$` | The Amazon Resource Name (ARN) of the role. |
+| `externalId` | string | no | length 2..1224; pattern `^[\w+=,.@:\/-]+$`; sensitive | The identifier of the external. |
 
 ### ValidationConfidenceTier
 
@@ -1456,7 +1452,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/continuum/service/2022-07-26/continuum-2022-07-26.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/continuum/service/2022-07-26/continuum-2022-07-26.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 
