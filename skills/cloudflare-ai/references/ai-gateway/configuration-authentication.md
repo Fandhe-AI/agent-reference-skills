@@ -38,24 +38,6 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
 
 The permissions do not overlap. A token that runs inference through a gateway and manages it needs both Run and Write.
 
-### What a gateway-scoped token can access
-
-A gateway-scoped token works on the following for the gateways it names:
-
-- **Provider-native endpoints** at `gateway.ai.cloudflare.com`, with the token in the `cf-aig-authorization` header.
-- **The REST API** at `/ai/run`, `/ai/run/{model}`, and `/ai/v1/*`. Name the gateway in the `cf-aig-gateway-id` header. A request without that header does not fall back to the `default` gateway and is refused.
-- **The AI Gateway API** for a gateway's settings, logs, datasets, evaluations, provider keys, dynamic routes, custom domains, model aliases, and policies. Listing gateways returns only the gateways the token can read.
-
-A gateway-scoped token can send requests to custom providers and manage their keys on its gateways. Custom providers themselves belong to the account, so the token cannot create, edit, or delete them.
-
-A gateway-scoped token also cannot create gateways, view account-wide analytics, manage billing or credits, use `/ai/run/proxy`, or use web search. Use an account-wide token for these.
-
-A gateway-scoped token does not include access to Secrets Store. To store provider keys with the API, the token also needs a Secrets Store permission, which applies to every secret in the account.
-
-### Deleted gateways
-
-A gateway-scoped token names each gateway by its `internal_id`, which is never reused. When you delete a gateway, the token stops working on it within about a minute, even if you create a new gateway with the same ID. The token is not deleted and keeps working on any other gateways it names. To cut off access at once, revoke the token.
-
 ### Endpoint to header
 
 | Endpoint | Header |
@@ -91,6 +73,24 @@ A gateway-scoped token names each gateway by its `internal_id`, which is never r
 - `gateway.ai.cloudflare.com` endpoints continue to work; for new integrations the REST API at `api.cloudflare.com` is recommended.
 - Requests made through a Workers binding are pre-authenticated within the account; `cf-aig-authorization` need not be added.
 - OpenAI SDK usage: set `apiKey` to the Cloudflare API token (read it from an environment variable or secret, not source) and `baseURL` to `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/ai/v1`. The same `baseURL`/`apiKey` pattern applies to `createOpenAI` from the Vercel AI SDK (see the vercel-ai-sdk skill).
+
+### What a gateway-scoped token can access
+
+A gateway-scoped token works on the following for the gateways it names:
+
+- **Provider-native endpoints** at `gateway.ai.cloudflare.com`, with the token in the `cf-aig-authorization` header.
+- **The REST API** at `/ai/run`, `/ai/run/{model}`, and `/ai/v1/*`. Name the gateway in the `cf-aig-gateway-id` header. A request without that header does not fall back to the `default` gateway and is refused.
+- **The AI Gateway API** for a gateway's settings, logs, datasets, evaluations, provider keys, dynamic routes, custom domains, model aliases, and policies. Listing gateways returns only the gateways the token can read.
+
+A gateway-scoped token can send requests to custom providers and manage their keys on its gateways. Custom providers themselves belong to the account, so the token cannot create, edit, or delete them.
+
+A gateway-scoped token also cannot create gateways, view account-wide analytics, manage billing or credits, use `/ai/run/proxy`, or use web search. Use an account-wide token for these.
+
+A gateway-scoped token does not include access to Secrets Store. To store provider keys with the API, the token also needs a Secrets Store permission, which applies to every secret in the account.
+
+### Deleted gateways
+
+A gateway-scoped token names each gateway by its `internal_id`, which is never reused. When you delete a gateway, the token stops working on it within about a minute, even if you create a new gateway with the same ID. The token is not deleted and keeps working on any other gateways it names. To cut off access at once, revoke the token.
 
 ## Related
 

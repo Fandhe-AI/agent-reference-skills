@@ -64,7 +64,7 @@ export default {
 |----------|----------|----------------------|--------------|
 | `@cf/huggingface/distilbert-sst-2-int8` | HuggingFace | Distilled BERT fine-tuned on SST-2 for sentiment classification; Zero data retention | $0.0263 per M input tokens |
 | `@cf/baai/bge-reranker-base` | BAAI | Reranker: takes a query and passages and outputs similarity directly instead of an embedding; Zero data retention | $0.00311 per M input tokens |
-| `@cf/baai/bge-reranker-base-v2` | BAAI | Reranker: takes a question and documents and outputs similarity directly instead of an embedding | $0.00311 per M input tokens |
+| `@cf/baai/bge-reranker-base-v2` | BAAI | Reranker: takes a question and documents and outputs similarity directly instead of an embedding; Zero data retention | $0.00311 per M input tokens |
 
 ### Input parameters
 

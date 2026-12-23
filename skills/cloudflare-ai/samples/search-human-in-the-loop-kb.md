@@ -144,9 +144,7 @@ export class AISearchConnector extends CodemodeConnector<Env> {
 
 `src/server.ts`:
 
-Adapted (not in the official docs): `ensureInstance()` no longer swallows every error (it only continues when the instance is readable), and the Worker entry passes `onBeforeConnect` / `onBeforeRequest` hooks to `routeAgentRequest()` that reject every caller the `authenticate()` placeholder cannot verify (fail closed: it returns `null` until you implement it). Without a check, anyone who can reach the Worker could chat with the agent and call `approveExecution`, defeating the human gate. See Notes.
-
-Adapted (not in the official docs): the official example uses `@cf/zai-org/glm-5.2`, retired on 2026-11-20 (requests fail with HTTP `410` / error `5028`); replaced with `@cf/zai-org/glm-5.3`.
+Adapted (not in the official docs): `ensureInstance()` no longer swallows every error (it only continues when the instance is readable), and the Worker entry passes `onBeforeConnect` / `onBeforeRequest` hooks to `routeAgentRequest()` that reject every caller the `authenticate()` placeholder cannot verify (fail closed: it returns `null` until you implement it). Without a check, anyone who can reach the Worker could chat with the agent and call `approveExecution`, defeating the human gate. The retired `@cf/zai-org/glm-5.2` (HTTP `410` / error `5028` since 2026-11-20) is replaced with `@cf/zai-org/glm-5.3`. See Notes.
 
 ```ts
 import { AIChatAgent } from "@cloudflare/ai-chat";

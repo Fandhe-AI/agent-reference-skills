@@ -84,7 +84,7 @@ export default {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| text | one of (string or array of strings) | — | Required (bge-base/large/small, embeddinggemma, plamo, per their pages); also the field the qwen3-embedding-0.6b example sends. bge-m3 also accepts it (typed in `@cloudflare/workers-types`, see Notes). The text(s) to embed. |
+| text | one of (string or array of strings) | — | Required (bge-base/large/small, plamo, per their pages); also the field the qwen3-embedding-0.6b example sends. bge-m3 also accepts it (typed in `@cloudflare/workers-types`, see Notes). The text(s) to embed. |
 | pooling | string | mean | bge-base/large/small only. enum: mean, cls. `cls` pooling generates more accurate embeddings on larger inputs but is not compatible with embeddings generated with `mean` pooling. |
 | query | string | — | bge-m3 only (optional), minLength 1. A query to perform against the provided contexts. If no query is provided the model responds with embeddings for contexts. |
 | contexts | array | — | bge-m3 only. Required in the `query` / `contexts` form. List of provided contexts; the index in this array matters, as the response refers to it. Item fields are not expanded on the docs page; `@cloudflare/workers-types` types each item as `{ text?: string }`. |

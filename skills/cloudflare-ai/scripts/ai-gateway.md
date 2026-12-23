@@ -21,9 +21,7 @@ These are the official hints; export the results as environment variables rather
 
 ### Send a Workers AI request through the gateway
 
-Adapted (not in the official docs): the official example only differs by quoting; `$VAR` references are wrapped in `${...}` here.
-
-Adapted (not in the official docs): the official example uses `@cf/moonshotai/kimi-k2.6`, retired on 2026-11-20 (requests fail with HTTP `410` / error `5028`); replaced with `@cf/zai-org/glm-5.3`.
+Adapted (not in the official docs): `$VAR` references are wrapped in `${...}` here, and the retired `@cf/moonshotai/kimi-k2.6` (HTTP `410` / error `5028` since 2026-11-20) is replaced with `@cf/zai-org/glm-5.3`.
 
 ```bash
 curl -X POST "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions" \

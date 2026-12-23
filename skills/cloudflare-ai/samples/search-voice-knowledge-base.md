@@ -67,9 +67,7 @@ npx wrangler types
 
 `src/server.ts`:
 
-Adapted (not in the official docs): the Worker entry passes `onBeforeConnect` / `onBeforeRequest` hooks to `routeAgentRequest()` that reject unauthenticated callers (fail closed: the `authenticate()` placeholder returns `null` until you implement it) and only let each user reach the agent instance named after their verified user ID, following the Agents SDK authentication guide. An open voice endpoint lets anyone consume Workers AI and query the knowledge base, and a shared instance would share conversation history between users. See Notes.
-
-Adapted (not in the official docs): the official example uses `@cf/zai-org/glm-5.2`, retired on 2026-11-20 (requests fail with HTTP `410` / error `5028`); replaced with `@cf/zai-org/glm-5.3`.
+Adapted (not in the official docs): the Worker entry passes `onBeforeConnect` / `onBeforeRequest` hooks to `routeAgentRequest()` that reject unauthenticated callers (fail closed: the `authenticate()` placeholder returns `null` until you implement it) and only let each user reach the agent instance named after their verified user ID, following the Agents SDK authentication guide. An open voice endpoint lets anyone consume Workers AI and query the knowledge base, and a shared instance would share conversation history between users. The retired `@cf/zai-org/glm-5.2` (HTTP `410` / error `5028` since 2026-11-20) is replaced with `@cf/zai-org/glm-5.3`. See Notes.
 
 ```ts
 import { Agent, routeAgentRequest } from "agents";
