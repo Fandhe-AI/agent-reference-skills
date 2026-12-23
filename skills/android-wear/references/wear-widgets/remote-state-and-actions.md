@@ -37,7 +37,7 @@ Handing off to the app process with a `PendingIntent`:
 @Composable
 fun PendingIntentActionSample() {
     val launchAction = rememberPendingIntentAction { context ->
-        val intent = Intent(Intent.ACTION_MAIN).setPackage(context.packageName)
+        val intent = Intent(context, MainActivity::class.java)
         PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE)
     }
 
@@ -76,8 +76,10 @@ fun PendingIntentActionSample() {
 - Use `rememberPendingIntentAction` only when the interaction must reach the app process (e.g. opening an Activity); prefer `valueChangeAction` for purely visual/local state to avoid the round-trip.
 - `EdgeButton`/`bottomSlot`-style fixed action slots from tiles have no widget equivalent; redesign taps as an inline `RemoteButton`, a `RemoteModifier.clickable()` on the whole container, or by pivoting content so the primary tap opens the full app.
 - The examples omit the preview, `@Sampled` and `@Suppress` annotations of the source files.
+- Adapted: `PendingIntentActionSample` builds an explicit `Intent` for `MainActivity` (a placeholder for the app's own Activity). The source uses `Intent(Intent.ACTION_MAIN).setPackage(context.packageName)`, an implicit intent; `startActivity()` treats implicit intents as declaring `CATEGORY_DEFAULT`, so it does not resolve to a launcher Activity whose filter has only `MAIN` / `LAUNCHER`.
 - Source: https://github.com/androidx/androidx/blob/cfe5777efa8d0b6cdef1a79385109e051fd69991/compose/remote/integration-tests/demos/src/main/java/androidx/compose/remote/integration/demos/modifier/ClickableDemo.kt (click counter)
 - Source: https://github.com/androidx/androidx/blob/cfe5777efa8d0b6cdef1a79385109e051fd69991/compose/remote/remote-creation-compose/samples/src/main/java/androidx/compose/remote/creation/compose/samples/RemoteActionSample.kt (`PendingIntentActionSample`)
+- Source: https://developer.android.com/guide/components/intents-filters (retrieved 2026-12-23; implicit intents and `CATEGORY_DEFAULT`)
 - Source: https://developer.android.com/jetpack/androidx/releases/compose-remote (retrieved 2026-12-23)
 - Source: https://developer.android.com/jetpack/androidx/releases/glance-wear (retrieved 2026-12-23)
 
