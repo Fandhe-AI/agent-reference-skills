@@ -124,8 +124,10 @@ Configuration for Pacman bundles (see https://wiki.archlinux.org/title/PKGBUILD)
 ## Notes
 
 - The `pacman` target is part of `"all"`, so Linux builds that bundle all targets now also produce the pacman package (2.13.0); list the targets explicitly in `bundle > targets` to opt out. The generated `.tar.gz` contains a `PKGBUILD` and `.SRCINFO` ready to be published to the AUR.
-- 2.13.0: on Linux, audio and video elements can play `asset://` URLs through a GStreamer plugin. The `deb`, `rpm` and `pacman` bundles ship it in `/usr/lib/<productName>/gstreamer-1.0`, the `appimage` bundle includes it when `appimage > bundleMediaFramework` is enabled, and `tauri dev` downloads it to the tools directory. It is used only when `app > security > assetProtocol > enable` is set and reads the requested file directly, so playback is not restricted by `assetProtocol > scope`. The plugin is downloaded at bundle time.
+- 2.13.0: on Linux, audio and video elements can play `asset://` URLs through a GStreamer plugin. The `deb`, `rpm` and `pacman` bundles ship it in `/usr/lib/<productName>/gstreamer-1.0`, the `appimage` bundle includes it when `appimage > bundleMediaFramework` is enabled, and `tauri dev` puts it in the tools directory. It is used only when `app > security > assetProtocol > enable` is set and reads the requested file directly, so playback is not restricted by `assetProtocol > scope`.
 - Source: `tauri-apps/tauri@tauri-v2.13.0` `crates/tauri-schema-generator/schemas/config.schema.json` (`definitions.LinuxConfig`, `AppImageConfig`, `DebConfig`, `RpmConfig`, `RpmCompression`, `PacmanConfig`, `DebCompression`).
+- 2.13.1 (tauri-bundler 2.11.1): the `asset://` GStreamer plugin is embedded in the bundler instead of being downloaded when building Linux bundles or running `tauri dev`.
+- Source: https://github.com/tauri-apps/tauri/blob/tauri-bundler-v2.11.1/crates/tauri-bundler/CHANGELOG.md (fetched 2026-12-23)
 
 ## Related
 

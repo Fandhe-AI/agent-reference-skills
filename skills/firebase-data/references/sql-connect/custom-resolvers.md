@@ -198,7 +198,7 @@ export const resolver = onGraphRequest(opts);
 | --- | --- |
 | No `_expr` values in resolver arguments | Pass a variable and compare it in `@auth(expr: "vars.id == auth.uid")` |
 | No input object types | Scalars and enums |
-| SQL fields must come before resolver fields | Order the fields this way |
+| In a mutation, SQL fields must come before resolver fields | Order the fields this way |
 | No `@transaction` | Do both writes in the function, and undo on failure |
 
 | Requirement | Version |
@@ -214,7 +214,7 @@ export const resolver = onGraphRequest(opts);
 - Fields of a query run in any order. To check first and act second, write a mutation; its fields run in order.
 - A generated admin function without `impersonate` ignores `@auth`. `getChatMessage` has a variable, so the options are the argument after the variables. For the form without variables, see [Admin SDK](./admin-sdk.md). In the official example, a user could forward any chat message whose ID they know.
 - The `getChatMessage` query must itself limit access, for example with a filter on `auth.uid`.
-- The two mutation examples need two more fields in `type Mutation` of the resolver schema, for example `sendEmail(id: String!, content: String!): Boolean` and `forwardChatToEmail(chatMessageId: UUID!): Boolean`. The resolver above returns `false` for each failure. A schema with only mutations still needs a `Query` type with at least one field, as GraphQL requires.
+- The two mutation examples need two more fields in `type Mutation` of the resolver schema, for example `sendEmail(id: String!, content: String!): Boolean` and `forwardChatToEmail(chatMessageId: UUID!): Boolean`. The resolver above returns `false` for a rejected token, an email address that is missing or not verified, and an empty message. An error of the `getChatMessage` query, such as a rejection by its `@auth`, is not caught, so the field fails with an error. A schema with only mutations still needs a `Query` type with at least one field, as GraphQL requires.
 - Source: https://www.npmjs.com/package/firebase-functions/v/7.4.1 (options and context, retrieved 2026-12-23)
 - Source: https://github.com/firebase/firebase-tools/blob/v16.0.1/src/deploy/functions/release/fabricator.ts (default invoker, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/sql-connect/custom-resolvers (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

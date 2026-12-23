@@ -69,7 +69,7 @@ TextField(
 - Package: `androidx.compose.foundation.text`; `ImeAction` and `KeyboardType` live in `androidx.compose.ui.text.input`.
 - On the `TextFieldState`-based `TextField`/`BasicTextField` overload, use `onKeyboardAction: KeyboardActionHandler?` instead of `keyboardActions: KeyboardActions`.
 - It is not guaranteed that a given keyboard/IME will render the requested `imeAction`.
-- `KeyboardType` values (1.12.1, `androidx.compose.ui.text.input`). Compose UI 1.12.0 (from 1.12.0-alpha01) added options to complete the set of supported keyboard options on Android (date, time, datetime, signed decimal, and more); descriptions below are the KDoc lines, each prefixed "A keyboard type used to request an IME that":
+- `KeyboardType` values (1.13.1, `androidx.compose.ui.text.input`). Compose UI 1.12.0 (from 1.12.0-alpha01) added options to complete the set of supported keyboard options on Android (date, time, datetime, signed decimal, and more); descriptions below are the KDoc lines, each prefixed "A keyboard type used to request an IME that":
   - `Unspecified`: The keyboard type is not specified. (no prefix)
   - `Text`: shows regular keyboard.
   - `Ascii`: is capable of inputting ASCII characters.
@@ -96,6 +96,7 @@ TextField(
   - `DecimalPassword`: is capable of inputting a decimal password.
   - `NumberPasswordSigned`: is capable of inputting a signed number password.
   - `DecimalPasswordSigned`: is capable of inputting a signed decimal password.
+- Source: https://dl.google.com/android/maven2/androidx/compose/ui/ui-text-android/1.13.1/ui-text-android-1.13.1-sources.jar ; https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-android/1.13.1/foundation-android-1.13.1-sources.jar (retrieved 2026-12-24)
 
 ## Related
 

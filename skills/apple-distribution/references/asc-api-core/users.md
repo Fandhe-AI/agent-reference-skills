@@ -36,19 +36,23 @@ POST https://api.appstoreconnect.apple.com/v1/users/{id}/relationships/visibleAp
 | `data.attributes.allAppsVisible` | boolean | Grant visibility to all apps |
 | `data.attributes.provisioningAllowed` | boolean | Allow provisioning access |
 
-### `UserRole` Values (partial)
+### `UserRole` Values
 
 | Role | Description |
 |------|-------------|
 | `ADMIN` | Full administrative access |
 | `FINANCE` | Financial reports access |
-| `TECHNICAL` | Technical team member |
 | `SALES` | Sales reports access |
 | `MARKETING` | App metadata editing |
 | `ACCOUNT_HOLDER` | Team account holder |
 | `DEVELOPER` | Developer access |
 | `APP_MANAGER` | App management |
 | `CUSTOMER_SUPPORT` | Customer support access |
+| `ACCESS_TO_REPORTS` | Deprecated. Additional permission to download reports |
+| `CREATE_APPS` | Lets users with the Developer or Marketing role create app records |
+| `CLOUD_MANAGED_APP_DISTRIBUTION` | Submit apps signed by a cloud-managed Apple Distribution certificate |
+| `CLOUD_MANAGED_DEVELOPER_ID` | Submit apps cloud signed by a cloud-managed Developer ID certificate |
+| `GENERATE_INDIVIDUAL_KEYS` | Generate an individual API key |
 
 ### Query Parameters — `GET /v1/users`
 
@@ -75,6 +79,9 @@ POST https://api.appstoreconnect.apple.com/v1/users/{id}/relationships/visibleAp
 - Individual API keys cannot modify user accounts via this resource
 - `allAppsVisible: true` overrides the `visibleApps` relationship list
 - User `DELETE` removes the user from the team entirely
+- `UserRole` has no `TECHNICAL` value
+- `ACCESS_TO_REPORTS` is deprecated (4.3 and 4.4 release notes)
+- Source: https://developer.apple.com/documentation/appstoreconnectapi/userrole , https://developer.apple.com/documentation/appstoreconnectapi/app-store-connect-api-4-3-release-notes , https://developer.apple.com/documentation/appstoreconnectapi/app-store-connect-api-4-4-release-notes , https://developer.apple.com/sample-code/app-store-connect/app-store-connect-openapi-specification.zip (version 4.6.1) (fetched 2026-12-24)
 
 ## Related
 

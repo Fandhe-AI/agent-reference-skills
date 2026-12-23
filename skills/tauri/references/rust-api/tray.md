@@ -98,6 +98,8 @@ pub struct TrayIconBuilder<R: Runtime> { /* private fields */ }
 - `temp_dir_path`: on Linux the icon is written to disk, usually `$XDG_RUNTIME_DIR/tray-icon` or `$TEMP/tray-icon`.
 - `TrayIconEvent` is `#[non_exhaustive]`.
 - Tauri tray (Rust), not Electron's `Tray`; see the electron skill.
+- 2.13.1: the `on_tray_icon_event` callback is dropped together with the tray icon, and a crash when a `TrayIcon` was dropped off the main thread is fixed (the inner icon is now dropped on the main thread).
+- Source: https://github.com/tauri-apps/tauri/blob/tauri-v2.13.1/crates/tauri/CHANGELOG.md (fetched 2026-12-23)
 
 ## Related
 
