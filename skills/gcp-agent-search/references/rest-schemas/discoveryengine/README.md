@@ -15,3 +15,5 @@
 | Discovery Engine API (discoveryengine) part 11 | 145 schemas, `GoogleCloudDiscoveryengineV1betaListServingConfigsResponse` … `GoogleCloudDiscoveryengineV1betaSitemap` | [discoveryengine-11.md](./discoveryengine-11.md) |
 | Discovery Engine API (discoveryengine) part 12 | 99 schemas, `GoogleCloudDiscoveryengineV1betaSpannerSource` … `GoogleTypeTimeZone` | [discoveryengine-12.md](./discoveryengine-12.md) |
 | Discovery Engine API (discoveryengine) part 13 | 5 schemas, `GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction` … `GoogleCloudDiscoveryengineV1betaControlOnewaySynonymsAction` | [discoveryengine-13.md](./discoveryengine-13.md) |
+
+Source revisions of these pages: parts 1 to 8 and part 13 are from the Discovery documents of revision 20261202; parts 9 to 12 are from revision 20261106, so fields that revision 20261202 adds to their types are not listed there. The Notes of each page name its revision.
