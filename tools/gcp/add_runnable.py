@@ -2057,9 +2057,9 @@ def dep_note(path, check=False):
         return False
     line = ('- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): '
             + '; '.join(items))
-    old = [v for v in re.findall(r'removed (?:by release|in version) (\d+)\.\d+\.\d+', ' '.join(items)) if int(v) < 593]
+    old = [v for v in re.findall(r'removed (?:by release|in version) (\d+)\.\d+\.\d+', ' '.join(items)) if int(v) < 596]
     if old:
-        line += ('; the removal release named in the help is older than 593.0.0, but '
+        line += ('; the removal release named in the help is older than 596.0.1, but '
                  + ('it is' if len(items) == 1 else 'they are') + ' still in the 596.0.1 help')
     if b in DEP_EXTRA:
         line += '; ' + DEP_EXTRA[b]
@@ -7514,8 +7514,17 @@ def placeholder_refs(path, check=False):
         for ph in re.findall(r'`([A-Z][A-Z0-9_]*)_ID`', head.split('with placeholders (', 1)[1].split(')', 1)[0]):
             flag = '--' + ph.lower().replace('_', '-')
             if re.search(re.escape(flag) + '=' + ph + r'_ID(?![A-Z_])', new):
-                # 完全修飾名の値も置き換える（意図した扱い）: 確認のコマンドは、同じ例の変更のコマンドと同じ `X_ID` を指す必要がある
-                new = re.sub(re.escape(flag) + r'=(?!' + ph + r'(?:_ID)?(?![A-Z_]))[^\s\\]+', f'{flag}={ph}_ID', new)
+                # 値が完全修飾名（`projects/.../networks/x`）なら ID の部分（末尾の要素）だけを置き換え、接頭辞と引用符は保つ。
+                # 末尾がすでにプレースホルダーなら何も変えない
+                def _sub(m, flag=flag, ph=ph):
+                    q, v = m[1], m[2]
+                    if '/' in v:
+                        head_, _, last = v.rpartition('/')
+                        v = head_ + '/' + (last if re.fullmatch(r'[A-Z][A-Z0-9_]*', last) else ph + '_ID')
+                    else:
+                        v = ph + '_ID'
+                    return f'{flag}={q}{v}{q}'
+                new = re.sub(re.escape(flag) + r'''=(?!["']?''' + ph + r'''(?:_ID)?(?![A-Z_]))(["']?)([^\s\\"']+)\1(?=\s|\\|$)''', _sub, new)
         secs[i] = sec[:ex.start()] + new + sec[ex.end():]
     ns = ''.join(secs) + sep + notes
     if ns != s and not check:
