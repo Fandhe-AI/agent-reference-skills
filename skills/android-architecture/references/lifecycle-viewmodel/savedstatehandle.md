@@ -36,7 +36,7 @@ class SavedStateViewModel(private val state: SavedStateHandle) : ViewModel() {
 ## Notes
 
 - Supported types directly: primitives, `String`, `Parcelable`, `Serializable`, `Bundle`, `CharSequence`, `Binder`, arrays/`ArrayList`/`SparseArray` of the above.
-- For `@Serializable` data classes use `savedStateHandle.saved { ... }` (kotlinx-serialization support); for Compose `Saver`-based state use `savedStateHandle.saveable { ... }`.
+- For `@Serializable` data classes use `savedStateHandle.saved { ... }` (kotlinx-serialization support; import `androidx.lifecycle.serialization.saved`, module `lifecycle-viewmodel-savedstate`); for Compose `Saver`-based state use `savedStateHandle.saveable { ... }`.
 - In Compose, values are only flushed to the saved state when the hosting Activity is stopped.
 - Automatically injected by the default `ViewModelProvider.Factory` — no manual factory needed for ViewModels that take only a `SavedStateHandle`.
 - Package: `androidx.lifecycle` (module `lifecycle-viewmodel-savedstate`).
