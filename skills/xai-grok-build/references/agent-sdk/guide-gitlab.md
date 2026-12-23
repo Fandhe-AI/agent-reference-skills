@@ -217,7 +217,7 @@ Every event and note on one merge request resumes the same session.
 
 Replay a merge request you can read against your local agent, or save the
 payloads as fixtures.
-[`gitlab replay`](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#test-gitlab-bitbucket-and-pagerduty-webhooks) lists every
+[`gitlab replay`](./reference-cli.md) lists every
 flag.
 
 ```text

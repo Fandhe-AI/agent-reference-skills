@@ -26,7 +26,7 @@ agent-sdk dev
 ```
 
 Try the agent in the playground before you reconnect a live trigger. The
-[CLI reference](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#convert-an-automation) covers the other
+[CLI reference](./reference-cli.md) covers the other
 options.
 
 ## Options / Props
@@ -106,6 +106,7 @@ Keep the source Automation enabled while you work, and when you [deploy](./deplo
 
 ## Notes
 
+- Cursor names and URLs are kept verbatim as in the source.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/convert-automation (retrieved 2026-12-23)
 
 ## Related

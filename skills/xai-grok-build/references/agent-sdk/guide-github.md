@@ -203,7 +203,7 @@ agent-sdk deploy --dir . \
 ```
 
 Each deploy replaces the previous list, so pass every repository each
-time. Use [`agent-sdk deployment update`](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#replace-event-repositories)
+time. Use [`agent-sdk deployment update`](./reference-cli-hosting.md)
 to change the list without redeploying.
 
 ### Call GitHub from deterministic code via `ctx`
@@ -326,6 +326,7 @@ Pass each credential as `{ secretName: "NAME" }`. When you run locally, the chan
 
 ## Notes
 
+- Ask a coding agent to follow the `agent-sdk-github` skill for the GitHub setup steps. That skill belongs to the Grok Build Agent SDK, not to Claude Code Agent Skills.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/github (retrieved 2026-12-23)
 
 ## Related

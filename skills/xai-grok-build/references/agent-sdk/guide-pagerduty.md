@@ -205,6 +205,7 @@ curl -X POST http://127.0.0.1:3000/<slug>/v1/channels/pagerduty \
 
 ## Notes
 
+- Webhook channels here belong to the Grok Build Agent SDK (`@grok/agent-sdk`), not Claude Code, OpenAI Codex, or OpenCode.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/pagerduty (retrieved 2026-12-23)
 
 ## Related

@@ -238,7 +238,7 @@ This status reports the triage run, not the health of the pushed commit.
 
 Replay a pull request you can read against your local agent, or save the
 payloads as fixtures. For Data Center, pass the full pull request URL.
-[`bitbucket replay`](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#test-gitlab-bitbucket-and-pagerduty-webhooks) lists
+[`bitbucket replay`](./reference-cli.md) lists
 every flag.
 
 ```text

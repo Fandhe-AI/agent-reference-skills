@@ -94,7 +94,7 @@ Start with three checks:
 | The bot stops answering after you restart `dev` | The cloudflared URL changed. Set the endpoint that `dev` printed on the Azure Bot again, or start `dev` with `--tunnel devtunnel` to keep one URL. |
 | The bot cannot be added to a team or group chat | Upload the app package: run `agent-sdk channels teams package`, then in Teams select **Apps**, **Manage your apps**, **Upload an app**. |
 
-See [Configure Microsoft Teams](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#configure-microsoft-teams) for the commands.
+See [Configure Microsoft Teams](./reference-cli.md) for the commands.
 
 ### MCP authorization fails
 

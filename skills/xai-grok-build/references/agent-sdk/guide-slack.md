@@ -211,7 +211,7 @@ After you sign in, `slack create` opens **Add Slack to this agent** in the brows
 resulting tokens to `.env.local` without printing them. You can open the same wizard from
 **Integrations** on [Deployed Agents](https://grok.com/dashboard/cloud-agents/deployed-agents). `doctor`
 catches missing credentials before you start the agent. The
-[CLI reference](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#configure-slack) covers each `slack` command.
+[CLI reference](./reference-cli.md) covers each `slack` command.
 
 If your workspace requires admin approval, keep `slack create` running and open the **Request
 approval** link it prints. Installing from Deployed Agents doesn't send that request. After an admin
@@ -260,6 +260,7 @@ follow the `agent-sdk-setup-slack` skill for installation and tokens.
 
 ## Notes
 
+- If you already own the Slack app, run `agent-sdk slack init --manual --dir . --name "Triage"` and follow the `agent-sdk-setup-slack` skill for installation and tokens (an Agent SDK skill, not a Claude Code Agent Skill).
 - This Slack channel belongs to the Grok Build Agent SDK, distinct from Claude Code, OpenAI Codex, and OpenCode Slack integrations.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/slack (retrieved 2026-12-23)
 

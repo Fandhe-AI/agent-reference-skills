@@ -42,7 +42,7 @@ agent-sdk channels teams doctor --dir ./helm --endpoint <printed URL>
 5. `doctor` checks the env names, the token, the Azure Bot, and the
    endpoint, and names the part that fails.
 
-The [CLI reference](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#configure-microsoft-teams) lists every flag. The rest of
+The [CLI reference](./reference-cli.md) lists every flag. The rest of
 this guide explains what the commands write and how the channel behaves.
 
 ## Options / Props
@@ -386,6 +386,7 @@ otherwise.
 
 ## Notes
 
+- Microsoft Teams here is a channel of the Grok Build Agent SDK, not an integration of Claude Code, OpenAI Codex, or OpenCode.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/teams (retrieved 2026-12-23)
 
 ## Related

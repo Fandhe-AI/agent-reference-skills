@@ -242,10 +242,10 @@ console.log(`listening on ${handle.url}`);
 `handle.agents` lists each mount as `{ slug, url, info }`. `handle.project` is
 deprecated.
 
-`serve()` takes the same host settings as the [CLI](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli) `serve` flags,
+`serve()` takes the same host settings as the [CLI](./reference-cli.md) `serve` flags,
 plus `discovery` for project-loading options and `mode: "single" | "multi"`.
 Pass `apiKey`, or sign in the same way as the CLI, as
-[Environment variables](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#environment-variables) describes.
+[Environment variables](./reference-cli-hosting.md) describes.
 
 ### Inspect a project in tests
 
