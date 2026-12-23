@@ -8,5 +8,5 @@
 | Add metadata quickstart | Attach a custom aspect to a BigQuery table entry | [add-metadata-quickstart.md](./add-metadata-quickstart.md) |
 | Import metadata | Metadata import API: job scope, sync modes, import file, jobs | [import-metadata.md](./import-metadata.md) |
 | Export metadata | Metadata export jobs: scopes, roles, Cloud Storage output paths, BigQuery external table | [export-metadata.md](./export-metadata.md) |
-| Managed connectivity | Open source connectors (`kc-connector`), custom connectors and Workflows pipelines for metadata import | [managed-connectivity-overview.md](./managed-connectivity-overview.md) |
+| Open source connectors and managed connectivity | Open source connectors (`kc-connector`), custom connectors and Workflows pipelines for metadata import | [managed-connectivity-overview.md](./managed-connectivity-overview.md) |
 | Connectors and connector jobs | Prebuilt metadata connectors (including Palantir Foundry Ontology) and managing their jobs | [connectors.md](./connectors.md) |

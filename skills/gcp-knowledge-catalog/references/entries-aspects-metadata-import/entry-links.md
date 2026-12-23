@@ -8,10 +8,10 @@ An entry link connects two catalog entries (or columns) according to its entry l
 
 ## Signature / Usage
 
-REST calls use this alias (verbatim from the source):
+Adapted (not in the official docs): `gcurl` is defined as a shell function instead of an alias, so it also works in non-interactive scripts.
 
 ```bash
-alias gcurl='curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json"'
+gcurl() { curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" "$@"; }
 ```
 
 Create a directional link (in the entry group of the `SOURCE` entry):
@@ -187,7 +187,7 @@ gcurl -X DELETE "https://dataplex.googleapis.com/v1/projects/PROJECT_ID/location
 
 - The aspect replacement behavior is described in the source of [use-data-insights-structured-data.md](../context-enrichment-insights/use-data-insights-structured-data.md).
 - To look up entry links, enable the Dataplex API on the caller's attribution project.
-- The `alias gcurl` line is for an interactive shell; non-interactive scripts don't expand aliases by default.
+- Adapted from the official docs: the source defines `gcurl` as `alias gcurl='curl ...'`, which is not expanded in non-interactive scripts; here it is a shell function with the same two headers.
 - Source: https://docs.cloud.google.com/knowledge-catalog/docs/manage-entry-links (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/knowledge-catalog/docs/entries-relationship (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/feeds/dataplex-release-notes.xml (November 30, 2026 entry; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)

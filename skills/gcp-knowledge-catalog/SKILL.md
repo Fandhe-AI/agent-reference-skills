@@ -157,7 +157,7 @@ skills/gcp-knowledge-catalog/
 
 次は収録していない。必要なときは公式ドキュメントを確認する（https://docs.cloud.google.com/ 配下）。
 
-- 個別手順の長いガイド: entry のメタデータの手動 enrichment（`enrich-entries-metadata`）・カスタムソースの取り込み（`ingest-custom-sources`）・カスタムコネクタの開発・Workflows による import（`import-using-workflows-custom-source`）
+- 個別手順の長いガイド: entry のメタデータの手動 enrichment（`enrich-entries-metadata`）・カスタムソースの取り込み（`ingest-custom-sources`）・カスタムコネクタの開発（`develop-custom-connector`）と Workflows による import（`import-using-workflows-custom-source`）の手順。後の 2 つの要点は `entries-aspects-metadata-import/managed-connectivity-overview.md` で収録
 - Auto data quality の手順（`use-auto-data-quality`）・データ プロファイリングの手順（`use-data-profiling`）・データ品質の確認（`check-data-quality`）。概要は `data-quality-profiling` で受けている
 - glossary の管理（`manage-glossaries`）・data products の管理・作成（`manage-data-products`・`create-data-products`。data contract の節のみ `glossaries-data-products-domains/data-product-contracts.md` で収録）・data domains のリソース管理（`data-domains-resources`）・Google Sheets を使う import / export
 - リネージの取り込み設定（`configure-lineage-ingestion`）・streaming API による検索の手順（`search-lineage-streaming-api`。要点は `data-lineage/about-data-lineage.md` の Notes）・各システム（BigQuery・Managed Service for Apache Spark・Airflow 等）のリネージ連携の個別ページ

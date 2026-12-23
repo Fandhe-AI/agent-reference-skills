@@ -8,10 +8,10 @@ Entry link types and entry links connect related data and AI assets in Knowledge
 
 ## Signature / Usage
 
-REST calls use this alias (verbatim from the source):
+Adapted (not in the official docs): `gcurl` is defined as a shell function instead of an alias, so it also works in non-interactive scripts.
 
 ```bash
-alias gcurl='curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json"'
+gcurl() { curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" "$@"; }
 ```
 
 Create a directional (asymmetric) type:
@@ -159,7 +159,7 @@ Creating, updating or deleting an entry link type is a long-running operation. U
 ## Notes
 
 - `disablePermissionCheck` and `disableAuthorizedRetrieval: true` relax permission checks. The first create example sets `disableAuthorizedRetrieval: true` on the source and `disablePermissionCheck: true` on the target, so review them before reusing it.
-- The `alias gcurl` line is for an interactive shell; non-interactive scripts don't expand aliases by default.
+- Adapted from the official docs: the source defines `gcurl` as `alias gcurl='curl ...'`, which is not expanded in non-interactive scripts; here it is a shell function with the same two headers.
 - Delete is destructive (it removes the links of that type); try it on a test type first.
 - Entry link types and entry links are subject to Dataplex API request and resource quotas (at most 100 entry link types per project per location); pricing follows standard metadata storage pricing with no separate charge for CRUD API calls.
 - Source: https://docs.cloud.google.com/knowledge-catalog/docs/manage-entry-link-types (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
