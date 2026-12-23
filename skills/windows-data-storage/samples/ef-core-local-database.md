@@ -64,6 +64,7 @@ await using (var db = new TaskDbContext())
 
 - `TaskItem` (with a `DueDate` property) is an app-defined entity; the source does not show its definition.
 - The source describes `EnsureCreatedAsync` and migrations only in prose; the two startup snippets above are added here so a new `tasks.db` has its tables before `GetAllAsync` runs.
+- The install command adds the latest stable version. EF Core 11.0 requires .NET 11; in a .NET 10 project, add `--version` with a 10.0.x version, and use the same version for `Microsoft.EntityFrameworkCore.Design`. Source: https://learn.microsoft.com/en-us/ef/core/what-is-new/ (retrieved 2026-12-24)
 - Don't mix `EnsureCreatedAsync()` and `MigrateAsync()` on the same database. `EnsureCreatedAsync()` suits a prototype or a recreatable database and bypasses migrations. Use EF Core migrations when existing data must survive schema changes, and test upgrades from every supported deployed version.
 - The context stores the database under `LocalApplicationData`, which works for packaged and unpackaged desktop apps. Don't write a database into the installed application directory.
 - Offline sync is an application protocol, not an EF Core feature: define stable record identifiers and a server version or change token, which operations can be queued offline, and conflict resolution. Create a short-lived `DbContext` per unit of work (not thread-safe) and don't block the UI thread with `.Result` or `.Wait()`.

@@ -146,8 +146,8 @@ EXAMPLES
 | `gcloud alpha dataplex entry-links create` | `ENTRY_LINK` | POSITIONAL ARGUMENTS | ID of the entry link or fully qualified identifier for the entry link. |
 | `gcloud alpha dataplex entry-links create` | `--entry-group=ENTRY_GROUP` | POSITIONAL ARGUMENTS | The name of entry link to use. |
 | `gcloud alpha dataplex entry-links create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Dataplex resource. |
-| `gcloud alpha dataplex entry-links create` | `--entry-link-type=ENTRY_LINK_TYPE` | REQUIRED FLAGS | Required. |
-| `gcloud alpha dataplex entry-links create` | `--entry-references=ENTRY_REFERENCES` | REQUIRED FLAGS | Required. |
+| `gcloud alpha dataplex entry-links create` | `--entry-link-type=ENTRY_LINK_TYPE` | REQUIRED FLAGS | Required. The type of the entry link. |
+| `gcloud alpha dataplex entry-links create` | `--entry-references=ENTRY_REFERENCES` | REQUIRED FLAGS | Required. Path to a YAML or JSON file containing the entry references. |
 | `gcloud alpha dataplex entry-links create` | `--aspects=YAML_OR_JSON_FILE` | OPTIONAL FLAGS | Path to a YAML or JSON file containing Aspects to add or update for the EntryLink. |
 | `gcloud alpha dataplex entry-links delete` | `ENTRY_LINK` | POSITIONAL ARGUMENTS | ID of the entry link or fully qualified identifier for the entry link. |
 | `gcloud alpha dataplex entry-links delete` | `--entry-group=ENTRY_GROUP` | POSITIONAL ARGUMENTS | Entry group containing Dataplex Entries. |

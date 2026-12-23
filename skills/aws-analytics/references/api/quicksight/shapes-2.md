@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json
 ---
 
 # Amazon QuickSight data types (quicksight) (part 2/13)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `quicksight`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json#L12637-L12647 (shape `CategoryFilterSelectAllOptions`, lines 12637-12647 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json#L13123-L13133 (shape `CategoryFilterSelectAllOptions`, lines 13123-13133 of the model file, verbatim):
 
 ```json
     "com.amazonaws.quicksight#CategoryFilterSelectAllOptions": {
@@ -25,39 +25,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ```
 
 ## Options / Props
-
-### AdHocFilteringOption
-
-- Kind: structure
-- An ad hoc (one-time) filtering option.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `AvailabilityStatus` | [DashboardBehavior](shapes-2.md#dashboardbehavior) | no |  | Availability status. |
-
-### Agent
-
-- Kind: structure
-- An agent resource in Amazon QuickSight that provides AI-powered conversational experiences.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `Spaces` | list<string> | no | length 0..10 | The Amazon Resource Names (ARNs) of the spaces attached to the agent. |
-| `ActionConnectors` | list<string> | no | length 0..10 | The Amazon Resource Names (ARNs) of the action connectors attached to the agent. |
-| `Description` | string | no | length 0..1000; pattern `^\P{C}*$` | A description of the agent. |
-| `IconId` | string | no | length 1..200 | The icon identifier for the agent. |
-| `Name` | string | yes | length 1..50; pattern `^(?!\s*$).+$` | The name of the agent. |
-| `StarterPrompts` | list<string> | no | length 0..3; sensitive | A list of starter prompts that are displayed to users when they begin interacting with the agent. |
-| `WelcomeMessage` | string | no | length 0..300; sensitive | The welcome message that is displayed when a user starts a conversation with the agent. |
-| `Arn` | string | yes | length 0..1284; pattern `^arn:[a-z0-9-\.]{1,63}:[a-z0-9-\.]{0,63}:[a-z0-9-\.]{0,63}:[a-z0-9-\.]{0,63}:[^/].{0,1023}$` | The Amazon Resource Name (ARN) of the agent. |
-| `AgentId` | string | yes | length 1..256; pattern `^[0-9a-zA-Z-_.+]+$` | The unique identifier for the agent. |
-| `AgentLifecycle` | [AgentLifecycle](shapes-1.md#agentlifecycle) | yes |  | The lifecycle state of the agent. Valid values are `PREVIEW` and `PUBLISHED`. |
-| `AgentStatus` | [AgentStatus](shapes-1.md#agentstatus) | yes |  | The status of the agent. |
-| `CreatedAt` | timestamp | yes |  | The date and time that the agent was created. |
-| `Creator` | string | yes |  | The identity of the user who created the agent. |
-| `CustomPromptInterface` | [CustomPromptInterface](shapes-2.md#custompromptinterface) | no |  | The custom prompt interface configuration for the agent. |
-| `ErrorMessage` | string | no |  | An error message associated with the agent, if applicable. |
-| `UpdatedAt` | timestamp | yes |  | The date and time that the agent was last updated. |
 
 ### AgentSearchFilter
 
@@ -538,6 +505,62 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `CreateAndUpdateGongAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and update Gong actions. |
 | `ShareGongAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share Gong actions. |
 | `UseGongAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use Gong actions. |
+| `AmplitudeAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to perform actions using Amplitude connectors. |
+| `CreateAndUpdateAmplitudeAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and update Amplitude actions. |
+| `ShareAmplitudeAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share Amplitude actions. |
+| `UseAmplitudeAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use Amplitude actions. |
+| `AmazonSellingPartnerAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to perform actions using Amazon Selling Partner connectors. |
+| `CreateAndUpdateAmazonSellingPartnerAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and update Amazon Selling Partner actions. |
+| `ShareAmazonSellingPartnerAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share Amazon Selling Partner actions. |
+| `UseAmazonSellingPartnerAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use Amazon Selling Partner actions. |
+| `DocusignAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to perform actions using Docusign connectors. |
+| `CreateAndUpdateDocusignAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and update Docusign actions. |
+| `ShareDocusignAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share Docusign actions. |
+| `UseDocusignAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use Docusign actions. |
+| `EpiqAIAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to perform actions using Epiq AI connectors. |
+| `CreateAndUpdateEpiqAIAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and update Epiq AI actions. |
+| `ShareEpiqAIAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share Epiq AI actions. |
+| `UseEpiqAIAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use Epiq AI actions. |
+| `InformaticaCatalogDiscoveryAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to perform actions using Informatica Catalog Discovery connectors. |
+| `CreateAndUpdateInformaticaCatalogDiscoveryAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and update Informatica Catalog Discovery actions. |
+| `ShareInformaticaCatalogDiscoveryAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share Informatica Catalog Discovery actions. |
+| `UseInformaticaCatalogDiscoveryAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use Informatica Catalog Discovery actions. |
+| `InformaticaDataExplorerAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to perform actions using Informatica Data Exploration Agent connectors. |
+| `CreateAndUpdateInformaticaDataExplorerAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and update Informatica Data Exploration Agent actions. |
+| `ShareInformaticaDataExplorerAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share Informatica Data Exploration Agent actions. |
+| `UseInformaticaDataExplorerAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use Informatica Data Exploration Agent actions. |
+| `NetDocumentsAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to perform actions using NetDocuments connectors. |
+| `CreateAndUpdateNetDocumentsAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and update NetDocuments actions. |
+| `ShareNetDocumentsAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share NetDocuments actions. |
+| `UseNetDocumentsAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use NetDocuments actions. |
+| `VeriskAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to perform actions using Verisk Underwriting Intelligence connectors. |
+| `CreateAndUpdateVeriskAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and update Verisk Underwriting Intelligence actions. |
+| `ShareVeriskAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share Verisk Underwriting Intelligence actions. |
+| `UseVeriskAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use Verisk Underwriting Intelligence actions. |
+| `HarveyLegalAIAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to perform actions using Harvey Legal AI connectors. |
+| `CreateAndUpdateHarveyLegalAIAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and update Harvey Legal AI actions. |
+| `ShareHarveyLegalAIAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share Harvey Legal AI actions. |
+| `UseHarveyLegalAIAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use Harvey Legal AI actions. |
+| `AWSEventsCentralAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to perform actions using AWS Events Central connectors. |
+| `CreateAndUpdateAWSEventsCentralAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and update AWS Events Central actions. |
+| `ShareAWSEventsCentralAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share AWS Events Central actions. |
+| `UseAWSEventsCentralAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use AWS Events Central actions. |
+| `TableauAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to perform actions using Tableau connectors. |
+| `CreateAndUpdateTableauAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and update Tableau actions. |
+| `ShareTableauAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share Tableau actions. |
+| `UseTableauAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use Tableau actions. |
+| `ClioAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to perform actions using Clio connectors. |
+| `CreateAndUpdateClioAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and update Clio actions. |
+| `ShareClioAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share Clio actions. |
+| `UseClioAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use Clio actions. |
+| `LegoraAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to perform actions using Legora connectors. |
+| `CreateAndUpdateLegoraAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and update Legora actions. |
+| `ShareLegoraAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share Legora actions. |
+| `UseLegoraAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use Legora actions. |
+| `MetaAdsAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to perform actions using Meta Ads connectors. |
+| `CreateAndUpdateMetaAdsAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and update Meta Ads actions. |
+| `ShareMetaAdsAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share Meta Ads actions. |
+| `UseMetaAdsAction` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use Meta Ads actions. |
 | `Topic` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to perform Topic-related actions. |
 | `EditVisualWithQ` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to Edit Visual with AI |
 | `BuildCalculatedFieldWithQ` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to Build Calculation with AI |
@@ -744,6 +767,31 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `CreateDynamoDbDataSource` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create Amazon DynamoDB data sources. |
 | `UpdateDynamoDbDataSource` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to update Amazon DynamoDB data sources. |
 | `ShareDynamoDbDataSource` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share Amazon DynamoDB data sources. |
+| `RemoteManagedBrowserAutomation` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to automate remote managed browser actions. |
+| `BrowserAutomation` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to automate browser actions. |
+| `EngramBuilder` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to build and manage engrams. |
+| `KnowledgeMemory` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and access knowledge memory. |
+| `CreateAndUpdateBrandKit` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to create and update brand kits. |
+| `CodeExecution` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to execute code locally. |
+| `ShareFlows` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share flows. |
+| `ShareFlowsWithNamespace` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share flows with all users in the namespace. |
+| `ImageGeneration` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to generate images. |
+| `TaskManagement` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to manage tasks. |
+| `QuickDesktop` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use desktop features. |
+| `ChatNotifications` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to receive chat notifications. |
+| `Skill` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use skills. |
+| `ShareSkill` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share skills. |
+| `ShareSkillWithNamespace` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share skills with all users in the namespace. |
+| `Plugin` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use plugins. |
+| `SharePlugin` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to share plugins. |
+| `UseSmartApprovals` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use smart approvals. |
+| `UseVoiceMode` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use voice mode. |
+| `ManageTriggers` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to manage triggers. |
+| `Briefing` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use briefings. |
+| `ACPAgents` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to use coding agents. |
+| `SetSkillDefaultInstall` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to publish skills that are installed by default for other users. |
+| `SetSkillDefaultInstallForNamespace` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to publish skills that are installed by default for all users in the namespace. |
+| `SetChatAgentDefaultInstall` | [CapabilityState](shapes-2.md#capabilitystate) | no |  | The ability to publish chat agents that are installed by default for other users. |
 
 ### CapabilityState
 
@@ -1220,15 +1268,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `RANGE` |  |
 | `COLLECTIVE` |  |
 
-### ContextMenuOption
-
-- Kind: structure
-- The context menu options for a visual's interactions.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `AvailabilityStatus` | [DashboardBehavior](shapes-2.md#dashboardbehavior) | no |  | The availability status of the context menu options. If the value of this property is set to `ENABLED`, dashboard readers can interact with the context menu. |
-
 ### ContributionAnalysisDefault
 
 - Kind: structure
@@ -1377,16 +1416,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `DecimalValues` | list<double> | no | length 0..50000 | A list of decimal-type parameter values. |
 | `DateTimeValues` | list<timestamp> | no | length 0..50000 | A list of datetime-type parameter values. |
 
-### CustomPromptInput
-
-- Kind: union
-- The custom prompt input for an agent. This is a union type that can be either an existing prompt profile or new prompt parameters.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `ExistingPrompt` | [CustomPromptProfile](shapes-2.md#custompromptprofile) | no |  | An existing custom prompt profile to use for the agent. |
-| `NewPrompt` | [CustomPromptInputParameters](shapes-2.md#custompromptinputparameters) | no |  | New custom prompt parameters to configure for the agent. |
-
 ### CustomPromptInputParameters
 
 - Kind: structure
@@ -1417,58 +1446,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `CustomInstructions` | string | no | length 5..350000; pattern `^[\s\S]*$`; sensitive | Custom instructions for the agent's behavior. |
 | `promptSummary` | string | no | sensitive | A summary of the custom prompt configuration. |
 
-### CustomPromptProfile
-
-- Kind: structure
-- A reference to an existing custom prompt profile.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `ModelProfileId` | string | yes | length 36..36; pattern `^[a-zA-Z0-9][a-zA-Z0-9-]{35}$` | The identifier of the model profile. |
-| `SubscriptionId` | string | yes | length 32..32; pattern `^[a-z0-9]+$` | The subscription identifier. |
-| `QbsAwsAccountId` | string | yes | length 15..15; pattern `^QBS[0-9]{12}$` | The Amazon Web Services account ID for the Q Business service. |
-
-### CustomValuesConfiguration
-
-- Kind: structure
-- The configuration of custom values for the destination parameter in `DestinationParameterValueConfiguration`.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `IncludeNullValue` | boolean | no |  | Includes the null value in custom action parameter values. |
-| `CustomValues` | [CustomParameterValues](shapes-2.md#customparametervalues) | yes |  |  |
-
-### CustomerManagedKeyUnavailableException
-
-- Kind: structure (error, client, HTTP 400)
-- The customer managed key that is registered to your Amazon Quick Sight account is unavailable.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `Message` | string | no |  |  |
-| `RequestId` | string | no |  | The Amazon Web Services request ID for this operation. |
-
-### DashboardBehavior
-
-- Kind: enum
-
-| Value | Description |
-|---|---|
-| `ENABLED` |  |
-| `DISABLED` |  |
-
-### DashboardCustomizationStatus
-
-- Kind: enum
-
-| Value | Description |
-|---|---|
-| `ENABLED` |  |
-| `DISABLED` |  |
-
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 
