@@ -223,7 +223,8 @@ and initialization at load time, blocking on the module loading.
 TLA is used, which means ES6 is required, using an `.mjs` extension for
 the node.js code or adding `type: module` to the package.json file.
 
-```javascript
+Adapted (not in the official docs): the fence language is `json`.
+```json
 {
   "main": "main.js",
   "type": "module",

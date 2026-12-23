@@ -39,7 +39,6 @@ Firebase automatically provisions SSL certificates for all your domains.
 5. Optionally link the site to a [Firebase Web App](https://firebase.google.com/docs/web/setup) to use Google Analytics and Performance Monitoring.
 
 Snippet taken from https://firebase.google.com/docs/hosting/quickstart
-
 ```
 firebase init hosting
 ```

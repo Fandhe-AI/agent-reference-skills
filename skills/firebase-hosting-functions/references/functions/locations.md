@@ -39,8 +39,10 @@ exports.firestoreAsia = onDocumentCreated(
 );
 ```
 
-You can specify multiple regions by passing multiple comma-separated region
-strings in `region`. Also note that, when specifying a region for many
+For HTTPS and callable functions (2nd gen), you can specify multiple regions
+by passing an array of region strings in `region` (for example,
+`["us-west1", "us-east1"]`). Event-driven (background) triggers accept a single
+region. Also note that, when specifying a region for many
 background trigger types, you'll need to specify the correct event filter
 along with the region. In the example above, this is the Cloud Firestore `document`
 that emits the event. For a Cloud Storage trigger the event filter
@@ -184,6 +186,7 @@ Cloud Functions is available with [Tier 1 pricing](https://cloud.google.com/func
 
 ## Notes
 
+- Corrected: the official page says to pass "multiple comma-separated region strings" in `region`, which is the 1st gen `.region()` form. In `firebase-functions` 7.4.1 types, only `HttpsOptions.region` accepts an array; the `region` option of event-driven triggers is a single string.
 - The "Low CO~2~" marker (shown by the official page as an icon) appears as the text `energy_savings_leaf`.
 - The official page is internally inconsistent: the region mapping table lists `europe-west4`, `asia-south1`, `asia-south2`, and `australia-southeast2` as not supported by functions, while the tier tables list all four as supported for 2nd gen. The mapping is kept as published; prefer the same region when the tier tables list it for 2nd gen.
 - Functions in a given region in a given project must have unique (case insensitive) names, but functions in different regions or projects may share a name.

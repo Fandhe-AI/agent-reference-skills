@@ -22,12 +22,19 @@ firebase init functions
 
 Replace the contents of `/functions/index.js` with a function that replies with a `BONG` for each hour of the day:
 
-Adapted (not in the official docs): the function is written with the 2nd gen `onRequest` API instead of `firebase-functions/v1`, and the HTML and comment syntax are fixed.
+Adapted (not in the official docs): the function is written with the 2nd gen `onRequest` API instead of `firebase-functions/v1`, and the HTML syntax is fixed. The hour is read in the `Europe/London` time zone and converted to a 12-hour count.
 ```javascript
 const {onRequest} = require('firebase-functions/https');
 
+function londonHours() {
+  const hour = Number(new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/London', hourCycle: 'h23', hour: 'numeric',
+  }).format(new Date()));
+  return hour % 12 || 12;
+}
+
 exports.bigben = onRequest((req, res) => {
-  const hours = (new Date().getHours() % 12) + 1;  // London is UTC + 1hr
+  const hours = londonHours();
   res.status(200).send(`<!doctype html>
     <head>
       <title>Time</title>
@@ -97,15 +104,21 @@ Run in the `functions` directory:
 npm install express --save
 ```
 
-Adapted (not in the official docs): the examples use the 2nd gen `onRequest` import. The `/` route serves the page, and `/api` returns the `BONG` count as JSON.
+Adapted (not in the official docs): the examples use the 2nd gen `onRequest` import. The `/` route serves the page, and `/api` returns the `BONG` count as JSON. `londonHours` reads the hour in the `Europe/London` time zone and converts it to a 12-hour count.
 ```javascript
 const {onRequest} = require('firebase-functions/https');
 const express = require('express');
 const app = express();
 
+function londonHours() {
+  const hour = Number(new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/London', hourCycle: 'h23', hour: 'numeric',
+  }).format(new Date()));
+  return hour % 12 || 12;
+}
+
 app.get('/', (req, res) => {
-  const date = new Date();
-  const hours = (date.getHours() % 12) + 1;  // London is UTC + 1hr;
+  const hours = londonHours();
   res.send(`
     <!doctype html>
     <head>
@@ -122,8 +135,7 @@ app.get('/', (req, res) => {
 });
 
 app.get('/api', (req, res) => {
-  const date = new Date();
-  const hours = (date.getHours() % 12) + 1;  // London is UTC + 1hr;
+  const hours = londonHours();
   res.json({bongs: 'BONG '.repeat(hours)});
 });
 
@@ -156,7 +168,7 @@ npm install --save cors
 
 Express runs middleware and routes in registration order, so `app.use(cors)` must come before the routes. The file below shows the order with the `/api` route.
 
-Adapted (not in the official docs): the lines are shown as a complete `/functions/index.js` with the `/api` route of the previous example (add the `/` route after `app.use(cors)` in the same way), and CORS allows only your own origin instead of every origin (`origin: true`).
+Adapted (not in the official docs): the lines are shown as a complete `/functions/index.js` with the `/api` route of the previous example (add the `/` route after `app.use(cors)` in the same way), and CORS allows only your own origin instead of every origin (`origin: true`). The hour is computed by `londonHours` as in the previous example.
 ```javascript
 const {onRequest} = require('firebase-functions/https');
 const express = require('express');
@@ -165,9 +177,15 @@ const app = express();
 
 app.use(cors);
 
+function londonHours() {
+  const hour = Number(new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/London', hourCycle: 'h23', hour: 'numeric',
+  }).format(new Date()));
+  return hour % 12 || 12;
+}
+
 app.get('/api', (req, res) => {
-  const date = new Date();
-  const hours = (date.getHours() % 12) + 1;  // London is UTC + 1hr;
+  const hours = londonHours();
   res.json({bongs: 'BONG '.repeat(hours)});
 });
 
@@ -178,7 +196,8 @@ exports.app = onRequest(app);
 
 - `onRequest` functions behind Hosting are public. Authenticate and authorize requests in the function; CORS is not access control.
 - Adapted: the official walk-through imports `firebase-functions/v1`. `pinTag` is rejected for 1st gen functions by `firebase-tools` 16.0.1, and it also rejects `pinTag` for a function that sets `minInstances`.
-- Corrected: the official JSON lacks a comma after `"region"`, and writes `PROFIND` for `PROPFIND`. The official function puts `;` inside a `//` comment, so the statement has no terminator.
+- Corrected: the official JSON lacks a comma after `"region"`, and writes `PROFIND` for `PROPFIND`.
+- Corrected: the official functions compute `(getHours() % 12) + 1`, which gives 1 at noon and 12 at 11 a.m., and use the server's local time on the assumption that London is UTC+1. They now read the `Europe/London` hour (which follows daylight saving time) and use `hour % 12 || 12`.
 - Corrected: the official step adds `app.use(cors)` to the app without saying where. Placed after the routes of the previous example, which respond without calling `next`, it has no effect on them.
 - Omitted: the official note that Node.js 10 and higher require the Blaze plan, and the warning about Firebase CLI versions older than 7.7.0 creating private functions.
 - Source: https://firebase.google.com/docs/hosting/functions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
