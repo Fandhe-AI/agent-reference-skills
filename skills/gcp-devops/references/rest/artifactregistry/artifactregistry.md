@@ -133,7 +133,7 @@ Base URL: `https://artifactregistry.googleapis.com`. Methods are listed by `id`;
 - Creates a repository. The returned Operation will finish once the repository has been created. Its response will be the created Repository.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Repository` (v1)](../../rest-schemas/artifactregistry/artifactregistry.md#repository), [`Repository` (v1beta2)](../../rest-schemas/artifactregistry/artifactregistry.md#repository-v1beta2), [`Repository` (v1beta1)](../../rest-schemas/artifactregistry/artifactregistry.md#repository-v1beta1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `cleanupPolicies`, `cleanupPolicyDryRun`, `disallowUnspecifiedMode`, `dockerConfig`, `mode`, `platformLogsConfig`, `registryUri`, `remoteRepositoryConfig`, `virtualRepositoryConfig`, `vulnerabilityScanningConfig` (v1 only); `mavenConfig` (v1, v1beta2 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `cleanupPolicies`, `cleanupPolicyDryRun`, `disallowUnspecifiedMode`, `dockerConfig`, `mode`, `platformLogsConfig`, `remoteRepositoryConfig`, `virtualRepositoryConfig`, `vulnerabilityScanningConfig` (v1 only); `mavenConfig` (v1, v1beta2 only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `registryUri` (v1 only; defined as `Output only` in the v1 schema, so do not send it in a request body).
 
 ### `artifactregistry.projects.locations.repositories.delete`
 
@@ -442,7 +442,7 @@ Base URL: `https://artifactregistry.googleapis.com`. Methods are listed by `id`;
 - Updates a repository.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Repository` (v1)](../../rest-schemas/artifactregistry/artifactregistry.md#repository), [`Repository` (v1beta2)](../../rest-schemas/artifactregistry/artifactregistry.md#repository-v1beta2), [`Repository` (v1beta1)](../../rest-schemas/artifactregistry/artifactregistry.md#repository-v1beta1); Response: [`Repository` (v1)](../../rest-schemas/artifactregistry/artifactregistry.md#repository), [`Repository` (v1beta2)](../../rest-schemas/artifactregistry/artifactregistry.md#repository-v1beta2), [`Repository` (v1beta1)](../../rest-schemas/artifactregistry/artifactregistry.md#repository-v1beta1)
-- Request body fields that not every version has (Discovery documents): `cleanupPolicies`, `cleanupPolicyDryRun`, `disallowUnspecifiedMode`, `dockerConfig`, `mode`, `platformLogsConfig`, `registryUri`, `remoteRepositoryConfig`, `virtualRepositoryConfig`, `vulnerabilityScanningConfig` (v1 only); `mavenConfig` (v1, v1beta2 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `cleanupPolicies`, `cleanupPolicyDryRun`, `disallowUnspecifiedMode`, `dockerConfig`, `mode`, `platformLogsConfig`, `remoteRepositoryConfig`, `virtualRepositoryConfig`, `vulnerabilityScanningConfig` (v1 only); `mavenConfig` (v1, v1beta2 only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `registryUri` (v1 only; defined as `Output only` in the v1 schema, so do not send it in a request body).
 
 ### `artifactregistry.projects.locations.repositories.prewarmArtifact`
 
