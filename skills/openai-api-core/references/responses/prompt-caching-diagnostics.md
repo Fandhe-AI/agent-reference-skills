@@ -15,7 +15,7 @@ client = OpenAI()
 policy = Path("support-policy.txt").read_text()  # At least 1,024 tokens.
 
 first = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6-astra",
     input=[
         {"role": "developer", "content": policy},
         {"role": "user", "content": "Reply with exactly OK."},
@@ -24,7 +24,7 @@ first = client.responses.create(
 )
 
 second = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6-astra",
     input=[
         {"role": "developer", "content": policy},
         {"role": "user", "content": "Reply with exactly OK."},
@@ -86,6 +86,7 @@ Request parameter:
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics (`.md` twin retrieved 2026-12-23).
 - Adapted from the official docs: the official example uses `gpt-6-astra` with top-level `instructions=policy`. On GPT-6.2 and later, top-level `instructions` are appended after `input`, outside cache breakpoints (see [prompt-caching](./prompt-caching.md)), so the example here places `policy` in a leading `developer` message to keep the long prefix cacheable.
 - Setting `comparison_response_id` only requests diagnostics. It does not load the earlier conversation or change caching behavior; the request can still reuse matching cache entries from other requests.
 - Reuse requires an exact prefix match and compatible request settings, including model, service tier, and tools. The reusable prefix must meet the model's minimum cacheable length (1,024 tokens for GPT-5.6 and later).

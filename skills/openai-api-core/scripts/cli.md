@@ -27,14 +27,14 @@ Admin API を叩く場合は `OPENAI_ADMIN_KEY` を、エンドポイントを�
 ## テキスト生成（responses create）
 
 ```bash
-openai responses create --model gpt-5.6 --input "Say hello in one sentence."
+openai responses create --model gpt-6.3-astra --input "Say hello in one sentence."
 ```
 
 ## 画像入力を伴う responses create（YAML 入力 + JSON パス変換）
 
 ```bash
 openai responses create \
-  --model gpt-5.6 \
+  --model gpt-6.3-astra \
   --raw-output \
   --transform 'output.#(type=="message").content.0.text' <<'YAML'
 input:
@@ -57,9 +57,13 @@ openai images generate --model gpt-image-2 --prompt "[description]" \
 ## 音声の文字起こし
 
 ```bash
-openai audio:transcriptions create --model gpt-4o-transcribe --file ./speech.mp3
+openai audio:transcriptions create --model gpt-transcribe --file ./speech.mp3
 ```
 
 ## 出力形式・変換オプション
 
 `--format` は `json` / `yaml` / `jsonl` / `raw` を指定できる。`--transform` は GJSON パス構文でレスポンスの一部を抽出する。
+
+## Notes
+
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/libraries/openai-cli (`.md` twin retrieved 2026-12-23).
