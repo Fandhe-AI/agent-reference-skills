@@ -35,13 +35,15 @@ provider.addScope('sdct-w');
 
 Sign in with a pop-up window:
 
+Adapted (not in the official docs): read the IdP profile with `getAdditionalUserInfo(result)`; the modular `UserCredential` has no `additionalUserInfo`.
+
 ```javascript
-import { getAuth, signInWithPopup, OAuthProvider } from "firebase/auth";
+import { getAuth, signInWithPopup, OAuthProvider, getAdditionalUserInfo } from "firebase/auth";
 
 const auth = getAuth();
 signInWithPopup(auth, provider)
   .then((result) => {
-    // IdP data available in result.additionalUserInfo.profile
+    // IdP data available in getAdditionalUserInfo(result)?.profile
     // ...
 
     // Yahoo OAuth access token and ID token can be retrieved by calling:
@@ -73,15 +75,17 @@ curl -i -H "Authorization: Bearer ACCESS_TOKEN" "https://social.yahooapis.com/v1
 
 Link a Yahoo provider to an existing user:
 
+Adapted (not in the official docs): read the IdP profile with `getAdditionalUserInfo(result)`; the modular `UserCredential` has no `additionalUserInfo`.
+
 ```javascript
-import { getAuth, linkWithPopup, OAuthProvider } from "firebase/auth";
+import { getAuth, linkWithPopup, OAuthProvider, getAdditionalUserInfo } from "firebase/auth";
 
 const provider = new OAuthProvider('yahoo.com');
 const auth = getAuth();
 linkWithPopup(auth.currentUser, provider)
     .then((result) => {
       // Yahoo credential is linked to the current user.
-      // IdP data available in result.additionalUserInfo.profile.
+      // IdP data available in getAdditionalUserInfo(result)?.profile.
 
       // Get the OAuth access token and ID Token
       const credential = OAuthProvider.credentialFromResult(result);
@@ -113,6 +117,7 @@ The pending credential is the Yahoo credential. Sign the user in with the existi
 - Firebase does not accept Yahoo OAuth access tokens as credentials, because it cannot verify their audience (a replay risk across projects). In unsupported environments use a third-party OAuth library together with [custom tokens](./admin-create-custom-tokens.md).
 - A custom redirect domain is configured as described in [Google Sign-In](./web-google-signin.md), with the callback URL registered in the Yahoo developer console.
 - For Chrome extensions, use offscreen documents: <https://firebase.google.com/docs/auth/web/chrome-extension#use_offscreen_documents>
+- Adapted: the official comments refer to `result.additionalUserInfo.profile`, but the modular `UserCredential` only has `user`, `providerId` and `operationType`, so reading it throws a `TypeError`.
 - Adapted: an unquoted URL containing `?` is treated as a glob pattern by some shells.
 
 ## Related

@@ -120,14 +120,16 @@ function onIdTokenRevocation() {
 
 Compare the request IP with previously trusted addresses, together with `auth_time`, and revoke tokens on a suspicious change.
 
-Adapted (not in the official docs): replaced the removed `admin.auth()` with `getAuth()` and added the missing `)` after `JSON.stringify(data`.
+Adapted (not in the official docs): replaced the removed `admin.auth()` with `getAuth()`, added the missing `)` after `JSON.stringify(data`, and kept the decoded claims in `decodedClaims` so that the second `then` can read them.
 
 ```javascript
 app.post('/getRestrictedData', (req, res) => {
   // Get the ID token passed.
   const idToken = req.body.idToken;
   // Verify the ID token, check if revoked and decode its payload.
+  let decodedClaims;
   getAuth().verifyIdToken(idToken, true).then((claims) => {
+    decodedClaims = claims;
     // Get the user's previous IP addresses, previously saved.
     return getPreviousUserIpAddresses(claims.sub);
   }).then(previousIpAddresses => {
@@ -140,14 +142,14 @@ app.post('/getRestrictedData', (req, res) => {
     // short period of time, then it will give stronger signals of possible abuse.
     if (!isValidIpAddress(previousIpAddresses, requestIpAddress)) {
       // Invalid IP address, take action quickly and revoke all user's refresh tokens.
-      revokeUserTokens(claims.uid).then(() => {
+      revokeUserTokens(decodedClaims.uid).then(() => {
         res.status(401).send({error: 'Unauthorized access. Please login again!'});
       }, error => {
         res.status(401).send({error: 'Unauthorized access. Please login again!'});
       });
     } else {
       // Access is valid. Try to return data.
-      getData(claims).then(data => {
+      getData(decodedClaims).then(data => {
         res.end(JSON.stringify(data));
       }, error => {
         res.status(500).send({ error: 'Server error!' })
@@ -173,6 +175,7 @@ app.post('/getRestrictedData', (req, res) => {
 - `getPreviousUserIpAddresses`, `isValidIpAddress`, `revokeUserTokens`, and `getData` are your own functions.
 - Adapted: the official Web tab uses the namespaced `firebase.auth()` API; `firebase` 13.5.1 provides it only through the compat packages, so the modular function is used.
 - Adapted: `res.end(JSON.stringify(data);` in the official IP example is a syntax error.
+- Adapted: the official IP example reads `claims` in the second `then`, outside the callback that declares it, which throws a `ReferenceError`.
 
 ## Related
 

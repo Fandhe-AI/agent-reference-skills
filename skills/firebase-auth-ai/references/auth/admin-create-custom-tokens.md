@@ -67,20 +67,19 @@ A service account key file is the third option, only for environments outside Go
 
 ### Sign in on the client
 
-Adapted (not in the official docs): replaced the namespaced `firebase.auth().signInWithCustomToken` with the modular `signInWithCustomToken`.
-
 ```javascript
 import { getAuth, signInWithCustomToken } from "firebase/auth";
 
-signInWithCustomToken(getAuth(), token)
+const auth = getAuth();
+signInWithCustomToken(auth, token)
   .then((userCredential) => {
     // Signed in
-    var user = userCredential.user;
+    const user = userCredential.user;
     // ...
   })
   .catch((error) => {
-    var errorCode = error.code;
-    var errorMessage = error.message;
+    const errorCode = error.code;
+    const errorMessage = error.message;
     // ...
   });
 ```
@@ -139,7 +138,6 @@ Claims of a custom token made with a third-party JWT library:
   - IAM API not enabled: open the URL in the error and click **Enable API**.
   - `Permission iam.serviceAccounts.signBlob is required`: grant **Service Account Token Creator** to the signing account (1st gen Cloud Functions use the App Engine default account, 2nd gen the Compute Engine default account).
   - `Failed to determine service account ID`: the SDK is not initialized properly; run in a Google environment with a metadata server, specify the ID, or use a key file.
-- Adapted: the official Web tab uses the namespaced `firebase.auth()` API; `firebase` 13.5.1 provides it only through the compat packages, so the modular function is used.
 
 ## Related
 

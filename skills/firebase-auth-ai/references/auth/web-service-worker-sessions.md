@@ -193,7 +193,7 @@ After sign-in, redirect as usual (for example `window.location.assign('/profile'
 
 ### Server: FirebaseServerApp (Next.js)
 
-Adapted (not in the official docs): made the component `async` and awaited `headers()`, which is asynchronous since Next.js 15.
+Adapted (not in the official docs): made the component `async` and awaited `headers()`, which is asynchronous since Next.js 15, and awaited `auth.authStateReady()` before reading `auth.currentUser`.
 
 ```javascript
 import { initializeServerApp } from 'firebase/app';
@@ -211,6 +211,7 @@ export default async function MyServerComponent() {
 
     // Initialize Firebase Authentication using the FirebaseServerApp instance.
     const auth = getAuth(serverApp);
+    await auth.authStateReady();
 
     if (auth.currentUser) {
         redirect('/profile');
@@ -232,6 +233,7 @@ export default async function MyServerComponent() {
 
 - Source: https://firebase.google.com/docs/auth/web/service-worker-sessions (retrieved 2026-12-23)
 - The Next.js `headers()` change is documented at <https://nextjs.org/docs/app/api-reference/functions/headers>.
+- Adapted: in `@firebase/auth` 1.13.13 (the version used by `firebase` 13.5.1), a `FirebaseServerApp` signs in the `authIdToken` user asynchronously, so `auth.currentUser` is not yet set right after `getAuth(serverApp)`.
 - `config` and `firebaseConfig` stand for your Firebase config object.
 - The Node.js example calls `verifyIdToken` without `checkRevoked`; see [Manage sessions](./admin-manage-sessions.md) to detect revoked tokens.
 - Service workers are single origin and only install on HTTPS or `localhost`. Because only your origin can invoke the worker, a different-origin site's request appears unauthenticated (no CSRF through this path). Older browsers need a fallback.
