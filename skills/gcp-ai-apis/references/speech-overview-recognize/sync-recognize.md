@@ -89,7 +89,7 @@ for result in response.results:
 ## Notes
 
 - The Chirp 3 page says "The `chirp_3` model requires a regional or multi-regional API endpoint, such as `us-speech.googleapis.com`. It isn't available on the `global` endpoint." (https://docs.cloud.google.com/speech-to-text/docs/models/chirp-3, retrieved 2026-12-23).
-- There is a limit of 60 seconds, 10 MB, or both for all requests sent to the API using local audio files. Requests that exceed this duration, size, or both result in an error.
+- There is a limit of 60 seconds, 10 MB, or both for all synchronous recognition requests, whether sent inline from a local audio file or referenced by a Cloud Storage URI. Requests that exceed this duration, size, or both return an error.
 - `PROJECT_ID` is defined only after the `TODO(developer)` line in each sample is uncommented, as the source writes it.
 - See https://docs.cloud.google.com/speech-to-text/quotas for limits on synchronous requests.
 - Remote files: Speech-to-Text accesses Cloud Storage with the service account `service-PROJECT_NUMBER@gcp-sa-speech.iam.gserviceaccount.com`, which by default has access to files in the same project. For files in another project, grant it `roles/speech.serviceAgent` there (commands in [overview.md](./overview.md)).
