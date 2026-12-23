@@ -46,8 +46,6 @@ const result = await agent.generate({
 console.log(result.text);
 ```
 
-## Options / Props
-
 Adapter pages listed on the official index: AI SDK (build your own durable harness from a `ToolLoopAgent`), Claude Code, Cline, Codex, Cursor, Deep Agents, fx, GitHub Copilot, Grok Build, OpenCode, Pi, and Agent Client Protocol.
 
 ## Notes

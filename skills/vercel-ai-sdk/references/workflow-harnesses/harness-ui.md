@@ -238,8 +238,6 @@ export default function Page() {
 }
 ```
 
-## Options / Props
-
 ### Queue follow-up prompts and steer mid-turn
 
 With a durable `world`, two extra routes let users act while a turn is running: `/api/chat/prompt` queues a follow-up turn, and `/api/chat/steer` redirects the current turn at the next step.
