@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/eks/service/2017-11-01/eks-2017-11-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/eks/service/2017-11-01/eks-2017-11-01.json
 ---
 
 # Amazon Elastic Kubernetes Service data types (eks) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `eks`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/eks/service/2017-11-01/eks-2017-11-01.json#L3337-L3347 (shape `CapabilityDeletePropagationPolicy`, lines 3337-3347 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/eks/service/2017-11-01/eks-2017-11-01.json#L3337-L3347 (shape `CapabilityDeletePropagationPolicy`, lines 3337-3347 of the model file, verbatim):
 
 ```json
     "com.amazonaws.eks#CapabilityDeletePropagationPolicy": {
@@ -525,6 +525,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `UPGRADE_READINESS` |  |
 | `MISCONFIGURATION` |  |
 | `ROLLBACK_READINESS` |  |
+| `CA_ROTATION` |  |
 
 ### Certificate
 
@@ -1163,7 +1164,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `categories` | list<[Category](shapes-1.md#category)> | no |  | The categories to use to filter insights. The following lists the available categories:<br>- `UPGRADE_READINESS`: Amazon EKS identifies issues that could impact your ability to upgrade to new versions of Kubernetes. These are called upgrade insights.<br>- `MISCONFIGURATION`: Amazon EKS identifies misconfiguration in your EKS Hybrid Nodes setup that could impair functionality of your cluster or workloads. These are called configuration insights. |
+| `categories` | list<[Category](shapes-1.md#category)> | no |  | The categories to use to filter insights. The following lists the available categories:<br>- `UPGRADE_READINESS`: Amazon EKS identifies issues that could impact your ability to upgrade to new versions of Kubernetes. These are called upgrade insights.<br>- `MISCONFIGURATION`: Amazon EKS identifies misconfiguration in your EKS Hybrid Nodes setup that could impair functionality of your cluster or workloads. These are called configuration insights.<br>- `CA_ROTATION`: Amazon EKS identifies issues that could impact your ability to complete a cluster certificate authority (CA) rotation. These are called CA rotation insights. |
 | `kubernetesVersions` | list<string> | no |  | The Kubernetes versions to use to filter the insights. |
 | `statuses` | list<[InsightStatusValue](shapes-1.md#insightstatusvalue)> | no |  | The statuses to use to filter the insights. |
 
@@ -1467,7 +1468,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/eks/service/2017-11-01/eks-2017-11-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/eks/service/2017-11-01/eks-2017-11-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Mentions deprecation: the model description of the data type `ClientStat` says "Details about clients using the deprecated resources." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: members of the data type `ClientStat`: the model description of `userAgent` says "The user agent of the Kubernetes client using the deprecated resource." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: members of the data type `DeprecationDetail`: the model description of `usage` says "The deprecated version of the resource."; the model description of `stopServingVersion` says "The version of the software where the deprecated resource version will stop being served."; the model description of `clientStats` says "Details about Kubernetes clients using the deprecated resources." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).

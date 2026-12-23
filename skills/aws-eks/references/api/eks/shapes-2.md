@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/eks/service/2017-11-01/eks-2017-11-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/eks/service/2017-11-01/eks-2017-11-01.json
 ---
 
 # Amazon Elastic Kubernetes Service data types (eks) (part 2/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `eks`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/eks/service/2017-11-01/eks-2017-11-01.json#L4762-L4775 (shape `ControlPlaneScalingConfig`, lines 4762-4775 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/eks/service/2017-11-01/eks-2017-11-01.json#L4768-L4781 (shape `ControlPlaneScalingConfig`, lines 4768-4781 of the model file, verbatim):
 
 ```json
     "com.amazonaws.eks#ControlPlaneScalingConfig": {
@@ -548,6 +548,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `targetRoleArn` | string | no |  | The Amazon Resource Name (ARN) of the target IAM role to associate with the service account. This role is assumed by using the EKS Pod Identity association role, then the credentials for this role are injected into the Pod. |
 | `externalId` | string | no |  | The unique identifier for this EKS Pod Identity association for a target IAM role. You put this value in the trust policy of the target role, in a `Condition` to match the `sts.ExternalId`. This ensures that the target role can only be assumed by this association. This prevents the confused deputy problem. For more information about the confused deputy problem, see [The confused deputy problem](https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html) in the IAM User Guide.<br>If you want to use the same target role with multiple associations or other roles, use independent statements in the trust policy to allow `sts:AssumeRole` access from each role. |
 | `policy` | string | no |  | An optional IAM policy in JSON format (as an escaped string) that applies additional restrictions to this pod identity association beyond the IAM policies attached to the IAM role. This policy is applied as the intersection of the role's policies and this policy, allowing you to reduce the permissions that applications in the pods can use. Use this policy to enforce least privilege access while still leveraging a shared IAM role across multiple applications. |
+| `workloadIdentityConfig` | [WorkloadIdentityConfigResponse](shapes-2.md#workloadidentityconfigresponse) | no |  | The workload identity configuration of the association. This object is absent if workload identity was never configured for the association. It shows the stored configuration. After a change, workloads that are already running might use the previous configuration until their current session expires. |
 
 ### PodIdentityAssociationSummary
 
@@ -927,7 +928,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `id` | string | no |  | A UUID that is used to track the update. |
 | `status` | [UpdateStatus](shapes-2.md#updatestatus) | no |  | The current status of the update. |
-| `type` | [UpdateType](shapes-2.md#updatetype) | no |  | The type of the update. |
+| `type` | [UpdateType](shapes-2.md#updatetype) | no |  | The type of the update.<br>A `PlatformVersionUpdate` is an update that Amazon EKS applies to the platform version of your cluster. Amazon EKS starts these updates; you don't request them. The update parameters contain the Kubernetes version of the cluster (`Version`), the new platform version (`PlatformVersion`), and the platform version before the update (`PreviousPlatformVersion`). |
 | `params` | list<[UpdateParam](shapes-2.md#updateparam)> | no |  | A key-value map that contains the parameters associated with the update. |
 | `createdAt` | timestamp | no |  | The Unix epoch timestamp at object creation. |
 | `errors` | list<[ErrorDetail](shapes-1.md#errordetail)> | no |  | Any errors associated with a `Failed` update. |
@@ -989,7 +990,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `type` | [UpdateParamType](shapes-2.md#updateparamtype) | no |  | The keys associated with an update request. |
+| `type` | [UpdateParamType](shapes-2.md#updateparamtype) | no |  | The keys associated with an update request.<br>For a `PlatformVersionUpdate`, `PreviousPlatformVersion` is the platform version of the cluster before the update. |
 | `value` | string | no |  | The value of the keys submitted as part of an update request. |
 
 ### UpdateParamType
@@ -1058,6 +1059,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `TrustedCertificateAuthorities` |  |
 | `CertificateAuthorityId` |  |
 | `SigningStatus` |  |
+| `PreviousPlatformVersion` |  |
 
 ### UpdateRoleMappings
 
@@ -1118,6 +1120,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `VersionRollback` |  |
 | `ControlPlaneComponentConfigUpdate` |  |
 | `CertificateAuthorityUpdate` |  |
+| `PlatformVersionUpdate` |  |
 
 ### UpgradePolicyRequest
 
@@ -1200,6 +1203,28 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `RUNNING` |  |
 | `HIBERNATED` |  |
 
+### WorkloadIdentityConfigRequest
+
+- Kind: structure
+- The workload identity configuration for an EKS Pod Identity association.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `enabled` | boolean | no |  | Whether workload identity is enabled for the association. This value is required when you include `workloadIdentityConfig` in a create request. When you update an association, omit this value to keep the current value. |
+| `templateArn` | string | no |  | The Amazon Resource Name (ARN) of the IAM workload identity template to use for the association. The template defines how attested facts about the workload, such as its Kubernetes namespace, service account, and Pod, are rendered into the workload's SPIFFE ID. The template's policy defines the attestation that a Pod must satisfy to receive a workload identity.<br>The template must be in the same Amazon Web Services account as the cluster. Provide `templateArn` and `providerArn` together. |
+| `providerArn` | string | no |  | The Amazon Resource Name (ARN) of the IAM Workload Identity Provider to use for the association. The provider is the authority that issues the workload's identity context. It can be in the same Amazon Web Services account as the cluster, or it can be an organization-level provider. Provide `providerArn` and `templateArn` together. |
+
+### WorkloadIdentityConfigResponse
+
+- Kind: structure
+- The workload identity configuration that's stored on an EKS Pod Identity association.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `enabled` | boolean | no |  | Whether workload identity is enabled for the association. When this value is `false`, the `templateArn` and `providerArn` values, if present, aren't in effect. |
+| `templateArn` | string | no |  | The Amazon Resource Name (ARN) of the IAM workload identity template that's stored on the association. |
+| `providerArn` | string | no |  | The Amazon Resource Name (ARN) of the IAM Workload Identity Provider that's stored on the association. |
+
 ### ZonalShiftConfigRequest
 
 - Kind: structure
@@ -1230,7 +1255,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/eks/service/2017-11-01/eks-2017-11-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/eks/service/2017-11-01/eks-2017-11-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `ClusterVersionInformation`: the model description of `status` says "This field is deprecated. Use versionStatus instead, as that field matches for input and output of this action.".
 - Deprecated: members of the data type `EncryptionConfig`: `resources` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Deprecated. Amazon EKS encrypts all Kubernetes API data by default, so this value no longer determines which resources are encrypted.", since "2025-03-05").
 
