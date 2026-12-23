@@ -26,7 +26,7 @@ Built-in tools (name — description — permission required by default inside t
 | `Artifact` | Publishes HTML/Markdown as a shareable claude.ai artifact | Yes |
 | `AskUserQuestion` | Multiple-choice question to gather requirements | No |
 | `Bash` | Executes shell commands | Yes (built-in read-only commands run without prompting) |
-| `CodeHost` | Posts a comment, resolves a thread, or re-runs a failed GitLab or Azure DevOps check under your name, during a `/ship` or `/steward` watch on GitLab, Bitbucket or Azure DevOps (not a limited watch); v2.1.348+ | See official page |
+| `CodeHost` | Posts a comment, resolves a thread, or re-runs a failed GitLab or Azure DevOps check under your name, during a `/ship` or `/steward` watch on GitLab, Bitbucket or Azure DevOps (not a limited watch); v2.1.348+ | Not stated in the official docs |
 | `CronCreate` / `CronDelete` / `CronList` | Session-scoped scheduled task management | No |
 | `Edit` | Targeted exact-string-replacement edits | Yes |
 | `EndConversation` | Ends the session (abuse / demo only, v2.1.213+) | No |
@@ -35,8 +35,8 @@ Built-in tools (name — description — permission required by default inside t
 | `Glob` | Finds files by name pattern. Absent by default on macOS, Linux, WSL | No |
 | `Grep` | Searches file contents (ripgrep-backed). Absent by default on macOS, Linux, WSL | No |
 | `ListAgents` | Lists the agents `SendMessage` can reach: subagents, agent-team teammates, your other local sessions, and (while connected to Remote Control) cloud and other-machine sessions. Backs `/list-agents`. v2.1.224+; only where cross-session messaging is enabled | No |
-| `ListConnectors` / `ListPlugins` / `ListSkills` / `Search*` / `Suggest*` | List, search and suggest claude.ai connectors, plugins and skills, for cloud sessions (the plugin and skill ones also in the desktop app, not on third-party providers) | See official page |
-| `McpEvents` | Lists the events that connected MCP servers offer and subscribes to one (see `mcp.md`) | See official page |
+| `ListConnectors` / `ListPlugins` / `ListSkills` / `Search*` / `Suggest*` | List, search and suggest claude.ai connectors, plugins and skills, for cloud sessions (the plugin and skill ones also in the desktop app, not on third-party providers) | Not stated in the official docs |
+| `McpEvents` | Lists the events that connected MCP servers offer and subscribes to one (see `mcp.md`) | Subscribing asks for approval (see `mcp.md`) |
 | `ListMcpResourcesTool` / `ReadMcpResourceTool` | List / read MCP server resources | No |
 | `LSP` | Code intelligence via language servers | No |
 | `Monitor` | Watches a background command or WebSocket, feeding events back | Yes |
@@ -44,8 +44,8 @@ Built-in tools (name — description — permission required by default inside t
 | `PowerShell` | Native PowerShell execution | Yes |
 | `PushNotification` | Desktop/phone notification | No |
 | `Read` | Reads file contents (text, images, PDF, `.ipynb`) | No |
-| `ReadNotifications` | Reads MCP events and the notifications queued for a cloud or Remote Control session | See official page |
-| `REPL` | Runs the JavaScript that Claude writes in Code Mode; available only when Code Mode is on (see `code-mode.md`) | See official page |
+| `ReadNotifications` | Reads MCP events and the notifications queued for a cloud or Remote Control session | Not stated in the official docs |
+| `REPL` | Runs the JavaScript that Claude writes in Code Mode; available only when Code Mode is on (see `code-mode.md`) | Depends on the permission mode and rules (see `code-mode.md`) |
 | `RemoteTrigger` | Manages claude.ai Routines; backs `/schedule` | No |
 | `ReportFindings` | Structured code-review findings list | No |
 | `ScheduleWakeup` | Reschedules the next self-paced `/loop` iteration | No |
