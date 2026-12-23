@@ -117,6 +117,20 @@ public fun fraction(
     @FloatRange(from = 0.0, to = 1.0) smoothing: Float = 0f,
 ): CornerRounding
 
+// PolygonShapeGeometry constructors
+public constructor(
+    vertices: List<Offset>,
+    center: Offset = Offset.Unspecified,
+    rounding: CornerRounding = CornerRounding.Unrounded,
+)
+
+public constructor(
+    vertices: List<Offset>,
+    perVertexRounding: List<CornerRounding>,
+    center: Offset = Offset.Unspecified,
+)
+
+// Top-level functions
 public fun MorphPolygonShape(start: PolygonShape, end: PolygonShape, progress: () -> Float): Shape
 
 public fun RoundedCornerShape.toPolygonShape(): PolygonShape
