@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/compliance/apps/sessions / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/api/compliance/apps/sessions / last verified: 2026-12-23 -->
 
 # Apps Sessions Compliance API
 
@@ -125,7 +125,8 @@ Messages response also carries `next_page` and `session` (the session object; `u
 - Remote messages return 404 for `pending`, deleted, or out-of-scope sessions; a malformed session ID returns 400.
 - Session transcripts here are distinct from Claude Code analytics and Managed Agents sessions covered by other anthropic-* skills; this page is the Compliance API view only.
 
-- Source: https://platform.claude.com/docs/en/api/compliance/apps/sessions (retrieved 2026-12-10)
+- Both remote session endpoints return `tags` (the session's own tags as key text to value text; empty while in a project, when not served, under a customer-managed key, or with limited data retention, so empty does not prove there are none). Claude Duet sessions (beta) come back with `product_surface` `claude_duet`; see compliance-sessions.
+- Source: https://platform.claude.com/docs/en/api/compliance/apps/sessions (retrieved 2026-12-23)
 
 ## Related
 
