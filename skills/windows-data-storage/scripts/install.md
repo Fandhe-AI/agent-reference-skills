@@ -25,6 +25,15 @@ dotnet add package Microsoft.EntityFrameworkCore.Sqlite
 
 **11.0 以降**: `SQLitePCLRaw.provider.winsqlite3` の 3.x を併せて参照し、SQLite を使う前に provider を設定する。
 
+```sh
+dotnet add package Microsoft.Data.Sqlite.Core
+dotnet add package SQLitePCLRaw.provider.winsqlite3
+```
+
+Adapted: Custom SQLite versions の `sqlite3` provider の導入コマンドを基に、provider 名を `winsqlite3` へ置き換えた形。
+
+csproj に直接書く場合の公式の記述（`3.x.x` はプレースホルダーのため、実際の 3.x の版に置き換える）:
+
 ```xml
 <PackageReference Include="SQLitePCLRaw.provider.winsqlite3" Version="3.x.x" />
 ```
@@ -39,7 +48,7 @@ static void Init()
 
 `Microsoft.Data.Sqlite` 11.0 の対象は `net10.0` のみ（10.0 までは `netstandard2.0` でも参照可能）。
 
-**10.0.x**（SQLitePCLRaw 2.x）: `SQLitePCLRaw.bundle_winsqlite3` を併せて参照する構成が使われていた。この bundle は更新終了で最終版は 2.1.11。公式は `SQLitePCLRaw.Core` 3.x と併せて直接参照すると競合するとして、移行を案内している。
+**10.0.x にとどまる場合**（SQLitePCLRaw 2.x 系に依存）: `SQLitePCLRaw.bundle_winsqlite3` を併せて参照する従来の構成。この bundle は更新終了（最終版 2.1.11）で、`SQLitePCLRaw.Core` 3.x と併せて直接参照すると競合する。公式は将来の破損を避けるため provider パッケージへの移行を案内している。
 
 Custom SQLite versions のページは bundle を現在も掲載しているが、EF Core 11 の breaking changes の記述を優先している。
 
