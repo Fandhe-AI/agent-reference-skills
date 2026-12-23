@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json
 ---
 
 # Amazon Bedrock AgentCore Control data types (bedrock-agentcore-control) (part 3/5)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore-control`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json#L31488-L31498 (shape `OnBehalfOfClientAuthenticationMethod`, lines 31488-31498 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json#L31759-L31769 (shape `OnBehalfOfClientAuthenticationMethod`, lines 31759-31769 of the model file, verbatim):
 
 ```json
     "com.amazonaws.bedrockagentcorecontrol#OnBehalfOfClientAuthenticationMethod": {
@@ -182,9 +182,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `coinbaseCDP` | [PaymentCredentialProviderConfiguration](shapes-3.md#paymentcredentialproviderconfiguration) | no |  | The credential provider configuration for a Coinbase CDP payment connector. |
 | `stripePrivy` | [PaymentCredentialProviderConfiguration](shapes-3.md#paymentcredentialproviderconfiguration) | no |  | The credential provider configuration for a Stripe Privy payment connector. |
-| `stripe` | [PaymentCredentialProviderConfiguration](shapes-3.md#paymentcredentialproviderconfiguration) | no |  |  |
-| `payPal` | [PaymentCredentialProviderConfiguration](shapes-3.md#paymentcredentialproviderconfiguration) | no |  |  |
-| `amazonPay` | [PaymentCredentialProviderConfiguration](shapes-3.md#paymentcredentialproviderconfiguration) | no |  |  |
+| `stripe` | [PaymentCredentialProviderConfiguration](shapes-3.md#paymentcredentialproviderconfiguration) | no |  | The credential provider configuration for a Stripe payment connector. |
+| `payPal` | [PaymentCredentialProviderConfiguration](shapes-3.md#paymentcredentialproviderconfiguration) | no |  | The credential provider configuration for a PayPal payment connector. |
+| `amazonPay` | [PaymentCredentialProviderConfiguration](shapes-3.md#paymentcredentialproviderconfiguration) | no |  | The credential provider configuration for an Amazon Pay payment connector. |
 | `awsBilling` | [AwsBillingConnectorConfiguration](shapes-1.md#awsbillingconnectorconfiguration) | no |  | The configuration for an Amazon Web Services Billing payment connector. The service sets this configuration when it creates the connector and returns it in responses. Don't specify it when you create an Amazon Web Services Billing payment connector. |
 
 ### DataSourceType
@@ -574,8 +574,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Value | Description |
 |---|---|
-| `LIVE` |  |
-| `SANDBOX` |  |
+| `LIVE` | The PayPal production environment. |
+| `SANDBOX` | The PayPal sandbox environment, for testing. |
 
 ### PaymentConnectorProvisionMode
 
@@ -627,9 +627,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|
 | `CoinbaseCDP` |  |
 | `StripePrivy` |  |
-| `Stripe` |  |
-| `PayPal` |  |
-| `AmazonPay` |  |
+| `Stripe` | A Stripe payment connector. |
+| `PayPal` | A PayPal payment connector. |
+| `AmazonPay` | An Amazon Pay payment connector. |
 | `AwsBilling` |  |
 
 ### PaymentCredentialProviderConfiguration
@@ -739,7 +739,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `policyEngineId` | string | yes | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The identifier of the policy engine that manages this policy. This establishes the policy engine context for policy evaluation and management. |
 | `createdAt` | timestamp | yes |  | The timestamp when the policy was originally created. This is automatically set by the service and used for auditing and lifecycle management. |
 | `updatedAt` | timestamp | yes |  | The timestamp when the policy was last modified. This tracks the most recent changes to the policy configuration or metadata. |
-| `policyArn` | string | yes | length 96..203; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy. This globally unique identifier can be used for cross-service references and IAM policy statements. |
+| `policyArn` | string | yes | length 95..202; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy. This globally unique identifier can be used for cross-service references and IAM policy statements. |
 | `status` | [PolicyStatus](shapes-3.md#policystatus) | yes |  | The current status of the policy. |
 | `enforcementMode` | [EnforcementMode](shapes-1.md#enforcementmode) | no | model default `"ACTIVE"` | The current enforcement mode of the policy. |
 | `definition` | [PolicyDefinition](shapes-3.md#policydefinition) | yes |  | The Cedar or Dogwood policy statement that defines the access control rules. This contains the actual policy logic used for agent behavior control and access decisions. |
@@ -768,11 +768,12 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `name` | string | yes | length 1..48; pattern `^[A-Za-z][A-Za-z0-9_]*$` | The customer-assigned immutable name for the policy engine. This human-readable identifier must be unique within the account and cannot exceed 48 characters. |
 | `createdAt` | timestamp | yes |  | The timestamp when the policy engine was originally created. This is automatically set by the service and used for auditing and lifecycle management. |
 | `updatedAt` | timestamp | yes |  | The timestamp when the policy engine was last modified. This tracks the most recent changes to the policy engine configuration or metadata. |
-| `policyEngineArn` | string | yes | length 76..136; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy engine. This globally unique identifier can be used for cross-service references and IAM policy statements. |
+| `policyEngineArn` | string | yes | length 75..135; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy engine. This globally unique identifier can be used for cross-service references and IAM policy statements. |
 | `status` | [PolicyEngineStatus](shapes-3.md#policyenginestatus) | yes |  | The current status of the policy engine. |
 | `encryptionKeyArn` | string | no | length 1..2048; pattern `^arn:aws(\|-cn\|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}$` | The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data. |
 | `description` | string | no | length 1..4096; sensitive | A human-readable description of the policy engine's purpose and scope. Limited to 4,096 characters, this helps administrators understand the policy engine's role in the overall governance strategy. |
 | `statusReasons` | list<string> | yes |  | Additional information about the policy engine status. This provides details about any failures or the current state of the policy engine lifecycle. |
+| `policyInformationProviderConfiguration` | map<string, [PolicyInformationProviderConfiguration](shapes-5.md#policyinformationproviderconfiguration)> | no | length 0..7 | The guardrail providers registered on this policy engine, keyed by provider ID, including the built-in `BedrockGuardrails` provider. |
 
 ### PolicyEngineStatus
 
@@ -799,7 +800,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `name` | string | yes | length 1..48; pattern `^[A-Za-z][A-Za-z0-9_]*$` | The customer-assigned name of the policy engine. |
 | `createdAt` | timestamp | yes |  | The timestamp when the policy engine was originally created. |
 | `updatedAt` | timestamp | yes |  | The timestamp when the policy engine was last modified. |
-| `policyEngineArn` | string | yes | length 76..136; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy engine. |
+| `policyEngineArn` | string | yes | length 75..135; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy engine. |
 | `status` | [PolicyEngineStatus](shapes-3.md#policyenginestatus) | yes |  | The current status of the policy engine. |
 | `encryptionKeyArn` | string | no | length 1..2048; pattern `^arn:aws(\|-cn\|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}$` | The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data. |
 
@@ -813,7 +814,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `policyEngineId` | string | yes | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The identifier of the policy engine associated with this generation request. |
 | `policyGenerationId` | string | yes | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The unique identifier for this policy generation request. |
 | `name` | string | yes | length 1..48; pattern `^[A-Za-z][A-Za-z0-9_]*$` | The customer-assigned name for this policy generation request. |
-| `policyGenerationArn` | string | yes | length 103..210; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The ARN of this policy generation request. |
+| `policyGenerationArn` | string | yes | length 106..213; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The ARN of this policy generation request. |
 | `resource` | [Resource](shapes-3.md#resource) | yes |  | The resource information associated with this policy generation. |
 | `createdAt` | timestamp | yes |  | The timestamp when this policy generation request was created. |
 | `updatedAt` | timestamp | yes |  | The timestamp when this policy generation was last updated. |
@@ -864,7 +865,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `policyEngineId` | string | yes | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The identifier of the policy engine associated with this generation request. |
 | `policyGenerationId` | string | yes | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The unique identifier for this policy generation request. |
 | `name` | string | yes | length 1..48; pattern `^[A-Za-z][A-Za-z0-9_]*$` | The customer-assigned name for this policy generation request. |
-| `policyGenerationArn` | string | yes | length 103..210; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The ARN of this policy generation request. |
+| `policyGenerationArn` | string | yes | length 106..213; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The ARN of this policy generation request. |
 | `resource` | [Resource](shapes-3.md#resource) | yes |  | The resource information associated with this policy generation. |
 | `createdAt` | timestamp | yes |  | The timestamp when this policy generation request was created. |
 | `updatedAt` | timestamp | yes |  | The timestamp when this policy generation was last updated. |
@@ -906,7 +907,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `policyEngineId` | string | yes | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The identifier of the policy engine that manages this policy. |
 | `createdAt` | timestamp | yes |  | The timestamp when the policy was originally created. |
 | `updatedAt` | timestamp | yes |  | The timestamp when the policy was last modified. |
-| `policyArn` | string | yes | length 96..203; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy. |
+| `policyArn` | string | yes | length 95..202; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy. |
 | `status` | [PolicyStatus](shapes-3.md#policystatus) | yes |  | The current status of the policy. |
 | `enforcementMode` | [EnforcementMode](shapes-1.md#enforcementmode) | no | model default `"ACTIVE"` | The current enforcement mode of the policy. |
 
@@ -1466,7 +1467,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Mentions deprecation: members of the data type `RegistryRecordSummary`: the model description of `status` says "The current status of the registry record. Possible values include CREATING, DRAFT, APPROVED, PENDING_APPROVAL, REJECTED, DEPRECATED, UPDATING, CREATE_FAILED, and UPDATE_FAILED." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related

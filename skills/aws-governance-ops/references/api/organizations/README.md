@@ -59,6 +59,7 @@
 | `PutResourcePolicy` | Creates or updates a resource policy. | [operations-2.md](operations-2.md#putresourcepolicy) |
 | `RegisterDelegatedAdministrator` | Enables the specified member account to administer the Organizations features of the specified Amazon Web Services ... | [operations-2.md](operations-2.md#registerdelegatedadministrator) |
 | `RemoveAccountFromOrganization` | Removes the specified account from the organization. | [operations-2.md](operations-2.md#removeaccountfromorganization) |
+| `ResendOneTimePasscode` | Sends a new one-time passcode for a resource that requires one. | [operations-2.md](operations-2.md#resendonetimepasscode) |
 | `TagResource` | Adds one or more tags to the specified resource. | [operations-2.md](operations-2.md#tagresource) |
 | `TerminateResponsibilityTransfer` | Ends a transfer. | [operations-2.md](operations-2.md#terminateresponsibilitytransfer) |
 | `UntagResource` | Removes any tags with the specified keys from the specified resource. | [operations-2.md](operations-2.md#untagresource) |

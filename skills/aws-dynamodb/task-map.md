@@ -4,7 +4,7 @@ SKILL.md から分けた。「タスク → カテゴリ マッピング」表�
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
-| DynamoDB の概要・リレーショナル DB からの移行・入門・オンデマンド / プロビジョンド容量・読み書き・DAX の概要・データモデリング / NoSQL Workbench・バックアップ・セキュリティ・監視・ベストプラクティス・生成 AI 連携・クォータを知りたい | overview | [references/overview/README.md](references/overview/README.md) |
+| DynamoDB の概要・リレーショナル DB からの移行・入門・オンデマンド / プロビジョンド容量・読み書き・DAX の概要・データモデリング / NoSQL Workbench・バックアップ・セキュリティ・監視・ベストプラクティス・生成 AI 連携・AWS Glue Data Catalog / AWS Context 連携・クォータを知りたい | overview | [references/overview/README.md](references/overview/README.md) |
 | DynamoDB local・ExtendDB・console / AWS CLI / API でのアクセス・web service の setup・Step 1〜6 のチュートリアル（作成・書き込み・読み取り・更新・クエリ・削除）・Console-to-Code を知りたい | getting-started-with-dynamodb | [references/getting-started-with-dynamodb/README.md](references/getting-started-with-dynamodb/README.md) |
 | DynamoDB の cheat sheet・core components（テーブル・item・属性・主キー・インデックス）・データ型と命名規則・テーブルクラス・パーティション・SQL から NoSQL への対照（CREATE / INSERT / SELECT / UPDATE / DELETE と DynamoDB operation）・学習リソースを知りたい | how-it-works | [references/how-it-works/README.md](references/how-it-works/README.md) |
 | 読み取り整合性（結果整合 / 強い整合）・RCU / WCU の消費・オンデマンド / プロビジョンド容量・最大スループット・auto scaling・reserved capacity・warm throughput・burst / adaptive capacity・容量モードの切り替えを知りたい | dynamodb-throughput-capacity | [references/dynamodb-throughput-capacity/README.md](references/dynamodb-throughput-capacity/README.md) |

@@ -106,7 +106,7 @@ For information about AWS security processes, see the `AWS: Overview of Security
 
 ### Enforcing TLS 1.2
 
-To ensure the AWS SDK for Python uses no TLS version earlier than TLS 1.2, you might need to recompile OpenSSL to enforce this minimum and then recompile Python to use the recompiled OpenSSL.
+To ensure the AWS SDK for Python (Boto3) uses no TLS version earlier than TLS 1.2, you might need to recompile OpenSSL to enforce this minimum and then recompile Python to use the recompiled OpenSSL.
 
 #### Determining supported protocols
 
@@ -243,7 +243,7 @@ To confirm this new version of Python does not negotiate a version earlier than 
 > Some AWS Services do not yet support TLS 1.3, configuring this as your minimum version may affect SDK interoperability.
 > We recommend testing this change with each service prior to production deployment.
 
-The process of ensuring the AWS SDK for Python uses no TLS version earlier than TLS 1.3 is the same as the instructions in the `Enforcing TLS 1.2`_ section with some minor modifications, primarily adding the ``no-tls1_2`` flag to the openssl build configuration.
+The process of ensuring the AWS SDK for Python (Boto3) uses no TLS version earlier than TLS 1.3 is the same as the instructions in the `Enforcing TLS 1.2`_ section with some minor modifications, primarily adding the ``no-tls1_2`` flag to the openssl build configuration.
 
 TLS 1.3 is a prerequisite to enable post-quantum cryptography, which may require additional actions or configurations. To learn more, see `Enabling hybrid post-quantum TLS <https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html>`_.
 
@@ -288,7 +288,7 @@ make install > /dev/null
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/security.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/security.rst, tag 1.44.15; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/security.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/security.rst, tag 1.45.7; retrieved 2026-12-24)
 - Adapted from the official docs: the official scripts download source tarballs with `curl` and run `sudo make install` into `/opt` without verification; the examples here add SHA-256 checks (supply the distributor's published checksums via `OPENSSL_SHA256` / `PYTHON_SHA256`), quote variables, use `mktemp -d`, install into user-owned prefixes under `$HOME/opt` without `sudo`, and assume a disposable build environment. The test certificate also carries `subjectAltName=DNS:localhost` (needs OpenSSL 1.1.1 or later) so that hostname verification succeeds.
 - Adapted from the official docs: the self-signed test certificate adds `-addext 'subjectAltName=DNS:localhost'`; the official command sets only `/CN=localhost`.
 - Adapted from the official docs: the version check runs `"$HOME/opt/python-with-min-tls1_2/bin/python3" --version`, the install prefix of the adapted build script (the official step uses `/opt/python-with-min-tls1_2/bin/python3`).

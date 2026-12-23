@@ -47,13 +47,13 @@
 | `ListPrivateConnections` | Lists all Private Connections in the caller's account. | [operations-1.md](operations-1.md#listprivateconnections) |
 | `ListRecommendations` | Lists recommendations for the specified agent space | [operations-1.md](operations-1.md#listrecommendations) |
 | `ListServices` | List a list of registered service on the account level. | [operations-1.md](operations-1.md#listservices) |
-| `ListTagsForResource` | Lists tags for the specified AWS DevOps Agent resource. | [operations-1.md](operations-1.md#listtagsforresource) |
+| `ListTagsForResource` | Lists tags for the specified AWS Ops Agent resource. | [operations-1.md](operations-1.md#listtagsforresource) |
 | `ListTriggers` | Lists Triggers in the specified agent space | [operations-1.md](operations-1.md#listtriggers) |
 | `ListWebhooks` | List all webhooks for given Association | [operations-1.md](operations-1.md#listwebhooks) |
 | `RegisterService` | This operation registers the specified service | [operations-1.md](operations-1.md#registerservice) |
 | `SendMessage` | Sends a chat message and streams the response for the specified agent space execution | [operations-1.md](operations-1.md#sendmessage) |
-| `TagResource` | Adds or overwrites tags for the specified AWS DevOps Agent resource. | [operations-1.md](operations-1.md#tagresource) |
-| `UntagResource` | Removes tags from the specified AWS DevOps Agent resource. | [operations-1.md](operations-1.md#untagresource) |
+| `TagResource` | Adds or overwrites tags for the specified AWS Ops Agent resource. | [operations-1.md](operations-1.md#tagresource) |
+| `UntagResource` | Removes tags from the specified AWS Ops Agent resource. | [operations-1.md](operations-1.md#untagresource) |
 | `UpdateAgentSpace` | Updates the information of an existing AgentSpace. | [operations-1.md](operations-1.md#updateagentspace) |
 | `UpdateApprovalAction` | Updates an approval request with the terminal decision (APPROVED or REJECTED). | [operations-1.md](operations-1.md#updateapprovalaction) |
 | `UpdateAsset` | Updates an asset in the specified agent space | [operations-1.md](operations-1.md#updateasset) |

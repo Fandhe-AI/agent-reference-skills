@@ -47,8 +47,10 @@ The snap contains the gcloud CLI, `gcloud alpha`, `gcloud beta`, `gsutil`, `dock
 ## Notes
 
 - Ubuntu only (snap-capable releases).
+- Release 595.0.0 (2026-12-08) removed the deprecated `skaffold` and `minikube` components from the `google-cloud-cli` snap package; to keep using them, install them directly (https://skaffold.dev/docs/install/ and https://minikube.sigs.k8s.io/docs/start/). Release notes: https://docs.cloud.google.com/sdk/docs/release-notes (retrieved 2026-12-24)
+- Scheduled (release 595.0.0): after March 2027 `gsutil` is no longer to be included in the default installation package; the snap page still lists it.
 - Adapted from the official docs: the page prints `snap remove google-cloud-sdk` and `snap install google-cloud-cli --classic` without `sudo`; both are shown with `sudo`.
-- Source: https://docs.cloud.google.com/sdk/docs/downloads-snap (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sdk/docs/downloads-snap (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

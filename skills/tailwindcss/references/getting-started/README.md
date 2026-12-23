@@ -9,4 +9,5 @@
 | Tailwind CLI | The simplest and fastest way to get up and running with Tailwind CSS from scratch is with the Tailwind CLI tool. The CLI is also available as a standalone executable (GitHub releases) if you want to use it without installing Node.js. | [tailwind-cli.md](./tailwind-cli.md) |
 | Upgrade guide | Upgrading your Tailwind CSS projects from v3 to v4. | [upgrade-guide.md](./upgrade-guide.md) |
 | Using PostCSS | Installing Tailwind CSS as a PostCSS plugin is the most seamless way to integrate it with frameworks like Next.js and Angular. | [using-postcss.md](./using-postcss.md) |
+| Using Turbopack | The `@tailwindcss/turbopack` loader for using Tailwind CSS with Next.js and Turbopack: setup and loader options. | [using-turbopack.md](./using-turbopack.md) |
 | Using Vite | Installing Tailwind CSS as a Vite plugin is the most seamless way to integrate it with frameworks like Laravel, SvelteKit, React Router, Nuxt, and SolidJS. | [using-vite.md](./using-vite.md) |

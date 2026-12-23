@@ -23,6 +23,11 @@ class cutlass.experimental.task_scheduling.resources.PipelineConfig(
     mcast_mode_mn: tuple[int, int] = (1, 1),
     interleave_stride: int | tuple[int, int, int, int] = 1,
     async_producer_op: PipelineOp = PipelineOp.AsyncThread,
+    defer_init: bool = False,
+    storage_offset_full: int | None = None,
+    storage_offset_empty: int | None = None,
+    full_mbarrier_layout: MbarrierLayout = MbarrierLayout.V0,
+    empty_mbarrier_layout: MbarrierLayout = MbarrierLayout.V0,
 )
 
 PipelineConfig.create_tma_async_pipeline_cfg(
@@ -35,6 +40,11 @@ PipelineConfig.create_tma_async_pipeline_cfg(
     advance_on_wait: bool = False,
     interleave_stride: int | tuple[int, int, int, int] = 1,
     num_bytes_per_warp_per_cta: int | None = None,
+    defer_init: bool = False,
+    storage_offset_full: int | None = None,
+    storage_offset_empty: int | None = None,
+    full_mbarrier_layout: MbarrierLayout = MbarrierLayout.V0,
+    empty_mbarrier_layout: MbarrierLayout = MbarrierLayout.V0,
 ) -> PipelineConfig
 ```
 
@@ -44,13 +54,15 @@ PipelineConfig.create_tma_async_pipeline_cfg(
 
 | Factory | Pipeline type | Notable parameters beyond `num_stages`, `producer_group`, `consumer_group`, `producer_signaling_threads`, `consumer_signaling_threads`, `barrier_ptr` |
 | --- | --- | --- |
-| `create_async_async_pipeline_cfg` | `AsyncAsync` | `cta_layout_vmnk` (required), `producer_op=PipelineOp.AsyncThread`, `advance_on_acquire`, `interleave_stride`. `producer_op=AsyncLoad` matches async global-to-shared producers signaling full barriers with `cp.async.mbarrier.arrive`. |
+| `create_async_async_pipeline_cfg` | `AsyncAsync` | `cta_layout_vmnk=None`, `producer_op=PipelineOp.AsyncThread`, `advance_on_acquire`, `interleave_stride`, keyword-only `advance_on_wait`. `producer_op=AsyncLoad` matches async global-to-shared producers signaling full barriers with `cp.async.mbarrier.arrive`. |
 | `create_tma_async_pipeline_cfg` | `TmaAsync` | `num_bytes`, `cta_layout_vmnk=None`, `advance_on_wait`, `interleave_stride`, `num_bytes_per_warp_per_cta`. |
 | `create_tma_umma_pipeline_cfg` | `TmaUmma` | `num_bytes`, `cta_layout_vmnk` (required), `advance_on_wait`, `interleave_stride`, `mcast_mode_mn=(1, 1)`, `num_bytes_per_warp_per_cta`. |
 | `create_umma_async_pipeline_cfg` | `UmmaAsync` | `cta_layout_vmnk` (required), `interleave_stride`. |
 | `create_async_umma_pipeline_cfg` | `AsyncUmma` | `cta_layout_vmnk` (required), `consumer_wait_signaling_threads=None`, `producer_op=PipelineOp.AsyncThread`, `advance_on_wait`, `advance_on_acquire`, `interleave_stride`. |
 | `create_umma_umma_pipeline_cfg` | `UmmaUmma` | `cta_layout_vmnk` (required). |
 | `create_clc_fetch_async_pipeline_cfg` | `ClcFetchAsync` | `num_bytes` (work-tile fetch transaction bytes), `cta_layout_vmnk` (required); `producer_signaling_threads` defaults to `SignalingThreads.CtaLeader`. |
+
+Every factory also accepts `defer_init`, `storage_offset_full`, `storage_offset_empty`, `full_mbarrier_layout` and `empty_mbarrier_layout`.
 
 `PipelineConfig` fields:
 
@@ -81,20 +93,20 @@ Other classes:
 | --- | --- |
 | `WorkTileInfo(tile_idx: Coord, is_valid_tile: Boolean)` | TS-local 3D work tile with scalarized loop-carried fields (subclass of `cutlass.utils.WorkTileInfo`); `update_from(other)`. Any scheduling request after all tasks completed returns an invalid tile. |
 | `TileSchedulerConfig(tile_scheduler_type, tile_scheduler_params, response_ptr=None)` | Immutable descriptor pairing a `TileSchedulerType` with scheduler params; `response_ptr` (SMEM response buffer pointer) required only for CLC dynamic mode. Static factories `create_static_persistent_tile_scheduler_params(tile_scheduler_params)` and `create_clc_dynamic_persistent_tile_scheduler_params(tile_scheduler_params, response_ptr)`. |
-| `StageInfo(loop_offset, loop_start, loop_end, loop_step, stage_idx, label, barrier, work_tile, num_active_stages=0, context=None, task_cache=None)` | Read-only context passed to `producer_work` / `consumer_work`. `loop_offset`: current K-tile loop iteration; `loop_start` / `loop_end` / `loop_step`: loop bounds; `stage_idx`: pipeline stage index (`None` without a pipeline); `label`: user-defined compile-time work label; `barrier`: mbarrier pointer for the current stage (`cutlass.Array` or `None`); `work_tile`: `WorkTileInfo` or `None`; `num_active_stages`: producer stages in flight for delayed-commit schedules (0 for the default immediate-commit schedule); `context`: `ResourceContext` or `None`; `task_cache`: payload from `Task.make_task_cache()`. |
+| `StageInfo(loop_offset, loop_start, loop_end, loop_step, stage_idx, label, barrier, work_tile, num_active_stages=0, context=None)` | Read-only context passed to `producer_work` / `consumer_work`. `loop_offset`: current K-tile loop iteration; `loop_start` / `loop_end` / `loop_step`: loop bounds; `stage_idx`: pipeline stage index (`None` without a pipeline); `label`: user-defined compile-time work label; `barrier`: mbarrier pointer for the current stage (`cutlass.Array` or `None`); `work_tile`: `WorkTileInfo` or `None`; `num_active_stages`: producer stages in flight for delayed-commit schedules (0 for the default immediate-commit schedule); `context`: `ResourceContext` or `None`. |
 | `TaskLocalVariable(dtype, default, default_factory=None, docs=None, runtime_slot_name=None)` | Metadata for one resource-owned variable; materializes as task-local register state. `default` is the sink-safe initial value; `default_factory` is mutually exclusive with `default`. `TaskLocalVariable.uninitialized()` returns a `dataclasses.Field` placeholder to be assigned a concrete `TaskLocalVariable` in `__init__` / `__post_init__` (forgetting raises `ValueError`). Properties `owner`, `field_name`, `slot_name`. |
-| `MemoryResource` | Base class for every resource (GMEM, SMEM, TMEM) with an optional pipeline. Fields: `name: str`, `is_barrier` (True for pure signaling resources; relaxed dependency-backing rules), `pipeline_config` (`PipelineConfig` or `None`), `pipeline` (materialised pipeline set by `create()`), `consumer_vars` / `producer_vars` (dicts), `consumer_state` / `producer_state` / `producer_commit_state` / `consumer_release_state`, `consumer_status` / `producer_status`, `consumer_wait_signaling_threads`, `pipeline_group`, `dummy`. Hooks: `get_smem_requirements()`, `get_tmem_requirements()` (default `[]`), `create_consumer_variables()`, `create_producer_variables()`, `consumer_aux_work(stage_info)`, `consumer_work(stage_info)`, `producer_aux_work(stage_info)`, `producer_work(stage_info)`. |
+| `MemoryResource` | Base class for every resource (GMEM, SMEM, TMEM) with an optional pipeline. Fields: `name: str`, `is_barrier` (True for pure signaling resources; relaxed dependency-backing rules), `pipeline_config` (`PipelineConfig` or `None`), `pipeline` (materialised pipeline set by `create()`), `consumer_state` / `producer_state` / `producer_commit_state` / `consumer_release_state`, `consumer_status` / `producer_status`, `consumer_wait_signaling_threads`, `pipeline_group`, `dummy`. Hooks: `get_smem_requirements()`, `get_tmem_requirements()` (default `[]`), `consumer_aux_work(stage_info)`, `consumer_work(stage_info)`, `producer_aux_work(stage_info)`, `producer_work(stage_info)`. |
 | `PdlWaitBarrier` | Barrier-only resource (`is_barrier=True`); `wait_griddep(stage_info)` emits `griddepcontrol.wait`, blocking until the direct predecessor grid dependency has completed and made its global-memory results visible. |
 | `PdlLaunchBarrier` | Barrier-only resource; `launch_griddep(stage_info)` emits `griddepcontrol.launch_dependents`, notifying the successor grid it may begin launching CTAs. |
 | `PDL_BARRIER_TYPES` | Tuple `(PdlWaitBarrier, PdlLaunchBarrier)` for `isinstance` checks. |
-| `WorkQueue(tile_scheduler_config, **kwargs)` | Resource wrapping a persistent tile scheduler. Attributes `tile_scheduler`, `tile_scheduler_config`, `work_tile`, `skip_work_tile`; methods `create_tile_scheduler()`, `create()`, `initial_work_tile_info()`, `skip_work_tile_if(work_tile)`, `init_work_tile(stage_info)`, `get_and_advance_work_tile(stage_info)`, `fetch_work_tile(stage_info)`, `producer_tail()`. |
+| `WorkQueue(tile_scheduler_config, **kwargs)` | Resource wrapping a persistent tile scheduler. Attributes `tile_scheduler`, `tile_scheduler_config`, `work_tile`, `skip_work_tile`; methods `create_tile_scheduler()`, `create()`, `initial_work_tile_info()`, `init_work_tile(stage_info)`, `get_and_advance_work_tile(stage_info)`, `fetch_work_tile(stage_info)`, `producer_tail()`. |
 
 The module also exports `consumer_work` and `producer_work` decorators (same signatures as in the package top level).
 
 ## Notes
 
 - Compile-time abstraction: pipeline operations (acquire, release, commit, wait) are traced by the DSL at compile time and produce the same mbarrier PTX as hand-coded kernels; the framework is a code generator, not a runtime scheduler.
-- Typical lifecycle driven by `TaskManager`: `resource.create()` allocates SMEM barriers and materialises the pipeline (once per resource, from `TaskManager.setup_resources_and_tasks()`); `resource.initialize_runtime_state_internal()` initialises pipeline states, status flags and task-local storage defaults once per kernel invocation, outside dynamic control flow; `create_consumer_variables_internal()` / `create_producer_variables_internal()` populate the variable dicts; `consumer_work` / `producer_work` run per-stage logic; `copy_consumer_vars_to(dst_resource)` propagates matching consumer variables into a downstream producer's variables (automatic, called by `Task`).
+- Typical lifecycle driven by `TaskManager`: `resource.create()` allocates SMEM barriers and materialises the pipeline (once per resource, from `TaskManager.setup_resources_and_tasks()`); `resource.initialize_runtime_state_internal()` initialises pipeline states, status flags and task-local storage defaults once per kernel invocation, outside dynamic control flow; `consumer_work` / `producer_work` run per-stage logic; values are passed between work methods through `TaskLocalVariable` slots.
 - Named work functions: `@consumer_work` / `@producer_work` methods register multiple named work methods; when two or more are registered, each `ConsumerWork` entry must carry a label (typos raise `ValueError` with a did-you-mean suggestion; missing labels with 2+ named methods raise `ValueError`; a single named method auto-dispatches; no named methods calls the monolithic `consumer_work()`).
 
   ```python
@@ -115,11 +127,13 @@ The module also exports `consumer_work` and `producer_work` decorators (same sig
 - With `advance_on_wait=True` there are two independent states: `consumer_state` (advances on `ConsumerWait`, points to the next buffer to wait on) and `consumer_release_state` (advances on `ConsumerRelease`, points to the oldest un-released buffer), so the consumer can wait on buffer N+1 while holding buffer N.
 - PDL wiring: a resource whose data is sourced from the predecessor grid lists the `PdlWaitBarrier` as an upstream in `TaskManager.resource_dependency_graph` (ordering-only edge); `PdlLaunchBarrier` carries no data dependency and is not expected as a destination in the graph. The exhaustive interleaving checker requires every executable launch interleaving to have already executed at least one `wait_griddep`; no global "at least one launch" rule is enforced. The encouraged pattern is inline wait: every task producing a PDL-dependent resource issues its own `wait_griddep()`.
 - `WorkQueue`: static persistent mode launches exactly enough CTAs to fill one wave of SMs, needs no dedicated scheduler warp, and `get_and_advance_work_tile` calls `advance_to_next_work` directly; CLC dynamic persistent mode uses a dedicated scheduler warp as the producer issuing fetch requests in `fetch_work_tile`, and consumer tasks wait on the pipeline. The consumer-side variable `work_tile` carries tile coordinates and validity.
-- `TaskLocalVariable` slot names still lower through string-named `consumer_vars` / `producer_vars` internally; schedule code should carry `TaskLocalVariable` identities rather than naming those dictionaries.
+- Schedule code carries `TaskLocalVariable` identities between consumer and producer work.
 - The official page renders several dataclass fields with `_MockObject` types (a documentation-build artifact); types above are taken from attribute docstrings where available.
 - The prose guide describes `TmaAsync` and other TS `PipelineType` values; these correspond to (and are implemented via) the `cutlass.pipeline` classes in the CuTe DSL pipeline API.
 - Module path is `cutlass.experimental.task_scheduling` (experimental).
-- Document version: CUTLASS v4.8.0 — [resources](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_api/resources.html) (source: [ts_api/resources.rst](https://github.com/NVIDIA/cutlass/blob/v4.8.0/media/docs/pythonDSL/ts_api/resources.rst))
+- Official page: [resources](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_api/resources.html) (autodoc; the `.rst` only names the module, so it does not change when the source does).
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/python/CuTeDSL/cutlass/experimental/task_scheduling/resources.py (tag v4.9.0, retrieved 2026-12-24)
+- Signatures and member names follow the source at tag v4.9.0; descriptive prose carried over from the v4.8.0 page was not re-verified line by line.
 
 ## Related
 

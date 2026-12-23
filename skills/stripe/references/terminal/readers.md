@@ -35,7 +35,8 @@ curl https://api.stripe.com/v1/terminal/readers \
 | `device_sw_version` | string | Firmware version installed on the device |
 | `ip_address` | string | IP address of the reader on the local network |
 | `label` | string | Human-readable label |
-| `last_seen_at` | timestamp | Unix timestamp of last connectivity check |
+| `last_reported_at` | timestamp \| null | Last time the reader reported to Stripe, in seconds since the Unix epoch; recommended for new integrations |
+| `last_seen_at` | integer \| null | The same time as `last_reported_at`, in milliseconds since the Unix epoch |
 | `livemode` | boolean | `true` in live mode, `false` in test mode |
 | `location` | string | ID of the assigned Location |
 | `serial_number` | string | Unique hardware serial number |
@@ -71,6 +72,9 @@ curl https://api.stripe.com/v1/terminal/readers \
 - Stripe Reader T600 (`2026-10-28.endive`, non-breaking): `stripe_t600` and `simulated_stripe_t600` are valid `device_type` filter values for all Terminal API integrations and can appear on a Reader. The Terminal configuration `stripe_t600.splashscreen` customizes its splash screen. (Source: https://docs.stripe.com/changelog/endive/2026-10-28/stripe-terminal-t600-reader-availability, retrieved 2026-11-14)
 - Admin menu passcode (`2026-10-28.endive`, non-breaking): Terminal Configuration `reader_security[admin_menu_passcode]` sets the passcode for a reader's admin menu (readers default to a 5-digit passcode); set it to an empty string to remove it. (Source: https://docs.stripe.com/changelog/endive/2026-10-28/terminal-configuration-admin-menu-passcode, retrieved 2026-11-14)
 - DevKit device types (`2026-11-18.endive`, non-breaking): `stripe_s700_devkit`, `stripe_s710_devkit`, `stripe_t600_devkit`, `verifone_ux700_devkit` and `verifone_v660p_devkit` are valid `device_type` values on Readers and in the list Readers filter. They are development-only readers for Apps on Devices, registered only in sandboxes, and cannot process live payments. (Source: https://docs.stripe.com/changelog/endive/2026-11-18/terminal-devkit-device-types-for-apps-on-devices, retrieved 2026-12-10)
+- `last_reported_at` (`2026-12-16.endive`, non-breaking): added to the Reader object; null if the reader has not reported to Stripe. (Source: https://docs.stripe.com/changelog/endive/2026-12-16/terminal-reader-last-reported-at, retrieved 2026-12-24)
+- Deploy API for Apps on Devices (`2026-12-16.endive`, non-breaking): generally available, but Apps on Devices access is still required (the preview beta flag is no longer needed). Resources: Device Deploy Groups, Deploy Plans (progressive rollouts that can be activated, paused and advanced, including uninstalls), Device Assets and Device Asset Versions (subject to app review). Reader gains `deployment_details`, `device_deploy_group` and `software`. Device Asset Version `status` is always present (`awaiting_review`, `approved`, `rejected`, `archived`, `ready_for_upload`, `validating`, `failed`, `expired`), and Deploy Plans always have `current_rollout_stage` (older non-progressive plans also list it in `activated_rollout_stages`). Dashboard app deployment is not affected. (Source: https://docs.stripe.com/changelog/endive/2026-12-16/launches-the-terminal-deploy-api-for-general-availability, retrieved 2026-12-24)
+- The deploy-with-API guide still describes the Apps on Devices API as private preview, while the changelog lists API deployment as generally available. (Source: https://docs.stripe.com/terminal/features/apps-on-devices/deploy-with-api, retrieved 2026-12-24)
 
 ## Related
 

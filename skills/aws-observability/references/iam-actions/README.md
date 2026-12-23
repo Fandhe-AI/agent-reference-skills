@@ -9,7 +9,7 @@
 | `aps` | IAM actions of Amazon Managed Service for Prometheus (61 actions, 5 resource types, 3 condition keys) | [aps.md](aps.md) |
 | `cloudtrail` | IAM actions of AWS CloudTrail (66 actions, 4 resource types, 3 condition keys) | [cloudtrail.md](cloudtrail.md) |
 | `cloudtrail-data` | IAM actions of AWS CloudTrail Data (1 actions, 1 resource types, 3 condition keys) | [cloudtrail-data.md](cloudtrail-data.md) |
-| `cloudwatch` | IAM actions of Amazon CloudWatch (201 actions, 24 resource types, 10 condition keys) | [cloudwatch.md](cloudwatch.md) |
+| `cloudwatch` | IAM actions of Amazon CloudWatch (196 actions, 23 resource types, 10 condition keys) | [cloudwatch.md](cloudwatch.md) |
 | `devops-guru` | IAM actions of Amazon DevOps Guru (31 actions, 1 resource types, 1 condition keys) | [devops-guru.md](devops-guru.md) |
 | `grafana` | IAM actions of Amazon Managed Grafana (25 actions, 1 resource types, 3 condition keys) | [grafana.md](grafana.md) |
 | `logs` | IAM actions of Amazon CloudWatch Logs (133 actions, 9 resource types, 7 condition keys) | [logs.md](logs.md) |

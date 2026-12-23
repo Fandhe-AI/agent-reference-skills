@@ -134,7 +134,7 @@ gcloud topic arg-files
 - Parallel execution of multiple gcloud CLI commands is not supported.
 - The `disable_prompts` property is equivalent to the `--quiet` flag or the environment variable `CLOUDSDK_CORE_DISABLE_PROMPTS` set to 1 (see `gcloud config set --help`).
 - The `show_structured_logs` property (values `never`, `always`, `log`, `terminal`; see `gcloud config set --help`) makes error logs parseable as JSON.
-- The service account key sample is the older form; the Authorize page uses `gcloud auth login --cred-file=KEY_FILE`. Service account keys are a security risk; key lifecycle and keyless alternatives belong to the `gcp-foundation` skill.
+- The service account key sample is the older form; the Authenticate page uses `gcloud auth login --cred-file=KEY_PATH`. Service account keys are a security risk; key lifecycle and keyless alternatives belong to the `gcp-foundation` skill.
 - Source: https://docs.cloud.google.com/sdk/docs/scripting-gcloud (retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/config/set (gcloud 593.0.0 help; `disable_prompts`, `show_structured_logs`)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/topic/flags-file (gcloud 593.0.0 help)

@@ -136,13 +136,15 @@ skills/gcp-integration/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-18（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（機械生成分。各ページ Notes に記載）
+- 取得日: 2026-12-24（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-23（機械生成分。各ページ Notes に記載）
+- 機械生成ページの版: 各ページの版表記（Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、`references/iam/` の取得日は 2026-11-14 と 2026-12-23 が混在する（Discovery 由来のページは google-api-python-client v2.204.1）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成（Discovery document / IAM roles-permissions reference）。他の 3 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に理由を残す（例: `application-integration-concepts/configure-javascript-task.md`）
 - 公式ドキュメント内の食い違いは `Source inconsistency:` の Notes にそのまま残している（例: `application-integration-concepts/configure-pubsub-trigger.md`、`configure-javascript-task.md`、`integration-connectors/network-connectivity-private.md`）
 - 変更・終了（references で確認したもの）:
   - Application Integration の run-as 認可の変更: 2026-10-15 以降に作成した統合に適用済み、2026-10-15 より前の統合は 2027-01-15（UTC）から（`application-integration-data-auth-ops/prepare-for-authorization-changes.md`）
+  - テンプレート（Preview）の共有・共有解除・利用の権限は、2026-12-07 から Viewer 系・Support User のロールに含まれない（`application-integration-data-auth-ops/access-control.md`）
   - JavaScript task の Rhino は 2025-01-24 にサポート終了、V8 へ移行（`application-integration-concepts/configure-javascript-task.md`）
 - Data Connectors は docs・Discovery が無く、IAM ページのみ。Integration Connectors との関係は未確認で、本スキルへの割り当ては暫定
 - 新しいメソッド・機能は公式 reference で確認する

@@ -70,10 +70,10 @@ gcloud iam service-accounts add-iam-policy-binding \
 - IAM, service accounts and service agents are in `gcp-foundation`; every `connectors` role and permission is listed in the `iam/connectors.md` page of `gcp-integration`.
 - Omitted: Console click-paths beyond the first steps, and the per-connector connection settings.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/add-iam-policy-binding
-- Source: https://docs.cloud.google.com/integration-connectors/docs/connectors-access-permissions (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/integration-connectors/docs/service-account (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/integration-connectors/docs/createconnection (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/iam/docs/roles-permissions/connectors (retrieved 2026-11-14; CC BY 4.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/connectors-access-permissions (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/service-account (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/createconnection (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/iam/docs/roles-permissions/connectors (retrieved 2026-12-24; CC BY 4.0)
 
 ## Related
 

@@ -2,18 +2,18 @@
 
 | Name | Description | Path |
 |---|---|---|
-| `AuthorizePaymentIntent` | Authorize a payment intent with its stored payment connector. | [operations-1.md](operations-1.md#authorizepaymentintent) |
+| `AuthorizePaymentIntent` | Authorizes a payment intent with its payment connector. | [operations-1.md](operations-1.md#authorizepaymentintent) |
 | `BatchCreateMemoryRecords` | Creates multiple memory records in a single batch operation for the specified memory with custom content. | [operations-1.md](operations-1.md#batchcreatememoryrecords) |
 | `BatchDeleteMemoryRecords` | Deletes multiple memory records in a single batch operation from the specified memory. | [operations-1.md](operations-1.md#batchdeletememoryrecords) |
 | `BatchUpdateMemoryRecords` | Updates multiple memory records with custom content in a single batch operation within the specified memory. | [operations-1.md](operations-1.md#batchupdatememoryrecords) |
-| `CancelPaymentIntent` | Cancel a payment intent. | [operations-1.md](operations-1.md#cancelpaymentintent) |
-| `CapturePaymentIntent` | Capture previously-authorized funds for a payment intent (FUTURE capture strategy). | [operations-1.md](operations-1.md#capturepaymentintent) |
+| `CancelPaymentIntent` | Cancels a payment intent that hasn't been captured. | [operations-1.md](operations-1.md#cancelpaymentintent) |
+| `CapturePaymentIntent` | Captures funds for a payment intent. | [operations-1.md](operations-1.md#capturepaymentintent) |
 | `CompleteResourceTokenAuth` | Confirms the user authentication session for obtaining OAuth2.0 tokens for a resource. | [operations-1.md](operations-1.md#completeresourcetokenauth) |
 | `CreateABTest` | Creates an A/B test for comparing agent configurations. | [operations-1.md](operations-1.md#createabtest) |
-| `CreateBuyerApprovalUrl` | Create an opaque URL for collecting buyer approval of the current PaymentIntent version. | [operations-1.md](operations-1.md#createbuyerapprovalurl) |
+| `CreateBuyerApprovalUrl` | Creates a URL that the buyer opens to approve the current version of a payment intent. | [operations-1.md](operations-1.md#createbuyerapprovalurl) |
 | `CreateEvent` | Creates an event in an AgentCore Memory resource. | [operations-1.md](operations-1.md#createevent) |
 | `CreatePaymentInstrument` | Create a new payment instrument for a connector. | [operations-1.md](operations-1.md#createpaymentinstrument) |
-| `CreatePaymentIntent` | Create a new payment intent. | [operations-1.md](operations-1.md#createpaymentintent) |
+| `CreatePaymentIntent` | Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create and manage payment intents, which represent a ... | [operations-1.md](operations-1.md#createpaymentintent) |
 | `CreatePaymentSession` | Create a new payment session. | [operations-1.md](operations-1.md#createpaymentsession) |
 | `DeleteABTest` | Deletes an A/B test and its associated gateway rules. | [operations-1.md](operations-1.md#deleteabtest) |
 | `DeleteBatchEvaluation` | Deletes a batch evaluation and its associated results. | [operations-1.md](operations-1.md#deletebatchevaluation) |
@@ -36,7 +36,7 @@
 | `GetMemoryRecord` | Retrieves a specific memory record from an AgentCore Memory resource. | [operations-1.md](operations-1.md#getmemoryrecord) |
 | `GetPaymentInstrument` | Get a payment instrument by ID. | [operations-1.md](operations-1.md#getpaymentinstrument) |
 | `GetPaymentInstrumentBalance` | Get the balance of a payment instrument. | [operations-1.md](operations-1.md#getpaymentinstrumentbalance) |
-| `GetPaymentIntent` | Get a payment intent by ID. | [operations-1.md](operations-1.md#getpaymentintent) |
+| `GetPaymentIntent` | Gets a payment intent, including its checkout details, status, and captures. | [operations-1.md](operations-1.md#getpaymentintent) |
 | `GetPaymentSession` | Get a payment session. | [operations-1.md](operations-1.md#getpaymentsession) |
 | `GetRecommendation` | Retrieves detailed information about a recommendation, including its configuration, status, and results. | [operations-1.md](operations-1.md#getrecommendation) |
 | `GetResourceApiKey` | Retrieves the API key associated with an API key credential provider. | [operations-1.md](operations-1.md#getresourceapikey) |
@@ -46,7 +46,7 @@
 | `GetWorkloadAccessTokenForJWT` | Obtains a workload access token for agentic workloads acting on behalf of a user, using a JWT token. | [operations-1.md](operations-1.md#getworkloadaccesstokenforjwt) |
 | `GetWorkloadAccessTokenForUserId` | Obtains a workload access token for agentic workloads acting on behalf of a user, using the user's ID. | [operations-1.md](operations-1.md#getworkloadaccesstokenforuserid) |
 | `IngestData` | Submits content directly for ingestion to generate long-term memory records in a AgentCore Memory resource. | [operations-1.md](operations-1.md#ingestdata) |
-| `InitiatePaymentIntent` | Initiate the approved payment intent with its stored payment connector. | [operations-1.md](operations-1.md#initiatepaymentintent) |
+| `InitiatePaymentIntent` | Initiates a payment intent with its payment connector after the buyer approves it. | [operations-1.md](operations-1.md#initiatepaymentintent) |
 | `InvokeAgentRuntime` | Sends a request to an agent or tool hosted in an Amazon Bedrock AgentCore Runtime and receives responses in real-time. | [operations-1.md](operations-1.md#invokeagentruntime) |
 | `InvokeAgentRuntimeCommand` | Executes a command in a runtime session container and streams the output back to the caller. | [operations-1.md](operations-1.md#invokeagentruntimecommand) |
 | `InvokeBrowser` | Invokes an operating system-level action on a browser session in Amazon Bedrock AgentCore. | [operations-1.md](operations-1.md#invokebrowser) |

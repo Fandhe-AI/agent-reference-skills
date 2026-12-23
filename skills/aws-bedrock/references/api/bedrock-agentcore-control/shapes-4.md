@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json
 ---
 
 # Amazon Bedrock AgentCore Control data types (bedrock-agentcore-control) (part 4/5)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore-control`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json#L37860-L37870 (shape `SynchronizationType`, lines 37860-37870 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json#L38559-L38569 (shape `SynchronizationType`, lines 38559-38569 of the model file, verbatim):
 
 ```json
     "com.amazonaws.bedrockagentcorecontrol#SynchronizationType": {
@@ -39,32 +39,32 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### AmazonPayConfigurationInput
 
 - Kind: structure
-- Amazon Pay configuration - AgentCore is a hosted Solution Provider (SP). The merchant grants SP access in Seller Central out of band, then shares merchantId, storeId, and authorizationToken: either the MWSAuthToken (amzn.mws.) from the grant, or the delegated token from the V2 authorization-token exchange. The vend exchanges an MWSAuthToken with the AgentCore Payments live SP key, signs each call (AMZN-PAY-RSASSA-PSS-V2) with the SP KMS key named on the vend request, and sends the delegated token in the X-Amz-Pay-AuthToken header. https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+- Amazon Pay configuration. The merchant grants AgentCore access to its Amazon Pay account in Seller Central, and then provides its merchant ID, store ID, and authorization token.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `merchantId` | string | yes | length 1..64; pattern `^[A-Z0-9]+$` | Amazon Pay merchant ID (Seller ID) of the merchant account. |
-| `storeId` | string | yes | length 1..128; pattern `^[a-zA-Z0-9._-]+$` | Amazon Pay client store ID of the merchant's store. |
-| `authorizationToken` | string | no | length ..8192; pattern `^[A-Za-z0-9+/=._\-]*$`; model default `""`; sensitive | Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually exclusive with authorizationTokenConfig. AgentCore stores it as given and exchanges an MWSAuthToken at vend. |
-| `authorizationTokenSource` | [SecretSourceType](shapes-4.md#secretsourcetype) | no |  | Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret. |
+| `merchantId` | string | yes | length 1..64; pattern `^[A-Z0-9]+$` | The Amazon Pay merchant ID (Seller ID) of the merchant account. |
+| `storeId` | string | yes | length 1..128; pattern `^[a-zA-Z0-9._-]+$` | The Amazon Pay client store ID of the merchant's store. |
+| `authorizationToken` | string | no | length ..8192; pattern `^[A-Za-z0-9+/=._\-]*$`; model default `""`; sensitive | The authorization token, provided inline: either the MWS authorization token from the Seller Central grant or a delegated authorization token. AgentCore stores it for you. Mutually exclusive with `authorizationTokenConfig`. |
+| `authorizationTokenSource` | [SecretSourceType](shapes-4.md#secretsourcetype) | no |  | Where the authorization token is stored. If you provide `authorizationToken` and omit this field, `MANAGED` is used.<br>- `MANAGED` - AgentCore stores the authorization token that you provide in `authorizationToken`.<br>- `EXTERNAL` - The authorization token is in your own Amazon Web Services Secrets Manager secret, referenced by `authorizationTokenConfig`. |
 | `authorizationTokenConfig` | [SecretReference](shapes-4.md#secretreference) | no |  | Reference to your Secrets Manager secret that holds the authorization token (EXTERNAL). Mutually exclusive with authorizationToken. |
-| `environment` | [AmazonPayEnvironmentType](shapes-1.md#amazonpayenvironmenttype) | yes |  | Amazon Pay environment: LIVE or SANDBOX. |
-| `amazonPayRegion` | [AmazonPayRegionType](shapes-1.md#amazonpayregiontype) | yes |  | The Amazon Pay region the merchant's authorization token belongs to (NA or EU). AgentCore uses it to pick the Amazon Pay API host and the x-amz-pay-region value. |
+| `environment` | [AmazonPayEnvironmentType](shapes-1.md#amazonpayenvironmenttype) | yes |  | The Amazon Pay environment of the merchant account.<br>- `LIVE` - The Amazon Pay production environment.<br>- `SANDBOX` - The Amazon Pay sandbox environment, for testing. |
+| `amazonPayRegion` | [AmazonPayRegionType](shapes-1.md#amazonpayregiontype) | yes |  | The Amazon Pay region that the merchant's authorization token belongs to. AgentCore uses it to select the Amazon Pay API endpoint.<br>- `NA` - North America.<br>- `EU` - Europe. |
 
 ### AmazonPayConfigurationOutput
 
 - Kind: structure
-- Amazon Pay configuration output with secret ARNs. No SP key pair (service-owned) and no raw token value.
+- Amazon Pay configuration output, with the ARN of the secret that holds the authorization token.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `merchantId` | string | yes | length 1..64; pattern `^[A-Z0-9]+$` | Amazon Pay merchant ID (Seller ID) of the merchant account. |
-| `storeId` | string | yes | length 1..128; pattern `^[a-zA-Z0-9._-]+$` | Amazon Pay client store ID of the merchant's store. |
+| `merchantId` | string | yes | length 1..64; pattern `^[A-Z0-9]+$` | The Amazon Pay merchant ID (Seller ID) of the merchant account. |
+| `storeId` | string | yes | length 1..128; pattern `^[a-zA-Z0-9._-]+$` | The Amazon Pay client store ID of the merchant's store. |
 | `authorizationTokenArn` | [Secret](shapes-3.md#secret) | yes |  | ARN of the secret that holds the authorization token. |
-| `authorizationTokenJsonKey` | string | no | length 1..128 | JSON key of the authorization token inside the secret value, for an EXTERNAL secret. |
-| `authorizationTokenSource` | [SecretSourceType](shapes-4.md#secretsourcetype) | no |  | Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret. |
-| `environment` | [AmazonPayEnvironmentType](shapes-1.md#amazonpayenvironmenttype) | yes |  | Amazon Pay environment: LIVE or SANDBOX. |
-| `amazonPayRegion` | [AmazonPayRegionType](shapes-1.md#amazonpayregiontype) | no |  | The Amazon Pay region the merchant's authorization token belongs to (NA or EU). |
+| `authorizationTokenJsonKey` | string | no | length 1..128 | The key in the secret's JSON value that holds the authorization token. Present only when the secret stores the authorization token under a named key. |
+| `authorizationTokenSource` | [SecretSourceType](shapes-4.md#secretsourcetype) | no |  | Where the authorization token is stored.<br>- `MANAGED` - AgentCore stores the authorization token.<br>- `EXTERNAL` - The authorization token is in your own Amazon Web Services Secrets Manager secret. |
+| `environment` | [AmazonPayEnvironmentType](shapes-1.md#amazonpayenvironmenttype) | yes |  | The Amazon Pay environment of the merchant account.<br>- `LIVE` - The Amazon Pay production environment.<br>- `SANDBOX` - The Amazon Pay sandbox environment, for testing. |
+| `amazonPayRegion` | [AmazonPayRegionType](shapes-1.md#amazonpayregiontype) | no |  | The Amazon Pay region that the merchant's authorization token belongs to.<br>- `NA` - North America.<br>- `EU` - Europe. |
 
 ### AtlassianOauth2ProviderConfigInput
 
@@ -145,18 +145,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `walletSecretJsonKey` | string | no | length 1..128 | The JSON key used to extract the wallet secret value from the Amazon Web Services Secrets Manager secret. |
 | `walletSecretSource` | [SecretSourceType](shapes-4.md#secretsourcetype) | no |  | The source type of the wallet secret. Either `MANAGED` if the secret is managed by the service, or `EXTERNAL` if managed by the user in Amazon Web Services Secrets Manager. |
 
-### CustomConsolidationConfiguration
-
-- Kind: union
-- Contains custom consolidation configuration information.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `semanticConsolidationOverride` | [SemanticConsolidationOverride](shapes-4.md#semanticconsolidationoverride) | no |  | The semantic consolidation override configuration. |
-| `summaryConsolidationOverride` | [SummaryConsolidationOverride](shapes-4.md#summaryconsolidationoverride) | no |  | The summary consolidation override configuration. |
-| `userPreferenceConsolidationOverride` | [UserPreferenceConsolidationOverride](shapes-4.md#userpreferenceconsolidationoverride) | no |  | The user preference consolidation override configuration. |
-| `episodicConsolidationOverride` | [EpisodicConsolidationOverride](shapes-1.md#episodicconsolidationoverride) | no |  | The configurations to override the default consolidation step for the episodic memory strategy. |
-
 ### CustomJWTAuthorizerConfiguration
 
 - Kind: structure
@@ -188,6 +176,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `clientSecretConfig` | [SecretReference](shapes-4.md#secretreference) | no |  | A reference to the Amazon Web Services Secrets Manager secret that stores the client secret. This includes the secret ID and the JSON key used to extract the client secret value from the secret. Required when `clientSecretSource` is set to `EXTERNAL`. |
 | `clientSecretSource` | [SecretSourceType](shapes-4.md#secretsourcetype) | no |  | The source type of the client secret. Use `MANAGED` if the secret is managed by the service, or `EXTERNAL` if you manage the secret yourself in Amazon Web Services Secrets Manager. |
 | `onBehalfOfTokenExchangeConfig` | [OnBehalfOfTokenExchangeConfigType](shapes-4.md#onbehalfoftokenexchangeconfigtype) | no |  | The configuration for on-behalf-of token exchange. This enables authentication flows that use RFC 8693 token exchange or RFC 7523 JWT authorization grants. |
+| `tokenRefreshConfig` | [TokenRefreshConfigType](shapes-5.md#tokenrefreshconfigtype) | no |  | The configuration for access token refresh. This controls how long before an access token expires, AgentCore Identity attempts to obtain a new access token. |
 | `clientAuthenticationMethod` | [ClientAuthenticationMethodType](shapes-1.md#clientauthenticationmethodtype) | no |  | The client authentication method to use when authenticating with the token endpoint. |
 | `privateKeyJwtConfig` | [PrivateKeyJwtConfig](shapes-4.md#privatekeyjwtconfig) | no |  | The private_key_jwt client authentication configuration for this credential provider. When specified, the credential provider uses JWT client assertions to authenticate with the token endpoint. |
 | `privateEndpoint` | [PrivateEndpoint](shapes-4.md#privateendpoint) | no |  | The default private endpoint for the custom OAuth2 provider, enabling secure connectivity through a VPC Lattice resource configuration. |
@@ -204,6 +193,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `oauthDiscovery` | [Oauth2Discovery](shapes-2.md#oauth2discovery) | yes |  | The OAuth2 discovery information for the custom provider. |
 | `clientId` | string | no | length 1..256 | The client ID for the custom OAuth2 provider. |
 | `onBehalfOfTokenExchangeConfig` | [OnBehalfOfTokenExchangeConfigType](shapes-4.md#onbehalfoftokenexchangeconfigtype) | no |  | The configuration for on-behalf-of token exchange. |
+| `tokenRefreshConfig` | [TokenRefreshConfigType](shapes-5.md#tokenrefreshconfigtype) | no |  | The configuration for access token refresh. This controls how long before an access token expires, AgentCore Identity attempts to obtain a new access token. |
 | `clientAuthenticationMethod` | [ClientAuthenticationMethodType](shapes-1.md#clientauthenticationmethodtype) | no |  | The client authentication method used when authenticating with the token endpoint. |
 | `privateEndpoint` | [PrivateEndpoint](shapes-4.md#privateendpoint) | no |  | The default private endpoint for the custom OAuth2 provider, enabling secure connectivity through a VPC Lattice resource configuration. |
 | `privateEndpointOverrides` | list<[PrivateEndpointOverride](shapes-4.md#privateendpointoverride)> | no | length ..5 | The private endpoint overrides for the custom OAuth2 provider configuration. |
@@ -260,7 +250,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `name` | string | yes | pattern `^([0-9a-zA-Z][-]?){1,100}$`; sensitive | The name of the gateway target. |
 | `description` | string | no | length 1..200; sensitive | The description for the gateway target. |
 | `targetConfiguration` | [TargetConfiguration](shapes-4.md#targetconfiguration) | yes |  |  |
-| `credentialProviderConfigurations` | list<[CredentialProviderConfiguration](shapes-2.md#credentialproviderconfiguration)> | yes | length 1..1 | The provider configurations. |
+| `credentialProviderConfigurations` | list<[CredentialProviderConfiguration](shapes-5.md#credentialproviderconfiguration)> | yes | length 1..1 | The provider configurations. |
 | `lastSynchronizedAt` | timestamp | no |  | The last synchronization time. |
 | `metadataConfiguration` | [MetadataConfiguration](shapes-2.md#metadataconfiguration) | no |  | The metadata configuration for HTTP header and query parameter propagation to and from this gateway target. |
 | `privateEndpoint` | [PrivateEndpoint](shapes-4.md#privateendpoint) | no |  |  |
@@ -344,6 +334,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `sessionConfiguration` | [SessionConfiguration](shapes-4.md#sessionconfiguration) | no |  | The session configuration for the MCP gateway. This configuration controls session behavior, including session timeout settings. |
 | `streamingConfiguration` | [StreamingConfiguration](shapes-4.md#streamingconfiguration) | no |  | The streaming configuration for the MCP gateway. This configuration controls whether response streaming is enabled for the gateway. |
 | `disableMcpListToolsPagination` | boolean | no |  | Specifies whether the gateway disables pagination for the Model Context Protocol (MCP) `tools/list` operation. When set to `true`, the gateway returns the complete list of tools in a single response without a pagination cursor. When set to `false` or omitted, the gateway returns tools in paginated responses. For information about changing this value on an existing gateway, see [UpdateGateway](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html). |
+| `listingFailureMode` | [ListingFailureMode](shapes-5.md#listingfailuremode) | no |  | Specifies what the gateway does when an MCP server target that lists its capabilities dynamically fails during a Model Context Protocol (MCP) list operation (`tools/list`, `prompts/list`, `resources/list`, or `resources/templates/list`). The setting applies to all such targets on the gateway. If you don't specify a value, the gateway uses `FAIL_FAST`. |
 
 ### McpDescriptor
 
@@ -465,28 +456,28 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### PayPalConfigurationInput
 
 - Kind: structure
-- PayPal configuration - the merchant's own PayPal REST app (clientId/clientSecret created in the PayPal Developer Dashboard). AgentCore mints a short-lived OAuth2 access token from these credentials when you request a token. https://developer.paypal.com/api/rest/
+- PayPal configuration: the client ID and client secret of the merchant's own PayPal REST app, which you create in the PayPal Developer Dashboard. AgentCore uses them to get a short-lived OAuth 2.0 access token when you request a payment token.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `clientId` | string | yes | length 1..128; pattern `^[A-Za-z0-9_-]+$` | PayPal REST app client ID. |
 | `clientSecret` | string | no | length ..512; pattern `^[A-Za-z0-9+/=\-_]*$`; model default `""`; sensitive | Inline client secret. AgentCore stores it for you (clientSecretSource MANAGED). Mutually exclusive with clientSecretConfig. |
-| `clientSecretSource` | [SecretSourceType](shapes-4.md#secretsourcetype) | no |  | Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference). |
+| `clientSecretSource` | [SecretSourceType](shapes-4.md#secretsourcetype) | no |  | Where the client secret is stored. If you provide `clientSecret` and omit this field, `MANAGED` is used.<br>- `MANAGED` - AgentCore stores the client secret that you provide in `clientSecret`.<br>- `EXTERNAL` - The client secret is in your own Amazon Web Services Secrets Manager secret, referenced by `clientSecretConfig`. |
 | `clientSecretConfig` | [SecretReference](shapes-4.md#secretreference) | no |  | Reference to your Secrets Manager secret that holds the client secret (EXTERNAL). Mutually exclusive with clientSecret. |
-| `environment` | [PayPalEnvironmentType](shapes-3.md#paypalenvironmenttype) | yes |  | PayPal environment: LIVE or SANDBOX. |
+| `environment` | [PayPalEnvironmentType](shapes-3.md#paypalenvironmenttype) | yes |  | The PayPal environment that the REST app belongs to.<br>- `LIVE` - The PayPal production environment.<br>- `SANDBOX` - The PayPal sandbox environment, for testing. |
 
 ### PayPalConfigurationOutput
 
 - Kind: structure
-- PayPal configuration output with secret ARNs
+- PayPal configuration output, with the ARN of the secret that holds the client secret.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `clientId` | string | yes | length 1..128; pattern `^[A-Za-z0-9_-]+$` | PayPal REST app client ID. |
 | `clientSecretArn` | [Secret](shapes-3.md#secret) | yes |  | ARN of the secret that holds the client secret. |
-| `clientSecretJsonKey` | string | no | length 1..128 | The key within the Secrets Manager secret's JSON payload that holds the client secret. Present only when the secret stores the value under a named key rather than as the whole payload. |
-| `clientSecretSource` | [SecretSourceType](shapes-4.md#secretsourcetype) | no |  | Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference). |
-| `environment` | [PayPalEnvironmentType](shapes-3.md#paypalenvironmenttype) | yes |  | PayPal environment: LIVE or SANDBOX. |
+| `clientSecretJsonKey` | string | no | length 1..128 | The key in the secret's JSON value that holds the client secret. Present only when the secret stores the client secret under a named key. |
+| `clientSecretSource` | [SecretSourceType](shapes-4.md#secretsourcetype) | no |  | Where the client secret is stored.<br>- `MANAGED` - AgentCore stores the client secret.<br>- `EXTERNAL` - The client secret is in your own Amazon Web Services Secrets Manager secret. |
+| `environment` | [PayPalEnvironmentType](shapes-3.md#paypalenvironmenttype) | yes |  | The PayPal environment that the REST app belongs to.<br>- `LIVE` - The PayPal production environment.<br>- `SANDBOX` - The PayPal sandbox environment, for testing. |
 
 ### PaymentProviderConfigurationInput
 
@@ -497,9 +488,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `coinbaseCdpConfiguration` | [CoinbaseCdpConfigurationInput](shapes-4.md#coinbasecdpconfigurationinput) | no |  | The Coinbase CDP configuration. |
 | `stripePrivyConfiguration` | [StripePrivyConfigurationInput](shapes-4.md#stripeprivyconfigurationinput) | no |  | The Stripe Privy configuration. |
-| `stripeConfiguration` | [StripeConfigurationInput](shapes-4.md#stripeconfigurationinput) | no |  | Configuration for a Stripe payment credential provider. |
-| `payPalConfiguration` | [PayPalConfigurationInput](shapes-4.md#paypalconfigurationinput) | no |  | Configuration for a PayPal payment credential provider. |
-| `amazonPayConfiguration` | [AmazonPayConfigurationInput](shapes-4.md#amazonpayconfigurationinput) | no |  | Configuration for an Amazon Pay payment credential provider. |
+| `stripeConfiguration` | [StripeConfigurationInput](shapes-4.md#stripeconfigurationinput) | no |  | The Stripe configuration. |
+| `payPalConfiguration` | [PayPalConfigurationInput](shapes-4.md#paypalconfigurationinput) | no |  | The PayPal configuration. |
+| `amazonPayConfiguration` | [AmazonPayConfigurationInput](shapes-4.md#amazonpayconfigurationinput) | no |  | The Amazon Pay configuration. |
 
 ### PaymentProviderConfigurationOutput
 
@@ -510,9 +501,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `coinbaseCdpConfiguration` | [CoinbaseCdpConfigurationOutput](shapes-4.md#coinbasecdpconfigurationoutput) | no |  | The Coinbase CDP configuration. |
 | `stripePrivyConfiguration` | [StripePrivyConfigurationOutput](shapes-4.md#stripeprivyconfigurationoutput) | no |  | The Stripe Privy configuration. |
-| `stripeConfiguration` | [StripeConfigurationOutput](shapes-4.md#stripeconfigurationoutput) | no |  | Configuration of a Stripe payment credential provider. |
-| `payPalConfiguration` | [PayPalConfigurationOutput](shapes-4.md#paypalconfigurationoutput) | no |  | Configuration of a PayPal payment credential provider. |
-| `amazonPayConfiguration` | [AmazonPayConfigurationOutput](shapes-4.md#amazonpayconfigurationoutput) | no |  | Configuration of an Amazon Pay payment credential provider. |
+| `stripeConfiguration` | [StripeConfigurationOutput](shapes-4.md#stripeconfigurationoutput) | no |  | The Stripe configuration. |
+| `payPalConfiguration` | [PayPalConfigurationOutput](shapes-4.md#paypalconfigurationoutput) | no |  | The PayPal configuration. |
+| `amazonPayConfiguration` | [AmazonPayConfigurationOutput](shapes-4.md#amazonpayconfigurationoutput) | no |  | The Amazon Pay configuration. |
 
 ### PrivateEndpoint
 
@@ -920,27 +911,27 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### StripeConfigurationInput
 
 - Kind: structure
-- Stripe configuration - a restricted key the merchant creates in the Stripe Dashboard. Stripe documents these as restricted API keys: https://docs.stripe.com/keys/restricted-api-keys The key is supplied only as a Secrets Manager reference. AgentCore accepts a restricted key (`rk_live_*` or `rk_test_*`) and rejects a secret key (`sk_*`) or a publishable key (`pk_*`). Rotate by pointing restrictedKeyConfig at a new secret version.
+- Stripe configuration: a restricted API key for the merchant's own Stripe account. You create the restricted key in the Stripe Dashboard. The key must be a restricted key (`rk_live_` or `rk_test_`); a secret key (`sk_`) or a publishable key (`pk_`) is rejected.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `restrictedKey` | string | no | length ..512; pattern `^[a-zA-Z0-9_]*$`; model default `""`; sensitive | The restricted key value, supplied inline. Use this when AgentCore should own the secret (MANAGED): the service stores the value in a service-linked Secrets Manager secret. Mutually exclusive with restrictedKeyConfig. |
-| `restrictedKeySource` | [SecretSourceType](shapes-4.md#secretsourcetype) | no |  | Who owns the Secrets Manager secret: MANAGED for AgentCore, EXTERNAL for the merchant. Optional — supply restrictedKey inline and MANAGED is implied, matching CoinbaseCDP and StripePrivy. |
+| `restrictedKeySource` | [SecretSourceType](shapes-4.md#secretsourcetype) | no |  | Where the restricted key is stored. If you provide `restrictedKey` and omit this field, `MANAGED` is used.<br>- `MANAGED` - AgentCore stores the restricted key that you provide in `restrictedKey`.<br>- `EXTERNAL` - The restricted key is in your own Amazon Web Services Secrets Manager secret, referenced by `restrictedKeyConfig`. |
 | `restrictedKeyConfig` | [SecretReference](shapes-4.md#secretreference) | no |  | Secrets Manager reference to a restricted key the merchant owns (EXTERNAL). Preferred over restrictedKey: the value never travels through this API, so it stays out of the CloudTrail request body and out of shell history. Mutually exclusive with restrictedKey. |
-| `publishableKey` | string | no | length 1..512; pattern `^pk_(live\|test)_[A-Za-z0-9]+$` | Stripe publishable key (pk_live\_\* or pk_test\_\*). Optional. Public by Stripe's design, so it is stored as a plain attribute on the provider record, never in Secrets Manager. Its mode must match the restricted key's (pk_test\_ with rk_test\_, pk_live\_ with rk_live\_). |
+| `publishableKey` | string | no | length 1..512; pattern `^pk_(live\|test)_[A-Za-z0-9]+$` | The Stripe publishable key, which begins with `pk_live_` or `pk_test_`. Optional. Its mode must match the restricted key's: use `pk_test_` with `rk_test_` and `pk_live_` with `rk_live_`. |
 
 ### StripeConfigurationOutput
 
 - Kind: structure
-- Stripe configuration output with secret ARNs Stripe configuration output for a MANUAL provider. Scoped to MANUAL on purpose. A QUICK_CREATE provider holds an OAuth access and refresh token and no restricted key, so it needs its own output shape rather than reusing this one — sharing it would leave a caller unable to tell which credential members to expect, since neither shape carries a mode discriminator.
+- Stripe configuration output, with the ARN of the secret that holds the restricted key.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `restrictedKeyArn` | [Secret](shapes-3.md#secret) | yes |  | Secrets Manager ARN of the restricted key. Always present: a MANUAL provider either points at the merchant's own secret (EXTERNAL) or at the service-linked secret AgentCore wrote (MANAGED). |
-| `restrictedKeyJsonKey` | string | no | length 1..128 | The key within the Secrets Manager secret's JSON payload that holds the restricted key. Present only when the secret stores the value under a named key rather than as the whole payload. |
-| `restrictedKeySource` | [SecretSourceType](shapes-4.md#secretsourcetype) | no |  | Where the restricted key is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference). |
+| `restrictedKeyJsonKey` | string | no | length 1..128 | The key in the secret's JSON value that holds the restricted key. Present only when the secret stores the restricted key under a named key. |
+| `restrictedKeySource` | [SecretSourceType](shapes-4.md#secretsourcetype) | no |  | Where the restricted key is stored.<br>- `MANAGED` - AgentCore stores the restricted key.<br>- `EXTERNAL` - The restricted key is in your own Amazon Web Services Secrets Manager secret. |
 | `connectedAccountId` | string | no | length 1..128; pattern `^acct_[a-zA-Z0-9]+$` | The Stripe account the restricted key belongs to. Reserved, and not populated yet: resolving it needs a Stripe GET /v1/account call the service does not make. Treat it as server-written and immutable — no request member sets it, and an update carries the stored value forward untouched. The check that a rotated key still belongs to the same Stripe account is NOT implemented, so do not rely on this field as a control. |
-| `publishableKey` | string | no | length 1..512; pattern `^pk_(live\|test)_[A-Za-z0-9]+$` | Stripe publishable key stored on the provider record. Present only when the merchant supplied one at create/update. Public by design, so it is echoed in plaintext, not as a secret ARN. |
+| `publishableKey` | string | no | length 1..512; pattern `^pk_(live\|test)_[A-Za-z0-9]+$` | The Stripe publishable key. Present only if you provided one. |
 
 ### StripePrivyConfigurationInput
 
@@ -1467,7 +1458,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

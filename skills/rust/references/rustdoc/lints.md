@@ -59,7 +59,7 @@ pub fn undocumented() {}
 - `missing_docs` is from `rustc`, not rustdoc; the others are rustdoc-specific.
 - `rustdoc::missing_doc_code_examples` is nightly-only.
 - Use `#[allow(rustdoc::missing_docs)]` on individual items to suppress selectively.
-- Source (`invalid_markdown_table`): https://doc.rust-lang.org/rustdoc/lints.html#invalid_markdown_table (pinned: https://raw.githubusercontent.com/rust-lang/rust/1.100.0/src/doc/rustdoc/src/lints.md)
+- Source (`invalid_markdown_table`): https://doc.rust-lang.org/rustdoc/lints.html#invalid_markdown_table (pinned: https://raw.githubusercontent.com/rust-lang/rust/1.100.1/src/doc/rustdoc/src/lints.md)
 
 ## Related
 

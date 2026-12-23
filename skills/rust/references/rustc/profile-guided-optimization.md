@@ -61,7 +61,7 @@ RUSTFLAGS="-C profile-use=/tmp/pgo-data/merged.profdata" \
 - `llvm-profdata` is installed via `rustup component add llvm-tools-preview`.
 - The `cargo-pgo` crate automates the entire workflow: `cargo pgo build` + `cargo pgo optimize`. As of 1.100 it supports only instrumentation PGO.
 - Optimization levels `-C opt-level=2` and above are recommended for PGO.
-- Source: https://doc.rust-lang.org/rustc/profile-guided-optimization.html (pinned: https://raw.githubusercontent.com/rust-lang/rust/1.100.0/src/doc/rustc/src/profile-guided-optimization.md)
+- Source: https://doc.rust-lang.org/rustc/profile-guided-optimization.html (pinned: https://raw.githubusercontent.com/rust-lang/rust/1.100.1/src/doc/rustc/src/profile-guided-optimization.md)
 
 ### Sampling PGO (stable since 1.100)
 

@@ -1,8 +1,8 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json
 ---
 
-# AWS SecurityHub operations (securityhub) (part 1/4)
+# AWS SecurityHub operations (securityhub) (part 1/5)
 
 ## Signature / Usage
 
@@ -49,7 +49,7 @@ Example from the model (`smithy.api#examples` of `AcceptAdministratorInvitation`
 - Deprecated: This API has been deprecated, use AcceptAdministratorInvitation API instead.
 - This method is deprecated. Instead, use `AcceptAdministratorInvitation`.<br>The Security Hub CSPM console continues to use `AcceptInvitation`. It will eventually change to use `AcceptAdministratorInvitation`. Any IAM policies that specifically control access to this function must continue to use `AcceptInvitation`. You should also add `AcceptAdministratorInvitation` to your policies to ensure that the correct permissions are in place after the console begins to use `AcceptAdministratorInvitation`.<br>Accepts the invitation to be a member account and be monitored by the Security Hub CSPM administrator account that the invitation was sent from.<br>This operation is only used by member accounts that are not added through Organizations.<br>When the member account accepts the invitation, permission is granted to the administrator account to view findings generated in the member account.
 - HTTP: `POST /master` (success 200)
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `accept_invitation` (client `securityhub`)
 - IAM actions: `securityhub:AcceptInvitation`
 
@@ -89,7 +89,7 @@ Response (`BatchDeleteAutomationRulesResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `BatchDeleteAutomationRules`, lines 21351-21372 of the model file, verbatim): To delete one or more automation rules
+Example from the model (`smithy.api#examples` of `BatchDeleteAutomationRules`, lines 21449-21470 of the model file, verbatim): To delete one or more automation rules
 
 ```json
           {
@@ -138,7 +138,7 @@ Response (`BatchDisableStandardsResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `BatchDisableStandards`, lines 21445-21465 of the model file, verbatim): To disable one or more security standards
+Example from the model (`smithy.api#examples` of `BatchDisableStandards`, lines 21543-21563 of the model file, verbatim): To disable one or more security standards
 
 ```json
           {
@@ -186,7 +186,7 @@ Response (`BatchEnableStandardsResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `BatchEnableStandards`, lines 21532-21554 of the model file, verbatim): To enable security standards
+Example from the model (`smithy.api#examples` of `BatchEnableStandards`, lines 21630-21652 of the model file, verbatim): To enable security standards
 
 ```json
           {
@@ -237,7 +237,7 @@ Response (`BatchGetAutomationRulesResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `BatchGetAutomationRules`, lines 21624-21713 of the model file, verbatim): To update one ore more automation rules
+Example from the model (`smithy.api#examples` of `BatchGetAutomationRules`, lines 21722-21811 of the model file, verbatim): To update one ore more automation rules
 
 ```json
           {
@@ -355,7 +355,7 @@ Response (`BatchGetConfigurationPolicyAssociationsResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `BatchGetConfigurationPolicyAssociations`, lines 21789-21830 of the model file, verbatim): To get configuration associations for a batch of targets
+Example from the model (`smithy.api#examples` of `BatchGetConfigurationPolicyAssociations`, lines 21887-21928 of the model file, verbatim): To get configuration associations for a batch of targets
 
 ```json
           {
@@ -425,7 +425,7 @@ Response (`BatchGetSecurityControlsResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `BatchGetSecurityControls`, lines 21900-21953 of the model file, verbatim): To get security control details 
+Example from the model (`smithy.api#examples` of `BatchGetSecurityControls`, lines 21998-22051 of the model file, verbatim): To get security control details 
 
 ```json
           {
@@ -531,7 +531,7 @@ Response (`BatchImportFindingsResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `BatchImportFindings`, lines 22094-22134 of the model file, verbatim): To import security findings from a third party provider to Security Hub
+Example from the model (`smithy.api#examples` of `BatchImportFindings`, lines 22192-22232 of the model file, verbatim): To import security findings from a third party provider to Security Hub
 
 ```json
           {
@@ -600,7 +600,7 @@ Response (`BatchUpdateAutomationRulesResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `BatchUpdateAutomationRules`, lines 22229-22251 of the model file, verbatim): To update one ore more automation rules
+Example from the model (`smithy.api#examples` of `BatchUpdateAutomationRules`, lines 22327-22349 of the model file, verbatim): To update one ore more automation rules
 
 ```json
           {
@@ -660,7 +660,7 @@ Response (`BatchUpdateFindingsResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `BatchUpdateFindings`, lines 22321-22374 of the model file, verbatim): To update Security Hub findings
+Example from the model (`smithy.api#examples` of `BatchUpdateFindings`, lines 22419-22472 of the model file, verbatim): To update Security Hub findings
 
 ```json
           {
@@ -768,7 +768,7 @@ Response (`BatchUpdateStandardsControlAssociationsResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `BatchUpdateStandardsControlAssociations`, lines 22729-22762 of the model file, verbatim): To update enablement status of a batch of controls
+Example from the model (`smithy.api#examples` of `BatchUpdateStandardsControlAssociations`, lines 22827-22860 of the model file, verbatim): To update enablement status of a batch of controls
 
 ```json
           {
@@ -830,7 +830,7 @@ Response (`CancelExportJobV2Response`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `CancelExportJobV2`, lines 22869-22879 of the model file, verbatim): Example – Canceling a running export job
+Example from the model (`smithy.api#examples` of `CancelExportJobV2`, lines 22967-22977 of the model file, verbatim): Example – Canceling a running export job
 
 ```json
           {
@@ -870,7 +870,7 @@ Response (`CreateActionTargetResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceConflictException`](shapes-7.md#resourceconflictexception)
 
-Example from the model (`smithy.api#examples` of `CreateActionTarget`, lines 23873-23884 of the model file, verbatim): To create a custom action target
+Example from the model (`smithy.api#examples` of `CreateActionTarget`, lines 23992-24003 of the model file, verbatim): To create a custom action target
 
 ```json
           {
@@ -944,7 +944,7 @@ Response (`CreateAutomationRuleResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `CreateAutomationRule`, lines 24076-24138 of the model file, verbatim): To create an automation rule
+Example from the model (`smithy.api#examples` of `CreateAutomationRule`, lines 24195-24257 of the model file, verbatim): To create an automation rule
 
 ```json
           {
@@ -1073,7 +1073,7 @@ Response (`CreateConfigurationPolicyResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceConflictException`](shapes-7.md#resourceconflictexception)
 
-Example from the model (`smithy.api#examples` of `CreateConfigurationPolicy`, lines 24382-24451 of the model file, verbatim): To create a configuration policy
+Example from the model (`smithy.api#examples` of `CreateConfigurationPolicy`, lines 24501-24570 of the model file, verbatim): To create a configuration policy
 
 ```json
           {
@@ -1177,7 +1177,7 @@ Response (`CreateConnectorResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception), [`ServiceQuotaExceededException`](shapes-7.md#servicequotaexceededexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `CreateConnector`, lines 24583-24607 of the model file, verbatim): To create a CSPM connector
+Example from the model (`smithy.api#examples` of `CreateConnector`, lines 24702-24726 of the model file, verbatim): To create a CSPM connector
 
 ```json
           {
@@ -1209,7 +1209,7 @@ Example from the model (`smithy.api#examples` of `CreateConnector`, lines 24583-
 
 ### `CreateConnectorV2`
 
-- Grants permission to create a connectorV2 based on input parameters.
+- Grants permission to create a connectorV2 based on input parameters.<br>To create an Azure connector, the Security Hub Essentials plan must be enabled for your account. Otherwise, this operation returns an `AccessDeniedException`.
 - HTTP: `POST /connectorsv2` (success 200)
 - CLI: `aws securityhub create-connector-v2`
 - boto3: `create_connector_v2` (client `securityhub`)
@@ -1264,7 +1264,7 @@ Response (`CreateFindingAggregatorResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `CreateFindingAggregator`, lines 24854-24873 of the model file, verbatim): To enable cross-Region aggregation
+Example from the model (`smithy.api#examples` of `CreateFindingAggregator`, lines 24973-24992 of the model file, verbatim): To enable cross-Region aggregation
 
 ```json
           {
@@ -1313,7 +1313,7 @@ Response (`CreateInsightResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceConflictException`](shapes-7.md#resourceconflictexception)
 
-Example from the model (`smithy.api#examples` of `CreateInsight`, lines 24964-24988 of the model file, verbatim): To create a custom insight
+Example from the model (`smithy.api#examples` of `CreateInsight`, lines 25083-25107 of the model file, verbatim): To create a custom insight
 
 ```json
           {
@@ -1365,7 +1365,7 @@ Response (`CreateMembersResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceConflictException`](shapes-7.md#resourceconflictexception)
 
-Example from the model (`smithy.api#examples` of `CreateMembers`, lines 25076-25092 of the model file, verbatim): To add a member account
+Example from the model (`smithy.api#examples` of `CreateMembers`, lines 25195-25211 of the model file, verbatim): To add a member account
 
 ```json
           {
@@ -1435,7 +1435,7 @@ Response (`DeclineInvitationsResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DeclineInvitations`, lines 25834-25846 of the model file, verbatim): To decline invitation to become a member account
+Example from the model (`smithy.api#examples` of `DeclineInvitations`, lines 26549-26561 of the model file, verbatim): To decline invitation to become a member account
 
 ```json
           {
@@ -1455,12 +1455,12 @@ Example from the model (`smithy.api#examples` of `DeclineInvitations`, lines 258
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the operation `AcceptInvitation` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API has been deprecated, use AcceptAdministratorInvitation API instead.").
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/securityhub/2018-10-26/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/securityhub/2018-10-26/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/securityhub/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/securityhub/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

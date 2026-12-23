@@ -89,7 +89,7 @@ Integration Connectors generates a separate action for each element in `paths`; 
 - Backend connectivity scenarios: In both scenarios Integration Connectors can only connect to OpenAPI-compliant endpoints.
 - The page's Preview banner is headed "Preview --- BigQuery Connector"; its text is the standard Pre-GA Offerings Terms notice.
 - The OpenAPI excerpt is a documentation fragment with a multi-line JSON string and `.....` elisions, not valid JSON, so the fence is `text`.
-- Source: https://docs.cloud.google.com/integration-connectors/docs/custom-connectors (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/custom-connectors (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -87,9 +87,12 @@ External package manager equivalents (APT / YUM packages for the same components
 - The component manager is disabled when the gcloud CLI was installed with a package manager such as APT or `yum`; use the external package manager packages instead. If the package manager cannot find them, configure `https://packages.cloud.google.com/` as a package source (see install-sdk).
 - When modifying your installation, the terminal's current directory must be outside the `google-cloud-cli` installation directory. On Windows, open the terminal as Administrator after an *All Users* installation.
 - The page's sample `gcloud components list` output is not complete; update the CLI and run `gcloud components list` for current offerings. Components with status `Not Installed` can be installed.
-- The page still lists a `preview` component and `gcloud preview` commands, but the gcloud 593.0.0 command reference has no `gcloud preview` group (only `gcloud alpha` and `gcloud beta` release-level groups); use `gcloud components list` to see whether a `preview` component is offered.
+- The `gcloud preview` command reference is at https://docs.cloud.google.com/sdk/gcloud/reference/preview (checked 2026-12-24); this skill's `references/commands/` does not include the `preview` group.
+- Scheduled (release 595.0.0, 2026-12-08): after March 2027 `gsutil` is no longer to be included in the default installation package; migrate to `gcloud storage` (https://docs.cloud.google.com/storage/docs/gsutil-transition-to-gcloud) or install `gsutil` from PyPI (https://docs.cloud.google.com/storage/docs/gsutil_install).
+- The `minikube` component is deprecated and scheduled for removal after 2027-01-31 (release 584.0.0); the `skaffold` component is deprecated and scheduled for removal after 2027-01-15, and part of `gcloud components install skaffold` attempts already return an error (release 589.0.0). Install directly instead: https://minikube.sigs.k8s.io/docs/start/ and https://skaffold.dev/docs/install/.
 - To downgrade a package-manager installation, use the version-specific `apt-get` / `yum` instructions in install-sdk.
-- Source: https://docs.cloud.google.com/sdk/docs/components (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sdk/docs/release-notes (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/sdk/docs/components (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
 # Amazon Relational Database Service operations (rds) (part 1/9)
@@ -30,7 +30,7 @@ Response: none
 
 Errors: [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBClusterRoleAlreadyExistsFault`](shapes-1.md#dbclusterrolealreadyexistsfault), [`DBClusterRoleQuotaExceededFault`](shapes-1.md#dbclusterrolequotaexceededfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault)
 
-Example from the model (`smithy.api#examples` of `AddRoleToDBCluster`, lines 160-167 of the model file, verbatim): To associate an AWS Identity and Access Management (IAM) role with a DB cluster
+Example from the model (`smithy.api#examples` of `AddRoleToDBCluster`, lines 232-239 of the model file, verbatim): To associate an AWS Identity and Access Management (IAM) role with a DB cluster
 
 ```json
           {
@@ -63,7 +63,7 @@ Response: none
 
 Errors: [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBInstanceRoleAlreadyExistsFault`](shapes-1.md#dbinstancerolealreadyexistsfault), [`DBInstanceRoleQuotaExceededFault`](shapes-1.md#dbinstancerolequotaexceededfault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault)
 
-Example from the model (`smithy.api#examples` of `AddRoleToDBInstance`, lines 226-234 of the model file, verbatim): To associate an AWS Identity and Access Management (IAM) role with a DB instance
+Example from the model (`smithy.api#examples` of `AddRoleToDBInstance`, lines 298-306 of the model file, verbatim): To associate an AWS Identity and Access Management (IAM) role with a DB instance
 
 ```json
           {
@@ -100,7 +100,7 @@ Response (`AddSourceIdentifierToSubscriptionResult`):
 
 Errors: [`SourceNotFoundFault`](shapes-2.md#sourcenotfoundfault), [`SubscriptionNotFoundFault`](shapes-3.md#subscriptionnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `AddSourceIdentifierToSubscription`, lines 289-316 of the model file, verbatim): To add a source identifier to a subscription
+Example from the model (`smithy.api#examples` of `AddSourceIdentifierToSubscription`, lines 361-388 of the model file, verbatim): To add a source identifier to a subscription
 
 ```json
           {
@@ -247,7 +247,7 @@ Response (`AuthorizeDBSecurityGroupIngressResult`):
 
 Errors: [`AuthorizationAlreadyExistsFault`](shapes-1.md#authorizationalreadyexistsfault), [`AuthorizationQuotaExceededFault`](shapes-1.md#authorizationquotaexceededfault), [`DBSecurityGroupNotFoundFault`](shapes-1.md#dbsecuritygroupnotfoundfault), [`InvalidDBSecurityGroupStateFault`](shapes-2.md#invaliddbsecuritygroupstatefault)
 
-Example from the model (`smithy.api#examples` of `AuthorizeDBSecurityGroupIngress`, lines 2540-2550 of the model file, verbatim): To authorize DB security group integress
+Example from the model (`smithy.api#examples` of `AuthorizeDBSecurityGroupIngress`, lines 2705-2715 of the model file, verbatim): To authorize DB security group integress
 
 ```json
           {
@@ -315,7 +315,7 @@ Response (`CancelDBCapacityReservationResponse`):
 
 Errors: [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`InvalidDBCapacityReservationStateFault`](shapes-2.md#invaliddbcapacityreservationstatefault)
 
-Example from the model (`smithy.api#examples` of `CancelDBCapacityReservation`, lines 3105-3134 of the model file, verbatim): To cancel a DB capacity reservation
+Example from the model (`smithy.api#examples` of `CancelDBCapacityReservation`, lines 3553-3582 of the model file, verbatim): To cancel a DB capacity reservation
 
 ```json
           {
@@ -387,7 +387,7 @@ Response (`ExportTask`):
 
 Errors: [`ExportTaskNotFoundFault`](shapes-1.md#exporttasknotfoundfault), [`InvalidExportTaskStateFault`](shapes-2.md#invalidexporttaskstatefault)
 
-Example from the model (`smithy.api#examples` of `CancelExportTask`, lines 3187-3205 of the model file, verbatim): To cancel a snapshot export to Amazon S3
+Example from the model (`smithy.api#examples` of `CancelExportTask`, lines 3635-3653 of the model file, verbatim): To cancel a snapshot export to Amazon S3
 
 ```json
           {
@@ -436,7 +436,7 @@ Response (`CopyDBClusterParameterGroupResult`):
 
 Errors: [`DBParameterGroupAlreadyExistsFault`](shapes-1.md#dbparametergroupalreadyexistsfault), [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault), [`DBParameterGroupQuotaExceededFault`](shapes-1.md#dbparametergroupquotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `CopyDBClusterParameterGroup`, lines 3650-3666 of the model file, verbatim): To copy a DB cluster parameter group
+Example from the model (`smithy.api#examples` of `CopyDBClusterParameterGroup`, lines 4098-4114 of the model file, verbatim): To copy a DB cluster parameter group
 
 ```json
           {
@@ -485,7 +485,7 @@ Response (`CopyDBClusterSnapshotResult`):
 
 Errors: [`DBClusterSnapshotAlreadyExistsFault`](shapes-1.md#dbclustersnapshotalreadyexistsfault), [`DBClusterSnapshotNotFoundFault`](shapes-1.md#dbclustersnapshotnotfoundfault), [`InvalidDBClusterSnapshotStateFault`](shapes-2.md#invaliddbclustersnapshotstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`SnapshotQuotaExceededFault`](shapes-2.md#snapshotquotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `CopyDBClusterSnapshot`, lines 3747-3782 of the model file, verbatim): To copy a DB cluster snapshot
+Example from the model (`smithy.api#examples` of `CopyDBClusterSnapshot`, lines 4195-4230 of the model file, verbatim): To copy a DB cluster snapshot
 
 ```json
           {
@@ -551,7 +551,7 @@ Response (`CopyDBParameterGroupResult`):
 
 Errors: [`DBParameterGroupAlreadyExistsFault`](shapes-1.md#dbparametergroupalreadyexistsfault), [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault), [`DBParameterGroupQuotaExceededFault`](shapes-1.md#dbparametergroupquotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `CopyDBParameterGroup`, lines 3865-3881 of the model file, verbatim): To copy a DB parameter group
+Example from the model (`smithy.api#examples` of `CopyDBParameterGroup`, lines 4313-4329 of the model file, verbatim): To copy a DB parameter group
 
 ```json
           {
@@ -606,7 +606,7 @@ Response (`CopyDBSnapshotResult`):
 
 Errors: [`CustomAvailabilityZoneNotFoundFault`](shapes-1.md#customavailabilityzonenotfoundfault), [`DBSnapshotAlreadyExistsFault`](shapes-1.md#dbsnapshotalreadyexistsfault), [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`InvalidDBSnapshotStateFault`](shapes-2.md#invaliddbsnapshotstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`SnapshotQuotaExceededFault`](shapes-2.md#snapshotquotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `CopyDBSnapshot`, lines 3963-3999 of the model file, verbatim): To copy a DB snapshot
+Example from the model (`smithy.api#examples` of `CopyDBSnapshot`, lines 4411-4447 of the model file, verbatim): To copy a DB snapshot
 
 ```json
           {
@@ -673,7 +673,7 @@ Response (`CopyOptionGroupResult`):
 
 Errors: [`OptionGroupAlreadyExistsFault`](shapes-2.md#optiongroupalreadyexistsfault), [`OptionGroupNotFoundFault`](shapes-2.md#optiongroupnotfoundfault), [`OptionGroupQuotaExceededFault`](shapes-2.md#optiongroupquotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `CopyOptionGroup`, lines 4118-4137 of the model file, verbatim): To copy an option group
+Example from the model (`smithy.api#examples` of `CopyOptionGroup`, lines 4566-4585 of the model file, verbatim): To copy an option group
 
 ```json
           {
@@ -732,7 +732,7 @@ Response (`CreateBlueGreenDeploymentResponse`):
 
 Errors: [`BlueGreenDeploymentAlreadyExistsFault`](shapes-1.md#bluegreendeploymentalreadyexistsfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBClusterParameterGroupNotFoundFault`](shapes-1.md#dbclusterparametergroupnotfoundfault), [`DBClusterQuotaExceededFault`](shapes-1.md#dbclusterquotaexceededfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault), [`InstanceQuotaExceededFault`](shapes-2.md#instancequotaexceededfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`SourceClusterNotSupportedFault`](shapes-2.md#sourceclusternotsupportedfault), [`SourceDatabaseNotSupportedFault`](shapes-2.md#sourcedatabasenotsupportedfault), [`StorageQuotaExceededFault`](shapes-3.md#storagequotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `CreateBlueGreenDeployment`, lines 4237-4287 of the model file): To create a blue/green deployment for an RDS for MySQL DB instance
+Example from the model (`smithy.api#examples` of `CreateBlueGreenDeployment`, lines 4685-4735 of the model file): To create a blue/green deployment for an RDS for MySQL DB instance
 
 Adapted (not in the official docs): the trailing comma after the closing brace of the `CreateBlueGreenDeployment` example "To create a blue/green deployment for an RDS for MySQL DB instance" (in the model file it separates this example from the next one in the `smithy.api#examples` array) is removed so that the excerpt is valid JSON.
 
@@ -790,7 +790,7 @@ Adapted (not in the official docs): the trailing comma after the closing brace o
           }
 ```
 
-Example from the model (`smithy.api#examples` of `CreateBlueGreenDeployment`, lines 4288-4351 of the model file, verbatim): To create a blue/green deployment for an Aurora MySQL DB cluster
+Example from the model (`smithy.api#examples` of `CreateBlueGreenDeployment`, lines 4736-4799 of the model file, verbatim): To create a blue/green deployment for an Aurora MySQL DB cluster
 
 ```json
           {
@@ -924,7 +924,9 @@ Response (`DBEngineVersion`):
 | `SupportedCACertificateIdentifiers` | list<string> |  | A list of the supported CA certificate identifiers.<br>For more information, see [Using SSL/TLS to encrypt a connection to a DB instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html) in the Amazon RDS User Guide and [Using SSL/TLS to encrypt a connection to a DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html) in the Amazon Aurora User Guide. |
 | `SupportsLocalWriteForwarding` | boolean |  | Indicates whether the DB engine version supports forwarding write operations from reader DB instances to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.<br>Valid for: Aurora DB clusters only |
 | `SupportsIntegrations` | boolean |  | Indicates whether the DB engine version supports zero-ETL integrations with Amazon Redshift. |
+| `SupportsDataGroups` | boolean |  | Specifies whether the DB engine version supports data groups. |
 | `ServerlessV2FeaturesSupport` | [ServerlessV2FeaturesSupport](shapes-2.md#serverlessv2featuressupport) |  | Specifies any Aurora Serverless v2 properties or limits that differ between Aurora engine versions. You can test the values of this attribute when deciding which Aurora version to use in a new or upgraded DB cluster. You can also retrieve the version of an existing DB cluster and check whether that version supports certain Aurora Serverless v2 features before you attempt to use those features. |
+| `SupportsDBClusterGroup` | boolean |  | Indicates whether you can add DB clusters that run this DB engine version to a DB cluster group. |
 
 Errors: [`CreateCustomDBEngineVersionFault`](shapes-1.md#createcustomdbengineversionfault), [`CustomDBEngineVersionAlreadyExistsFault`](shapes-1.md#customdbengineversionalreadyexistsfault), [`CustomDBEngineVersionNotFoundFault`](shapes-1.md#customdbengineversionnotfoundfault), [`CustomDBEngineVersionQuotaExceededFault`](shapes-1.md#customdbengineversionquotaexceededfault), [`Ec2ImagePropertiesNotSupportedFault`](shapes-1.md#ec2imagepropertiesnotsupportedfault), [`InvalidCustomDBEngineVersionStateFault`](shapes-2.md#invalidcustomdbengineversionstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault)
 
@@ -959,7 +961,7 @@ Response (`CreateDBCapacityReservationResponse`):
 
 Errors: [`DBCapacityReservationAlreadyExistsFault`](shapes-1.md#dbcapacityreservationalreadyexistsfault), [`DBCapacityReservationUnsupportedFault`](shapes-1.md#dbcapacityreservationunsupportedfault), [`InstanceQuotaExceededFault`](shapes-2.md#instancequotaexceededfault), [`InsufficientDBInstanceCapacityFault`](shapes-2.md#insufficientdbinstancecapacityfault)
 
-Example from the model (`smithy.api#examples` of `CreateDBCapacityReservation`, lines 4614-4650 of the model file, verbatim): To create a DB capacity reservation in two Availability Zones
+Example from the model (`smithy.api#examples` of `CreateDBCapacityReservation`, lines 5211-5247 of the model file, verbatim): To create a DB capacity reservation in two Availability Zones
 
 ```json
           {
@@ -1007,7 +1009,7 @@ Example from the model (`smithy.api#examples` of `CreateDBCapacityReservation`, 
 - HTTP: `POST /` with `Action=CreateDBCluster`
 - CLI: `aws rds create-db-cluster`
 - boto3: `create_db_cluster` (client `rds`)
-- IAM actions: `rds:AddRoleToDBCluster`, `rds:AddTagsToResource`, `rds:CreateDBCluster`, `rds:CreateDBInstance`, `rds:DisableVpcNetworking`, `rds:EnableInternetAccessGateway`, `iam:PassRole`
+- IAM actions: `rds:AddRoleToDBCluster`, `rds:AddTagsToResource`, `rds:CreateDBCluster`, `rds:CreateDBInstance`, `rds:DisableVpcNetworking`, `rds:EnableInternetAccessGateway`, `rds:EnableVpcNetworking`, `iam:PassRole`
 
 Request (`CreateDBClusterMessage`):
 
@@ -1084,7 +1086,7 @@ Response (`CreateDBClusterResult`):
 
 Errors: [`DBClusterAlreadyExistsFault`](shapes-1.md#dbclusteralreadyexistsfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBClusterParameterGroupNotFoundFault`](shapes-1.md#dbclusterparametergroupnotfoundfault), [`DBClusterQuotaExceededFault`](shapes-1.md#dbclusterquotaexceededfault), [`DBClusterRoleQuotaExceededFault`](shapes-1.md#dbclusterrolequotaexceededfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBSubnetGroupDoesNotCoverEnoughAZs`](shapes-1.md#dbsubnetgroupdoesnotcoverenoughazs), [`DBSubnetGroupNotFoundFault`](shapes-1.md#dbsubnetgroupnotfoundfault), [`DomainNotFoundFault`](shapes-1.md#domainnotfoundfault), [`GlobalClusterNotFoundFault`](shapes-2.md#globalclusternotfoundfault), [`InsufficientDBInstanceCapacityFault`](shapes-2.md#insufficientdbinstancecapacityfault), [`InsufficientStorageClusterCapacityFault`](shapes-2.md#insufficientstorageclustercapacityfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`InvalidDBSubnetGroupFault`](shapes-2.md#invaliddbsubnetgroupfault), [`InvalidDBSubnetGroupStateFault`](shapes-2.md#invaliddbsubnetgroupstatefault), [`InvalidGlobalClusterStateFault`](shapes-2.md#invalidglobalclusterstatefault), [`InvalidSubnet`](shapes-2.md#invalidsubnet), [`InvalidVPCNetworkStateFault`](shapes-2.md#invalidvpcnetworkstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`NetworkTypeNotSupported`](shapes-2.md#networktypenotsupported), [`OptionGroupNotFoundFault`](shapes-2.md#optiongroupnotfoundfault), [`StorageQuotaExceededFault`](shapes-3.md#storagequotaexceededfault), [`StorageTypeNotSupportedFault`](shapes-3.md#storagetypenotsupportedfault), [`VpcEncryptionControlViolationException`](shapes-3.md#vpcencryptioncontrolviolationexception)
 
-Example from the model (`smithy.api#examples` of `CreateDBCluster`, lines 4949-5012 of the model file): To create a Aurora DB cluster with express configuration
+Example from the model (`smithy.api#examples` of `CreateDBCluster`, lines 5546-5609 of the model file): To create a Aurora DB cluster with express configuration
 
 Adapted (not in the official docs): the trailing comma after the closing brace of the `CreateDBCluster` example "To create a Aurora DB cluster with express configuration" (in the model file it separates this example from the next one in the `smithy.api#examples` array) is removed so that the excerpt is valid JSON.
 
@@ -1155,7 +1157,7 @@ Adapted (not in the official docs): the trailing comma after the closing brace o
           }
 ```
 
-Example from the model (`smithy.api#examples` of `CreateDBCluster`, lines 5013-5069 of the model file): To create an Aurora PostgreSQL cluster without VPC networking
+Example from the model (`smithy.api#examples` of `CreateDBCluster`, lines 5610-5666 of the model file): To create an Aurora PostgreSQL cluster without VPC networking
 
 Adapted (not in the official docs): the trailing comma after the closing brace of the `CreateDBCluster` example "To create an Aurora PostgreSQL cluster without VPC networking" (in the model file it separates this example from the next one in the `smithy.api#examples` array) is removed so that the excerpt is valid JSON.
 
@@ -1219,7 +1221,7 @@ Adapted (not in the official docs): the trailing comma after the closing brace o
           }
 ```
 
-Example from the model (`smithy.api#examples` of `CreateDBCluster`, lines 5070-5135 of the model file): To create an Aurora DB cluster with express configuration without VPC networking
+Example from the model (`smithy.api#examples` of `CreateDBCluster`, lines 5667-5732 of the model file): To create an Aurora DB cluster with express configuration without VPC networking
 
 Adapted (not in the official docs): the trailing comma after the closing brace of the `CreateDBCluster` example "To create an Aurora DB cluster with express configuration without VPC networking" (in the model file it separates this example from the next one in the `smithy.api#examples` array) is removed so that the excerpt is valid JSON.
 
@@ -1292,7 +1294,7 @@ Adapted (not in the official docs): the trailing comma after the closing brace o
           }
 ```
 
-Example from the model (`smithy.api#examples` of `CreateDBCluster`, lines 5136-5212 of the model file): To create an Aurora DB cluster with express configuration with VPC networking
+Example from the model (`smithy.api#examples` of `CreateDBCluster`, lines 5733-5809 of the model file): To create an Aurora DB cluster with express configuration with VPC networking
 
 Adapted (not in the official docs): the trailing comma after the closing brace of the `CreateDBCluster` example "To create an Aurora DB cluster with express configuration with VPC networking" (in the model file it separates this example from the next one in the `smithy.api#examples` array) is removed so that the excerpt is valid JSON.
 
@@ -1412,7 +1414,7 @@ Response (`DBClusterEndpoint`):
 
 Errors: [`DBClusterEndpointAlreadyExistsFault`](shapes-1.md#dbclusterendpointalreadyexistsfault), [`DBClusterEndpointQuotaExceededFault`](shapes-1.md#dbclusterendpointquotaexceededfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault)
 
-Example from the model (`smithy.api#examples` of `CreateDBClusterEndpoint`, lines 5307-5334 of the model file, verbatim): To create a custom DB cluster endpoint
+Example from the model (`smithy.api#examples` of `CreateDBClusterEndpoint`, lines 5904-5931 of the model file, verbatim): To create a custom DB cluster endpoint
 
 ```json
           {
@@ -1447,10 +1449,10 @@ Example from the model (`smithy.api#examples` of `CreateDBClusterEndpoint`, line
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Mentions deprecation: output members of the operation `CreateCustomDBEngineVersion`: the model description of `Status` says "The status of the DB engine version, either available or deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/rds/2014-10-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/rds/2014-10-31/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Adapted from the official docs: in `CreateBlueGreenDeployment`, the trailing comma after the closing brace of the example "To create a blue/green deployment for an RDS for MySQL DB instance" (the separator before the next example in the model's `smithy.api#examples` array) is removed so that the example is valid JSON (see the `Adapted` line before that example).
 - Adapted from the official docs: in `CreateDBCluster`, the trailing comma after the closing brace of the example "To create a Aurora DB cluster with express configuration" (the separator before the next example in the model's `smithy.api#examples` array) is removed so that the example is valid JSON (see the `Adapted` line before that example).
 - Adapted from the official docs: in `CreateDBCluster`, the trailing comma after the closing brace of the example "To create an Aurora PostgreSQL cluster without VPC networking" (the separator before the next example in the model's `smithy.api#examples` array) is removed so that the example is valid JSON (see the `Adapted` line before that example).
@@ -1460,8 +1462,7 @@ Example from the model (`smithy.api#examples` of `CreateDBClusterEndpoint`, line
 - Corrected from the official docs: the model documentation of `CopyDBSnapshotMessage.PreSignedUrl` says "The presigned URL must be a valid request for the CopyDBClusterSnapshot API operation that can run in the source Amazon Web Services Region that contains the encrypted DB cluster snapshot to copy."; this member belongs to the request of `CopyDBSnapshot` (`CopyDBSnapshotMessage`), and the opening sentence of the same description and its `DestinationRegion` / `KmsKeyId` / `SourceDBSnapshotIdentifier` items all concern the `CopyDBSnapshot` operation and an encrypted DB snapshot (the `CopyDBClusterSnapshot` wording is that of `CopyDBClusterSnapshotMessage.PreSignedUrl`). The API Reference page repeats the model text in that sentence. The Amazon RDS API Reference (CopyDBSnapshot, request parameter `PreSignedUrl`) (https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CopyDBSnapshot.html, retrieved 2026-12-13) states "When you are copying a snapshot from one AWS GovCloud (US) Region to another, the URL that contains a Signature Version 4 signed request for the `CopyDBSnapshot` API operation in the source AWS Region that contains the source DB snapshot to copy.". The table shows the corrected text "When you are copying a snapshot from one Amazon Web Services GovCloud (US) Region to another, the URL that contains a Signature Version 4 signed request for the `CopyDBSnapshot` API operation in the source Amazon Web Services Region that contains the source DB snapshot to copy.<br>This setting applies only to Amazon Web Services GovCloud (US) Regions. It's ignored in other Amazon Web Services Regions.<br>You must specify this parameter when you copy an encrypted DB snapshot from another Amazon Web Services Region by using the Amazon RDS API. Don't specify `PreSignedUrl` when you are copying an encrypted DB snapshot in the same Amazon Web Services Region.<br>The presigned URL must be a valid request for the `CopyDBSnapshot` API operation that can run in the source Amazon Web Services Region that contains the encrypted DB snapshot to copy. The presigned URL request must contain the following parameter values:<br>- `DestinationRegion` - The Amazon Web Services Region that the encrypted DB snapshot is copied to. This Amazon Web Services Region is the same one where the `CopyDBSnapshot` operation is called that contains this presigned URL.<br>For example, if you copy an encrypted DB snapshot from the us-west-2 Amazon Web Services Region to the us-east-1 Amazon Web Services Region, then you call the `CopyDBSnapshot` operation in the us-east-1 Amazon Web Services Region and provide a presigned URL that contains a call to the `CopyDBSnapshot` operation in the us-west-2 Amazon Web Services Region. For this example, the `DestinationRegion` in the presigned URL must be set to the us-east-1 Amazon Web Services Region.<br>- `KmsKeyId` - The KMS key identifier for the KMS key to use to encrypt the copy of the DB snapshot in the destination Amazon Web Services Region. This is the same identifier for both the `CopyDBSnapshot` operation that is called in the destination Amazon Web Services Region, and the operation contained in the presigned URL.<br>- `SourceDBSnapshotIdentifier` - The DB snapshot identifier for the encrypted snapshot to be copied. This identifier must be in the Amazon Resource Name (ARN) format for the source Amazon Web Services Region. For example, if you are copying an encrypted DB snapshot from the us-west-2 Amazon Web Services Region, then your `SourceDBSnapshotIdentifier` looks like the following example: `arn:aws:rds:us-west-2:123456789012:snapshot:mysql-instance1-snapshot-20161115`.<br>To learn how to generate a Signature Version 4 signed request, see [Authenticating Requests: Using Query Parameters (Amazon Web Services Signature Version 4)](https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html) and [Signature Version 4 Signing Process](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html).<br>Note:<br>If you are using an Amazon Web Services SDK tool or the CLI, you can specify `SourceRegion` (or `--source-region` for the CLI) instead of specifying `PreSignedUrl` manually. Specifying `SourceRegion` autogenerates a presigned URL that is a valid request for the operation that can run in the source Amazon Web Services Region." instead of the model text.
 - Corrected from the official docs: the model documentation of `CreateDBClusterMessage.DatabaseInsightsMode` says "you must also set the PerformanceInsightsEnabled parameter to true"; the request of `CreateDBCluster` (`CreateDBClusterMessage`) has no `PerformanceInsightsEnabled` member, and the request parameter that turns on Performance Insights is `EnablePerformanceInsights` (`PerformanceInsightsEnabled` is a member of the `DBCluster` response structure). The API Reference page repeats the model text under `DatabaseInsightsMode`. The Amazon RDS API Reference (CreateDBCluster, request parameter `EnablePerformanceInsights`) (https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBCluster.html, retrieved 2026-12-13) states "Specifies whether to turn on Performance Insights for the DB cluster.". The table shows the corrected text "The mode of Database Insights to enable for the DB cluster.<br>If you set this value to `advanced`, you must also set the `EnablePerformanceInsights` parameter to `true` and the `PerformanceInsightsRetentionPeriod` parameter to 465.<br>Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters" instead of the model text.
 - 3 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
-- Interim update: the sections `AddTagsToResource`, `ApplyPendingMaintenanceAction` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
