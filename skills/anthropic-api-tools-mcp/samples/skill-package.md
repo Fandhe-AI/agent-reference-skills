@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart / last verified: 2026-11-14 (model, platform or error-code details updated 2026-12-23) -->
 <!-- source: https://platform.claude.com/docs/en/api/skills/create / last verified: 2026-11-14 -->
 <!-- source: https://platform.claude.com/docs/en/build-with-claude/skills-guide / last verified: 2026-11-14 -->
 
@@ -45,7 +45,7 @@ print(f"Latest version: {skill.latest_version_id}")
 
 # Use a pre-built Anthropic-managed Skill (pptx) from the Messages API
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=16000,
     container={
         "skills": [{"type": "anthropic", "skill_id": "pptx", "version": "latest"}]

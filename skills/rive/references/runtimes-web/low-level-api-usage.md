@@ -61,6 +61,7 @@ rive.requestAnimationFrame(renderLoop);
 - Call `.delete()` on every created instance (`renderer`, `file`, `artboard`, animation/state-machine instances) when finished — there is no automatic finalizer-based cleanup.
 - When using `@rive-app/webgl2-advanced`, call `renderer.flush()` to empty buffer commands.
 - The high-level API (play/pause/stop, `onStateChange`, `onLoad`, Listeners) is built on top of these low-level APIs; replicate needed affordances manually when using the low-level API directly.
+- Since 2.60.0, `File.displayScale(scale)` is removed; set the display scale per artboard with the `Artboard.displayScale` getter / setter. The high-level `Rive` class does this itself on load and resize (https://github.com/rive-app/rive-wasm/releases/tag/2.60.0).
 
 ## Related
 

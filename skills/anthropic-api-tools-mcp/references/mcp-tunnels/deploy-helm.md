@@ -43,6 +43,7 @@ gateway:
 
 ## Notes
 
+- This page covers MCP tunnels on Claude Platform (research preview). A tunnel for claude.ai in Claude Enterprise has its own setup, credentials and procedures: see [claude-enterprise-overview.md](./claude-enterprise-overview.md) (checked 2026-12-23).
 - Source: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/deploy-helm (fetched 2026-11-14)
 - Chart version in the official examples is now `2.1.0` (was `2.0.2`). Always pass `--version` to `helm upgrade`.
 - Audience mismatch: the chart default `api.wif.audience` is `api.anthropic.com` (no scheme) but the Console federation-rule form suggests `https://api.anthropic.com`; they must match byte-for-byte (change the rule or set `api.wif.audience`). Non-default workspace: add the rule's service account to that workspace and set `api.wif.workspaceId`.
