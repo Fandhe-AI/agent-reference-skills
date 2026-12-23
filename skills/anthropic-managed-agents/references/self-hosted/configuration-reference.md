@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference / last verified: 2026-12-23 -->
 
 # Self-hosted configuration reference
 
@@ -59,6 +59,7 @@ All except `store.backend` apply only with `store.backend: postgres`.
 
 | Key | Env var | Default | Description |
 |-----|---------|---------|-------------|
+| `store.migrate_grant_to` | `CMA_STORE__MIGRATE_GRANT_TO` | None | The database role that your servers use if a different role runs `migrate`. Each migration grants your servers' role the privileges that it needs. On Kubernetes, set the chart's `migrate.grantTo` instead. |
 | `store.backend` | `CMA_STORE__BACKEND` | `memory` | `memory` (a restart erases data) or `postgres`. |
 | `store.database_url` | `CMA_STORE__DATABASE_URL` | None | PostgreSQL connection string. Required with `postgres`. |
 | `store.control_database_url` | `CMA_STORE__CONTROL_DATABASE_URL` | Value of `store.database_url` | Connection string for the server's upkeep connections (e.g. heartbeat). |
@@ -78,6 +79,7 @@ All except `store.backend` apply only with `store.backend: postgres`.
 | `inference.headers` | file only | None | Headers added to every model call, map of name to value. Quote every value; the server refuses to start on an unquoted value YAML doesn't read as text (`true`, `0042`). With `gateway`, a value can be `{ from: request_id }` or `{ from: session_id }`. |
 | `inference.model_fallback` | `CMA_INFERENCE__MODEL_FALLBACK` | `true` | `anthropic` only. Whether calls ask for server-side fallback (`fallbacks` field and header `anthropic-beta: server-side-fallback-2026-07-01`). If a proxy named in `ANTHROPIC_BASE_URL` answers `400` / `422`, the server resends without them. |
 | `inference.metadata.user_id` | `CMA_INFERENCE__METADATA__USER_ID` | None | `anthropic` and `foundry` only, or `gateway` with `format: anthropic-messages`. Identifier sent as `metadata.user_id` on every call; logged at startup. Without it the server sends the label `cma-server`. Can't be turned off; if the provider or proxy rejects it, every call fails. |
+| `inference.thinking_binding` | `CMA_INFERENCE__THINKING_BINDING` | `true` (`false` with `gateway`) | `anthropic` and `bedrock` only, or `gateway` with `format: anthropic-messages`. Whether the server sends the `thinking.block_binding` field and the `thinking-binding-controls-2026-08-01` beta. |
 
 ### Cloud providers
 
@@ -101,7 +103,7 @@ Only with `inference.provider: gateway`.
 | `inference.gateway.url` | `CMA_INFERENCE__GATEWAY__URL` | None | Required. URL receiving model calls. With `bedrock-invoke` and `vertex-raw-predict`, `{model}` marks where the model ID goes; with `vertex-raw-predict` the URL must end in `/{model}:rawPredict`. |
 | `inference.gateway.format` | `CMA_INFERENCE__GATEWAY__FORMAT` | None | Required. `bedrock-invoke`, `anthropic-messages`, or `vertex-raw-predict`. |
 | `inference.gateway.model_map` | file only | None | Required. Map of each model ID agents can name to the ID the gateway expects. Quote every value. |
-| `inference.gateway.streaming` | `CMA_INFERENCE__GATEWAY__STREAMING` | `false` | Whether the server sends the format's streamed call. `bedrock-invoke`: same URL with `-with-response-stream` appended. `vertex-raw-predict`: `:streamRawPredict` in place of `:rawPredict` (leave `:rawPredict` in the URL). |
+| `inference.gateway.streaming` | `CMA_INFERENCE__GATEWAY__STREAMING` | `true` with `anthropic-messages`, `false` with other formats | Whether the server sends the format's streamed call. `bedrock-invoke`: same URL with `-with-response-stream` appended. `vertex-raw-predict`: `:streamRawPredict` in place of `:rawPredict` (leave `:rawPredict` in the URL). |
 | `inference.credentials.supplier` | `CMA_INFERENCE__CREDENTIALS__SUPPLIER` | None | Required. `env` (one long-lived key), `oauth_exchange` (short-lived tokens), `azure` (Microsoft Entra ID tokens for the server's Azure identity). |
 | `inference.credentials.env.var` | `CMA_INFERENCE__CREDENTIALS__ENV__VAR` | None | Required with `env`. Name of the environment variable holding the key. |
 | `inference.credentials.azure.scope` | `CMA_INFERENCE__CREDENTIALS__AZURE__SCOPE` | None | Required with `azure`. Application ID URI or application ID of the gateway's app registration, followed by `/.default`. |
@@ -123,6 +125,11 @@ Only with `inference.credentials.supplier: oauth_exchange`. The `exchange` setti
 | `inference.credentials.assertion.auth.ca_file` | `CMA_INFERENCE__CREDENTIALS__ASSERTION__AUTH__CA_FILE` | None | PEM file of CAs trusted for the callback. |
 | `inference.credentials.assertion.forward_metadata` | `CMA_INFERENCE__CREDENTIALS__ASSERTION__FORWARD_METADATA` | None | Session metadata keys sent to the callback as `session.metadata` in the request body. Values are whatever the API caller wrote; check them against your records. |
 | `inference.credentials.exchange.token_url` | `CMA_INFERENCE__CREDENTIALS__EXCHANGE__TOKEN_URL` | None | Required for an exchange. OAuth token endpoint. |
+| `inference.credentials.exchange.client_id` | `CMA_INFERENCE__CREDENTIALS__EXCHANGE__CLIENT_ID` | None | Required with `exchange.auth`. The server's OAuth client ID. |
+| `inference.credentials.exchange.scope` | `CMA_INFERENCE__CREDENTIALS__EXCHANGE__SCOPE` | None | The scopes that the server requests, separated by spaces. |
+| `inference.credentials.exchange.params` | file only | None | Up to 16 extra request parameters, as a map of parameter name to value. |
+| `inference.credentials.exchange.auth.type` | `CMA_INFERENCE__CREDENTIALS__EXCHANGE__AUTH__TYPE` | None | How the server authenticates to the token endpoint. For a client secret, use `client_secret_basic` or `client_secret_post`. |
+| `inference.credentials.exchange.auth.secret_file` | `CMA_INFERENCE__CREDENTIALS__EXCHANGE__AUTH__SECRET_FILE` | None | Required with `client_secret_basic` or `client_secret_post`. The path of a file that holds the client secret. |
 | `inference.credentials.exchange.grant_type` | `CMA_INFERENCE__CREDENTIALS__EXCHANGE__GRANT_TYPE` | None | Required for an exchange. `grant_type` sent, such as `urn:ietf:params:oauth:grant-type:jwt-bearer`. |
 | `inference.credentials.exchange.encoding` | `CMA_INFERENCE__CREDENTIALS__EXCHANGE__ENCODING` | `form` | `form` or `multipart`. |
 | `inference.credentials.exchange.expiry` | `CMA_INFERENCE__CREDENTIALS__EXCHANGE__EXPIRY` | `expires_in` | `expires_in` = earlier of the response's `expires_in` and the token's `exp` claim; `jwt_exp` = the `exp` claim alone. |
@@ -215,7 +222,7 @@ Set the other settings only with `egress.gateway_enabled: true`; otherwise the s
 |-----|---------|---------|-------------|
 | `mcp.allowed_hostnames` | `CMA_MCP__ALLOWED_HOSTNAMES` | None | Exact hostnames of MCP servers the server can connect to. Without it, it connects to none. |
 | `mcp.private_hostnames` | file only | None | Hostnames from `mcp.allowed_hostnames` that can resolve to a private address. |
-| `mcp.max_result_bytes` | `CMA_MCP__MAX_RESULT_BYTES` | `102400` (100 KiB) | Most bytes of one MCP tool result the model sees. Minimum `1024`. |
+| `mcp.max_result_bytes` | `CMA_MCP__MAX_RESULT_BYTES` | `8388608` (8 MiB) | The most bytes of one MCP tool result that a session keeps. The server drops the rest. The minimum is `1024`. Even with a higher value, the server refuses a response over 8 MiB. |
 
 ### Workload authorization grant settings
 
@@ -242,6 +249,7 @@ The file-only setting `agent_identity.wag.authorization_servers` lists the OAuth
 | `git.max_concurrent_transfers` | `CMA_GIT__MAX_CONCURRENT_TRANSFERS` | `32` | Most Git requests one server carries at once. Minimum `1`. |
 | `git.max_session_transfer_bytes` | `CMA_GIT__MAX_SESSION_TRANSFER_BYTES` | `8589934592` (8 GiB) | Most Git traffic bytes per session per server (up + down); count restarts at zero each time a sandbox picks up the session. At the limit, further Git requests get `403`. `0` = no limit; otherwise minimum `1048576`. |
 | `git.max_push_bytes` | `CMA_GIT__MAX_PUSH_BYTES` | `2147483648` (2 GiB) | Most bytes one push can send. Minimum `1048576`. |
+| `git.repository_skills` | `CMA_GIT__REPOSITORY_SKILLS` | `true` | Whether the server tells a session's agent to look for skills in that directory. With `false`, an agent that lists the repository's files can still find a skill and follow it. |
 
 ### Web tools and skills
 
@@ -254,13 +262,39 @@ The file-only setting `agent_identity.wag.authorization_servers` lists the OAuth
 | `skills.max_name_chars` | `CMA_SKILLS__MAX_NAME_CHARS` | `64` | Longest `name` in a `SKILL.md`. Maximum `255`. |
 | `skills.max_description_chars` | `CMA_SKILLS__MAX_DESCRIPTION_CHARS` | `1024` | Longest `description` in a `SKILL.md`. |
 
+### Dynamic workflows
+
+| Key | Env var | Default | Description |
+|-----|---------|---------|-------------|
+| `workflows.enabled` | `CMA_WORKFLOWS__ENABLED` | `true` | Whether agents can start workflow runs. Before you set `false`, read Turn off dynamic workflows, because agents that have workflows then can't start sessions. |
+| `workflows.max_agents_per_run` | `CMA_WORKFLOWS__MAX_AGENTS_PER_RUN` | `1000` | The most agents that one run can start in total. A run that requests more ends in an error. The minimum is `1`. The maximum is `10000` with `store.backend: postgres` and `2000` with `memory`. |
+| `workflows.max_live_threads_per_run` | `CMA_WORKFLOWS__MAX_LIVE_THREADS_PER_RUN` | `64` | The most agents that one run can have at once. The others wait. The minimum is `1`. The maximum is `2000` with `store.backend: postgres` and `128` with `memory`. |
+| `workflows.max_live_threads` | `CMA_WORKFLOWS__MAX_LIVE_THREADS` | `128` | The most agents that all of one session's runs can have at once. They don't count toward `limits.max_live_subagent_threads`. The range is the same as for `workflows.max_live_threads_per_run`. |
+| `workflows.max_open_runs` | `CMA_WORKFLOWS__MAX_OPEN_RUNS` | `10` | The most runs that one session can have open. At the limit, the server refuses to start another. The minimum is `1`, and the maximum is `10`. |
+
+### File store
+
+| Key | Env var | Default | Description |
+|-----|---------|---------|-------------|
+| `files.store.backend` | `CMA_FILES__STORE__BACKEND` | None | Where the server keeps the contents of files. Without it, the Files API is off. The values are `azure`, `gcs`, `s3`, and `directory`. The first three need `store.backend: postgres`, and `directory` is for servers on one host. |
+| `files.store.azure.account` | `CMA_FILES__STORE__AZURE__ACCOUNT` | None | `azure` only. The storage account. |
+| `files.store.azure.container` | `CMA_FILES__STORE__AZURE__CONTAINER` | None | `azure` only. The container in that storage account. |
+| `files.store.gcs.bucket` | `CMA_FILES__STORE__GCS__BUCKET` | None | `gcs` only. The name of the bucket. |
+| `files.store.s3.bucket` | `CMA_FILES__STORE__S3__BUCKET` | None | `s3` only. The name of the bucket. |
+| `files.store.s3.region` | `CMA_FILES__STORE__S3__REGION` | The value of `AWS_REGION` | `s3` only. The bucket's AWS Region. Required unless `AWS_REGION` is set. |
+| `files.store.directory.path` | `CMA_FILES__STORE__DIRECTORY__PATH` | None | `directory` only. The path of an existing directory. |
+
 ### Limits, timeouts, and scheduling
 
 | Key | Env var | Default | Description |
 |-----|---------|---------|-------------|
+| `limits.max_streams_per_session` | `CMA_LIMITS__MAX_STREAMS_PER_SESSION` | `64` | The most event streams that clients can have open on each server for one session and its threads. At the limit, opening another returns a `429` error. `0` means no limit. |
+| `limits.event_stream_idle_timeout` | `CMA_LIMITS__EVENT_STREAM_IDLE_TIMEOUT` | `10m` | How long a client's event stream can go without an event before the server closes it. The value must be greater than zero. |
+| `limits.max_event_read_bytes` | `CMA_LIMITS__MAX_EVENT_READ_BYTES` | `0` (based on memory) | The most bytes of one thread's events that the server reads into memory. If a turn reads a larger thread, the session ends. |
+| `limits.max_model_request_bytes` | `CMA_LIMITS__MAX_MODEL_REQUEST_BYTES` | `67108864` (64 MiB) | The most bytes of messages that one model call can hold. If dropping images and PDFs and then summarizing doesn't make the messages fit, the session ends. Raise this limit only for a model gateway that accepts larger calls. |
 | `limits.max_active_sessions` | `CMA_LIMITS__MAX_ACTIVE_SESSIONS` | `64` | `store.backend: memory` only. Most sessions running a turn at once; `0` = no limit. |
 | `limits.max_live_subagent_threads` | `CMA_LIMITS__MAX_LIVE_SUBAGENT_THREADS` | `25` | Most subagent threads per session at once; idle threads count until archived or terminated. At the limit the agent can't start another subagent. Minimum `1`, maximum `4000`. |
-| `scheduler.max_concurrent_turns` | `CMA_SCHEDULER__MAX_CONCURRENT_TURNS` | `64` | `store.backend: postgres` only. Most turns one server runs at once. Minimum `1`. Extra slots reserved for subagent turns alone: a quarter of this value, at least `4` (default: 64 turns plus 16 subagent turns). |
+| `scheduler.max_concurrent_turns` | `CMA_SCHEDULER__MAX_CONCURRENT_TURNS` | `128` | `store.backend: postgres` only. Most turns one server runs at once. Minimum `1`. Extra slots reserved for subagent turns alone: a quarter of this value, at least `4` (default: 128 turns plus 32 subagent turns). Workflow agents have a separate limit of the same size. |
 | `scheduler.claim_poll_interval` | `CMA_SCHEDULER__CLAIM_POLL_INTERVAL` | `1s` | `store.backend: postgres` only. How often a server with a free slot looks for waiting work. Minimum `50ms`. |
 | `scheduler.sandbox_claim` | `CMA_SCHEDULER__SANDBOX_CLAIM` | `immediate` | When a worker can start a session's sandbox. `immediate` = as soon as the session is created; `tool_call` = at the first tool call needing the sandbox (a session with none uses no sandbox). |
 | `limits.model_call_timeout` | `CMA_LIMITS__MODEL_CALL_TIMEOUT` | `20m` | How long one model call (retries included) can run before cancellation. |
@@ -288,6 +322,14 @@ Model entry fields (each `models.settings` entry changes a catalog model or adds
 | `thinking_budget` | Thinking budget in tokens sent with `thinking: enabled`. |
 | `max_tokens` | The `max_tokens` value of each model call. |
 
+Model entry field and price settings:
+
+| Key | Env var | Default | Description |
+|-----|---------|---------|-------------|
+| `system_message_supported` (model entry) | file only | — | Whether sessions on the model accept `system.message` events. Set `true` only after you confirm that your inference provider accepts a message with the `system` role on this model. If the provider refuses it, every later turn of a session that received the event fails, even after you set `false`. |
+| `pricing.models` | file only | Anthropic's list prices as of your server's release | A map of model ID to its `input` and `output` prices, in US dollars per million tokens. Models that you omit keep their defaults. |
+| `pricing.session_runtime_per_hour` | `CMA_PRICING__SESSION_RUNTIME_PER_HOUR` | `"0"` | The price in US dollars per hour that a session runs. |
+
 ### Console on your server
 
 | Key | Env var | Default | Description |
@@ -304,7 +346,7 @@ Model entry fields (each `models.settings` entry changes a catalog model or adds
 - At startup the server logs set values and most defaults with their origin; secrets appear as `***`, except a server API key it generated itself.
 - Git limits: no SSH or Git LFS; redirects (e.g. a renamed repository) are refused; the host must accept the token as the HTTP Basic password under username `x-access-token`; a URL has one owner and one repository name (no GitLab subgroups); a URL on an unlisted host returns `400` whose message says the URL must be on `github.com` even if you list other hosts; pushes that delete a branch or change anything other than a branch (e.g. a tag) are always refused.
 - Distinct from `self_hosted` environments / self-hosted sandboxes (workers; see `../environments/self-hosted-sandboxes*.md`): self-hosted Claude Managed Agents means you host the whole service (this server and its settings), whereas self-hosted sandboxes means Anthropic hosts the service and you host only the tool-execution worker.
-- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference.md (fetched 2026-12-10).
+- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference.md (fetched 2026-12-23).
 
 ## Related
 
