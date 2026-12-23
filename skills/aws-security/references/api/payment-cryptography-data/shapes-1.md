@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/payment-cryptography-data/service/2022-02-03/payment-cryptography-data-2022-02-03.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/payment-cryptography-data/service/2022-02-03/payment-cryptography-data-2022-02-03.json
 ---
 
 # Payment Cryptography Data Plane data types (payment-cryptography-data)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `payment-cryptography-data`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/payment-cryptography-data/service/2022-02-03/payment-cryptography-data-2022-02-03.json#L4923-L4929 (shape `TranslationPinDataIsoFormat1`, lines 4923-4929 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/payment-cryptography-data/service/2022-02-03/payment-cryptography-data-2022-02-03.json#L5083-L5089 (shape `TranslationPinDataIsoFormat1`, lines 5083-5089 of the model file, verbatim):
 
 ```json
     "com.amazonaws.paymentcryptographydata#TranslationPinDataIsoFormat1": {
@@ -399,6 +399,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Asymmetric` | [AsymmetricEncryptionAttributes](shapes-1.md#asymmetricencryptionattributes) | no |  |  |
 | `Dukpt` | [DukptEncryptionAttributes](shapes-1.md#dukptencryptionattributes) | no |  |  |
 | `Emv` | [EmvEncryptionAttributes](shapes-1.md#emvencryptionattributes) | no |  | Parameters for plaintext encryption using EMV keys. |
+| `ZkaEncrypt` | [ZkaEncryptAttributes](shapes-1.md#zkaencryptattributes) | no |  | Parameters for plaintext encryption using DK (ZKA) keys. You can use these parameters only with `EncryptData`. |
+| `ZkaDecrypt` | [ZkaDecryptAttributes](shapes-1.md#zkadecryptattributes) | no |  | Parameters for ciphertext decryption using DK (ZKA) keys. You can use these parameters only with `DecryptData`. |
 
 ### EncryptionMode
 
@@ -498,6 +500,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `DiffieHellmanTr31KeyBlock` | [IncomingDiffieHellmanTr31KeyBlock](shapes-1.md#incomingdiffiehellmantr31keyblock) | no |  | Parameter information of the TR31WrappedKeyBlock containing the transaction key wrapped using an ECDH dervied key. |
 
+### IncomingZkaPekDerivationAttributes
+
+- Kind: structure
+- Parameter information to use an incoming PEK derived from a DK (ZKA) key.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `RandomValue` | string | yes | length 32..32; pattern `^[0-9a-fA-F]{32}$`; sensitive | The random value that you receive from the sending party to derive the incoming PIN block session key. |
+
 ### InternalServerException
 
 - Kind: structure (error, server, HTTP 500)
@@ -525,6 +536,17 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `RandomKeySend` | string | yes | length 16..48; pattern `^(?:[0-9a-fA-F]{16}\|[0-9a-fA-F]{32}\|[0-9a-fA-F]{48})$`; sensitive | The random key send value received from the initiating node to generate a KEK validation response. |
+
+### KeyCheckValueAlgorithm
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `CMAC` |  |
+| `ANSI_X9_24` |  |
+| `HMAC` |  |
+| `SHA_1` |  |
 
 ### KeyDerivationFunction
 
@@ -585,6 +607,26 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `SessionKeyDerivationMode` | [SessionKeyDerivationMode](shapes-1.md#sessionkeyderivationmode) | yes |  | The method of deriving a session key for EMV MAC generation or verification. |
 | `SessionKeyDerivationValue` | [SessionKeyDerivationValue](shapes-1.md#sessionkeyderivationvalue) | yes |  | Parameters that are required to generate session key for EMV generation and verification. |
 
+### MacAlgorithmZkaGenerate
+
+- Kind: structure
+- Parameters required for DK (ZKA) MAC generation.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Algorithm` | [ZkaMacAlgorithm](shapes-1.md#zkamacalgorithm) | yes |  | The encryption algorithm for MAC generation. |
+| `RandomValue` | string | no | length 32..32; pattern `^[0-9a-fA-F]{32}$`; sensitive | The random value to derive the MAC session key. If no value is provided, Amazon Web Services Payment Cryptography generates one and returns it in the response. |
+
+### MacAlgorithmZkaVerify
+
+- Kind: structure
+- Parameters required for DK (ZKA) MAC verification.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Algorithm` | [ZkaMacAlgorithm](shapes-1.md#zkamacalgorithm) | yes |  | The encryption algorithm for MAC verification. |
+| `RandomValue` | string | yes | length 32..32; pattern `^[0-9a-fA-F]{32}$`; sensitive | The random value that you receive from the generating party to derive the MAC session key. |
+
 ### MacAttributes
 
 - Kind: union
@@ -592,11 +634,13 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Algorithm` | [MacAlgorithm](shapes-1.md#macalgorithm) | no |  | The encryption algorithm for MAC generation or verification. |
+| `Algorithm` | [MacAlgorithm](shapes-1.md#macalgorithm) | no |  | The encryption algorithm for MAC generation or verification.<br>For HMAC, the algorithm you choose depends on the key algorithm of the `TR31_M7_HMAC_KEY` key:<br>- `HMAC`: the key algorithm must be `HMAC_SHA224`, `HMAC_SHA256`, `HMAC_SHA384`, or `HMAC_SHA512`. The hash algorithm is the one set by the key.<br>- `HMAC_SHA224`, `HMAC_SHA256`, `HMAC_SHA384`, and `HMAC_SHA512`: the key algorithm must be `TDES_2KEY`, `TDES_3KEY`, `AES_128`, `AES_192`, or `AES_256`. You cannot use these values with an `HMAC_SHA*` key; use `HMAC` instead. |
 | `EmvMac` | [MacAlgorithmEmv](shapes-1.md#macalgorithmemv) | no |  | Parameters that are required for MAC generation or verification using EMV MAC algorithm. |
 | `DukptIso9797Algorithm1` | [MacAlgorithmDukpt](shapes-1.md#macalgorithmdukpt) | no |  | Parameters that are required for MAC generation or verification using DUKPT ISO 9797 algorithm1. |
 | `DukptIso9797Algorithm3` | [MacAlgorithmDukpt](shapes-1.md#macalgorithmdukpt) | no |  | Parameters that are required for MAC generation or verification using DUKPT ISO 9797 algorithm3. |
 | `DukptCmac` | [MacAlgorithmDukpt](shapes-1.md#macalgorithmdukpt) | no |  | Parameters that are required for MAC generation or verification using DUKPT CMAC algorithm. |
+| `ZkaGenerate` | [MacAlgorithmZkaGenerate](shapes-1.md#macalgorithmzkagenerate) | no |  | Parameters that are required for MAC generation using a DK (ZKA) key. You can use these parameters only with `GenerateMac`. |
+| `ZkaVerify` | [MacAlgorithmZkaVerify](shapes-1.md#macalgorithmzkaverify) | no |  | Parameters that are required for MAC verification using a DK (ZKA) key. You can use these parameters only with `VerifyMac`. |
 
 ### MajorKeyDerivationMode
 
@@ -636,6 +680,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `WrappingKeyIdentifier` | string | yes | length 7..322; pattern `^arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}\|alias/[a-zA-Z0-9/_-]+)$\|^alias/[a-zA-Z0-9/_-]+$` | The `keyARN` of the KEK used to wrap the transaction key. |
+
+### OutgoingZkaPekDerivationAttributes
+
+- Kind: structure
+- Parameter information to use an outgoing PEK derived from a DK (ZKA) key. Amazon Web Services Payment Cryptography generates the random value for the derivation and returns it in the response.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `RandomValue` | string | no | length 32..32; pattern `^[0-9a-fA-F]{32}$`; sensitive | Amazon Web Services Payment Cryptography generates this value. You can't specify it. |
 
 ### PaddingType
 
@@ -720,6 +773,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `VisaPin` | [VisaPinVerification](shapes-1.md#visapinverification) | no |  | Parameters that are required to generate or verify Visa PIN. |
 | `Ibm3624Pin` | [Ibm3624PinVerification](shapes-1.md#ibm3624pinverification) | no |  | Parameters that are required to generate or verify Ibm3624 PIN. |
+| `StoredPinBlock` | [StoredPinBlockVerification](shapes-1.md#storedpinblockverification) | no |  | Parameters that are required to verify a PIN by comparing two encrypted PIN blocks. To use this method, you must also specify a `PrimaryAccountNumber` of 12 to 19 digits. |
 
 ### RandomKeyMaxLength
 
@@ -862,6 +916,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `PrimaryAccountNumber` | string | yes | length 12..19; pattern `^[0-9]+$`; sensitive | The Primary Account Number (PAN) of the cardholder. A PAN is a unique identifier for a payment credit or debit card and associates the card to a specific account holder. |
 | `PanSequenceNumber` | string | yes | length 2..2; pattern `^[0-9]+$` | A number that identifies and differentiates payment cards with the same Primary Account Number (PAN). |
 
+### StoredPinBlockVerification
+
+- Kind: structure
+- Parameters that are required for verifying a PIN by comparing two encrypted PIN blocks. Both the `VerificationKeyIdentifier` and `EncryptionKeyIdentifier` must be PIN Encryption Keys (PEKs). Each PEK must match the format of the PIN block it encrypts: a TDES PEK for an `ISO_FORMAT_0` or `ISO_FORMAT_3` PIN block, and an AES PEK for an `ISO_FORMAT_4` PIN block. The incoming PIN block is in the request's `PinBlockFormat`, encrypted under the `EncryptionKeyIdentifier` key or, if you specify `EncryptionWrappedKey`, under the key that it provides. The stored PIN block is in the `PinBlockFormat` of this structure, encrypted under the `VerificationKeyIdentifier` key. You must also specify a `PrimaryAccountNumber` of 12 to 19 digits. You can't use DUKPT with this method.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `EncryptedPinBlock` | string | yes | length 16..32; pattern `^[0-9a-fA-F]+$`; sensitive | The encrypted PIN block to compare against, encrypted under the key identified by `VerificationKeyIdentifier`. |
+| `PinBlockFormat` | [PinBlockFormatForPinData](shapes-1.md#pinblockformatforpindata) | yes |  | The PIN block format of the stored encrypted PIN block. Must be `ISO_FORMAT_0`, `ISO_FORMAT_3`, or `ISO_FORMAT_4`. It can differ from the `PinBlockFormat` value specified in the `VerifyPinData` request.<br>Note:<br>If the PAN is 12 digits and you compare an `ISO_FORMAT_4` PIN block with an `ISO_FORMAT_0` or `ISO_FORMAT_3` PIN block, Amazon Web Services Payment Cryptography derives the `ISO_FORMAT_0` or `ISO_FORMAT_3` PAN digits from the full PAN as specified in ISO 9564-1. For this comparison, specify the 12-digit PAN, and build the `ISO_FORMAT_0` or `ISO_FORMAT_3` PIN block with a 0 followed by the first 11 digits of the PAN as its PAN field. To build it with `GeneratePinData`, specify that 12-digit value as the `PrimaryAccountNumber`. If the `ISO_FORMAT_0` or `ISO_FORMAT_3` PIN block was built from the 12-digit PAN as provided, the result is not reliable: the comparison usually fails with a PIN verification failure (`VerificationFailedException`), and for some PANs a PIN other than the one in the PIN block can verify. Do not compare such PIN blocks. This issue doesn't affect PANs of 13 to 19 digits. |
+
 ### SymmetricEncryptionAttributes
 
 - Kind: structure
@@ -963,8 +1027,19 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Reason` | string | yes |  | The reason for the exception. |
+| `Reason` | [VerificationFailedReason](shapes-1.md#verificationfailedreason) | yes |  | The reason for the exception. |
 | `Message` | string | yes |  |  |
+
+### VerificationFailedReason
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `INVALID_MAC` |  |
+| `INVALID_PIN` |  |
+| `INVALID_VALIDATION_DATA` |  |
+| `INVALID_AUTH_REQUEST_CRYPTOGRAM` |  |
 
 ### VisaAmexDerivationOutputs
 
@@ -1029,7 +1104,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `WrappedKeyMaterial` | [WrappedKeyMaterial](shapes-1.md#wrappedkeymaterial) | yes |  | Parameter information of a WrappedKeyBlock for encryption key exchange. |
-| `KeyCheckValueAlgorithm` | string | no |  | The algorithm that Amazon Web Services Payment Cryptography uses to calculate the key check value (KCV). It is used to validate the key integrity.<br>For TDES keys, the KCV is computed by encrypting 8 bytes, each with value of zero, with the key to be checked and retaining the 3 highest order bytes of the encrypted result. For AES keys, the KCV is computed using a CMAC algorithm where the input data is 16 bytes of zero and retaining the 3 highest order bytes of the encrypted result. |
+| `KeyCheckValueAlgorithm` | [KeyCheckValueAlgorithm](shapes-1.md#keycheckvaluealgorithm) | no |  | The algorithm that Amazon Web Services Payment Cryptography uses to calculate the key check value (KCV). It is used to validate the key integrity.<br>For TDES keys, the KCV is computed by encrypting 8 bytes, each with value of zero, with the key to be checked and retaining the 3 highest order bytes of the encrypted result. For AES keys, the KCV is computed using a CMAC algorithm where the input data is 16 bytes of zero and retaining the 3 highest order bytes of the encrypted result. |
 
 ### WrappedKeyMaterial
 
@@ -1041,6 +1116,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Tr31KeyBlock` | string | no | length 56..9984; pattern `^[0-9a-zA-Z]+$`; sensitive | The TR-31 wrapped key block. |
 | `DiffieHellmanSymmetricKey` | [EcdhDerivationAttributes](shapes-1.md#ecdhderivationattributes) | no |  | The parameter information for deriving a ECDH shared key. |
 
+### WrappedKeyMaterialFormat
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `KEY_CRYPTOGRAM` |  |
+| `TR31_KEY_BLOCK` |  |
+| `TR34_KEY_BLOCK` |  |
+
 ### WrappedWorkingKey
 
 - Kind: structure
@@ -1050,11 +1135,49 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `WrappedKeyMaterial` | string | yes | length 32..16384; sensitive | The wrapped key block of the outgoing transaction key. |
 | `KeyCheckValue` | string | yes | length 4..16; pattern `^[0-9a-fA-F]+$` | The key check value (KCV) of the key contained within the outgoing TR31WrappedKeyBlock.<br>The KCV is used to check if all parties holding a given key have the same key or to detect that a key has changed. For more information on KCV, see [KCV](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/terminology.html#terms.kcv) in the Amazon Web Services Payment Cryptography User Guide. |
-| `WrappedKeyMaterialFormat` | string | yes |  | The key block format of the wrapped key. |
+| `WrappedKeyMaterialFormat` | [WrappedKeyMaterialFormat](shapes-1.md#wrappedkeymaterialformat) | yes |  | The key block format of the wrapped key. |
+
+### ZkaDecryptAttributes
+
+- Kind: structure
+- Parameters that are required to decrypt ciphertext using a DK (ZKA) key.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Mode` | [ZkaEncryptionMode](shapes-1.md#zkaencryptionmode) | yes |  | The block cipher method to use for decryption. |
+| `RandomValue` | string | yes | length 32..32; pattern `^[0-9a-fA-F]{32}$`; sensitive | The random value that you receive from the encrypting party to derive the data session key. |
+| `InitializationVector` | string | no | length 16..32; pattern `^(?:[0-9a-fA-F]{16}\|[0-9a-fA-F]{32})$`; sensitive | An input used to provide the initial state. This value must be 16 hexadecimal characters. If no value is provided, Amazon Web Services Payment Cryptography defaults it to zero. |
+
+### ZkaEncryptAttributes
+
+- Kind: structure
+- Parameters that are required to encrypt plaintext data using a DK (ZKA) key.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Mode` | [ZkaEncryptionMode](shapes-1.md#zkaencryptionmode) | yes |  | The block cipher method to use for encryption. |
+| `RandomValue` | string | no | length 32..32; pattern `^[0-9a-fA-F]{32}$`; sensitive | The random value to derive the data session key. If no value is provided, Amazon Web Services Payment Cryptography generates one and returns it in the response. |
+| `InitializationVector` | string | no | length 16..32; pattern `^(?:[0-9a-fA-F]{16}\|[0-9a-fA-F]{32})$`; sensitive | An input used to provide the initial state. This value must be 16 hexadecimal characters. If no value is provided, Amazon Web Services Payment Cryptography defaults it to zero. |
+
+### ZkaEncryptionMode
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `CBC` |  |
+
+### ZkaMacAlgorithm
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `ISO9797_ALGORITHM3` |  |
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/payment-cryptography-data/service/2022-02-03/payment-cryptography-data-2022-02-03.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/payment-cryptography-data/service/2022-02-03/payment-cryptography-data-2022-02-03.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 
