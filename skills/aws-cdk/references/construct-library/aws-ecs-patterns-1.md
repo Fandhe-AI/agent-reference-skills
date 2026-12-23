@@ -949,6 +949,28 @@ const scheduledFargateTask = new ecsPatterns.ScheduledFargateTask(this, 'Schedul
 });
 ```
 
+#### Set a custom IAM role for ScheduledFargateTask
+
+The role is the IAM role that EventBridge assumes to run the task. It is not the task role or the task execution role. The construct adds the `ecs:RunTask`, `ecs:TagResource` and `iam:PassRole` permissions it needs to this role. If the role is imported as immutable (for example with `Role.fromRoleArn(..., { mutable: false })`), these permissions are not added and the role must already grant them.
+
+```ts
+declare const cluster: ecs.Cluster;
+const role = new iam.Role(this, 'EventsRole', {
+  assumedBy: new iam.ServicePrincipal('events.amazonaws.com'),
+});
+const scheduledFargateTask = new ecsPatterns.ScheduledFargateTask(this, 'ScheduledFargateTask', {
+  cluster,
+  scheduledFargateTaskImageOptions: {
+    image: ecs.ContainerImage.fromRegistry('amazon/amazon-ecs-sample'),
+    memoryLimitMiB: 512,
+  },
+  schedule: appscaling.Schedule.expression('rate(1 minute)'),
+  role,
+});
+```
+
+The same `role` property is also available on `ScheduledEc2Task`.
+
 #### Customize Container Name for ScheduledEc2Task
 
 ```ts
@@ -1281,12 +1303,12 @@ const applicationLoadBalancedEc2Service = new ecsPatterns.ApplicationLoadBalance
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_ecs_patterns-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_ecs_patterns-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.279.0, tarball SHA-256 cf72720f30a837c4b0ab5ca59ca36ca7157dc6ecf9d8ad9c2d6c1538346559ca; https://github.com/aws/aws-cdk tag v2.279.0; retrieved 2026-12-24)
 - Part 1 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_ecs_patterns-readme.html
 - Adapted (not in the official docs): the two `ApplicationMultipleTargetGroupsFargateService` examples with `memoryLimitMiB: 256` use `512` because the default Fargate CPU of 256 units accepts only 512, 1024 or 2048 MiB of memory.
-- Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); `*` list markers are written as `-` (MD004); the wording is unchanged. Part 1 holds the source lines 1-1264.
+- Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); `*` list markers are written as `-` (MD004); the wording is unchanged. Part 1 holds the source lines 1-1286.
 - Adapted (not in the official docs): the source says "new PublicHostedZone(this, 'HostedZone', { zoneName: 'frontend.com' })"; the two multiple-target-group examples that define two load balancers each create two `PublicHostedZone` constructs with the construct ID `HostedZone` in the same scope, and construct IDs must be unique among the children of a scope, so the second zone of each example is `HostedZone2`.
-- Adapted (not in the official docs): the source says "ApplicationLoadBalancedEc2Service(this, 'myService', {"; in the dualstack example both services use the construct ID `myService` in the same scope, so the EC2 service is `myEc2Service`. The same example also puts an `ApplicationLoadBalancedEc2Service` in a cluster without EC2 capacity, and https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-ecs/lib/ec2/ec2-service.ts (tag v2.278.0, checked 2026-12-06) validates `Cluster for this service needs Ec2 capacity. Call addXxxCapacity() on the cluster.` unless the cluster has EC2 capacity, so `cluster.addCapacity(...)` with a `t3.micro` instance type is added, and `memoryLimitMiB: 512` is set because an EC2 container definition needs `memoryLimitMiB` or `memoryReservationMiB`.
+- Adapted (not in the official docs): the source says "ApplicationLoadBalancedEc2Service(this, 'myService', {"; in the dualstack example both services use the construct ID `myService` in the same scope, so the EC2 service is `myEc2Service`. The same example also puts an `ApplicationLoadBalancedEc2Service` in a cluster without EC2 capacity, and https://github.com/aws/aws-cdk/blob/v2.279.0/packages/aws-cdk-lib/aws-ecs/lib/ec2/ec2-service.ts (tag v2.279.0, checked 2026-12-24) validates `Cluster for this service needs Ec2 capacity. Call addXxxCapacity() on the cluster.` unless the cluster has EC2 capacity, so `cluster.addCapacity(...)` with a `t3.micro` instance type is added, and `memoryLimitMiB: 512` is set because an EC2 container definition needs `memoryLimitMiB` or `memoryReservationMiB`.
 - Caution: the QueueProcessingFargateService examples that set `assignPublicIp: true` give each task a public IP address; use private subnets with a NAT gateway or VPC endpoints unless public addressing is required. Load balancers created by these patterns are Internet-facing by default (`publicLoadBalancer`), and `openListener: true` allows the listener from 0.0.0.0/0; see the Security Considerations paragraph above.
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Adapted (not in the official docs): the source says `interval: Duration.minutes(30), retries: 123, startPeriod: Duration.minutes(30), timeout: Duration.minutes(30)` in the QueueProcessingFargateService health check example; the ECS HealthCheck API allows `interval` 5-300 seconds, `startPeriod` 0-300 seconds, `timeout` 2-60 seconds and `retries` 1-10 (https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_HealthCheck.html, retrieved 2026-12-06), so the example uses 30 seconds, 3 retries, 60 seconds and 10 seconds.
