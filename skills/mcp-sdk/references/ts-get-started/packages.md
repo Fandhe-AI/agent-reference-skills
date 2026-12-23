@@ -60,7 +60,7 @@ npm install @modelcontextprotocol/express express
 
 Four adapters exist: `@modelcontextprotocol/node` for Node's built-in `http` server, and one each for Express, Hono, and Fastify. They are thin layers over `createMcpHandler` and add no MCP behavior of their own.
 
-[Serve over HTTP](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/http.md) covers the handler itself; [Express](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/express.md), [Hono](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/hono.md), and [Fastify](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/fastify.md) each have a recipe.
+[Serve over HTTP](../ts-serving/http.md) covers the handler itself; [Express](../ts-serving/express.md), [Hono](../ts-serving/hono.md), and [Fastify](../ts-serving/fastify.md) each have a recipe.
 
 ### Reach for `core` only to validate raw wire JSON
 

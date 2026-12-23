@@ -45,6 +45,20 @@ useQuery(groupOptions())
 const data = queryClient.getQueryData(groupOptions().queryKey)
 ```
 
+Inferring `data.pageParams` with `useInfiniteQuery`:
+
+```tsx
+const { data } = useInfiniteQuery({
+  queryKey: ['projects'],
+  queryFn: ({ pageParam }) => fetchProjects(pageParam),
+  initialPageParam: 0,
+  getNextPageParam: (lastPage) => lastPage.nextId,
+})
+
+const pageParams = data?.pageParams
+//    ^? const pageParams: number[] | undefined
+```
+
 ## Notes
 
 - Follows DefinitelyTyped's support window: TypeScript versions released within the last 2 years (currently 5.6+)
@@ -54,6 +68,9 @@ const data = queryClient.getQueryData(groupOptions().queryKey)
 - Global `Meta`, `QueryKey`, and `MutationKey` types can also be registered via the same `Register` interface
 - `mutationOptions` mirrors `queryOptions` for extracting reusable typed mutation configs
 - `skipToken` provides typesafe query disabling (see disabling-queries guide)
+- With `useInfiniteQuery`, `data.pageParams` is inferred from `initialPageParam`; a `select` function's return type determines the type of `data`
+- Passing the `queryKey` from `infiniteQueryOptions` to `getQueryData` / `setQueryData` also checks the page parameter type; the cache stores the original pages and page parameters even if `select` transforms the hook result
+- Source: https://raw.githubusercontent.com/TanStack/query/release-2026-12-18-1846/docs/framework/react/typescript.md (tag `release-2026-12-18-1846`, fetched 2026-12-23)
 
 ## Related
 
