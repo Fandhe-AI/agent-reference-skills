@@ -43,7 +43,7 @@ const worker = new WorkerPro('myQueue', processFn, {
 - **minSize** - 処理開始前に最低限必要なジョブ数
 - **timeout** - minSize に達しない場合の最大待機時間（ミリ秒）。タイマー満了時に利用可能なジョブを処理する
 
-## Group affinity
+### Group affinity
 
 By default a single batch can contain jobs from different groups. `groupAffinity` guarantees that every batch is homogeneous: it contains either all non-group jobs or all jobs from the same group. Groups are still served in round-robin order across batches.
 
@@ -80,7 +80,7 @@ From version 7.52.0:
 - A worker without `minSize` or without `groupAffinity` processes the jobs of waiting groups without waiting for `minSize`; with different `minSize` values, each worker applies its own.
 - To find the oldest job of a group, at most 10,000 of its jobs are read, so a larger group below `minSize` may be fetched later than its own `timeout`.
 
-### Batch concurrency
+#### Batch concurrency
 
 To have only one batch per group processed at a time, set `group.concurrency` equal to `batch.size`; batches from different groups can still run in parallel across workers.
 
