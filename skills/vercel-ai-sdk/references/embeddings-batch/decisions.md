@@ -87,14 +87,15 @@ Use a provider's `decisionModel` factory:
 | Perplexity | `perplexity.decisionModel('pplx-decider-latest')` |
 | OpenAI | `openai.decisionModel('gpt-6-luna')` |
 | Anthropic | `anthropic.decisionModel('claude-haiku-4-5-20251001')` |
-| Google | `google.decisionModel('gemini-decision-1')` |
+| Google | `google.decisionModel('gemini-decision-2')` |
+| Google Vertex | `googleVertex.decisionModel('gemini-decision-2')` |
 | HeyGen | `heygen.decisionModel('heygen-decision-1')` |
 | Liquid | `liquid.decisionModel('d1.2')` |
 | SubQ | `subquadratic.decisionModel('subq-snap-1.2')` |
 
 - TypeSafe AI's Jev, OpenAI's Decisions API, Perplexity's decision models, and Google's Decisions API supply native Choice, Score, and Boolean decisions. Answers are keyed by question ID, and Choice and Score answers include native probability distributions.
 - Anthropic adapts structured language-model output for all three types, evaluating all questions in one prompt. Its Boolean answers contain prompted estimates of P(true), and Choice and Score answers omit probability distributions. Select a model that supports the provider's structured-output API and judge quality against your own labeled examples.
-- The Anthropic language-model adapter requests `reasoning: 'none'` by default. Pass supported reasoning settings through `providerOptions` to override this default. OpenAI and Google decision models use native Decisions endpoints and do not accept language-model reasoning options. Google's endpoint requires Decisions EAP access and the `gemini-decision-1` model on `v1beta`.
+- The Anthropic language-model adapter requests `reasoning: 'none'` by default. Pass supported reasoning settings through `providerOptions` to override this default. OpenAI and Google decision models use native Decisions endpoints and do not accept language-model reasoning options. Google's endpoint requires a Gemini Decision model such as `gemini-decision-2` on `v1beta`.
 - Language-model decision adapters accept image files only. The underlying model must support the file data form. Gateway forwards image files to the routed decision model, which must support image input. TypeSafe AI accepts text and JSON state only.
 
 ### Model aliases and registries
@@ -237,7 +238,7 @@ if (result.answers.requestsRefund.probability >= 0.8) {
 - Core does not choose another model, but a provider can implement routing through its provider options. For example, AI Gateway supports conditional decision fallbacks under `providerOptions.gateway.models`.
 - Runnable examples: `examples/ai-functions/src/decide` in the `vercel/ai` repository.
 
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/decisions (ai@7.1.4, retrieved 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/decisions (ai@7.1.19, retrieved 2026-12-24)
 - Official example change: the multimodal image now uses `await readFile('package.png')` because remote URLs need `experimental_download` (without it `DownloadError` is thrown).
 
 ## Related

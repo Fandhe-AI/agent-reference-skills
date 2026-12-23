@@ -7,6 +7,7 @@
 | experimental_generateVideo | Generates videos based on a given prompt using a video model. It is ideal for use cases where you need to generate videos programmatically, such as creating visual content, animations, or generating videos from images. | [generate-video.md](./generate-video.md) |
 | experimental_getRealtimeToolDefinitions | Converts an AI SDK `ToolSet` into provider-neutral realtime tool definitions that can be passed to a realtime session setup request. Use it in the server-side setup endpoint that creates a short-lived realtime provider token. | [get-realtime-tool-definitions.md](./get-realtime-tool-definitions.md) |
 | Image Generation | The AI SDK provides the `generateImage` function to generate images based on a given prompt using an image model. | [image-generation.md](./image-generation.md) |
+| experimental_connectRealtime | Opens a server-owned WebSocket connection to a realtime model, sending normalized client events and yielding normalized server events. | [connect-realtime.md](./connect-realtime.md) |
 | Realtime | Realtime is an experimental feature. | [realtime.md](./realtime.md) |
 | Speech | The AI SDK provides the `generateSpeech` function to generate speech from text using a speech model. | [speech.md](./speech.md) |
 | experimental_streamSpeech | Streams speech audio from text, or from an array or stream of text deltas and text parts, using a speech model with streaming support. | [stream-speech.md](./stream-speech.md) |

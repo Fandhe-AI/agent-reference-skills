@@ -26,7 +26,7 @@ For continuous **OpenAI Live** conversations, use an application-owned WebSocket
 
 ### Server-owned connections
 
-A trusted server can own the WebSocket instead of minting a browser token. Check `model.capabilities?.connections` for `server-websocket` and obtain the server-only settings with `await model.getServerWebSocketConfig?.({ intent: 'conversation' })`. OpenAI Realtime, Google, xAI and AI Gateway support this connection, alongside the existing OpenAI Live adapter. Returned headers can contain long-lived credentials; keep the descriptor on your server. The application owns socket lifetime, authorization, buffering, and reconnect policy.
+A trusted server can own the WebSocket instead of minting a browser token. Check `model.capabilities?.connections` for `server-websocket` and obtain the server-only settings with `await model.getServerWebSocketConfig?.({ intent: 'conversation' })`. OpenAI Realtime, Google, xAI, Meta and AI Gateway support this connection, alongside the existing OpenAI Live adapter. Returned headers can contain long-lived credentials; keep the descriptor on your server. The application owns socket lifetime, authorization, buffering, and reconnect policy.
 
 ```ts
 import { openai } from '@ai-sdk/openai';
@@ -43,7 +43,38 @@ const socket = new WebSocket(url, protocols, { headers });
 
 Feed incoming JSON to a fresh `model.createServerEventParser()` when the model provides it, using one parser for each connection and discarding it on disconnect. Stateless models can use `model.parseServerEvent(raw)` directly. Serialize outgoing normalized events with `await model.serializeClientEvent(event, options)`. Use the same `intent` when building a session configuration with `model.buildSessionConfig(config, options)`. A complete Node example is `examples/ai-functions/src/realtime/openai/server.ts` in the `vercel/ai` repository.
 
-The default intent is `conversation`. OpenAI Realtime also supports `transcription`, which selects its dedicated endpoint and session shape. Set `inputAudioTranscription.model` explicitly when the factory model is a conversation model; otherwise the factory model ID is used for transcription. Instructions, voice, tools and output settings are rejected in transcription sessions. Google, xAI, AI Gateway and OpenAI Live reject a non-conversation intent. Google Live translation remains a session provider option, rather than a connection intent.
+To skip the wiring, use [`experimental_connectRealtime`](./connect-realtime.md). It opens the socket, sends the startup event, and gives you `send()` plus an async iterable of normalized events:
+
+```ts
+import { openai } from '@ai-sdk/openai';
+import { experimental_connectRealtime as connectRealtime } from 'ai';
+import { WebSocket } from 'ws';
+
+const session = await connectRealtime({
+  model: openai.experimental_realtime('gpt-realtime-2.1', { api: 'realtime' }),
+  sessionConfig: { instructions: 'Be concise.', outputModalities: ['text'] },
+  webSocket: WebSocket,
+});
+
+await session.send({
+  type: 'conversation-item-create',
+  item: { type: 'text-message', role: 'user', text: 'Hello!' },
+});
+
+await session.send({
+  type: 'response-create',
+  options: { modalities: ['text'] },
+});
+
+for await (const event of session.events) {
+  if (event.type === 'text-delta') process.stdout.write(event.delta);
+  if (event.type === 'response-done') await session.close();
+}
+```
+
+Omit `sessionConfig` to start with provider defaults. If you send your own `session-update` or `session-start` to start the session, set `sessionConfig: false` to skip automatic startup.
+
+The default intent is `conversation`. OpenAI Realtime also supports `transcription`, which selects its dedicated endpoint and session shape. Set `inputAudioTranscription.model` explicitly when the factory model is a conversation model; otherwise the factory model ID is used for transcription. Instructions, voice, tools and output settings are rejected in transcription sessions. Google, xAI, Meta, AI Gateway and OpenAI Live reject a non-conversation intent. Google Live translation remains a session provider option, rather than a connection intent.
 
 #### Usage snapshots
 
@@ -194,6 +225,20 @@ export default function RealtimePage() {
 
 Keep model and session configuration objects stable across renders. Use module scope as above, or `useMemo` when configuration depends on props. Replacing either object replaces the hook's session.
 
+### Video Input
+
+Models that accept realtime video take still frames from a camera or screen share alongside audio. Send each frame as a base64-encoded image with the `input-video-append` client event:
+
+```ts
+await realtime.sendEvent({
+  type: 'input-video-append',
+  frame: jpegBase64, // one still frame, without a data: URL prefix
+  mediaType: 'image/jpeg',
+});
+```
+
+The provider decides the frame rate and image formats it accepts (Google Live models take about one JPEG frame per second). Providers without video input either drop frames (OpenAI and xAI) or reject them with an `UnsupportedFunctionalityError`.
+
 ### Tool Calling
 
 Realtime tool execution is client-driven. The provider sends tool calls over the WebSocket, and your application handles them with `onToolCall`. If the result is available immediately, return it from `onToolCall`. The SDK sends it back to the provider as tool output.
@@ -303,7 +348,7 @@ Mistral voice agents use `mistral.experimental_realtime('mistral-small-latest')`
 - Experimental: realtime (`experimental_realtime`, `experimental_useRealtime`, `experimental_getRealtimeToolDefinitions`) may change in patch releases.
 - This page covers realtime through AI SDK provider packages and AI Gateway, not the raw provider realtime APIs. For the raw OpenAI Realtime API (WebRTC / WebSocket / SIP) see openai-realtime-audio and openai-api-core; for AI Gateway platform settings see vercel.
 - Model IDs here (`gpt-realtime`, `gpt-realtime-2.1`, `openai/gpt-realtime-2`, `gemini-3.1-flash-live-preview`, `grok-voice-latest`, `mistral-small-latest`) are copied verbatim from the official page as of ai 7.0.173.
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/realtime (ai@7.1.4, retrieved 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/realtime (ai@7.1.19, retrieved 2026-12-24)
 
 ## Related
 

@@ -125,7 +125,7 @@ String model IDs resolve through the global provider (AI Gateway by default). AI
 
 Deepgram Nova and Flux models support streaming through `deepgram.transcription('nova-3')` and `deepgram.transcription('flux-general-en')`; see the Deepgram provider page (streaming transcription section) for audio formats and provider options.
 
-OpenAI streaming transcription uses `openai.transcription('gpt-realtime-whisper')`. Cartesia uses `cartesia.transcription('ink-2')` for streaming-only Ink 2 transcription. ElevenLabs uses `elevenLabs.transcription('scribe_v2_realtime')` for Scribe v2 Realtime. Azure uses `azure.transcription('mai-transcribe-2-streaming')` for streaming-only MAI-Transcribe-2-Streaming. xAI uses the same `xai.transcription()` model for request/response and streaming transcription; `streamTranscription` selects the provider's WebSocket STT transport.
+OpenAI streaming transcription uses `openai.transcription('gpt-realtime-whisper')`. Cartesia uses `cartesia.transcription('ink-2')` for streaming-only Ink 2 transcription. ElevenLabs uses `elevenLabs.transcription('scribe_v3_live')` for Scribe v3 Live. Azure uses `azure.transcription('mai-transcribe-2-streaming')` for streaming-only MAI-Transcribe-2-Streaming. xAI uses the same `xai.transcription()` model for request/response and streaming transcription; `streamTranscription` selects the provider's WebSocket STT transport.
 
 ```ts
 import { xai } from '@ai-sdk/xai';
@@ -274,12 +274,15 @@ A small subset of the transcription models supported by the AI SDK providers (se
 | ElevenLabs | `scribe_v1` |
 | ElevenLabs | `scribe_v1_experimental` |
 | ElevenLabs | `scribe_v2` |
+| ElevenLabs | `scribe_v3` |
 | ElevenLabs (streaming) | `scribe_v2_realtime` |
+| ElevenLabs (streaming) | `scribe_v3_live` |
 | Groq | `whisper-large-v3-turbo` |
 | Groq | `whisper-large-v3` |
 | Mistral | `voxtral-mini-transcribe-3-0` |
 | Mistral | `voxtral-small-transcribe-3-0` |
 | Azure OpenAI | `whisper-1` |
+| Azure Speech | `mai-transcribe-2.5` |
 | Azure Speech | `mai-transcribe-2` |
 | Azure Speech | `mai-transcribe-1.5` |
 | Azure MAI | `mai-transcribe-2-streaming` |
@@ -309,12 +312,13 @@ A small subset of the transcription models supported by the AI SDK providers (se
 | Fish Audio | `transcribe-1` |
 | Cohere | `cohere-transcribe-2.0` |
 | Cohere | `cohere-transcribe-2.0-nano` |
+| Inworld | `inworld/inworld-stt-1` |
 
 ### General notes
 
 - Stability: `transcribe` and `streamTranscription` have no `experimental_` prefix as of 7.1; the streaming telemetry callbacks (`experimental_onStreamTranscriptionStart` / `experimental_onStreamTranscriptionEnd`) are still experimental.
 - Rename (7.1): `experimental_streamTranscribe` was renamed `streamTranscription`; the old name remains exported as a deprecated alias (confirmed in the ai@7.1.4 `.d.ts`).
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/transcription (ai@7.1.4, retrieved 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/transcription (ai@7.1.19, retrieved 2026-12-24)
 - This page covers the AI SDK function via provider packages, not the raw provider speech APIs. For OpenAI realtime / STT / TTS raw APIs see openai-realtime-audio and openai-api-core.
 
 ## Related
