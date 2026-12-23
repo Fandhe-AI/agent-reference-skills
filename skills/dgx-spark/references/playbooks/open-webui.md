@@ -51,4 +51,4 @@ docker volume rm open-webui open-webui-ollama
 ## Related
 
 - [Ollama](./ollama.md)
-- [Set Up Local Network Access](./connect-to-your-spark.md)
+- [Connect Remotely to Your AI Compute](./connect-to-your-spark.md)

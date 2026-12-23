@@ -31,5 +31,5 @@ ssh -L 11000:localhost:11000 -L <ASSIGNED_PORT>:localhost:<ASSIGNED_PORT> <USERN
 
 ## Related
 
-- [Set Up Local Network Access](./connect-to-your-spark.md)
+- [Connect Remotely to Your AI Compute](./connect-to-your-spark.md)
 - [CUDA-X Data Science](./cuda-x-data-science.md)

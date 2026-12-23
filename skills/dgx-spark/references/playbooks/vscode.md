@@ -16,5 +16,5 @@ sudo apt install ./code_arm64.deb
 
 ## Related
 
-- [Set Up Local Network Access](./connect-to-your-spark.md)
+- [Connect Remotely to Your AI Compute](./connect-to-your-spark.md)
 - [Vibe Coding in VS Code](./vibe-coding.md)

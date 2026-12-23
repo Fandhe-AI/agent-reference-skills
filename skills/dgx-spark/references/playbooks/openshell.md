@@ -58,4 +58,4 @@ openshell sandbox create \
 - [OpenClaw](./openclaw.md)
 - [NemoClaw](./nemoclaw.md)
 - [vLLM for Inference](./vllm.md)
-- [Set Up Local Network Access](./connect-to-your-spark.md)
+- [Connect Remotely to Your AI Compute](./connect-to-your-spark.md)

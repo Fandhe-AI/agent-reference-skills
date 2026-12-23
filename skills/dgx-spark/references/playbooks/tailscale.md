@@ -28,5 +28,5 @@ sudo tailscale up
 
 ## Related
 
-- [Set Up Local Network Access](./connect-to-your-spark.md)
+- [Connect Remotely to Your AI Compute](./connect-to-your-spark.md)
 - [Register DGX Spark to Brev](./register-to-brev.md)
