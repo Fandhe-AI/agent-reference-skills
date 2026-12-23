@@ -280,7 +280,7 @@ const run = await agent.send("Refactor the utils module", {
 ## Notes
 
 - The final assistant text is on `result.result` as a string; there is no `text`, `message`, `messages`, or `content` field. Use `run.conversation()` for the per-step transcript.
-- Cancel is supported on running local and cloud runs and is a no-op if the run already finished. Status moves to `"cancelled"`, in-flight tool calls stop, partial output stays on the Run object.
+- Cancel is supported on running local and cloud runs and is a no-op if the run already finished. Status moves to `"cancelled"`, in-flight tool calls stop, partial output stays on the Run object. On a local agent, cancelling a run doesn't stop the [background commands](./background-commands.md) it started.
 - `run.steer(text)` injects a message into the already-running turn. `complete_delivered` means the turn has the message; `revert_to_followup` means deliver it with `agent.send()` after the run. Local runs only: cloud runs and detached local handles expose `steer` but always resolve `revert_to_followup`. Steering works while a foreground subagent is running (the subagent moves to the background). `steer` is optional on `Run` and isn't a `RunOperation`; check `run.steer` before calling it.
 - `run.usage` / `result.usage` are cumulative across turns and `undefined` when no turn reported usage. Per-turn numbers arrive as the `usage` stream event. Token counts say nothing about cost; use `agent.getUsage()` for billed usage.
 - `requestId` is a platform-generated UUID per `agent.send()`; it round-trips through the in-memory, SQLite, and JSONL local stores and is set on cloud runs when the backend returns one.
@@ -288,7 +288,7 @@ const run = await agent.send("Refactor the utils module", {
 - Per-run `cloud.envVars` are removed from the VM when the run finishes. A run-scoped variable with the same name as an agent-scoped one wins for that run only. They work on the first send too (not persisted on the agent), are encrypted at rest, names can't start with `CURSOR_`, and are not available for agents running against public repositories. For local agents, set variables on the process before calling `send()`.
 - Conversation mode: set `mode` on `Agent.create()` to seed the first run; on follow-ups omit it to keep the current mode.
 - `onDelta` / `onStep` callbacks are awaited before the next update is processed, so you can apply backpressure.
-- Source: https://docs.grok.com/build/agents-window/sdk/typescript (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/sdk/typescript (retrieved 2026-12-24)
 
 ## Related
 

@@ -34,10 +34,10 @@ grok inspect
 
 - Load order: global rules in `~/.grok/`, then every directory from the repo root down to the working directory; deeper files win on conflicts.
 - Within each directory Grok reads `AGENTS.md`, `Agents.md`, `AGENT.md`, `CLAUDE.md`, `Claude.md`, `CLAUDE.local.md`, plus every `*.md` in `.grok/rules/`. Files ignored by `.gitignore` are skipped.
-- `.cursor/rules/` `.mdc` files are not loaded by the Terminal UI; copy them to `.grok/rules/` as `*.md` or move them into an `AGENTS.md`.
+- The Terminal UI also loads `.mdc` rules sitting directly in `.cursor/rules/` (not in subfolders): `alwaysApply: true` in full, `globs` or `description` as a pointer to the file.
 - `--system-prompt-override` replaces the system prompt entirely; `--rules` appends.
 - Grok Build rules are separate from Claude Code memory, OpenAI Codex `AGENTS.md` handling, and OpenCode instructions, although it also reads `CLAUDE.md` for compatibility.
-- Source: https://docs.grok.com/build/features/project-rules (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/features/project-rules (retrieved 2026-12-24)
 
 ## Related
 

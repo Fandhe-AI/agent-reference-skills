@@ -34,8 +34,8 @@ Costs:
 | --- | --- |
 | 0 | Get Rate Limit. Status only; does not consume points. |
 | 1 | Most read endpoints, plus Create Installation Access Token |
-| 5 | Ordinary writes, plus these heavier reads: Get Commit, List Commit Files, List Comparison Files, List Pull Request Files, Get Repo Tarball, Grep Contents, and Search Pull Requests |
-| 10 | Create App, Create Repo, Create Commit From Files, Merge Pull Request, Prepare Pull Request Merge Ref, Get Pull Request Mergeability, Replace Inbound IP Allowlist Entries, and Transition Repo Mirror |
+| 5 | Ordinary writes, plus these heavier reads: Get Commit, List Commit Files, List Comparison Files, List Pull Request Files, Batch Get Pull Requests, Get Repo Tarball, Grep Contents, and Search Pull Requests |
+| 10 | Create App, Create Repo, Create Commit From Files, Merge Pull Request, Prepare Pull Request Merge Ref, Get Pull Request Mergeability, and Transition Repo Mirror |
 
 Response headers (charged responses and Get Rate Limit):
 
@@ -54,7 +54,7 @@ Response headers (charged responses and Get Rate Limit):
 - On `429`, `Retry-After` is the seconds left in the window plus one, from `2` to `60` (`60` when Origin can't read the window). Use backoff with jitter when callers share one installation token.
 - Git over HTTPS meters a separate budget with `X-RateLimit-Resource` set to `git`.
 - Grok Build can raise per-app minute budgets for design partners.
-- Source: https://docs.grok.com/build/agents-window/api/origin (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/api/origin (retrieved 2026-12-24)
 
 ## Related
 

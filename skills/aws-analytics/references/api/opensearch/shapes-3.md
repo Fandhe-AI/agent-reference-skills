@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/opensearch/service/2021-01-01/opensearch-2021-01-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/opensearch/service/2021-01-01/opensearch-2021-01-01.json
 ---
 
 # Amazon OpenSearch Service data types (opensearch) (part 3/3)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `opensearch`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/opensearch/service/2021-01-01/opensearch-2021-01-01.json#L9928-L9941 (shape `EnvironmentInfo`, lines 9928-9941 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/opensearch/service/2021-01-01/opensearch-2021-01-01.json#L10376-L10389 (shape `EnvironmentInfo`, lines 10376-10389 of the model file, verbatim):
 
 ```json
     "com.amazonaws.opensearch#EnvironmentInfo": {
@@ -248,6 +248,230 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `AvailabilityZoneInformation` | list<[AvailabilityZoneInfo](shapes-3.md#availabilityzoneinfo)> | no |  | A list of `AvailabilityZoneInfo` for the domain. |
+
+### IngestionInitialScan
+
+- Kind: enum
+- Specifies whether an ingestion stream scans the objects that already exist in an Amazon S3 bucket before it begins processing Amazon S3 event notifications.
+
+| Value | Description |
+|---|---|
+| `ENABLED` |  |
+| `DISABLED` |  |
+
+### IngestionIssue
+
+- Kind: structure
+- An issue that affects an ingestion job or ingestion stream. An issue is either a reason that the ingestion reached a terminal failure state or an active alert about an operational problem.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Code` | [IngestionIssueCode](shapes-3.md#ingestionissuecode) | no |  | The code that identifies the issue. |
+| `Message` | string | no |  | A description of the issue. |
+
+### IngestionIssueCode
+
+- Kind: enum
+- The code that identifies an ingestion issue.
+
+| Value | Description |
+|---|---|
+| `SOURCE_ACCESS_DENIED` |  |
+| `SOURCE_RESOURCE_NOT_FOUND` |  |
+| `DESTINATION_ACCESS_DENIED` |  |
+| `DESTINATION_RESOURCE_NOT_FOUND` |  |
+| `INTERNAL_SERVER_ERROR` |  |
+
+### IngestionJobDetail
+
+- Kind: structure
+- Details about an ingestion job.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `IngestionJobId` | string | no | length 20..64; pattern `^[a-z0-9]+$` | The unique identifier of the ingestion job. |
+| `Arn` | string | no | length 20..2048; pattern `^arn:aws[a-z-]*:es:[a-z0-9-]+:[0-9]{12}:domain/[a-z][a-z0-9-]{2,27}/ingestion-job/[a-z0-9]{20,64}$` | The Amazon Resource Name (ARN) of the ingestion job. |
+| `DomainArn` | string | no | length 1..512; pattern `^arn:aws[a-z\-]*:[a-z]+:[a-z0-9\-]+:[0-9]+:domain\/[a-z0-9\-]+$` | The Amazon Resource Name (ARN) of the domain that the ingestion job belongs to. |
+| `DomainName` | string | no | length 3..28; pattern `^[a-z][a-z0-9\-]+$` | The name of the domain that the ingestion job belongs to. |
+| `IngestionJobName` | string | no | length 3..32; pattern `^[a-z][a-z0-9-]*$` | The name of the ingestion job. |
+| `IndexName` | string | no | length 1..255; pattern `^([a-z0-9][a-z0-9._-]*\|\.[a-z0-9_-][a-z0-9._-]*\|\.\.[a-z0-9._-]+)$` | The name of the index that documents are ingested into. |
+| `FailureIndexName` | string | no | length 1..255; pattern `^([a-z0-9][a-z0-9._-]*\|\.[a-z0-9_-][a-z0-9._-]*\|\.\.[a-z0-9._-]+)$` | The name of the index where documents that fail to be ingested are recorded. |
+| `Source` | [IngestionJobSource](shapes-3.md#ingestionjobsource) | no |  | The Amazon S3 source that the ingestion job ingests data from. |
+| `Status` | [IngestionJobStatus](shapes-3.md#ingestionjobstatus) | no |  | The current lifecycle status of the ingestion job can be one of the following values:<br>- `CREATING` - The ingestion job is being created.<br>- `ACTIVE` - The ingestion job is running.<br>- `COMPLETED` - The ingestion job finished processing the source.<br>- `CANCELLING` - The ingestion job is being cancelled.<br>- `CANCELLED` - The ingestion job was cancelled.<br>- `FAILED` - The ingestion job stopped because of an error. For details, see `FailureReasons`.<br>- `CREATE_FAILED` - The ingestion job could not be created.<br>- `CANCEL_FAILED` - The ingestion job could not be cancelled. |
+| `CreatedAt` | timestamp | no |  | The date and time when the ingestion job was created. |
+| `UpdatedAt` | timestamp | no |  | The date and time when the ingestion job was last updated. |
+| `State` | [IngestionState](shapes-3.md#ingestionstate) | no |  | The current processing state of the ingestion job can be one of the following values:<br>- `STARTING` - The ingestion job is preparing to process the source.<br>- `SCANNING` - The ingestion job is listing objects in the Amazon S3 source.<br>- `INGESTION_IN_PROGRESS` - The ingestion job is indexing documents.<br>- `INGESTION_COMPLETE` - The ingestion job finished indexing all discovered objects.<br>- `STOPPED` - Processing stopped, for example because the job was cancelled.<br>- `FAILED` - Processing stopped because of an error. |
+| `Statistics` | [IngestionStatistics](shapes-3.md#ingestionstatistics) | no |  | Processing statistics for the ingestion job, such as the number of Amazon S3 objects discovered, ingested, and failed. |
+| `FailureReasons` | list<[IngestionIssue](shapes-3.md#ingestionissue)> | no | length 0..10 | The reasons that the ingestion job reached a terminal failure state, if applicable. |
+| `ActiveAlerts` | list<[IngestionIssue](shapes-3.md#ingestionissue)> | no | length 0..10 | Active alerts about operational issues that currently affect the ingestion job. Alerts are cleared when the issue is resolved. |
+
+### IngestionJobS3Source
+
+- Kind: structure
+- The Amazon S3 source configuration for an ingestion job.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Bucket` | string | yes | length 3..2048; pattern `^(arn:[a-z0-9\-]+:s3:::[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]\|[a-z0-9][a-z0-9.-]{1,61}[a-z0-9])$` | The name or Amazon Resource Name (ARN) of the Amazon S3 bucket to ingest data from. |
+| `BucketOwnerAccountId` | string | no | length 12..12; pattern `^[0-9]{12}$` | The Amazon Web Services account ID that owns the Amazon S3 bucket. |
+| `KeyPrefix` | string | no | length 0..1024 | A key prefix that limits ingestion to objects in the Amazon S3 bucket whose keys begin with the prefix. |
+
+### IngestionJobSource
+
+- Kind: structure
+- The source that an ingestion job ingests data from.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `S3` | [IngestionJobS3Source](shapes-3.md#ingestionjobs3source) | yes |  | The Amazon S3 source configuration for the ingestion job. |
+
+### IngestionJobStatus
+
+- Kind: enum
+- The lifecycle status of an ingestion job.
+
+| Value | Description |
+|---|---|
+| `CREATING` |  |
+| `ACTIVE` |  |
+| `COMPLETED` |  |
+| `CANCELLING` |  |
+| `CANCELLED` |  |
+| `FAILED` |  |
+| `CREATE_FAILED` |  |
+| `CANCEL_FAILED` |  |
+
+### IngestionJobSummary
+
+- Kind: structure
+- Summary information about an ingestion job.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `IngestionJobId` | string | no | length 20..64; pattern `^[a-z0-9]+$` | The unique identifier of the ingestion job. |
+| `Arn` | string | no | length 20..2048; pattern `^arn:aws[a-z-]*:es:[a-z0-9-]+:[0-9]{12}:domain/[a-z][a-z0-9-]{2,27}/ingestion-job/[a-z0-9]{20,64}$` | The Amazon Resource Name (ARN) of the ingestion job. |
+| `IngestionJobName` | string | no | length 3..32; pattern `^[a-z][a-z0-9-]*$` | The name of the ingestion job. |
+| `IndexName` | string | no | length 1..255; pattern `^([a-z0-9][a-z0-9._-]*\|\.[a-z0-9_-][a-z0-9._-]*\|\.\.[a-z0-9._-]+)$` | The name of the index that documents are ingested into. |
+| `Status` | [IngestionJobStatus](shapes-3.md#ingestionjobstatus) | no |  | The current lifecycle status of the ingestion job. |
+| `CreatedAt` | timestamp | no |  | The date and time when the ingestion job was created. |
+| `UpdatedAt` | timestamp | no |  | The date and time when the ingestion job was last updated. |
+
+### IngestionS3Statistics
+
+- Kind: structure
+- Processing statistics for the Amazon S3 objects in an ingestion source.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ObjectsDiscovered` | long | no |  | The number of Amazon S3 objects discovered for ingestion. |
+| `ObjectsIngested` | long | no |  | The number of Amazon S3 objects successfully ingested. |
+| `ObjectsFailed` | long | no |  | The number of Amazon S3 objects that failed to be ingested. |
+
+### IngestionState
+
+- Kind: enum
+- The processing state of an ingestion job or ingestion stream.
+
+| Value | Description |
+|---|---|
+| `STARTING` |  |
+| `SCANNING` |  |
+| `INGESTION_IN_PROGRESS` |  |
+| `INGESTION_COMPLETE` |  |
+| `STOPPED` |  |
+| `FAILED` |  |
+
+### IngestionStatistics
+
+- Kind: structure
+- Processing statistics for an ingestion job or ingestion stream.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `S3` | [IngestionS3Statistics](shapes-3.md#ingestions3statistics) | no |  | Processing statistics for the Amazon S3 source. |
+
+### IngestionStreamBucketConfig
+
+- Kind: structure
+- The configuration for an Amazon S3 bucket that an ingestion stream ingests data from.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Bucket` | string | yes | length 3..2048; pattern `^(arn:[a-z0-9\-]+:s3:::[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]\|[a-z0-9][a-z0-9.-]{1,61}[a-z0-9])$` | The name or Amazon Resource Name (ARN) of the Amazon S3 bucket to ingest data from. |
+| `BucketOwnerAccountId` | string | no | length 12..12; pattern `^[0-9]{12}$` | The Amazon Web Services account ID that owns the Amazon S3 bucket. If omitted, the bucket is assumed to be owned by the same account as the one in `SqsArn`. For cross-account buckets, you must set this value to the account ID of the bucket owner. |
+| `InitialScan` | [IngestionInitialScan](shapes-3.md#ingestioninitialscan) | no |  | Specifies whether to perform a one-time scan of the objects that already exist in the bucket before the stream begins processing Amazon S3 event notifications. If `DISABLED`, only new objects are ingested. |
+
+### IngestionStreamDetail
+
+- Kind: structure
+- Details about an ingestion stream.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `IngestionStreamId` | string | no | length 20..64; pattern `^[a-z0-9]+$` | The unique identifier of the ingestion stream. |
+| `Arn` | string | no | length 20..2048; pattern `^arn:aws[a-z-]*:es:[a-z0-9-]+:[0-9]{12}:domain/[a-z][a-z0-9-]{2,27}/ingestion-stream/[a-z0-9]{20,64}$` | The Amazon Resource Name (ARN) of the ingestion stream. |
+| `DomainArn` | string | no | length 1..512; pattern `^arn:aws[a-z\-]*:[a-z]+:[a-z0-9\-]+:[0-9]+:domain\/[a-z0-9\-]+$` | The Amazon Resource Name (ARN) of the domain that the ingestion stream belongs to. |
+| `DomainName` | string | no | length 3..28; pattern `^[a-z][a-z0-9\-]+$` | The name of the domain that the ingestion stream belongs to. |
+| `IngestionStreamName` | string | no | length 3..32; pattern `^[a-z][a-z0-9-]*$` | The name of the ingestion stream. |
+| `IndexName` | string | no | length 1..255; pattern `^([a-z0-9][a-z0-9._-]*\|\.[a-z0-9_-][a-z0-9._-]*\|\.\.[a-z0-9._-]+)$` | The name of the index that documents are ingested into. |
+| `FailureIndexName` | string | no | length 1..255; pattern `^([a-z0-9][a-z0-9._-]*\|\.[a-z0-9_-][a-z0-9._-]*\|\.\.[a-z0-9._-]+)$` | The name of the index where documents that fail to be ingested are recorded. |
+| `Source` | [IngestionStreamSource](shapes-3.md#ingestionstreamsource) | no |  | The Amazon S3 source that the ingestion stream ingests data from. |
+| `RoleArn` | string | no | length 20..2048; pattern `^arn:aws[a-z-]*:iam::\d{12}:role/.+$` | The Amazon Resource Name (ARN) of the IAM role that OpenSearch Service assumes to read data from the source. |
+| `Status` | [IngestionStreamStatus](shapes-3.md#ingestionstreamstatus) | no |  | The current lifecycle status of the ingestion stream can be one of the following values:<br>- `CREATING` - The ingestion stream is being created.<br>- `ACTIVE` - The ingestion stream is running.<br>- `DELETING` - The ingestion stream is being deleted.<br>- `DELETED` - The ingestion stream was deleted.<br>- `CREATE_FAILED` - The ingestion stream could not be created.<br>- `DELETE_FAILED` - The ingestion stream could not be deleted. |
+| `CreatedAt` | timestamp | no |  | The date and time when the ingestion stream was created. |
+| `UpdatedAt` | timestamp | no |  | The date and time when the ingestion stream was last updated. |
+| `State` | [IngestionState](shapes-3.md#ingestionstate) | no |  | The current processing state of the ingestion stream can be one of the following values:<br>- `STARTING` - The ingestion stream is preparing to process the source.<br>- `SCANNING` - The ingestion stream is scanning existing objects in a bucket that has `InitialScan` enabled.<br>- `INGESTION_IN_PROGRESS` - The ingestion stream is indexing documents.<br>- `INGESTION_COMPLETE` - The ingestion stream finished indexing all objects received so far.<br>- `STOPPED` - Processing stopped, for example because the stream was deleted.<br>- `FAILED` - Processing stopped because of an error. |
+| `Statistics` | [IngestionStatistics](shapes-3.md#ingestionstatistics) | no |  | Processing statistics for the ingestion stream, such as the number of Amazon S3 objects discovered, ingested, and failed. |
+| `FailureReasons` | list<[IngestionIssue](shapes-3.md#ingestionissue)> | no | length 0..10 | The reasons that the ingestion stream reached a terminal failure state, if applicable. |
+| `ActiveAlerts` | list<[IngestionIssue](shapes-3.md#ingestionissue)> | no | length 0..10 | Active alerts about operational issues that currently affect the ingestion stream. Alerts are cleared when the issue is resolved. |
+
+### IngestionStreamS3Source
+
+- Kind: structure
+- The Amazon S3 source configuration for an ingestion stream.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `SqsArn` | string | yes | length 1..2048; pattern `^arn:aws[a-z-]*:sqs:[a-z0-9-]+:\d{12}:.+$` | The Amazon Resource Name (ARN) of the Amazon SQS queue that receives Amazon S3 event notifications for the source buckets. |
+| `Buckets` | list<[IngestionStreamBucketConfig](shapes-3.md#ingestionstreambucketconfig)> | no | length 0..5 | The configuration for each Amazon S3 bucket that the ingestion stream ingests data from. You can specify up to 5 buckets. |
+
+### IngestionStreamSource
+
+- Kind: structure
+- The source that an ingestion stream ingests data from.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `S3` | [IngestionStreamS3Source](shapes-3.md#ingestionstreams3source) | yes |  | The Amazon S3 source configuration for the ingestion stream. |
+
+### IngestionStreamStatus
+
+- Kind: enum
+- The lifecycle status of an ingestion stream.
+
+| Value | Description |
+|---|---|
+| `CREATING` |  |
+| `ACTIVE` |  |
+| `DELETING` |  |
+| `DELETED` |  |
+| `CREATE_FAILED` |  |
+| `DELETE_FAILED` |  |
+
+### IngestionStreamSummary
+
+- Kind: structure
+- Summary information about an ingestion stream.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `IngestionStreamId` | string | no | length 20..64; pattern `^[a-z0-9]+$` | The unique identifier of the ingestion stream. |
+| `Arn` | string | no | length 20..2048; pattern `^arn:aws[a-z-]*:es:[a-z0-9-]+:[0-9]{12}:domain/[a-z][a-z0-9-]{2,27}/ingestion-stream/[a-z0-9]{20,64}$` | The Amazon Resource Name (ARN) of the ingestion stream. |
+| `IngestionStreamName` | string | no | length 3..32; pattern `^[a-z][a-z0-9-]*$` | The name of the ingestion stream. |
+| `IndexName` | string | no | length 1..255; pattern `^([a-z0-9][a-z0-9._-]*\|\.[a-z0-9_-][a-z0-9._-]*\|\.\.[a-z0-9._-]+)$` | The name of the index that documents are ingested into. |
+| `Status` | [IngestionStreamStatus](shapes-3.md#ingestionstreamstatus) | no |  | The current lifecycle status of the ingestion stream. |
+| `CreatedAt` | timestamp | no |  | The date and time when the ingestion stream was created. |
+| `UpdatedAt` | timestamp | no |  | The date and time when the ingestion stream was last updated. |
 
 ### OffPeakWindow
 
@@ -570,7 +794,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/opensearch/service/2021-01-01/opensearch-2021-01-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/opensearch/service/2021-01-01/opensearch-2021-01-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `DomainConfig`: the model description of `SnapshotOptions` says "DEPRECATED. Container for parameters required to configure automated snapshots of domain indexes.".
 - Deprecated: members of the data type `DomainStatus`: the model description of `SnapshotOptions` says "DEPRECATED. Container for parameters required to configure automated snapshots of domain indexes.".
 

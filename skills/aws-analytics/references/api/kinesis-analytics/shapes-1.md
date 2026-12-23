@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/kinesis-analytics/service/2015-08-14/kinesis-analytics-2015-08-14.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/kinesis-analytics/service/2015-08-14/kinesis-analytics-2015-08-14.json
 ---
 
 # Amazon Kinesis Analytics data types (kinesis-analytics)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `kinesis-analytics`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/kinesis-analytics/service/2015-08-14/kinesis-analytics-2015-08-14.json#L3929-L3940 (shape `ResourceProvisionedThroughputExceededException`, lines 3929-3940 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/kinesis-analytics/service/2015-08-14/kinesis-analytics-2015-08-14.json#L3929-L3940 (shape `ResourceProvisionedThroughputExceededException`, lines 3929-3940 of the model file, verbatim):
 
 ```json
     "com.amazonaws.kinesisanalytics#ResourceProvisionedThroughputExceededException": {
@@ -748,7 +748,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/kinesis-analytics/service/2015-08-14/kinesis-analytics-2015-08-14.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/kinesis-analytics/service/2015-08-14/kinesis-analytics-2015-08-14.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

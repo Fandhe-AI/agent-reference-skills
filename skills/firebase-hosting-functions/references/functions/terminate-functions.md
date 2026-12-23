@@ -48,7 +48,7 @@ When you return a JavaScript promise to a function, that function keeps running 
 ## Notes
 - The code sample is borrowed from the Realtime Database triggers page.
 - Omitted: the sample on this page uses the pre-1.0 `onWrite(event => event.data.ref...)` signature, which does not work with current SDKs.
-- If a background function does not return a promise (or a value), the instance can shut down before the work completes.
+- If a background function does not return a promise that settles after its asynchronous work, the instance can shut down before the work completes.
 - Adapted: the uppercase sample exits when `original` is missing or not a string, because any client with write access can store another type and `toUpperCase()` would throw.
 - Source: https://firebase.google.com/docs/functions/terminate-functions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
