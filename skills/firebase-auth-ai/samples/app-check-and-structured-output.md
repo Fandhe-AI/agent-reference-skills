@@ -8,6 +8,8 @@ Initialize App Check before you call Gemini from a web app, then request JSON th
 
 ## Initialize App Check
 
+Snippet taken from <https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider>
+
 ```javascript
 import { initializeApp } from "firebase/app";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
@@ -27,6 +29,8 @@ const appCheck = initializeAppCheck(app, {
 ## Request JSON output
 
 This official example has its own initialization. In one app, call `initializeApp` once and use the same app for App Check and `getAI`.
+
+Snippet taken from <https://firebase.google.com/docs/ai-logic/generate-structured-output>
 
 ```javascript
 import { initializeApp } from "firebase/app";

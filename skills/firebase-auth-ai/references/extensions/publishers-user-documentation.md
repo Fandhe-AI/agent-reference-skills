@@ -84,7 +84,7 @@ resources that you use. A paid-tier billing plan is only required if the
 extension uses a service that requires a paid-tier plan, for example calling to
 a Google Cloud API or making outbound network requests to non-Google services.
 All Firebase services offer a no-cost tier of usage.
-[Learn more about Firebase billing.](https://firebase.google.com/pricing.md.txt)
+[Learn more about Firebase billing.](https://firebase.google.com/pricing)
 
 <Applicable info about billing implications for non-Google services, such as:>
 Usage of this extension also requires you to have a <non-Google-service> account.
@@ -122,7 +122,7 @@ For `onCall`:
 ```
 This extension is implemented as an HTTP callable function. To call it from your client app,
 follow the instructions in the
-[callable functions documentation](https://firebase.google.com/docs/functions/callable.md.txt#call_the_function).
+[callable functions documentation](https://firebase.google.com/docs/functions/callable#call_the_function).
 The name of the function to call is **`${function:yourFunction.name}`**,
 and its region is **`${function:yourFunction.location}`**.
 ```

@@ -30,9 +30,12 @@ params:
         value: "false"
 ```
 
-Adapted (not in the official docs): the string value is compared, `runtime` is replaced by `getExtensions().runtime()`, and indentation is restored.
+Adapted (not in the official docs): the imports are added, the string value is compared, `runtime` is replaced by `getExtensions().runtime()`, and indentation is restored.
 
 ```javascript
+import * as functions from "firebase-functions/v1";
+import { getExtensions } from "firebase-admin/extensions";
+
 export const myTaskFunction = functions.tasks.taskQueue()
   .onDispatch(async () => {
     if (process.env.DO_BACKFILL !== "true") {
@@ -67,11 +70,15 @@ Register it under `lifecycleEvents` for any of `onInstall`, `onUpdate`, `onConfi
 
 If the work does not fit in one invocation, split it and enqueue the next subtask with the Admin SDK's [`TaskQueue.enqueue()`](https://firebase.google.com/docs/reference/admin/node/firebase-admin.functions.taskqueue#taskqueueenqueue). Declare the function as above.
 
-Adapted (not in the official docs): `exports.backfilldata` is written as `export const backfilldata`, and `.orderBy(FieldPath.documentId()).offset(offset)` replaces `.startAt(offset)`.
+Adapted (not in the official docs): `exports.backfilldata` is written as `export const backfilldata`, the `functions` import and `DOCS_PER_BACKFILL` are added, and `.orderBy(FieldPath.documentId()).offset(offset)` replaces `.startAt(offset)`.
 
 ```javascript
 import { FieldPath, getFirestore } from "firebase-admin/firestore";
 import { getFunctions } from "firebase-admin/functions";
+import * as functions from "firebase-functions/v1";
+
+// Number of documents per invocation; choose a value that fits in the timeout.
+const DOCS_PER_BACKFILL = 200;
 
 export const backfilldata = functions.tasks.taskQueue().onDispatch(async (data) => {
   // When a lifecycle event triggers this function, it doesn't pass any data,
@@ -203,7 +210,7 @@ Do not pass `retryConfig` or `rateLimits` to `taskQueue()` in an extension: they
 - `processingMessage` is set as the processing status in the console when the function is triggered; update or clear it with `setProcessingState()` when done. Users see the status on the extension details page.
 - Report status only once per lifecycle event; in particular, not once per invocation of a split task.
 - **Note:** do not enqueue all subtasks at once for parallel processing. Authorization happens at enqueue time, so tasks late in the queue fail if it has expired when they start. Run them serially.
-- The examples use `functions.tasks` without showing the import, and the long-task example does not import `functions` or define `DOCS_PER_BACKFILL`. Add these.
+- Adapted: the official examples use `functions.tasks`, `getExtensions` and `DOCS_PER_BACKFILL` without importing or defining them. `200` is only a sample value. Call `initializeApp()` from `firebase-admin/app` once before the functions run.
 - Adapted: the parameters page defines option `value` as a string and says to quote it to prevent type conversions. Environment variables are strings, so `!process.env.DO_BACKFILL` is false for `"false"` and the early exit never runs. `firebase-functions` 7.4.1 reads Boolean parameters as `process.env[name] === "true"`.
 - Adapted: `startAt()` takes field values, not a number of documents to skip. Without `orderBy()`, `firebase-admin` 14.7.0 throws "Too many cursor values specified". Firestore still reads and bills the documents that `offset()` skips, so for large collections pass the last document ID and use `startAfter()`.
 - Adapted: the official snippets use an undefined `runtime`, mix `exports.` with `import` (the get-started tutorial uses ES modules), and print some YAML without nesting.

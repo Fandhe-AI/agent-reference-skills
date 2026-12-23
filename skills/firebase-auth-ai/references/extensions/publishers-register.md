@@ -39,5 +39,5 @@ firebase ext:dev:register --project=PROJECT_ID
 ## Related
 
 - [Upload and publish](./publishers-upload-and-publish.md)
-- [Access control for publishers](./publishers-access.md)
+- [Access and IAM roles for extensions](./publishers-access.md)
 - [Migrate for publishers](./publishers-migrate.md)

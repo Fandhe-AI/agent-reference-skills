@@ -8,6 +8,8 @@ Sign a user in with Google on the web, send the ID token to your backend, and ve
 
 ## Create the provider
 
+Snippet taken from <https://firebase.google.com/docs/auth/web/google-signin>
+
 ```javascript
 import { GoogleAuthProvider } from "firebase/auth";
 
@@ -15,6 +17,8 @@ const provider = new GoogleAuthProvider();
 ```
 
 ## Sign in with a pop-up
+
+Snippet taken from <https://firebase.google.com/docs/auth/web/google-signin>
 
 Adapted (not in the official docs): read `error.customData?.email`, so that an error without `customData` does not throw inside the handler.
 
@@ -45,6 +49,8 @@ signInWithPopup(auth, provider)
 
 ## Get the ID token on the client
 
+Snippet taken from <https://firebase.google.com/docs/auth/admin/verify-id-tokens>
+
 Adapted (not in the official docs): replaced the namespaced `firebase.auth().currentUser` with the modular `getAuth().currentUser`.
 
 ```javascript
@@ -60,7 +66,19 @@ getAuth().currentUser.getIdToken(/* forceRefresh */ true).then(function(idToken)
 
 ## Verify the token on the server
 
+`getAuth` here is the Admin SDK function from `firebase-admin/auth`, not the one from `firebase/auth` above. Keep this code on the server.
+
+Snippet taken from <https://firebase.google.com/docs/auth/admin/verify-id-tokens>
+
+Adapted (not in the official docs): the imports and the `initializeApp()` call are added.
+
 ```javascript
+import { initializeApp } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
+
+// Call this once, when the server starts.
+initializeApp();
+
 // idToken comes from the client app
 getAuth()
   .verifyIdToken(idToken)
