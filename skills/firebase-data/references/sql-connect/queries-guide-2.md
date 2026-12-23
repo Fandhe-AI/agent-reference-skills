@@ -180,6 +180,7 @@ query MovieCountByOriginalAspectRatio @auth(level: PUBLIC) {
 ## Notes
 
 - Aggregation runs on the server, so clients can see a total without access to the rows. This only holds if no other operation exposes the rows.
+- The enum examples use the `Movie` table of the enum section in [Schemas](./schemas-guide.md).
 - The product examples have no `@auth`, so only the Admin SDK and the console can run them.
 - Enums support only the `_count` aggregate.
 - Source: https://firebase.google.com/docs/sql-connect/queries-guide (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

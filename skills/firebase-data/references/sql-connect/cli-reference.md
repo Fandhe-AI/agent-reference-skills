@@ -81,7 +81,7 @@ firebase emulators:exec ./your-test-script.sh --only dataconnect --import IMPORT
 | Command | `--force` |
 | --- | --- |
 | `deploy` | Accepts all warnings and breaking changes, and **deletes connectors that do not fit the new schema**. Does not skip SQL migration prompts |
-| `dataconnect:sql:migrate` | Applies required changes without a prompt. With `--non-interactive` also **destructive** ones |
+| `dataconnect:sql:migrate` | Applies all required changes without a prompt, **also destructive ones**. Skips the optional strict changes if `schemaValidation` is not set. Without `--force`, `--non-interactive` stops at a destructive change and changes nothing |
 
 | SQL role | Rights |
 | --- | --- |
@@ -91,12 +91,14 @@ firebase emulators:exec ./your-test-script.sh --only dataconnect --import IMPORT
 
 ## Notes
 
+- **`dataconnect:execute` runs against production** unless `FIREBASE_DATA_CONNECT_EMULATOR_HOST` is set, as in `emulators:exec`. It sends any GraphQL with administrator rights. Read the operation in the file first.
 - Run `dataconnect:sql:diff` before `migrate`, and read the statements.
 - Granting a SQL role is not enough to connect. The account also needs the IAM role `roles/cloudsql.client`.
 - Grant the smallest role. `owner` can change and drop everything in the schema.
 - For an existing database with its own migrations, decline the migration question of `dataconnect:sql:setup`. Only `reader` and `writer` are then created.
 - `deploy` warns about operations with `PUBLIC`, and with the `USER*` levels if they have no `auth.uid` filter.
 - Source: https://github.com/firebase/firebase-tools/blob/v16.0.1/src/commands/dataconnect-execute.ts (`dataconnect:execute`, retrieved 2026-12-23)
+- Source: https://github.com/firebase/firebase-tools/blob/v16.0.1/src/dataconnect/schemaMigration.ts (`dataconnect:sql:migrate --force`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/sql-connect/cli-reference (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

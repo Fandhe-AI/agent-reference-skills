@@ -4,7 +4,7 @@ source: https://firebase.google.com/docs/sql-connect/queries-guide
 
 # Queries: filters and relations
 
-Predefined queries on the generated fields. The examples use the tables of the schema guide.
+Predefined queries on the generated fields. The examples use the tables `Movie`, `User`, `Review`, `Actor`, `MovieActor` and `MovieMetadata` of [Schemas](./schemas-guide.md).
 
 ## Signature / Usage
 

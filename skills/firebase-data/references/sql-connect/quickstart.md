@@ -170,7 +170,7 @@ npm run dev
 
 - A review refers to a user row. Insert the user (`user_insert` or `user_upsert`) before the first `AddReview`, or the foreign key constraint rejects it.
 - `npm i firebase` installs version 13, which `@tanstack-query-firebase/react` 2.1.1 does not accept (`^11.3.0 || ^12.0.0`), so `npm` stops with a peer conflict. Use version 12 until a release supports 13.
-- `dataconnect:execute` runs against production unless the emulator host variable is set. It runs arbitrary GraphQL with administrator rights.
+- `dataconnect:execute` runs against production unless `FIREBASE_DATA_CONNECT_EMULATOR_HOST` is set. It runs arbitrary GraphQL with administrator rights.
 - Creating a Cloud SQL instance can take up to 15 minutes, and it is billed after the trial.
 - `firebase-tools` 16.0.1 needs Node.js 22 or later.
 - In VS Code, the SQL Connect extension runs the emulator and single operations with a click.

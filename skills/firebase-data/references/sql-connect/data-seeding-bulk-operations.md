@@ -144,6 +144,7 @@ const resp = await dc.insertMany("movie" /*table name*/, data);
 
 ## Notes
 
+- `dataconnect:execute` runs against production unless `FIREBASE_DATA_CONNECT_EMULATOR_HOST` is set. See [Firebase CLI](./cli-reference.md).
 - These mutations have no name and no `@auth`. Run them as an administrator, and do not put them in a connector.
 - The users in the nested examples must exist first.
 - Leave out the foreign key of the parent (`movieId`) in nested rows; it is filled in.
@@ -151,6 +152,7 @@ const resp = await dc.insertMany("movie" /*table name*/, data);
 - If the schema has required fields such as `imageUrl`, add them to the data.
 - Source: https://firebase.google.com/docs/reference/sql-connect/gql/mutation (`_insertMany` and `_deleteMany`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/reference/sql-connect/gql/input_object (fields of a join table, retrieved 2026-12-23)
+- Source: https://github.com/firebase/firebase-tools/blob/v16.0.1/src/commands/dataconnect-execute.ts (`dataconnect:execute`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/sql-connect/data-seeding-bulk-operations (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

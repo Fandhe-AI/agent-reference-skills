@@ -153,7 +153,7 @@ $$;
 
 ## Notes
 
-- The examples assume the tables `movie`, `"user"` and `"Reviews"`, the last one named with `@table(name: "Reviews")`.
+- The examples assume the tables `movie`, `"user"` and `"Reviews"`, the last one named with `@table(name: "Reviews")`. The key column of `movie` is `id` here. With the `Movie` type of [Schemas](./schemas-guide.md) it is `movie_id`. The last mutation also needs an `id` column in `"Reviews"`.
 - Results have no static types. Prefer generated fields, or `@view` for read-only reports.
 - Use database names: `UserProfile.userId` is `user_profile.user_id`. Names with capitals, set by `@table(name)` or `@col(name)`, need double quotes.
 - A parameter inside a comment is ignored. Remove it from `params` too, or the operation fails with `unused parameter`.

@@ -42,6 +42,7 @@ query ListMovies @auth(level: PUBLIC, insecureReason: "Anyone can list all movie
 
 ## Notes
 
+- The example uses the tables of the [Quickstart](./quickstart.md).
 - There is no price per row. An expensive query costs database load, not operations.
 - After a Blaze trial, the instance is **billed automatically**. Delete it if you do not need it.
 - On Blaze, a change of the instance (more resources, private IP, backups) ends the trial at once.

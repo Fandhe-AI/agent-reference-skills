@@ -31,6 +31,22 @@ type User @table {
 }
 ```
 
+### One-to-many: reviews
+
+Snippet taken from https://firebase.google.com/docs/sql-connect/queries-guide
+
+```graphql
+type Review @table(name: "Reviews", key: ["movie", "user"]) {
+  user: User!
+  movie: Movie!
+  rating: Int
+  reviewText: String
+  reviewDate: Date! @default(expr: "request.time")
+}
+```
+
+This generates `review`, `reviews`, `reviews_on_movie` and `reviews_on_user`.
+
 ### Many-to-many: a join table
 
 ```graphql
@@ -159,6 +175,7 @@ type RestaurantStats @view(sql: """
 
 ## Notes
 
+- The tables from `Movie` to `MovieMetadata` form one schema, which the query and mutation pages use. The enum and view examples define `Movie` and `Review` again. They are separate schemas, because a type name can exist only once.
 - Declare a relation on one side only. The other side is generated.
 - A required reference (`movie: Movie!`) deletes the child rows with the parent. An optional one is set to `null`.
 - Do not use `_` in field, type or enum names. Generated names use it.
