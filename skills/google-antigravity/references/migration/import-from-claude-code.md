@@ -22,7 +22,7 @@ Antigravity writes your imported settings into a single plugin at `~/.gemini/con
 2. Confirm what to import. The agent scans your Claude Code paths (and your open workspace's `.mcp.json`, if a workspace is open) and presents a summary grouped by category, along with anything it will skip and why. It never prints secret values such as API keys, tokens, or `Authorization` headers in chat. Before writing any files, confirm:
    - Whether to import everything or leave specific items out (for example, workspace-only MCP servers that would otherwise apply globally inside the new plugin).
    - The name for the new plugin (defaults to `migrated-settings`).
-3. Finish and configure MCP variables. Antigravity creates `~/.gemini/config/plugins/<plugin-name>/` with `plugin.json`, `mcp_config.json`, `skills/`, `agents/`, and `rules/`, validates the JSON files, and gives you a direct link to the plugin in **Customizations**.
+3. Finish and configure MCP variables. Antigravity creates `~/.gemini/config/plugins/<plugin-name>/` with `plugin.json`, `mcp_config.json`, `skills/`, `agents/`, and `rules/`, validates the JSON files, and gives you a direct link to the plugin in **Plugins**.
    - If no MCP server declares `variables`, the plugin loads automatically and its skills, rules, agents, and MCP servers are ready on your next turn.
    - If any server declares `${VAR}` placeholders in its `variables` list, the plugin starts **disabled**. Open the plugin page, fill in the requested values, and toggle the plugin on.
 
@@ -57,16 +57,16 @@ The Antigravity App's built-in `migrate-agent-settings` skill imports everything
 | `WebSearch`, `WebFetch` | `search_web` |
 
 - Global instructions (`~/.claude/CLAUDE.md`): converted into `rules/claude.md` with `trigger: always_on`. Tool-specific lines that only apply to Claude Code are stripped and reported in the final summary.
-- Name collisions: if an imported MCP server or subagent clashes with an existing Antigravity server or built-in agent (`self`, `browser`, `research`, `deepagent`, `review-agent`), Antigravity prefixes it with `claude-` (for example, `claude-github` or `claude-reviewer`).
+- Name collisions: if an imported MCP server or subagent clashes with an existing Antigravity server or built-in agent (`self`, `browser`, `research`), Antigravity prefixes it with `claude-` (for example, `claude-github` or `claude-reviewer`).
 
 ## Notes
 
-- Source: https://antigravity.google/docs/migration/claude-code (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/migration/claude-code (retrieved 2026-12-23)
 - Claude Code itself (CLAUDE.md, skills, subagents, hooks, permissions, plugins) is a different product; see the anthropic-claude-code, anthropic-claude-code-extend and anthropic-claude-code-admin skills for its own behavior. The "skills", "subagents" and "plugins" on this page are Antigravity's.
 - Hooks and permissions in `~/.claude/settings.json` are not migrated; see [claude-code-not-migrated.md](./claude-code-not-migrated.md).
 - Plugins under `~/.claude/plugins/` are imported with the CLI; see [claude-code-plugin-import.md](./claude-code-plugin-import.md).
 - ### Disable or revert a migration
-  - Antigravity App: open **Customizations** > **Installed**, select your migrated plugin (for example, `migrated-settings`), and toggle it off or uninstall it.
+  - Antigravity App: open **Plugins** > **Installed**, select your migrated plugin (for example, `migrated-settings`), and toggle it off or uninstall it.
   - Antigravity CLI: run `agy plugin disable <plugin-name>` to pause it, or `agy plugin uninstall <plugin-name>` to remove it completely.
 
 ## Related

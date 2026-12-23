@@ -51,7 +51,7 @@ Shared fate focuses on how all parties interact to continuously improve security
 Starting with a secure configuration reduces misconfigurations, "the root cause of most security breaches". Resources:
 
 - Enterprise foundations blueprint: top security concerns and top recommendations.
-- Secure blueprints: deploy and maintain secure solutions using infrastructure as code (IaC) with security recommendations enabled by default; many are created by Google security teams and managed as products (updated regularly, rigorously tested, with third-party attestations). Includes the enterprise foundations blueprint and the secured data warehouse blueprint.
+- Secure blueprints: deploy and maintain secure solutions using infrastructure as code (IaC) with security recommendations enabled by default; many are created by Google security teams and managed as products (updated regularly, rigorously tested, with third-party attestations). Includes the enterprise foundations blueprint.
 - Well-Architected Framework recommendations for building security into designs.
 - Landing zone navigation guides: top decisions for a secure foundation, including resource hierarchy, identity onboarding, security and key management, and network structure.
 
@@ -86,7 +86,7 @@ Products named: Assured Workloads (meet compliance obligations); Security Comman
 
 - Assured Workloads and Security Command Center belong to `gcp-security-compliance`; landing zones and the enterprise foundations blueprint are in other categories of this skill (the source's "What's next" still says "security foundations blueprint" and the URL path uses `security-foundations`).
 - Enterprise foundations blueprint, formerly the security foundations blueprint: "The *enterprise foundations blueprint* (formerly known as the *security foundations blueprint*)" (https://docs.cloud.google.com/architecture/blueprints/security-foundations, retrieved 2026-11-30).
-- Source: https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

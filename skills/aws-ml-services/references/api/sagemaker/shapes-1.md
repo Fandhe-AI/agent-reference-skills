@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
 ---
 
 # Amazon SageMaker Service data types (sagemaker) (part 1/12)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `sagemaker`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L358-L368 (shape `AICapacityReservationPreference`, lines 358-368 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L358-L368 (shape `AICapacityReservationPreference`, lines 358-368 of the model file, verbatim):
 
 ```json
     "com.amazonaws.sagemaker#AICapacityReservationPreference": {
@@ -205,13 +205,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `RecommendationDescription` | string | no |  | A description of the recommendation. |
+| `RecommendationDescription` | string | no |  | A description of the recommendation. When an `AcceleratorLimits` cap keeps the deployment from carrying the workload's concurrency, it names the accelerator devices the instance type needs and the cap. Such a deployment carries less than the workload needs. On a job with a numeric performance target, its `concurrency` target evaluation is `NOT_MET` and the service doesn't publish it. On a job without one, the service returns and publishes it like the other recommendations. On a job with a numeric performance target that names its instance types, the first recommendation's description also says, for each named instance type with no recommendation, what happened to it. For example, the instance type was benchmarked and its best values were further from the target, no capacity was available, or the model doesn't fit on it. |
 | `OptimizationDetails` | list<[AIRecommendationOptimizationDetail](shapes-1.md#airecommendationoptimizationdetail)> | no |  | The optimization techniques applied in this recommendation. |
 | `ModelDetails` | [AIRecommendationModelDetails](shapes-1.md#airecommendationmodeldetails) | no |  | Details about the model package associated with this recommendation. |
 | `DeploymentConfiguration` | [AIRecommendationDeploymentConfiguration](shapes-1.md#airecommendationdeploymentconfiguration) | no |  | The deployment configuration for this recommendation, including the container image, instance type, instance count, and environment variables. |
 | `AIBenchmarkJobArn` | string | no | length 0..256; pattern `^arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]*:[0-9]{12}:ai-benchmark-job/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` | The Amazon Resource Name (ARN) of the benchmark job associated with this recommendation. |
-| `ExpectedPerformance` | list<[AIRecommendationPerformanceMetric](shapes-1.md#airecommendationperformancemetric)> | no |  | The expected performance metrics for this recommendation. |
+| `ExpectedPerformance` | list<[AIRecommendationPerformanceMetric](shapes-1.md#airecommendationperformancemetric)> | no |  | The expected performance metrics for this recommendation, measured on one model copy at the load for each copy in its `ClientSideConcurrency` entry. Rates are for each copy. The deployment's rates at full capacity are these values times `InstanceCount` times `CopyCountPerInstance`, a projection. A deployment of several copies holds the measured latency when it routes requests as `DeploymentConfiguration` `RoutingConfig` says. |
 | `AdapterDetails` | [AIRecommendationAdapterDetails](shapes-1.md#airecommendationadapterdetails) | no |  | The LoRA adapter details for this recommendation. This field contains both the model package ARNs and Amazon S3 URIs for each adapter, regardless of which form was originally supplied. This field is absent when the job was created without LoRA adapters. |
+| `TargetEvaluations` | list<[AIRecommendationTargetEvaluation](shapes-12.md#airecommendationtargetevaluation)> | no | length ..3 | How this recommendation did against each numeric target, one entry per constraint, plus, when the `AIWorkloadConfig` states a `concurrency`, or a `concurrency_min` above 1 without a `search_recipe`, a last `concurrency` entry for the concurrency the deployment must carry. It meets the targets when the list is non-empty and every `Result` is `MET`. Recommendations that meet every target are listed first, so the job met its targets exactly when the first item does. Present only for jobs with numeric performance targets. A job whose recommendations all fall short of the targets still completes, with no `FailureReason`. When an `AcceleratorLimits` cap is why a deployment can't carry the workload's concurrency, its `RecommendationDescription` names the accelerator devices it needs and the cap. |
+| `EstimatedCost` | [AIRecommendationEstimatedCost](shapes-12.md#airecommendationestimatedcost) | no |  | What the whole deployment costs at the public on-demand price when the job ran. Present only for jobs with numeric performance targets, and only when the Amazon Web Services Price List returned the instance's price: a price from any other source is never reported, so an instance the Price List doesn't price in the job's Region has no `EstimatedCost`. |
 
 ### AIRecommendationAdapterDetails
 
@@ -230,17 +232,21 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `InstanceTypes` | list<[AIRecommendationInstanceType](shapes-1.md#airecommendationinstancetype)> | no | length ..3 | The list of instance types to consider for recommendations. You can specify up to 3 instance types. |
+| `InstanceTypes` | list<[AIRecommendationInstanceType](shapes-1.md#airecommendationinstancetype)> | no | length ..3 | The list of instance types to consider for recommendations. You can specify up to 3 instance types, each at most once. |
 | `CapacityReservationConfig` | [AICapacityReservationConfig](shapes-1.md#aicapacityreservationconfig) | no |  | The capacity reservation configuration. |
+| `ClusterConfig` | [AIRecommendationClusterConfig](shapes-12.md#airecommendationclusterconfig) | no |  | The SageMaker HyperPod cluster to benchmark candidate deployments on. While the job runs, SageMaker AI creates an instance group in the cluster, adds nodes of the instance type in `ComputeAllowance` to it, up to `MaxNodes`, and removes them when the job ends. These nodes are billed as part of your cluster. If `OptimizeModel` is true, model optimization runs as SageMaker AI optimization jobs in your account, not on the cluster. You can't specify `ClusterConfig` together with `InstanceTypes` or `CapacityReservationConfig`. |
+| `ResourceLimits` | [AIRecommendationResourceLimits](shapes-12.md#airecommendationresourcelimits) | no |  | Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment; on a job with `ComputeSpec.ClusterConfig`, `ClusterConfig.ComputeAllowance` caps the job's own use of the cluster. |
 
 ### AIRecommendationConstraint
 
 - Kind: structure
-- A performance constraint for an AI recommendation job.
+- A performance constraint for an AI recommendation job. It sets the metric that the service ranks recommendations by or, for a numeric performance target, the `Target` that recommendations must meet (at its `Stat`, for a latency metric). Without a `Target`, the service ranks recommendations by `Metric`. With a numeric performance target, the service lists the recommendations that meet it first, cheapest first: by the deployment's price per hour when the AIWorkloadConfig states a `concurrency`, or a `concurrency_min` above 1 without a `search_recipe`, and otherwise by the cost per million output tokens. At an equal price, deployments with fewer accelerator devices per model copy, and then fewer instances, are listed first. When the AIWorkloadConfig states a `concurrency`, or a `concurrency_min` above 1 without a `search_recipe`, each recommended deployment is sized to carry the larger of those stated.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Metric` | [AIRecommendationMetric](shapes-1.md#airecommendationmetric) | yes |  | The performance metric. Valid values are `ttft-ms` (time to first token in milliseconds), `throughput`, and `cost`. |
+| `Metric` | [AIRecommendationMetric](shapes-1.md#airecommendationmetric) | yes |  | The performance metric. Valid values are `ttft-ms` (time to first token in milliseconds), `throughput`, `cost`, `request-latency-ms` (end-to-end request latency in milliseconds), `requests-per-second`, and `cost-per-million-tokens`. You can use the last three where numeric performance targets are enabled, and you must set a `Target` on them. There, you can't set a `Target` on `throughput` or `cost`. |
+| `Stat` | [AIRecommendationStat](shapes-12.md#airecommendationstat) | no |  | The statistic `Target` applies to. In a numeric performance target, it may be omitted for `ttft-ms` and `request-latency-ms`, where it defaults to `p50`, and is omitted for every other metric; the valid values are listed on `AIRecommendationStat`. Elsewhere, including on a job with `ComputeSpec.ClusterConfig` (a HyperPod cluster) and on a job with `AdapterSource`, it is required whenever `Target` is set. |
+| `Target` | float | no | range 0..1000000000 | A threshold for `Metric` at `Stat`, in the metric's unit. Where numeric performance targets are enabled, on compute that supports them, and there is no `AdapterSource`, `Target` must be positive and makes the constraint a numeric performance target: a ceiling or a floor, as each metric's documentation states. A `Target` on `throughput` or `cost` is rejected there; use `requests-per-second` or `cost-per-million-tokens`. One numeric target is supported for now. A job with `ComputeSpec.ClusterConfig` (a HyperPod cluster) doesn't support numeric performance targets yet: there a single constraint on `ttft-ms`, `throughput`, or `cost` keeps its `Target` unapplied, as before, and any other numeric performance target is rejected. With a `concurrency` value in the workload config, each configuration is judged at that load, on a deployment sized to carry it: latency per copy at each measured level, rates and cost at the stated load, or at the deployment's full capacity when it carries less. The measured levels are the stated value and the highest levels a copy holds, which are normally above it, so on a deployment with several copies latency can be judged at a higher per-copy load than each copy carries. To have a lower per-copy load measured, also set `concurrency_min` to it: it is always one of the measured levels. An instance type the service can tell up front can't carry the load within its `AcceleratorLimits` cap or 1000 instances is left out. A configuration whose measured deployment can't carry the load is never listed as meeting the targets; the closest such configurations are returned as near misses. See `AIRecommendation.TargetEvaluations`. Without a `concurrency` value, the service sweeps the concurrency levels and judges each configuration at each level; a `concurrency_min` above 1 without a `search_recipe` is then the load each deployment is sized to carry, rates and cost are judged at the deployment's full capacity, and a configuration that can't carry it is a near miss in the same way. Numeric targets can't be combined with `AdapterSource` (LoRA adapters) yet: such a request with a constraint on another metric is rejected, and a single constraint on `ttft-ms`, `throughput`, or `cost` keeps its `Target` unapplied, as before. A job with a numeric target can use up to 3 instance types; one whose capacity reservations resolve to more instance types is rejected. Where numeric performance targets aren't enabled, `Target` is not applied, and only `Metric` is used, as the direction recommendations are ranked in. A rejection is a 400 at create, except where the service can only decide it when the job starts: when it couldn't confirm at create that numeric performance targets are enabled for the account, when it couldn't read the `AIWorkloadConfig` at create, when the capacity reservations resolve to more than 3 instance types, and when no instance type is left that can carry the workload's concurrency within its `AcceleratorLimits` cap or 1000 instances. Then the job fails when it starts, before it uses any capacity; in the last case its `FailureReason` says why: when 1000 instances fall short, the highest concurrency the candidates can carry, with the advice to lower `concurrency` and `concurrency_min` to it; and, for each instance type an `AcceleratorLimits` cap holds back, the accelerator devices it needs and its `MaxAcceleratorDevices`. |
 
 ### AIRecommendationDeploymentConfiguration
 
@@ -256,6 +262,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `CopyCountPerInstance` | integer | no |  | The number of model copies per instance. |
 | `EnvironmentVariables` | map<string, string> | no | length 0..100 | The environment variables for the deployment. |
 | `MinCpuMemoryRequiredInMb` | integer | no | range 1.. | The minimum host (CPU) memory, in MiB, to reserve for each model copy when deploying the recommendation as an Inference Component. This value maps to the Inference Component's `ComputeResourceRequirements$MinMemoryRequiredInMb` field. |
+| `RoutingConfig` | [AIRecommendationRoutingConfig](shapes-12.md#airecommendationroutingconfig) | no |  | How to route requests across the deployment's model copies. On a SageMaker AI endpoint, set it as the production variant's `RoutingConfig` when you create the endpoint configuration. The service recommends `LEAST_OUTSTANDING_REQUESTS`. `ExpectedPerformance` is measured on one model copy, and least-outstanding-requests routing keeps the load on each copy even, so each copy runs at about the load measured. With random routing, SageMaker AI's default, some copies get more requests than others, and a deployment of several copies can have a tail latency many times the measured one. Absent on recommendations from jobs that finished before the service returned it. |
 
 ### AIRecommendationDeploymentS3Channel
 
@@ -383,6 +390,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ttft-ms` |  |
 | `throughput` |  |
 | `cost` |  |
+| `request-latency-ms` | End-to-end request latency, in milliseconds: from sending a request to receiving its last output token. As a `Target`, a ceiling. It bounds generation speed at the workload's output length, so set that length to your production `p90`. Available where numeric performance targets are enabled. |
+| `requests-per-second` | Requests per second across the deployment. As a `Target`, a floor. Available where numeric performance targets are enabled. |
+| `cost-per-million-tokens` | `USD` per one million output tokens for the whole deployment, at the public on-demand price when the job runs. As a `Target`, a ceiling. Available where numeric performance targets are enabled. |
 
 ### AIRecommendationModelDetails
 
@@ -455,7 +465,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Constraints` | list<[AIRecommendationConstraint](shapes-1.md#airecommendationconstraint)> | yes |  | An array of performance constraints that define the optimization objectives. |
+| `Constraints` | list<[AIRecommendationConstraint](shapes-1.md#airecommendationconstraint)> | yes |  | An array with one performance constraint: the metric recommendations are ranked by or, where numeric performance targets are enabled, a `Target` they must meet. A job with a numeric performance target can use up to 3 instance types, including the instance types from your capacity reservations. With `AdapterSource`, a `Target` on `ttft-ms`, `throughput`, or `cost` isn't applied, and a `Target` on any other metric is rejected. |
 
 ### AIWorkloadConfigSummary
 
@@ -1215,15 +1225,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ModelDataUrl` | string | yes | length 0..1024; pattern `^(https\|s3)://([^/]+)/?(.*)$` | The location of the model artifacts. For more information, see [ContainerDefinition](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ContainerDefinition.html). |
 | `Environment` | map<string, string> | no | length 0..100 | The environment variables to set in the container. For more information, see [ContainerDefinition](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ContainerDefinition.html). |
 
-### AutoMLDataSource
-
-- Kind: structure
-- The data source for the Autopilot job.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `S3DataSource` | [AutoMLS3DataSource](shapes-1.md#automls3datasource) | yes |  | The Amazon S3 location of the input data. |
-
 ### AutoMLDataSplitConfig
 
 - Kind: structure
@@ -1465,7 +1466,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `AIRecommendationInstanceType`: `ML_P3_2XLARGE` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "ml.p3.\* is deprecated in SageMaker and no longer deployable; requests are rejected.", since "2026-07-01"); `ML_P3_8XLARGE` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "ml.p3.\* is deprecated in SageMaker and no longer deployable; requests are rejected.", since "2026-07-01"); `ML_P3_16XLARGE` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "ml.p3.\* is deprecated in SageMaker and no longer deployable; requests are rejected.", since "2026-07-01").
 
 ## Related

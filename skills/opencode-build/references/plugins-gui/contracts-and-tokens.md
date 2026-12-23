@@ -117,3 +117,4 @@ Host-provided narrow contract returned by `Contracts.Use("browser")`. Requires c
 ## Related
 
 - [Porting from Electron](./porting.md)
+- [Browser and embeds](./embeds.md)

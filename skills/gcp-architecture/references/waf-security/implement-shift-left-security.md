@@ -36,7 +36,7 @@ Focus areas: application security; cloud governance, risk, and compliance.
 - Combined with CI/CD and automation, IaC enables policy as code with tools like OPA; audit infrastructure changes over time and run automatic checks before deployment.
 - Tools: Config Controller, Terraform, Jenkins, Cloud Build.
 - The enterprise foundations blueprint is "Google's opinionated design that follows all of our recommended practices and configurations", with step-by-step instructions to configure and deploy the topology with Terraform and Cloud Build. You can modify its scripts to meet your own security requirements and build on it with other blueprints.
-- Other blueprints implementable on top of it: Deploy an enterprise developer platform on Google Cloud; Deploy a secured serverless architecture using Cloud Run; Build and deploy generative AI and machine learning models in an enterprise; Import data from Google Cloud into a secured BigQuery data warehouse.
+- Other blueprints implementable on top of it: Deploy an enterprise developer platform on Google Cloud; Deploy a secured serverless architecture using Cloud Run; Build and deploy generative AI and machine learning models in an enterprise.
 
 ### Automate secure application releases
 
@@ -83,7 +83,7 @@ Focus area: application security. Use automated tools to constantly monitor appl
 - The Enterprise foundations blueprint (formerly the security foundations blueprint) is covered in the `enterprise-foundations-blueprint` category of this skill; the URL path still uses `security-foundations` (quote at https://docs.cloud.google.com/architecture/blueprints/security-foundations: "The *enterprise foundations blueprint* (formerly known as the *security foundations blueprint*)").
 - Policy Controller: "Policy Controller is deprecated as of November 12, 2026, and reaches end of support on December 31, 2027." (https://docs.cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller, retrieved 2026-11-30)
 - The table in Options / Props summarizes the source's prose; the source has no such table.
-- Source: https://docs.cloud.google.com/architecture/framework/security/implement-shift-left-security (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/framework/security/implement-shift-left-security (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

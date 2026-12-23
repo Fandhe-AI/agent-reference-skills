@@ -4,16 +4,9 @@ source: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns
 
 # Build hybrid and multicloud architectures
 
-First of three documents on planning and architecting hybrid and multicloud environments with Google Cloud. It looks at the opportunities and considerations from a business and technology point of view, defines the terms hybrid cloud and multicloud, and introduces the document set.
+Planning and architecting hybrid and multicloud environments with Google Cloud. It looks at the opportunities and considerations from a business and technology point of view and defines the terms hybrid cloud and multicloud.
 
 ## Signature / Usage
-
-### Document set
-
-- Build hybrid and multicloud architectures: planning a strategy for architecting a hybrid and multicloud setup with Google Cloud (this article).
-- Hybrid and multicloud architecture patterns: common architecture patterns to adopt as part of a hybrid and multicloud strategy.
-- Hybrid and multicloud secure networking architecture patterns: hybrid and multicloud networking architecture patterns from a networking perspective.
-- Each article can be read independently, but "for the most benefit, we recommend reading them in sequence before making an architectural decision."
 
 ### Why a hybrid strategy
 
@@ -34,7 +27,7 @@ First of three documents on planning and architecting hybrid and multicloud envi
 ## Notes
 
 - The guide does not discuss multicloud architectures that use SaaS products (such as CRM systems or email) alongside a cloud service provider (CSP).
-- Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

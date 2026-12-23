@@ -34,7 +34,7 @@ All commands work in both the **Antigravity App** and **Antigravity CLI**, pulle
 | `/grill-me` | Interviews you one question at a time, with a recommended answer for each, before the agent starts work. | App, CLI, IDE extensions |
 | `/goal` | Keeps working, without pausing for confirmation, until the goal is verified complete. | App, CLI, IDE extensions |
 | `/boost` | Runs multi-agent deep reasoning on hard bugs, race conditions, and algorithms. Paid plans only. | App, CLI, IDE extensions |
-| `/swarm` | Splits a task between named agents and a verifier that coordinate on a shared message board. All plans. | App, CLI |
+| `/swarm` | Splits a task between named agents and a verifier that coordinate on a shared message board. All plans. | App, CLI, Web |
 | `/teamwork` | Starts a team of agents for multi-day projects, migrations, and research. Paid plans only. | App, CLI, IDE extensions |
 | `/run-workflow` | Writes and runs a script that orchestrates many agents in parallel and sequential phases. All plans. | App, CLI |
 | `/browser` | Hands UI testing, screenshots, and web checks to a browser subagent, in the App's built-in browser or in Chrome. | App, CLI, IDE extensions |
@@ -66,7 +66,7 @@ For **IDE extensions**, the **Available on** column shows which slash commands y
 - Antigravity skills, rules, subagents, plugins, hooks and MCP servers are Antigravity's own mechanisms, separate from Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), OpenCode (opencode-usage) and Gemini CLI (google-gemini-cli). `AGENTS.md` / `GEMINI.md` here are Antigravity rule files.
 - The `.agents/skills/` location is the same directory used by `npx skills add` for Codex / OpenCode installs; skills placed there are also discovered by Antigravity.
 - Next steps listed on the page: Quickstart, Slash commands overview, Skills and Rules, CLI commands, Settings (`keybindings.json`).
-- Source: https://antigravity.google/docs/cheatsheet (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/cheatsheet (retrieved 2026-12-23)
 
 ## Related
 

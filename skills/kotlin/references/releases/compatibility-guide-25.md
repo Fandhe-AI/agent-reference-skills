@@ -86,7 +86,7 @@ These definitions apply to pure Kotlin only (compatibility from Java is out of s
 
 - Source: https://kotlinlang.org/docs/compatibility-guide-25.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, `docs/topics/compatibility-guides/compatibility-guide-25.md`, retrieved 2026-12-10).
 - JDK 17 runtime: Gradle needs `org.gradle.java.home` / `JAVA_HOME` / JDK 17 on `PATH` (`jvmToolchain()` configures only `-jdk-home` and the default `-jvm-target`, not the daemon JDK); Maven needs `JAVA_HOME` or `PATH` (`jdkToolchain` and `maven-toolchains-plugin` do not change the Maven process JDK). The runtime JDK does not change `jvmTarget` or the compilation classpath.
-- Migration for the BTA argument restrictions: replace `-Xenable-incremental-compilation` with `JvmCompilationOperation.INCREMENTAL_COMPILATION`, and `-d` with the `destinationDirectory` parameter of `JvmPlatformToolchain.jvmCompilationOperationBuilder()`; the command-line compiler still accepts all of them.
+- Migration for the BTA argument restrictions: replace `-Xenable-incremental-compilation` with `JvmCompilationOperation.INCREMENTAL_COMPILATION`, and `-d` with the `destinationDirectory` parameter of `JvmPlatformToolchain.jvmCompilationOperationBuilder()`; the command-line compiler still accepts them, except `-Xrepl`. Corrected from the official docs, which say the corresponding options are all still available: `-Xrepl` was removed in Kotlin 2.5.0 (https://github.com/JetBrains/kotlin/blob/v2.5.0/compiler/arguments/src/org/jetbrains/kotlin/arguments/description/removed/removedCommonCompilerArguments.kt).
 - Complete list: see the official page. Language items are condensed to one row each; the official page gives the full rationale per item.
 
 ## Related

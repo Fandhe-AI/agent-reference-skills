@@ -63,7 +63,7 @@ agy mcp add --type http -H "Authorization: Bearer YOUR_API_TOKEN" my-remote-serv
 ## Notes
 
 - Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode), Antigravity IDE.
-- Antigravity App: **Customizations** > **Installed** > **MCP Servers** section; **Add MCP Server** (**+**) opens a searchable list; manage a server via **More actions** (**⋮**) > **Restart**, **Disable**, or **Delete**; **Copy Config File Path** in the section header finds the configuration file.
+- Antigravity App: **Plugins** (left sidebar) > **Installed** > **MCP Servers** section (hidden in the **Knowledge Work** interface layout); **Add MCP Server** (**+**) opens a searchable list; manage a server via **More actions** (**⋮**) > **Restart**, **Disable**, or **Delete**; **Copy Config File Path** in the section header finds the configuration file.
 - Antigravity CLI: supports local `stdio` processes and remote Streamable HTTP MCP servers. Open the interactive manager with `/mcp`; it lists servers grouped under **Configured** (`~/.gemini/config/mcp_config.json`) and **Plugins** (`~/.gemini/config/plugins`), showing connection status (`✓` connected, `initializing...`, `✗` error, or `-` disabled), authentication badge (`[Authed]` or `[Auth Needed]`), and enabled tools.
 - Configuration files: global `~/.gemini/config/mcp_config.json` (all projects) and workspace `<workspace>/.agents/mcp_config.json`. Enabled plugins can add servers via `<plugin-root>/mcp_config.json`.
 - Remote MCP servers must use the Streamable HTTP transport; set the endpoint in `serverUrl` (`url` also works). The legacy HTTP+SSE transport and the `httpUrl` and `sseUrl` fields aren't supported.
@@ -71,9 +71,9 @@ agy mcp add --type http -H "Authorization: Bearer YOUR_API_TOKEN" my-remote-serv
 - Antigravity SDK (Python): configure servers programmatically with `mcp_servers=[...]` on `LocalAgentConfig` (`McpStdioServer`, `McpStreamableHttpServer`); the SDK does not automatically load user (`~/.gemini/config/mcp_config.json`) or workspace (`.agents/mcp_config.json`) files.
 - Default permission for MCP tools is Ask; allow rules are `mcp(server/tool)`, `mcp(server/*)`, and `mcp(*)` (see permissions.md).
 - MCP Apps: an MCP tool can point to a `ui://` HTML resource so the Antigravity App renders an interactive view; other surfaces use the plain-text `content` results (see mcp-apps.md).
-- Google Developer Knowledge MCP server example: it searches and reads official Google developer documentation and exposes three tools: `search_documents`, `get_documents`, and `answer_query`. It connects with your Google credentials, so no API key is needed; install it from the **Google Developer Knowledge** plugin in the App, from the MCP Store, or via its CLI install command. Pair it with the `retrieving-developer-knowledge` agent skill.
+- Google Developer Knowledge MCP server example: it searches and reads official Google developer documentation and exposes three tools: `search_documents`, `get_documents`, and `answer_query` (see https://developers.google.com/knowledge/mcp). Install the **Google Developer Knowledge** Marketplace plugin, which bundles the server with a retrieval skill and requires Google Cloud credentials (ADC) or an API key.
 - Antigravity's MCP configuration (`mcp_config.json`, `mcpServers`, `serverUrl`) differs from Claude Code (`.mcp.json`; anthropic-claude-code-extend), OpenAI Codex (`config.toml`; openai-codex), OpenCode (opencode-usage), and Gemini CLI (`settings.json`; google-gemini-cli). The protocol itself is specified in mcp-spec.
-- Source: https://antigravity.google/docs/mcp (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/mcp (retrieved 2026-12-23)
 
 ## Related
 

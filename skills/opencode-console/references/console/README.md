@@ -10,7 +10,7 @@
 | Model pricing | Per-1M-token prices, free models, deprecated models, privacy | [models-pricing.md](./models-pricing.md) |
 | Providers | Connect own providers, custom pricing, x-opencode-actor JWT | [providers.md](./providers.md) |
 | Web search | Hosted web search and its HTTP API, $0.01 per search | [websearch.md](./websearch.md) |
-| OpenCode Go | Go / Go Plus / Go Teams plans, billing cycles, restricted models, clients | [go-overview.md](./go-overview.md) |
-| Go usage limits | 5-hour / weekly / monthly allowance, estimated requests, extra usage | [go-usage-limits.md](./go-usage-limits.md) |
+| OpenCode Go | Go / Go Plus / Go Teams plans, billing cycles, Gift Go, restricted models, clients | [go-overview.md](./go-overview.md) |
+| Go usage limits | 5-hour / weekly / monthly allowance, estimated requests, Use balance | [go-usage-limits.md](./go-usage-limits.md) |
 | Go endpoints | Go endpoints, model list, decision / embedding models, usage endpoint | [go-endpoints.md](./go-endpoints.md) |
 | Go privacy | Per-model data retention terms for Go | [go-privacy.md](./go-privacy.md) |

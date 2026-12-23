@@ -4,6 +4,8 @@ Supervised fine-tuning that includes image inputs in the training examples, to i
 
 Supported model: `gpt-4o-2024-08-06`.
 
+> **Shut down (December 15, 2026):** the self-serve fine-tuning API and the Fine-tuning dashboard tab are no longer available. `/v1/fine_tuning/jobs` (and subpaths) returns HTTP 410, so jobs can't be created or looked up and job history is gone. Existing fine-tuned models (list them with `GET /v1/models`) keep serving inference until their base model shuts down. The procedure below is kept as historical reference. Source: https://developers.openai.com/api/docs/deprecations (retrieved 2026-12-23).
+
 ## Signature / Usage
 
 Images are embedded in the JSONL training file using the same `image_url` content structure as a normal API call:

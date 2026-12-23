@@ -43,20 +43,19 @@ Antigravity uses a unified authentication system across all IDE extensions, the 
 
 ### Enterprise teams and organizations
 
-For enterprise developers, Antigravity integrates directly with **Gemini Enterprise** and Google Cloud governance (currently in **Preview** for Android Studio):
+For enterprise developers, Antigravity integrates directly with **Gemini Enterprise**, **Google Workspace pay-as-you-go**, and Google Cloud governance:
 
-1. In VS Code, Visual Studio, or Eclipse, open the Antigravity panel and select **Use Business Account**. (For IntelliJ-based IDEs, Zed, and Xcode, configure your authentication method in JSON settings instead; see Agent configuration at https://antigravity.google/docs/install?tab=ide#agent-configuration-authtype.)
-2. Under **Business Account Sign In**, choose your organization's sign-in method:
-    - **Standard Google Cloud, Google Workspace, or Cloud Identity accounts**: Click **Continue with Google Cloud**.
-    - **BYOID / Workforce Identity Federation (WIF)**: Skip **Continue with Google Cloud**, expand **Use Advanced SSO Config**, paste your administrator's provider resource name into **WIF Config**, and click **Sign In with SSO**.
-3. Complete browser authentication, then select your billing model and license (or target **Google Cloud Project** and **Region** when prompted).
-4. **Enterprise guarantees**:
+1. Open the Antigravity panel or agent view in your editor (VS Code, Visual Studio, Eclipse, IntelliJ-based IDEs, Android Studio, Zed via `agy acp`, or **Xcode > Settings > Intelligence**) and choose your organization's sign-in method:
+    - **Google Cloud, Google Workspace, or Cloud Identity accounts**: Click **Continue with Google** (or **Sign In**).
+    - **BYOID / Workforce Identity Federation (WIF)**: Expand **Use enterprise SSO (Workforce Identity Federation)**, paste your administrator's sign-in URL or provider path into **Workforce Identity Federation URL**, and click **Sign in with SSO**.
+2. Complete browser authentication, then choose your assigned license under **Your plans** on **Select plan** (or select **Other plan options** to connect a Google Cloud project and choose **Global**, **United States**, or **Europe**). For headless or API key configuration, see Enterprise authentication (https://antigravity.google/docs/business/authentication) and [acp](./acp.md).
+3. **Enterprise guarantees**:
     - **Data privacy**: Your code, prompts, and agent transcripts are **never** used to train Google foundation models.
-    - **Compliance**: All agent interactions operate under the enterprise-grade Google Cloud Terms of Service.
-    - **Security**: Respects your organization's IAM policies, VPC Service Controls (VPC-SC), and custom dual-region or sovereign cloud boundaries.
+    - **Compliance**: Agent interactions on **Gemini Enterprise** and Google Cloud projects operate under the Google Cloud Terms of Service. Interactions on **Gemini Team plans** and **Google Workspace pay-as-you-go** operate under the Antigravity Terms of Service.
+    - **Security**: For **Gemini Enterprise** and Google Cloud projects, Antigravity respects your organization's IAM policies, VPC Service Controls (VPC-SC), and custom dual-region or sovereign cloud boundaries.
 
 - Antigravity CLI includes an ACP server, `agy acp`, that ACP editors launch to run the agent in their own chat panel. Available features depend on the editor. This is Antigravity's own ACP server, not Claude Code, OpenAI Codex, or OpenCode (anthropic-claude-code-surfaces, openai-codex, opencode-usage skills).
-- Source: https://antigravity.google/docs/ide/extensions (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/ide/extensions (retrieved 2026-12-23)
 
 ## Related
 

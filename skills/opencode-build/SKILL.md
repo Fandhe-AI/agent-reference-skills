@@ -51,7 +51,7 @@ skills/opencode-build/
       README.md
     plugins-tui/       # overview, context, client, events, sessions, slots, commands-and-keymaps, publish-and-load ほか
       README.md
-    plugins-gui/       # overview, package, define-plugin, capabilities, registries, command, host-apis, contracts-and-tokens, porting ほか
+    plugins-gui/       # overview, package, define-plugin, capabilities, registries, command, panel, slot, build-ui, host-apis, porting ほか
       README.md
     ai/                # overview, effect, rust
       README.md
@@ -116,6 +116,7 @@ skills/opencode-build/
 | GUI の command / panel / slot / settings page / titlebar item を `ctx.Add*` で登録したい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
 | GUI プラグインの独自アイコン（`icons/*.svg`）を使いたい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
 | GUI プラグインの `plugin.toml`・capabilities・ロード・リロード・esbuild を知りたい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
+| GUI の UI を `ui.*` ノード・canvas・shader で描きたい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
 | GUI の app half（`plugin.defineApp`）・`Contracts`・`ctx.GetService` のホストサービスを使いたい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
 | 旧 Electron GUI プラグイン（`@opencode/plugin/gui`、`Ipc`、main process）を移植したい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
 | Effect-native でプラグイン・クライアント・SDK を書きたい | effect | [references/effect/README.md](references/effect/README.md) |

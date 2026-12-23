@@ -50,3 +50,6 @@ exports.yourV2CallableFunction = onCall(
 - [Enforce App Check in Cloud Functions](./cloud-functions.md)
 - [Monitor request metrics](./monitor-functions-metrics.md)
 - [Custom provider](./custom-provider.md)
+- [Web reCAPTCHA Enterprise provider](./web-recaptcha-enterprise-provider.md)
+- [Enable enforcement](./enable-enforcement.md)
+- [Verify tokens on a custom backend](./custom-resource-backend.md)

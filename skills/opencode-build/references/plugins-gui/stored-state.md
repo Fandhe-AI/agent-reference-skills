@@ -117,3 +117,4 @@ OS-backed encrypted secret storage (macOS Keychain, Windows Credential Manager, 
 ## Related
 
 - [Manifest and folder](./define-plugin.md)
+- [Settings pages](./settings-page.md)

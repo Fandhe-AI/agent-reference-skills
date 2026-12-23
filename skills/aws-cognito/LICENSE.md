@@ -7,7 +7,7 @@ This skill combines material from several sources under different terms. Each pa
 
 Pages whose source is a `docs.aws.amazon.com` URL contain text adapted from the AWS documentation. This includes
 the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/, read as its
-Markdown twin `full.md`, retrieved 2026-12-01): the pages under `references/iam-actions/` (actions, descriptions,
+Markdown twin `full.md`; each page names its retrieval date): the pages under `references/iam-actions/` (actions, descriptions,
 access levels, resource types, ARN formats, condition keys and their types, and the operation-to-action mapping), the
 "IAM actions" lines of the pages under `references/api/`, and the IAM prefixes of the service index.
 

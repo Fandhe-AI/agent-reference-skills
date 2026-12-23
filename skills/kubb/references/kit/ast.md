@@ -159,27 +159,6 @@ type Macro = {
 }
 ```
 
-### `ast.json`
-
-`ast.json` serializes a parsed spec, to cache it or send it to another thread or process. Plain `JSON.stringify(root)` writes the target schema again at every ref, and `ast.json.stringify` writes each target once.
-
-| Helper | Returns |
-| --- | --- |
-| `ast.json.stringify` | JSON text for an `InputNode` |
-| `ast.json.parse` | The `InputNode` from that text. Refs to one schema share one object again. |
-
-```typescript
-import { ast } from 'kubb/kit'
-
-const text = ast.json.stringify(root)
-
-ast.json.parse(text) // InputNode, equal to root
-```
-
-`ast.json.parse` throws `Cannot read this AST JSON` for another format version, an `input` that is not an `Input` node with `schemas` and `operations` arrays, `targets` that is not an array of objects, or a ref to a missing target.
-
-A `FileNode` holds no refs, so plain `JSON.stringify(file)` and `JSON.parse` are enough for files.
-
 ### `ast.ref`
 
 | Helper | Returns |
@@ -351,8 +330,9 @@ Outside a build, such as in a test that calls the printer directly, `from()` rep
 
 ## Notes
 
+- Partial update (5.40 → 5.42, retrieved 2026-12-23): only the parts named here follow kubb@5.42.0; the rest of the page is as retrieved at the version in its Source line. Migration: the unused `ast.json` namespace and its `@kubb/ast/json` export were removed (5.41.6, #5007). An enum node can name the referenced enum its values belong to through `memberOf`, and `macroDiscriminatorEnum` takes a `memberOf` option (5.41.0, #4985).
 - Source: https://kubb.dev/docs/5.x/reference/kit/ast (kubb@5.40.0, docs/5.x/reference/kit/ast.md, retrieved 2026-12-10)
-- Migration (5.20 → 5.40): the `ast` helpers that only code-generation plugins use are removed: `ast.auth` (`getRequirements`), `ast.server` (`get`, `groupByName`), and most of `ast.http` (`groupParameters`, `getBaseURL`, `requestBody.getSchema`, `responses.*`, `status.*`); only `ast.http.isOperation` remains. Also gone from the 5.40 page and from the `@kubb/ast` 5.40 type definitions: `ast.graph.containsCircular`, `ast.schema.getNumberBounds`, `ast.mediaType.isStream` (v5.23.0, #4687, breaking for plugins that call them). Each `ast.*` namespace can be imported from its own path, such as `@kubb/ast/http` (#4687). `ast.schema.is(node, kind, { follow })` was added and `ast.schema.isString` is deprecated in favor of `ast.schema.is(node, 'string')` (v5.23.0, #4683); the `@kubb/ast` type definitions still export `isString`. `ast.schema.find` takes `follow: ['ref']`; the `followRefs: true` option of 5.20 is deprecated (the type definitions still accept it). `ast.json.stringify` / `ast.json.parse` were added in v5.21.2 (#4663). `OperationsNode` was added in v5.24.0 (#4748), and `ast.factory.createOperations` is listed on the 5.40 page. Imports and exports use `names` with `space: 'type' | 'value'`; `name`, `isTypeOnly`, `isNameSpace` and `asAlias` are deprecated (v5.23.4, #4732). `SourceNode` takes `export` and `default` (v5.23.3, #4725); `<File inline>` replaces `inline` on `Const`, `Type` and `Function` (#4728); `ast.file.inline` is deprecated in favor of the `Parser.inline(files)` hook (`reference/deprecations.md`). Vendor extensions (`x-*`) are kept as `extensions` and a binary schema becomes a `BlobSchemaNode` with `content` (v5.23.4, #4734). Printer: handlers and the root `print` override get their context as the second argument (v5.23.2, #4708); `printer.print(node)` and `printer.transform(node)` no longer take options, use `printer.with(options).print(node)` (#4701); `this.transform(node, options)` passes options to one child (v5.23.0, #4686).
+- Migration (5.20 → 5.40): the `ast` helpers that only code-generation plugins use are removed: `ast.auth` (`getRequirements`), `ast.server` (`get`, `groupByName`), and most of `ast.http` (`groupParameters`, `getBaseURL`, `requestBody.getSchema`, `responses.*`, `status.*`); only `ast.http.isOperation` remains. Also gone from the 5.40 page and from the `@kubb/ast` 5.40 type definitions: `ast.graph.containsCircular`, `ast.schema.getNumberBounds`, `ast.mediaType.isStream` (v5.23.0, #4687, breaking for plugins that call them). Each `ast.*` namespace can be imported from its own path, such as `@kubb/ast/http` (#4687). `ast.schema.is(node, kind, { follow })` was added and `ast.schema.isString` is deprecated in favor of `ast.schema.is(node, 'string')` (v5.23.0, #4683); the `@kubb/ast` type definitions still export `isString`. `ast.schema.find` takes `follow: ['ref']`; the `followRefs: true` option of 5.20 is deprecated (the type definitions still accept it). `OperationsNode` was added in v5.24.0 (#4748), and `ast.factory.createOperations` is listed on the 5.40 page. Imports and exports use `names` with `space: 'type' | 'value'`; `name`, `isTypeOnly`, `isNameSpace` and `asAlias` are deprecated (v5.23.4, #4732). `SourceNode` takes `export` and `default` (v5.23.3, #4725); `<File inline>` replaces `inline` on `Const`, `Type` and `Function` (#4728); `ast.file.inline` is deprecated in favor of the `Parser.inline(files)` hook (`reference/deprecations.md`). Vendor extensions (`x-*`) are kept as `extensions` and a binary schema becomes a `BlobSchemaNode` with `content` (v5.23.4, #4734). Printer: handlers and the root `print` override get their context as the second argument (v5.23.2, #4708); `printer.print(node)` and `printer.transform(node)` no longer take options, use `printer.with(options).print(node)` (#4701); `this.transform(node, options)` passes options to one child (v5.23.0, #4686).
 - Earlier migration (5.11 → 5.20): the top-level helpers moved into groups (`ast.transform` → `ast.node.transform`, `ast.collect` / `ast.collectSync` → `ast.node.collect`, `ast.narrowSchema` → `ast.schema.narrow`, `ast.findSchema` → `ast.schema.find`, `ast.applyMacros` → `ast.macro.apply`, `ast.inlineFiles` → `ast.file.inline`, `ast.isHttpOperationNode` → `ast.http.isOperation`); the old names are deprecated aliases that Kubb v6 removes (changelog v5.18.6, #4583). The full 5.40 list is in `reference/deprecations.md` (for example `findCircularSchemas` → `ast.graph.getCircularNames`, `extractRefName` → `ast.ref.getName`, `nodeKinds` → `ast.node.kinds`). `ast.createPrinter` and `ast.defineMacro` are `createPrinter` and `defineMacro` from `kubb/kit`.
 - `macroSimplifyUnion` is renamed `macroDedupeUnion` (v5.16.0, #4536) and is deprecated (removed in v6); `macroRenameSchema` was removed from `kubb/kit` (v5.15.2, #4508) along with `ast.composeMacros`, `ast.forEachChild`, `ast.forEachSchema`, `ast.isVirtualFile`, `ast.findCircularSchemasFromGraph` and the `ParentOf` type. `InputMeta.circularNames` and `InputMeta.enumNames` were removed in v5.15.2 (#4508); build them once per build with `memo('circularNames:set', () => ast.graph.getCircularNames(schemas))`. `ctx.cache` and `NodeCache` are removed: use `ctx.memo(key, compute)`.
 - `macroDiscriminatorEnum` and `macroEnumName` read options, so call them to build the macro. A plugin that imports another plugin's output computes names from the nodes it sees, so register a rename on every plugin that touches the schema (for example pass one shared `macros` array to each plugin). The official macros guide shows a rename macro to copy into your project, since `macroRenameSchema` is gone.

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
 ---
 
 # Amazon SageMaker Service data types (sagemaker) (part 3/12)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `sagemaker`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L14520-L14526 (shape `ClusterOnDemandOptions`, lines 14520-14526 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L15196-L15202 (shape `ClusterOnDemandOptions`, lines 15196-15202 of the model file, verbatim):
 
 ```json
     "com.amazonaws.sagemaker#ClusterOnDemandOptions": {
@@ -62,7 +62,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `DataSource` | [AutoMLDataSource](shapes-1.md#automldatasource) | no |  | The data source for an AutoML channel. |
+| `DataSource` | [AutoMLDataSource](shapes-12.md#automldatasource) | no |  | The data source for an AutoML channel. |
 | `CompressionType` | [CompressionType](shapes-3.md#compressiontype) | no |  | You can use `Gzip` or `None`. The default value is `None`. |
 | `TargetAttributeName` | string | yes | length 1.. | The name of the target variable in supervised learning, usually represented by 'y'. |
 | `ContentType` | string | no | length 0..256; pattern `.*` | The content type of the data from the input source. You can use `text/csv;header=present` or `x-application/vnd.amazon+parquet`. The default value is `text/csv;header=present`. |
@@ -88,7 +88,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ChannelType` | [AutoMLChannelType](shapes-1.md#automlchanneltype) | no |  | The type of channel. Defines whether the data are used for training or validation. The default value is `training`. Channels for `training` and `validation` must share the same `ContentType`<br>Note:<br>The type of channel defaults to `training` for the time-series forecasting problem type. |
 | `ContentType` | string | no | length 0..256; pattern `.*` | The content type of the data from the input source. The following are the allowed content types for different problems:<br>- For tabular problem types: `text/csv;header=present` or `x-application/vnd.amazon+parquet`. The default value is `text/csv;header=present`.<br>- For image classification: `image/png`, `image/jpeg`, or `image/*`. The default value is `image/*`.<br>- For text classification: `text/csv;header=present` or `x-application/vnd.amazon+parquet`. The default value is `text/csv;header=present`.<br>- For time-series forecasting: `text/csv;header=present` or `x-application/vnd.amazon+parquet`. The default value is `text/csv;header=present`.<br>- For text generation (LLMs fine-tuning): `text/csv;header=present` or `x-application/vnd.amazon+parquet`. The default value is `text/csv;header=present`. |
 | `CompressionType` | [CompressionType](shapes-3.md#compressiontype) | no |  | The allowed compression types depend on the input format and problem type. We allow the compression type `Gzip` for `S3Prefix` inputs on tabular data only. For all other inputs, the compression type should be `None`. If no compression type is provided, we default to `None`. |
-| `DataSource` | [AutoMLDataSource](shapes-1.md#automldatasource) | no |  | The data source for an AutoML channel (Required). |
+| `DataSource` | [AutoMLDataSource](shapes-12.md#automldatasource) | no |  | The data source for an AutoML channel (Required). |
 
 ### ClusterCapacityRequirements
 
@@ -1463,7 +1463,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

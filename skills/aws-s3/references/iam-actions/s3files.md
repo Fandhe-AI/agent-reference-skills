@@ -16,6 +16,7 @@ Use `s3files:<Action>` in the `Action` element of an IAM policy. The tables belo
 |---|---|---|---|---|
 | `s3files:CreateAccessPoint` | Grants permission to create an access point for the specified file system | Write | file-system\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `s3files:CreateFileSystem` | Grants permission to create a new file system | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys` |
+| `s3files:CreateMountSession` | Grants permission to create a mount session to mount a file system using an endpoint | Read | file-system\* | `aws:ResourceTag/${TagKey}` |
 | `s3files:CreateMountTarget` | Grants permission to create a mount target for a file system | Write | file-system\* | `aws:ResourceTag/${TagKey}` |
 | `s3files:DeleteAccessPoint` | Grants permission to delete a specified access point | Write | access-point\* | `aws:ResourceTag/${TagKey}` |
 | `s3files:DeleteFileSystem` | Grants permission to delete a specified file system | Write | file-system\* | `aws:ResourceTag/${TagKey}` |
@@ -35,9 +36,9 @@ Use `s3files:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `s3files:TagResource` | Grants permission to tag a specified S3 Files resource | Tagging, Write | access-point, file-system | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `s3files:CreateAction` |
 | `s3files:UntagResource` | Grants permission to untag a specified S3 Files resource | Tagging, Write | access-point, file-system | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `s3files:UpdateMountTarget` | Grants permission to update resource information for a specified mount target | Write | file-system\* | `aws:ResourceTag/${TagKey}` |
-| `s3files:ClientMount` | Grants permission to allow an NFS client read-access to a file system | Read | file-system\* | `aws:ResourceTag/${TagKey}`, `s3files:AccessPointArn` |
-| `s3files:ClientRootAccess` | Grants permission to allow an NFS client root-access to a file system | Write | file-system\* | `aws:ResourceTag/${TagKey}`, `s3files:AccessPointArn` |
-| `s3files:ClientWrite` | Grants permission to allow an NFS client write-access to a file system | Write | file-system\* | `aws:ResourceTag/${TagKey}`, `s3files:AccessPointArn` |
+| `s3files:ClientMount` | Grants permission to allow an NFS client read-access to a file system | Read | file-system\* | `aws:ResourceTag/${TagKey}`, `s3files:AccessedViaMountTarget`, `s3files:AccessedViaRegionalEndpoint`, `s3files:AccessPointArn` |
+| `s3files:ClientRootAccess` | Grants permission to allow an NFS client root-access to a file system | Write | file-system\* | `aws:ResourceTag/${TagKey}`, `s3files:AccessedViaMountTarget`, `s3files:AccessedViaRegionalEndpoint`, `s3files:AccessPointArn` |
+| `s3files:ClientWrite` | Grants permission to allow an NFS client write-access to a file system | Write | file-system\* | `aws:ResourceTag/${TagKey}`, `s3files:AccessedViaMountTarget`, `s3files:AccessedViaRegionalEndpoint`, `s3files:AccessPointArn` |
 
 ### Resource types
 
@@ -54,6 +55,8 @@ Use `s3files:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `aws:ResourceTag/${TagKey}` | Filters access by the tags associated with the resource | String |
 | `aws:TagKeys` | Filters access by the tag keys that are passed in the request | ArrayOfString |
 | `s3files:AccessPointArn` | Filters access by the ARN of the access point used to mount the file system | ARN |
+| `s3files:AccessedViaMountTarget` | Filters access by whether the file system is accessed via mount targets | Bool |
+| `s3files:AccessedViaRegionalEndpoint` | Filters access by whether the file system is accessed via an endpoint | Bool |
 | `s3files:CreateAction` | Filters access by the name of a resource-creating API action | String |
 
 ### API operations and the actions they authorize
@@ -62,6 +65,7 @@ Use `s3files:<Action>` in the `Action` element of an IAM policy. The tables belo
 |---|---|---|
 | `CreateAccessPoint` | not listed | `s3files:CreateAccessPoint`, `s3files:TagResource` |
 | `CreateFileSystem` | not listed | `s3files:CreateFileSystem`, `s3files:TagResource`, `iam:PassRole` |
+| `CreateMountSession` | not listed | `s3files:ClientMount`, `s3files:CreateMountSession` |
 | `CreateMountTarget` | not listed | `s3files:CreateMountTarget` |
 | `DeleteAccessPoint` | not listed | `s3files:DeleteAccessPoint` |
 | `DeleteFileSystem` | not listed | `s3files:DeleteFileSystem` |
@@ -84,9 +88,9 @@ Use `s3files:<Action>` in the `Action` element of an IAM policy. The tables belo
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3files.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3files.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: none of the searched AWS documentation pages (3 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `s3files:`.
-- Not published: the Service Authorization Reference JSON lists 1 actions, 2 condition keys for this prefix that the documentation page does not list. They are not on this page: the JSON states no license, so it is used only for a local cross-check (counts only).
+- Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related
 

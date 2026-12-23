@@ -114,3 +114,4 @@ Published commands, as the palette runs them. Halves: window.
 
 - [Contributions](./registries.md)
 - [Capabilities](./capabilities.md)
+- [Layout, tabs and windows](./layout.md)

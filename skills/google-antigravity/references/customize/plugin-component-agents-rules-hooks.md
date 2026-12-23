@@ -102,7 +102,7 @@ Hook events:
 | `PreInvocation` | Before the model processes a user turn | _(none — flat handler array)_ | Return `{"injectSteps": [...]}` to attach dynamic context before model generation. |
 | `PostInvocation` | After the model finishes its response turn | _(none — flat handler array)_ | Return `{"injectSteps": [...], "terminationBehavior": "force_continue"}` for post-turn checks. |
 | `PreToolUse` | Before a tool executes | Tool name regex (`"run_command"`, `"edit_file\|write_file"`, `"call_mcp_tool\|mcp_.*"`) | Return `{"decision": "deny", "reason": "..."}` to block, `"ask"` / `"force_ask"` to prompt, or `"overwrite": {...}` to rewrite arguments. |
-| `PostToolUse` | After a tool completes | Tool name regex | Receives the tool call and any error (not the tool output). Use it to log or audit tool calls, and return `{}`. |
+| `PostToolUse` | After a tool completes | Tool name regex | Receives the tool call and any error, plus the tool output (`result`) in App `v2.38.0+` and CLI `v1.5.22+`. Return `{}`, or return `{"overwriteResult": "..."}` (App `v2.38.0+`, CLI `v1.5.21+`) to replace the output the agent sees. |
 | `Stop` | Before the agent loop finishes | _(none — flat handler array)_ | Return `{"decision": "continue", "reason": "..."}` to prevent completion and keep the agent running until checks pass, or `{}` to allow the stop. |
 
 ## Notes
@@ -113,7 +113,7 @@ Hook events:
 - Hooks are defined in `<plugin-root>/hooks.json`. Each top-level key is a named hook group mapping to lifecycle event arrays (`PreToolUse` and `PostToolUse` wrap handlers in `{ "matcher": "...", "hooks": [...] }`; `SessionStart`, `PreInvocation`, `PostInvocation`, and `Stop` take a flat array of handler objects). Command hooks run with their working directory set to `<plugin-root>`, receive event context as JSON on `stdin`, and must exit with code `0` and write a JSON response object to `stdout`; any non-zero exit code is logged as a hook execution error and ignored (failing open).
 - Source contradiction (kept verbatim): the plugins page describes hooks as "shell commands or prompt evaluations" and lists four events; hooks.md says only `"command"` handlers are supported and lists six events.
 - Antigravity agents, rules, and hooks formats differ from Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), OpenCode (opencode-usage), and Gemini CLI (google-gemini-cli).
-- Source: https://antigravity.google/docs/build-plugins (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/build-plugins (retrieved 2026-12-23)
 
 ## Related
 

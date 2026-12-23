@@ -4,7 +4,7 @@ source: https://antigravity.google/docs/remote-control
 
 # Remote Control
 
-Antigravity Remote Control lets you securely connect to and drive your Antigravity desktop sessions and CLI instances running across your machines from any web browser.
+Antigravity Remote Control lets you securely connect to and drive your Antigravity desktop sessions and CLI instances running across your machines from the Antigravity Mobile apps (Android, iOS, and iPadOS) or any web browser.
 
 ## Signature / Usage
 
@@ -52,12 +52,12 @@ agy --remote-control
 
 ## Notes
 
-- Available on: Antigravity App, Antigravity CLI, Web.
+- Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web. Work accounts (eligible Gemini Team and Google Workspace pay-as-you-go) need administrator enablement and App `2.40.0+` or CLI `1.5.28+` on the host; Gemini Enterprise accounts aren't supported.
 - Antigravity Remote Control connects to your own machines; it is a separate product from Claude Code Remote Control / remote sessions (anthropic-claude-code-surfaces), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
 
 ### Antigravity App
 
-- Enable it: open **Settings** (Cmd + , or Ctrl + , on Linux and Windows, or **Settings** at the bottom of the left sidebar), go to **Application**, toggle **Enable Remote Control** to **On**, and optionally enter a **Device Name** (for example, `workstation-primary` or `server-machine`).
+- Enable it: open **Settings** (Cmd + , or Ctrl + , on Linux and Windows, or **Settings** at the bottom of the left sidebar), select **Environments** under **System**, toggle **Enable Remote Control** on in the **Remote Control** section, and optionally enter a **Device name** (for example, `workstation-primary` or `server-machine`). To connect another device, scan the QR code beside **Device name** or click **copy link**.
 - Connect from a web browser: open the Antigravity Remote Control Dashboard at antigravity.google.com on any device (on mobile you can optionally install the web app to your home screen to receive push notifications), sign in with the same Google Account as on your desktop, and select the machine in the instance switcher. You can then view active conversations, start new agent tasks, review implementation plans, and inspect artifacts.
 - Troubleshooting, machine doesn't appear in the web UI: ensure **Enable Remote Control** is on in the host's App settings; verify the host has an active internet connection and isn't asleep or suspended; check that you're signed in with the same Google Account in both places.
 - Reconnection: if local network connectivity drops temporarily, the web interface automatically tries to reconnect. Running background agent tasks and shell commands continue executing on your host as long as it keeps an internet connection.
@@ -75,7 +75,7 @@ agy --remote-control
 - Instance disappears from the web dashboard: the tunnels disconnect when the interactive terminal session exits (`/exit` or Ctrl + C), or when `/remote-control off` is run. To keep a machine reachable when no terminal is open, run `agy remote-control start` to install the headless daemon.
 - Multiple CLI instances listed for the same machine: each interactive CLI session uses a distinct session hostname.
 - Voice mode isn't available in Remote Control sessions.
-- Source: https://antigravity.google/docs/remote-control (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/remote-control (retrieved 2026-12-23)
 
 ## Related
 

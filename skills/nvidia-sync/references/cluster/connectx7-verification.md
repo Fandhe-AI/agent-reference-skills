@@ -12,11 +12,13 @@ ip -br addr
 ping -c 3 <peer-cluster-ip>
 ```
 
-Cluster Assistant creates `/etc/netplan/99-nvidia-sync-cluster.yaml`, defining the high-level network setup for the managed cluster's ConnectX-7 network, separate from management networking. Your DGX Spark or GB10 device has two QSFP links that are both configured and appear in the cluster Netplan file; the cluster does not always use both, so inspect the runtime state to see which is in use.
+Cluster Assistant creates `/etc/netplan/99-nvidia-sync-cluster.yaml`, defining the high-level network setup for the managed cluster's ConnectX-7 network, separate from management networking. The file includes configuration for both QSFP ports; the topology can use one or both ports, so check the runtime state to see which interfaces are active.
 
 ### Removal Process
 
-To disable the configuration on individual nodes:
+This removes the ConnectX-7 network configuration from one node. Use an account with sudo access on the node.
+
+> **Warning**: Applying a network change can interrupt remote access. If you are working remotely, verify that you can reach the node through a separate management connection before continuing.
 
 ```bash
 sudo mkdir -p /root/netplan-disabled
@@ -43,16 +45,17 @@ ip -br addr
 
 ## Notes
 
-- Key concepts: the ConnectX-7 network is separate from the management network (internet and Sync access can continue over Wi-Fi or 10 Gb Ethernet); cluster IPs are private to the ConnectX-7 network; one physical QSFP link can expose more than one Linux interface (subinterfaces).
-- Both QSFP links appear in the Netplan file, but some interfaces can be inactive depending on topology.
+- Key concepts: the ConnectX-7 network is separate from the management network (internet and Sync access can continue over Wi-Fi or 10 Gb Ethernet); the addresses the Cluster Assistant assigns to the ConnectX-7 interfaces are separate from the management network addresses; a single physical QSFP link can correspond to multiple Linux network interfaces.
+- This procedure is for the ConnectX-7 network of DGX Spark. The official page has no equivalent steps for DGX Station (ConnectX-8).
 - Compare interface names between the Netplan file and `ip -br link` / `ip -br addr` output to confirm proper assignment.
 - Not all nodes necessarily connect directly to every other node, depending on topology; use `ping -c 3 <peer-cluster-ip>` to test connectivity to expected peers only.
 - Removing the Netplan file removes the network configuration but does not necessarily remove SSH aliases, SSH keys, or other node-to-node SSH settings; use the Delete Cluster action for those.
-- Be careful when removing remotely: management access can continue over Wi-Fi, Ethernet, or Tailscale rather than the ConnectX-7 network.
+- Be careful when removing remotely: internet and NVIDIA Sync access can continue over the separate management network, such as Wi-Fi or 10 Gb Ethernet.
 - To restore the configuration, move `99-nvidia-sync-cluster.yaml` back from `/root/netplan-disabled/` to `/etc/netplan/` and re-run `sudo netplan generate` and `sudo netplan try` (not described on the official page; inverse of the removal steps).
 - Release 0.117.3-9: the generated netplan now includes a UUID.
 - The Cluster Assistant configures the underlying network only; it does not configure distributed workloads, orchestration systems, or workload runtimes such as NCCL or vLLM.
-- Source: https://docs.nvidia.com/sync/latest/cluster-network-inspection.html (NVIDIA Sync 0.148.0-153, last updated Oct 30, 2026, retrieved 2026-11-14).
+- This page moved out of the NVIDIA Sync docs: https://docs.nvidia.com/sync/latest/cluster-network-inspection.html now redirects to the DGX Spark User Guide.
+- Source: https://docs.nvidia.com/dgx/dgx-spark/cluster-network-inspection.html (DGX Spark User Guide, last updated Dec 16, 2026, retrieved 2026-12-23).
 
 ## Related
 

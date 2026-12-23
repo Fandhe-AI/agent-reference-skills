@@ -17,7 +17,7 @@ Adapted (not in the official docs): version `20` is changed to `22`.
 1. Make sure you're on the [pay-as-you-go Blaze pricing plan](https://console.firebase.google.com/project/_/overview?purchaseBillingPlan=metered).
 2. Make sure you are using the latest version of the Firebase CLI.
 3. [Update the `engines` field](https://firebase.google.com/docs/functions/manage-functions#set-node.js) in your functions' `package.json`.
-4. Optionally, test your changes using the [Firebase Local Emulator Suite](https://firebase.google.com/docs/emulator-suite).
+4. Optionally, test your changes using the [Firebase Local Emulator Suite](../emulator-suite/overview.md).
 5. Redeploy all functions.
 ### Check which runtime a function uses
 1. In the Firebase console, go to the **Hosting \& Serverless** \> [**Functions** dashboard](https://console.firebase.google.com/project/_/functions/list)
@@ -32,7 +32,7 @@ Cloud Functions for Firebase relies on some paid Google services. New function d
 #### Does Cloud Functions for Firebase still have no-cost usage?
 Yes. Even on the pay-as-you-go Blaze pricing plan, Cloud Functions provides a no-cost tier for invocations, compute time, and internet traffic. The first 2,000,000 invocations, 400,000 GB-sec, 200,000 CPU-sec, and 5 GB of Internet egress traffic is provided at no cost each month. You'll be charged only for usage that exceeds those thresholds.
 
-After the first 500MB of no-cost storage, each deployment operation will incur small-scale charges for the storage space used for the function's container. If your development process depends on deploying functions for testing, you can further minimize costs by using the [Firebase Local Emulator Suite](https://firebase.google.com/docs/emulator-suite) during development.
+After the first 500MB of no-cost storage, each deployment operation will incur small-scale charges for the storage space used for the function's container. If your development process depends on deploying functions for testing, you can further minimize costs by using the [Firebase Local Emulator Suite](../emulator-suite/overview.md) during development.
 
 See [Firebase Pricing plans](https://firebase.google.com/pricing#cloud-functions) and the [Cloud Functions Pricing](https://cloud.google.com/functions/pricing#pricing_examples) example scenarios.
 #### Is Firebase planning to raise the quotas and limits for Cloud Functions for Firebase?
@@ -44,7 +44,7 @@ Learn more about the [Google Cloud credit](https://cloud.google.com/free/docs/gc
 
 Note that if you do this, you have to then [set up](https://console.firebase.google.com/project/_/overview?purchaseBillingPlan=metered) the Blaze pricing plan in the Firebase console in order for your project to continue working after the $300 credit is exhausted.
 #### I want to follow a codelab to learn about Firebase. Can you give me a temporary billing account?
-No, sorry. You can use the [Firebase Local Emulator Suite](https://firebase.google.com/docs/emulator-suite) for development without having a Cloud Billing account. Alternatively, try applying for a [Google Cloud free trial](https://cloud.google.com/free/docs/gcp-free-tier#free-trial). If you're still having trouble paying your bill because of this change, contact Firebase Support.
+No, sorry. You can use the [Firebase Local Emulator Suite](../emulator-suite/overview.md) for development without having a Cloud Billing account. Alternatively, try applying for a [Google Cloud free trial](https://cloud.google.com/free/docs/gcp-free-tier#free-trial). If you're still having trouble paying your bill because of this change, contact Firebase Support.
 #### I'm worried I'm going to rack up a huge bill.
 You can [set up alerts-only budgets](https://firebase.google.com/docs/projects/billing/budget-alerts) in the Google Cloud console to help control costs. Also, you can [set limits](./manage-functions.md) on the number of billed instances created for each of your functions. To get an idea of costing for typical scenarios, see the [Cloud Functions Pricing](https://cloud.google.com/functions/pricing#pricing_examples) examples.
 #### How can I check my current billing charges?

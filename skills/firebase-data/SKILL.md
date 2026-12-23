@@ -1,16 +1,16 @@
 ---
 name: firebase-data
 description: >
-  Firebase データ系リファレンス。Cloud Firestore を Web SDK(modular)・Admin SDK(Node.js)・Firebase CLI から使う。
-  setDoc / getDocs / onSnapshot / query / where / runTransaction / writeBatch、オフラインキャッシュ、インデックス、料金、
-  Security Rules の落とし穴とエミュレータテスト(rules-unit-testing)、Cloud Functions の Firestore トリガー
-  (onDocumentWritten)、集計・分散カウンター・プレゼンス・ベクトル検索。
+  Firebase データ系リファレンス。Cloud Firestore・Realtime Database(RTDB)・Security Rules を Web SDK(modular)・Admin SDK(Node.js)・REST・Firebase CLI から使う。
+  setDoc / getDocs / onSnapshot / where / runTransaction、onValue / push / onDisconnect / .indexOn、インデックス、料金と制限、
+  match / allow / request.auth、エミュレータテスト(rules-unit-testing)、Cloud Functions トリガー
+  (onDocumentWritten / onValueWritten)、集計・プレゼンス・ベクトル検索(findNearest)。
 user-invocable: false
 ---
 
 # firebase-data
 
-Firebase のデータ系を Firebase SDK / CLI から使うためのリファレンス。現時点の収録は Cloud Firestore のみ。対象は Web(JS/TS)・Node.js と言語に依存しない内容。
+Firebase のデータ系を Firebase SDK / CLI から使うためのリファレンス。収録は Cloud Firestore、Realtime Database、Security Rules。対象は Web(JS/TS)・Node.js と言語に依存しない内容。
 
 ## ディレクトリ構成
 
@@ -25,12 +25,29 @@ references/
     pricing.md / security-insecure-rules.md / security-test-rules-emulator.md
     solutions-aggregation.md / solutions-counters.md / solutions-generative-ai-index.md / solutions-presence.md
     extend-with-functions.md / extend-with-functions-2nd-gen.md
+    quickstart.md / using-console.md / standard-edition.md / rtdb-vs-firestore.md / real-time_queries_at_scale.md
+    query-data-configure-indexes-json.md / vector-search.md
+    solutions.md / solutions-delete-collections.md / solutions-firestore-lite.md / solutions-geoqueries.md
+    solutions-role-based-access.md / solutions-shard-timestamp.md
+  database/
+    README.md                         索引
+    overview.md / web-start.md / web-structure-data.md / web-read-and-write.md / web-lists-of-data.md / web-offline-capabilities.md
+    admin-start.md / admin-save-data.md / admin-retrieve-data.md
+    rest-start.md / rest-auth.md / rest-save-data.md / rest-retrieve-data.md / rest-app-management.md
+    security.md / security-core-syntax.md / security-rules-conditions.md / security-indexing-data.md
+    usage-limits.md / usage-billing.md / usage-optimize.md / usage-monitor-usage.md / usage-profile.md / usage-sharding.md
+    extend-with-functions.md / backups.md
+  rules/
+    README.md                         索引
+    overview.md / get-started.md / basics.md / rules-language.md / rules-behavior.md / rules-and-auth.md
+    data-validation.md / insecure-rules.md / manage-deploy.md / simulator.md
+    emulator-setup.md / unit-tests.md / emulator-reports.md / cloud-audit-logs.md
 ```
 
 ## 探索手順
 
 1. 下のマッピング表でタスクに合うページを選ぶ。
-2. 迷うときは `references/firestore/README.md` の索引表を読む。
+2. 迷うときはカテゴリの索引表（`references/firestore/README.md` / `references/database/README.md` / `references/rules/README.md`）を読む。
 3. 該当ページだけを読み、版や制限値は各ページの `## Notes` を確認する。
 
 ## タスク → カテゴリ → README
@@ -44,21 +61,37 @@ references/
 | Security Rules の見直し・テスト | firestore | [README](references/firestore/README.md)（security-*） |
 | Cloud Functions トリガー | firestore | [README](references/firestore/README.md)（extend-with-functions*） |
 | 集計・カウンター・プレゼンス・生成 AI | firestore | [README](references/firestore/README.md)（solutions-*） |
+| クイックスタート・コンソール・DB 選択 | firestore | [README](references/firestore/README.md)（quickstart / using-console / standard-edition / rtdb-vs-firestore） |
+| 規模拡大・シャーディング・コレクション削除 | firestore | [README](references/firestore/README.md)（real-time_queries_at_scale / solutions-shard-timestamp / solutions-delete-collections） |
+| 位置検索・ベクトル検索・Firestore Lite・ロール認可 | firestore | [README](references/firestore/README.md)（solutions-geoqueries / vector-search / solutions-firestore-lite / solutions-role-based-access） |
+| インデックス JSON | firestore | [README](references/firestore/README.md)（query-data-configure-indexes-json） |
+| RTDB の概要・データ構造・Firestore との比較 | database | [README](references/database/README.md)（overview / web-structure-data）、比較は [rtdb-vs-firestore](references/firestore/rtdb-vs-firestore.md) |
+| RTDB の読み書き・リスト・切断時処理(Web) | database | [README](references/database/README.md)（web-*） |
+| RTDB をサーバーから操作(Admin SDK / REST) | database | [README](references/database/README.md)（`admin-*` / `rest-*`） |
+| RTDB の Security Rules・索引 | database | [README](references/database/README.md)（security*） |
+| RTDB の制限・料金・監視・分割・バックアップ | database | [README](references/database/README.md)（`usage-*` / backups） |
+| RTDB の Cloud Functions トリガー | database | [README](references/database/README.md)（extend-with-functions） |
+| Rules の言語と挙動・基本形 | rules | [README](references/rules/README.md)（overview / rules-language / rules-behavior / basics） |
+| 認証連携・データ検証・危険な設定 | rules | [README](references/rules/README.md)（rules-and-auth / data-validation / insecure-rules） |
+| Rules の管理とデプロイ | rules | [README](references/rules/README.md)（get-started / manage-deploy） |
+| Rules の監査ログ | rules | [README](references/rules/README.md)（cloud-audit-logs） |
+| Rules のテストとレポート | rules | [README](references/rules/README.md)（simulator / emulator-setup / unit-tests / emulator-reports） |
 
 ## 他スキルとの使い分け
 
-- Firestore のサーバー側・運用（IAM、バックアップ、ロケーション、TTL、サーバー向けのインデックス管理、Rules の条件の詳細）は `gcp-databases-nosql`。
+- 製品共通の Security Rules（言語・挙動・認証連携・テスト・デプロイ）は `rules/`、Firestore 固有の落とし穴とテストは `firestore/security-*`、RTDB 固有の構文・条件・索引は `database/security*`。
+- Firestore のサーバー側・運用（IAM、バックアップ、ロケーション、TTL、サーバー向けのインデックス管理）と、Firestore 用 Rules の詳細ガイド（構造・条件・フィールド単位の制御・クエリとの関係）は `gcp-databases-nosql`。
 - Cloud Run functions そのものは `gcp-run`。
 - Gemini Developer API は `google-gemini-api`。
 
 ## 対象外
 
 - Apple / Android / Flutter / Unity / C++ の専用ページと言語タブ、Node.js 以外のサーバー言語のコード例。
-- Realtime Database、Cloud Storage、SQL Connect、Security Rules 言語リファレンスはこのスキルに未収録。
+- Cloud Storage、SQL Connect の製品ページ、Realtime Database の FAQ・正規表現・監査ログと、Security Rules の型・関数リファレンスは未収録。
 
 ## 鮮度・ライセンス
 
-- 取得日: 2026-12-23。pin: `firebase` 13.5.1、`firebase-admin` 14.7.0、`firebase-functions` 7.4.1、`firebase-tools` 16.0.1、`@firebase/rules-unit-testing` 6.0.0。
-- 出典: <https://firebase.google.com/docs/firestore>（各ページの `## Notes` に URL）。
+- 取得日: 2026-12-23。pin: `firebase` 13.5.1、`firebase-admin` 14.7.0、`firebase-functions` 7.4.1、`firebase-tools` 16.0.1、`@firebase/rules-unit-testing` 6.0.0、`geofire-common` 6.0.0。
+- 出典: <https://firebase.google.com/docs/firestore>、<https://firebase.google.com/docs/database>、<https://firebase.google.com/docs/rules>（各ページの `## Notes` に URL）。
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（<https://developers.google.com/terms/site-policies>）。
 - 改変: 対象言語への絞り込み、本文の要約・再構成、公式コード例の一部修正（各ページの `Adapted` 行と `## Notes`）。

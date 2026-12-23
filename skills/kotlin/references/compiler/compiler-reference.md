@@ -70,7 +70,6 @@ kotlinc '-Xcompiler-plugin-order=plugin.middle>plugin.last'
 | `-Xklib-ir-inliner` | Intra-module inlining for Kotlin/Native, Kotlin/JS, Kotlin/Wasm (enabled by default). Modes: `disabled`, `full` (cross-module inlining). |
 | `-Xname-based-destructuring` | Whether parenthesized short-form destructuring is position-based or name-based: `only-syntax` (default), `name-mismatch`, `complete` (the last two are Experimental). |
 | `-Xphases-to-dump-before` | Set to `ExternalPackageParentPatcherLowering` to dump after the IR lowering stage; output directory via `-Xdump-directory` (Kotlin/JVM). |
-| `-Xrepl` | Activates the Kotlin REPL. |
 | `-Xreturn-value-checker` | Reporting of ignored results: `check` (default), `full`, `disable`. |
 | `-Xstrict-equality-for-structural-classes` | Experimental (opt-in). Strict equality checks for data classes, data objects, final value classes and enum classes. |
 | `-nowarn` | Suppress all warnings. |
@@ -181,7 +180,7 @@ Plugin IDs for `-Xcompiler-plugin-order`:
 
 ## Notes
 
-- Source: https://kotlinlang.org/docs/compiler-reference.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10). Compared with the 2026-11-14 pin: `-Xallow-returns-result-of` and `-Xintrinsic-const-evaluation` are no longer documented (the features are Stable in 2.5.0); `-Xallow-pre-17-runtime-jdk`, `-Xcompanion-blocks`, `-Xcompanion-blocks-and-extensions`, `-Xfull-value-classes`, `-Xstrict-equality-for-structural-classes`, `-Xdts-use-unknown-instead-any`, `-Xexport-kdoc` and `-Xinteger-division-check` are new.
+- Source: https://kotlinlang.org/docs/compiler-reference.html (`JetBrains/kotlin-web-site` commit `a0c743f34a7408bb00adfbd40f390d728e17ba93`, retrieved 2026-12-23). `-Xrepl` was removed in Kotlin 2.5.0 (https://github.com/JetBrains/kotlin/blob/v2.5.0/compiler/arguments/src/org/jetbrains/kotlin/arguments/description/removed/removedCommonCompilerArguments.kt). Compared with the 2026-11-14 pin: `-Xallow-returns-result-of` and `-Xintrinsic-const-evaluation` are no longer documented (the features are Stable in 2.5.0); `-Xallow-pre-17-runtime-jdk`, `-Xcompanion-blocks`, `-Xcompanion-blocks-and-extensions`, `-Xfull-value-classes`, `-Xstrict-equality-for-structural-classes`, `-Xdts-use-unknown-instead-any`, `-Xexport-kdoc` and `-Xinteger-division-check` are new.
 - A common schema of all compiler options is published as the JAR `org.jetbrains.kotlin:kotlin-compiler-arguments-description` (code representation and JSON, with the version in which each option was introduced or stabilized).
 - On Windows, surround arguments containing delimiters (whitespace, `=`, `;`, `,`) with double quotes.
 - `-X` options are unstable and may change without notice.

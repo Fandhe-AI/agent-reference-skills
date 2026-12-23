@@ -21,5 +21,5 @@ ZMK provides three low-power modes to extend battery life: Idle, Deep Sleep, and
 ## Related
 
 - [behaviors/soft-off](../behaviors/soft-off.md)
-- [development/hardware-integration/soft-off-setup](../development/hardware-integration/soft-off-setup.md)
+- [hardware-integration/soft-off-setup](../hardware-integration/soft-off-setup.md)
 - [config/power](../config/power.md)

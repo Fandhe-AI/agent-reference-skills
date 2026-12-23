@@ -1,65 +1,70 @@
 # Model Launcher
 
-Beta feature that runs a pre-selected containerized model (vLLM) on a supported DGX Spark, Spark cluster, or DGX Station from NVIDIA Sync, with OpenCode set up to use it and an OpenAI-compatible endpoint for other apps.
+Beta feature that sets up and runs a pre-selected model in a vLLM or SGLang container on a DGX device or cluster from NVIDIA Sync, with OpenCode set up to use it and an OpenAI-compatible endpoint.
 
 ## Signature / Usage
 
 ```text
-NVIDIA Sync > Settings > Models > select device or cluster > Configure
+NVIDIA Sync > Settings > Models > select device or cluster > Start Model
 ```
 
-Try a request against the model endpoint from your laptop (Bash, Localhost access; keep Sync connected to the device, or the primary node for a cluster). Start the model, wait for Running, select Copy endpoint, then replace `<copied-endpoint-url>` with the URL you copied, including `/v1`:
+Get the model ID from a local terminal by querying `/v1/models`. Replace `<base-url>` with the base URL, including `/v1`:
 
 ```bash
-MODEL_URL='<copied-endpoint-url>'
-curl --fail --show-error "$MODEL_URL/models"
+curl --fail --show-error "<base-url>/models"
 ```
 
-Copy the model's id from the response, replace `<model-id>` below with that value, and send a message. The reply appears in `choices[0].message.content` in the JSON response.
-
-```bash
-curl --fail --show-error "$MODEL_URL/chat/completions" \
-  -H 'Content-Type: application/json' \
-  -d '{"model":"<model-id>","messages":[{"role":"user","content":"Say hello in one short sentence."}]}'
-```
+If you configured a LAN API key, add `-H "Authorization: Bearer <api-key>"` to the command.
 
 ## Options / Props
 
+Recipes by selected hardware:
+
+| Selected hardware | Model | Container image | Tensor parallelism |
+| --- | --- | --- | --- |
+| 1 DGX Spark | Qwen3.8 27B NVFP4 | `eugr/spark-vllm:nightly-20261002` | 1 |
+| 2-3 DGX Sparks | Qwen3.8 27B NVFP4 | `eugr/spark-vllm:nightly-20261002` | 2 |
+| 4-8 DGX Sparks | Qwen3.8 27B NVFP4 | `eugr/spark-vllm:nightly-20261002` | 4 |
+| 1 DGX Station GB300 | GLM 5.3 Flash NVFP4 | `eugr/spark-vllm:station-20261001` | 1 |
+| 2 DGX Stations GB300 | Amazon Ergo MXFP4 | `lmsysorg/sglang:ergo` | 2 |
+
+Actions and access modes:
+
 | Name | Type | Description |
 | --- | --- | --- |
-| DGX Spark (standalone or cluster) | supported device | Qwen3.8 27B NVFP4 with the `eugr/spark-vllm:nightly-20261002` container image |
-| DGX Station (standalone) | supported device | GLM 5.3 Flash NVFP4 with the `eugr/spark-vllm:station-20261001` container image |
-| Configure | action | Settings > Models; downloads the model and vLLM container (setup does not start the model). For a cluster, choose the primary node on the Select a head node screen, then Next |
-| Start Model / Stop Model | action | Settings > Models, the model actions menu, or the system tray; start runs the vLLM container and loads the model into memory, stop frees memory and keeps the downloaded files |
+| Set Up | stage | Downloads the container and model, configures the container run command, and provides endpoint configuration choices. For a cluster, copies the container and model from the primary node to the other devices that run the model |
+| Launch | stage | Starts the inference container and loads the model |
+| Start Model / Stop Model | action | Settings > Models, or Start / Stop in the system tray once the model is set up |
 | Launch OpenCode | action | Settings > Models, or OpenCode in the system tray; starts OpenCode on the remote device and opens its web app in your browser |
-| Endpoint URL / Copy endpoint | action | Settings > Models, or Copy model URL in the system tray; use as the base URL of a custom or OpenAI-compatible provider |
-| Network access: Localhost | setting | Access through Sync's SSH tunnel to your computer; the endpoint is not open on the device's network interfaces |
-| Network access: LAN | setting | Access through the device's network address; listens on every network the device is connected to, including VPNs; uses unencrypted HTTP |
-| Generate API Key / Regenerate / Remove Key | action | With the model stopped and LAN selected; controls access to the LAN endpoint |
-| Uninstall | action | Model actions menu; removes the model files Sync set up (after Stop) |
+| Localhost | access mode | The endpoint runs on the loopback device on the remote and connects to localhost on your laptop through a secure SSH tunnel; all other access is blocked |
+| LAN | access mode | The endpoint is available through the remote's IP address on your LAN so any device on your network can access it over unencrypted HTTP |
+| API key | setting | Optional for LAN; requests over LAN require the key, Localhost does not |
 
-Memory per Spark and supported cluster sizes:
+Inference API base URL (ends in `/v1`):
 
-| Memory per Spark | Standalone | Cluster Sizes |
-| --- | --- | --- |
-| 64 GB | One Spark | Two, three, or four Sparks |
-| 128 GB | One Spark | Two, three, or four Sparks |
+| Access | Base URL |
+| --- | --- |
+| Localhost | `http://127.0.0.1:<port>/v1` |
+| Direct LAN access | `http://<ip-address>:<port>/v1` |
+| Tailscale | The SSH tunnel URL that Sync shows (already includes `/v1`) |
 
 ## Notes
 
-- Model Launcher downloads a specific model and optimized vLLM container image for your DGX device, installs the open source coding harness OpenCode on it, configures OpenCode as an NVIDIA Sync custom app using the model for inference, lets you start and stop the containerized model, and lets you restrict endpoint access to your laptop or share it on your LAN. The beta feature only supports DGX Spark and DGX Station devices; the feature supports 64 GB and 128 GB Sparks. Sync checks for a recipe that matches your device or cluster before setup starts.
-- For other models, use NVIDIA Playbooks (two vLLM playbooks: single device and Spark cluster) or NVIDIA's Local AI Inference Recipes (other devices, models, and inference engines). See the dgx-spark skill for the DGX Spark playbooks.
-- Setup prerequisites: set up the Spark cluster before its model (for example two 64 GB Sparks use the two-node 64 GB recipe, picked when you select that cluster in Models); add each Spark to Sync and make sure you can reach it over SSH; cable the Sparks in a supported layout and run the Cluster Assistant; keep the Sparks powered on and reachable; each serving node needs enough free disk space and memory for the recipe's checks. Follow any prompts to fix a failed check; setup starts once the checks pass. Wait until Sync says the model is ready to launch, then select Proceed. To stop setup, select Quit Task and wait for Sync to confirm it has stopped.
-- Primary node: for a Spark cluster you choose one Spark as the primary node (the head node on the selection screen). It downloads the files, sends them to the other serving nodes, and coordinates the model's work; the other serving nodes are workers. Choose a Spark you can keep powered on and reach from your computer. OpenCode runs on the primary node. After setup, find the node marked primary in the Nodes list under Settings > Models.
-- Progress: Sync shows model and container sizes before setup, the percent done and total size during downloads when known, and elapsed time and an estimate once it has measured the download speed. The estimate does not cover unpacking, copying, and checking, or the time needed to start the model later. You can close Settings and return to Models to check progress.
-- Network access: choose under Network access in the Models tab. Stop the model before you change these settings; the change takes effect the next time you start it. LAN access is open to anyone who can reach it unless you set an API key. LAN uses unencrypted HTTP, including when you set an API key; the key controls access but does not encrypt requests or responses. For a Tailscale connection, the URL Sync shows still uses its SSH tunnel. You can switch modes after disconnecting Sync, as long as Sync can still reach the devices and confirm the model is stopped; after changing modes, start the model and copy the current URL again.
-- API keys: after replacing a key, update your apps with the new value; if OpenCode was already running, restart it so it reads the new key too. Switching to Localhost keeps the saved key, but it is inactive until you switch back to LAN.
-- Starting can take several minutes. Wait until the status shows Running before you launch OpenCode or use the endpoint. Connect to the device, or the primary node for a Spark cluster. If startup fails, fix the reported cause and select Retry.
-- Using OpenCode: OpenCode works with files in `~/opencode` on the remote device (on the primary node, under the connected user account for a cluster). Sync creates an AGENTS.md file with device guidance and installs skills under `~/opencode/.opencode/skills/`. These are OpenCode skills, separate from Claude Code Agent Skills (SKILL.md). Uninstalling the model leaves your OpenCode workspace and sessions in place. If Launch OpenCode is disabled, check that the model is running and Sync is connected to the right device; for a cluster a connection to a worker does not replace a connection to the primary node.
-- The endpoint works with other apps that support an OpenAI-compatible server. Sync shows Endpoint Unavailable when it cannot provide a current, verified URL.
-- If Sync disconnects: the model keeps running if NVIDIA Sync disconnects or your computer sleeps. Disconnecting closes Sync's SSH tunnel, so a Localhost endpoint stops working until you reconnect; a client using the device's LAN address can still reach the model if the network path stays available. The Models tab keeps the last model status it read; reconnect to check the current state and copy a fresh endpoint URL. To free the model's memory, reconnect and select Stop Model.
-- Added in NVIDIA Sync 0.148.0-153 (beta). See [troubleshooting.md](./troubleshooting.md) for recovery actions, model status meanings, and remote file locations.
-- Source: https://docs.nvidia.com/sync/latest/models.html (NVIDIA Sync 0.148.0-153, last updated Oct 30, 2026, retrieved 2026-11-14).
+- Sync matches your device or cluster to a known set of published recipes and downloads the model and inference container.
+- Multi-Spark: the current feature runs the model on one, two, or four Sparks. Qwen3.8 27B cannot use a three-way split with vLLM, so a three-Spark cluster runs it on two Sparks. Clusters of five or more Sparks use four; after you select the head (primary) node, Sync shows which four Sparks will run the model.
+- Setup: for a single DGX device, start from the system tray prompt after connecting, or from Settings > Models. A cluster requires the Cluster Assistant: the Model Launcher needs its metadata and does not work on a cluster without it. You must select a primary (head) node that serves the endpoint. The Model Launcher works with any topology set up by the Cluster Assistant. For a cluster, models on individual nodes are disabled and everything goes through the primary node.
+- Copies between devices use the high-speed network, except on a four-Spark ring, which uses the management network.
+- Download: Sync shows the model and container sizes before setup (Amazon Ergo's model files alone take about 589 GiB on each Station), then elapsed time, percent complete, size on disk, download speed, and an estimate of the time left as those values are known. The container image also has to be unpacked and checked.
+- Security: stop the model before switching between Localhost and LAN. You can change the mode while Sync is disconnected if the devices are still reachable and Sync confirms that the model is stopped; the change takes effect the next time you start the model. The LAN API key keeps devices from unintentionally discovering and using the endpoint, but the connection is still HTTP, so it does not protect the endpoint against an attacker.
+- Launching: connect to the device (or the primary node), start the model, and wait for Running before you launch OpenCode or use the endpoint. The first start builds runtime artifacts that later starts reuse. The first Amazon Ergo start can take about 16 minutes; if Sync shows its ten-minute notice that startup has reported no change, choose Keep waiting while startup is making progress. Follow progress in an SSH terminal with `docker logs -f <container-name>` and watch resources in the Resource Monitor.
+- Starting the server reserves memory for the model; Stop Model frees it and keeps the downloaded and runtime files cached. If the container does not start, Sync alerts you with resolution guidance, after which you can Retry.
+- Client setup: create or choose a custom provider, enter the inference API base URL and model ID, and the API key if you use one for LAN.
+- OpenCode is an open source coding harness with a browser interface, set up as a Sync custom app. It runs on the remote device (the head node for a cluster) and only has access to files and actions there. Sync creates `~/opencode/AGENTS.md` with device guidance if the file does not already exist, and on supported Sparks installs Spark skills under `~/opencode/.opencode/skills/`. These are OpenCode skills, separate from Claude Code Agent Skills. Uninstalling the model leaves your OpenCode workspace and sessions in place.
+- If Sync disconnects: with Localhost, closing the SSH tunnel stops access from your laptop until you reconnect to the device or primary node. With LAN, the endpoint stays available until Sync or you explicitly stop the container.
+- Earlier docs (0.148.0-153) said LAN access listens on every network the device is connected to, including VPNs. The current page does not restate this; treat LAN access as exposed accordingly.
+- Added in NVIDIA Sync 0.148.0-153 (beta). Release 0.162.0-9 adds download percentage, time remaining, and download rate. See [troubleshooting.md](./troubleshooting.md) for recovery actions, model status meanings, and remote file locations.
+- Source: https://docs.nvidia.com/sync/latest/models.html (NVIDIA Sync 0.162.0-9, last updated Dec 10, 2026, retrieved 2026-12-23).
+- Source: https://docs.nvidia.com/sync/latest/models/troubleshooting.html (changing the access mode while disconnected; last updated Dec 10, 2026, retrieved 2026-12-23).
 
 ## Related
 

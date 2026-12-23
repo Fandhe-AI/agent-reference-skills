@@ -4,7 +4,7 @@ source: https://opencode.ai/docs/console/api/inference/
 
 # Inference API
 
-Console inference serves OpenAI, Anthropic, and Gemini-compatible APIs from `https://opencode.ai/inference`. For text models, send a JSON `POST` request to the endpoint that matches the model's API family, or use the [AI SDK](./ai-sdk.md) provider. Use [Responses WebSocket](./responses-websocket.md) for a persistent connection, and the [Images](./images.md) and [Videos](https://opencode.ai/docs/console/api/videos/) APIs for media.
+Console inference serves OpenAI, Anthropic, and Gemini-compatible APIs from `https://opencode.ai/inference`. For text models, send a JSON `POST` request to the endpoint that matches the model's API family, or use the [AI SDK](./ai-sdk.md) provider. Use [Responses WebSocket](./responses-websocket.md) for a persistent connection, and the [Images](./images.md) and [Videos](./videos.md) APIs for media.
 
 ## Signature / Usage
 
@@ -39,7 +39,7 @@ Authorization: Bearer <token>
 | OpenAI Decisions | `/inference/openai/v1/decisions` |
 | OpenAI Embeddings | `/inference/openai/v1/embeddings` |
 | [Images](./images.md) | Provider-specific native APIs |
-| [Videos](https://opencode.ai/docs/console/api/videos/) | Provider-specific native APIs |
+| [Videos](./videos.md) | Provider-specific native APIs |
 | OpenAI Transcriptions | `/inference/openai/v1/audio/transcriptions` |
 | OpenAI Speech | `/inference/openai/v1/audio/speech` |
 
@@ -341,4 +341,5 @@ The cost is known when the response ends, before your balance or Go usage is upd
 - [Providers API](./providers.md)
 - [Responses WebSocket](./responses-websocket.md)
 - [Images API](./images.md)
+- [Videos API](./videos.md)
 - [Image, video, audio and embedding models](../console/models-media-embeddings.md)

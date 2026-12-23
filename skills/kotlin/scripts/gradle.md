@@ -4,7 +4,7 @@ source: https://kotlinlang.org/docs/gradle-compilation-and-caches.html
 
 # Gradle
 
-Tasks and properties for the Kotlin Gradle plugin (KGP) used from the command line (Kotlin 2.4.21, retrieved 2026-10-16).
+Tasks and properties for the Kotlin Gradle plugin (KGP) used from the command line (Kotlin 2.5.0, retrieved 2026-12-23).
 
 ## Run a build
 

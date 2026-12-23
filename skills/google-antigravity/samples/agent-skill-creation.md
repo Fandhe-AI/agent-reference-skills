@@ -56,12 +56,12 @@ agy plugin install ./my-skills-plugin
 
 ## Notes
 
-- Workspace skills live in `<workspace-root>/.agents/skills/<skill-folder>/` (legacy `.agent/skills` is still read); global skills live in `~/.gemini/config/skills/<skill-folder>/`.
+- Workspace skills live in `<workspace-root>/.agents/skills/<skill-folder>/` (legacy `.agent/skills` is still read); global skills live in `~/.gemini/config/skills/<skill-folder>/`, which wins over the cross-tool location `~/.agents/skills/<skill-folder>/` in the App and CLI.
 - The `.agents/skills/` path is the same directory that Codex and OpenCode read for skills installed with `npx skills add`; keep that in mind when installing skills with `npx skills add` into a project that also uses Antigravity.
 - `description` is required and is what the agent sees when deciding whether to apply the skill; `name` defaults to the folder name.
-- The CLI converts every skill into a slash command (`/<skill-name>`); run `/skills reload` after adding one while the CLI is running.
+- The CLI converts each skill into a slash command (`/<skill-name>`) unless its frontmatter sets `disable-slash-command: true`; run `/skills reload` after adding one while the CLI is running.
 - These are Antigravity Agent Skills (open standard, `SKILL.md`), distinct from Claude Code, Codex, and OpenCode skills in their own discovery paths (see the anthropic-claude-code-extend, openai-codex, and opencode-usage skills).
-- Source: https://antigravity.google/docs/skills (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/skills (retrieved 2026-12-23)
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/codebuild/service/2016-10-06/codebuild-2016-10-06.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/codebuild/service/2016-10-06/codebuild-2016-10-06.json
 ---
 
 # AWS CodeBuild data types (codebuild) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `codebuild`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/codebuild/service/2016-10-06/codebuild-2016-10-06.json#L3211-L3221 (shape `CommandType`, lines 3211-3221 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/codebuild/service/2016-10-06/codebuild-2016-10-06.json#L3211-L3221 (shape `CommandType`, lines 3211-3221 of the model file, verbatim):
 
 ```json
     "com.amazonaws.codebuild#CommandType": {
@@ -421,6 +421,11 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `BUILD_LAMBDA_10GB` |  |
 | `ATTRIBUTE_BASED_COMPUTE` |  |
 | `CUSTOM_INSTANCE_TYPE` |  |
+| `BUILD_MICROVM_BASE_512MB` |  |
+| `BUILD_MICROVM_BASE_1GB` |  |
+| `BUILD_MICROVM_BASE_2GB` |  |
+| `BUILD_MICROVM_BASE_4GB` |  |
+| `BUILD_MICROVM_BASE_8GB` |  |
 
 ### CredentialProviderType
 
@@ -510,6 +515,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ARM_EC2` |  |
 | `WINDOWS_EC2` |  |
 | `MAC_ARM` |  |
+| `ARM_LAMBDA_MICROVM` |  |
 
 ### EnvironmentVariable
 
@@ -798,6 +804,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `AMAZON_LINUX` |  |
 | `UBUNTU` |  |
 | `WINDOWS_SERVER` |  |
+| `ARM_LAMBDA_MICROVM` |  |
 
 ### ProjectArtifacts
 
@@ -861,7 +868,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `type` | [EnvironmentType](shapes-1.md#environmenttype) | yes |  | The type of build environment to use for related builds.<br>Note:<br>If you're using compute fleets during project creation, `type` will be ignored.<br>For more information, see [Build environment compute types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html) in the CodeBuild user guide. |
 | `image` | string | yes | length 1.. | The image tag or image digest that identifies the Docker image to use for this build project. Use the following formats:<br>- For an image tag: `<registry>/<repository>:<tag>`. For example, in the Docker repository that CodeBuild uses to manage its Docker images, this would be `aws/codebuild/standard:4.0`.<br>- For an image digest: `<registry>/<repository>@<digest>`. For example, to specify an image with the digest "sha256:cbbf2f9a99b47fc460d422812b6a5adff7dfee951d8fa2e4a98caa0382cfbdbf," use `<registry>/<repository>@sha256:cbbf2f9a99b47fc460d422812b6a5adff7dfee951d8fa2e4a98caa0382cfbdbf`.<br>For more information, see [Docker images provided by CodeBuild](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html) in the CodeBuild user guide. |
-| `computeType` | [ComputeType](shapes-1.md#computetype) | yes |  | Information about the compute resources the build project uses. Available values include:<br>- `ATTRIBUTE_BASED_COMPUTE`: Specify the amount of vCPUs, memory, disk space, and the type of machine.<br>Note:<br>If you use `ATTRIBUTE_BASED_COMPUTE`, you must define your attributes by using `computeConfiguration`. CodeBuild will select the cheapest instance that satisfies your specified attributes. For more information, see [Reserved capacity environment types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.types) in the CodeBuild User Guide.<br>- `BUILD_GENERAL1_SMALL`: Use up to 4 GiB memory and 2 vCPUs for builds.<br>- `BUILD_GENERAL1_MEDIUM`: Use up to 8 GiB memory and 4 vCPUs for builds.<br>- `BUILD_GENERAL1_LARGE`: Use up to 16 GiB memory and 8 vCPUs for builds, depending on your environment type.<br>- `BUILD_GENERAL1_XLARGE`: Use up to 72 GiB memory and 36 vCPUs for builds, depending on your environment type.<br>- `BUILD_GENERAL1_2XLARGE`: Use up to 144 GiB memory, 72 vCPUs, and 824 GB of SSD storage for builds. This compute type supports Docker images up to 100 GB uncompressed.<br>- `BUILD_LAMBDA_1GB`: Use up to 1 GiB memory for builds. Only available for environment type `LINUX_LAMBDA_CONTAINER` and `ARM_LAMBDA_CONTAINER`.<br>- `BUILD_LAMBDA_2GB`: Use up to 2 GiB memory for builds. Only available for environment type `LINUX_LAMBDA_CONTAINER` and `ARM_LAMBDA_CONTAINER`.<br>- `BUILD_LAMBDA_4GB`: Use up to 4 GiB memory for builds. Only available for environment type `LINUX_LAMBDA_CONTAINER` and `ARM_LAMBDA_CONTAINER`.<br>- `BUILD_LAMBDA_8GB`: Use up to 8 GiB memory for builds. Only available for environment type `LINUX_LAMBDA_CONTAINER` and `ARM_LAMBDA_CONTAINER`.<br>- `BUILD_LAMBDA_10GB`: Use up to 10 GiB memory for builds. Only available for environment type `LINUX_LAMBDA_CONTAINER` and `ARM_LAMBDA_CONTAINER`.<br>If you use `BUILD_GENERAL1_SMALL`:<br>- For environment type `LINUX_CONTAINER`, you can use up to 4 GiB memory and 2 vCPUs for builds.<br>- For environment type `LINUX_GPU_CONTAINER`, you can use up to 16 GiB memory, 4 vCPUs, and 1 NVIDIA A10G Tensor Core GPU for builds.<br>- For environment type `ARM_CONTAINER`, you can use up to 4 GiB memory and 2 vCPUs on ARM-based processors for builds.<br>If you use `BUILD_GENERAL1_LARGE`:<br>- For environment type `LINUX_CONTAINER`, you can use up to 16 GiB memory and 8 vCPUs for builds.<br>- For environment type `LINUX_GPU_CONTAINER`, you can use up to 255 GiB memory, 32 vCPUs, and 4 NVIDIA Tesla V100 GPUs for builds.<br>- For environment type `ARM_CONTAINER`, you can use up to 16 GiB memory and 8 vCPUs on ARM-based processors for builds.<br>For more information, see [On-demand environment types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment.types) in the CodeBuild User Guide. |
+| `computeType` | [ComputeType](shapes-1.md#computetype) | yes |  | Information about the compute resources the build project uses. Available values include:<br>- `ATTRIBUTE_BASED_COMPUTE`: Specify the amount of vCPUs, memory, disk space, and the type of machine.<br>Note:<br>If you use `ATTRIBUTE_BASED_COMPUTE`, you must define your attributes by using `computeConfiguration`. CodeBuild will select the cheapest instance that satisfies your specified attributes. For more information, see [Reserved capacity environment types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.types) in the CodeBuild User Guide.<br>- `BUILD_GENERAL1_SMALL`: Use up to 4 GiB memory and 2 vCPUs for builds.<br>- `BUILD_GENERAL1_MEDIUM`: Use up to 8 GiB memory and 4 vCPUs for builds.<br>- `BUILD_GENERAL1_LARGE`: Use up to 16 GiB memory and 8 vCPUs for builds, depending on your environment type.<br>- `BUILD_GENERAL1_XLARGE`: Use up to 72 GiB memory and 36 vCPUs for builds, depending on your environment type.<br>- `BUILD_GENERAL1_2XLARGE`: Use up to 144 GiB memory, 72 vCPUs, and 824 GB of SSD storage for builds. This compute type supports Docker images up to 100 GB uncompressed.<br>- `BUILD_LAMBDA_1GB`: Use up to 1 GiB memory for builds. Only available for environment type `LINUX_LAMBDA_CONTAINER` and `ARM_LAMBDA_CONTAINER`.<br>- `BUILD_LAMBDA_2GB`: Use up to 2 GiB memory for builds. Only available for environment type `LINUX_LAMBDA_CONTAINER` and `ARM_LAMBDA_CONTAINER`.<br>- `BUILD_LAMBDA_4GB`: Use up to 4 GiB memory for builds. Only available for environment type `LINUX_LAMBDA_CONTAINER` and `ARM_LAMBDA_CONTAINER`.<br>- `BUILD_LAMBDA_8GB`: Use up to 8 GiB memory for builds. Only available for environment type `LINUX_LAMBDA_CONTAINER` and `ARM_LAMBDA_CONTAINER`.<br>- `BUILD_LAMBDA_10GB`: Use up to 10 GiB memory for builds. Only available for environment type `LINUX_LAMBDA_CONTAINER` and `ARM_LAMBDA_CONTAINER`.<br>- `BUILD_MICROVM_BASE_512MB`: Use a baseline of 512 MiB memory for builds. Only available for environment type `ARM_LAMBDA_MICROVM`.<br>- `BUILD_MICROVM_BASE_1GB`: Use a baseline of 1 GiB memory for builds. Only available for environment type `ARM_LAMBDA_MICROVM`.<br>- `BUILD_MICROVM_BASE_2GB`: Use a baseline of 2 GiB memory for builds. Only available for environment type `ARM_LAMBDA_MICROVM`.<br>- `BUILD_MICROVM_BASE_4GB`: Use a baseline of 4 GiB memory for builds. Only available for environment type `ARM_LAMBDA_MICROVM`.<br>- `BUILD_MICROVM_BASE_8GB`: Use a baseline of 8 GiB memory for builds. Only available for environment type `ARM_LAMBDA_MICROVM`.<br>If you use `BUILD_GENERAL1_SMALL`:<br>- For environment type `LINUX_CONTAINER`, you can use up to 4 GiB memory and 2 vCPUs for builds.<br>- For environment type `LINUX_GPU_CONTAINER`, you can use up to 16 GiB memory, 4 vCPUs, and 1 NVIDIA A10G Tensor Core GPU for builds.<br>- For environment type `ARM_CONTAINER`, you can use up to 4 GiB memory and 2 vCPUs on ARM-based processors for builds.<br>If you use `BUILD_GENERAL1_LARGE`:<br>- For environment type `LINUX_CONTAINER`, you can use up to 16 GiB memory and 8 vCPUs for builds.<br>- For environment type `LINUX_GPU_CONTAINER`, you can use up to 255 GiB memory, 32 vCPUs, and 4 NVIDIA Tesla V100 GPUs for builds.<br>- For environment type `ARM_CONTAINER`, you can use up to 16 GiB memory and 8 vCPUs on ARM-based processors for builds.<br>For more information, see [On-demand environment types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment.types) in the CodeBuild User Guide. |
 | `computeConfiguration` | [ComputeConfiguration](shapes-1.md#computeconfiguration) | no |  | The compute configuration of the build project. This is only required if `computeType` is set to `ATTRIBUTE_BASED_COMPUTE`. |
 | `fleet` | [ProjectFleet](shapes-1.md#projectfleet) | no |  | A ProjectFleet object to use for this build project. |
 | `environmentVariables` | list<[EnvironmentVariable](shapes-1.md#environmentvariable)> | no |  | A set of environment variables to make available to builds for this build project. |
@@ -1453,7 +1460,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/codebuild/service/2016-10-06/codebuild-2016-10-06.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/codebuild/service/2016-10-06/codebuild-2016-10-06.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

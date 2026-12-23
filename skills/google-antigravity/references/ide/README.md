@@ -11,7 +11,7 @@
 | Browser recordings | The browser subagent can record page interactions as a WebM video in the IDE | [browser-recordings.md](./browser-recordings.md) |
 | Chrome profile | Which Chrome profile the browser subagent uses, depending on where it runs | [separate-chrome-profile.md](./separate-chrome-profile.md) |
 | IDE extensions | Antigravity IDE extensions: side-panel conversations, inline diffs, interactive plans; supported IDEs and sign-in | [extensions.md](./extensions.md) |
-| Other editors (ACP) | Connect any ACP-supporting editor to `agy acp` to chat with the agent in its own panel | [acp.md](./acp.md) |
+| Agent Client Protocol (ACP) | Connect any ACP-supporting editor to `agy acp` to chat with the agent in its own panel | [acp.md](./acp.md) |
 | ACP authentication | Authentication methods for `agy acp` and the API key setup | [acp-authentication.md](./acp-authentication.md) |
 | agy acp flags | Flag table for the `agy acp` server | [acp-flags.md](./acp-flags.md) |
 | Visual Studio Code | Install, configure, and use the Antigravity extension for VS Code, including shortcuts | [vscode.md](./vscode.md) |

@@ -64,7 +64,7 @@ Type `/` in the App's message box or the CLI's prompt box to run commands such a
 ### Voice transcription
 
 - **App**: Click the microphone button next to the message box to start recording, and click it again to stop (or press Ctrl + M). Words are transcribed in real time into the message box, with your recent conversation and the text around your cursor given to the speech recognizer. Voice works in the message box and in artifact comments. For a spoken, two-way conversation, use voice mode.
-- **CLI**: Run `/voice live` or press F6 to start voice mode. Run `/voice dictate` or `/record`, or press F5, to dictate into the prompt box. When the CLI runs on a remote machine, run `agy mic-serve` on your local machine to stream your microphone to it. Voice dictation in the CLI isn't currently available for business or enterprise accounts.
+- **CLI**: Run `/voice live` or press F6 to start voice mode. Run `/voice dictate` or `/record`, or press F5, to dictate into the prompt box. When the CLI runs on a remote machine, run `agy mic-serve` on your local machine to stream your microphone to it. Voice dictation in the CLI is available on personal accounts and, from CLI `v1.6.0`, on Gemini Enterprise plans managed in the Gemini Admin Console; other business and enterprise accounts aren't supported.
 
 ### Remote Control
 
@@ -107,6 +107,7 @@ Plugins are namespaced bundles that can contain skills, agents, rules, MCP serve
 - Antigravity skills (`SKILL.md`), rules, MCP servers, hooks, plugins and subagents are Antigravity's own mechanisms; they are separate products from Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), OpenCode (opencode-usage) and Gemini CLI (google-gemini-cli).
 - The `.agents/skills` path used for Antigravity skills is the same directory that `npx skills add` uses for Codex / OpenCode installs; skills placed there are visible to Antigravity.
 - The source also has an Antigravity Mobile tab for each feature, a **Deploy and host apps** section, and Mobile-only features; they aren't covered here.
+- Source contradiction: the features page still says CLI voice dictation isn't available for business or enterprise accounts. The availability above follows the `/voice` command page (https://antigravity.google/docs/cli/commands/voice), which also names Gemini Team plans, Google Workspace pay-as-you-go, and Google Cloud console–managed Gemini Enterprise accounts as unsupported.
 - Source: https://antigravity.google/docs/features (retrieved 2026-12-23)
 
 ## Related

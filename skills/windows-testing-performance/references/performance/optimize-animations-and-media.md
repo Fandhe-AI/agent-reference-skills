@@ -14,6 +14,24 @@ Techniques for smooth animations (independent vs. dependent), efficient media pl
 </Image>
 ```
 
+Refresh an image whose content changed at the same URI:
+
+```csharp
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media.Imaging;
+
+private static void RefreshImage(Image image, Uri uri)
+{
+    var bitmapImage = new BitmapImage
+    {
+        CreateOptions = BitmapCreateOptions.IgnoreImageCache
+    };
+
+    image.Source = bitmapImage;
+    bitmapImage.UriSource = uri;
+}
+```
+
 ## Options / Props
 
 | Concept | Description |
@@ -30,6 +48,10 @@ Techniques for smooth animations (independent vs. dependent), efficient media pl
 - Call `DisplayRequest.RequestActive` / `RequestRelease` around active playback to control display sleep without wasting power.
 - Right-sized automatic decoding is disabled if: the `BitmapImage` is attached to the tree after `SetSourceAsync`/`UriSource` is set, synchronous `SetSource` is used, the element is hidden (`Opacity="0"`/`Visibility="Collapsed"`), `Stretch="None"`, `NineGrid` is used, or `CacheMode="BitmapCache"` is set.
 - Prefer H.264 video / AAC or MP3 audio / MP4 container for local playback (best hardware-acceleration support); use uncompressed PCM WAV for low-latency short audio effects (e.g. games).
+- `UriSource` images can reuse internal data and rendering resources for the same resolved URI, but reuse isn't guaranteed. Images loaded from separate streams with `SetSourceAsync` have no shared URI identity and are decoded independently.
+- WinUI exposes no time-to-live, maximum size, eviction order, or clear operation for the image cache.
+- Set `CreateOptions` to `BitmapCreateOptions.IgnoreImageCache` before setting `UriSource`, and only when content changes while the URI stays the same. It controls WinUI's image cache only, not HTTP or other caches, so it doesn't guarantee a request to the origin server.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/performance/optimize-animations-and-media (image caching section re-checked 2026-12-23).
 
 ## Related
 

@@ -21,14 +21,14 @@ antigravity.byok
 
 1. Create a Gemini API key in Google AI Studio (https://aistudio.google.com/apikey).
 2. Sign in to the desktop **Antigravity App** (`v2.38.0+`) with your personal Google Account.
-3. Open **Settings** > **Models** and locate the **API Keys** section above **Model Quota**.
+3. Open **Settings** > **Models** and locate the **API Keys** section.
 4. Paste your key into the **Gemini API Key** field, then press Enter or click outside the field to save it automatically. Press Esc to discard an unsaved draft.
-5. Click **Relaunch** next to the **Inactive - Relaunch to apply** notice (or restart Antigravity App manually). After relaunching, the status changes to **Active**.
+5. Click **Relaunch** next to the **Inactive — Relaunch to apply** notice (or restart Antigravity App manually). After relaunching, the status changes to **Active**.
 
 While your key is active, the model selector in local conversations displays **Using your Gemini API key** with a **Manage API Key** shortcut back to **Settings** > **Models** > **API Keys**.
 
-- **Replace a saved key**: Paste the new key into **Gemini API Key**, press Enter (or click outside the field), and click **Relaunch** next to **Using previous key - Relaunch to update**.
-- **Switch back to your Antigravity plan quota**: There is no enable/disable toggle or per-conversation switch. Click the **Delete key** (trash) icon in the **Gemini API Key** field, then click **Relaunch** next to **Key still active - Relaunch to stop**. To use your API key again later, paste and save it again and relaunch.
+- **Replace a saved key**: Paste the new key into **Gemini API Key**, press Enter (or click outside the field), and click **Relaunch** next to **Using previous key — Relaunch to update**.
+- **Switch back to your Antigravity plan quota**: There is no enable/disable toggle or per-conversation switch. Click the **Delete key** (trash) icon in the **Gemini API Key** field, then click **Relaunch** next to **Key still active — Relaunch to stop**. To use your API key again later, paste and save it again and relaunch.
 
 ### What uses your API key vs. your Antigravity plan
 
@@ -66,7 +66,8 @@ Your Gemini API key is stored locally on your computer. The full key is write-on
 
 - The Gemini Developer API itself (keys, pricing, `generateContent`) is covered by the google-gemini-api skill; this page covers only how Antigravity App routes requests through the key.
 - The CLI equivalent (`modelProvider` and `GEMINI_API_KEY`) is in the CLI Gemini API key page.
-- Source: https://antigravity.google/docs/models#bring-your-own-gemini-api-key (retrieved 2026-12-07)
+- The models page still places **API Keys** above **Model Quota**, but App v2.43.0 split **Models & Usage** into **Models** and **Usage** and moved model quota to **Usage** (https://antigravity.google/docs/changelog). The settings page lists **API Keys** in its **Usage** row; the models, install, and plans pages say **Settings** > **Models** > **API Keys**.
+- Source: https://antigravity.google/docs/models#bring-your-own-gemini-api-key (retrieved 2026-12-23)
 
 ## Related
 

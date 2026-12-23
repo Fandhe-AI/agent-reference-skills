@@ -33,9 +33,9 @@ The `minimax-h3-image` endpoint is `https://opencode.ai/inference/minimax/v1/ima
 
 `grok-imagine-video-1.5` and `grok-imagine-video-1.5-lite` generate videos on xAI's Grok Imagine API, and `minimax-h3-video`, `minimax-h3-highspeed`, and `minimax-h3-lite` generate videos on MiniMax's H3 video API. They aren't chat models. The models endpoint lists them with a `type` of `video`, and you call them on the native API with a Console key. The `@opencode/ai/providers/xai/videos` and `@opencode/ai/providers/minimax/videos` packages drive the create and poll from an application.
 
-A create posts to `https://opencode.ai/inference/xai/v1/videos/generations` and answers a `request_id`. Poll `https://opencode.ai/inference/xai/v1/videos/<request_id>` for `status` and `progress`, and once the job is done, for `video.url` and `usage`. xAI offers no cancel for a running job, so a job finishes on its own. xAI retains these requests for 30 days, as [Privacy](./models-pricing.md#privacy) notes. See the [Videos API](https://opencode.ai/docs/console/api/videos/) for request and response examples.
+A create posts to `https://opencode.ai/inference/xai/v1/videos/generations` and answers a `request_id`. Poll `https://opencode.ai/inference/xai/v1/videos/<request_id>` for `status` and `progress`, and once the job is done, for `video.url` and `usage`. xAI offers no cancel for a running job, so a job finishes on its own. xAI retains these requests for 30 days, as [Privacy](./models-pricing.md#privacy) notes. See the [Videos API](../api/videos.md) for request and response examples.
 
-A MiniMax H3 video create posts to `https://opencode.ai/inference/minimax/v2/video_generation` and answers a `task_id`. Poll `https://opencode.ai/inference/minimax/v2/query/video_generation/<task_id>` for `status`, and once the task succeeded, for `content.url` and `usage`. A `DELETE` to `https://opencode.ai/inference/minimax/v2/video_generation/<task_id>` cancels a queued task or deletes an ended record. The create requires `content`, `resolution`, and `duration`. `minimax-h3-video` takes `2K` or `768P`; `minimax-h3-highspeed` and `minimax-h3-lite` take `480P` or `768P` and support durations of 4 to 15 seconds. See the [Videos API](https://opencode.ai/docs/console/api/videos/) for request and response examples.
+A MiniMax H3 video create posts to `https://opencode.ai/inference/minimax/v2/video_generation` and answers a `task_id`. Poll `https://opencode.ai/inference/minimax/v2/query/video_generation/<task_id>` for `status`, and once the task succeeded, for `content.url` and `usage`. A `DELETE` to `https://opencode.ai/inference/minimax/v2/video_generation/<task_id>` cancels a queued task or deletes an ended record. The create requires `content`, `resolution`, and `duration`. `minimax-h3-video` takes `2K` or `768P`; `minimax-h3-highspeed` and `minimax-h3-lite` take `480P` or `768P` and support durations of 4 to 15 seconds. See the [Videos API](../api/videos.md) for request and response examples.
 
 ### Embedding models
 
@@ -106,3 +106,4 @@ Most speech models bill the characters of `input`. Gemini's bill input text toke
 - [Go endpoints](./go-endpoints.md)
 - [Inference API](../api/inference.md)
 - [Images API](../api/images.md)
+- [Videos API](../api/videos.md)

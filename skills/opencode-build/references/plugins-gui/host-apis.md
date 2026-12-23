@@ -121,4 +121,11 @@ Cooperative scheduling on the host's frame clock. Waiting costs no CPU.
 
 ## Related
 
+- [Layout, tabs and windows](./layout.md)
+- [Server requests and events](./servers-events.md)
+- [Sessions](./sessions-screen.md)
+- [ComposerPill and Composer](./composer-pill.md)
+- [Dialogs, popovers and menus](./dialogs.md)
+- [App, system and processes](./system-environment.md)
 - [Commands](./command.md)
+- [Theme](./theme.md)
