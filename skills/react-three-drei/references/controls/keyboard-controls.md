@@ -87,6 +87,6 @@ function Foo() {
 - Web only: exported from `@react-three/drei`, not from `@react-three/drei/native`.
 - The public hook is `useKeyboardControls`; the introduction calls it `useKeyboard`.
 - The published type marks `onChange` as required; in the implementation it is optional.
-- The `App` example is adapted: the published component renders `<App />` inside itself, which recurses without end. `<Scene />` stands for your own scene component. The elided closing braces are left as published.
+- The `App` example is adapted: the published component renders `<App />` inside itself, which recurses without end. `<Scene />` stands for your own scene component. Elided closing braces in the `App` and reactive `Foo` examples are left as published.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/web/KeyboardControls.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/controls/keyboard-controls.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

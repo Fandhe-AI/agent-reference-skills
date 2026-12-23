@@ -10,6 +10,8 @@ You can listen and react to scroll with the `useScroll` hook which gives you use
 
 ## Signature / Usage
 
+Adapted (not in the official docs): place the later pages at negative y and position their headings absolutely.
+
 ```jsx
 ;<ScrollControls pages={3} damping={0.1}>
   {/* Canvas contents in here will *not* scroll, but receive useScroll! */}
@@ -17,14 +19,14 @@ You can listen and react to scroll with the `useScroll` hook which gives you use
   <Scroll>
     {/* Canvas contents in here will scroll along */}
     <Foo position={[0, 0, 0]} />
-    <Foo position={[0, viewport.height, 0]} />
-    <Foo position={[0, viewport.height * 1, 0]} />
+    <Foo position={[0, -viewport.height, 0]} />
+    <Foo position={[0, -viewport.height * 2, 0]} />
   </Scroll>
   <Scroll html>
     {/* DOM contents in here will scroll along */}
     <h1>html in here (optional)</h1>
-    <h1 style={{ top: '100vh' }}>second page</h1>
-    <h1 style={{ top: '200vh' }}>third page</h1>
+    <h1 style={{ position: 'absolute', top: '100vh' }}>second page</h1>
+    <h1 style={{ position: 'absolute', top: '200vh' }}>third page</h1>
   </Scroll>
 </ScrollControls>
 
@@ -89,6 +91,7 @@ function Foo(props) {
 - Web only: exported from `@react-three/drei`, not from `@react-three/drei/native`.
 - The published type comment gives `0.2` as the default of `damping`; in v10.7.9 the default is `0.25`.
 - `SomeModel`, `Foo` and `viewport` in the example come from your own code (`viewport` is from `useThree`).
+- The example is adapted: `<Scroll>` moves canvas contents only upward as you scroll (`group.position.y = height * (pages - 1) * offset`, unless `infinite`), so later pages belong at negative y; the published positive y values stay above the view. `top` has no effect on a statically positioned `<h1>`, so the second and third headings set `position: 'absolute'`.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/web/ScrollControls.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/controls/scroll-controls.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)
 
