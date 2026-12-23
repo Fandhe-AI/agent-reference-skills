@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 14/19)
@@ -371,7 +371,7 @@ Response (`GetConsoleOutputResult`):
 | `Timestamp` | timestamp |  | The time at which the output was last updated. |
 | `Output` | string |  | The console output, base64-encoded. If you are using a command line tool, the tool decodes the output for you. |
 
-Example from the model (`smithy.api#examples` of `GetConsoleOutput`, lines 75338-75349 of the model file, verbatim): To get the console output
+Example from the model (`smithy.api#examples` of `GetConsoleOutput`, lines 76212-76223 of the model file, verbatim): To get the console output
 
 ```json
           {
@@ -961,7 +961,7 @@ Request (`GetIpamPolicyAllocationRulesRequest`):
 | `IpamPolicyId` | string | yes |  | The ID of the IPAM policy for which to get allocation rules. |
 | `Filters` | list<[Filter](shapes-3.md#filter)> | no |  | One or more filters for the allocation rules. |
 | `Locale` | string | no |  | The locale for which to get the allocation rules. |
-| `ResourceType` | [IpamPolicyResourceType](shapes-6.md#ipampolicyresourcetype) | no |  | The resource type for which to get the allocation rules.<br>The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:<br>- Elastic IP addresses<br>- Application Load Balancers<br>- Amazon RDS<br>- NAT gateways in regional availability mode<br>- Lambda Network Connector<br>- Automated Internet Firewall |
+| `ResourceType` | [IpamPolicyResourceType](shapes-6.md#ipampolicyresourcetype) | no |  | The resource type for which to get the allocation rules.<br>The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:<br>- Elastic IP addresses<br>- Application Load Balancers<br>- Network Load Balancers<br>- Amazon RDS<br>- NAT gateways in regional availability mode<br>- Lambda Network Connector<br>- Automated Internet Firewall |
 | `MaxResults` | integer | no | range 1..1000 | The maximum number of results to return in a single call. |
 | `NextToken` | string | no |  | The token for the next page of results. |
 
@@ -1285,7 +1285,7 @@ Response (`GetLaunchTemplateDataResult`):
 |---|---|---|---|
 | `LaunchTemplateData` | [ResponseLaunchTemplateData](shapes-14.md#responselaunchtemplatedata) |  | The instance data. |
 
-Example from the model (`smithy.api#examples` of `GetLaunchTemplateData`, lines 78182-78238 of the model file, verbatim): To get the launch template data for an instance 
+Example from the model (`smithy.api#examples` of `GetLaunchTemplateData`, lines 79056-79112 of the model file, verbatim): To get the launch template data for an instance 
 
 ```json
           {
@@ -1468,11 +1468,11 @@ Response (`GetNetworkInsightsAccessScopeContentResult`):
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
