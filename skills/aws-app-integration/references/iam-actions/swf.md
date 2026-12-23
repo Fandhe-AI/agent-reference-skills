@@ -10,7 +10,7 @@ Use `swf:<Action>` in the `Action` element of an IAM policy. The tables below li
 
 Snippet taken from https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.policies.html (lines 77-82 of its Markdown twin https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.policies.md, retrieved 2026-12-01, verbatim: a fragment, only the `Condition` element of a policy and not a complete policy, from the service's own documentation):
 
-```json
+```text
 "Condition" : {
    "StringEquals" : { 
       "swf:workflowType.name" : "workflow1",
@@ -155,6 +155,7 @@ Snippet taken from https://docs.aws.amazon.com/amazonswf/latest/developerguide/s
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_swf.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.policies.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.policies.md). The policy example in Signature / Usage (a fragment, only the `Condition` element of a policy and not a complete policy) is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
+- No complete policy example: the example above (https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.policies.html) is only the `Condition` element. No page of the Amazon Simple Workflow Service Developer Guide, the AWS Flow Framework for Java Developer Guide and the Amazon Simple Workflow Service API Reference (all pages searched, retrieved 2026-12-24) contains a complete JSON policy example whose `Action` or `NotAction` names `swf:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related
