@@ -1,0 +1,31 @@
+# auth
+
+| Name | Description | Path |
+| --- | --- | --- |
+| overview | What Firebase Authentication offers, sign-in methods, Identity Platform upgrade, limits and pricing | [overview.md](./overview.md) |
+| where-to-start | Choosing between custom auth, FirebaseUI, the SDK, anonymous auth, and the Admin SDK | [where-to-start.md](./where-to-start.md) |
+| admin | Admin Authentication API: user management, custom tokens, ID token verification, custom claims | [admin.md](./admin.md) |
+| admin-create-custom-tokens | `createCustomToken`, signing service accounts, reserved claims, security risk | [admin-create-custom-tokens.md](./admin-create-custom-tokens.md) |
+| admin-custom-claims | `setCustomUserClaims`, role-based access, propagation, limits | [admin-custom-claims.md](./admin-custom-claims.md) |
+| admin-errors | Admin Node.js Auth error codes (`auth/...`) | [admin-errors.md](./admin-errors.md) |
+| admin-verify-id-tokens | `verifyIdToken` and third-party JWT verification | [admin-verify-id-tokens.md](./admin-verify-id-tokens.md) |
+| admin-email-action-links | Password reset, email verification, and sign-in links; `ActionCodeSettings` | [admin-email-action-links.md](./admin-email-action-links.md) |
+| admin-import-users | `importUsers` bulk import with password hash algorithms | [admin-import-users.md](./admin-import-users.md) |
+| admin-manage-cookies | Session cookies: `createSessionCookie`, `verifySessionCookie`, sign-out | [admin-manage-cookies.md](./admin-manage-cookies.md) |
+| admin-manage-mfa-users | Second factors with `createUser` / `updateUser` | [admin-manage-mfa-users.md](./admin-manage-mfa-users.md) |
+| admin-manage-sessions | `revokeRefreshTokens`, `checkRevoked`, revocation in Security Rules | [admin-manage-sessions.md](./admin-manage-sessions.md) |
+| admin-manage-users | Get, create, update, delete, list users; password hashes | [admin-manage-users.md](./admin-manage-users.md) |
+| custom-email-handler | Custom page for password reset, email recovery, and email verification | [custom-email-handler.md](./custom-email-handler.md) |
+| extend-with-blocking-functions | `beforeUserCreated`, `beforeUserSignedIn`, session claims, `HttpsError` | [extend-with-blocking-functions.md](./extend-with-blocking-functions.md) |
+| configure-oauth-rest-api | OAuth provider configuration with the Identity Platform REST API | [configure-oauth-rest-api.md](./configure-oauth-rest-api.md) |
+| email-custom-domain | Custom domain for authentication emails | [email-custom-domain.md](./email-custom-domain.md) |
+| web-anonymous-auth | `signInAnonymously` and upgrading to a permanent account | [web-anonymous-auth.md](./web-anonymous-auth.md) |
+| web-auth-state-persistence | `setPersistence`: local, session, in-memory | [web-auth-state-persistence.md](./web-auth-state-persistence.md) |
+| web-cordova | OAuth sign-in in Cordova with manual flows | [web-cordova.md](./web-cordova.md) |
+| web-email-link-auth | Passwordless sign-in with `sendSignInLinkToEmail` / `signInWithEmailLink` | [web-email-link-auth.md](./web-email-link-auth.md) |
+| web-github-auth | GitHub sign-in: popup, redirect, access token credential | [web-github-auth.md](./web-github-auth.md) |
+| web-google-signin | Google sign-in, account linking errors, manual flow, custom redirect domain | [web-google-signin.md](./web-google-signin.md) |
+| web-redirect-best-practices | `signInWithRedirect` on browsers that block third-party storage | [web-redirect-best-practices.md](./web-redirect-best-practices.md) |
+| web-service-worker-sessions | Passing ID tokens to the server with a service worker | [web-service-worker-sessions.md](./web-service-worker-sessions.md) |
+| web-totp-mfa | TOTP multi-factor enrollment, sign-in, unenrollment | [web-totp-mfa.md](./web-totp-mfa.md) |
+| web-yahoo-oauth | Yahoo sign-in with `OAuthProvider` | [web-yahoo-oauth.md](./web-yahoo-oauth.md) |
