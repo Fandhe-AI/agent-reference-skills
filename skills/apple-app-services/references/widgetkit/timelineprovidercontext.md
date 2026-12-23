@@ -32,9 +32,10 @@ func getTimeline(in context: TimelineProviderContext, completion: @escaping (Tim
 
 ## Notes
 
-- iOS 14.0+, iPadOS 14.0+, macOS 11.0+, watchOS 9.0+, visionOS 1.0+
+- iOS 14.0+, iPadOS 14.0+, macOS 11.0+, watchOS 9.0+, visionOS 26.0+
 - `environmentVariants` helps pre-generate assets for both light/dark and different display scales so system transitions are instantaneous
 - Passed as the `in context:` parameter to all `TimelineProvider` and `AppIntentTimelineProvider` methods
+- Source: <https://developer.apple.com/documentation/widgetkit/timelineprovidercontext> (fetched 2026-12-23)
 
 ## Related
 

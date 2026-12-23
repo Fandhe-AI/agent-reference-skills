@@ -28,14 +28,14 @@ func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) ->
 | `systemMedium` | Medium widget |
 | `systemLarge` | Large widget |
 | `systemExtraLarge` | Extra-large widget (iPad) |
-| `systemExtraLargePortrait` | Extra-large portrait widget |
+| `systemExtraLargePortrait` | Extra-large portrait widget (iOS / iPadOS / Mac Catalyst / macOS 27.0+, visionOS 26.0+) |
 
 **Accessory families (watch face / Lock Screen complications):**
 
 | Case | Description |
 |------|-------------|
-| `accessoryCircular` | Circular widget |
-| `accessoryRectangular` | Rectangular widget |
+| `accessoryCircular` | Circular widget (visionOS 27.0+) |
+| `accessoryRectangular` | Rectangular widget (visionOS 27.0+) |
 | `accessoryInline` | Single-row inline widget |
 | `accessoryCorner` | Corner of a watch face (watchOS) |
 
@@ -45,6 +45,9 @@ func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) ->
 - Conforms to `Sendable`, `Equatable`, `Hashable`, `RawRepresentable`
 - Physical pixel dimensions vary by device; design content to be flexible rather than using fixed values
 - Access the current family via `TimelineProviderContext.family`
+- Source: <https://developer.apple.com/documentation/widgetkit/widgetfamily/accessorycircular> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/widgetkit/widgetfamily/accessoryrectangular> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/widgetkit/widgetfamily/systemextralargeportrait> (fetched 2026-12-23)
 
 ## Related
 

@@ -29,14 +29,26 @@ try await AppStore.showManageSubscriptions(in: windowScene)
 | `showManageSubscriptions(in:subscriptionGroupID:)` | `static func` | Presents sheet filtered to a specific subscription group |
 | `deviceVerificationID` | `static var UUID?` | UUID for verifying signed data belongs to the current device |
 | `ageRatingCode` | `static var Int?` | Current age rating code for the app |
+| `showManageSubscriptions(from:)` | `static func` | Presents the sheet from an `NSWindow` (macOS 27.3+) |
+| `showManageSubscriptions(from:subscriptionGroupID:)` | `static func` | Same, for a specific subscription group (macOS 27.3+) |
+| `presentMerchandising(_:from:)` | `static func` | Displays a sheet that merchandises subscription bundles (iOS / iPadOS / Mac Catalyst / tvOS 26.0+, macOS 26.2+) |
+| `presentMultiSeatInvitationSheet(from:originalTransactionID:)` | `static func` | Invitation sheet for a multiseat subscription (iOS / iPadOS / Mac Catalyst 27.3+ with `UIViewController`, macOS 27.3+ with `NSWindow`) |
+| `presentMultiSeatDataSharingConsentSheet(from:originalTransactionID:)` | `static func` | Data sharing consent sheet (iOS / iPadOS / Mac Catalyst 27.3+ with `UIViewController`, macOS 27.3+ with `NSWindow`) |
 
 ## Notes
 
 Available iOS 15.0+, iPadOS 15.0+, macOS 12.0+, tvOS 15.0+, watchOS 8.0+, visionOS 1.0+.
 
-`AppStore.sync()` is equivalent to restoring purchases — call it in response to an explicit user action (e.g., "Restore Purchases" button), not automatically. `showManageSubscriptions` is only available on iOS/iPadOS/Mac Catalyst with a `UIWindowScene`.
+`AppStore.sync()` is equivalent to restoring purchases — call it in response to an explicit user action (e.g., "Restore Purchases" button), not automatically. `showManageSubscriptions(in:)` takes a `UIWindowScene` (iOS / iPadOS / Mac Catalyst 15.0+, visionOS 1.0+; the `subscriptionGroupID:` variant is iOS / iPadOS / Mac Catalyst 17.0+, visionOS 1.0+). On macOS use `showManageSubscriptions(from:)` (27.3+).
+
+- Source: <https://developer.apple.com/documentation/storekit/appstore/showmanagesubscriptions(in:subscriptiongroupid:)> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/appstore/showmanagesubscriptions(from:)> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/appstore/presentmerchandising(_:from:)-hkrd> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/appstore/presentmultiseatinvitationsheet(from:originaltransactionid:)-297p2> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/appstore/presentmultiseatdatasharingconsentsheet(from:originaltransactionid:)-8pwjw> (fetched 2026-12-23)
 
 ## Related
 
 - [AppTransaction](./apptransaction.md)
 - [Transaction](./transaction.md)
+- [Multiseat subscriptions](./multiseat-subscriptions.md)

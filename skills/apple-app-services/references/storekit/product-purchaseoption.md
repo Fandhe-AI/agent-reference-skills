@@ -27,6 +27,9 @@ let result = try await product.purchase(options: [
 | `onStorefrontChange(shouldContinuePurchase:)` | Controls whether the purchase continues if the storefront changes |
 | `simulatesAskToBuyInSandbox(_:)` | Simulates Ask to Buy in sandbox testing |
 | `custom(key:value:)` | Adds a custom key-value pair to the purchase |
+| `seats(_:)` | Sets the total number of seats of a multiseat subscription after the purchase, not the number to add; up to 100 in a single App Store purchase (iOS 15.0+, macOS 12.0+) |
+| `multiSeatInvitationSheetSuppressed(_:)` | With `true`, turns off the invitation sheet that follows a multiseat purchase with Apple-hosted invitations (iOS 15.0+, macOS 12.0+) |
+| `billingPlanType(_:)` | Takes a `Product.SubscriptionInfo.BillingPlanType` (26.4+) |
 
 ## Notes
 
@@ -34,7 +37,14 @@ Available iOS 15.0+, iPadOS 15.0+, macOS 12.0+, tvOS 15.0+, watchOS 8.0+, vision
 
 Invalid options cause the purchase to throw `StoreKitError` or `Product.PurchaseError`. `appAccountToken` is the primary mechanism for associating purchases with your backend user accounts.
 
+`seats(_:)` and `multiSeatInvitationSheetSuppressed(_:)` are back-deployed; they are declared for iOS, iPadOS, Mac Catalyst, macOS, tvOS, visionOS, and watchOS, but customers can buy multiseat subscriptions on iOS, iPadOS, and macOS. Use `seats(_:)` only when `supportsMultiSeatPurchase` is `true`; use `quantity(_:)` for consumables and non-renewing subscriptions.
+
+- Source: <https://developer.apple.com/documentation/storekit/product/purchaseoption/seats(_:)> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/product/purchaseoption/multiseatinvitationsheetsuppressed(_:)> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/product/purchaseoption/billingplantype(_:)> (fetched 2026-12-23)
+
 ## Related
 
 - [Product](./product.md)
 - [Product.PurchaseResult](./product-purchaseresult.md)
+- [Multiseat subscriptions](./multiseat-subscriptions.md)
