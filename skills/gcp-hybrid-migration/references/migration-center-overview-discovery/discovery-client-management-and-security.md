@@ -63,7 +63,7 @@ The Linux performance script name is spelled `performnace` in the source, while 
 
 | Mechanism | Process |
 |---|---|
-| SSH (Linux) | SSH session; temporary directory `~/.mcdc-temp/`; copy and run the script; fetch the result archive using SCP; clean up. |
+| SSH (Linux) | SSH session with trust-on-first-use host key verification; temporary directory `~/.mcdc-temp/`; copy and run the script; fetch the result archive using SCP; clean up. |
 | WMI (Windows) | Remote WMI calls by default. With script-based collection: volatile registry key `HKLM:\SOFTWARE\Google\Collector\data`, temporary directory `C:\temp`, run script, write result to the registry key, copy to the collector machine. |
 | VMware Guest Tools (Linux and Windows) | Temporary directory through guest tools; copy and run the script; fetch the archive through guest tools; clean up. |
 
@@ -88,10 +88,10 @@ The Linux performance script name is spelled `performnace` in the source, while 
 ## Notes
 
 - Source: https://docs.cloud.google.com/migration-center/docs/manage-discovery-client (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/migration-center/docs/discovery-client-data-and-security (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/migration-center/docs/discovery-client-data-and-security (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/migration-center/docs/run-guest-discovery (the non-root run; the source's sentence before it showed the root run `sudo ./mcdc-linux-collect.sh`)
 - Performance impact: on Windows the script runs at the lowest priority available through the Threading API; on Linux with a `nice` value of 5. A typical collection takes 5-20 seconds of high single-core CPU usage on an unloaded machine, longer if other workloads are present. The discovery client can prevent collection from specific servers during specific hours, for example peak hours of critical workloads.
-- Authentication: SSH, WMI, VMware tools and vCenter connections use their built-in security. SSH allows username-password and key-based authentication (supported key types: https://docs.cloud.google.com/migration-center/docs/target-assets-requirements?version=v6#linux_machines). Communication with Google Cloud uses a service account with the `roles/migrationcenter.discoveryClient` role binding, created automatically or provided at registration; its private key is encrypted on the machine; all communication is authenticated with it and encrypted using SSL/TLS.
+- Authentication: SSH, WMI, VMware tools and vCenter connections use their built-in security. SSH allows username-password and key-based authentication (supported key types: https://docs.cloud.google.com/migration-center/docs/target-assets-requirements?version=v6#linux_machines). In SSH, the discovery client verifies target host keys using trust on first use, records each host key in `known_hosts` on first connection, and rejects later connections if that key changes (see [troubleshoot-discovery-client.md](../migration-center-planning-estimates/troubleshoot-discovery-client.md)). Communication with Google Cloud uses a service account with the `roles/migrationcenter.discoveryClient` role binding, created automatically or provided at registration; its private key is encrypted on the machine; all communication is authenticated with it and encrypted using SSL/TLS.
 - Encryption: in transit over SSH/WMI and HTTPS; at rest, PII, SPII and secrets are encrypted with the `AES128_GCM` algorithm, with keys stored using the Windows DPAPI.
 - Because the client connects to and runs scripts on many VMs, it may trigger EDR or xDR alerts; consider creating exemptions for the specific alerts and devices.
 - The source also shows the Console steps for the clients list and the analytics toggle. The performance script link is spelled `mcdc-linux-collect-performnace.sh` in the twin and is kept as written.
