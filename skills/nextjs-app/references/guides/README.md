@@ -5,6 +5,7 @@
 | Adopting Partial Prefetching | Guide to enabling Partial Prefetching, which chan… | [adopting-partial-prefetching.md](./adopting-partial-prefetching.md) |
 | Upgrade with a coding agent | `next upgrade --agent` has a coding agent upgrade… | [agent-upgrade.md](./agent-upgrade.md) |
 | AI Coding Agents | Configure a Next.js project so AI coding agents r… | [ai-agents.md](./ai-agents.md) |
+| Calling AI Models | Stream model responses from a Route Handler with the AI SDK and AI Gateway | [ai-models.md](./ai-models.md) |
 | Analytics | Measure and report Web Vitals performance metric… | [analytics.md](./analytics.md) |
 | Background Jobs | `after` vs Workflow SDK (`'use workflow'` / `'use step'`) for durable background jobs | [background-jobs.md](./background-jobs.md) |
 | Migrating from Pages Router to App Router (migration source) | Step-by-step guide to incrementally migrate an ex… | [app-router-migration.md](./app-router-migration.md) |
@@ -64,6 +65,7 @@
 | Production Checklist | Recommendations to ensure the best performance a… | [production-checklist.md](./production-checklist.md) |
 | Progressive Web Apps (PWAs) | Build installable, native-app-like experiences wit… | [progressive-web-apps.md](./progressive-web-apps.md) |
 | Public Static Pages | Build public pages (landing pages, product lists,… | [public-static-pages.md](./public-static-pages.md) |
+| React Introspection | Inspect React components, Suspense boundaries, and re-renders with `agent-browser` | [react-introspection.md](./react-introspection.md) |
 | Redirecting | Next.js offers several ways to redirect: the `red… | [redirecting.md](./redirecting.md) |
 | Request Insights | Experimental: `experimental.requestInsights` records per-request timelines in `next dev` | [request-insights.md](./request-insights.md) |
 | Rendering Philosophy | Next.js treats the boundary between static and d… | [rendering-philosophy.md](./rendering-philosophy.md) |
@@ -79,12 +81,10 @@
 | Tailwind CSS v3 | How to install and configure Tailwind CSS v3 (for … | [tailwind-v3-css.md](./tailwind-v3-css.md) |
 | Testing | Overview of test types and commonly used tools f… | [testing.md](./testing.md) |
 | Third Party Libraries | `@next/third-parties` provides optimized components… | [third-party-libraries.md](./third-party-libraries.md) |
+| Migrating from webpack to Turbopack | Replace webpack loaders, aliases, and plugins with Turbopack options | [turbopack-migration.md](./turbopack-migration.md) |
 | Upgrading to Version 14 | Upgrade a Next.js application from version 13 to 14. | [version-14.md](./version-14.md) |
 | Upgrading to Version 15 | Upgrade a Next.js application from version 14 to 15. | [version-15.md](./version-15.md) |
 | Upgrading to Version 16 | Upgrade a Next.js application from version 15 to 16. | [version-16.md](./version-16.md) |
 | Videos | Recommendations and best practices for embedding… | [videos.md](./videos.md) |
 | View Transitions | React's `<ViewTransition>` component integrates… | [view-transitions.md](./view-transitions.md) |
 | Testing: Vitest | Set up Vitest with Next.js for Unit Testing. | [vitest.md](./vitest.md) |
-| React Introspection | Inspect React components, Suspense boundaries, and re-renders with `agent-browser` | [react-introspection.md](./react-introspection.md) |
-| Calling AI Models | Stream model responses from a Route Handler with the AI SDK and AI Gateway | [ai-models.md](./ai-models.md) |
-| Migrating from webpack to Turbopack | Replace webpack loaders, aliases, and plugins with Turbopack options | [turbopack-migration.md](./turbopack-migration.md) |
