@@ -8,9 +8,11 @@ Local linting gives immediate feedback, but it is easy to bypass, so pair it wit
 
 ## Adding a Hook
 
-### Using Husky v9
+### Using a git hooks manager
 
 Install Husky and configure the `commit-msg` hook.
+
+Adapted (not in the official docs): the hook argument (`$1` / `${1}`) is wrapped in double quotes in every generated hook (written as `\x22` in the `node -e` commands), and `deno add` names the package as `npm:husky`.
 
 #### npm
 
@@ -23,14 +25,14 @@ npx husky init
 npx husky install
 
 # Add commit message linting to commit-msg hook
-echo "npx --no -- commitlint --edit \$1" > .husky/commit-msg
+echo "npx --no -- commitlint --edit \"\$1\"" > .husky/commit-msg
 ```
 
 As an alternative you can create a script inside `package.json`
 
 ```sh
 npm pkg set scripts.commitlint="commitlint --edit"
-echo "npm run commitlint \${1}" > .husky/commit-msg
+echo "npm run commitlint \"\${1}\"" > .husky/commit-msg
 ```
 
 #### yarn
@@ -44,14 +46,14 @@ yarn husky init
 yarn husky install
 
 # Add commit message linting to commit-msg hook
-echo "yarn commitlint --edit \$1" > .husky/commit-msg
+echo "yarn commitlint --edit \"\$1\"" > .husky/commit-msg
 ```
 
 As an alternative you can create a script inside `package.json`
 
 ```sh
 npm pkg set scripts.commitlint="commitlint --edit"
-echo "yarn commitlint \${1}" > .husky/commit-msg
+echo "yarn commitlint \"\${1}\"" > .husky/commit-msg
 ```
 
 Please note that currently `@commitlint/cli` doesn't support yarn v2 Plug'n'Play (using yarn > v2 with `nodeLinker: node-modules` in your `.yarnrc.yml` file may work sometimes).
@@ -67,14 +69,14 @@ pnpm husky init
 pnpm husky install
 
 # Add commit message linting to commit-msg hook
-echo "pnpm dlx commitlint --edit \$1" > .husky/commit-msg
+echo "pnpm dlx commitlint --edit \"\$1\"" > .husky/commit-msg
 ```
 
 As an alternative you can create a script inside `package.json`
 
 ```sh
 npm pkg set scripts.commitlint="commitlint --edit"
-echo "pnpm commitlint \${1}" > .husky/commit-msg
+echo "pnpm commitlint \"\${1}\"" > .husky/commit-msg
 ```
 
 #### bun
@@ -88,13 +90,13 @@ bunx husky init
 bunx husky install
 
 # Add commit message linting to commit-msg hook
-echo "bunx commitlint --edit \$1" > .husky/commit-msg
+echo "bunx commitlint --edit \"\$1\"" > .husky/commit-msg
 ```
 
 #### deno
 
 ```sh
-deno add --dev husky
+deno add --dev npm:husky
 
 # husky@v9
 deno task --eval husky init
@@ -102,7 +104,7 @@ deno task --eval husky init
 deno task --eval husky install
 
 # Add commit message linting to commit-msg hook
-echo "deno task --eval commitlint --edit \$1" > .husky/commit-msg
+echo "deno task --eval commitlint --edit \"\$1\"" > .husky/commit-msg
 ```
 
 ### Notes for Windows
@@ -120,14 +122,14 @@ npx husky init
 npx husky install
 
 # Add commit message linting to commit-msg hook
-node -e "fs.writeFileSync('.husky/commit-msg', 'npx --no -- commitlint --edit $'+'1\n')"
+node -e "fs.writeFileSync('.husky/commit-msg', 'npx --no -- commitlint --edit \x22$'+'1\x22\n')"
 ```
 
 As an alternative you can create a script inside `package.json`
 
 ```sh
 npm pkg set scripts.commitlint="commitlint --edit"
-node -e "fs.writeFileSync('.husky/commit-msg', 'npm run commitlint $'+'{1}\n')"
+node -e "fs.writeFileSync('.husky/commit-msg', 'npm run commitlint \x22$'+'{1}\x22\n')"
 ```
 
 #### yarn
@@ -141,14 +143,14 @@ yarn husky init
 yarn husky install
 
 # Add commit message linting to commit-msg hook
-node -e "fs.writeFileSync('.husky/commit-msg', 'yarn commitlint --edit $'+'1\n')"
+node -e "fs.writeFileSync('.husky/commit-msg', 'yarn commitlint --edit \x22$'+'1\x22\n')"
 ```
 
 As an alternative you can create a script inside `package.json`
 
 ```sh
 npm pkg set scripts.commitlint="commitlint --edit"
-node -e "fs.writeFileSync('.husky/commit-msg', 'yarn commitlint $'+'{1}\n')"
+node -e "fs.writeFileSync('.husky/commit-msg', 'yarn commitlint \x22$'+'{1}\x22\n')"
 ```
 
 Please note that currently `@commitlint/cli` doesn't support yarn v2 Plug'n'Play (using yarn > v2 with `nodeLinker: node-modules` in your `.yarnrc.yml` file may work sometimes).
@@ -164,14 +166,14 @@ pnpm husky init
 pnpm husky install
 
 # Add commit message linting to commit-msg hook
-node -e "fs.writeFileSync('.husky/commit-msg', 'pnpm dlx commitlint --edit $'+'1\n')"
+node -e "fs.writeFileSync('.husky/commit-msg', 'pnpm dlx commitlint --edit \x22$'+'1\x22\n')"
 ```
 
 As an alternative you can create a script inside `package.json`
 
 ```sh
 npm pkg set scripts.commitlint="commitlint --edit"
-node -e "fs.writeFileSync('.husky/commit-msg', 'pnpm commitlint $'+'{1}\n')"
+node -e "fs.writeFileSync('.husky/commit-msg', 'pnpm commitlint \x22$'+'{1}\x22\n')"
 ```
 
 #### bun
@@ -185,13 +187,13 @@ bunx husky init
 bunx husky install
 
 # Add commit message linting to commit-msg hook
-node -e "fs.writeFileSync('.husky/commit-msg', 'bunx commitlint --edit $'+'1\n')"
+node -e "fs.writeFileSync('.husky/commit-msg', 'bunx commitlint --edit \x22$'+'1\x22\n')"
 ```
 
 #### deno
 
 ```sh
-deno add --dev husky
+deno add --dev npm:husky
 
 # husky@v9
 deno task --eval husky init
@@ -199,7 +201,7 @@ deno task --eval husky init
 deno task --eval husky install
 
 # Add commit message linting to commit-msg hook
-node -e "fs.writeFileSync('.husky/commit-msg', 'deno task --eval commitlint --edit $'+'1\n')"
+node -e "fs.writeFileSync('.husky/commit-msg', 'deno task --eval commitlint --edit \x22$'+'1\x22\n')"
 ```
 
 ### Using Git hooks directly
@@ -300,4 +302,6 @@ commitlint prints nothing when there are no problems. Use the `--verbose` flag i
 
 - Source: https://commitlint.js.org/guides/local-setup (docs of v21.3.0, retrieved 2026-12-24; the pre-commit framework section was added in v21.3.0)
 - commitlint runs on the `commit-msg` hook, not on git's `pre-commit` hook.
+- Adapted in the hook commands: docs/guides/local-setup.md leaves `$1` / `${1}` unquoted in the generated `commit-msg` file, so the shell splits a commit message file path that contains spaces. The `echo` commands write `\"` around the argument; the `node -e` commands use the JavaScript escape `\x22` so that no literal double quote appears inside the `-e` string.
+- Adapted in the deno commands: `deno add` in current Deno treats an unprefixed name as an npm package (https://docs.deno.com/runtime/reference/cli/add/); the `npm:` prefix makes that explicit. `deno task --eval` is kept as in the official docs (the option is defined in Deno v2.9.10).
 - Since v21.0.0, commitlint prints the commit message after a line break (EOL) instead of after the colon. The `--legacy-output` flag restores the old output format.

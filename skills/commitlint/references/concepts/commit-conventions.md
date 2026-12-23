@@ -34,6 +34,8 @@ footer?
 
 `?` が付いている要素は省略可能。
 
+body と footer の前には空行を 1 行置く（`body-leading-blank` と `footer-leading-blank` ルールで検査。`config-conventional` では警告レベル）。
+
 ### コミットメッセージの例
 
 Snippet taken from https://github.com/conventional-changelog/commitlint/blob/v21.3.0/README.md
@@ -80,8 +82,10 @@ fix(api,auth): resolve token refresh issue
 
 Snippet taken from https://github.com/conventional-changelog/commitlint/blob/v21.3.0/docs/reference/rules.md
 
+Adapted (not in the official docs): the backslash is escaped so that the array is a valid string literal.
+
 ```text
-["/", "\", ","]
+["/", "\\", ","]
 ```
 
 `value` の指定により、許可されるデリミタをプロジェクトの規約に合わせて制限・変更できる。
@@ -89,5 +93,5 @@ Snippet taken from https://github.com/conventional-changelog/commitlint/blob/v21
 ## Notes
 
 - Source: https://commitlint.js.org/concepts/commit-conventions (docs of v21.3.0, retrieved 2026-12-24)
-- body と footer の前の空行は `body-leading-blank` と `footer-leading-blank` ルールで検査。
+- Adapted in the default delimiter list: docs/reference/rules.md prints `"\"` for the backslash, which leaves the string unterminated.
 - With an empty `value`, `scope-delimiter-style` falls back to `["/", "\\", ","]`. The value of `scope-delimiter-style` is `string[]` (`@commitlint/rules/src/scope-delimiter-style.ts` at tag v21.3.0). A plain string makes the rule throw.

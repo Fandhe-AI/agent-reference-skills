@@ -60,8 +60,10 @@ npx commitlint --extends @commitlint/config-conventional
 
 ## Git フックから実行（commit-msg フック内での使用）
 
+Adapted (not in the official docs): the hook argument is wrapped in double quotes so that a path with spaces is not split.
+
 ```sh
-npx --no -- commitlint --edit $1
+npx --no -- commitlint --edit "$1"
 ```
 
 ## 環境変数からファイルパスを取得して検証
