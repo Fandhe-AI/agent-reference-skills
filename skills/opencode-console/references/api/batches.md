@@ -359,6 +359,7 @@ Errors return `{ "error": { "code", "message" } }`, and the message names the fi
 
 ## Notes
 
+- The advice to leave `response_format` out of Images API requests does not hold for every provider: MiniMax defaults to `url` there, so send `response_format: "b64_json"` when you need base64 (see [Images API](./images.md)).
 - Source: https://opencode.ai/docs/console/api/batches/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - The statement that the Images API "also returns base64" is verbatim, but the [Images API](./images.md#minimax-images) documents `response_format: "url"` as the default for `minimax-h3-image`. Batches still refuse `"url"`.
 - Distinct from the OpenCode server HTTP API covered by opencode-build.

@@ -6,7 +6,7 @@ source: https://opencode.ai/docs/console/api/videos/
 
 Video generation is a job. A create request returns a job ID immediately, and the video arrives from a later poll after the provider finishes. Create requests never return video bytes. [Images API](./images.md) answers in one request instead.
 
-The examples use paid models from OpenCode Models. Video jobs bill the workspace balance. Model JSON values in the examples are illustrative. The [model catalog](../console/models-media-embeddings.md#video-models) lists the video models and their prices. The [live model list](./models.md#inference-model-lists) returns every video model and its `api` entry.
+The examples use paid models from OpenCode Models. Video jobs bill the workspace balance. Model JSON values in the examples are illustrative. The [model catalog](../console/models-media-embeddings.md#video-models) lists the xAI and MiniMax video models, and [Model pricing](../console/models-pricing.md#video-pricing) has their prices. The [live model list](./models.md#inference-model-lists) returns every video model and its `api` entry.
 
 ## Signature / Usage
 
