@@ -27,7 +27,7 @@ if (hipGetDeviceCount(&deviceCount) == hipSuccess)
 | Warp vote functions, memory fences, sync functions, surface functions | All architectures |
 | Float16 half-precision ops, packed 16-bit float math | All architectures |
 | On-chip ECC | All architectures |
-| 3D grid, up to 2^32-1 total threads (x up to 2^32-1; y and z up to 2^16-1) | All architectures |
+| 3D grid, up to 2^32-1 total threads (grid dimension x up to 2^32-1; y and z up to 2^16-1; see `occupancy.md` for the per-dimension limit on `gridDim x blockDim`) | All architectures |
 | Atomic floating-point add (32/64-bit, global/shared) | RDNA2+/CDNA2+ only |
 | Bfloat16 | CDNA1+ and RDNA3 only |
 | 8-bit floating-point types, TensorFloat32 | CDNA3 only |

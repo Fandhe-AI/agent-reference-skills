@@ -4,7 +4,7 @@ C++ types and functions that let kernels express and synchronize thread groups e
 
 ## Signature / Usage
 
-Snippet taken from https://github.com/ROCm/rocm-examples/blob/therock-10.2/HIP-Basic/cooperative_groups/main.hip (abridged to the group construction)
+Snippet taken from https://github.com/ROCm/rocm-examples/blob/therock-10.2/HIP-Basic/cooperative_groups/main.hip (abridged to the group construction). The comment about 16 threads refers to the official sample, which instantiates the kernel with `PartitionSize` 16.
 
 ```cpp
 #include <hip/hip_cooperative_groups.h>

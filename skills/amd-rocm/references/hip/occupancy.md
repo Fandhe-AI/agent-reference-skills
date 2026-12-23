@@ -27,7 +27,7 @@ HIP_CHECK(hipOccupancyMaxPotentialBlockSize(&min_grid_size, &block_size,
 
 ## Notes
 
-- HIP does not support launching a kernel with `gridDim x blockDim >= 2^32` in any one dimension (x, y, or z).
+- Launch size limits: the header requires `gridDim x blockDim < 2^32` in each dimension (x, y, z). The hardware features table is stricter and also limits the total number of threads per grid to 2^32-1, so stay within both. Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/reference/hardware_features.html
 - Use these functions rather than hand-tuned block sizes when occupancy needs to adapt to the target GPU (see `performance-guidelines.md`).
 - Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/reference/hip_runtime_api/modules/occupancy.html
 - Source: https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/include/hip/hip_runtime_api.h
