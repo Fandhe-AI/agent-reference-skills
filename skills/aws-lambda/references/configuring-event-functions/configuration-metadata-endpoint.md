@@ -34,7 +34,7 @@ Use the metadata utility in your handler:
 **Example Retrieving AZ ID with Powertools (Python)**
 
 ```python
-from aws_lambda_powertools.utilities.lambda_metadata import get_lambda_metadata
+from aws_lambda_powertools.utilities.metadata import get_lambda_metadata
 
 def handler(event, context):
     metadata = get_lambda_metadata()
@@ -140,7 +140,7 @@ The `AvailabilityZoneID` field contains the unique identifier for the Availabili
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-metadata-endpoint.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/configuration-metadata-endpoint.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-metadata-endpoint.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/configuration-metadata-endpoint.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Dropped languages: .NET, Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Mechanical change (MD051): the in-page fragment links (`#metadata-endpoint-api-reference`, `#metadata-endpoint-az-ids`, `#metadata-endpoint-getting-started`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/configuration-metadata-endpoint.html#<fragment>); the wording is unchanged.
 
