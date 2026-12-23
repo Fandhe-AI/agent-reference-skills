@@ -187,16 +187,16 @@ If `accountDefenderAssessment` is empty, Account defense did not have anything t
 
 Both risk and trust reasons can appear for any given risk score.
 
-| Reason | Type | Interpretation |
-|:---|:---|:---|
-| `PROFILE_MATCH` | Trust | The request matches a trusted profile associated with this account. Equivalent to the `AccountDefenderLabel.PROFILE_MATCH` label. |
-| `ACCOUNT_HISTORY_REPUTABLE` | Trust | The account's historical activity is reputable; unlikely to have been compromised in the past. |
-| `IDENTITY_GLOBAL_ACTIVITY_REPUTABLE` | Trust | The identity shows a global pattern of reputable activity based on `userInfo` and associated identifiers. |
-| `IDENTITY_HISTORY_REPUTABLE` | Trust | The identity shows a long-standing history of reputable activity based on `userInfo` and associated identifiers. |
-| `CLIENT_HISTORICAL_BOT_ACTIVITY` | Risk | The client has been observed sending bot-like traffic to this site in the past; indicates a client known to use bots, even if the current request is made by a human. |
-| `ACCOUNT_IN_LARGE_RELATED_GROUP` | Risk | The account is part of a large group of related accounts (similar traffic patterns and request characteristics), possibly a fraudulent network. |
-| `CLIENT_ACCESSED_MANY_ACCOUNTS` | Risk | The client has been observed accessing many accounts on this site. |
-| `DISPOSABLE_EMAIL_DOMAIN` | Risk | The email address belongs to a known or suspected provider of temporary, disposable email domains. |
+| Reason | Console label | Type | Interpretation |
+|:---|:---|:---|:---|
+| `PROFILE_MATCH` | Profile match | Trust | The request matches a trusted profile associated with this account. Equivalent to the `AccountDefenderLabel.PROFILE_MATCH` label. |
+| `ACCOUNT_HISTORY_REPUTABLE` | Trusted account | Trust | The account's historical activity is reputable; unlikely to have been compromised in the past. |
+| `IDENTITY_GLOBAL_ACTIVITY_REPUTABLE` | Global trust | Trust | The identity shows a global pattern of reputable activity based on `userInfo` and associated identifiers. |
+| `IDENTITY_HISTORY_REPUTABLE` | Trusted identity | Trust | The identity shows a long-standing history of reputable activity based on `userInfo` and associated identifiers. |
+| `CLIENT_HISTORICAL_BOT_ACTIVITY` | Past bot traffic | Risk | The client has been observed sending bot-like traffic to this site in the past; indicates a client known to use bots, even if the current request is made by a human. |
+| `ACCOUNT_IN_LARGE_RELATED_GROUP` | Related group | Risk | The account is part of a large group of related accounts (similar traffic patterns and request characteristics), possibly a fraudulent network. |
+| `CLIENT_ACCESSED_MANY_ACCOUNTS` | Many accounts | Risk | The client has been observed accessing many accounts on this site. |
+| `DISPOSABLE_EMAIL_DOMAIN` | Disposable email | Risk | The email address belongs to a known or suspected provider of temporary, disposable email domains. |
 
 ### ATO analytics in the console
 
@@ -204,8 +204,8 @@ Generally available for projects with an Enterprise subscription and Account def
 
 | Chart | Content |
 |---|---|
-| Risk distribution | Pie chart of all assessments with an ATO risk score: high risk 0.9 to 1.0 (inclusive), medium risk 0.5 up to 0.9 (exclusive), low risk 0.0 up to 0.5 (exclusive) |
-| Top reasons | Up to 10 of the most frequent risk and trust explainability reasons; point to a bar to see the API enum name and assessment count |
+| Risk distribution | Pie chart of all assessments with an ATO risk score (including those not categorized as Risky or Safe in the Account defense summary): high risk 0.9 to 1.0 (inclusive), medium risk 0.5 up to 0.9 (exclusive), low risk 0.0 up to 0.5 (exclusive) |
+| Top reasons | Up to 10 of the most frequent risk and trust explainability reasons, shown by console label; point to a bar to see the API enum name and assessment count |
 
 The data can take up to 24 hours to appear.
 

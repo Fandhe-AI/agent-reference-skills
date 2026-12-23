@@ -77,7 +77,7 @@ curl -X POST \
      "https://recaptchaenterprise.googleapis.com/v1/projects/PROJECT_ID/assessments"
 ```
 
-The response contains `privatePasswordLeakVerification` with `lookupHashPrefix`, `encryptedUserCredentialsHash`, `reencryptedUserCredentialsHash` and `encryptedLeakMatchPrefixes`. Pass the re-encrypted credentials hash and the leak match prefixes from the response to the verifier (`verifier.verify(...)`, then `result.areCredentialsLeaked()`) to learn whether the credentials are leaked.
+The response contains `privatePasswordLeakVerification` with `lookupHashPrefix`, `encryptedUserCredentialsHash`, `reencryptedUserCredentialsHash` and `encryptedLeakMatchPrefixes`. Pass the re-encrypted credentials hash and the leak match prefixes from the response to the verifier (Java: `verifier.verify(...)`, then `result.areCredentialsLeaked()`; Python: `result = await verifier.verify(verification, re_encrypted, leak_prefixes)`, then `result.are_credentials_leaked()`) to learn whether the credentials are leaked. The Python arguments are `bytes`; the REST JSON has them base64-encoded.
 
 ### Docker container (Pre-GA)
 
@@ -158,7 +158,7 @@ curl -X POST \
 - Adapted from the official docs: `git clone github.com/GoogleCloudPlatform/reCAPTCHA-PLD` was changed to the `https://github.com/GoogleCloudPlatform/reCAPTCHA-PLD` form that the source links to as the GitHub repo.
 - Corrected from the official docs: the source runs `docker build . -t pld-local` directly after `git clone github.com/GoogleCloudPlatform/reCAPTCHA-PLD`. `git clone` leaves the shell in the parent directory, so `.` would not be the cloned repository; the build step here first runs `cd reCAPTCHA-PLD`.
 - Source inconsistency: the source text says to extract `reEncryptedUserCredentials` and `encryptedLeakMatchPrefixes` from the response, while the response shows `reencryptedUserCredentialsHash` and `encryptedLeakMatchPrefixes` (the Discovery document has `reencryptedUserCredentialsHash`). The sample JSON response is omitted because it contains `...` and a missing comma.
-- Omitted: the Java `verify` snippet (it passes `result.getReEncryptedUserCredentials()` while declaring `result` itself), the full Java sample `CreatePasswordLeakAssessment`, the Node.js (TypeScript) sample (linked on GitHub in the source), and the PowerShell variants.
+- Omitted: the Java `verify` snippet (it passes `result.getReEncryptedUserCredentials()` while declaring `result` itself), the full Java sample `CreatePasswordLeakAssessment`, the Node.js (TypeScript) and Python samples (linked on GitHub in the source), and the PowerShell variants.
 
 ## Related
 

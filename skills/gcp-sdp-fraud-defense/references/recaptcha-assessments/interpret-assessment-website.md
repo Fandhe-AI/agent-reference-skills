@@ -59,7 +59,7 @@ Placeholders such as `SCORE`, `(ENUM)` and `(BOOLEAN)` are not valid JSON; this 
 
 ### Detected bots (`riskAnalysis.detectedBots`)
 
-`riskAnalysis.detectedBots[]` lists the bots detected in the event, ordered from highest to lowest confidence in the bot's identity. It is empty when no bots are detected and typically contains at most one entry unless multiple bot signatures match. Each entry has `name` (kebab-case identifier), `botType` (`AI_AGENT`, `CONTENT_SCRAPER`, `SEARCH_INDEXER`) and `verificationInfo.verificationLevel`:
+`riskAnalysis.detectedBots[]` lists the bots detected in the event, ordered from highest to lowest trust and confidence in the bot's identity. It is empty when no bots are detected and typically contains at most one entry unless multiple bot signatures match. Each entry can have `name` (kebab-case identifier), `botType` (`AI_AGENT`, `CONTENT_SCRAPER`, `SEARCH_INDEXER`) and `verificationInfo.verificationLevel`:
 
 | Verification level | Description |
 |---|---|
@@ -92,7 +92,7 @@ Placeholders such as `SCORE`, `(ENUM)` and `(BOOLEAN)` are not valid JSON; this 
 - For the legacy `siteverify` response see https://docs.cloud.google.com/recaptcha/docs/verify.
 - Source: https://docs.cloud.google.com/recaptcha/docs/interpret-assessment-website (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/recaptcha/docs/reference/rest/v1/projects.assessments (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; `detectedBots`, `Bot` and `VerificationLevel`)
-- Source: https://docs.cloud.google.com/recaptcha/docs/release-notes (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the December 16, 2026 `detectedBots` entry)
+- Source: https://docs.cloud.google.com/release-notes#December_16_2026 (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the December 16, 2026 `detectedBots` entry)
 
 ## Related
 
