@@ -185,6 +185,7 @@ export default defineConfig({
 - The gateway allows only `GET /user`, so code in the sandbox cannot use the token for anything else. Allow each request your code needs and nothing more.
 - An instance that is already running keeps the Internet access it started with, so `enableInternet: false` applies only to an instance this method starts. The sandbox name `github` is fixed by the Worker.
 - The official page also shows a Dynamic Worker variant (a `GitHub` entrypoint with `getUsername()` passed to `env.LOADER.load()` with `globalOutbound: null`); it is omitted here.
+- Avoid static secrets for cloud and AI APIs: if the API your entrypoint calls supports OpenID Connect (OIDC) federation (AWS, Google Cloud, Anthropic, OpenAI, or another OIDC provider), use a federated credential binding (`this.env.<BINDING>.fetch()`) instead of storing a static secret, so neither the sandbox nor your Worker ever sees a token. See https://developers.cloudflare.com/workers/configuration/federated-credentials/
 
 ## Related
 

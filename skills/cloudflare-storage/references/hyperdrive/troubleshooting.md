@@ -38,12 +38,20 @@ Configuration errors (Hyperdrive tests the connection and issues an empty test q
 | Server return error and closed connection. | This message occurs when you attempt to connect to a database that has client certificate verification enabled. | Ensure you are configuring your Hyperdrive with client certificates if your database requires them. |
 | TLS handshake failed: cert validation failed. | This message occurs when Hyperdrive has been configured with server CA certificates and is indicating that the certificate provided by the server has not been signed by the expected CA certificate. | Ensure you are using the correct CA certificate for Hyperdrive, or ensure you are connecting to the right database. |
 
+Certificate errors (a CA or client certificate must be enabled for Hyperdrive after upload, see [TLS/SSL certificates](./tls-ssl-certificates.md)):
+
+| Issue | Details | Recommended fixes |
+| --- | --- | --- |
+| A Hyperdrive configuration cannot use an uploaded certificate. | Uploading a certificate with `cf ssl mtls-certificates create` or `wrangler cert upload` does not enable it for Hyperdrive. Hyperdrive configurations can only reference certificates that are enabled for Hyperdrive. | Enable the certificate with `cf hyperdrive mtls bind --mtls-certificate-id <CERTIFICATE_ID> --enabled`, then create or update your Hyperdrive configuration. |
+| Enabling a certificate fails with a permissions error. | Enabling a certificate requires access to both Hyperdrive and your account's SSL certificates. | Ensure your API token has the **Hyperdrive Write** and **Account SSL and Certificates Read** permissions. |
+| Disabling a certificate fails. | You cannot disable a certificate while a Hyperdrive configuration references it. | Remove the certificate from every Hyperdrive configuration that references it, or delete those configurations, then run `cf hyperdrive mtls bind --mtls-certificate-id <CERTIFICATE_ID> --enabled=false`. |
+
 Hyperdrive specific runtime errors:
 
 | Error Message | Details | Recommended fixes |
 | --- | --- | --- |
 | `Internal error.` | Something is broken on our side. | Check for an ongoing incident affecting Hyperdrive, and contact Cloudflare Support. Retrying the query is appropriate, if it makes sense for your usage pattern. |
-| `Failed to acquire a connection from the pool.` | Hyperdrive timed out while waiting for a connection to your database, or cannot connect at all. | If you are seeing this error intermittently, your Hyperdrive pool is being exhausted because too many connections are being held open for too long by your worker. This can be caused by a myriad of different issues, but long-running queries/transactions are a common offender. |
+| `Failed to acquire a connection from the pool.` | Hyperdrive timed out while waiting for a connection to your database, or cannot connect at all. | If you are seeing this error intermittently, your Hyperdrive pool is being exhausted because too many connections are being held open for too long by your worker. This can be caused by a myriad of different issues, but long-running queries/transactions are a common offender. If you use Postgres.js, also check that your client does not set `prepare: false` (see Notes). |
 | `Server connection attempt failed: connection_refused` | Hyperdrive is unable to create new connections to your origin database. | A network firewall or access control list (ACL) is likely rejecting requests from Hyperdrive. Ensure you have allowed connections from the public Internet. Sometimes, this can be caused by your database host provider refusing incoming connections when you go over your connection limit. |
 | `Hyperdrive does not currently support MySQL COM_STMT_PREPARE messages` | Hyperdrive does not support prepared statements for MySQL databases. | Remove prepared statements from your MySQL queries. |
 | `Uncaught Error: No such module "node:<module>"` | Your Cloudflare Workers project or a library that it imports is trying to access a Node module that is not available. | Enable Node.js compatibility for your Cloudflare Workers project to maximize compatibility. |
@@ -93,11 +101,18 @@ mysql:
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/hyperdrive/observability/troubleshooting/ (cloudflare-docs production `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`, retrieved 2026-12-24).
 - Runtime errors arrive as `ErrorResponse` wire protocol messages; Hyperdrive errors without a matching PostgreSQL code use `58000`. Errors sent by your database are passed through unchanged when possible.
 - Stale reads after writes: query caching may serve cached results. Check metrics by `cacheStatus` (`hit`, `miss`, `disabled`, `uncacheable`) and use a cache-disabled configuration for fresh reads (see [query-caching](./query-caching.md)).
 - Uncached queries: (1) `STABLE`/`VOLATILE` functions (`NOW()`, `CURRENT_TIMESTAMP`, `CURRENT_DATE`, `RANDOM()`, `LASTVAL()`); (2) function names inside SQL comments are detected by text matching; (3) Postgres.js with `prepare: false` — use `prepare: true`.
 - Performance: transactions hold a connection for their whole duration and limit multiplexing; avoid wrapping queries in transactions where possible.
 - Workers I/O across requests and Node.js compatibility: see the cloudflare-workers skill.
+
+### Postgres.js queries hang or fail intermittently
+
+- Symptom: queries from a Worker that uses Postgres.js may hang or fail intermittently, with errors such as `Network connection lost.`, `write CONNECTION_CLOSED`, or `Timed out while waiting for an open slot in the pool`, even when your origin database is healthy. Check whether your client sets `prepare: false`.
+- Cause: with `prepare: false`, Postgres.js sends additional protocol messages to discover parameter types before each query, which Hyperdrive's transaction pooling mode does not reliably support. Hyperdrive cannot tell whether it will receive the next protocol message, so it keeps the origin connection pinned while it waits. With a low origin connection limit, the pinned connections can exhaust the pool and cause other requests to build up behind them.
+- Fix: remove `prepare: false` from your Postgres.js options so that `prepare` keeps its default value of `true`. If you still see pool exhaustion, [increase the origin connection limit](./tune-connection-pool.md), keeping it lower than your origin database's own connection limit.
 
 ## Related
 

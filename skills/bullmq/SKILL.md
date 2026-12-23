@@ -1,7 +1,7 @@
 ---
 name: bullmq
 description: >
-  BullMQ (Node.js ジョブキュー v6.9、Redis / PostgreSQL バックエンド対応、Python / Elixir / .NET / PHP / Rust 対応) リファレンス。
+  BullMQ (Node.js ジョブキュー v6.9、Redis / PostgreSQL バックエンド対応、Python / Elixir / .NET / PHP / Rust / Go 対応) リファレンス。
   Queue, Worker, Job, FlowProducer, QueueEvents, Relay (プロセス間リアルタイムメッセージング),
   PostgreSQL backend, createPostgresBackend, withBackend、レート制限、cron、delayed / repeatable / priority ジョブ、
   再試行、デッドレター、フロー、バッチ処理、メトリクス。
@@ -15,7 +15,7 @@ BullMQ (Node.js ジョブキューライブラリ、Redis / PostgreSQL バック
 
 対象: BullMQ v6.9.1（docs/gitbook @ tag v6.9.1、commit `b61829c7`、取得日 2026-12-23。npm `bullmq` latest 6.9.1）
 
-追従メモ: v6.7.6 → v6.9.1 の差分（ジョブ追加レートのメトリクス `bullmq.jobs.added`（6.9.0）、`createRedisBackendFactory`（6.8.0）、グローバルレート制限の duration 優先（6.7.15）、flows / job schedulers / telemetry span 名の記述訂正、Pro の `ConcurrencyPool` とグループ単位の `minSize` / `timeout` 等）を references に反映済み。以前の追従分は v6.3.15 → v6.7.6（Relay 新設、.NET SDK 等）。共有ガイドの各言語タブは収録せず TypeScript 中心の要約のままで、他言語の API は `references/languages/` と公式ページを参照。公式の新しい Go SDK のページは未収録。
+追従メモ: v6.7.6 → v6.9.1 の差分（ジョブ追加レートのメトリクス `bullmq.jobs.added`（6.9.0）、`createRedisBackendFactory`（6.8.0）、グローバルレート制限の duration 優先（6.7.15）、flows / job schedulers / telemetry span 名の記述訂正、Pro の `ConcurrencyPool` とグループ単位の `minSize` / `timeout` 等）を references に反映済み。以前の追従分は v6.3.15 → v6.7.6（Relay 新設、.NET SDK 等）。共有ガイドの各言語タブは収録せず TypeScript 中心の要約のままで、他言語の API は `references/languages/` と公式ページを参照。公式の Go SDK（`github.com/taskforcesh/bullmq-go` v0.2.0、v6.7.6 以降に新設）の 7 ページは `references/languages/go/` に収録し、changelog は `introduction.md` の Notes に要約した。
 
 照合範囲: samples / scripts の v6.9.1 への更新は `samples/bulk-add.md`（内容の訂正を含む）と `scripts/install.md`（版表記）に限る。他の samples は今回の変更点に関する語の検索による確認のみで、全文の照合はしていない。`references/guide/relay/` の `example-*.md` 6 件は版表記を v6.7.6 のまま残す（対応する公式ページが v6.9.1 と同一であることを diff で確認済み）。
 
@@ -195,6 +195,15 @@ skills/bullmq/
       php.md
       python.md
       rust.md
+      go/
+        README.md
+        introduction.md
+        queues-and-jobs.md
+        workers.md
+        queue-events.md
+        flows.md
+        job-schedulers.md
+        postgresql.md
   samples/
     README.md
     basic-queue-and-worker.md
@@ -248,5 +257,6 @@ skills/bullmq/
 | BullMQ Pro Observable（キャンセル） | bullmq-pro/observables | [references/bullmq-pro/observables/README.md](references/bullmq-pro/observables/README.md) |
 | BullMQ Pro NestJS 統合 | bullmq-pro/nestjs | [references/bullmq-pro/nestjs/README.md](references/bullmq-pro/nestjs/README.md) |
 | Python / Elixir / .NET / PHP / Rust での利用 | languages | [references/languages/README.md](references/languages/README.md) |
+| Go での利用（`bullmq-go`、`redisbackend` / `postgresbackend`、Queue / Worker / QueueEvents / FlowProducer / job schedulers、graceful shutdown、キャンセル） | languages/go | [references/languages/go/README.md](references/languages/go/README.md) |
 | 典型的な使い方を知りたい（最小構成・フロー・スケジューラ等） | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンド、テレメトリセットアップ | scripts | [scripts/README.md](scripts/README.md) |

@@ -18,6 +18,9 @@ appWidgetManager.updateAppWidget(appWidgetId, views)
 - Google's current guidance is to build new widgets with Glance; hand-written `RemoteViews`/`AppWidgetProvider` code remains relevant mainly for maintaining pre-Glance widgets or very low-level custom `RemoteViews` needs (e.g. via `AndroidRemoteViews` interop inside Glance itself).
 - This page is an overview only; full `RemoteViews`/`AppWidgetProvider` API details are out of scope for this category — see the platform's general View-based widgets documentation if maintaining a legacy (non-Glance) widget.
 
+- Do not use `AppWidgetManager.partiallyUpdateAppWidget` to replace `Bitmap` or `Icon` images: merged actions keep the earlier images in memory until the next full `updateAppWidget`, which can exceed the Android 17 limit (see [widget-updates](./widget-updates.md)).
+- Source: https://developer.android.com/develop/ui/views/appwidgets/advanced (fetched 2026-12-23).
+
 ## Related
 
 - [glance-app-widget](./glance-app-widget.md)

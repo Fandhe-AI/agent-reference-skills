@@ -20,7 +20,6 @@ npm install --save-dev jest
 ### Initialize the SDK
 Online mode (recommended):
 
-Adapted (not in the official docs): the backquotes inside the `storageBucket` string are removed.
 ```javascript
 // At the top of test/index.test.js
 // Make sure to use values from your actual Firebase configuration
@@ -70,7 +69,7 @@ wrapped(data, {
   }
 });
 ```
-The second argument can also set `auth`, `authType`, `eventId`, `timestamp`, and `params`.
+The second argument can also set `eventId`, `timestamp`, and `params`, and, for Realtime Database functions only, `auth` and `authType`.
 ### Construct test data
 `firebase-functions-test` has a number of functions for constructing data needed to test your functions. For example, use `test.firestore.makeDocumentSnapshot` to create a Firestore `DocumentSnapshot`. The first argument is the data, and the second argument is the full reference path, and there is an [optional third argument](https://firebase.google.com/docs/reference/functions/test/test.firestore.DocumentSnapshotOptions) for other properties of the snapshot you can specify.
 ```javascript
@@ -91,7 +90,7 @@ const change = test.makeChange(beforeSnap, afterSnap);
 const wrapped = test.wrap(myFunctions.myFirestoreUpdateFunction);
 wrapped(change);
 ```
-`firebase-functions-test` can also generate example data:
+`firebase-functions-test` can also generate example data. For Cloud Firestore and Realtime Database, construct custom or example data only in online mode; in offline mode use stubbed objects:
 ```javascript
 // For Firestore onCreate or onDelete functions
 const snap = test.firestore.exampleDocumentSnapshot();
@@ -197,7 +196,6 @@ To get your Firebase configuration values, open the Firebase console **Settings*
 - Corrected: the official page stubs `admin.database()`; the `firebase-admin` 14.7.0 root entry point has no `database` export, so use `getDatabase()` from `firebase-admin/database`.
 - The offline-mode stub replaces `initializeApp` on the `firebase-admin` root module only. In `firebase-admin` 14.7.0, `firebase-admin/app` exports its own `initializeApp` binding, so the stub does not affect functions code that calls `require("firebase-admin/app").initializeApp`. Mock the `firebase-admin/app` module instead (for example with `jest.mock()`).
 - Never commit the service account key used in online mode.
-- Adapted: the backquotes inside the `storageBucket` string are removed.
 - Source: https://firebase.google.com/docs/functions/unit-testing (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

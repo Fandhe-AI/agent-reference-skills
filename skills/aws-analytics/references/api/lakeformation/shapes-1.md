@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lakeformation/service/2017-03-31/lakeformation-2017-03-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lakeformation/service/2017-03-31/lakeformation-2017-03-31.json
 ---
 
 # AWS Lake Formation data types (lakeformation)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `lakeformation`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lakeformation/service/2017-03-31/lakeformation-2017-03-31.json#L1525-L1531 (shape `AllRowsWildcard`, lines 1525-1531 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lakeformation/service/2017-03-31/lakeformation-2017-03-31.json#L1613-L1619 (shape `AllRowsWildcard`, lines 1613-1619 of the model file, verbatim):
 
 ```json
     "com.amazonaws.lakeformation#AllRowsWildcard": {
@@ -21,6 +21,32 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ```
 
 ## Options / Props
+
+### AccessContribution
+
+- Kind: structure
+- A permission that contributed to a principal's access.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Principal` | [DataLakePrincipal](shapes-1.md#datalakeprincipal) | no |  | The principal that the permission was granted to. |
+| `Resource` | [Resource](shapes-1.md#resource) | no |  | The resource that the permission was granted on. |
+| `Actions` | list<[Permission](shapes-1.md#permission)> | no |  | The permissions that contributed to the principal's access. |
+| `IssuingSource` | string | no |  | How the permission applies to the principal, for example `Explicitly Granted` or `Data Lake Administrator`. |
+| `Condition` | [Condition](shapes-1.md#condition) | no |  | The condition of the permission. |
+
+### AccessDecision
+
+- Kind: structure
+- A principal's effective access on a resource.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Principal` | [DataLakePrincipal](shapes-1.md#datalakeprincipal) | no |  | The principal. |
+| `AuthorizedActions` | list<[Permission](shapes-1.md#permission)> | no |  | The actions the principal is authorized to perform on the resource. |
+| `SelectActionDetails` | [SelectActionDetails](shapes-1.md#selectactiondetails) | no |  | Details about the principal's `SELECT` access on the table. |
+| `ContributingGrants` | list<[AccessContribution](shapes-1.md#accesscontribution)> | no |  | The permissions that contributed to the principal's access. |
+| `ContributingRLSPolicies` | list<[RLSContribution](shapes-1.md#rlscontribution)> | no |  | The row-level security policies that filter the principal's rows. |
 
 ### AccessDeniedException
 
@@ -76,6 +102,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Value | Description |
 |---|---|
 | `TABLE` |  |
+| `ALL` |  |
 
 ### ApplicationStatus
 
@@ -127,6 +154,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Id` | string | no | length 1..255; pattern `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*$` | An identifier for the catalog resource. |
+
+### CellFilter
+
+- Kind: structure
+- A row filter that applies to a column.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ColumnName` | string | no | length 1..255; pattern `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*$` | The name of the column. |
+| `RowFilterExpression` | string | no | length 0..2048; pattern `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$` | The filter expression for the column. |
 
 ### Column
 
@@ -201,6 +238,26 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Message` | string | no |  | A message describing the problem. |
+
+### ContextAttribute
+
+- Kind: structure
+- An attribute used to analyze a principal's access.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Key` | string | no | length 1..128 | The key of the attribute. |
+| `Value` | string | no | length 1..256 | The value of the attribute. |
+| `ProviderType` | [ContextAttributeProviderType](shapes-1.md#contextattributeprovidertype) | no |  | The source of the attribute: `IAM` for IAM principal tags or `IDP` for identity provider claims. |
+
+### ContextAttributeProviderType
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `IAM` |  |
+| `IDP` |  |
 
 ### CredentialsScope
 
@@ -283,6 +340,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `AllowFullTableExternalDataAccess` | boolean | no |  | Whether to allow a third-party query engine to get data access credentials without session tags when a caller has full data access permissions. |
 | `ExternalDataFilteringAllowList` | list<[DataLakePrincipal](shapes-1.md#datalakeprincipal)> | no | length 0..30 | A list of the account IDs of Amazon Web Services accounts with Amazon EMR clusters that are to perform data filtering.> |
 | `AuthorizedSessionTagValueList` | list<string> | no |  | Lake Formation relies on a privileged process secured by Amazon EMR or the third party integrator to tag the user's role while assuming it. Lake Formation will publish the acceptable key-value pair, for example key = "LakeFormationTrustedCaller" and value = "TRUE" and the third party integrator must properly tag the temporary security credentials that will be used to call Lake Formation's administrative APIs. |
+| `IdpSettings` | [IdpSettings](shapes-1.md#idpsettings) | no |  | Use these settings to control access for a session with a propagated identity from an external identity provider (IdP).<br>If you omit `IdpSettings` from a `PutDataLakeSettings` request, Lake Formation preserves your stored IdP settings. |
 
 ### DataLocationResource
 
@@ -382,6 +440,39 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Status` | [EnableStatus](shapes-1.md#enablestatus) | yes |  | Allows to enable or disable the third-party applications that are allowed to access data managed by Lake Formation. |
 | `AuthorizedTargets` | list<string> | yes |  | List of third-party application `ARNs` integrated with Lake Formation. |
 
+### FederationSourceErrorCode
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `AccessDeniedException` |  |
+| `ThrottlingException` |  |
+| `InvalidInputException` |  |
+| `InvalidResponseException` |  |
+| `EntityNotFoundException` |  |
+| `OperationNotSupportedException` |  |
+| `InternalServiceException` |  |
+
+### FederationSourceException
+
+- Kind: structure (error, client)
+- A generic exception encapsulating exceptions from the federation source that are not actionable by query engines.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `FederationSourceErrorCode` | [FederationSourceErrorCode](shapes-1.md#federationsourceerrorcode) | no |  | The error code that the federation source returned, such as `AccessDeniedException` or `ThrottlingException`. |
+| `Message` | string | no |  | A message describing the problem. |
+
+### FederationSourceRetryableException
+
+- Kind: structure (error, client)
+- The federation source failed. This failure might be temporary. Retry the request.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Message` | string | no |  | The error message that the federation source returned, which describes why the request failed. |
+
 ### FieldNameString
 
 - Kind: enum
@@ -411,6 +502,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Message` | string | no |  | A message describing the problem. |
+
+### IdpSettings
+
+- Kind: structure
+- This structure contains settings for a session with a propagated identity from an external IdP. It includes `Scope` and `UseIAMRoleGrants`.<br>You can update the fields independently with `PutDataLakeSettings`. If you omit a field, Lake Formation preserves its stored value.<br>If you have not stored IdP settings, `GetDataLakeSettings` omits `IdpSettings`. Lake Formation uses an empty `Scope` and `true` for `UseIAMRoleGrants` as defaults.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Scope` | list<[DataLakePrincipal](shapes-1.md#datalakeprincipal)> | no | length 0..100 | Use this list to identify trusted external accounts whose IAM roles carry a propagated identity. This trust applies when sessions use permissions that your account issues. Omit a scope entry for IAM roles in your own account.<br>You can include up to 100 unique entries. Each `DataLakePrincipalIdentifier` must contain one of the following:<br>- An Amazon Web Services account ID - Identifies a single account.<br>- An organization ARN - Identifies the accounts in an organization.<br>- An organizational unit (OU) ARN - Identifies the accounts in an OU.<br>For new organization or OU entries, specify your own organization or one of its OUs.<br>To replace the stored scope, supply a list in `PutDataLakeSettings`. To preserve the stored scope, omit `Scope`. To clear the scope, supply an empty list. |
+| `UseIAMRoleGrants` | boolean | no |  | Specifies whether Lake Formation includes IAM role permissions when authorizing a session with a propagated identity. This setting applies to permissions that your account grants to the session's IAM role.<br>You can specify the following values:<br>- `true` (default) - Lake Formation combines applicable permissions for the session's IAM role with permissions applicable to the propagated identity.<br>- `false` - Lake Formation excludes the IAM role permissions and continues to evaluate permissions applicable to the propagated identity.<br>Lake Formation uses the setting of the account that issues each grant. If a producer account grants permissions directly to a consumer account's IAM role, Lake Formation uses the producer's setting. If the consumer account re-grants permissions to that IAM role, Lake Formation uses the consumer's setting.<br>To keep the stored value, omit `UseIAMRoleGrants` from your `PutDataLakeSettings` request. Lake Formation preserves `Scope` unless you also supply that field. |
 
 ### InternalServiceException
 
@@ -677,6 +778,19 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `FINISHED` |  |
 | `EXPIRED` |  |
 
+### RLSContribution
+
+- Kind: structure
+- A row-level security policy attached to a principal.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Principal` | [DataLakePrincipal](shapes-1.md#datalakeprincipal) | no |  | The principal that the policy is attached to. |
+| `Resource` | [Resource](shapes-1.md#resource) | no |  | The resource that the policy is attached to. |
+| `PolicyName` | string | no |  | The name of the row-level security policy. |
+| `IssuingSource` | string | no |  | How the policy applies to the principal, for example `Explicitly Attached`. |
+| `Condition` | [Condition](shapes-1.md#condition) | no |  | The condition of the attachment. |
+
 ### RLSPolicy
 
 - Kind: structure
@@ -832,6 +946,17 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `FilterExpression` | string | no | length 0..2048; pattern `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$` | A filter expression. |
 | `AllRowsWildcard` | [AllRowsWildcard](shapes-1.md#allrowswildcard) | no |  | A wildcard for all rows. |
+
+### SelectActionDetails
+
+- Kind: structure
+- Details about a principal's `SELECT` access on a table.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `AuthorizedColumns` | list<string> | no |  | The columns the principal can access. Present only when access is limited to some columns. |
+| `RowFilter` | [RowFilter](shapes-1.md#rowfilter) | no |  | The row filter that applies to the principal's access. Present only when access is limited to some rows. |
+| `CellFilters` | list<[CellFilter](shapes-1.md#cellfilter)> | no |  | The row filter that applies to each column. Present only when different row filters apply to different columns. |
 
 ### ServiceAuthorization
 
@@ -1102,7 +1227,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lakeformation/service/2017-03-31/lakeformation-2017-03-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lakeformation/service/2017-03-31/lakeformation-2017-03-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

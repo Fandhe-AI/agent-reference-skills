@@ -4,10 +4,10 @@ Experimental, CSS-like paradigm for styling composables: a single `Style` value 
 
 ## Signature / Usage
 
-Signatures from `androidx.compose.foundation:foundation` 1.12.1; in 1.13.1 the `Style` / `StyleScope` APIs below still exist with the same shape (sources jars diffed; 1.13.1 adds explicit `public` modifiers and the new `CommonStyle` family, see Notes) (package `androidx.compose.foundation.style`; every API below is annotated `@ExperimentalFoundationStyleApi`, opt-in required):
+Signatures checked against the `androidx.compose.foundation:foundation` 1.13.1 sources (written from 1.12.1; 1.13.1 adds explicit `public` modifiers and the new `CommonStyle` family, see Notes) (package `androidx.compose.foundation.style`; every API below is annotated `@ExperimentalFoundationStyleApi`, opt-in required):
 
 ```kotlin
-fun interface CustomStyle<ScopeT : CustomStyleScope> { fun ScopeT.applyStyle() }
+fun interface CustomStyle<in ScopeT : CustomStyleScope> { fun ScopeT.applyStyle() }
 fun interface Style : CustomStyle<StyleScope> {
     companion object : Style // the empty style; `style: Style = Style` is the default-parameter idiom
 }
@@ -84,6 +84,7 @@ Box(
 - Performance: Styles shift work to the Layout/Draw phase (phase shifting), defer animation allocation until an animation starts (lazy allocation), and use one lambda for many properties instead of one modifier object per property. The guide's illustrative benchmarks (Compose 1.11.0-alpha06) report, for `basic_box_border_change`, -59.91% time and -77.22% allocations.
 - Limitations (Styles guide): no infinite animations (keep `rememberInfiniteTransition`); no custom shapes or shape animations yet; no custom property scoping beyond standard attributes; no interop with `themes.xml` / `styles.xml`; using `pressed` without `indication = null` on `clickable` shows the ripple and the pressed style at once.
 - Package: `androidx.compose.foundation.style` (both `Style` / `StyleScope` / `StyleState` and `Modifier.styleable`).
+- Source: https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-android/1.13.1/foundation-android-1.13.1-sources.jar (retrieved 2026-12-24)
 
 ## Related
 

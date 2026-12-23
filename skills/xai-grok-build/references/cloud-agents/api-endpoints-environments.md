@@ -842,6 +842,7 @@ curl --request GET \
 
 ## Notes
 
+- `"start": "sudo service docker start"` in the examples runs inside the Cloud Agent environment each time an agent starts, not on the machine that calls the API.
 - These are Grok Build environments, not Claude Code or Codex environments (skills `anthropic-claude-code-surfaces`, `openai-codex`). Source text keeps `.cursor/environment.json` verbatim.
 - Source: https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints (retrieved 2026-12-23)
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/emr/service/2009-03-31/emr-2009-03-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/emr/service/2009-03-31/emr-2009-03-31.json
 ---
 
 # Amazon EMR data types (emr) (part 2/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `emr`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/emr/service/2009-03-31/emr-2009-03-31.json#L11669-L11679 (shape `StepStateChangeReasonCode`, lines 11669-11679 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/emr/service/2009-03-31/emr-2009-03-31.json#L11669-L11679 (shape `StepStateChangeReasonCode`, lines 11669-11679 of the model file, verbatim):
 
 ```json
     "com.amazonaws.emr#StepStateChangeReasonCode": {
@@ -801,7 +801,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/emr/service/2009-03-31/emr-2009-03-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/emr/service/2009-03-31/emr-2009-03-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Source inconsistency: the model documentation of `Cluster.VisibleToAllUsers` says "When false, only the IAM principal that created the cluster"; the Amazon EMR API Reference (RunJobFlow) (https://docs.aws.amazon.com/emr/latest/APIReference/API_RunJobFlow.html, retrieved 2026-12-19) states "The VisibleToAllUsers parameter is no longer supported. By default, the value is set to `true`. Setting it to `false` now has no effect."; the `Cluster` data type page has no such notice, and the `SetVisibleToAllUsers` page of the same API Reference says to restrict cluster access using an IAM policy. The table keeps the model text.
 - Source inconsistency: the model documentation of `JobFlowDetail.VisibleToAllUsers` says "When false, only the IAM principal that created the cluster"; the Amazon EMR API Reference (RunJobFlow) (https://docs.aws.amazon.com/emr/latest/APIReference/API_RunJobFlow.html, retrieved 2026-12-19) states "The VisibleToAllUsers parameter is no longer supported. By default, the value is set to `true`. Setting it to `false` now has no effect."; the `JobFlowDetail` data type page has no such notice, and the `SetVisibleToAllUsers` page of the same API Reference says to restrict cluster access using an IAM policy. The table keeps the model text.
 

@@ -12,6 +12,7 @@ hermes setup
 
 ```bash
 hermes setup model
+hermes setup tts
 hermes setup terminal
 hermes setup gateway
 hermes setup tools
@@ -29,6 +30,8 @@ hermes setup --non-interactive
 ```bash
 hermes setup --reset
 ```
+
+> **警告**: 現在の設定は既定値に戻る。残したい場合は先に `hermes backup` を実行する。
 
 ## プロバイダー・モデルの選択
 
@@ -72,7 +75,7 @@ hermes config env-path
 hermes config check
 ```
 
-## 新しいオプションをデフォルト値で追加
+## 新しく追加されたオプションを対話的に追加
 
 ```bash
 hermes config migrate
@@ -122,5 +125,5 @@ v1.0.0 の変更: 初回の `hermes setup` は「How do you want to power Hermes
 
 v0.23 の変更: 初回 `hermes setup` に他エージェントのインポート提案が加わった。`hermes setup model` 等のセクション指定、`hermes config` / `hermes doctor` / `hermes status` のコマンドは変更なし。
 
-- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13)
-- Source: https://hermesagent.com/docs/user-guide/import-from-other-agents (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- Source: https://hermesagent.com/docs/user-guide/import-from-other-agents (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)

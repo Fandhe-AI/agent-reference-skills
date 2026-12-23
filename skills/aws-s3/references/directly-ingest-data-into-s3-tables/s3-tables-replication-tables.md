@@ -34,6 +34,9 @@ The S3 Tables replication service automatically maintains replica tables. Replic
 **Replication to multiple destinations**  
 You can replicate the same table to multiple destination table buckets. Replication destinations can be within the same AWS Region, across multiple AWS Regions, in the same AWS account, or in other AWS accounts.
 
+**Replication metrics**  
+You can monitor replication for each replicated table and destination with Amazon CloudWatch metrics. For more information, see [Using S3 Tables replication metrics](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-metrics.html).
+
 **Independent snapshot retention**  
 Snapshot expiration for replica tables is independent of the source table, allowing you to set different retention periods on replica tables if needed. For example, you can configure your source table to retain snapshots for 30 days while setting a 90-day retention period for replica tables. If you configure a longer retention period on replicas, snapshots that expire at the source remain available and queryable in replicas. This configuration provides extended time-travel capabilities for historical analysis.
 
@@ -50,8 +53,8 @@ aws s3tables put-table-bucket-replication \
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-tables.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-tables.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html (retrieved 2026-12-02): the source page has no code, so the `put-table-bucket-replication` command is borrowed from the page "Setting up S3 Tables replication" of this skill, because it configures the S3 Tables replication that this page describes.
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-tables.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-tables.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html (retrieved 2026-12-24): the source page has no code, so the `put-table-bucket-replication` command is borrowed from the page "Setting up S3 Tables replication" of this skill, because it configures the S3 Tables replication that this page describes.
 
 ## Related
 
@@ -60,6 +63,7 @@ aws s3tables put-table-bucket-replication \
 - [How S3 Tables replication works](./s3-tables-replication-how-replication-works.md)
 - [Setting up S3 Tables replication](./s3-tables-replication-setting-up.md)
 - [Managing S3 Tables replication](./s3-tables-replication-managing.md)
+- [Using S3 Tables replication metrics](./s3-tables-replication-metrics.md)
 - [Disassociating a replica table from replication](./s3-tables-replication-disassociate.md)
 - [Directly ingest data into S3 Tables using PutRows](./s3-tables-putrows.md)
 - [How PutRows works](./s3-tables-putrows-how-it-works.md)

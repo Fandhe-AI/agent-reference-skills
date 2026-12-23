@@ -15,7 +15,7 @@ CLOUDFLARE_API_TOKEN="YOUR-TOKEN"
 CLOUDFLARE_ACCOUNT_ID="YOUR-ACCOUNT-ID"
 ```
 
-Adapted (not in the official docs): notebook display calls replaced with `print`; see Notes.
+Adapted (not in the official docs): notebook display calls replaced with `print`; see Notes. `@hf/thebloke/deepseek-coder-6.7b-base-awq` is not in the model catalog (see Notes).
 
 ```python
 import os
@@ -51,6 +51,8 @@ print(code.strip())
 ```
 
 Fill-in-the-middle (the special tokens use the characters shown; copy and paste them):
+
+`@hf/thebloke/deepseek-coder-6.7b-base-awq` is not in the model catalog (see Notes).
 
 ```python
 model = "@hf/thebloke/deepseek-coder-6.7b-base-awq"
@@ -89,7 +91,7 @@ print(inference["result"]["response"].strip())
 
 - Adapted from the official docs: the Jupyter display wrapper (`display(Markdown(...))`) was replaced with `print` so the snippet runs outside a notebook.
 - Other use cases in the source (instruct model with a system message): explain why code fails, write `unittest` tests, and an experimental JSON extraction prompt. The source JSON Schema string in that experiment contains a trailing comma and is not valid; prefer JSON Mode for structured output.
-- Model availability: confirm both `@hf/thebloke/deepseek-coder-*` IDs in the model catalog before use.
+- Both `@hf/thebloke/deepseek-coder-6.7b-*` IDs are kept as the official tutorial publishes them, but neither is in the model catalog (pin 41582ade); no retirement date was found in the docs changelog. The catalog lists `@cf/qwen/qwen2.5-coder-32b-instruct` for code generation. The fill-in-the-middle tokens in these examples are specific to DeepSeek Coder and do not carry over. Source: https://developers.cloudflare.com/workers-ai/models/ (cloudflare-docs 41582ade, fetched 2026-12-23).
 - Output text in the source (generated code/answers) is not API reference and is omitted.
 
 ## Related
