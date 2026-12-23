@@ -8,6 +8,46 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `route53-recovery-control-config:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `route53-recovery-control-config` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/r53recovery/latest/dg/security_iam_id-based-policy-examples-routing.html (lines 106-140 of its Markdown twin https://docs.aws.amazon.com/r53recovery/latest/dg/security_iam_id-based-policy-examples-routing.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [		
+                   "route53-recovery-control-config:CreateCluster",
+                   "route53-recovery-control-config:CreateControlPanel",
+                   "route53-recovery-control-config:CreateRoutingControl",
+                   "route53-recovery-control-config:CreateSafetyRule",
+                   "route53-recovery-control-config:DeleteCluster",
+                   "route53-recovery-control-config:DeleteControlPanel",
+                   "route53-recovery-control-config:DeleteRoutingControl",
+                   "route53-recovery-control-config:DeleteSafetyRule",
+                   "route53-recovery-control-config:DescribeCluster",
+                   "route53-recovery-control-config:DescribeControlPanel",
+                   "route53-recovery-control-config:DescribeSafetyRule",
+                   "route53-recovery-control-config:DescribeRoutingControl",
+                   "route53-recovery-control-config:GetResourcePolicy",
+                   "route53-recovery-control-config:ListAssociatedRoute53HealthChecks",
+                   "route53-recovery-control-config:ListClusters",
+                   "route53-recovery-control-config:ListControlPanels",
+                   "route53-recovery-control-config:ListRoutingControls",
+                   "route53-recovery-control-config:ListSafetyRules",
+                   "route53-recovery-control-config:ListTagsForResource",
+                   "route53-recovery-control-config:UpdateControlPanel",
+                   "route53-recovery-control-config:UpdateRoutingControl",
+                   "route53-recovery-control-config:UpdateSafetyRule",
+                   "route53-recovery-control-config:TagResource",
+                   "route53-recovery-control-config:UntagResource"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -91,8 +131,8 @@ Use `route53-recovery-control-config:<Action>` in the `Action` element of an IAM
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53-recovery-control-config.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (2 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `route53-recovery-control-config:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53-recovery-control-config.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/r53recovery/latest/dg/security_iam_id-based-policy-examples-routing.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/r53recovery/latest/dg/security_iam_id-based-policy-examples-routing.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related
