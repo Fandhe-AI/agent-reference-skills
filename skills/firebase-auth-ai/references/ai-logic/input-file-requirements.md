@@ -59,6 +59,8 @@ Gemini 4.x models only also accept these Office and OpenDocument types:
 - Source: https://firebase.google.com/docs/ai-logic/input-file-requirements (retrieved 2026-12-23)
 - The URL table combines the two provider views of the official page (the Agent Platform view is selected with `?api=vertex`).
 - To send large files, the official page suggests the Agent Platform Gemini API, which accepts Cloud Storage URLs.
+- The official page refers to "Timestamp format" but has no section with that name, so this page has none either.
+- The `audio_timestamp` / `generation_config` wording is from the official page. `ai-public.d.ts` in `@firebase/ai` 3.2.0 has no `audio_timestamp` or `audioTimestamp` field.
 
 ### Token counting
 

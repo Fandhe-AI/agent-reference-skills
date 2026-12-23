@@ -93,7 +93,7 @@ const model = getGenerativeModel(firebaseAI, {
 
 4. Run the requested calls and send all their results back.
 
-Adapted (not in the official docs): handle `undefined`, answer every parallel call, reject unknown names, and allow follow-up calls up to a limit.
+Adapted (not in the official docs): handle `undefined`, answer every parallel call, reject unknown names, allow follow-up calls up to a limit, and throw if calls remain at the limit.
 
 ```javascript
 const chat = model.startChat();
@@ -123,6 +123,9 @@ for (let turn = 0; functionCalls?.length && turn < 5; turn++) {
   result = await chat.sendMessage(functionResponses);
   functionCalls = result.response.functionCalls();
 }
+if (functionCalls?.length) {
+  throw new Error("Function calls still pending after 5 follow-up turns");
+}
 console.log(result.response.text());
 ```
 
@@ -141,7 +144,7 @@ console.log(result.response.text());
 - The declaration needs `import { Schema } from "firebase/ai";` and the `FunctionDeclarationsTool` type from the same package; its fence is marked `ts` because of the type annotation.
 - Model-provided arguments are untrusted input. Validate them before you use them in queries or other side effects (this advice is not from the official page).
 - Adapted: `tools` is typed as `Tool[]` in `@firebase/ai` 3.2.0, `functionCalls()` returns `FunctionCall[] | undefined`, and the official page says the app must accommodate additional and parallel calls and provide all responses back to the model. The official snippets pass an object, read `.length` directly, and keep only the last result.
-- Adapted: each response returns the call `id`, which `@firebase/ai` 3.2.0 documents as "must be sent back in the associated FunctionResponse". The limit of 5 follow-up turns is an editorial safeguard, not from the official page.
+- Adapted: each response returns the call `id`, which `@firebase/ai` 3.2.0 documents as "must be sent back in the associated FunctionResponse". The limit of 5 follow-up turns, and the error thrown when calls are still pending at that limit, are editorial safeguards, not from the official page.
 - For the Agent Platform Gemini API, the official page uses `AgentPlatformBackend` instead of `GoogleAIBackend`.
 
 ### Schema rules
