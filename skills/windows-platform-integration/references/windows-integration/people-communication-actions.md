@@ -68,6 +68,7 @@ Declare each URI scheme in the package manifest:
 ## Notes
 
 - `ContactAnnotationOperations` is a flags enumeration; combine supported operations with `|`. Set only operations the app actually supports.
+- The official example also sets `SocialFeeds` (access to social feed updates), but the page lists no URI scheme for it.
 - `<RemoteId>` is the `RemoteId` stored on the `ContactAnnotation`; use it to locate the user or conversation.
 - Register URI schemes only for operations the app supports. Windows surfaces an action only when the matching protocol registration is available.
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/windows-integration/people-communication-actions (ms.date 2026-10-19; fetched 2026-12-23).

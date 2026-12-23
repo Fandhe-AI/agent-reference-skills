@@ -113,31 +113,26 @@ private async void OnSuspending(object sender, SuspendingEventArgs e)
 }
 ```
 
-In the background task, take a deferral, read the trigger details, handle the activation reason, and complete the deferral:
+In the background task, take a deferral, read the trigger details, handle the activation reason, and complete the deferral.
+
+Adapted (not in the official docs): the separate official excerpts were joined into one block, with braces and indentation added. Only the `SocketActivity` case is shown; the table below describes the other reasons.
 
 ```csharp
 var deferral = taskInstance.GetDeferral();
-```
-
-```csharp
 var details = taskInstance.TriggerDetails as SocketActivityTriggerDetails;
-    var socketInformation = details.SocketInformation;
-    switch (details.Reason)
-```
-
-```csharp
-case SocketActivityTriggerReason.SocketActivity:
-            var socket = socketInformation.StreamSocket;
-            DataReader reader = new DataReader(socket.InputStream);
-            reader.InputStreamOptions = InputStreamOptions.Partial;
-            await reader.LoadAsync(250);
-            var dataString = reader.ReadString(reader.UnconsumedBufferLength);
-            ShowToast(dataString);
-            socket.TransferOwnership(socketInformation.Id); /* Important! */
-            break;
-```
-
-```csharp
+var socketInformation = details.SocketInformation;
+switch (details.Reason)
+{
+    case SocketActivityTriggerReason.SocketActivity:
+        var socket = socketInformation.StreamSocket;
+        DataReader reader = new DataReader(socket.InputStream);
+        reader.InputStreamOptions = InputStreamOptions.Partial;
+        await reader.LoadAsync(250);
+        var dataString = reader.ReadString(reader.UnconsumedBufferLength);
+        ShowToast(dataString);
+        socket.TransferOwnership(socketInformation.Id); /* Important! */
+        break;
+}
 deferral.Complete();
 ```
 
@@ -175,7 +170,8 @@ deferral.Complete();
 - ControlChannelTrigger with `IXMLHTTPRequest2`: the object lives for one request/response; create the CCT once and call `UsingTransport` repeatedly with a new `IXMLHTTPRequest2`, deleting the previous one. An initial test request may be needed to settle certificates, proxy/server authentication, and redirects.
 - If the transferred socket was a `StreamSocketListener`, the task should check `SocketActivityInformation.SocketKind` (`SocketActivityKind`: `None`, `StreamSocketListener`, `DatagramSocket`, `StreamSocket`) and use `SocketActivityInformation.StreamSocketListener` to handle incoming connections. `SocketActivityInformation.StreamSocket` applies only when a connected `StreamSocket` was transferred.
 - Official sample for the socket broker: SocketActivityStreamSocket in the Windows-universal-samples repository.
-- Source: https://learn.microsoft.com/en-us/windows/apps/develop/networking/network-communications-in-the-background (ms.date 2026-12-15; fetched 2026-12-23).
+- Adapted from the official docs: the background task excerpts were joined into one block; the statements are unchanged.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/networking/network-communications-in-the-background (covers both the desktop and UWP snippets; ms.date 2026-12-15; fetched 2026-12-23).
 
 ## Related
 

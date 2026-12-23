@@ -12,6 +12,13 @@ UserDataAccountStore udas =
 UserDataAccount uda = await udas.CreateAccountAsync("com.microsoft.peoplecontract");
 ```
 
+Grant Windows experiences read access; without it, `OtherAppReadAccess = None` below also keeps the contacts from Windows:
+
+```csharp
+uda.ExplictReadAccessPackageFamilyNames.Add("com.microsoft.windows.system");
+await uda.SaveAsync();
+```
+
 ```csharp
 ContactStore store = await ContactManager.RequestStoreAsync(ContactStoreAccessType.AppContactsReadWrite);
 this.contactList = await store.CreateContactListAsync(contactListsName, uda.Id);
@@ -70,7 +77,8 @@ foreach (var appContact in topAppContacts)
 
 ## Notes
 
-- Steps: create a `UserDataAccount` for the People contract, store contacts in the `ContactStore`, then add a `ContactAnnotation` with `Share` and `Rank` for each top contact.
+- Steps: create a `UserDataAccount` for the People contract, grant Windows read access, store contacts in the `ContactStore`, then add a `ContactAnnotation` with `Share` and `Rank` for each top contact.
+- Get the user's explicit consent before storing contacts; see [Contribute contacts to Windows](./people-contribute-contacts.md).
 - Adapted: in the annotation loop, `topAppContact` was renamed to `appContact`; `list` and `rank` are assumed to be defined by the surrounding code.
 - Storing contacts only makes them eligible as suggested share targets; it does not send or receive share content (see [share-sheet-send](./share-sheet-send.md) / [share-sheet-receive](./share-sheet-receive.md)). Distinct from Apple's share sheet and Android's Sharesheet APIs.
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/windows-integration/integrate-sharesheet-contacts (ms.date 2026-10-19; fetched 2026-12-23).
@@ -78,6 +86,7 @@ foreach (var appContact in topAppContacts)
 ## Related
 
 - [Windows People](./cross-device-people-api.md)
+- [Contribute contacts to Windows](./people-contribute-contacts.md)
 - [Rank contacts for Windows Share](./people-rank-contacts.md)
 - [Share content from your app (Send)](./share-sheet-send.md)
 - [DataTransferManager](./data-transfer-manager.md)

@@ -46,20 +46,7 @@ foreach (var appContact in AppContacts)
 }
 ```
 
-Ask for permission before storing contacts:
-
-```csharp
-private async Task<bool> RequestContactStoreAccessAsync()
-{
-    // Requesting a writable ContactStore prompts the user for consent.
-    // Your app must declare the contacts capability in its manifest.
-    ContactStore store = await ContactManager.RequestStoreAsync(
-        ContactStoreAccessType.AppContactsReadWrite);
-    return store != null;
-}
-```
-
-Honor the user's sync setting, and clear contacts when it is off:
+Before storing contacts, get the user's explicit consent in your app's own UI, and keep the sync setting off until the user agrees. A non-null `ContactStore` shows only that the store is available, not that the user consented. Then honor the setting, and clear contacts when it is off:
 
 ```csharp
 // Provide a setting to disable sync
@@ -86,10 +73,12 @@ else
 
 ## Notes
 
+- `AppContacts`, `contactListsName`, `this.contactList`, and the sync methods are assumed to be defined by the surrounding code.
 - `DisplayName` of the `Contact` is constructed from `FirstName` and `LastName`; without a last name it equals the first name.
 - The official page lists `DisplayPicture` as a required field, while its snippet sets `SourceDisplayPicture`. It also writes `UserDisplayName` for the account name, while the ranking checklist writes `DisplayName`. Both are kept as published.
 - Contribute only contacts the user explicitly added or authorized. Never upload the entire address book, auto-sync without consent, or share corporate directory contacts without explicit permission.
-- Let users choose which contacts to share, opt out of Windows People, and delete their contacts from Windows at any time. The app must declare the contacts capability in its manifest.
+- Let users choose which contacts to share, opt out of Windows People, and delete their contacts from Windows at any time.
+- Omitted: the official page's `RequestContactStoreAccessAsync` snippet, which treats a non-null result of `RequestStoreAsync(AppContactsReadWrite)` as consent. Its comments say that the request prompts the user and needs the contacts capability, but the [ContactStoreAccessType](https://learn.microsoft.com/en-us/uwp/api/windows.applicationmodel.contacts.contactstoreaccesstype) reference (fetched 2026-12-23) describes `AppContactsReadWrite` as access to the app's own contacts, mentions no prompt, and lists the contacts capability only for `AllContactsReadOnly`.
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/windows-integration/people-contribute-contacts (ms.date 2026-10-19; fetched 2026-12-23).
 
 ## Related
