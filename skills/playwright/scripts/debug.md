@@ -132,3 +132,7 @@ npx playwright show-report
 ```
 
 レポート内のテストをクリックすると、Trace Viewer でトレースを確認できる。
+
+## Notes
+
+- Adapted: `pause-at` and `resume` are run with `--session tw-87b59e` (the official examples omit it), because without it they target the `default` session instead of the attached one.
