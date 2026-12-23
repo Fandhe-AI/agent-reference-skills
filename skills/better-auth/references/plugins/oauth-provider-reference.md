@@ -101,23 +101,27 @@ Companion plugins call `extendOAuthProvider()` from their `init()` hook to add t
 
 ```ts
 import type { BetterAuthPlugin } from "better-auth";
+import type { OAuthProviderExtension } from "@better-auth/oauth-provider";
 import { extendOAuthProvider } from "@better-auth/oauth-provider";
 
-export const customOAuthExtension = () =>
-  ({
+export const customOAuthExtension = () => {
+  const extension = {
+    grants: {
+      "urn:example:params:oauth:grant-type:custom": async ({ provider }) => {
+        const { client } = await provider.authenticateClient();
+        return provider.issueTokens({ client, scopes: ["openid"] });
+      },
+    },
+    metadata: () => ({ custom_grant_supported: true }),
+  } satisfies OAuthProviderExtension;
+
+  return {
     id: "custom-oauth-extension",
     init(ctx) {
-      extendOAuthProvider(ctx, {
-        grants: {
-          "urn:example:params:oauth:grant-type:custom": async ({ provider }) => {
-            const { client } = await provider.authenticateClient();
-            return provider.issueTokens({ client, scopes: ["openid"] });
-          },
-        },
-        metadata: () => ({ custom_grant_supported: true }),
-      });
+      extendOAuthProvider(ctx, extension);
     },
-  }) satisfies BetterAuthPlugin;
+  } satisfies BetterAuthPlugin;
+};
 ```
 
 - `grants` and `clientAuthentication` must not overlap across extensions. A duplicate grant type, auth method, or assertion type fails at startup. Both are advertised in discovery.
@@ -438,7 +442,7 @@ Records each `private_key_jwt` assertion `jti` so it can be used once. The check
 - 401 challenges (v1.7.30 docs): every 401 from an endpoint that authenticates a client or an access token carries a `WWW-Authenticate` challenge (RFC 9110 §15.5.2). A client-authentication failure reported as 401 carries `WWW-Authenticate: Basic realm="oauth"` (RFC 7617 §2), or names the scheme the client sent in a different `Authorization` header. When `allowUnauthenticatedClientRegistration` is off, registration without a session or an initial access token returns 401 with a bare `Bearer` challenge. The token endpoint reports most client-authentication failures as 400 with no challenge (RFC 6749 §5.2); it returns 401 with a challenge when the client authenticated through the `Authorization` header, and for a `private_key_jwt` assertion from a registered client that fails the JWT library's verification (signature, issuer, subject, audience, expiry, or not-before). Other assertion failures stay 400 with no challenge (unsupported `client_assertion_type` or algorithm, malformed assertion, mismatched `client_id`, unknown or disabled client, missing or unfetchable client keys, missing `exp` or `jti`, `iat` older than or `exp` further out than `assertionMaxLifetime`). The response also lists `WWW-Authenticate` in `Access-Control-Expose-Headers`. The end-session endpoint is the exception: it authenticates with `id_token_hint`, and its 401 responses (`invalid_client` when the client has not enabled end-session, `invalid_token` for an invalid hint when no browser confirmation applies) carry no challenge, although RFC 9110 §15.5.2 says a 401 must.
 - Missing client credentials at the token endpoint (v1.7.30 docs): a request that carries no client identity (form `client_id`, `Authorization` header, or `private_key_jwt` assertion) returns `invalid_request`. A request that names a confidential client but sends no secret returns `invalid_client` on the `client_credentials` and `refresh_token` grants (a `private_key_jwt` client that sends no valid assertion gets the same; a valid assertion authenticates the client instead of a secret). On the `authorization_code` grant, a `client_id` with neither a secret, a client assertion, nor a `code_verifier` returns `invalid_request` (checked before the client lookup); with a `code_verifier` and no secret, a confidential client that sends no secret and no assertion gets `invalid_client`. RFC 6749 §5.2 lists "no client authentication included" under `invalid_client`, so the `invalid_request` answers depart from that text.
 - `requireActiveAccessToken` checks the token, not the request (v1.7.30 docs). For a DPoP-bound token it returns the payload with the key thumbprint in `cnf.jkt` and does not check a DPoP proof (RFC 9449 §6.2), so an endpoint that stops there accepts the token from anyone who holds it. After it returns, call `enforceDpopBinding` from `better-auth/oauth2` on every request, as the UserInfo endpoint does: pass the payload, the request's method and `DPoP` header, `authorization` (the `Authorization` header parsed with `parseAccessTokenAuthorization`; reject the request before validating the token when the header is missing or its scheme is neither `Bearer` nor `DPoP`, and pass its `token` to `requireActiveAccessToken` because the proof's `ath` is checked against it), `url` (your `baseURL` plus the part of the request path below its base path; do not take the host from `request.url` or forwarded headers), `replayStore` (`createDpopReplayStore(ctx.context)`, created on each request; without one a captured proof can be sent again within its `proofMaxAgeSeconds`), and `proofMaxAgeSeconds` / `signingAlgorithms` from your `dpop` options. An `auth.api` call has no HTTP request to check a proof against: when `ctx.request` is missing and `getDpopJktFromPayload(payload)` returns a value, reject with `invalid_token`. When `enforceDpopBinding` throws, check with `isDpopBindingError`, rethrow other errors, wrap a binding error as `new APIError("UNAUTHORIZED", { error: error.code, error_description: error.message })`, pass it to `createResourceServerChallenge` with your resource identifier and `{ dpopSigningAlgorithms, request: { authorizationHeader: ctx.headers?.get("authorization") } }`, and throw the result; pass errors from `requireActiveAccessToken` through it too so a client that used the `DPoP` scheme gets a `DPoP` challenge.
-- Source: https://www.better-auth.com/docs/plugins/oauth-provider/reference (better-auth v1.7.30 docs)
+- Source: https://www.better-auth.com/docs/plugins/oauth-provider/reference (better-auth v1.7.31 docs)
 - Optimizations: database adapters may map `clientId` on `oauthClient` to `id` for faster lookups. The `id` column must then accept strings shaped like UUIDs and URLs.
 - Rate limiting is per IP per endpoint and applies only when global rate limiting is enabled (production only by default).
 
