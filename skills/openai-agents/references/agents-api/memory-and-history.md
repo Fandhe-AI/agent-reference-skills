@@ -34,6 +34,11 @@ note_id = note.id
 ```
 
 ```python
+current = agents.memory_stores.notes.retrieve(note_id, store_id=memory_store_id)
+print(current.content, current.revision)
+```
+
+```python
 updated = agents.memory_stores.notes.update(
     note_id,
     store_id=memory_store_id,

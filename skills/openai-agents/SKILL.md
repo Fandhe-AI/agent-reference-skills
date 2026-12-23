@@ -1,11 +1,11 @@
 ---
 name: openai-agents
 description: >
-  OpenAI の Agents SDK (Python/TypeScript)・Agents API (beta)。
-  Agent,Runner,handoffs,guardrails,SandboxAgent,tracing、
-  client.beta.agents の sessions/outcomes/memory/history/environments/vaults/automations/auto_review、prebuilt agents、
-  tools（web/file search,computer use,code interpreter,image generation,video_read）、
-  function tools,vector stores,MCP,multi-agent,sandbox。
+  OpenAI API (developers.openai.com) の Agents SDK (Python / TypeScript)・Agents API (beta)。
+  Agent, Runner, handoffs, guardrails, tracing, SandboxAgent、
+  client.beta.agents の sessions / environments / vaults / automations / auto_review、
+  built-in tools（web search, file search, computer use, code interpreter, image generation）、
+  function tools, vector stores, MCP connectors, multi-agent, sandbox provider。
 user-invocable: false
 ---
 
