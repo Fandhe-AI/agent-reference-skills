@@ -4065,8 +4065,15 @@ def gen_iam():
             cur.append(u); size += c
         if cur or not pages: pages.append(cur)
         n = len(pages)
+        # 公式ページに権限が 1 件も無いサービス（"There are no IAM permissions for this service."）は逆引き表を出さないので、表があるとは書かない
+        intro = f'Predefined roles of `{svc}` (role ID, description, included permissions)'
+        if prow:
+            intro += ' and, for each permission of this service, the roles that contain it.' + _perm_scope(svc, prow, blocks)
+        else:
+            intro += (f'. The official page lists no permissions of the `{svc}` namespace, so this page has no permissions table; '
+                      + ('the role below contains' if len(blocks) == 1 else 'the roles below contain') + ' only permissions of other services.')
         L0 = [f'---\nsource: https://docs.cloud.google.com/iam/docs/roles-permissions/{svc}\n---\n', f'# {title} IAM roles and permissions', '', '## Signature / Usage', '',
-              f'Predefined roles of `{svc}` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.' + _perm_scope(svc, prow, blocks), '']
+              intro, '']
         for i, pu in enumerate(pages, 1):
             fn = f'{svc}.md' if n == 1 else f'{svc}-{i}.md'
             L = list(L0)
@@ -4143,7 +4150,8 @@ def gen_iam():
             if not pb and not pr:
                 L.append('(The page lists no predefined roles.)')
             L += ['', '## Notes', '', f'- Roles and permissions of the `{svc}` service from the IAM roles and permissions reference (retrieved {DATE}); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.',
-                  '- The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.',
+                  ('- The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count' if prow else
+                   '- This service has no permissions table on the official page') + '; service agent roles must not be granted to principals other than service agents.',
                   *IAM_NOTES.get(svc, []), f'- Source: https://docs.cloud.google.com/iam/docs/roles-permissions/{svc} (CC BY 4.0; https://developers.google.com/site-policies)', '', '## Related', '', '- [README.md](./README.md)']
             w(os.path.join(OUT, 'iam', fn), '\n'.join(x for x in L))
             # 件数は逆引き表の行数で、ロールが含む権限の総数ではない（分割ページは行数も分かれる。#1251 の Codex P2）
