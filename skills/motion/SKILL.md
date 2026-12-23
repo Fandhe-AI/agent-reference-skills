@@ -10,7 +10,7 @@ user-invocable: false
 
 # motion
 
-対象バージョン: motion 15.0.2 / motion-v 2.14.0（docs は motion.dev の `.md` twin から取得。v15 追従分は 2026-12-10、それ以外のページは 2026-11-14 のまま。変更履歴は `motiondivision/motion` タグ `v15.0.2` の CHANGELOG と `motiondivision/motion-vue` のリリースノート）。v15 の破壊的変更（SVG 値の style 書き込み・`pathSpacing` 既定・exit 要素の `inert`・layout / drag の遅延読込）は `references/guides/upgrade-guide.md` に集約し、該当ページの Notes に記載。
+対象バージョン: motion 15.0.3 / motion-v 2.15.0（docs は motion.dev の `.md` twin から取得。v15 追従分は 2026-12-10、それ以外のページは 2026-11-14 のまま。変更履歴は `motiondivision/motion` タグ `v15.0.3` の CHANGELOG と `motiondivision/motion-vue` のリリースノート。15.0.3 / 2.15.0（2.14.1 を含む）分は CHANGELOG・リリースノート・README のみを根拠に 2026-12-24 に反映し、docs の twin は再照合していない）。v15 の破壊的変更（SVG 値の style 書き込み・`pathSpacing` 既定・exit 要素の `inert`・layout / drag の遅延読込）は `references/guides/upgrade-guide.md` に集約し、該当ページの Notes に記載。
 
 未追従: v15 追加の docs ページ（`fx` / `react-fx`・`html-in-canvas`・`performance-doctor`・`performance-guard`・`react-use-split-text` 等）は未収録。 Vue 版 `useScopeMotion`（motion-v 2.9.0 で追加、motion.dev に専用ページ無し）と、docs ページに記載の無い CHANGELOG のみの項目（`transition.out` / `mixer` / `processFrame` / `stepFrames` 等）は該当ページの Notes に出典付きで記載のみ。GSAP vs Motion 比較・WAAPI 改善ガイド・AI Kit / Studio 系ページは未収録。
 
