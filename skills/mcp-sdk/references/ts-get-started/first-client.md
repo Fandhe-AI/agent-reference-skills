@@ -1,3 +1,7 @@
+---
+source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/get-started/first-client.md
+---
+
 # Build your first client
 
 Build an MCP **client** — the program that launches a server, lists its tools, and calls them — against the weather server from [Build your first server](./first-server.md).

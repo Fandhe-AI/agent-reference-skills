@@ -1,3 +1,7 @@
+---
+source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/logging-progress-cancellation.md
+---
+
 # Logging, progress, and cancellation
 
 Every handler receives a **context** as its second argument; the request-scoped helpers — progress, logging, and the cancellation signal — live on `ctx.mcpReq`.

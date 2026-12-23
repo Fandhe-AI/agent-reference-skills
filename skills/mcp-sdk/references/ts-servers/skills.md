@@ -1,3 +1,7 @@
+---
+source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/skills.md
+---
+
 # Skills
 
 `loadSkills` reads a folder of skills once; passing it in `extensions` serves it on a server.

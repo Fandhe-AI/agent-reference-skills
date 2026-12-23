@@ -1,3 +1,7 @@
+---
+source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/elicitation.md
+---
+
 # Elicitation
 
 A tool handler asks the end user a question mid-call with `ctx.mcpReq.elicitInput` — the connected client puts the question in front of them and the promise resolves with their answer.

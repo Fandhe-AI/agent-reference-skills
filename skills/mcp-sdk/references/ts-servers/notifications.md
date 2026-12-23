@@ -1,3 +1,7 @@
+---
+source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/notifications.md
+---
+
 # Notifications
 
 A **notification** is a one-way message your server pushes to a connected client; change notifications tell clients that a list or a resource they cached is stale.

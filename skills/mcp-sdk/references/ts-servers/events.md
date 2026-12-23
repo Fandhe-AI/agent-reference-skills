@@ -1,3 +1,7 @@
+---
+source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/events.md
+---
+
 # Events
 
 `registerEvent` with a `check` function publishes an **event type**: the SDK reads new events from your upstream for every client that subscribes.

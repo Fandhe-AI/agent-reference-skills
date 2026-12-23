@@ -1,3 +1,7 @@
+---
+source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/tools.md
+---
+
 # Tools
 
 A **tool** is an action a connected client — and the model driving it — can invoke on your server.

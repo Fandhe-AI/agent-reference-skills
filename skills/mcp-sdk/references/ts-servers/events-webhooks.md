@@ -1,3 +1,7 @@
+---
+source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/events.md
+---
+
 # Events over webhooks
 
 Set `webhookTtlMs`, `webhookSender` and `getPrincipal` together to offer webhook delivery. On hosts that freeze or end the process once it has answered a request, such as AWS Lambda and Cloudflare Workers, also follow [Run on serverless hosts](#run-on-serverless-hosts).

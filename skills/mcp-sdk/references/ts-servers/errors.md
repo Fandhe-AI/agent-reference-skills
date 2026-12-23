@@ -1,3 +1,7 @@
+---
+source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/errors.md
+---
+
 # Errors
 
 A **tool error** is a successful JSON-RPC result with `isError: true` that the model reads and recovers from. A **protocol error** is a JSON-RPC error response the model never sees.
@@ -176,11 +180,13 @@ Three more subclasses cover the other structured protocol errors:
 
 Match these by `code` and `data` shape when peers may run pre-brand SDK copies or hand you plain wire shapes; on brand-aware releases `instanceof` also matches across separately bundled copies of the SDK. The same check is available as an explicit static guard — `ProtocolError.isInstance(err)`, `ResourceNotFoundError.isInstance(err)` — which narrows in TypeScript and reads the same brand.
 
-## Options / Props
-
 ### Look up a protocol error code
 
-`ProtocolErrorCode` is the complete vocabulary of wire codes the SDK sends and recognizes.
+`ProtocolErrorCode` is the complete vocabulary of wire codes the SDK sends and recognizes. The codes are listed under [Options / Props](#options--props).
+
+`-32021` and `-32022` are new in protocol revision 2026-07-28 — see [Protocol versions](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/protocol-versions.md).
+
+## Options / Props
 
 | Member | Code | Meaning |
 | --- | --- | --- |
@@ -193,8 +199,6 @@ Match these by `code` and `data` shape when peers may run pre-brand SDK copies o
 | `MissingRequiredClientCapability` | `-32021` | The request needs a capability the client did not declare. |
 | `UnsupportedProtocolVersion` | `-32022` | The requested protocol version is unknown to the receiver or unsupported by it. |
 | `UrlElicitationRequired` | `-32042` | The tool needs the user to visit a URL before it can complete. |
-
-`-32021` and `-32022` are new in protocol revision 2026-07-28 — see [Protocol versions](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/protocol-versions.md).
 
 ## Notes
 

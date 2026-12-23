@@ -1,3 +1,7 @@
+---
+source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/get-started/packages.md
+---
+
 # Packages and subpath exports
 
 The SDK is published as nine npm packages. Most projects install exactly one of them.

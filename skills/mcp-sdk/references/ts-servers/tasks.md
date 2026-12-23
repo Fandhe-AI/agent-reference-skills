@@ -1,3 +1,7 @@
+---
+source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/tasks.md
+---
+
 # Tasks (extension)
 
 The [MCP Tasks extension](https://github.com/modelcontextprotocol/ext-tasks) (`io.modelcontextprotocol/tasks`) lets a tool answer with a **task handle** instead of blocking on work that takes minutes: the client polls `tasks/get`, answers `tasks/update`, and stops with `tasks/cancel`. `@modelcontextprotocol/server/ext/tasks` is the server side of that wire, as a [server extension](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/advanced/extensions.md). It owns the protocol; you own the task's state and its execution, behind a `TaskStore`.
@@ -70,6 +74,8 @@ Task access is decided by the principal alone. A tool's `scopeChallenge` runs on
 
 ### Bring your own store
 
+`TaskStore` is four methods over JSON; they are listed under [Options / Props](#options--props).
+
 How the work behind a task runs — a queue, a workflow engine, a durable-execution runtime — is invisible to the SDK. The store is also where a writer API lives if your execution needs one; `InMemoryTaskStore.handle` is the reference shape.
 
 ### Wire notes
@@ -86,10 +92,6 @@ How the work behind a task runs — a queue, a workflow engine, a durable-execut
 - `notifications/tasks` over `subscriptions/listen` is not implemented (typescript-sdk#2569); polling only. A `subscriptions/listen` that names task ids is acknowledged without them, not refused with `-32021` when the client did not declare the extension.
 
 ## Options / Props
-
-### Bring your own store
-
-`TaskStore` is four methods over JSON.
 
 | Method                                    | Contract                                                                                                                                                                                                                                  |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
