@@ -5,7 +5,7 @@ Playing HLS streams with ExoPlayer via `MediaItem` or `HlsMediaSource`, and HLS 
 ## Signature / Usage
 
 ```kotlin
-implementation("androidx.media3:media3-exoplayer-hls:1.11.1")
+implementation("androidx.media3:media3-exoplayer-hls:1.11.2")
 ```
 
 ```kotlin
