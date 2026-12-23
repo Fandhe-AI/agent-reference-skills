@@ -1,0 +1,99 @@
+---
+source: https://firebase.google.com/docs/firestore/solutions/aggregation
+---
+
+# Write-time aggregations
+
+Aggregate at read time with [aggregation queries](./query-data-aggregation-queries.md), or at write time when you need realtime updates, client caching, or very large per-user aggregations are too costly to recompute.
+
+## Signature / Usage
+
+Client-side transaction. Store the aggregate on the parent document:
+
+```javascript
+var arinellDoc = {
+  name: 'Arinell Pizza',
+  avgRating: 4.65,
+  numRatings: 683
+};
+```
+
+```javascript
+function addRating(restaurantRef, rating) {
+    // Create a reference for a new rating, for use inside the transaction
+    var ratingRef = restaurantRef.collection('ratings').doc();
+
+    // In a transaction, add the new rating and update the aggregate totals
+    return db.runTransaction((transaction) => {
+        return transaction.get(restaurantRef).then((res) => {
+            if (!res.exists) {
+                throw "Document does not exist!";
+            }
+
+            // Compute new number of ratings
+            var newNumRatings = res.data().numRatings + 1;
+
+            // Compute new average rating
+            var oldRatingTotal = res.data().avgRating * res.data().numRatings;
+            var newAvgRating = (oldRatingTotal + rating) / newNumRatings;
+
+            // Commit to Firestore
+            transaction.update(restaurantRef, {
+                numRatings: newNumRatings,
+                avgRating: newAvgRating
+            });
+            transaction.set(ratingRef, { rating: rating });
+        });
+    });
+}
+```
+
+Cloud Functions alternative (1st gen style `functions.firestore`, from `firebase-functions/v1`):
+
+```javascript
+exports.aggregateRatings = functions.firestore
+    .document('restaurants/{restId}/ratings/{ratingId}')
+    .onWrite(async (change, context) => {
+      // Get value of the newly added rating
+      const ratingVal = change.after.data().rating;
+
+      // Get a reference to the restaurant
+      const restRef = db.collection('restaurants').doc(context.params.restId);
+
+      // Update aggregations in a transaction
+      await db.runTransaction(async (transaction) => {
+        const restDoc = await transaction.get(restRef);
+
+        // Compute new number of ratings
+        const newNumRatings = restDoc.data().numRatings + 1;
+
+        // Compute new average rating
+        const oldRatingTotal = restDoc.data().avgRating * restDoc.data().numRatings;
+        const newAvgRating = (oldRatingTotal + ratingVal) / newNumRatings;
+
+        // Update restaurant info
+        transaction.update(restRef, {
+          avgRating: newAvgRating,
+          numRatings: newNumRatings
+        });
+      });
+    });
+```
+
+## Options / Props
+
+| Approach | Trade-offs |
+| --- | --- |
+| Client transaction | Clients need write access to the aggregate; fails offline; several round trips |
+| Cloud Function | Clients need no write access (functions bypass rules); each rating costs an invocation; result appears with latency |
+
+## Notes
+
+- A document can be updated at most about once per second; for higher rates use [distributed counters](./solutions-counters.md). A transaction retries a finite number of times and then fails.
+- The client snippets use the namespaced API, which in `firebase` 13.5.1 is provided by `firebase/compat/*`.
+- Source: https://firebase.google.com/docs/firestore/solutions/aggregation (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [Transactions and batched writes](./manage-data-transactions.md)
+- [Cloud Functions triggers](./extend-with-functions-2nd-gen.md)
