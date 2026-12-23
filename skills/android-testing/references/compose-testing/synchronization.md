@@ -63,6 +63,7 @@ composeTestRule.mainClock.advanceTimeBy(500)
 - Avoid external `CountDownLatch`-based waits — they don't advance the virtual clock and can deadlock.
 - Package: `androidx.compose.ui.test`.
 - This synchronization model assumes v1's default `UnconfinedTestDispatcher`, under which a launched coroutine (e.g. inside `LaunchedEffect`) runs eagerly up to its first suspension point before the next line of test code executes. The v2 APIs (`runComposeUiTest`/`createComposeRule` in the `.v2` packages) default to `StandardTestDispatcher` instead, so coroutines are only queued, not run — an assertion placed immediately after triggering one can see stale state unless it goes behind `waitForIdle()`/`runOnIdle()`, or the clock's underlying scheduler is advanced explicitly with `mainClock.scheduler.runCurrent()`. See compose-testing-v2.md.
+- Adapted (not in the official docs): the official `runWithoutImplicitWaitSample` and `testBidirectionalInteropUIUpdates_new` snippets check with Kotlin `assert(...)`; the two examples below use JUnit `assertTrue` / `assertEquals` (`org.junit.Assert`) instead, because Kotlin `assert` checks only when runtime assertions are enabled on the JVM (`-ea`) (https://github.com/JetBrains/kotlin/blob/v2.2.0/libraries/stdlib/jvm/src/kotlin/util/AssertionsJVM.kt).
 - Source: https://developer.android.com/develop/ui/compose/testing/synchronization (fetched 2026-12-23)
 - Source: https://dl.google.com/android/maven2/androidx/compose/ui/ui-test-junit4-android/1.13.1/ui-test-junit4-android-1.13.1-sources.jar (fetched 2026-12-23)
 
@@ -92,8 +93,8 @@ fun runWithoutImplicitWaitSample() = runComposeUiTest {
                 val box3 = onNodeWithTag("Box3").fetchSemanticsNode()
 
                 // Assert the exact intermediate state of all three properties for this frame
-                assert(box1.boundsInRoot.right <= box2.boundsInRoot.left)
-                assert(box2.boundsInRoot.right <= box3.boundsInRoot.left)
+                assertTrue(box1.boundsInRoot.right <= box2.boundsInRoot.left)
+                assertTrue(box2.boundsInRoot.right <= box3.boundsInRoot.left)
             }
         }
     }
@@ -115,7 +116,7 @@ fun testBidirectionalInteropUIUpdates_new() {
         composeTestRule.onNodeWithText("Legacy Clicks: 1").assertIsDisplayed()
         composeTestRule.onNodeWithText("Increment Legacy TextView").performClick()
         composeTestRule.waitForIdle()
-        assert(fragment.legacyTextView.text.toString() == "Compose Clicks: 1")
+        assertEquals("Compose Clicks: 1", fragment.legacyTextView.text.toString())
     }
 }
 ```
