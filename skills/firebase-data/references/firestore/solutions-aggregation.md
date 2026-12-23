@@ -91,10 +91,11 @@ exports.aggregateRatings = functions.firestore
 
 ## Notes
 
-- A document can be updated at most about once per second; for higher rates use [distributed counters](./solutions-counters.md). A transaction retries a finite number of times and then fails.
+- Write rate: the official page says that a document can be updated at most once per second, but the best practices page says that the exact maximum rate depends highly on the workload (write rate, contention among requests, number of affected indexes). Load-test the aggregate document, and consider [distributed counters](./solutions-counters.md) when it shows contention. A transaction retries a finite number of times and then fails.
 - Adapted: the official example uses `onWrite`, which also fires when a rating is updated or deleted. An update would add to `numRatings` again, and a delete would throw a `TypeError` because `change.after.data()` is `undefined`. `onCreate` fires only for new documents and passes the created snapshot. The example still does not handle edited or deleted ratings, or an event delivered more than once.
 - The Cloud Functions snippet does not define `db`; it must be an Admin SDK `Firestore` instance.
 - The client snippets use the namespaced API, which in `firebase` 13.5.1 is provided by `firebase/compat/*`.
+- Source: https://firebase.google.com/docs/firestore/best-practices#updates_to_a_single_document (write rate, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/firestore/solutions/aggregation (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

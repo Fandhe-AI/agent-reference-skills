@@ -78,7 +78,7 @@ const res = await cityRef.set({
 
 ### Data types
 
-Strings, booleans, numbers, dates, null, nested arrays and objects. Numbers are stored as integers or doubles depending on the number type used in code.
+Strings, booleans, numbers, dates, null, arrays and nested objects (maps). In Standard edition databases an array cannot directly contain another array; in Enterprise edition databases it can. Numbers are stored as integers or doubles depending on the number type used in code.
 
 ```javascript
 import { doc, setDoc, Timestamp } from "firebase/firestore";
@@ -320,8 +320,10 @@ await updateDoc(washingtonRef, {
 - `set`, `add` and `update` work the same on subcollections such as `cities/LA/landmarks`.
 - Multiple server-timestamp fields updated inside one transaction get the same value.
 - Frequent updates to one document can cause contention; see [distributed counters](./solutions-counters.md).
-- Mobile / web clients are authorized by Security Rules; server client libraries and REST use IAM.
+- Mobile / web clients are authorized by Security Rules; server client libraries use IAM. For REST it depends on the credentials: requests with a Firebase ID token and unauthenticated requests are checked by Security Rules, while requests with a service account and a Google Identity OAuth 2.0 token ignore the rules and are authorized by IAM.
+- Source: https://firebase.google.com/docs/firestore/use-rest-api (REST authorization, retrieved 2026-12-23)
 - The dot-notation counter-example uses the namespaced API, which in `firebase` 13.5.1 is provided by `firebase/compat/*`.
+- Source: https://firebase.google.com/docs/firestore/manage-data/data-types (array restriction by edition, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/firestore/manage-data/add-data (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
