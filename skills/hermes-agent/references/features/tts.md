@@ -143,7 +143,7 @@ STT command providers (`stt.providers.<name>`, `type: command`) keys:
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| `timeout` | number | `300` | Idle seconds |
+| `timeout` | number | `300` | Seconds; the process tree is killed on expiry |
 | `format` | string | `txt` | `txt` / `json` / `srt` / `vtt` |
 | `language` / `model` / `normalize` | — | — | Passed through to the command |
 
@@ -156,13 +156,14 @@ STT command providers (`stt.providers.<name>`, `type: command`) keys:
 - OpenAI-compatible servers without Opus (Speaches/Kokoro, OpenRouter's speech route): when the server rejects `response_format: opus` with a 400/422, Hermes asks once more for MP3 and converts it with ffmpeg.
 - Desktop **Read replies aloud** (composer button, or Settings -> Voice) is a desktop preference every open Desktop window follows; turning it off also stops a reply being read. **Read Responses Aloud** in Settings -> Voice is `voice.auto_tts` for messaging and the CLI of the agent being edited; it migrates into the desktop toggle once and later changes do not override it.
 - Speech toggles (`/voice tts`, Desktop **Read replies aloud**) hold leases that warm and later unload local engines (Piper, KittenTTS); Desktop uses `POST /api/audio/tts-lease` with `{"lease": "<name>", "active": true|false}`.
-- STT: local Whisper (default without a Nous Portal sign-in; models `tiny`/`base`/`small`/`medium`/`large-v3`/`turbo`), Groq (`GROQ_API_KEY`), OpenAI (`VOICE_TOOLS_OPENAI_KEY` or `OPENAI_API_KEY`; `whisper-1`, `gpt-4o-mini-transcribe`, `gpt-4o-transcribe`, `gpt-transcribe`), Mistral (`voxtral-mini-latest`), xAI (`grok-voice-transcribe-2.0`), Gemini (`gemini-transcribe-1`; `GEMINI_API_KEY` or `GOOGLE_API_KEY`; `stt.gemini.mode: smart` drops filler words and applies spoken self-corrections, default `verbatim`; `stt.gemini.language` wins over `stt.language`). `HERMES_LOCAL_STT_COMMAND` runs a local CLI tokenized into argv without a shell. An explicit `stt.provider` is honored strictly (no silent fallback); with none selected, Hermes uses the Nous Subscription route when signed in with a plan that includes speech-to-text, else local Whisper (a cloud API key alone never selects a paid provider).
+- STT: local Whisper (default without a Nous Portal sign-in; models `tiny`/`base`/`small`/`medium`/`large-v3`/`turbo`), Groq (`GROQ_API_KEY`), OpenAI (`VOICE_TOOLS_OPENAI_KEY` or `OPENAI_API_KEY`; `whisper-1`, `gpt-4o-mini-transcribe`, `gpt-4o-transcribe`, `gpt-transcribe`), Mistral (`voxtral-mini-latest`), xAI (default `grok-voice-transcribe-2.0`), Gemini (`gemini-transcribe-1`; `GEMINI_API_KEY` or `GOOGLE_API_KEY`; `stt.gemini.mode: smart` drops filler words and applies spoken self-corrections, default `verbatim`; `stt.gemini.language` wins over `stt.language`). `HERMES_LOCAL_STT_COMMAND` runs a local CLI tokenized into argv without a shell. An explicit `stt.provider` is honored strictly (no silent fallback); with none selected, Hermes uses the Nous Subscription route (billed to your plan) when signed in with a plan that includes speech-to-text, else local Whisper, then a local `whisper` CLI or `HERMES_LOCAL_STT_COMMAND`. A cloud API key or an xAI sign-in alone never selects a paid provider: earlier releases fell back to those keys when Local Whisper was missing, so set `stt.provider` to keep that behaviour.
+- Local Whisper: if `faster-whisper` is missing, Hermes installs it into its own environment on the first transcription and downloads the model once. It uses the GPU when the NVIDIA CUDA runtime (cuBLAS/cuDNN) loads, otherwise the CPU; if loading or the first transcription fails on a missing CUDA library, Hermes switches to CPU (`int8`) for the rest of the process and logs it once. Pin a device with `stt.local.device` / `stt.local.compute_type`.
 - Voice messages on Telegram, Discord, WhatsApp, Slack and Signal are transcribed automatically and injected as text.
 - STT language resolution (changed in v0.23): `stt.language` is a global hint (default `"en"`; set `""` to auto-detect). A blank `stt.<provider>.language` (local / groq / xai) inherits `stt.language`, then `HERMES_LOCAL_STT_LANGUAGE`; blank provider settings do not select auto-detection. Groq Whisper auto-detects only when no hint remains after resolution. Command STT providers' `language` follows the same resolution with a final `en` fallback. Plugin `transcribe()` receives `model` (public `model=` arg, else `stt.<provider>.model`) and the resolved `language` hint; other plugin-specific keys are read by the plugin itself. Details: https://hermesagent.com/docs/user-guide/configuration (Speech-to-Text section).
 - A TUI attached to the shared gateway turns speech output on for itself only: it reads each finished reply aloud through the gateway's speaker on the same machine, without a warm-up lease. v1.0.3: v1.0.2 said such a TUI refuses `/voice tts`.
 - v1.0.3: plugin `is_available()` should read secrets with `agent.secret_scope.get_secret`, not `os.environ`, because one Hermes process serves several profiles. For STT plugins, `get_setup_schema()` powers the plugin's row in the Speech-to-Text picker (`hermes tools`, and the agent's Voice settings in the desktop app); readiness is `is_available()` (after any declared `env_vars` are set), so keep it cheap and offline.
 - v1.0.3: the Desktop's client-direct speech honours the `X-Audio-Sample-Rate` header and `tts.openai.pcm_sample_rate`.
-- Source: https://hermesagent.com/docs/user-guide/features/tts (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+- Source: https://hermesagent.com/docs/user-guide/features/tts (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ### ElevenLabs: agent-selected voices
 
@@ -172,10 +173,6 @@ With `tts.provider: elevenlabs` and `ELEVENLABS_API_KEY` set, the agent can pick
 - `find_voices`: search instead of speaking; 20 voices per page by default (up to 100), `next_page` for more. `source: library` (default) searches the public Voice Library (most-used first; usable directly by `voice_id`; API use needs a paid ElevenLabs plan; some carry a higher `credit_rate`); `source: account` lists premade plus saved / cloned / designed voices. Filters: `query`, `gender`, `age`, `accent`, `language` (ISO code like `en`), and for the library `use_case` (e.g. `characters_animation`) and `sort` (`usage_character_count_1y`, `trending`, `cloned_by_count`, `created_date`).
 - Library search matches words in names and descriptions literally ("orc" finds orc voices, "dwarf" finds none), so describe the sound instead. Every result carries a `preview_url`; the agent cannot listen.
 - The API key needs the **Text to Speech** permission to speak and **Voices: Read** to search.
-
-### v1.0.8 additions
-
-- Local `faster-whisper` installs itself on first use. xAI STT defaults to `grok-voice-transcribe-2.0`.
 
 ## Related
 

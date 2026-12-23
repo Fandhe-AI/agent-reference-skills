@@ -76,6 +76,8 @@ export class RAGWorkflow extends WorkflowEntrypoint {
 
 Routes (Hono). Adapted (not in the official docs): a fail-closed bearer-token middleware protects every route (the official tutorial has none); see Notes.
 
+`@cf/meta/llama-3-8b-instruct` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
+
 ```js
 import { Hono } from "hono";
 const app = new Hono();
@@ -186,6 +188,8 @@ app.delete("/notes/:id", async (c) => {
 - Source calls `AI` bindings remote; with Wrangler, AI models always run remotely in `wrangler dev` (see cloudflare-wrangler).
 - Finished code: https://github.com/kristianfreeman/cloudflare-retrieval-augmented-generation-example/
 - `cf` variant: `cf init rag-ai-tutorial`, `cf dev` (http://localhost:5173), `cf deploy`; bindings declared in `cloudflare.config.ts` (`AI: bindings.ai({ dev: { remote: true } })`, `VECTOR_INDEX: bindings.vectorize({ name: "vector-index", dev: { remote: true } })`, `DB: bindings.d1({ name: "database" })`, `RAG_WORKFLOW: bindings.workflow(...)`, `ANTHROPIC_API_KEY: bindings.secret()` with a `.dev.vars` file and `cf deploy --secrets-file .dev.vars`); D1 via `cf d1 query <DATABASE_ID> --sql "..."`. Source: https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-retrieval-augmented-generation-ai/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
+- `@cf/meta/llama-3-8b-instruct` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Those two return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also in the catalog, returns a `response` field like the retired model (response shapes: model schemas in the [catalog](https://developers.cloudflare.com/workers-ai/models/), pin 41582ade). Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
+- `@cf/meta/llama-3.1-8b-instruct` (the fallback in optional step 8) was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Those two return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also in the catalog, returns a `response` field like the retired model (response shapes: model schemas in the [catalog](https://developers.cloudflare.com/workers-ai/models/), pin 41582ade). Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 
