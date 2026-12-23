@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/appsync/service/2017-07-25/appsync-2017-07-25.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/appsync/service/2017-07-25/appsync-2017-07-25.json
 ---
 
 # AWS AppSync data types (appsync)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `appsync`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/appsync/service/2017-07-25/appsync-2017-07-25.json#L2155-L2165 (shape `AuthorizationType`, lines 2155-2165 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/appsync/service/2017-07-25/appsync-2017-07-25.json#L2155-L2165 (shape `AuthorizationType`, lines 2155-2165 of the model file, verbatim):
 
 ```json
     "com.amazonaws.appsync#AuthorizationType": {
@@ -1192,7 +1192,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/appsync/service/2017-07-25/appsync-2017-07-25.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/appsync/service/2017-07-25/appsync-2017-07-25.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Mentions deprecation: members of the data type `ApiCache`: the model description of `type` says "Historically, instance types were identified by an EC2-style value. As of July 2020, this is deprecated, and the generic identifiers above should be used." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Deprecated: the model description of the data type `ElasticsearchDataSourceConfig` says "As of September 2021, Amazon Elasticsearch service is Amazon OpenSearch Service. This configuration is deprecated. For new data sources, use OpenSearchServiceDataSourceConfig to specify an OpenSearch data source.".
 

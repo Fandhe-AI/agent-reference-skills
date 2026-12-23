@@ -127,7 +127,7 @@ For non-production environments or initial traffic tests. Find the external IP w
 
 ## Notes
 
-- Applies to Apigee hybrid v1.17. The source lists v1.14 to v1.17 as supported versions and v1.13 and earlier as unsupported.
+- Applies to Apigee hybrid v1.17. The source lists v1.15 to v1.17 as supported versions and v1.14 and earlier as unsupported.
 - Why a custom service is recommended: Apigee deletes the default service but does not delete the custom Kubernetes service on cleanup, so the IP address is not released when you reinstall Apigee hybrid. For platforms not on Google Cloud (EKS, AKS, OpenShift) you need to customize the Kubernetes service to work with the cloud provider; Apigee does not support all customizations of the default service.
 - Caution from the source: because of a limitation on the Google Cloud internal Application Load Balancer, this Apigee routing option does not support HTTP 1.0 requests. Incoming client requests that specify HTTP 1.0 fail; later HTTP versions are supported.
 - The default service is deleted when the ingress deployment is deleted (when the ingress gateway is removed from the overrides file).
@@ -135,7 +135,7 @@ For non-production environments or initial traffic tests. Find the external IP w
 - Adapted from the official docs: the health check was `curl -H 'User-Agent: GoogleHC' https://DOMAIN/healthz/ingress -k \`; `-k` turns off TLS certificate verification, so the page passes the certificate with `--cacert` instead. The source does not show a `--cacert` variant, and this page has not been run against a live gateway; Step 6 sets the certificate's common name to `DOMAIN`.
 - Corrected from the official docs: the overrides snippet was `ingressGateways:` with `svcType: ClusterIP` directly under it (a mapping), while the source names the property `ingressGateways[].svcType` and the overrides template writes `ingressGateways:` as a list (`- name: INGRESS_NAME # maximum 17 characters.`; https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-overrides, retrieved 2026-11-30). The snippet now sets `svcType` on the named entry.
 - Distance line: Google Cloud load balancers are covered by `gcp-load-balancing`.
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-expose-apigee-ingress (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-expose-apigee-ingress (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

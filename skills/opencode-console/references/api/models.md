@@ -105,18 +105,18 @@ Each model is [models.dev](https://models.dev)'s v2 entry with the workspace's e
 
 | Field | Meaning |
 | --- | --- |
-| `type` | The kind of model, such as `chat`, `embedding`, `image`, or `decision`. |
+| `type` | The kind of model, such as `chat`, `embedding`, `image`, `video`, `transcription`, `speech`, or `decision`. |
 | `id` | The model ID to send in requests. It is also the key in `models`. |
 | `name` | Display name. |
 | `limit` | `context` is the context window. `input` caps a request's input when the model sets one. `output` caps the response. |
-| `cost` | US dollars per 1M tokens: `text.input.price`, `text.input.cache.read`, `text.input.cache.write`, and `text.output.price`. `0` means free. Missing cache fields mean the model has no cache price. Some models add `cost.multipliers`, which raise the price at the times they name. |
+| `cost` | US dollars. `text.input.price`, `text.input.cache.read`, `text.input.cache.write`, and `text.output.price` are per 1M tokens. Transcription models use `audio.input` with `unit: "minute"`, and character-billed speech models use `text.input` with `unit: "character"`, priced per 1M characters. `0` means free. Missing cache fields mean the model has no cache price. Some models add `cost.multipliers`, which raise the price at the times they name. |
 | `capabilities` | What the model can do, such as tool calls and reasoning effort. |
 | `modalities` | Accepted input types, such as `text`, `image/png`, or `application/pdf`, and output types. |
 | `api` | The Console URL and SDK to use for this model. See [Model API](#model-api). |
 
 #### Model API
 
-`api` has one entry, keyed by the protocol the model speaks: `chat-completions` for OpenAI Chat Completions, `responses` for OpenAI Responses, `messages` for Anthropic Messages, `generate-content` for Gemini, and `embeddings` for [OpenAI Embeddings](https://opencode.ai/docs/console/models/#embedding-models). It is the protocol's models.dev entry with the vendor's URL replaced by Console's, and the other protocols left out.
+`api` has one entry, keyed by the protocol the model speaks: `chat-completions` for OpenAI Chat Completions, `responses` for OpenAI Responses, `messages` for Anthropic Messages, `generate-content` for Gemini, `embeddings` for [OpenAI Embeddings](../console/models-media-embeddings.md#embedding-models), `transcriptions` for [OpenAI Transcriptions](./inference.md#speech-to-text), and `speech` for [OpenAI Speech](./inference.md#text-to-speech). It is the protocol's models.dev entry with the vendor's URL replaced by Console's, and the other protocols left out.
 
 | Field | Meaning |
 | --- | --- |
@@ -182,11 +182,11 @@ Each Go model also has `go`: its monthly usage limit on each plan (`monthly_usag
 | Status | Meaning |
 | --- | --- |
 | `401` | No credentials, or an expired or revoked key. |
-| `403` | The key can't list models. Service account and restricted keys need **Models › Read**. |
+| `403` | The key can't list models. Service account and **Custom** keys need **Models › Read**. |
 
 ## Notes
 
-- Source: https://opencode.ai/docs/console/api/models/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/console/api/models/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
 - `/inference/go/v1/models` additionally returns a `go` object per model (monthly usage limits per plan, `training`, `zdr`, `limited_regions`).
 - The fields are models.dev v2 entries; vendor model details are covered by openai-api-core, anthropic-api-core and google-gemini-api.

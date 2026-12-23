@@ -10,8 +10,8 @@ user-invocable: false
 AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜24 部のみ**。
 
 - 収録済み: Cloud Control API (`cloudcontrol`) の 8 operation とデータ型・エラー型、boto3 メソッド名・AWS CLI コマンド名
-- 収録済み: CloudFormation (`cloudformation`、protocol `awsQuery`、version `2010-05-15`) の 92 operation とデータ型・エラー型
-- 収録済み: `cloudformation:` の IAM アクション 104 件・リソース型 8 件・condition key 13 件
+- 収録済み: CloudFormation (`cloudformation`、protocol `awsQuery`、version `2010-05-15`) の 95 operation とデータ型・エラー型
+- 収録済み: `cloudformation:` の IAM アクション 107 件・リソース型 8 件・condition key 13 件
 
 参照本文は英語。
 
@@ -103,16 +103,16 @@ skills/aws-cloudformation/
 
 出典（各ページの `source:` と Notes の `- Source:` 行に取得日・pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。Cloud Control は `models/cloudcontrol/service/2021-09-30/cloudcontrol-2021-09-30.json`、CloudFormation は `models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json`
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`cloudcontrol` の operation ページは `not listed`。`references/iam-actions/` の表は `list_cloudcontrol.html` と `list_cloudformation.html` の 2 節を併合したもの
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。Cloud Control は `models/cloudcontrol/service/2021-09-30/cloudcontrol-2021-09-30.json`、CloudFormation は `models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json`
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）。`cloudcontrol` の operation ページは `not listed`。`references/iam-actions/` の表は `list_cloudcontrol.html` と `list_cloudformation.html` の 2 節を併合したもの
 - 手書きガイド: AWS CloudFormation User Guide（`https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: AWS CloudFormation Template Reference Guide（`https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: Cloud Control API User Guide（`https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: AWS CloudFormation Hooks User Guide（`https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: CloudFormation Command Line Interface (CLI) User Guide（`https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - ポリシー例: CloudFormation User Guide の `control-access-with-iam.html`（取得 2026-12-01、コードは MIT-0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `cloudcontrol/2021-09-30/service-2.json` と `cloudformation/2010-05-15/service-2.json` から、botocore の `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `cloudcontrol`・`cloudformation` ページ
+- boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `cloudcontrol/2021-09-30/service-2.json` と `cloudformation/2010-05-15/service-2.json` から、botocore の `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の `cloudcontrol`・`cloudformation` ページ
 - 訂正（`Corrected from the official docs`）と食い違い（`Source inconsistency`）の根拠: AWS CloudFormation API Reference（`https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/`、取得 2026-12-02・2026-12-04、CC BY-SA 4.0）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:

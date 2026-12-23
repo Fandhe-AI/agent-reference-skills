@@ -4,7 +4,7 @@ source: https://opencode.ai/docs/console/budgets/
 
 # Budgets
 
-Budgets cap monthly spend through policies. Owners and admins manage them in **Controls**.
+Owners and admins set a monthly workspace budget in **Billing**. Use **Rules** to set spend limits for people, groups, and service accounts.
 
 ## Signature / Usage
 
@@ -12,29 +12,28 @@ Budgets cap monthly spend through policies. Owners and admins manage them in **C
 
 The workspace budget blocks requests for everyone once the workspace reaches it.
 
-1. Open **Controls** and click **Add policy**.
-2. Choose **Entire workspace** and add a **Budget** rule.
-3. Enter the monthly limit in USD and click **Save**.
+1. Open **Billing** and click **Add spend limit**.
+2. Enter the monthly limit in USD and click **Save**.
 
 ### Member budgets
 
-Choose **All members** in a policy to give each member a monthly allowance, or share one amount across the group. Choose specific members or tags to cover a smaller group.
+In **Rules**, click **Add rule**, choose **Spend limit**, and click **Continue**. Choose who the limit covers and whether each person gets a separate allowance or everyone shares one.
 
-To budget for one person:
+To set a limit for one person, start from their member page.
 
-1. Open the member in **Settings › Members**.
-2. Click **Create budget policy** to open the builder with that person selected.
-3. Enter the amount and click **Save**.
+1. Open **Team › Members** and select the member.
+2. Click **Add rule**, choose **Spend limit**, and click **Continue**.
+3. Enter the amount and click **Create rule**.
 
-Their member page lists the policies that apply. If an all-member budget also covers them, both limits apply.
+The member's page lists the rules that apply to them.
 
 ### Service account budgets
 
-In **Controls**, choose **All service accounts** or **These service accounts**, add a **Budget** rule, and set an individual or shared monthly allowance. The policy covers every key belonging to those accounts.
+In **Rules**, click **Add rule** and choose **Spend limit**. Select all service accounts or specific ones, then set an individual or shared monthly allowance. The limit covers every key belonging to those accounts.
 
 ### When a budget is reached
 
-New requests fail with HTTP `429` until the budget resets or an owner or admin raises it. The response identifies a policy budget failure but does not name the budget. Open the request in **Activity › Logs** to see the policy that blocked it.
+New requests fail with HTTP `429` until the budget resets or an owner or admin raises it. The response identifies a policy budget failure but does not name the budget. Open the request in **Logs › Requests** to see the policy that blocked it.
 
 ```text
 Upstream request failed: Policy budget exceeded
@@ -44,24 +43,24 @@ Budgets are checked when a request starts. Requests already in progress finish, 
 
 ### Track spend
 
-Each member sees their own spending and limit on **Activity**. Open **My usage** for **Activity › Overview**, including budget details and reset dates.
+Open **Usage › My usage** to check your spending and limits. If the sidebar shows **Usage** without a submenu, open it directly.
 
-Owners and admins can open **Activity › Usage** from the spending chart. It breaks down cost by day, model, and person, and the **Export usage** button downloads daily totals for the last 7, 30, or 90 days as CSV. To download the same file from a script, use the [Usage export API](../api/usage-export.md).
+Owners and admins can select a member in **Team › Members** or a service account in **API › Service accounts** and click **Export usage** to download a CSV. For daily totals across the workspace, use the [Usage export API](../api/usage-export.md).
 
 ## Options / Props
 
 ### Budget levels
 
-| Policy audience | Applies to |
+| Scope | What the limit covers |
 | --- | --- |
 | Entire workspace | Combined spend of all members and service accounts |
 | All members | Each member, or one shared allowance for all members |
-| Members tagged with | Members with the chosen tags |
-| These members | Specific members |
+| Groups | Members of the selected groups |
+| Selected members | Only the people you choose |
 | All service accounts | Each service account, or one shared allowance |
-| These service accounts | Specific service accounts |
+| Selected accounts | All keys belonging to the chosen service accounts |
 
-A request must fit under every applicable budget. A larger allowance never overrides a smaller one. Without any budget, spend is unlimited.
+A request must fit under every applicable budget.
 
 ### Amounts and resets
 
@@ -85,7 +84,8 @@ By default, a budget covers **All spend**. You can narrow it to selected models;
 
 ## Notes
 
-- Source: https://opencode.ai/docs/console/budgets/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/console/budgets/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
+- Up to v2.5.1 all budgets were policies built in **Controls**; the workspace budget is now set in **Billing** and the others in **Rules**. The [Budget policies API](https://opencode.ai/docs/console/api/budget-policies/) still calls them policies.
 - Budget policies are part of workspace policies; they are distinct from Claude Code permission or spend settings (anthropic-claude-code-admin).
 - OpenCode Go is a Console subscription name, not the Go programming language (go-echo).
 

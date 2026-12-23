@@ -92,26 +92,38 @@ Supported models and agents (verbatim from the page):
 
 | Model Name | Type | Model ID |
 |---|---|---|
-| Gemini 4 Argon | Model | `gemini-4-argon` |
+| Gemini Carbon | Model | `gemini-4-carbon` |
+| Gemini Neon | Model | `gemini-4-neon` |
+| Gemini Helium | Model | `gemini-helium` |
+| Gemini Hydrogen | Model | `gemini-4-hydrogen` |
 | Gemini 3.8 Flash | Model | `gemini-3.8-flash` |
 | Gemini 3.6 Flash | Model | `gemini-3.6-flash` |
 | Gemini 3.1 Pro Preview | Model | `gemini-3.1-pro-preview` |
 | Gemini 3.5 Flash-Lite | Model | `gemini-3.5-flash-lite` |
 | Gemini 3.1 Flash-Lite | Model | `gemini-3.1-flash-lite` |
 | Gemini 3 Flash Preview | Model | `gemini-3-flash-preview` |
-| Gemini 2.5 Pro | Model | `gemini-2.5-pro` |
-| Gemini 2.5 Flash | Model | `gemini-2.5-flash` |
 | Gemini 2.5 Flash-lite | Model | `gemini-2.5-flash-lite` |
+| Gemini Nano Banana 3 | Model | `gemini-nano-banana-3` |
+| Gemini Nano Banana 2.1 | Model | `gemini-nano-banana-2.1` |
 | Gemini 3 Pro Image | Model | `gemini-3-pro-image` |
 | Gemini 3.1 Flash Image | Model | `gemini-3.1-flash-image` |
+| Gemini 3.1 Flash Lite Image | Model | `gemini-3.1-flash-lite-image` |
+| Gemini 3.8 Flash TTS | Model | `gemini-3.8-flash-tts` |
+| Gemini 3.8 Flash-Lite TTS | Model | `gemini-3.8-flash-lite-tts` |
 | Gemini 3.1 Flash TTS Preview | Model | `gemini-3.1-flash-tts-preview` |
+| Gemini Live 1 | Model (Live Interactions) | `gemini-live-1` |
+| Gemini Live Duplex 1 | Model (Live Interactions) | `gemini-live-duplex-1` |
+| Gemini Transcribe 1 | Model | `gemini-transcribe-1` |
+| Gemini Omni 1.2 Flash | Model | `gemini-omni-1.2-flash` |
+| Genie 4 | Model | `genie-4` |
 | Gemma 4 31B IT | Model | `gemma-4-31b-it` |
 | Gemma 4 26B MoE IT | Model | `gemma-4-26b-a4b-it` |
+| Lyria 4 | Model | `lyria-4` |
 | Lyria 3.5 | Model | `lyria-3.5` |
 | Lyria 3 Clip Preview | Model | `lyria-3-clip-preview` |
 | Lyria 3 Pro Preview | Model | `lyria-3-pro-preview` |
 | Deep Research Preview | Agent | `deep-research-preview-04-2026` |
-| Deep Research Preview | Agent | `deep-research-max-preview-04-2026` |
+| Deep Research Max Preview | Agent | `deep-research-max-preview-04-2026` |
 | Antigravity Preview | Agent | `antigravity-preview-09-2026` |
 
 ## Notes
@@ -122,9 +134,9 @@ Supported models and agents (verbatim from the page):
 - Retention: paid tier 55 days; free tier 1 day. Paid-tier projects can configure the retention window in AI Studio (7, 14, 28, or 55 days). Delete with the `interactions.delete` method or in AI Studio Logs.
 - Best practices: implicit caching works in stateful and stateless modes; `previous_interaction_id` makes it easier to reuse. You can mix Agent and Model interactions in one conversation, linked via `previous_interaction_id`.
 - SDK minimums: Python `google-genai` from `2.3.0`; JavaScript `@google/genai` from `2.3.0`; Go `google.golang.org/genai`; Java `com.google.genai:google-genai`.
-- Limitations: Remote MCP is not supported for Gemini 3 ("coming soon"). When mixing models, subsequent models must accept the output modalities of previous ones as input. Not yet available in the Interactions API but supported by `generateContent`: Batch API, Automatic function calling (Python), Explicit caching (implicit caching is available via `previous_interaction_id`).
+- Limitations: the Interactions API does not yet support batch requests; use the Batch API with `generateContent` instead.
 - Feature guides listed: Text generation, Image generation, Image understanding, Audio understanding, Video understanding, Document processing, Function calling, Structured output, Deep Research agent, Flex inference, Priority inference.
-- Docs fetched 2026-10-16. Examples use `v1beta`; the API is GA per the page.
+- Docs fetched 2026-10-16; only the supported models and agents table and the limitations were updated from https://aistudio.google.com/docs/interactions-overview on 2026-12-23. Examples use `v1beta`; the API is GA per the page.
 - API availability: Interactions API.
 - Distinct from OpenAI Responses API (openai-api-core skill) and Anthropic Messages API (anthropic-api-core skill).
 

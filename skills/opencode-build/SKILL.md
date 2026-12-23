@@ -2,10 +2,9 @@
 name: opencode-build
 description: >
   OpenCode v2.6 (opencode.ai) の拡張・組み込み開発 (@opencode/plugin / @opencode/client / @opencode/sdk / @opencode/ai / HTTP API) の
-  リファレンス。server plugin hooks, transforms, ctx API, plugin RPC, TUI plugin, GUI plugin (Desktop / Web, icons),
-  Electron main process, Ipc,
+  リファレンス。server plugin hooks, transforms, ctx API, plugin RPC, TUI plugin, GUI plugin (Desktop, plugin.toml, icons),
   Effect 版, Rust crate, Cloudflare workerd, openapi.json, session API, PTY, SSE event,
-  automation, push, V1 プラグイン移行。
+  automation, push, V1 プラグイン移行, Electron GUI 移植。
 user-invocable: false
 ---
 
@@ -16,10 +15,10 @@ OpenCode v2 を拡張・組み込みする開発者向けのリファレンス�
 ## 対象
 
 - 出典: https://opencode.ai/docs/build/ と https://opencode.ai/docs/build/api/
-- 原本: `anomalyco/opencode` タグ `v2.6.7`（commit `e78283a`、2026-12-22、取得 2026-12-23）の `services/site/src/docs/content/build/**/*.mdx` と `packages/protocol/openapi.json`
+- 原本: `anomalyco/opencode` タグ `v2.6.7`（commit `e78283a`、2026-12-22、取得 2026-12-23）の `services/site/src/docs/content/build/**/*.mdx` と `packages/protocol/openapi.json`。GUI は同タグの `packages/desktop/crates/opencode-plugin-spec/`（`docs/api.md`・`docs/writing-a-plugin.md`・`samples/`）も使用
 - サーバープラグイン: `@opencode/plugin`
 - TUI プラグイン: `@opencode/plugin/tui`（公式 URL は `/docs/build/plugins/cli/`）
-- GUI (Desktop / Web) プラグイン: `@opencode/plugin/gui`（experimental）。`references/plugins-gui/`・GUI の samples / scripts は v2.5.1 時点の内容で、v2.6.7 の `plugin.toml` 方式には未追従
+- GUI (Desktop) プラグイン: `plugin.toml` と `@opencode/plugin` の `defineWindow` / `defineApp`（experimental、contract 1.22）。旧 `@opencode/plugin/gui`（Electron の `.cjs`）は廃止、Web 版は第三者プラグインを読み込まない。移植は `references/plugins-gui/porting.md`
 - RPC: `@opencode/plugin/rpc`
 - npm 公開版: `@opencode/plugin` / `@opencode/client` / `@opencode/sdk` / `@opencode/ai` 2.6.7、crates.io の `opencode-ai` 0.1.1（2026-12-23 実測）
 - ネットワーククライアント: `@opencode/client`
@@ -52,7 +51,7 @@ skills/opencode-build/
       README.md
     plugins-tui/       # overview, context, client, events, sessions, slots, commands-and-keymaps, publish-and-load ほか
       README.md
-    plugins-gui/       # overview, package, build-bundle, icons, registries, command, panel, slot, ipc, main-process ほか
+    plugins-gui/       # overview, package, define-plugin, capabilities, registries, command, host-apis, contracts-and-tokens, porting ほか
       README.md
     ai/                # overview, effect, rust
       README.md
@@ -113,11 +112,12 @@ skills/opencode-build/
 | TUI プラグインでダイアログ・ルート・スロット・キーマップを追加したい | plugins-tui | [references/plugins-tui/README.md](references/plugins-tui/README.md) |
 | TUI プラグインからセッション・イベント・モデルのデータを読みたい | plugins-tui | [references/plugins-tui/README.md](references/plugins-tui/README.md) |
 | TUI プラグインを package.json exports と cli.json で公開・読み込みたい | plugins-tui | [references/plugins-tui/README.md](references/plugins-tui/README.md) |
-| GUI (Desktop / Web) プラグインを作りたい（experimental） | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
-| GUI の command / panel / slot / settings page / titlebar item を登録したい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
-| GUI プラグインの独自アイコン（`Plugin.define({ icons })` / `ctx.icons`）を使いたい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
-| GUI プラグインの Vite ビルド・ロード・リロードを知りたい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
-| Electron main process 側の `main` setup・`Ipc` を使いたい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
+| GUI (Desktop) プラグインを作りたい（experimental） | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
+| GUI の command / panel / slot / settings page / titlebar item を `ctx.Add*` で登録したい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
+| GUI プラグインの独自アイコン（`icons/*.svg`）を使いたい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
+| GUI プラグインの `plugin.toml`・capabilities・ロード・リロード・esbuild を知りたい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
+| GUI の app half（`plugin.defineApp`）・`Contracts`・`ctx.GetService` のホストサービスを使いたい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
+| 旧 Electron GUI プラグイン（`@opencode/plugin/gui`、`Ipc`、main process）を移植したい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
 | Effect-native でプラグイン・クライアント・SDK を書きたい | effect | [references/effect/README.md](references/effect/README.md) |
 | Effect 版の Scope 管理・peer dependency での公開を知りたい | effect | [references/effect/README.md](references/effect/README.md) |
 | OpenCode サーバーの HTTP エンドポイント（session / agent / model / provider）を知りたい | http-api | [references/http-api/README.md](references/http-api/README.md) |

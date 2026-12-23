@@ -31,10 +31,10 @@ Each part is an export of the package. Every part's SDK comes from the one `@ope
   "exports": {
     ".": "./src/index.ts",
     "./tui": "./src/tui.tsx",
-    "./gui-experimental": "./dist/gui-experimental.cjs",
+    "./gui-experimental": "./gui/plugin.toml",
     "./rpc": "./src/rpc.ts"
   },
-  "files": ["src", "dist"],
+  "files": ["src", "gui"],
   "dependencies": {
     "@opencode/plugin": "latest"
   }
@@ -43,10 +43,10 @@ Each part is an export of the package. Every part's SDK comes from the one `@ope
 
 - **Server** (`.` or `./server`) runs in the OpenCode server with `@opencode/plugin`. It adds tools, hooks, integrations, commands, and agents. See [Server](https://opencode.ai/docs/build/plugins/server/), or [Effect plugins](https://opencode.ai/docs/build/plugins/effect/) for the Effect API.
 - **TUI** (`./tui`) runs in the terminal UI with `@opencode/plugin/tui`. See [TUI](https://opencode.ai/docs/build/plugins/cli/).
-- **GUI** (`./gui-experimental`) runs its `setup` in every OpenCode Desktop window and its `main` in the desktop app's main process, with `@opencode/plugin/gui`. See [GUI](https://opencode.ai/docs/build/plugins/gui/).
+- **GUI** (`./gui-experimental`) is a `plugin.toml` manifest and `.js`, `.jsx`, `.ts`, or `.tsx` source that OpenCode Desktop loads. See [GUI](https://opencode.ai/docs/build/plugins/gui/).
 - **RPC** (`./rpc`) is a typed contract that the server part implements and the other parts and clients call. See [RPC](./rpc.md).
 
-The plugin's `id` comes from its server part's `Plugin.define`. A package with a GUI part and no server part takes its package name (or a local directory's name) as its `id`. A TUI part declares its own `id`; a GUI part declares none and takes the plugin's.
+The plugin's `id` comes from its server part's `Plugin.define`. A package with a GUI part and no server part takes its package name (or a local directory's name) as its `id`. A TUI part declares its own `id`, and a GUI part declares one in its `plugin.toml`.
 
 ### Load
 
@@ -74,9 +74,9 @@ Plugins under `.opencode/plugins/` load automatically, like the local example ab
 }
 ```
 
-- One entry loads every part. The TUI loads the TUI parts of the plugins its server loads, and OpenCode Desktop loads the GUI parts of the plugins in your global `opencode.json(c)`.
+- One entry loads every part. The TUI loads the TUI parts of the plugins its server loads, and OpenCode Desktop loads the GUI parts of plugins in your global or active local project `opencode.json(c)`, asking for confirmation first.
 - A package with only a TUI part goes in [`cli.json`](https://opencode.ai/docs/cli/plugins/) instead.
-- A local plugin directory with a `package.json` `name` and `exports` loads its parts through them, like the published package. Without them, it uses file names at its root: `server` (else `index`), `tui`, and `rpc` with a `.ts`, `.tsx`, or `.js` extension, and `gui-experimental.cjs` (or `.js`).
+- A local plugin directory with a `package.json` `name` and `exports` loads its parts through them, like the published package. Without them, it uses file names at its root: `server` (else `index`), `tui`, and `rpc` with a `.ts`, `.tsx`, or `.js` extension, and `plugin.toml` for the GUI part.
 - See [Configure plugins](https://opencode.ai/docs/plugins/) for more loading and configuration options.
 
 ### Publish
@@ -88,7 +88,7 @@ npm publish
 ```
 
 - Export `./rpc` when other plugins and clients should import your [RPC contract](./rpc.md) without loading your implementation.
-- Build the GUI bundle before you publish, and include it through `files`. See [Build the bundle](https://opencode.ai/docs/build/plugins/gui/#build-the-bundle).
+- Include the GUI folder through `files`. See [Package](https://opencode.ai/docs/build/plugins/gui/#package).
 - Use versions compatible with the OpenCode release you target, and test the installed package, not only a workspace-linked copy. Publish a compatible plugin update when you adopt a newer API contract.
 
 ## Notes
@@ -96,6 +96,8 @@ npm publish
 - Migrating an existing OpenCode 1 plugin? See [Migrate plugins from V1](./migrate-v1.md).
 - OpenCode plugins are distinct from Claude Code hooks and plugins (anthropic-claude-code-extend).
 - `npm publish` publishes to the public registry; run it only for a package you intend to release.
+- Changed after v2.5.1: the GUI part was a prebuilt CommonJS bundle (`gui-experimental.cjs`). OpenCode Desktop no longer loads those bundles.
+- Source: https://opencode.ai/docs/build/plugins/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

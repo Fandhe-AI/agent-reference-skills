@@ -52,9 +52,7 @@ helm -n APIGEE_NAMESPACE delete ingress-manager
 helm -n APIGEE_NAMESPACE delete redis
 ```
 
-If the validation listing above shows a `valkey` release (hybrid 1.17.4 and later install the `apigee-valkey` chart under that name), delete it too:
-
-Adapted (not in the official docs): a separate step for the `valkey` release; the source does not list it.
+In version 1.17.4 and later, also delete the `valkey` release. If you run an earlier 1.17 version, skip this command.
 
 ```bash
 helm -n APIGEE_NAMESPACE delete valkey
@@ -119,11 +117,10 @@ kubectl exec apigee-cassandra-default-0 -n APIGEE_NAMESPACE  -- nodetool -u JMX_
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/decommission-region (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/decommission-region (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Destructive: `helm delete` of `datastore` removes the Cassandra datacenter of the region. Try the procedure in a disposable project first; the source gives no backup step.
 - The names in the `helm delete` commands are the release names given when the components were installed (for example `helm install datastore apigee-datastore` gives the release name `datastore`); if you used other release names, use them (for example `helm -n APIGEE_NAMESPACE delete my-datastore-region-1`).
-- The source's `helm list` and `kubectl get pods` sample outputs show chart versions `1.12.0` and nine Cassandra pods (`apigee-cassandra-default-0` to `-8`) as examples only, not version 1.17 values.
-- Adapted from the official docs: the source's `helm delete` commands list `redis` and do not list a `valkey` release, although hybrid 1.17.4 and later install the `apigee-valkey` chart with the release name `valkey` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/upgrade); a conditional `helm delete valkey` step is added after `redis`. The source gives no position for it.
+- The source's `helm list` and `kubectl get pods` sample outputs show chart versions `1.12.0` and nine Cassandra pods (`apigee-cassandra-default-0` to `-8`) as examples only, not version 1.17 values; the `valkey` release in the same listing shows chart `apigee-valkey-1.17.4`.
 - Adapted from the official docs: the `kubectl config use-context OTHER_REGION_CONTEXT_NAME` step before the ring check is added from the source's prose ("Set the context to other existing regions"); the source's `helm list` after the deletes ("You can see a list of release names with the `helm list` command") is shown here as a check that the releases are gone.
 - Pass the JMX password to `nodetool` as the source writes it (`-pw JMX_PASSWORD`); the source does not describe how to protect it.
 - If the deleted datacenter still appears in the Cassandra `nodetool` output, see "Stale references to deleted secondary region pods in Cassandra cluster" (https://docs.cloud.google.com/apigee/docs/api-platform/troubleshoot/playbooks/cassandra/cassandra-pods-not-starting-secondary-region#stale-ref-deleted-region).

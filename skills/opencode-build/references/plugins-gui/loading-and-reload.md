@@ -1,49 +1,56 @@
 ---
-source: https://opencode.ai/docs/build/plugins/gui/#where-gui-entries-load
+source: https://opencode.ai/docs/build/plugins/gui/#run-and-reload
 ---
 
-# Where GUI entries load and reload
+# Run and reload
 
-How OpenCode Desktop loads GUI entries, and how rebuilds, updates, and options changes reload them.
+Where OpenCode Desktop loads GUI plugins from, when it asks for approval, and how it reloads them.
 
 ## Signature / Usage
 
-### Where GUI entries load
+Snippet taken from https://opencode.ai/docs/build/plugins/gui/#package
 
-OpenCode Desktop loads GUI entries from its own background server, which already loads the plugins from your config, so
-they never add a new source of code. Configure the plugin in the global `opencode.json(c)` to make its GUI available in
-every window.
-
-The desktop app's main process lists the plugins and reads their bundles from its own server, with a credential that
-only it holds, and sends windows the same set. A window cannot supply main-process code.
-
-A plugin whose server part fails to load has no GUI.
-
-### Reload and updates
-
-Load the plugin from its local directory and rebuild on every change:
-
-```bash
-vite build --watch
+```jsonc title="opencode.jsonc"
+{
+  "plugins": ["opencode-acme-plugin"],
+}
 ```
 
-- A local directory whose `package.json` has a `name` and `exports` resolves `./gui-experimental` through them. Without
-  them, it loads `gui-experimental.cjs` (or `.js`) at its root. The entry must be `.cjs` or `.js`; any other file is
-  ignored.
-- Each rebuild reloads the plugin's GUI in every window and in the main process. The server entry does not restart.
-- An installed package's GUI changes only with its version.
-- Changing the plugin's `options` in `opencode.json(c)` reloads the plugin.
-- `opencode plugin update` replaces a package's GUI once the update finishes.
-- [**Settings > Extensions > Plugins**](https://opencode.ai/docs/plugins/#desktop) lists the plugin with a switch that turns its GUI off. To
-  remove it, remove it from `opencode.json(c)` or run `opencode plugin remove <package>`.
+- Saving a file reloads the plugin in place when the app runs with `--plugin-hot`.
+- `opencode-desktop --plugin-dir <folder>` runs a plugin folder, or a folder of them, for one launch without asking.
+- [**Settings > Extensions > Plugins**](https://opencode.ai/docs/plugins/#desktop) lists the plugin with a switch that turns its GUI off and a
+  **Reload** button.
+- `opencode-desktop --plugin-index` prints every plugin, where it runs from, its state, and what it contributed.
+
+## Options / Props
+
+### Install locations
+
+| Where | How it runs |
+| --- | --- |
+| `opencode-desktop --plugin-dir <folder>` | A plugin folder, or a folder of them, for this launch. It runs without asking. |
+| `<data>/plugins/<id>/` | Installed for every launch. The first run asks. It can't take a built-in's id. |
+| `<config>/plugins-override/<id>/` | Replaces the built-in with the same id. The first run asks. |
+
+`<data>` and `<config>` are `%APPDATA%\rune-opencode` on Windows and `~/Library/Application Support/rune-opencode` on macOS; Linux follows XDG.
+
+### Trust
+
+**Trust & capabilities.** Third-party installed and package plugins are default-deny and only receive the privileged capabilities declared in `plugin.toml` (`capabilities = [...]`); built-in admin APIs (`Updater`, `Plugins.UpdateAsync`, `Plugins.CheckUpdatesAsync`) stay reserved for built-in plugins. Before an installed, package, or overriding plugin first runs, the app asks *Enable plugin "<name>"?* and lists its source provenance and exact requested capabilities. The answer holds for the plugin's files as they are: the app remembers their SHA-256, and a changed file asks again, also when you reload the plugin after editing it. The plugin runs once the answer is saved, so a crash can't run it under an OK the app then forgets. *Not now* asks again on the next launch. Turning the plugin off in Settings forgets the OK: turning it on asks again.
+
+### Reload
+
+**Reload.** Saving a file reloads the plugin in place in a development build, or in any build started with `--plugin-hot`. Settings › Extensions › Plugins also has Reload, and a switch that turns the plugin off.
 
 ## Notes
 
-- The TUI reads its plugins from `cli.json`, but the desktop app reads only `opencode.json(c)`. A package that shipped only a TUI part, and that users list in `cli.json`, must also be listed in `opencode.json(c)` once it adds `./gui-experimental`.
-- The app's own plugins reserve their ids. If your plugin's id is one of them, nests under one with a `.`, has one nested under it, or is in the `opencode` namespace, its GUI does not load, and **Settings > Extensions > Plugins** lists it as not loaded.
+- `--plugin-dir` skips the approval prompt. Use it only for folders whose code you trust.
+- Experimental: the GUI plugin API may change between releases.
+- Source: https://opencode.ai/docs/build/plugins/gui/#run-and-reload (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
+- Source: https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/docs/writing-a-plugin.md (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 - OpenCode GUI plugins are distinct from Claude Code plugins (anthropic-claude-code-extend).
 
 ## Related
 
 - [Package](./package.md)
-- [Build the bundle](./build-bundle.md)
+- [Capabilities](./capabilities.md)
