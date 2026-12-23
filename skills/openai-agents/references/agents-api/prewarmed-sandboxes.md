@@ -30,9 +30,7 @@ environment = client.beta.agents.environments.create(
     }
 )
 environment_id = environment.id
-
-current = client.beta.agents.environments.retrieve(environment_id)
-print(current.status)
+print(environment_id)
 ```
 
 Attach to a session:

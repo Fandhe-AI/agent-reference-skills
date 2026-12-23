@@ -49,7 +49,10 @@ try {
 ```
 
 ```python
+import asyncio
+
 from pydantic import BaseModel
+
 from agents import (
     Agent,
     GuardrailFunctionOutput,
@@ -93,10 +96,16 @@ agent = Agent(
     input_guardrails=[math_guardrail],
 )
 
-try:
-    await Runner.run(agent, "Can you solve 2x + 3 = 11 for me?")
-except InputGuardrailTripwireTriggered:
-    print("Guardrail blocked the request.")
+
+async def main() -> None:
+    try:
+        await Runner.run(agent, "Can you solve 2x + 3 = 11 for me?")
+    except InputGuardrailTripwireTriggered:
+        print("Guardrail blocked the request.")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
 ```
 
 Human review / approvals:
@@ -143,6 +152,8 @@ console.log(result.finalOutput);
 ```
 
 ```python
+import asyncio
+
 from agents import Agent, Runner, function_tool
 
 
@@ -157,19 +168,22 @@ agent = Agent(
     tools=[cancel_order],
 )
 
-result = await Runner.run(agent, "Cancel order 123.")
 
-if result.interruptions:
-    state = result.to_state()
-    for interruption in result.interruptions:
-        print("Approval required:", interruption.name)
-        if await ask_human(interruption):
+async def main() -> None:
+    result = await Runner.run(agent, "Cancel order 123.")
+
+    if result.interruptions:
+        state = result.to_state()
+        for interruption in result.interruptions:
+            print("Approval required:", interruption.name)
             state.approve(interruption)
-        else:
-            state.reject(interruption)
-    result = await Runner.run(agent, state)
+        result = await Runner.run(agent, state)
 
-print(result.final_output)
+    print(result.final_output)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
 ```
 ## Options / Props
 

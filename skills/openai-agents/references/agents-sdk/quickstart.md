@@ -20,7 +20,7 @@ import { Agent, run } from "@openai/agents";
 const agent = new Agent({
   name: "History tutor",
   instructions: "You answer history questions clearly and concisely.",
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
 });
 
 const result = await run(agent, "When did the Roman Empire fall?");
@@ -29,17 +29,20 @@ console.log(result.finalOutput);
 
 ```python
 import asyncio
+
 from agents import Agent, Runner
 
 agent = Agent(
     name="History tutor",
     instructions="You answer history questions clearly and concisely.",
-    model="gpt-6-astra",
+    model="gpt-6.3-astra",
 )
+
 
 async def main() -> None:
     result = await Runner.run(agent, "When did the Roman Empire fall?")
     print(result.final_output)
+
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -73,9 +76,17 @@ const historyFunFact = tool({
 
 const agent = new Agent({
   name: "History tutor",
-  instructions: "Answer history questions clearly. Use history_fun_fact when it helps.",
+  instructions:
+    "Answer history questions clearly. Use history_fun_fact when it helps.",
   tools: [historyFunFact],
 });
+
+const result = await run(
+  agent,
+  "Tell me something surprising about ancient life on Earth."
+);
+
+console.log(result.finalOutput);
 ```
 
 ```python
