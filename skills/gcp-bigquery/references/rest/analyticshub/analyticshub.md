@@ -75,7 +75,7 @@ Base URL: `https://analyticshub.googleapis.com`. Methods are listed by `id`; the
 - Creates a new listing.
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Listing` (v1)](../../rest-schemas/analyticshub/analyticshub.md#listing), [`Listing` (v1beta1)](../../rest-schemas/analyticshub/analyticshub.md#listing-v1beta1); Response: [`Listing` (v1)](../../rest-schemas/analyticshub/analyticshub.md#listing), [`Listing` (v1beta1)](../../rest-schemas/analyticshub/analyticshub.md#listing-v1beta1)
-- Request body fields that not every version has (Discovery documents): `commercialInfo`, `discoveryType`, `logLinkedDatasetQueryUserEmail`, `pubsubTopic`, `resourceType`, `storedProcedureConfig` (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `discoveryType`, `logLinkedDatasetQueryUserEmail`, `pubsubTopic`, `storedProcedureConfig` (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `commercialInfo`, `resourceType` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `analyticshub.projects.locations.dataExchanges.listings.delete`
 
@@ -125,7 +125,7 @@ Base URL: `https://analyticshub.googleapis.com`. Methods are listed by `id`; the
 - Updates an existing listing.
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Listing` (v1)](../../rest-schemas/analyticshub/analyticshub.md#listing), [`Listing` (v1beta1)](../../rest-schemas/analyticshub/analyticshub.md#listing-v1beta1); Response: [`Listing` (v1)](../../rest-schemas/analyticshub/analyticshub.md#listing), [`Listing` (v1beta1)](../../rest-schemas/analyticshub/analyticshub.md#listing-v1beta1)
-- Request body fields that not every version has (Discovery documents): `commercialInfo`, `discoveryType`, `logLinkedDatasetQueryUserEmail`, `pubsubTopic`, `resourceType`, `storedProcedureConfig` (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `discoveryType`, `logLinkedDatasetQueryUserEmail`, `pubsubTopic`, `storedProcedureConfig` (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `commercialInfo`, `resourceType` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `analyticshub.projects.locations.dataExchanges.listings.setIamPolicy`
 
