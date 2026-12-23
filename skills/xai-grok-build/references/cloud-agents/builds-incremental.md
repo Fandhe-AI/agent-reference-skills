@@ -8,7 +8,7 @@ An incremental Build starts from the snapshot of an earlier successful Build (th
 
 ## Signature / Usage
 
-Snippet taken from https://docs.grok.com/build/agents-window/cloud-agent/configuration-in-code (the fields that matter here are `baseInstall` and `install`; changing `baseInstall` forces a full Build):
+Snippet taken from https://docs.grok.com/build/agents-window/cloud-agent/configuration-in-code (it keeps only `install`; changing `baseInstall`, which is not shown here, forces a full Build):
 
 Adapted (not in the official docs): the official example's `baseInstall` and `start` commands are omitted because they use `sudo`.
 
