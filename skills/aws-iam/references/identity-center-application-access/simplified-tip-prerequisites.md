@@ -22,13 +22,14 @@ Before you turn on the simplified experience, complete the following prerequisit
 
 1. If you used OAuth scopes with authorized targets to restrict access, replace them with IAM policies. See [Move authorized target scope restrictions to IAM policies](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-prerequisites.html#simplified-tip-prereq-authorized-targets).
 
+1. If you run Amazon EMR jobs that use Lake Formation fine-grained access control, update them. See [Update Amazon EMR jobs that use Lake Formation fine-grained access control](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-prerequisites.html#simplified-tip-prereq-emr-lf).
+
 1. Make sure that your logging and retention policies allow usernames in AWS CloudTrail events. See [Review logging and retention policies](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-prerequisites.html#simplified-tip-prereq-logging).
 
 1. Review where the identity context propagates in your current setup with trusted identity propagation. If your workflows assume roles outside your organization, or in cross-account scenarios where your instance's account isn't part of an organization, the simplified experience doesn't propagate the identity context in those scenarios. Continue to use the legacy experience, or re-architect your workflows, before you turn on the simplified experience. See [Where the identity context propagates](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html#simplified-tip-propagation).
 
-1. If you run Amazon EMR jobs that use Lake Formation fine-grained access control, update them. See [Update Amazon EMR jobs that use Lake Formation fine-grained access control](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-prerequisites.html#simplified-tip-prereq-emr-lf).
-
 Keep the following considerations in mind:
+
 1. How the simplified experience uses the username. See [How the simplified experience uses the username](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-prerequisites.html#simplified-tip-prereq-username).
 
 1. Which analytics and storage services support the simplified experience. See [Analytics and storage services that support the simplified experience](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html#simplified-tip-supported-services).
@@ -157,9 +158,9 @@ The IAM Identity Center context keys apply only to sessions created after you tu
 #### What remains configured (no action needed)
 
 After you turn on the simplified experience, the following remain in your account but have no impact on identity propagation:
+- **Application registrations** remain visible in the console. For downstream AWS services that support the simplified experience, they are ignored rather than evaluated, except in the cases listed in [Where user and group assignments still apply](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-prerequisites.html#simplified-tip-assignment-exceptions). They are retained so that returning to the legacy experience works.
 - **`sts:SetContext` on roles** is no longer required and is safe to leave in place.
 - **Scope configurations** are not enforced for SigV4 identity-propagated requests. Do not remove them if you also use OAuth bearer token flows, because scopes remain enforced for those paths. In an OAuth bearer token flow, an application presents an OAuth access token directly to a service, for example a JDBC or ODBC connection to Amazon Redshift that uses an access token, instead of signing the request with SigV4 credentials.
-- **Application registrations** remain visible in the console. For downstream AWS services that support the simplified experience, they are ignored rather than evaluated, except in the cases listed in [Where user and group assignments still apply](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-prerequisites.html#simplified-tip-assignment-exceptions). They are retained so that returning to the legacy experience works.
 
 ### Moving from the legacy experience to the simplified experience
 

@@ -34,8 +34,8 @@ User background sessions are extended-duration sessions for jobs that run for ho
 - Amazon SageMaker Studio. See [User background sessions](https://docs.aws.amazon.com/sagemaker/latest/dg/trustedidentitypropagation-user-background-sessions.html) in the *Amazon SageMaker AI Developer Guide*.
 - Amazon EMR. See [User background sessions](https://docs.aws.amazon.com/emr/latest/ManagementGuide/user-background-sessions.html) in the *Amazon EMR Management Guide*, and [User background sessions](https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/security-iam-service-trusted-prop-user-background.html) in the *Amazon EMR Serverless User Guide*.
 - AWS Glue. See [User background sessions for AWS Glue ETL](https://docs.aws.amazon.com/glue/latest/dg/user-background-sessions.html) in the *AWS Glue Developer Guide*.
-- Amazon Managed Workflows for Apache Airflow Serverless (Amazon MWAA Serverless). See [Trusted identity propagation with Amazon MWAA Serverless](https://docs.aws.amazon.com/mwaa/latest/mwaa-serverless-userguide/security-iam-trusted-identity-propagation.html) in the *Amazon MWAA Serverless User Guide*.
 - AWS Transform. See [AWS Transform connectors](https://docs.aws.amazon.com/transform/latest/userguide/transform-user-connectors.html) in the *AWS Transform User Guide*.
+- Amazon Managed Workflows for Apache Airflow Serverless (Amazon MWAA Serverless). See [Trusted identity propagation with Amazon MWAA Serverless](https://docs.aws.amazon.com/mwaa/latest/mwaa-serverless-userguide/security-iam-trusted-identity-propagation.html) in the *Amazon MWAA Serverless User Guide*.
 
 A job that runs as a user background session acts on the user's behalf for the configured user background session duration, up to 90 days. Your IAM Identity Center instance must be available in the AWS Region where the job runs.
 
