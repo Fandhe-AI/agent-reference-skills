@@ -36,7 +36,7 @@ curl https://api.stripe.com/v1/terminal/readers \
 | `ip_address` | string | IP address of the reader on the local network |
 | `label` | string | Human-readable label |
 | `last_reported_at` | timestamp \| null | Last time the reader reported to Stripe, in seconds since the Unix epoch; recommended for new integrations |
-| `last_seen_at` | integer | The same time as `last_reported_at`, in milliseconds since the Unix epoch |
+| `last_seen_at` | integer \| null | The same time as `last_reported_at`, in milliseconds since the Unix epoch |
 | `livemode` | boolean | `true` in live mode, `false` in test mode |
 | `location` | string | ID of the assigned Location |
 | `serial_number` | string | Unique hardware serial number |
