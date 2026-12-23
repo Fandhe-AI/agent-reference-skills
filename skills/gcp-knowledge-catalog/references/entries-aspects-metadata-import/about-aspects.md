@@ -34,7 +34,7 @@ Column-level aspects use the schema path notation `@Schema.<column_name>` (for e
 |---|---|---|
 | Custom aspect type, global | Replicated across all Google Cloud regions; attachable to entries in any region | One standardized schema across the estate. Choose regional instead if compliance or data residency requires metadata definitions to stay in one geography |
 | Custom aspect type, regional | Stored in one region (for example `us-central1`, `europe-west1`); attachable only to entries in the same region | Create and maintain a separate definition per region if you need the same structure in several regions |
-| Reusable system aspect type | Attachable to entries, columns, or entry links | `contacts`, `data-profile`, `data-quality-rule-template`, `data-quality-scorecard`, `data-rules`, `generic`, `graph-profile`, `guidelines`, `overview`, `schema-join`, `schema`, `storage`, `usage` |
+| Reusable system aspect type | Attachable to entries, columns, or entry links | `certification`, `contacts`, `data-contract`, `data-profile`, `data-quality-rule-template`, `data-quality-scorecard`, `data-rules`, `generic`, `graph-profile`, `guidelines`, `overview`, `refresh-cadence`, `schema-join`, `schema`, `storage`, `usage` |
 | Restricted system aspect type | Managed automatically by Google Cloud services; aspects are read-only (you can't create, modify, or delete them) | Including but not limited to: `analytics-hub`, `aspecttype-aspect`, `bigquery-dataset`, `bigquery-table`, `cloudsql-database`, `cloudsql-instance`, `cloudsql-table`, `entrygroup-aspect`, `entrytype-aspect`, `sensitive-data-protection-profile`, `storage-bucket`, `storage-folder` |
 
 ### Required and optional aspects
@@ -65,11 +65,13 @@ Column-level aspects use the schema path notation `@Schema.<column_name>` (for e
 ## Notes
 
 - Custom aspect types apply to entries and columns, not to entry links; entry links only support specific system aspect types, so you can't define custom relationship metadata between entries with a custom aspect type.
+- The source says aspects can be attached to entry links "except `schema-join` links", but the entry links guide creates a `schema-join` link with the `dataplex-types.global.schema-join` aspect, which that type requires (see [entry-links.md](./entry-links.md)).
 - A custom aspect type ID must comply with the Knowledge Catalog resource naming guidelines.
 - Each system aspect type has its own IAM permissions (see the IAM permissions page for system aspect types, entry types, and entry link types).
 - Gemini in BigQuery grounds SQL generation on standard schema definitions, table constraints, and native table or column descriptions. Custom aspect types are stored in the catalog plane for governance, search, and API retrieval, but aren't injected into Gemini's prompt retrieval pipeline. To give generative AI features business context, also populate native BigQuery table and column descriptions.
 - The BigQuery tables themselves are in `gcp-bigquery`; Knowledge Catalog catalogs them.
 - Aspects are encapsulated in their parent resources, so an entry and all its metadata can be read or updated in a single API call.
+- Checked on 2026-12-24 against the HTML page: the reusable system aspect type list and the `schema-join` statement only.
 - Source: https://docs.cloud.google.com/knowledge-catalog/docs/about-aspects (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

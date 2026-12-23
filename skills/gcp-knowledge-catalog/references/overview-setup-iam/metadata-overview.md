@@ -26,7 +26,7 @@ gcloud dataplex entry-groups create test-entry-group \
 | Aspect types | Predefined templates (`Schema`, `Overview`, `Contacts`, `DataQuality`, `Lineage`). | Created by users (for example PII classification, SLA tiers). |
 | Aspects | Populated from source systems, query logs, or automated scans. | Created by users, pipelines, or agents; attached to entries, columns, or entry links. |
 | Entry types | Predefined templates for Google Cloud resource types. | Define mandatory and optional aspects for custom assets. |
-| Entry links | Built-in types (`synonym`, `definition`, `schema-join`, `related`). | Instances created between specific entries or columns. |
+| Entry links | Built-in types (`synonym`, `definition`, `schema-join`, `related`). | Instances created between specific entries or columns. Custom entry link types can also be defined (see [entry-link-types.md](../entries-aspects-metadata-import/entry-link-types.md)). |
 
 ### Concepts
 
@@ -87,6 +87,10 @@ gcloud dataplex entry-groups create test-entry-group \
 - Source: https://docs.cloud.google.com/knowledge-catalog/docs/metadata-overview (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/dataplex/entry-groups/create (gcloud 593.0.0 help); the page itself has no fenced code.
 - Knowledge Catalog was formerly Dataplex Universal Catalog; API, gcloud and IAM names stay `dataplex`.
+- Entry links and entry link types are generally available (release note of November 30, 2026).
+- The source says aspects can be attached to entry links "except for `schema-join` links", but the entry links guide creates a `schema-join` link with the `dataplex-types.global.schema-join` aspect, which that type requires (see [entry-links.md](../entries-aspects-metadata-import/entry-links.md)).
+- Source: https://docs.cloud.google.com/feeds/dataplex-release-notes.xml (November 30, 2026 entry; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/knowledge-catalog/docs/manage-entry-links (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Metadata change feeds publish entry creation, update and deletion notifications to a Pub/Sub topic you configure (the Pub/Sub topic itself is covered by `gcp-messaging-workflows`).
 - BigQuery tables are covered by `gcp-bigquery`; Knowledge Catalog catalogs them.
 - Third-party sources are imported with Knowledge Catalog connectors or a managed connectivity pipeline.
@@ -96,3 +100,4 @@ gcloud dataplex entry-groups create test-entry-group \
 - [introduction.md](./introduction.md)
 - [about-context.md](./about-context.md)
 - [fully-qualified-names.md](./fully-qualified-names.md)
+- [entry-link-types.md](../entries-aspects-metadata-import/entry-link-types.md)
