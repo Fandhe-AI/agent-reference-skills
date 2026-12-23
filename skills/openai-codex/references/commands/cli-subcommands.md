@@ -22,6 +22,8 @@ codex completion zsh > "${fpath[1]}/_codex"
 | `PROMPT` | string \| `-` | Initial instruction; `-` pipes the prompt from stdin. |
 | `--image, -i` | path[,path...] | Attach images to the first message. |
 | `--model, -m` | string | Override the configured model. |
+| `--effort` | string | Reasoning effort (CLI 0.180.0+; also `codex review`). |
+| `--verbosity`, `--reasoning-summary` | string | Available for local `codex exec` and `codex review` runs (CLI 0.180.0+). |
 | `--oss` / `--local-provider` | boolean / lmstudio \| ollama | Local open source provider; exits with an error if neither `--local-provider` nor `oss_provider` is set. |
 | `--sandbox, -s` | read-only \| workspace-write \| danger-full-access | Sandbox policy; defaults to configuration. |
 | `--profile, -p` | string | Layer `$CODEX_HOME/profile-name.config.toml`. |

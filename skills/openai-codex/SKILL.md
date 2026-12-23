@@ -3,7 +3,7 @@ name: openai-codex
 description: >
   OpenAI Codex (CLI / IDE / cloud / desktop app)。
   codex exec,スラッシュコマンド,AGENTS.md,rules,subagents,approvals,sandbox,
-  permission profiles,config.toml,MCP 設定,GPT-6.3 Astra,GPT-6.2 Astra/Sol,GPT-6.1 Terra,Persistent mode,git worktrees,GitHub Action,SDK,
+  permission profiles,config.toml,MCP 設定,GPT-6.3 Astra,GPT-6.2 Astra/Sol,GPT-6.1 Terra,Persistent mode,Skydive,git worktrees,GitHub Action,SDK,
   App Server,Codex skills,plugins,scheduled tasks,Browser,WebMCP,
   Computer Use,administration,compliance API,Codex Security 脆弱性スキャン (SARIF)。
 user-invocable: false
