@@ -54,22 +54,22 @@ REQUIRED FLAGS
 
 OPTIONAL FLAGS
      --config=KEY=VALUE,[KEY=VALUE,...]
-        Comma-separated list of KEY=VALUE pairs defining configuration settings
-        for VM extensions, where each key is the extension name and each value
-        is the configuration string for that extension (for example,
-        --config=filestore='filestore config',ops-agent='ops agent config').
-        Every extension name specified in --config must also be listed in
-        --extensions.
+        A comma separated key:value list where the key is the extension name
+        and the value is the desired config for the given extension. The
+        extension name must be one of the extensions specified in the
+        --extensions flag.
+
+        E.g. --config=filestore='filestore config',ops-agent='ops agent config'
+
+        Raises: ArgumentTypeError: If the extension name is not specified in
+        the --extensions flag.
 
      --config-from-file=KEY=FILE_PATH,[...]
-        Comma-separated list of KEY=FILE_PATH pairs mapping VM extension names
-        to local file paths containing their configuration settings (for
-        example,
-        --config-from-file=filestore=./filestore.json,ops-agent=./ops-agent.yaml).
-        Every extension name specified in --config-from-file must also be
-        listed in --extensions.
+        Same as --config except that the value for the entry will be read from
+        a local file. The extension name must be one of the extensions
+        specified in the --extensions flag.
 
-        An extension cannot be specified in both --config and
+        It is an error to specify the same extension in both --config and
         --config-from-file.
 
      --description=DESCRIPTION
@@ -117,15 +117,10 @@ OPTIONAL FLAGS
         --rollout-conflict-behavior flag.
 
      --rollout-custom-plan=ROLLOUT_CUSTOM_PLAN
-        Name of a user-defined custom rollout plan resource to be used for the
-        global VM extension policy rollout. This flag accepts a string
-        identifier for a pre-existing custom plan that dictates the operational
-        timing, batching, and deployment boundaries for the rollout. Exactly
-        one of --rollout-predefined-plan or --rollout-custom-plan must be
-        specified, as they are mutually exclusive.
+        Provide the name of a custom rollout plan to be used for the rollout.
 
-        Example: $ gcloud compute global-vm-extension-policies create \
-        my-extension-policy --rollout-custom-plan=canary-rollout-plan
+        One of either --rollout-predefined-plan or --rollout-custom-plan must
+        be specified, but not both.
 
      --rollout-predefined-plan=ROLLOUT_PREDEFINED_PLAN
         Provide the name of a predefined rollout plan from [fast_rollout,
@@ -194,15 +189,10 @@ POSITIONAL ARGUMENTS
 
 FLAGS
      --rollout-custom-plan=ROLLOUT_CUSTOM_PLAN
-        Name of a user-defined custom rollout plan resource to be used for the
-        global VM extension policy rollout. This flag accepts a string
-        identifier for a pre-existing custom plan that dictates the operational
-        timing, batching, and deployment boundaries for the rollout. Exactly
-        one of --rollout-predefined-plan or --rollout-custom-plan must be
-        specified, as they are mutually exclusive.
+        Provide the name of a custom rollout plan to be used for the rollout.
 
-        Example: $ gcloud compute global-vm-extension-policies create \
-        my-extension-policy --rollout-custom-plan=canary-rollout-plan
+        One of either --rollout-predefined-plan or --rollout-custom-plan must
+        be specified, but not both.
 
      --rollout-predefined-plan=ROLLOUT_PREDEFINED_PLAN
         Provide the name of a predefined rollout plan from [fast_rollout,
@@ -391,22 +381,22 @@ REQUIRED FLAGS
 
 OPTIONAL FLAGS
      --config=KEY=VALUE,[KEY=VALUE,...]
-        Comma-separated list of KEY=VALUE pairs defining configuration settings
-        for VM extensions, where each key is the extension name and each value
-        is the configuration string for that extension (for example,
-        --config=filestore='filestore config',ops-agent='ops agent config').
-        Every extension name specified in --config must also be listed in
-        --extensions.
+        A comma separated key:value list where the key is the extension name
+        and the value is the desired config for the given extension. The
+        extension name must be one of the extensions specified in the
+        --extensions flag.
+
+        E.g. --config=filestore='filestore config',ops-agent='ops agent config'
+
+        Raises: ArgumentTypeError: If the extension name is not specified in
+        the --extensions flag.
 
      --config-from-file=KEY=FILE_PATH,[...]
-        Comma-separated list of KEY=FILE_PATH pairs mapping VM extension names
-        to local file paths containing their configuration settings (for
-        example,
-        --config-from-file=filestore=./filestore.json,ops-agent=./ops-agent.yaml).
-        Every extension name specified in --config-from-file must also be
-        listed in --extensions.
+        Same as --config except that the value for the entry will be read from
+        a local file. The extension name must be one of the extensions
+        specified in the --extensions flag.
 
-        An extension cannot be specified in both --config and
+        It is an error to specify the same extension in both --config and
         --config-from-file.
 
      --description=DESCRIPTION
@@ -454,15 +444,10 @@ OPTIONAL FLAGS
         --rollout-conflict-behavior flag.
 
      --rollout-custom-plan=ROLLOUT_CUSTOM_PLAN
-        Name of a user-defined custom rollout plan resource to be used for the
-        global VM extension policy rollout. This flag accepts a string
-        identifier for a pre-existing custom plan that dictates the operational
-        timing, batching, and deployment boundaries for the rollout. Exactly
-        one of --rollout-predefined-plan or --rollout-custom-plan must be
-        specified, as they are mutually exclusive.
+        Provide the name of a custom rollout plan to be used for the rollout.
 
-        Example: $ gcloud compute global-vm-extension-policies create \
-        my-extension-policy --rollout-custom-plan=canary-rollout-plan
+        One of either --rollout-predefined-plan or --rollout-custom-plan must
+        be specified, but not both.
 
      --rollout-predefined-plan=ROLLOUT_PREDEFINED_PLAN
         Provide the name of a predefined rollout plan from [fast_rollout,
@@ -708,17 +693,17 @@ SYNOPSIS
 | --- | --- | --- | --- |
 | `gcloud compute global-vm-extension-policies create` | `NAME` | POSITIONAL ARGUMENTS | Name of the global vm extension policy to create. |
 | `gcloud compute global-vm-extension-policies create` | `--extensions=EXTENSION_NAME,[...]` | REQUIRED FLAGS | One or more extensions to be added to the policy. |
-| `gcloud compute global-vm-extension-policies create` | `--config=KEY=VALUE,[KEY=VALUE,...]` | OPTIONAL FLAGS | Comma-separated list of KEY=VALUE pairs defining configuration settings for VM extensions, where each key is the extension name and each value is the configuration string for that extension (for example, --config=filestore='filestore config',ops-agent='ops agent config'). |
-| `gcloud compute global-vm-extension-policies create` | `--config-from-file=KEY=FILE_PATH,[...]` | OPTIONAL FLAGS | Comma-separated list of KEY=FILE\_PATH pairs mapping VM extension names to local file paths containing their configuration settings (for example, --config-from-file=filestore=./filestore.json,ops-agent=./ops-agent.yaml). |
+| `gcloud compute global-vm-extension-policies create` | `--config=KEY=VALUE,[KEY=VALUE,...]` | OPTIONAL FLAGS | A comma separated key:value list where the key is the extension name and the value is the desired config for the given extension. |
+| `gcloud compute global-vm-extension-policies create` | `--config-from-file=KEY=FILE_PATH,[...]` | OPTIONAL FLAGS | Same as --config except that the value for the entry will be read from a local file. |
 | `gcloud compute global-vm-extension-policies create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional text description for the extension policy. |
 | `gcloud compute global-vm-extension-policies create` | `--inclusion-labels=INCLUSION_LABELS` | OPTIONAL FLAGS | A list of inclusion labels to select the target VMs. |
 | `gcloud compute global-vm-extension-policies create` | `--priority=PRIORITY` | OPTIONAL FLAGS | The priority of the policy. Default: 1000. |
 | `gcloud compute global-vm-extension-policies create` | `--rollout-conflict-behavior=ROLLOUT_CONFLICT_BEHAVIOR` | OPTIONAL FLAGS | Specifies the behavior of a rollout if a conflict is detected between a zonal policy and a global policy. |
-| `gcloud compute global-vm-extension-policies create` | `--rollout-custom-plan=ROLLOUT_CUSTOM_PLAN` | OPTIONAL FLAGS | Name of a user-defined custom rollout plan resource to be used for the global VM extension policy rollout. |
+| `gcloud compute global-vm-extension-policies create` | `--rollout-custom-plan=ROLLOUT_CUSTOM_PLAN` | OPTIONAL FLAGS | Provide the name of a custom rollout plan to be used for the rollout. |
 | `gcloud compute global-vm-extension-policies create` | `--rollout-predefined-plan=ROLLOUT_PREDEFINED_PLAN` | OPTIONAL FLAGS | Provide the name of a predefined rollout plan from \[fast\_rollout, slow\_rollout\] to be used for the rollout. |
 | `gcloud compute global-vm-extension-policies create` | `--version=KEY=VALUE,[KEY=VALUE,...]` | OPTIONAL FLAGS | A comma separated key:value list where the key is the extension name and the value is the desired version for the given extension. |
 | `gcloud compute global-vm-extension-policies delete` | `NAME` | POSITIONAL ARGUMENTS | Name of the global vm extension policy to delete. |
-| `gcloud compute global-vm-extension-policies delete` | `--rollout-custom-plan=ROLLOUT_CUSTOM_PLAN` | FLAGS | Name of a user-defined custom rollout plan resource to be used for the global VM extension policy rollout. |
+| `gcloud compute global-vm-extension-policies delete` | `--rollout-custom-plan=ROLLOUT_CUSTOM_PLAN` | FLAGS | Provide the name of a custom rollout plan to be used for the rollout. |
 | `gcloud compute global-vm-extension-policies delete` | `--rollout-predefined-plan=ROLLOUT_PREDEFINED_PLAN` | FLAGS | Provide the name of a predefined rollout plan from \[fast\_rollout, slow\_rollout\] to be used for the rollout. |
 | `gcloud compute global-vm-extension-policies delete` | `--rollout-retry-uuid=ROLLOUT_RETRY_UUID` | FLAGS | The UUID of the rollout retry action. |
 | `gcloud compute global-vm-extension-policies describe` | `NAME` | POSITIONAL ARGUMENTS | Name of the global vm extension policy to describe. |
@@ -729,13 +714,13 @@ SYNOPSIS
 | `gcloud compute global-vm-extension-policies list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
 | `gcloud compute global-vm-extension-policies update` | `NAME` | POSITIONAL ARGUMENTS | Name of the global vm extension policy to update. |
 | `gcloud compute global-vm-extension-policies update` | `--extensions=EXTENSION_NAME,[...]` | REQUIRED FLAGS | One or more extensions to be added to the policy. |
-| `gcloud compute global-vm-extension-policies update` | `--config=KEY=VALUE,[KEY=VALUE,...]` | OPTIONAL FLAGS | Comma-separated list of KEY=VALUE pairs defining configuration settings for VM extensions, where each key is the extension name and each value is the configuration string for that extension (for example, --config=filestore='filestore config',ops-agent='ops agent config'). |
-| `gcloud compute global-vm-extension-policies update` | `--config-from-file=KEY=FILE_PATH,[...]` | OPTIONAL FLAGS | Comma-separated list of KEY=FILE\_PATH pairs mapping VM extension names to local file paths containing their configuration settings (for example, --config-from-file=filestore=./filestore.json,ops-agent=./ops-agent.yaml). |
+| `gcloud compute global-vm-extension-policies update` | `--config=KEY=VALUE,[KEY=VALUE,...]` | OPTIONAL FLAGS | A comma separated key:value list where the key is the extension name and the value is the desired config for the given extension. |
+| `gcloud compute global-vm-extension-policies update` | `--config-from-file=KEY=FILE_PATH,[...]` | OPTIONAL FLAGS | Same as --config except that the value for the entry will be read from a local file. |
 | `gcloud compute global-vm-extension-policies update` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional text description for the extension policy. |
 | `gcloud compute global-vm-extension-policies update` | `--inclusion-labels=INCLUSION_LABELS` | OPTIONAL FLAGS | A list of inclusion labels to select the target VMs. |
 | `gcloud compute global-vm-extension-policies update` | `--priority=PRIORITY` | OPTIONAL FLAGS | The priority of the policy. Default: 1000. |
 | `gcloud compute global-vm-extension-policies update` | `--rollout-conflict-behavior=ROLLOUT_CONFLICT_BEHAVIOR` | OPTIONAL FLAGS | Specifies the behavior of a rollout if a conflict is detected between a zonal policy and a global policy. |
-| `gcloud compute global-vm-extension-policies update` | `--rollout-custom-plan=ROLLOUT_CUSTOM_PLAN` | OPTIONAL FLAGS | Name of a user-defined custom rollout plan resource to be used for the global VM extension policy rollout. |
+| `gcloud compute global-vm-extension-policies update` | `--rollout-custom-plan=ROLLOUT_CUSTOM_PLAN` | OPTIONAL FLAGS | Provide the name of a custom rollout plan to be used for the rollout. |
 | `gcloud compute global-vm-extension-policies update` | `--rollout-predefined-plan=ROLLOUT_PREDEFINED_PLAN` | OPTIONAL FLAGS | Provide the name of a predefined rollout plan from \[fast\_rollout, slow\_rollout\] to be used for the rollout. |
 | `gcloud compute global-vm-extension-policies update` | `--rollout-retry-uuid=ROLLOUT_RETRY_UUID` | OPTIONAL FLAGS | The UUID of the rollout retry action. |
 | `gcloud compute global-vm-extension-policies update` | `--version=KEY=VALUE,[KEY=VALUE,...]` | OPTIONAL FLAGS | A comma separated key:value list where the key is the extension name and the value is the desired version for the given extension. |
@@ -752,11 +737,11 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/global-vm-extension-policies (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
