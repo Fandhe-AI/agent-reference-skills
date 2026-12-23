@@ -40,7 +40,7 @@ server.registerPrompt(
 
 `prompts/list` now advertises `review-code` with one required argument, `code`.
 
-Every call on this page comes from an in-memory `Client` connected to the server above — [Test a server](../ts-advanced/testing.md) shows that wiring — and an MCP host does the same when someone picks the prompt. Fetch it with `getPrompt`.
+Every call on this page comes from an in-memory `Client` connected to the server above — [Test a server](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/testing.md) shows that wiring — and an MCP host does the same when someone picks the prompt. Fetch it with `getPrompt`.
 
 ```ts
 const result = await client.getPrompt({ name: 'review-code', arguments: { code: 'let x = 1' } });

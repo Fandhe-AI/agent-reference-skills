@@ -84,7 +84,7 @@ The `initialize` the strict handler rejected above now completes the 2025 handsh
 
 ### Know where SSE went
 
-The v2 server never serves the HTTP+SSE transport. An SSE server moving to v2 moves to Streamable HTTP — `createMcpHandler` above — as part of the [v2 upgrade](../ts-migration/upgrade-to-v2-1.md).
+The v2 server never serves the HTTP+SSE transport. An SSE server moving to v2 moves to Streamable HTTP — `createMcpHandler` above — as part of the [v2 upgrade](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/migration/upgrade-to-v2.md).
 
 The client side keeps `SSEClientTransport`, so a v2 `Client` still reaches old SSE servers. For a server deployment that cannot move yet, a frozen v1 copy of the transport ships as `@modelcontextprotocol/server-legacy/sse` (deprecated, planned for removal in v3).
 

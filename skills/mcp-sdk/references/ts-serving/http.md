@@ -30,7 +30,7 @@ const handler = createMcpHandler(() => {
 });
 ```
 
-`handler.fetch` is a web-standard `(Request) => Promise<Response>` — nothing is listening yet. The tool calls on this page come from a real `Client` driving the handler's `fetch` in process; [Test a server](../ts-advanced/testing.md) shows that wiring.
+`handler.fetch` is a web-standard `(Request) => Promise<Response>` — nothing is listening yet. The tool calls on this page come from a real `Client` driving the handler's `fetch` in process; [Test a server](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/testing.md) shows that wiring.
 
 Calling `add-note` through it returns the tool result:
 

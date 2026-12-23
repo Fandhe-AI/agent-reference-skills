@@ -47,7 +47,7 @@ From that one schema the SDK derives the JSON Schema the model sees, validates a
 
 ### Call it
 
-Every call on this page comes from an in-memory `Client` connected to the server above — [Test a server](../ts-advanced/testing.md) shows that wiring — and an MCP host does the same over stdio or HTTP. Call the tool with valid arguments.
+Every call on this page comes from an in-memory `Client` connected to the server above — [Test a server](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/testing.md) shows that wiring — and an MCP host does the same over stdio or HTTP. Call the tool with valid arguments.
 
 ```ts
 const result = await client.callTool({ name: 'search', arguments: { query: 'mug' } });

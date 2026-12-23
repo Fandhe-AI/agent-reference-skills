@@ -64,11 +64,11 @@ Four adapters exist: `@modelcontextprotocol/node` for Node's built-in `http` ser
 
 ### Reach for `core` only to validate raw wire JSON
 
-`@modelcontextprotocol/core` exports the Zod schema constants the SDK validates protocol payloads against, for code that handles raw JSON-RPC payloads itself — gateways, proxies, log pipelines. Neither `server` nor `client` exports a Zod schema, and the matching TypeScript types ship with both, so if you only call `registerTool` and `callTool` you never import it directly — it arrives transitively, since `server` and `client` resolve their shared schema graph from it at runtime. [Wire schemas](../ts-advanced/wire-schemas.md) is the how-to.
+`@modelcontextprotocol/core` exports the Zod schema constants the SDK validates protocol payloads against, for code that handles raw JSON-RPC payloads itself — gateways, proxies, log pipelines. Neither `server` nor `client` exports a Zod schema, and the matching TypeScript types ship with both, so if you only call `registerTool` and `callTool` you never import it directly — it arrives transitively, since `server` and `client` resolve their shared schema graph from it at runtime. [Wire schemas](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/advanced/wire-schemas.md) is the how-to.
 
 ### Leave `server-legacy` and `codemod` to the migration guide
 
-`@modelcontextprotocol/server-legacy` is a frozen copy of v1's server-side SSE transport and OAuth Authorization Server helpers, published so a v1 deployment can move to v2 without replacing everything at once. `@modelcontextprotocol/codemod` is the command-line tool that rewrites v1 imports and call sites to their v2 forms. Neither belongs in a new project — the [upgrade guide](../ts-migration/upgrade-to-v2-1.md) covers both.
+`@modelcontextprotocol/server-legacy` is a frozen copy of v1's server-side SSE transport and OAuth Authorization Server helpers, published so a v1 deployment can move to v2 without replacing everything at once. `@modelcontextprotocol/codemod` is the command-line tool that rewrites v1 imports and call sites to their v2 forms. Neither belongs in a new project — the [upgrade guide](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/migration/upgrade-to-v2.md) covers both.
 
 ## Notes
 

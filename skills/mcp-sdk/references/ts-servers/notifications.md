@@ -24,7 +24,7 @@ server.registerTool('list-jobs', { description: 'List the configured jobs' }, as
 }));
 ```
 
-Every notification on this page is observed by an in-memory `Client` connected to the server above — [Test a server](../ts-advanced/testing.md) shows that wiring — which logs each notification method it receives. Push a tool-list change yourself when the tool set changes for a reason the registration API cannot see.
+Every notification on this page is observed by an in-memory `Client` connected to the server above — [Test a server](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/testing.md) shows that wiring — which logs each notification method it receives. Push a tool-list change yourself when the tool set changes for a reason the registration API cannot see.
 
 ```ts
 server.sendToolListChanged();
@@ -63,7 +63,7 @@ notifications/tools/list_changed
 
 ### Advertise the `listChanged` capability
 
-`McpServer` advertised `tools: { listChanged: true }` the moment you registered a tool, and does the same for prompts and resources. Only the [low-level `Server`](../ts-advanced/low-level-server.md) needs the capability declared up front.
+`McpServer` advertised `tools: { listChanged: true }` the moment you registered a tool, and does the same for prompts and resources. Only the [low-level `Server`](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/advanced/low-level-server.md) needs the capability declared up front.
 
 ```ts
 const lowLevel = new Server({ name: 'jobs', version: '1.0.0' }, { capabilities: { tools: { listChanged: true } } });

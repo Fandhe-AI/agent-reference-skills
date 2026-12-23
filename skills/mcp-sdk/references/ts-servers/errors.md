@@ -39,7 +39,7 @@ server.registerTool(
 );
 ```
 
-Every call on this page comes from an in-memory `Client` connected to the server above — [Test a server](../ts-advanced/testing.md) shows that wiring. Call `read-note` with an id that does not exist.
+Every call on this page comes from an in-memory `Client` connected to the server above — [Test a server](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/testing.md) shows that wiring. Call `read-note` with an id that does not exist.
 
 ```ts
 const missing = await client.callTool({ name: 'read-note', arguments: { id: 'drafts' } });

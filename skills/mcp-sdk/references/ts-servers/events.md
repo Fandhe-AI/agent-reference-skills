@@ -83,7 +83,7 @@ import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 const handler = createMcpHandler(() => new McpServer({ name: 'helpdesk', version: '1.0.0' }, { extensions: [events] }));
 ```
 
-While it is constructed, each server advertises the extension and calls its `setup`, which registers the `events/*` methods (see [Extensions](../ts-advanced/extensions.md)). Push streams under every `responseMode`, `'json'` included, as `subscriptions/listen` does. On a host that buffers whole responses push cannot work: the SDK's client falls back to poll once its first push stream times out, or set `delivery: { push: false }` on the event type so clients choose poll at once.
+While it is constructed, each server advertises the extension and calls its `setup`, which registers the `events/*` methods (see [Extensions](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/advanced/extensions.md)). Push streams under every `responseMode`, `'json'` included, as `subscriptions/listen` does. On a host that buffers whole responses push cannot work: the SDK's client falls back to poll once its first push stream times out, or set `delivery: { push: false }` on the event type so clients choose poll at once.
 
 A push stream carries no SSE comment keepalive. The server sends `notifications/events/heartbeat` whenever the stream has been quiet for the granted interval, `heartbeatMs` (30 seconds by default) or a shorter one the client asks for, and the SDK's client reconnects after three intervals of silence. Keep `heartbeatMs` below your load balancer's idle timeout.
 

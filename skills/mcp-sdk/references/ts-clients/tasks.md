@@ -4,7 +4,7 @@ source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/
 
 # Tasks (extension)
 
-The [MCP Tasks extension](https://github.com/modelcontextprotocol/ext-tasks) (`io.modelcontextprotocol/tasks`) lets a server answer a tool call with a **task handle** instead of blocking: you poll `tasks/get`, answer `tasks/update`, and stop with `tasks/cancel`. `@modelcontextprotocol/client/ext/tasks` is the client side of that wire, as a [client extension](../ts-advanced/extensions.md). The server side is [Tasks (extension)](../ts-servers/tasks.md).
+The [MCP Tasks extension](https://github.com/modelcontextprotocol/ext-tasks) (`io.modelcontextprotocol/tasks`) lets a server answer a tool call with a **task handle** instead of blocking: you poll `tasks/get`, answer `tasks/update`, and stop with `tasks/cancel`. `@modelcontextprotocol/client/ext/tasks` is the client side of that wire, as a [client extension](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/advanced/extensions.md). The server side is [Tasks (extension)](../ts-servers/tasks.md).
 
 ## Signature / Usage
 

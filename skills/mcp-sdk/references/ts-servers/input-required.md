@@ -44,7 +44,7 @@ The first round converts `confirmationSchema` to MCP's restricted elicitation JS
 
 The restricted wire schema is a flat object of primitive properties, so only schemas that convert to that shape are accepted: strings (including the `email`, `uri`, `date`, and `date-time` formats — `z.email()`, `z.iso.date()`, and friends), numbers and their inclusive bounds (`.min()`/`.max()`; exclusive bounds like `.positive()` or `.gt()` do not convert), booleans, enums (`z.enum` or `z.literal(['a', 'b'])` — a union of literals does not convert), multi-select enum arrays, `.optional()`, and `.default()`. Anything the wire cannot express — nested objects, `.regex()` patterns, customized zod format patterns (`z.email({ pattern })`) — throws a `TypeError` when the request is built, before anything is sent. For non-zod libraries a pattern accompanying a supported format is treated as the library's own format regex and dropped from the wire. Constraints the wire cannot advertise at all (refinements, transforms) still hold on re-entry, because `acceptedContent` validates with the original schema.
 
-Every call on this page comes from an in-memory `Client` with an `elicitation/create` handler — [Test a server](../ts-advanced/testing.md) shows that wiring. Calling `deploy` once produces both rounds:
+Every call on this page comes from an in-memory `Client` with an `elicitation/create` handler — [Test a server](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/testing.md) shows that wiring. Calling `deploy` once produces both rounds:
 
 ```
 [client] elicitation/create → Deploy to prod?

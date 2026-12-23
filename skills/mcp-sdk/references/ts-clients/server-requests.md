@@ -24,7 +24,7 @@ const client = new Client(
 );
 ```
 
-Every result quoted on this page comes from this client connected over an in-memory transport pair to a server whose tools elicit input and request sampling. [Test a server](../ts-advanced/testing.md) shows that wiring; [Elicitation](../ts-servers/elicitation.md) and [Sampling](../ts-servers/sampling.md) show the server side.
+Every result quoted on this page comes from this client connected over an in-memory transport pair to a server whose tools elicit input and request sampling. [Test a server](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/testing.md) shows that wiring; [Elicitation](../ts-servers/elicitation.md) and [Sampling](../ts-servers/sampling.md) show the server side.
 
 ### Handle an elicitation request
 
