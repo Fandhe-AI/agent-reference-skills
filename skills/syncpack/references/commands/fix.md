@@ -55,6 +55,7 @@ syncpack fix --reporter json
 - Quote special characters (`!`, `{`, `}`, `*`) to prevent shell interpretation
 - Package discovery order: `--source` flag → config file `source` setting → `packages` in `pnpm-workspace.yaml` for pnpm, otherwise `workspaces` in `package.json` → Lerna → defaults (`package.json` and `packages/*/package.json`); see [source](../config/source.md)
 - Since 15.3.4: `fix` deletes a dependency matched by a Banned version group from `overrides` in `pnpm-workspace.yaml` as well as from package.json files and catalogs; files syncpack rewrites keep their line endings (a file mixing them is rewritten with the most common ending, LF on a tie); if a file cannot be written the others are still written, every failed path is listed and the exit code is `1`
+- Exception to the above: catalog files are written before `package.json` files, so a catalog file which cannot be written leaves every `package.json` untouched (15.6.0)
 - Source: https://syncpack.dev/command/fix/ and https://syncpack.dev/guide/whats-new/ (tag `15.6.0`, retrieved 2026-12-23)
 - A [scoped override](../reference/dependency-types.md#pnpm-override-keys) is only included by a `--dependencies` pattern that matches its key, such as `qar@1>zoo` or `**>zoo`: `--dependencies zoo` leaves out `qar@1>zoo`, and a query which only excludes, such as `'!zoo'`, leaves out every scoped override. Without `--dependencies`, every instance is included (15.6.0)
 - `--reporter json` output includes a `key` field (added in 15.6.0), see [json](./json.md)

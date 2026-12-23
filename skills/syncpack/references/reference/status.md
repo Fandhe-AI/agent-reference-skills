@@ -17,11 +17,11 @@ Dependencies that comply with configuration rules. No action required.
 | `IsIdenticalToPin` | Dependency version is valid and matches the pinned version specified in its version group |
 | `IsIdenticalToSnapTarget` | Dependency version is valid and matches the version defined in its snap target source package |
 | `IsIgnored` | Dependency is excluded from version validation and synchronization checks |
+| `IsLocalAndValid` | Local package has a valid semver version number in its package.json |
+| `IsNonSemverButIdentical` | Non-semver dependency is valid because all instances use identical version specifiers |
 | `IsOverrideReference` | Override whose value `$name` refers to the version declared in the root `package.json`, which is left out of version mismatch checks |
 | `IsOverrideRemoval` | pnpm override whose value `"-"` removes the dependency, which is left out of version mismatch checks |
 | `IsScopedOverride` | npm override, pnpm override or Yarn resolution which applies only to some of its dependents, so is left out of version mismatch checks |
-| `IsLocalAndValid` | Local package has a valid semver version number in its package.json |
-| `IsNonSemverButIdentical` | Non-semver dependency is valid because all instances use identical version specifiers |
 | `MatchesSemverGroup` | Dependency's semver range matches its semver group; version number is not checked |
 | `SatisfiesHighestOrLowestSemver` | Dependency version is valid and satisfies the highest or lowest semver range in its group |
 | `SatisfiesLocal` | Dependency version is valid and satisfies the version range defined in its local workspace package |

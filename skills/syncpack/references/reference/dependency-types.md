@@ -191,6 +191,7 @@ Dependency types serve as filters in three configuration contexts:
 - Override key handling was added in 15.6.0; before, an override key was its own dependency and nested npm overrides were ignored
 - "`syncpack fix` does not overwrite either" is conditional: the official [IsOverrideRemoval](https://syncpack.dev/status/is-override-removal/) and [IsOverrideReference](https://syncpack.dev/status/is-override-reference/) pages (tag `15.6.0`) say that pinned, banned and ignored version groups still apply: a pinned group overwrites the value, a banned group removes the instance and an ignored group ignores it
 - Source: https://syncpack.dev/reference/dependency-types/ (tag `15.6.0`, retrieved 2026-12-23)
+- Source for [Selecting Scoped Overrides](#selecting-scoped-overrides): https://github.com/JamieMason/syncpack/blob/15.6.0/site/src/_partials/group-config/dependencies.mdx (tag `15.6.0`, retrieved 2026-12-23)
 
 ## Related
 

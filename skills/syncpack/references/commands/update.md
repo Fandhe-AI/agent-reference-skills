@@ -102,6 +102,7 @@ syncpack update --dependencies '@aws-sdk/**'
 - Quote special characters in glob patterns to prevent shell interpretation
 - `update` makes no registry request for a dependency named like a package in your monorepo (even a third-party package sharing that name; packages excluded by `--source` are not loaded so are not known to be local; the root package.json is always loaded; a dependency group alias is skipped when any package it groups is local), nor for a dependency every instance of which is matched by an `isIgnored` update group (since 15.3.4)
 - When `fix`, `format` or `update` cannot write a file, the other files are still written, every failed path is listed and the exit code is `1`
+- Exception to the above: catalog files are written before `package.json` files, so a catalog file which cannot be written leaves every `package.json` untouched (15.6.0; see [What's New](https://syncpack.dev/guide/whats-new/))
 - Package discovery order: `--source` flag → config file → `packages` in `pnpm-workspace.yaml` for pnpm, otherwise `workspaces` in `package.json` → Lerna → defaults; see [source](../config/source.md)
 - A [scoped override](../reference/dependency-types.md#pnpm-override-keys) is only included by a `--dependencies` pattern that matches its key, such as `qar@1>zoo` or `**>zoo`: `--dependencies zoo` leaves out `qar@1>zoo`, and a query which only excludes, such as `'!zoo'`, leaves out every scoped override. Without `--dependencies`, every instance is included (15.6.0)
 

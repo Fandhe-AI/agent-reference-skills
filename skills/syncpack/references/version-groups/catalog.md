@@ -56,7 +56,7 @@ Syncpack automatically:
 - Flags dependencies using literal version specifiers instead of catalog references
 - Replaces mismatched versions with appropriate `catalog:` pointers during `fix`
 - Inserts missing dependencies into the catalog
-- Creates implicit default catalogs for pnpm, Bun and Yarn (4.10.0 or later) projects
+- Creates the default catalog when none exists: the implicit `default` catalog, as `catalog`, for pnpm and Bun; the top-level `catalog` in `.yarnrc.yml` for Yarn (4.10.0 or later)
 
 ## Status Codes
 
