@@ -42,6 +42,7 @@ SYNOPSIS
 ## Notes
 
 - The alpha / beta commands on this page have GA versions; the help text and EXAMPLES of the GA commands (including their runnable forms) are on [scc-findings-1.md](./scc-findings-1.md).
+- `gcloud alpha scc findings update-marks` run without `--security-marks` and `--update-mask` replaces the marks with an empty set and deletes all existing security marks of the finding. To change only the mark `KEY`, pass both `--security-marks="KEY=VALUE"` and `--update-mask="marks.KEY"` (compare the `gcloud scc assets update-marks` examples in [scc-assets.md](./scc-assets.md)).
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
