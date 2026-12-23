@@ -29,15 +29,15 @@ srt claude
 | Dev container | Full development environment | Yes | Medium |
 | Custom container | Full development environment | Yes | Medium–high |
 | Virtual machine | Full operating system | No | High |
-| Cloud sessions | By default, shell commands and file edits in a VM hosted by Anthropic | No | None (needs a Claude subscription; a connected GitHub account is not required when launched with `claude --cloud`) |
+| Cloud sessions | By default, shell commands and file edits in a VM hosted by Anthropic | No | None (needs a Claude subscription; a connected GitHub account to clone a GitHub repository, unless `claude --cloud` bundles and uploads your local repository) |
 
 | Goal | Start with |
 |---|---|
-| Reduce prompts on your own machine | Sandboxed Bash tool via `/sandbox` |
+| Reduce permission prompts outside auto mode on your own machine | Sandboxed Bash tool in auto-allow mode, configured with `/sandbox` (the default mode, with regular permissions, still asks) |
 | Unattended work with `--dangerously-skip-permissions` / auto mode | Dev container, any container/VM, or the sandbox runtime |
 | Isolate MCP servers and hooks too, without Docker | Sandbox runtime |
 | Standardize across a team | Dev container committed to the repo |
-| No local setup device | Cloud session (needs a Claude subscription and a connected GitHub account) |
+| No local setup device | Cloud session (needs a Claude subscription, and a connected GitHub account to clone a GitHub repository) |
 | Require isolation for every developer in your organization | Enforce isolation across an organization (built-in Bash sandbox via managed settings; dev containers / custom containers / VMs need device management or software allowlisting) |
 | Native Windows host | A container or VM, or run the Bash sandbox inside WSL2 |
 

@@ -25,6 +25,8 @@ EOF
 | Symptom | Fix |
 | --- | --- |
 | `CONNECT tunnel failed, response 403`, `Connection blocked by network allowlist` | Add the host to `sandbox.network.allowedDomains`; for `host is on the deny list` remove it from `deniedDomains` or the `WebFetch` deny rule; `only managed settings can add it` needs an admin |
+| `not in this command's allowed_domains` | In auto mode, ask Claude to rerun the command with the host in the command's `allowed_domains` parameter |
+| `For AWS STS and IAM the sandbox signs only GetCallerIdentity, because other calls can return credentials it cannot mask` | Add the STS or IAM host named in the message to `injectHosts` on the access key ID's `sandbox.credentials.envVars` entry. The list replaces the default of every allowed host, so include the other hosts the key needs, such as `*.amazonaws.com`. If managed settings mask the key ID, an admin adds the host |
 | Git over SSH fails, `Permission denied (publickey)` | Allow the host with no port; check the corporate proxy permits port 22; add the key and `~/.ssh/config` to `filesystem.allowRead` (any sandboxed command can then read that key); use a key file (the agent socket is blocked). If it still fails, remove those `allowRead` entries, then switch to HTTPS or exclude `git fetch *` etc. (excluded git commands can reach any host) |
 | `ssh`, `dig`, database clients can't reach an allowed host | They ignore the proxy: add the command to `excludedCommands` |
 | Can't reach a server on localhost | macOS: `sandbox.network.allowLocalBinding: true` (opens every localhost port to sandboxed commands); Linux/WSL2: exclude the command |
@@ -32,6 +34,7 @@ EOF
 | `gh`, `gcloud`, `terraform` fail TLS verification on macOS | Exclude them (`enableWeakerNetworkIsolation` exists for custom TLS proxies, but can let data leave) |
 | `aws`, `vault` report missing credentials | The location is hidden by default: add it to `filesystem.allowRead` (any sandboxed command can then read it), or exclude the command |
 | `gcloud`, `az` report missing credentials | Add the commands you need, such as `gcloud projects list` or `az account show`, to `excludedCommands` (they run with your full access) |
+| `No private key found` (commits signed with an SSH key file) | Add the private key file to `filesystem.allowRead` (any sandboxed command can then read it) |
 | `gpg: signing failed: No secret key` | Commit in your own terminal or approve an unsandboxed retry |
 | `jest` hangs | Run `jest --no-watchman` |
 | `docker` commands fail | Add a narrow pattern such as `docker compose *` to `excludedCommands` |
@@ -49,13 +52,13 @@ EOF
 | `sandbox required but unavailable` | Fix the reason; on native Windows or WSL1 use WSL2 |
 | `Sandbox is required` | Fix the reason after `but failed to initialize:` or `stopped being available in this session:`, then restart |
 | `Sandboxing is disabled for the rest of this session` | Restart Claude Code |
-| `Sandbox settings can't be changed here` | A key is set in managed settings or `--settings`; check **Setting sources** in `/status` |
+| `Sandbox settings can't be changed here`, `Sandbox settings are overridden by a higher-priority configuration` | A key is set in managed settings or `--settings`; check **Setting sources** in `/status` |
 | `Sandboxing needs WSL2` | `wsl --set-version <distribution> 2` |
 | `Sandbox settings not changed` | Fix the JSON in `.claude/settings.local.json`, or restart in a writable folder |
 
 ## Notes
 
-- Excluded commands run with your access to files and hosts, so keep patterns narrow.
+- Excluded commands run with your access to files and hosts, so keep patterns narrow. Have Claude omit `cd` (and `git -C`) from them, because it can keep the command sandboxed; an `aws` command with `--profile` or an `AWS_PROFILE=` prefix also stays sandboxed under an `aws *` pattern.
 - If your organization requires sandboxing, save fixes in `~/.claude/settings.json`; a project's `.claude` settings can be ignored, and locked keys need an admin.
 - Startup and mid-session failure: without `failIfUnavailable`, a sandbox that fails to start leaves commands unsandboxed. After `Sandboxing is disabled for the rest of this session`, Claude Code has refused that command and turned sandboxing off, and later commands run unsandboxed. With `failIfUnavailable`, sandboxed commands are refused instead.
 - A CA or TLS proxy that sandboxed tools reject: see the `sandbox.enableWeakerNetworkIsolation` setting for custom TLS proxies.

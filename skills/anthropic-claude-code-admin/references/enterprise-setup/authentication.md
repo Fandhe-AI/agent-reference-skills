@@ -13,7 +13,7 @@ claude setup-token   # generate a long-lived OAuth token for CI
 export CLAUDE_CODE_OAUTH_TOKEN=your-token
 ```
 
-Account types: Claude Pro/Max subscription, Claude for Teams/Enterprise, Claude Console, cloud providers (Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry), Claude apps gateway (corporate SSO).
+Account types: Claude Pro/Max/Ultra subscription, Claude for Teams/Enterprise, Claude Console, cloud providers (Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry), Claude apps gateway (corporate SSO).
 
 ## Options / Props
 

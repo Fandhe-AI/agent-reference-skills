@@ -42,6 +42,22 @@ Playbook:
 | Team skills library | Shared CLAUDE.md with test commands and three conventions |
 | Hackathon | Two hours with one team; every project checks its own work |
 
+When it stalls:
+
+| Problem | What to do |
+| --- | --- |
+| People ignore my nudges | Send two specific nudges instead of ten generic ones: name a real task and ask for ten minutes at most. Then go through someone they already trust, and let it go |
+| The channel went quiet | Post one failure of your own this week, and ask one person directly instead of broadcasting |
+| I'm the only one posting | Tag one person a week with a specific ask; offer to help with the wording and thank them publicly |
+| People try it once and vanish | Run `/champion-kit:climb` for them, sit with them for fifteen minutes on something they have been avoiding, and check that `/init` has been run on the repo |
+| I'm drowning in DMs | Ask them to post the question, answer in the channel, and DM the link; find a second champion early |
+| My demo flopped | Practice the recovery before the next demo, and post what broke and how you recovered |
+| My lead wants proof | Run `/champion-kit:maturity` and share the report; ask your admin for team totals (see Notes) |
+| Someone senior is against it | Ask "What would you need to see?", find out what they are protecting, and offer one contained demo on their terms. Don't go around them |
+| Reviewers are drowning | Ask what is worst (size, quality, or authors who can't explain their diff), move checks upstream with a `/precommit` skill and `/code-review`, and keep ownership with whoever opened the PR |
+| Someone asks what it costs | Send the costs page, agree on the question a small pilot should answer before it starts, and ask your admin about spend limits |
+| We already have a tool | Ask "What would you never hand to it?" and show that |
+
 Plugin commands (none need arguments):
 
 | Command | Purpose |

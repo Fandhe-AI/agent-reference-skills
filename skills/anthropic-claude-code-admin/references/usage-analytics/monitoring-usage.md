@@ -106,6 +106,7 @@ Repository attributes (v2.1.269+): `OTEL_METRICS_INCLUDE_REPOSITORY=true` tags m
 - `gen_ai.response.id`: the live page says it has the same value as `request_id`; the v2.1.347 changelog says it is now the message ID and is absent on failed requests. The sources disagree. The same changelog entry says `gen_ai.request.model` drops the `[1m]` tag.
 - v2.1.346 (changelog): spans add `error.type`, request settings and tool names, and failed turns have the status error, so check dashboards and alerts that count it. `OTEL_LOG_TOOL_DETAILS` also puts offered tool names on trace spans.
 - Changelog only; not on the live page as of 2026-12-23: `OTEL_LOG_SYSTEM_PROMPTS` (v2.1.346; custom and appended system prompts on trace spans, off by default), `OTEL_LOG_TOOL_NAMES` (v2.1.352; MCP, skill and plugin names without tool inputs), and `canonical_model` (v2.1.345; names a model the same way on every provider).
+- `response.model_output` on request spans (detailed beta tracing): the v2.1.354 changelog says `OTEL_LOG_ASSISTANT_RESPONSES=0` also leaves it off (unset or `1` keeps it), while the live page (2026-12-23) says it follows `OTEL_LOG_USER_PROMPTS` rather than that variable. The sources disagree.
 - Source: https://code.claude.com/docs/en/monitoring-usage.md (fetched 2026-12-10); https://code.claude.com/docs/en/changelog.md (2.1.326 / 2.1.328 / 2.1.332 / 2.1.333 / 2.1.336, fetched 2026-12-10); v2.1.345-2.1.356 items only, checked against the live page and https://code.claude.com/docs/en/changelog.md (fetched 2026-12-23)
 
 ## Related

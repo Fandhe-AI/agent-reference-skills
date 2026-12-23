@@ -10,7 +10,7 @@ Legal agreements, compliance certifications, and security-reporting information 
 # API key auth (required for Agent SDK / third-party product builders)
 export ANTHROPIC_API_KEY=sk-ant-...
 
-# OAuth sign-in (Free/Pro/Max/Team/Enterprise subscribers using Claude Code
+# OAuth sign-in (Free/Pro/Max/Ultra/Team/Enterprise subscribers using Claude Code
 # and other native Anthropic apps) — no API key needed, run:
 claude /login
 ```
