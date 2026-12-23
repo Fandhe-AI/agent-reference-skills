@@ -29,10 +29,10 @@ Source: https://www.typescriptlang.org/docs/handbook/nightly-builds.html (retrie
 
 To run the nightly editing experience for JavaScript and TypeScript, install the JavaScript and TypeScript Nightly Extension: https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.vscode-typescript-nightly
 
-You can also point VS Code at a workspace `typescript` package via `.vscode/settings.json`:
+For TypeScript 6.0 and earlier, you can also point VS Code at a workspace `typescript` package via `.vscode/settings.json`:
 
 ```json
 "typescript.tsdk": "<path to your folder>/node_modules/typescript/lib"
 ```
 
-> Note: the published `typescript@7.1.2` package has no `tsserver.js` in `lib/` (checked 2026-12-23). The page does not state how this setting behaves with 7.x.
+> Note: the official page does not limit this setting to a version. It is limited here because the published `typescript@7.1.2` package has no `lib/tsserver.js` (checked 2026-12-23). For TypeScript 7, use the extension described in "TypeScript 7 editor support" above.

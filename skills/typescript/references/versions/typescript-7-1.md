@@ -95,11 +95,8 @@ Proposed library methods now in `--lib esnext`: `Promise.allKeyed`, `Promise.all
 - **Security**: `--runExternalCode` lets content mappers, which are arbitrary executables, run during compilation. Use it only for projects and packages you trust.
 - Source imports of JavaScript files have little use so far, and many environments and tools do not support them yet.
 - With `--rewriteRelativeImportExtensions`, a dynamic path import combined with content mappers that specify `outputExtensions` and an `include` filter triggers a new error. With `--disableDynamicImportExtensionRewriting`, you are responsible for writing the correct path.
+- `lib.d.ts`: types generated for the DOM may have an impact on type-checking your codebase.
 - Performance: the announcement reports memory reductions of 26.6% to 49.2% on the projects it measured, plus build-speed optimizations.
-
-### lib.d.ts
-
-Types generated for the DOM may have an impact on type-checking your codebase.
 
 ### Stronger checks when using distributive type parameters
 

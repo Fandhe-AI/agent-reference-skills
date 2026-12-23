@@ -21,6 +21,8 @@ Adapted (not in the official docs): `rootDir` and `module` added so the config b
 }
 ```
 
+Adapted (not in the official docs): several short examples from the guide are combined into one block, with comments added and function bodies shortened; `foo` is renamed to `foo2` in the export example.
+
 ```ts
 // Node/CommonJS: var foo = require("foo");
 import foo = require("foo");
@@ -50,6 +52,7 @@ maybeList!.length; // postfix `!` asserts non-null
 - Rename `.js` to `.ts` (or `.tsx` for JSX) one file at a time; use `noEmitOnError` to stop emit on errors and `noImplicitAny`, `strictNullChecks`, `noImplicitThis` to tighten.
 - For missing declarations install `@types/<package>` (the source shows `npm install --save-dev @types/lodash`), and make sure `moduleResolution` matches your environment (such as `bundler` or `nodenext`).
 - The source says to choose a module system with `module` (such as `nodenext`, `esnext`, `preserve`, or `commonjs`). From 6.0 the default `module` is `esnext`, where `import foo = require("foo")` and `export = foo2` are not allowed; set `"module": "commonjs"` (or `nodenext`) explicitly to use them.
+- The TypeScript example combines several short examples from the source into one block.
 - The source's `tsconfig.json` has no `module` or `rootDir` setting. Without `rootDir`, TypeScript 7.1.2 reports TS5011 for this layout.
 - Source: https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html (retrieved 2026-12-23, TypeScript-Website `0f42ac7`).
 - The Gulp section of the source is intentionally not reproduced.

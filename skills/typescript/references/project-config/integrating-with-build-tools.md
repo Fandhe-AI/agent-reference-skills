@@ -14,8 +14,9 @@ Babel:
 npm install @babel/cli @babel/core @babel/preset-typescript --save-dev
 ```
 
+`.babelrc`:
+
 ```js
-// .babelrc
 {
   "presets": ["@babel/preset-typescript"]
 }
@@ -74,6 +75,8 @@ Svelte (`svelte-preprocess`; `typescript` is an optional peer dependency install
 import preprocess from 'svelte-preprocess';
 
 const config = {
+  // Consult https://github.com/sveltejs/svelte-preprocess
+  // for more information about preprocessors
   preprocess: preprocess()
 };
 
