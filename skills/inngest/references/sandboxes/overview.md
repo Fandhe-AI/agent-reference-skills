@@ -32,10 +32,11 @@ await sandbox.destroy("destroy-sandbox");
 - Example use case: an agent edits a repository and runs its tests in a Sandbox while the durable function coordinates the task.
 - Sandboxes are an execution environment for work inside a run, separate from where an Inngest app's functions are hosted. Inngest branch deploys are different: they give a Git branch its own deployment preview and event data.
 - Inngest CI (Inngest Labs) is built on Sandboxes: write CI pipelines in TypeScript and run each job on its own Sandbox.
-- Source: https://www.inngest.com/docs-markdown/sandboxes/overview (retrieved 2026-11-14)
+- Source: https://www.inngest.com/docs-markdown/sandboxes/overview (retrieved 2026-12-24)
 
 ## Related
 
+- [Troubleshooting](./troubleshooting.md)
 - [Quick start](./quick-start.md)
 - [Features overview](./features-overview.md)
 - [Base images](./base-images.md)

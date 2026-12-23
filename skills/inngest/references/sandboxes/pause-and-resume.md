@@ -1,6 +1,6 @@
 # Pause and resume
 
-Pause a Sandbox while a job waits, then resume the same environment under the same ID without rebuilding its files. While paused, Inngest releases the live runtime and restores filesystem, memory, processes, environment, resources, network identity, and remaining runtime on resume.
+Pause a Sandbox while a job waits, then resume the same environment under the same ID without rebuilding its files. While paused, Inngest releases the live runtime and restores filesystem, memory, processes, environment, resources, and network identity on resume.
 
 ## Signature / Usage
 
@@ -75,14 +75,14 @@ return result.stdout;
 
 - Sandboxes are experimental (imported from `inngest/experimental`; TypeScript SDK 4.25.0+).
 - Open beta, Pro plans and above; use `inngest@4.21.1` or newer. API and limits can change.
-- State flow: `RUNNING` -> `PAUSING` -> `PAUSED` -> `RESUMING` -> `RUNNING`. Both SDK methods wait for the stable state and return a new Sandbox object; use the object returned by `resume()` to continue. SDK objects are immutable views.
-- The beta allows one hour of active runtime per Sandbox; paused time does not consume remaining runtime. The runtime timeout requests an automatic Pause (see Limits, Runtime expiry).
+- State flow: `RUNNING` -> `PAUSED` -> `RUNNING`; while a pause or resume is in progress, the API reports the Sandbox as `STARTING`. Both SDK methods wait for the stable state and return a new Sandbox object; use the object returned by `resume()` to continue. SDK objects are immutable views.
+- Your plan sets how long a Sandbox can run, up to 24 hours. Each Resume starts a new runtime window. The runtime timeout requests an automatic Pause (see Limits, Runtime expiry).
 - Pause is a cold checkpoint: active external network connections can break; reconnect clients after resume. Commands, file operations, logs, and process operations require `RUNNING`.
 - The direct client does not make operations durable or retry them. If a wait fails, call `inngest.sandboxes.get(sandboxId)` to inspect state before retrying; keep the Sandbox ID if another request will resume it.
 - Cleanup: the final Destroy step handles the success path; for permanent failures add an `onFailure` cleanup handler or a separate cleanup function that receives the Sandbox ID. Destroy removes filesystem, processes, and retained output.
 - Pause vs snapshot: pause/resume continues one Sandbox under its original ID; a user snapshot is a reusable artifact for cloning or restoring to a point in time.
 - Pause does not coordinate your application's shutdown. The paused Sandbox remains a lifecycle resource; destroy it when done. No permanent storage guarantee for pause checkpoints; store lasting artifacts outside the Sandbox.
-- Source: https://www.inngest.com/docs-markdown/sandboxes/features/pause-and-resume (retrieved 2026-11-14)
+- Source: https://www.inngest.com/docs-markdown/sandboxes/features/pause-and-resume (retrieved 2026-12-24)
 - Source inconsistency: this page says the caller owns cleanup after a permanent failure; the Run-owned page (https://www.inngest.com/docs-markdown/sandboxes/features/run-owned, retrieved 2026-12-10) says a Sandbox owned by the run is destroyed when the run ends, whatever the outcome. Treat this page's cleanup guidance as applying to `owner: "persistent"` Sandboxes and direct-client Sandboxes. See [Run-owned Sandboxes](./run-owned.md).
 
 ## Related

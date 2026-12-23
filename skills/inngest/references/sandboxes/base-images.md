@@ -70,13 +70,15 @@ Not included: Go, Rust, Java, Bun, Deno.
 
 ### Supported sizes
 
-Fresh Sandboxes accept 1, 2, or 4 vCPU with 1, 2, or 4 GiB of memory per vCPU. `memoryMb` is in MiB.
+Fresh Sandboxes accept 1, 2, 4, 8, or 16 vCPU with 1, 2, or 4 GiB of memory per vCPU. `memoryMb` is in MiB.
 
 | `vcpu` | Allowed `memoryMb` values |
 |--------|---------------------------|
 | 1 | 1024, 2048, 4096 |
 | 2 | 2048, 4096, 8192 |
 | 4 | 4096, 8192, 16384 |
+| 8 | 8192, 16384, 32768 |
+| 16 | 16384, 32768, 65536 |
 
 ## Notes
 
@@ -90,7 +92,7 @@ Fresh Sandboxes accept 1, 2, or 4 vCPU with 1, 2, or 4 GiB of memory per vCPU. `
 - A nonzero command exit code appears in the result and does not throw an SDK error.
 - Installed packages change only that Sandbox, not the base image. They persist across pause and resume, a snapshot captures them, and destroying the Sandbox removes them. User snapshots expire; S3-backed persistent mounts for files shared across Sandboxes are planned, not in the current beta.
 - Other sizes are not available and no size profile name is accepted. Missing capacity returns `503 compute_unavailable`.
-- Source: https://www.inngest.com/docs-markdown/sandboxes/features/base-images (retrieved 2026-11-14)
+- Source: https://www.inngest.com/docs-markdown/sandboxes/features/base-images (retrieved 2026-12-24)
 
 ## Related
 
