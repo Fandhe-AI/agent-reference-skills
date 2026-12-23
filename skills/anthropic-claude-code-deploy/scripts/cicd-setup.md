@@ -90,7 +90,7 @@ claude --cloud "Add retry logic to the payment webhook handler"
 /code-review ultra
 ```
 
-`/review` is an alias of `/code-review` (v2.1.223+; before that, `/review` was a separate single-pass, read-only PR review). With no target, the review covers your branch's commits ahead of the `origin` default branch plus uncommitted changes to tracked files (a Graphite or git-town stacked branch is compared with its parent; see `code-review-local.md`). `--fix` applies findings to the working tree through your permission mode; `--comment` posts findings as inline comments on a GitHub PR, or as a single note on a GitLab MR.
+`/review` is an alias of `/code-review` (v2.1.223+; before that, `/review` was a separate single-pass, read-only PR review). With no target, the review covers your branch's commits ahead of the `origin` default branch plus uncommitted changes to tracked files (a Graphite or git-town stacked branch is compared with its parent; otherwise, on Claude Opus 5 at `medium` or `high` effort, the comparison is against the branch's upstream; see `code-review-local.md`). `--fix` applies findings to the working tree through your permission mode; `--comment` posts findings as inline comments on a GitHub PR, or as a single note on a GitLab MR.
 
 ## ローカルレビューの対象指定
 
