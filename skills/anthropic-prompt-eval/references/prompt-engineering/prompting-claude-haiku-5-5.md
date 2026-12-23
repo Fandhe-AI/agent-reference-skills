@@ -1,10 +1,10 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 / last verified: 2026-12-23 -->
 
 # Prompting Claude Haiku 5.5
 
 Prompting patterns specific to Claude Haiku 5.5: effort, search, JSON output with your own tools, early stopping, coding verification, mid-turn user messages, system prompt adherence in chatbots, reasoning in user-facing text, and refusals.
 
-Existing Claude Haiku 4.5 prompts should perform well without changes.
+Existing Claude Haiku 4.5 prompts should perform well without changes, unless they ask the model to write its reasoning in the response (see "Safeguard refusals").
 
 ## Signature / Usage
 
@@ -16,14 +16,14 @@ The current date is {{current_date}}.
 
 ## Use effort to control thinking
 
-Effort replaces the Haiku 4.5 thinking budget (`budget_tokens`); Haiku 5.5 is the first Haiku model with effort levels.
+Effort replaces the Haiku 4.5 thinking budget, so there is no effort setting to carry over; on Claude Haiku 5.5 a request that sets `budget_tokens` returns a 400 error.
 
 | Level | Guidance |
 | --- | --- |
 | `low` | Cheapest and fastest; chat, short tool tasks, simple high-volume requests. In long agent prompts more likely to skip a search, stop early, or skip a check |
 | `medium` | Default; start here for most work including agentic coding |
 | `high` | Knowledge work, longer agent tasks, strict instruction following |
-| `xhigh` / `max` | Only where a quality gain on your evals justifies cost; also compare against Claude Sonnet 5.5 |
+| `xhigh` / `max` | Only where a quality gain on your evals justifies cost; thinking and replies get much longer, so also run your evals on Claude Sonnet 5.6 and compare performance, cost, and speed |
 
 - Thinking is on by default and counts toward `max_tokens` (up to 128,000). A `max_tokens` sized for Haiku 4.5 without thinking can cut the reply off.
 - For less thinking, lower effort. Telling the model in the prompt to answer directly didn't stop it from thinking. `thinking: {"type": "disabled"}` works at `low`, `medium`, `high` only; at `xhigh` / `max` it returns 400.
@@ -35,7 +35,7 @@ Effort replaces the Haiku 4.5 thinking budget (`budget_tokens`); Haiku 5.5 is th
 Give Claude Haiku 5.5 today's date with a search tool. Render the date once at conversation start and send the same `system` and `tools` on every later request; on a later day, give the new date in the newest turn. If it needs an extra nudge to search (most at `low` effort and with long system prompts), add directly after the date:
 
 ```text
-Your training data ends well before today's date. Records, office holders, prices, versions, rules and anything "latest" may have changed since then, so search for those before you answer, even when you feel sure. Facts that can't change need no search. When the answer depends on where the user is, put the user's country or region in the search query.
+Your training data ends well before today's date. Records, office holders, prices, versions, rules, and anything "latest" may have changed since then, so search for those before you answer, even when you feel sure. Facts that can't change need no search. When the answer depends on where the user is, put the user's country or region in the search query.
 ```
 
 - Raised the search rate on changed-answer questions; on prompts needing no search it added searches in only 0-3 percent of tries.
@@ -66,7 +66,7 @@ Raising effort also helps: without the text, `low` to `medium` roughly halved ea
 At `low` / `medium` effort the model sometimes reports a change done without a check. Add to the system prompt:
 
 ```text
-When you change code that can be run, built, or type-checked, run a real check that exercises the change before reporting it done: the project's tests, type-checker, or build, or the changed command itself. A syntax-only check, or a check command that failed to start, does not count; if all that is missing is the project's declared dependencies, install them with its own package manager and lockfile (e.g. npm install, pip install -r requirements.txt), never via sudo or the system package manager, unless told not to. Only if no real check can run here, say which one you did not run and why instead of reporting the change as done.
+When you change code that can be run, built, or type-checked, run a real check that exercises the change before reporting it done: the project's tests, type-checker, or build, or the changed command itself. A syntax-only check, or a check command that failed to start, does not count; if all that is missing is the project's declared dependencies, install them with its own package manager and lockfile (for example, npm install or pip install -r requirements.txt), never through sudo or the system package manager, unless told not to. Only if no real check can run here, say which one you did not run and why instead of reporting the change as done.
 ```
 
 More checking and better performance, at the cost of more tokens.
@@ -100,17 +100,22 @@ Safety classifiers can decline a request: `stop_reason: "refusal"` with `stop_de
 | Category | Meaning |
 | --- | --- |
 | `cyber` | Could enable cyber harm (malware, exploit development). Finding vulnerabilities in source code is allowed; high-risk dual-use work isn't; benign work can also trigger it. Legitimate blocked work: apply to the Cyber Verification Program |
-| `frontier_llm` | Could assist development of competing AI models |
+| `frontier_llm` | Might involve work that could speed up frontier AI development |
 | `bio` | Could enable biological harm (dangerous lab methods); everyday health and educational questions unaffected. Blocked life sciences work: Life Sciences Verification Program |
+| `reasoning_extraction` | Asks the model to reproduce its internal reasoning in the response text |
 | `general_harms` | Another usage-policy area; benign work can also trigger it |
+
+A refusal can arrive before any output or after partial output, with or without streaming. Prompts, skills, and tool descriptions that ask the model to write its thinking or reasoning in the response might be declined with `reasoning_extraction`: change the prompt rather than retry. `thinking` blocks are empty by default; to read a summary of the reasoning set `thinking: {"type": "adaptive", "display": "summarized"}`.
 
 ## Notes
 
 - Add suggested system prompt text to new conversations only: sending thinking blocks back after `system` changed can return a 400, so a stored conversation resumed with a new system prompt can fail. To change instructions mid-conversation, put them in the newest turn, or append a system message (Claude API, Amazon Bedrock, Google Cloud).
 - Refusals are new compared to Haiku 4.5. Haiku 5.5 has no server-side fallback (beta); handle `stop_reason: "refusal"` in your client. Resending the same request usually returns another refusal.
 - Breaking API changes from Haiku 4.5 are in the model migration guide, not on this page; effort / structured outputs / `tool_choice` API details are an anthropic-api-core topic.
+- Source: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5> (retrieved 2026-12-23).
 
 ## Related
 
 - [claude-prompting-best-practices](./claude-prompting-best-practices.md)
+- [prompting-claude-sonnet-5-6](./prompting-claude-sonnet-5-6.md)
 - [prompting-claude-sonnet-5-5](./prompting-claude-sonnet-5-5.md)
