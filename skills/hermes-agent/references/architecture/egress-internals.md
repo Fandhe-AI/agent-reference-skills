@@ -85,10 +85,6 @@ scripts/run_tests.sh tests/agent/test_iron_proxy.py tests/hermes_cli/test_iron_p
 HERMES_RUN_E2E=1 scripts/run_tests.sh tests/agent/test_iron_proxy_e2e.py
 ```
 
-### v1.0.8 additions
-
-- Liveness probes use the configured bind host (`proxy.tunnel_listen`). With `enforce_on_docker: true`, a `docker_env` override of an egress-controlling variable (`HTTPS_PROXY`, `SSL_CERT_FILE`, `NODE_EXTRA_CA_CERTS`, ...) or of a mapped real credential name raises `RuntimeError` before the container starts; `docker_forward_env` and `docker_extra_args` follow the same rule.
-
 ## Related
 
 - [Tools Runtime](./tools-runtime.md)
