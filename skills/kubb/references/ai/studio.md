@@ -12,13 +12,13 @@ The connector is a remote [Model Context Protocol](https://modelcontextprotocol.
 
 ### Add the connector
 
-##### Claude
+#### Claude
 
 - Open Settings, then Connectors.
 - Select Add custom connector.
 - Enter the URL `https://mcp.kubb.studio/mcp`. Leave the client ID and secret empty.
 
-##### Claude Code
+#### Claude Code
 
 Run this in your terminal, then run `/mcp` in Claude Code to sign in:
 
@@ -26,14 +26,14 @@ Run this in your terminal, then run `/mcp` in Claude Code to sign in:
 claude mcp add --transport http kubb-studio https://mcp.kubb.studio/mcp
 ```
 
-##### ChatGPT
+#### ChatGPT
 
 - Open Plugins, select the plus button, then Add custom MCP server.
 - Name it Kubb Studio, enter the URL `https://mcp.kubb.studio/mcp`, and choose OAuth. Leave the client ID and secret empty.
 
 Whether you can add a custom server depends on your ChatGPT account and workspace settings.
 
-##### Codex
+#### Codex
 
 Run these in your terminal, then use `/mcp` in the Codex CLI to check the connection:
 
@@ -42,7 +42,7 @@ codex mcp add kubb-studio --url https://mcp.kubb.studio/mcp
 codex mcp login kubb-studio
 ```
 
-##### Other clients
+#### Other clients
 
 Add `https://mcp.kubb.studio/mcp` as a remote MCP server over Streamable HTTP. The client needs OAuth 2.1 with a client metadata document or dynamic client registration.
 

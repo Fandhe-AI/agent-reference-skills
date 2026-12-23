@@ -159,7 +159,7 @@ For failures in AI agents or CI, the plain output prints `at:` / `why:` / `fix:`
 - Source: https://kubb.dev/docs/5.x/introduction/installation (docs/5.x/introduction/installation.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): The 5.40.0 docs also have no dedicated troubleshooting page. The `kubb generate --debug` section was changed to `--reporter file`, and config file discovery was aligned with the official configuration page (variants such as `.kubbrc.ts`, and `.config/` / `configs/`). `kubb validate` prints the line and column of the problem (5.32.0, #4896). Invalid flags and arguments give exit code 2 (5.33.0, #4905). (superseded in 5.41.6, which removed `--reporter`)
 - Not confirmed in the official docs: `@kubb/plugin-oas` in the "plugin not found" section above does not exist in 5.x (see the v5 changes above), so the corresponding `npm install --save-dev @kubb/plugin-oas` is not used in 5.x. The "performance problems" section (narrowing with `include`, `NODE_OPTIONS`) comes from the old version of the page and is not in the official 5.40.0 page.
-- v5 changes that affect items above: `@kubb/plugin-oas` no longer exists (`defineConfig` supplies `adapterOas()`); `output.barrelType` is replaced by `barrel: { type, nested }`; `--debug` is replaced by `--log-level verbose` (see [migration-guide.md](../guides/migration-guide.md)). The `.kubb` debug-log guidance below is kept from the previous version
+- v5 changes that affect items above: `@kubb/plugin-oas` no longer exists (`defineConfig` supplies `adapterOas()`); `output.barrelType` is replaced by `barrel: { type, nested }`; `--debug` is replaced by `--log-level verbose` (see [migration-guide.md](../guides/migration-guide.md))
 
 ## Related
 

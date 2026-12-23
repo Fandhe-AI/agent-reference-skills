@@ -4,9 +4,9 @@ description: >
   Kubb v5 (OpenAPI / Swagger コードジェネレーター, kubb 5.42)。
   kubb.config.ts、plugin-ts v6 TypeScript 型、plugin-client、Fetch / Axios / SWR / React Query
   クライアント (ValidationError・SSE streaming)、TanStack Query・Zod・Faker・MSW 生成。
-  CLI (search / list / self-update 削除・remove)、kubb add レジストリ、openapi-import、Kubb Studio、
-  Kit (kubb/kit)、parser-ts / parser-md、adapter-oas、diagnostics、モノレポ対応。
-  TanStack Query は tanstack-query。
+  CLI (remove、旧 search / list / self-update)、kubb add レジストリ、openapi-import、Kubb Studio、
+  Kit (kubb/kit)、parser-ts / parser-md、adapter-oas、diagnostics、モノレポ。
+  TanStack Query 本体は tanstack-query。
 user-invocable: false
 ---
 
@@ -20,8 +20,8 @@ Kubb（kubb.dev）の `/docs/5.x` と `/extensions/kubb-labs/*` のドキュメ�
 追従状況（2026-12-23 時点）:
 
 - **5.42.0 に追従済み**: `commands/` の add / generate / remove / studio / update / validate、`helpers/cli.md`、`ai/studio.md` と `reference/permissions.md`（出典は版 pin の無い kubb.studio）、`scripts/` の cli / generate / mcp。
-- **一部のみ反映（各ページの Notes の "Partial update" 参照）**: `reference/` の diagnostics / deprecations / configuration、`kit/` の hooks / ast / manifest、`plugins/core.md`、`guides/migration-guide.md`、`ai/overview.md`、`getting-started/` の installation / troubleshooting。`reference/registry.md` は削除コマンドの記述のみ修正。
-- **5.40.0 のまま**: 上記以外の `references/`（`commands/init.md`、`adapters/adapter-oas.md`、`integrations/`、`reference/github-actions.md`、`reference/kit-api.md` を含む）とプラグイン関連ページ。`integrations/` の studio / ci / github-actions と `reference/github-actions.md` の公式ページは kubb.studio へ移転済み。`integrations/studio.md` の「旧 `--allow-*` フラグは引き続き動く」は古い記述（5.41.6 で削除）。
+- **一部のみ反映（各ページの Notes の "Partial update" 参照）**: `reference/` の diagnostics / deprecations / configuration、`kit/` の hooks / ast / manifest、`plugins/core.md`、`guides/migration-guide.md`、`ai/overview.md`、`getting-started/` の installation / troubleshooting、`integrations/overview.md`、`helpers/unplugin.md`、`reference/kit-api.md`。`reference/registry.md` は削除コマンドの記述のみ修正。
+- **5.40.0 のまま**: 上記以外の `references/`（`commands/init.md`、`adapters/adapter-oas.md`、`integrations/` の overview 以外、`reference/github-actions.md` を含む）とプラグイン関連ページ。`integrations/` の studio / ci / github-actions と `reference/github-actions.md` の公式ページは kubb.studio へ移転済み。`integrations/studio.md` の「旧 `--allow-*` フラグは引き続き動く」は古い記述（5.41.6 で削除）。
 
 **未追従 / 未収録**:
 

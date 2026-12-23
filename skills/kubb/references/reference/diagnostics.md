@@ -13,7 +13,7 @@
     ↳ Learn more  kubb.dev/docs/5.x/reference/diagnostics#kubb-ref-not-found
 ```
 
-In an interactive terminal, this Terminal format is used. When CI, a pipe, or an AI coding agent reads the output, the Plain format (the plain output of `kubb generate`) is used, which prints labeled plain lines including the cause (`why:`) and the fix (`fix:`). Issues that come from a plugin carry the plugin name in square brackets after the code. On a crash, `caused by:` and the first `stack:` frame are added. The exit code is 1 (2 with `--check`). 
+In an interactive terminal, this Terminal format is used. When CI, a pipe, or an AI coding agent reads the output, the Plain format (the plain output of `kubb generate`) is used, which prints labeled plain lines including the cause (`why:`) and the fix (`fix:`). Issues that come from a plugin carry the plugin name in square brackets after the code. On a crash, `caused by:` and the first `stack:` frame are added. The exit code is 1 (2 with `--check`).
 
 ```text
 ✗ kubb generate failed · 1 error · 202ms
@@ -116,12 +116,12 @@ Warning / info codes can be hidden by listing them in the config `diagnostics.ig
 |--------|-----------|
 | `KUBB_DEPRECATED` | 参照先のスキーマ・operation が `deprecated`。可能なら移行。生成は変わらず、通知は毎回出うる |
 | `KUBB_PERFORMANCE` | プラグインの経過時間（ビルド中にプラグインごとに 1 つ）。ターミナル診断としては表示されない。`kubb generate --verbose` でタイミングを確認。合計は生成時間で、config 読み込み・format・lint・post-generate は含まない |
-| `KUBB_PLUGIN_INFO` | プラグインが `ctx.info` で情報メッセージを報告。対応不要。サマリーと JSON レポートに現れる |
+| `KUBB_PLUGIN_INFO` | プラグインが `ctx.info` で情報メッセージを報告。対応不要。サマリーに現れる |
 | `KUBB_UPDATE_AVAILABLE` | npm has a newer Kubb. Update the `kubb` package with your package manager, then run [`kubb update`](../commands/update.md). At most once every 24 hours Kubb checks npm and caches the answer in `KUBB_HOME` (default `~/.kubb`). `kubb generate` reports this code; other commands, `kubb --version` and `kubb --help` print `Update available: v5.14.2 → v5.34.0. Update the kubb package, then run kubb update.` to stderr. CI skips the check; the line stays off when stderr is not a terminal, for an AI agent, and with `--json` |
 
 ## Notes
 
-- Partial update (5.40 → 5.42, retrieved 2026-12-23): only the parts named here follow kubb@5.42.0; the rest of the page is as retrieved at the version in its Source line. `KUBB_INFERRED_TYPE` (5.41.5, #5000), `KUBB_UPDATE_AVAILABLE`, `KUBB_STUDIO_REFUSED`, and the crash-report advice were updated from kubb@5.42.0 `docs/5.x/reference/diagnostics.md`. The `--reporter json` report section was removed with reporters (5.41.6, #5012).
+- Partial update (5.40 → 5.42, retrieved 2026-12-23): only the parts named here follow kubb@5.42.0; the rest of the page is as retrieved at the version in its Source line. `KUBB_INFERRED_TYPE` (5.41.5, #5000), `KUBB_UPDATE_AVAILABLE`, `KUBB_STUDIO_REFUSED`, `KUBB_PLUGIN_INFO`, and the crash-report advice were updated from kubb@5.42.0 `docs/5.x/reference/diagnostics.md`. The `--reporter json` report section was removed with reporters (5.41.6, #5012).
 - Source: https://kubb.dev/docs/5.x/reference/diagnostics (docs/5.x/reference/diagnostics.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): New codes `KUBB_ACCESS_REFUSED` (`security` option, 5.29.0, #4842), `KUBB_INVALID_CONFIG` (5.29.0, #4832), `KUBB_DUPLICATE_OPERATION_ID` (5.25.1, #4771), `KUBB_SHARED_FILE_MISMATCH` / `KUBB_OUTPUT_PASSES_SKIPPED` / `KUBB_OUTSIDE_OUTPUT` (5.25.1, #4774, #4778), `KUBB_MOVED_TO_KIT` (5.23.2, #4698), `KUBB_RENDER_FAILED` (5.29.0, #4834). `KUBB_CONFIG_*` / `KUBB_INSECURE_URL` / `KUBB_INVALID_ARGUMENT` (exit code 2, 5.33.0, #4905) / `KUBB_MODULE_NOT_FOUND` / `KUBB_REGISTRY_FAILED` / `KUBB_STUDIO_*` (`KUBB_STUDIO_REFUSED` is 5.28.5, #4824) come from the docs diff 5.20 → 5.40 and the `diagnosticCatalog` of `@kubb/core` 5.40.0 (including some with no individual introduction record in the changelog)
 - Migration (5.20 → 5.40): The default of `validate` in `@kubb/adapter-oas` became `false` (5.29.3, #4856). `KUBB_INVALID_SPEC` is reported only with `validate: true`, and `kubb validate` also checks 3.2 documents (5.29.0, #4833). `kubb studio --allow-file-refs` was removed and replaced by `security` (5.29.0, #4842). The sandbox / global agent kinds were removed (5.29.4, #4862). The Studio agent was renamed to runner (5.34.0, #4918)
