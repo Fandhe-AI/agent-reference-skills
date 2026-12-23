@@ -202,27 +202,24 @@ export default Plugin.define({
 })
 ```
 
-A [GUI plugin](https://opencode.ai/docs/build/plugins/gui/) reads the client of the desktop app's own server from `ctx.client`:
+A [GUI plugin](https://opencode.ai/docs/build/plugins/gui/) calls the RPC by its id through the `Server` service. The call needs the `server-rpc` capability, or `server-write` which includes it.
 
-```tsx title="src/gui.tsx"
-import { Command, Plugin } from "@opencode/plugin/gui"
-import { Acme } from "opencode-acme-plugin/rpc"
+```js title="gui/init.js"
+const plugin = require("@opencode/plugin")
 
-export default Plugin.define({
-  setup(ctx) {
-    ctx.add(Command, {
-      id: "search",
-      title: "Search Acme",
-      run: async () => {
-        const result = await ctx.client.rpc(Acme).search({ query: "hello" })
-        console.log(result)
-      },
-    })
-  },
+module.exports = plugin.defineWindow((ctx) => {
+  const Server = ctx.GetService("Server")
+
+  ctx.AddCommand({
+    id: "search",
+    title: "Search Acme",
+    run: async () => {
+      const res = await Server.RpcAsync("acme", "search", { query: "hello" })
+      if (res.ok) console.log(res.json)
+    },
+  })
 })
 ```
-
-Read `ctx.client` where you call it: it changes after the server restarts. While the server is unreachable, every call rejects.
 
 #### Subscribe
 
@@ -258,6 +255,7 @@ External clients receive events from every location, so check `event.location` w
 - Error names beginning with `rpc.` are reserved by OpenCode.
 - Event subscriptions are live only; disconnected subscribers miss events.
 - OpenCode RPC is a plugin-level contract, distinct from MCP (mcp-spec) and from Claude Code plugins (anthropic-claude-code-extend).
+- Source: https://opencode.ai/docs/build/plugins/rpc/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 
