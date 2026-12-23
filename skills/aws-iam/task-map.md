@@ -33,6 +33,7 @@ SKILL.md から分けた節。内容は元のまま。相対リンクは SKILL.m
 | Access Analyzer の operation（CreateAnalyzer・ValidatePolicy・CheckNoPublicAccess 等） | api (accessanalyzer) | [references/api/accessanalyzer/README.md](references/api/accessanalyzer/README.md) |
 | Account Access の operation | api (account-access) | [references/api/account-access/README.md](references/api/account-access/README.md) |
 | GetRoleCredentials など Account Access Runtime の operation | api (account-access-runtime) | [references/api/account-access-runtime/README.md](references/api/account-access-runtime/README.md) |
+| CodA（`coda`・`coda-access`）の operation の入出力・エラー、データ型 | api (coda / coda-access) | [references/api/coda/README.md](references/api/coda/README.md)、[references/api/coda-access/README.md](references/api/coda-access/README.md) |
 | CredentialBroker の GetOAuthToken・GetApiKey 等の operation | api (credentialbroker) | [references/api/credentialbroker/README.md](references/api/credentialbroker/README.md) |
 | CredentialBroker Control の CreateCredentialProvider 等 | api (credentialbroker-control) | [references/api/credentialbroker-control/README.md](references/api/credentialbroker-control/README.md) |
 | IAM Toolbox の GetRequestAuthorizationDetails・GetRequestAuthorizationPolicy | api (iam-toolbox) | [references/api/iam-toolbox/README.md](references/api/iam-toolbox/README.md) |

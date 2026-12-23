@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sso-admin/service/2020-07-20/sso-admin-2020-07-20.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sso-admin/service/2020-07-20/sso-admin-2020-07-20.json
 ---
 
 # AWS Single Sign-On Admin data types (sso-admin)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `sso-admin`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sso-admin/service/2020-07-20/sso-admin-2020-07-20.json#L7288-L7294 (shape `RefreshTokenGrant`, lines 7288-7294 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sso-admin/service/2020-07-20/sso-admin-2020-07-20.json#L7306-L7312 (shape `RefreshTokenGrant`, lines 7306-7312 of the model file, verbatim):
 
 ```json
     "com.amazonaws.ssoadmin#RefreshTokenGrant": {
@@ -835,7 +835,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sso-admin/service/2020-07-20/sso-admin-2020-07-20.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sso-admin/service/2020-07-20/sso-admin-2020-07-20.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 
