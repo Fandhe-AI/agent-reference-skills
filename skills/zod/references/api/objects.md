@@ -356,7 +356,7 @@ const Activity = z.object({
 - `.safeExtend()` is required for extending schemas that have refinements
 - Prefer spread syntax (`...Schema.shape`) over `.extend()` for better TypeScript performance
 - Recursive schemas use JavaScript getters for self-reference at runtime
-- Cyclical input data no longer loops forever since 4.5 (the previous "infinite loop" warning applies to 4.4 and earlier); Zod Mini needs `z.config({ memoizer: z.memoizer() })`
+- Cyclical input data no longer loops forever since 4.5 (the previous "infinite loop" warning applies to 4.4 and earlier); Zod Mini needs `z.config({ memoizer: z.memoizer() })`, also for a recursive `z.discriminatedUnion()` (the `z.discriminatedUnion()` alternative above only avoids re-parsing the same children in each union option)
 - `.deepPartial()` as a method was removed in v4.0; it returned in 4.5 as the functional `z.deepPartial()`
 - Since 4.5, `__proto__` is always stripped by object and record parsers, and `.strict()` reports an own `__proto__` input key as `unrecognized_keys`. An `unrecognized_keys` issue no longer aborts its schema, so a strict object with an extra key and a bad value reports both issues
 - Since 4.6, recursive schemas no longer retain the last parsed input (fixes a 4.5 out-of-memory regression)
