@@ -11,6 +11,7 @@ Connect a Worker to Google Cloud or Google Workspace APIs without creating servi
 Prerequisites: `<ACCOUNT_ID>`, the deployed `<WORKER_ID>`, the project ID and numeric project number, and the required APIs:
 
 ```sh
+gcloud projects describe <PROJECT_ID> --format='value(projectNumber)'
 gcloud services enable iam.googleapis.com sts.googleapis.com iamcredentials.googleapis.com --project=<PROJECT_ID>
 ```
 

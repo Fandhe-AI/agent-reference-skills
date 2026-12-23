@@ -1,7 +1,7 @@
 ---
 name: cloudflare-workers
 description: >
-  Cloudflare Workers(V8 isolateサーバーレス実行環境、workerd)リファレンス。federated credentials、fetch/scheduled/tail/connect handler、waitUntil、WorkerEntrypoint RPC、service bindings、compatibility flags/nodejs_compat、HTMLRewriter、Cache API、static assets、cron triggers、framework guides(Hono/Next.js/Astro/SvelteKit/Nuxt/Remix 3/EmDash)、spending limit、wrangler types。Wrangler=cloudflare-wrangler、KV/D1/R2=cloudflare-storage
+  Cloudflare Workers (V8 isolate サーバーレス/workerd)。federated credentials、oidc_tokens、fetch/scheduled/tail/connect handler、waitUntil、WorkerEntrypoint RPC、service bindings、compatibility flags (nodejs_compat)、HTMLRewriter、Cache API、static assets、cron triggers、framework (Hono/Next.js/Astro/SvelteKit/Nuxt/Remix 3/EmDash)、spending limit、wrangler types。Wrangler=cloudflare-wrangler、KV/D1/R2=cloudflare-storage
 user-invocable: false
 ---
 
@@ -25,7 +25,7 @@ Workers アプリの設計・実装時に参照する。
 ## 他スキルとの使い分け
 
 - cloudflare-wrangler: Wrangler CLI コマンド、`wrangler.jsonc` のキー仕様、`wrangler dev` / remote bindings、`@cloudflare/vite-plugin`、Vitest 統合 / Miniflare、Workers Builds / versions / gradual deployments、observability
-- federated credentials / OIDC tokens は binding の使い方と provider 側の trust 設定を本スキルが扱う。Wrangler の設定キー仕様・Vitest・Previews 全般は cloudflare-wrangler、`cloudflare.config.ts` は cloudflare-cli
+- federated credentials / OIDC tokens は binding の使い方・設定キー・provider 側の trust 設定を本スキルが扱う。Wrangler・Vitest・Previews 全般は cloudflare-wrangler、`cloudflare.config.ts` 全般は cloudflare-cli
 - cloudflare-storage: KV / D1 / R2 / Hyperdrive の binding API と wrangler サブコマンド
 - binding の配置: env / bindings の概念・一覧、service bindings、RPC、secrets は本スキル（`bindings-rpc`）。各ストレージの API は cloudflare-storage
 - 同ファミリーの他製品: Durable Objects / Queues / Workflows は cloudflare-stateful、Workers AI / AI Gateway / Vectorize / AI Search は cloudflare-ai、Pages / Pages Functions は cloudflare-pages、Sandbox SDK / Containers は cloudflare-sandbox-containers、Agents SDK（Cloudflare 上の MCP サーバーを含む）は cloudflare-agents。本スキルは各製品の binding 一覧・ハンドラー入口のみ扱う

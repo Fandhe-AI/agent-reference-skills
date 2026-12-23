@@ -93,7 +93,7 @@ With the Cloudflare CLI, the command is `cf previews deploy`. For offline tests,
 - Public beta.
 - For an API that does not support OIDC workload identity, store static keys in Workers secrets ([../bindings-rpc/secrets.md](../bindings-rpc/secrets.md)), or Secrets Store when shared across Workers.
 - When several Workers need a provider without a built-in adapter, isolate `oidc_tokens` in a gateway Worker ([custom-provider-gateways.md](./custom-provider-gateways.md)).
-- Configuration keys are covered by the cloudflare-wrangler skill; `cloudflare.config.ts` is covered by the cloudflare-cli skill. Vitest integration in general is covered by the cloudflare-wrangler skill; offline tests for these bindings are described at https://developers.cloudflare.com/workers/testing/vitest-integration/#test-federated-credentials-and-oidc-tokens-offline.
+- Configuration keys for each binding are listed on the provider pages and [oidc-tokens.md](./oidc-tokens.md). Wrangler and Vitest integration in general are covered by the cloudflare-wrangler skill, and `cloudflare.config.ts` in general by the cloudflare-cli skill; offline tests for these bindings are described at https://developers.cloudflare.com/workers/testing/vitest-integration/#test-federated-credentials-and-oidc-tokens-offline.
 - Source: https://developers.cloudflare.com/workers/configuration/federated-credentials/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 
 ## Related

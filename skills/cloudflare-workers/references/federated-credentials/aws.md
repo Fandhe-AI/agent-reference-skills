@@ -158,6 +158,12 @@ export default {
 
 Pass placeholder credentials and spread the SDK request into a plain object (`{ ...req }`) so it can serialize across the binding RPC boundary. The binding discards the placeholder signature and re-signs with real STS credentials outside your Worker.
 
+Install the AWS SDK client package:
+
+```sh
+npm i @aws-sdk/client-s3
+```
+
 Alias `@aws-sdk/xml-builder` to its CommonJS build, because the browser build used by Workers relies on `DOMParser`. In a Wrangler configuration file:
 
 ```jsonc
