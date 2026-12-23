@@ -8,7 +8,7 @@ Advanced speech settings (Agent settings > Speech and IVR > Speech-to-Text > Adv
 
 ## Signature / Usage
 
-Settings are available at agent level (whole agent), flow level (overrides agent), page level (overrides flow and agent) and fulfillment level (overrides page, flow and agent); a subset is available at each level, and playbooks and playbook handler fulfillments have their own (see the table). To configure them at a lower level, first turn on **Enable advanced speech settings** in the agent settings (advanced timeout-based end of speech sensitivity is the exception, below).
+Settings are available at agent level (whole agent), flow level (overrides agent), page level (overrides flow and agent) and fulfillment level (overrides page, flow and agent); a subset is available at each level, and playbooks and playbook handler fulfillments have their own (see the table). To configure them at a lower level, first turn on **Enable advanced speech settings** in the agent settings. Only the separate timeout-based end of speech sensitivity checkbox doesn't have to be on at the agent level before you use it at a lower level.
 
 Several settings refer to bidirectional streaming sessions (`BidiStreamingAnalyzeContent`). The following excerpt from the Agent Assist bidirectional streaming sample sends the session's audio configuration in the first request and then the audio chunks; it uses names defined elsewhere in that sample (`dialogflow_v2beta1`, `SAMPLE_RATE`, `audio_request_iterator`, `time`):
 

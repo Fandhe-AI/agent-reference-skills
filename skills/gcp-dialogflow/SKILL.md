@@ -39,9 +39,10 @@ Google Cloud (GCP) の Dialogflow（CX と ES）と Agent Assist のスキル。
 - **Legacy Dialogflow Messenger**: 原文は「The old version is now deprecated, and it is recommended that all users of the old version」（新しい Dialogflow CX Messenger への移行を推奨）
 - **Agent Assist の Article suggestion と FAQ assist**: 「| Article suggestion | August 21, 2025 | April 1, 2026 | April 1, 2026 |」「| FAQ assist | August 21, 2025 | April 1, 2026 | April 1, 2026 |」（新規 conversation profile 不可の日 / 非推奨日 / 終了日）
 - **Agent Assist の Smart compose**: 「is no longer in use and will be permanently removed in October 2025」。代替は Generative smart reply
+- **Agent Assist の sentiment analysis V3**: 「**Version 3 (audio-based, deprecated)**」。停止日の記載は無く、既存の設定では引き続き使える。既定は V4（出典は https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/sentiment-analysis 、取得 2026-12-24）
 - 製品全体の終了告知は Dialogflow ES / CX のいずれにも無い。ES の Google Assistant 連携（2023-06-13 削除）や V1 API など過去の項目は release notes にある
 
-Dialogflow CX コンソール・Article suggestion / FAQ assist・Smart compose・`gemini-2.5-flash` 系・Test In Slack は、関係するページの Notes に `- Deprecated:` 行がある（`dialogflow-cx-playbooks-generative/playbook.md` のモデル表は `gemini-2.5-flash` / `gemini-2.5-flash-lite` の Launch Stage を GA と書き、原文のまま残して Notes に release notes の告知を引用）。Legacy Dialogflow Messenger の告知は release notes だけが出典で、収録ページ（新しい Dialogflow CX Messenger）には `- Deprecated:` 行が無い。
+Dialogflow CX コンソール・Article suggestion / FAQ assist・Smart compose・`gemini-2.5-flash` 系・Test In Slack・sentiment analysis V3 は、関係するページの Notes に `- Deprecated:` 行がある（`dialogflow-cx-playbooks-generative/playbook.md` のモデル表は `gemini-2.5-flash` / `gemini-2.5-flash-lite` の Launch Stage を GA と書き、原文のまま残して Notes に release notes の告知を引用）。Legacy Dialogflow Messenger の告知は release notes だけが出典で、収録ページ（新しい Dialogflow CX Messenger）には `- Deprecated:` 行が無い。
 
 ## ディレクトリ構成
 
