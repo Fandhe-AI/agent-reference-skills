@@ -52,7 +52,7 @@ for block in message.content:
 
 | SDK / tool | Install | Notes |
 |---|---|---|
-| cURL | n/a | reads key from `$ANTHROPIC_API_KEY` |
+| cURL | n/a | `Authorization: Bearer` with the `ant auth print-credentials --access-token` token, or `x-api-key: $ANTHROPIC_API_KEY` |
 | CLI (`ant`) | `brew install anthropics/tap/ant` (or `go install`, Go 1.26.11+) | `ant auth login` for OAuth, or set `ANTHROPIC_API_KEY` (takes precedence) |
 | Python | `pip install anthropic` | `anthropic.Anthropic()` |
 | TypeScript | `npm install @anthropic-ai/sdk` | `new Anthropic()` |

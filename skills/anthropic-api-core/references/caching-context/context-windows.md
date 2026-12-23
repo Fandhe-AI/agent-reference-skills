@@ -16,12 +16,13 @@ Context-awareness tags the API injects automatically (only Sonnet 4.5 and Haiku 
 
 ## Options / Props
 
-| Model group | Context window |
-|---|---|
-| Most models (see the official All models table) | 1M tokens (default, no beta header, standard pricing; on Haiku 5.5 only, prompts over 100,000 tokens cost more) |
-| Some models (200k-context models) | 200k tokens |
+| Models | Context window | Max output |
+|---|---|---|
+| Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Sonnet 4.6, Haiku 5.5 | 1M tokens (default, no beta header, standard pricing; on Haiku 5.5 only, prompts over 100,000 tokens cost more) | 128k tokens |
+| Opus 4.5, Sonnet 4.5, Sonnet 4, Haiku 4.5 | 200k tokens | 64k tokens |
+| Opus 4.1, Opus 4 | 200k tokens | 32k tokens |
 
-Each model's context window and output limit are listed in the All models table. Max images/PDF pages per request: 600 (100 for models with a 200k-token context window).
+Some of these models are retired or limited-availability on some platforms; see the [All models](https://platform.claude.com/docs/en/models/overview#all-models) table. Max output is the synchronous Messages API limit. Max images/PDF pages per request: 600 (100 for models with a 200k-token context window).
 
 ## Notes
 

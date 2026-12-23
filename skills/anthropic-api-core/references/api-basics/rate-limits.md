@@ -41,13 +41,12 @@ anthropic-priority-input-tokens-* / anthropic-priority-output-tokens-*   # Prior
 ## Notes
 
 - 429 error indicates a rate limit was exceeded; response includes `retry-after`.
-- Rate limits apply per table row, not strictly per model: Claude Opus 5.6 and Opus 5.5 share one limit, and so do Claude Sonnet 5.6 and Sonnet 5.5 (including limit increases and workspace limits). Each model still has its own ramp limit, so move heavy traffic between models gradually.
+- Rate limits apply per row of the official per-tier limit tables (not reproduced here), not strictly per model. Models in one row share limits, including limit increases and workspace limits: Opus 5.6 + Opus 5.5, Sonnet 5.6 + Sonnet 5.5, Fable 5.1 + Fable 5, and Opus 4.x (4.8, 4.7, 4.6, 4.5). Each model still has its own ramp limit, so move heavy traffic between models gradually.
 - Claude Opus 5.6 and Opus 5.5 share one fast mode rate limit on platforms where both have fast mode.
 - Rate limits are shared across `inference_geo` values (`"us"` and `"global"` draw from the same pool).
 - Workspace-level limits can be set below the org limit (can't set limits on the default workspace; unset workspace limits inherit org limits; org-wide limits always apply even if workspace limits sum to more).
 - Read current limits programmatically via the Rate Limits API, or in Console at Settings → Limits; request increases via **Request rate limit increase**.
 - Claude Platform on AWS: billed via AWS Marketplace, fixed on Start tier (no auto tier progression), no self-service rate-limit-increase flow (contact account rep/support), no per-workspace limit config, no fast mode.
-
 - The spend caps also apply on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed), even though the Console shows "Custom tier" there; see each platform's spend limits section.
 - Source: https://platform.claude.com/docs/en/api/rate-limits (retrieved 2026-12-23)
 

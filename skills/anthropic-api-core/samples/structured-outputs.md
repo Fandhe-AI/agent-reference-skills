@@ -79,6 +79,6 @@ Response text block content:
 
 - Check `stop_reason` before using the parsed output: a `refusal`, `max_tokens`, or (on models later than Claude 5.5) `schema_enforcement_failed` response does not necessarily match the schema.
 - `parse()` takes a typed model (Python `output_format=Model`, TypeScript `output_config.format` with `zodOutputFormat`) and returns `parsed_output`; the SDK sends the schema as `output_config.format`.
-- `output_config.format` with `type: "json_schema"` controls the shape of Claude's own text response; it is independent of tool calling — the response still arrives as a normal `text` content block, just guaranteed to match the schema.
+- `output_config.format` with `type: "json_schema"` controls the shape of Claude's own text response; it is independent of tool calling — the response still arrives as a normal `text` content block, constrained to the schema (see the first note for the cases where it may not match).
 - Combining structured outputs with strict tool use (`tools[].strict: true`) is possible in the same request but is a tool-use topic; see the `anthropic-api-tools-mcp` skill for tool definitions and the agentic tool-call loop.
 - Example from the Claude API (platform.claude.com) `build-with-claude/structured-outputs` page.
