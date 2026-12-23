@@ -44,6 +44,7 @@ Hosted at `https://www.example.com/.well-known/assetlinks.json`:
 - Publish `assetlinks.json` on every domain used across your app's intent filters; multiple apps can be listed for one site, and one app can be listed on multiple sites (one file per site).
 - On Android 11 and lower, if any declared host is non-verifiable, verification fails for **all** hosts in the app; Android 12+ allows partial per-host verification.
 - Android 15+ periodically re-fetches `assetlinks.json` in the background; changes can take up to 7 days to propagate. Android 14 and lower only re-check on install/update.
+- Google Play services fix (September 2026): an issue intermittently prevented some Android 15+ devices from applying `dynamic_app_link_components` rules, so URLs excluded by those rules could open the app. No app or `assetlinks.json` change is needed. Source: https://developer.android.com/training/app-links/about (retrieved 2026-12-23)
 - Debug-signed builds fail verification unless the debug certificate's fingerprint is also listed — a common cause of "works with release, fails with debug".
 
 ## Related

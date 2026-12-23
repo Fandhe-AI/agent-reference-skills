@@ -27,12 +27,65 @@ NavDisplay(
 )
 ```
 
+Deep links move out of the navigation graph. Before (Navigation 2):
+
+```kotlin
+composable<RouteA>(
+    deepLinks = listOf(
+        navDeepLink { uriPattern = "www.example.com/user/{id}" }
+    )
+) {
+    // ...
+}
+```
+
+After (Navigation 3), define a `UriDeepLinkMatcher` for the route:
+
+```kotlin
+val userMatcher = UriDeepLinkMatcher(
+    DeepLinkUri("www.example.com/user/{id}"),
+    serializer<RouteA>()
+)
+```
+
+Then match the incoming intent in the Activity's `onCreate` (and `onNewIntent`) and initialize the back stack:
+
+```kotlin
+val deepLinkMatchers: List<DeepLinkMatcher<*, *>> = listOf(
+    userMatcher,
+)
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val request = DeepLinkRequest(intent = intent)
+        val matchResult = deepLinkMatchers
+            .mapNotNull { it.match(request) }
+            .maxOrNull()
+
+        val backStack = when (matchResult) {
+            null -> listOf(HomeKey)
+            is BackStackMatchResult<*, *> -> {
+                @Suppress("UNCHECKED_CAST")
+                matchResult.backStack as List<NavKey>
+            }
+            else -> listOf(matchResult.key)
+        }
+
+        // Use backStack with NavDisplay
+    }
+}
+```
+
 ## Options / Props
 
 | Navigation 2 (`NavController`) | Navigation 3 equivalent |
 |------|-------------|
 | `navigate(route)` | `navigator.navigate(route)` (app-owned `Navigator` wrapping `NavigationState`) |
 | `popBackStack()` | `navigator.goBack()` |
+| `previousBackStackEntry.savedStateHandle.set()` | `ResultEventBus.sendResult()` |
+| `currentBackStackEntry.savedStateHandle.getLiveData()` / `getStateFlow()` | `ResultEffect` (event-based) / `ResultEventBus.conflateAsState()` (state-based) |
 | `currentBackStack` | `navigationState.backStacks[topLevelRoute]` |
 | `currentBackStackEntryAsState()` | Compare against `navigationState.topLevelRoute` directly |
 | `composable<T> { }` | `entry<T> { key -> }` inside `entryProvider { }` |
@@ -42,11 +95,14 @@ NavDisplay(
 
 ## Notes
 
-- Steps, in order: (1) add `androidx.navigation3:navigation3-runtime`/`navigation3-ui` and `androidx.lifecycle:lifecycle-viewmodel-navigation3`, and raise `minSdk` to 23 / `compileSdk` to 36; (2) make every route implement `NavKey`; (3) write app-owned `NavigationState` (one `NavBackStack` per top-level route plus the active `topLevelRoute`) and a `Navigator` wrapping it; (4) replace all `NavController` call sites per the table above; (5) convert the `NavGraphBuilder` DSL to `entryProvider`/`entry`, dropping nested `navigation<T>` graphs; (6) swap `NavHost` for `NavDisplay`; (7) remove Navigation 2 dependencies and imports.
+- Steps, in order: (1) add `androidx.navigation3:navigation3-runtime`/`navigation3-ui` and `androidx.lifecycle:lifecycle-viewmodel-navigation3`, and raise `minSdk` to 23 / `compileSdk` to 36; (2) make every route implement `NavKey`; (3) write app-owned `NavigationState` (one `NavBackStack` per top-level route plus the active `topLevelRoute`) and a `Navigator` wrapping it; (4) replace all `NavController` call sites per the table above; (5) convert the `NavGraphBuilder` DSL to `entryProvider`/`entry`, dropping nested `navigation<T>` graphs; (6) swap `NavHost` for `NavDisplay`; (7) migrate deep links; (8) remove Navigation 2 dependencies and imports.
 - Migrate string-based routes to strongly-typed (`@Serializable`) routes *before* starting this migration if the app hasn't already.
-- Supported out of the box: composable destinations, dialog destinations (via `DialogSceneStrategy`). Bottom sheets, Hilt-based modularized navigation, `ViewModel` arguments, and result-passing between screens require following a recipe rather than being built-in.
-- Not supported by this migration path: multiple levels of nested navigation, destinations shared across more than one back stack, custom destination types, and deep links.
+- Supported out of the box: composable destinations, dialog destinations (via `DialogSceneStrategy`). Bottom sheets, Hilt-based modularized navigation, `ViewModel` arguments, and result-passing between screens are listed as features to check against a recipe (the replacement for Navigation 2 result-passing is `ResultEventBus`, see the table above).
+- Not supported by this migration path: multiple levels of nested navigation, destinations shared across more than one back stack, custom destination types.
 - Runnable end-to-end samples for this migration and related recipes live in the [android/nav3-recipes](https://github.com/android/nav3-recipes) repository.
+- Deep links are managed independently of the navigation UI: define `DeepLinkMatcher`s (and a `DeepLinkSerializer` for custom argument types that previously needed a `NavType` / `typeMap`) and build the initial back stack in the Activity. See [Deep Links in Navigation 3](../deep-links/navigation3-deep-links.md).
+- Unlike Navigation 2's `SavedStateHandle`, results sent through `ResultEventBus` do not survive process death. See [Return results](./result-event-bus.md).
+- Source: https://developer.android.com/guide/navigation/navigation-3/migration-guide (retrieved 2026-12-23; Navigation 3 1.2.2)
 - This is the Android Navigation 3 (Kotlin, `androidx.navigation3`) migration guide — Navigation 2 here refers to Navigation Compose (`androidx.navigation.compose`), not any other framework's routing API.
 
 ## Related
