@@ -106,6 +106,20 @@ The key as written is shown in `lint` and `list` output when it differs from the
 
 syncpack reads `resolutions` in every package.json, although Yarn only uses the one in the root.
 
+### Selecting Scoped Overrides
+
+A `dependencies` pattern is matched against the dependency name and, for an override or a resolution, the key as written. A scoped override is only selected by a pattern that matches its key: `"zoo"` selects `zoo` and its unscoped overrides, but not `qar@1>zoo`. Its name is never used to select or exclude it: `"!zoo"` does not exclude `qar@1>zoo`, but `"!qar@1>zoo"` does. It is never selected by `"**"`, `"$LOCAL"`, `"!$LOCAL"` or `!` patterns alone.
+
+To select every scoped override of `zoo`, match each form of its key:
+
+| Dependency type | Patterns |
+| :-------------- | :------- |
+| [pnpm overrides](#pnpm-override-keys) | `"**>zoo"`, `"zoo@*"`, `"*>zoo@*"`, `"zoo:*"` |
+| [npm overrides](#npm-override-keys) | `"**>zoo"`, `"zoo@*"` |
+| [Yarn resolutions](#resolution-keys) | `"*/zoo"`, `"zoo@*"` |
+
+`"*/zoo"` also matches a dependency named `@scope/zoo`.
+
 ## Catalog Names
 
 Catalog dependency types are added automatically when syncpack detects [pnpm catalogs](https://pnpm.io/catalogs) in `pnpm-workspace.yaml` or [Bun catalogs](https://bun.sh/docs/install/catalogs) in the root `package.json`, or [Yarn catalogs](https://yarnpkg.com/features/catalogs) (Yarn 4.10+) in the root `.yarnrc.yml`.

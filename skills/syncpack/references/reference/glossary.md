@@ -13,7 +13,7 @@ Key terms used throughout syncpack documentation.
 | **Custom Type** | A user-defined configuration extending syncpack to handle `package.json` sections beyond standard dependency types (e.g. `engines`, `packageManager`). |
 | **Dependency** | A package that your project relies on, listed in any dependency field of your `package.json` files. |
 | **Dependency Group** | A collection of related dependencies that are merged together and treated as one. |
-| **Dependency Type** | The location within `package.json` files where dependencies are specified. Includes `prod`, `dev`, `peer`, `overrides`, `pnpmOverrides`, `resolutions`, and `local`. pnpm and Bun catalog names (`pnpmCatalog`, `pnpmCatalog:<name>`, `bunCatalog`, `bunCatalog:<name>`) are also registered automatically when catalogs are detected. |
+| **Dependency Type** | The location within `package.json` files where dependencies are specified. Includes `prod`, `dev`, `peer`, `overrides`, `pnpmOverrides`, `resolutions`, and `local`. pnpm, Bun and Yarn catalog names (`pnpmCatalog`, `pnpmCatalog:<name>`, `bunCatalog`, `bunCatalog:<name>`, `yarnCatalog`, `yarnCatalog:<name>`) are also registered automatically when catalogs are detected. |
 | **Instance** | A specific occurrence of a dependency in a monorepo. For example, if `uuid` appears in three packages under `dependencies` and one under `devDependencies`, that's 4 instances of one dependency. |
 | **Key** | The property name an Instance is written under within its Dependency Type, such as `qar@1>zoo` in pnpm overrides. For a nested npm override, syncpack joins the keys on its path with `>`: `{"qar@1": {"zoo": "2.0.0"}}` has the key `qar@1>zoo`, which does not appear in the file. For an ordinary dependency, the key is its name. |
 | **Local Instance** | A specific occurrence of a dependency in your monorepo that is defined by the package's own `version` property. |
@@ -38,7 +38,7 @@ Key terms used throughout syncpack documentation.
 
 ## Notes
 
-- The official Catalog Definition and Dependency Type entries name only pnpm and Bun; 15.6.0 also reads Yarn catalogs (`yarnCatalog`, `yarnCatalog:<name>`), see [dependency types](./dependency-types.md) and [catalog](../version-groups/catalog.md)
+- The official Catalog Definition entry names only pnpm and Bun, and the official Dependency Type entry does not mention catalogs (the catalog names in that row come from the dependency types page); 15.6.0 also reads Yarn catalogs, see [dependency types](./dependency-types.md) and [catalog](../version-groups/catalog.md)
 - Source: https://syncpack.dev/reference/glossary/ (tag `15.6.0`, retrieved 2026-12-23)
 
 ## Related

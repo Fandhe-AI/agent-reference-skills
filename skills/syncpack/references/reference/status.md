@@ -138,10 +138,10 @@ Reported by `syncpack format --check` and corrected by `syncpack format` (not by
 | Status Code | Version groups and conditions |
 |-------------|-------------------------------|
 | `IsCatalog` | Catalog group: the instance uses `catalog:` and wins out. Highest / Lowest Semver group: the instance uses `catalog:` and the referenced catalog defines the dependency |
-| `DiffersToCatalog` | Highest / Lowest Semver group: every `catalog:` instance references the same catalog, it defines the dependency, and this instance does not use `catalog:` |
+| `DiffersToCatalog` | Highest / Lowest Semver group: every `catalog:` instance references the same catalog, it defines the dependency, and this instance does not use `catalog:`. If every `catalog:` instance writes the reference the same way, such as `catalog:default`, the fix uses that form; otherwise `catalog:` or `catalog:{name}` |
 | `DiffersToCatalogAndCatalogsDisagree` | Highest / Lowest Semver group: the `catalog:` instances reference two or more different catalogs |
-| `MissingFromCatalog` | Catalog, Highest Semver or Lowest Semver group; configurable via `severity` on all three |
-| `MissingFromCatalogAndNonSemverMismatch` | Same three groups, when the specifiers to define differ and at least one is non-semver |
+| `MissingFromCatalog` | Catalog, Highest Semver or Lowest Semver group; configurable via `severity` on all three. In Highest / Lowest Semver groups the specifier added is the one every other instance shares, or else the highest semver (the lowest in a Lowest Semver group), and a named catalog which does not exist yet is created. The specifier is chosen per package |
+| `MissingFromCatalogAndNonSemverMismatch` | Same three groups, when the specifiers to define differ and at least one is non-semver. With a `dependencyGroups` alias, only the package whose specifiers cannot be merged gets this status; the others are `MissingFromCatalog` |
 | `DependsOnMissingCatalogDefinition` | Catalog, Highest Semver or Lowest Semver group: the referenced catalog does not exist or does not define the dependency. In Yarn, `catalog:default` refers to `catalogs.default`, not the top-level `catalog` |
 | `CannotInferCatalogFile` | Catalog group, or Highest / Lowest Semver group, when the package manager cannot create catalogs (npm or unknown, a Yarn project not known to use Yarn 4.10.0 or later, a Bun project with no root `package.json`) |
 

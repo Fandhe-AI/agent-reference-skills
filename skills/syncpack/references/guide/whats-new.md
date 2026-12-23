@@ -22,11 +22,11 @@ Summary of notable features added in recent Syncpack releases. Applies to syncpa
 
 **Packages are found where your package manager finds them**: `packages` in `pnpm-workspace.yaml` for pnpm, `workspaces` in `package.json` for npm, Yarn and Bun. See [source](../config/source.md).
 
-**`catalog:` is checked in Highest Semver and Lowest Semver groups**, adding the status `DiffersToCatalogAndCatalogsDisagree`; `severity` accepts `MissingFromCatalog` on these groups. See [highest-semver](../version-groups/highest-semver.md).
+**`catalog:` is checked in Highest Semver and Lowest Semver groups**, adding the status `DiffersToCatalogAndCatalogsDisagree`. A `catalog:` reference to a definition which does not exist is now reported as `DependsOnMissingCatalogDefinition` (before, it passed silently in these groups). Whether a catalog defines a dependency is judged against every catalog in the project, even when `--dependency-types` or other filters leave the definitions out of the run; this applies to Catalog groups too. `severity` accepts `MissingFromCatalog` on these groups. See [highest-semver](../version-groups/highest-semver.md).
 
 **Yarn catalogs** (Yarn 4.10+) are read from the root `.yarnrc.yml`; use `yarnCatalog` and `yarnCatalog:<name>`. See [dependency types](../reference/dependency-types.md). Catalog fixes no longer count instances already using `catalog:`, and choose the version per package.
 
-**Other fixes** (CHANGELOG 15.6.0): a `package.json` which is a link to a file is found; `workspace` and `git` versions keep their short format; catalogs whose names contain `/` or `~` are read; YAML files with a BOM or only comments are handled.
+**Other fixes** (CHANGELOG 15.6.0): a `package.json` which is a link to a file is found; `workspace` and `git` versions keep their short format; catalogs whose names contain `/` or `~` are read; YAML files with a BOM or only comments are handled. Writing a `pnpm-workspace.yaml` entry whose key contains `:`, such as `zoo:prod`, no longer fails or rewrites the key, and the spacing and trailing comment of an edited value are kept.
 
 ## v15.5.0
 
