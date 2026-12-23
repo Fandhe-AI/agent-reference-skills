@@ -266,7 +266,7 @@ Base URL: `https://notebooks.googleapis.com`. Methods are listed by `id`; the `V
 - Rollbacks a notebook instance to the previous version.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
 - Request: [`RollbackInstanceRequest` (v2)](../../rest-schemas/notebooks/notebooks.md#rollbackinstancerequest), [`RollbackInstanceRequest` (v1)](../../rest-schemas/notebooks/notebooks.md#rollbackinstancerequest-v1); Response: `Operation`
-- Output-only response field that not every version has (Discovery documents): `revisionId` (v2 only; defined as `Output only` in the v2 schema, so do not send it in a request body).
+- Request body field that not every version has (Discovery documents): `revisionId` (v2 only). The v2 `RollbackInstanceRequest` schema describes it as "Required. Output only. Revision Id" and marks it `readOnly`; the two labels conflict, and the Discovery document does not say whether to send it.
 
 ### `notebooks.projects.locations.instances.setAccelerator`
 
