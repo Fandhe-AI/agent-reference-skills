@@ -143,9 +143,44 @@ Message types referenced by the methods listed under `references/rest/dataplex/`
 - Payload associated with Entry related log events.
 - Version: v1
 
+### `GoogleCloudDataplexV1EntryLinkType`
+
+- Entry Link Type is a template for creating Entry Links.
+- Version: v1
+
+### `GoogleCloudDataplexV1EntryLinkTypeAspectInfo`
+
+- Defines the information about an aspect that is required for the entry link type.
+- Version: v1
+
+### `GoogleCloudDataplexV1EntryLinkTypeAuthorization`
+
+- Authorization for an EntryLinkType.
+- Version: v1
+
+### `GoogleCloudDataplexV1EntryLinkTypeDirectedConfig`
+
+- Defines the configuration of a directional EntryLinkType.
+- Version: v1
+
+### `GoogleCloudDataplexV1EntryLinkTypeEntryConfig`
+
+- Defines the type of entries that are allowed to be referenced in the entry links.
+- Version: v1
+
+### `GoogleCloudDataplexV1EntryLinkTypeEntryConfigEntryTypeList`
+
+- List of Entry Types.
+- Version: v1
+
 ### `GoogleCloudDataplexV1EntryLinkTypeEvent`
 
 - Payload associated with EntryLinkType related log events.
+- Version: v1
+
+### `GoogleCloudDataplexV1EntryLinkTypeUndirectedConfig`
+
+- Defines the configuration of a non-directional EntryLinkType.
 - Version: v1
 
 ### `GoogleCloudDataplexV1EntrySource`
@@ -328,6 +363,16 @@ Message types referenced by the methods listed under `references/rest/dataplex/`
 ### `GoogleCloudDataplexV1ListEntryGroupsResponse`
 
 - List entry groups response.
+- Version: v1
+
+### `GoogleCloudDataplexV1ListEntryLinkTypesResponse`
+
+- List EntryLinkTypes response.
+- Version: v1
+
+### `GoogleCloudDataplexV1ListEntryLinksResponse`
+
+- Response message for ListEntryLinks.
 - Version: v1
 
 ### `GoogleCloudDataplexV1ListEntryTypesResponse`
@@ -988,6 +1033,57 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `message` | string | The log message. |
 | `resource` | string | Name of the resource. |
 
+### `GoogleCloudDataplexV1EntryLinkType` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `authorization` | GoogleCloudDataplexV1EntryLinkTypeAuthorization | Optional. Immutable. Authorization defined for this type. |
+| `createTime` | string (google-datetime) | Output only. The time when the EntryLinkType was created. |
+| `description` | string | Optional. Description of the EntryLinkType. |
+| `directed` | GoogleCloudDataplexV1EntryLinkTypeDirectedConfig | Defines the configuration of a directional EntryLinkType. |
+| `displayName` | string | Optional. The display name of the EntryLinkType. |
+| `etag` | string | This checksum is computed by the service, and might be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. |
+| `labels` | `map<string, string>` | Optional. User-defined labels for the EntryLinkType. |
+| `name` | string | Output only. Immutable. Identifier. The relative resource name of EntryLinkType, of the form: projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}. |
+| `requiredAspects` | `array<GoogleCloudDataplexV1EntryLinkTypeAspectInfo>` | List of AspectInfo containing the resource names of Aspect Types that are considered required for entry links of this type. Currently, only a single Dataplex-owned Aspect Type is allowed. |
+| `uid` | string | Output only. System generated globally unique ID for the EntryLinkType. This ID will be different if the EntryLinkType is deleted and re-created with the same name. |
+| `undirected` | GoogleCloudDataplexV1EntryLinkTypeUndirectedConfig | Defines the configuration of a non-directional EntryLinkType. |
+| `updateTime` | string (google-datetime) | Output only. The time when the EntryLinkType was last updated. |
+
+### `GoogleCloudDataplexV1EntryLinkTypeAspectInfo` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `type` | string | Required. Resource name of the aspect type that is required for the entry link type. |
+
+### `GoogleCloudDataplexV1EntryLinkTypeAuthorization` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `alternateUsePermission` | string | Optional. Immutable. The IAM permission grantable on the EntryGroup to allow access to instantiate EntryLinks of Knowledge Catalog owned EntryLinkTypes, only settable for Knowledge Catalog owned Types. |
+
+### `GoogleCloudDataplexV1EntryLinkTypeDirectedConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `source` | GoogleCloudDataplexV1EntryLinkTypeEntryConfig | Required. Entry configuration for the source entry. |
+| `target` | GoogleCloudDataplexV1EntryLinkTypeEntryConfig | Required. Entry configuration for the target entry. |
+
+### `GoogleCloudDataplexV1EntryLinkTypeEntryConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `allowAllTypes` | boolean | Optional. If true, all Entry Types are allowed. Explicitly setting this to false is not supported. |
+| `allowedTypes` | GoogleCloudDataplexV1EntryLinkTypeEntryConfigEntryTypeList | Optional. List of allowed Entry Types. |
+| `disableAuthorizedRetrieval` | boolean | Optional. Immutable. If set to true, source system read permission check is skipped on the underlying source system resource represented by the Entry when looking up EntryLinks. |
+| `disablePermissionCheck` | boolean | Optional. Immutable. If set to true, IAM permission validation on the authorizing target is bypassed when creating an EntryLink. |
+
+### `GoogleCloudDataplexV1EntryLinkTypeEntryConfigEntryTypeList` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `names` | `array<string>` | Optional. The list of Entry Types. Must be non-empty on create, with a maximum of 100 elements. Each referenced EntryType must be in global or in the same location as the EntryLinkType. Updates are additive-only (existing EntryTypes cannot be removed). The EntryTypes must be specified in the format: "projects/{project_id_or_number}/locations/{location_id}/entryTypes/{entry_type_id}". |
+
 ### `GoogleCloudDataplexV1EntryLinkTypeEvent` fields
 
 | Field | Type | Description |
@@ -995,6 +1091,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `entryLinkTypeId` | string | Name of the resource. |
 | `eventType` | string enum | The type of the event. Values: `EVENT_TYPE_UNSPECIFIED`, `ENTRY_LINK_TYPE_CREATE`, `ENTRY_LINK_TYPE_UPDATE`, `ENTRY_LINK_TYPE_DELETE`. |
 | `message` | string | The log message. |
+
+### `GoogleCloudDataplexV1EntryLinkTypeUndirectedConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `entries` | GoogleCloudDataplexV1EntryLinkTypeEntryConfig | Required. Entry configuration for the referenced entries. |
 
 ### `GoogleCloudDataplexV1EntrySource` fields
 
@@ -1300,6 +1402,21 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `entryGroups` | `array<GoogleCloudDataplexV1EntryGroup>` | Entry groups under the given parent location. |
 | `nextPageToken` | string | Token to retrieve the next page of results, or empty if there are no more results in the list. |
 | `unreachableLocations` | `array<string>` | Locations that the service couldn't reach. |
+
+### `GoogleCloudDataplexV1ListEntryLinkTypesResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `entryLinkTypes` | `array<GoogleCloudDataplexV1EntryLinkType>` | EntryLinkTypes under the given parent location. |
+| `nextPageToken` | string | Token to retrieve the next page of results, or empty if there are no more results in the list. |
+| `unreachableLocations` | `array<string>` | Unordered list. Locations that the service couldn't reach. |
+
+### `GoogleCloudDataplexV1ListEntryLinksResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `entryLinks` | `array<GoogleCloudDataplexV1EntryLink>` | List of entry links under the specified parent. |
+| `nextPageToken` | string | Token to retrieve the next page of results, or empty if there are no more results in the list. |
 
 ### `GoogleCloudDataplexV1ListEntryTypesResponse` fields
 
@@ -1940,7 +2057,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `dataplex` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/dataplex.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dataplex.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `dataplex` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/dataplex.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/dataplex.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Corrected from the source proto: the BigQuery form `projects//datasets//tables/` in the `location` description of `GoogleCloudDataplexV1Partition` lost its placeholders in the Discovery document; the proto comment reads "for example, `gs://bucket/path/to/entity/key1=value1/key2=value2`. Or `projects/<project_id>/datasets/<dataset_id>/tables/<table_id>`" (`google/cloud/dataplex/v1/metadata.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/dataplex/v1/metadata.proto, commit `5ce0245`, retrieved 2026-11-19).
 - Corrected from the source proto: the `aspectKeys` syntaxes (the `entries.patch` parameter and the `GoogleCloudDataplexV1UpdateEntryRequest` / `GoogleCloudDataplexV1ModifyEntryRequest` fields) lost the aspect type placeholder in the Discovery document, so the first syntax is empty and the next ones are shown as `@path` and `@*`, and the path format is shown as `Schema.`; the proto comments read "`<aspect_type_reference>` - matches an aspect of the given type and empty path.", "`<aspect_type_reference>@path` - matches an aspect of the given type and specified path. For example, to attach an aspect to a field that is specified by the `schema` aspect, the path should have the format `Schema.<field_name>`." and "`<aspect_type_reference>@*` - matches aspects of the given type for all paths." (`google/cloud/dataplex/v1/catalog.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/dataplex/v1/catalog.proto, commit `5ce0245`, retrieved 2026-11-19).
 - Corrected from the source proto: the supported value `text/` in the `mimeType` description of `GoogleCloudDataplexV1StorageFormat` lost its placeholder in the Discovery document; the proto comment lists `text/<subtypes>` (backticks added) between `text/csv` and `image/{image subtype}` (`google/cloud/dataplex/v1/metadata.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/dataplex/v1/metadata.proto, commit `5ce0245`, retrieved 2026-11-19).
@@ -1949,6 +2066,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `GoogleCloudDataplexV1Partition.etag` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDataplexV1SearchEntriesResult.linkedResource` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDataplexV1SearchEntriesResult.snippets` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudDataplexV1SearchEntriesResultSnippets` (the schema; `deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDataplexV1SearchEntriesResultSnippets.dataplexEntry` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Source: https://dataplex.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
