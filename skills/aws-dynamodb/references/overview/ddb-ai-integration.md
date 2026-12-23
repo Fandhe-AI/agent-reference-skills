@@ -54,7 +54,7 @@ aws dynamodb create-table \
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ddb-ai-integration.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ddb-ai-integration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ddb-ai-integration.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ddb-ai-integration.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ddb-langchain.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page describes storing chat message history for AI applications and the borrowed `create-table` command creates the session table used by the LangChain chat message history integration.
 - Omitted from the source: the Topics link list is omitted.
 - Amazon Bedrock named on this page is used from Claude Code by the anthropic-claude-code-deploy skill; this skill covers DynamoDB only.
@@ -67,3 +67,4 @@ aws dynamodb create-table \
 - [gettingstarteddynamodb](./gettingstarteddynamodb.md)
 - [capacity-mode](./capacity-mode.md)
 - [dax](./dax.md)
+- [ddb-glue-catalog-context](./ddb-glue-catalog-context.md)
