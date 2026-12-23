@@ -93,7 +93,7 @@ vercel connect delete scl_abc123
 接続中の全プロジェクトを切断してから確認なしで削除。
 
 ```sh
-vercel connect delete scl_abc123 --disconnect-all --yes
+vercel connect delete scl_abc123 --disconnect-all --confirm-name scl_abc123
 ```
 
 ## トリガーの有効化・無効化
@@ -118,6 +118,6 @@ vercel connect open scl_abc123
 
 ## Notes
 
-- `vercel@68.7.0` 以降、`connect delete` / `detach` / `revoke-tokens` は `--yes` に代えて承認 `--confirm-name <ID>`（`detach` はプロジェクトの `<NAME>`）を取る。`--yes` は人とスクリプトでは非推奨警告付きで次のメジャーまで動く。エージェントは `--yes` で実行できず、`--confirm-name` なしでは `confirmation_required`（exit 2）になる。上の `--yes` 付きの例は公式ページの記述（リリースノート https://vercel.com/docs/cli/release-notes 、取得 2026-12-10）
+- `connect delete` / `detach` / `revoke-tokens` の `--yes` は非推奨。承認は `--confirm-name`（`delete` / `revoke-tokens` はコネクタ ID、`detach` はプロジェクト名）で指定し、エージェントは人の承認後にのみ渡す。プレビューに effects digest があれば `--effects-digest` も必要
 - `vercel@68.3.0` で `vercel connect requests`（list / inspect / create / approve / reject / withdraw）が追加された。公式ページには未掲載で、引数はリリースノートに記載がないため例は載せない
-- Source: https://vercel.com/docs/cli/connect (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/connect (fetched 2026-12-10; delete last verified 2026-12-24)

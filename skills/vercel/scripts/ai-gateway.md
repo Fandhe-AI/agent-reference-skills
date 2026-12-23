@@ -45,7 +45,7 @@ vercel ai-gateway api-keys inspect key_123
 > **警告**: 失効したキーは使用できなくなる。
 
 ```sh
-vercel ai-gateway api-keys revoke key_123 --yes
+vercel ai-gateway api-keys revoke key_123 --confirm-name key_123
 ```
 
 ## 予算の管理
@@ -83,7 +83,7 @@ vercel ai-gateway budgets inspect project my-project --json
 ```
 
 ```sh
-vercel ai-gateway budgets remove project my-project --yes
+vercel ai-gateway budgets remove project my-project --confirm-name my-project
 ```
 
 ## ルーティングルールの管理（beta）
@@ -115,7 +115,7 @@ vercel ai-gateway rules update rule_123 --no-enable
 ルールを削除。
 
 ```sh
-vercel ai-gateway rules remove rule_123 --yes
+vercel ai-gateway rules remove rule_123 --confirm-name rule_123
 ```
 
 ## リクエスト・セッションの参照
@@ -234,6 +234,6 @@ vercel ai-gateway setup --reconfigure --yes
 
 ## Notes
 
-- `vercel@68.3.0` 以降、`api-keys revoke` / `rules remove` / `budgets remove`（と隠しコマンドの `budgets defaults remove`）は `--yes` に代えて承認 `--confirm-name <NAME>` を取る（キー ID / ルール ID / 予算の対象名、`--default` ではスコープ）。`--yes` は人とスクリプトでは非推奨警告付きで次のメジャーまで動く。エージェントは `--yes` で実行できない。上の `--yes` 付きの例は公式ページの記述
+- `vercel@68.3.0` 以降、`api-keys revoke` / `rules remove` / `budgets remove`（と隠しコマンドの `budgets defaults remove`）は `--yes` に代えて承認 `--confirm-name <NAME>` を取る（キー ID / ルール ID / 予算の対象名、`--default` ではスコープ）。`--yes` は人とスクリプトでは非推奨警告付きで次のメジャーまで動く。エージェントは `--yes` で実行できない。上の削除例は公式ページの `--confirm-name` 形式（last verified 2026-12-24）
 - `vercel@67.0.0`: `budgets set` は `--increase <USD>` で現在の予算に加算できる（`--amount` とは併用不可）。`vercel@65.17.0`: `budgets remove` の確認を拒否した場合の終了コードは 130
 - Source: https://vercel.com/docs/cli/ai-gateway (fetched 2026-12-10); リリースノート https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
