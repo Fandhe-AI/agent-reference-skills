@@ -12,7 +12,9 @@ export TRTLLM_IMAGE="nvcr.io/nvidia/tensorrt-llm/release:1.3.0rc13"
 mkdir -p "$HOME/.cache/huggingface"
 ```
 
-Validate the installation with a single prompt:
+Validate the installation with a single prompt.
+
+Adapted (not in the official docs): `-e HF_TOKEN` passes the exported value without putting the token on the command line, here and in the server command.
 
 ```bash
 docker run --rm -it \
@@ -21,7 +23,7 @@ docker run --rm -it \
   --ulimit memlock=-1 \
   --ulimit stack=67108864 \
   -e MODEL_HANDLE="$MODEL_HANDLE" \
-  -e HF_TOKEN="$HF_TOKEN" \
+  -e HF_TOKEN \
   -v "$HOME/.cache/huggingface:/root/.cache/huggingface" \
   "$TRTLLM_IMAGE" \
   bash -c '
@@ -45,7 +47,7 @@ docker run --name trtllm-server --rm -it \
   --ulimit memlock=-1 \
   --ulimit stack=67108864 \
   -e MODEL_HANDLE="$MODEL_HANDLE" \
-  -e HF_TOKEN="$HF_TOKEN" \
+  -e HF_TOKEN \
   -v "$HOME/.cache/huggingface:/root/.cache/huggingface" \
   "$TRTLLM_IMAGE" \
   bash -c '
@@ -80,6 +82,7 @@ EOF
 - Requires the NVIDIA driver, Docker with NVIDIA Container Toolkit, and a Hugging Face token for gated or private models
 - TCP port 8355 serves the OpenAI-compatible API
 - Multi-node serving uses an OpenMPI hostfile with a container on every node and container tag `1.3.0rc5` (single node uses `1.3.0rc13`)
+- Adapted from the official docs: the token value was dropped from `docker run`: `-e HF_TOKEN` alone passes the exported variable through.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-trt-llm/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

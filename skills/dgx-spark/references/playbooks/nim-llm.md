@@ -23,7 +23,7 @@ mkdir -p "$LOCAL_NIM_CACHE"
 chmod -R u+rwX,go-w "$LOCAL_NIM_CACHE"
 ```
 
-Adapted (not in the official docs): shell variables are double-quoted in the commands on this page, and `-e NGC_API_KEY` passes the exported value without putting the key on the command line.
+Adapted (not in the official docs): shell variables are double-quoted in the commands on this page, and `-e NGC_API_KEY` passes the exported value without putting the key on the command line. The test request uses `localhost` instead of `0.0.0.0`.
 
 ```bash
 docker run -it --rm --name="$CONTAINER_NAME" \
@@ -42,7 +42,7 @@ docker run -it --rm --name="$CONTAINER_NAME" \
 
 ```bash
 curl -X 'POST' \
-    'http://0.0.0.0:8000/v1/chat/completions' \
+    'http://localhost:8000/v1/chat/completions' \
     -H 'accept: application/json' \
     -H 'Content-Type: application/json' \
     -d '{
@@ -74,7 +74,7 @@ curl -X 'POST' \
 - `:latest` is a floating tag; pin an explicit version tag for reproducible deployments. See the Nemotron 3.5 Lightning support matrix: https://docs.nvidia.com/nim/large-language-models/latest/reference/support-matrix.html#nemotron-3-5-lightning
 - Adapted from the official docs: `chmod -R a+w` on the cache and workspace was replaced with owner-only write access, and `-u $(id -u):0` was added to `docker run`. With `-u`, group `0` is required, because the container's writable directories are group-owned by GID 0 (https://docs.nvidia.com/nim/large-language-models/2.1.8/get-started/configuration.md). If a cache from an earlier run is owned by another user, change its owner to your user first
 - The endpoint is published on port `8000` of every interface; use it only on a trusted network
-- Adapted from the official docs: shell variables in the commands were double-quoted to prevent word splitting and globbing, and the key value was dropped from `docker run`: `-e NGC_API_KEY` alone passes the exported variable through.
+- Adapted from the official docs: shell variables in the commands were double-quoted to prevent word splitting and globbing, and the key value was dropped from `docker run`: `-e NGC_API_KEY` alone passes the exported variable through. The test request was sent to `0.0.0.0`, which is a bind address, and now uses `localhost`.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-nim-llm/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

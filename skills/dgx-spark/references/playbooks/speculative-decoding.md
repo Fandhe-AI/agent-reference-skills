@@ -11,11 +11,13 @@ export TRTLLM_IMAGE="nvcr.io/nvidia/tensorrt-llm/release:1.3.0rc12"
 mkdir -p "$HOME/.cache/huggingface"
 ```
 
-EAGLE-3 with GPT-OSS-120B:
+EAGLE-3 with GPT-OSS-120B.
+
+Adapted (not in the official docs): `-e HF_TOKEN` passes the exported value without putting the token on the command line.
 
 ```bash
 docker run \
-  -e HF_TOKEN="$HF_TOKEN" \
+  -e HF_TOKEN \
   -v "$HOME/.cache/huggingface/:/root/.cache/huggingface/" \
   --rm -it --ulimit memlock=-1 --ulimit stack=67108864 \
   --gpus=all --ipc=host --network host \
@@ -73,6 +75,7 @@ curl -X POST http://localhost:8000/v1/completions \
 - The container runs with `--network host`, so the API is reachable on every interface; use it only on a trusted network
 - Dual-Spark setup requires completing the Connect Two Sparks playbook first and uses `mpirun` with TP=2
 - Requires HuggingFace token and Docker with GPU support
+- Adapted from the official docs: the token value was dropped from `docker run`: `-e HF_TOKEN` alone passes the exported variable through.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-speculative-decoding/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

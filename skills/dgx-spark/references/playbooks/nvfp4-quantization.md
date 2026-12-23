@@ -18,13 +18,13 @@ export HF_TOKEN="your_token_here"
 
 DGX Spark:
 
-Adapted (not in the official docs): shell variables are double-quoted in the commands on this page.
+Adapted (not in the official docs): shell variables are double-quoted in the commands on this page, and `-e HF_TOKEN` passes the exported value without putting the token on the command line.
 
 ```bash
 docker run --rm -it --gpus all --ipc=host --ulimit memlock=-1 --ulimit stack=67108864 \
   -v "./output_models:/workspace/output_models" \
   -v "$HOME/.cache/huggingface:/root/.cache/huggingface" \
-  -e HF_TOKEN="$HF_TOKEN" \
+  -e HF_TOKEN \
   nvcr.io/nvidia/tensorrt-llm/release:spark-single-gpu-dev \
   bash -c "
     git clone -b 0.41.0 --single-branch https://github.com/NVIDIA/Model-Optimizer.git /app/Model-Optimizer && \
@@ -56,7 +56,7 @@ docker run --rm -it --gpus all --ipc=host --ulimit memlock=-1 --ulimit stack=671
 - 0.41.0 keeps the container's PyTorch and Transformers versions; newer releases such as 0.47.0 replace them during `pip install`, after which the container's TensorRT-LLM fails to load after export
 - The DGX Spark command adds `--tasks quant --calib_dataset cnn_dailymail` (drops `--export_fmt hf`) to avoid needing the gated `nvidia/Nemotron-Post-Training-Dataset-v2`; remove the flag if your `HF_TOKEN` has access
 - On a 64 GB DGX Spark, Model Optimizer may offload part of the model to CPU when little GPU memory is free at launch; quantization and export still complete with 0.41.0
-- Adapted from the official docs: shell variables in the commands were double-quoted to prevent word splitting and globbing.
+- Adapted from the official docs: shell variables in the commands were double-quoted to prevent word splitting and globbing, and the token value was dropped from `docker run`: `-e HF_TOKEN` alone passes the exported variable through.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-nvfp4-quantization/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

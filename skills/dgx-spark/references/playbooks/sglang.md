@@ -13,7 +13,7 @@ export SGLANG_CUDA_DEVICE="0"
 docker pull "$SGLANG_IMAGE"
 ```
 
-Adapted (not in the official docs): shell variables are double-quoted in the commands on this page.
+Adapted (not in the official docs): shell variables are double-quoted in the commands on this page, and `-e HF_TOKEN` passes the exported value without putting the token on the command line.
 
 ```bash
 docker run -d \
@@ -25,7 +25,7 @@ docker run -d \
   --ulimit memlock=-1 \
   --ulimit stack=67108864 \
   -p 30000:30000 \
-  -e HF_TOKEN="$HF_TOKEN" \
+  -e HF_TOKEN \
   -v "$HOME/.cache/huggingface/hub:/root/.cache/huggingface/hub" \
   -v "$HOME/.cache/sglang:/root/.cache/sglang" \
   "$SGLANG_IMAGE" \
@@ -72,7 +72,7 @@ docker run --rm \
   --cap-add SYS_NICE \
   --ulimit memlock=-1 \
   --ulimit stack=67108864 \
-  -e HF_TOKEN="$HF_TOKEN" \
+  -e HF_TOKEN \
   -v "$HOME/.cache/huggingface/hub:/root/.cache/huggingface/hub" \
   -v "$HOME/.cache/sglang:/root/.cache/sglang" \
   -v "$PWD/assets:/playbook-assets:ro" \
@@ -95,7 +95,7 @@ docker run --rm \
 - Requires Blackwell GPU, Docker Engine, NVIDIA Container Toolkit, and at least 80 GB of free disk space for the default model (image about 56 GB, `Qwen/Qwen3-8B` about 16 GB of weights)
 - `--host 0.0.0.0` with a published port exposes the API on every interface; use it only on a trusted network
 - The playbook also has DGX Station and Windows (WSL) specific steps, which are not reproduced here
-- Adapted from the official docs: shell variables in the commands were double-quoted to prevent word splitting and globbing.
+- Adapted from the official docs: shell variables in the commands were double-quoted to prevent word splitting and globbing, and the token value was dropped from `docker run`: `-e HF_TOKEN` alone passes the exported variable through.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-sglang/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
