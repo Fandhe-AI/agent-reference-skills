@@ -52,7 +52,7 @@ s3.delete_bucket_website(Bucket='amzn-s3-demo-website-bucket')
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/s3-example-static-web-host.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/s3-example-static-web-host.rst, tag 1.44.15; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/s3-example-static-web-host.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/s3-example-static-web-host.rst, tag 1.45.7; retrieved 2026-12-24)
 - `delete_bucket_website` in the example removes the bucket's website configuration; run it only against a bucket you intend to change.
 
 ## Related

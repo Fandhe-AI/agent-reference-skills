@@ -35,7 +35,7 @@ W1 = ["aws-iam", "aws-cli", "aws-sdk-js", "aws-sdk-python", "aws-sdk-rust", "aws
       "aws-lambda", "aws-s3", "aws-dynamodb"]
 # 未決のユーザー判断に依存して unit を止めるもの（ISSUE の Flags に出す）
 BLOCKED = {
-    "aws-sdk-python": "blocked: LICENSE.md has no chapter for the boto3 rst source (boto/boto3 1.44.15, Apache-2.0); "
+    "aws-sdk-python": "blocked: LICENSE.md has no chapter for the boto3 rst source (boto/boto3 1.45.7, Apache-2.0); "
                       "make_license_draft.py must add it before these units are issued",
 }
 

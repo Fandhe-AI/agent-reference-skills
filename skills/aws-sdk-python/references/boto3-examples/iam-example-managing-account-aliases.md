@@ -111,7 +111,7 @@ iam.delete_account_alias(
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/iam-example-managing-account-aliases.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/iam-example-managing-account-aliases.rst, tag 1.44.15; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/iam-example-managing-account-aliases.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/iam-example-managing-account-aliases.rst, tag 1.45.7; retrieved 2026-12-24)
 - `delete_account_alias` in the example removes the account alias; run it only against an alias you intend to remove.
 
 ## Related
