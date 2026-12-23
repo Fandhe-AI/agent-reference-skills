@@ -11,6 +11,11 @@ source:
 
 Message types referenced by the methods listed under `references/rest/deploymentmanager/`.
 
+### `AgentConversationsSendMessageOperationMetadata`
+
+- \[Output Only\] Operation metadata for agentConversations.sendMessage. It holds no message content, because anyone with compute.regionOperations.get on the project can read the operation; the reply stays in the owner-only conversation.
+- Version: v2 (same fields in v2beta, alpha)
+
 ### `AsyncOptions`
 
 - Async options that determine when a resource should finish.
@@ -201,6 +206,14 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 
 - Version: v2 (same fields in v2beta, alpha)
 
+### `GetVersionOperationMetadataHbomInfo`
+
+- Version: v2 (same fields in v2beta, alpha)
+
+### `GetVersionOperationMetadataHbomInfoComponentValues`
+
+- Version: v2 (same fields in v2beta, alpha)
+
 ### `GetVersionOperationMetadataSbomInfo`
 
 - Version: v2 (same fields in v2beta, alpha)
@@ -255,6 +268,16 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 
 - Deployment Manager will call these methods during the events of creation/deletion/update/get/setIamPolicy
 - Version: alpha
+
+### `MicroVmsExportOperationMetadata`
+
+- \[Output Only\] Operation metadata for microVms.export.
+- Version: v2 (same fields in v2beta, alpha)
+
+### `MicroVmsImportOperationMetadata`
+
+- \[Output Only\] Operation metadata for microVms.import.
+- Version: v2 (same fields in v2beta, alpha)
 
 ### `Operation`
 
@@ -464,29 +487,36 @@ version: 3
 - Options for how to validate and process properties on a resource.
 - Version: v2beta (same fields in alpha)
 
-### Shape of `AsyncOptions`
+### Shape of `AgentConversationsSendMessageOperationMetadata`
 
 Generated from the Discovery schema (not in the official docs); values show each field type:
 
 ```json
 {
-  "methodMatch": "string",
-  "pollingOptions": "PollingOptions"
+  "consoleUri": "string",
+  "conversation": "string"
 }
 ```
 
-### Example `AsyncOptions` value
+### Example `AgentConversationsSendMessageOperationMetadata` value
 
 Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "methodMatch": "",
-  "pollingOptions": {}
+  "consoleUri": "",
+  "conversation": ""
 }
 ```
 
 ## Options / Props
+
+### `AgentConversationsSendMessageOperationMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `consoleUri` | string | Output only. \[Output Only\] Link that opens the conversation in the Google Cloud console. |
+| `conversation` | string | Output only. \[Output Only\] URL of the conversation. Pass it as agentConversation to later sendMessage calls to continue the conversation. |
 
 ### `AsyncOptions` fields
 
@@ -539,6 +569,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `createdVmCount` | integer (int32) | \[Output Only\] Count of VMs successfully created so far. |
 | `deletedVmCount` | integer (int32) | \[Output Only\] Count of VMs that got deleted during rollback. |
+| `estimatedAvailabilityTime` | string (google-datetime) | Output only. \[Output Only\] The time when the scheduler expects capacity for this location. The field is set only while the status is PENDING. The value 9999-12-31T23:59:59.999999999Z means that the scheduler expects no capacity. The field is absent when the scheduler gives no estimate, and it is cleared when the status changes. |
 | `failedToCreateVmCount` | integer (int32) | \[Output Only\] Count of VMs that started creating but encountered an error. |
 | `status` | string enum | \[Output Only\] Creation status of BulkInsert operation - information if the flow is rolling forward or rolling back. Values: `STATUS_UNSPECIFIED`, `CREATING`, `ROLLING_BACK`, `DONE`, `PENDING`. |
 | `targetVmCount` | integer (int32) | \[Output Only\] Count of VMs originally planned to be created. |
@@ -750,7 +781,20 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `inlineHbomInfo` | GetVersionOperationMetadataHbomInfo | — |
 | `inlineSbomInfo` | GetVersionOperationMetadataSbomInfo | — |
+
+### `GetVersionOperationMetadataHbomInfo` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `hardwareComponentInfo` | `map<string, GetVersionOperationMetadataHbomInfoComponentValues>` | A mapping of hardware sub-component categories to their component values. |
+
+### `GetVersionOperationMetadataHbomInfoComponentValues` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `values` | `array<string>` | List of obfuscated hardware component identifiers. |
 
 ### `GetVersionOperationMetadataSbomInfo` fields
 
@@ -849,10 +893,33 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `setIamPolicy` | string | The action identifier for the setIamPolicy method to be used for this collection |
 | `update` | string | The action identifier for the update method to be used for this collection |
 
+### `MicroVmsExportOperationMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `archiveSha256` | string | Output only. \[Output Only\] SHA-256 hex digest of the exported archive. |
+| `bucketName` | string | Output only. \[Output Only\] Target Cloud Storage bucket name. |
+| `bytesTransferred` | string (int64) | Output only. \[Output Only\] Total bytes transferred to Cloud Storage. |
+| `filesTransferred` | string (int64) | Output only. \[Output Only\] Total files archived. |
+| `objectName` | string | Output only. \[Output Only\] Target Cloud Storage object name or prefix. |
+
+### `MicroVmsImportOperationMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `archiveSha256` | string | Output only. \[Output Only\] SHA-256 hex digest of the imported archive. |
+| `bucketName` | string | Output only. \[Output Only\] Source Cloud Storage bucket name. |
+| `bytesTransferred` | string (int64) | Output only. \[Output Only\] Total bytes transferred from Cloud Storage. |
+| `filesTransferred` | string (int64) | Output only. \[Output Only\] Total files imported. |
+| `objectName` | string | Output only. \[Output Only\] Source Cloud Storage object name or prefix. |
+| `phase` | string enum | Output only. \[Output Only\] The current phase of the import operation. Values: `PHASE_UNSPECIFIED`, `SCHEDULING`, `PROVISIONING_STORAGE`, `IMPORTING`, `BOOTING`. |
+| `totalBytes` | string (int64) | Output only. \[Output Only\] Size of the source object in bytes. Unset for DIRECTORY_SYNC. |
+
 ### `Operation` fields
 
 | Field | Type | Description |
 |---|---|---|
+| `agentConversationsSendMessageOperationMetadata` | AgentConversationsSendMessageOperationMetadata | Output only. \[Output Only\] Operation metadata for agentConversations.sendMessage. |
 | `clientOperationId` | string | \[Output Only\] The value of `requestId` if you provided it in the request. Not present otherwise. |
 | `creationTimestamp` | string | \[Deprecated\] This field is deprecated. |
 | `description` | string | \[Output Only\] A textual description of the operation, which is set when the operation is created. |
@@ -880,6 +947,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `instancesBulkInsertOperationMetadata` | InstancesBulkInsertOperationMetadata | — |
 | `instancesTroubleshootOperationMetadata` | InstancesTroubleshootOperationMetadata | Output only. \[Output Only\] Operation metadata for instances.troubleshoot. |
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Always `compute#operation` for Operation resources. |
+| `microVmsExportOperationMetadata` | MicroVmsExportOperationMetadata | Output only. \[Output Only\] Operation metadata for microVms.export. |
+| `microVmsImportOperationMetadata` | MicroVmsImportOperationMetadata | Output only. \[Output Only\] Operation metadata for microVms.import. |
 | `name` | string | \[Output Only\] Name of the operation. |
 | `operationGroupId` | string | Output only. \[Output Only\] An ID that represents a group of operations, such as when a group of operations results from a `bulkInsert` API request. |
 | `operationType` | string | \[Output Only\] The type of operation, such as `insert`, `update`, or `delete`, and so on. |
@@ -896,7 +965,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `targetLink` | string | \[Output Only\] The URL of the resource that the operation modifies. For operations related to creating a snapshot, this points to the disk that the snapshot was created from. |
 | `user` | string | \[Output Only\] User who requested the operation, for example: `user@example.com` or `alice_smith_identifier (global/workforcePools/example-com-us-employees)`. |
 | `warnings` | `array<object>` | \[Output Only\] If warning messages are generated during processing of the operation, this field will be populated. |
-| `warnings[].code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `DEPRECATED_RESOURCE_USED`, `NO_RESULTS_ON_PAGE`, `UNREACHABLE`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_NOT_RUNNING`, `INJECTED_KERNELS_DEPRECATED`, `REQUIRED_TOS_AGREEMENT`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `RESOURCE_NOT_DELETED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `NOT_CRITICAL_ERROR`, `CLEANUP_FAILED`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `NETWORK_ENDPOINT_NOT_DETACHED`, `PAGE_MISSING_RESULTS`, `SSL_POLICY_ENABLED_FEATURES_NOT_FETCHED`, `RESOURCE_NOT_FOUND_WARNING`, `MISSING_TYPE_DEPENDENCY`, `EXTERNAL_API_WARNING`, `SCHEMA_VALIDATION_IGNORED`, `UNDECLARED_PROPERTIES`, `EXPERIMENTAL_TYPE_USED`, `DEPRECATED_TYPE_USED`, `PARTIAL_SUCCESS`, `LARGE_DEPLOYMENT_WARNING`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LIST_OVERHEAD_QUOTA_EXCEED`, `QUOTA_INFO_UNAVAILABLE`, `RESOURCE_USES_GLOBAL_DNS`, `RATE_LIMIT_EXCEEDED`, `UPCOMING_MAINTENANCES_UNAVAILABLE`, `RESERVED_ENTRY_136`, `RESERVED_ENTRY_139`, `RESERVED_ENTRY_141`, `RESERVED_ENTRY_142`, `RESERVED_ENTRY_143`. |
+| `warnings[].code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `DEPRECATED_RESOURCE_USED`, `NO_RESULTS_ON_PAGE`, `UNREACHABLE`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_NOT_RUNNING`, `INJECTED_KERNELS_DEPRECATED`, `REQUIRED_TOS_AGREEMENT`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `RESOURCE_NOT_DELETED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `NOT_CRITICAL_ERROR`, `CLEANUP_FAILED`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `NETWORK_ENDPOINT_NOT_DETACHED`, `PAGE_MISSING_RESULTS`, `SSL_POLICY_ENABLED_FEATURES_NOT_FETCHED`, `RESOURCE_NOT_FOUND_WARNING`, `MISSING_TYPE_DEPENDENCY`, `EXTERNAL_API_WARNING`, `SCHEMA_VALIDATION_IGNORED`, `UNDECLARED_PROPERTIES`, `EXPERIMENTAL_TYPE_USED`, `DEPRECATED_TYPE_USED`, `PARTIAL_SUCCESS`, `LARGE_DEPLOYMENT_WARNING`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LIST_OVERHEAD_QUOTA_EXCEED`, `QUOTA_INFO_UNAVAILABLE`, `RESOURCE_USES_GLOBAL_DNS`, `RATE_LIMIT_EXCEEDED`, `ASYNC_REPLICATION_SECONDARY_UPDATE_PENDING`, `UPCOMING_MAINTENANCES_UNAVAILABLE`, `RESERVED_ENTRY_139`, `RESERVED_ENTRY_141`, `RESERVED_ENTRY_142`, `RESERVED_ENTRY_143`. |
 | `warnings[].data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
 | `warnings[].data[].key` | string | \[Output Only\] A key that provides more detail on the warning being returned. For example, for warnings where there are no results in a list request for a particular zone, this key might be scope and the key value might be the zone name. Other examples might be a key indicating a deprecated resource and a suggested replacement, or a warning about invalid network settings (for example, if an instance attempts to perform IP forwarding but is not enabled for IP forwarding). |
 | `warnings[].data[].value` | string | \[Output Only\] A warning data value corresponding to the key. |
@@ -981,7 +1050,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `updateTime` | string | Output only. Update timestamp in RFC3339 text format. |
 | `url` | string | Output only. The URL of the actual resource. |
 | `warnings` | `array<object>` | Output only. If warning messages are generated during processing of this resource, this field will be populated. |
-| `warnings[].code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `DEPRECATED_RESOURCE_USED`, `NO_RESULTS_ON_PAGE`, `UNREACHABLE`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_NOT_RUNNING`, `INJECTED_KERNELS_DEPRECATED`, `REQUIRED_TOS_AGREEMENT`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `RESOURCE_NOT_DELETED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `NOT_CRITICAL_ERROR`, `CLEANUP_FAILED`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `NETWORK_ENDPOINT_NOT_DETACHED`, `PAGE_MISSING_RESULTS`, `SSL_POLICY_ENABLED_FEATURES_NOT_FETCHED`, `RESOURCE_NOT_FOUND_WARNING`, `MISSING_TYPE_DEPENDENCY`, `EXTERNAL_API_WARNING`, `SCHEMA_VALIDATION_IGNORED`, `UNDECLARED_PROPERTIES`, `EXPERIMENTAL_TYPE_USED`, `DEPRECATED_TYPE_USED`, `PARTIAL_SUCCESS`, `LARGE_DEPLOYMENT_WARNING`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LIST_OVERHEAD_QUOTA_EXCEED`, `QUOTA_INFO_UNAVAILABLE`, `RESOURCE_USES_GLOBAL_DNS`, `RATE_LIMIT_EXCEEDED`, `UPCOMING_MAINTENANCES_UNAVAILABLE`, `RESERVED_ENTRY_136`, `RESERVED_ENTRY_139`, `RESERVED_ENTRY_141`, `RESERVED_ENTRY_142`, `RESERVED_ENTRY_143`. |
+| `warnings[].code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `DEPRECATED_RESOURCE_USED`, `NO_RESULTS_ON_PAGE`, `UNREACHABLE`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_NOT_RUNNING`, `INJECTED_KERNELS_DEPRECATED`, `REQUIRED_TOS_AGREEMENT`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `RESOURCE_NOT_DELETED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `NOT_CRITICAL_ERROR`, `CLEANUP_FAILED`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `NETWORK_ENDPOINT_NOT_DETACHED`, `PAGE_MISSING_RESULTS`, `SSL_POLICY_ENABLED_FEATURES_NOT_FETCHED`, `RESOURCE_NOT_FOUND_WARNING`, `MISSING_TYPE_DEPENDENCY`, `EXTERNAL_API_WARNING`, `SCHEMA_VALIDATION_IGNORED`, `UNDECLARED_PROPERTIES`, `EXPERIMENTAL_TYPE_USED`, `DEPRECATED_TYPE_USED`, `PARTIAL_SUCCESS`, `LARGE_DEPLOYMENT_WARNING`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LIST_OVERHEAD_QUOTA_EXCEED`, `QUOTA_INFO_UNAVAILABLE`, `RESOURCE_USES_GLOBAL_DNS`, `RATE_LIMIT_EXCEEDED`, `ASYNC_REPLICATION_SECONDARY_UPDATE_PENDING`, `UPCOMING_MAINTENANCES_UNAVAILABLE`, `RESERVED_ENTRY_139`, `RESERVED_ENTRY_141`, `RESERVED_ENTRY_142`, `RESERVED_ENTRY_143`. |
 | `warnings[].data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
 | `warnings[].data[].key` | string | \[Output Only\] A key that provides more detail on the warning being returned. For example, for warnings where there are no results in a list request for a particular zone, this key might be scope and the key value might be the zone name. Other examples might be a key indicating a deprecated resource and a suggested replacement, or a warning about invalid network settings (for example, if an instance attempts to perform IP forwarding but is not enabled for IP forwarding). |
 | `warnings[].data[].value` | string | \[Output Only\] A warning data value corresponding to the key. |
@@ -1005,7 +1074,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `updateTime` | string | Output only. Update timestamp in RFC3339 text format. |
 | `url` | string | Output only. The URL of the actual resource. |
 | `warnings` | `array<object>` | Output only. If warning messages are generated during processing of this resource, this field will be populated. |
-| `warnings[].code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `DEPRECATED_RESOURCE_USED`, `NO_RESULTS_ON_PAGE`, `UNREACHABLE`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_NOT_RUNNING`, `INJECTED_KERNELS_DEPRECATED`, `REQUIRED_TOS_AGREEMENT`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `RESOURCE_NOT_DELETED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `NOT_CRITICAL_ERROR`, `CLEANUP_FAILED`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `NETWORK_ENDPOINT_NOT_DETACHED`, `PAGE_MISSING_RESULTS`, `SSL_POLICY_ENABLED_FEATURES_NOT_FETCHED`, `RESOURCE_NOT_FOUND_WARNING`, `MISSING_TYPE_DEPENDENCY`, `EXTERNAL_API_WARNING`, `SCHEMA_VALIDATION_IGNORED`, `UNDECLARED_PROPERTIES`, `EXPERIMENTAL_TYPE_USED`, `DEPRECATED_TYPE_USED`, `PARTIAL_SUCCESS`, `LARGE_DEPLOYMENT_WARNING`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LIST_OVERHEAD_QUOTA_EXCEED`, `QUOTA_INFO_UNAVAILABLE`, `RESOURCE_USES_GLOBAL_DNS`, `RATE_LIMIT_EXCEEDED`, `UPCOMING_MAINTENANCES_UNAVAILABLE`, `RESERVED_ENTRY_136`, `RESERVED_ENTRY_139`, `RESERVED_ENTRY_141`, `RESERVED_ENTRY_142`, `RESERVED_ENTRY_143`. |
+| `warnings[].code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `DEPRECATED_RESOURCE_USED`, `NO_RESULTS_ON_PAGE`, `UNREACHABLE`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_NOT_RUNNING`, `INJECTED_KERNELS_DEPRECATED`, `REQUIRED_TOS_AGREEMENT`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `RESOURCE_NOT_DELETED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `NOT_CRITICAL_ERROR`, `CLEANUP_FAILED`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `NETWORK_ENDPOINT_NOT_DETACHED`, `PAGE_MISSING_RESULTS`, `SSL_POLICY_ENABLED_FEATURES_NOT_FETCHED`, `RESOURCE_NOT_FOUND_WARNING`, `MISSING_TYPE_DEPENDENCY`, `EXTERNAL_API_WARNING`, `SCHEMA_VALIDATION_IGNORED`, `UNDECLARED_PROPERTIES`, `EXPERIMENTAL_TYPE_USED`, `DEPRECATED_TYPE_USED`, `PARTIAL_SUCCESS`, `LARGE_DEPLOYMENT_WARNING`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LIST_OVERHEAD_QUOTA_EXCEED`, `QUOTA_INFO_UNAVAILABLE`, `RESOURCE_USES_GLOBAL_DNS`, `RATE_LIMIT_EXCEEDED`, `ASYNC_REPLICATION_SECONDARY_UPDATE_PENDING`, `UPCOMING_MAINTENANCES_UNAVAILABLE`, `RESERVED_ENTRY_139`, `RESERVED_ENTRY_141`, `RESERVED_ENTRY_142`, `RESERVED_ENTRY_143`. |
 | `warnings[].data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
 | `warnings[].data[].key` | string | \[Output Only\] A key that provides more detail on the warning being returned. For example, for warnings where there are no results in a list request for a particular zone, this key might be scope and the key value might be the zone name. Other examples might be a key indicating a deprecated resource and a suggested replacement, or a warning about invalid network settings (for example, if an instance attempts to perform IP forwarding but is not enabled for IP forwarding). |
 | `warnings[].data[].value` | string | \[Output Only\] A warning data value corresponding to the key. |
@@ -1040,7 +1109,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `properties` | string | Output only. The set of updated properties for this resource, before references are expanded. Returned as serialized YAML. |
 | `state` | string enum | Output only. The state of the resource. Values: `PENDING`, `IN_PROGRESS`, `IN_PREVIEW`, `FAILED`, `ABORTED`. |
 | `warnings` | `array<object>` | Output only. If warning messages are generated during processing of this resource, this field will be populated. |
-| `warnings[].code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `DEPRECATED_RESOURCE_USED`, `NO_RESULTS_ON_PAGE`, `UNREACHABLE`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_NOT_RUNNING`, `INJECTED_KERNELS_DEPRECATED`, `REQUIRED_TOS_AGREEMENT`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `RESOURCE_NOT_DELETED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `NOT_CRITICAL_ERROR`, `CLEANUP_FAILED`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `NETWORK_ENDPOINT_NOT_DETACHED`, `PAGE_MISSING_RESULTS`, `SSL_POLICY_ENABLED_FEATURES_NOT_FETCHED`, `RESOURCE_NOT_FOUND_WARNING`, `MISSING_TYPE_DEPENDENCY`, `EXTERNAL_API_WARNING`, `SCHEMA_VALIDATION_IGNORED`, `UNDECLARED_PROPERTIES`, `EXPERIMENTAL_TYPE_USED`, `DEPRECATED_TYPE_USED`, `PARTIAL_SUCCESS`, `LARGE_DEPLOYMENT_WARNING`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LIST_OVERHEAD_QUOTA_EXCEED`, `QUOTA_INFO_UNAVAILABLE`, `RESOURCE_USES_GLOBAL_DNS`, `RATE_LIMIT_EXCEEDED`, `UPCOMING_MAINTENANCES_UNAVAILABLE`, `RESERVED_ENTRY_136`, `RESERVED_ENTRY_139`, `RESERVED_ENTRY_141`, `RESERVED_ENTRY_142`, `RESERVED_ENTRY_143`. |
+| `warnings[].code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `DEPRECATED_RESOURCE_USED`, `NO_RESULTS_ON_PAGE`, `UNREACHABLE`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_NOT_RUNNING`, `INJECTED_KERNELS_DEPRECATED`, `REQUIRED_TOS_AGREEMENT`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `RESOURCE_NOT_DELETED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `NOT_CRITICAL_ERROR`, `CLEANUP_FAILED`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `NETWORK_ENDPOINT_NOT_DETACHED`, `PAGE_MISSING_RESULTS`, `SSL_POLICY_ENABLED_FEATURES_NOT_FETCHED`, `RESOURCE_NOT_FOUND_WARNING`, `MISSING_TYPE_DEPENDENCY`, `EXTERNAL_API_WARNING`, `SCHEMA_VALIDATION_IGNORED`, `UNDECLARED_PROPERTIES`, `EXPERIMENTAL_TYPE_USED`, `DEPRECATED_TYPE_USED`, `PARTIAL_SUCCESS`, `LARGE_DEPLOYMENT_WARNING`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LIST_OVERHEAD_QUOTA_EXCEED`, `QUOTA_INFO_UNAVAILABLE`, `RESOURCE_USES_GLOBAL_DNS`, `RATE_LIMIT_EXCEEDED`, `ASYNC_REPLICATION_SECONDARY_UPDATE_PENDING`, `UPCOMING_MAINTENANCES_UNAVAILABLE`, `RESERVED_ENTRY_139`, `RESERVED_ENTRY_141`, `RESERVED_ENTRY_142`, `RESERVED_ENTRY_143`. |
 | `warnings[].data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
 | `warnings[].data[].key` | string | \[Output Only\] A key that provides more detail on the warning being returned. For example, for warnings where there are no results in a list request for a particular zone, this key might be scope and the key value might be the zone name. Other examples might be a key indicating a deprecated resource and a suggested replacement, or a warning about invalid network settings (for example, if an instance attempts to perform IP forwarding but is not enabled for IP forwarding). |
 | `warnings[].data[].value` | string | \[Output Only\] A warning data value corresponding to the key. |
@@ -1071,7 +1140,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `runtimePolicies` | `array<string enum>` | Output only. In case this is an action, it will show the runtimePolicies that this action will have after updating the deployment. Values: `CREATE`, `DELETE`, `UPDATE_ON_CHANGE`, `UPDATE_ALWAYS`. |
 | `state` | string enum | Output only. The state of the resource. Values: `PENDING`, `IN_PROGRESS`, `IN_PREVIEW`, `FAILED`, `ABORTED`. |
 | `warnings` | `array<object>` | Output only. If warning messages are generated during processing of this resource, this field will be populated. |
-| `warnings[].code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `DEPRECATED_RESOURCE_USED`, `NO_RESULTS_ON_PAGE`, `UNREACHABLE`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_NOT_RUNNING`, `INJECTED_KERNELS_DEPRECATED`, `REQUIRED_TOS_AGREEMENT`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `RESOURCE_NOT_DELETED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `NOT_CRITICAL_ERROR`, `CLEANUP_FAILED`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `NETWORK_ENDPOINT_NOT_DETACHED`, `PAGE_MISSING_RESULTS`, `SSL_POLICY_ENABLED_FEATURES_NOT_FETCHED`, `RESOURCE_NOT_FOUND_WARNING`, `MISSING_TYPE_DEPENDENCY`, `EXTERNAL_API_WARNING`, `SCHEMA_VALIDATION_IGNORED`, `UNDECLARED_PROPERTIES`, `EXPERIMENTAL_TYPE_USED`, `DEPRECATED_TYPE_USED`, `PARTIAL_SUCCESS`, `LARGE_DEPLOYMENT_WARNING`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LIST_OVERHEAD_QUOTA_EXCEED`, `QUOTA_INFO_UNAVAILABLE`, `RESOURCE_USES_GLOBAL_DNS`, `RATE_LIMIT_EXCEEDED`, `UPCOMING_MAINTENANCES_UNAVAILABLE`, `RESERVED_ENTRY_136`, `RESERVED_ENTRY_139`, `RESERVED_ENTRY_141`, `RESERVED_ENTRY_142`, `RESERVED_ENTRY_143`. |
+| `warnings[].code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `DEPRECATED_RESOURCE_USED`, `NO_RESULTS_ON_PAGE`, `UNREACHABLE`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_NOT_RUNNING`, `INJECTED_KERNELS_DEPRECATED`, `REQUIRED_TOS_AGREEMENT`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `RESOURCE_NOT_DELETED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `NOT_CRITICAL_ERROR`, `CLEANUP_FAILED`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `NETWORK_ENDPOINT_NOT_DETACHED`, `PAGE_MISSING_RESULTS`, `SSL_POLICY_ENABLED_FEATURES_NOT_FETCHED`, `RESOURCE_NOT_FOUND_WARNING`, `MISSING_TYPE_DEPENDENCY`, `EXTERNAL_API_WARNING`, `SCHEMA_VALIDATION_IGNORED`, `UNDECLARED_PROPERTIES`, `EXPERIMENTAL_TYPE_USED`, `DEPRECATED_TYPE_USED`, `PARTIAL_SUCCESS`, `LARGE_DEPLOYMENT_WARNING`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LIST_OVERHEAD_QUOTA_EXCEED`, `QUOTA_INFO_UNAVAILABLE`, `RESOURCE_USES_GLOBAL_DNS`, `RATE_LIMIT_EXCEEDED`, `ASYNC_REPLICATION_SECONDARY_UPDATE_PENDING`, `UPCOMING_MAINTENANCES_UNAVAILABLE`, `RESERVED_ENTRY_139`, `RESERVED_ENTRY_141`, `RESERVED_ENTRY_142`, `RESERVED_ENTRY_143`. |
 | `warnings[].data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
 | `warnings[].data[].key` | string | \[Output Only\] A key that provides more detail on the warning being returned. For example, for warnings where there are no results in a list request for a particular zone, this key might be scope and the key value might be the zone name. Other examples might be a key indicating a deprecated resource and a suggested replacement, or a warning about invalid network settings (for example, if an instance attempts to perform IP forwarding but is not enabled for IP forwarding). |
 | `warnings[].data[].value` | string | \[Output Only\] A warning data value corresponding to the key. |
@@ -1251,7 +1320,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v2, v2beta, alpha of `deploymentmanager` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/deploymentmanager.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v2 (revision 20260827) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/deploymentmanager.v2.json, v2beta (revision 20260827) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/deploymentmanager.v2beta.json, alpha (revision 20260827) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/deploymentmanager.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v2, v2beta, alpha of `deploymentmanager` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/deploymentmanager.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v2 (revision 20261119) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/deploymentmanager.v2.json, v2beta (revision 20261119) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/deploymentmanager.v2beta.json, alpha (revision 20261119) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/deploymentmanager.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
