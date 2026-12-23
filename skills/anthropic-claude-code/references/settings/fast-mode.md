@@ -6,6 +6,8 @@ A high-speed configuration for supported models, up to 2.5x faster at a higher c
 
 ## Signature / Usage
 
+Require per-session opt-in: with this in any settings file, every session starts with fast mode off, and users enable it with `/fast` (this does not turn fast mode on):
+
 ```json
 {
   "fastModePerSessionOptIn": true

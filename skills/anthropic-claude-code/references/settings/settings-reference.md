@@ -303,19 +303,15 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | Key | Type / values | Default |
 | --- | --- | --- |
 | `advisorModel` | string: alias `"fable"`, `"opus"`, or `"sonnet"`, or a full model ID such as `"claude-opus-5-5"` | unset (advisor off) |
-| `allowMobileSimulatorToolsOutsideSandbox` | Boolean (only `true` takes effect; requires Claude Desktop v5.1231.0+, the terminal CLI ignores it; lets those tools run outside the sandbox) | unset (tools off where managed settings require the sandbox) |
-| `allowNestedModelAccessUnderForceLogin` | Boolean (v2.1.327+; runner hosts only: with `true`, `forceLoginOrgUUID` / `forceLoginMethod` aren't a security boundary) | unset |
 | `alwaysThinkingEnabled` | Boolean (`true` no effect; `false` turns extended thinking off) | unset (thinking on) |
 | `availableModels` | array of model aliases or IDs | unset (every model available) |
 | `availableModelsMatch` | string: `"prefix"` or `"exact"` | `"prefix"` |
 | `deniedModels` | array of model aliases or IDs | unset (no model blocked) |
-| `disableRemotePreviewScripts` | Boolean (only `true` takes effect) | unset (no effect) |
 | `effortLevel` | string: `"low"`, `"medium"`, `"high"`, `"xhigh"` | unset |
 | `enforceAvailableModels` | Boolean | `false` |
 | `fallbackModel` | array of model aliases or IDs; `"default"` expands to the default model | unset |
 | `fastMode` | Boolean (on Fable 5.2 it has no effect until you run `/fast` while using Fable 5.2) | unset (off) |
 | `fastModePerSessionOptIn` | Boolean | `false` |
-| `inferenceIdpOidc` | object `{clientId, issuer, ...}` (v2.1.347+; machine-local managed sources only) | unset (gateway credential) |
 | `language` | string, any language name such as `"japanese"`; not validated | unset |
 | `maxEffortLevel` | string: `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"` (`"max"` sets no cap) | unset (no cap) |
 | `model` | string, a model alias or full model ID | unset (account default model) |
@@ -324,20 +320,7 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `modelPricing` | object with optional `multiplier` and optional `overrides` map | unset (list price) |
 | `modelSettings` | object mapping a model name to an object with `effortLevel` (`"low"`/`"medium"`/`"high"`/`"xhigh"`), `maxEffortLevel`, `autoCompactWindow` (`100000` or more, or `"auto"`; v2.1.288+) | unset |
 | `outputStyle` | string, name of a built-in or custom output style | unset (default style) |
-| `permissions.ask` | array of permission rule strings | unset |
-| `permissions.deny` | array of permission rule strings | unset |
-| `precomputeCompactionEnabled` | Boolean | unset (on for Pro, Max, Ultra, and Team where available; from v2.1.219 until v2.1.283: `false`) |
 | `promptCacheTtl` | string: `"5m"` or `"1h"` | unset |
-| `sandbox.allowNewRepositories` | Boolean (v2.1.346+, macOS; turning it on weakens the sandbox) | `false` |
-| `sandbox.filesystem.allowRead` | array of path strings (sandbox path prefixes) | unset |
-| `sandbox.filesystem.ask` | array of path strings or `{path, access?, reason?, yesLasts?}` (v2.1.354+) | unset |
-| `sandbox.filesystem.denyRead` | array of path strings (sandbox path prefixes) | unset (default read access, which excludes common credential locations) |
-| `sandbox.filesystem.denyWrite` | array of path strings (sandbox path prefixes) | unset |
-| `sandbox.network.allowLocalBinding` | Boolean | `false` |
-| `sandbox.network.allowManagedDomainsOnly` | Boolean | `false` |
-| `sandbox.network.deniedDomains` | array of domains, wildcard patterns, or IP literals, with optional `:port` | unset |
-| `sandbox.network.socksProxyPort` | number (local TCP port) | unset (Claude Code runs its own proxy) |
-| `showNotificationPreviews` | Boolean (v2.1.348+; `~/.claude.json` only; rolling out gradually) | `true` |
 | `showThinkingSummaries` | Boolean | `false` |
 | `subagentPromptCacheTtl` | string: `"5m"` or `"1h"` | unset |
 | `switchModelsOnFlag` | Boolean | unset (switches automatically, may ask first in interactive sessions) |
@@ -357,14 +340,15 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `permissions.disableBypassPermissionsMode` | the string `"disable"` | unset |
 | `skipAutoPermissionPrompt` | Boolean (no effect in v2.1.353+) | unset |
 | `skipDangerousModePermissionPrompt` | Boolean | unset (dialog appears) |
-| `sandbox` | object with `enabled`, `failIfUnavailable`, `autoAllowBashIfSandboxed`, `excludedCommands`, `allowUnsandboxedCommands`, `enableWeakerNestedSandbox`, `enableWeakerNetworkIsolation`, `allowAppleEvents`, `allowNestedUserNamespaces`, `bwrapPath`, `socatPath`, `ignoreViolations`, `ripgrep`, plus `filesystem`, `network`, `credentials` objects | unset (no sandbox) |
+| `sandbox` | object with `enabled`, `failIfUnavailable`, `autoAllowBashIfSandboxed`, `excludedCommands`, `allowUnsandboxedCommands`, `enableWeakerNestedSandbox`, `enableWeakerNetworkIsolation`, `allowAppleEvents`, `allowNestedUserNamespaces`, `allowNewRepositories`, `bwrapPath`, `socatPath`, `ignoreViolations`, `ripgrep`, plus `filesystem`, `network`, `credentials` objects | unset (no sandbox) |
 | `sandbox.enabled` | Boolean | `false` |
 | `sandbox.failIfUnavailable` | Boolean | `false` |
 | `sandbox.autoAllowBashIfSandboxed` | Boolean (v2.1.345+: doesn't approve commands in auto mode) | `false` (before v2.1.324: `true`) |
 | `sandbox.excludedCommands` | array of command patterns | unset |
 | `sandbox.allowUnsandboxedCommands` | Boolean | `true` |
-| `sandbox.filesystem` | object with `allowWrite`, `denyWrite`, `denyRead`, `allowRead` arrays, plus `allowManagedReadPathsOnly` and `disabled` Booleans | unset |
-| `sandbox.filesystem.allowWrite` / `.denyWrite` / `.denyRead` / `.allowRead` | array of path strings using the sandbox path prefixes | unset |
+| `sandbox.filesystem` | object with `allowWrite`, `denyWrite`, `denyRead`, `allowRead`, `ask` arrays, plus `allowManagedReadPathsOnly` and `disabled` Booleans | unset |
+| `sandbox.filesystem.allowWrite` / `.denyWrite` / `.denyRead` / `.allowRead` | array of path strings using the sandbox path prefixes | unset (`denyRead`: default read access, which excludes common credential locations) |
+| `sandbox.filesystem.ask` | array of path strings or `{path, access?, reason?, yesLasts?}` (v2.1.354+) | unset |
 | `sandbox.filesystem.allowManagedReadPathsOnly` | Boolean | `false` |
 | `sandbox.filesystem.disabled` | Boolean | `false` (filesystem isolation stays on) |
 | `sandbox.ignoreViolations` | object mapping a command substring to an array of violation substrings | unset |
@@ -372,6 +356,7 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `sandbox.enableWeakerNetworkIsolation` | Boolean | `false` |
 | `sandbox.allowAppleEvents` | Boolean | `false` |
 | `sandbox.allowNestedUserNamespaces` | Boolean | `false` |
+| `sandbox.allowNewRepositories` | Boolean (v2.1.346+, macOS; turning it on weakens the sandbox) | `false` |
 | `sandbox.ripgrep` | object with `command` (path to ripgrep binary) and optional `args` array | unset |
 | `sandbox.bwrapPath` / `sandbox.socatPath` | string, an absolute path (relative path dropped; falls back to `PATH` lookup) | unset |
 | `sandbox.credentials` | object with `files`, `envVars`, `allowPlaintextInject`, `awsPairs`, `sigv4` | unset |
@@ -390,6 +375,7 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `sandbox.network.tlsTerminate` | object with optional `caCertPath` and `caKeyPath` strings | unset |
 | `autoCompactEnabled` | Boolean | `true` |
 | `autoCompactWindow` | number of tokens, at least 100000 (capped at the model's context window) | unset |
+| `precomputeCompactionEnabled` | Boolean | unset (on for Pro, Max, Ultra, and Team where available; from v2.1.219 until v2.1.283: `false`) |
 | `autoMemoryDirectory` | string, absolute or `~/`-prefixed directory path | unset (`~/.claude/projects/<project>/memory/`) |
 | `autoMemoryEnabled` | Boolean | `true` |
 | `bashOutputMaxChars` | positive integer, clamped to 4000 to 128000 | unset (up to 30,000 characters inline) |
@@ -481,6 +467,7 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `disableArtifact` / `enableArtifact` | Boolean | unset (follows account availability) |
 | `disableDeepLinkRegistration` | the string `"disable"` | unset |
 | `disableDesktopLocalSessions` | Boolean; only JSON `true` takes effect | unset |
+| `disableRemotePreviewScripts` | Boolean (only `true` takes effect) | unset (no effect) |
 | `preferredNotifChannel` | string: `"auto"`, `"terminal_bell"`, `"iterm2"`, `"iterm2_with_bell"`, `"kitty"`, `"ghostty"`, `"notifications_disabled"` | `"auto"` |
 | `remote.defaultEnvironmentId` | string, an environment ID such as `env_...` or `ccpool_...` | unset |
 | `remoteControlAtStartup` | Boolean | unset |
@@ -488,16 +475,19 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `sshHostCommands` | array of objects with required `id`, `name`, `command`, optional `sshIdentityFile`, `startDirectory` | unset |
 | `sshHostAllowlist` | array of hostname patterns | unset (any host allowed) |
 | `allowedProviders` | array of strings: `"anthropic"`, `"bedrock"`, `"vertex"`, `"foundry"`, `"anthropicAws"`, `"mantle"`, `"customEndpoint"`, `"gateway"` | unset (any provider) |
+| `allowNestedModelAccessUnderForceLogin` | Boolean (v2.1.327+; runner hosts only: with `true`, `forceLoginOrgUUID` / `forceLoginMethod` aren't a security boundary) | unset |
 | `apiKeyHelper` / `awsAuthRefresh` / `awsCredentialExport` / `gcpAuthRefresh` | string, a shell command line | unset |
 | `otelHeadersHelper` | string, an executable path or shell command line | unset |
 | `forceLoginMethod` | string: `"claudeai"`, `"console"`, `"gateway"` | unset |
 | `forceLoginGatewayUrl` | string, a full URL including the scheme | unset |
 | `forceLoginOrgUUID` | string (one UUID) or array of strings | unset |
 | `gatewayInternalNetworks` | array of at most four IPv4 CIDR blocks, `/8` to `/32`, non-overlapping | unset |
+| `inferenceIdpOidc` | object `{clientId, issuer, ...}` (v2.1.347+; machine-local managed sources only) | unset (gateway credential) |
 | `autoUpdatesChannel` | string: `"latest"` or `"stable"` | unset (follows `"latest"`) |
 | `minimumVersion` / `requiredMaximumVersion` / `requiredMinimumVersion` | string version number such as `"2.1.100"` (invalid value ignored) | unset |
 | `browserExternalPageTools` | string `"disabled"` (desktop app also accepts `"disable"`) | unset |
 | `disableBrowserExternalNavigation` / `disableMobileSimulatorTools` | Boolean; only JSON `true` takes effect | unset |
+| `allowMobileSimulatorToolsOutsideSandbox` | Boolean (only `true` takes effect; requires Claude Desktop v5.1231.0+, the terminal CLI ignores it; lets those tools run outside the sandbox) | unset (tools off where managed settings require the sandbox) |
 | `cleanupPeriodDays` | whole number of days, minimum 1 | `30` |
 | `desktopSessionCleanupPeriodDays` | whole number of days, minimum 0 | `0` (no age limit) |
 | `feedbackDrafts` | removed on December 7, 2026 | — |
@@ -517,6 +507,7 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `copyFullResponse` / `defaultToAgentsView` / `externalEditorContext` | Boolean | `false` |
 | `copyOnSelect` / `leftArrowOpensAgents` / `prStatusFooterEnabled` | Boolean | `true` |
 | `diffTool` | string: `"auto"` or `"terminal"` | `"auto"` |
+| `showNotificationPreviews` | Boolean (v2.1.348+; `~/.claude.json` only; rolling out gradually) | `true` |
 | `permissionExplainerEnabled` | Boolean (removed in v2.1.257) | `true` |
 | `teammateDefaultModel` | string (model alias or ID) or `null` (removed in v2.1.234) | unset |
 | `allowedAdminConsoleOrgUUIDs` | string (one UUID) or array of strings | unset |
