@@ -21,13 +21,16 @@ MIDBS = re.compile(r'\s*\\\s+(?=\S)')
 #   default   : 従来どおり（変更系の例に --project=PROJECT_ID・ID のプレースホルダー・SYNOPSIS 必須の属性を足す）
 #   noproj    : --project=PROJECT_ID を足さない（作用先を --project 以外で決めるコマンド。ID のプレースホルダー等は default と同じ）
 #   norewrite : 変更系・事前確認の例を help のまま残す（--project・ID・属性のどれも足さない。IAM の例は noproj と同じ）
+#               意図した扱い: 収録済み main の同ページはレビューのうえで公式の help の例を原文のまま載せており、表はそれを再現する。
+#               例は実行前に対象（プロジェクト・リソース名）を自分のものに書き換える前提の公式の書式例で、そのまま実行するためのものではない
 # 表は block_modes.json（derive_block_modes.py が main の同ページと突き合わせて作る）。キーは track を除いた見出し、末尾 `*` は前方一致（グループ単位）。
 # 環境変数 GCP_BLOCK_MODE_ALL=<mode> は表を使わず全ブロックにそのモードを当てる（derive_block_modes.py が表を作るために使う）
 import os as _os_bm
 try:
     BLOCK_MODES = json.load(open(_os_bm.path.join(_os_bm.path.dirname(_os_bm.path.abspath(__file__)), 'block_modes.json')))
-except (OSError, ValueError):
-    BLOCK_MODES = {}
+except (OSError, ValueError) as e:
+    # 表が無いまま進むと、noproj / norewrite のグループに --project を足すなど、収録済み main と違う例が黙って出る
+    raise SystemExit(f'block_modes.json を読めない: {e}')
 
 
 def _block_mode(full):
@@ -7494,13 +7497,15 @@ def placeholder_refs(path, check=False):
     secs = re.split(r'(?m)^(?=### )', body)
     for i, sec in enumerate(secs):
         head = sec.split('```', 1)[0]
-        ex = re.search(r'(?ms)^EXAMPLES\n.*?(?=^```)', sec)
+        # EXAMPLES 節だけ（次の節見出しか囲みの終わりまで）。FLAGS 節などの help 本文は書き換えない
+        ex = re.search(r'(?ms)^EXAMPLES\n.*?(?=^[A-Z][A-Z /-]+$|^```)', sec)
         if not ex or 'with placeholders (' not in head:
             continue
         new = ex.group(0)
         for ph in re.findall(r'`([A-Z][A-Z0-9_]*)_ID`', head.split('with placeholders (', 1)[1].split(')', 1)[0]):
             flag = '--' + ph.lower().replace('_', '-')
             if re.search(re.escape(flag) + '=' + ph + r'_ID(?![A-Z_])', new):
+                # 完全修飾名の値も置き換える（意図した扱い）: 確認のコマンドは、同じ例の変更のコマンドと同じ `X_ID` を指す必要がある
                 new = re.sub(re.escape(flag) + r'=(?!' + ph + r'(?:_ID)?(?![A-Z_]))[^\s\\]+', f'{flag}={ph}_ID', new)
         secs[i] = sec[:ex.start()] + new + sec[ex.end():]
     ns = ''.join(secs) + sep + notes

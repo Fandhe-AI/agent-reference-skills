@@ -81,8 +81,8 @@ def first_sentence(lines):
     if not ends:
         return t
     # 「Optional.」「Required.」だけの 1 文目は意味を持たないので、次の文まで含める
-    if re.fullmatch(r'(?:Optional|Required|Output only|Immutable)\.', t[:ends[0]].strip()) and len(ends) > 1:
-        return t[:ends[1]]
+    if re.fullmatch(r'(?:Optional|Required|Output only|Immutable)\.', t[:ends[0]].strip()):
+        return t[:ends[1]] if len(ends) > 1 else t
     return t[:ends[0]]
 
 
