@@ -135,7 +135,9 @@ Authorization: bearer <YOUR-ACCESS-TOKEN>
 ## Notes
 
 - The page must handle `onMessage` in all cases. To receive it, the app must define `firebase-messaging-sw.js`, or pass an existing service worker to `getToken()`.
-- All messages received in the background trigger a display notification; set options in the send request or in the service worker.
+- In the background, the SDK shows a notification automatically only when the message has a `notification` payload; set its options in the send request. For a data-only message, call `self.registration.showNotification()` in the `onBackgroundMessage` handler as in the example above, or nothing is shown.
+- For a message with a `notification` payload, the handler also runs after the automatic notification, so calling `showNotification()` there adds a second one.
+- Corrected: the official text says that all messages received in the background trigger a display notification. That contradicts the table on the same page and the service worker code of `@firebase/messaging` 0.13.4 (`firebase` 13.5.1), which displays one only if `notification` is set.
 - `webpush.fcm_options.link` sets the page opened on click (an already open tab is focused). Click actions support only secure HTTPS URLs. Data messages do not support it, so add a notification payload or handle clicks in the service worker.
 - To customize click behavior, register the `notificationclick` handler before importing FCM, otherwise FCM may overwrite it.
 - Practices: use `icon` for a recognizable image, make `title` specific, do not repeat the site name or domain, and add `fcm_options.link`.
