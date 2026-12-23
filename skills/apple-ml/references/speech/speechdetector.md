@@ -26,7 +26,7 @@ Declaration: `final class SpeechDetector` (conforms to `SpeechModule`, `Sendable
 | `init(detectionOptions:reportResults:)` | `SpeechDetector.DetectionOptions`, `Bool` | Creates a speech detector. |
 | `DetectionOptions` | struct | Allows clients to customize an instance of a speech detector. |
 | `SensitivityLevel` | enum | Determines how "aggressive" the VAD model is. Includes `medium`. |
-| `availableCompatibleAudioFormats` | `[AVAudioFormat]` | Audio formats this module can analyze. |
+| `availableCompatibleAudioFormats` | `[AVAudioFormat] { get }` | Audio formats this module can analyze. |
 | `results` | `some Sendable & AsyncSequence<SpeechDetector.Result, any Error>` | The asynchronous sequence of speech detection results. |
 | `Result` | struct | A detector result; must be enabled via `init(detectionOptions:reportResults:)` and currently only supports error handling from the VAD model. |
 
@@ -35,7 +35,8 @@ Declaration: `final class SpeechDetector` (conforms to `SpeechModule`, `Sendable
 - iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, tvOS 26.0+, visionOS 26.0+.
 - Important: this module only functions in conjunction with a `SpeechTranscriber` or `DictationTranscriber` module.
 - If the model drops audio that contains speech, there is a trade-off between power saved and lower transcription accuracy. `SensitivityLevel.medium` is recommended for most use cases; the value of these trade-offs is context-specific.
-- Source: https://developer.apple.com/documentation/speech/speechdetector
+- Unlike the `SpeechModule` requirement, `SpeechTranscriber`, and `DictationTranscriber` (`{ get async }`), `availableCompatibleAudioFormats` here is a synchronous getter (checked against the Xcode 27.3 SDK)
+- Source: https://developer.apple.com/documentation/speech/speechdetector (retrieved 2026-12-24)
 
 ## Related
 

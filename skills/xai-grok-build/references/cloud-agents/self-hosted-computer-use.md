@@ -42,7 +42,7 @@ Read the code requirement for an MDM profile:
 codesign -d -r - ~/.cursor/cursor-computer-use/Cursor\ Computer\ Use.app
 ```
 
-Linux dependencies:
+Linux dependencies, installed on each Linux worker (Grok Build does not install system packages for you):
 
 ```bash
 sudo apt-get install -y --no-install-recommends \

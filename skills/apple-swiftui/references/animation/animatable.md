@@ -9,7 +9,7 @@ protocol Animatable
 ```
 
 ```swift
-// Using the @Animatable macro (recommended, iOS 17+)
+// Using the @Animatable macro (recommended)
 @Animatable
 struct RingSegment: Shape {
     var startAngle: Angle
@@ -46,16 +46,20 @@ struct WaveShape: Shape {
 
 | Type | Description |
 |------|-------------|
-| `AnimatableValues` | Groups multiple animatable properties (iOS 18+/macOS 15+). |
-| `AnimatablePair` | Pairs two `VectorArithmetic` values (pre-iOS 18). |
+| `AnimatableValues` | Groups multiple animatable properties (iOS 26.0+ / macOS 26.0+). |
+| `AnimatablePair` | Pairs two `VectorArithmetic` values (for OS versions earlier than 26.0). |
 | `EmptyAnimatableData` | Used when a type has no animatable data. |
 | `@AnimatableIgnored` | Macro attribute to exclude a property from synthesis. |
 
 ## Notes
 
 - Available iOS 13.0+, macOS 10.15+, tvOS 13.0+, watchOS 6.0+, visionOS 1.0+
-- `Shape` types automatically conform to `Animatable`; use `@Animatable` macro for custom shapes (iOS 17+)
+- `Shape` types automatically conform to `Animatable`; use `@Animatable` macro for custom shapes (iOS 13.0+ / macOS 10.15+ / tvOS 13.0+ / watchOS 6.0+ / visionOS 1.0+)
 - SwiftUI reads `animatableData` before and after a state change, then interpolates between them across frames
+- Source: https://developer.apple.com/documentation/swiftui/animatable (DocC JSON fetched 2026-12-24)
+- Source: https://developer.apple.com/documentation/swiftui/animatable() (DocC JSON fetched 2026-12-24)
+- Source: https://developer.apple.com/documentation/swiftui/animatablevalues (DocC JSON fetched 2026-12-24)
+- Source: https://developer.apple.com/documentation/swiftui/animatablepair (DocC JSON fetched 2026-12-24)
 
 ## Related
 

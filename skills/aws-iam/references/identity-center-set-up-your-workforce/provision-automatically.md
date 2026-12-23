@@ -24,6 +24,16 @@ Before you begin deploying SCIM, we recommend that you first review the followin
 
 For more information about IAM Identity Center’s SCIM implementation, see the [IAM Identity Center SCIM Implementation Developer Guide](https://docs.aws.amazon.com/singlesignon/latest/developerguide/what-is-scim.html).
 
+### Provisioning isolation with multiple external identity providers
+
+When you connect more than one external identity provider (IdP), IAM Identity Center keeps each IdP's users and groups separate. This is called provisioning isolation. Each IdP has its own SCIM endpoint and access tokens. Provisioning isolation turns on when you add an additional IdP. It turns off when only one IdP remains.
+- Each IdP manages only its own users and groups – An IdP can't view, update, or delete users and groups that another IdP provisioned. An IdP also can't manage users and groups that you create in the IAM Identity Center console or with the Identity Store API.
+- Each group contains users from only one IdP – To give users from different IdPs the same access, assign each IdP's group to the same permission set or application.
+- Usernames, email addresses, and group names must be unique across IdPs – If a username, email address, or group name already exists in IAM Identity Center, the SCIM request fails with a conflict error.
+- SCIM throttling limits are shared – All IdPs in your instance share the same SCIM throttling limits. To avoid throttling, stagger large syncs or contact AWS Support to request a limit increase.
+
+Provisioning isolation applies only to automatic provisioning. It doesn't affect which users each IdP can sign in. For more information, see [Connect an additional external identity provider](https://docs.aws.amazon.com/singlesignon/latest/userguide/connect-additional-idp.html) and [Configure authentication scope for an external identity provider](https://docs.aws.amazon.com/singlesignon/latest/userguide/configure-idp-authentication-scope.html).
+
 ### IdentityStore API access with SCIM provisioning
 
 When you configure SCIM provisioning from an external IdP, the Identity Store APIs that allow for mutating users and group membership remain accessible. Principals in the management account and the delegated administrator account can call them.
@@ -142,11 +152,11 @@ If your SCIM access token is close to expiring, you can use the following proced
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/provision-automatically.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/provision-automatically.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/generate-token.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/generate-token.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Generate an access token" (decision 2026-12-02).
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/delete-token.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/delete-token.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Delete an access token" (decision 2026-12-02).
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/disable-provisioning.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/disable-provisioning.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Disable automatic provisioning" (decision 2026-12-02).
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/rotate-token.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/rotate-token.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Rotate an access token" (decision 2026-12-02).
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/provision-automatically.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/provision-automatically.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13)
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/generate-token.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/generate-token.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13): merged as "Generate an access token" (decision 2026-12-02).
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/delete-token.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/delete-token.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13): merged as "Delete an access token" (decision 2026-12-02).
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/disable-provisioning.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/disable-provisioning.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13): merged as "Disable automatic provisioning" (decision 2026-12-02).
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/rotate-token.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/rotate-token.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13): merged as "Rotate an access token" (decision 2026-12-02).
 - Caution: the example SCP is a Deny guardrail with "Resource": "*" for `identitystore:Create*`, `identitystore:Update*` and `identitystore:Delete*`; the source says to attach it to the delegated administrator account (SCPs do not apply to the management account itself), and for real use scope it to the accounts and principals you intend to restrict.
 
 ## Related
@@ -154,3 +164,4 @@ If your SCIM access token is close to expiring, you can use the following proced
 - [identity-center-set-up-your-workforce](./README.md)
 - [SCIM profile and SAML 2.0 implementation](./scim-profile-saml.md)
 - [Enable automatic provisioning](./how-to-with-scim.md)
+- [Connect multiple external identity providers](./connect-multiple-idps.md)

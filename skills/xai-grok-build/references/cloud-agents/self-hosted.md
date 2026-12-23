@@ -48,7 +48,7 @@ export CURSOR_API_KEY="<team service-account API key>"
 cursor-agent login
 ```
 
-Linux computer-use desktop packages:
+Linux computer-use desktop packages, installed on each Linux machine that runs a worker (this changes that machine's system packages):
 
 ```bash
 sudo apt-get install -y --no-install-recommends \

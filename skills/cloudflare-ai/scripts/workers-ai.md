@@ -21,7 +21,7 @@ Do not commit these values. Keep them in your shell or a gitignored `.env` / `.d
 
 ### Run a model over the REST API
 
-Adapted (not in the official docs): `{ACCOUNT_ID}` / `{API_TOKEN}` placeholders replaced with the environment variables above; see Notes.
+Adapted (not in the official docs): `{ACCOUNT_ID}` / `{API_TOKEN}` placeholders replaced with the environment variables above; see Notes. `@cf/meta/llama-3.1-8b-instruct` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
 
 ```bash
 curl "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/run/@cf/meta/llama-3.1-8b-instruct" \
@@ -160,6 +160,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/
 - Adapted from the official docs: placeholders and `$ACCOUNT_ID` replaced with the exported `CLOUDFLARE_ACCOUNT_ID` / `CLOUDFLARE_API_TOKEN` variables, the `curl` multipart upload no longer sets `Content-Type` manually, and the LoRA `raw` value is boolean.
 - The LoRA inference example keeps the official curl path's catalog model ID `@cf/mistral/mistral-7b-instruct-v0.2-lora`, consistent with the fine-tunes reference page (the same docs page's Worker example and list response show `@cf/mistralai/...`, which is not a catalog ID).
 - Do not commit the token; keep it in the shell or a gitignored `.dev.vars`.
+- `@cf/meta/llama-3.1-8b-instruct` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Those two return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also in the catalog, returns a `response` field like the retired model (response shapes: model schemas in the [catalog](https://developers.cloudflare.com/workers-ai/models/), pin 41582ade). Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 

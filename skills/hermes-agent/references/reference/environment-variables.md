@@ -131,7 +131,7 @@ Other platform families documented on the page (in v1.0 the `DINGTALK_*`, `FEISH
 | `HERMES_YOLO_MODE` | `1` bypasses dangerous-command approval prompts (equals `--yolo`) |
 | `HERMES_ACCEPT_HOOKS` | Auto-approve unseen shell hooks (equals `--accept-hooks`) |
 | `HERMES_IGNORE_USER_CONFIG` | Skip `~/.hermes/config.yaml` (equals `--ignore-user-config`; `--safe-mode` sets it too). `hermes` runs only commands that leave settings alone and refuses its own `config.yaml` writes with an error |
-| `HERMES_INSTALL_STATE_DIR` | Set by a launcher that starts Hermes on an interpreter it prepared: absolute path of a folder standing in for `installs/<key>`; `hermes pm install --extra`, `pm repair` and other commands that would build a dependency environment are refused in such a process |
+| `HERMES_INSTALL_STATE_DIR` | Set by a launcher that starts Hermes on an interpreter it prepared: absolute path of a folder standing in for `installs/<key>`; `hermes pm install --extra`, `pm repair` and other commands that would build a dependency environment are refused in such a process, before the PM runtime is prepared, and so is `hermes update`. Launch-only: a value in `.env` or from a secret source is ignored |
 | `HERMES_IGNORE_RULES` | Skip auto-injection of `AGENTS.md`, `SOUL.md`, `.cursorrules`, memory, preloaded skills |
 | `HERMES_SAFE_MODE` | Legacy in-process troubleshooting switch: skips plugin discovery, MCP server loading and shell-hook registration for that process. `hermes chat --safe-mode` no longer sets it (the gateway freezes the safe policy into the session and runs it in an isolated worker) |
 | `HERMES_RESTART_DRAIN_TIMEOUT` | Overrides `agent.restart_drain_timeout`: seconds in-flight chat turns may keep running once the gateway stops or restarts before they are interrupted (default `0`, interrupt at once) |
@@ -142,7 +142,7 @@ Other platform families documented on the page (in v1.0 the `DINGTALK_*`, `FEISH
 | `HERMES_STREAM_RETRIES` | Mid-stream reconnect attempts (default 3) |
 | `HERMES_AGENT_TIMEOUT` | Gateway inactivity timeout for a running agent (default 1800; `0` disables) |
 | `HERMES_CRON_TIMEOUT` | Inactivity timeout for cron agent runs (default 600; `0` unlimited) |
-| `HERMES_CRON_MAX_PARALLEL` | Max cron jobs per tick (default 4) |
+| `HERMES_CRON_MAX_PARALLEL` | Override `cron.max_parallel_jobs` for the scheduler pool; `1` = serial execution. With neither override, Python chooses the pool size |
 | `HERMES_EXEC_ASK` | Enable execution approval prompts in gateway mode |
 | `HERMES_ALLOW_PRIVATE_URLS` | Allow tools to fetch localhost/private-network URLs (off by default in gateway mode) |
 | `HERMES_REDACT_SECRETS` | Secret redaction in tool output / logs / chat (default `true`) |
@@ -159,11 +159,50 @@ Other platform families documented on the page (in v1.0 the `DINGTALK_*`, `FEISH
 
 | Variable | Description |
 |----------|-------------|
-| `HERMES_DASHBOARD_BASIC_AUTH_USERNAME` / `_PASSWORD` / `_PASSWORD_HASH` / `_SECRET` / `_TTL_SECONDS` | Bundled username/password sign-in provider (hash preferred; trusted LAN / VPN only; set interactively with `hermes webapp password`) |
-| `HERMES_DASHBOARD_OAUTH_CLIENT_ID` | OAuth client id for hosted/container deploys using the Nous provider; for self-hosted Webapp installs use `hermes webapp register` (writes `<gateway_home>/webapp/sign-in-registration.json`) |
+| `HERMES_DASHBOARD_BASIC_AUTH_USERNAME` / `_PASSWORD` / `_PASSWORD_HASH` / `_SECRET` / `_TTL_SECONDS` | Bundled username/password sign-in provider (hash preferred; set interactively with `hermes webapp password`). Discouraged: a single shared credential with no MFA, for an isolated or offline LAN only, never for public-internet exposure |
+| `HERMES_DASHBOARD_OAUTH_CLIENT_ID` | OAuth client id for hosted/container deploys using the Nous provider (Nous Portal OAuth, recommended for all remote access); for self-hosted Webapp installs use `hermes webapp register` (writes `<gateway_home>/webapp/sign-in-registration.json`) |
 | `HERMES_DASHBOARD_OIDC_ISSUER` / `_CLIENT_ID` / `_SCOPES` | Self-hosted OIDC provider (default scopes `openid profile email`) |
 | `HERMES_DASHBOARD_PUBLIC_URL` | Legacy public URL for the deprecated standalone `hermes dashboard` / `hermes serve` only; the gateway Webapp reads `webapp.public_url` and ignores this variable |
-| `HERMES_DESKTOP_REMOTE_URL` | (Desktop side) base URL of the remote Hermes gateway Webapp, e.g. `https://hermes.example.com` or `http://host:9120` |
+| `HERMES_DESKTOP_REMOTE_URL` | (Desktop side) base URL of the remote Hermes gateway Webapp, e.g. `https://hermes.example.com` or `http://host:9120`. Overrides the in-app Machine URL. Set it together with `HERMES_DESKTOP_REMOTE_TOKEN`: the Desktop page and the v1.0.8 app treat the URL alone as an error, although the environment-variable page says you can still sign in from the Machine settings panel |
+| `HERMES_DESKTOP_REMOTE_TOKEN` | (Desktop side) session token used with `HERMES_DESKTOP_REMOTE_URL` for non-interactive session-token auth |
+| `HERMES_DASHBOARD_SESSION_TOKEN` | Token-only sign-in for secret-managed deploys |
+
+The `HERMES_DASHBOARD_*` sign-in variables win over `config.yaml` when set non-empty. Never port-forward port `9120` to the public internet without a reverse proxy or tunnel terminating TLS.
+
+### Platform and service overrides
+
+These depend on the installed plugin or service; for ordinary setup use its setup flow. Keep credentials in the agent's secret store or `.env`, not in a prompt, and do not point credentialed requests at an untrusted endpoint.
+
+| Variable | Purpose |
+|----------|---------|
+| `A2A_AGENT_NAME` | Agent Card display name (default: derived from the host) |
+| `A2A_HOST`, `A2A_PORT` | Inbound A2A listener (default `127.0.0.1:9900`); keep it local unless authentication and network access controls are configured |
+| `A2A_BEARER_TOKEN`, `A2A_PEER_TOKENS` | Shared inbound credential or per-peer credentials (separate tokens identify individual peers) |
+| `A2A_ALLOW_ALL_USERS` | Allow all authenticated peers; development only |
+| `A2A_PUSH_SECRET` | Signing secret for push notifications (default: the shared bearer token) |
+| `A2A_HOME_CHANNEL` | Task or context ID for A2A notifications and scheduled delivery |
+| `BLUEBUBBLES_WEBHOOK_URL` | Callback URL registered with BlueBubbles, e.g. HTTPS via a TLS proxy or tunnel (default: built from host/port/path) |
+| `BLUEBUBBLES_WEBHOOK_PATH` | Listener path, normally `/bluebubbles-webhook` |
+| `BLUEBUBBLES_HOME_CHANNEL_NAME` | Display label for the home channel |
+| `BLUEBUBBLES_REQUIRE_MENTION`, `BLUEBUBBLES_MENTION_PATTERNS` | Require a wake word in groups (off by default) and customize the matching patterns |
+| `BLUEBUBBLES_SEND_READ_RECEIPTS` | Mark inbound messages read (on by default); requires the Private API helper |
+| `BUZZ_REPLY_IN_THREAD` | Reply in the triggering thread by default; `false` posts to the channel timeline |
+| `PHOTON_NODE_BIN` | Override the Node executable for the Photon sidecar |
+| `PHOTON_SIDECAR_TOKEN` | Local sidecar credential, normally generated afresh at startup |
+| `QQBOT_HOME_CHANNEL_THREAD_ID` | Thread ID when the QQ delivery target is a thread |
+| `QQ_MARKDOWN_SUPPORT` | Enable Markdown for bots with permission to send it |
+| `SIGNAL_HOME_CHANNEL` | Default notification recipient: a number or `group:<id>` |
+| `SIGNAL_REQUIRE_MENTION` | Require a group mention to reply (off by default) |
+| `TEAMS_REQUIRE_MENTION` | Require a mention or reply to the bot in channels and group chats |
+| `WEIXIN_SPLIT_MULTILINE_MESSAGES` | Send each line separately instead of one multi-line reply |
+| `COMMANDCODE_API_KEY` | CommandCode provider credential |
+| `COMMANDCODE_BASE_URL`, `COMMANDCODE_ANTHROPIC_BASE_URL` | Override the endpoint for the standard or Anthropic-compatible API |
+| `META_API_KEY`, `META_MODEL_API_KEY`, `MODEL_API_KEY` | Alternative credential names for the Meta Model API; use one, not three |
+| `META_BASE_URL` | Override the Meta Model API endpoint |
+| `KEENABLE_API_KEY` | Optional credential for Keenable web search and page retrieval |
+| `CONNECTOR_GATEWAY_URL`, `TOOL_GATEWAY_URL` | Override the trusted origins for hosted connectors / the shared tool gateway; leave unset for normal installations |
+| `HERMES_ANON_API_SECRET` | Deployment-only credential for gated free-tier registration; not needed for ordinary sign-in |
+| `HERMES_MOBILE_PUSH_INSTALL_KEY`, `HERMES_MOBILE_PUSH_RELAY_URL` | Mobile connector pairing credential and push relay address, normally supplied by the app; do not share the key |
 
 ## Notes
 
@@ -176,7 +215,7 @@ Other platform families documented on the page (in v1.0 the `DINGTALK_*`, `FEISH
 - `HERMES_LOCAL_STT_LANGUAGE` is now only a fallback STT language hint, used when both the provider's own `language` and the global `stt.language` are empty; command backends may apply their own default (`en`).
 - `HERMES_TELEGRAM_TEXT_BATCH_DELAY_SECONDS` is the grace window before flushing Telegram text over 1,024 characters (default `1.5`; shorter text keeps the adaptive 0.18/0.24-second fast paths).
 - `AUXILIARY_WEB_EXTRACT_*`: `web_extract` no longer uses an auxiliary LLM (long pages are truncated deterministically). `HERMES_DESKTOP_DEV_SERVER` / `HERMES_DESKTOP_CDP_PORT` are set by `pnpm run dev` in v0.23 (was `npm run dev`); `HERMES_TUI_DIR` skips the first-launch `pnpm install`. `NOTION_API_KEY` is now listed under the Teams meeting pipeline's Notion sink, not a `notion` skill.
-- Source: https://hermesagent.com/docs/reference/environment-variables (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+- Source: https://hermesagent.com/docs/reference/environment-variables (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ### Migration (v0.22 -> v0.23)
 

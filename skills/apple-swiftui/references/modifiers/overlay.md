@@ -22,7 +22,7 @@ nonisolated func overlay<S, T>(
     _ style: S,
     in shape: T,
     fillStyle: FillStyle = FillStyle()
-) -> some View where S : ShapeStyle, T : InsettableShape
+) -> some View where S : ShapeStyle, T : Shape
 ```
 
 ```swift
@@ -40,11 +40,13 @@ RoundedRectangle(cornerRadius: 8)
 | `content` | `() -> V` | — | View builder closure; views stack bottom to top within the overlay. |
 | `style` | `ShapeStyle` | — | A `ShapeStyle` (color, gradient) to apply as an overlay. |
 | `ignoresSafeAreaEdges` | `Edge.Set` | `.all` | Edges that extend into the safe area. |
-| `shape` | `InsettableShape` | — | A shape to fill with the given style. |
+| `shape` | `Shape` | — | A shape to fill with the given style. |
 
 ## Notes
 
 The `content:` overload requires iOS 15.0+ / macOS 12.0+. The `alignment` parameter positions the implicit `ZStack` as a whole, not individual views within it. Use separate `overlay` calls for individually positioned items.
+
+- Source: https://developer.apple.com/documentation/swiftui/view/overlay(_:in:fillstyle:) (DocC JSON fetched 2026-12-24)
 
 ## Related
 

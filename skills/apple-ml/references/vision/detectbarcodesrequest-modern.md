@@ -12,7 +12,7 @@ let handler = ImageRequestHandler(cgImage, orientation: nil)
 let observations = try await handler.perform(request)
 
 for barcode in observations {
-    print(barcode.payloadStringValue ?? "")
+    print(barcode.payloadString ?? "")
 }
 ```
 
@@ -31,6 +31,7 @@ for barcode in observations {
 - `struct` (value type), unlike class-based `VNDetectBarcodesRequest`.
 - For Foundation Models integration, `BarcodeReaderTool` ("a tool that scans machine-readable codes in an image", iOS 27.0+) is a separate type; see [BarcodeReaderTool](./barcodereadertool.md).
 - File name carries the `-modern` suffix to avoid collision with `vndetectbarcodesrequest.md` (legacy VN-prefixed API).
+- Source: https://developer.apple.com/documentation/vision/detectbarcodesrequest (retrieved 2026-12-24)
 
 ## Related
 
