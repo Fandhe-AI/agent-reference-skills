@@ -21,6 +21,8 @@ Use the [Agent Platform REST API](https://docs.cloud.google.com/gemini-enterpris
 
 Not in the official caching page: if the location is `global`, use the host `aiplatform.googleapis.com` instead of `${LOCATION}-aiplatform.googleapis.com` in every command on this page (see Notes).
 
+Adapted (not in the official docs): the URL is quoted.
+
 ```bash
 PROJECT_ID="PROJECT_ID"
 MODEL_ID="GEMINI_MODEL"  # for example, gemini-3.8-flash
@@ -34,7 +36,7 @@ curl \
 -X POST \
 -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 -H "Content-Type: application/json" \
-https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/cachedContents \
+"https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/cachedContents" \
 -d @- <<EOF
 {
   "model":"projects/${PROJECT_ID}/locations/${LOCATION}/publishers/google/models/${MODEL_ID}",
@@ -83,6 +85,8 @@ For example:
 
 ### 3. Use the template from your app
 
+Adapted (not in the official docs): `userPrompt` is passed, because the template above uses it.
+
 ```javascript
 // ...
 
@@ -96,16 +100,23 @@ const model = getTemplateGenerativeModel(ai);
 const result = await model.generateContent({
   // Specify your template ID.
   templateId: 'TEMPLATE_ID',
-  templateVariables: {},
+  // Provide the values for any input variables required by your template.
+  templateVariables: {
+    userPrompt: 'YOUR_USER_PROMPT',
+  },
 });
 
 const response = result.response;
 const text = response.text();
 ```
 
+The request fails with `Explicit content cache doesn't exist` if the cache `name` in the template is invalid, if the locations do not match across all components, or if the cache has expired.
+
 ### Manage explicit caches
 
 Manage caches with the same Agent Platform REST API. List the caches in a location:
+
+Adapted (not in the official docs): the URL is quoted.
 
 ```bash
 PROJECT_ID="PROJECT_ID"
@@ -114,10 +125,12 @@ LOCATION="LOCATION"
 curl \
 -X GET \
 -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/cachedContents
+"https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/cachedContents"
 ```
 
 Get a cache's metadata (`name`, `model`, `display_name`, `usage_metadata`, `create_time`, `update_time`, `expire_time`). The cached content itself cannot be retrieved or viewed.
+
+Adapted (not in the official docs): the URL is quoted.
 
 ```bash
 PROJECT_ID="PROJECT_ID"
@@ -127,10 +140,12 @@ CACHE_ID="CACHE_ID"  # the final segment in the `name` of the cache
 curl \
 -X GET \
 -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/cachedContents/${CACHE_ID}
+"https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/cachedContents/${CACHE_ID}"
 ```
 
 Update the TTL:
+
+Adapted (not in the official docs): the URL and the variable in the request body are quoted.
 
 ```bash
 PROJECT_ID="PROJECT_ID"
@@ -142,13 +157,15 @@ curl \
 -X PATCH \
 -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 -H "Content-Type: application/json; charset=utf-8" \
-https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/cachedContents/${CACHE_ID} -d \
+"https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/cachedContents/${CACHE_ID}" -d \
 '{
-  "ttl": "'$TTL'"
+  "ttl": "'"${TTL}"'"
 }'
 ```
 
 Or set an absolute expiration time:
+
+Adapted (not in the official docs): the URL and the variable in the request body are quoted.
 
 ```bash
 PROJECT_ID="PROJECT_ID"
@@ -160,13 +177,15 @@ curl \
 -X PATCH \
 -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 -H "Content-Type: application/json; charset=utf-8" \
-https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/cachedContents/${CACHE_ID} -d \
+"https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/cachedContents/${CACHE_ID}" -d \
 '{
-  "expire_time": "'$EXPIRE_TIME'"
+  "expire_time": "'"${EXPIRE_TIME}"'"
 }'
 ```
 
 **Caution:** before deleting a cache, make sure no server prompt template or app request uses it. A deleted cache cannot be recovered. Deleting it does not delete the source content that was cached.
+
+Adapted (not in the official docs): the URL is quoted.
 
 ```bash
 PROJECT_ID="PROJECT_ID"
@@ -176,7 +195,7 @@ CACHE_ID="CACHE_ID"  # the final segment in the `name` of the cache
 curl \
 -X DELETE \
 -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/cachedContents/${CACHE_ID}
+"https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/cachedContents/${CACHE_ID}"
 ```
 
 ## Options / Props
@@ -190,6 +209,7 @@ https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/loc
 ## Notes
 
 - Source: https://firebase.google.com/docs/ai-logic/context-caching (retrieved 2026-12-23)
+- Adapted: the official commands leave the URL, `$TTL`, and `$EXPIRE_TIME` unquoted, so the shell would split or expand unusual values. The official app example passes `templateVariables: {}` although its template contains `{{userPrompt}}`; the [templates syntax page](https://firebase.google.com/docs/ai-logic/server-prompt-templates/syntax-and-examples) says to provide the values for any input variables that the template requires.
 - Host for `global`: the official caching page builds `${LOCATION}-aiplatform.googleapis.com` even in its `LOCATION="global"` example, but the [Agent Platform locations page](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations) says to use `https://aiplatform.googleapis.com` for the global endpoint.
 
 ### Supported models and size limits

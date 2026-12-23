@@ -17,8 +17,8 @@ Review the [differences between the providers](./faq-and-troubleshooting-1.md#di
 ### Step 2: Set up the Gemini Developer API (only if switching)
 
 1. In the console, go to **AI Services** > **AI Logic**.
-2. On the **Settings** tab, select **Gemini Developer API** and enable it. The console enables the required APIs and generates a Gemini API key in your project.
-3. Do **not** add this API key to your app's codebase ([why](./faq-and-troubleshooting-2.md#do-not-add-a-gemini-api-key-to-a-mobile-or-web-codebase)).
+2. On the **Settings** tab, select **Gemini Developer API** and enable it. The console enables the required APIs and provisions a Google-managed service account (P4SA) that authorizes the Gemini API (see Notes).
+3. You do not need a Gemini API key. Do **not** add one to your app's codebase ([why](./faq-and-troubleshooting-2.md#do-not-add-a-gemini-api-key-to-a-mobile-or-web-codebase)).
 
 Having both providers enabled at the same time is fine.
 
@@ -82,6 +82,7 @@ const model = getGenerativeModel(ai, { model: "gemini-4-hydrogen" });
 ## Notes
 
 - Source: https://firebase.google.com/docs/ai-logic/migrate-to-latest-sdk (retrieved 2026-12-23)
+- Corrected: the migration page still says that the console generates a Gemini API key. The official [FAQ](./faq-and-troubleshooting-2.md#how-to-migrate-a-gemini-api-key-to-an-auth-key) says that Firebase stopped creating these standard keys after late July 2026 and now provisions only the service account. A project set up earlier can still contain the auto-created key.
 - This guide covers GA "Vertex AI in Firebase" SDKs. For a Preview version ("beta" or "preview" in the version or package name), use the [preview migration guide](https://firebase.google.com/docs/ai-logic/migrate-from-preview).
 - The services were renamed and repackaged as Firebase AI Logic. The old SDKs could only use the Agent Platform Gemini API.
 - The Step 4 code is for the Gemini Developer API. To stay on the Agent Platform Gemini API, the SDK provides `AgentPlatformBackend` (optional `location`, default `global`) in place of `GoogleAIBackend`.

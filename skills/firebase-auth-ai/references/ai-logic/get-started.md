@@ -29,7 +29,7 @@ The library is part of the Firebase JavaScript SDK for Web.
 npm install firebase
 ```
 
-Adapted (not in the official docs): `DebugProvider` is removed from the `firebase/app-check` import.
+Adapted (not in the official docs): `DebugProvider` is removed from the `firebase/app-check` import. `initializeAppCheck` is used in Step 3.
 
 ```javascript
 import { initializeApp } from "firebase/app";

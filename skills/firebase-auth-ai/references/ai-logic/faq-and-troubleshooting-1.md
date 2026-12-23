@@ -91,13 +91,13 @@ To stop using Firebase AI Logic completely:
 3. Click **Disable API**.
 4. Remove the Firebase AI Logic API from the APIs that can be called with your Firebase API keys (see the [allowlist FAQ](https://firebase.google.com/docs/projects/api-keys#faq-required-apis-for-restricted-firebase-api-key)).
 
-To keep Firebase AI Logic but switch to the Agent Platform Gemini API: open the Gemini Developer API page, click **Manage**, verify on **Metrics** that there is no usage, click **Disable API**, and make sure the Agent Platform APIs are enabled.
+To keep Firebase AI Logic but switch to the Agent Platform Gemini API: open the Gemini Developer API page, click **Manage**, verify on **Metrics** that there is no usage, click **Disable API**, and make sure the APIs that the Agent Platform Gemini API requires are enabled.
 
 ### Disable APIs for the Agent Platform Gemini API
 
 To stop using Firebase AI Logic completely, follow the same four steps with the Agent Platform API and the Firebase AI Logic API.
 
-To keep Firebase AI Logic but switch to the Gemini Developer API: open the Agent Platform API page, click **Manage**, verify on **Metrics** that there is no usage, click **Disable API**, and make sure the Gemini Developer API APIs are enabled.
+To keep Firebase AI Logic but switch to the Gemini Developer API: open the Agent Platform API page, click **Manage**, verify on **Metrics** that there is no usage, click **Disable API**, and make sure the APIs that the Gemini Developer API requires are enabled.
 
 ### Required permissions
 

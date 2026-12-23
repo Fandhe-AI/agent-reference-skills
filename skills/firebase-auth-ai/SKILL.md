@@ -1,13 +1,13 @@
 ---
 name: firebase-auth-ai
 description: >
-  Firebase Authentication/App Check/AI Logic（Gemini）リファレンス。Web JS/Admin Node.js。getAI、generateContent、構造化出力、画像生成、prompt template、Live API、enforceAppCheck、signInWithPopup/Redirect、onAuthStateChanged、verifyIdToken、createCustomToken、custom claims、session cookie、blocking functions、beforeUserCreated、TOTP/SMS MFA、電話番号・メールリンク・パスワード・匿名認証、OIDC/SAML、FirebaseUI、Google/GitHub/Facebookログイン、ユーザー管理、ID token失効、永続化
+  Firebase Authentication/App Check/AI Logic（Gemini）。Web/Node.js。getAI、構造化出力、prompt template、Live API、enforceAppCheck、signInWithPopup、signInWithRedirect、onAuthStateChanged、verifyIdToken、createCustomToken、custom claims、session cookie、blocking functions、beforeUserCreated、TOTP/SMS MFA、電話・メールリンク・パスワード・匿名認証、OIDC/SAML、FirebaseUI、Google/GitHub/Yahoo/Facebookログイン、ユーザー管理・インポート、ID token失効、永続化、service worker
 user-invocable: false
 ---
 
 # Firebase Authentication / App Check / AI Logic（firebase-auth-ai）
 
-Firebase の認証・AI 系スキル。分割作成の途中で、現在の収録は Authentication（`references/auth/`）、App Check（`references/app-check/`）、AI Logic の一部（`references/ai-logic/`）。AI Logic の残りのページと Extensions は未収録。
+Firebase の認証・AI 系スキル。分割作成の途中で、現在の収録は Authentication（`references/auth/`）、App Check（`references/app-check/`）、AI Logic の主要ページ（`references/ai-logic/`）。AI Logic の残り（モデル一覧、料金・割り当て、ロケーション、音声生成、Google Maps grounding、テンプレートの構文、Live API の設定、監視・本番チェックリストなど）と Extensions は未収録。
 
 - 対象: Web（JavaScript / TypeScript、modular API）、Node.js（Admin SDK / Cloud Functions）、言語に依存しない内容
 - 版: `firebase` 13.5.1、`firebase-admin` 14.7.0、`firebase-functions` 7.4.1、`firebase-tools` 16.0.1
