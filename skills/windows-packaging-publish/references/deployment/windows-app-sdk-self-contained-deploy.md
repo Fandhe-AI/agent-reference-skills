@@ -23,7 +23,12 @@ Switches a Windows App SDK project from the default framework-dependent model to
 
 - If the app is packaged (MSIX), the Windows App SDK dependencies are bundled inside the MSIX package; deployment still requires registering the package as usual.
 - If packaged with external location or unpackaged, the dependencies are copied next to the `.exe` and can be xcopy-deployed or bundled into a custom installer.
-- A small number of APIs (e.g. `PushNotificationManager`, `AppNotificationManager`) depend on the Singleton package regardless of self-contained status — check `IsSupported` at runtime, deploy the MSIX packages separately, or avoid the API.
+- App-local Framework binaries need no Framework MSIX dependency or Bootstrapper initialization in packaged, external-location, or unpackaged apps; other initialization (such as registration-free WinRT activation) and API-specific requirements still apply.
+- Push notification scenarios that use the Singleton package require it to be deployed separately; check `PushNotificationManager.IsSupported`. An unpackaged self-contained app is not supported by that API, and installing Singleton alone does not remove the restriction.
+- App notifications (`AppNotificationManager`) do not require Singleton and can be used with self-contained deployment, subject to the API's requirements (`AppNotificationManager.IsSupported`).
+- App Lifecycle supports self-contained deployment, but individual APIs keep packaging and OS restrictions: for example, packaged apps declare activation registrations in the package manifest instead of calling the `ActivationRegistrationManager` registration methods.
+- For features that need additional packages: make the feature optional (`IsSupported`), deploy the MSIX packages with the app only for supported configurations, or do not use the API.
+- Source: https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/self-contained-deploy/deploy-self-contained-apps (ms.date 2026-11-18, windows-dev-docs `9faccce`; fetched 2026-12-23).
 
 ## Related
 

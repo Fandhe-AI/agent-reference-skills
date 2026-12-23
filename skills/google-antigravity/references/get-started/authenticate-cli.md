@@ -16,11 +16,26 @@ When launching `agy` on your local machine, the CLI attempts to access your oper
 
 If no saved session is found:
 
-1. Run `agy` and select your login method: **Google OAuth** for a personal Google Account, or **Use a Google Cloud project** for Gemini Enterprise or pay-as-you-go billing. (If you've signed in before, select **Other sign-in options** first. If you use a Google Workspace account without Gemini Enterprise, refer to the Google Workspace accounts page.)
-2. If you selected **Use a Google Cloud project**, choose your sign-in method:
-   - **Standard Google Cloud, Google Workspace, or Cloud Identity accounts**: Select **Continue with Google Cloud**.
-   - **BYOID / Workforce Identity Federation (WIF)**: Skip **Continue with Google Cloud** (selecting it can route you to the wrong tenant). Select **Use advanced SSO config**, enter your administrator's provider resource name at the **SSO Endpoint:** prompt, and press Enter.
+1. Run `agy` (or run `/logout` first if you need to switch accounts).
+2. Choose your sign-in method:
+   - **Personal, Google Workspace, Google Cloud, or Cloud Identity accounts**: Select **Continue with Google** and pick your personal plan, Google Workspace pay-as-you-go plan, Gemini Enterprise license, or **Other billing options** to connect a Google Cloud project _(on earlier CLI versions, select **Google OAuth** for a personal account or **Use a Google Cloud project** → **Continue with Google Cloud** for business accounts)_.
+   - **BYOID / Workforce Identity Federation (WIF)**: Skip **Continue with Google** (selecting it can route you to the wrong tenant). Select **Use Advanced SSO** (**Use advanced SSO config** on earlier CLI versions), enter your administrator’s provider path or URL at the **SSO Endpoint:** prompt, and press Enter.
 3. Complete authentication in the web browser window that opens automatically.
+
+### Sign in from your shell
+
+```bash
+# Open a browser to sign in
+agy login
+
+# Print the sign-in URL and paste the authorization code (for headless or SSH environments)
+agy login --no-browser
+
+# Check whether you are signed in (exits 0 if signed in, 1 otherwise)
+agy login --status
+```
+
+`--no-browser` and `--status` cannot be combined.
 
 ### Remote SSH OAuth flow
 
@@ -53,15 +68,15 @@ export AGY_ADC_AUTH=true
 
 ### Managing your session (logging out)
 
-Terminating your session clears active credentials and local cache directories. To disconnect your account and purge saved authentication profiles from your operating system's keyring, run the following command in the CLI prompt box:
+Terminating your session clears active credentials and local cache directories. To disconnect your account and purge saved authentication profiles from your operating system's keyring, run `/logout` in the CLI prompt box or `agy logout` from your shell:
 
-```text
-/logout
+```bash
+agy logout
 ```
 
 ## Options / Props
 
-Installation flags available on the CLI installation scripts:
+Installation flags available on the CLI installation scripts (on Windows, download the script first so that you can pass a flag to it):
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -72,7 +87,7 @@ Installation flags available on the CLI installation scripts:
 
 - For a Gemini API key, see [Authenticate the CLI with a Gemini API key](./authenticate-cli-gemini-api-key.md).
 - Antigravity CLI is separate from Gemini CLI (`gemini`, google-gemini-cli skill) and from Claude Code, OpenAI Codex and OpenCode.
-- Source: https://antigravity.google/docs/install (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/install (retrieved 2026-12-23)
 
 ## Related
 

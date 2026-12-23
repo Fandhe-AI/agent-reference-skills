@@ -52,6 +52,7 @@ MCP-backed plugins additionally require: valid listing URLs; a demo-recording UR
 
 | Name | Requirement |
 |---|---|
+| `mcp_auth_incomplete` | The ZIP is missing required authentication settings or uses an unsupported method such as an API key: fix `extensions["com.openai"].auth` in `mcp.json` / `.mcp.json` (`type: "none"` without authentication; for `oauth` / `mixed` include `authorizationUrl`, `tokenUrl`, `client.mode`, plus `registrationUrl` for `dcr` or `client.clientId` for `provided`; only `mode` in `client` for `cimd`), rebuild, and upload again; never put a client secret in the ZIP |
 | `annotations_required` | Every MCP tool must set `readOnlyHint`, `openWorldHint`, `destructiveHint` accurately |
 | `justification_required` | Every annotation needs a justification for its read-only/open-world/destructive behavior |
 | `scan_required` | Successful, current scan of the production MCP server |
@@ -416,7 +417,7 @@ These identify package content that validation ignores or normalizes; they don't
 ## Notes
 
 - After resolving all validation errors, return to `submission.md` to complete the submission.
-- Source: https://developers.openai.com/plugins/deploy/submission-errors (local .md twin copy, fetched 2026-11-14).
+- Source: https://developers.openai.com/plugins/deploy/submission-errors (local .md twin copy, fetched 2026-11-14; `mcp_auth_incomplete` and related items added 2026-12-23).
 - Removed in the official docs (fetched 2026-11-14): the screenshot requirements and error codes `screenshots_not_allowed` / `screenshot_configuration_excluded` no longer appear.
 
 ## Related

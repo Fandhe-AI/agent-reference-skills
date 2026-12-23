@@ -4,7 +4,7 @@ source: https://antigravity.google/docs/changelog
 
 # Changelog: Antigravity CLI
 
-Release index for the Antigravity CLI (`agy`, v1.0.0 to v1.5.16): version, date, and the release headline as published.
+Release index for the Antigravity CLI (`agy`, v1.0.0 to v1.5.30): version, date, and the release headline as published.
 
 ## Signature / Usage
 
@@ -15,13 +15,27 @@ Snippet taken from https://antigravity.google/docs/changelog (inline code spans 
 ~/.agents/skills
 ```
 
-The latest CLI release is v1.5.16 (November 24, 2026). Release notes are also available in the terminal with the `/changelog` command (see the CLI cheat sheet).
+The newest entry on the changelog page is v1.5.30 (December 12, 2026); GitHub Releases already lists v1.6.3 (December 23, 2026), see Notes. Release notes are also available in the terminal with the `/changelog` command (see the CLI cheat sheet).
 
 ## Options / Props
 
 | Version | Date | Headline |
 | --- | --- | --- |
-| v1.5.16 (Latest) | November 24, 2026 | Live step checklist, `-r` resume alias, `~/.agents/skills` discovery, and Auto mode updates. |
+| v1.5.30 | December 12, 2026 | Bundled Python fallback for MCP plugins, percentage context indicator, and security hardening |
+| v1.5.29 | December 11, 2026 | `/diff` file-path filters, transcript prompt copy, inline `<agent-embed>` rendering, and security hardening |
+| v1.5.28 | December 10, 2026 | `agy login` and `agy logout`, OSC 9;4 progress indicators, and opt-in `Usage Indicators` |
+| v1.5.27 | December 9, 2026 | Multimodal ACP prompts, faster `/plugin`, `/resume`, and `/diff`, and security fixes |
+| v1.5.26 | December 8, 2026 | Single-process ACP HTTP MCP, remote `/credentials` command, and `run_workflow` conversation IDs |
+| v1.5.25 | December 5, 2026 | `tmux` Kitty graphics passthrough, remote project setup scripts, and ACP `autoReview` metadata |
+| v1.5.24 | December 4, 2026 | `/theme` command, remote-agent voice dictation, and SSH startup improvements |
+| v1.5.23 | December 3, 2026 | Adaptive color scheme, ACP `session/fork`, and remote-agent `!` bash mode |
+| v1.5.22 | December 2, 2026 | `agy usage` subcommand, atomic multi-edit `edit_file`, and long-conversation responsiveness |
+| v1.5.21 | December 1, 2026 | Mouse support in `/diff`, `PostToolUse` `overwriteResult`, and faster startup and sign-in |
+| v1.5.20 | November 29, 2026 | Conversation compaction command, collapsible `/config` groups, and custom model reasoning efforts |
+| v1.5.19 | November 28, 2026 | Conversation cleanup commands, full-screen transcript mode, and quick prompt rewind |
+| v1.5.18 | November 26, 2026 | Fixes for corrupt image attachments, Windows cross-drive plugins, `file:///` permissions, and Remote Control rendering |
+| v1.5.17 | November 25, 2026 | Full-screen prompt mouse selection, `run_command` timeout wakeups, and OAuth refresh fixes |
+| v1.5.16 | November 24, 2026 | Live step checklist, `-r` resume alias, `~/.agents/skills` discovery, and Auto mode updates. |
 | v1.5.15 | November 23, 2026 | Auto-compaction threshold controls, Remote Control UI refinements, and ACP session fixes. |
 | v1.5.14 | November 21, 2026 | Live thinking stream, swarm board overview, remote plan mode, and Orchestrator model controls |
 | v1.5.13 | November 19, 2026 | Gemini 4 Neon support, column-aware table selection, faster multi-step tasks, and ACP fixes. |
@@ -123,12 +137,56 @@ The latest CLI release is v1.5.16 (November 24, 2026). Release notes are also av
 | v1.0.1 | January 1, 2026 | Sandbox auto-approvals, plugin discovery, and clipboard fixes |
 | v1.0.0 | January 1, 2026 | Initial release of Antigravity CLI |
 
+### Releases newer than the changelog page
+
+The changelog page stops at v1.5.30. The following releases are published on GitHub Releases without a headline; each block is an excerpt (the first entries of the release notes, verbatim), not the full notes.
+
+#### v1.6.3 (December 23, 2026, GitHub Releases)
+
+- Added `/diff` to `--remote-agent` sessions, showing `All Changes` for remote Git repositories and `Per Turn` diffs without waking a stopped environment (`Commit Tree` is hidden). Custom status line scripts in `--remote-agent` sessions now also receive the remote workspace's `vcs` field (for Git repositories) instead of checking the local directory.
+- Improved automatic conversation titles in local interactive sessions to use short sentence-case summaries in your message's language (previously title case), and to fall back to another model on capacity errors or timeouts when one is available. Opening messages that are only greetings, brief pleasantries, or a single non-code word without attachments are skipped and stay untitled unless renamed.
+- Improved error messages when a model is unavailable for your account or license, a TLS certificate check fails, or a request times out, instead of showing a generic error. Unavailable-model errors now stop without retrying, and print mode marks timeouts as retryable and TLS certificate or unavailable-model errors as non-retryable.
+- Improved Agent View digests to show the turn's latest error message in the `Error` row when available, replacing `turn failed` or appearing after a step- or token-limit reason.
+
+#### v1.6.2 (December 22, 2026, GitHub Releases)
+
+- Added `/rewind` (and `/undo`) and double-`Esc` rewind to `--remote-agent` sessions, returning a remote conversation to an earlier message and restoring your prompt draft if the rewind fails.
+- Added a review step in `/plugin` that shows a plugin's hooks and the commands they run before you install it or enable one awaiting review, plus a `needs review` badge on plugins that stay off until you review them.
+- Added support for subagents to run on any Gemini model enabled in your model picker, in addition to the built-in model tiers, when the main conversation uses a Gemini model on a personal Google Account.
+- Changed permission rules so a saved `allow` rule no longer overrides an `ask` rule for the same target: `ask` now always wins unless you approve the action for the current conversation. `strict` tool permission mode also now prompts for browser downloads that have a saved `allow` rule.
+
+#### v1.6.1 (December 18, 2026, GitHub Releases)
+
+- Added support for loading Agent Plugins 1.1.0 plugins and their portable `hooks.json` files (previously rejected as an unsupported version), running `SessionStart`, `PreToolUse`, `PostToolUse`, and `Stop` hooks as well as `UserPromptSubmit` in local sessions (not `--remote-agent`); spec-format `hooks.json` entries are not listed in `/hooks`.
+- Added support for submitting and rendering image-only and other media-only prompts without text in interactive conversations, restoring attached media when recalling queued or undelivered mid-turn messages with `Up` or `Esc`, labeling them `"(attached media)"` in queued rows, `/rewind`, and sticky prompt headers, and including media-only turns in transcript rewind.
+- Added `Shift+Backspace` backward deletion in the prompt editor (including active selections and Vim Visual mode) and MCP auth code input on terminals using the Kitty keyboard protocol (such as Windows Terminal), while preserving custom `Shift+Backspace` keybindings.
+- Changed `read_file` to omit `<line>:` line-number prefixes from returned text by default (previously included on every line), including for subagents that do not override the setting, reducing token overhead and removing line-number prefixes from `read_file` tool output in `--output-format stream-json`.
+
+#### v1.6.0 (December 17, 2026, GitHub Releases)
+
+- Added Agent View (`agy agentview` with optional `--needs-you` and search query, or `Alt+[` in an interactive session, with `Alt+[` and `Alt+]` stepping between list-only, split, and conversation-only layouts, plus the opt-in `Agent View on Start` setting in `/config`), a full-screen split view that lists your conversations in `Pinned`, `Needs you`, `Working`, `Unread`, `Recent`, and `Older` sections beside the live conversation pane with inline digests, approvals, search, pin/unread/rename/stop/archive/delete actions, per-conversation model selection across switches, and a needs-you counter in the status line and terminal title, while preserving saved inline `Rendering Mode` preferences for standalone sessions.
+- Added the shared local CLI server (`agy server` with `start`, `status`, `stop`, `restart`, and `run`, the `--server` and `--no-server` flags, the `/detach` slash command, and the `Shared Server` setting in `/config` with `off`, `attach`, and `auto-start`), letting you detach from interactive sessions while active turns keep running in the background and share one local server across terminals; bare `agy` launches remain standalone by default (`Shared Server` defaults to `off`).
+- Added the `--hub` and `--hub-port` flags to serve the embedded Web UI on a local port (default `4400`) instead of the terminal UI, supporting `--add-dir` workspace folders and combining with `--remote-control` to serve local browser access and Remote Control from the same session, with a local-only startup notice and `ssh -L` forwarding hint (plus a warning when bound to `0.0.0.0` outside managed cloud environments).
+
+#### v1.5.32 (December 16, 2026, GitHub Releases)
+
+- Added support for enforcing agent, browser, MCP, and feature governance (`agentControls`, `browserControls`, `mcpControls`, and `featureControls`) from an MDM-deployed `admin_settings.json` file for organizations without Gemini Enterprise cloud admin controls, with cloud admin controls taking precedence where they apply.
+- Changed live Remote Control WebRTC sessions to enforce a 2-minute lost-contact grace window (accounting for OS sleep), keeping active sessions open across brief signaling, policy, or configuration-refresh blips while blocking new incoming handshakes until checks recover and closing after sustained outages.
+- Changed `Esc` handling so pressing `Esc` exits `!` shell mode or focused active items before interrupting a running turn.
+
+#### v1.5.31 (December 15, 2026, GitHub Releases)
+
+- Added `/usage` command support to `agy acp` (advertised in `available_commands_update`), returning live session context usage, cumulative token counts (including resumed and forked history), and refreshed account quota without making a model call.
+- Changed model selection in `/model`, `--model <model>`, and `agy acp` to honor each model family's server-configured default reasoning effort when selecting a non-default model family (previously always fell back to `medium`), while keeping explicit `--effort` overrides and saved per-family choices intact.
+- Improved `/projects` to list the active session's project (`current`) directly below `+ New project...` across both local and `--remote-agent` sessions (including when it matches a search filter), while keeping remaining projects in their existing order.
+
 ## Notes
 
 - Individual bullets and per-release model announcement sub-sections are not collected (see the App changelog page for the reason); read the source page for them.
 - Dates for v1.0.0 to v1.0.3 are shown as "January 1, 2026" in the source, followed by v1.0.4 on June 1, 2026; this is kept as published.
 - Antigravity CLI (`agy`) release notes are separate from Gemini CLI (google-gemini-cli skill), Claude Code, OpenAI Codex and OpenCode release notes.
-- Source: https://antigravity.google/docs/changelog (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/changelog (retrieved 2026-12-23)
+- Source: https://github.com/google-antigravity/antigravity-cli/releases (retrieved 2026-12-23; dates are the UTC publish dates)
 
 ## Related
 

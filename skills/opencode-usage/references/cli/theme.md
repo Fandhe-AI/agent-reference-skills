@@ -253,7 +253,7 @@ The TUI resolves references again after applying `@dialog`, so tokens that refer
 
 ## Notes
 
-- Source: https://opencode.ai/docs/cli/theme/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/cli/theme/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

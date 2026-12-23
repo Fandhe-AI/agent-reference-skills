@@ -11,7 +11,7 @@ const client = new OpenAI();
 
 async function reviewPullRequest(diff: string) {
   const response = await client.beta.responses.create({
-    model: "gpt-6.1-sol",
+    model: "gpt-6.2-sol",
     input:
       "Review the pull-request diff below with three agents: one for " +
       "correctness, one for security, and one for missing tests. " +
@@ -47,7 +47,7 @@ client = OpenAI()
 
 def review_pull_request(diff: str) -> str:
     response = client.beta.responses.create(
-        model="gpt-6.1-sol",
+        model="gpt-6.2-sol",
         input=(
             "Review the pull-request diff below with three agents: one for "
             "correctness, one for security, and one for missing tests. "

@@ -27,6 +27,8 @@ if let fetchedAsset = fetchedRecord["photo"] as? CKAsset,
 |--------|------|-------------|
 | `init(fileURL:)` | `init` | Creates an asset referencing a local file |
 | `fileURL` | `URL?` | Local URL where CloudKit has staged the fetched asset data |
+| `CKAsset.ExportedAssetID` | `struct` | Identifier for creating a server-side copy of an asset that already exists in iCloud, potentially in a different container (27.0+) |
+| `init(importing:)` | `convenience init` | Creates an asset from an `ExportedAssetID` to copy an existing iCloud asset (27.0+) |
 
 ## Notes
 
@@ -36,6 +38,12 @@ if let fetchedAsset = fetchedRecord["photo"] as? CKAsset,
 - CloudKit stores only the asset's bytes, not its filename; use separate record fields to persist file metadata
 - To exclude assets from fetch results (for performance), use `desiredKeys` and omit the asset field key
 - To delete an asset, set the field to `nil` and save the record; CloudKit periodically purges orphaned assets from the server — do not attempt to delete assets directly
+- An `ExportedAssetID` is valid only on the same device where it was created, and it expires after a few days
+- Saving a record fails with `CKError.Code.assetNotAvailable` if the `exportedAssetID` is invalid or expired, and with `CKError.Code.unknownItem` if the source asset no longer exists on the server
+- An asset created with `init(importing:)` doesn't reference any data on the local device; its `fileURL` is `nil`
+- Assets created this way are supported starting with iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, and visionOS 1.0; devices running older OS versions may fail to download the created asset
+- Source: <https://developer.apple.com/documentation/cloudkit/ckasset/exportedassetid> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/cloudkit/ckasset/init(importing:)> (fetched 2026-12-23)
 
 ## Related
 

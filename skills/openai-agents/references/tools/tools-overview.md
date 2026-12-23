@@ -10,7 +10,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6-astra",
+    model="gpt-6.3-astra",
     tools=[{"type": "web_search"}],
     input="What was a positive news story from today?",
 )

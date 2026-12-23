@@ -38,11 +38,14 @@ Common Deployment API error codes:
 
 ## Notes
 
+- Packaged apps, including apps packaged with external location (sparse packages), can declare the Framework dependency statically with `<PackageDependency>` in `AppxManifest.xml`; Windows resolves it as part of the process package graph, so Bootstrapper initialization is not required for it. Ensure the referenced Framework package is installed when you deploy the app.
+- With a custom installer, the runtime installer and direct MSIX deployment options in the unpackaged deployment guide also apply to installing the required runtime packages.
 - Call `DeploymentManager.Initialize` after process init but before using Singleton-dependent features (e.g. push notifications); call it only once.
 - The Visual Studio project property `<WindowsAppSdkDeploymentManagerInitialize>` defaults to `true`, auto-generating this call — set it to `false` to call `Initialize` explicitly.
 - Diagnostic event logs live under **Event Viewer > Applications and Services Logs > Microsoft > Windows > AppxDeployment-Server**.
+- Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/deploy-packaged-apps (ms.date 2026-11-18, windows-dev-docs `9faccce`; fetched 2026-12-23).
 
 ## Related
 
 - [Windows App SDK deployment architecture](./windows-app-sdk-deployment-architecture.md)
-- [Windows App SDK deployment guide for framework-dependent apps packaged with external location or unpackaged](./windows-app-sdk-deploy-unpackaged-apps.md)
+- [Windows App SDK deployment guide for framework-dependent unpackaged apps](./windows-app-sdk-deploy-unpackaged-apps.md)

@@ -9,7 +9,7 @@ Animate size, color and border radius by rebuilding an `AnimatedContainer` with 
 ```dart
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const AnimatedContainerApp());
 
@@ -88,3 +88,5 @@ class _AnimatedContainerAppState extends State<AnimatedContainerApp> {
 - Implicit animations animate automatically between old and new property values when the widget is rebuilt; no `AnimationController` is needed.
 - This sample covers only the implicit side; for explicit animation, see the reference page for `AnimationController` and the explicit animations tutorial.
 - Flutter animation (Dart) is distinct from Motion (JS), Compose animation APIs, Rive, and Theatre.js.
+- `flutter pub add material_ui` is required to run this example; the recipe does not list the dependency step.
+- Source: https://docs.flutter.dev/cookbook/animation/animated-container (flutter/website `b3fb139`, fetched 2026-12-23).

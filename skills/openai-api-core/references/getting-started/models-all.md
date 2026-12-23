@@ -38,11 +38,11 @@ Complete OpenAI API model catalog (browse the full list at `/api/docs/models/all
 | GPT-4o search preview | Shut down. GPT model for web search in Chat Completions |
 | GPT-4o Transcribe | Deprecated. Speech-to-text model powered by GPT-4o |
 | GPT-4o Transcribe Diarize | Deprecated. Transcription model that identifies who's speaking when |
-| GPT-5 | Deprecated. Previous intelligent reasoning model for coding and agentic tasks with configurable reasoning effort |
+| GPT-5 | Shut down. Previous intelligent reasoning model for coding and agentic tasks with configurable reasoning effort |
 | GPT-5 Chat | Shut down. GPT-5 model used in ChatGPT |
-| GPT-5 mini | Deprecated. Strong intelligence for cost sensitive, low latency, high volume workloads |
-| GPT-5 nano | Deprecated. Fastest, most cost-efficient version of GPT-5 |
-| GPT-5 pro | Deprecated. Version of GPT-5 that produces smarter and more precise responses |
+| GPT-5 mini | Shut down. Strong intelligence for cost sensitive, low latency, high volume workloads |
+| GPT-5 nano | Shut down. Fastest, most cost-efficient version of GPT-5 |
+| GPT-5 pro | Shut down. Version of GPT-5 that produces smarter and more precise responses |
 | GPT-5-Codex | Shut down. A version of GPT-5 optimized for agentic coding in Codex |
 | GPT-5.1 | Deprecated. The best model for coding and agentic tasks with configurable reasoning effort |
 | GPT-5.1 Chat | Shut down. GPT-5.1 model used in ChatGPT |
@@ -71,8 +71,10 @@ Complete OpenAI API model catalog (browse the full list at `/api/docs/models/all
 | GPT-6 Sol | Built to power complex coding and agentic workflows. |
 | GPT-6.1 Sol | Near-Astra performance for complex work at a lower cost. |
 | GPT-6.1 Terra | A fast, efficient model for visual reasoning, precise computer use, and clear, natural writing. |
-| GPT-6.2 Astra | Our most capable model for your hardest projects, from start to finish. |
+| GPT-6.2 Astra | A reasoning model for coding, computer use, and document editing. |
+| GPT-6.2 Cyber | Investigate vulnerabilities in code and binaries, then verify fixes. |
 | GPT-6.2 Sol | Our go-to model for everyday work, from coding to powering agents at scale. |
+| GPT-6.3 Astra | Our flagship model for your hardest projects |
 | GPT-Audio | Deprecated. For audio inputs and outputs with Chat Completions API |
 | GPT-Audio mini | Deprecated. A cost-efficient version of GPT Audio |
 | GPT-Audio-1.5 | The best voice model for audio in, audio out with Chat Completions. |
@@ -83,6 +85,7 @@ Complete OpenAI API model catalog (browse the full list at `/api/docs/models/all
 | GPT-Image-2.6 Sunburst | Image generation and editing for detailed visual work |
 | GPT-Live-1 | Deprecated. Full-duplex voice model for natural conversations with smooth interruption handling. |
 | GPT-Live-1.1 | Full-duplex voice model for multilingual conversations. |
+| GPT-Live-1.2 | Full-duplex voice model with live video input. |
 | GPT-Live-Transcribe | Low-latency speech-to-text model for realtime transcription |
 | gpt-oss-120b | Most powerful open-weight model, fits into an H100 GPU |
 | gpt-oss-20b | Medium-sized open-weight model for low latency |
@@ -100,10 +103,10 @@ Complete OpenAI API model catalog (browse the full list at `/api/docs/models/all
 | o1-mini | Shut down. A small model alternative to o1 |
 | o1-preview | Shut down. Preview of our first o-series reasoning model |
 | o1-pro | Shut down. Version of o1 with more compute for better responses |
-| o3 | Deprecated. Reasoning model for complex tasks, succeeded by GPT-5 |
+| o3 | Shut down. Reasoning model for complex tasks, succeeded by GPT-5 |
 | o3-deep-research | Shut down. Retired deep research model |
 | o3-mini | Shut down. A small model alternative to o3 |
-| o3-pro | Deprecated. Version of o3 with more compute for better responses |
+| o3-pro | Shut down. Version of o3 with more compute for better responses |
 | o4-mini | Shut down. Fast, cost-efficient reasoning model, succeeded by GPT-5 mini |
 | o4-mini-deep-research | Shut down. Retired deep research model |
 | omni-moderation | Identify potentially harmful content in text and images |
@@ -120,7 +123,7 @@ Complete OpenAI API model catalog (browse the full list at `/api/docs/models/all
 
 - The live `/models/all` page is organized by category (Flagship / Image / Realtime & audio / OpenAI Daybreak / Life sciences / Open-weight / Embedding / More models / ChatGPT models / Deprecated models); this table is kept as one flat, case-insensitive alphabetical list of the same entries, with each entry's status prefix (`Deprecated.` / `Shut down.`) kept verbatim from the live descriptions. The Sora 2 entries are no longer in the catalog (shut down 2026-09-24 with the Videos API).
 - GPT-Rosalind links to the pricing page's specialized-models section; the live entry lists Model ID `gpt-rosalind-research`, while the changelog (Oct 30, 2026) announces it as `gpt-6-rosalind` (trusted-access program only).
-- Source: https://developers.openai.com/api/docs/models/all (Markdown twin, retrieved 2026-12-10); changelog https://developers.openai.com/api/docs/changelog (Oct 26 / Oct 30 / Nov 4 / Nov 5 / Nov 17 / Nov 19, 2026).
+- Source: https://developers.openai.com/api/docs/models/all (Markdown twin, retrieved 2026-12-23); changelog https://developers.openai.com/api/docs/changelog (Oct 26 / Oct 30 / Nov 4 / Nov 5 / Nov 17 / Nov 19 / Dec 11 / Dec 18 / Dec 21, 2026).
 - Each model name links to its own detail page at `/api/docs/models/<id>.md` (not individually reproduced here — this scope covers the catalog overview, not per-model detail pages).
 - Deprecated models remain listed in the catalog; see [Deprecations](../legacy-migration/deprecations.md) for retirement timelines and replacements.
 

@@ -55,7 +55,7 @@ tasks/cancel (taskId)               ->  ack       (cooperative)
 
 ## Notes
 
-- Source: tag `2026-07-28` raw `docs/extensions/tasks/overview.mdx`, retrieved 2026-10-16 (the site path is unversioned). The overview shows only the two capability JSON snippets; the flow block above condenses its sequence diagram and is not a wire-format example. Full message schemas live in the experimental-ext-tasks repository, which the overview names as the specification.
+- Source: https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/fb2bcf7ed6be7c262d60b4323690b08d08b8c1ad/docs/extensions/tasks/overview.mdx (`main` commit `fb2bcf7`, retrieved 2026-12-23; unversioned site path `/extensions/`). The overview shows only the two capability JSON snippets; the flow block above condenses its sequence diagram and is not a wire-format example. Full message schemas live in the `modelcontextprotocol/ext-tasks` repository, which the overview names as the specification.
 - Servers MUST NOT return a task to a client that did not declare the extension; `completed`, `failed` and `cancelled` are terminal.
 - Moved in 2026-07-28: tasks left the core protocol and became an extension.
 - The MCP Tasks extension is unrelated to job queues such as inngest and bullmq, and to Claude Code scheduled tasks (anthropic-claude-code-extend).

@@ -31,7 +31,7 @@ Samples for using Windows ML across languages/frameworks, plus ready-to-use mode
 | Tasks | Text generation, chat completion, speech recognition, and task composition over application-built pipelines, including a C# chat completion sample. |
 | ONNX Runtime CG EP | Use the ONNX Runtime API directly with the Windows ML CG EP and an application-owned compilation cache; requires a physical Direct3D 12 GPU. |
 
-- Which to use: Runtime samples when you need to control each model stage or tensor operation; Task samples when you want the API to coordinate a supported ML workflow (Task APIs overview: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/tasks/overview, not distilled in this skill).
+- Which to use: Runtime samples when you need to control each model stage or tensor operation; Task samples when you want the API to coordinate a supported ML workflow (see [Task APIs overview](./tasks-overview.md)).
 - Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/samples (retrieved 2026-12-10; page updated 2026-11-18)
 
 ## Related

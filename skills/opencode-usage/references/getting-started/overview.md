@@ -108,6 +108,17 @@ $ opencode pair
 Docker images use versioned tags, for example `ghcr.io/anomalyco/opencode:2.0.0`. See [Docker](https://opencode.ai/docs/cli/web/#docker) to run
 the server in a container.
 
+### System requirements
+
+OpenCode runs on macOS, Linux, and Windows, on ARM64 and x64 CPUs.
+
+On x64, the CPU must support SSE4.2 and POPCNT: Intel Nehalem (first-generation Core i3, i5, and i7) or AMD Bulldozer
+or newer. Intel Macs also need AVX (Sandy Bridge or newer). OpenCode does not run on older CPUs, such as Intel Core 2 or
+AMD Athlon II and Phenom II, and there is no build for them. The install script and npm package stop with an error on
+these CPUs.
+
+The `baseline` downloads are for x64 CPUs without AVX2. The install script and npm package choose them automatically.
+
 ### Connect
 
 OpenCode has built-in support for many LLM providers. You can connect to them
@@ -135,7 +146,7 @@ free to read and watch, though some interactive features may require payment.
 
 ## Notes
 
-- Source: https://opencode.ai/docs/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Adapted from the official docs: the official command pipes `curl -fsSL https://opencode.ai/v2/install` into `bash`. The three-step form (download, inspect, run) reviews the script before execution; run it in a disposable or trusted environment.
 - Docker tag `2.0.0` and mise 2026.10.9 are transcribed as written in the source.
 - OpenCode agents, commands, plugins, and keybinds are distinct from Claude Code (anthropic-claude-code / anthropic-claude-code-extend) concepts.

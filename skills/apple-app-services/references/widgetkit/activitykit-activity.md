@@ -52,12 +52,16 @@ Key methods on `Activity<Attributes>`:
 
 ## Notes
 
-- iOS 16.1+, iPadOS 16.1+, Mac Catalyst 16.1+
+- iOS 16.1+, iPadOS 16.1+, Mac Catalyst 27.3+, macOS 27.3+
 - Starting requires the app to be in the foreground (or using `LiveActivityIntent`)
 - Updating and ending can happen from the background
 - Add `NSSupportsLiveActivities = YES` to Info.plist
 - visionOS does not support Live Activities
 - Live Activities are displayed using `ActivityConfiguration` from the WidgetKit framework
+- `request(attributes:content:pushType:)` and `ActivityContent` are iOS 16.2+, iPadOS 16.2+, Mac Catalyst 27.3+, macOS 27.3+
+- Source: <https://developer.apple.com/documentation/activitykit/activity> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/activitykit/activity/request(attributes:content:pushtype:)> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/activitykit/activitycontent> (fetched 2026-12-23)
 
 ## Related
 
