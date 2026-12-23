@@ -194,6 +194,19 @@ level=INFO msg="upstream credential resolved" provider=bedrock
 | callback `principal` | Caller that created the session; for single sign-on `issuer` is the caller's `issuer_url` and `subject` the caller's subject; for the server API key `{"issuer": "cma", "subject": "server"}` |
 | `azure.scope` | Application ID URI or application ID of the gateway's own app registration, followed by `/.default` |
 
+### Feature support by provider
+
+| Feature | Supported with |
+| --- | --- |
+| `web_search` | `anthropic`, `vertex`, `foundry`, `gateway` with `anthropic-messages` |
+| `web_fetch` | `anthropic`, `foundry`, `gateway` with `anthropic-messages` |
+| `inference_geo` | `anthropic` only (other providers refuse requests that set it; existing agents keep running and it is ignored) |
+| Server-side model fallback (on by default, except region-pinned agents) | `anthropic` only; set `inference.model_fallback: false` to allow only the models your agents name |
+| Fast mode | `anthropic` and `anthropic-messages` gateways accept it by default for Claude Fable 5.2, Opus 5.5, Opus 5; off by default with `bedrock` and other gateway formats (set `fast_supported` in the model entry); not on `vertex` |
+| Async tools | `anthropic`, `bedrock`, `vertex`, `foundry` (not `gateway` or AWS GovCloud) |
+
+With an unsupported provider, web tools are silently missing (the agent definition still lists them). Custom tools, MCP tools, and worker tools work with every provider. On Microsoft Foundry, fast mode is the separate model `claude-opus-5-5-fast` (deploy it under that name, add it under `models.settings`, leave out `speed`); don't set `fast_supported` on standard `claude-opus-5-5`.
+
 ## Notes
 
 - This is the self-hosted Claude Managed Agents server (you host the whole service). It is not a `self_hosted` environment / self-hosted sandbox (see `../environments/self-hosted-sandboxes.md` and the `../environments/self-hosted-sandboxes*.md` pages): there Anthropic hosts the service and you host only the tool-execution worker.
@@ -209,6 +222,7 @@ level=INFO msg="upstream credential resolved" provider=bedrock
 - `azure` supplier: name only the gateway's own registration (a token for another resource would let whoever runs the gateway act as the server there). The token is issued to the server's own Azure identity and names no person; a gateway that must know the caller needs `oauth_exchange`. Assign any required app role before starting the server (a later assignment takes effect only when the server gets another token). Run a turn through your gateway before relying on this supplier.
 - Check the provider: the `upstream credential resolved` log line says only that a credential was found, not that the account has a model enabled; a missing model shows up as a `session.error` on the first turn using it.
 - Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider.md (fetched 2026-11-14)
+- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support.md (fetched 2026-12-23).
 
 ## Related
 

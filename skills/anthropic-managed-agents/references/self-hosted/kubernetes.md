@@ -235,6 +235,20 @@ Freeing a session's volume (default 10 GiB per session for `/workspace`):
 - Charts renew only their own key. For a key you created (see call-the-api), a worker still using a revoked key gets a `401` and gives up its session. Find the old key's ID with `list-keys` using the same `-base-url`, `-env`, `-key-file` flags. The `mint-key` command prints the key on standard output and its ID and expiry on standard error.
 - Uninstall: `helm uninstall` deletes the network policies that confine sandboxes, but sandboxes made for sessions keep running, so delete them first. The steps do not touch your database but delete the Secrets; keep your copy of the encryption key.
 
+### Sandboxes under `runc`
+
+On clusters outside GKE (`platform` `eks`, `aks`, or `generic`) with nodes reserved for sandboxes, sandboxes can run under `runc`. **Agents' commands then share the node's kernel: a kernel flaw can give an agent control of the node and every pod on it.** Label and taint the nodes `cma.anthropic.com/sandbox-node=true`, apply a `runc` RuntimeClass (keep its `scheduling` block, or sandboxes can run beside other workloads), set these values, and run `helm upgrade`:
+
+```yaml
+runtimeClass:
+  name: runc
+  create: false
+```
+
+On an existing EKS install this removes the `gvisor` class, so finish the sessions that use it first. After moving back to gVisor or Kata, earlier sessions still run under `runc`: copy out the files you need and archive them.
+
+- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes/runc.md (fetched 2026-12-23).
+
 ## Related
 
 - [overview](./overview.md)
