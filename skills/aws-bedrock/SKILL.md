@@ -34,7 +34,7 @@ skills/aws-bedrock/
       README.md
       agent-discovery/            # README.md + operations-1.md + shapes-1.md
       agent-registry/             # 同上
-      agent-registry-control/     # 同上
+      agent-registry-control/     # README.md + operations-1.md + shapes-1.md・shapes-2.md
       bedrock/                    # README.md + operations-1.md〜operations-3.md + shapes-1.md〜shapes-3.md
       bedrock-agent/              # README.md + operations-1.md・operations-2.md + shapes-1.md〜shapes-3.md
       bedrock-agent-runtime/      # README.md + operations-1.md + shapes-1.md〜shapes-3.md
