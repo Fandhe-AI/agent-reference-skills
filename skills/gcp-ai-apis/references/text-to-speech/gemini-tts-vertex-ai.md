@@ -54,7 +54,7 @@ wave_file(file_name, data) # Saves the file to current directory
 
 ### curl
 
-Adapted (not in the official docs): the official request URL uses the global host `aiplatform.googleapis.com` with `locations/us-central1`; the source says the `global` region has no host prefix and lists `gemini-3.1-flash-tts-preview` only for `global` in its Vertex AI regions table, so the path location is changed to `global`. Also, the request URL, which expands `PROJECT_ID`, is in double quotes.
+Adapted (not in the official docs): the request URL, which expands `PROJECT_ID`, is in double quotes.
 
 ```bash
 # Make sure to install gcloud cli, and sign in to your project.
@@ -102,10 +102,10 @@ curl -X POST \
 - The API ignores the `temperature`, `top_k` and `top_p` generation config parameters in the request.
 - The Vertex AI API output is PCM 16bit 24k audio data without WAV headers; the samples write a WAV file (Python `wave`) or convert with `ffmpeg -f s16le -ar 24k -ac 1`.
 - In the Vertex AI API, streaming is unidirectional: the client sends a single request and receives a stream of responses.
-- Corrected from the official docs: the request URL is `https://aiplatform.googleapis.com/v1beta1/projects/$PROJECT_ID/locations/us-central1/publishers/google/models/gemini-3.1-flash-tts-preview:generateContent`, unquoted. The page also puts the URL in double quotes so the expanded `PROJECT_ID` is not split into words or globbed.
-- Omitted: the Vertex AI streaming (single- and multi-speaker) and multi-speaker Python samples, and the Vertex AI multi-speaker `curl` sample (its request also has a trailing comma and the same host and location mismatch).
+- Corrected from the official docs: the request URL is `https://aiplatform.googleapis.com/v1beta1/projects/$PROJECT_ID/locations/global/publishers/google/models/gemini-3.1-flash-tts-preview:generateContent`, unquoted; the page puts it in double quotes so the expanded `PROJECT_ID` is not split into words or globbed.
+- Omitted: the Vertex AI streaming (single- and multi-speaker) and multi-speaker Python samples, and the Vertex AI multi-speaker `curl` sample (its request also has a trailing comma).
 - Gemini models and the Gen AI SDK on the Agent Platform are covered by the `gcp-agent-platform` skill; the Gemini Developer API is the `google-gemini-api` skill.
-- Source: https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
