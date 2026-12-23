@@ -32,7 +32,7 @@ Firebase asks you to create the site (or for a preferred ID) when you create a W
 Create the default site **before** the Web App when possible, so that the Firebase configuration includes `authDomain`.
 
 > [!WARNING]
-> **Warning:** If your project ID has not been used to create a site ID, any project can create a site with that ID, including one you don't control ([learn more](https://firebase.google.com/docs/hosting/default-site#not-using-project-id)). If you don't use it for your default site, consider [creating an additional site](./multisites.md) with it.
+> **Warning:** If your project ID has not been used to create a site ID, any project can create a site with that ID, including one you don't control ([learn more](./default-site.md)). If you don't use it for your default site, consider [creating an additional site](./multisites.md) with it.
 
 ### Site ID of the default site
 

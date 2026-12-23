@@ -24,7 +24,7 @@ During initialization:
 2. **Specify the public root directory** (default `public`), which contains all publicly served static files. Firebase creates the directory, `index.html`, and `404.html` if they are missing. You can [change it later](./full-config.md) in `firebase.json`.
 3. **Choose a configuration for your site.** For a one-page app, Firebase adds [rewrite configurations](./full-config.md) for you.
 
-If the CLI detects an SSR web framework such as Next.js or Angular Universal, it may recommend [Firebase App Hosting](https://firebase.google.com/docs/app-hosting); you can continue with Hosting (classic) for static-only deploys.
+If the CLI detects an SSR web framework such as Next.js or Angular Universal, it may recommend [Firebase App Hosting](../app-hosting/overview.md); you can continue with Hosting (classic) for static-only deploys.
 
 Initialization adds a `firebase.json` configuration file ([reference](./full-config.md)) and a `.firebaserc` file that stores your project aliases.
 
@@ -39,7 +39,7 @@ To also [deploy other resources](https://firebase.google.com/docs/cli#partial_de
 - `PROJECT_ID.web.app`
 - `PROJECT_ID.firebaseapp.com`
 
-See [test and preview deploys](https://firebase.google.com/docs/hosting/test-preview-deploy). Before launch, set up [budget alerts](https://firebase.google.com/docs/projects/billing/budget-alerts), monitor usage, and review the [launch checklist](https://firebase.google.com/support/guides/launch-checklist).
+See [test and preview deploys](./test-preview-deploy.md). Before launch, set up [budget alerts](https://firebase.google.com/docs/projects/billing/budget-alerts), monitor usage, and review the [launch checklist](https://firebase.google.com/support/guides/launch-checklist).
 
 ## Notes
 

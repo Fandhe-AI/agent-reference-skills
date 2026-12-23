@@ -1,13 +1,13 @@
 ---
 name: firebase-hosting-functions
 description: >
-  Cloud Functions for Firebase (2nd gen、Node.js JS/TS) と Firebase Hosting のリファレンス。firebase-functions の onCall・onRequest・onSchedule・onDocumentCreated・onValueWritten・onObjectFinalized・onMessagePublished・onTaskDispatched・beforeUserCreated、firebase.json の rewrites、defineSecret、httpsCallable、firebase deploy --only functions、エミュレーター、firebase-functions-test、1st gen からの移行。Cloud Run functions 単体は gcp-run。
+  Cloud Functions for Firebase (2nd gen、Node.js JS/TS)、Firebase Hosting、App Hosting、Emulator Suite リファレンス。onCall・onRequest・onSchedule・onDocumentCreated・onValueWritten・onObjectFinalized・onMessagePublished・onTaskDispatched・beforeUserCreated、firebase.json rewrites、apphosting.yaml、defineSecret、httpsCallable、emulators:start、firebase-functions-test、1st gen 移行。Cloud Run functions 単体は gcp-run。
 user-invocable: false
 ---
 
 # firebase-hosting-functions
 
-Cloud Functions for Firebase（主に 2nd gen）のリファレンス。Firebase と Google Cloud のイベントトリガー、callable 関数、Cloud Tasks のタスクキュー関数、設定とシークレット、デプロイと管理、テスト、ログ、クォータ、Firebase Hosting の設定・配信・デプロイを扱う。対象言語は Web（JavaScript / TypeScript）と Node.js。参照本文は英語。
+Cloud Functions for Firebase（主に 2nd gen）のリファレンス。Firebase と Google Cloud のイベントトリガー、callable 関数、Cloud Tasks のタスクキュー関数、設定とシークレット、デプロイと管理、テスト、ログ、クォータ、Firebase Hosting の設定・配信・デプロイ、Firebase App Hosting、Firebase Local Emulator Suite を扱う。対象言語は Web（JavaScript / TypeScript）と Node.js。参照本文は英語。
 
 ## 対象バージョンと取得日
 
@@ -22,15 +22,15 @@ Cloud Functions for Firebase（主に 2nd gen）のリファレンス。Firebase
 
 ## 出典とライセンス
 
-- 出典: [Cloud Functions for Firebase](https://firebase.google.com/docs/functions) と [Firebase Hosting](https://firebase.google.com/docs/hosting)（各ページの frontmatter と `## Notes` に URL）
+- 出典: [Cloud Functions for Firebase](https://firebase.google.com/docs/functions) 、[Firebase Hosting](https://firebase.google.com/docs/hosting)、[Firebase App Hosting](https://firebase.google.com/docs/app-hosting)、[Firebase Local Emulator Suite](https://firebase.google.com/docs/emulator-suite)（各ページの frontmatter と `## Notes` に URL）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（[Google Developers Site Policies](https://developers.google.com/terms/site-policies)）
 - 改変あり: 抜粋・再構成・訂正を加えている。公式と異なるコードは `Adapted (not in the official docs):` 行、別ページから借りたコードは `Snippet taken from` 行を直前に置く
 
 ## 収録範囲外
 
 - Python・Dart・モバイル SDK のタブ、1st gen 専用ページ（`functions/1st-gen`）、SDK API リファレンス
-- 次の Hosting の公式ページは未収録（URL を参照）: [serverless-overview](https://firebase.google.com/docs/hosting/serverless-overview)、[test-preview-deploy](https://firebase.google.com/docs/hosting/test-preview-deploy)、[web-request-logs-and-metrics](https://firebase.google.com/docs/hosting/web-request-logs-and-metrics)、[default-site](https://firebase.google.com/docs/hosting/default-site)
-- App Hosting、Emulator Suite、Firebase CLI、プロジェクト設定は未収録
+- Emulator Suite の次の公式ページは未収録（URL を参照）: [connect_functions](https://firebase.google.com/docs/emulator-suite/connect_functions)、[connect_rtdb](https://firebase.google.com/docs/emulator-suite/connect_rtdb)、[connect_storage](https://firebase.google.com/docs/emulator-suite/connect_storage)、[use_extensions](https://firebase.google.com/docs/emulator-suite/use_extensions)、[faq-and-troubleshooting](https://firebase.google.com/docs/emulator-suite/faq-and-troubleshooting)、[emulator-suite-ui-query-logs](https://firebase.google.com/docs/emulator-suite/emulator-suite-ui-query-logs)
+- Firebase CLI、プロジェクト設定は未収録
 
 ## 他スキルとの使い分け
 
@@ -49,12 +49,14 @@ skills/firebase-hosting-functions/
   SKILL.md
   references/
     functions/   # README.md（索引）+ 41 ページ
-    hosting/     # README.md（索引）+ 16 ページ
+    hosting/        # README.md（索引）+ 20 ページ
+    app-hosting/    # README.md（索引）+ 23 ページ
+    emulator-suite/ # README.md（索引）+ 7 ページ
 ```
 
 ## 探索手順
 
-1. 下の表でページを選ぶ。迷う場合は [references/functions/README.md](references/functions/README.md) か [references/hosting/README.md](references/hosting/README.md) を読む
+1. 下の表でページを選ぶ。迷う場合は カテゴリの索引（[functions](references/functions/README.md)、[hosting](references/hosting/README.md)、[app-hosting](references/app-hosting/README.md)、[emulator-suite](references/emulator-suite/README.md)）を読む
 2. 該当ページの `## Signature / Usage` のコードを確認し、`## Notes` の訂正と注意を読む
 
 ## タスク → カテゴリ マッピング
@@ -76,9 +78,11 @@ skills/firebase-hosting-functions/
 | デプロイ・構成・依存関係・シークレット | [functions](references/functions/README.md) | `manage-functions`、`organize-functions`、`handle-dependencies`、`config-env` |
 | ローカル実行・テスト | [functions](references/functions/README.md) | `local-emulator`、`local-shell`、`unit-testing` |
 | ログ・エラー・クォータ・FAQ | [functions](references/functions/README.md) | `writing-and-viewing-logs`、`reporting-errors`、`quotas`、`faq-and-troubleshooting`、`cloud-audit-logs` |
-| Hosting の概要・初回デプロイ | [hosting](references/hosting/README.md) | `overview`、`quickstart`、`use-cases` |
+| Hosting の概要・初回デプロイ | [hosting](references/hosting/README.md) | `overview`、`quickstart`、`use-cases`、`default-site` |
+| ローカル確認・プレビュー・本番デプロイ | [hosting](references/hosting/README.md) | `test-preview-deploy` |
 | `firebase.json` の設定 | [hosting](references/hosting/README.md) | `full-config` |
-| 関数・Cloud Run による動的配信 | [hosting](references/hosting/README.md) | `functions`、`cloud-run` |
+| 関数・Cloud Run による動的配信 | [hosting](references/hosting/README.md) | `serverless-overview`、`functions`、`cloud-run` |
+| Web リクエストログ・指標 | [hosting](references/hosting/README.md) | `web-request-logs-and-metrics` |
 | キャッシュ | [hosting](references/hosting/README.md) | `manage-cache` |
 | 多言語・地域別の配信 | [hosting](references/hosting/README.md) | `i18n-rewrites` |
 | 独自ドメイン・複数サイト | [hosting](references/hosting/README.md) | `custom-domain`、`multisites` |
@@ -86,3 +90,14 @@ skills/firebase-hosting-functions/
 | CI・REST API でのデプロイ | [hosting](references/hosting/README.md) | `github-integration`、`api-deploy` |
 | 料金・FAQ | [hosting](references/hosting/README.md) | `usage-quotas-pricing`、`faq-and-troubleshooting` |
 | 予約 URL | [hosting](references/hosting/README.md) | `reserved-urls` |
+| App Hosting の概要・Hosting との比較 | [app-hosting](references/app-hosting/README.md) | `overview`、`about-app-hosting`、`product-comparison` |
+| App Hosting の backend 作成・`apphosting.yaml`・対応フレームワーク | [app-hosting](references/app-hosting/README.md) | `get-started`、`configure`、`frameworks-tooling`、`monorepos` |
+| App Hosting の環境別設定・SDK 自動初期化・VPC | [app-hosting](references/app-hosting/README.md) | `multiple-environments`、`firebase-sdks`、`vpc-network` |
+| App Hosting のビルド・ロールアウト・ロールバック・ソースからのデプロイ | [app-hosting](references/app-hosting/README.md) | `build`、`rollouts`、`alt-deploy` |
+| App Hosting の独自ドメイン・キャッシュ・画像 | [app-hosting](references/app-hosting/README.md) | `custom-domain`、`optimize-cache`、`configure-server-caching`、`optimize-image-loading` |
+| App Hosting のログ・監査・ルート監視 | [app-hosting](references/app-hosting/README.md) | `logging`、`cloud-audit-logs`、`monitor-routes` |
+| App Hosting の料金・FAQ | [app-hosting](references/app-hosting/README.md) | `costs`、`troubleshooting` |
+| App Hosting のエミュレーター | [app-hosting](references/app-hosting/README.md) | `emulate` |
+| エミュレーターの導入・起動・CI | [emulator-suite](references/emulator-suite/README.md) | `overview`、`install_and_configure` |
+| アプリとエミュレーターの接続 | [emulator-suite](references/emulator-suite/README.md) | `connect_and_prototype`、`connect_auth`、`connect_firestore` |
+| Hosting・App Hosting のエミュレーター | [emulator-suite](references/emulator-suite/README.md) | `use_hosting`、`use_app_hosting` |
