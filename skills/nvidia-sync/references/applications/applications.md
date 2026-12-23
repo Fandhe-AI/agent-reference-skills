@@ -19,10 +19,10 @@ codex --version
 | Name | Type | Description |
 | --- | --- | --- |
 | Codex | default application | Needs Codex desktop version 26.818.22352 or newer on your laptop and the Codex CLI on the remote device |
-| Cursor | default application | Fixed list of commonly used IDEs and harnesses |
-| VS Code | default application | Fixed list of commonly used IDEs and harnesses |
-| VS Code Insiders | default application | Fixed list of commonly used IDEs and harnesses |
-| NVIDIA AI Workbench | default application | Fixed list of commonly used IDEs and harnesses |
+| Cursor | default application | Detected on your laptop during onboarding, then enabled for launch |
+| VS Code | default application | Detected on your laptop during onboarding, then enabled for launch |
+| VS Code Insiders | default application | Detected on your laptop during onboarding, then enabled for launch |
+| NVIDIA AI Workbench | default application | Detected on your laptop during onboarding, then enabled for launch |
 | DGX Dashboard | device dashboard (DGX Spark) | Management console for managing OS updates and launching Jupyter notebooks; opens in your browser (see the DGX Dashboard documentation) |
 | NV Dashboard | device dashboard (NVIDIA Jetson) | Console for viewing hardware performance on Jetsons; see [Jetson](../connections/jetson.md) |
 | Custom applications | custom | Anything you configure yourself with a script in the Settings > Custom tab (see [custom-applications.md](./custom-applications.md)) |
