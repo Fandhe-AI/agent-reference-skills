@@ -324,6 +324,8 @@ The AWS CLI stores sensitive credential information that you specify with `aws c
 **Storing credentials in the config file**  
 You can keep all of your profile settings in a single file as the AWS CLI can read credentials from the `config` file. If there are credentials in both files for a profile sharing the same name, the keys in the credentials file take precedence. We suggest keeping credentials in the `credentials` files. These files are also used by the various language software development kits (SDKs). If you use one of the SDKs in addition to the AWS CLI, confirm if the credentials should be stored in their own file.
 
+The `credentials` and `config` files are plaintext. To keep long-term access keys out of them, you can store the keys in AWS Credential Daemon, a developer preview. For more information, see [Sealing credentials with AWS Credential Daemon](https://docs.aws.amazon.com/cli/latest/userguide/cli-authentication-credsd.html). To move keys that are already in the files, use the `aws configure secure-credentials` command.
+
 Where you find your home directory location varies based on the operating system, but is referred to using the environment variables `%UserProfile%` in Windows and `$HOME` or `~` (tilde) in Unix-based systems. You can specify a non-default location for the files by setting the `AWS_CONFIG_FILE` and `AWS_SHARED_CREDENTIALS_FILE` environment variables to another local path. See [Configuring environment variables for the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html) for details.
 
 When you use a shared profile that specifies an AWS Identity and Access Management (IAM) role, the AWS CLI calls the AWS STS `AssumeRole` operation to retrieve temporary credentials. These credentials are then stored (in `~/.aws/cli/cache`). Subsequent AWS CLI commands use the cached temporary credentials until they expire, and at that point the AWS CLI automatically refreshes the credentials.
@@ -538,6 +540,7 @@ $ aws configure sso
 SSO session name (Recommended): {{my-sso}}
 SSO start URL [None]: {{https://my-sso-portal.awsapps.com/start}}
 SSO region [None]:{{us-east-1}}
+SSO registration scopes [sso:account:access]:
 
 Attempting to automatically open the SSO authorization page in your default browser.
 
@@ -1105,7 +1108,7 @@ When uploading, downloading, or copying a file, the Amazon S3 commands switch to
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
+- Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.md; retrieved 2026-12-24; guide Document history latest entry 2025-03-20)
 - Mechanical change: the source's tabbed sections are written as headings (the separator lines `------` and the tab markers are removed); the text under each tab is unchanged.
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
@@ -1132,3 +1135,4 @@ When uploading, downloading, or copying a file, the Amazon S3 commands switch to
 - [AWS CLI retries in the AWS CLI](./cli-configure-retries.md)
 - [Using an HTTP proxy for the AWS CLI](./cli-configure-proxy.md)
 - [Using endpoints in the AWS CLI](./cli-configure-endpoints.md)
+- [Sealing credentials with AWS Credential Daemon](../authentication-and-access-credentials/cli-authentication-credsd.md)

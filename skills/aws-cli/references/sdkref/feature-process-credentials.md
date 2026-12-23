@@ -9,7 +9,7 @@ source: https://docs.aws.amazon.com/sdkref/latest/guide/feature-process-credenti
 > [!NOTE]
 > For help in understanding the layout of settings pages, or in interpreting the **Support by AWS SDKs and tools** table that follows, see [Understanding the settings pages of this guide](https://docs.aws.amazon.com/sdkref/latest/guide/settings-reference.html#settingsPages).
 
-SDKs provide a way to extend the credential provider chain for custom use cases. This provider can be used to provide custom implementations, such as retrieving credentials from an on-premises credentials store or integrating with your on-premises identify provider.
+SDKs provide a way to extend the credential provider chain for custom use cases. This provider can be used to provide custom implementations, such as retrieving credentials from an on-premises credentials store or integrating with your on-premises identity provider.
 
 For example, IAM Roles Anywhere uses `credential_process` to get temporary credentials on behalf of your application. To configure `credential_process` for this use, see [Using IAM Roles Anywhere to authenticate AWS SDKs and tools](https://docs.aws.amazon.com/sdkref/latest/guide/access-rolesanywhere.html).
 
@@ -112,7 +112,7 @@ The following SDKs support the features and settings described in this topic. An
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/sdkref/latest/guide/feature-process-credentials.html (Markdown twin https://docs.aws.amazon.com/sdkref/latest/guide/feature-process-credentials.md; retrieved 2026-12-02; guide Document history latest entry 2026-08-14)
+- Source: https://docs.aws.amazon.com/sdkref/latest/guide/feature-process-credentials.html (Markdown twin https://docs.aws.amazon.com/sdkref/latest/guide/feature-process-credentials.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Important, Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the source section "Support by AWS SDKs and tools" is placed under `## Options / Props` as a sub-section.

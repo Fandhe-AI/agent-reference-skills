@@ -71,6 +71,7 @@ $ aws configure sso
 SSO session name (Recommended): {{my-sso}}
 SSO start URL [None]: {{https://my-sso-portal.awsapps.com/start}}
 SSO region [None]:{{us-east-1}}
+SSO registration scopes [sso:account:access]:
 
 Attempting to automatically open the SSO authorization page in your default browser.
 
@@ -372,7 +373,7 @@ For more detailed information on configuration and credentials files, see [Confi
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cli/latest/userguide/getting-started-quickstart.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/getting-started-quickstart.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
+- Source: https://docs.aws.amazon.com/cli/latest/userguide/getting-started-quickstart.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/getting-started-quickstart.md; retrieved 2026-12-24; guide Document history latest entry 2025-03-20)
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - The access key IDs and secret keys in the examples are the AWS documentation example values (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`); replace them with your own, and do not commit real credentials.
 - Adapted (not in the official docs): the role-profile example adds `--profile user1` to each `aws configure set` command. Without it the commands write to the `default` profile, change the identity used by later commands without `--profile`, and can make `source_profile` refer to itself.

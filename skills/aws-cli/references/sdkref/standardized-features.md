@@ -23,7 +23,7 @@ s3 =
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/sdkref/latest/guide/standardized-features.html (Markdown twin https://docs.aws.amazon.com/sdkref/latest/guide/standardized-features.md; retrieved 2026-12-02; guide Document history latest entry 2026-08-14)
+- Source: https://docs.aws.amazon.com/sdkref/latest/guide/standardized-features.html (Markdown twin https://docs.aws.amazon.com/sdkref/latest/guide/standardized-features.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Important) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the Topics list of the source is omitted; its entries are the pages of this guide.
@@ -38,3 +38,4 @@ s3 =
 - [Retry behavior](./feature-retry-behavior.md)
 - [Service-specific endpoints](./feature-ss-endpoints.md)
 - [Smart configuration defaults](./feature-smart-config-defaults.md)
+- [Credential refresh behavior](./feature-credential-refresh.md)

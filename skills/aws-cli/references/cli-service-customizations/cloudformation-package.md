@@ -76,10 +76,18 @@ files by default. If MD5 is not available in the environment, a SHA256 checksum 
 > example, `CodeUri: ../src/my-function`) are supported by design to enable
 > monorepo, shared-fragment, and nested-stack layouts.
 >
+> When the command zips a folder, it follows symbolic links to files and
+> folders, including links whose targets are outside the folder being
+> packaged. The contents of each link’s target are added to the .zip file
+> under the link’s name. Artifact folders referenced by the template are therefore
+> trusted build input in the same way as the template itself.
+>
 > Do not run `aws cloudformation package` against templates from sources
-> you do not trust. A malicious template author can cause arbitrary readable
-> files on your machine, such as credentials or other sensitive files, to be
-> uploaded to the configured S3 bucket.
+> you do not trust, or against artifact folders that contain content you do
+> not trust. A malicious template author, or anyone who can add a symbolic
+> link to an artifact folder, can cause arbitrary readable files on your
+> machine, such as credentials or other sensitive files, to be uploaded to
+> the configured S3 bucket.
 
 ### Synopsis
 
@@ -173,11 +181,11 @@ JSON Syntax:
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/package.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/cloudformation/package.md; AWS CLI v2 command reference; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/package.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/cloudformation/package.md; AWS CLI v2 command reference; retrieved 2026-12-24)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
 - The command's own options are listed in `## Options / Props` as a table; the source lists them as prose, so the text is kept verbatim in the Description column (extra lines joined with `<br>`) and the syntax blocks follow the table.
 - The CloudFormation API operations are covered by `aws-cloudformation`; Google Cloud infrastructure as code is covered by `gcp-iac`.
-- The Security considerations warning is kept as a GitHub alert; do not run this command on templates from untrusted sources.
+- The Security considerations warning is kept as a GitHub alert; do not run this command on templates from untrusted sources or against artifact folders that contain untrusted content.
 
 ## Related
 
