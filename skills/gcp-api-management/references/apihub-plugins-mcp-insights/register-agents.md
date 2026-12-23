@@ -108,9 +108,10 @@ To reject an agent card that fails validation instead of storing it without skil
 - Preview (agent registration), subject to the Pre-GA Offerings Terms.
 - To view only agents in the API list, select the **Agent** filter tag (shown when the **Agent** service type is available in your instance). The **Skills** table of the version with the card lists ID, name, tags and spec name.
 - Agents can also be discovered from AWS Bedrock AgentCore and Azure AI Foundry with plugins; see [plugin-instances.md](./plugin-instances.md).
-- The stored card is visible to users who have access to your API hub instance; don't put secrets or personal data in it.
+- The manage-third-party-plugins page cautions that metadata imported by plugins (including full A2A agent cards) is stored in API hub and visible to users who have access to your API hub instance. The register-agents page has no such caution for a card you upload yourself; applying the plugin caution to it as well, don't put secrets or personal data in the card.
 - Source: https://docs.cloud.google.com/apigee/docs/apihub/register-agents (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/apigee/docs/apihub/specs-intro (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/apihub/manage-third-party-plugins (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

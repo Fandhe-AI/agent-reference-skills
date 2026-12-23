@@ -1,7 +1,7 @@
 ---
 name: gcp-api-management
 description: >
-  Google Cloud (GCP) の API 管理。API Gateway (apigateway・gcloud api-gateway)・Cloud Endpoints (ESP / ESPv2・OpenAPI / gRPC・Endpoints Frameworks・gcloud endpoints)・API hub (Apigee API hub・apihub・plugins・MCP・A2A agent)・Service Infrastructure (Service Management / Service Control)・Service Broker / Apigee Registry の IAM。Apigee 本体は gcp-apigee / gcp-apigee-ops
+  Google Cloud (GCP) の API 管理。API Gateway (apigateway・gcloud api-gateway)・API hub (Apigee API hub・apihub・plugins・MCP・A2A agent)・Cloud Endpoints (ESP / ESPv2・OpenAPI / gRPC・Endpoints Frameworks・gcloud endpoints)・Service Infrastructure (Service Management / Service Control)・Service Broker / Apigee Registry の IAM。Apigee 本体は gcp-apigee / gcp-apigee-ops
 user-invocable: false
 ---
 

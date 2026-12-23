@@ -127,6 +127,7 @@ curl "https://apihub.googleapis.com/v1/projects/HUB_PROJECT/locations/HUB_LOCATI
 - Console only: add a spec while creating a version, and the **Restrict upload of spec file containing errors** checkbox (by default specs containing errors are uploaded). Specification type is a configurable system attribute.
 - Deleting a spec also deletes the associated operations from the version: try it in a disposable project first.
 - Lint results are shown in the Console (**See Results** in the Lint results column); see validate-spec.md.
+- Source inconsistency: the specs-intro page says that API hub parses the MCP schema file of an `MCP` API style version to extract tools, while the manage-attributes page says that specification files are not parsed or validated automatically for API versions with the `MCP` API style.
 - Source inconsistency: the delete section says "use the Delete API resource API" and links to `projects.locations.apis/delete`, but the example deletes a spec path (`.../specs/SPEC_ID`).
 - Source inconsistency: "To return spec details" shows a GET on the version path (`.../versions/streetcartsv1`), not on the spec.
 - Corrected from the official docs: the original edit block was `curl "..." -H "Authorization: Bearer: ..." -X PATCH ... '{ "display-name": DISPLAY_NAME.  # Use the request body ... "contents": Base64-encoded string "mimeType": MIME_TYPE }'`. The Discovery document marks `updateMask` as required for specs patch.
