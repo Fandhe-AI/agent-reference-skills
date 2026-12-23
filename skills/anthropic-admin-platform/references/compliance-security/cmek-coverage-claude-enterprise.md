@@ -28,7 +28,7 @@ Encrypted with your key:
 | Scheduled tasks in the unified Claude experience: each task's name and instructions, and the content of its runs |
 | Claude in Chrome |
 | Claude Science (beta) |
-| Plugins API (beta) plugin versions: description, release notes, components, files |
+| Plugins API plugin versions: description, release notes, components, files |
 | Compliance API local session transcripts from sessions on users' machines; if the key can't be used the messages endpoint returns 503 Service Unavailable instead of transcript content, session metadata is still listed |
 | Backups and snapshots (inherit the key) |
 

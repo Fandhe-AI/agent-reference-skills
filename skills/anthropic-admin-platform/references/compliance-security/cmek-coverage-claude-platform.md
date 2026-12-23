@@ -42,12 +42,12 @@ Encrypted with Anthropic's key (features stay available; you can turn off some i
 | --- | --- |
 | Existing data before key setup | Written before the key takes effect |
 | Data not at rest, and data with a TTL under 24 hours | For example cache |
-| Activity Feed, audit logs, telemetry network traffic such as OpenTelemetry (beta) | Kept under Anthropic's key so compliance holds even if your key can't be used |
+| Activity Feed, audit logs, telemetry network traffic such as OpenTelemetry | Kept under Anthropic's key so compliance holds even if your key can't be used |
 | Claude Managed Agents (beta) vault credential values (OAuth tokens, client secrets) | Write-only, never returned in API responses |
 | Organization webhooks (beta): endpoint URLs and event types | Every field other than the name, description, and signing secret |
 | User profiles | Profile fields such as `name` and `metadata`; don't store sensitive personal data in `metadata` |
 | Claude Console feedback | Ratings and comments sent via Feedback; no setting turns it off |
-| OpenTelemetry destination (beta) request headers, such as the observability API key header | Write-only, never returned |
+| OpenTelemetry destination request headers, such as the observability API key header | Write-only, never returned |
 | Account data for users | Names, email addresses, profile pictures |
 | Preserved records | Anthropic can preserve specific records in three narrow cases |
 | Claude Code telemetry | Through an LLM gateway or proxy (custom `ANTHROPIC_BASE_URL`) CMEK does not apply to operational telemetry; set the `DISABLE_TELEMETRY` environment variable to `1` to turn it off |

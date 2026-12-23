@@ -129,7 +129,7 @@ WorkspaceRateLimit object:
 | models | array | Models in the group |
 | rate_limit_id | string | ID |
 | workspace_id | string | Workspace ID |
-| group_type | string | Deprecated in favor of `group.type` (always the same value) |
+| group_type | string | Deprecated (always equal to `group.type`) and not returned with `anthropic-version: 2026-10-21` |
 
 By default only overridden groups/limiters are listed (see `rate-limits.md`).
 

@@ -2,7 +2,7 @@
 
 # admin-curl
 
-Copy-pasteable `curl` calls for the Admin API (`/v1/organizations/*`). All examples authenticate with an **Admin API key** (`sk-ant-admin...`) in the `x-api-key` header, exported as `ANTHROPIC_ADMIN_KEY`. Every request sends `anthropic-version: 2026-10-21`, following the official guide examples (some API reference examples still show `2023-06-01`).
+Copy-pasteable `curl` calls for the Admin API (`/v1/organizations/*`). All examples authenticate with an **Admin API key** (`sk-ant-admin...`) in the `x-api-key` header, exported as `ANTHROPIC_ADMIN_KEY`. Every request sends `anthropic-version: 2026-10-21`, following the official examples.
 
 ```bash
 export ANTHROPIC_ADMIN_KEY="sk-ant-admin01-..."
