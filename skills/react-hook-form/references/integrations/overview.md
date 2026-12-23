@@ -15,7 +15,7 @@ React Hook Form works with schema validators, controlled UI components, and mode
 ### Frameworks and UI
 
 - [Next.js](./nextjs.md) — App Router Client Components, Server Actions, and server-side validation.
-- [shadcn/ui](./shadcn-ui.md) — `FormField`, controlled components, Zod, and accessible errors.
+- [shadcn/ui](./shadcn-ui.md) — `Field`, controlled components, Zod, and accessible errors.
 - [React 19](./react-19.md) — form actions, progressive enhancement, and `useActionState`.
 
 ### Choose the right API
@@ -45,7 +45,7 @@ const form = useForm({
 ## Notes
 
 - The snippet above is borrowed from the resolvers page because the overview page has no code of its own.
-- Source: https://react-hook-form.com/integrations (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/integrations (documentation master 7126dbe, fetched 2026-12-23)
 - Index page for the integration guides; each linked guide has its own page in this category.
 
 ## Related

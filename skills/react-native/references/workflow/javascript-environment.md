@@ -71,9 +71,6 @@ Syntax transformers make writing code more enjoyable by allowing you to use new 
 Many standard functions are also available on all the supported JavaScript runtimes.
 
 - **Browser:** CommonJS `require`; `console.{log, warn, error, info, debug, trace, table, group, groupCollapsed, groupEnd}`; `XMLHttpRequest`, `fetch`; `{set, clear}{Timeout, Interval, Immediate}`, `{request, cancel}AnimationFrame`.
-- **ECMAScript 2015 (ES6):** `Array.from`; `Array.prototype.{find, findIndex}`; `Object.assign`; `String.prototype.{startsWith, endsWith, repeat, includes}`.
-- **ECMAScript 2016 (ES7):** `Array.prototype.includes`.
-- **ECMAScript 2017 (ES8):** `Object.{entries, values}`.
 - **Specific:** `__DEV__`.
 
 ## Notes
