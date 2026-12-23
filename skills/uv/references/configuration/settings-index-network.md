@@ -38,13 +38,13 @@ no-proxy = ["localhost", "127.0.0.1"]
 | `index-strategy` | `"first-index" \| "unsafe-first-match" \| "unsafe-best-match"` | `"first-index"` | Strategy for multiple index URLs. `first-index` (default) only uses results from the first index that returns a match, preventing "dependency confusion" attacks. `unsafe-first-match`: search all indexes, exhausting the first before the next. `unsafe-best-match`: search all indexes, preferring the best version found. |
 | `index-url` | `str` | `"https://pypi.org/simple"` | The URL of the Python package index. Lower priority than `extra_index_url` or `index`. **Deprecated: use `index` instead.** |
 | `keyring-provider` | `str` | `"disabled"` | Attempt to use `keyring` for authentication for index URLs. At present only `subprocess` is supported (uses the `keyring` CLI). |
-| `tls-ca-store` | `str \| list[str]` | `"system"` (macOS and Windows) or `"bundled"` (Linux) | CA stores to trust when verifying TLS certificates: `"system"`, `"bundled"`, or a list of both. Including `"bundled"` can restore trust in roots removed from the system store. `uv.toml` only. |
 | `no-index` | `bool` | `false` | Ignore all registry indexes (e.g., PyPI), relying on direct URL dependencies and those from `--find-links`. |
 | `no-proxy` | `list[str]` | `None` | A list of hosts to exclude from proxying. |
 | `offline` | `bool` | `false` | Disable network access, relying only on locally cached data and locally available files. |
 | `proxy-index` | `dict` | `[]` | The proxy indexes to use when resolving and downloading packages (preview feature `proxy-index`). `proxy-for` selects the upstream index by name or Simple API URL. uv looks up packages at the proxy's `url` and downloads files under the proxy's `artifact-base-url`. In lockfiles, uv records the upstream index URL; for package file URLs, uv replaces the proxy's `artifact-base-url` with the upstream index's `artifact-base-url`. Use `[[tool.uv.proxy-index]]` in `pyproject.toml` and `[[proxy-index]]` in `uv.toml`. |
 | `publish-url` | `str` | `"https://upload.pypi.org/legacy/"` | The URL for publishing packages to the Python package index. |
 | `system-certs` | `bool` | `true` (macOS and Windows) or `false` (Linux) | Load TLS certificates from the platform's native certificate store. `true` selects the same roots as `tls-ca-store = "system"`; `false` uses the bundled Mozilla roots. `uv.toml` only. |
+| `tls-ca-store` | `str \| list[str]` | `"system"` (macOS and Windows) or `"bundled"` (Linux) | CA stores to trust when verifying TLS certificates: `"system"`, `"bundled"`, or a list of both. Including `"bundled"` can restore trust in roots removed from the system store. `uv.toml` only. |
 | `trusted-publishing` | `str` | `automatic` | Configure trusted publishing. By default uv checks for trusted publishing in a supported environment (GitHub Actions and GitLab CI/CD) but ignores it if it is not configured. |
 
 Examples from the reference:

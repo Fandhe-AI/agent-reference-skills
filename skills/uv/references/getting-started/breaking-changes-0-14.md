@@ -8,10 +8,13 @@ uv 0.14.0 (released 2026-12-17) makes the cache content-addressed, uses system c
 
 ## Signature / Usage
 
-Restore the bundled Mozilla roots on macOS and Windows:
+Select the bundled Mozilla roots explicitly in an image (`UV_TLS_CA_STORE=bundled` also restores the previous behavior on macOS and Windows).
 
-```console
-$ UV_TLS_CA_STORE=bundled
+Snippet taken from https://docs.astral.sh/uv/guides/integration/docker/
+
+```dockerfile
+FROM ghcr.io/astral-sh/uv:debian-slim
+ENV UV_TLS_CA_STORE=bundled
 ```
 
 Lock a script that runs with `UV_LOCKED` or `UV_FROZEN` set, or deliberately lower a lockfile revision:
