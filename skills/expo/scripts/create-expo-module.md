@@ -14,6 +14,8 @@ npx create-expo-module@latest --local
 
 Run it in the directory of an existing Expo project. By default the module is created in the **modules** directory; if `expo.autolinking.nativeModulesDir` is defined in `package.json`, it is created in that directory. yarn: `yarn create expo-module --local`, pnpm: `pnpm create expo-module --local`, bun: `bun create expo-module --local`.
 
+The current version supports local modules in SDK 56 and later. To use its template in an older SDK anyway, pass `--ignore-compatibility-check`; the generated native code may not build in that SDK ([package README](https://github.com/expo/expo/blob/6c77f16/packages/create-expo-module/README.md), retrieved 2026-12-23).
+
 ## Create a standalone module
 
 ```sh
@@ -38,10 +40,6 @@ npx create-expo-module@latest my-module --features all
 ```
 
 Allowed values: `Constant` / `Function` / `AsyncFunction` / `Event` / `View` / `ViewEvent` / `SharedObject` / `SwiftUIView` / `SwiftUIModifier` / `ComposeView` / `ComposeModifier` / `all`. `all` and `--full-example` exclude the four SwiftUI and Jetpack Compose examples; to include any of them, list the features by name and omit `all`. For a local module, install `@expo/ui` (`npx expo install @expo/ui`) before using them.
-
-## Local module in an older SDK
-
-The current version supports local modules in SDK 56 and later. To use its template in an older SDK anyway, pass `--ignore-compatibility-check`; the generated native code may not build in that SDK.
 
 ## Create without an example app
 
