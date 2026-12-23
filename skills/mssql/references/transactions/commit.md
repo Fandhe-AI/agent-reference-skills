@@ -27,8 +27,10 @@ transaction.begin(err => {
 
 ## Notes
 
-- Errors: `ENOTBEGUN` (`TransactionError`) - Transaction has not begun. `EREQINPROG` (`TransactionError`) - Can't commit transaction, a request is in progress
+- Errors: `ENOTBEGUN` (`TransactionError`) - Transaction has not begun. `EREQINPROG` (`TransactionError`) - Can't commit transaction. There is a request in progress, or `begin()`, `commit()` or `rollback()` has not finished.
+- If the driver reports an error for a commit or rollback request, the pool discards the connection. The server may have committed before the reply was lost. Check the outcome before retrying a write.
 - This is a SQL Server transaction commit, unrelated to Redis (`upstash`) or Stripe transactions (`stripe`)
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.9/README.md (tag v12.8.9, fetched 2026-12-23)
 
 ## Related
 

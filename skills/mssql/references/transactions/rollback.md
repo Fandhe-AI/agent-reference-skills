@@ -27,8 +27,10 @@ transaction.begin(err => {
 
 ## Notes
 
-- Errors: `ENOTBEGUN` (`TransactionError`) - Transaction has not begun. `EREQINPROG` (`TransactionError`) - Can't rollback transaction, a request is in progress
+- Errors: `ENOTBEGUN` (`TransactionError`) - Transaction has not begun. `EREQINPROG` (`TransactionError`) - Can't rollback transaction. There is a request in progress, or `begin()`, `commit()` or `rollback()` has not finished.
+- See [commit](./commit.md) for how the pool handles a failed rollback request.
 - This is a SQL Server transaction rollback, unrelated to Redis (`upstash`) or Stripe transactions (`stripe`)
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.9/README.md (tag v12.8.9, fetched 2026-12-23)
 
 ## Related
 

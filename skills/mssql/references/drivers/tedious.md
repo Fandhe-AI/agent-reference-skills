@@ -46,7 +46,7 @@ On top of the extra options, an `authentication` property can be added to the po
 - Migration (v11 → v12): upgraded bundled `tedious` to version 19. (v10 → v11: version 18; v9 → v10: version 16; v8 → v9: version 15; v7 → v8: version 14; v6 → v7: version 11; v5 → v6: version 6.)
 - Migration (v6 → v7): tedious config option `trustServerCertificate` now defaults to `false` if not supplied.
 - Migration (v5 → v6): `options.encrypt` now defaults to `true`.
-- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.4/README.md (tag v12.8.4, fetched 2026-12-10)
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.9/README.md (tag v12.8.9, fetched 2026-12-23)
 
 ## Related
 
