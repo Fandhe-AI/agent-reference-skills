@@ -220,6 +220,6 @@ GitHub ホステッドランナーの使用には、最低 70 kbps のアップ�
 
 - The announced retirement date for ARM32 job execution on Windows and Linux (December 8, 2026) has passed, following the end of support for node20 (Node 24 does not support ARM32). The supported architectures in the self-hosted runners reference are x64 and ARM64, while the default label list on the use-in-a-workflow page still reads `x64`, `ARM`, or `ARM64`
 - Source: https://github.blog/changelog/2026-11-12-actions-for-arm32-linux-windows-retirement (fetched 2026-11-14)
-- Source: https://docs.github.com/en/actions/reference/runners/github-hosted-runners , https://docs.github.com/en/actions/reference/runners/self-hosted-runners (fetched 2026-12-24)
+- Source: https://docs.github.com/en/actions/concepts/runners/github-hosted-runners , https://docs.github.com/en/actions/reference/runners/github-hosted-runners , https://docs.github.com/en/actions/reference/runners/self-hosted-runners (fetched 2026-12-24)
 - Source: https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow (fetched 2026-12-24)
 - Source: https://github.blog/changelog/2026-11-19-red-hat-enterprise-linux-runner-images-now-generally-available/ (fetched 2026-12-24)

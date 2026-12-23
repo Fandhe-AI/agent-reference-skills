@@ -181,7 +181,7 @@ gh pr merge --delete-branch
 | `gh issue develop [NUMBER]` | Issue に対するブランチを作成 |
 | `gh issue lock [NUMBER]` | Issue をロック |
 | `gh issue unlock [NUMBER]` | Issue のロック解除 |
-| `gh issue artifact` | Issue artifacts の `list` / `view` / `create` / `edit` / `download` / `delete` |
+| `gh issue artifact` | Issue artifacts の `list` / `view` / `create` / `edit` / `download` / `delete`（v2.103.0 以降。private preview に登録済みのリポジトリのみ） |
 
 #### よく使うフラグ
 
@@ -221,7 +221,7 @@ gh issue list --assignee @me --state open
 
 `gh event listen` は pull request のイベントをポーリングせずに待つ（v2.105.0 以降）。既定では最初のイベントで終了し、`--count` / `--follow` で継続する。出力は CloudEvent の JSON。下の例の `com.github.pull_request.comment.created.v1` は v2.108.0 以降。
 
-利用条件: ウェイトリストで有効化されたアカウントのみ。それ以外は `403 Forbidden`（"Event subscriptions are not enabled for this account"）。GitHub.com のみで、GHE.com は対象外。出典: https://docs.github.com/en/integrations/how-tos/using-github-event-streams
+利用条件: ウェイトリストで有効化されたアカウントのみ。それ以外は `403 Forbidden`（"Event subscriptions are not enabled for this account"）。GitHub.com のみで、GHE.com は対象外。
 
 ```shell
 # Wait for the next pull request comment
@@ -323,6 +323,8 @@ gh search code "function main" --language go
 
 - `gh auth login` の期限付きトークンの既定化と `gh auth logout` の失効は [quickstart.md](./quickstart.md) を参照
 - Source: https://github.com/cli/cli/releases （v2.104.0〜v2.108.0 のリリースノート、2026-12-24 取得）
+- Source: https://github.com/cli/cli/releases/tag/v2.103.0 （`gh issue artifact`、2026-12-24 取得）
+- Source: https://docs.github.com/en/integrations/how-tos/using-github-event-streams （2026-12-24 取得）
 - Source: https://docs.github.com/en/github-cli/github-cli/authenticating-with-github-cli （2026-12-24 取得）
 
 ## 公式ドキュメント

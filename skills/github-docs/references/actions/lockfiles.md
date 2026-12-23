@@ -105,7 +105,7 @@ checkout 内のローカルアクションが別のアクションを使う場�
 gh actions-lock --migrate-local-actions
 ```
 
-このオプションを渡した場合に限り、ワークフローと `action.yml` の `uses: ./…` が `uses: $/…` に書き換えられる。2 つの形式は挙動が異なるため、書き換えられた行をすべてレビューする。
+このオプションを渡した場合に限り、ワークフローの `uses: ./…` が `uses: $/…` に書き換えられる。`action.yml` は書き換えられないため、同一リポジトリのアクション内にある `./` は手で `$/` に直す（Notes 参照）。2 つの形式は挙動が異なるため、書き換えられた行をすべてレビューする。
 
 `./` のまま警告扱いにするには `--ignore-local-actions` を渡す。実行時の挙動はローカルアクションが使うアクションで変わる。
 
@@ -190,6 +190,7 @@ gh actions-lock --verify-local
 - **Evaluate** モードは GitHub Enterprise Cloud でのみ利用できる（lockfile の強制ガイドの記述）。ワークフロー実行ポリシーのページは Evaluate モードにプランの限定を付けておらず、公式ページ間で記述が異なる。
 - 公式の例の lockfile `version` は `v0.0.3`。2026-10-14 に public preview、2026-10-28 に GA。
 - コンテナイメージは固定されない（`gh-actions-lock` の README の Limitations）。
+- Corrected: docs.github.com says that with `--migrate-local-actions` "the extension also rewrites references to actions in your own repository, from `uses: ./…` to `uses: $/…`, in your workflows and your repository's `action.yml` files". The extension does not edit action files: its source says "Action files are never written." (`cmd/gh-actions-lock/run.go`, commit `0f2448c`) and its README says "Action files are never edited, so change a `./…` inside a same-repo action to `$/…` yourself."
 - Source: https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies ほか上記 3 ページ（github/docs commit `19518d61`、2026-12-24 取得）
 - Source: https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/ （2026-12-24 取得）
 - Source: https://github.com/github/gh-actions-lock （`--verify-local` と Limitations。commit `0f2448c`、2026-12-24 取得）

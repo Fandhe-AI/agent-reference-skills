@@ -68,7 +68,7 @@ gh extension upgrade gh-actions-lock
 
 ## ワークフロー lockfile の生成（全ワークフロー）
 
-> **警告**: `uses` 参照が解決済みの具体バージョンへ書き換えられる（例: `@v3` が `@v3.1.0`）。lockfile 以外の差分も含むため、コミット前に全差分をレビューする。lockfile は手動編集しない。自リポジトリ内の `uses: ./…` は、`--migrate-local-actions` を渡した場合に限り `uses: $/…` に書き換わる。
+> **警告**: `uses` 参照が解決済みの具体バージョンへ書き換えられる（例: `@v3` が `@v3.1.0`）。lockfile 以外の差分も含むため、コミット前に全差分をレビューする。lockfile は手動編集しない。自リポジトリ内の `uses: ./…` は、`--migrate-local-actions` を渡した場合に限り、ワークフロー内だけが `uses: $/…` に書き換わる（`action.yml` 内の `./` は手で直す）。
 
 ```sh
 gh actions-lock

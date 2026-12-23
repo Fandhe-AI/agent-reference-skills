@@ -2,9 +2,9 @@
 name: github-docs
 description: >
   GitHub 公式ドキュメント (docs.github.com)。REST API, GraphQL, Webhooks,
-  GitHub Apps, OAuth Apps, gh CLI, PAT/GITHUB_TOKEN, Actions (jobs, steps,
-  expressions, workflow commands, concurrency, OIDC, lockfile, artifact attestations),
-  workload federation,
+  workload federation, Actions (lockfile, OIDC, jobs, steps, expressions,
+  workflow commands, concurrency, artifact attestations), gh CLI,
+  GitHub Apps, OAuth Apps, PAT/GITHUB_TOKEN,
   pull requests, issues, Projects v2, Codespaces, Packages,
   Copilot API, code scanning, secret scanning, Dependabot,
   SBOM, Teams, Billing, events/notifications。
