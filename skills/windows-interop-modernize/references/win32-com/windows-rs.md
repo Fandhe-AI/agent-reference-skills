@@ -21,6 +21,51 @@ fn main() -> Result<()> {
 }
 ```
 
+A Win32 call, from the `counter` sample (enable the Cargo feature `Win32_System_Performance`):
+
+```rust
+fn main() -> windows::core::Result<()> {
+    use windows::{Win32::System::Performance::*, core::*};
+
+    fn check(status: u32) -> Result<()> {
+        HRESULT(status as i32).ok()
+    }
+
+    unsafe {
+        let mut query = PDH_HQUERY::default();
+        check(PdhOpenQueryW(None, 0, &mut query))?;
+
+        let mut counter = PDH_HCOUNTER::default();
+        check(PdhAddEnglishCounterW(
+            query,
+            w!("\\Processor(_Total)\\% Processor Time"),
+            0,
+            &mut counter,
+        ))?;
+
+        // Rate counters need an initial sample before they can produce a value.
+        check(PdhCollectQueryData(query))?;
+
+        for _ in 0..10 {
+            std::thread::sleep(std::time::Duration::from_secs(1));
+            check(PdhCollectQueryData(query))?;
+
+            let mut value = PDH_FMT_COUNTERVALUE::default();
+            check(PdhGetFormattedCounterValue(
+                counter,
+                PDH_FMT_DOUBLE,
+                None,
+                &mut value,
+            ))?;
+            check(value.CStatus)?;
+            println!("{:.2}%", value.Anonymous.doubleValue);
+        }
+
+        check(PdhCloseQuery(query))
+    }
+}
+```
+
 ## Options / Props
 
 | Name | Description |
@@ -39,7 +84,8 @@ fn main() -> Result<()> {
 - Release 101: `VARIANT` and `PROPVARIANT` no longer clear themselves on drop (`windows`), so code that relied on the automatic cleanup can now leak the held resources.
 - Release 101: COM implementations made with `#[implement]` now require `'static + Send + Sync` (`windows-implement`), and `Weak` is no longer `Send` or `Sync` (`windows-core`).
 - The crate README says to prefer a focused crate when one covers the task, and to use `windows` for a broad, pre-generated API or `windows-bindgen` for project-specific bindings.
-- Source: https://github.com/microsoft/windows-rs/releases/tag/101 and https://github.com/microsoft/windows-rs/blob/101/crates/libs/windows/readme.md (both code blocks above are from the README; fetched 2026-12-23)
+- Source: https://github.com/microsoft/windows-rs/releases/tag/101 and https://github.com/microsoft/windows-rs/blob/101/crates/libs/windows/readme.md (the `toml` block and the `XmlDocument` block above are from the README; fetched 2026-12-23)
+- Source: https://github.com/microsoft/windows-rs/blob/101/crates/samples/windows/counter/src/main.rs (the `PdhOpenQueryW` block above; fetched 2026-12-24)
 
 ## Related
 

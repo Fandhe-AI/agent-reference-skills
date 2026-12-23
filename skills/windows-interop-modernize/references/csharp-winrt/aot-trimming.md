@@ -52,7 +52,7 @@ public sealed partial class Example
 - CsWinRT 2.3.1 adds a .NET 9 version of `WinRT.Runtime.dll`, which enables marshalling of non-blittable arrays under Native AOT.
 - CsWinRT 2.3.1 adds `CsWinRTAotWarningLevel = 3` for more extensive AOT warnings about casting scenarios. These warnings can be noisy and are not enabled by default.
 - AOT `partial` warnings (`CsWinRT1028`) can be suppressed for chosen interfaces with the `cswinrt_aot_warning_suppressed_interfaces` `.editorconfig` option.
-- Source: https://github.com/microsoft/CsWinRT/releases/tag/2.3.1.260716.1 and https://github.com/microsoft/CsWinRT/blob/2.3.1.260716.1/docs/aot-trimming.md (fetched 2026-12-23)
+- Source: https://github.com/microsoft/CsWinRT/releases/tag/2.3.1.260716.1 and https://github.com/microsoft/CsWinRT/blob/2.3.1.260716.1/docs/aot-trimming.md (fetched 2026-12-23) and https://github.com/microsoft/CsWinRT/releases (fetched 2026-12-24)
 
 ## Related
 

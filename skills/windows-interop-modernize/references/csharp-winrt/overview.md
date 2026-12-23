@@ -22,7 +22,7 @@ The **cswinrt.exe** compiler (shipped in the `Microsoft.Windows.CsWinRT` NuGet p
 - Common error: `InvalidCastException` when casting to a `[ComImport]`-attributed interface — use the `.As<T>()` operator instead of a C# cast expression.
 - The latest stable `Microsoft.Windows.CsWinRT` release is 2.3.1 (tag `2.3.1.260716.1`); 3.0 is available only as a preview. The `Version="2.1.1"` value above is not the latest.
 - CsWinRT 2.3.1 dropped support for .NET 6 and .NET 7.
-- Source: https://github.com/microsoft/CsWinRT/releases/tag/2.3.1.260716.1 (fetched 2026-12-23)
+- Source: https://github.com/microsoft/CsWinRT/releases/tag/2.3.1.260716.1 (fetched 2026-12-23) and https://github.com/microsoft/CsWinRT/releases (fetched 2026-12-24)
 
 ## Related
 
