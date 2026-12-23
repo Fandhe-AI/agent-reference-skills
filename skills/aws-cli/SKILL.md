@@ -60,7 +60,7 @@ skills/aws-cli/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | AWS CLI のインストール・更新（install script・snap・PKG・MSI・`aws update`）、ソースビルド、Docker イメージ | get-started | [README](references/get-started/README.md) |
-| 初回設定（`aws configure` / `aws configure sso` / `aws login`）、AWS Credential Daemon（credsd）の導入・アンインストール | get-started | [README](references/get-started/README.md) |
+| 初回設定（`aws configure` / `aws configure sso` / `aws login`）、AWS Credential Daemon（credsd）の導入・アンインストール・`credential_process`（`creds get`）経由の利用 | get-started | [README](references/get-started/README.md) |
 | アンインストール、AWS CLI とは、設定と認証情報の優先順位、認証方式の選び方、Examples for the AWS CLI、v1 → v2 移行 | overview | [README](references/overview/README.md) |
 | `~/.aws/config` / `credentials` の書式・named profile、環境変数、グローバルオプション | configure-the-aws-cli | [README](references/configure-the-aws-cli/README.md) |
 | コマンド補完、リトライ、HTTP プロキシ、エンドポイント（`--endpoint-url`・FIPS・dual-stack） | configure-the-aws-cli | [README](references/configure-the-aws-cli/README.md) |
