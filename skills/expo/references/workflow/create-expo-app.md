@@ -53,7 +53,7 @@ Templates:
 - Migrating between package managers requires manually carrying out the extra configuration, including for Expo Services.
 - Distinct from React itself and from React Native core components (View, Text, FlatList); see the react / react-native skills for those.
 - The official page on main commit 6c77f16 documents Swift Package Manager as the default for new projects, with a `--cocoapods` option to opt out. `--cocoapods` is not in the published `create-expo` 5.1.11 build, where the opt-in is `--swiftpm`; the table above follows the published help text for `--no-install` and `--swiftpm`.
-- Versions checked 2026-12-23 (`create-expo-app` 5.0.0, a wrapper around `create-expo`; `create-expo` 5.1.11); page content as of the 2026-12-10 fetch (modificationDate: November 17, 2026).
+- Versions checked 2026-12-23 (`create-expo-app` 5.0.0, a wrapper around `create-expo`; `create-expo` 5.1.11). The official page was compared between main commits baaa7e6 (2026-12-10 fetch) and 6c77f16: only `--no-install` and `--cocoapods` changed, as described above.
 
 ```yaml
 nodeLinker: node-modules
