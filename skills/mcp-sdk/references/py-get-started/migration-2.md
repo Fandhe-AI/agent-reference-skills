@@ -684,7 +684,7 @@ The WebSocket transport has been removed: `mcp.client.websocket.websocket_client
 
 ## Notes
 
-- Omitted: this page is an abridged copy. Within the sections "Lowlevel Server", "Clients", and "Transports", some paragraphs, sentences, list items, and `Before (v1)` examples are left out; every `###` section heading of this part is kept. Read the full text at https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/migration.md.
+- Omitted: this page is an abridged copy. Within the sections "Lowlevel Server", "Clients", and "Transports", some paragraphs, sentences, list items, and code examples (`After (v2)` examples as well as `Before (v1)` ones) are left out; every `###` section heading of this part is kept. Read the full text at https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/migration.md.
 - Omitted: a detail that is not mentioned here does not mean the behavior is unchanged. Check the full text before relying on that.
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/migration.md (pinned to v2.4.1, retrieved 2026-12-23)
 

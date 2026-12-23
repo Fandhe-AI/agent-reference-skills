@@ -196,6 +196,23 @@ from mcp.types import Resource
 resource = Resource(name="test", uri=AnyUrl("users/me"))  # Would fail validation
 ```
 
+**After (v2):**
+```python
+from mcp.types import Resource
+
+# Plain strings accepted
+resource = Resource(name="test", uri="users/me")  # Works
+resource = Resource(name="test", uri="custom://scheme")  # Works
+resource = Resource(name="test", uri="https://example.com")  # Works
+```
+
+If your code passes `AnyUrl` objects to URI fields, convert them to strings:
+
+```python
+# If you have an AnyUrl from elsewhere
+uri = str(my_any_url)  # Convert to string
+```
+
 Affected types:
 - `Resource.uri` (and subclass `ResourceLink`)
 - `ReadResourceRequestParams.uri`
@@ -773,7 +790,7 @@ mcp._lowlevel_server.add_request_handler("resources/subscribe", SubscribeRequest
 
 - **Not ready to migrate yet?**: The v1.x maintenance line keeps receiving critical bug fixes and security patches, and its documentation is at [/v1/](https://py.sdk.modelcontextprotocol.io/v1/). If your package depends on `mcp`, keep a `<2` upper bound until you've migrated.
 - The examples that pass `host="0.0.0.0"` expose the server on every network interface. In v2.4.1, DNS rebinding protection turns on automatically only when `host` is `127.0.0.1`, `localhost`, or `::1` and no `transport_security` is passed. Before exposing a server, set `TransportSecuritySettings` and require authorization.
-- Omitted: this page is an abridged copy. Within the sections "Packaging, dependencies, and CLI", "Types and wire format", and "MCPServer (formerly FastMCP)", some paragraphs, sentences, list items, and `Before (v1)` examples are left out; every `###` section heading of this part is kept. Read the full text at https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/migration.md.
+- Omitted: this page is an abridged copy. Within the sections "Packaging, dependencies, and CLI", "Types and wire format", and "MCPServer (formerly FastMCP)", some paragraphs, sentences, list items, and code examples (`After (v2)` examples as well as `Before (v1)` ones) are left out; every `###` section heading of this part is kept. Read the full text at https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/migration.md.
 - Omitted: a detail that is not mentioned here does not mean the behavior is unchanged. Check the full text before relying on that.
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/migration.md (pinned to v2.4.1, retrieved 2026-12-23)
 

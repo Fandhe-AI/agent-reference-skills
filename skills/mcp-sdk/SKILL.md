@@ -1,10 +1,10 @@
 ---
 name: mcp-sdk
 description: >
-  MCP 公式 SDK（TypeScript 2.6.0 / Python mcp 2.4.1、MCPServer = 旧 FastMCP）、v1→v2 移行。
-  @modelcontextprotocol/server / client, McpServer, requireBearerAuth, OAuthClientProvider, versionNegotiation,
-  registerTool / registerResource / registerPrompt, serveStdio, createMcpHandler, inputRequired / elicitInput,
-  TasksExtension, EventsExtension, ProtocolError, OpenTelemetry。Model Context Protocol の仕様は mcp-spec。
+  MCP 公式 SDK（TypeScript 2.6.0/Python mcp 2.4.1、MCPServer=旧 FastMCP）、v1→v2 移行。
+  @modelcontextprotocol/server・client、McpServer、requireBearerAuth、OAuthClientProvider、versionNegotiation、
+  registerTool/registerResource/registerPrompt、serveStdio、createMcpHandler、inputRequired/elicitInput、completable、
+  TasksExtension、EventsExtension、loadSkills、ProtocolError、OpenTelemetry。Model Context Protocol の仕様は mcp-spec。
 user-invocable: false
 ---
 
