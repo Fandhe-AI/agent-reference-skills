@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/billing/service/2023-09-07/billing-2023-09-07.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/billing/service/2023-09-07/billing-2023-09-07.json
 ---
 
 # AWS Billing data types (billing)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `billing`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/billing/service/2023-09-07/billing-2023-09-07.json#L1951-L1961 (shape `BillingFeatureFilterName`, lines 1951-1961 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/billing/service/2023-09-07/billing-2023-09-07.json#L1951-L1961 (shape `BillingFeatureFilterName`, lines 1951-1961 of the model file, verbatim):
 
 ```json
     "com.amazonaws.billing#BillingFeatureFilterName": {
@@ -962,7 +962,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/billing/service/2023-09-07/billing-2023-09-07.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/billing/service/2023-09-07/billing-2023-09-07.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 
