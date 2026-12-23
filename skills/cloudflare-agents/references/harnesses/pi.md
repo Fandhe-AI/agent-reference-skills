@@ -83,8 +83,10 @@ npm i agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/pi
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `harness` | `({ storage, context, instrument, onWake }) => Harness` | — (required) | Returns Pi's `Harness`, usually from `Harness.open()`. Pass the options through `instrument`, which adds `onWake`. Passing `onWake` to `Harness.open()` yourself also works. |
+| `harness` | `({ storage, context, instrument, onWake }) => Harness` | — (required) | Returns Pi's `Harness`, usually from `Harness.open()`. Pass the options through `instrument`, which adds `onWake` and tracing when `tracing` is set. Passing `onWake` yourself works without `tracing`. |
 | `defaults` | `{ model, thinkingLevel, maxTurns }` | — | What a new session starts with: `model` (a Pi AI `Model` such as `ai("@cf/...")`), `thinkingLevel`, and `maxTurns`, the most tool rounds one run takes. Change one session's model later with `session.setModel()`. |
+| `tracing` | `{ exporter, ... }` | — | Sends Pi's runs to the Agents view as OpenTelemetry spans (see "Trace runs" below). |
+| `agentName` | `string` | object's class name | The agent name in traces. |
 
 Without a model, a session's prompts end unanswered until you set one. A run that reaches `maxTurns` runs that round's tools, then ends unanswered with reason `turn_limit`. Like the other defaults, `maxTurns` applies to new sessions only; changing it does not change sessions that already exist. Without it, a run takes as many tool rounds as the model asks for.
 
@@ -107,7 +109,7 @@ Without a model, a session's prompts end unanswered until you set one. A run tha
 | `continue(options)` | — | — | Start a run on the transcript as it is, without a new message. Only an idle session takes one: a busy session rejects it with `ConversationBusy`, and a transcript that already ends in an answer settles `unanswered` with reason `nothing_to_answer`. Takes an `operationId` and returns a receipt for `wait()`. |
 | `steer(input)` | — | — | Submit with `whenBusy: "steer"` (joins running work after its current tool round). |
 | `wait(operationId, signal)` | — | — | Result `{ operationId, session, status: "done" \| "unanswered", text?, reason? }`. Aborting `signal` stops the wait, not the work. |
-| `abort(operationId)` | — | — | Withdraw a queued operation or abort the run it joined; with no id, abort everything in the session and withdraw its queued inputs, apart from those submitted with `onAbort: "keep"`. |
+| `abort(operationId)` | — | — | Withdraw a queued operation or abort the run it joined; with no id, abort the session and return the inputs it withdrew (see "Abort a session" below). |
 | `pending()` | — | — | Unsettled operations: `queued` or `running`. |
 | `reset(handoff)` | — | — | Start a new context, optionally from a handoff note. Inputs kept behind a failed run or an abort start a run in it. |
 | `setModel(model)` | — | — | Change this session's model. |
@@ -133,8 +135,8 @@ Without a model, a session's prompts end unanswered until you set one. A run tha
 - Adapted from the official docs: `fetch_page` read the whole response with `response.text()`, so a large page could exhaust Worker memory and flood the model context; it now stops after 256 KiB (example value) and cancels the rest.
 - Corrected from the official docs: the Worker calls `ask()` on the stub over native Durable Object RPC, which bypasses `fetch()` and does not start the Lifecycle, so after a cold start or eviction the harness could be used before its `onStart()` ran; `ask()` now begins with `await this.lifecycle.start()` (see the runtime lifecycle reference).
 - Corrected from the official docs: the Skills extension example's `async` factory installs the extension and then ends with the comment `// ...models, then Harness.open() with onWake`, so it resolves to `undefined` instead of a `Harness`. The fence fills in the same model setup and `Harness.open()` call as the main example (`createModels`, `Harness`, and `this.ai` come from that example).
-- Pi packages are optional peer dependencies of `agents` at `~1.8.0`; Pi Durable is experimental and each `agents` release supports one Pi minor version. Agents SDK 0.35 uses Pi 1.8. After you upgrade, you cannot go back to an earlier Pi. The first time a Durable Object starts on Pi 1.8, Pi changes the format of the session data it stores in that object. Pi 1.6 and Pi 1.7 cannot open the new format. If you then deploy an Agents SDK version that uses an earlier Pi, those objects fail to start. To fix a bad deploy, deploy a fix on Agents SDK 0.35.0 or later instead of rolling back. `agents/models/pi-ai` supports AI Gateway and Workers AI models.
-- The `harness` factory receives `storage`, `context`, `onWake`, and `instrument`. Pass `Harness.open()`'s options through `instrument`: it adds `onWake`, so the object can hibernate while Pi's tasks sleep (passing `onWake` yourself also works). Without `onWake`, Pi's timer keeps the object in memory, and billed, while a task sleeps, and the harness logs a warning.
+- Pi packages are optional peer dependencies of `agents` at `~1.11.0`; install all of them at the same version. Pi Durable is experimental and its API can change in minor releases, so each `agents` release supports at most two Pi minor versions. Agents SDK 0.38 uses Pi 1.11 and does not support Pi 1.10 or earlier. Do not roll back to an earlier version after you upgrade, because an earlier Pi cannot always read what a later Pi stored; fix a bad deploy by deploying a fix on your current version. `agents/models/pi-ai` supports AI Gateway and Workers AI models.
+- The `harness` factory receives `storage`, `context`, `onWake`, and `instrument`. Pass `Harness.open()`'s options through `instrument`: it adds `onWake`, so the object can hibernate while Pi's tasks sleep, and tracing when `tracing` is set (passing `onWake` yourself works without `tracing`). Without `onWake`, Pi's timer keeps the object in memory, and billed, while a task sleeps, and the harness logs a warning.
 - The `harness` factory runs inside object startup, before any session is used, and again whenever the harness reopens Pi after a storage error; keep it safe to run more than once. If it throws, the operation that started it fails and the next retries.
 - Wake-up: one Lifecycle job per object, heartbeat alarm every 30 seconds while Pi works; due when Pi's next sleeping task wakes (reported via `onWake`), so the object can hibernate. A tool parked on a signal with no deadline leaves nothing due: the job completes, no alarm is set, and the object can hibernate until your code delivers the signal; `harness.signal()` opens Pi again, schedules the wake-up job, and resumes the call. A restart while a call is parked runs no tool code, even for a tool that is not replay-safe.
 - `operationId` makes a submission idempotent: resubmitting returns the same operation with `accepted: false`. A submission made while the session runs is queued as its own run unless `whenBusy: "steer"`.
@@ -153,11 +155,166 @@ Without a model, a session's prompts end unanswered until you set one. A run tha
 - Create the registry per object as a class field, not at module scope: Pi keeps every `Harness` subscribed until it closes and an evicted object never closes it.
 - Tools: build `parameters` with the schema builders from `@earendil-works/pi-schema` (`obj()`, `str()`, `num()`); type as `ToolRegistration<typeof Parameters>` so `execute` args are typed (Pi validates first). `obj()` rejects properties it does not list unless you pass `{ open: true }`. `api.output()` streams output, `api.details()` sends UI data, `api.memo()` stores values that survive eviction; honor `context.abortSignal`. Calls in one model round run in parallel unless a tool sets `executionMode: "sequential"` (one sequential call makes the round sequential). `replay: "safe"` only when running twice is harmless (read, search, whole-file write).
 - Adapted from the official docs: the `fetch_page` example below fetches a model-chosen URL, which is an SSRF risk. The original fetched any `url`; this version restricts to `https:` and an explicit host allowlist (`example.com` is a placeholder).
-- Skills: `skills(sources)` from `agents/harness/pi` turns Agent Skills sources from `agents/skills` (Computer Workspace, R2, or manifest) into a Pi extension named `agents.skills` with `activate_skill`, `read_skill_resource`, and a `skills` section. It reads sources once when the factory builds it, so install it in an `async` factory. Tools match Think's, so a skill works in both. To run skill scripts give the model a shell or Workspace tool.
+- Skills: `skills(sources)` from `agents/harness/pi` turns Agent Skills sources from `agents/skills` (Computer Workspace, R2, or manifest) into a Pi extension named `agents.skills` with `activate_skill`, `read_skill_resource`, and a `skills` section. It reads sources once when the factory builds it, so install it in an `async` factory. Tools match Think's, so a skill works in both, and in code mode a script's calls to them record the skill and file they read (see "Read what a code mode script called"). To run skill scripts give the model a shell or Workspace tool.
 - Waiting: a tool that waits for a person, a webhook, or another session can park instead of returning a result, and the Durable Object can hibernate while it waits (see "Tools that wait" below). A `beforeTool` hook can park a call until it is approved; an extension can group its tools in Pi's code mode with `namespace: { name, description, instructions }`.
 - More of Pi Durable (hooks like `hook(ToolTask, { beforeTool })`, durable custom tasks, wrapping extensions, per-conversation extensions, typed-document state): see the Pi Durable README at https://github.com/earendil-works/pi/tree/main/packages/durable.
-- Source: https://developers.cloudflare.com/agents/harnesses/pi/ and https://developers.cloudflare.com/agents/harnesses/pi/extensions/ (cloudflare-docs production 9849621, fetched 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/harnesses/pi/ and https://developers.cloudflare.com/agents/harnesses/pi/extensions/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23)
+- Upgrading to Agents SDK 0.38: `ai()` throws a `TypeError` for model ids Pi AI 1.11 no longer lists (see [pi-ai.md](../models/pi-ai.md)). If you name a dropped model in a class field, the Durable Object fails to start. A Pi session keeps its model: a session set to a dropped model ends its next run with the reason `no_model` and its inputs settle `unanswered`, so call `session.setModel()` with a listed model.
+- Source: https://developers.cloudflare.com/changelog/post/2026-12-22-pi-harness-pi-1-11/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23)
 - Distinction: the `Agent` base class is in the sibling agent-class category; Workers AI models come from the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/).
+
+### Abort a session
+
+`session.abort()` stops the running work, withdraws the inputs queued in the session, and resolves once the session is idle. `harness.abort({ session })` does the same.
+
+From Agents SDK v0.38.0, an abort with no operation id resolves to `{ withdrawn }` instead of `true`, so a check such as `if ((await session.abort()) === true)` stops matching. `withdrawn` lists the queued inputs that the abort withdrew. Use it to give messages back to their senders, or to submit them again:
+
+```ts
+const { withdrawn } = await this.harness.session().abort();
+
+for (const { operationId, input } of withdrawn) {
+	// returnToSender() is your code.
+	await returnToSender(operationId, input);
+}
+```
+
+Each item in `withdrawn` has these fields:
+
+| Field | Description |
+| --- | --- |
+| `session` | The session the input was queued on: the aborted session, or a subagent session that its run owned. |
+| `operationId` | Its operation, which settles `unanswered` with reason `aborted`. Absent when a tool submitted the input without an id. |
+| `input` | What the sender submitted, as Pi's `UserInput`. |
+| `whenBusy` | `"followUp"` or `"steer"`. |
+| `entry` | The input's own entry kind and data. Absent for plain user input. |
+
+Items from one session are in the order they were submitted. Inputs with `onAbort: "keep"` are not listed. Pi decides the list in the same commit that stops the run, so it includes a message submitted while the abort was on its way.
+
+`abort(operationId)` still resolves to a boolean, which is `false` if the operation had already settled. If the operation had already joined the running work, Pi aborts the whole run; the call resolves to `true` and does not list the other inputs that the abort withdrew.
+
+### Trace runs
+
+Set `tracing` to send Pi's runs to the Agents view in the Cloudflare dashboard as OpenTelemetry GenAI spans (see [tracing.md](../runtime/tracing.md)). Requires `agents` 0.37.0 or later and the Cloudflare CLI (`cf`) (or Wrangler 4.172.0 or later). Before you set `tracing`, turn on agent tracing in your account's Observability settings. Then add an `otlp` binding to your Worker configuration:
+
+```jsonc
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "otlp": {
+    "binding": "OTLP"
+  }
+}
+```
+
+Pass the binding as `exporter`, and pass the factory's options through `instrument`:
+
+```ts
+harness = new PiHarness({
+	harness: ({ storage, context, instrument }) =>
+		Harness.open(
+			storage,
+			instrument({ models, registry: this.registry }),
+			context,
+		),
+	defaults: { model },
+	tracing: { exporter: this.env.OTLP },
+});
+```
+
+`exporter` is required. Pass the `otlp` binding, or anything with its `ingest()` method, such as `memoryExporter()` from `agents/observability/pi` in tests. If you set `tracing` but the factory does not use `instrument`, nothing is traced, and the harness logs a warning.
+
+**Content is recorded by default.** Pi records messages, system instructions, tool definitions, tool arguments and results, and error text. This content can contain personal or sensitive data. To record metadata only, set `tracing: { exporter: this.env.OTLP, content: false }`.
+
+Each run is one `invoke_agent` span, with a `chat` span for each model request and an `execute_tool` span for each tool call. Token usage and cost are on the `chat` spans, and subagent runs nest under the tool call that started them. A run interrupted by eviction or a crash keeps its trace when the object resumes. The harness flushes spans automatically. With Workers traces turned on, agent traces also link to the Worker traces that ran them.
+
+The harness fills in identity from the object:
+
+| Field | Attribute | Default | Override |
+| --- | --- | --- | --- |
+| Agent name | `gen_ai.agent.name` | The object's class name. A subagent is named after the tool that started it. | `agentName` on `PiHarness` |
+| Agent ID | `gen_ai.agent.id` | The object's name | `tracing.agentId` |
+| Conversation ID | `gen_ai.conversation.id` | Pi's session ID for each conversation, so each session has its own | `tracing.conversationId` |
+
+Name a kind of agent, such as `agentName: "support"`. Do not use an ID or a title your customers choose, because the dashboard groups runs by agent name. Pi's session ID is a UUID that Pi creates with each conversation; every run of a conversation reports the same ID across restarts, a forked conversation gets a new one, and a subagent's runs report their root run's ID.
+
+To use your own ID, set `conversationId` to a string, or to a function that maps the run's Pi conversation number to your session ID:
+
+```ts
+harness = new PiHarness({
+	harness: ({ storage, context, instrument }) =>
+		Harness.open(
+			storage,
+			instrument({ models, registry: this.registry }),
+			context,
+		),
+	defaults: { model },
+	tracing: {
+		exporter: this.env.OTLP,
+		conversationId: (run) => sessionIdFor(run.conversationId),
+	},
+});
+```
+
+To group usage and cost by user, put the user's ID in `attributes` rather than `conversationId`, because one user has many conversations:
+
+```ts
+harness = new PiHarness({
+	harness: ({ storage, context, instrument }) =>
+		Harness.open(
+			storage,
+			instrument({ models, registry: this.registry }),
+			context,
+		),
+	defaults: { model },
+	tracing: {
+		exporter: this.env.OTLP,
+		attributes: () => ({ "user.id": userId }),
+	},
+});
+```
+
+`tracing` options:
+
+| Option | Description |
+| --- | --- |
+| `exporter` | Required. The `otlp` binding, or anything with its `ingest()` method. |
+| `agentId`, `conversationId` | Override `gen_ai.agent.id` and `gen_ai.conversation.id`. |
+| `attributes` | More attributes on every span of a run, such as a tenant ID. Called once per run, and again if the object restarts mid-run. Return IDs, not content. |
+| `content` | All content on or off: messages, system instructions, full tool definitions, tool arguments and results, and error text. On by default. Tool names are always recorded. |
+| `messages`, `systemInstructions`, `tools`, `toolCalls`, `errors` | One kind of content each, overriding `content`. For example, `{ errors: false }` records everything except error text. Each takes `true`, `false`, or a function called as spans are written. |
+| `onError` | Receives tracing's own warnings, such as a failed export. Defaults to a line on `console.warn`. |
+
+Tracing errors do not fail Pi runs. If a conversation selects its own extensions, include `agents.tracing` to record content, and do not reuse that name for your own extensions. To trace a Pi `Harness` that you open without `PiHarness`, use `piTracing()` from `agents/observability/pi` (see [tracing.md](../runtime/tracing.md)).
+
+### Read what a code mode script called
+
+In Pi's code mode, the model calls the `codemode` tool with a script, and the script calls your tools. The result of the `codemode` tool lists those calls in `details.calls`. Each call has a `name`, a `status`, and its `args` as JSON, cut to 200 characters. From Agents SDK v0.38.0, calls to some of the SDK's tools also have a `subject`, which says what the call acted on and is not cut.
+
+| Tool | `subject` |
+| --- | --- |
+| `web_fetch` | `{ url }`, plus `finalUrl` when a completed fetch was redirected |
+| `web_search` | `{ query }` |
+| `activate_skill` | `{ name }` |
+| `read_skill_resource` | `{ name?, path }` |
+
+Read it from the tool result in the session's transcript:
+
+```ts
+import type { CodemodeToolDetails } from "@earendil-works/pi-durable/codemode";
+
+for (const entry of await this.harness.session().messages()) {
+	for (const message of entry.model ?? []) {
+		if (message.role !== "toolResult" || message.toolName !== "codemode") {
+			continue;
+		}
+		const details = message.details as CodemodeToolDetails | undefined;
+		for (const call of details?.calls ?? []) {
+			console.log(call.name, call.subject);
+		}
+	}
+}
+```
+
+Pi keeps a `subject` of up to 1,024 characters of JSON. A longer one is dropped, so a `web_fetch` call with a URL of more than about 1,000 characters has none. `finalUrl` is left out if it would exceed the limit. A cancelled call has no `subject`. The `browser` tool has none, because its only argument is the whole script.
 
 ### Add a tool and a prompt section
 
