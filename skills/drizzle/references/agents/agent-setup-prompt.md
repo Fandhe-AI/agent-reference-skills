@@ -282,6 +282,7 @@ Canonical prompt: https://orm.drizzle.team/agent-setup/prompt.md
 
 ## Notes
 
+- Review before installing: a skill is instructions that your agent follows in every session, and it may include scripts (https://pnpm.io/agent-skills). Read `node_modules/drizzle-kit/skills/drizzle/` first. `drizzle-kit skills` also downloads and runs the third-party `skills@latest` CLI without a pinned version, and a pnpm approval recorded as `skills: true` also covers later versions of the package.
 - Source: https://orm.drizzle.team/agent-setup/prompt.md (docs repo commit db7f140, retrieved 2026-12-23)
 - The prompt text is the verbatim contents of `public/agent-setup/prompt.md` in the docs repo; the outer `~~~~markdown` fence is added only because the prompt contains inner fenced blocks.
 - This prompt targets Drizzle Kit's own bundled skill and MCP server (`drizzle-orm@rc` / `drizzle-kit@rc`). It is distinct from Claude Code Agent Skills and repository skills installed with `npx skills`, and from the generic Model Context Protocol specification (see the skills `mcp-spec` and `anthropic-claude-code-extend`).

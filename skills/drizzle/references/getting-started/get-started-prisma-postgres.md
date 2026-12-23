@@ -15,7 +15,7 @@ npm i drizzle-orm@rc dotenv
 npm i -D drizzle-kit@rc tsx
 ```
 
-Set `DATABASE_URL` in `.env` to the direct connection string of your database (host `db.prisma.io`, port `5432`, database `postgres`, `sslmode=require`).
+Set `DATABASE_URL` in `.env` to the direct connection string of your database (host `db.prisma.io`, port `5432`, database `postgres`), and change its `sslmode=require` to `sslmode=verify-full`: with `require`, Drizzle Postgres encrypts the connection but does not verify the server certificate.
 
 ```ts
 import 'dotenv/config';
@@ -85,9 +85,12 @@ npx tsx src/index.ts
 ## Notes
 
 - Every Prisma Postgres database has a `ppg` schema that belongs to the platform. Drizzle Kit manages all schemas by default, so without `schemaFilter` the `drizzle-kit push` command asks you to confirm dropping `ppg`, and `drizzle-kit pull` adds the `ppg.query_stats` view to your schema file. Keep `schemaFilter` limited to the schemas you own.
-- New project without a database: `npx create-db@latest --env .env` creates a temporary Prisma Postgres database and writes `DATABASE_URL` to `.env`. For an existing database, copy the direct connection string from the Prisma Console (https://console.prisma.io).
+- New project without a database: `npx create-db@latest --env .env` creates a temporary Prisma Postgres database and writes `DATABASE_URL` to `.env`. Warning: it replaces a `DATABASE_URL` that is already in the file. The database is deleted after 72 hours by default unless you open the claim URL (`CLAIM_URL` in `.env`) and claim it (https://www.prisma.io/docs/postgres/npx-create-db). For an existing database, copy the direct connection string from the Prisma Console (https://console.prisma.io).
 - Keep `.env` out of version control.
 - Omitted: the official page's placeholder connection string for `.env`.
+- Corrected from the official docs: the official connection string uses `sslmode=require`, which `drizzle-orm@1.0.0-rc.6` maps to `rejectUnauthorized: false`.
+- Prisma's own docs recommend the pooled host for all application traffic, including long-running servers, and the direct host for migrations and admin tools (https://www.prisma.io/docs/postgres/database/connection-pooling).
+- `push`, `pull --init` and the query script change the database; read the warnings in [get-started](./get-started.md) before you run them against an existing project.
 - Source: https://orm.drizzle.team/docs/get-started/prisma-postgres-new and https://orm.drizzle.team/docs/get-started/prisma-postgres-existing (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `get-started/prisma-postgres-{new,existing}.mdx`, `src/mdx/get-started/{TransferCode,QueryDatabase}.mdx` and `src/mdx/get-started/postgresql/ConnectPrismaPostgres.mdx`)
 
 ## Related

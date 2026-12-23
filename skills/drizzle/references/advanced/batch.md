@@ -8,7 +8,10 @@ Run several SQL statements in one transaction over one database round trip with 
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the `eq` / `sql` import used by the examples is added.
+
 ```ts
+import { eq, sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/postgres';
 
 const db = drizzle(process.env.DATABASE_URL!);
@@ -80,6 +83,7 @@ const [usb, hdmi] = await db.batch([
 - Migration (rc.5 → rc.6): the Drizzle Postgres driver (`drizzle-orm/postgres`, formerly the `@drizzle-team/minipg` peer) now ships inside `drizzle-orm`; `batch` transaction options are new in rc.6.
 - Verified against the published `drizzle-orm@1.0.0-rc.6` type declarations (`postgres/driver-core.d.ts`, `postgres/session.d.ts`): `batch(batch, options?: { isolation, readOnly, deferrable, snapshot, metrics })`.
 - The former `/docs/batch-api` page was split into `batch`, `pipeline`, `parallel` and `bulk-inserts-updates`; the old route redirects (301) to `/docs/batch`.
+- `products` and `stockReceipts` are tables from your own schema and are not defined here.
 - Source: https://orm.drizzle.team/docs/batch (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `pg/batch.mdx`)
 
 ## Related

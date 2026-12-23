@@ -8,8 +8,10 @@ source: https://orm.drizzle.team/docs/seed-overview
 
 ## Signature / Usage
 
+Adapted (not in the official docs): `drizzle-orm@rc` and `pg`, which the example imports, are added to the install command.
+
 ```bash
-npm i drizzle-seed@rc
+npm i drizzle-orm@rc drizzle-seed@rc pg
 ```
 
 ```ts
@@ -39,6 +41,7 @@ main();
 
 ## Notes
 
+- Run `seed` and `reset` only against a development or test database: `reset` deletes all rows of the given tables.
 - `reset(db, schema)` resets a database populated by `seed` (e.g. `TRUNCATE ... CASCADE` for PostgreSQL); reset strategy differs per dialect.
 - `.refine((f) => ({...}))` customizes per-table generator behavior: `columns` (override/exclude a column's generator, `false` to skip), `count` (override row count for that table), `with` (generate related rows for referenced tables, optionally with weighted random distribution).
 - Weighted random distribution is supported both for column generator values and for the number of related entities created via `with`.

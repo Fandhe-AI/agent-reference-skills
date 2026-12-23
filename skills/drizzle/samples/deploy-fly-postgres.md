@@ -167,11 +167,15 @@ npx drizzle-kit studio
 
 ## Notes
 
-- Managed Postgres is billed monthly. Check the Postgres line in the launch summary before you confirm. The Basic plan costs $38 a month, and the Developer plan costs $4.
+- Managed Postgres is billed monthly. Check the Postgres line in the launch summary before you confirm. The Basic plan costs $38 a month, and the Developer plan costs $4. Storage on Basic and larger plans is extra, and you are billed while the cluster exists, including when it is paused (https://docs.fly.io/postgres/developer-plan).
 - Omitted: the official page's placeholder connection string for `.env`.
 - Adapted: `<cluster-id>` is quoted in the proxy command; replace it with an ID from `fly mpg list`.
 - `fly launch` prints the `DATABASE_URL` value. Do not store it in a file tracked by git: add `.env` to `.gitignore` so the password stays out of git.
 - `tsx` is a regular dependency because the production image runs the TypeScript files with it; Drizzle Kit is a dev dependency and stays out of the image.
 - The fixed `id` with `onConflictDoNothing()` keeps later deploys from inserting the example row again. A failed migration stops the deploy and the running version stays up.
 - The server closes pool connections idle for 5 minutes, before Fly.io's proxy closes them (Fly.io client recommendations).
+- Fly.io recommends the direct URL (`direct.<cluster>.flympg.net`) for migrations, because the pooled URL goes through PgBouncer (https://docs.fly.io/postgres/client-configuration). If your `DATABASE_URL` is the pooled one, store the direct URL as a separate secret such as `DIRECT_DATABASE_URL` and read `process.env.DIRECT_DATABASE_URL ?? process.env.DATABASE_URL` in `migrate.ts`.
+- If the pool mode of the cluster is Transaction, also set `pooler: true` in the `server.ts` connection: `drizzle-orm@1.0.0-rc.6` does not detect a Fly.io pooler from its host name.
+- Drizzle Postgres does not use TLS unless the URL has `sslmode` or `ssl` is set. The connection stays on the private network of Fly.io.
+- Fly.io also recommends a maximum connection lifetime of 600 seconds. `drizzle-orm@1.0.0-rc.6` has no such pool option, so Fly.io's proxy can still close a long-lived connection.
 - Source: https://orm.drizzle.team/docs/tutorials/node-fly-pg (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `tutorials/node-fly-pg.mdx`)

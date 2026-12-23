@@ -71,6 +71,8 @@ const updated = await pending;
 - Use `rowCount` for the total affected rows; use `.returning()` on the regular insert or update builder to get rows back.
 - Migration (rc.5 → rc.6): `db.bulkInsert()` and `db.bulkUpdate()` are new in rc.6.
 - Verified against the published `drizzle-orm@1.0.0-rc.6` type declarations (signatures in `postgres/driver-core.d.ts`, option names in `postgres/session.d.ts`): `bulkInsert(table, rows, options?)` and `bulkUpdate(table, rows, options)`; options are `chunk`, `atomic`, `onProgress`, `timeout`, `signal`. `onProgress` and `timeout` are not described on the official page.
+- `db` is a `drizzle-orm/postgres` instance, and `products` is a table from your own schema with a unique `sku`; neither is defined here.
+- Both methods accept plain values only. In `1.0.0-rc.6` SQL expressions, columns that need a parameter cast, and table or schema names containing `.` throw an error.
 - Source: https://orm.drizzle.team/docs/bulk-inserts-updates (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `pg/bulk-inserts-updates.mdx`)
 
 ## Related

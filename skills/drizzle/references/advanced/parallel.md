@@ -8,7 +8,10 @@ Run independent SQL statements concurrently across the connection pool with the 
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the `eq` / `sql` import used by the examples is added.
+
 ```ts
+import { eq, sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/postgres';
 
 const db = drizzle(process.env.DATABASE_URL!);
@@ -47,6 +50,8 @@ if (usb.status === 'fulfilled') console.log(usb.value);
 - HTTP connections: `drizzle-orm/postgres/http` (a separate HTTP request per query) and `drizzle-orm/postgres/neon-http` support `parallel`. Use `drizzle-orm/postgres` for prepared queries.
 - Migration (rc.5 → rc.6): `db.parallel()` is new in rc.6.
 - Verified against the published `drizzle-orm@1.0.0-rc.6` type declarations (`postgres/driver-core.d.ts`): `parallel(batch)`.
+- `products` is a table from your own schema and is not defined here.
+- There is no shared transaction: a failed query does not reject the call and does not stop or roll back the others. Check every `status`, and use `db.batch()` for writes that must succeed together.
 - Source: https://orm.drizzle.team/docs/parallel (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `pg/parallel.mdx`)
 
 ## Related

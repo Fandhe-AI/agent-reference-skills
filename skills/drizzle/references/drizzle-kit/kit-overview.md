@@ -52,6 +52,7 @@ drizzle-kit push --config=drizzle-prod.drizzle.config
 
 ## Notes
 
+- `push` applies changes directly, without migration files, and can drop columns or tables. The production config above only shows how to select a config file; use `generate` + `migrate` for production.
 - Migration (v0 → v1): drizzle-kit received a full architectural rewrite — migrated from database snapshots to DDL snapshots, reworked diff detection/application, schema introspection reduced from ~10s to <1s, added query hints and explain support for push. `meta/_journal.json` is removed; SQL files and snapshots are now grouped into separate per-migration folders. `drizzle-kit drop` command has been removed.
 
 ### rc.4 / rc.5 additions

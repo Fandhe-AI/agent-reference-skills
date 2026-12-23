@@ -89,6 +89,8 @@ See the [skill source and topic files](https://github.com/drizzle-team/drizzle-o
 
 ## Notes
 
+- Review before installing: a skill is instructions that your agent follows in every session, and it may include scripts (https://pnpm.io/agent-skills). Read `node_modules/drizzle-kit/skills/drizzle/` first. `drizzle-kit skills` also downloads and runs the third-party `skills@latest` CLI without a pinned version, and a pnpm approval recorded as `skills: true` also covers later versions of the package.
+- The official text says "These examples use rc5"; `@rc` now installs 1.0.0-rc.6.
 - Source: https://orm.drizzle.team/docs/drizzle-kit-skills (docs repo commit db7f140, retrieved 2026-12-23)
 - This is Drizzle Kit's own bundled agent skill (`drizzle-kit@rc`, installed with `drizzle-kit skills`). It is distinct from Claude Code Agent Skills and from repository skills installed with `npx skills`, and from the generic Model Context Protocol specification (see the skills `mcp-spec` and `anthropic-claude-code-extend`).
 - Admonition and step wrappers were unwrapped; the "Upgrading skills from rc4" warning is kept as a plain sentence.

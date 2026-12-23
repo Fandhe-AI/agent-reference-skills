@@ -17,7 +17,9 @@ npm i -D drizzle-kit@rc tsx
 DATABASE_URL=
 ```
 
-Connect (connection URL, with config, or with an existing pool):
+Connect (connection URL, with config, or with an existing pool).
+
+Corrected: the config example uses `ssl: 'verify-full'` instead of `ssl: 'require'`, so that the server certificate is verified (see Notes).
 
 ```ts
 import 'dotenv/config';
@@ -33,7 +35,7 @@ import { drizzle } from 'drizzle-orm/postgres';
 const db = drizzle({
   connection: {
     url: process.env.DATABASE_URL!,
-    ssl: 'require',
+    ssl: 'verify-full',
   },
 });
 ```
@@ -161,6 +163,11 @@ import { users as usersTable } from './db/schema';
 - PGlite (`drizzle-orm/pglite`), Bun SQL (`drizzle-orm/bun-sql`) and Effect (`drizzle-orm/effect-postgres`) keep their own drivers, as do the quick starts of the other dialects (MySQL, SQLite, SingleStore, MSSQL, CockroachDB).
 - `node-postgres` and `postgres.js` remain supported; see https://orm.drizzle.team/docs/get-started-postgresql
 - The low-level `node-mssql` driver client itself is covered by the separate `mssql` skill; Drizzle's MSSQL dialect (`drizzle-orm/node-mssql`) wraps it.
+- Corrected from the official docs: the official example uses `ssl: 'require'`, which encrypts but does not verify the server certificate (`rejectUnauthorized: false` in `drizzle-orm@1.0.0-rc.6`) and overrides a stricter `sslmode` in the URL. For a private CA, pass Node TLS options such as `ssl: { ca }`.
+- With a URL alone, Drizzle Postgres uses TLS only if the URL has `sslmode`; `sslmode=require` does not verify the certificate, `sslmode=verify-full` does.
+- `push` changes the database directly, without migration files, and can drop columns or tables. The official page recommends it for quick tests in local development. Read every data-loss prompt, and use `generate` + `migrate` for shared or production databases.
+- `pull --init` also writes migration metadata to the database, which marks the pulled schema as already applied. It fails if local or database migrations already exist; use plain `npx drizzle-kit pull` to only read the schema.
+- The query script inserts, updates and deletes real rows in `users` (every row with `john@example.com`). In an existing project, run it against a development copy.
 - Source: https://orm.drizzle.team/docs/get-started/postgresql-new and https://orm.drizzle.team/docs/get-started/postgresql-existing (docs repo commit db7f140, retrieved 2026-12-23; shared parts from `src/mdx/get-started/`)
 
 ## Related

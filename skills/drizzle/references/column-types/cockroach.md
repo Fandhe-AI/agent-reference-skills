@@ -22,20 +22,18 @@ export const table = cockroachTable('table', {
 });
 ```
 
+Adapted (not in the official docs): the two inferred-type comments are moved into the table definition, because the separate column lines are not valid TypeScript.
+
 ```typescript
 import { geometry, cockroachTable } from "drizzle-orm/cockroach-core";
 
 export const table = cockroachTable('table', {
+  // will be inferred as [number, number]
   geo1: geometry({ type: 'point' }),
+  // will be inferred as { x: number, y: number }
   geo2: geometry({ type: 'point', mode: 'xy' }),
   geo3: geometry({ type: 'point', srid: 4326 }),
 });
-
-// will be inferred as [number, number]
-geo1: geometry({ type: 'point' })
-
-// will be inferred as { x: number, y: number }
-geo2: geometry({ type: 'point', mode: 'xy' })
 ```
 
 ```typescript
@@ -85,6 +83,7 @@ export const table = cockroachTable('table', {
 - `.$type<T>()` customizes the inferred TypeScript type for branded/unknown values without runtime checks
 - `.$defaultFn()` / `.$onUpdateFn()` generate values at runtime; they do not affect `drizzle-kit` migrations
 - The old route `/docs/column-types/cockroach` redirects (301) to this page and `column-types/cockroach.mdx` was removed from the docs repo
+- The "Aliases" column lists SQL type names; not all of them are exported as builders (for example `int`, `int64` and `integer`)
 - Source: https://orm.drizzle.team/docs/cockroach/column-types (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `cockroach/column-types.mdx`)
 
 ## Related
