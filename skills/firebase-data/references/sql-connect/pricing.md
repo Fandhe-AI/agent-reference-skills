@@ -33,11 +33,11 @@ query ListMovies @auth(level: PUBLIC, insecureReason: "Anyone can list all movie
 | Cloud SQL | From 9.37 per month, by region and size |
 | Embeddings | Vertex AI prices |
 
-| Trial | Spark | Blaze |
+| No-cost trial | On the Spark plan | On the Blaze plan |
 | --- | --- | --- |
 | Length | 90 days, then archived; deleted after 90 more days | 3 months, then billed |
 | Instances | 1 per project, ever | 1 per project, 5 per billing account |
-| Daily limits | 8,200 operations, 330 MiB egress | |
+| Daily limits | 8,200 operations, 330 MiB egress | None given on the page |
 | Machine | Fixed | `db-f1-micro`, 10 GB |
 
 ## Notes

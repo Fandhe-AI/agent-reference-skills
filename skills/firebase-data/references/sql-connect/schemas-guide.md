@@ -167,11 +167,11 @@ type RestaurantStats @view(sql: """
 | `Int` | `int` | `int2` (`smallint`, `smallserial`), `int4` (`serial`) |
 | `Int64` | `bigint` | `int8` (`bigserial`), `numeric` |
 | `Float` | `float8` | `float4`, `numeric` |
-| `Boolean`, `UUID`, `Date` | `boolean`, `uuid`, `date` | |
-| `Timestamp` | `timestamptz` | |
+| `Boolean`, `UUID`, `Date` | `boolean`, `uuid`, `date` | None listed |
+| `Timestamp` | `timestamptz` | None listed |
 | `Any` | `jsonb` | `json` |
-| Enum, `Vector` | `enum`, `vector` | |
-| List | One-dimensional array; no nested arrays | |
+| Enum, `Vector` | `enum`, `vector` | None listed |
+| List | One-dimensional array; no nested arrays | None listed |
 
 ## Notes
 

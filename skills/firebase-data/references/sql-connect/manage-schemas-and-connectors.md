@@ -53,13 +53,13 @@ firebase deploy --only dataconnect --non-interactive
 | --- | --- | --- |
 | `COMPATIBLE` | Only required changes. Never drops schemas, tables or columns | Databases with production data |
 | `STRICT` | The database matches the schema exactly. **Unused tables and columns are deleted** | New databases in development |
-| Not set | Asks for required changes, then for the optional destructive ones | |
+| Not set | Asks for required changes, then for the optional destructive ones | Not given on the page |
 
 | Mode | Schema change | Connector change |
 | --- | --- | --- |
 | Interactive | Prompts before the SQL runs | Prompts for warnings and breaking changes |
 | `deploy --non-interactive` | Never migrates; stops if the database does not fit | Deploys warnings, stops on breaking changes |
-| `sql:migrate --non-interactive` | Applies changes that destroy nothing; stops if one is destructive, unless you add `--force` | |
+| `sql:migrate --non-interactive` | Applies changes that destroy nothing; stops if one is destructive, unless you add `--force` | Not deployed |
 
 | Connector change | Level |
 | --- | --- |
