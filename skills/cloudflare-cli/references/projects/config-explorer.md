@@ -131,6 +131,9 @@ Artifacts event types for `events[].type`: `cf.artifacts.repo.created`, `cf.arti
 - Source: https://developers.cloudflare.com/cf/projects/config-explorer/ (Generated from `@cloudflare/config` 1.3.1, retrieved 2026-12-23)
 - Source: https://registry.npmjs.org/@cloudflare/config/-/config-1.3.1.tgz (`@cloudflare/config` 1.3.1, `dist/public-sxv8fecx.d.mts`, MIT) for nested properties, the Artifacts event types, and the defaults of `connect` `address` and `durableObject` `state`.
 - The generated reference file in the `cloudflare-docs` repository records an older `@cloudflare/config` version than the live explorer. The tables follow the live explorer.
+- The option tables flatten TypeScript union types, so two rows marked "(required)" for the same option are alternatives (`dist/public-sxv8fecx.d.mts`).
+- `connect` takes either `protocol: "tcp"` or `protocol: "udp"`. `idleTimeoutMs` and `maxPendingBytes` exist only with `protocol: "udp"`.
+- `durableObject (created)` and `durableObject (expecting-transfer)` take either `storage: "sqlite"` or `storage: "legacy-kv"`. `container` exists only with `storage: "sqlite"`.
 
 ## Related
 

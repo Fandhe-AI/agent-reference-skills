@@ -1,7 +1,7 @@
 ---
 name: cloudflare-cli
 description: >
-  Cloudflare CLI (cf コマンド, npm cf 1.x) のリファレンス。cf init / dev / build / deploy、cf auth login、cf cli search、cf migrate (Wrangler からの移行)、cloudflare.config.ts (defineConfig / bindings / triggers / exports)、コマンドグループ。zones / dns records、--dry-run、--mode、named profiles、CLOUDFLARE_API_TOKEN、GitHub Actions、環境変数、wrangler.jsonc 対応表。Wrangler は cloudflare-wrangler、ランタイム API は cloudflare-workers。cloudflared とは別。
+  Cloudflare CLI (cf コマンド, npm cf 1.x) のリファレンス。cf init / dev / build / deploy、cloudflare.config.ts (defineConfig / bindings / triggers / exports)、コマンドグループ、cf auth login、cf cli search、cf migrate (Wrangler からの移行)。zones / dns records、--dry-run、--mode、named profiles、CLOUDFLARE_API_TOKEN、GitHub Actions、環境変数、wrangler.jsonc 対応表。Wrangler は cloudflare-wrangler、ランタイム API は cloudflare-workers。cloudflared とは別。
 user-invocable: false
 ---
 
