@@ -141,9 +141,9 @@ let text = try input.as(String.self)
 
 ## Notes
 
-- A Swift record is a struct, or a `final` class without an inheritance clause (declare conformances in an extension). `static`, `private`, `fileprivate`, `lazy`, and computed properties aren't fields. A `let` field with a default value is a build error. A record converts only from and to JavaScript values.
+- A Swift record is a struct, or a `final` class without an inheritance clause (declare conformances in an extension). `static`, `private`, `fileprivate`, `lazy`, and computed properties aren't fields. A `private` or `fileprivate` stored property needs a default value, unless it is an optional `var` or the type declares its own memberwise initializer. A `let` field with a default value is a build error. A record converts only from and to JavaScript values.
 - With default isolation such as `-default-isolation MainActor`, a class record or a record with a non-`Sendable` property needs `nonisolated`.
-- Kotlin unions must be non-generic sealed types with at least one variant; a variant property can't be `private`, nullable, a function type, or another union. Swift rejects generic enums, cases without or with multiple associated values, and default associated values.
+- Kotlin unions must be non-generic sealed types with at least one variant; a variant property can't be `private`, nullable, a function type, or another union. In Swift, each payload type is used only once; Swift also rejects generic enums, cases without or with multiple associated values, and default associated values.
 - Source: https://docs.expo.dev/modules/v2/reference/records/ (docs/pages/modules/v2/reference/records.mdx at main commit 6c77f16, retrieved 2026-12-23).
 - Source: https://docs.expo.dev/modules/v2/reference/unions/ (docs/pages/modules/v2/reference/unions.mdx at main commit 6c77f16, retrieved 2026-12-23).
 

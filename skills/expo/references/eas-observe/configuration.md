@@ -84,7 +84,7 @@ await Observe.setConsent(userAccepted ? 'granted' : 'not-granted');
 - `compression` was added in `expo-observe` 59.0.3 and is not in 58.1.2 (checked in the published tarballs and CHANGELOG); the guide has no version note. It defaults to `none` for a custom endpoint and `gzip` for the Expo endpoint.
 - Changing `endpointUrl`, `compression`, or plugin `consent` needs `npx expo prebuild` and a new build.
 - Stored URLs redact user names, passwords, and a fixed list of signature query parameters; other query values are stored as-is.
-- Without consent, nothing is written or sent except the consent value and client ID; a revoke deletes stored data. `dispatchingEnabled: false` only stops uploads, so use consent when users must agree first. Without `consent` support in the app config, set the native `expo.modules.observe.CONSENT` meta-data (Android) or the `ExpoObserve.consent` Info.plist key.
+- Without consent, nothing is written or sent except the consent value and client ID; a revoke deletes stored data. `dispatchingEnabled: false` only stops uploads, so use consent when users must agree first. If the app does not use Expo Prebuild, set up the native projects yourself: add the `expo.modules.observe.CONSENT` meta-data (Android) or the `ExpoObserve` dictionary with a `consent` key in Info.plist (iOS).
 - The dashboard toggle **Observe data ingestion** (account or project) stops server-side intake without an app update.
 - Source: https://github.com/expo/expo/blob/main/packages/expo-observe/CHANGELOG.md (59.0.3: `compression`; read from the published `expo-observe` 59.0.5 tarball, retrieved 2026-12-23).
 - Source: https://docs.expo.dev/eas/observe/configuration/ (docs/pages/eas/observe/configuration.mdx at main commit 6c77f16, retrieved 2026-12-23).

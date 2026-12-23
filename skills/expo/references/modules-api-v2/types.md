@@ -106,7 +106,7 @@ Records, unions, and shared objects have their own pages.
 | Swift `Date` argument | Also accepts epoch milliseconds or a string the JavaScript `Date` constructor parses. |
 | Swift color | Accepts hex, `rgb()`, `hsl()`, `hwb()`, named colors, numbers, `PlatformColor`, `DynamicColorIOS`; returns `#rrggbbaa`. |
 
-DSL-only types (`CGPoint`, `CGSize`, `CGRect`, `CMTime`, `ValueOrUndefined`, a `Promise` argument) are Swift build errors: use a record, a labeled tuple, `Double` seconds, an optional, or an asynchronous function instead.
+DSL-only types (`CGPoint`, `UnitPoint`, `CGSize`, `CGVector`, `CGRect`, `CMTime`, `ValueOrUndefined`, a `Promise` argument) are Swift build errors: use a record, a labeled tuple, `Double` seconds, an optional, or an asynchronous function instead.
 
 ### Tuples (Kotlin and Swift)
 
@@ -166,7 +166,7 @@ func checksum(_ buffer: ArrayBuffer) -> Int {
 }
 ```
 
-A JavaScript-heap buffer is copied; a native-backed one is shared (`isNativeBacked`). `ArrayBuffer.wrap(dataWithoutCopy:)` returns `Data` without a copy; don't use that `Data` natively afterwards:
+A JavaScript-heap buffer is copied; a native-backed one is shared (`isNativeBacked`). To return `Data` without a copy, use `ArrayBuffer.wrap(dataWithoutCopy:)`, which returns an `ArrayBuffer` that wraps the `Data`; don't use that `Data` natively after returning it:
 
 ```swift
 @JS

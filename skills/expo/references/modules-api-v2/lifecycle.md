@@ -61,7 +61,7 @@ private val preferences by lazy {
 | `context` | `ExpoContext`; `context.module<T>()` gets another module or `null` |
 | `legacyAppContext` / `legacyAppContextOrNull` | `AppContext` of `expo-modules-core` (permissions, directories, services) |
 
-The context properties come from `io.github.expo.modules.v2.react`:
+The context properties come from the `io.github.expo.modules.v2.react` package. Call `context.module<T>()` from the `io.github.expo.modules.v2` package:
 
 ```kotlin
 private val otherModule by lazy {

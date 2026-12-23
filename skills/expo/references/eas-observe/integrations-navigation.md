@@ -87,7 +87,7 @@ Static configuration wraps `<Navigation ref={navigationRef} />` in `<ObserveNavi
 ## Notes
 
 - Enable before mount; toggling later throws. Without `expo-router` / `@react-navigation/native` (7.0.0+) the integration is a no-op, though `ObserveNavigationContainer` / `ObserveNavigationProvider` throw without the latter.
-- `routeName` is a pattern (`/(tabs)/sessions/[sessionId]`, or `/Tabs/Sessions`), never parameter values; `url` and `routeParams` carry them.
+- `routeName` is a pattern (`/(tabs)/sessions/[sessionId]`, or `/Tabs/Sessions`), never parameter values. With Expo Router, `url` and `routeParams` carry them; React Navigation events carry them in `routeParams` only (no `url`).
 - `router.prefetch()` doesn't count as a navigation. With React Navigation v7 lazy tabs, the first focus of a tab is `cold_ttr`.
 - A warning about an unmounted screen means `markInteractive()` ran outside the screen; call it in a `useEffect` inside it.
 - Source: https://docs.expo.dev/eas/observe/integrations/expo-router/ (docs/pages/eas/observe/integrations/expo-router.mdx at main commit 6c77f16, retrieved 2026-12-23).

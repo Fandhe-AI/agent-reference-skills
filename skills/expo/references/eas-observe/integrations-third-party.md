@@ -78,6 +78,20 @@ try {
 }
 ```
 
+Use declaration merging to add the key of your integration to `expo-observe`, not to `expo-observe-interface`:
+
+```ts observe.types.ts
+export type YourPackageIntegrationConfig = {
+  thresholdMs?: number;
+};
+
+declare module 'expo-observe' {
+  interface ObserveIntegrationsConfig {
+    'your-package'?: boolean | YourPackageIntegrationConfig;
+  }
+}
+```
+
 ```ts observe.ts
 export function initObserveIntegration() {
   // The `typeof window` check skips initialization during server-side rendering on web.
