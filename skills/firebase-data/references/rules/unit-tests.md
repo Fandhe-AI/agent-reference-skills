@@ -19,7 +19,11 @@ import {
 // Or we suggest `const testing = require("@firebase/rules-unit-testing")` if necessary.
 ```
 
+Adapted (not in the official docs): the `node:fs` import is added.
+
 ```javascript
+import fs from "node:fs";
+
 let testEnv = await initializeTestEnvironment({
   projectId: "demo-project-1234",
   firestore: {
@@ -70,6 +74,7 @@ await assertSucceeds(deleteObject(desertRef));
 ## Notes
 
 - `@firebase/rules-unit-testing` 6.0.0 requires Node.js `>=24.12.0` and peer `firebase` `^13.0.0`.
+- Adapted: the official setup example calls `fs.readFileSync` without importing `fs`.
 - Adapted: the official `setDoc(alice.firestore().doc(...), ...)` call has misplaced arguments; the modular form is `setDoc(doc(firestore, path), data)`.
 - Without `firestore.rules` / `storage.rules` in `firebase.json` and without loading rules, the emulators treat projects as open.
 - A new Realtime Database emulator instance starts closed to non-admin users. The emulator applies Spark limits (100 concurrent connections) and accepts `"owner"` as an admin token.

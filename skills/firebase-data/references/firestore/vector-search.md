@@ -208,6 +208,7 @@ gcloud firestore indexes composite delete index-id --database=database-id
 - Use the distance measure your model was trained with when known.
 - The options-object form of `findNearest` is used here; the positional form `findNearest(field, vector, options)` is marked deprecated in the `@google-cloud/firestore` type definitions.
 - Adapted: the official function does not await `calculateEmbedding` and reads `after` data for deleted documents.
+- The Cloud Function example writes to `embedding`, while the other examples use `embedding_field`. The official page calls the names arbitrary. Use one name for the stored field, the vector index and `vectorField`, or the query does not find the stored vectors.
 - `calculateEmbedding` is your own function; store the value as a vector (`FieldValue.vector`) so it can be searched.
 - Source: https://firebase.google.com/docs/firestore/vector-search (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

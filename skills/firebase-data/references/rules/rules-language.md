@@ -228,8 +228,8 @@ db.ref("baskets").orderByChild("owner")
 | `write` | Any write request |
 | `get` | Read a single document or file |
 | `list` | Read queries and collections |
-| `create` | Write new documents or files |
-| `update` | Write existing documents or update file metadata |
+| `create` | Firestore: write new documents. Storage: write file contents, including overwriting an existing file |
+| `update` | Firestore: write to existing documents. Storage: update the metadata of an existing file only |
 | `delete` | Delete data |
 
 | Operator | Description | Associativity |
@@ -267,13 +267,14 @@ db.ref("baskets").orderByChild("owner")
 - Adapted: `'*.png'` is not a valid RE2 expression. `matches()` tests the whole string, so `'.*[.]png'` expresses "ends with .png" (Rules reference for `rules.String`).
 - The storage examples that use `match /example/...` or `match /users/...` directly under `service firebase.storage` illustrate matching only; deployable Storage rules nest paths under `match /b/{bucket}/o`.
 - `signedInOrPublic()` shows function syntax only. With `allow read, write`, it lets every signed-in user write, so it is not a recommended rule.
+- Corrected: the official method table describes `create` as "Write new documents or files". The Cloud Storage core syntax page says `create` applies to writes to file contents and `update` to updates to pre-existing file metadata, so in Storage an overwrite is a `create`. To block overwrites, add `resource == null` to the `create` condition.
 - A function body ends with a single `return`. In `v2`, up to 10 `let` bindings may precede it. Functions cannot loop, call external services or recurse; call depth is limited to 20.
 - Cloud Firestore and Cloud Storage rules for the CLI must be kept in separate files.
 - Very deep expressions can fail deployment (`HTTP 503`, or `HTTP 400` when the compiled ruleset exceeds 250 KB). Helpers at the root `service` scope are compiled into every child `match`.
 - Recursive wildcards propagate permissive rules to all nested paths.
 - The Realtime Database rules examples keep the `//` comments and the strings that span lines as the official page writes them. They are rules files, not strict JSON, so a JSON parser rejects them.
 - Source: https://firebase.google.com/docs/reference/rules/rules.String (`matches`, retrieved 2026-12-23)
-- Source: https://firebase.google.com/docs/storage/security/core-syntax (`match /b/{bucket}/o`, retrieved 2026-12-23)
+- Source: https://firebase.google.com/docs/storage/security/core-syntax (`match /b/{bucket}/o`, `create` / `update`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/rules-language (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

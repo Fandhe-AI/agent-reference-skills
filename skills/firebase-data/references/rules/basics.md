@@ -228,6 +228,7 @@ Adapted (not in the official docs): the unterminated `.read` string is closed an
 - The official Cloud Firestore content-owner example matches `/some_collection/{userId}/{document}`, an odd number of segments that names no document, and is not shown.
 - Adapted: Cloud Storage paths are matched under `/b/{bucket}/o`.
 - Multi-tenancy needs Identity Platform.
+- The Realtime Database rules examples keep the `//` comments as the official page writes them. They are rules files, not strict JSON, so a JSON parser rejects them.
 - Adapted: the official Realtime Database tenant example leaves the `.read` string unterminated; its comment limits reads and writes to the tenant, so `.read` checks the same tenant as `.write`.
 - Source: https://firebase.google.com/docs/storage/security/rules-conditions (`firestore.get`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/storage/security/core-syntax (retrieved 2026-12-23)
