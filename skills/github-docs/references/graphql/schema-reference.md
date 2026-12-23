@@ -203,6 +203,8 @@ query {
 | 2026-07-01 | `Team.viewerSubscription` / `Team.viewerCanSubscribe` フィールド削除（チーム通知サブスクリプション廃止） |
 | 2026-10-01 | `User.viewerRelevantRepositories` 削除。代替: `viewerCopilotChatRepositorySuggestions` |
 | 2027-01-01 | `CheckAnnotation.databaseId` / `Artifact.databaseId` 削除（64-bit 非対応）。代替: `fullDatabaseId` |
+| 2027-04-01 | enum 値 `IssueFieldVisibility.ORG_ONLY` を削除。代替: `RESTRICTED` |
+| 2027-04-01 | enum 値 `RepositoryPermission.TRIAGE_PLUS` を削除。代替: `MODERATE` |
 
 詳細: [Breaking Changes](https://docs.github.com/en/graphql/overview/breaking-changes)
 

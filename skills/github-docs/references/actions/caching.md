@@ -198,7 +198,7 @@ restore-keys: |
 # Node.js
 - uses: actions/setup-node@v4
   with:
-    node-version: '20'
+    node-version: '24'
     cache: 'npm'  # npm, yarn, pnpm に対応
 
 # Python
@@ -224,3 +224,7 @@ restore-keys: |
 4. **cache-hit を利用**: キャッシュヒット時にインストールステップをスキップして時間を節約
 5. **setup-* アクションを優先**: 言語固有の `setup-*` アクションの組み込みキャッシュが最も簡単
 6. **キャッシュ使用量を監視**: ストレージ制限に近づいたら不要なキャッシュを削除
+
+## Notes
+
+- 例のアクションには `node20` を宣言する旧版（`@v4` 等）が残る。実際のワークフローでは Node 24 対応版を使う。対象と理由は [runners.md の Notes](./runners.md#runner-images-and-node-versions) を参照

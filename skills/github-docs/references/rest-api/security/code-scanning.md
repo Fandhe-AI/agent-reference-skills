@@ -83,8 +83,34 @@ curl -L \
 
 - `pr_scan` covers AI Scan for pull requests; `repository_scan` (added 2026-11-13) covers AI Scan for repositories. Values are `enabled` / `disabled`. A disabled organization prevents its repositories from enabling it; an enabled organization lets repositories inherit it and opt out individually
 - When an enterprise policy does not allow AI Scan, enabling returns `422`. Both settings can be updated in one request; if either change is blocked, neither changes
-- Permissions: organization endpoints need an owner or security manager (`admin:org`, `repo` or `write:org`; security managers need `write:org`); repository endpoints need `repo` (or `public_repo` for public-only)
+- Permissions: organization endpoints need an owner or security manager (`admin:org`, `repo` or `write:org`; security managers need `write:org`); for a repository, GET needs `security_events` and PATCH needs `repo` (either accepts `public_repo` for public-only)
 - Source: https://github.blog/changelog/2026-11-13-manage-ai-scan-for-repositories-using-the-rest-api (fetched 2026-11-14)
+
+The repository PATCH also accepts `scheduled_repository_scan` (`enabled` / `disabled`): weekly AI Scan of the default branch, which uses AI credits. It requires `repository_scan` to be enabled already or in the same request.
+
+### Agentic autofix
+
+| Method | Path | Description |
+|---|---|---|
+| POST | `/repos/{owner}/{repo}/code-scanning/agentic-autofixes` | Send up to 25 alerts (`alert_numbers`) to a single agentic autofix session |
+
+```curl
+curl -L \
+  -X POST \
+  https://api.github.com/repos/OWNER/REPO/code-scanning/agentic-autofixes \
+  -d '{
+  "alert_numbers": [
+    1,
+    3,
+    5
+  ]
+}'
+```
+
+- OAuth app tokens and classic PATs need `repo` (or `public_repo` for public-only). Sessions consume Code Security AI Credits; with a hard budget used up, a session cannot start (Source: https://docs.github.com/en/billing/concepts/budgets-and-alerts, fetched 2026-12-24)
+- The session runs asynchronously: `202` means it was queued, not that the alerts are fixed
+- Requires write access and permission to manage code scanning alerts. GitHub App tokens and fine-grained PATs need write access to both "Contents" and "Code scanning alerts"
+- Source: https://docs.github.com/en/rest/code-scanning/code-scanning (fetched 2026-12-24)
 
 ## Related
 
