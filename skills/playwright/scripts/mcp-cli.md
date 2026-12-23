@@ -106,10 +106,20 @@ npx @playwright/mcp@latest --port 8931
 
 ## ツールグループの追加（opt-in）
 
-Adapted (not in the official docs): 公式は MCP クライアント設定の `args` に `--caps` を書く例のみを示す。以下はコマンドラインで起動する形。
+MCP クライアント設定の `args` に `--caps` を追加する。
 
-```sh
-npx @playwright/mcp@latest --caps=network,storage
+```json
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest",
+        "--caps=network,storage"
+      ]
+    }
+  }
+}
 ```
 
 ネットワークモックと storage 操作は既定では無効で、`--caps` で有効にする（`network` / `storage` / `devtools` / `testing` / `vision` / `pdf`）。

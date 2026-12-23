@@ -103,9 +103,11 @@ docker run -it --rm --ipc=host \
 
 Start a Playwright server in Docker and connect from the host:
 
+Adapted (not in the official docs): The port is published on 127.0.0.1 only, because the server has no authentication.
+
 ```bash
 # Start server
-docker run -p 3000:3000 --rm --init -it \
+docker run -p 127.0.0.1:3000:3000 --rm --init -it \
   --workdir /home/pwuser --user pwuser \
   mcr.microsoft.com/playwright:v1.66.1-noble \
   /bin/sh -c "npx -y playwright@1.66.1 run-server --port 3000 --host 0.0.0.0"
@@ -254,5 +256,6 @@ export default defineConfig({
 
 ## Notes
 
+- Adapted: the remote server example publishes the port as `-p 127.0.0.1:3000:3000` (the official docker.md uses `-p 3000:3000`) because the Playwright Server has no authentication.
 - Source: https://playwright.dev/docs/docker (microsoft/playwright v1.66.1 `docs/src/docker.md`)
 - Source: https://github.com/microsoft/playwright/blob/v1.66.1/utils/docker/publish_docker.sh

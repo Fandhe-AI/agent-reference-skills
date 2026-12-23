@@ -40,14 +40,16 @@ docker run -it --rm --ipc=host \
 
 ## Playwright リモートサーバーの起動（Docker）
 
+Adapted (not in the official docs): 認証の無いサーバーを外部へ公開しないよう、ポートは 127.0.0.1 のみに公開する。
+
 ```sh
-docker run -p 3000:3000 --rm --init -it \
+docker run -p 127.0.0.1:3000:3000 --rm --init -it \
   --workdir /home/pwuser --user pwuser \
   mcr.microsoft.com/playwright:v1.66.1-noble \
   /bin/sh -c "npx -y playwright@1.66.1 run-server --port 3000 --host 0.0.0.0"
 ```
 
-> **警告**: Playwright Server に認証は無い。ポートへ到達できる相手はブラウザを完全に操作できる。同一ホストから使う場合は `-p 127.0.0.1:3000:3000` で公開し、それ以外はファイアウォール・プライベートネットワーク・認証プロキシで制限する。他のローカルユーザーにも接続させない場合は `--path /<secret>` を併用する（公式 docker.md v1.66.1）。
+> **警告**: Playwright Server に認証は無い。ポートへ到達できる相手はブラウザを完全に操作できる。例は同一ホストから使う前提でポートを `127.0.0.1` のみに公開する。ほかのホストから使う場合はファイアウォール・プライベートネットワーク・認証プロキシで制限する。他のローカルユーザーにも接続させない場合は `--path /<secret>` を併用する（公式 docker.md v1.66.1）。
 
 ## リモートサーバーへの接続
 
@@ -88,3 +90,7 @@ GUI なしの Linux 環境でヘッドモードのテストを実行する際に
 ```sh
 npx playwright test --only-changed=origin/$GITHUB_BASE_REF
 ```
+
+## Notes
+
+- Adapted: the remote server example publishes the port as `-p 127.0.0.1:3000:3000` (the official docker.md uses `-p 3000:3000`) because the Playwright Server has no authentication.
