@@ -28,6 +28,15 @@ val jobInfo = JobInfo.Builder(
 ```
 
 ```kotlin
+private fun scheduleDownloadUIDTJob(context: Context) {
+    // build jobInfo.
+    val jobScheduler: JobScheduler =
+        context.getSystemService(Context.JOB_SCHEDULER_SERVICE) as JobScheduler
+    jobScheduler.schedule(jobInfo)
+}
+```
+
+```kotlin
 class CustomTransferService : JobService() {
     private val scope = CoroutineScope(Dispatchers.IO)
 

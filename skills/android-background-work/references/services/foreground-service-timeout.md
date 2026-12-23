@@ -1,6 +1,6 @@
 # Foreground service time limits (Android 15+)
 
-For apps targeting Android 15 (API 35) or higher, `dataSync`, `mediaProcessing`, and `shortService` foreground services are subject to running-time limits while the app is in the background.
+For apps targeting Android 15 (API 35) or higher, `dataSync` and `mediaProcessing` foreground services are subject to running-time limits while the app is in the background. `shortService` has separate, more restrictive limits (see [foregroundServiceType](./foreground-service-types.md)).
 
 ## Signature / Usage
 
