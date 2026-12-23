@@ -134,14 +134,14 @@ skills/aws-networking/
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`arc-region-switch` 2022-07-26・`arc-zonal-shift` 2022-10-30・`cloudfront-keyvaluestore` 2022-07-26・`cloudfront` 2020-05-31・`direct-connect` 2012-10-25・`global-accelerator` 2018-08-08・`interconnect` 2022-07-26・`internetmonitor` 2021-06-03・`network-firewall` 2020-11-12・`networkflowmonitor` 2023-04-19・`networkmanager` 2019-07-05・`networkmonitor` 2023-08-01・`route-53-domains` 2014-05-15・`route-53` 2013-04-01・`route53-recovery-cluster` 2019-12-02・`route53-recovery-control-config` 2020-11-02・`route53-recovery-readiness` 2019-12-02・`route53globalresolver` 2022-09-27・`route53profiles` 2018-05-10・`route53resolver` 2018-04-01・`servicediscovery` 2017-03-14・`vpc-lattice` 2022-11-30）
 - IAM アクション・リソース型・condition key（`references/iam-actions/`）と operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
-- IAM ポリシー例（`cloudfront.md`・`directconnect.md`・`interconnect.md`・`network-firewall.md`・`networkmanager.md`・`route53.md`・`servicediscovery.md`・`verified-access.md`・`vpc-lattice-svcs.md`）: 各ページの Notes の `Source:` 行にある AWS ガイドのページ、取得 2026-12-01（`route53.md` の Amazon Route 53 Developer Guide のみ 2026-12-15）（MIT-0）。cloudfront は Amazon CloudFront Developer Guide `https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/security_iam_id-based-policy-examples.html`
+- IAM ポリシー例（`cloudfront-keyvaluestore.md`・`network-security-director.md`・`networkmanager-chat.md`・`vpce.md` 以外の 23 ページ。`networkflowmonitor.md` は VPC エンドポイントポリシー）: 各ページの Notes の `Source:` 行にある AWS ガイドのページ、取得日はページごと（2026-12-01・2026-12-15・2026-12-24）（MIT-0）。cloudfront は Amazon CloudFront Developer Guide `https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/security_iam_id-based-policy-examples.html`
 - boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `<model>/<version>/service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）に載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行と `references/iam-actions/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例等）は MIT-0（`docs.aws.amazon.com` のコードを収録する追加時に適用。現在は 9 ページのポリシー例が該当し、他の 18 ページの Notes は No policy example）
+- AWS ドキュメントのコード（ポリシー例等）は MIT-0（`docs.aws.amazon.com` のコードを収録する追加時に適用。現在は 23 ページのポリシー例が該当し、他の 4 ページは `## Notes` に例が無い理由を記載）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
