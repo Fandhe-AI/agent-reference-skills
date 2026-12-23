@@ -24,20 +24,25 @@ Excerpt of the official capability table (Image Input / Object Generation / Tool
 
 | Provider | Model | Image Input | Object Generation | Tool Usage | Tool Streaming |
 | --- | --- | --- | --- | --- | --- |
+| OpenAI | `gpt-6.3-astra` | yes | yes | yes | yes |
 | OpenAI | `gpt-6.2-astra` | yes | yes | yes | yes |
 | OpenAI | `gpt-6.2-sol` | yes | yes | yes | yes |
 | OpenAI | `gpt-6-astra` | yes | yes | yes | yes |
 | OpenAI | `gpt-6.1-terra` | yes | yes | yes | yes |
 | OpenAI | `gpt-5.5` | yes | yes | yes | yes |
 | OpenAI | `gpt-4o` | yes | yes | yes | yes |
+| Anthropic | `claude-opus-5-6` | yes | yes | yes | yes |
 | Anthropic | `claude-opus-5-5` | yes | yes | yes | yes |
+| Anthropic | `claude-sonnet-5-6` | yes | yes | yes | yes |
 | Anthropic | `claude-sonnet-5-5` | yes | yes | yes | yes |
 | Anthropic | `claude-haiku-5-5` | yes | yes | yes | yes |
 | Anthropic | `claude-fable-5-2` | yes | yes | yes | yes |
+| Google | `gemini-helium` | yes | yes | yes | yes |
 | Google | `gemini-4-neon` | yes | yes | yes | yes |
 | Google | `gemini-4-hydrogen` | yes | yes | yes | yes |
 | Google | `gemini-3.8-flash` | yes | yes | yes | yes |
 | Google | `gemini-2.5-pro` | yes | yes | yes | yes |
+| Google Vertex | `gemini-helium` | yes | yes | yes | yes |
 | Google Vertex | `gemini-4-neon` | yes | yes | yes | yes |
 | Google Vertex | `gemini-4-hydrogen` | yes | yes | yes | yes |
 | Google Vertex | `gemini-3.8-flash` | yes | yes | yes | yes |
@@ -55,11 +60,13 @@ The full page also lists xAI Grok, Moonshot AI, Alibaba, Cerebras, Hugging Face,
 ## Notes
 
 - First-party provider pages listed in the site's provider cards but not covered by this skill's references: xAI, Azure, Groq, Mistral, Google Vertex, Cohere, DeepSeek, and others (only AI Gateway, OpenAI, Anthropic, Google, Amazon Bedrock and OpenAI-compatible are recorded here).
+- New first-party provider pages at ai@7.1.19, not covered by this skill: Inworld (`@ai-sdk/inworld`, speech and transcription; https://ai-sdk.dev/providers/ai-sdk-providers/inworld) and Meta (`@ai-sdk/meta`, Muse models through the Meta Model API; https://ai-sdk.dev/providers/ai-sdk-providers/meta). New community providers: deAPI (`@deapi/ai-sdk-provider`; https://ai-sdk.dev/providers/community-providers/deapi) and Membase (`@membaseai/vercel-ai-sdk`; https://ai-sdk.dev/providers/community-providers/membase).
 - Community providers are created with the Language Model Specification (see `custom-providers` in the community section of the official site).
 - Provider packages here are AI SDK adapters; the underlying provider APIs are covered by openai-api-core, anthropic-api-core and other provider-specific skills.
 
-- Source: https://ai-sdk.dev/providers/ai-sdk-providers (ai@7.1.4, retrieved 2026-12-10)
+- Source: https://ai-sdk.dev/providers/ai-sdk-providers (ai@7.1.19, retrieved 2026-12-24)
 - Capability table update (ai@7.1.4): the xAI `grok-4`, `grok-3` and `grok-3-mini` rows now show Image Input as supported; the Cohere `command-r-plus` and `command-r` rows are renamed `command-r-plus-08-2024` and `command-r-08-2024`.
+- Capability table update (ai@7.1.19): adds the `gpt-6.3-astra`, `claude-opus-5-6`, `claude-sonnet-5-6` and `gemini-helium` (Google and Google Vertex) rows; the xAI `grok-4-fast-reasoning` and `grok-3` rows are gone.
 
 ## Related
 
