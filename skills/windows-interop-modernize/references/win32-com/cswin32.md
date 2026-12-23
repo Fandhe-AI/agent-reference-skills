@@ -61,7 +61,8 @@ static bool PathExists(CoTaskMemFreePWSTRSafeHandle path)
 - Generates bindings only at compile time; adds no extra runtime assembly dependency.
 - Produces developer-friendly overloads (e.g. `SafeHandle`-returning variants) in addition to raw P/Invoke signatures.
 - Complements, rather than replaces, `windows-rs` in Rust codebases — CsWin32 is C#/.NET only.
-- Prerequisites: the .NET 8 SDK or Visual Studio 2022 Update 14 (16.14).
+- Prerequisites: the .NET 8 SDK or Visual Studio 2022 Update 14 (17.14).
+- Corrected from the official docs: the source page writes "Update 14 (16.14)", but Visual Studio 2022 is the 17.x version line (16.x is Visual Studio 2019), so Update 14 is 17.14.
 - The lifetime analyzer reports errors for misuse of leases (`PInvoke015`), for `DangerousValue` or a lease's `Value` without a visible scope (`PInvoke016`), for letting a raw resource escape that scope (`PInvoke017`), and for releasing an owned resource directly (`PInvoke018`). It does not track every alias or control-flow path.
 - With `PublishAot`, `DisableRuntimeMarshalling`, or `PublishTrimmed`, either set `CsWin32RunAsBuildTask` to `true` (setting `DisableRuntimeMarshalling` to `true` as well is strongly recommended) or set `allowMarshaling` to `false`.
 - Source: https://github.com/microsoft/CsWin32/blob/v0.3.382/docfx/docs/getting-started.md (fetched 2026-12-23)
