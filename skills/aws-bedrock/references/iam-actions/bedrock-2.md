@@ -10,10 +10,81 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 
 ## Options / Props
 
-### Resource types (continued)
+### Actions (continued)
+
+| Action | Description | Access level | Resource types (*required) | Condition keys |
+|---|---|---|---|---|
+| `bedrock:UpdateAutomatedReasoningPolicyTestCase` | Grants permission to update a test case for automated reasoning policy | Write | automated-reasoning-policy\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateBlueprint` | Grants permission to update a blueprint for data automation | Write | blueprint\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateCustomModelDeployment` | Grants permission to update an existing custom model deployment with a new custom model | Write | custom-model\*, custom-model-deployment\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateDataAutomationLibrary` | Grants permission to update a Data Automation Library | Write | data-automation-library\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateDataAutomationProject` | Grants permission to update a data automation project | Write | blueprint, data-automation-project\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateDataSource` | Grants permission to update a data source | Write | knowledge-base\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateFlow` | Grants permission to update a prompt flow | Write | flow\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateFlowAlias` | Grants permission to update the configuration of an alias of a prompt flow | Write | flow-alias\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateGuardrail` | Grants permission to update a guardrail | Write | automated-reasoning-policy, automated-reasoning-policy-version, guardrail\*, guardrail-profile | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateKnowledgeBase` | Grants permission to update a knowledge base | Write | knowledge-base\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateMarketplaceModelEndpoint` | Grants permission to update a marketplace model endpoint | Write | bedrock-marketplace-model-endpoint\* | not listed |
+| `bedrock:UpdateProject` | Grants permission to update a Bedrock project | Write | project\* | `aws:ResourceTag/${TagKey}`, `bedrock:DataRetentionMode` |
+| `bedrock:UpdatePrompt` | Grants permission to update a prompt | Write | prompt\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateProvisionedModelThroughput` | Grants permission to update a provisioned model throughput that you created earlier | Write | custom-model\*, foundation-model\*, provisioned-model\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateRetrievalInstruction` | Grants permission to update a retrieval instruction | Write | retrieval-instruction\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateSession` | Grants permission to update an existing session | Write | session\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateSmartRouter` | Grants permission to update a Bedrock smart router | Write | application-inference-profile\*, foundation-model\*, inference-profile\*, smart-router\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:ValidateFlowDefinition` | Grants permission to validate prompt flow definitions | Read | not listed | not listed |
+| `bedrock:AllowVendedLogDeliveryForResource` | Grants permission to configure vended log delivery for a knowledge base or project | Permissions management, Write | knowledge-base, project | `aws:ResourceTag/${TagKey}` |
+| `bedrock:AssociateThirdPartyKnowledgeBase` | Grants permission to use 3rd party platform to store knowledge data | Write | not listed | `bedrock:ThirdPartyKnowledgeBaseCredentialsSecretArn` |
+| `bedrock:DeleteResourcePolicy` | Deletes a previously created Bedrock resource policy | Write | custom-model, guardrail, guardrail-profile, knowledge-base | `aws:ResourceTag/${TagKey}` |
+| `bedrock:GetBlueprintRecommendation` | Grants permission to retrieve blueprint recommendation | Read | not listed | not listed |
+| `bedrock:GetResourcePolicy` | Gets the resource policy document for a Bedrock resource | Read | custom-model, guardrail, guardrail-profile, knowledge-base | `aws:ResourceTag/${TagKey}` |
+| `bedrock:InvokeAutomatedReasoningPolicy` | Grants permission to invoke an Automated Reasoning policy | Read | automated-reasoning-policy\*, automated-reasoning-policy-version\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:InvokeBlueprintRecommendationAsync` | Grants permission to invoke blueprint recommendations asynchronously | Write | data-automation-profile\* | not listed |
+| `bedrock:InvokeBuilder` | Grants permission to use the conversational builder which aids in building supported bedrock resources | Write | not listed | not listed |
+| `bedrock:PutResourcePolicy` | Adds a resource policy for a Bedrock resource | Write | custom-model, guardrail, guardrail-profile, knowledge-base | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
+| `bedrock:RenderPrompt` | Grants permission to render an existing prompt or its version | Read | prompt\*, prompt-version\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:SelectModel` | Grants permission to select a foundation model for a request using the specified Bedrock smart router | Read | smart-router\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:SendKnowledgeBaseEntities` | Grants permission to send entities from a knowledge base to AWS services like Context | Write | knowledge-base\* | `aws:ResourceTag/${TagKey}` |
+
+### Resource types
 
 | Resource type | ARN | Condition keys |
 |---|---|---|
+| `advanced-prompt-optimization-job` | `arn:${Partition}:bedrock:${Region}:${Account}:advanced-prompt-optimization-job/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
+| `agent` | `arn:${Partition}:bedrock:${Region}:${Account}:agent/${AgentId}` | `aws:ResourceTag/${TagKey}` |
+| `agent-alias` | `arn:${Partition}:bedrock:${Region}:${Account}:agent-alias/${AgentId}/${AgentAliasId}` | `aws:ResourceTag/${TagKey}` |
+| `agentcore-gateway` | `arn:${Partition}:bedrock-agentcore:${Region}:${Account}:gateway/${GatewayId}` | not listed |
+| `agentcore-runtime` | `arn:${Partition}:bedrock-agentcore:${Region}:${Account}:runtime/${RuntimeId}` | not listed |
+| `anthropic-agent` | `arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-agent/${AgentId}` | `aws:ResourceTag/${TagKey}` |
+| `anthropic-encryption-configuration` | `arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-encryption-configuration/default` | not listed |
+| `anthropic-memory-store` | `arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-memory-store/${MemoryStoreId}` | `aws:ResourceTag/${TagKey}` |
+| `anthropic-self-hosted` | `arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-self-hosted` | not listed |
+| `anthropic-session` | `arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-session/${SessionId}` | `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsCreatorRoleArn` |
+| `application-inference-profile` | `arn:${Partition}:bedrock:${Region}:${Account}:application-inference-profile/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
+| `async-invoke` | `arn:${Partition}:bedrock:${Region}:${Account}:async-invoke/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
+| `automated-reasoning-policy` | `arn:${Partition}:bedrock:${Region}:${Account}:automated-reasoning-policy/${AutomatedReasoningPolicyId}` | `aws:ResourceTag/${TagKey}` |
+| `automated-reasoning-policy-version` | `arn:${Partition}:bedrock:${Region}:${Account}:automated-reasoning-policy/${AutomatedReasoningPolicyId}:${AutomatedReasoningPolicyVersion}` | `aws:ResourceTag/${TagKey}` |
+| `bedrock-marketplace-model-endpoint` | `arn:${Partition}:bedrock:${Region}:${Account}:marketplace/model-endpoint/all-access` | not listed |
+| `blueprint` | `arn:${Partition}:bedrock:${Region}:${Account}:blueprint/${BlueprintId}` | `aws:ResourceTag/${TagKey}` |
+| `blueprint-optimization-invocation` | `arn:${Partition}:bedrock:${Region}:${Account}:blueprint-optimization-invocation/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
+| `custom-model` | `arn:${Partition}:bedrock:${Region}:${Account}:custom-model/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
+| `custom-model-deployment` | `arn:${Partition}:bedrock:${Region}:${Account}:custom-model-deployment/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
+| `data-automation-invocation-job` | `arn:${Partition}:bedrock:${Region}:${Account}:data-automation-invocation/${JobId}` | `aws:ResourceTag/${TagKey}` |
+| `data-automation-library` | `arn:${Partition}:bedrock:${Region}:${Account}:data-automation-library/${DataAutomationLibraryId}` | `aws:ResourceTag/${TagKey}` |
+| `data-automation-library-ingestion-job` | `arn:${Partition}:bedrock:${Region}:${Account}:data-automation-library-ingestion-job/${IngestionJobId}` | `aws:ResourceTag/${TagKey}` |
+| `data-automation-profile` | `arn:${Partition}:bedrock:${Region}:${Account}:data-automation-profile/${ProfileId}` | not listed |
+| `data-automation-project` | `arn:${Partition}:bedrock:${Region}:${Account}:data-automation-project/${ProjectId}` | `aws:ResourceTag/${TagKey}` |
+| `default-prompt-router` | `arn:${Partition}:bedrock:${Region}:${Account}:default-prompt-router/${ResourceId}` | not listed |
+| `evaluation-job` | `arn:${Partition}:bedrock:${Region}:${Account}:evaluation-job/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
+| `flow` | `arn:${Partition}:bedrock:${Region}:${Account}:flow/${FlowId}` | `aws:ResourceTag/${TagKey}` |
+| `flow-alias` | `arn:${Partition}:bedrock:${Region}:${Account}:flow/${FlowId}/alias/${FlowAliasId}` | `aws:ResourceTag/${TagKey}` |
+| `flow-execution` | `arn:${Partition}:bedrock:${Region}:${Account}:flow/${FlowId}/alias/${FlowAliasId}/execution/${FlowExecutionId}` | not listed |
+| `foundation-model` | `arn:${Partition}:bedrock:${Region}::foundation-model/${ResourceId}` | not listed |
+| `guardrail` | `arn:${Partition}:bedrock:${Region}:${Account}:guardrail/${GuardrailId}` | `aws:ResourceTag/${TagKey}` |
+| `guardrail-profile` | `arn:${Partition}:bedrock:${Region}:${Account}:guardrail-profile/${ResourceId}` | not listed |
+| `imported-model` | `arn:${Partition}:bedrock:${Region}:${Account}:imported-model/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
+| `inference-profile` | `arn:${Partition}:bedrock:${Region}:${Account}:inference-profile/${ResourceId}` | not listed |
+| `knowledge-base` | `arn:${Partition}:bedrock:${Region}:${Account}:knowledge-base/${KnowledgeBaseId}` | `aws:ResourceTag/${TagKey}` |
+| `model-copy-job` | `arn:${Partition}:bedrock:${Region}:${Account}:model-copy-job/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
 | `model-customization-job` | `arn:${Partition}:bedrock:${Region}:${Account}:model-customization-job/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
 | `model-evaluation-job` | `arn:${Partition}:bedrock:${Region}:${Account}:model-evaluation-job/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
 | `model-import-job` | `arn:${Partition}:bedrock:${Region}:${Account}:model-import-job/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
@@ -24,7 +95,9 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `prompt-version` | `arn:${Partition}:bedrock:${Region}:${Account}:prompt/${PromptId}:${PromptVersion}` | `aws:ResourceTag/${TagKey}` |
 | `provisioned-model` | `arn:${Partition}:bedrock:${Region}:${Account}:provisioned-model/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
 | `retrieval-instruction` | `arn:${Partition}:bedrock:${Region}:${Account}:retrieval-instruction/${RetrievalInstructionId}` | `aws:ResourceTag/${TagKey}` |
+| `s3-object` | `arn:${Partition}:s3:::${BucketName}/${ObjectName}` | not listed |
 | `session` | `arn:${Partition}:bedrock:${Region}:${Account}:session/${SessionId}` | `aws:ResourceTag/${TagKey}` |
+| `smart-router` | `arn:${Partition}:bedrock:${Region}:${Account}:smart-router/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
 | `system-tool` | `arn:${Partition}:bedrock::${Account}:system-tool/${ResourceId}` | not listed |
 | `trusted-access-program` | `arn:${Partition}:bedrock::aws:trusted-access-program/${ProgramId}` | not listed |
 
@@ -35,6 +108,13 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `aws:RequestTag/${TagKey}` | Filters access by creating requests based on the allowed set of values for each of the mandatory tags | String |
 | `aws:ResourceTag/${TagKey}` | Filters access by having actions based on the tag value associated with the resource | String |
 | `aws:TagKeys` | Filters access by creating requests based on the presence of mandatory tags in the request | ArrayOfString |
+| `bedrock:AnthropicAgentsCreatorRoleArn` | Filters access by the ARN of the IAM role that created the session, as aws:PrincipalArn names a role | ARN |
+| `bedrock:AnthropicAgentsOverrideMcpServers` | Filters access by whether a session request includes MCP servers for its agent, even null or an empty list | Bool |
+| `bedrock:AnthropicAgentsOverrideModel` | Filters access by whether a session create includes a model for its agent; the model itself is authorized as an inference-profile resource | Bool |
+| `bedrock:AnthropicAgentsOverrideSkills` | Filters access by whether a session request includes skills for its agent, even null or an empty list; always false on UpdateAnthropicSession, which cannot change skills | Bool |
+| `bedrock:AnthropicAgentsOverrideSystem` | Filters access by whether a session create includes a system prompt for its agent, even null or an empty prompt | Bool |
+| `bedrock:AnthropicAgentsOverrideTools` | Filters access by whether a session request includes tools for its agent, even null or an empty list | Bool |
+| `bedrock:AnthropicMemoryStoreAccess` | Filters access by the requested memory store attachment mode for CreateSession, ReadOnly or ReadWrite, evaluated separately for each store | String |
 | `bedrock:BearerTokenType` | Filters access by the Short-term or Long-term bearer tokens | String |
 | `bedrock:DataRetentionMode` | Filters access by the specified Data Retention Mode | String |
 | `bedrock:GuardrailIdentifier` | Filters access by the GuardrailIdentifier containing the GuardrailArn or the GuardrailArn:NumericVersion | ARN |
@@ -45,6 +125,7 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `bedrock:PromptRouterArn` | Filters access by the specified prompt router | ARN |
 | `bedrock:Provider` | Filters access by the provider of a trusted access program | String |
 | `bedrock:ServiceTier` | Filters access by the specified ServiceTier | String |
+| `bedrock:SmartRouterArn` | Filters access by the specified smart router | ARN |
 | `bedrock:ThirdPartyKnowledgeBaseCredentialsSecretArn` | Filters access by the secretArn containing the credentials of the third party platform | ARN |
 | `bedrock:TrustedAccessProgramOptIn` | Filters access by the requested trusted access program opt-in preference | String |
 
@@ -58,7 +139,7 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `CancelAutomatedReasoningPolicyBuildWorkflow` | `bedrock` | `bedrock:CancelAutomatedReasoningPolicyBuildWorkflow` |
 | `CreateAdvancedPromptOptimizationJob` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateAdvancedPromptOptimizationJob`, `bedrock:TagResource` |
 | `CreateAutomatedReasoningPolicy` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateAutomatedReasoningPolicy`, `bedrock:TagResource` |
-| `CreateAutomatedReasoningPolicyTestCase` | `bedrock` | `bedrock:CreateAutomatedReasoningPolicyTestCase` |
+| `CreateAutomatedReasoningPolicyTestCase` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateAutomatedReasoningPolicyTestCase` |
 | `CreateAutomatedReasoningPolicyVersion` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateAutomatedReasoningPolicyVersion`, `bedrock:TagResource` |
 | `CreateCustomModel` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateCustomModel`, `bedrock:TagResource`, `iam:PassRole` |
 | `CreateCustomModelDeployment` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:CreateCustomModelDeployment`, `bedrock:TagResource` |
@@ -121,11 +202,11 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `GetModelInvocationLoggingConfiguration` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetModelInvocationLoggingConfiguration` |
 | `GetOrganizationDataRetentionStorage` | `bedrock` | `bedrock:GetOrganizationDataRetentionStorage` |
 | `GetProject` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetProject` |
-| `GetProjectDataRetentionStorage` | `bedrock` | `bedrock:GetProjectDataRetentionStorage` |
+| `GetProjectDataRetentionStorage` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetProjectDataRetentionStorage` |
 | `GetPromptRouter` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetPromptRouter` |
 | `GetProvisionedModelThroughput` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetProvisionedModelThroughput` |
 | `GetResourcePolicy` | `bedrock` | `bedrock:GetResourcePolicy` |
-| `GetTrustedAccessProgram` | `bedrock` | `bedrock:GetTrustedAccessProgram` |
+| `GetTrustedAccessProgram` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:GetTrustedAccessProgram` |
 | `GetTrustedAccessProgramAccountEnrollment` | `bedrock` | `bedrock:GetTrustedAccessProgramAccountEnrollment` |
 | `GetTrustedAccessProgramOrganizationEnrollment` | `bedrock` | `bedrock:GetTrustedAccessProgramOrganizationEnrollment` |
 | `GetTrustedAccessProgramProjectEnrollment` | `bedrock` | `bedrock:GetTrustedAccessProgramProjectEnrollment` |
@@ -148,7 +229,7 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `ListModelCopyJobs` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListModelCopyJobs` |
 | `ListModelCustomizationJobs` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListModelCustomizationJobs` |
 | `ListModelImportJobs` | `bedrock` | `bedrock:ListModelImportJobs` |
-| `ListModelInvocationJobs` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListModelInvocationJobs` |
+| `ListModelInvocationJobs` | `bedrock` | `bedrock:ListModelInvocationJobs` |
 | `ListProjects` | `bedrock` | `bedrock:ListProjects` |
 | `ListPromptRouters` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListPromptRouters` |
 | `ListProvisionedModelThroughputs` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:ListProvisionedModelThroughputs` |
@@ -168,8 +249,8 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `RegisterMarketplaceModelEndpoint` | `bedrock` | `bedrock:RegisterMarketplaceModelEndpoint` |
 | `StartAutomatedReasoningPolicyBuildWorkflow` | `bedrock` | `bedrock:StartAutomatedReasoningPolicyBuildWorkflow` |
 | `StartAutomatedReasoningPolicyTestWorkflow` | `bedrock` | `bedrock:InvokeAutomatedReasoningPolicy`, `bedrock:StartAutomatedReasoningPolicyTestWorkflow` |
-| `StartTrustedAccessProgramAccountApplication` | `bedrock` | `bedrock:StartTrustedAccessProgramAccountApplication` |
-| `StartTrustedAccessProgramOrganizationApplication` | `bedrock` | `bedrock:StartTrustedAccessProgramOrganizationApplication` |
+| `StartTrustedAccessProgramAccountApplication` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:StartTrustedAccessProgramAccountApplication` |
+| `StartTrustedAccessProgramOrganizationApplication` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:StartTrustedAccessProgramOrganizationApplication` |
 | `StartTrustedAccessProgramProjectApplication` | `bedrock` | `bedrock:StartTrustedAccessProgramProjectApplication` |
 | `StopAdvancedPromptOptimizationJob` | `bedrock` | `bedrock:StopAdvancedPromptOptimizationJob` |
 | `StopEvaluationJob` | `bedrock` | `bedrock:StopEvaluationJob` |
@@ -183,6 +264,7 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `UpdateCustomModelDeployment` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:UpdateCustomModelDeployment` |
 | `UpdateGuardrail` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:UpdateGuardrail` |
 | `UpdateMarketplaceModelEndpoint` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:UpdateMarketplaceModelEndpoint`, `iam:PassRole` |
+| `UpdateProject` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:UpdateProject` |
 | `UpdateProvisionedModelThroughput` | `bedrock` | `bedrock:CallWithBearerToken`, `bedrock:UpdateProvisionedModelThroughput` |
 | `AssociateAgentCollaborator` | `bedrock-agent` | `bedrock:AssociateAgentCollaborator` |
 | `AssociateAgentKnowledgeBase` | `bedrock-agent` | `bedrock:AssociateAgentKnowledgeBase` |
@@ -348,11 +430,10 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" below. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" below. "not listed" means the documentation has no value.
 - No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `bedrock:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - Checked against the actions table: the "API operations defined by" entry of the reference lists same-named operations of several APIs under one item. For the rows of `DeleteResourcePolicy` (SDK client `bedrock-agent`), `GetResourcePolicy` (SDK client `bedrock-agent`), `PutResourcePolicy` (SDK client `bedrock-agent`), the entry lists actions whose own entries in the actions table link to an operation of another API. Those actions are left out of these rows, the other actions of the entry are kept, and actions whose entries in the actions table link to this API's operation are added (the same mapping as the API reference pages generated from the service models). "not listed" in these rows means that no action remains.
-- API operations without an entry: the "API operations defined by" section of the reference has 293 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 - Other parts of this prefix: [bedrock-1.md](bedrock-1.md).
 
 ## Related
