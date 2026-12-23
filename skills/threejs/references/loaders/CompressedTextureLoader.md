@@ -15,7 +15,7 @@ const texture = await loader.loadAsync( 'textures/compressed.dds' );
 
 | Method | Returns | Description |
 |--------|---------|-------------|
-| `load(url, onLoad, onProgress, onError)` | CompressedTexture | Load a compressed texture from URL |
+| `load(url, onLoad, onProgress, onError)` | CompressedTexture | Load a compressed texture. `url` is a path/URL or data URI, or an array of six URLs (one per cube face) for a compressed cube texture |
 | `loadAsync(url, onProgress)` | Promise\<CompressedTexture\> | Promise-based load |
 | `parse(buffer)` | TexData | Abstract. Parse raw binary data into mipmap/format descriptor |
 
@@ -29,6 +29,10 @@ const texture = await loader.loadAsync( 'textures/compressed.dds' );
 | `mipmaps` | Array | Array of `{data, width, height}` objects |
 | `mipmapCount` | number | Total number of mipmaps |
 | `isCubemap` | boolean | Whether the data represents a cubemap |
+
+## Notes
+
+- Source: https://threejs.org/docs/pages/CompressedTextureLoader.html (three.js r188, `src/loaders/CompressedTextureLoader.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

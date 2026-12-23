@@ -67,7 +67,7 @@ new Object3D()
 | `renderOrder` | number | `0` | Override draw order |
 | `frustumCulled` | boolean | `true` | Skip if outside view frustum |
 | `layers` | Layers | layer 0 | Layer membership |
-| `static` | boolean | `false` | Mark as static for optimization (WebGPURenderer): the object is not changed after the first render, including geometry and material settings |
+| `static` | boolean | `false` | Mark as static for optimization (WebGPURenderer): the object is not changed after the first render, including world transform, geometry, and material settings. Not implicitly applied to children |
 
 ### Metadata
 
@@ -86,8 +86,8 @@ new Object3D()
 | Name | Type | Default |
 |------|------|---------|
 | `Object3D.DEFAULT_UP` | Vector3 | `(0,1,0)` |
-| `Object3D.DEFAULT_MATRIX_AUTO_UPDATE` | boolean | `true` |
-| `Object3D.DEFAULT_MATRIX_WORLD_AUTO_UPDATE` | boolean | `true` |
+| `Object3D.DEFAULT_MATRIX_AUTO_UPDATE` (deprecated r188) | boolean | `true` |
+| `Object3D.DEFAULT_MATRIX_WORLD_AUTO_UPDATE` (deprecated r188) | boolean | `true` |
 
 ## Methods
 
@@ -134,7 +134,7 @@ worldToLocal(vector: Vector3): Vector3
 ```js
 updateMatrix()
 updateMatrixWorld(force?)
-updateWorldMatrix(updateParents, updateChildren, force)
+updateWorldMatrix(updateParents, updateChildren, force): boolean
 ```
 
 ### Dispose / Frustum Test
@@ -195,8 +195,10 @@ onAfterShadow(renderer, scene, camera, shadowCamera, geometry, depthMaterial, gr
 - `intersectsFrustum()` returns `true` by default (r187; it was an abstract method returning `undefined` before); renderable objects such as `Mesh`, `Line` and `Points` override it to use frustum culling.
 - `applyMatrix4()` honors `pivot` when decomposing the local matrix: `position` is derived so that the matrix maps the pivot to `position + pivot` (https://github.com/mrdoob/three.js/pull/34811).
 - The second parameter of `onBeforeRender` / `onAfterRender` is the scene (r187 JSDoc; it was documented as `object`).
-- Source: https://threejs.org/docs/pages/Object3D.html (three.js r187, `src/core/Object3D.js`; JSDoc from tag r187 / commit 7e89746)
+- Source: https://threejs.org/docs/pages/Object3D.html (three.js r188, `src/core/Object3D.js`; JSDoc from tag r188 / commit ef8cc64)
+- Since r188, `updateWorldMatrix()` returns whether the world matrix has changed.
 - Since r185, `updateWorldMatrix()` honors `matrixWorldNeedsUpdate`. When `matrixAutoUpdate = false` and `matrix` is updated directly, set `matrixWorldNeedsUpdate = true` (https://github.com/mrdoob/three.js/pull/33746).
+- Migration (r187 → r188): `Object3D.DEFAULT_MATRIX_AUTO_UPDATE` and `Object3D.DEFAULT_MATRIX_WORLD_AUTO_UPDATE` are deprecated. Set the `matrixAutoUpdate` and `matrixWorldAutoUpdate` properties per object instead (https://github.com/mrdoob/three.js/pull/35938).
 - `rotation` and `quaternion` are kept in sync automatically.
 - Use `Object3D.rotation`/`position`/`scale` for real-time transforms instead of `BufferGeometry.rotateX` etc., which bake transforms into vertex data.
 - Setting `matrixAutoUpdate = false` and calling `updateMatrix()` manually improves performance for static objects.

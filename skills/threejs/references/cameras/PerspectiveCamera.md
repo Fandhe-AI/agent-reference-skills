@@ -33,7 +33,7 @@ scene.add(camera);
 | `setFocalLength(focalLength)` | `void` | Sets `fov` from a focal length (based on `filmGauge`) |
 | `getFocalLength()` | `number` | Returns focal length computed from `fov` and `filmGauge` |
 | `getFilmWidth()` | `number` | Returns film width based on `filmGauge` and `aspect` |
-| `getFilmHeight()` | `number` | Returns film height based on `filmGauge` |
+| `getFilmHeight()` | `number` | Returns film height; equals `filmGauge` when `aspect` is less than or equal to one (portrait) |
 | `getViewBounds(distance, minTarget, maxTarget)` | `void` | Computes 2D bounds of the viewable rectangle at a given distance |
 | `getViewSize(distance, target)` | `Vector2` | Returns width and height of the viewable rectangle at a distance |
 | `setViewOffset(fullWidth, fullHeight, x, y, width, height)` | `void` | Sets a frustum offset for multi-window / multi-display setups |
@@ -43,6 +43,7 @@ scene.add(camera);
 
 - Call `updateProjectionMatrix()` after changing `fov`, `aspect`, `near`, or `far`.
 - When the canvas is resized, update `camera.aspect` and call `updateProjectionMatrix()`.
+- Source: https://threejs.org/docs/pages/PerspectiveCamera.html (three.js r188, `src/cameras/PerspectiveCamera.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

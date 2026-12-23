@@ -1,6 +1,6 @@
 # Fog
 
-Defines linear fog that grows denser with distance from the camera. Assigned to `Scene.fog`.
+Defines range fog that smoothly grows denser from no fog at `near` to full fog at `far`. Assigned to `Scene.fog`.
 
 ## Signature / Usage
 
@@ -15,7 +15,7 @@ scene.fog = new THREE.Fog(0xcccccc, 10, 15);
 |------|------|---------|-------------|
 | `color` | `Color \| number` | — | The fog color |
 | `near` | `number` | `1` | Distance from the camera at which fog begins |
-| `far` | `number` | `1000` | Distance from the camera at which fog is fully opaque |
+| `far` | `number` | `1000` | Distance at which fog reaches full density; objects farther away are rendered entirely in the fog color |
 | `name` | `string` | `''` | Optional name for the fog instance |
 | `isFog` | `boolean` (readonly) | `true` | Type-testing flag |
 
@@ -26,8 +26,9 @@ scene.fog = new THREE.Fog(0xcccccc, 10, 15);
 
 ## Notes
 
-- Fog density increases linearly between `near` and `far`.
+- Fog smoothly grows denser between `near` and `far`. The distance is measured as depth along the camera's view direction.
 - For faster density falloff, use `FogExp2` instead.
+- Source: https://threejs.org/docs/pages/Fog.html (three.js r188, `src/scenes/Fog.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

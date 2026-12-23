@@ -1,6 +1,6 @@
 # AmbientLightProbe
 
-**Removed in r157** (PR https://github.com/mrdoob/three.js/pull/26715, "Remove AmbientLightProbe, HemisphereLightProbe"). Kept here as a legacy page for code written against r156 or earlier; it does not exist in r186. Use [LightProbe](./LightProbe.md) with `LightProbeGenerator` instead.
+**Removed in r157** (PR https://github.com/mrdoob/three.js/pull/26715, "Remove AmbientLightProbe, HemisphereLightProbe"). Kept here as a legacy page for code written against r156 or earlier; it does not exist in r188. `LightProbe` and `LightProbeGenerator` are deprecated since r188 and have no effect, so use `Scene.environment` or a `LightProbeGrid` (see [LightProbe](./LightProbe.md)).
 
 A light probe variant that approximated uniform ambient indirect lighting using spherical harmonics, instead of emitting light directly. Extended [LightProbe](./LightProbe.md).
 
@@ -27,10 +27,10 @@ scene.add(lightProbe);
 
 ## Notes
 
-- Removed in r157 (https://github.com/mrdoob/three.js/pull/26715): the file exists at r156 and is gone at r157; it is also absent from the r186 docs index. Use `LightProbe` (set `.sh` directly or via `LightProbeGenerator`).
+- Removed in r157 (https://github.com/mrdoob/three.js/pull/26715): the file exists at r156 and is gone at r157; it is also absent from the r186 docs index. Since r188 `LightProbe` is deprecated too; use `Scene.environment` or a `LightProbeGrid` (https://github.com/mrdoob/three.js/pull/35615).
 - Does not emit light directly; provides indirect-lighting approximation via spherical harmonics.
-- Typically used alongside [LightProbeGenerator](https://threejs.org/docs/pages/LightProbeGenerator.html) to bake environment map lighting.
 - Unlike `AmbientLight`, position does not matter.
+- Source: `src/lights/AmbientLightProbe.js` at tag r156 (last release with the class); the deprecation of `LightProbe` is from `src/lights/LightProbe.js` at tag r188.
 
 ## Related
 

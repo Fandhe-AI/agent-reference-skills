@@ -26,7 +26,6 @@ class WorkgroupInfoNode extends Node {
 
 | Method | Returns | Description |
 |--------|---------|-------------|
-| `element(indexNode)` | `WorkgroupInfoElementNode` | Access elements via an index node |
 | `getElementType()` | `string` | Data type of the array buffer |
 | `getInputType(builder)` | `string` | Input type inferred from the scope |
 | `label(name)` | `WorkgroupInfoNode` | Sets the name (deprecated) |
@@ -39,7 +38,8 @@ class WorkgroupInfoNode extends Node {
 
 - WebGPU backend only.
 - `label()` is marked deprecated in the r186 docs; use `setName()`.
-- Source: https://threejs.org/docs/pages/WorkgroupInfoNode.html (three.js r186, `src/nodes/gpgpu/WorkgroupInfoNode.js`)
+- Source: https://threejs.org/docs/pages/WorkgroupInfoNode.html (three.js r188, `src/nodes/gpgpu/WorkgroupInfoNode.js`; JSDoc from tag r188 / commit ef8cc64)
+- Migration (r187 → r188): the class-specific `element()` override (and its element node type) was removed; element access with `element( index )` uses the common node mechanism (https://github.com/mrdoob/three.js/pull/35656).
 
 ## Related
 
