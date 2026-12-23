@@ -8,7 +8,7 @@ Tutorial that creates an HTTP function and a Cloud Firestore trigger, runs them 
 
 ## Signature / Usage
 ### Full sample
-Adapted (not in the official docs): `addmessage` rejects a missing, empty, or repeated `text` parameter with a 400 response.
+Adapted (not in the official docs): `addmessage` rejects a missing, empty, repeated, or oversized `text` parameter with a 400 response.
 ```javascript
 // The Cloud Functions for Firebase SDK to create Cloud Functions and triggers.
 const {logger} = require("firebase-functions");
@@ -21,6 +21,9 @@ const {getFirestore} = require("firebase-admin/firestore");
 
 initializeApp();
 
+// Example limit, far below the 1 MiB maximum size of a Firestore document.
+const MAX_TEXT_BYTES = 10000;
+
 // Take the text parameter passed to this HTTP endpoint and insert it into
 // Firestore under the path /messages/:documentId/original
 exports.addmessage = onRequest(async (req, res) => {
@@ -28,6 +31,10 @@ exports.addmessage = onRequest(async (req, res) => {
   const original = req.query.text;
   if (typeof original !== "string" || original.length === 0) {
     res.status(400).json({error: "Provide exactly one non-empty text parameter."});
+    return;
+  }
+  if (Buffer.byteLength(original, "utf8") > MAX_TEXT_BYTES) {
+    res.status(400).json({error: "The text parameter is too long."});
     return;
   }
   // Push the new message into Firestore using the Firebase Admin SDK.
@@ -143,7 +150,7 @@ In production, you may want to optimize function performance and control costs b
 - Corrected: the generated `package.json` example `"engines": {"node": "18"}` in the official text is shown here with `22`.
 - The sample exports `addmessage` and `makeuppercase`, while the URLs and log lines in the text say `addMessage` and `makeUppercase`. Function URLs follow the exported names, so use the names in your code.
 - The text under Deploy says the function redirects the browser to the Firebase console, but the `addmessage` sample does not redirect: it returns a JSON message with `res.json()`.
-- Adapted: the official `addmessage` sample stores `req.query.text` without checking it. The value is `undefined` when the parameter is missing and an array when it is repeated, which breaks the Firestore write or `toUpperCase()` in `makeuppercase`. The endpoint is also unauthenticated; add authorization and a length limit that suits your app before production use.
+- Adapted: the official `addmessage` sample stores `req.query.text` without checking it. The value is `undefined` when the parameter is missing and an array when it is repeated, which breaks the Firestore write or `toUpperCase()` in `makeuppercase`. The endpoint is also unauthenticated; add authorization and adjust the example `MAX_TEXT_BYTES` limit to your app before production use.
 - Console steps for creating a Firebase project are omitted.
 - Source: https://firebase.google.com/docs/functions/get-started (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
