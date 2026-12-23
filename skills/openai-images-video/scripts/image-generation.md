@@ -160,7 +160,7 @@ curl https://api.openai.com/v1/responses \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-6-astra",
+    "model": "gpt-6.3-astra",
     "input": "Generate an image of a gray tabby cat hugging an otter with an orange scarf.",
     "tools": [{"type": "image_generation", "model": "gpt-image-2.5-sunburst"}]
   }'
@@ -210,7 +210,7 @@ Generate via the Responses API `image_generation` tool (YAML body from a heredoc
 
 ```bash
 openai responses create \
-  --model gpt-6-astra \
+  --model gpt-6.3-astra \
   --raw-output \
   --transform 'output.#(type=="image_generation_call").result' <<'YAML' | base64 --decode > cat_and_otter.png
 tools:
@@ -218,3 +218,7 @@ tools:
 input: Generate an image of a gray tabby cat hugging an otter with an orange scarf.
 YAML
 ```
+
+## Notes
+
+- Updated 2026-12-23: the mainline model in the Responses API examples is `gpt-6.3-astra`, as in the current official guide https://developers.openai.com/api/docs/guides/tools-image-generation (`.md` twin retrieved 2026-12-23).

@@ -76,8 +76,9 @@ skills/openai-images-video/
 
 ## Notes
 
+- 2026-12-23 に画像生成ガイドの編集の継続（`previous_request_id`・ZDR の `encrypted_edit_state`）を追加し、Responses API の例の mainline モデルを `gpt-6.3-astra` にし、image-prompting の実行例を公式現行版（`gpt-image-2.5-sunburst`）にした（他の本文は再照合していない）
 - 出典は developers.openai.com/api/docs の Markdown twin（URL 末尾 `.md`、2026-10-16 取得、画像生成ガイド・image-prompting・changelog・deprecations は 2026-11-14 に再取得。サイトに版番号なし）。最新モデルは GPT Image 2.6（`gpt-image-2.6-sunburst` / `gpt-image-2.6-flare`、changelog 2026-11-04。`complexity`・SVG / GIF 出力・markup 編集は Images API。公式の例とコスト表は 2.5 のまま）。2.5 は `gpt-image-2.5-sunburst-2026-09-08` / `gpt-image-2.5-flare-2026-09-08`（changelog 2026-09-08）
-- GPT Image 旧モデルの終了予定（deprecations、2026-11-14 時点）: `gpt-image-1` は 2026-10-23 に終了済み（代替は 2.5）、`gpt-image-1-mini` / `gpt-image-1.5` / `chatgpt-image-latest` は 2026-12-01、`gpt-image-2` は 2027-02-10。後者 3 群の代替は `gpt-image-2.6-sunburst` / `gpt-image-2.6-flare`。`/v1/images/variations` は retired
+- GPT Image 旧モデルの終了予定（deprecations、2026-11-14 時点）: `gpt-image-1` は 2026-10-23 に終了済み（代替は 2.5）、`gpt-image-1-mini` / `gpt-image-1.5` / `chatgpt-image-latest` は終了予定日 2026-12-01 を経過、`gpt-image-2` は 2027-02-10。後者 3 群の代替は `gpt-image-2.6-sunburst` / `gpt-image-2.6-flare`。`/v1/images/variations` は retired
 - Sora 2 / Videos API は 2026-09-24 に終了済み。`references/video/`・video 系 samples / scripts は履歴参照のみ
 - vision fine-tuning の一般的な SFT / DPO / RFT は `openai-evals-tuning` が担当する
 - Responses API の基本的な呼び出し形（入出力・ストリーミング・ツール呼び出しの共通仕様）は `openai-api-core` が担当する
