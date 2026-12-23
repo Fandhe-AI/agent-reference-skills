@@ -2,15 +2,6 @@
 
 Zero Data Retention with Private Safety Processing (ZDR with PSP) enables offline, automated safety review without OpenAI retaining customer prompts or responses. Encrypted safety records live in customer-controlled storage (AWS S3, Azure Blob, Google Cloud Storage, or Oracle Cloud Infrastructure (OCI) Object Storage) connected per project.
 
-## Models that require PSP
-
-If your project uses Zero Data Retention or Modified Abuse Monitoring, set up PSP before using these models (projects with standard data retention do not need it):
-
-| Model | Model ID |
-|---|---|
-| GPT-6 Cyber | `gpt-6-cyber` |
-| GPT-6.2 Cyber | `gpt-6.2-cyber` |
-
 ## Signature / Usage
 
 Register external storage with the Management API (organization Admin API key), then validate it. Set the project's base retention policy first (`zero_data_retention` or `modified_abuse_monitoring`); the selected policy stays active after PSP is enabled:
@@ -74,6 +65,15 @@ curl --fail-with-body -sS -X POST \
 ```
 
 ## Options / Props
+
+### Models that require PSP
+
+Projects using Zero Data Retention or Modified Abuse Monitoring set up PSP before using these models.
+
+| Model | Model ID |
+|---|---|
+| GPT-6 Cyber | `gpt-6-cyber` |
+| GPT-6.2 Cyber | `gpt-6.2-cyber` |
 
 `provider` object fields by `type`:
 
