@@ -650,6 +650,8 @@ destination の更新（`POST /v1/organizations/telemetry_destinations/{id}`）�
 
 beta ヘッダー `anthropic-beta: webhooks-2026-10-07` が全リクエストで必要（無いと 404。組織で機能が有効になるまでも 404。HIPAA readiness 有効の組織では利用不可）。Admin API key、`org:admin` スコープの OAuth bearer token、または組織スコープの個人・サービスアカウントキーで呼ぶ。
 
+Adapted (not in the official docs): 認証ヘッダーを公式例の `Authorization: Bearer $ANTHROPIC_API_KEY` から `x-api-key: $ANTHROPIC_ADMIN_KEY` に置き換えた。
+
 ```bash
 curl https://api.anthropic.com/v1/organizations/webhooks \
     -H 'anthropic-version: 2026-10-21' \
@@ -658,6 +660,8 @@ curl https://api.anthropic.com/v1/organizations/webhooks \
 ```
 
 ## Webhooks: endpoint の作成
+
+Adapted (not in the official docs): 認証ヘッダーを公式例の `Authorization: Bearer $ANTHROPIC_API_KEY` から `x-api-key: $ANTHROPIC_ADMIN_KEY` に置き換えた。
 
 ```bash
 curl https://api.anthropic.com/v1/organizations/webhooks \
@@ -720,6 +724,8 @@ endpoint の更新（`POST /v1/organizations/webhooks/{id}`）の curl は、公
 
 Enterprise Admin API key が必要（`GET` は `read:claude_tag`、`POST` / `DELETE` は `write:claude_tag` スコープ。Claude Console で作成したキーは使えない）。beta ヘッダー `anthropic-beta: experimental-claude-tag-2026-10-21` が必要。
 
+Adapted (not in the official docs): 認証ヘッダーを公式例の `Authorization: Bearer $ANTHROPIC_API_KEY` から `x-api-key: $ANTHROPIC_ADMIN_KEY` に置き換えた。
+
 ```bash
 curl https://api.anthropic.com/v1/organizations/claude_tag/slack_workspaces \
     -H 'anthropic-version: 2026-10-21' \
@@ -749,6 +755,8 @@ curl "https://api.anthropic.com/v1/organizations/claude_tag/slack_workspaces/${I
 
 `slack_workspace_id`（Slack 自身の workspace ID）が必須。
 
+Adapted (not in the official docs): 認証ヘッダーを公式例の `Authorization: Bearer $ANTHROPIC_API_KEY` から `x-api-key: $ANTHROPIC_ADMIN_KEY` に置き換えた。
+
 ```bash
 curl -G https://api.anthropic.com/v1/organizations/claude_tag/slack_channels \
     -H 'anthropic-version: 2026-10-21' \
@@ -758,6 +766,8 @@ curl -G https://api.anthropic.com/v1/organizations/claude_tag/slack_channels \
 ```
 
 ## Claude Tag: Slack channel のセットアップ
+
+Adapted (not in the official docs): 認証ヘッダーを公式例の `Authorization: Bearer $ANTHROPIC_API_KEY` から `x-api-key: $ANTHROPIC_ADMIN_KEY` に置き換えた。
 
 ```bash
 curl https://api.anthropic.com/v1/organizations/claude_tag/slack_channels \

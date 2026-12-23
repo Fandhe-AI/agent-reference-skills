@@ -27,7 +27,7 @@ Workload Identity Federation (WIF) による長期キー不要の認証、Usage 
 - `user-profiles` のサブページ、`microsoft-foundry-data-handling`、`compliance-security-posture/attestation-retention`
 - EFS の `setup-*`・`external-storage*`・`flagged-cases`・`safety-case-files`・`platforms-*` の詳細
 - 未収録エンドポイント: connectors / connector_requests / connector_request_blocks（11）、external_storage（3）、providers/google の data_controls（2）。`claude_code/managed_settings`（8）は `anthropic-claude-code-admin` の担当
-- curl 例が `anthropic-version: 2023-06-01` のまま（公式の現行例は `2026-10-21`）のエンドポイントページ（users / invites / workspaces / service-accounts / federation-* / external-keys / mcp-tunnels / organizations / cost-report / usage-report / spend-limits / compliance-settings 等）
+- curl 例が `anthropic-version: 2023-06-01` のまま（公式の現行例は `2026-10-21`）のエンドポイントページ（users / invites / service-accounts / federation-* / external-keys / mcp-tunnels / organizations / cost-report / usage-report / spend-limits / compliance-settings 等）
 - 差分が小さく未追従: wif-*、azure 以外の cmek-* の詳細、ip-allowlist*、organization-webhooks、spend-limits-api、usage-cost-api、user-profiles-verification-portal、data-residency
 
 Messages API 本体は `anthropic-api-core`、Managed Agents は `anthropic-managed-agents`、Claude Code の組織管理
@@ -120,7 +120,6 @@ skills/anthropic-admin-platform/
       security-posture-roles.md
       security-posture-refused-saves.md
       efs-overview.md
-      efs-platforms.md
       efs-customer-owned-storage.md
       efs-customer-managed-keys.md
       efs-safety-cases-api.md

@@ -57,7 +57,8 @@ Channel object (response):
     "instructions": "Answer in the language of the question.",
     "model": null,
     "environment_id": null,
-    "guest_policy": null
+    "guest_policy": null,
+    "reply_mode": null
   },
   "sources": {
     "enabled": null,
@@ -69,7 +70,8 @@ Channel object (response):
     ],
     "model": null,
     "environment_id": null,
-    "guest_policy": null
+    "guest_policy": null,
+    "reply_mode": null
   },
   "created_at": "2026-10-19T16:20:05Z",
   "updated_at": "2026-10-19T16:20:05Z"

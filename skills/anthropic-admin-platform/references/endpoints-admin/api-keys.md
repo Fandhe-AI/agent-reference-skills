@@ -26,6 +26,8 @@ curl https://api.anthropic.com/v1/organizations/api_keys \
 |------|------|-------------|
 | after_id / before_id | optional string | Pagination cursors |
 | created_by_user_id | optional string | Filter by creator User ID |
+| key_types[] | optional array of `"legacy_admin"` \| `"legacy_workspace"` \| `"service_account"` \| `"user"` | Filter by key type; Admin API keys are listed only if you ask for them |
+| principal_ids[] | optional array of string | Filter by the user or service account the key acts as; an empty value matches keys that act as neither |
 | limit | optional number | Default `20`, range `1`-`1000` |
 | status | optional `"active"` \| `"archived"` \| `"expired"` \| `"inactive"` | Filter by status |
 | workspace_id | optional string | Filter by Workspace ID |
@@ -47,7 +49,8 @@ curl https://api.anthropic.com/v1/organizations/api_keys \
 | expires_at | string | RFC 3339 expiry datetime, or null if never |
 | name | string | Name of the API key |
 | partial_key_hint | string | Partially redacted key hint |
-| principal | object `{ id, type: "service_account" \| "user" }` | Principal the key acts as, or null if unbound |
+| key_type | `"legacy_admin"` \| `"legacy_workspace"` \| `"service_account"` \| `"user"` | `user` / `service_account` keys act as the `principal`; `legacy_workspace` has a Workspace and no `principal`; `legacy_admin` is an Admin API key with neither |
+| principal | object or null | Principal the key acts as: `{ type: "user_actor", user_id }` or `{ type: "service_account_actor", service_account_id }`; null if unbound |
 | status | `"active"` \| `"archived"` \| `"expired"` \| `"inactive"` | Status of the API key |
 | type | `"api_key"` | Object type |
 | scope | object | `APIKeyOrganizationScope` (`type: "organization"`, no workspace) or `APIKeyWorkspaceScope` (`workspace_id` of the key's workspace, default workspace included) |
@@ -58,7 +61,7 @@ curl https://api.anthropic.com/v1/organizations/api_keys \
 - Requires an Admin API key (`sk-ant-admin...`); intended for programmatic key management, never returns the secret value. To view/create your own keys use the Console (`platform.claude.com/settings/keys`).
 - Errors (`error.details.error_code`): `org_api_key_limit_exceeded` (400) and `workspace_api_key_limit_exceeded` (400) when the organization or workspace has reached its limit of active API keys; `api_key_requester_unconfirmed` (403; the API could not confirm the request came from your organization and refused an API-key change, so it is safe to resend the same request; if it persists, contact Anthropic support with the `request_id`); `sandbox_egress_restricted` (403; the request came from a Claude sandbox with restricted network access, send it from outside or from a sandbox with unrestricted network access).
 - Version `2026-10-21`: API keys no longer return `workspace_id`; use `scope.workspace_id`. The `workspace_id` list filter remains.
-- Source: https://platform.claude.com/docs/en/api/organization/api_keys/update (and sibling pages) (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/api/organization/api_keys/update (and sibling pages) (retrieved 2026-12-23)
 - Source: https://platform.claude.com/docs/en/api/versioning (retrieved 2026-12-23)
 
 ## Related
