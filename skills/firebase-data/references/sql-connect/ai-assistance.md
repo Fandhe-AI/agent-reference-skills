@@ -32,6 +32,8 @@ query TopMovies2022 {
 
 A generated query with variables:
 
+Adapted (not in the official docs): `id` is not selected from `reviews`, because a `Review` table with `key: ["movie", "user"]` has no such field.
+
 ```graphql
 query ListReviewsByGenreAndRating($genre: String, $minRating: Int, $maxRating: Int) @auth(level: PUBLIC) {
   reviews(where: {
@@ -40,7 +42,6 @@ query ListReviewsByGenreAndRating($genre: String, $minRating: Int, $maxRating: I
     },
     rating: {ge: $minRating, le: $maxRating}
   }) {
-    id
     user {
       username
     }
@@ -79,7 +80,7 @@ query ListReviewsByGenreAndRating($genre: String, $minRating: Int, $maxRating: I
 - Running a mutation in the console changes real data. An agent with the MCP server can do that too, so develop against the emulator.
 - Do not enter personal data or user data in a prompt.
 - Skills are instructions that your agent follows. Read them before you install them.
-- Select `id` from `reviews` only if the table has that field. With `key: ["movie", "user"]` it has not.
+- The queries assume the tables of the [Quickstart](./quickstart.md), with the fields `rating` and `releaseYear` added to `Movie`.
 - The official variables example writes `"releaseYear":"1999"`. For an `Int` variable, pass a number.
 - Source: https://firebase.google.com/docs/sql-connect/quickstart-ai (agent skills, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/sql-connect/ai-assistance (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

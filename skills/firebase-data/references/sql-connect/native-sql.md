@@ -108,6 +108,8 @@ mutation CreateMovieCTE($movieId: UUID!, $reviewId: UUID!) @auth(level: USER) {
 
 ### Dynamic SQL in a stored procedure
 
+Create the procedure directly in PostgreSQL with a SQL client. The limits for `_execute` in the table below, such as no `CREATE` and no `--` comments, do not apply there.
+
 ```sql
 -- SECURE: Use format() for identifiers and USING for data values
 CREATE OR REPLACE PROCEDURE secure_update(

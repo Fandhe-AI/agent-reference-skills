@@ -74,8 +74,8 @@ firebase emulators:start --only dataconnect
 - The official form of the URI also has the role name and the password before the host. The CLI prints the whole value at startup, so keep it out of shared CI logs, and use a test account.
 - `sslmode=disable` is for a local server without SSL only.
 - With an own server there is no fallback to PGlite: a wrong URI stops the start, and an unreachable server fails after three attempts.
-- Embeddings call the real Vertex AI, which costs money. They need a real project, not a `demo-` project.
-- Otherwise use a `demo-` project ID, so that a mistake cannot reach production.
+- If you do not use embeddings, run the emulator with a `demo-` project ID, so that a mistake cannot reach production.
+- Embeddings (`_embed`) call the real Vertex AI, which costs money. They need a real project; a `demo-` project does not work.
 - The official page asks for Node.js 18, but `firebase-tools` 16.0.1 needs 22 or later.
 - Source: https://github.com/firebase/firebase-tools/blob/v16.0.1/src/emulator/dataconnectEmulator.ts (startup message, retrieved 2026-12-23)
 - Source: https://github.com/firebase/firebase-tools/blob/v16.0.1/package.json (Node.js version, retrieved 2026-12-23)
