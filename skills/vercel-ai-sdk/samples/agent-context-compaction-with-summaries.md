@@ -36,7 +36,7 @@ export const agent = new ToolLoopAgent({
 });
 ```
 
-## Summarize older messages
+## Summarize older messages (`ai/agent.ts`)
 
 `keepRecentExchanges: 2` keeps the last two exchanges verbatim. A single agent run has one user message, so `keepCurrentTurn: false` lets `splitMessages` move earlier steps into `older`; the original user message then becomes part of `older`, so the summary instructions must tell the model to keep the user's request.
 
@@ -77,7 +77,7 @@ async function summarizeOlderMessages(messages: ModelMessage[]) {
 }
 ```
 
-## Data part for the client
+## Data part for the client (`ai/agent.ts`)
 
 ```ts
 import type { InferUITools, UIMessage } from 'ai';
@@ -91,7 +91,7 @@ export type AgentUIMessage = UIMessage<
 >;
 ```
 
-## Compact in prepareStep
+## Compact in prepareStep (`ai/agent.ts`)
 
 `messages` returned from `prepareStep` become the history for that step and all later steps. `usage.last?.inputTokens` is the context size of the previous step. `tokenUsage` holds the usage of one run and `writer` belongs to one stream, so create the agent per request.
 

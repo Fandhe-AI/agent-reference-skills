@@ -80,7 +80,7 @@ console.log(model?.endpoints.language);
 | quotaEntityId | string | Entity against which quota is tracked and enforced. |
 | has | Array of `'implicit-caching' \| 'reasoning' \| 'structured-output' \| 'tool-use' \| 'vision' \| `quantization:${string}` \| `!quantization:${string}`` | Restricts routing to provider models with all capabilities. Applies to BYOK and system credentials. Request fails if none satisfy. |
 | providerTimeouts | object | Per-provider timeouts for BYOK credentials in ms, e.g. `providerTimeouts: { byok: { openai: 5000, anthropic: 2000 } }`. |
-| serviceTier | `'flex' \| 'priority' \| 'fast'` | Unified service tier intent translated to each provider's option on supported paths; `'fast'` is an alias for `'priority'`; `'ultrafast'` is not accepted (set `providerOptions.openai.serviceTier: 'ultrafast'` and no gateway tier or `speed: 'fast'`); overrides any tier set in per-provider options. Leave unset for provider default. |
+| serviceTier | `'flex' \| 'priority' \| 'fast'` | Unified service tier intent translated to each provider's option on supported paths; `'fast'` is an alias for `'priority'`; `'ultrafast'` is not accepted (set `providerOptions.openai.serviceTier: 'ultrafast'` and no gateway tier or `speed: 'fast'`); overrides any tier set in per-provider options. With AI Gateway credentials, a tier with no pricing for the model and provider endpoint is dropped and the request runs on the default tier (BYOK requests skip this check). Leave unset for provider default. |
 | speed | `'fast'` | Requests the faster serving path for models that offer one (same as the `-fast` model ID), usually at a higher price per token; no effect on models without a fast version. |
 | allowFallbackFromFast | boolean | When no fast provider can serve a fast request, AI Gateway falls back to the standard model; `false` skips that automatic attempt (explicit `models` fallbacks still apply). Default `true`. |
 | sessionId | string | Stable opaque ID for a conversation, agent run or workflow; AI Gateway tries the provider that served the session's last request first (keeps its prompt cache warm). Without it the session is derived from the start of the conversation. |
@@ -146,7 +146,7 @@ const { text } = await generateText({
 
 - Standard credentials (API key, OIDC, access token): draw from Token Pass first, then fall back to AI Gateway credits if it runs out or errors.
 - Token Pass-scoped API keys (**Restrict to Token Pass only**, or `vercel ai-gateway api-keys create --token-pass`): non-featured models, requests excluding `token-pass`, or requests after credit runs out return HTTP `403` with no fallback.
-- `providerOptions.gateway.order` / `only` without `'token-pass'` bills AI Gateway credits instead.
+- With a standard credential, `providerOptions.gateway.order` / `only` without `'token-pass'` routes to the named providers and bills AI Gateway credits instead.
 - `getCredits()` reports the standard credit balance only; Token Pass balance is tracked in the Vercel dashboard.
 
 ### Authentication
@@ -201,7 +201,7 @@ import { experimental_cancelBatch as cancelBatch } from 'ai';
 await cancelBatch({ provider: gateway, batch });
 ```
 
-Verify batch webhooks with `verifyGatewayWebhook` (exported from both `ai` and `@ai-sdk/gateway`) before trusting the event:
+Verify batch webhooks with `verifyGatewayWebhook` (exported from both `ai` and `@ai-sdk/gateway`) before trusting the event. Reserve the callback token before submitting the batch, then persist the signing secret and the minimal `batch` reference; while the reservation is still pending, return a retryable response (`503` below) so that an early delivery is sent again:
 
 ```ts
 import { GatewayWebhookVerificationError, verifyGatewayWebhook } from 'ai';
