@@ -56,7 +56,7 @@ If the agent's tool calls are all short, a session without async tools is simple
 ## Notes
 
 - Status: beta on select models. Required beta header: `managed-agents-2026-04-01`. Applicable endpoints: `/v1/agents`, `/v1/sessions`, `/v1/environments`.
-- Supported models (Claude API and Claude Models on Google Cloud (Anthropic managed)): `claude-fable-5-2`, `claude-mythos-5-2`, `claude-fable-5-1`, `claude-mythos-5-1`, `claude-fable-5`, `claude-mythos-5`, `claude-opus-5-5`, `claude-opus-5`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-haiku-5-5`, `claude-opus-4-8`. Claude Platform on AWS: the same list without the three Mythos models (`claude-mythos-5-2`, `claude-mythos-5-1`, `claude-mythos-5`).
+- Supported models (Claude API and Claude Models on Google Cloud (Anthropic managed)): `claude-fable-5-2`, `claude-mythos-5-2`, `claude-fable-5-1`, `claude-mythos-5-1`, `claude-fable-5`, `claude-mythos-5`, `claude-opus-5-6`, `claude-opus-5-5`, `claude-opus-5`, `claude-sonnet-5-6`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-haiku-5-5`, `claude-opus-4-8`. Claude Platform on AWS: the same list without the three Mythos models (`claude-mythos-5-2`, `claude-mythos-5-1`, `claude-mythos-5`).
 - Data handling: not eligible for Zero Data Retention (except self-hosted Managed Agents under Legacy ZDR) and not eligible for HIPAA; sessions are stateful and transcripts persist until you delete them.
 - Distinct from the Messages API async tools (`anthropic-api-tools-mcp` skill), which apply when you run your own tool loop; this page covers the Managed Agents session feature only.
 - Source: https://platform.claude.com/docs/en/managed-agents/async-tools.md (fetched 2026-12-10)

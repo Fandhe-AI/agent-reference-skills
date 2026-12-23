@@ -26,7 +26,7 @@ A `memory_store` is a named, workspace-scoped container of hierarchical text `me
 ```bash
 curl https://api.anthropic.com/v1/memory_stores/$MEMORY_STORE_ID/memories \
   -H 'Content-Type: application/json' \
-  -H 'anthropic-version: 2023-06-01' \
+  -H 'anthropic-version: 2026-10-21' \
   -H 'anthropic-beta: agent-memory-2026-07-22' \
   -H "X-Api-Key: $ANTHROPIC_API_KEY" \
   -d '{"content": "User prefers dark mode.", "path": "/preferences/ui.md"}'

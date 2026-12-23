@@ -34,7 +34,7 @@ client = Anthropic()
 # 1. Create an agent
 agent = client.beta.agents.create(
     name="Coding Assistant",
-    model="claude-opus-5",
+    model="claude-opus-5-6",
     system="You are a helpful coding assistant. Write clean, well-documented code.",
     tools=[{"type": "agent_toolset_20260401"}],
 )

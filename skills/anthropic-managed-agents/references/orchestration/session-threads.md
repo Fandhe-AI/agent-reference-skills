@@ -16,7 +16,7 @@ List all threads (includes the primary thread):
 ```bash
 curl -fsS "https://api.anthropic.com/v1/sessions/$SESSION_ID/threads" \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
-  -H "anthropic-version: 2023-06-01" \
+  -H "anthropic-version: 2026-10-21" \
   -H "anthropic-beta: managed-agents-2026-04-01"
 ```
 
@@ -41,7 +41,7 @@ Archive a thread (only succeeds if `idle`):
 ```bash
 curl -fsS -X POST "https://api.anthropic.com/v1/sessions/$SESSION_ID/threads/$THREAD_ID/archive" \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
-  -H "anthropic-version: 2023-06-01" \
+  -H "anthropic-version: 2026-10-21" \
   -H "anthropic-beta: managed-agents-2026-04-01"
 ```
 

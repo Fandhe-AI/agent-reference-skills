@@ -9,7 +9,7 @@ Create a reusable, versioned agent configuration that bundles the model, system 
 ```python
 agent = client.beta.agents.create(
     name="Coding Assistant",
-    model="claude-opus-5",
+    model="claude-opus-5-6",
     system="You are a helpful coding agent.",
     tools=[{"type": "agent_toolset_20260401"}],
 )
@@ -22,7 +22,7 @@ The response echoes your configuration and adds `id`, `type`, `version` (starts 
 | Field | Description |
 |-------|-------------|
 | `name` | Required. Human-readable name for the agent. |
-| `model` | Required. Claude model powering the agent; string ID or object, for example `{"id": "claude-opus-5", "speed": "fast", "effort": "high"}`. Claude 4.5+ supported. The object form accepts `speed` (`standard` / `fast`), `effort` (`low` / `medium` / `high` / `xhigh` / `max`), and `inference_geo` (`"us"` or `"global"`). |
+| `model` | Required. Claude model powering the agent; string ID or object, for example `{"id": "claude-opus-5-6", "speed": "standard", "effort": "high", "inference_geo": "global"}`. Claude 4.5+ supported. The object form accepts `speed` (`standard` / `fast`), `effort` (`low` / `medium` / `high` / `xhigh` / `max`), and `inference_geo` (`"us"` or `"global"`). |
 | `system` | System prompt defining behavior/persona, distinct from user messages describing the work. |
 | `tools` | Pre-built agent tools, MCP tools, and custom tools. |
 | `mcp_servers` | MCP servers providing standardized third-party capabilities. |

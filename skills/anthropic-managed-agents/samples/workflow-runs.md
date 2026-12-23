@@ -9,7 +9,7 @@ Enable `workflows` on the agent (with `multiagent_20261001`, `subagents` is also
 ```python
 agent = client.beta.agents.create(
     name="Contract Reviewer",
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     system="You review contracts. When you're asked to review more than a few contracts, start a workflow run that reads them in parallel and combines the findings. Review one or two contracts yourself, without a run.",
     tools=[{"type": "agent_toolset_20260401"}],
     multiagent={"type": "multiagent_20261001", "workflows": {"type": "enabled"}},

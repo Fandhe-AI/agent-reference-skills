@@ -11,7 +11,7 @@ Blocks new session creation.
 ```bash
 curl https://api.anthropic.com/v1/environments/$ENVIRONMENT_ID/archive \
     -X POST \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY"
 ```
@@ -23,7 +23,7 @@ curl https://api.anthropic.com/v1/environments/$ENVIRONMENT_ID/archive \
 ```bash
 curl https://api.anthropic.com/v1/environments/$ENVIRONMENT_ID \
     -X DELETE \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY"
 ```
@@ -33,7 +33,7 @@ curl https://api.anthropic.com/v1/environments/$ENVIRONMENT_ID \
 ```bash
 curl https://api.anthropic.com/v1/vaults/$VAULT_ID/credentials \
   -H 'Content-Type: application/json' \
-  -H 'anthropic-version: 2023-06-01' \
+  -H 'anthropic-version: 2026-10-21' \
   -H 'anthropic-beta: managed-agents-2026-04-01' \
   -H "X-Api-Key: $ANTHROPIC_API_KEY" \
   -d '{
@@ -49,7 +49,7 @@ Secret values (tokens, etc.) are write-only and never appear in any subsequent G
 ```bash
 curl https://api.anthropic.com/v1/vaults/$VAULT_ID/archive \
     -X POST \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY"
 ```
@@ -61,7 +61,7 @@ curl https://api.anthropic.com/v1/vaults/$VAULT_ID/archive \
 ```bash
 curl https://api.anthropic.com/v1/vaults/$VAULT_ID \
     -X DELETE \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY"
 ```
@@ -71,7 +71,7 @@ curl https://api.anthropic.com/v1/vaults/$VAULT_ID \
 ```bash
 curl https://api.anthropic.com/v1/memory_stores/$MEMORY_STORE_ID/memories \
   -H 'Content-Type: application/json' \
-  -H 'anthropic-version: 2023-06-01' \
+  -H 'anthropic-version: 2026-10-21' \
   -H 'anthropic-beta: agent-memory-2026-07-22' \
   -H "X-Api-Key: $ANTHROPIC_API_KEY" \
   -d '{"content": "User prefers dark mode.", "path": "/preferences/ui.md"}'
@@ -82,7 +82,7 @@ curl https://api.anthropic.com/v1/memory_stores/$MEMORY_STORE_ID/memories \
 ```bash
 curl https://api.anthropic.com/v1/memory_stores/$MEMORY_STORE_ID/archive \
     -X POST \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: agent-memory-2026-07-22' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY"
 ```
@@ -94,7 +94,7 @@ curl https://api.anthropic.com/v1/memory_stores/$MEMORY_STORE_ID/archive \
 ```bash
 curl https://api.anthropic.com/v1/memory_stores/$MEMORY_STORE_ID \
     -X DELETE \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: agent-memory-2026-07-22' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY"
 ```
@@ -104,7 +104,7 @@ curl https://api.anthropic.com/v1/memory_stores/$MEMORY_STORE_ID \
 ```bash
 curl https://api.anthropic.com/v1/deployments \
     -H 'Content-Type: application/json' \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY" \
     -d '{
@@ -123,7 +123,7 @@ curl https://api.anthropic.com/v1/deployments \
 ```bash
 curl https://api.anthropic.com/v1/deployments/$DEPLOYMENT_ID/pause \
     -X POST \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY"
 ```
@@ -133,7 +133,7 @@ curl https://api.anthropic.com/v1/deployments/$DEPLOYMENT_ID/pause \
 ```bash
 curl https://api.anthropic.com/v1/deployments/$DEPLOYMENT_ID/unpause \
     -X POST \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY"
 ```
@@ -143,7 +143,7 @@ curl https://api.anthropic.com/v1/deployments/$DEPLOYMENT_ID/unpause \
 ```bash
 curl https://api.anthropic.com/v1/deployments/$DEPLOYMENT_ID/run \
     -X POST \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY"
 ```
@@ -157,7 +157,7 @@ Once archived, the cron schedule stops firing and `upcoming_runs_at` becomes emp
 ```bash
 curl https://api.anthropic.com/v1/deployments/$DEPLOYMENT_ID/archive \
     -X POST \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY"
 ```

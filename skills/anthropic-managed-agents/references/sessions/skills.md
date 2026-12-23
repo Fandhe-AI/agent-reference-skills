@@ -9,7 +9,7 @@ Reusable, filesystem-based resources that give an agent domain-specific expertis
 ```python
 agent = client.beta.agents.create(
     name="Financial Analyst",
-    model="claude-opus-5",
+    model="claude-opus-5-6",
     system="You are a financial analysis agent.",
     skills=[
         {"type": "anthropic", "skill_id": "xlsx"},

@@ -12,7 +12,7 @@ Opt in per stream connection with the `event_deltas[]` query parameter (repeat o
 curl --fail-with-body -sS -N \
   "https://api.anthropic.com/v1/sessions/$SESSION_ID/events/stream?beta=true&event_deltas%5B%5D=agent.message" \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
-  -H "anthropic-version: 2023-06-01" \
+  -H "anthropic-version: 2026-10-21" \
   -H "anthropic-beta: managed-agents-2026-04-01" \
   -H "accept: text/event-stream"
 ```

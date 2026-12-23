@@ -11,7 +11,7 @@ The `multiagent` block of the agent definition takes a `type`. With `multiagent_
 ```python
 lead_agent = client.beta.agents.create(
     name="Engineering Lead",
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     system="You coordinate engineering work. Delegate code review to the reviewer agent and test writing to the test agent.",
     tools=[{"type": "agent_toolset_20260401"}],
     multiagent={
@@ -134,7 +134,7 @@ Set `multiagent.type` to `"multiagent_20261001"` and enable `workflows`. Dynamic
 ```json
 {
   "name": "Contract Reviewer",
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "system": "You review contracts. When you are asked to review more than a few contracts, start a workflow run that reads them in parallel and combines the findings. Review one or two contracts yourself, without a run.",
   "tools": [{"type": "agent_toolset_20260401"}],
   "multiagent": {"type": "multiagent_20261001", "workflows": {"type": "enabled"}}
@@ -165,7 +165,7 @@ An enabled `advisor` setting gives the session's primary thread an advisor: a mo
   "system": "You implement backend features end to end. Consult the advisor before major backend design decisions.",
   "multiagent": {
     "type": "multiagent_20261001",
-    "advisor": {"type": "enabled", "model": "claude-opus-5-5"}
+    "advisor": {"type": "enabled", "model": "claude-opus-5-6"}
   }
 }
 ```
@@ -204,7 +204,7 @@ The `coordinator` type lets an agent delegate to subagents you list and consult 
 ```python
 coordinator = client.beta.agents.create(
     name="Engineering Lead",
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     system="You coordinate engineering work. Delegate code review to the reviewer agent and test writing to the test agent.",
     tools=[{"type": "agent_toolset_20260401"}],
     multiagent={

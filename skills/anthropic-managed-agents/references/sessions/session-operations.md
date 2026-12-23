@@ -9,7 +9,7 @@ Retrieve, list, update, archive, and delete Claude Managed Agents sessions once 
 ```bash
 curl -fsSL "https://api.anthropic.com/v1/sessions/$SESSION_ID" \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
-  -H "anthropic-version: 2023-06-01" \
+  -H "anthropic-version: 2026-10-21" \
   -H "anthropic-beta: managed-agents-2026-04-01"
 ```
 
@@ -39,7 +39,7 @@ A session created with a budget accepts two kinds of budget update: replacing th
 ```bash
 curl -sS --fail-with-body "https://api.anthropic.com/v1/sessions/$SESSION_ID" \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
-  -H "anthropic-version: 2023-06-01" \
+  -H "anthropic-version: 2026-10-21" \
   -H "anthropic-beta: managed-agents-2026-04-01" \
   -H "content-type: application/json" \
   -d '{"budget": null}'

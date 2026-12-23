@@ -25,7 +25,7 @@ A `vault` is a named container for `credentials` (MCP OAuth tokens, static beare
 ```bash
 curl https://api.anthropic.com/v1/vaults/$VAULT_ID/credentials \
   -H 'Content-Type: application/json' \
-  -H 'anthropic-version: 2023-06-01' \
+  -H 'anthropic-version: 2026-10-21' \
   -H 'anthropic-beta: managed-agents-2026-04-01' \
   -H "X-Api-Key: $ANTHROPIC_API_KEY" \
   -d '{

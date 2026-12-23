@@ -17,7 +17,7 @@ A `user_profile` represents the end-user/company/platform entity behind API usag
 ```http
 curl https://api.anthropic.com/v1/user_profiles \
     -H 'Content-Type: application/json' \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: user-profiles-2026-03-24' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY" \
     -d '{

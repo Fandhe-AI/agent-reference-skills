@@ -17,7 +17,7 @@ A `dream` is an asynchronous memory-consolidation job: it reads a memory store p
 ```http
 curl https://api.anthropic.com/v1/dreams \
     -H 'Content-Type: application/json' \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: dreaming-2026-04-21' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY" \
     -d '{

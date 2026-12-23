@@ -16,7 +16,7 @@ inference:
   region: us-east-1
   #model_id_prefix: global.anthropic.
   #model_id_overrides:
-  #  claude-opus-5-5: us.anthropic.claude-opus-5-5
+  #  claude-opus-5-6: us.anthropic.claude-opus-5-6
 ```
 
 Claude Models on Google Cloud (Google managed):
@@ -38,7 +38,7 @@ inference:
   foundry:
     resource: my-resource
   #model_id_overrides:
-  #  claude-opus-5-5: team-a-opus
+  #  claude-opus-5-6: team-a-opus
 ```
 
 Model gateway, `format: bedrock-invoke` with one long-lived key (name the environment variable, never the value):
@@ -51,7 +51,7 @@ inference:
     format: bedrock-invoke
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "us.anthropic.claude-opus-5-5"
+      claude-opus-5-6: "us.anthropic.claude-opus-5-6"
       claude-sonnet-5: "us.anthropic.claude-sonnet-5"
   credentials:
     supplier: env
@@ -68,7 +68,7 @@ inference:
     format: anthropic-messages
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "corp-claude-opus"
+      claude-opus-5-6: "corp-claude-opus"
       claude-sonnet-5: "corp-claude-sonnet"
 ```
 
@@ -81,7 +81,7 @@ inference:
     format: vertex-raw-predict
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "claude-opus-5-5"
+      claude-opus-5-6: "claude-opus-5-6"
       claude-sonnet-5: "claude-sonnet-5"
 ```
 
@@ -199,7 +199,7 @@ level=INFO msg="upstream credential resolved" provider=bedrock
 - This is the self-hosted Claude Managed Agents server (you host the whole service). It is not a `self_hosted` environment / self-hosted sandbox (see `../environments/self-hosted-sandboxes.md` and the `../environments/self-hosted-sandboxes*.md` pages): there Anthropic hosts the service and you host only the tool-execution worker.
 - Access to self-hosted Claude Managed Agents requires contacting your Anthropic account team.
 - Under every provider except `anthropic`, the server needs no Claude API key and ignores `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, and `ANTHROPIC_BASE_URL`; the exception is a model gateway whose key you tell the server to read from one of those variables.
-- Agents name models by Claude API IDs such as `claude-opus-5-5`; the server translates the ID, so an agent definition works unchanged under any provider that serves that model. Some tools and agent settings depend on the provider (see the differences page).
+- Agents name models by Claude API IDs such as `claude-opus-5-6`; the server translates the ID, so an agent definition works unchanged under any provider that serves that model. Some tools and agent settings depend on the provider (see the differences page).
 - Cloud credentials: on Docker Compose, pass each variable and file to the server (configuration reference). On Kubernetes the server chart passes no AWS, Google Cloud, or Azure variables, so use workload identity: create a service account with your cloud's workload identity annotation (named in the chart's `values.yaml`) and set `server.serviceAccountName`; on AKS also set `server.azureWorkloadIdentity: true`.
 - Bedrock: the server reads Bedrock's model lists so agents can use a model newer than the server's release.
 - Foundry: a request names a deployment and the server sends the model ID as the deployment name; map differently named deployments with `model_id_overrides`. Both IDs in an override must name the same model.

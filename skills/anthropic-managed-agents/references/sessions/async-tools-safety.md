@@ -16,7 +16,7 @@ curl -fsSL https://api.anthropic.com/v1/agents \
   -H "content-type: application/json" \
   -d '{
     "name": "Coding Assistant",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "tools": [
       {
         "type": "agent_toolset_20260401",

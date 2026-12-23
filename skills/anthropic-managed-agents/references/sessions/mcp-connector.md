@@ -9,7 +9,7 @@ Connect Model Context Protocol (MCP) servers to a Managed Agents agent, giving i
 ```python
 agent = client.beta.agents.create(
     name="GitHub Assistant",
-    model="claude-opus-5",
+    model="claude-opus-5-6",
     mcp_servers=[{"type": "url", "name": "github", "url": "https://api.githubcopilot.com/mcp/"}],
     tools=[
         {"type": "agent_toolset_20260401"},

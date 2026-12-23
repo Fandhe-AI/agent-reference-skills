@@ -9,7 +9,7 @@ Built-in tools Claude uses autonomously within a session, plus custom user-defin
 ```python
 agent = client.beta.agents.create(
     name="Coding Assistant",
-    model="claude-opus-5",
+    model="claude-opus-5-6",
     tools=[
         {
             "type": "agent_toolset_20260401",
