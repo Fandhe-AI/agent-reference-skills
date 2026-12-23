@@ -116,7 +116,7 @@ Every command uses these exit codes, and `agent-sdk help --json` lists them as `
 - `deployment list` shows each deployment's slug, status, and update time, and `deployment get` adds the release, watched repositories, routes, secret names, and latest error. `--web` opens the deployment in Deployed Agents (https://grok.com/dashboard/cloud-agents/deployed-agents), and an early-alpha deployment shows the steps to migrate it.
 - `deployment update`: the repositories you pass replace the deployment's whole event repository list, and `--no-event-repos` clears it.
 - With several secret names, give one line per name. `set` rejects `NAME=VALUE` arguments unless you pass `--from-argv`, because shell history keeps them. Names use `UPPER_SNAKE_CASE`, and the `CURSOR_` prefix is reserved. `secret list` returns names, never values.
-- Source: https://docs.grok.com/build/agents-window/agent-sdk/reference/cli (retrieved 2026-12-07; checked against the source 2026-12-23)
+- Source: https://docs.grok.com/build/agents-window/agent-sdk/reference/cli (retrieved 2026-12-23)
 
 ## Related
 

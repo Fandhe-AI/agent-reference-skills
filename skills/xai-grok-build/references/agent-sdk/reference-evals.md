@@ -259,7 +259,7 @@ agent-sdk eval --dir . --tag smoke
 
 An ID matches itself and its descendants. Repeated IDs or tags combine
 with OR, and a case must match both groups when you pass both.
-[Run evals](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#run-evals) covers runs on a server.
+[Run evals](./reference-cli.md) covers runs on a server.
 
 ### Suite summary cases
 

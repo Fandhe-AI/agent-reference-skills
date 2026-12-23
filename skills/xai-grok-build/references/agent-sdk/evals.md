@@ -153,7 +153,7 @@ agent-sdk eval --dir . --tag smoke
 Each run writes a folder under `evals/` in the project state directory, or under `--artifacts <dir>`
 if you pass it. Open `evals/<case-id>.json` in that folder to see a failed case's input, assertions,
 tool calls, and final text. Model turns need a
-[Grok Build credential](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#environment-variables).
+[Grok Build credential](./reference-cli-hosting.md).
 
 ### Run evals in CI
 
@@ -167,7 +167,7 @@ agent-sdk eval --dir . --json --no-stream \
 ```
 
 Run `--tag smoke` on pull requests and the full suite on a schedule. The
-[CLI reference](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#run-evals) covers every flag.
+[CLI reference](./reference-cli.md) covers every flag.
 
 ### Keep side effects out of eval sessions
 

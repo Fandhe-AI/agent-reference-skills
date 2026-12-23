@@ -34,6 +34,7 @@ oldest counted deploy is 24 hours old. A deploy can also answer `503` with a
 
 ## Notes
 
+- The `docsUrl` in the error body is reproduced verbatim from the source (it names `cursor.com`).
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/reference/limits (retrieved 2026-12-23)
 
 ## Related

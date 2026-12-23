@@ -147,6 +147,7 @@ directory and disable that tool. See
 
 ## Notes
 
+- Changed in 0.8.2 (per the [changelog](./changelog.md)): `launchCloudAgent` accepts `agentId` together with `cloud.envVars`, and on Grok Build hosting launches with `cloud.envVars` also arm a stop watch. Earlier releases did not.
 - These are Grok Build cloud agents, distinct from Claude Code on the web, OpenAI Codex cloud, and OpenCode.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/cloud-agents (retrieved 2026-12-23)
 

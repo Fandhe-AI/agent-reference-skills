@@ -132,7 +132,7 @@ A hook definition is a plain object, so a unit test calls `hook.events["turn.com
 | `agent-sdk info --dir . --json` | Loaded hooks under `agents[].hooks` |
 | `agent-sdk run --dir . --message "…"` | Serve log on stderr, including `hook "<name>" handler for <event> threw: …` |
 
-On hosting, read the same log with [`agent-sdk logs`](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#follow-logs).
+On hosting, read the same log with [`agent-sdk logs`](./reference-cli.md).
 
 See also [Sessions](./reference-sessions.md), [OpenTelemetry](./guide-opentelemetry.md), and [Channels](./reference-channels.md).
 

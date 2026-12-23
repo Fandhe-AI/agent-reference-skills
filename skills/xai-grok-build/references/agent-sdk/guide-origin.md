@@ -144,7 +144,7 @@ agent-sdk deploy --dir . \
 ```
 
 Each deploy replaces the previous list, so pass every repository each time. Use
-[`agent-sdk deployment update`](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#replace-event-repositories) with
+[`agent-sdk deployment update`](./reference-cli-hosting.md) with
 `--event-repo` to change the list without redeploying.
 
 ### Call Origin from deterministic code via `ctx`
@@ -193,6 +193,7 @@ instead of `appId`. For calls back to Origin, set `ORIGIN_APP_ID`,
 
 ## Notes
 
+- Source inconsistency: the paragraph above says a hosted deploy binds the same `owner/name` to both GitHub and Origin channels and that `--cursor-events-repo` does not change that. The [changelog](./changelog.md) for 0.8.0 says a deploy without `--cursor-events-repo` watches its GitHub or Origin source repository on that forge only, and that the flag accepts a repository URL to watch one forge. Check the behavior of your version before relying on either.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/origin (retrieved 2026-12-23)
 
 ## Related

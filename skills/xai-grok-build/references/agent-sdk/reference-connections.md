@@ -175,7 +175,7 @@ export default defineConnection({
 The agent gets every connected HTTP or SSE connector, the same as
 `servers: "*"`, unless you pass a list such as `servers: ["Linear"]`. Name the
 file `account.ts`, because `cursor.ts` collides with the IDE's `cursor` MCP
-namespace. The host must be [signed in](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#environment-variables), or
+namespace. The host must be [signed in](./reference-cli-hosting.md), or
 `serve` fails at startup.
 
 To run hosted connectors as each signed-in user instead of one shared account, see [Per-user MCP connections](./guide-per-user-connections.md).
