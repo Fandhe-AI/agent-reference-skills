@@ -61,7 +61,7 @@ export default compute({
 })
 ```
 
-`module.ts` (its name becomes the project name):
+`module.ts` (the module name, `my-app` here, becomes the project name):
 
 ```ts
 import { module } from '@prisma/composer'
@@ -123,6 +123,33 @@ npx prisma auth login
 ```sh
 bun run build
 npx prisma deploy
+```
+
+To add a Prisma Postgres database, declare it in `src/service.ts` and provision it in `module.ts`:
+
+```ts
+import node from '@prisma/composer/node'
+import { compute, rawPostgres } from '@prisma/composer-prisma-cloud'
+
+export default compute({
+  name: 'api',
+  deps: { db: rawPostgres() },
+  build: node({
+    module: import.meta.url,
+    entry: '../dist/server.mjs',
+  }),
+})
+```
+
+```ts
+import { module } from '@prisma/composer'
+import { rawPostgres } from '@prisma/composer-prisma-cloud'
+import apiService from './src/service.ts'
+
+export default module('my-app', ({ provision }) => {
+  const db = provision(rawPostgres({ name: 'database' }))
+  provision(apiService, { deps: { db } })
+})
 ```
 
 ## Options / Props
