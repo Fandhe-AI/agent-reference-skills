@@ -285,10 +285,10 @@ export default defineConfig({
 });
 ```
 - For Pages projects, the `cf` tab of the official page recommends Workers with Static Assets instead of calling the Workflow from Pages; see call-workflows-from-pages.md.
-- Source: https://developers.cloudflare.com/workflows/build/workers-api/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workflows/build/workers-api/index.md (cloudflare-docs production 71961e3c3, fetched 2026-12-24)
 - `step.sleep` does not count toward the steps limit. Workers Free is limited to 1,024 steps.
 - Workflows declared in `exports` are called from the declaring Worker through `ctx.exports`, keyed by class name (same API as a binding). Other Workers use a cross-script binding with `script_name` and `class_name` set to the export key. Local development of `ctx.exports.<Workflow>` needs Wrangler 4.142.0+, `@cloudflare/vite-plugin` 1.61.0+, or `@cloudflare/vitest-plugin` 1.3.0+. `wrangler types` (4.142.0+) types it as `Workflow<Params>`.
-- A binding and an export with the same `name` share instances, so a Workflow can move from binding to export without losing instances. Both declarations must use the same class and must not set the same setting to different values. A binding to a Workflow in another Worker cannot use the same `name` as an export in this Worker.
+- A binding and an export with the same `name` share instances, so a Workflow can move from binding to export without losing instances. Do not add a `workflows` binding for a Workflow you declare in `exports`; the declaring Worker calls it through `ctx.exports`. If your configuration already has a binding to that Workflow, Wrangler still accepts it as long as it uses the same class, but from Wrangler 4.162.0 the binding cannot set `limits`, `concurrency`, `schedules`, `default_retention`, or `jurisdiction` (Wrangler returns an error naming the setting to move to the export). A binding to a Workflow in another Worker cannot use the same `name` as an export in this Worker.
 - `schedules` instances on Workers Paid can run up to one hour per cron firing without taking a concurrency slot. Use the latest Wrangler if the schema rejects `schedules`.
 - `limits.cpu_ms` raises CPU time up to 5 minutes (default 30 seconds) for invocations of the Workflow definition; `limits.subrequests` raises subrequests up to 10 million (default 10,000 on Workers Paid).
 - Vitest introspection of Workflows declared in `exports` is in the cloudflare-wrangler skill (vitest-integration).
