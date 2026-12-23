@@ -57,7 +57,7 @@ bun:
 bun run drizzle-kit skills
 ```
 
-With pnpm 12.11 or later, you can approve the skill instead of running the skills command:
+With pnpm 12.11 or later, you can approve the skill instead of running the skills command. Not in the official docs: an agent should ask the user first, because the approval is saved in `pnpm-workspace.yaml` and can also cover later versions (see Notes).
 
 ```shell
 pnpm approve drizzle-kit
@@ -65,7 +65,7 @@ pnpm approve drizzle-kit
 
 pnpm links the skill into the agent directories of your workspace root, such as `.claude/skills`. If there is no agent directory yet, create one and run `pnpm install`. See [agent skills in pnpm](https://pnpm.io/agent-skills).
 
-Warning: use one of the two methods. If you use both, your agent gets two copies of the skill. To switch to pnpm, first run `pnpm dlx skills@latest remove drizzle` in the directory where you ran the skills command.
+Warning: use one of the two methods. If you use both, your agent gets two copies of the skill. To switch to pnpm, first run `pnpm dlx skills@latest remove drizzle` in the directory where you ran the skills command. Not in the official docs: `skills@latest` is a third-party CLI without a pinned version, so check it and ask the user before running it.
 
 If you run the skills command, choose your agent and installation scope when prompted. Installation needs network access to run `skills@latest`, but the Drizzle instructions come from your project's installed Drizzle Kit.
 

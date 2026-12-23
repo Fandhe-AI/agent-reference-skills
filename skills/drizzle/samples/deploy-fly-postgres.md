@@ -152,7 +152,7 @@ fly apps open
 fly logs --no-tail
 ```
 
-To use Drizzle Studio from your machine, open a proxy (keep it running in a separate terminal), set `DATABASE_URL` in `.env` to the value `fly launch` printed with the host replaced by `localhost:16380`, and start Studio.
+To use Drizzle Studio from your machine, open a proxy and keep it running in a separate terminal.
 
 Adapted (not in the official docs): the placeholder is quoted so that the shell does not read `<` and `>` as redirections.
 
@@ -161,6 +161,14 @@ fly mpg list
 fly mpg proxy "<cluster-id>"
 ```
 
+Set `DATABASE_URL` in `.env` to the value `fly launch` printed, with the host replaced by `localhost:16380`:
+
+```env
+DATABASE_URL=postgresql://fly-user:password@localhost:16380/fly-db
+```
+
+Then start Studio:
+
 ```bash
 npx drizzle-kit studio
 ```
@@ -168,7 +176,6 @@ npx drizzle-kit studio
 ## Notes
 
 - Managed Postgres is billed monthly. Check the Postgres line in the launch summary before you confirm. The Basic plan costs $38 a month, and the Developer plan costs $4. Storage on Basic and larger plans is extra, and you are billed while the cluster exists, including when it is paused (https://docs.fly.io/postgres/developer-plan).
-- Omitted: the official page's placeholder connection string for `.env`.
 - Adapted: `<cluster-id>` is quoted in the proxy command; replace it with an ID from `fly mpg list`.
 - `drizzle.config.ts` needs no `dotenv` import: the `drizzle-kit` 1.0.0-rc.6 CLI bundles `dotenv` and loads `.env` from the current directory when it starts (`bin.js`). `migrate.ts` and `server.ts` do not load `.env`; on Fly.io they get `DATABASE_URL` from the app secrets.
 - `fly launch` prints the `DATABASE_URL` value. Do not store it in a file tracked by git: add `.env` to `.gitignore` so the password stays out of git.

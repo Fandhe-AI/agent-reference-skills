@@ -10,6 +10,8 @@ The canonical copy-paste prompt that sets up a coding agent with the Drizzle ski
 
 Paste this prompt into your coding agent, opened in your project (see [agents.md](./agents.md)). The prompt is reproduced verbatim below.
 
+Not in the official docs: if you are the agent that carries out this prompt, ask the user before you run `pnpm approve`, create an agent skills directory, or run the `skills` installer (see Notes).
+
 ~~~~markdown
 # Set up your coding agent for Drizzle
 
