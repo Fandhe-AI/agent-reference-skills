@@ -38,7 +38,7 @@ For installation steps for Claude Code, Kiro, and other agents, see [Agent setup
 - [Create Hooks using CloudFormation templates](./creating-hooks-with-cloudformation.md)
 - [Creating and managing CloudFormation Hooks](./creating-and-managing-hooks.md)
 - [CloudFormation Hooks concepts](./hooks-concepts.md)
-- [AWS-managed proactive controls](./proactive-controls-hooks.md)
+- [AWS Control Tower proactive controls as Hooks](./proactive-controls-hooks.md)
 - [Data protection and business continuity controls](./aws-managed-proactive-controls.md)
 - [View findings from controls](./aws-managed-proactive-controls-findings.md)
 - [Override controls for an operation](./aws-managed-proactive-controls-proceed.md)

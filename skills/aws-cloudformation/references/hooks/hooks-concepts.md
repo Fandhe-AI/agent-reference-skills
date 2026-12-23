@@ -88,7 +88,7 @@ Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-u
 - [View invocation results for CloudFormation Hooks](./hooks-view-invocations.md)
 - [Create Hooks using CloudFormation templates](./creating-hooks-with-cloudformation.md)
 - [Creating and managing CloudFormation Hooks](./creating-and-managing-hooks.md)
-- [AWS-managed proactive controls](./proactive-controls-hooks.md)
+- [AWS Control Tower proactive controls as Hooks](./proactive-controls-hooks.md)
 - [Data protection and business continuity controls](./aws-managed-proactive-controls.md)
 - [View findings from controls](./aws-managed-proactive-controls-findings.md)
 - [Override controls for an operation](./aws-managed-proactive-controls-proceed.md)
