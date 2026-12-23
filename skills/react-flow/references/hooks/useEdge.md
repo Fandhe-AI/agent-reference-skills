@@ -39,3 +39,4 @@ export default function ({ id }) {
 
 - [useEdges.md](./useEdges.md)
 - [useNode.md](./useNode.md)
+- [useEdgesData.md](./useEdgesData.md)

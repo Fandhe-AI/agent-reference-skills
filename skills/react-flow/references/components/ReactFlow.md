@@ -228,8 +228,8 @@ export default function Flow() {
 | `onSelectionDragStart` | `SelectionDragHandler` | Selection box drag start |
 | `onSelectionDrag` | `SelectionDragHandler` | Selection box drag in progress |
 | `onSelectionDragStop` | `SelectionDragHandler` | Selection box drag completion |
-| `onSelectionStart` | `(event: MouseEvent) => void` | Selection initiation handler |
-| `onSelectionEnd` | `(event: MouseEvent) => void` | Selection completion handler |
+| `onSelectionStart` | `(event: MouseEvent) => void` | This event handler gets called when a user starts drawing a selection box on the pane. |
+| `onSelectionEnd` | `(event: MouseEvent) => void` | This event handler gets called when a user finishes drawing a selection box on the pane. |
 | `onSelectionContextMenu` | `(event: MouseEvent, nodes: Node[]) => void` | Selection right-click handler |
 
 ## 注意点
@@ -246,6 +246,9 @@ export default function Flow() {
 - Migration (v12 → v13): `elevateEdgesOnSelect` now defaults to `true`, and the default `fitView` / `fitBounds` padding is `5%`. Numbers passed to `fitViewOptions.padding` are pixels (they were relative units before). Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (fetched 2026-12-10)
 - Migration (v12 → v13): `onNodesChange` / `onEdgesChange` receive a `NodeChangeset` / `EdgeChangeset` (call `changes.applyTo(nodes)`); `onConnectEnd` / `onReconnectEnd` report `to` in flow coordinates; `applyNodeChanges` / `applyEdgeChanges` are no longer exported. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10)
 - v13 styles: `@xyflow/react/style.css` is the short import (the old `@xyflow/react/dist/style.css` still works) and all shipped CSS lives in `@layer xyflow`. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/react-flow (fetched 2026-12-10)
+- 13.1.0 ([xyflow/xyflow#6175](https://github.com/xyflow/xyflow/pull/6175)): auto-panning stops when dragged nodes reach their `extent` or `nodeExtent`, and the viewport no longer auto-pans after the dragged node or selection is deleted. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.1.0/packages/react/CHANGELOG.md (fetched 2026-12-23)
+- 13.1.0 ([xyflow/xyflow#6202](https://github.com/xyflow/xyflow/pull/6202)): in Safari, a mouse wheel over the flow scrolls the page when `zoomOnScroll`, `zoomOnPinch` and `panOnScroll` are disabled and `preventScrolling` is `false`. In this setup a pinch gesture over the flow now zooms the page. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.1.0/packages/react/CHANGELOG.md (fetched 2026-12-23)
+- 13.1.0 ([xyflow/xyflow#6186](https://github.com/xyflow/xyflow/pull/6186)): node selection and click callbacks are restored when a flow is rendered inside a shadow root. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.1.0/packages/react/CHANGELOG.md (fetched 2026-12-23)
 
 ## 関連
 

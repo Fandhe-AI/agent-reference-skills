@@ -53,8 +53,10 @@ export default function Component() {
 - 単一 ID と配列 ID の両方に対応しており、戻り値の型が異なる
 - ノード全体ではなく `data` の変化のみを購読するため、`useNodes` より効率的
 - 13.0.0: consumers are no longer re-rendered when only the position, selection or measurements of a node change. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (fetched 2026-12-10)
+- 13.1.0 ([xyflow/xyflow#6169](https://github.com/xyflow/xyflow/pull/6169)): `useNodesData` returns `null` when no node id is passed, as in v12. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.1.0/packages/react/CHANGELOG.md (fetched 2026-12-23)
 
 ## 関連
 
 - [useNodes.md](./useNodes.md)
 - [useInternalNode.md](./useInternalNode.md)
+- [useEdgesData.md](./useEdgesData.md)
