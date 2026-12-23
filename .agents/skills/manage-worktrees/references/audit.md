@@ -1,6 +1,6 @@
 # audit.sh の契約
 
-このスキルの `scripts/audit.sh`（SKILL.md と同じディレクトリ）の仕様。main 以外の全 worktree の事実を集め、マージ判定と分類（wip / open-pr / safe / review）まで行う。依存は git（2.36 以上）・jq・du・find・stat・date・mktemp と、PR 照会用の gh（任意）。判定の純関数は `scripts/lib/audit-classify.sh`、対象の照合は `scripts/lib/worktree-guard.sh`。bash 3.2 と 5 の両方で動く。
+このスキルの `scripts/audit.sh`（SKILL.md と同じディレクトリ）の仕様。main 以外の全 worktree の事実を集め、マージ判定と分類（wip / open-pr / safe / review）まで行う。依存は、起動時に存在を確かめる git（2.36 以上）・jq・du・find・stat・date・mktemp、確かめずに使う標準コマンドの dirname・tr・rm と sleep・env（後の 2 つは通信する `--fetch` と PR の照会だけ）、PR 照会用の gh（任意）。判定の純関数は `scripts/lib/audit-classify.sh`、対象の照合は `scripts/lib/worktree-guard.sh`。bash 3.2 と 5 の両方で動く。
 
 ## 使い方と終了コード
 
@@ -10,9 +10,10 @@
 |---|---|
 | 0 | 成功。項目単位の不明（`?`・null）があっても 0 |
 | 1 | 前提コマンドが無い・git リポジトリでない・カレントの worktree の照合の不一致・`git worktree list --porcelain -z` の失敗・bare |
-| 2 | 使い方の誤り（不明なオプション・位置引数、数字でない `WT_AUDIT_NOW`） |
+| 2 | 使い方の誤り（不明なオプション・位置引数、数字でない `WT_AUDIT_NOW`、1〜9999 の整数でない `WT_AUDIT_TIMEOUT`） |
 
 - `WT_AUDIT_NOW`: 現在時刻の epoch 秒（テスト用）。無ければ `date +%s`。
+- `WT_AUDIT_TIMEOUT`: 通信（`--fetch` と PR の照会）1 回の期限の秒数。無ければ 60。超えたら子孫のプロセスごと止め、fetch は警告して既存の ref で続ける。PR の照会は残りの行も止めて `?` にする（待つのは 1 回だけ）。通信中は端末から入力できないので、パスフレーズや承認を求める認証も期限で失敗する。
 - `--fetch`: origin があれば `fetch --quiet --no-tags --no-write-fetch-head origin` を 1 回だけ行う（`--prune` なし・`GIT_TERMINAL_PROMPT=0`）。origin が無い・失敗したときは警告して続行する。既定では何も更新しない。
 - `--no-gh`: PR を照会しない。ブランチのある行の `pr` 列は不明になり、safe は出ない。detached は PR 照会の対象外で、`--no-gh` でも `pr` は `-` のまま（clean かつ origin/HEAD の祖先なら safe が出る）。gh が無い・origin が github.com の URL でないときも同じ（警告を 1 回出す）。
 
@@ -32,7 +33,7 @@
 | `untracked` | 未追跡ファイルの有無 |
 | `ignored` | 無視ファイルの有無（名前は出さない） |
 | `locked`・`prunable` | porcelain の有無（理由文は出さない） |
-| `meta` | `_/worktrees/<slug>` で、`.meta/<slug>.json` が読めて `path` 一致なら `yes`、有るが読めない・不一致なら `invalid`、無ければ `no` |
+| `meta` | `_/worktrees/<slug>` で、`.meta/<slug>.json` が読めて `path` 一致なら `yes`、有るが読めない・不一致なら `invalid`、無ければ `no`。`.meta` を検索できず有無を確かめられなければ `?` |
 | `slug` | `_/worktrees/` 直下のディレクトリ名。それ以外は空 |
 | `remote` | `detached`・`no-remote`（origin に同名ブランチが無い）・`pushed`・`ahead:N`。不明は `?` |
 | `merged` | `ancestor`（HEAD が origin/HEAD の祖先）・`pr`（squash 等で、PR が MERGED かつ HEAD・base が一致）・`no`・`?` |
@@ -41,14 +42,14 @@
 | `hidden` | assume-unchanged・skip-worktree のビットが付いた追跡ファイルの有無（`git ls-files -v` のタグが小文字・`S`・未知なら yes。名前は出さない）。これらの変更は `dirty` に出ない |
 
 - 不明は TSV で `?`、JSON で null。「なし」と区別し、消してよい根拠にしない。ディレクトリが無い（prunable）・status や ls-files や du の失敗・git の管理領域がその worktree と一致しない場合は該当列を不明にして行を出し、stderr に `警告:` を出す。
-- JSON の型: `sizeKB`・`ageDays`・`dirty` は数値、`untracked`・`ignored`・`locked`・`prunable`・`hidden` は真偽値、他は文字列（`merged`・`pr` の不明は null）。
+- JSON の型: `sizeKB`・`ageDays`・`dirty` は数値、`untracked`・`ignored`・`locked`・`prunable`・`hidden` は真偽値、他は文字列（`meta`・`merged`・`pr` の不明は null）。
 - 値の制御文字は空白に置き換える。worktree の無いメタ情報（orphan-meta）は出さない（`worktree.sh list` が出す）。
 
 ## マージ判定と PR
 
 - 基準は `refs/remotes/origin/HEAD`（名前は決め打ちしない）。解決できなければ祖先判定は `?`（`git remote set-head origin --auto` を人が実行する）。判定は `merge-base --is-ancestor`。remote-tracking ref が古いと merged 側に寄らないだけ（safe が減る）。新しくするには `--fetch`。
 - PR はブランチのある行だけ、`gh pr list -R github.com/<owner>/<repo> --state all --head=<branch> --limit 100` で 1 回ずつ読む。リポジトリは origin の URL（github.com の https・ssh 形式）から許可リストの正規表現で取り出す。
-- gh が無い・非 0・JSON 不正・要素の形式不正は `?`。成功して空配列なら `none`。fork 由来（`isCrossRepository`）は除く。
+- gh が無い・非 0・期限超過・空の出力・JSON 不正・要素の形式不正は `?`。成功して空配列なら `none`。fork 由来（`isCrossRepository`）は除く。
 - `merged=pr` は、MERGED の PR の `headRefOid` が HEAD と完全一致し、`baseRefName` が origin/HEAD の名前と一致するときだけ。ブランチ名の再利用や、squash 後に足したコミットは merged にしない。
 
 ## 分類
