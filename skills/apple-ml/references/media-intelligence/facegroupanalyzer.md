@@ -24,7 +24,7 @@ if await analyzer.state == .stale {
 | `deleteAssets(_:)` | `([MediaIntelligenceImageAsset.ID]) async throws` | Removes the specified assets and their associated face data |
 | `deleteAllAssets()` | `async throws` | Removes all assets and their associated face data |
 | `purge(workingDirectory:)` | `static (URL) async throws` | Removes all analyzer data from the specified directory |
-| `state` | `FaceGroupAnalyzer.State` | Current processing state (`ready` / `stale` / `updating`) |
+| `state` | `FaceGroupAnalyzer.State { get async }` | Current processing state (`ready` / `stale` / `updating`) |
 | `update(subprogress:)` | `(consuming Subprogress?) async throws` | Clusters faces into entities and updates their assignments |
 | `allFaces` | `some AsyncSequence<FaceGroupAnalyzer.Face, any Error>` | All faces in the analyzer |
 | `allFacesByEntityID` | `some AsyncSequence<(entityID: Entity.ID, faces: Array<Face>), any Error>` | All faces, grouped by entity |
@@ -63,7 +63,7 @@ if await analyzer.state == .stale {
 - The working directory persists between launches; subsequent runs resume where the previous session ended.
 - `FaceGroupAnalyzer.Entity` is "a cluster of faces that belong to the same person".
 - Not related to Vision face APIs (`DetectFaceRectanglesRequest`, `VNDetectFaceRectanglesRequest`): those return per-image observations and do not group faces by person or persist data.
-- Source: https://developer.apple.com/documentation/mediaintelligence/facegroupanalyzer
+- Source: https://developer.apple.com/documentation/mediaintelligence/facegroupanalyzer (retrieved 2026-12-24)
 
 ## Related
 

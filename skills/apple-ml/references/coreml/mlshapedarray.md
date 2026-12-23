@@ -31,7 +31,7 @@ struct MLShapedArray<Scalar> where Scalar : MLShapedArrayScalar
 | `withPixelBufferIfAvailable(_:)` | `func <R>((CVPixelBuffer) throws -> R) rethrows -> R?` | Reads the underlying pixel buffer |
 | `withMutablePixelBufferIfAvailable(_:)` | `func <R>((CVPixelBuffer) throws -> R) rethrows -> R?` | Writes to the underlying pixel buffer |
 | `withUnsafeMutableShapedBufferPointer(using:_:)` | `func <R>(using: MLShapedArrayBufferLayout, (inout UnsafeMutableBufferPointer<Scalar>, [Int], [Int]) throws -> R) rethrows -> R` | Calls the closure with a pointer to the mutable storage that has a specified buffer layout |
-| `init(from:)` / `encode(to:)` | `Decoder` / `Encoder` | Decoding / encoding when `Scalar` also conforms to `Decodable` / `Encodable` |
+| `init(from:)` / `encode(to:)` | `init(from decoder: any Decoder) throws` / `func encode(to encoder: any Encoder) throws` | Decoding / encoding when `Scalar` also conforms to `Decodable` / `Encodable` |
 
 ## Notes
 
@@ -41,7 +41,7 @@ struct MLShapedArray<Scalar> where Scalar : MLShapedArrayScalar
 - To inspect a model's multiarray shape and constraints: `MLModel.modelDescription` -> `MLModelDescription.inputDescriptionsByName` / `outputDescriptionsByName` -> `MLFeatureDescription.multiArrayConstraint` -> `MLMultiArrayConstraint.shape` and `shapeConstraint`
 - Conforms to `BidirectionalCollection`, `Collection`, `MutableCollection`, `RandomAccessCollection`, `Sequence`, `ExpressibleByArrayLiteral`, `CustomStringConvertible`, `Decodable`, `Encodable`, `Equatable`, `MLShapedArrayProtocol`, `Sendable`, `Copyable`, `Escapable`, `SendableMetatype`
 - Most methods are available when `Scalar` conforms to `MLShapedArrayScalar`
-- Source: https://developer.apple.com/documentation/coreml/mlshapedarray
+- Source: https://developer.apple.com/documentation/coreml/mlshapedarray (retrieved 2026-12-24)
 
 ## Related
 

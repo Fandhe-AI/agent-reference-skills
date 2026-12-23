@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Contact Center AI Platform API (contactcenteraiplatform) | 39 schemas | [contactcenteraiplatform.md](./contactcenteraiplatform.md) |
+| Contact Center AI Platform API (contactcenteraiplatform) | 41 schemas | [contactcenteraiplatform.md](./contactcenteraiplatform.md) |

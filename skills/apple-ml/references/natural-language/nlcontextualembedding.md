@@ -15,8 +15,9 @@ embedding.requestAssets { result, error in
     guard result == .available else { return }
     try? embedding.load()
 
-    let result = try? embedding.embeddingResult(for: "The bank can guarantee deposits.", language: .english)
-    result?.enumerateTokenVectors(in: ...) { vector, range in
+    let text = "The bank can guarantee deposits."
+    let result = try? embedding.embeddingResult(for: text, language: .english)
+    result?.enumerateTokenVectors(in: text.startIndex..<text.endIndex) { vector, range in
         // vector: [Double] — context-aware embedding for each token
         return true
     }
@@ -54,6 +55,7 @@ embedding.requestAssets { result, error in
 - Always call `requestAssets` before `embeddingResult` to confirm on-device availability.
 - For static, non-contextual similarity tasks use `NLEmbedding` instead.
 - Compatible with Create ML's `bertEmbedding` feature extractor for text classifiers.
+- Source: https://developer.apple.com/documentation/naturallanguage/nlcontextualembedding (retrieved 2026-12-24)
 
 ## Related
 
