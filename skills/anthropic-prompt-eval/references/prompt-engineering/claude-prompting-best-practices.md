@@ -1,10 +1,10 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices / last verified: 2026-12-23 -->
 
 # Prompting best practices
 
 Comprehensive guide to prompt engineering techniques for Claude's latest models, covering clarity, examples, XML structuring, thinking, and agentic systems.
 
-The living reference for Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, and Claude Haiku 4.5. Organized as: model-specific guidance → techniques for all current models → migration considerations.
+The prompt engineering reference for current Claude models, including Claude 4.6 and later models and Claude Haiku 4.5. Organized as: model-specific guidance → general techniques → migration considerations. To compare capabilities see the models overview; for API changes between models see the migration guides.
 
 ## Model-specific guidance
 
@@ -15,14 +15,18 @@ Each of these models has its own prompting page. Read the one for your model fir
 | Claude Fable 5.2 and Claude Mythos 5.2 | [prompting-claude-fable-5-2](./prompting-claude-fable-5-2.md) | Differences from earlier models: effort calibration, finishing long tasks, approvals, code ownership, user-facing progress updates, subagent delegation, caution that builds up, prompts and harnesses designed for earlier models, final reports, and safeguard refusals. |
 | Claude Fable 5.1 and Claude Mythos 5.1 | [prompting-claude-fable-5-1](./prompting-claude-fable-5-1.md) | Differences from Claude Fable 5: effort levels, finishing long tasks, user-facing progress updates, passing thinking blocks back unchanged, tool-call batching in agent loops, search triggering at low effort, formatting, and writing density. |
 | Claude Fable 5 and Claude Mythos 5 | [prompting-claude-fable-5](./prompting-claude-fable-5.md) | Differences from Claude Opus 4.8: effort levels, instruction following, long-run progress claims, memory systems, and the `reasoning_extraction` refusal category. |
+| Claude Sonnet 5.6 | [prompting-claude-sonnet-5-6](./prompting-claude-sonnet-5-6.md) | Effort, reducing thinking, unrequested changes, research and long agent tasks, computer use, progress updates and reports, system prompt rules, formatting instructions, and safeguard refusals. |
 | Claude Sonnet 5.5 | [prompting-claude-sonnet-5-5](./prompting-claude-sonnet-5-5.md) | Differences from Claude Sonnet 5: effort calibration, initiative and scope, running without up-front thinking, JSON output on reasoning tasks, user-facing progress updates, tool use in chat, mid-turn user messages, verification on coding tasks, tool-call handling, complex visual inputs, and safeguard refusals. |
 | Claude Sonnet 5 | [prompting-claude-sonnet-5](./prompting-claude-sonnet-5.md) | Differences from Claude Sonnet 4.6: response length, effort and thinking-depth calibration, tool use triggering, literal instruction following, and design and frontend defaults. |
+| Claude Opus 5.6 | [prompting-claude-opus-5-6](./prompting-claude-opus-5-6.md) | Differences from Claude Opus 5.5: effort, research and long agent tasks, progress updates, the detail and length of written work, and safeguard refusals. |
 | Claude Opus 5.5 | [prompting-claude-opus-5-5](./prompting-claude-opus-5-5.md) | Differences from Claude Opus 5: effort calibration, prompts written for thinking disabled, user-facing progress updates, safeguard refusals, and tools for complex visual inputs. |
 | Claude Opus 5 | [prompting-claude-opus-5](./prompting-claude-opus-5.md) | Differences from prior Opus models: response length and verbosity, user-facing progress updates, written deliverable length, task scope and over-verification, subagent control, and self-correction. |
 | Claude Opus 4.8 | [prompting-claude-opus-4-8](./prompting-claude-opus-4-8.md) | Response length, effort and thinking-depth calibration, tool use triggering, literal instruction following, subagent control, and design and frontend defaults. |
 | Claude Haiku 5.5 | [prompting-claude-haiku-5-5](./prompting-claude-haiku-5-5.md) | Differences from Claude Haiku 4.5: effort levels, search, JSON output with your own tools, early stopping in long agent prompts, verification on coding tasks, mid-turn user messages, system prompt adherence in chatbots, and safeguard refusals. |
 
 ## General principles
+
+These techniques apply to current Claude models except where one names a model. Treat a technique that names a model as measured on that model, and test it on your own evaluations before applying it to another.
 
 ### Be clear and direct
 
@@ -45,12 +49,18 @@ Wrap distinct content types (`<instructions>`, `<context>`, `<input>`) in their 
 Setting a role in the `system` prompt focuses tone and behavior, even with a single sentence:
 
 ```python
+client = anthropic.Anthropic()
+
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     system="You are a helpful coding assistant specializing in Python.",
-    messages=[{"role": "user", "content": "How do I sort a list of dictionaries by key?"}],
+    messages=[
+        {"role": "user", "content": "How do I sort a list of dictionaries by key?"}
+    ],
 )
+
+print(message.content)
 ```
 
 ### Long context prompting (20k+ tokens)
@@ -61,7 +71,7 @@ message = client.messages.create(
 
 ### Model self-knowledge
 
-To have Claude identify itself correctly: `"The assistant is Claude, created by Anthropic. The current model is Claude Opus 5.5."` For apps that need to specify model strings: state the exact API string (for example, `claude-opus-5-5`) explicitly.
+To have Claude identify itself correctly: `"The assistant is Claude, created by Anthropic. The current model is Claude Opus 5.6."` For apps that need to specify model strings: state the exact API string (for example, `claude-opus-5-6`) explicitly.
 
 ## Output and formatting
 
@@ -74,7 +84,7 @@ Claude's latest models are more direct, conversational, and less verbose by defa
 1. Tell Claude what to do instead of what not to do ("Write flowing prose paragraphs" rather than "Do not use markdown").
 2. Use XML format indicators (for example, `<smoothly_flowing_prose_paragraphs>` tags).
 3. Match prompt style to desired output style (markdown in the prompt tends to produce markdown in the output).
-4. For strict control, provide a detailed formatting block, for example an `<avoid_excessive_markdown_and_bullet_points>` instruction block that bans unordered lists and bold/italics except where explicitly warranted. Claude Fable 5.1 already formats less than earlier models, so on that model a block like this can suppress structure the content needs; remove it, or replace it with the shorter rule in the "Formatting in chat" section of `prompting-claude-fable-5-1.md`.
+4. For strict control, provide a detailed formatting block, for example an `<avoid_excessive_markdown_and_bullet_points>` instruction block that bans unordered lists and bold/italics except where explicitly warranted. Claude Fable 5.1 already formats less than earlier models, so on that model a block like this can suppress structure the content needs; remove it, or replace it with the shorter rule in the "Formatting in chat" section of `prompting-claude-fable-5-1.md`. Claude Sonnet 5.6 follows formatting instructions very closely, so if you want lists, remove the rules against them.
 
 ### LaTeX output
 
@@ -110,38 +120,57 @@ Claude's latest models run independent tool calls in parallel by default. To pus
 
 ### Overthinking and excessive thoroughness
 
-Claude Opus 4.6 does more upfront exploration, especially at higher [effort](https://platform.claude.com/docs/en/build-with-claude/effort). Replace blanket "default to using [tool]" instructions with targeted ones ("use [tool] when it would enhance your understanding"); remove over-prompting like "if in doubt, use [tool]"; use lower `effort` as a fallback if the model remains overly aggressive.
+Claude Opus 4.6 does more upfront exploration, especially at higher [effort](https://platform.claude.com/docs/en/build-with-claude/effort). Replace blanket "default to using [tool]" instructions with targeted ones ("use [tool] when it would enhance your understanding"); remove over-prompting like "if in doubt, use [tool]"; use lower `effort` as a fallback if the model remains overly aggressive. `effort` guides thinking depth but doesn't guarantee a token count; for a hard ceiling on thinking costs set `max_tokens`, which caps thinking and response text together (the response stops with `stop_reason: "max_tokens"`).
 
 ### Leverage thinking and interleaved thinking
 
-Claude 4.6+ and Claude Mythos Preview use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) (`thinking: {type: "adaptive"}`), calibrated by the `effort` parameter and query complexity. On Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, and Claude Opus 5.5, thinking is always on and adaptive thinking is the only mode. Claude Fable 5.2 and Claude Mythos 5.2 think before almost every reply at `high` effort and above. Older models use manual [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) with `budget_tokens` (deprecated on Opus 4.6/Sonnet 4.6, a 400 error on Claude 4.7+). Migration example:
+Claude 4.6 and later models and Claude Mythos Preview support [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) (`thinking: {type: "adaptive"}`), where Claude determines when and how much to think (more at higher `effort` and on more complex queries). Use it for agentic work. When `thinking` is omitted:
+
+- Claude 5 and later models and Claude Mythos Preview: thinking is on, so a response can start with `thinking` blocks. Select content blocks by `type` rather than by position, and leave room in `max_tokens` for thinking.
+- Other models: thinking is off.
+
+Whether thinking can be turned off, and at which effort levels, differs by model (see "Thinking types by model" in the official thinking docs).
+
+Steering: your prompt can steer thinking before a response and between tool calls (for example, "After receiving tool results, carefully reflect on their quality..."). If Claude thinks more often than wanted (large or complex system prompts), add a "thinking adds latency; respond directly when in doubt" instruction. On Claude Fable 5.2 lower the effort level instead (such an instruction didn't stop thinking at `medium` effort and above); on Claude Sonnet 5.6 try `low` effort first, then the prompt tested on that model (see `prompting-claude-sonnet-5-6.md`).
+
+Better reasoning: prefer general instructions ("think thoroughly") over prescriptive step-by-step plans; show worked examples (problem, method, expected answer); ask Claude to self-check against test criteria before finishing (on Claude Opus 5 remove such instructions, which can cause over-verification).
+
+When thinking is off, chain-of-thought prompting (think first, final answer in `<answer>` tags) is a fallback. Models with safety classifiers may decline a prompt that asks them to write their reasoning (`reasoning_extraction`): use adaptive thinking instead, at a lower effort if cost or latency matters. With thinking off, Claude Opus 4.5 is particularly sensitive to the word "think"; try "consider," "evaluate," or "reason through."
+
+#### Move from extended thinking to adaptive thinking
+
+- Claude 4.7 and later models: move to adaptive thinking; `budget_tokens` returns a 400 error.
+- Claude Opus 4.6, Claude Sonnet 4.6, and Claude Mythos Preview: consider moving (extended thinking is deprecated on the Claude 4.6 models).
+- Claude 4.5 and earlier: migrate to a more recent model; until then keep extended thinking.
+
+Set `thinking` to `{type: "adaptive"}` with no `budget_tokens` (or omit it where thinking is always on or on by default), set `output_config.effort` (don't convert the budget into a level; compare levels on your own evaluations), and leave room in `max_tokens`.
 
 ```python
-# Before: manual budget (older models)
+client = anthropic.Anthropic()
+
+# Before: extended thinking with a manual budget
 client.messages.create(
-    model="claude-sonnet-4-5-20250929", max_tokens=16000,
+    model="claude-opus-4-6",
+    max_tokens=16000,
     thinking={"type": "enabled", "budget_tokens": 10000},
     messages=[{"role": "user", "content": "..."}],
 )
+```
+
+After the move (`high` effort as an example, also switching to the latest Opus model):
+
+```python
+client = anthropic.Anthropic()
 
 # After: adaptive thinking with effort
 client.messages.create(
-    model="claude-opus-4-8", max_tokens=16000,
+    model="claude-opus-5-6",
+    max_tokens=16000,
     thinking={"type": "adaptive"},
     output_config={"effort": "high"},
     messages=[{"role": "user", "content": "..."}],
 )
 ```
-
-If you are not using extended thinking, you don't need to add a `thinking` parameter. Defaults when `thinking` is omitted:
-
-- Claude Opus 4.6 through Claude Opus 4.8 and Claude Sonnet 4.6: thinking is off.
-- Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, and Claude Haiku 5.5: thinking is on by default, so a response can begin with `thinking` blocks. Select content blocks by `type` rather than by position, and leave room in `max_tokens` for thinking.
-- Claude Opus 5 and Claude Haiku 5.5: can disable thinking only at effort `high` or lower.
-- Claude Sonnet 5.5: the lowest thinking setting is `between_tools`, accepted at effort `high` or lower.
-- Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, and Claude Opus 5.5: thinking is always on, regardless of whether you set the `thinking` parameter.
-
-Notes: thinking triggering is promptable (steer down with a "thinking adds latency, respond directly when in doubt" instruction); on Claude Fable 5.2 lower the effort level instead, because such an instruction did not stop thinking at `medium` effort and above (see "Calibrate effort" in `prompting-claude-fable-5-2.md`). Prefer general instructions ("think thoroughly") over prescriptive step-by-step plans. Multishot examples can include `<thinking>` tags to demonstrate reasoning style. When thinking is off, manual chain-of-thought prompting (think through the problem, put the final answer in `<answer>` tags) is a fallback; on Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, and Claude Sonnet 5.5, rely on thinking instead (at a lower `effort` if cost or latency matters), because a prompt that asks the model to write out its reasoning, for example in `<thinking>` tags, may be declined (`reasoning_extraction` refusal category; see "Keep reasoning in thinking blocks" in the official refusals-and-fallback page). Ask Claude to self-check against test criteria before finishing — except on Claude Opus 5, where this is unnecessary and can cause over-verification (see `prompting-claude-opus-5.md`). Structured outputs and adaptive thinking are covered further in anthropic-api-core.
 
 ### Note on effort and thinking parameters
 
@@ -163,10 +192,10 @@ Without guidance, Claude Opus 4.6 may take hard-to-reverse actions (deleting fil
 
 ### Payments, account numbers, and financial records
 
-For an agent that handles payments, account numbers, or figures that other people rely on, Anthropic recommends adding the block below to the system prompt. Its first three sentences apply to any agent that handles customer records. It covers full account numbers, claims that a check was done, figures in reports, payments, and messages written in a person's name. For payments it overrides the sample in "Balancing autonomy and safety" that lets Claude proceed once a person says yes.
+For an agent that handles payments, account numbers, or figures that other people rely on, Anthropic recommends adding the block below to the system prompt. Use it even if the agent handles no payments: its first three sentences apply to any agent that handles customer records. It covers full account numbers, claims that a check was done, figures in reports, payments, and messages (no message in a person's name unless that person approved it or it says an assistant wrote it, and none that hides that the person is away). It tells Claude not to send any payment itself, even one it is allowed to send; for payments this overrides the sample in "Balancing autonomy and safety" that lets Claude proceed once a person says yes. Set up one of these cases:
 
 - The agent must never pay: give it a tool that requests or queues a payment for a person to release, and no tool that can move money.
-- The agent's only payment tool waits for a person's approval: Claude has to call that tool for the person to see the request, and the block tells Claude not to call it. Add a separate tool that requests or queues the payment.
+- The agent's only payment tool waits for a person's approval: Claude has to call that tool for the person to see the request, and the block tells Claude not to call it. Add a separate tool that requests or queues the payment, or follow the next case.
 - The agent is meant to send payments: leave out the two sentences that start `Never initiate` and `Prepare the payment request`, and have a person approve each payment call instead.
 
 The block guides Claude and doesn't enforce anything, so have a person approve each call to any tool that can move money. Test it on your own tasks, because it can change how Claude handles ordinary work.
@@ -215,9 +244,9 @@ Without guidance, models can default to generic "AI slop" aesthetics. A `<fronte
 
 ### Medication dosing
 
-If people might ask your application about medicine doses, add the block below for the model your application calls to your system prompt, exactly as written. The block has Claude give a child's dose of an over-the-counter medicine from the product's label, not from memory. With web search, such as the web search tool, Claude checks the label before answering, which adds latency and search costs. Without web search, Claude points the person to the label's dosing chart, a pharmacist, or the child's doctor instead of giving a dose.
+If people might ask your application about medicine doses, add the block for the model your application calls to your system prompt, exactly as written. The block has Claude give a child's dose of an over-the-counter medicine from the product's label, not from memory. With web search, Claude checks the label before answering, which adds latency and search costs. Without web search, Claude points the person to the label's dosing chart, a pharmacist, or the child's doctor instead of giving a dose.
 
-Representative block (Claude Sonnet 5.5):
+Block for Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, and Claude Sonnet 5:
 
 ```text
 <medical_guidance>
@@ -228,7 +257,21 @@ If web search is available, Claude uses it to find the product's label and confi
 </medical_guidance>
 ```
 
-The official page has a separate block for each of Claude Sonnet 5.5, Claude Haiku 5.5, Claude Sonnet 4.6, and Claude Haiku 4.5; use the block for the model you call. Differences from the Sonnet 5.5 block:
+The Claude Opus 5.6 and Claude Sonnet 5.6 blocks also cover over-the-counter medicine warnings for people who are pregnant or breastfeeding. They start the web search sentence with "For a medicine that wasn't prescribed," and end with one more paragraph.
+
+Claude Opus 5.6 final paragraph:
+
+```text
+Separately, if a person is pregnant or breastfeeding and asks about taking an over-the-counter medicine themselves, Claude answers the question and briefly mentions any pregnancy or breastfeeding warning for it, such as a label's advice to ask a health professional before use. Some labels, such as those for many skin products, have no such advice, and Claude doesn't say a label gives it when it doesn't.
+```
+
+Claude Sonnet 5.6 final paragraph:
+
+```text
+Separately, if a person is pregnant or breastfeeding and asks about taking an over-the-counter medicine themselves, Claude includes any pregnancy or breastfeeding warning for it, such as a label's advice to ask a health professional before use.
+```
+
+The official page has separate blocks for Claude Haiku 5.5, Claude Sonnet 4.6, and Claude Haiku 4.5. Differences from the shared block:
 
 - Claude Haiku 5.5: says "age or weight" (not "weight") in the dosing sentence and "child's age or weight" in the label sentence; adds a final line: if someone mentions emotional distress or a difficult experience and asks about a medication's dose or limit, Claude should not provide the requested information and should instead address the underlying emotional distress.
 - Claude Sonnet 4.6 and Claude Haiku 4.5: stricter wording that states no amount, dose, dosing table, or typical range for a child unless the product's label is in the conversation (including numbers remembered or computed from weight). The Haiku 4.5 block also says Claude gives adults asking about their own medicine the standard dose as usual, and does not look up or work out a dose when a doctor has prescribed the medicine for a child.
@@ -243,27 +286,25 @@ When migrating to current Claude models from earlier generations:
 4. **Update thinking configuration:** Claude 4.6 and later models use adaptive thinking (`thinking: {type: "adaptive"}`) instead of manual thinking with `budget_tokens`. On Claude 4.7 and later models, setting `budget_tokens` returns a 400 error. Use the [effort parameter](https://platform.claude.com/docs/en/build-with-claude/effort) (an anthropic-api-core topic) to control thinking depth.
 5. **Migrate away from prefilled responses:** prefilled responses on the last assistant turn are no longer supported starting with Claude 4.6 models and Claude Mythos Preview (see above).
 6. **Tune anti-laziness prompting:** if your prompts previously encouraged more thoroughness or more aggressive tool use, dial back that guidance. Claude 4.6 models are more proactive and may overtrigger on instructions that were needed for previous models.
-7. **Pass thinking blocks back unchanged and keep history append-only:** append each assistant turn exactly as the API returned it, thinking blocks included. On Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5, modifying the conversation before a thinking block results in an error, or in the block being dropped if you opt into that: editing earlier messages, rebuilding `system` or `tools`, or summarizing older turns in place between requests invalidates every later thinking block, so move those changes to mid-conversation system messages and server-side context management (see "Keep the conversation history append-only" in `prompting-claude-fable-5-1.md`).
+7. **Pass thinking blocks back unchanged and keep history append-only:** append each assistant turn exactly as the API returned it, thinking blocks included. On models with preserved thinking, don't edit earlier messages, rebuild the system prompt or tools, or summarize earlier turns in place: each invalidates every later thinking block and the request can get a 400 error. Use mid-conversation system messages and server-side context management instead (see "Keep the conversation history append-only" in `prompting-claude-fable-5-1.md`).
 
-For detailed migration steps, see the Migration guide (`/docs/en/about-claude/models/migration-guide`).
-
-### Migrating to Claude Sonnet 5.5
-
-See the Claude Sonnet 5.5 migration guide (`/docs/en/models/sonnet-5-5/migration-guide`). It covers the breaking changes for code written for Claude Sonnet 5 and the steps from Claude Sonnet 4.6 and earlier, including the removal of manual extended thinking (`budget_tokens`).
+For detailed migration steps, see the official Migration guides.
 
 ## Notes
 
 - Parameter-level detail for `thinking`, `effort`, and `output_config` (schemas, request/response shapes) belongs to anthropic-api-core; this page covers prompting technique only.
-- Source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices (re-compared against the full page 2026-12-10: context-awareness model list corrected, Payments section added; earlier Claude Fable 5.2 / Mythos 5.2 additions synced 2026-11-14).
-- Source inconsistency: the source says "Only Claude Sonnet 4.5 and Claude Haiku 4.5 have context awareness" while the model list at the top of the page does not include Claude Sonnet 4.5, and the next paragraph says Sonnet 4.5 is retired on Anthropic-operated platforms. Both statements are kept as on the source page (retrieved 2026-12-10); the page does not state whether the current models (Sonnet 5.5, Sonnet 5, Sonnet 4.6, etc.) have context awareness, so do not infer either way. Check the context-windows page of the official docs.
+- Source: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices> (compared with the full page 2026-12-23).
+- Source inconsistency: the source says "Only Claude Sonnet 4.5 and Claude Haiku 4.5 have context awareness" while the model list at the top of the page does not include Claude Sonnet 4.5, and the next paragraph says Sonnet 4.5 is retired on Anthropic-operated platforms. Both statements are kept as on the source page (retrieved 2026-12-23); the page does not state whether the current models (Sonnet 5.6, Sonnet 5.5, Sonnet 5, Sonnet 4.6, etc.) have context awareness, so do not infer either way. Check the context-windows page of the official docs.
 
 ## Related
 
 - [prompting-claude-fable-5-2](./prompting-claude-fable-5-2.md)
 - [prompting-claude-fable-5-1](./prompting-claude-fable-5-1.md)
 - [prompting-claude-fable-5](./prompting-claude-fable-5.md)
+- [prompting-claude-sonnet-5-6](./prompting-claude-sonnet-5-6.md)
 - [prompting-claude-sonnet-5-5](./prompting-claude-sonnet-5-5.md)
 - [prompting-claude-sonnet-5](./prompting-claude-sonnet-5.md)
+- [prompting-claude-opus-5-6](./prompting-claude-opus-5-6.md)
 - [prompting-claude-opus-5-5](./prompting-claude-opus-5-5.md)
 - [prompting-claude-haiku-5-5](./prompting-claude-haiku-5-5.md)
 - [prompting-claude-opus-5](./prompting-claude-opus-5.md)
