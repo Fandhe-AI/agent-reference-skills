@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/analytics-api / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/analytics-api / last verified: 2026-12-23 -->
 
 # Analytics APIs
 
@@ -67,9 +67,10 @@ Request conventions: list parameters use bracket notation (`products[]=chat&prod
 
 - Claude Code through Amazon Bedrock: the Claude Enterprise Analytics API does not return that Claude Code activity.
 - With customer-managed encryption keys, `claude_code_metrics.core_metrics` `lines_of_code` and `commit_count` can be zero, `pull_request_count` can be lower than real, and skills started by slash command (such as `/skill-name`) are not counted; skills Claude invokes without a slash command are still counted.
-- Cowork connector calls in cloud sessions: `connectors_used_count` (in `cowork_metrics` and `chat_cowork_unified_metrics.sessions`) left out most calls before 2026-11-09; earlier dates are not restated, so do not compare totals across that date. `distinct_connectors_used_count` and the Cowork numbers in Get Connector Usage (such as `cowork_metrics.distinct_session_connector_used_count`) still leave out most cloud-session connector use for all dates
+- Cowork connector calls in cloud sessions: `connectors_used_count` (in `cowork_metrics` and `chat_cowork_unified_metrics.sessions`) left out most calls before 2026-11-09. Before 2026-12-14, `distinct_connectors_used_count` (same two objects) and Get Connector Usage `distinct_user_count` / `unclassified_call_count` left out most cloud-session connector use. Earlier dates are not restated (from 2026-12-14 `read_call_count` / `write_call_count` can fall as calls move to `unclassified_call_count`), so do not compare totals across those dates. Get Connector Usage `distinct_session_connector_used_count` can still leave out many cloud sessions, and these numbers can be low with customer-managed encryption keys or some other data-handling restrictions
+- Rows with no model or product (both Analytics APIs): grouped by `model`, usage or cost not attributed to a model has `model: null` (`context_window` can be `null` too); before 2026-11-01 (UTC) some of these rows have `model: "no-model"`, so treat both the same. Grouped by `product`, rows not attributed to a known product have `product: null`; some recent hours can be in them, without a user (so `user_usage_report` / `user_cost_report` leave it out) until a later data refresh. When you request recent days again, replace your stored rows instead of merging.
 - For product analytics in the product rather than programmatically, use the Analytics dashboard in claude.ai; for governance and auditing, see the Compliance API.
-- Source: https://platform.claude.com/docs/en/manage-claude/analytics-api (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/manage-claude/analytics-api (retrieved 2026-12-23)
 
 ## Related
 

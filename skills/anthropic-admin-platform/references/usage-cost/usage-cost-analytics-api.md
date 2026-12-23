@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api / last verified: 2026-12-23 -->
 
 # Usage and Cost Analytics API
 
@@ -147,7 +147,7 @@ limit=25" \
 | `order_by`, `order` | Rank metric; `order=asc` reverses the default largest-first. For a time series set `time_bucket_width` and `order_by=time` (newest bucket first by default; within a bucket largest rows first) |
 | `limit` | Rows per page, 1 to 1,000, default 20 |
 | `page` | Cursor from `next_page` |
-| Filters (bracket notation) | Repeat to pass several values, up to 100; same filter OR, different filters AND. Named in the guide: `models[]`, `workspace_ids[]`, `api_key_ids[]`, `actor_ids[]`, `actor_types[]`, `products[]`, `context_windows[]`, `inference_geos[]` |
+| Filters (bracket notation) | Work with or without grouping; repeat to pass several values, up to 100; same filter OR, different filters AND; a misspelled model name matches nothing without an error. Named in the guide: `models[]`, `workspace_ids[]`, `api_key_ids[]`, `actor_ids[]`, `actor_types[]`, `products[]`, `context_windows[]`, `inference_geos[]` |
 
 The usage and cost API reference pages list every dimension, filter and value.
 
@@ -243,8 +243,11 @@ limit=100" \
   -H "x-api-key: $ANTHROPIC_API_KEY"
 ```
 
-- Source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api (retrieved 2026-12-10)
+- Rows with no model or product (both Analytics APIs): grouped by `model`, usage or cost not attributed to a model has `model: null` (`context_window` can be `null` too); before 2026-11-01 (UTC) some of these rows have `model: "no-model"`, so treat both the same. Grouped by `product`, rows not attributed to a known product have `product: null`; some recent hours can be in them, without a user (so `user_usage_report` / `user_cost_report` leave it out) until a later data refresh. When you request recent days again, replace your stored rows instead of merging.
+- Claude Enterprise organizations with project tags can also group and filter by project and tag: see usage-cost-by-project.
+- Source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api (retrieved 2026-12-23)
 
 ## Related
 
+- [usage-cost-by-project.md](./usage-cost-by-project.md)
 - [usage-cost-api.md](./usage-cost-api.md)

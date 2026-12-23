@@ -125,6 +125,7 @@ skills/anthropic-admin-platform/
       rate-limits-api.md
       spend-limits-api.md
       usage-cost-analytics-api.md
+      usage-cost-by-project.md
     endpoints-admin/
       README.md
       users.md
