@@ -49,7 +49,7 @@ skills/aws-security/
 | 証明書・ACME endpoint・証明書 inventory（`RequestCertificate`・`ExportCertificate`） | api (acm) | [acm](references/api/acm/README.md) |
 | CloudHSM のクラスター・HSM・バックアップ（`CreateCluster`・`InitializeCluster`） | api (cloudhsm-v2) | [cloudhsm-v2](references/api/cloudhsm-v2/README.md) |
 | CloudHSM Classic の HAPG・HSM（`CreateHapg`） | api (cloudhsm) | [cloudhsm](references/api/cloudhsm/README.md) |
-| environment・collector・integration・code scan・finding・issue・resource policy | api (continuum) | [continuum](references/api/continuum/README.md) |
+| AWS Continuum の environment・collector・integration・code scan・pentest・target domain・supply chain policy・package decision・finding・issue・resource policy | api (continuum) | [continuum](references/api/continuum/README.md) |
 | behavior graph・member・investigation | api (detective) | [detective](references/api/detective/README.md) |
 | Microsoft AD・AD Connector（`CreateMicrosoftAD`・`ConnectDirectory`・`ShareDirectory`） | api (directory-service) | [directory-service](references/api/directory-service/README.md) |
 | user・group・group member（`CreateUser`・`AddGroupMember`・`SearchUsers`） | api (directory-service-data) | [directory-service-data](references/api/directory-service-data/README.md) |
