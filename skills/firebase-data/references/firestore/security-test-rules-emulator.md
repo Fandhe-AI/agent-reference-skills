@@ -56,7 +56,11 @@ import {
 
 Create the environment:
 
-```
+Adapted (not in the official docs): the `node:fs` import is added.
+
+```javascript
+import fs from "node:fs";
+
 let testEnv = await initializeTestEnvironment({
   projectId: "demo-project-1234",
   firestore: {
@@ -102,6 +106,7 @@ await assertFails(setDoc(doc(alice.firestore(), '/users/bob'), { /* ... */ }));
 
 ## Notes
 
+- Adapted: the official environment example calls `fs.readFileSync()` without importing `fs`.
 - Adapted: the official `setDoc(alice.firestore(), '/users/alice')` and `setDoc(alice.firestore().doc(...), ...)` calls have misplaced parentheses or arguments. The modular form is `setDoc(doc(firestore, path), data)`, and the 6.0.0 type comments use `doc(alice.firestore(), path)`.
 - The official heading writes `authenticatedContext({ user_id, tokenOptions })`; in `@firebase/rules-unit-testing` 6.0.0 the signature is `authenticatedContext(user_id: string, tokenOptions?: TokenOptions)`, used above.
 - Data persists between test runs on one emulator process; clear it between tests (`clearFirestore()`; the official note mentions `clearFirestoreData`, which 6.0.0 does not export) or use unique project IDs / collections.

@@ -15,3 +15,4 @@
 | Emulator setup | Start the emulators | [emulator-setup.md](./emulator-setup.md) |
 | Unit tests | rules-unit-testing library | [unit-tests.md](./unit-tests.md) |
 | Emulator reports | Rule coverage reports | [emulator-reports.md](./emulator-reports.md) |
+| Cloud Audit Logs | Audited methods of the Security Rules management API | [cloud-audit-logs.md](./cloud-audit-logs.md) |
