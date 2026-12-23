@@ -99,7 +99,7 @@ skills/gcp-api-management/
 | `gcloud api-gateway`（apis / api-configs / gateways / operations）・`gcloud apihub`・`gcloud endpoints` のコマンドとフラグを調べたい | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
 | API Gateway・API hub の REST メソッド・パスを調べたい | rest | [references/rest/README.md](references/rest/README.md) |
 | API Gateway・API hub のメッセージ型・enum を調べたい | rest-schemas | [references/rest-schemas/README.md](references/rest-schemas/README.md) |
-| API Gateway・Apigee Registry・API Hub・Cloud Endpoints・Service Broker の IAM ロール・権限を調べたい | iam | [references/iam/README.md](references/iam/README.md) |
+| API Gateway・Apigee Registry・API Hub・Cloud Endpoints・Service Broker・Cloud API Registry の IAM ロール・権限を調べたい | iam | [references/iam/README.md](references/iam/README.md) |
 | API Gateway の概要・デプロイモデル・開発環境・API / API config / gateway の作成・クイックスタート・バックエンドの IAM・カスタムドメイン・agent skills | api-gateway-overview-deploy | [references/api-gateway-overview-deploy/README.md](references/api-gateway-overview-deploy/README.md) |
 | API Gateway の OpenAPI 2.0 / 3.x 拡張（`x-google-*`）・制限・OpenAPI 3.x への移行・パステンプレート・バックエンドへのデータ受け渡し・gRPC・Endpoints の OpenAPI を載せる | api-gateway-openapi-grpc | [references/api-gateway-openapi-grpc/README.md](references/api-gateway-openapi-grpc/README.md) |
 | API Gateway の認証（API key・service account・JWT）・ロードバランサ（serverless NEG）・マルチリージョン・監視・ログ・トラブルシューティング（backend の TLS / PQC） | api-gateway-auth-ops | [references/api-gateway-auth-ops/README.md](references/api-gateway-auth-ops/README.md) |
