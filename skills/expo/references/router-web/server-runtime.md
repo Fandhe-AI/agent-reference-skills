@@ -130,7 +130,7 @@ Each provider needs a custom adapter; these providers have unofficial or experim
 
 Export with `bunx expo export -p web` and start the entry file with `bun run server.ts`.
 
-Adapted (not in the official docs): the official example passes an undefined `websocket` property to `Bun.serve`, which is removed here.
+Adapted (not in the official docs): the official example passes an undefined `websocket` property to `Bun.serve`, which is removed here, and the static file is passed to `Response` directly.
 
 ```ts
 import { createRequestHandler } from 'expo-server/adapter/bun';
@@ -150,7 +150,7 @@ Bun.serve({
     const staticPath = url.pathname === '/' ? '/index.html' : url.pathname;
     const file = Bun.file(CLIENT_BUILD_DIR + staticPath);
 
-    if (await file.exists()) return new Response(await file.arrayBuffer());
+    if (await file.exists()) return new Response(file);
 
     return handleRequest(req);
   },
@@ -222,7 +222,7 @@ export default createRequestHandler({
 
 Create **netlify.toml** at the root of the project:
 
-```yaml
+```toml
 [build]
   command = "expo export -p web"
   functions = "netlify/functions"
@@ -296,9 +296,11 @@ Run `vercel build`, then `vercel deploy --prebuilt`. The legacy v2 form uses `bu
 ## Notes
 
 - These helpers return values scoped to the current `Request` and can only be called in server-side code during ongoing requests. Signatures and types are in [Server (expo-server)](./server.md).
-- The Bun example is adapted from the official one: the undefined `websocket` property passed to `Bun.serve` is removed.
+- The Bun example is adapted from the official one: the undefined `websocket` property passed to `Bun.serve` is removed. The official example also returns `await file.arrayBuffer()`, which has no MIME type, so the response has no `Content-Type` and browsers can reject stylesheets and module scripts. Bun sets `Content-Type` from the file extension when a `Bun.file()` is passed to `Response`.
+- Source: https://bun.sh/docs/guides/http/stream-file (`Content-Type` of a `Bun.file()` response, retrieved 2026-12-23)
 - `expo-server` does not load environment variables from **.env** files. If your hosting provider does not load them, load them in your server code.
 - Third-party adapters are subject to breaking changes. Older SDKs use `@expo/server`.
+- Distinct from other frameworks and hosts: `expo-server` runs Expo Router server exports only. It is not the Next.js, hono or fastify server API, and the Netlify and Vercel steps cover only the Expo adapters (see the nextjs-app, hono, fastify and vercel skills).
 - Source: https://docs.expo.dev/router/web/server-runtime/ (docs/pages/router/web/server-runtime.mdx at main commit 6c77f16 (retrieved 2026-12-23)). The page was split out of the API Routes guide.
 
 ## Related
