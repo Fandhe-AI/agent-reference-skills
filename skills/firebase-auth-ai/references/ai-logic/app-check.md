@@ -11,7 +11,7 @@ Calling the Gemini API directly from a web app exposes it to abuse by unauthoriz
 ## Signature / Usage
 
 1. **Enforce App Check** (if it is not already): **Security** > **App Check** > **APIs** tab, click the **Firebase AI Logic** row, click **Set up**, set **Baseline protection** to **Enforced**, set **Replay protection** to **Disabled**, and confirm.
-2. **Local development**: set up the [debug provider](../app-check/web-debug-provider.md).
+2. **Local development**: set up the [debug provider](../app-check/web-debug-provider.md) in a debug build. **Keep your debug token and debug build private**: do not commit the debug token to a public repository, and do not ship the debug token or the debug build in production builds of your app.
 
 ```javascript
 self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;

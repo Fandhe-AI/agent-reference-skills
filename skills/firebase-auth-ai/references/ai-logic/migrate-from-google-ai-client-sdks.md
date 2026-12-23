@@ -72,17 +72,17 @@ const model = getGenerativeModel(ai, { model: "gemini-4-hydrogen" });
 | Function calling | Update how you define schemas; see [Function calling](./function-calling.md) |
 | Structured output with `responseSchema` | Update schema definitions; see [structured output](https://firebase.google.com/docs/ai-logic/generate-structured-output) |
 | Request timeout | Default changed to 180 seconds |
-| Code execution | The official page says the SDKs do not support it |
+| Code execution | Supported: pass `tools: [{ codeExecution: {} }]` to `getGenerativeModel`; see [code execution](https://firebase.google.com/docs/ai-logic/code-execution) |
 | Enumerations (Web) | Values removed from `HarmCategory`, `BlockThreshold`, `HarmProbability`, `HarmSeverity`, `BlockReason`, `FinishReason` |
 | `PromptFeedback.blockReason` (Web) | Now optional |
-| Search Grounding (Web) | The official page says to remove all usages as not yet supported |
+| Search Grounding (Web) | Supported as Grounding with Google Search: pass `tools: [{ googleSearch: {} }]` and follow its display requirements; see [Grounding with Google Search](https://firebase.google.com/docs/ai-logic/grounding-google-search) |
 | Errors (Web) | Remove `GoogleGenerativeAIError`; optionally use `AIError` |
 
 ## Notes
 
 - Source: https://firebase.google.com/docs/ai-logic/migrate-from-google-ai-client-sdks (retrieved 2026-12-23)
-- Adapted: `@firebase/app-check` 0.14.0 exports no `DebugProvider`. For local development, set `self.FIREBASE_APPCHECK_DEBUG_TOKEN` as described in [Web debug provider](../app-check/web-debug-provider.md).
-- The "Search Grounding" and "code execution" statements are reproduced from the migration page; other AI Logic pages (for example the [Live API limits](./live-api-limits-and-specs.md) and the [error codes](./error-codes.md)) mention Grounding with Google Search, so check the current [models and tools documentation](https://firebase.google.com/docs/ai-logic/grounding-google-search) before removing it.
+- Adapted: `@firebase/app-check` 0.14.0 exports no `DebugProvider`. For local development, set `self.FIREBASE_APPCHECK_DEBUG_TOKEN` in a debug build as described in [Web debug provider](../app-check/web-debug-provider.md). Do not commit the debug token to a public repository, and do not ship the debug token or the debug build in production.
+- Corrected: the migration page says that the SDKs do not support code execution and that Search Grounding is not yet supported on the web. Both statements are outdated: the official [code execution](https://firebase.google.com/docs/ai-logic/code-execution) and [Grounding with Google Search](https://firebase.google.com/docs/ai-logic/grounding-google-search) pages have web examples, and `@firebase/ai` 3.2.0 (`firebase` 13.5.1) exports `CodeExecutionTool` and `GoogleSearchTool` as members of `Tool`.
 - Integrate [App Check](./app-check.md) as soon as you start developing seriously.
 - If you use a "Vertex AI in Firebase" SDK instead, see [migrating from the GA version](https://firebase.google.com/docs/ai-logic/migrate-to-latest-sdk) or [from the preview version](https://firebase.google.com/docs/ai-logic/migrate-from-preview).
 
