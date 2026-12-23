@@ -1,10 +1,10 @@
 ---
-source: https://github.com/fastify/fastify-cli/blob/v8.0.0/README.md, https://raw.githubusercontent.com/fastify/fastify-cli/v8.0.0/args.js, https://raw.githubusercontent.com/fastify/fastify-cli/v8.0.0/start.js
+source: https://github.com/fastify/fastify-cli/blob/v8.0.4/README.md, https://raw.githubusercontent.com/fastify/fastify-cli/v8.0.4/args.js, https://raw.githubusercontent.com/fastify/fastify-cli/v8.0.4/start.js
 ---
 
 # dev
 
-`fastify-cli` 8.0.0 時点（main ブランチ README.md、および `v8.0.0` タグの `args.js` / `start.js`、2026-08-29 取得）の `start` コマンドで開発・運用時にサーバーを起動するコマンド集。
+`fastify-cli` 8.0.4 時点（`v8.0.4` タグの README.md / `args.js` / `start.js`、2026-12-23 取得）の `start` コマンドで開発・運用時にサーバーを起動するコマンド集。
 
 ## 基本起動
 
@@ -34,7 +34,7 @@ fastify start -l debug -P plugin.js
 fastify start -w plugin.js
 ```
 
-`-w` / `--watch` で監視モードを有効化。`--ignore-watch` で監視対象から除外するファイル・ディレクトリを指定、`--follow-watch` で監視対象を限定、`-V` / `--verbose-watch` でイベントログを出力する。
+`-w` / `--watch` で監視モードを有効化。`--ignore-watch` で監視対象から除外するファイル・ディレクトリを指定、`--follow-watch` で監視対象を限定、`-V` / `--verbose-watch` でイベントログを出力する。`--ignore-watch` の既定の除外対象は `node_modules build dist .git bower_components logs .swp .nyc_output`（指定値はこれに追加される）。
 
 ## デバッグモードで起動
 
@@ -42,7 +42,7 @@ fastify start -w plugin.js
 fastify start -d -I 9320 plugin.js
 ```
 
-`-d` / `--debug` でデバッグモード起動、`-I` / `--debug-port`（デフォルト 9320）でインスペクタポート指定、`--debug-host` でインスペクタホストを指定できる。
+`-d` / `--debug` でデバッグモード起動、`-I` / `--debug-port`（デフォルト 9320）でインスペクタポート指定、`--debug-host` でインスペクタホストを指定できる（8.0.0 の `start.js` は演算子の優先順位により指定値がそのまま使われない式で、8.0.4 では指定値が優先される）。インスペクタを外部インターフェースに公開しない。
 
 ## モジュールのプリロード
 
@@ -66,7 +66,7 @@ fastify start --body-limit 1048576 -T 10000 -x /api plugin.js
 fastify start -g 5000 plugin.js
 ```
 
-`-g` / `--close-grace-delay` は `number` 型・デフォルト `500`（`args.js` の `DEFAULT_ARGUMENTS.closeGraceDelay` および `number` 配列に定義）。`start.js` で `closeWithGrace({ delay: opts.closeGraceDelay }, ...)` として `close-with-grace` の `delay` にそのまま渡され、`close-with-grace` の `delay` はミリ秒単位。したがって `-g 5000` は 5000 ミリ秒（5秒）の猶予を設定する。
+`-g` / `--close-grace-delay` は `number` 型・デフォルト `500`（`args.js` の `DEFAULT_ARGUMENTS.closeGraceDelay` および `coerceNumbers` 配列に定義）。`start.js` で `closeWithGrace({ delay: opts.closeGraceDelay }, ...)` として `close-with-grace` の `delay` にそのまま渡され、`close-with-grace` の `delay` はミリ秒単位。したがって `-g 5000` は 5000 ミリ秒（5秒）の猶予を設定する。
 
 ## trust proxy の設定
 

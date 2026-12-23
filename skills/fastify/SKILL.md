@@ -1,10 +1,10 @@
 ---
 name: fastify
 description: >
-  Fastify (Node.js 高速 HTTP サーバーフレームワーク, v5) の API リファレンス。
+  Fastify (Node.js 高速 HTTP サーバーフレームワーク, v5 / v6 alpha) の API リファレンス。
   `fastify.register`, encapsulation, `fastify-plugin`, `decorateRequest` / `decorateReply`,
   `onRequest` / `preHandler` / `onSend` フック, JSON Schema + Ajv, Type Providers (TypeBox / Zod),
-  `fastify.inject`, `FST_ERR_*`, find-my-way ルーティング, fastify-cli, v4→v5 移行。
+  `fastify.inject`, `FST_ERR_*`, find-my-way ルーティング, fastify-cli, v4→v5 / v5→v6 移行。
 user-invocable: false
 ---
 
@@ -18,6 +18,9 @@ validation/serialization を中核とする API 設計・実装時に参照す�
 同名の Router / plugin / middleware / hooks 概念を混同しない。`pino` は Fastify のロガー本体（Fastify 側は
 `logger` / `loggerInstance` 接続 API のみ）、`zod` はスキーマライブラリ本体（Fastify では Type Provider 経由で接続）
 であり、それぞれの API 自体は各スキルを参照する。
+
+本文は v5（npm `latest`）の記述。v6 はプレリリース（6.0.0-alpha.7、`fastify@next` で導入、変更の可能性あり）で、
+差分は `references/guides/migration-v6.md` と影響ページの `## Notes` の `Migration (v5 → v6)` に記す。
 
 v4→v5 の破壊的変更は `references/guides/migration-v5.md` に一覧があり、影響を受ける個別ページには
 `## Notes` に per-page で明記している（`server/instance-lifecycle.md`, `server/instance-routing.md`,
@@ -128,6 +131,7 @@ skills/fastify/
       delay-accepting-requests.md
       detecting-client-abort.md
       prototype-poisoning.md
+      migration-v6.md
       migration-v5.md
       migration-v4.md
       migration-v3.md
@@ -177,6 +181,6 @@ skills/fastify/
 | JSON Schema + Ajv、response シリアライズ、Type Providers (TypeBox/Zod)、fluent-schema | validation-serialization | [references/validation-serialization/README.md](references/validation-serialization/README.md) |
 | TypeScript 型付け、ルートジェネリクス、プラグインの型、型補完 | typescript | [references/typescript/README.md](references/typescript/README.md) |
 | エラーハンドリング、`FST_ERR_*` コード一覧、Pino ロガー接続、`LogController` | errors-logging | [references/errors-logging/README.md](references/errors-logging/README.md) |
-| テスト、サーバーレスデプロイ、DB 連携、ベンチマーク、v3/v4/v5 移行ガイド | guides | [references/guides/README.md](references/guides/README.md) |
+| テスト、サーバーレスデプロイ、DB 連携、ベンチマーク、v3/v4/v5/v6 移行ガイド | guides | [references/guides/README.md](references/guides/README.md) |
 | 典型的な使い方を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |
