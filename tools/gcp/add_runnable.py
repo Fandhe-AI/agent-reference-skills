@@ -2666,7 +2666,7 @@ def _other_projects(cmd):
     """例の中で、他のプロジェクトのリソースだけを指すプロジェクト ID の集合（_proj_sub() が置き換えない）。"""
     other = set(_OTHER_PATH.findall(cmd)) | set(_IMAGE_PROJ.findall(cmd))
     rest = _OTHER_PATH.sub('', cmd)
-    return (other - (set(_PROJ_VAL.findall(rest)) | set(_PROJ_PATH.findall(rest)))) | {x for x in _PUBLIC_PROJECTS if x in cmd}
+    return (other - (set(_PROJ_VAL.findall(rest)) | set(_PROJ_PATH.findall(rest)))) | {x for x in _PUBLIC_PROJECTS if re.search(r'(?<![\w-])' + re.escape(x) + r'(?![\w-])', cmd)}
 
 
 def _proj_vals(cmd):
@@ -3632,7 +3632,8 @@ def _desc_fq(nb):
             ids = _fq_ids(new)
             new = apply_id_replacements(new, '', [('fq',) + x for x in ids])
             if new != tok:
-                done.append((mm.group(1), ['PROJECT_ID'] + [x[2] for x in ids]))
+                proj = ['PROJECT_ID'] if new.count('projects/PROJECT_ID/') > tok.count('projects/PROJECT_ID/') else []  # 公開プロジェクトは置換していないので記録しない
+                done.append((mm.group(1), proj + [x[2] for x in ids]))
             return mm.group(1) + '=' + new
         secs[n] = re.sub(r'(?m)(?<!^     )(?<![\w-])(--[a-z][a-z0-9-]*)=(\S*projects/\S*)', fix, sec)
     return ''.join(secs), done
