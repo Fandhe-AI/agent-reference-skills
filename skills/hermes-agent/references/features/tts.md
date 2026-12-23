@@ -162,7 +162,7 @@ STT command providers (`stt.providers.<name>`, `type: command`) keys:
 - A TUI attached to the shared gateway turns speech output on for itself only: it reads each finished reply aloud through the gateway's speaker on the same machine, without a warm-up lease. v1.0.3: v1.0.2 said such a TUI refuses `/voice tts`.
 - v1.0.3: plugin `is_available()` should read secrets with `agent.secret_scope.get_secret`, not `os.environ`, because one Hermes process serves several profiles. For STT plugins, `get_setup_schema()` powers the plugin's row in the Speech-to-Text picker (`hermes tools`, and the agent's Voice settings in the desktop app); readiness is `is_available()` (after any declared `env_vars` are set), so keep it cheap and offline.
 - v1.0.3: the Desktop's client-direct speech honours the `X-Audio-Sample-Rate` header and `tts.openai.pcm_sample_rate`.
-- Source: https://hermesagent.com/docs/user-guide/features/tts (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/features/tts (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ### ElevenLabs: agent-selected voices
 
@@ -172,6 +172,10 @@ With `tts.provider: elevenlabs` and `ELEVENLABS_API_KEY` set, the agent can pick
 - `find_voices`: search instead of speaking; 20 voices per page by default (up to 100), `next_page` for more. `source: library` (default) searches the public Voice Library (most-used first; usable directly by `voice_id`; API use needs a paid ElevenLabs plan; some carry a higher `credit_rate`); `source: account` lists premade plus saved / cloned / designed voices. Filters: `query`, `gender`, `age`, `accent`, `language` (ISO code like `en`), and for the library `use_case` (e.g. `characters_animation`) and `sort` (`usage_character_count_1y`, `trending`, `cloned_by_count`, `created_date`).
 - Library search matches words in names and descriptions literally ("orc" finds orc voices, "dwarf" finds none), so describe the sound instead. Every result carries a `preview_url`; the agent cannot listen.
 - The API key needs the **Text to Speech** permission to speak and **Voices: Read** to search.
+
+### v1.0.8 additions
+
+- With no STT provider ever selected, a signed-in Nous Portal plan with speech-to-text uses the Nous Subscription route; local `faster-whisper` installs itself on first use. xAI STT defaults to `grok-voice-transcribe-2.0`.
 
 ## Related
 

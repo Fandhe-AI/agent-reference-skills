@@ -169,7 +169,7 @@ The agent's final response is delivered automatically; the agent does not send m
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/user-guide/features/cron (pinned to v1.0.3, retrieved 2026-12-13; tool name, `[SILENT]` rule, notepad and jitter updated to v1.0.8, 2026-12-23)
+- Source: https://hermesagent.com/docs/user-guide/features/cron (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; tool name, `[SILENT]` rule, notepad and jitter updated to v1.0.8, 2026-12-23)
 - Per-job timezone (v0.23): `--timezone <IANA zone>` pins the cron expression to that zone's wall clock (stays at 09:00 across that zone's DST changes); omit it (or `--timezone ""` on edit) to inherit the agent `timezone:` (one agent can serve several markets). The run-time line the job's prompt carries (`[CURRENT RUN TIME: ...]`) is stated in the pinned zone, and `hermes cron list`, `/cron list` and `cronjob_manage(action="list")` show the pinned zone next to the schedule. An offset-less one-shot timestamp is read in the job's zone; one with its own offset is already an instant. Changing the zone recomputes `next_run_at` at once. No effect on `interval` jobs.
 - Catch-up (v0.23): a missed cron occurrence runs late only inside a window of half the job's period, clamped to 2 minutes-2 hours; `--grace-minutes` (0-1440; `0` never catches up; `""` restores the computed window) overrides it per job and only applies to cron expressions. `--catch-up on|off` (agent tool `catch_up: true|false`; Desktop editor "Missed runs") overrides `cron.catch_up_missed` per job, beats `--grace-minutes`, and makes a one-shot fire once late instead of being dropped after its 120-second grace. Every passed-over slot is booked as a `missed ×N` row in the execution ledger (visible in `hermes cron runs <job>` and run history).
 - `hermes cron cancel <job>` (v0.23) stops only the current run; the job stays enabled and its next fire is unchanged. Script jobs get the whole process tree terminated (`SIGTERM` to the process group, then `SIGKILL` after a grace period); agent jobs have the turn interrupted at its next checkpoint. It is a request recorded against the run's execution id; the run books a `cancelled` row with its reason, sends no failure notice and does not count toward the failure streak. Also `POST /api/cron/jobs/{id}/cancel`, the agent's `cronjob_manage` action `cancel`, and **Stop** in the Desktop job header. Removing a job cancels its live run ("job removed while running"). Cancelling an idle job is a no-op; a cancel cannot roll back side effects.
@@ -226,6 +226,11 @@ hermes cron edit <job_id> --inherit-wrap-response                       # follow
 ### Migration (v0.22 -> v0.23): Bot Chat delivery timeout removed
 
 - `cron.bot_chat_delivery_timeout_seconds` (v0.22 default 600) is retired; there is no cron-side turn left to time out. Config migration v51 removes the key with a one-time note. See the Bot Chat delivery note above and the Updating page's gateway-owned session runtime section for legacy `cron/bot_chat_pending/*.json` records.
+
+### v1.0.8 additions
+
+- Job notepad: `hermes cron notepad <job_id> set|get|list|delete` (16 KiB per value, 64 KiB per job; no secrets; advance a cursor only after processing succeeds; removing the job clears it).
+- `cron.output_retention` keeps the newest 50 output files per job by default (a nonpositive value leaves cleanup to you).
 
 ## Related
 

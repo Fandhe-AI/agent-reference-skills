@@ -41,7 +41,11 @@ Each agent has its own setting. In the Desktop app open the agent (Agents, then 
 - Computer use on your computer: when the Desktop app finds cua-driver, `computer_use` gains `device`; each call is one action under your setting. Hermes starts a private `cua-driver serve` daemon on your computer on the first call (a socket in your temp folder) and stops it when the chat's computer-use session ends; it always runs in cua-driver's standard permission mode even under `/yolo`, and the `bounded` mode is refused. Screenshots are written to a file on your computer and read back through the app. When the agent's own machine has no computer-use driver, `computer_use` is still offered for `device="user"` only. Tested on Linux (X11).
 - A backend older than per-agent settings (or a standalone dashboard) does not say which agent a request comes from. The app then never guesses from the agent on screen: such a request is refused when any agent on that machine is Off, and otherwise always asks, even for an agent set to Always allow. Deleting an agent from the Desktop app removes its setting (a new agent of the same name starts on Ask every time; renaming keeps it); removing a connection, or pointing it at another machine, removes the settings of every agent on it.
 - Wire contract (developers): `client.capabilities {device}` (`UserDeviceDescriptor`, whose `off_profiles` names the agents on that backend set to Off; sent only when the answer says `device_bridge_profiles`) answered with `device_bridge: true`, and the server-to-client requests `device.authorize`, `device.exec`, `device.cancel` and `device.release`; the gateway keeps one sticky device per session.
-- Source: https://hermesagent.com/docs/user-guide/features/execution-on-this-computer (pinned to v1.0.3, retrieved 2026-12-13; condensed)
+- Source: https://hermesagent.com/docs/user-guide/features/execution-on-this-computer (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; condensed)
+
+### v1.0.8 additions
+
+- Nothing needs enabling: the first time an agent on another machine tries to use your computer, a card asks **Let <agent> use this computer?**. **Allow** turns it on for that agent (no further prompt); **Don't allow** turns it off and new chats with that agent are no longer offered your computer.
 
 ## Related
 

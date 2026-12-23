@@ -249,6 +249,10 @@ Skills surface as slash commands (`/skill-name`) and respond to natural language
 - Source: https://hermesagent.com/docs/user-guide/features/skills (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; example skill names updated to v1.0.8, 2026-12-23)
 - v1.0.3: the official `hermes skills reset` examples use `himalaya` instead of `google-workspace` (v1.0.2 used `google-workspace`), because `google-workspace` is no longer a bundled skill in v1.0.3 (it moved to the optional skills; `hermes skills install official/productivity/google-workspace`). The reset commands themselves are unchanged. The `/skills reset himalaya` slash form is the same command in chat.
 
+### v1.0.8 additions
+
+- `skills.index_desc_limit` (default 60, range 60-1024) limits each skill's description in the model's index; it does not truncate the skill's instructions.
+
 ## Related
 
 - [Context Files](./context-files.md)

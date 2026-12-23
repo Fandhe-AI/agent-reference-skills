@@ -52,12 +52,16 @@ browser:
 - Multiple connector accounts: names are 1-32 characters (lowercase letters, digits, `-`, starting with a letter or digit); no default account; once two or more are active every connector tool takes a `connector_alias` field. Reconnecting replaces an account and keeps the old one as retired; removal is user-only. Manage via the desktop Connectors page, `/connectors` in the TUI, `hermes connectors`, or Nous Portal.
 - The legacy `use_gateway: true` flag is deprecated and is read as `nous`; it is never written.
 - Modal (serverless terminal) is an optional add-on, not part of the default bundle. Direct keys in `.env` are ignored (not deleted) while the selection is Nous Subscription. Expired subscription: gateway tools stop until renewed or switched to direct keys.
-- Source: https://hermesagent.com/docs/user-guide/features/tool-gateway (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/features/tool-gateway (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)
 
 - Default image model for paid subscriptions changed from Krea 2 Medium Turbo to Krea 3 (`krea-3`) when `image_gen.model` is unset.
 - The cloud-browser row no longer lists `browser_navigate` / `browser_click` / `browser_type` / `browser_vision`; the Nous browser is driven by `browser_exec`. Camofox examples in the enablement checklist were replaced by `browserbase` / `BROWSER_USE_API_KEY` (Camofox is now a plugin, see Browser).
+
+### v1.0.8 additions
+
+- Connected apps are shared by all agents on the Nous account; turn one off per agent with `hermes -p <agent> connectors disable <app>`. **Disconnect** signs out every account of the app, but does not revoke the grant at the provider or delete anything in Hermes.
 
 ## Related
 

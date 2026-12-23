@@ -41,7 +41,11 @@ hermes pairing approve bluebubbles <CODE>
 - Private API helper is required for tapback reactions, typing indicators, read receipts and creating chats by address; basic text and media work without it unless the Mac is at the login screen or on another user session.
 - Markdown is stripped to plain text. Chats can be addressed by email or phone number.
 - Home channel set during unreliable sending can cause "Recovered reply" repeats; leave empty until sending is reliable.
-- Source: https://hermesagent.com/docs/user-guide/messaging/bluebubbles (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/messaging/bluebubbles (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+
+### v1.0.8 additions
+
+- The registered webhook URL carries a callback token derived from the server password as `?password=…` (the password itself is never put in the URL). The webhook is plain HTTP unless you give an HTTPS address: without a private link (same host, VPN or Tailscale), put it behind TLS and set `BLUEBUBBLES_WEBHOOK_URL`. `send_read_receipts` defaults to `true`.
 
 ## Related
 

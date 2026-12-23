@@ -144,7 +144,15 @@ Hermes installed via the install script, an LLM provider configured (`hermes mod
 - The Webapp (the desktop UI in a browser) always uses the relay path (`/api/audio/transcribe` and the speech WebSocket): a browser tab cannot call a provider that disallows cross-origin requests (such as Nous-managed audio), and its keys stay on the host. Desktop client-direct otherwise falls back to the relay for gateway-only providers (local whisper, `edge` TTS, command providers, plugins).
 - v1.0.3: a TUI attached to the shared gateway reads a finished reply aloud (the classic CLI starts speaking on its first sentence); `/voice on` turns that on when `voice.auto_tts` is set, `/voice tts` toggles it, and the record key cuts a reply being read.
 - v1.0.3: Gemini joins the STT providers (file path only; 70 MB upload cap). `stt.provider` accepts `"gemini"`, and `tts.provider` accepts `"deepinfra"` (`tts.deepinfra.model`, `tts.deepinfra.voice`). `tts.openai.voice` is now unset by default (`marin` on `gpt-*-tts`, `alloy` on `tts-1` / custom servers) with a new `tts.openai.instructions`.
-- Source: https://hermesagent.com/docs/user-guide/features/voice-mode (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/features/voice-mode (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+
+### v1.0.8 additions
+
+- `voice.voice_chat_mode: grok-live` opens a live Grok Voice call from `/voice on` in the classic CLI.
+- Live full-duplex engines: GPT-Live (`gpt-live-1.1`; on a ChatGPT sign-in runs as `gpt-live-1.1-codex`), Grok Voice, Gemini Live, ElevenLabs Realtime. `auto` picks GPT-Live, Grok Voice, Gemini Live in order, else the chained STT → TTS loop.
+- `voice.gpt_live.auth`: `auto` (default: ChatGPT sign-in, then API key, then a paid Nous account), `subscription`, `api_key`, `nous`; when a credential cannot take the call it moves to the next with a notice.
+- GPT-Live on Nous credits is billed per second (gateway refusals: 402 out of credits, 403 no paid access, 429 too many calls). Vendor keys never leave the machine.
+- Desktop shows your words live while you speak (display only).
 
 ## Related
 

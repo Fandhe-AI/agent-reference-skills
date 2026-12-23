@@ -193,7 +193,7 @@ Middleware kinds (`ctx.register_middleware(kind, fn)`, canonical list `VALID_MID
 - Slash command handlers run in the gateway process that owns the session, also for the classic `hermes chat` CLI: return the text to show (`print()` goes to the gateway's stdout), take the working directory from `agent.runtime_cwd.resolve_agent_cwd()` not `os.getcwd()`, read session identity with `from gateway.session_context import get_session_env` (`HERMES_SESSION_PLATFORM`, `HERMES_SESSION_CHAT_ID`, ...) not `os.environ`, and for "who asked this turn" read `HERMES_SESSION_ACTOR_ID` / `HERMES_SESSION_ACTOR_NAME` (empty when the turn has no single actor; `HERMES_SESSION_USER_ID` is the session route and is empty in a shared chat such as Telegram observe mode). `source` is transport identity, not an authorization grant: authorize from stable ids and fail closed on `source=None`. Handler exceptions propagate; Hermes never retries with fewer arguments.
 - Plugin RPC (`ctx.register_rpc`, `ctx.emit_to_session`): names are forced into `plugin.<plugin_id>.<name>` (a plugin id not matching `[a-z0-9_-]{1,64}`, such as a category plugin `image_gen/x`, raises `ValueError`); the handler runs off the gateway loop in the owning profile's scope (may be `async def`), must return JSON-encodable data, and an exception answers error `4001` reason `plugin_rpc_failed`; the call holds its client's request lane, so start long work in a thread and report through `emit_to_session`. Session events go only to that session's viewers (a reconnecting client replays them); returns `True` when a live viewer took the frame. `hermes_cli.plugin_events.emit_plugin_session_event(plugin_id, session_id, event, payload)` is the same call for code without `ctx`. Under `plugins.isolation: host` the emit calls are forwarded to the gateway process and the helper returns `False` when `plugin_id` is not that plugin's own. Works on a gateway that owns sessions (the shared `hermes gateway run` gateway); elsewhere `-32601` / `False`. Detect via `plugin-rpc-v1` in `runtime.describe`'s `capabilities`. A plugin method has the same gate as a plugin slash command (`session:control` capability and per-session authorization) and nothing per method: validate params and expose no more than the plugin's own data.
 - Portable `plugin.json` `config_schema` is declared under `extensions."com.nousresearch.hermes".config_schema`; a secret whose `env` names a variable the package's `mcp.json` passes through reaches the MCP server right away (Hermes reconnects the plugin's servers whose resolved launch inputs changed after a save). Every save broadcasts `plugin.<id>.settings.changed` (payload `{ written: [...keys] }`; a secret-only save sends an empty list); read values from `plugin_api.py` with `load_config_readonly()` from `hermes_cli.config`.
-- Source: https://hermesagent.com/docs/developer-guide/plugins (pinned to v1.0.3, retrieved 2026-12-13; served from `developer-guide/plugins/index.md`)
+- Source: https://hermesagent.com/docs/developer-guide/plugins (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; served from `developer-guide/plugins/index.md`)
 
 ### Asking your desktop half: `ctx.request_client` (new in v1.0.3)
 
@@ -476,6 +476,15 @@ def open_skill(name):
 ```
 
 Plugin-registered skills (`ctx.register_skill`) are not on disk under these roots; `find_all_skills()` returns the on-disk catalog only.
+
+### v1.0.8 additions
+
+- `requires_auth: [openai-codex, nous]` in the manifest lets a plugin make core-made requests with the user's sign-in (`credentialed_provider_request`). The token goes only to the issuing origins; plaintext `http://` (except localhost), `user:password@` URLs and other hosts raise `PermissionError`.
+- `ctx.dispatch_tool(tool_name, args)` calls any tool with the parent agent's approvals and credentials; `ctx.inventory()` lists plugins and tools (it grants no permission).
+- `ctx.register_subagent_observer()`, `ctx.current_cron_execution()`, `ctx.media` (`settings`, `transcribe`, `transcribe_local`, `synthesize`, `stream_pcm`, `cache`, `accepts_images`, `native_image`).
+- `ctx.on_unload(callback)` and `ctx.spawn_task(coro, name=...)` (needs a running event loop) tie cleanup and background tasks to the plugin's lifetime.
+- `ctx.register_context_reference(provider)` adds an `@<prefix>:` reference (built-in `diff`, `staged`, `file`, `folder`, `git`, `url` are refused).
+- A plugin that starts agent work on its own should check `agent.estop.check_paused(component, logger)` first, so `hermes pause` holds it.
 
 ## Related
 

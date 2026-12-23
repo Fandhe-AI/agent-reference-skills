@@ -217,6 +217,10 @@ Hermes requires at least 64,000 tokens of context for agent use; smaller windows
 - Google: consumer Gemini plans had no sign-in path in v0.23; Google AI Ultra sign-in is new.
 - Qwen OAuth free tier discontinued (see above).
 
+### v1.0.8 additions
+
+- Google Gemini (`gemini`, `google-ai-ultra`) is provided by the official `google` plugin, installed by default on new installs.
+
 ## Related
 
 - [Provider Routing](./provider-routing.md)
