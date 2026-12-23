@@ -33,6 +33,7 @@ What is a breaking change:
 | `unstable_` prefixed APIs | Expose experimental features whose final shape is not settled |
 | Private or internal APIs | Often prefixed `internal_` / `private_` or inside an `internal/` or `private/` folder/package; internal property names like `__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED` have no guarantees; classes annotated with `@FrameworkAPI` are also internal |
 | Tooling/development APIs | Some Metro APIs or React Native DevTools APIs reserved for frameworks and tools; changes are discussed directly with affected tools and not announced broadly in release blogposts |
+| Legacy Architecture APIs | The Legacy Architecture can't be enabled anymore starting from React Native 0.82; these APIs may be changed or removed without it being considered a breaking change |
 | Development warnings | Warnings may be added or modified between any versions |
 
 ## Notes
