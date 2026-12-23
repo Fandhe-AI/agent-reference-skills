@@ -133,6 +133,12 @@ For an existing database, pull the schema instead of declaring it:
 npx drizzle-kit pull --init
 ```
 
+In an existing project, the official page imports the pulled `users` table under that name in `src/index.ts`:
+
+```ts
+import { users as usersTable } from './db/schema';
+```
+
 ## Options / Props
 
 | Step | Description |

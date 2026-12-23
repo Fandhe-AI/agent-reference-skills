@@ -88,7 +88,7 @@ npx tsx src/index.ts
 - New project without a database: `npx create-db@latest --env .env` creates a temporary Prisma Postgres database and writes `DATABASE_URL` to `.env`. For an existing database, copy the direct connection string from the Prisma Console (https://console.prisma.io).
 - Keep `.env` out of version control.
 - Omitted: the official page's placeholder connection string for `.env`.
-- Source: the two pages in `source` (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `get-started/prisma-postgres-{new,existing}.mdx`, `src/mdx/get-started/{TransferCode,QueryDatabase}.mdx` and `src/mdx/get-started/postgresql/ConnectPrismaPostgres.mdx`)
+- Source: https://orm.drizzle.team/docs/get-started/prisma-postgres-new and https://orm.drizzle.team/docs/get-started/prisma-postgres-existing (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `get-started/prisma-postgres-{new,existing}.mdx`, `src/mdx/get-started/{TransferCode,QueryDatabase}.mdx` and `src/mdx/get-started/postgresql/ConnectPrismaPostgres.mdx`)
 
 ## Related
 

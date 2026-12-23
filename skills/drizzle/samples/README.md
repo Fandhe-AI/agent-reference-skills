@@ -7,6 +7,7 @@
 | connect-supabase | Initialize Drizzle against a Supabase Postgres database using the `postgres-js` driver, disabling prepared statements when connecting through Supabase's transaction-mode pooler. | [connect-supabase.md](./connect-supabase.md) |
 | count-rows | Count all rows, rows matching a condition, or grouped counts across a join, using the `count()` aggregation helper. | [count-rows.md](./count-rows.md) |
 | cursor-pagination | Fetch the next page of rows using the last row's id as a cursor instead of `offset`, avoiding scan-and-skip cost and page drift under concurrent writes. | [cursor-pagination.md](./cursor-pagination.md) |
+| deploy-fly-postgres | Deploy a Node.js server to Fly.io with Managed Postgres, running Drizzle migrations from a `release_command`. | [deploy-fly-postgres.md](./deploy-fly-postgres.md) |
 | drizzle-zod-validation | Generate zod schemas straight from a Drizzle table to validate API request/response bodies without hand-duplicating field types. | [drizzle-zod-validation.md](./drizzle-zod-validation.md) |
 | include-exclude-columns | Use `getColumns()` to add computed columns or drop specific columns from a `.select()`, and the RQB `columns` option to include/exclude columns declaratively. | [include-exclude-columns.md](./include-exclude-columns.md) |
 | joins-partial-select | Left-join two tables and shape the result with a nested partial `.select({ ... })` object so joined-in nullability stays scoped to the sub-object instead of spreading to every column. | [joins-partial-select.md](./joins-partial-select.md) |
@@ -19,4 +20,3 @@
 | transactions | Group multiple statements into a single atomic unit, with support for savepoints, rollback, return values, and isolation-level configuration. | [transactions.md](./transactions.md) |
 | upsert | Insert a row, updating it in place if a unique/primary-key conflict occurs, using `.onConflictDoUpdate()` (Postgres/Cockroach/SQLite) or `.onDuplicateKeyUpdate()` (MySQL). | [upsert.md](./upsert.md) |
 | upstash-cache | Opt individual `SELECT` queries into an Upstash Redis-backed cache with automatic invalidation on writes to the involved tables (rc.5 and earlier; removed in rc.6). | [upstash-cache.md](./upstash-cache.md) |
-| deploy-fly-postgres | Deploy a Node.js server to Fly.io with Managed Postgres, running Drizzle migrations from a `release_command`. | [deploy-fly-postgres.md](./deploy-fly-postgres.md) |
