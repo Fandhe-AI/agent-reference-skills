@@ -5,6 +5,7 @@
 | Advisory Notifications | 2 roles, permission index: 4 rows | [advisorynotifications.md](./advisorynotifications.md) |
 | API Keys | permission index: 8 rows | [apikeys.md](./apikeys.md) |
 | Cloud Billing | 9 roles, permission index: 55 rows | [billing.md](./billing.md) |
+| Browser | 1 role | [browser.md](./browser.md) |
 | Capacity Planner | 3 roles, permission index: 12 rows | [capacityplanner.md](./capacityplanner.md) |
 | Client Auth Config | permission index: 14 rows | [clientauthconfig.md](./clientauthconfig.md) |
 | Google Cloud | 3 roles, permission index: 2 rows | [cloud.md](./cloud.md) |
@@ -33,6 +34,7 @@
 | Cloud Domains | 3 roles, permission index: 19 rows | [domains.md](./domains.md) |
 | Enterprise Purchasing API | 3 roles, permission index: 14 rows | [enterprisepurchasing.md](./enterprisepurchasing.md) |
 | Essential Contacts | 2 roles, permission index: 6 rows | [essentialcontacts.md](./essentialcontacts.md) |
+| Firebase Phone Number Verification | 1 role, permission index: 3 rows | [fpnv.md](./fpnv.md) |
 | Identity and Access Management part 1 | 6 roles | [iam-1.md](./iam-1.md) |
 | Identity and Access Management part 2 | 1 role | [iam-2.md](./iam-2.md) |
 | Identity and Access Management part 3 | 1 role | [iam-3.md](./iam-3.md) |
@@ -64,3 +66,4 @@
 | Service Usage part 1 | 5 roles, permission index: 23 rows | [serviceusage-1.md](./serviceusage-1.md) |
 | Service Usage part 2 | permission index: 3 rows | [serviceusage-2.md](./serviceusage-2.md) |
 | Workload Certificate | 5 roles, permission index: 13 rows | [workloadcertificate.md](./workloadcertificate.md) |
+| Workload Identity API | 2 roles, permission index: 7 rows | [workloadidentity.md](./workloadidentity.md) |

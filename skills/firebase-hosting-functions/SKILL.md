@@ -1,13 +1,13 @@
 ---
 name: firebase-hosting-functions
 description: >
-  Cloud Functions for Firebase 2nd gen Node.js JS/TS、Firebase Hosting・App Hosting・Emulator Suite エミュレーター。firebase-functions、onCall・onRequest・onSchedule・onDocumentCreated・onValueWritten・onObjectFinalized・onMessagePublished・onTaskDispatched・beforeUserCreated、firebase.json rewrites、defineSecret、httpsCallable、firebase deploy --only functions、firebase-functions-test、1st gen 移行。Cloud Run functions→gcp-run
+  Cloud Functions for Firebase 2nd gen Node.js JS/TS、Firebase Hosting・App Hosting・Emulator Suite・CLI・プロジェクト管理（料金・IAM・API キー）。onCall・onRequest・onSchedule・onDocumentCreated・onValueWritten・onObjectFinalized・onMessagePublished・onTaskDispatched・beforeUserCreated、firebase.json rewrites、defineSecret、httpsCallable、firebase init / deploy --only、firebase-functions-test、1st gen 移行。Cloud Run functions→gcp-run
 user-invocable: false
 ---
 
 # firebase-hosting-functions
 
-Cloud Functions for Firebase（主に 2nd gen）のリファレンス。Firebase と Google Cloud のイベントトリガー、callable 関数、Cloud Tasks のタスクキュー関数、設定とシークレット、デプロイと管理、テスト、ログ、クォータ、Firebase Hosting の設定・配信・デプロイ、Firebase App Hosting、Firebase Local Emulator Suite を扱う。対象言語は Web（JavaScript / TypeScript）と Node.js。参照本文は英語。
+Cloud Functions for Firebase（主に 2nd gen）のリファレンス。Firebase と Google Cloud のイベントトリガー、callable 関数、Cloud Tasks のタスクキュー関数、設定とシークレット、デプロイと管理、テスト、ログ、クォータ、Firebase Hosting の設定・配信・デプロイ、Firebase App Hosting、Firebase Local Emulator Suite、Firebase CLI、Firebase プロジェクトの管理（料金プラン、IAM、環境の分離、API キー、データのエクスポート）を扱う。対象言語は Web（JavaScript / TypeScript）と Node.js。参照本文は英語。
 
 ## 対象バージョンと取得日
 
@@ -22,21 +22,21 @@ Cloud Functions for Firebase（主に 2nd gen）のリファレンス。Firebase
 
 ## 出典とライセンス
 
-- 出典: [Cloud Functions for Firebase](https://firebase.google.com/docs/functions)、[Firebase Hosting](https://firebase.google.com/docs/hosting)、[Firebase App Hosting](https://firebase.google.com/docs/app-hosting)、[Firebase Local Emulator Suite](https://firebase.google.com/docs/emulator-suite)（各ページの frontmatter と `## Notes` に URL）
+- 出典: [Cloud Functions for Firebase](https://firebase.google.com/docs/functions)、[Firebase Hosting](https://firebase.google.com/docs/hosting)、[Firebase App Hosting](https://firebase.google.com/docs/app-hosting)、[Firebase Local Emulator Suite](https://firebase.google.com/docs/emulator-suite)、[Firebase CLI](https://firebase.google.com/docs/cli)、[Firebase projects](https://firebase.google.com/docs/projects/learn-more)（各ページの frontmatter と `## Notes` に URL）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（[Google Developers Site Policies](https://developers.google.com/terms/site-policies)）
 - 改変あり: 抜粋・再構成・訂正を加えている。公式と異なるコードは `Adapted (not in the official docs):` 行か、公式の誤りを直した内容を書く `Corrected:` 行、別ページから借りたコードは `Snippet taken from` 行を直前に置く
 
 ## 収録範囲外
 
 - Python・Dart・モバイル SDK のタブ、1st gen 専用ページ（`functions/1st-gen`）、SDK API リファレンス
-- Emulator Suite の次の公式ページは未収録（URL を参照）: [connect_functions](https://firebase.google.com/docs/emulator-suite/connect_functions)、[connect_rtdb](https://firebase.google.com/docs/emulator-suite/connect_rtdb)、[connect_storage](https://firebase.google.com/docs/emulator-suite/connect_storage)、[use_extensions](https://firebase.google.com/docs/emulator-suite/use_extensions)、[faq-and-troubleshooting](https://firebase.google.com/docs/emulator-suite/faq-and-troubleshooting)、[emulator-suite-ui-query-logs](https://firebase.google.com/docs/emulator-suite/emulator-suite-ui-query-logs)
-- Firebase CLI、プロジェクト設定は未収録
+- プロジェクト管理の次の公式ページは未収録（URL を参照）: [learn-more](https://firebase.google.com/docs/projects/learn-more)、[iam/roles-predefined](https://firebase.google.com/docs/projects/iam/roles-predefined)、[iam/roles-predefined-product](https://firebase.google.com/docs/projects/iam/roles-predefined-product)、[billing/budget-alerts](https://firebase.google.com/docs/projects/billing/budget-alerts)、[billing/spend-caps](https://firebase.google.com/docs/projects/billing/spend-caps)、[terraform/get-started](https://firebase.google.com/docs/projects/terraform/get-started)、サービスアカウント、ADC、監査ログ
+- Web SDK の導入（[web/setup](https://firebase.google.com/docs/web/setup)）と Admin SDK の導入（[admin/setup](https://firebase.google.com/docs/admin/setup)）のページは未収録
 
 ## 他スキルとの使い分け
 
 - `gcp-run` — Cloud Run と Cloud Run functions の gcloud・REST・IAM。Firebase SDK と Firebase CLI で書く関数は本スキル
 - `gcp-databases-nosql` — Cloud Firestore のサーバー側管理
-- `gcp-security` — Identity Platform・Secret Manager・IAM の本体
+- `gcp-security` — Identity Platform・Secret Manager・IAM の本体。本スキルの IAM は、Firebase のロールと権限（`roles/firebase.*` など）をプロジェクトのメンバーに付ける範囲だけ
 - `gcp-observability` — Cloud Audit Logs・Cloud Logging の本体
 - `google-gemini-api` — Genkit などから呼ぶ Gemini モデル API
 - `firebase-auth-ai` — Firebase Authentication の本体
@@ -51,12 +51,14 @@ skills/firebase-hosting-functions/
     functions/      # README.md（索引）+ 41 ページ
     hosting/        # README.md（索引）+ 20 ページ
     app-hosting/    # README.md（索引）+ 23 ページ
-    emulator-suite/ # README.md（索引）+ 7 ページ
+    emulator-suite/ # README.md（索引）+ 13 ページ
+    cli/            # README.md（索引）+ 3 ページ
+    projects/       # README.md（索引）+ 22 ページ
 ```
 
 ## 探索手順
 
-1. 下の表でページを選ぶ。迷う場合はカテゴリの索引（[functions](references/functions/README.md)、[hosting](references/hosting/README.md)、[app-hosting](references/app-hosting/README.md)、[emulator-suite](references/emulator-suite/README.md)）を読む
+1. 下の表でページを選ぶ。迷う場合はカテゴリの索引（[functions](references/functions/README.md)、[hosting](references/hosting/README.md)、[app-hosting](references/app-hosting/README.md)、[emulator-suite](references/emulator-suite/README.md)、[cli](references/cli/README.md)、[projects](references/projects/README.md)）を読む
 2. 該当ページの `## Signature / Usage` のコードを確認し、`## Notes` の訂正と注意を読む
 
 ## タスク → カテゴリ マッピング
@@ -99,5 +101,16 @@ skills/firebase-hosting-functions/
 | App Hosting の料金・FAQ | [app-hosting](references/app-hosting/README.md) | `costs`、`troubleshooting` |
 | App Hosting のエミュレーター | [app-hosting](references/app-hosting/README.md) | `emulate` |
 | エミュレーターの導入・起動・CI | [emulator-suite](references/emulator-suite/README.md) | `overview`、`install_and_configure` |
-| アプリとエミュレーターの接続 | [emulator-suite](references/emulator-suite/README.md) | `connect_and_prototype`、`connect_auth`、`connect_firestore` |
+| アプリとエミュレーターの接続 | [emulator-suite](references/emulator-suite/README.md) | `connect_and_prototype`、`connect_auth`、`connect_firestore`、`connect_functions`、`connect_rtdb`、`connect_storage` |
 | Hosting・App Hosting のエミュレーター | [emulator-suite](references/emulator-suite/README.md) | `use_hosting`、`use_app_hosting` |
+| 拡張機能のエミュレーター・ログ検索・FAQ | [emulator-suite](references/emulator-suite/README.md) | `use_extensions`、`emulator-suite-ui-query-logs`、`faq-and-troubleshooting` |
+| Firebase CLI の導入・認証・`firebase.json`・プロジェクトの切り替え | [cli](references/cli/README.md) | `overview` |
+| Firebase CLI のコマンド一覧・破壊的なコマンド | [cli](references/cli/README.md) | `commands` |
+| デプロイターゲット（Hosting・Storage・Realtime Database） | [cli](references/cli/README.md) | `targets` |
+| 料金プラン・予算・想定外の請求の防止 | [projects](references/projects/README.md) | `billing-firebase-pricing-plans`、`billing-avoid-surprise-bills`、`billing-advanced-billing-alerts-logic` |
+| プロジェクトの IAM ロール・権限 | [projects](references/projects/README.md) | `iam-overview`、`iam-roles`、`iam-roles-basic`、`iam-roles-predefined-all-products`、`iam-roles-predefined-category`、`iam-roles-custom`、`iam-permissions` |
+| 開発・検証・本番環境の分離、複数プロジェクト | [projects](references/projects/README.md) | `dev-workflows-overview-environments`、`dev-workflows-general-best-practices`、`dev-workflows-general-security-guidelines`、`multiprojects` |
+| 既存の Google Cloud プロジェクトへの Firebase 追加・Management REST API | [projects](references/projects/README.md) | `use-firebase-with-existing-cloud-project`、`api-workflow_set-up-and-manage-project` |
+| API キーの制限・インストール ID（FID） | [projects](references/projects/README.md) | `api-keys`、`manage-installations` |
+| ロケーションの選択 | [projects](references/projects/README.md) | `locations` |
+| Cloud Logging・BigQuery へのエクスポート、セグメントのインポート | [projects](references/projects/README.md) | `cloud-logging-export`、`bigquery-export`、`import-segments` |
