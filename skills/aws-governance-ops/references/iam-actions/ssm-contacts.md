@@ -87,7 +87,7 @@ Snippet taken from https://docs.aws.amazon.com/incident-manager/latest/userguide
 | Resource type | ARN | Condition keys |
 |---|---|---|
 | `contact` | `arn:${Partition}:ssm-contacts:${Region}:${Account}:contact/${ContactAlias}` | `aws:ResourceTag/${TagKey}` |
-| `contactchannel` | `arn:${Partition}:ssm-contacts:${Region}:${Account}:contactchannel/${ContactAlias}/${ContactChannelId}` | not listed |
+| `contactchannel` | `arn:${Partition}:ssm-contacts:${Region}:${Account}:contact-channel/${ContactAlias}/${ContactChannelId}` | not listed |
 | `engagement` | `arn:${Partition}:ssm-contacts:${Region}:${Account}:engagement/${ContactAlias}/${EngagementId}` | not listed |
 | `page` | `arn:${Partition}:ssm-contacts:${Region}:${Account}:page/${ContactAlias}/${PageId}` | not listed |
 | `rotation` | `arn:${Partition}:ssm-contacts:${Region}:${Account}:rotation/${RotationId}` | `aws:ResourceTag/${TagKey}` |
@@ -146,7 +146,7 @@ Snippet taken from https://docs.aws.amazon.com/incident-manager/latest/userguide
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-contacts.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-contacts.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/incident-manager/latest/userguide/security_iam_resource-based-policy-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/incident-manager/latest/userguide/security_iam_resource-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
