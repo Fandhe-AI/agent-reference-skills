@@ -65,6 +65,7 @@ class Derived extends Base implements Pingable {
 - Classes are compared structurally; an empty class is a supertype of nearly everything.
 - Deprecated (6.0) / Removed (7.0): the source's guidance on inheriting built-ins and on emitting `#private` as WeakMaps targets ES5 / older ES versions; `target: es5` is deprecated in 6.0 and no longer supported in 7.0 (lowest target ES2015). Source: TypeScript 6.0 and 7.0 announcements.
 - Default changed (6.0): `target` defaults to the current-year ES version, so `useDefineForClassFields` semantics (ES2022+) apply by default. The relation to `useDefineForClassFields` comes from the source text above; the new default target comes from the 6.0 announcement.
+- Source: https://www.typescriptlang.org/docs/handbook/2/classes.html (retrieved 2026-12-24, TypeScript-Website `0f42ac7`)
 
 ## Related
 
