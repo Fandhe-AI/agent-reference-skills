@@ -115,7 +115,7 @@ AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**�
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/` と `references/api/` ページの「IAM actions」行と、`lex-model-building-service`・`lex-runtime-service` の `## Notes` の Lex V1 サポート終了の引用）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（MIT-0）は `references/iam-actions/` の公式ポリシー例のみ（逐語。二重波括弧を除いたページは Adapted 注記付き。`lookoutequipment` 以外の全ページにあり、`lookoutequipment` は `## Notes` に理由を記載。`kendra-ranking` は VPC エンドポイントポリシー）
+- AWS ドキュメントのコード（MIT-0）は `references/iam-actions/` の公式ポリシー例のみ（逐語。二重波括弧を除いたページだけに Adapted 注記を付ける）。ポリシー例は `lookoutequipment` 以外の全ページにある（`lookoutequipment` は `## Notes` に理由を記載。`kendra-ranking` は VPC エンドポイントポリシー）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 - コードブロックは、`iam-actions/` の公式ポリシー例（逐語。二重波括弧を除いたページは Adapted 注記付き）と、モデルの protocol または `http` trait から組んだ要求行（`Generated example (not in the official docs)` 行付き）と Smithy モデル JSON の逐語スニペットのみ
