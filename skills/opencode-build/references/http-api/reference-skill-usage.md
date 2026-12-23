@@ -14,7 +14,7 @@ List references and skills registered for a location, and read usage limits of t
 | GET | `/api/skill` | `skill.list` | List skills |
 | GET | `/api/experimental/usage/limits` | `experimental.usage.limits` | Get usage limits |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -156,6 +156,7 @@ Return the OpenCode Go allowance and Console budgets of the OpenCode Console wor
 ## Notes
 
 - OpenCode skills are distinct from Claude Code Agent Skills (anthropic-claude-code-extend) and Codex skills (openai-codex).
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

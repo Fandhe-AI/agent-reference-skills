@@ -67,7 +67,7 @@ Use `{env:NAME}` for environment substitution. Shell expressions such as `$NAME`
 
 ## Notes
 
-- Source: https://opencode.ai/docs/mcp-servers/#local (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/mcp-servers/#local (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Local servers run arbitrary commands with your user's authority; add only servers you trust.
 - Protocol spec is `mcp-spec`; Claude Code and Codex MCP setup are in other skills.
 

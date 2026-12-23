@@ -27,6 +27,8 @@ print(interaction.output_text)
 
 Process a long video with automatic routing (video understanding guide):
 
+Adapted (not in the official docs): checks that the file is `ACTIVE`, waits while the interaction is `queued`, and raises when it does not end as `completed`.
+
 ```python
 import time
 from google import genai
@@ -39,6 +41,9 @@ video_file = client.files.upload(file="path/to/lecture.mp4")
 while video_file.state.name == "PROCESSING":
     time.sleep(2)
     video_file = client.files.get(name=video_file.name)
+
+if video_file.state.name != "ACTIVE":
+    raise RuntimeError(f"File processing failed: {video_file.state.name}")
 
 # Use auto processing ("auto", "agentic", or "static") with background execution
 interaction = client.interactions.create(
@@ -55,9 +60,12 @@ interaction = client.interactions.create(
     background=True,
 )
 
-while interaction.status == "in_progress":
+while interaction.status in ("in_progress", "queued"):
     time.sleep(5)
     interaction = client.interactions.get(interaction.id)
+
+if interaction.status != "completed":
+    raise RuntimeError(f"Interaction ended with status: {interaction.status}")
 
 print(interaction.output_text)
 ```
@@ -87,6 +95,7 @@ print(interaction.output_text)
 - Explicit caching (a cache object with a TTL and prorated storage billing) is available on Gemini 3 and Gemini 2.5 through `generateContent` only, not on Gemini 4 models or the Interactions API.
 - Agentic video processing can reduce input token costs by up to 88%. `gemini-helium` defaults to auto processing (short clips static, long videos agentic); earlier models default to static processing (1 FPS). Auto and agentic processing work with Gemini Carbon, Neon, Helium, Hydrogen, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite; unsupported models return an error. For short clips or broad full-video summaries, static processing gives a faster time to first token and lower token overhead.
 - Distinct from the Message Batches and prompt caching features of `anthropic-api-core` and `openai-api-core`.
+- Adapted: the video example adds the `ACTIVE`, `queued` and `completed` checks that the official example lacks.
 - Source: https://aistudio.google.com/docs/optimization (fetched 2026-12-23).
 - Source: https://aistudio.google.com/docs/flex-inference (fetched 2026-12-23; `service_tier` example only).
 - Source: https://aistudio.google.com/docs/video-understanding (fetched 2026-12-23; `processing` example only).

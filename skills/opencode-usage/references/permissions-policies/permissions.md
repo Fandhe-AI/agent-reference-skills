@@ -321,7 +321,7 @@ Fields of each permission rule:
 
 ## Notes
 
-- Source: https://opencode.ai/docs/permissions/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/permissions/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Corrected from the official docs: the Configure intro says the rules "always block pushes"; `git push *` matches only commands that start with `git push`, so variants such as `git -C . push` fall through to the `shell` `ask` rule.
 - Adapted from the official docs: the Agents example's `reviewer` uses a deny-all rule followed by `read` and `glob` allows, because denying only `edit` leaves `subagent` and MCP tools allowed by the base policy.
 - The last matching rule wins; with no match the effect is `ask`.

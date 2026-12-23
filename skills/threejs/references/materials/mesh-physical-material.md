@@ -82,8 +82,8 @@ const material = new THREE.MeshPhysicalMaterial({
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `sheen` | number | `0` | Sheen intensity `[0,1]` |
-| `sheenColor` | Color | `(0,0,0)` | Sheen tint |
+| `sheen` | number | `0` | Sheen intensity `[0,1]`. The sheen color is `sheenColor * sheen`, so `sheenColor` must be non-black for sheen to be visible |
+| `sheenColor` | Color | `(0,0,0)` | Sheen tint, multiplied by `sheen`; set a non-black color for sheen to be visible |
 | `sheenColorMap` | Texture | `null` | Sheen color map (RGB channels) |
 | `sheenRoughness` | number | `1` | Sheen roughness `[0,1]` |
 | `sheenRoughnessMap` | Texture | `null` | Sheen roughness map (alpha channel) |
@@ -112,7 +112,9 @@ const material = new THREE.MeshPhysicalMaterial({
 - `iridescenceThicknessMap`: `0.0` in the green channel gives `iridescenceThicknessMinimum`, `1.0` gives `iridescenceThicknessMaximum`, values in between interpolate linearly.
 - Migration (r186 → r187): `iridescenceThicknessRange` is deprecated; use `iridescenceThicknessMinimum` and `iridescenceThicknessMaximum` (https://github.com/mrdoob/three.js/pull/35039). `diffuseRoughness` / `diffuseRoughnessMap` (EON rough diffuse BRDF) are new (https://github.com/mrdoob/three.js/pull/34379).
 - Corrected from the JSDoc: `anisotropyRotation` default is `0` (the previous table said `1`).
-- Source: https://threejs.org/docs/pages/MeshPhysicalMaterial.html (three.js r187, `src/materials/MeshPhysicalMaterial.js`; JSDoc from tag r187 / commit 7e89746)
+- Source: https://threejs.org/docs/pages/MeshPhysicalMaterial.html (three.js r188, `src/materials/MeshPhysicalMaterial.js`; JSDoc from tag r188 / commit ef8cc64)
+- Migration (r187 → r188): multi-bounce ambient occlusion noticeably weakens occlusion on bright and metallic surfaces for all AO sources. To compensate with an `aoMap`, re-bake or darken the texture; with screen-space AO, increase the strength of the effect. Do not raise `aoMapIntensity` above `1`, its range is `[0,1]` and higher values produce artifacts in strongly occluded areas (https://github.com/mrdoob/three.js/pull/35586).
+- Migration (r187 → r188): `AmbientLight` and `HemisphereLight` now also add specular reflections, so without an environment map metals no longer render black; consider lowering the `intensity` of a fill light used together with an environment map (https://github.com/mrdoob/three.js/pull/35580).
 
 ## Related
 

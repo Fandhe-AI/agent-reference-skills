@@ -2,7 +2,7 @@
 name: google-gemini-cli
 description: >
   Google Gemini CLI (gemini コマンド、@google/gemini-cli のターミナル AI エージェント) の
-  利用・拡張リファレンス v0.73 (企業向け保守モード)。GEMINI.md, settings.json, headless mode (-p),
+  利用・拡張リファレンス v0.74 (企業向け保守モード)。GEMINI.md, settings.json, headless mode (-p),
   Plan Mode, policy engine, sandbox, Agent Skills (Gemini CLI), hooks, extensions (gemini-extension.json),
   MCP サーバー連携, subagents, カスタムコマンド (TOML), checkpointing / rewind, ACP, telemetry。
   後継 Antigravity CLI (agy)・Gemini API CLI とは別。
@@ -16,9 +16,9 @@ Google Gemini CLI（コマンド `gemini`、npm パッケージ `@google/gemini-
 
 ## 対象バージョン
 
-- 対象: `@google/gemini-cli` v0.73.0（タグ `v0.73.0`、commit `749d4f22852febf6f7e56cc5005ec052b6faffb2`、取得 2026-12-10。npm `latest` と GitHub Latest release が一致。preview 0.74.0 は対象外）。出典は `google-gemini/gemini-cli` リポジトリの `docs/`（`main` は参照しない）。`source:` は `https://geminicli.com/` 配下の URL
-- v0.72.1 → v0.73.0 の `docs/` 差分は 4 ファイルのみ（`diff -rq`）: `get-started/authentication.mdx`（例文の変数名のみ）、`reference/configuration.md`（`GOOGLE_CLOUD_PROJECT` のフォールバック `GOOGLE_CLOUD_PROJECT_ID` と Cloud Shell の注記）、`changelogs/index.md` / `latest.md`（v0.71.0 の追記）。差分の無いページの `Source:` 行は v0.72.1 表記のまま据え置く（v0.73.0 と同一内容）
-- docs の changelog（`references/releases/`）の最新エントリは v0.71.0（stable）。v0.72 以降の変更は changelog 側に記録が無い
+- 対象: `@google/gemini-cli` v0.74.1（タグ `v0.74.1`、commit `b562fd5bb55fe49ecd85f68a8d96c9e14d81f2a0`、取得 2026-12-23。npm `latest` と GitHub Latest release が一致。preview 0.75.0 は対象外）。出典は `google-gemini/gemini-cli` リポジトリの `docs/`（`main` は参照しない）。web search の時間制限のみタグの実装ソースとリリースノートが出典。`source:` は `https://geminicli.com/` 配下の URL
+- v0.73.0 → v0.74.1 の `docs/` 差分は 3 ファイル: `cli/sandbox.md`（コンテナサンドボックスで `npm` / `npx` を使う節とトラブルシューティング）、`reference/configuration.md`（同じ注記）、`tools/mcp-server.md`（サンドボックス内の `npx` の注意）。差分の無いページの `Source:` 行は従来の版表記のまま据え置く
+- docs の changelog（`references/releases/`）の最新エントリは v0.71.0（stable）。v0.74.0 / v0.74.1 は GitHub のリリースノートから `stable-latest.md` に要約。v0.72 / v0.73 の変更は changelog 側に記録が無い
 - 状況の告知: `references/get-started/overview.md` が引用するリポジトリ README の告知によると、Gemini CLI は Gemini Code Assist Standard / Enterprise と Code Assist for GitHub（Google Cloud）向けの位置づけ。無料の個人利用と Google AI Pro / Ultra は 2026-06-18 に Antigravity CLI（`agy`）へ移行済みで、Gemini 4 以降のシリーズ向けには最適化されていない。Antigravity 側は `google-antigravity` スキルが担当する。詳細は overview.md の原文を参照
 
 ## 他スキルとの使い分け

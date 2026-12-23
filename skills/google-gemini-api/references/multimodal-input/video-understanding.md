@@ -98,6 +98,8 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
 
 Automatic (`"auto"`) processing with background execution:
 
+Adapted (not in the official docs): checks that the file is `ACTIVE`, waits while the interaction is `queued`, and raises when it does not end as `completed`.
+
 ```python
 import time
 from google import genai
@@ -110,6 +112,9 @@ video_file = client.files.upload(file="path/to/lecture.mp4")
 while video_file.state.name == "PROCESSING":
     time.sleep(2)
     video_file = client.files.get(name=video_file.name)
+
+if video_file.state.name != "ACTIVE":
+    raise RuntimeError(f"File processing failed: {video_file.state.name}")
 
 # Use auto processing ("auto", "agentic", or "static") with background execution
 interaction = client.interactions.create(
@@ -126,14 +131,19 @@ interaction = client.interactions.create(
     background=True,
 )
 
-while interaction.status == "in_progress":
+while interaction.status in ("in_progress", "queued"):
     time.sleep(5)
     interaction = client.interactions.get(interaction.id)
+
+if interaction.status != "completed":
+    raise RuntimeError(f"Interaction ended with status: {interaction.status}")
 
 print(interaction.output_text)
 ```
 
 Mix processing modes across videos, with background execution (Python):
+
+Adapted (not in the official docs): waits until both files are `ACTIVE`, waits while the interaction is `queued`, and raises when it does not end as `completed`.
 
 ```python
 import time
@@ -143,6 +153,19 @@ client = genai.Client()
 
 lecture = client.files.upload(file="path/to/long-lecture.mp4")
 experiment = client.files.upload(file="path/to/short-experiment.mp4")
+
+
+def wait_until_active(file):
+    while file.state.name == "PROCESSING":
+        time.sleep(2)
+        file = client.files.get(name=file.name)
+    if file.state.name != "ACTIVE":
+        raise RuntimeError(f"File processing failed: {file.state.name}")
+    return file
+
+
+lecture = wait_until_active(lecture)
+experiment = wait_until_active(experiment)
 
 # Use agentic processing with background execution
 interaction = client.interactions.create(
@@ -165,9 +188,12 @@ interaction = client.interactions.create(
     background=True,
 )
 
-while interaction.status == "in_progress":
+while interaction.status in ("in_progress", "queued"):
     time.sleep(5)
     interaction = client.interactions.get(interaction.id)
+
+if interaction.status != "completed":
+    raise RuntimeError(f"Interaction ended with status: {interaction.status}")
 
 print(interaction.output_text)
 ```
@@ -276,7 +302,7 @@ Minimum SDK versions for the automatic default (when `processing` is omitted on 
 - Prompt placement: with a single video plus text, place the text prompt after the video part in the `input` array. Use `MM:SS` for timestamps. The model samples at 1 FPS by default and may miss rapid motion.
 - `media_resolution` and `processing` are independent and can both be set on one video input (e.g., agentic with low media resolution).
 - Video generation is covered in the Gemini Omni Flash guide (media-generation category).
-- Adapted: the Python upload example adds a `FAILED` check to the polling loop, mirroring the page's JavaScript example; the official Python loop would not end if processing fails. The other Python examples are verbatim: they do not check for a `FAILED` file or a non-`completed` interaction status, so add both checks in production code.
+- Adapted: the Python upload example adds a `FAILED` check to the polling loop, mirroring the page's JavaScript example; the official Python loop would not end if processing fails. The two background examples also check that every file is `ACTIVE`, keep polling while the status is `queued`, and raise when the interaction does not end as `completed`; the official examples have none of these checks.
 - Official pages disagree on the inline request-size limit: the method table above says < 100MB, while the inline note says 20 MB; the Files API page gives 100 MB per request (50 MB for PDFs), and the image and audio pages say 20 MB. Check the current page before relying on either.
 - Per-frame and audio token rates differ across official pages (66/258 per frame and 32 tokens/s here vs 70/280 per frame and 25 tokens/s in the media-resolution Gemini 3 table); treat the media-resolution figures as Gemini 3 specific.
 - Page also has Java, Go, C# and CLI examples; not reproduced here.

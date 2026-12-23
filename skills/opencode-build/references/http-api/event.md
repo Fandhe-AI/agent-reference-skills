@@ -12,7 +12,7 @@ Server-sent event stream of native events and plugin RPC events across all serve
 |--------|------|-------------|---------|
 | GET | `/api/event` | `event.subscribe` | Subscribe to events |
 
-Excerpt from openapi.json (v2.5.1), `security` through `summary` (contiguous range)
+Excerpt from openapi.json (v2.6.7), `security` through `summary` (contiguous range)
 
 ```json
     "security": [],
@@ -253,7 +253,9 @@ Accepted `types` enum values (verbatim from the openapi.json `enum`):
 "websearch.updated",
 "experimental.push.updated",
 "artifact.updated",
-"env_secret.updated",
+"session.asset.added",
+"session.asset.updated",
+"session.asset.removed",
 "session.status",
 "session.idle",
 "tui.prompt.append",
@@ -276,7 +278,9 @@ Accepted `types` enum values (verbatim from the openapi.json `enum`):
 
 ## Notes
 
+- Changed after v2.5.1: `session.asset.added`, `session.asset.updated` and `session.asset.removed` were added and `env_secret.updated` was removed. `session.step.started` and `session.compaction.ended` data gained an optional `credentialID`.
 - The 200 response carries an `x-effect-stream` extension (`encoding: "sse"`, `failureEvent: "effect/http-api/stream/failure"`). `Effect` here is the `effect` npm package, unrelated to React's `useEffect`.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

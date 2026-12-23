@@ -11,9 +11,11 @@ Override the display name string only:
     "type": "AdaptiveCard",
     "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
     "version": "1.6",
-    "body": [ "..." ],
+    "body": [
+        { "type": "TextBlock", "text": "Weather for Redmond" }
+    ] ,
     "header": "Redmond Weather"
-}
+  }
 ```
 
 Override both display name and icon:
@@ -23,12 +25,14 @@ Override both display name and icon:
     "type": "AdaptiveCard",
     "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
     "version": "1.6",
-    "body": [ "..." ],
+    "body": [
+        { "type": "TextBlock", "text": "Weather for Redmond" }
+    ] ,
     "header": {
-        "text": "Redmond weather",
-        "iconUrl": "https://contoso.com/weatherimage.png"
-    }
-}
+         "text": "Redmond weather",
+         "iconUrl": "https://contoso.com/weatherimage.png"
+      }
+  }
 ```
 
 ## Options / Props
@@ -43,6 +47,9 @@ Override both display name and icon:
 ## Notes
 
 - Header customization lives entirely in the Adaptive Card JSON payload sent from the provider — no separate API or manifest change is required.
+- Header customization depends on host support; check the `$host.isHeaderSupported` template property.
+- `header` is a Windows widget extension to the card payload. Validate its presentation in the Widgets Board, not only in the general-purpose Adaptive Cards Designer.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/widgets/widget-header-customization (docs commit 9faccce, page ms.date 10/23/2026; fetched 2026-12-23)
 
 ## Related
 

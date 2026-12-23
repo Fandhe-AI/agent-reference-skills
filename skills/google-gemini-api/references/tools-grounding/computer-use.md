@@ -304,7 +304,7 @@ Safety policy categories (Gemini 3.x):
 | `USER_CONSENT_MANAGEMENT` | Requires user takeover for cookie consent banners and privacy prompts |
 | `LEGAL_TERMS_AND_AGREEMENTS` | Prevents the model from autonomously accepting Terms of Service or legally binding contracts |
 
-Model versions: Gemini Carbon (`gemini-4-carbon`), Gemini 4 Argon (`gemini-4-argon`), Gemini Hydrogen (`gemini-4-hydrogen`), Gemini 3.8 Flash (`gemini-3.8-flash`, previous-generation Flash), Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`), Gemini 3 Flash Preview (`gemini-3-flash-preview`, preview model).
+Model versions: Gemini 4 Carbon (`gemini-4-carbon`), Gemini 4 Argon (`gemini-4-argon`), Gemini 4 Hydrogen (`gemini-4-hydrogen`), Gemini 3.8 Flash (`gemini-3.8-flash`, previous-generation Flash), Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`), Gemini 3 Flash Preview (`gemini-3-flash-preview`, preview model).
 
 ## Notes
 

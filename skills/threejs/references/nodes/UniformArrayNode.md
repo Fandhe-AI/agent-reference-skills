@@ -33,7 +33,6 @@ class UniformArrayNode extends BufferNode {
 
 | Method | Returns | Description |
 |--------|---------|-------------|
-| `element(indexNode)` | `UniformArrayElementNode` | Element access based on `UniformArrayNode` |
 | `generateNodeType(builder)` | `string` | Node type inferred from `getPaddedType( builder )` |
 | `getElementType(builder)` | `string` | Data type of the array elements |
 | `getPaddedType(builder)` | `string` | Padded type based on the element type (r187: takes the builder; `mat2` is padded to `vec4` with the WebGL backend) |
@@ -43,9 +42,10 @@ class UniformArrayNode extends BufferNode {
 
 ## Notes
 
-- Source: https://threejs.org/docs/pages/UniformArrayNode.html (three.js r187, `src/nodes/accessors/UniformArrayNode.js`; JSDoc from tag r187 / commit 7e89746)
+- Source: https://threejs.org/docs/pages/UniformArrayNode.html (three.js r188, `src/nodes/accessors/UniformArrayNode.js`; JSDoc from tag r188 / commit ef8cc64)
 - Inheritance: ... > UniformNode > BufferNode > UniformArrayNode.
 - Migration (r186 → r187): the `paddedType` property has been removed. Call `getPaddedType( builder )`, which depends on the backend: `mat2` elements use the padded type `vec4` with `WebGLBackend` and `mat2` otherwise (https://github.com/mrdoob/three.js/pull/34587).
+- Migration (r187 → r188): the class-specific `element()` override (and its element node type) was removed; element access with `element( index )` uses the common node mechanism (https://github.com/mrdoob/three.js/pull/35656).
 
 ## Related
 

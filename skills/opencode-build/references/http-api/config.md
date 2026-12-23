@@ -14,7 +14,7 @@ Read configuration documents, list available shells, and patch the global config
 | GET | `/api/config/shell` | `config.shells` | List available shells |
 | PATCH | `/api/experimental/config` | `experimental.config.update` | Update global configuration |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -118,6 +118,11 @@ Request body (required, application/json): `Config.Patch`.
 | 400 | InvalidRequestError | `InvalidRequestErrorEncoded` |
 | 401 | UnauthorizedError | `UnauthorizedErrorEncoded` |
 | 404 | LocationNotFoundError | `LocationNotFoundErrorEncoded` |
+
+## Notes
+
+- After v2.5.1, `Config.Patch` no longer has `experimental.env_secrets`.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

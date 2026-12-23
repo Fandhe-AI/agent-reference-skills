@@ -90,6 +90,10 @@ Local servers run once per directory unless you set `pool` to `true`.
 | `catalog` | 30 seconds | Listing tools, prompts, resources, and resource templates. |
 | `execution` | 12 hours | Tool calls, prompt retrieval, and resource reads. |
 
+Increasing `startup` does not make a model request wait longer for tools. OpenCode waits at most 2 seconds from the start of each server's setup. It skips this wait for background retries and servers with cached tools.
+
+If a waiting server takes longer, the request proceeds without its tools. Later requests can use them once they're ready.
+
 | `protocol` value | Behavior |
 | --- | --- |
 | `auto` | Default. Probes with `server/discover` for the 2026-07-28 revision and falls back to `legacy` when the server does not support it, including when a remote server answers the probe with an HTTP 5xx error. |
@@ -98,7 +102,7 @@ Local servers run once per directory unless you set `pool` to `true`.
 
 ## Notes
 
-- Source: https://opencode.ai/docs/mcp-servers/#timeouts (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/mcp-servers/#timeouts (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Protocol revisions themselves are specified by `mcp-spec`.
 
 ## Related

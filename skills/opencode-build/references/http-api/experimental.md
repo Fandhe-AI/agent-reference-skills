@@ -4,7 +4,7 @@ source: https://opencode.ai/docs/build/api/#tag-experimental
 
 # Experimental API
 
-HTTP API operations of the `experimental` tag: media, artifacts, background jobs, environment secrets, skill files, the browser tunnel and the feature-flag read (the `flag` tag). Automations, blobs, machines, push and spaces have their own pages. All of them are unstable and may change without notice.
+HTTP API operations of the `experimental` tag: media, artifacts, background jobs, skill files, scratch locations, the browser tunnel and the feature-flag read (the `flag` tag). Automations, blobs, machines, push and spaces have their own pages. All of them are unstable and may change without notice.
 
 ## Signature / Usage
 
@@ -21,13 +21,11 @@ HTTP API operations of the `experimental` tag: media, artifacts, background jobs
 | GET | `/api/experimental/job` | `experimental.job.list` | List background jobs |
 | GET | `/api/experimental/skill/{skillID}/file/*` | `experimental.skill.file` | Read skill file |
 | POST | `/api/experimental/job/{id}/cancel` | `experimental.job.cancel` | Cancel background job |
-| GET | `/api/experimental/secret` | `experimental.secret.list` | List environment secrets |
-| PUT | `/api/experimental/secret` | `experimental.secret.set` | Set environment secret |
-| DELETE | `/api/experimental/secret` | `experimental.secret.remove` | Remove environment secret |
+| POST | `/api/experimental/location/scratch` | `experimental.location.scratch` | Create a scratch location |
 | GET | `/api/experimental/browser/tunnel` | `experimental.browser.tunnel` | Open a browser attachment binary stream tunnel |
 | GET | `/api/experimental/flag` | `experimental.flag.get` | Get feature flags |
 
-Excerpt from openapi.json (v2.5.1), operation `experimental.job.cancel`:
+Excerpt from openapi.json (v2.6.7), operation `experimental.job.cancel`:
 
 ```json
   {
@@ -45,6 +43,23 @@ Excerpt from openapi.json (v2.5.1), operation `experimental.job.cancel`:
           "type": "string"
         },
         "required": true
+      },
+      {
+        "name": "quiet",
+        "in": "query",
+        "schema": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        },
+        "required": false,
+        "description": "When true, cancel without queuing a cancellation notice because the caller reports it itself."
       }
     ],
     "security": [],
@@ -73,7 +88,7 @@ Excerpt from openapi.json (v2.5.1), operation `experimental.job.cancel`:
         }
       }
     },
-    "description": "Cancel a running background job, interrupting the work it started. Cancelling a job that already finished does nothing. Experimental: may change without compatibility guarantees.",
+    "description": "Cancel a running background job, interrupting the work it started. Cancelling a job that already finished does nothing. With quiet=true, no cancellation notice is queued because the caller reports it itself. Experimental: may change without compatibility guarantees.",
     "summary": "Cancel background job"
   }
 ```
@@ -279,11 +294,12 @@ Request body (`application/json`, required): Artifact.UpdateInput
 
 ### experimental.job.cancel
 
-`POST /api/experimental/job/{id}/cancel` — Cancel a running background job, interrupting the work it started. Cancelling a job that already finished does nothing. Experimental: may change without compatibility guarantees.
+`POST /api/experimental/job/{id}/cancel` — Cancel a running background job, interrupting the work it started. Cancelling a job that already finished does nothing. With quiet=true, no cancellation notice is queued because the caller reports it itself. Experimental: may change without compatibility guarantees.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | id | path | string | yes | — |
+| quiet | query | `true` \| `false` | no | When true, cancel without queuing a cancellation notice because the caller reports it itself. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -291,58 +307,18 @@ Request body (`application/json`, required): Artifact.UpdateInput
 | 400 | InvalidRequestError | InvalidRequestErrorEncoded |
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 
-### experimental.secret.list
+### experimental.location.scratch
 
-`GET /api/experimental/secret` — List stored environment secret metadata (names, scopes, timestamps). Secret values are never returned. Experimental: may change without compatibility guarantees.
-
-| Parameter | In | Type | Required | Description |
-|-----------|----|------|----------|-------------|
-| projectID | query | Project.ID | no | Optional project ID to include project-scoped secrets alongside global secrets. |
-| scope | query | EnvSecret.Scope | no | Optional scope filter: global or project. |
+`POST /api/experimental/location/scratch` — Experimental: may change without compatibility guarantees. Create a persistent working directory for a session without a project.
 
 | Status | Description | Schema |
 |--------|-------------|--------|
-| 200 | Success | object `{ data: EnvSecret.Summary[] }` |
+| 200 | Location.PublicRef | Location.PublicRef |
 | 400 | InvalidRequestError | InvalidRequestErrorEncoded |
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 | 403 | ForbiddenError | ForbiddenErrorEncoded |
-
-### experimental.secret.set
-
-`PUT /api/experimental/secret` — Create or rotate a write-only environment secret in global or project scope. Experimental: may change without compatibility guarantees.
-
-Request body (`application/json`, required): EnvSecret.SetInput
-
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| name | EnvSecret.Name | yes | — |
-| value | string (minLength 1) | yes | — |
-| scope | EnvSecret.Scope | yes | — |
-| projectID | Project.ID | no | — |
-
-| Status | Description | Schema |
-|--------|-------------|--------|
-| 200 | Success | object `{ data: EnvSecret.Summary }` |
-| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
-| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
-| 403 | ForbiddenError | ForbiddenErrorEncoded |
-
-### experimental.secret.remove
-
-`DELETE /api/experimental/secret` — Delete a stored environment secret by name and scope. Experimental: may change without compatibility guarantees.
-
-| Parameter | In | Type | Required | Description |
-|-----------|----|------|----------|-------------|
-| name | query | EnvSecret.Name | yes | — |
-| scope | query | EnvSecret.Scope | yes | — |
-| projectID | query | Project.ID | no | — |
-
-| Status | Description | Schema |
-|--------|-------------|--------|
-| 204 | <No Content> | — |
-| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
-| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
-| 403 | ForbiddenError | ForbiddenErrorEncoded |
+| 404 | LocationNotFoundError | LocationNotFoundErrorEncoded |
+| 503 | ServiceUnavailableError | ServiceUnavailableErrorEncoded |
 
 ### experimental.browser.tunnel
 
@@ -374,8 +350,10 @@ Request body (`application/json`, required): EnvSecret.SetInput
 
 - Unstable API: every operation here is under `/api/experimental/`. The spec states "may change without notice" or "may change without compatibility guarantees" on each; artifacts require `experimental.artifacts` in the Location's config.
 - `$ref` schema names are defined under `components.schemas` of the OpenAPI document and are not expanded here.
+- The environment secret operations (`experimental.secret.list`, `experimental.secret.set`, `experimental.secret.remove`) of v2.5.1 are absent from the v2.6.7 `openapi.json`, together with the `EnvSecret.*` schemas and the `env_secret.updated` event.
+- Each `Job.Info` variant gained an optional `progress` (`Job.Progress`: `progress`, `total`, `message`, `phase`, `etaSeconds`, `previews`) after v2.5.1; the shell variant (`Job.Shell`) also gained `persistent`.
 - `experimental.flag.get` is tagged `flag` (anchor `#tag-flag`), not `experimental`.
-- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.5.1, tag `v2.5.1`, retrieved 2026-12-10). The session schedule operations (`experimental.schedule.*`) of v2.3.0 are absent from v2.5.1; automations are in [automation.md](./automation.md).
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23). The session schedule operations (`experimental.schedule.*`) of v2.3.0 are absent since v2.5.1; automations are in [automation.md](./automation.md).
 
 ## Related
 
