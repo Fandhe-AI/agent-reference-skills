@@ -1,6 +1,6 @@
 # Messaging Gateway
 
-A single background process that connects to all configured platforms (25+), handles sessions, runs cron jobs, delivers voice messages, and includes circuit breakers that automatically pause adapters during sustained platform outages.
+A single background process that connects to all configured platforms (25+), handles sessions, runs cron jobs, delivers voice messages, and keeps retrying a failing platform until it recovers or you pause it.
 
 ## Signature / Usage
 
@@ -14,9 +14,9 @@ hermes gateway start/stop/status       # Manage running service
 
 ## Supported Platforms
 
-Per the v1.0.3 Platform Comparison table (unchanged from v1.0.2): Telegram, Discord, Slack, Google Chat, WhatsApp, WhatsApp Cloud API, Signal, SMS, Email, Home Assistant (plugin), Mattermost, Matrix, DingTalk (Hermes Labs plugin), Feishu/Lark (official plugin), WeCom and WeCom Callback (Hermes Labs plugins), Weixin (official plugin, installed by default), BlueBubbles, Photon (iMessage), QQ Bot (official plugin, installed by default), Yuanbao (Labs plugin in v0.23; its `hermes-yuanbao` toolset adds the `yb_*` group/DM/sticker tools), Microsoft Teams, LINE, ntfy, Raft, IRC, Buzz, SimpleX; plus API Server (OpenAI-compatible), Webhooks, and your browser. Hermes Relay (experimental) is a connector system that fronts Discord, Telegram, Slack, and WhatsApp through an external connector that owns the credentials; its capabilities are negotiated per connector at handshake.
+Per the v1.0.8 Platform Comparison table: Telegram, Discord, Slack, Google Chat, WhatsApp, WhatsApp Cloud API, Signal, SMS, Email, Home Assistant (plugin), Mattermost, Matrix, DingTalk (Hermes Labs plugin), Feishu/Lark (official plugin), WeCom and WeCom Callback (Hermes Labs plugins), Weixin (official plugin, installed by default), BlueBubbles, Photon (iMessage), QQ Bot (official plugin, installed by default), Yuanbao (Labs plugin in v0.23; its `hermes-yuanbao` toolset adds the `yb_*` group/DM/sticker tools), Microsoft Teams, LINE, ntfy, Raft, IRC, Buzz, SimpleX, A2A (agent-to-agent); plus API Server (OpenAI-compatible), Webhooks, and your browser. Hermes Relay (experimental) is a connector system that fronts Discord, Telegram, Slack, and WhatsApp through an external connector that owns the credentials; its capabilities are negotiated per connector at handshake.
 
-Home Assistant moved to a catalog plugin in v0.22.0 (toolset `hermes-homeassistant` with `ha_list_entities`, `ha_get_state`, `ha_call_service`, `ha_list_services` comes from the `homeassistant` plugin). One multiplexed gateway per machine serving all profiles is the default in v0.22.0; `hermes update` folds per-profile gateways into it when nothing conflicts (the "one profile per workspace / one gateway per profile" guidance below describes the earlier model; a bot token still cannot be opened by two gateways).
+Home Assistant moved to a catalog plugin in v0.22.0 (toolset `hermes-homeassistant` with `ha_list_entities`, `ha_get_state`, `ha_call_service`, `ha_list_services` comes from the `homeassistant` plugin). One multiplexed gateway per machine serving all profiles is the default in v0.22.0; `hermes update` folds per-profile gateways into it when nothing conflicts (a bot token still cannot be opened by two gateways).
 
 ### Messaging status in Desktop and the dashboard
 
@@ -81,24 +81,36 @@ curl -s -X POST https://slack.com/api/apps.connections.open \
   -H "Authorization: Bearer $SLACK_APP_TOKEN"            # app token   → {"ok":true,"url":"wss://..."}
 ```
 
-A healthy gateway is **quiet**: it prints its startup banner and then logs nothing. Verify by absence of errors plus an established socket, not by a "connected" line.
+A working connection logs `[Slack] Socket Mode connected` in `~/.hermes/logs/gateway.log`. Extra checks: no authentication errors and an established socket.
+
+Adapted (not in the official docs): these log and socket checks are not on the official page; they use the host unit name `hermes-gateway`.
 
 ```bash
-journalctl --user -u hermes-gateway-<profile> --no-pager -n 100 | grep -c invalid_auth   # → 0
-ss -tnp | grep "pid=$(systemctl --user show hermes-gateway-<profile> -p MainPID --value)" # → ESTAB ... :443
+journalctl --user -u hermes-gateway --no-pager -n 100 | grep -c invalid_auth   # → 0
+ss -tnp | grep "pid=$(systemctl --user show hermes-gateway -p MainPID --value)" # → ESTAB ... :443
 ```
 
-## One Profile Per Workspace
+## One Host Gateway for Several Agents
 
-A messaging bot token cannot be shared across profiles: if two gateways open the same token, the second one fails. Serving N Slack workspaces therefore means N profiles, each with its own `.env`, its own gateway, and its own systemd unit (`hermes-gateway-<profile>.service`; the default profile uses `hermes-gateway.service`).
+A messaging bot token cannot be shared across profiles. Give each agent its own bot tokens and run one host gateway: the default agent's gateway brings up each agent's enabled platforms under that agent's own credentials. A named agent does not get a second process: `hermes -p <name> gateway install` is refused with exit 78, whether or not the host already serves that agent. `hermes -p <name> gateway stop` parks a served agent (its bots and cron stop, the other agents keep running). `hermes -p <name> gateway start` brings a parked agent back on the host gateway; for an agent that is not parked it is refused with exit 78 like `install`. Separate gateways need `--force` or `gateway.standalone: true`. A single agent can also connect to several workspaces (see [Slack](./slack.md)).
 
 ```bash
-hermes profile create <name> --clone      # inherits config.yaml / SOUL.md / skills from the active profile
-# then write SLACK_BOT_TOKEN / SLACK_APP_TOKEN into ~/.hermes/profiles/<name>/.env
-hermes --profile <name> gateway install --start-now --start-on-login
+# Create profiles (once)
+hermes profile create coder
+hermes profile create personal-bot
+hermes profile create research
+
+# Configure each agent's bot tokens and model
+hermes -p coder setup
+hermes -p personal-bot setup
+hermes -p research setup
+
+# Install and start the one host gateway from the default agent
+hermes gateway install
+hermes gateway start
 ```
 
-On a headless host (VM, container, LXC), enable linger or the user unit dies at logout:
+On a headless host, the user unit needs lingering to start at boot and survive logout. `hermes gateway install` tries `loginctl enable-linger <user>` without sudo first; run this only if the install reports that linger was denied or unavailable:
 
 ```bash
 sudo loginctl enable-linger "$USER"
@@ -106,30 +118,41 @@ sudo loginctl enable-linger "$USER"
 
 ## Platform Feature Comparison
 
+Same values as the Platform Comparison table of the official messaging page at v1.0.8 (all rows compared 2026-12-24).
+
 | Platform | Voice | Images | Files | Threads | Reactions | Typing | Streaming |
-|----------|-------|--------|-------|---------|-----------|--------|-----------|
-| Telegram | ✅ | ✅ | ✅ | ✅ | — | ✅ | ✅ |
+|----------|:-----:|:------:|:-----:|:-------:|:---------:|:------:|:---------:|
+| Telegram | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Discord | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Slack | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Feishu/Lark (plugin) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Mattermost | ✅ | ✅ | ✅ | ✅ | — | ✅ | ✅ |
-| Matrix | ✅ | ✅ | ✅ | ✅ | — | ✅ | ✅ |
-| WeCom (Labs plugin) | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
-| Weixin (plugin) | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
-| Yuanbao | — | ✅ | ✅ | — | — | ✅ | ✅ |
-| WhatsApp | — | ✅ | ✅ | — | — | ✅ | ✅ |
-| Signal | — | ✅ | ✅ | — | — | ✅ | ✅ |
-| Microsoft Teams | — | ✅ | ✅ | ✅ | — | ✅ | ✅ |
 | Google Chat | — | ✅ | ✅ | ✅ | — | ✅ | ✅ |
-| LINE | — | ✅ | ✅ | — | — | ✅ | ✅ |
-| SimpleX Chat | — | ✅ | ✅ | — | — | — | — |
-| BlueBubbles (iMessage) | — | ✅ | ✅ | — | — | — | — |
-| QQ (plugin) | — | ✅ | ✅ | — | — | — | — |
-| Email | — | ✅ | ✅ | ✅ | — | — | — |
+| WhatsApp | — | ✅ | ✅ | — | — | ✅ | ✅ |
+| WhatsApp Cloud API | ✅ | ✅ | ✅ | — | — | ✅ | — |
+| Signal | — | ✅ | ✅ | — | — | ✅ | — |
 | SMS | — | — | — | — | — | — | — |
-| Home Assistant | — | — | — | — | — | — | — |
-| DingTalk (Labs plugin) | — | — | — | — | — | ✅ | ✅ |
+| Email | — | ✅ | ✅ | ✅ | — | — | — |
+| Home Assistant (plugin) | — | — | — | — | — | — | — |
+| Mattermost | ✅ | ✅ | ✅ | ✅ | — | ✅ | ✅ |
+| Matrix | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| DingTalk (Labs plugin) | — | ✅ | ✅ | — | ✅ | — | ✅ |
+| Feishu/Lark (plugin) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| WeCom (Labs plugin) | ✅ | ✅ | ✅ | — | — | — | — |
+| WeCom Callback (Labs plugin) | — | — | — | — | — | — | — |
+| Weixin (plugin) | ✅ | ✅ | ✅ | — | — | ✅ | — |
+| BlueBubbles | — | ✅ | ✅ | — | ✅ | ✅ | — |
+| Photon (iMessage) | ✅ | ✅ | ✅ | — | ✅ | ✅ | — |
+| QQ (plugin) | ✅ | ✅ | ✅ | — | — | ✅ | — |
+| Yuanbao (Labs plugin) | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
+| Microsoft Teams | — | ✅ | — | ✅ | — | ✅ | — |
+| LINE | — | ✅ | ✅ | — | — | ✅ | — |
 | ntfy | — | — | — | — | — | — | — |
+| Raft | — | — | — | — | — | — | — |
+| IRC | — | — | — | — | — | — | — |
+| Buzz | — | ✅ | — | ✅ | — | — | — |
+| SimpleX | ✅ | ✅ | ✅ | — | — | ✅ | — |
+| A2A (agent-to-agent) | — | — | — | — | — | — | — |
+
+**Voice** = TTS audio replies and/or voice message transcription. **Streaming** = progressive message updates via editing.
 
 ## Chat Commands
 
@@ -137,7 +160,6 @@ sudo loginctl enable-linger "$USER"
 |---------|-------------|
 | `/new` or `/reset` | Start a fresh conversation |
 | `/model [provider:model]` | Display or switch the active model |
-| `/provider` | List providers with authentication status |
 | `/personality [name]` | Set conversation personality |
 | `/retry` | Retry the last message |
 | `/undo` | Remove the last exchange |
@@ -152,11 +174,11 @@ sudo loginctl enable-linger "$USER"
 | `/reasoning [level\|show\|hide]` | Configure reasoning display |
 | `/voice [on\|off\|tts\|join\|leave\|status]` | Control voice features |
 | `/rollback [number]` | Restore filesystem checkpoints |
-| `/bg <prompt>` (also `/background`) | Run an independent background task |
+| `/bg <prompt>` | Run an independent background task |
 | `/btw <question>` | Ask a side question without interrupting the conversation |
 | `/whoami` | Show your slash command access on this scope (admin / user / unrestricted) |
 | `/resume [all] [full] [search <query>]` | List previous named sessions (v1.0: replaces `/sessions`; `/resume <number, name or id>` resumes one; `full` adds unnamed sessions; `all` is admin-only) |
-| `/platforms list\|pause <name>\|resume <name>` | Inspect and steer individual adapters without restarting the gateway |
+| `/platforms list\|pause <name>\|resume <name>` | Bare or `list`: status of every adapter (connected, retrying or paused). `pause <name>` stops retrying an adapter that is already failing; `resume <name>` re-queues it. A connected adapter cannot be paused |
 | `/reload mcp` | Refresh MCP servers (v1.0 spelling; v0.23 `/reload-mcp`) |
 | `/update` | Upgrade to the latest version |
 | `/help` | Display the command list |
@@ -174,7 +196,7 @@ Sessions persist conversation context across messages until you reset explicitly
 
 **Per-channel overrides** (`platforms.<name>.channel_overrides.<channel-or-thread-id>` with optional `model`, `provider`, `system_prompt`, from v0.23 `allow_silence`, and in v1.0 `idle_compact_after_seconds`, a per-channel `compression.idle_compact_after_seconds` where `0` turns idle compaction off for that channel; edits take effect after a gateway restart): lookup is exact id then parent channel; model priority is session `/model` override, then `channel_overrides`, then global config.
 
-**Admins vs regular users** (per platform and per scope via `extra`): `allow_admin_from` admins run every slash command; `user_allowed_commands` lists what non-admins may run (floor: `/help`, `/whoami`); `group_allow_admin_from` / `group_user_allowed_commands` for group scope. If `allow_admin_from` is unset the split is disabled for that scope. v1.0: forms folded into another command have their own key (`goal-add` for `/goal add|remove|subgoals`, `model-runtime` for `/model --runtime`, `status-egress`, `help-pages` for `/help <page>`); a list naming an old command (`subgoal`, `codex-runtime`, `egress`, `commands`) grants its new key and `topup` grants `billing`. Answering a dangerous-command approval (`/approve` / `/deny`) or a slash-command confirmation counts as running that command, so in a gated scope a non-admin cannot answer by typing `yes` or tapping a button either.
+**Admins vs regular users** (per platform and per scope via `extra`): `allow_admin_from` admins run every slash command; `user_allowed_commands` lists what non-admins may run (floor: `/help`, `/whoami`); `group_allow_admin_from` / `group_user_allowed_commands` for group scope. If `allow_admin_from` is unset the split is disabled for that scope. v1.0: forms folded into another command have their own key (`goal-add` for `/goal add|remove|subgoals`, `model-runtime` for `/model --runtime`, `status-egress`, `help-pages` for `/help <page>`); a list naming an old command (`subgoal`, `codex-runtime`, `egress`, `commands`) grants its new key and `topup` grants `billing`; `reload-mcp` and `reload-skills` still admit `/reload mcp` and `/reload skills` (one each), and `reload` admits both. Answering a dangerous-command approval (`/approve` / `/deny`) or a slash-command confirmation counts as running that command, so in a gated scope a non-admin cannot answer by typing `yes` or tapping a button either.
 
 ## Security
 
@@ -203,7 +225,13 @@ GATEWAY_ALLOW_ALL_USERS=true  # Not recommended for terminal-access bots
 
 ### DM Pairing
 
-Unknown users who send a direct message receive a one-time pairing code. Codes expire after one hour and are cryptographically randomized.
+What an unknown user who sends a direct message gets by default:
+
+- No allowlist configured: a one-time pairing code.
+- `GATEWAY_ALLOWED_USERS` set, or the platform's own allowlist on platforms such as Telegram: the message is ignored.
+- Email: always ignored, with or without an allowlist.
+
+To send pairing codes in the last two cases, set `unauthorized_dm_behavior: pair` for that platform. Codes expire after one hour and are cryptographically randomized.
 
 ```bash
 hermes pairing list                          # View pending/approved users
@@ -213,10 +241,10 @@ hermes pairing revoke telegram 123456789    # Revoke by user ID
 
 ## Background Sessions
 
-Run independent tasks asynchronously without blocking the main chat. Each `/background` invocation spawns a separate agent instance with isolated session storage, inheriting the current model and provider configuration.
+Run independent tasks asynchronously without blocking the main chat. Each `/bg` invocation spawns a separate agent instance with isolated session storage, inheriting the current model and provider configuration.
 
 ```
-/background <prompt>
+/bg <prompt>
 ```
 
 Results are delivered to the originating channel prefixed with "✅ Background task complete" or "❌ Background task failed".
@@ -225,7 +253,7 @@ Results are delivered to the originating channel prefixed with "✅ Background t
 
 ```yaml
 display:
-  background_process_notifications: all  # all | result | error | off
+  background_process_notifications: concise    # concise | all | result | error | off
 ```
 
 ## Busy input, clarify, and tool progress
@@ -241,10 +269,16 @@ display:
 ### Linux (systemd)
 
 ```bash
-hermes gateway install                      # Install as user service
-hermes gateway install --system             # Install as boot-time system service
-journalctl --user -u hermes-gateway -f      # Stream logs
-sudo loginctl enable-linger $USER           # Persist service after logout
+hermes gateway install               # Install as user service
+journalctl --user -u hermes-gateway -f  # View logs
+
+# Lingering (keeps the user service running after logout):
+# `hermes gateway install` tries `loginctl enable-linger <user>` without sudo first.
+# Run this manually only if non-root lingering was denied or unavailable:
+sudo loginctl enable-linger "$USER"
+
+# Or install a boot-time system service that still runs as your user
+sudo hermes gateway install --system
 ```
 
 ### macOS (launchd)
@@ -275,12 +309,13 @@ The task runs `wscript.exe` on a generated `.vbs` launcher under `%USERPROFILE%\
 | Telegram | `hermes-telegram` | Full tools including terminal |
 | Discord | `hermes-discord` | Full tools including terminal |
 | Slack | `hermes-slack` | Full tools including terminal |
+| Raft | `hermes-raft` | Wake-only channel; the agent uses the Raft CLI for message I/O |
 | All other messaging platforms | Various | Full tools including terminal |
 | Home Assistant | `hermes-homeassistant` | Full tools + device control |
 | Feishu/Lark | `hermes-feishu` | Full tools + the `feishu_doc` / `feishu_drive` document-comment tools from the official `feishu` plugin |
 | DingTalk / WeCom / WeCom Callback | `hermes-dingtalk` / `hermes-wecom` / `hermes-wecom-callback` | Full tools including terminal, from the `dingtalk` / `wecom` Hermes Labs plugins |
 | Weixin / QQ Bot | `hermes-weixin` / `hermes-qqbot` | Full tools including terminal, from the official `weixin` / `qqbot` plugins (installed by default) |
-| API Server | `hermes` | Full tools including terminal |
+| API Server | `hermes-api-server` | Full tools (drops `clarify`, `text_to_speech`) |
 
 ## Notes
 
@@ -291,14 +326,15 @@ The task runs `wscript.exe` on a generated `.vbs` launcher under `%USERPROFILE%\
 - On macOS, `hermes gateway install` writes a launchd plist; on Linux without `--system` it installs a systemd user unit.
 - Restart notifications (v1.0): the "shutting down" and "online" home-channel notices come as a pair, whatever stopped the gateway; a `--replace` takeover sends neither; in a restart loop at most `gateway.restart_loop_guard.max_restarts` (default 3) shutdown notices are sent. Set the destination with a `home_channel` object holding both `platform` and `chat_id` (v0.23 docs showed `home_chat_id`), opt out with `gateway_restart_notification: false`. A notice that cannot go out yet is kept until the platform reconnects; a `/restart` reply still undelivered after 30 minutes is discarded.
 - `hermes gateway restart` (v1.0) asks the gateway to restart when idle: it keeps serving, exits at the first moment no work is in flight (warning every `agent.restart_after_turn_timeout` seconds, default 1800, with what it is still waiting on), and lets the supervisor relaunch it.
-- Circuit breakers automatically pause platform adapters during sustained outages and resume when the platform recovers.
-- Source: https://hermesagent.com/docs/user-guide/messaging (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+- `display.background_process_notifications` (env `HERMES_BACKGROUND_NOTIFICATIONS`): `concise` (default) sends one status line on completion, with a short output tail on failure; `all` also sends running output; `result` only the final message; `error` only a final message for a non-zero exit; `off` none (background completions then no longer wake the agent; subagent results still do).
+- Removed from this page: `/provider` and the `/background` spelling of `/bg`. Neither is in the command registry (`hermes_cli/commands.py`) at v0.21.7, v1.0.3 or v1.0.8.
+- Failing platforms: the gateway keeps retrying and never pauses an adapter by itself. After `agent.reconnect_attention_after` it flags the platform as needing attention in `hermes status` and retries continue. Only `/platforms pause <name>` stops the retries, until `/platforms resume <name>`. Check the gateway log and `/platforms list` for the reason.
+- Corrected: the official messaging page describes a circuit breaker that pauses an adapter automatically, a `paused-by-breaker` state, and pausing a connected adapter. The v1.0.8 source (`gateway/run_shutdown.py`, `gateway/slash_commands.py`) and the official slash-command reference have only the manual pause of a failing adapter.
+- When an enabled platform's dependencies are missing at gateway start, they install in the background (one install at a time) while the other platforms connect; `/platforms list` and `hermes status` show that platform as `retrying` (0 attempts). On success it connects by itself; on failure it is flagged as needing attention (the gateway log names the missing requirement) and the install is retried when that profile is rescanned or the gateway restarts. A platform paused while it installs stays paused until `/platforms resume <name>`.
+- On a multiplexing gateway, a served profile's platform installs the same way and its status is recorded under `<profile>:<platform>`. `/platforms list`, `pause` and `resume` act on the gateway's own profile only; to keep a served profile's platform from connecting once its install finishes, set `platforms.<name>.enabled: false` in that profile's `config.yaml`.
+- Source: https://hermesagent.com/docs/user-guide/messaging (Platform Feature Comparison table; pinned to v1.0.8, `apps/docs/content/en/user-guide/messaging/index.md`, compared 2026-12-24)
+- Source: https://hermesagent.com/docs/user-guide/messaging (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 - v1.0.3 (system service owned by another account): when `hermes gateway` commands act on a system unit whose `User=` is not the invoking account, they skip some writes into that account's tree and print a note for each. `stop` writes no planned-stop marker (units installed by current Hermes write it themselves from the `ExecStop=` hook; `hermes gateway install --system --force` adds the hook to an older unit). `restart --all` writes no restart marker, so that gateway comes back without its online notice to home channels. A stale `gateway.pid` is left for the gateway to replace on start. If stopping such a unit fails or times out, `stop`, `stop --all` and `restart --all` exit with an error and leave the gateway to systemd; there is no safe manual stop from the command. The unit's account comes from `systemctl show` (`User=`, with drop-ins; empty means root). A `--system` install does not publish the launcher into a checkout that account can change: the note names the command that publishes it as that account (`sudo -u <user> -- <python> -I <checkout>/hermes_cli/_launchers.py <checkout>/.hermes/bin`), and the install stops when no launcher is there yet. An installed system unit without `User=` is refreshed as root's only when its `[Service]` section holds nothing but keys Hermes writes (with `PrivateUsers=` and `DynamicUser=` absent or set to a false value); any other key or value leaves the unit untouched and `install --system` exits 1, so follow the printed repair instructions (a forced reinstall needs the intended account and, for a non-default unit, the same service home).
-
-### v1.0.8 additions
-
-- `/platforms list|pause <name>|resume <name>`; missing platform dependencies install in the background at startup while other platforms connect.
-- `hermes gateway install` tries `loginctl enable-linger` without sudo first.
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json
 ---
 
 # Amazon Bedrock AgentCore Control data types (bedrock-agentcore-control) (part 2/5)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore-control`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json#L22504-L22510 (shape `HarnessDisabledMemoryConfiguration`, lines 22504-22510 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json#L22709-L22715 (shape `HarnessDisabledMemoryConfiguration`, lines 22709-22715 of the model file, verbatim):
 
 ```json
     "com.amazonaws.bedrockagentcorecontrol#HarnessDisabledMemoryConfiguration": {
@@ -99,16 +99,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `oauthCredentialProvider` | [OAuthCredentialProvider](shapes-2.md#oauthcredentialprovider) | no |  | The OAuth credential provider. This provider uses OAuth authentication to access the target endpoint. |
 | `apiKeyCredentialProvider` | [GatewayApiKeyCredentialProvider](shapes-1.md#gatewayapikeycredentialprovider) | no |  | The API key credential provider. This provider uses an API key to authenticate with the target endpoint. |
 | `iamCredentialProvider` | [IamCredentialProvider](shapes-2.md#iamcredentialprovider) | no |  | The IAM credential provider. This provider uses IAM authentication with SigV4 signing to access the target endpoint. |
-
-### CredentialProviderConfiguration
-
-- Kind: structure
-- The configuration for a credential provider. This structure defines how the gateway authenticates with the target endpoint.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `credentialProviderType` | [CredentialProviderType](shapes-1.md#credentialprovidertype) | yes |  | The type of credential provider. This field specifies which authentication method the gateway uses. |
-| `credentialProvider` | [CredentialProvider](shapes-2.md#credentialprovider) | no |  | The credential provider. This field contains the specific configuration for the credential provider type. |
+| `svidCredentialProvider` | [SvidCredentialProvider](shapes-5.md#svidcredentialprovider) | no |  | The JSON Web Token SVID (JWT-SVID) credential provider. This provider uses a JWT-SVID to authenticate with the target endpoint. |
 
 ### CustomClaimValidationType
 
@@ -166,6 +157,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `updatedAt` | timestamp | yes |  | The timestamp when the gateway was last updated. |
 | `authorizerType` | [AuthorizerType](shapes-1.md#authorizertype) | yes |  | The type of authorizer used by the gateway. |
 | `protocolType` | [GatewayProtocolType](shapes-1.md#gatewayprotocoltype) | no | model default `"MCP"` | The protocol type used by the gateway. |
+| `workloadIdentityTemplateArn` | string | no | length 1..1011; pattern `^arn:aws(-[^:]+)?:iam::([0-9]{12}\|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$` | The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity. |
 
 ### GithubOauth2ProviderConfigOutput
 
@@ -360,7 +352,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `awsIam` | unit | no |  | SigV4-sign requests using the agent's execution role. |
 | `none` | unit | no |  | No authentication. |
-| `oauth` | [OAuthCredentialProvider](shapes-2.md#oauthcredentialprovider) | no |  | Use OAuth credentials for outbound authentication to the gateway.<br>The `AUTHORIZATION_CODE` grant type is not supported for outbound authentication from a harness to an AgentCore Gateway, even when `defaultReturnUrl` is specified. |
+| `oauth` | [OAuthCredentialProvider](shapes-2.md#oauthcredentialprovider) | no |  | Use OAuth credentials for outbound authentication to the gateway.<br>The `AUTHORIZATION_CODE` grant type is not supported for outbound authentication from a harness to an AgentCore Gateway, even when `defaultReturnUrl` is specified.<br>Scope discovery (`enableScopeDiscovery`) is not supported for outbound authentication from a harness to an AgentCore Gateway. |
 
 ### HarnessGeminiModelConfig
 
@@ -1413,6 +1405,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `customParameters` | map<string, string> | no | length 1..10 | The custom parameters for the OAuth credential provider. These parameters provide additional configuration for the OAuth authentication process. |
 | `grantType` | [OAuthGrantType](shapes-2.md#oauthgranttype) | no | model default `"CLIENT_CREDENTIALS"` | Specifies the kind of credentials to use for authorization:<br>- `CLIENT_CREDENTIALS` - Authorization with a client ID and secret.<br>- `AUTHORIZATION_CODE` - Authorization with a token that is specific to an individual end user.<br>- `TOKEN_EXCHANGE` - Authorization using on-behalf-of token exchange. An inbound user token is exchanged for a downstream access token scoped to the target audience. |
 | `defaultReturnUrl` | string | no | length 1..2048; pattern `^\w+:(\/?\/?)[^\s]+$` | The URL where the end user's browser is redirected after obtaining the authorization code. Generally points to the customer's application. |
+| `enableScopeDiscovery` | boolean | no |  | Specifies whether the gateway discovers the OAuth scopes that an MCP server target requires. When set to `true`, the gateway sends unauthenticated requests to the MCP server before it requests an access token. It adds the scopes from the `WWW-Authenticate` header of each `401` response to the scopes in `scopes`. When set to `false` or omitted, the gateway uses only the scopes in `scopes`. This setting has no effect on other target types. |
 
 ### OAuthGrantType
 
@@ -1462,7 +1455,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

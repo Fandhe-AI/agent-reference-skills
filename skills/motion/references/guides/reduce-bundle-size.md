@@ -68,6 +68,7 @@ function App() {
 - `domMax` (+38kb): everything above. Use it when combining `drag` with `layout`, `layoutId`, `layoutScroll` or `Reorder`.
 - 15.0: the plain `motion` component loads layout and drag code asynchronously the first time a component uses `layout`, `layoutId` or `drag`. Builds that write a single file and can't load code later should import `motion` from `motion/react-sync`, which has the same exports as `motion/react` with `motion` components that include all features. In tests, `await preloadFeatures()` from `motion/react` when features are needed synchronously (CommonJS builds already include them).
 - Lazy loading defers feature code until after the initial render via a dynamic `import()`.
+- If you use esbuild and only need hooks, try `import { useInView } from "motion/react-sync"`. This avoids shared layout and drag chunks that esbuild can include even with code splitting. For apps using `motion` components, `motion/react` lets the browser load those features on demand (https://github.com/motiondivision/motion/blob/v15.0.3/packages/motion/README.md).
 - Source: https://motion.dev/docs/react-reduce-bundle-size (fetched 2026-12-10).
 
 ## Related

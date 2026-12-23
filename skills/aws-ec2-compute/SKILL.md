@@ -56,7 +56,7 @@ skills/aws-ec2-compute/
 - `elastic-load-balancing`: `SetLoadBalancerListenerSSLCertificate` 以降が `operations-2.md`
 - `imagebuilder`: `GetComponent` 以降が `operations-2.md`、`ListImagePackages` 以降が `operations-3.md`、`StartResourceStateUpdate` 以降が `operations-4.md`
 - `lightsail`: `DetachStaticIp` 以降が `operations-2.md`、`GetRelationalDatabaseMasterUserPassword` 以降が `operations-3.md`
-- IAM の `ec2` は分割ページ。`CreateTransitGatewayMeteringPolicyEntry` 以降が `ec2-2.md`、`DescribeReplaceRootVolumeTasks` 以降が `ec2-3.md`、`GetVpcResourcesBlockingEncryptionEnforcement` 以降が `ec2-4.md`、`SearchLocalGatewayRoutes` 以降が `ec2-5.md`（Resource types、Condition keys の前半を含む）、Condition keys の続き（`KeyPairName` 以降）と API operations 対応表の前半が `ec2-6.md`、対応表の `GetAssociatedIpv6PoolCidrs` 以降が `ec2-7.md`
+- IAM の `ec2` は分割ページ。`CreateTransitGatewayMeteringPolicy` 以降が `ec2-2.md`、`DescribeNetworkInterfacePermissions` 以降が `ec2-3.md`、`GetTransitGatewayMeteringPolicyEntries` 以降が `ec2-4.md`、`RevokeClientVpnIngress` 以降が `ec2-5.md`（Resource types、Condition keys の前半を含む）、Condition keys の続き（`ec2:EbsOptimized` 以降）と API operations 対応表の前半が `ec2-6.md`、対応表の `DisassociateAddress` 以降が `ec2-7.md`
 - IAM のアクション・リソース型・condition key → `references/iam-actions/README.md` からプレフィックスごとのページへ（プレフィックスは `autoscaling` 等でモデル名 `auto-scaling` と表記が違う。`elasticloadbalancing` は `elastic-load-balancing`・`-v2`・`elb-proxy` の 3 モデルをまとめる。表は Service Authorization Reference の節（`list_elb` = Classic・`list_elb-v2` = V2）ごとの `####` 小見出しに分け、同名 action も節ごとの行で引く）
 - `IAM actions` / `boto3:` / `CLI:` の行は operation ごとに付く
 

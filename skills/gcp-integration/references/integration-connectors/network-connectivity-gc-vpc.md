@@ -139,7 +139,7 @@ gcloud compute networks subnets list --project=PROJECT_ID --regions=REGION --fil
 - The service attachment uses `--connection-preference=ACCEPT_MANUAL` (explicit approval) with a consumer accept list. The gcloud help gives `ACCEPT_AUTOMATIC` as the default and describes it as "Always accept connection requests from consumers automatically."
 - VPC and Private Service Connect are in `gcp-networking`.
 - Omitted: images, repeated copies of the List Connections snippet, and Console click-paths.
-- Source: https://docs.cloud.google.com/integration-connectors/docs/network-connectivity-gc-vpc (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/network-connectivity-gc-vpc (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 6/19)
@@ -27,7 +27,7 @@ Request (`DeletePlacementGroupRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DeletePlacementGroup`, lines 36068-36075 of the model file, verbatim): To delete a placement group
+Example from the model (`smithy.api#examples` of `DeletePlacementGroup`, lines 36233-36240 of the model file, verbatim): To delete a placement group
 
 ```json
           {
@@ -104,7 +104,7 @@ Request (`DeleteRouteRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DeleteRoute`, lines 36293-36300 of the model file, verbatim): To delete a route
+Example from the model (`smithy.api#examples` of `DeleteRoute`, lines 36458-36465 of the model file, verbatim): To delete a route
 
 ```json
           {
@@ -197,7 +197,7 @@ Request (`DeleteRouteTableRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DeleteRouteTable`, lines 36513-36519 of the model file, verbatim): To delete a route table
+Example from the model (`smithy.api#examples` of `DeleteRouteTable`, lines 36678-36684 of the model file, verbatim): To delete a route table
 
 ```json
           {
@@ -300,7 +300,7 @@ Response (`DeleteSecondaryNetworkAclEntriesResult`):
 |---|---|---|---|
 | `SecondaryNetworkAclEntries` | list<[SecondaryNetworkAclEntry](shapes-10.md#secondarynetworkaclentry)> |  | Information about the entries that were deleted. |
 
-Example from the model (`smithy.api#examples` of `DeleteSecondaryNetworkAclEntries`, lines 36748-36777 of the model file, verbatim): To delete an entry from a secondary network ACL
+Example from the model (`smithy.api#examples` of `DeleteSecondaryNetworkAclEntries`, lines 36913-36942 of the model file, verbatim): To delete an entry from a secondary network ACL
 
 ```json
           {
@@ -381,7 +381,7 @@ Response (`DeleteSecurityGroupResult`):
 | `Return` | boolean |  | Returns `true` if the request succeeds; otherwise, returns an error. |
 | `GroupId` | string |  | The ID of the deleted security group. |
 
-Example from the model (`smithy.api#examples` of `DeleteSecurityGroup`, lines 37044-37051 of the model file, verbatim): To delete a security group
+Example from the model (`smithy.api#examples` of `DeleteSecurityGroup`, lines 37209-37216 of the model file, verbatim): To delete a security group
 
 ```json
           {
@@ -411,7 +411,7 @@ Request (`DeleteSnapshotRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DeleteSnapshot`, lines 37118-37125 of the model file, verbatim): To delete a snapshot
+Example from the model (`smithy.api#examples` of `DeleteSnapshot`, lines 37283-37290 of the model file, verbatim): To delete a snapshot
 
 ```json
           {
@@ -440,7 +440,7 @@ Request (`DeleteSpotDatafeedSubscriptionRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DeleteSpotDatafeedSubscription`, lines 37197-37200 of the model file, verbatim): To cancel a Spot Instance data feed subscription
+Example from the model (`smithy.api#examples` of `DeleteSpotDatafeedSubscription`, lines 37362-37365 of the model file, verbatim): To cancel a Spot Instance data feed subscription
 
 ```json
           {
@@ -466,7 +466,7 @@ Request (`DeleteSubnetRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DeleteSubnet`, lines 37232-37238 of the model file, verbatim): To delete a subnet
+Example from the model (`smithy.api#examples` of `DeleteSubnet`, lines 37397-37403 of the model file, verbatim): To delete a subnet
 
 ```json
           {
@@ -517,7 +517,7 @@ Request (`DeleteTagsRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DeleteTags`, lines 37327-37341 of the model file, verbatim): To delete a tag from a resource
+Example from the model (`smithy.api#examples` of `DeleteTags`, lines 37492-37506 of the model file, verbatim): To delete a tag from a resource
 
 ```json
           {
@@ -775,7 +775,7 @@ Response (`DeleteTransitGatewayMulticastDomainResult`):
 - HTTP: `POST /` with `Action=DeleteTransitGatewayNetworkFunctionAttachment`
 - CLI: `aws ec2 delete-transit-gateway-network-function-attachment`
 - boto3: `delete_transit_gateway_network_function_attachment` (client `ec2`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ec2:DeleteTransitGatewayNetworkFunctionAttachment`
 
 Request (`DeleteTransitGatewayNetworkFunctionAttachmentRequest`):
 
@@ -1095,7 +1095,7 @@ Response (`DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult`):
 |---|---|---|---|
 | `VirtualEdgeNetworkGatewayAllowedAdvertisement` | [VirtualEdgeNetworkGatewayAllowedAdvertisement](shapes-14.md#virtualedgenetworkgatewayallowedadvertisement) |  | Information about the allowed advertisement. |
 
-Example from the model (`smithy.api#examples` of `DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement`, lines 38694-38713 of the model file, verbatim): To delete an allowed advertisement
+Example from the model (`smithy.api#examples` of `DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement`, lines 38859-38878 of the model file, verbatim): To delete an allowed advertisement
 
 ```json
           {
@@ -1189,7 +1189,7 @@ Response (`DeleteVirtualEdgeNetworkGatewayRoutesResult`):
 |---|---|---|---|
 | `VirtualEdgeNetworkGatewayRoutes` | list<[VirtualEdgeNetworkGatewayRoute](shapes-14.md#virtualedgenetworkgatewayroute)> |  | Information about the routes that were deleted. |
 
-Example from the model (`smithy.api#examples` of `DeleteVirtualEdgeNetworkGatewayRoutes`, lines 39033-39054 of the model file, verbatim): To delete a route from a route table
+Example from the model (`smithy.api#examples` of `DeleteVirtualEdgeNetworkGatewayRoutes`, lines 39198-39219 of the model file, verbatim): To delete a route from a route table
 
 ```json
           {
@@ -1256,7 +1256,7 @@ Request (`DeleteVolumeRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DeleteVolume`, lines 39229-39236 of the model file, verbatim): To delete a volume
+Example from the model (`smithy.api#examples` of `DeleteVolume`, lines 39394-39401 of the model file, verbatim): To delete a volume
 
 ```json
           {
@@ -1286,7 +1286,7 @@ Request (`DeleteVpcRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DeleteVpc`, lines 39275-39281 of the model file, verbatim): To delete a VPC
+Example from the model (`smithy.api#examples` of `DeleteVpc`, lines 39440-39446 of the model file, verbatim): To delete a VPC
 
 ```json
           {
@@ -1464,12 +1464,12 @@ Response: none
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 5 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 8 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

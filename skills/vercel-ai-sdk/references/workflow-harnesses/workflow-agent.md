@@ -53,13 +53,13 @@ Constructor parameters (all optional unless noted):
 | Name | Type | Description |
 | --- | --- | --- |
 | id | string | The id of the agent. |
-| model (required) | LanguageModel | A string compatible with the Vercel AI Gateway (e.g. `'anthropic/claude-sonnet-5.5'`) or a provider instance (e.g. `openai('gpt-6-astra')`). |
+| model (required) | WorkflowAgentModel | A string compatible with the Vercel AI Gateway (e.g. `'anthropic/claude-sonnet-5.5'`), a provider instance (e.g. `openai('gpt-6-astra')`), or a step function marked with `'use step'` that returns the model. A model instance has to be serializable by the workflow runtime; models returned by `wrapLanguageModel()` are not, so create them in a step function (it runs in every model step). |
 | instructions | Instructions | System prompt. Supports provider-specific options (e.g. caching) when using the `SystemModelMessage` form. |
 | tools | Record<string, Tool> | Tools the agent can call. Serialized to JSON Schema across workflow step boundaries and validated with Ajv at runtime. |
 | toolChoice | ToolChoice | `'auto' \| 'none' \| 'required' \| { type: 'tool', toolName: string }`. Default: `'auto'`. |
 | stopWhen | StopCondition \| StopCondition[] | Default stop condition. When omitted, generate defaults to 20 steps, while stream has no maximum step count. Per-call values override. |
-| toolCallConcurrency | number | Max local tool calls executing concurrently within a step, including approved calls. Positive integer; `1` = sequential in model order. Default unlimited. Can be changed by `prepareCall`; explicit call options take precedence. Provider-executed tools unaffected. |
-| includeMessagesInToolExecution | boolean | Whether tools receive the conversation as `messages` in their execution options. Defaults to `true`. When a tool's execute function is a workflow step, its arguments are stored as the step input, so the conversation is stored again for every tool call. Set to `false` when your tools do not read `messages`; they then receive an empty array. Per-call values override this default. |
+| toolCallConcurrency | number | Max local tool calls executing concurrently within a step, including approved calls. Positive integer; `1` = sequential in model order. Default unlimited for new calls and 16 for approvals resumed from history. Continuations with more than 1,000 approval responses in the final tool message are rejected regardless of this setting. Can be changed by `prepareCall`; explicit call options take precedence. Provider-executed tools unaffected. |
+| includeMessagesInToolExecution | boolean | Whether tools receive the conversation as `messages` in their execution options. Defaults to `true`. Copy the shallow-frozen array before changing it. When a tool's execute function is a workflow step, its arguments are stored as the step input, so the conversation is stored again for every tool call. Set to `false` when your tools do not read `messages`; they then receive an empty array. Per-call values override this default. |
 | activeTools | ActiveTools<TTools> | Default set of active tools; limits which tools the model can call without changing tool call and result types. |
 | toolOrder | ToolOrder<TTools> | Controls the order in which tools are sent to the provider. The list can be partial. Tools not listed in `toolOrder` are sent after the listed tools, sorted alphabetically. Tool names are restricted to the string keys of the tool set. |
 | output | OutputSpecification | Default structured output specification. |
@@ -113,7 +113,7 @@ Read-only properties: `id` (`string | undefined`), `tools` (`Record<string, Tool
 | system | string | Deprecated. Use `instructions`. |
 | stopWhen | StopCondition \| StopCondition[] | When omitted and no constructor-level condition, no maximum step count. |
 | toolChoice | ToolChoice | Override for this call. Default: `'auto'`. |
-| toolCallConcurrency | number | Override local tool concurrency; takes precedence over constructor and `prepareCall`. |
+| toolCallConcurrency | number | Override local tool concurrency; takes precedence over constructor and `prepareCall`. Without a configured limit, approvals resumed from history execute at most 16 at a time; more than 1,000 approval responses are rejected. |
 | includeMessagesInToolExecution | boolean | Whether tools receive the conversation as `messages` in their execution options for this call. Set to `false` to pass an empty array instead. Overrides the constructor value. |
 | activeTools | ActiveTools<TTools> | Limits tools for this call. |
 | toolOrder | ToolOrder<TTools> | Controls the order in which tools are sent to the provider. The list can be partial. Tools not listed in `toolOrder` are sent after the listed tools, sorted alphabetically. Tool names are restricted to the string keys of the tool set. |
@@ -163,7 +163,9 @@ In addition to the options in the table, `stream()` accepts the generation setti
 - `experimental_transform` was removed from `WorkflowAgent` (`generate()` and `stream()`) in ai@7.0.173, together with the official `experimental_transform` in a workflow section. The guide's Differences table says to transform `run.readable` with `pipeThrough()` where you create the response.
 - `WorkflowAgentTimeoutConfiguration` is `number | { totalMs?: number; stepMs?: number; firstChunkMs?: number; chunkMs?: number }`, the `timeout` option of `generate()` and `stream()`. A number is the total deadline in milliseconds. `generate()` uses `totalMs` and `stepMs`. `stream()` uses all four values.
 - Tool approval is configured on the tool definition with `needsApproval` or on the agent with `toolApproval`; `toolApproval` takes precedence over `needsApproval`.
-- Source: https://ai-sdk.dev/docs/reference/ai-sdk-workflow/workflow-agent (ai@7.1.4, retrieved 2026-12-10)
+- `createModelCallToUIChunkTransform()` forwards custom `data-*` chunks written to the same stream with `getWritable()` unchanged.
+- The `model` event field of `onStepStart` and related callbacks is typed `WorkflowAgentModel`.
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-workflow/workflow-agent (ai@7.1.19, retrieved 2026-12-24)
 - `uiStartIndex` of `createModelCallToUIChunkTransform` must be a non-negative safe integer; raw model stream parts and UI message chunks are not one-to-one, so do not pass a UI chunk index to `getReadable`. Negative tail indexes require a durable stream that already stores `UIMessageChunk` objects.
 - `toUIMessageChunk(part, options?)` converts one `ModelCallStreamPart` to a `UIMessageChunk` using AI SDK Core's `toUIMessageChunk`, returning `undefined` for parts that do not map to UI chunks (e.g. `toUIMessageChunk(modelCallPart, { sendSources: true })`). It and `createModelCallToUIChunkTransform` also accept the per-part options `sendReasoning` (default `true`), `sendSources` (default `false`), `onError`, and `redactToolErrors`, matching AI SDK Core defaults.
 - `includeMessagesInToolExecution`, `toUIMessageChunk(part, options?)` and the options type `WorkflowToUIMessageChunkOptions = Pick<ToUIMessageChunkOptions, 'sendReasoning' | 'sendSources' | 'onError' | 'redactToolErrors'>` match the `@ai-sdk/workflow` 2.0.126 `.d.ts` (the latest published at 2026-12-10, not necessarily the build paired with ai@7.1.4).

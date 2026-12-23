@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud data types (ec2) (part 13/15)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `ec2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L151363-L151373 (shape `VerifiedAccessEndpointAttachmentType`, lines 151363-151373 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L152907-L152917 (shape `VerifiedAccessEndpointAttachmentType`, lines 152907-152917 of the model file, verbatim):
 
 ```json
     "com.amazonaws.ec2#VerifiedAccessEndpointAttachmentType": {
@@ -455,6 +455,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Tags` | list<[Tag](shapes-10.md#tag)> | no |  | Any tags assigned to the security group. |
 | `VpcId` | string | no |  | The ID of the VPC for the security group. |
 | `SecurityGroupArn` | string | no |  | The ARN of the security group. |
+| `MaxRules` | integer | no |  | The maximum number of inbound or outbound rules for the security group. |
+| `MaxRulesUpdate` | [MaxRulesUpdate](shapes-15.md#maxrulesupdate) | no |  | The status of the most recent update to `MaxRules` for the security group. This information is present while an update is in progress and for a limited time after it completes or fails. Setting `MaxRules` when you create a security group also counts as an update. To find the current value, check `maxRules`. |
 | `OwnerId` | string | no |  | The Amazon Web Services account ID of the owner of the security group. |
 | `GroupName` | string | no |  | The name of the security group. |
 | `Description` | string | no |  | A description of the security group. |
@@ -1463,7 +1465,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Mentions deprecation: members of the data type `TransitGatewayPropagation`: the model description of `ResourceType` says "The resource type. Note that the tgw-peering resource type has been deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: members of the data type `TransitGatewayRouteAttachment`: the model description of `ResourceType` says "The resource type. Note that the tgw-peering resource type has been deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: members of the data type `TransitGatewayRouteTableAssociation`: the model description of `ResourceType` says "The resource type. Note that the tgw-peering resource type has been deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).

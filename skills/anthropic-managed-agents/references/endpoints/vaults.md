@@ -64,7 +64,7 @@ Vault (response): `{id, display_name, metadata, archived_at, created_at, updated
 | Name | Type | Description |
 |------|------|-------------|
 | `id` (`vcrd_...`), `type:"vault_credential"` | string | |
-| `auth` | Response variant of the union above — secret values (`access_token`, `token`, `secret_value`, `client_secret`, `refresh_token`) are **never returned**; only non-sensitive fields (`mcp_server_url`, `expires_at`, `secret_name`, `injection_location`, `networking`, endpoint-auth `type`) come back |
+| `auth` | object | Response variant of the union above — secret values (`access_token`, `token`, `secret_value`, `client_secret`, `refresh_token`) are **never returned**; only non-sensitive fields (`mcp_server_url`, `expires_at`, `secret_name`, `injection_location`, `networking`, endpoint-auth `type`) come back |
 | `vault_id`, `display_name?`, `metadata`, `archived_at`, `created_at`, `updated_at` | | |
 
 Delete returns `{id, type:"vault_credential_deleted"}`. List query: `include_archived?`, `limit` (default 20, max 100), `page`.

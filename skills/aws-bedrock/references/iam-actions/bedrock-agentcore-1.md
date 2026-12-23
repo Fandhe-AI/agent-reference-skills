@@ -15,10 +15,13 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | Action | Description | Access level | Resource types (*required) | Condition keys |
 |---|---|---|---|---|
 | `bedrock-agentcore:AddDatasetExamples` | Grants permission to add examples to a dataset | Write | dataset\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock-agentcore:AuthorizePaymentIntent` | Grants permission to authorize a payment intent with its payment connector | Write | payment-manager\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:BatchCreateMemoryRecords` | Grants permission to create one or more memory records | Write | memory\* | `aws:ResourceTag/${TagKey}`, `bedrock-agentcore:namespace` |
 | `bedrock-agentcore:BatchDeleteMemoryRecords` | Grants permission to delete one or more memory records | Write | memory\* | `aws:ResourceTag/${TagKey}`, `bedrock-agentcore:namespace` |
 | `bedrock-agentcore:BatchPutGatewayRateLimits` | Grants permission to batch put rate limits on a gateway | Write | gateway\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:BatchUpdateMemoryRecords` | Grants permission to update one or more memory records | Write | memory\* | `aws:ResourceTag/${TagKey}`, `bedrock-agentcore:namespace`, `bedrock-agentcore:sourceNamespace` |
+| `bedrock-agentcore:CancelPaymentIntent` | Grants permission to cancel a payment intent | Write | payment-manager\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock-agentcore:CapturePaymentIntent` | Grants permission to capture the authorized funds of a payment intent | Write | payment-manager\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:CompleteResourceTokenAuth` | Grants permission to retrieve access token with OAuth2 for 3LO flow to access external resource | Read | oauth2credentialprovider\*, token-vault\*, workload-identity\*, workload-identity-directory\* | `aws:ResourceTag/${TagKey}`, `bedrock-agentcore:InboundJwtClaim/aud`, `bedrock-agentcore:InboundJwtClaim/client_id`, `bedrock-agentcore:InboundJwtClaim/iss`, `bedrock-agentcore:InboundJwtClaim/scope`, `bedrock-agentcore:InboundJwtClaim/sub`, `bedrock-agentcore:userid` |
 | `bedrock-agentcore:ConnectBrowserAutomationStream` | Grants permission to connect to a browser automation stream | Read | not listed | not listed |
 | `bedrock-agentcore:ConnectBrowserLiveViewStream` | Grants permission to connect to a browser live view stream | Read | not listed | not listed |
@@ -28,6 +31,7 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `bedrock-agentcore:CreateApiKeyCredentialProvider` | Grants permission to create a new API Key Credential Provider | Write | apikeycredentialprovider\*, token-vault\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `bedrock-agentcore:CreateBrowser` | Grants permission to create a new custom browser | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys`, `bedrock-agentcore:securityGroups`, `bedrock-agentcore:subnets` |
 | `bedrock-agentcore:CreateBrowserProfile` | Grants permission to create a new browser profile | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys` |
+| `bedrock-agentcore:CreateBuyerApprovalUrl` | Grants permission to create a URL that collects buyer approval of a payment intent | Write | payment-manager\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:CreateCapacityProvider` | Grants permission to create a new capacity provider | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `bedrock-agentcore:CreateCodeInterpreter` | Grants permission to create a new custom code interpreter | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys`, `bedrock-agentcore:securityGroups`, `bedrock-agentcore:subnets` |
 | `bedrock-agentcore:CreateConfigurationBundle` | Grants permission to create a new configuration bundle | Write | not listed | not listed |
@@ -48,6 +52,7 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `bedrock-agentcore:CreatePaymentConnector` | Grants permission to create a new payment connector under a payment manager | Write | payment-manager\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:CreatePaymentCredentialProvider` | Grants permission to create a new Payment Credential Provider | Write | paymentcredentialprovider\*, token-vault\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `bedrock-agentcore:CreatePaymentInstrument` | Grants permission to create a new payment instrument | Write | payment-manager\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock-agentcore:CreatePaymentIntent` | Grants permission to create a payment intent | Write | payment-manager\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:CreatePaymentManager` | Grants permission to create a new payment manager | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys`, `bedrock-agentcore:DiscoveryUrl` |
 | `bedrock-agentcore:CreatePaymentSession` | Grants permission to create a new payment session | Write | payment-manager\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:CreatePolicy` | Grants permission to create a new policy within a policy engine | Write | policy-engine\* | `aws:ResourceTag/${TagKey}` |
@@ -130,6 +135,7 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `bedrock-agentcore:GetPaymentCredentialProvider` | Grants permission to fetch a registered Payment Credential Provider by its name | Read | paymentcredentialprovider\*, token-vault\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:GetPaymentInstrument` | Grants permission to retrieve details of a payment instrument | Read | payment-manager\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:GetPaymentInstrumentBalance` | Grants permission to retrieve the balance of a payment instrument | Read | payment-manager\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock-agentcore:GetPaymentIntent` | Grants permission to retrieve details of a payment intent | Read | payment-manager\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:GetPaymentManager` | Grants permission to retrieve details of a payment manager | Read | payment-manager\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:GetPaymentSession` | Grants permission to retrieve details of a payment session | Read | payment-manager\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:GetPolicy` | Grants permission to retrieve a policy | Read | policy\*, policy-engine\* | `aws:ResourceTag/${TagKey}` |
@@ -151,9 +157,10 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `bedrock-agentcore:GetWorkloadAccessTokenForUserId` | Grants permission to retrieve an Workload access token for agentic workloads acting on behalf of user with User Id | Write | workload-identity\*, workload-identity-directory\* | `aws:ResourceTag/${TagKey}`, `bedrock-agentcore:userid` |
 | `bedrock-agentcore:GetWorkloadIdentity` | Grants permission to fetch details for a specific Workload identity, including its name and allowed OAuth2 return URLs | Read | workload-identity\*, workload-identity-directory\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:IngestData` | Grants permission to ingest content to generate long-term memory records | Write | memory\* | `aws:ResourceTag/${TagKey}`, `bedrock-agentcore:actorId`, `bedrock-agentcore:namespaceVariable/${VariableName}`, `bedrock-agentcore:sessionId` |
-| `bedrock-agentcore:InvokeAgentRuntime` | Grants permission to invoke an agent runtime endpoint | Write | runtime\*, runtime-endpoint\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock-agentcore:InvokeAgentRuntimeCommand` | Grants permission to invoke commands on an agent runtime endpoint | Write | runtime\*, runtime-endpoint\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock-agentcore:InvokeAgentRuntimeCommandShell` | Grants permission to invoke a command shell on an agent runtime endpoint over a web socket stream | Write | runtime\*, runtime-endpoint\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock-agentcore:InitiatePaymentIntent` | Grants permission to initiate an approved payment intent with its payment connector | Write | payment-manager\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock-agentcore:InvokeAgentRuntime` | Grants permission to invoke an agent runtime endpoint | Write | harness\*, harness-endpoint, runtime\*, runtime-endpoint\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock-agentcore:InvokeAgentRuntimeCommand` | Grants permission to invoke commands on an agent runtime endpoint | Write | harness\*, harness-endpoint, runtime\*, runtime-endpoint\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock-agentcore:InvokeAgentRuntimeCommandShell` | Grants permission to invoke a command shell on an agent runtime endpoint over a web socket stream | Write | harness\*, harness-endpoint, runtime\*, runtime-endpoint\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:InvokeAgentRuntimeForUser` | Grants permission to invoke an agent runtime endpoint with X-Amzn-Bedrock-AgentCore-Runtime-User-Id header | Write | runtime\*, runtime-endpoint\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:InvokeAgentRuntimeWithWebSocketStream` | Grants permission to invoke an agent runtime endpoint with WebSocket stream | Write | runtime\*, runtime-endpoint\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:InvokeAgentRuntimeWithWebSocketStreamForUser` | Grants permission to invoke an agent runtime endpoint with WebSocket stream and with X-Amzn-Bedrock-AgentCore-Runtime-User-Id header | Write | runtime\*, runtime-endpoint\* | `aws:ResourceTag/${TagKey}` |
@@ -219,6 +226,7 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `bedrock-agentcore:PutResourcePolicy` | Grants permission to create or update the resource-based policy for a Bedrock resource | Write | gateway, runtime, runtime-endpoint | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:ResetTokenVaultKeyMaterial` | Grants permission to reset a TokenVault's key material to a Service Managed Key after its Customer Managed Key (CMK) has been deleted | Write | token-vault\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:RetrieveMemoryRecords` | Grants permission to retrieve memory records through sematic query | List | memory\* | `aws:ResourceTag/${TagKey}`, `bedrock-agentcore:namespace`, `bedrock-agentcore:namespacePath`, `bedrock-agentcore:strategyId` |
+| `bedrock-agentcore:RotatePaymentConnectorCredentials` | Grants permission to rotate the service-managed credentials of a payment connector | Write | payment-manager\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:SaveBrowserSessionProfile` | Grants permission to save a browser session profile | Write | browser\*, browser-custom\*, browser-profile\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:SearchRegistryRecords` | Grants permission to search for registry records | Read | registry\* | not listed |
 | `bedrock-agentcore:SetTokenVaultCMK` | Grants permission to associate a Customer Managed Key (CMK) or a Service Managed Key with a specific TokenVault | Write | token-vault\* | `aws:ResourceTag/${TagKey}` |
@@ -281,7 +289,9 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `bedrock-agentcore:PartiallyAuthorizeActions` | Grants permission to perform partial evaluation of Cedar policies to authorize a caller to list tools they are allowed to call | Permissions management, Write | gateway\*, policy-engine\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:PassCapacityProvider` | Grants permission to pass a capacity provider to a runtime resource | Write | capacity-provider\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:PutSystemLogEvents` | Grants permission to collect system logs from the runtime instances | Write | capacity-provider\* | `aws:ResourceTag/${TagKey}`, `bedrock-agentcore:runtimeSessionId` |
+| `bedrock-agentcore:QuarantineAgentRuntime` | Grants permission to quarantine an agent runtime | Write | runtime\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:SynchronizeGatewayTargets` | Grants permission to enable search on gateways | Permissions management, Write | gateway\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock-agentcore:UnquarantineAgentRuntime` | Grants permission to lift the quarantine of an agent runtime | Write | runtime\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock-agentcore:UpdateMemoryRecordExpirySpecification` | Grants permission to set or remove the expiry specification of long-term memory records | Write | memory\* | `aws:ResourceTag/${TagKey}` |
 
 ### Resource types
@@ -336,7 +346,7 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `bedrock-agentcore:AllowedResponseHeaders` | Filters access by the metadataConfiguration.allowedResponseHeaders attribute of a gateway target | ArrayOfString |
 | `bedrock-agentcore:CredentialProviderScope` | Filters access by the scopes attribute of an OAuth credential provider on a gateway target | ArrayOfString |
 | `bedrock-agentcore:CredentialProviderType` | Filters access by the credentialProviderConfigurations.credentialProviderType attribute of a gateway target | String |
-| `bedrock-agentcore:DiscoveryUrl` | Filters access by the authorizerConfiguration.customJWTAuthorizer.discoveryUrl attribute of a Gateway | String |
+| `bedrock-agentcore:DiscoveryUrl` | Filters access by the authorizerConfiguration.customJWTAuthorizer.discoveryUrl attribute of a Gateway or a Payment Manager | String |
 | `bedrock-agentcore:GatewayAuthorizerType` | Filters access by the authorizerType attribute on a Gateway | String |
 | `bedrock-agentcore:HttpTargetConfigurationType` | Filters access by the HTTP target configuration type of a gateway target | String |
 | `bedrock-agentcore:InboundJwtClaim/aud` | Filters access by the audience claim (aud) in the JWT passed in the request | ArrayOfString |
@@ -352,33 +362,13 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `bedrock-agentcore:PrivateEndpointType` | Filters access by the private endpoint type of a gateway target | String |
 | `bedrock-agentcore:ProtocolType` | Filters access by the protocolType attribute of a Gateway | String |
 | `bedrock-agentcore:ResourceConfigurationIdentifier` | Filters access by the resource configuration identifier of a gateway target private endpoint | String |
-| `bedrock-agentcore:RuntimeAuthorizerType` | Filters access by the authorizer type configured for the AgentCore runtime | String |
-| `bedrock-agentcore:actorId` | Filters access by Actor Id | String |
-| `bedrock-agentcore:namespace` | Filters access by namespace | String |
-| `bedrock-agentcore:namespacePath` | Filters access by the namespace path hierarchy of the memory records in the request | String |
-| `bedrock-agentcore:namespaceVariable/${VariableName}` | Filters access by the value of a custom namespace variable in the request | String |
-| `bedrock-agentcore:runtimeSessionId` | Filters access by Runtime Session Id | String |
-| `bedrock-agentcore:securityGroups` | Filters access by the ID of security groups configured for an AgentCore resource | ArrayOfString |
-| `bedrock-agentcore:sessionId` | Filters access by Memory Session Id | String |
-| `bedrock-agentcore:sourceNamespace` | Filters access by the source namespace of the memory records in the request | String |
-| `bedrock-agentcore:strategyId` | Filters access by Memory Strategy Id | String |
-| `bedrock-agentcore:subnets` | Filters access by the ID of subnets configured for an AgentCore resource | ArrayOfString |
-| `bedrock-agentcore:userid` | Filters access by the static user ID value passed in the request | String |
-
-### API operations and the actions they authorize
-
-| Operation | SDK client | IAM actions |
-|---|---|---|
-| `BatchCreateMemoryRecords` | `bedrock-agentcore` | `bedrock-agentcore:BatchCreateMemoryRecords`, `bedrock-agentcore:UpdateMemoryRecordExpirySpecification` |
-| `BatchDeleteMemoryRecords` | `bedrock-agentcore` | `bedrock-agentcore:BatchDeleteMemoryRecords` |
-| `BatchUpdateMemoryRecords` | `bedrock-agentcore` | `bedrock-agentcore:BatchUpdateMemoryRecords`, `bedrock-agentcore:UpdateMemoryRecordExpirySpecification` |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: the IAM page of the service's own guide linked from the Service Authorization Reference could not be retrieved as a Markdown twin, and none of the 655 pages of the IAM User Guide searched (Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `bedrock-agentcore:`.
-- Not published: the Service Authorization Reference JSON lists 8 actions, 6 action/resource-type pairs for this prefix that the documentation page does not list. They are not on this page: the JSON states no license, so it is used only for a local cross-check (counts only).
-- API operations without an entry: the "API operations defined by" section of the reference has 246 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
+- Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
+- API operations without an entry: the "API operations defined by" section of the reference has 254 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 - Other parts of this prefix: [bedrock-agentcore-2.md](bedrock-agentcore-2.md).
 
 ## Related

@@ -94,6 +94,7 @@
 | `UpdateNFSFileShare` | Updates a Network File System (NFS) file share. | [operations-3.md](operations-3.md#updatenfsfileshare) |
 | `UpdateSMBFileShare` | Updates a Server Message Block (SMB) file share. | [operations-3.md](operations-3.md#updatesmbfileshare) |
 | `UpdateSMBFileShareVisibility` | Controls whether the shares on an S3 File Gateway are visible in a net view or browse list. | [operations-3.md](operations-3.md#updatesmbfilesharevisibility) |
+| `UpdateSMBLdapsSettings` | Sets the transport that an Amazon S3 file gateway uses to communicate with your Active Directory domain controllers, ... | [operations-3.md](operations-3.md#updatesmbldapssettings) |
 | `UpdateSMBLocalGroups` | Updates the list of Active Directory users and groups that have special permissions for SMB file shares on the gateway. | [operations-3.md](operations-3.md#updatesmblocalgroups) |
 | `UpdateSMBSecurityStrategy` | Updates the SMB security strategy level for an Amazon S3 file gateway. | [operations-3.md](operations-3.md#updatesmbsecuritystrategy) |
 | `UpdateSnapshotSchedule` | Updates a snapshot schedule configured for a gateway volume. | [operations-3.md](operations-3.md#updatesnapshotschedule) |
@@ -102,4 +103,4 @@
 
 ## Notes
 
-- Availability: the model description of the service `StorageGateway_20130630` says "Amazon FSx File Gateway is no longer available to new customers. Existing customers of FSx File Gateway can continue to use the service normally. For capabilities similar to FSx File Gateway, visit [this blog post](https://aws.amazon.com/blogs/storage/switch-your-file-share-access-from-amazon-fsx-file-gateway-to-amazon-fsx-for-windows-file-server/)." (Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json).
+- Availability: the model description of the service `StorageGateway_20130630` says "Amazon FSx File Gateway is no longer available to new customers. Existing customers of FSx File Gateway can continue to use the service normally. For capabilities similar to FSx File Gateway, visit [this blog post](https://aws.amazon.com/blogs/storage/switch-your-file-share-access-from-amazon-fsx-file-gateway-to-amazon-fsx-for-windows-file-server/)." (Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json).

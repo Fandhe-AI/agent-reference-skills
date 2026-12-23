@@ -98,7 +98,7 @@ rustup target add wasm32-unknown-unknown
 - Promoting or demoting a target follows the procedures on the Rust Forge (https://forge.rust-lang.org/compiler/proposals-and-stabilization.html#targets).
 - Rust 1.100 moved `i686-pc-windows-gnu` to Tier 2 without host tools, promoted `wasm32-wasip3` to Tier 2, and added `powerpc64-sony-ps3` as Tier 3.
 - Component availability (std, rustfmt, clippy, etc.) per target is tracked at https://rust-lang.github.io/rustup-components-history/
-- Source: https://doc.rust-lang.org/rustc/platform-support.html (pinned: https://raw.githubusercontent.com/rust-lang/rust/1.100.0/src/doc/rustc/src/platform-support.md); Rust 1.100.0 release notes: https://github.com/rust-lang/rust/blob/1.100.0/RELEASES.md
+- Source: https://doc.rust-lang.org/rustc/platform-support.html (pinned: https://raw.githubusercontent.com/rust-lang/rust/1.100.1/src/doc/rustc/src/platform-support.md); Rust 1.100.0 release notes: https://github.com/rust-lang/rust/blob/1.100.0/RELEASES.md
 
 ## Related
 

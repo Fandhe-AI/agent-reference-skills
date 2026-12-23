@@ -122,8 +122,8 @@ gcloud access-context-manager perimeters update accessPolicies/POLICY_ID/service
 - Corrected from the official docs: both `PATCH .../locations/global/settings` calls had no `updateMask`; the connectors v1 Discovery document describes `updateMask` of `projects.locations.global.updateSettings` as "Required. The list of fields to update." The mask uses the field name `vpcsc`.
 - The `access.yaml` file holds the details of the user allowed to access the perimeter. VPC Service Controls itself is in `gcp-security`.
 - Omitted: Console steps.
-- Source: https://docs.cloud.google.com/integration-connectors/docs/vpcsc-connectors (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/integration-connectors/docs/create-custom-connector (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/vpcsc-connectors (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/create-custom-connector (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
