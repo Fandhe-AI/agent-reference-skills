@@ -4,13 +4,18 @@ source: https://docs.grok.com/build/agents-window/agent-sdk/guides/gitlab
 
 # GitLab agents
 
-A GitLab agent wakes on merge request, note, and pipeline events from GitLab.com or a self-managed server, then writes its results back to the project. Declare `onMergeRequest`, `onNote`, or `onPipeline` on `gitlabChannel()` for each event that should wake it.
+A GitLab agent wakes on merge request, note, and pipeline events from
+GitLab.com or a self-managed server, then writes its results back to the
+project. Declare `onMergeRequest`, `onNote`, or `onPipeline` on
+`gitlabChannel()` for each event that should wake it.
 
 ## Signature / Usage
 
 ### Connect a project
 
-Name the project hook secret and list the projects that may wake the agent. Set `apiBaseUrl` for a self-managed server, and leave it out for GitLab.com.
+Name the project hook secret and list the projects that may wake the
+agent. Set `apiBaseUrl` for a self-managed server, and leave it out for
+GitLab.com.
 
 ```typescript
 // bot/channels/gitlab.ts
@@ -22,6 +27,19 @@ export default gitlabChannel({
   apiBaseUrl: "https://gitlab.example.com/api/v4",
 });
 ```
+
+Add a project webhook for
+`https://<your-host>/<slug>/v1/channels/gitlab` with the same secret. On
+Grok Build hosting, a delivery with the wrong secret gets a `401` and never
+reaches your agent. `ctx.gitlab` calls the API with the token in
+`GITLAB_TOKEN`. To set both secrets on a deployment, see
+[Add egress and secrets](./deployment.md).
+
+For GitLab.com on Grok Build hosting, you can skip the project webhook. Set
+`cursorAccount: { projects: ["acme/platform"] }`, and events and
+`ctx.gitlab` calls go through your signed-in Grok Build account.
+
+## Options / Props
 
 ### Review a merge request
 
@@ -90,9 +108,11 @@ export default gitlabChannel({
 });
 ```
 
+`postMergeRequestNote` is a helper you write that posts through the GitLab API with `GITLAB_TOKEN`. It uses the project and merge request stored from the event.
+
 ### Answer a note
 
-Skip the agent's own notes, and answer a note that mentions the agent. Add this property to the same `gitlabChannel()` as the review handler.
+Skip the agent's own notes, and answer a note that mentions the agent:
 
 ```typescript
 const AGENT_USERNAME = "cursor-reviewer";
@@ -111,9 +131,13 @@ onNote: (ctx, note) => {
 },
 ```
 
+Add this property to the same `gitlabChannel()` as the review handler.
+
 ### Triage a failed pipeline
 
-When a pipeline fails, the example marks the commit status as `running` and starts a triage turn. When the turn finishes, it sets the status to success or failure.
+When a pipeline fails, the example marks the commit status as `running`
+and starts a triage turn. When the turn finishes, it sets the status to
+success or failure.
 
 ```typescript
 // bot/channels/gitlab.ts
@@ -180,7 +204,21 @@ export default gitlabChannel({
 });
 ```
 
+`setPipelineTriageStatus` is a small helper you write in
+`bot/lib/gitlab.ts`. It updates the same `cursor/pipeline-triage` status
+through the GitLab API with `GITLAB_TOKEN`, using the project and commit
+from the session state, so the model never picks where it writes.
+
+Each hook returns `{ auth }`, `{ task }`, or `null`, as
+[handler results](./reference-channels.md) describes.
+Every event and note on one merge request resumes the same session.
+
 ### Test with replay
+
+Replay a merge request you can read against your local agent, or save the
+payloads as fixtures.
+[`gitlab replay`](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#test-gitlab-bitbucket-and-pagerduty-webhooks) lists every
+flag.
 
 ```text
 agent-sdk dev
@@ -190,13 +228,8 @@ agent-sdk gitlab replay acme/platform!42 --events '*' --dry-run --fixtures-dir f
 
 ## Notes
 
-- Add a project webhook for `https://<your-host>/<slug>/v1/channels/gitlab` with the same secret. On Grok Build hosting, a delivery with the wrong secret gets a `401` and never reaches your agent. `ctx.gitlab` calls the API with the token in `GITLAB_TOKEN`. Secrets on a deployment are set as described under "Add egress and secrets" in the Deployment page.
-- For GitLab.com on Grok Build hosting, the project webhook can be skipped: set `cursorAccount: { projects: ["acme/platform"] }`, and events and `ctx.gitlab` calls go through your signed-in Grok Build account.
-- `postMergeRequestNote` is a helper you write that posts through the GitLab API with `GITLAB_TOKEN`, using the project and merge request stored from the event.
-- `setPipelineTriageStatus` is a small helper you write in `bot/lib/gitlab.ts`; it updates the same `cursor/pipeline-triage` status through the GitLab API with `GITLAB_TOKEN`, using the project and commit from the session state, so the model never picks where it writes.
-- Each hook returns `{ auth }`, `{ task }`, or `null`. Every event and note on one merge request resumes the same session.
 - `@grok/agent-sdk` is the Grok Build Agent SDK; its channel hooks are distinct from Claude Code, OpenAI Codex, and OpenCode hooks.
-- Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/gitlab (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/gitlab (retrieved 2026-12-23)
 
 ## Related
 
