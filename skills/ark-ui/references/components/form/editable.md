@@ -51,6 +51,8 @@ import { Editable } from '@ark-ui/react/editable'
 
 - Enter saves and exits edit mode; Escape discards changes and exits
 - When used via Chakra UI v3, import from `@chakra-ui/react` instead; Chakra adds `size` / `variant` / `colorPalette` props.
+- 5.40.2: fixed Enter and Space on the focused preview not starting edit mode when `activationMode` is `"click"` or `"dblclick"`.
+- Source: https://github.com/chakra-ui/ark/blob/8ba3f39d38cc5dfcd9b0b7c0f0135911d0e8e215/packages/react/CHANGELOG.md (@ark-ui/react 5.40.3, fetched 2026-12-23)
 
 ## Related
 

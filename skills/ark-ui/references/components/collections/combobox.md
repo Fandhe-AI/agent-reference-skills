@@ -81,9 +81,22 @@ const App = () => (
     }}
   />
   ```
+- 5.40.1: on Apple platforms, the highlighted option is announced as well. Customize it with the `highlightedItem` translation, or return `""` to turn it off:
 
-- Source: https://ark-ui.com/react/docs/components/combobox (Ark UI @ark-ui/react 5.40.0, fetched 2026-11-14)
-- Source: https://github.com/chakra-ui/ark/blob/9a3f857e79d5e891afb928781c2c8a0559f49181/packages/react/CHANGELOG.md (@ark-ui/react 5.40.0, fetched 2026-11-14)
+  ```tsx
+  <Combobox.Root
+    translations={{
+      resultsCount: (count) => `${count} matches`,
+      noResults: 'Nothing found',
+      highlightedItem: ({ label, selected }) => (selected ? `${label}, selected` : label),
+    }}
+  >
+    {/* ... */}
+  </Combobox.Root>
+  ```
+
+- Source: https://ark-ui.com/docs/components/combobox (Ark UI @ark-ui/react 5.40.3, fetched 2026-12-23)
+- Source: https://github.com/chakra-ui/ark/blob/8ba3f39d38cc5dfcd9b0b7c0f0135911d0e8e215/packages/react/CHANGELOG.md (@ark-ui/react 5.40.3, fetched 2026-12-23)
 
 ## Related
 
