@@ -34,6 +34,8 @@ for svc, skill in P.items():
     t = open(f'{data}/iam_pages/{svc}.md.txt', encoding='utf-8', errors='replace').read()
     m = re.search(r'IAM roles and permissions for (.+?)\.\s+To\b', t.replace('\n', ' '))
     title = m.group(1) if m else svc
+    if svc == 'generativelanguage':  # gcp-* が持つのは IAM ページだけ。API 本体は google-gemini-api スキル
+        title = 'Gemini API (IAM roles only; for the API itself use the google-gemini-api skill)'
     roles = set(re.findall(r'#### [^|]*?\(`(roles/[A-Za-z0-9_.\-/]+)`\)', t))
     prefixes = sorted({r.split('/')[1].split('.')[0] for r in roles})
     nroles = len(roles)
@@ -140,7 +142,7 @@ for skill in sorted(cats):
     rd.append(f'| {n} | {"Out-of-scope products" if skill=="OUT" else "Products owned by this skill"} ({len(cats[skill])}) | [{n}.md](./{n}.md) |')
 w('references/products/README.md', '\n'.join(rd) + '\n')
 # product-name lookup
-NEW = {'cloudfunctions':'Cloud Run functions','dataplex':'Knowledge Catalog','dataproc':'Managed Service for Apache Spark','composer':'Managed Service for Apache Airflow',
+NEW = {'cloudfunctions':'Cloud Run functions','ces':'Gemini for customer experience','dataplex':'Knowledge Catalog','dataproc':'Managed Service for Apache Spark','composer':'Managed Service for Apache Airflow',
  'recaptchaenterprise':'Fraud Defense (reCAPTCHA Enterprise)','discoveryengine':'Agent Search','biglake':'Google Cloud Lakehouse','aiplatform':'Agent Platform (Gemini Enterprise Agent Platform)', 'datastudio':'Data Studio', 'cloudaicompanion':'Gemini for Google Cloud'}
 for svc, nm in NEW.items():
     rows_index.append((f'{nm} (formerly {OLD[svc]})', prod[svc]['skill'], svc))

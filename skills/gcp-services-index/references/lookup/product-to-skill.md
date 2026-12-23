@@ -226,12 +226,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Fraud Defense (reCAPTCHA Enterprise) (formerly reCAPTCHA Enterprise) | `gcp-sdp-fraud-defense` | `recaptchaenterprise` |
 | Game Servers | 対象外 | `gameservices` |
 | GDC Hardware Management API | `gcp-hybrid-migration` | `gdchardwaremanagement` |
-| Gemini API | `gcp-agent-platform` | `generativelanguage` |
+| Gemini API (IAM roles only; for the API itself use the google-gemini-api skill) | `gcp-agent-platform` | `generativelanguage` |
 | Gemini Cloud Assist | `gcp-agent-platform` | `geminicloudassist` |
 | Gemini Code Assist Management | `gcp-agent-platform` | `geminicodeassistmanagement` |
 | Gemini Data Analytics | `gcp-bigquery` | `geminidataanalytics` |
 | Gemini Enterprise Agent Platform | `gcp-agent-platform` | `aiplatform` |
+| Gemini Enterprise for Customer Experience (now Gemini for customer experience) | `gcp-gemini-enterprise-cx` | `ces` |
 | Gemini for customer experience | `gcp-gemini-enterprise-cx` | `ces` |
+| Gemini for customer experience (formerly Gemini Enterprise for Customer Experience) | `gcp-gemini-enterprise-cx` | `ces` |
 | Gemini for Google Cloud (formerly Duet AI in Google Cloud) | `gcp-agent-platform` | `cloudaicompanion` |
 | Gemini for Google Cloud API | `gcp-agent-platform` | `cloudaicompanion` |
 | GKE Dataplane Management | `gcp-gke` | `gkedataplanemanagement` |
