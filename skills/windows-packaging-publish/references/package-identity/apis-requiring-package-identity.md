@@ -14,7 +14,6 @@ A subset of Windows platform features and APIs only work in a process that has *
 | File type and protocol associations | File/URI activation is routed to the AUMID declared for the association in the package manifest. |
 | Startup tasks | The `StartupTask` extension is declared and enabled per package. |
 | App services | App service connections are addressed by `PackageFamilyName` + service name. |
-| Toast notifications | Toast content and activation are associated with the sending package's identity. |
 | Privacy consent prompts (camera, microphone, location, etc.) | Per-package Settings toggles and brokered consent prompts require package identity to scope the grant. |
 
 ## Notes

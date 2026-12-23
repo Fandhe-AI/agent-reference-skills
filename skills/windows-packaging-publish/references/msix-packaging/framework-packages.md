@@ -13,10 +13,9 @@ A framework package is an MSIX package that other packages declare as a dependen
 </Dependencies>
 ```
 
+Dynamic dependency API: an unpackaged desktop app takes a runtime dependency on a framework package already resolved via `MddTryCreatePackageDependency`.
+
 ```cpp
-// Dynamic dependency API — take a runtime dependency on a framework package
-// already resolved via MddTryCreatePackageDependency, from an unpackaged
-// desktop app
 HRESULT MddAddPackageDependency(
   PCWSTR                         packageDependencyId,
   INT32                          rank,

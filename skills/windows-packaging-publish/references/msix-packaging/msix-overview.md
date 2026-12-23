@@ -20,7 +20,7 @@ Choose packaging and distribution separately. Microsoft Store and enterprise man
 
 ## Notes
 
-- Inside a package there are two groups of files (as of the 2026-09-30 revision of the source page):
+- Inside a package there are two groups of files:
   - Payload files: files stored in and delivered by the package (executable code, libraries, assets, configuration files, resources).
   - Footprint files: package metadata and infrastructure files that describe, validate, or support the payload. Core footprint files are `AppxManifest.xml` (identity, dependencies, capabilities, visual elements, extension points), `AppxBlockMap.xml` (files with cryptographic hashes per 64 KB block, used for differential updates and integrity verification), and `AppxSignature.p7x` (the package signature). Other footprint files exist only when the package uses the corresponding feature, for example `AppxContentGroupMap.xml` (content groups for a streaming install) and `AppxMetadata\CodeIntegrity.cat` (code-integrity metadata).
 - The Windows packaging APIs distinguish payload files from footprint files.

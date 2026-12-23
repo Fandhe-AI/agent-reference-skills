@@ -30,7 +30,7 @@ Deployment method requirements:
 
 | App deployment method | Requirements |
 | --- | --- |
-| Packaged (MSIX) | Declare Framework package dependency in the package manifest; Deployment API required for Store distribution, recommended otherwise. |
+| Packaged (MSIX) | Declare the Framework dependency statically in the package manifest. Use the Deployment API when needed to deploy additional Main and Singleton packages. |
 | Packaged with external location (sparse package) | Declare the Framework dependency statically with `<PackageDependency>` in `AppxManifest.xml`; ensure the required runtime packages are installed (Installer or MSIX packages). No Bootstrapper initialization for the static dependency. |
 | Unpackaged | Install the runtime packages (Installer or MSIX packages); establish the Framework dependency dynamically with the Bootstrapper API (auto-initialization or explicit calls). |
 
