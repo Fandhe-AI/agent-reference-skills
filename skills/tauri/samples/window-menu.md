@@ -128,10 +128,8 @@ fn main() {
 
 Multi-level menu (JavaScript)
 
-Adapted (not in the official docs): `icon: NativeIcon.Folder` replaces the official `icon: 'Folder'`, and `NativeIcon` is imported.
-
 ```javascript
-import { Menu, Submenu, NativeIcon } from '@tauri-apps/api/menu';
+import { Menu, NativeIcon, Submenu } from '@tauri-apps/api/menu';
 
 // Will become the application submenu on MacOS
 await using aboutSubmenu = await Submenu.new({
@@ -165,14 +163,42 @@ await using fileSubmenu = await Submenu.new({
         console.log('Open clicked');
       },
     },
+    {
+      id: 'save_as',
+      text: 'Save As...',
+      action: () => {
+        console.log('Save As clicked');
+      },
+    },
+  ],
+});
+
+// Predefined items keep the standard editing shortcuts working on macOS.
+// Note: macOS injects additional "Writing Tools" elements into "Edit" menus
+// (or, failing that, any menu with the "Copy" command).
+await using editSubmenu = await Submenu.new({
+  text: 'Edit',
+  items: [
+    { item: 'Undo' },
+    { item: 'Redo' },
+    { item: 'Separator' },
+    { item: 'Cut' },
+    { item: 'Copy' },
+    { item: 'Paste' },
+    { item: 'SelectAll' },
   ],
 });
 
 await using menu = await Menu.new({
-  items: [aboutSubmenu, fileSubmenu],
+  items: [aboutSubmenu, fileSubmenu, editSubmenu],
 });
 
 await menu.setAsAppMenu();
+
+// You can also update the submenu icon dynamically
+await fileSubmenu.setIcon('icons/menu_update.png');
+// Or set a native icon (only one type applies per platform)
+await fileSubmenu.setIcon(NativeIcon.Folder);
 ```
 
 Predefined items (JavaScript)
@@ -284,10 +310,10 @@ await using prev = await menu.setAsAppMenu();
 - Tauri `tauri::menu` / `@tauri-apps/api/menu`. Not Electron's `Menu` / `MenuItem` API; see the electron skill for Electron.
 - Desktop only. On macOS, all items in an application menu must be grouped under submenus (top-level items are ignored), and the first submenu always becomes the application's about menu regardless of its `text` label, so include a submenu such as "About" as the first entry.
 - On macOS, additional "Writing Tools" items are injected into an "Edit" menu, or, failing that, any menu with the "Copy" command.
+- On macOS, if you don't set a menu, Tauri adds a default one with basic items such as undo, cut, copy, paste, select all and quit. Setting your own menu replaces it, so these items are gone and their keyboard shortcuts (Cmd+Z, Cmd+C, Cmd+V, Cmd+Q and so on) stop working in your app. If you need them, add the predefined items back to your menu, or start from `Menu.default` (JavaScript) / `Menu::default` (Rust) and append your own submenus.
 - JavaScript menus are resource references that are not garbage-collected automatically; call `close()` or use `await using` (Tauri 2.12+, may need a polyfill for Explicit Resource Management).
 - Submenu icons are available since Tauri 2.8.0; the Rust `Image` API needs the `image-ico` or `image-png` feature.
 - The official page also shows a multi-level Rust example with `SubmenuBuilder`, `CheckMenuItemBuilder`, `IconMenuItemBuilder`, and a "change menu status" example; only a subset is reproduced here.
 - The release snippet omits its import in the official page; the import line is added here. Since tauri-docs@ed0786e the official Rust snippets include `.run(...)` and the predefined-item examples are wrapped in an "About" submenu plus a "Predefined" submenu.
 - In the official "change menu status" example, JavaScript items that are used inside their own `action` callbacks are created without `await using` and must be closed manually later.
-- The official example passes `icon: 'Folder'` (`'folder'` before tauri-docs@ed0786e); `NativeIcon.Folder` is used here for the native folder icon.
-- Source: https://github.com/tauri-apps/tauri-docs/blob/ed0786ec86699e4ffd08f3234e37aa125becb9eb/src/content/docs/learn/window-menu.mdx (fetched 2026-11-14)
+- Source: https://github.com/tauri-apps/tauri-docs/blob/6856fac941d56366b3f6dc72436674b9427b05fb/src/content/docs/learn/window-menu.mdx (fetched 2026-12-23)
