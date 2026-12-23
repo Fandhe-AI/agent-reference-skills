@@ -22,14 +22,14 @@ npx playwright test example.spec.ts:10 --project=webkit --debug
 
 ## CLI デバッガーでのデバッグ（コーディングエージェント向け）
 
-Adapted (not in the official docs): 公式の `pause-at` / `resume` の例はセッション指定が無いため、`--session` を付けて attach したセッションを指定する。
+Adapted (not in the official docs): 公式の `attach` / `pause-at` / `step-over` / `resume` の例はセッション指定が無いため、`--session` を付けて同じセッションを指定する。
 
 ```sh
 # attach 用のセッション名が出力される
 npx playwright test --debug=cli
 
 # 出力されたセッションにアタッチ（例: tw-87b59e）
-playwright-cli attach tw-87b59e
+playwright-cli attach tw-87b59e --session tw-87b59e
 
 # セッションを指定してステップ実行
 playwright-cli --session tw-87b59e step-over
@@ -135,4 +135,4 @@ npx playwright show-report
 
 ## Notes
 
-- Adapted: `pause-at` and `resume` are run with `--session tw-87b59e` (the official examples omit it), because without it they target the `default` session instead of the attached one.
+- Adapted: `attach`, `pause-at`, `step-over` and `resume` are run with `--session tw-87b59e` (the official examples omit it). Without it, `attach` takes its session name from `PLAYWRIGHT_CLI_SESSION` when set, and `pause-at` / `step-over` / `resume` target that session or `default`, which may not be the attached one.
