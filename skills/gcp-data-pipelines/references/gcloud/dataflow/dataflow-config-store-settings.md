@@ -34,7 +34,7 @@ EXAMPLES
             --project=PROJECT_ID --location=us-central1 --value="VALUE"
 
         $ gcloud dataflow config-store-settings create SETTING_NAME \
-            --project=123456789 --location=us-central1 --value="VALUE"
+            --project=PROJECT_NUMBER --location=us-central1 --value="VALUE"
 
     To create a boolean setting on a project:
 
@@ -44,7 +44,8 @@ EXAMPLES
     To create a setting on a folder or an organization:
 
         $ gcloud dataflow config-store-settings create SETTING_NAME \
-            --folder=FOLDER_ID --location=us-central1 --value="VALUE"
+            --folder=FOLDER_ID --location=us-central1 --value="VALUE" \
+            --project=PROJECT_ID
 
         $ gcloud dataflow config-store-settings create SETTING_NAME \
             --organization=ORGANIZATION_ID --location=us-central1 --value="VALUE" \
@@ -153,7 +154,7 @@ EXAMPLES
             --project=PROJECT_ID --location=us-central1
 
         $ gcloud dataflow config-store-settings delete SETTING_NAME \
-            --project=123456789 --location=us-central1
+            --project=PROJECT_NUMBER --location=us-central1
 
     To delete the same setting on a folder or an organization:
 
