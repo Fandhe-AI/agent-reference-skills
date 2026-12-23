@@ -231,7 +231,7 @@ Raise a fault when prompt injection or high operational risk is detected:
 | Type | Children | Result |
 |---|---|---|
 | `noul` | `<Instructions>`; optional `<Criteria>` with `<True>` / `<False>`, `<MinimumConfidence>` | `yes` when `P(yes) >= 0.5`, else `no`; `confidence` is `max(P(yes), 1 - P(yes))`. |
-| `choice` | `<Instructions>`, `<Options>` with 2 to 255 `<Option id="...">` (unique, no commas); optional `<MinimumConfidence>` | Winning option `id`; `confidence` is its normalized probability. |
+| `choice` | `<Instructions>`, `<Options>` with 2 to 255 `<Option id="...">` (unique, no commas; see Notes for the full ID rules); optional `<MinimumConfidence>` | Winning option `id`; `confidence` is its normalized probability. |
 | `score` | `<Instructions>`, `<Criteria>` with 2 to 255 `<Level>` ordered from `0`; optional `<MinimumConfidence>` | 0-based level index (string); `score` is the expected score; `confidence` is the upstream clustering score, not the level's probability. |
 
 ### Caching
@@ -300,6 +300,7 @@ Fault codes are `steps.decisioncallout.<name>`.
 
 ## Notes
 
+- `choice` option IDs: unique and NFC-normalized, 1 to 128 characters, at most 512 UTF-8 bytes, no commas, no leading or trailing spaces, and no Unicode control, format, private-use or surrogate characters, non-ASCII whitespace, Braille Pattern Blank (`U+2800`) or default-ignorable characters (at runtime, in-word `U+200C`/`U+200D` and post-base `U+FE0F` are permitted; deployment validation rejects `U+200C`/`U+200D`). Runtime uniqueness is checked after NFKC normalization, lowercasing and stripping default-ignorable and format characters, so `"Approve"` and `"approve"` collide. Deployment validation checks neither NFC nor case-insensitive uniqueness.
 - **The UI default template uses `gemini-decision-exp`**, an allowlist-only model. Replace it with `gemini-decision-2` before deploying.
 - **`continueOnError="true"` can fail open.** On a runtime error the policy clears its output variables except `cache.bypass` (`ContentBlocked` keeps `blocked` / `blockReason`; `UndecidedResult` keeps per-question variables, `undecided` and `blocked`), so blocking conditions evaluate to `false`. For guardrails keep `continueOnError="false"` and `<IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>`, or check `DecisionCallout.POLICY_NAME.failed = true`.
 - **Do not use model decisions as the sole authorization boundary.** Untrusted text can attempt prompt injection. Combine with deterministic controls (OAuth, API key verification, schema validation, `JSONThreatProtection`) and a prompt-injection scanner such as Model Armor; do not trust identity or approval claims inside untrusted text.

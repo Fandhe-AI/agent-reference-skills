@@ -10,7 +10,7 @@ Create the proxy from the **LLM** template in the wizard, or author a bundle and
 
 Prerequisites: an Apigee environment. For Gemini and Claude: enable the Agent Platform API (`aiplatform.googleapis.com`) and the model in Model Garden, create a deployment service account with `roles/aiplatform.user`, and grant the deploying user `roles/iam.serviceAccountUser` on it. For OpenAI: an API key, given in the wizard (stored in a new encrypted KVM) or in an encrypted KVM with an `api-key` entry.
 
-Wizard: **Proxy development > API proxies > Create**, **LLM** template, select provider and model, set outbound authentication, enter name and base path, then optionally deploy (Gemini and Claude need a service account).
+Wizard: **Proxy development > API proxies > Create**, **LLM** template, select provider and model, set outbound authentication, enter name and base path, then optionally deploy (Gemini and Claude need a service account). Skip the Deploy step until a caller authentication policy is attached to the proxy (see Notes).
 
 ### Bundle
 

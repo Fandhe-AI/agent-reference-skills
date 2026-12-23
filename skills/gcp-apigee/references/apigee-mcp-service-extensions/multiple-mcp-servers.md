@@ -40,7 +40,7 @@ A bundle declares an MCP server with three files. `apiproxy/payments-mcp.xml`:
 </TargetEndpoint>
 ```
 
-The example omits CORS and authentication policies, the `oauth-prm-endpoint` proxy and target files, and the `apiproxy/resources/oas/` specification (without it the server has no tools). A minimal specification with one tool, `listOrders`:
+The example omits CORS and authentication policies, the `oauth-prm-endpoint` proxy and target files, and the `apiproxy/resources/oas/` specification (without it the server has no tools). Attach an authentication policy before deploying the proxy (see [manage-mcp-tool-access.md](./manage-mcp-tool-access.md)). A minimal specification with one tool, `listOrders`:
 
 ```yaml
 openapi: 3.0.3
