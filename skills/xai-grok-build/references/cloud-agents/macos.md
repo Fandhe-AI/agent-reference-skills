@@ -10,7 +10,6 @@ Use macOS Cloud Agents to build and test Mac and iOS apps with Xcode and the iOS
 
 ### Getting started
 
-
 Start a macOS agent from the [Agents Window](../agents-window/agents-window.md). You need a plan that includes [Cloud Agents](./overview.md#how-to-access) and, to work in a repository, a connected repository provider.
 
 1. **Pick a project**
@@ -38,7 +37,6 @@ If the repository already has an environment, the OS selector shows that environ
 macOS environments use the same [setup](https://docs.grok.com/build/agents-window/cloud-agent/setup), [Builds](./builds.md), and secrets as Linux environments. The **Platform** setting picks the OS.
 
 Create the environment first when you want its setup ready before agents start. Agents get your setup after the environment's first successful Build.
-
 
 #### In the dashboard
 
