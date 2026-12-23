@@ -143,7 +143,31 @@ const mergedReference = {
 
 How you attach a skill depends on the provider.
 
-Anthropic: pass the `providerReference` inside the `container.skills` array in `providerOptions` (see the first example above).
+Anthropic: pass the `providerReference` inside `container.skills` in `providerOptions` (see the first example above). The same `tools` and `providerOptions` work with `generateText`, `streamText`, or a `ToolLoopAgent`; to reuse the uploaded skill across agent calls, configure it once on the agent:
+
+```ts
+import { ToolLoopAgent } from 'ai';
+
+const agent = new ToolLoopAgent({
+  model: anthropic('claude-sonnet-4-6'),
+  tools: {
+    code_execution: anthropic.tools.codeExecution_20260120(),
+  },
+  providerOptions: {
+    anthropic: {
+      container: {
+        skills: [{ type: 'custom', providerReference }],
+      },
+    } satisfies AnthropicLanguageModelOptions,
+  },
+});
+
+const { text } = await agent.generate({
+  prompt: 'Use the skill to review my draft.',
+});
+```
+
+To stream the response, call `await agent.stream({ prompt })` instead and iterate over the result's `textStream`.
 
 OpenAI: pass the `providerReference` inside the `shell` tool's `environment.skills` array:
 
@@ -174,6 +198,7 @@ await generateText({
 ### General notes
 
 - Distance from other skills: "skills" here are provider-side skill bundles uploaded through the AI SDK `uploadSkill` function and referenced by `ProviderReference`. For the Claude Skills API itself see anthropic-api-tools-mcp; for Agent Skills (`SKILL.md`) authored for Claude Code see anthropic-claude-code-extend. This page documents only the AI SDK upload and reference mechanism.
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/skill-uploads (ai@7.1.19, retrieved 2026-12-24)
 
 ## Related
 

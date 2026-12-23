@@ -48,10 +48,10 @@ Provider options (`providerOptions.anthropic`, validate with `AnthropicLanguageM
 | sendReasoning | boolean | Include reasoning content in requests. Defaults to `true`. |
 | effort | `"low" \| "medium" \| "high" \| "xhigh" \| "max"` | Effort for thinking, text and function calls. Supported levels vary by model. |
 | taskBudget | object | Advisory token budget for an agentic turn: `type: "tokens"`, `total` (minimum 20,000), `remaining` (0 to `total`, defaults to `total`). |
-| speed | `"fast" \| "standard"` | Fast mode for faster inference (documented for `claude-opus-4-6`, `claude-opus-4-8`, `claude-opus-5`, `claude-opus-5-5`, `claude-fable-5-2`). |
+| speed | `"fast" \| "standard"` | Fast mode for faster inference (documented for `claude-opus-4-6`, `claude-opus-4-8`, `claude-opus-5`, `claude-opus-5-5`, `claude-opus-5-6`, `claude-fable-5-2`). |
 | serviceTier | `"auto" \| "standard_only"` | Use priority capacity when available (`"auto"`) or standard capacity only (`"standard_only"`); sent as `service_tier`. MiniMax uses its own `"standard"` and `"priority"` values; a tier belonging to another known provider is omitted with an unsupported-setting warning. The applied tier, when returned, is `providerMetadata.anthropic.serviceTier` for generation, streaming and batch results. |
 | inferenceGeo | `"us" \| "global"` | Where inference runs (`'us'` US-only infrastructure, `'global'` default). |
-| thinking | object | `{ type: 'adaptive' \| 'enabled' \| 'disabled' \| 'between_tools', budgetTokens?, display?: 'summarized' \| 'updates' \| 'omitted', blockBinding? }` |
+| thinking | object | `{ type: 'adaptive' \| 'enabled' \| 'disabled' \| 'between_tools', budgetTokens?, display?: 'summarized' \| 'updates' \| 'titles' \| 'omitted', blockBinding? }` |
 | toolStreaming | boolean | Tool streaming (and structured output streaming). Defaults to `true`. |
 | structuredOutputMode | `"outputFormat" \| "jsonTool" \| "auto"` | How structured outputs are generated. `"auto"` (default) uses `outputFormat` when the model and schema support it, else `jsonTool`; schemas with recursive references, open objects, or more than ten optional properties use the JSON-tool fallback to avoid rejected requests or lost data. |
 | metadata | object | `userId` (opaque identifier, must not contain PII). |
@@ -86,7 +86,7 @@ const result = await generateText({
 | `anthropic.tools.bash_20250124()` (also `bash_20241022`) | Runs through the `experimental_sandbox` passed to `generateText` / `streamText`, or a custom `execute`. Params `command`, `restart`. |
 | `anthropic.tools.memory_20250818({ execute })` | Local memory tool. |
 | `anthropic.tools.textEditor_20250728({ maxCharacters?, execute })` | Also `textEditor_20250124`, `textEditor_20241022`; `textEditor_20250429` is deprecated. |
-| `anthropic.tools.computer_20251124({ displayWidthPx, displayHeightPx, displayNumber?, enableZoom?, execute })` | Use `computerToolset_20260801` for Claude Sonnet 5.5 and Opus 5.5 (required), Opus 5, Sonnet 5, Fable 5, Fable 5.1, Fable 5.2, Opus 4.8; `computer_20251124` for Opus 4.5 through 4.7; `computer_20250124` for older models. Toolset takes `configs` (per-action `enabled`, `deferLoading`); no display size params. The SDK preserves the returned member name as `action` and rejects disabled or unavailable members before emitting tool calls, including during streaming; disabled members are also rejected by the tool's local input schema. |
+| `anthropic.tools.computer_20251124({ displayWidthPx, displayHeightPx, displayNumber?, enableZoom?, execute })` | Use `computerToolset_20260801` for Claude Sonnet and Opus 5.6 and 5.5 (required), Opus 5, Sonnet 5, Fable 5, Fable 5.1, Fable 5.2, Opus 4.8; `computer_20251124` for Opus 4.5 through 4.7; `computer_20250124` for older models. Toolset takes `configs` (per-action `enabled`, `deferLoading`); no display size params. The SDK preserves the returned member name as `action` and rejects disabled or unavailable members before emitting tool calls, including during streaming; disabled members are also rejected by the tool's local input schema. |
 | `anthropic.tools.webSearch_20260318` | Options `maxUses`, `allowedDomains`, `blockedDomains`, `userLocation`, `responseInclusion` (`'full' \| 'excluded'`). Older `webSearch_20260209` / `webSearch_20250305` remain. Citations on `text.citations`; typed `AnthropicTextProviderMetadata` / `AnthropicCitation`. |
 | `anthropic.tools.webFetch_20260318` | Options `maxUses`, `allowedDomains`, `blockedDomains`, `citations`, `maxContentTokens`, `useCache` (default `true`), `responseInclusion`. |
 | `anthropic.tools.advisor_20260301({ model, maxUses?, maxTokens?, caching? })` | Provider-executed; advisor model at least as capable as the executor; `maxTokens` minimum 1024; beta header `advisor-tool-2026-03-01` sent automatically; advisor calls do not stream. |
@@ -322,15 +322,90 @@ const { text, reasoningText } = await generateText({
 });
 ```
 
-- Adaptive-only models (`claude-sonnet-5-5`, `claude-opus-5-5`, `claude-fable-5`, `claude-fable-5-1`, `claude-fable-5-2`): the provider removes `thinking: { type: 'disabled' }`, converts budget-based `thinking: { type: 'enabled', budgetTokens }` to `{ type: 'adaptive' }` and maps `reasoning: 'none'` to `effort: 'low'`, each with a warning. On `claude-sonnet-5-5` it uses `thinking: { type: 'between_tools' }` instead (accepted only at `low`, `medium`, `high` effort).
-- Thinking content is omitted by default from `claude-opus-4-7` onward (`display: 'omitted'`); set `display: 'summarized'` to get reasoning text; `display: 'updates'` (Sonnet 5.5, Opus 5.5, Fable 5.1, Fable 5.2) streams summaries between tool calls.
+- Adaptive-only models (`claude-sonnet-5-6`, `claude-opus-5-6`, `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-fable-5`, `claude-fable-5-1`, `claude-fable-5-2`): the provider removes `thinking: { type: 'disabled' }`, converts budget-based `thinking: { type: 'enabled', budgetTokens }` to `{ type: 'adaptive' }` and maps `reasoning: 'none'` to `effort: 'low'`, each with a warning. On `claude-sonnet-5-5` it uses `thinking: { type: 'between_tools' }` instead (accepted only at `low`, `medium`, `high` effort). On Opus and Sonnet 5.6 it replaces `between_tools` with `adaptive` and warns; use `display: 'updates'` on Sonnet 5.6 for summaries of longer progress notes between tools, and keep signed thinking blocks in the conversation even when their text is empty.
+- Thinking content is omitted by default from `claude-opus-4-7` onward (`display: 'omitted'`); set `display: 'summarized'` to get reasoning text; `display: 'updates'` (Sonnet 5.6, Sonnet 5.5, Opus 5.5, Fable 5.1, Fable 5.2) streams summaries between tool calls.
 - Budget-based thinking (`thinking: { type: 'enabled', budgetTokens: 12000 }`) for earlier models; the provider adds `budgetTokens` to `maxOutputTokens`, capped at the model maximum. With manual thinking, `required` / named `toolChoice` falls back to `auto` with a warning.
 - Cache usage: `usage.inputTokenDetails.cacheReadTokens` / `cacheWriteTokens`. Minimum cacheable prompt length: 4096 tokens for Claude Opus 4.5 and Haiku 4.5; 1024 for Opus 4.1, Opus 4, Sonnet 4.5, Sonnet 4, Sonnet 3.7, Opus 3; 2048 for Haiku 3.5 and Haiku 3.
-- `claude-fable-5-2`: thinking is always adaptive and cannot be disabled; supports `low`, `medium`, `high` (the API default), `xhigh` and `max` effort (`xhigh` is also supported on `claude-opus-4-7`, `claude-opus-4-8`, `claude-opus-5`, `claude-opus-5-5`, `claude-fable-5`, `claude-fable-5-1`, `claude-sonnet-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`). `medium` and `xhigh` behave differently than on `claude-fable-5-1`: start at `high`, re-test `medium` and your current setting rather than carrying over tuned effort, and reserve `xhigh` for the hardest long-running work where you have measured a gain. With `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-fable-5-1` and `claude-fable-5-2`, an empty system message changes effort from the next user turn.
-- Preserved thinking (Fable 5.2, Fable 5.1, Opus 5.5, Sonnet 5.5): each earlier thinking block is bound to the request content before it (system prompt, tools, earlier messages); if that content changes between requests, the later thinking blocks become invalid and by default the API rejects the request with a 400 error ("The block is bound to a different conversation"). Keep the message history append-only and the system prompt and tools stable. This also applies inside one multi-step `generateText` / `streamText` call when `prepareStep` returns a different `system`, `activeTools` or `messages`, and when UI message streams redact tool errors (`redactToolErrors`, which defaults to `true` when you pass `onError`) so that `convertToModelMessages` produces a different tool result than the model received. If your application changes this content, set `blockBinding.prefixMismatchBehavior` to `drop_block` so the API drops the invalid thinking blocks instead of rejecting the request; the model thinks again for the dropped context, which can increase output token usage.
+- `claude-fable-5-2`: thinking is always adaptive and cannot be disabled; supports `low`, `medium`, `high` (the API default), `xhigh` and `max` effort (`xhigh` is also supported on `claude-opus-4-7`, `claude-opus-4-8`, `claude-opus-5`, `claude-opus-5-5`, `claude-opus-5-6`, `claude-fable-5`, `claude-fable-5-1`, `claude-sonnet-5`, `claude-sonnet-5-5`, `claude-sonnet-5-6`, `claude-haiku-5-5`). `medium` and `xhigh` behave differently than on `claude-fable-5-1`: start at `high`, re-test `medium` and your current setting rather than carrying over tuned effort, and reserve `xhigh` for the hardest long-running work where you have measured a gain. With `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-fable-5-1` and `claude-fable-5-2`, an empty system message changes effort from the next user turn.
+- Preserved thinking (Opus and Sonnet 5.6, Opus and Sonnet 5.5, Fable 5.2, Fable 5.1): each earlier thinking block is bound to the request content before it (system prompt, tools, earlier messages); if that content changes between requests, the later thinking blocks become invalid and the API's own default is then to reject the request with a 400 error ("The block is bound to a different conversation"). Keep the message history append-only and the system prompt and tools stable. For Opus and Sonnet 5.6, the SDK instead defaults to `drop_block` (see the next item). With strict prefix checks, this also applies inside one multi-step `generateText` / `streamText` call when `prepareStep` returns a different `system`, `activeTools` or `messages`, and when UI message streams redact tool errors (`redactToolErrors`, which defaults to `true` when you pass `onError`) so that `convertToModelMessages` produces a different tool result than the model received. For other models with prefix checks, if your application changes this content, set `blockBinding.prefixMismatchBehavior` to `drop_block` so the API drops the invalid thinking blocks instead of rejecting the request; the model thinks again for the dropped context, which can increase output token usage.
+- Opus and Sonnet 5.6: start at `medium` effort (Sonnet 5.6 defaults to `medium`, down from `high` on Sonnet 5.5); use `low` to reduce latency. Thinking counts toward `maxOutputTokens` even when hidden; for long coding tasks on Opus 5.6 leave room for the full 128,000 output tokens. The SDK defaults to `thinking.blockBinding.prefixMismatchBehavior: 'drop_block'` (beta `thinking-binding-controls-2026-08-01`): the API drops a mismatched block and later thinking blocks, which can raise token usage; set `'error'` to reject edits instead. The API may also drop thinking from a different model or an unlinked organization.
+- Opus and Sonnet 5.6 strict tools / native structured output can fail with HTTP 200 and `rawFinishReason: 'schema_enforcement_failed'` (mapped to `finishReason: 'error'`, completed tool calls withheld). Treat streamed JSON as provisional until the response finishes; discard partial output and retry without the failed turn (start a new message thread if you use threads). For fields that can be missing allow `null` in the schema (e.g. `z.string().nullable()`); Opus 5.6 rejects extensions such as the OpenAPI `nullable` keyword.
+- Compaction on Opus 5.6: allow at least 16,000 output tokens (64,000 at `xhigh` / `max`) and keep summaries internal, because they can include details from the system prompt.
 - Sampling: `claude-opus-4-7`, `claude-opus-4-8` and Claude 5 models do not support configurable `temperature`, `topP` or `topK`; the SDK omits them with a warning (a fixed temperature of `1` may be accepted with adaptive thinking). Claude 4.5 and 4.6 models accept sampling settings when thinking is disabled; the SDK omits them when thinking is enabled.
 - Effort support by model: `claude-opus-4-5` accepts `low`, `medium`, `high`; `claude-opus-4-6` and `claude-sonnet-4-6` also accept `max` but reject `xhigh`; `claude-haiku-4-5` and `claude-sonnet-4-5` do not support effort. `claude-opus-4-7`, `claude-opus-4-8`, `claude-opus-5` and `claude-sonnet-5` support adaptive thinking but reject thinking token budgets: the AI SDK converts `thinking: { type: 'enabled', budgetTokens }` to `{ type: 'adaptive' }` with a warning; use `effort` instead.
 - Streaming exposes `anthropic.message_start` custom parts (`part.type === 'custom' && part.kind === 'anthropic.message_start'`).
+
+### Showing progress on Opus and Sonnet 5.6
+
+With `display: 'summarized'` each summary arrives when its thinking block finishes (text and tool inputs still stream; a refusal or token limit can end a block without a summary, so check for `finishReason` `'content-filter'` or `'length'` and allow for pauses in client and proxy timeouts). Use `display: 'titles'` for short newline-terminated titles; the provider adds the `thinking-display-titles-2026-12-01` and `thinking-token-count-2026-05-13` betas. For counts alone set `anthropicBeta: ['thinking-token-count-2026-05-13']` with `display: 'omitted'`; each estimate is an increment for the current block, so bill from the final usage.
+
+```ts
+const result = streamText({
+  model: anthropic('claude-sonnet-5-6'),
+  prompt: 'Plan a three-day walking tour of Kyoto.',
+  providerOptions: {
+    anthropic: { thinking: { type: 'adaptive', display: 'titles' } },
+  },
+});
+
+let estimatedTokens = 0;
+for await (const part of result.stream) {
+  if (part.type === 'reasoning-start') estimatedTokens = 0;
+  if (part.type === 'reasoning-delta') {
+    if (part.text) console.log(part.text);
+    const increment = part.providerMetadata?.anthropic?.estimatedTokens;
+    if (typeof increment === 'number') {
+      estimatedTokens += increment;
+      console.log(estimatedTokens);
+    }
+  }
+}
+```
+
+### Async tool calling
+
+Claude keeps working while a slow client tool runs. On a supported model, set `providerOptions.anthropic.async` on the slow tool and include `anthropic.tools.wait_20261101()` from the first request; keep both available when replaying.
+
+```ts
+import { anthropic, type AnthropicToolOptions } from '@ai-sdk/anthropic';
+import { generateText, isStepCount, tool } from 'ai';
+import { setTimeout as delay } from 'node:timers/promises';
+import { z } from 'zod';
+
+const tools = {
+  run_tests: tool({
+    description: 'Run a package test suite. A run takes minutes.',
+    inputSchema: z.object({ package: z.string() }),
+    providerOptions: {
+      anthropic: { async: true } satisfies AnthropicToolOptions,
+    },
+    execute: async ({ package: name }, { abortSignal }) => {
+      await delay(10_000, undefined, { signal: abortSignal });
+      return `${name}: 227 passed, 1 failed (test_login)`;
+    },
+  }),
+  list_packages: tool({
+    description: 'List the packages in the repository.',
+    inputSchema: z.object({}),
+    execute: () => ['api', 'web'],
+  }),
+  wait: anthropic.tools.wait_20261101({ maxWaitSeconds: 600 }),
+};
+
+const { text } = await generateText({
+  model: anthropic('claude-opus-5-5'),
+  tools,
+  stopWhen: isStepCount(10),
+  prompt:
+    'Run the api tests. List packages while they run, then report failures.',
+});
+```
+
+- Allow multiple steps (`generateText` / `streamText` default to one, `ToolLoopAgent` to 20). At an `isStepCount` limit the SDK collects pending results and runs new calls inline; use `isStepCount` or `isLoopFinished` to allow background execution (with other stop conditions, including `hasToolCall`, tools run inline).
+- Background calls get a short `running` acknowledgement; the outcome arrives under the original tool call ID in a later step (`runningToolResults` on `finish-step` and a final `tool-result` / `tool-error` in `fullStream`).
+- When Claude calls only `wait`, the SDK waits for a result, a steering message, or the shorter of Claude's timeout and `maxWaitSeconds` (1 to 86400, per wait, not per job). Set a generation timeout and pass the tool's `abortSignal` to cancellable work.
+- Async execution applies to directly called custom tools. Keep approval checks in your application (Claude may call other tools before a pending check finishes) and treat tool output, including late results, as untrusted.
+- Jobs managed outside a generation: omit `execute` and send your own `tool-result` parts with `providerOptions.anthropic.status` `'running'` (acknowledgement and progress), then `'completed'` (default) or `'failed'` with a nonempty message; one result per call per turn with a Claude response between.
 
 ## Notes
 
@@ -356,17 +431,18 @@ const model = anthropicModelCapabilities('claude-sonnet-5-5');
 console.log(model?.endpoints.messages);
 ```
 
+- Capability table update (ai@7.1.19): `claude-opus-5-6` and `claude-sonnet-5-6` added with all capabilities (computer use requires `computer_toolset_20260801`); they use native `output_config.format` in `"auto"` mode.
 - Capability table update (ai@7.1.4): the Computer Use column is now conditional per model: `claude-opus-4-7`, `claude-opus-4-6` and `claude-sonnet-4-6` require `computer_20251124`; `claude-opus-4-5` requires `computer_20250124` or `computer_20251124`; `claude-haiku-4-5` and `claude-sonnet-4-5` require `computer_20250124`; `claude-opus-5`, `claude-sonnet-5`, `claude-fable-5`, `claude-fable-5-1` and `claude-opus-4-8` require `computer_20251124` or `computer_toolset_20260801`; `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` and `claude-fable-5-2` require `computer_toolset_20260801`. `claude-opus-4-1`, `claude-opus-4-0` and `claude-sonnet-4-0` are no longer listed.
 - Capability table update (ai@7.0.173): `claude-fable-5-2` added with all capabilities; Compaction is now marked supported for `claude-sonnet-4-6` and not supported for `claude-opus-4-5`, `claude-haiku-4-5`, `claude-sonnet-4-5`, `claude-opus-4-1`, `claude-opus-4-0`, `claude-sonnet-4-0`; Tool Search is now marked not supported for `claude-opus-4-1`, `claude-opus-4-0`, `claude-sonnet-4-0` and supported for `claude-haiku-4-5`.
-- Source: https://ai-sdk.dev/providers/ai-sdk-providers/anthropic (ai@7.1.4, retrieved 2026-12-10)
+- Source: https://ai-sdk.dev/providers/ai-sdk-providers/anthropic (ai@7.1.19, retrieved 2026-12-24)
 - Batch support is experimental. Anthropic Message Batches support different text models within one batch but do not support the `speed` option or completion webhooks (`webhookUrl` returns an unsupported warning); explicit `anthropicBeta` values must be set when starting the batch.
-- Structured outputs: for `claude-sonnet-5-5`, `claude-opus-5-5` and `claude-fable-5-1`, `"auto"` uses native `output_config.format`; these models reject forced tool use, so `"jsonTool"` falls back to `"outputFormat"` with a warning, and `required` / named `toolChoice` is downgraded to `auto` with a warning.
+- Structured outputs: for `claude-sonnet-5-6`, `claude-opus-5-6`, `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-fable-5-1` and `claude-fable-5-2`, `"auto"` uses native `output_config.format`; these models reject forced tool use, so `"jsonTool"` falls back to `"outputFormat"` with a warning, and `required` / named `toolChoice` is downgraded to `auto` with a warning.
 - Classifier blocks (Fable 5, Haiku 5.5, Sonnet 5.5 safeguards): a `200` response with `refusal` stop reason surfaces as finish reason `content-filter`, details on `providerMetadata.anthropic.stopDetails`; branch on the finish reason, not on `stop_details`.
 - `safeguards` (`dangerous_tool_use`) uses beta header `dangerous-tool-use-2026-09-03`; the official page states Anthropic's platform reference does not document the beta yet.
 - On-demand compaction: send exactly one signed compaction block, first in `messages`, replayed unchanged; do not combine `compaction` with `contextManagement`, `stopSequences`, structured output, required/named `toolChoice`, or `taskBudget.remaining`.
 - `UIMessage` does not support `providerOptions`; use `convertToModelMessages` first.
 - Web search must be enabled in the organization's Console settings. Errors: non-streaming throws, streaming delivers error parts; code execution errors arrive as `tool-error` content parts or stream error parts.
-- Model IDs, beta header names and the capability table (Image Input / Object Generation / Tool Usage / Computer Use / Web Search / Tool Search / Compaction) are copied as written in the source; any model ID string is accepted. Package version at the pinned tag: `@ai-sdk/anthropic` 4.0.119.
+- Model IDs, beta header names and the capability table (Image Input / Object Generation / Tool Usage / Computer Use / Web Search / Tool Search / Compaction) are copied as written in the source; any model ID string is accepted. Package version at the pinned tag: `@ai-sdk/anthropic` 4.0.128.
 - Decision models (experimental): `anthropic.decisionModel('claude-haiku-4-5-20251001')` with `experimental_decide`; no probability distributions for Choice / Score; Boolean P(true) is a prompted estimate not guaranteed to be calibrated.
 - This is the AI SDK provider package; the raw Claude API is covered by anthropic-api-core and anthropic-api-tools-mcp. The `container.skills` option here is the Claude API Agent Skills feature (Skills API / SKILL.md bundles are covered by anthropic-api-tools-mcp and anthropic-claude-code-extend).
 
