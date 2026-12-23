@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/user-guide.rst
+source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/user-guide.rst
 ---
 
 # External Accounts: Custom Subject Token and AWS Suppliers
@@ -95,11 +95,11 @@ Abstract methods (from the class docstrings in `identity_pool.py` and `aws.py`):
 - Fragments (syntactically incomplete): the `try:` body containing only comments, the empty `get_aws_region` body, and the undefined `AUDIENCE`, `SCOPES`, `ACCESS_KEY_ID`, `SECRET_ACCESS_KEY`, `SESSION_TOKEN` are placeholders in the official example, not runnable code. Read AWS keys from a secret source, never literals.
 - Security: the library does not validate `token_url`, `token_info_url` or `service_account_impersonation_url`; see [external-account-wif.md](./external-account-wif.md).
 - Source inconsistency: the official prose names `google.auth.identity_pool.Credential` and `google.auth.aws.Credential`; the examples (and the module classes) use `Credentials`.
-- Applies to google-auth 2.62.2 (PyPI); Python `>=3.10`.
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/user-guide.rst (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/google/auth/external_account.py (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/google/auth/identity_pool.py (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/google/auth/aws.py (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
+- Applies to google-auth 2.63.7 (PyPI); Python `>=3.10`.
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/user-guide.rst (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/google/auth/external_account.py (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/google/auth/identity_pool.py (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/google/auth/aws.py (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
 
 ## Related
 

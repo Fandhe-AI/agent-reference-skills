@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/README.md#json-web-tokens
+source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/README.md#json-web-tokens
 ---
 
 # JWT client and service account keys
@@ -65,16 +65,18 @@ The README states that all parameters, including how to use a `.pem` file, are e
 
 ## Notes
 
-- Applies to google-auth-library 11.3.4 (npm), `node>=22`. `JWT` and `JWTOptions` are exported from the package index.
+- In a universe other than `googleapis.com`, `JWT` always uses self-signed JWTs. Domain-wide delegation (`subject`) and fetching an ID token throw a `RangeError` there (`jwtclient.ts`).
+- Applies to google-auth-library 11.4.1 (npm), `node>=22`. `JWT` and `JWTOptions` are exported from the package index.
 - Service account keys are a security risk; prefer ADC with attached service accounts, impersonation or Workload Identity Federation (see `gcp-foundation`).
 - **Important** (verbatim from the README): If you accept a credential configuration (credential JSON/File/Stream) from an external source for authentication to Google Cloud, you must validate it before providing it to any Google API or library. Providing an unvalidated credential configuration to Google APIs can compromise the security of your systems and data. See "Validate credential configurations from external sources" in the Google Cloud authentication docs.
-- In 11.3.4 the `GoogleAuth` options `keyFilename`, `keyFile`, `credentials` and the methods `fromJSON` / `fromStream` are `@deprecated` for the same security reason. The `googleauth.d.ts` JSDoc recommends a credential-type-specific constructor such as `JWT` when you know you are loading a service account.
+- In 11.4.1 the `GoogleAuth` options `keyFilename`, `keyFile`, `credentials` and the methods `fromJSON` / `fromStream` are `@deprecated` for the same security reason. The `googleauth.d.ts` JSDoc recommends a credential-type-specific constructor such as `JWT` when you know you are loading a service account.
 - Do not commit key files or put the `CREDS` value in source control or logs. Never print `keys.private_key`, access tokens or request headers.
 - The README example prints `res.data` (API response body, not a credential).
 - Dropped: the README's `$ export CREDS='{ ... "private_key": "your-private-key", ... }'` block. It types the private key inline on the command line, which stores it in shell history, and it starts with a `$ ` prompt that the shell would run as a command. The field list above is taken from that block.
 - Fragments: both `js` blocks use top-level `await`.
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/README.md (retrieved 2026-11-16; pinned at tag google-auth-library-v11.3.4, Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/src/auth/googleauth.ts (pinned at tag google-auth-library-v11.3.4)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/README.md (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/src/auth/googleauth.ts (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/src/auth/jwtclient.ts (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1)
 
 ## Related
 

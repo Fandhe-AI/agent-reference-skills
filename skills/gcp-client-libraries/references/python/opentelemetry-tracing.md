@@ -110,7 +110,7 @@ def get_secret_version_with_tracing(
 - Fragment: `my_tracer_provider` is a placeholder for an existing `TracerProvider` (as in the source).
 - `ClientOptions.tracer_provider` is documented in `client-options.md`. The sample prints only the secret version resource name and state.
 - Exporter setup for Cloud Trace is on other docs pages (Set up Python with OpenTelemetry); not covered here.
-- Applies to `google-api-core` 2.44.0 and `google-cloud-secret-manager` 2.32.0.
+- Applies to `google-api-core` 2.46.2 and `google-cloud-secret-manager` 2.34.0.
 - Source: https://docs.cloud.google.com/python/docs/observability (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
