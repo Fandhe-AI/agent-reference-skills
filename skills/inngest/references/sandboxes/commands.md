@@ -115,7 +115,7 @@ await sb.$`npm login --token ${token}`;                       // token is in the
 - Each command is one trace row tagged `[$]` and named after the command. `env` values are redacted from the trace, but the command text and step ID are not; pass secrets in `env` rather than interpolating them into the command.
 - `group` comes from the function's arguments. `$` is also on the Sandbox from `step.sandbox.create()`.
 - The `sb.$` / `sb.$.sh` helper, `exitCodes`, and `getCommandError(err)` are covered by this page's source. Command shims (`tool.shim()`) are described in the Tools page.
-- inngest@4.28.0 preserves a configured step `id` when options calls are chained on `sandbox.$`. Source: https://github.com/inngest/inngest-js/releases/tag/inngest%404.28.0 (retrieved 2026-12-24; the official page does not mention this).
+- inngest@4.28.0 preserves a configured step `id` across chained options calls on `sandbox.$` unless a later call overrides it (confirmed in `components/sandbox/dollar.js` of npm `inngest` 4.28.1). Source: https://github.com/inngest/inngest-js/releases/tag/inngest%404.28.0 (retrieved 2026-12-24; the official page does not mention this).
 - Source: https://www.inngest.com/docs-markdown/sandboxes/features/commands (retrieved 2026-12-24)
 
 ## Related

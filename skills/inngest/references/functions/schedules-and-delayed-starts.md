@@ -1,4 +1,4 @@
-# Schedules and Delayed Starts
+# Cron, schedules, and delayed starts
 
 Schedule recurring or future work without keeping an app timer running. Inngest stores the schedule or delay and starts the function when due; it works on serverless hosts and survives restarts and redeploys.
 

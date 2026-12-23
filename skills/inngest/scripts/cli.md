@@ -159,13 +159,7 @@ inngest api --prod --env production get-function-run 01ABC123 | jq .
 
 Inngest Cloud 専用（Dev Server 不可）で `--prod` が必要。作成には `webhooks:write:create`、更新には `webhooks:write:update` の権限を使う。
 
-Adapted (not in the official docs): 公式はコマンド名の表と `update-webhook` の例を示す。表の引数に `--prod --env production` を付け、`<name>` と `<js>` を具体例に置き換えた
-
-```sh
-inngest api --prod --env production create-webhook --name "stripe" \
-  --transform 'function transform(evt) { return { name: `stripe/${evt.type}`, data: evt }; }'
-inngest api --prod --env production get-webhooks
-```
+作成は `inngest api create-webhook`（`--name <name> --transform '<js>'`）、一覧は `inngest api get-webhooks`、更新は `inngest api update-webhook <id>`。
 
 > **警告**: 次のコマンドは本番の transform を置き換える。
 

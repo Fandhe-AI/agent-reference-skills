@@ -29,6 +29,7 @@ Add metadata without creating an extra step, from inside `step.run()` (batched w
 ```ts
 const user = await step.run("fetch-user", async () => {
   const user = await fetchUser(event.data.userId);
+  // Batched with the step output, no additional step created
   await inngest.metadata.set({ company: user.company });
   return user;
 });
@@ -40,19 +41,48 @@ Batch several writes in one memoized step with `.do()`:
 await step.metadata("update-all-statuses").do(async (builder) => {
   await builder.set({ phase: "started", initiator: "system" }, "workflow");
   await builder.set({ estimatedDuration: 30 }, "timing");
+  await builder.set({ region: "us-east-1" }, "infra");
 });
 ```
 
 Scope to a run, step, or extended trace span, or write to a different run:
 
 ```ts
-await step.metadata("run-status").run().set({ priority: "high" });
-await step.metadata("step-annotation").step("process-data").set({ recordsProcessed: 1500 });
-await step.metadata("span-details").span(spanId).set({ externalCallDuration: 230 });
-await step.metadata("record-score").run(event.data.runId).set({ qualityScore: score.quality });
+// Explicitly scope to the current run (same as default)
+await step.metadata("run-status").run().set({
+  priority: "high",
+});
 
-// From outside a function
-await inngest.metadata.run(runId).set({ approvedBy: "admin@example.com" });
+// Scope to a specific step by its ID
+await step.metadata("step-annotation").step("process-data").set({
+  recordsProcessed: 1500,
+});
+
+// Scope to an extended trace span
+await step.metadata("span-details").span(spanId).set({
+  externalCallDuration: 230,
+});
+```
+
+Write to a different run from a separate function:
+
+```ts
+await step.metadata("record-score")
+  .run(event.data.runId)
+  .set({
+    qualityScore: score.quality,
+    relevanceScore: score.relevance,
+    evaluatedAt: Date.now(),
+  });
+```
+
+From outside a function:
+
+```ts
+await inngest.metadata.run(runId).set({
+  approvedBy: "admin@example.com",
+  approvalTimestamp: Date.now(),
+});
 ```
 
 ### Writes replace values by kind
@@ -132,7 +162,7 @@ Size limits (enforced server-side):
 - TypeScript SDK only; Python and Go support is planned but not yet available.
 - Automatic extraction of AI metadata from OpenTelemetry spans is on by default; set `aiMetadata: false` on the Inngest client to opt out.
 - Imported from `inngest/experimental` (v4 reference).
-- Source: https://www.inngest.com/docs-markdown/reference/typescript/v4/functions/metadata (retrieved 2026-12-24).
+- Source: https://www.inngest.com/docs-markdown/durable-execution/primitives/metadata and https://www.inngest.com/docs-markdown/reference/typescript/v4/functions/metadata (retrieved 2026-12-24).
 
 ### `.update()` (deprecated)
 

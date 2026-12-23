@@ -1,12 +1,7 @@
 ---
 name: inngest
 description: >
-  Inngest イベント駆動 Durable Execution。バックグラウンドジョブ、長時間ワークフロー。
-  createFunction,step.run,step.sleep,step.waitForEvent,step.invoke,
-  step.sendEvent,step.subscribe,step.ai.infer,inngest.send,serve,checkpointing,CLI。
-  concurrency,throttle,debounce,rate-limit,batching,idempotency,singleton。
-  Realtime(channels,topics,useRealtime)、Sandbox(step.sandbox)、Agents、compute、Agent Evals、MCP。
-  Next.js,Hono,Cloudflare Workers
+  Inngestイベント駆動Durable Execution。バックグラウンドジョブ、長時間ワークフロー。createFunction,step.run,step.sleep,step.waitForEvent,step.invoke,step.sendEvent,step.subscribe,step.ai.infer,inngest.send,serve,checkpointing,Inngest CLI。concurrency,throttle,debounce,rate-limit,batching,idempotency,singleton。Realtime(channels,topics,useRealtime)、Sandbox/step.sandbox、Agents、compute、Agent Evals、MCP。Next.js,Hono,Cloudflare Workers
 user-invocable: false
 ---
 
