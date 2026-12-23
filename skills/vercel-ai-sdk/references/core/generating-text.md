@@ -232,7 +232,9 @@ For `streamText`, citations are available on `text-end` events (associated with 
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/generating-text (ai@7.1.19, retrieved 2026-12-24); `steering-message` was added to the stream part types listed for `onChunk`.
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/generating-text (ai@7.1.19, retrieved 2026-12-24)
+- ai@7.0.173: `steering-message` was added to the stream part types listed for `onChunk`.
+- ai@7.1.19: `reset-step` was added to the stream part types listed for `onChunk`.
 - `streamText` immediately starts streaming and suppresses errors to prevent server crashes. Use the `onError` callback to log errors.
 - `result.textStream` is both a `ReadableStream` and an `AsyncIterable`.
 - `streamText` uses backpressure and only generates tokens as they are requested. You need to consume the stream in order for it to finish.

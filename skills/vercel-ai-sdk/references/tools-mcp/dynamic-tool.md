@@ -64,6 +64,7 @@ onStepEnd: ({ toolCalls, toolResults }) => {
   }
 },
 ```
+
 - Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/dynamic-tool (ai@7.1.19, retrieved 2026-12-24)
 
 ## Related

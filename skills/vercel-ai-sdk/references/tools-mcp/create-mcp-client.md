@@ -108,7 +108,8 @@ Returned `MCPClient`:
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/create-mcp-client (ai@7.1.19, retrieved 2026-12-24): `experimental_listPrompts` / `experimental_getPrompt` are now `listPrompts` / `getPrompt` (no longer experimental); the stdio transport is `StdioMCPTransport`.
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/create-mcp-client (ai@7.1.19, retrieved 2026-12-24)
+- ai@7.0.173: `experimental_listPrompts` / `experimental_getPrompt` are now `listPrompts` / `getPrompt` (no longer experimental); the stdio transport is `StdioMCPTransport`.
 - The upstream example passes `command: 'node server.js'`; corrected here to `command: 'node'` + `args: ['server.js']` because `command` is the executable and arguments go in `args`.
 - Distinct from other skills: this is the MCP **client** of the AI SDK. The Claude API MCP connector is covered by anthropic-api-tools-mcp, MCP in Claude Code by anthropic-claude-code-extend, MCP consumption in the Agents SDK by openai-agents, and publishing MCP servers for ChatGPT apps by openai-apps-sdk.
 - Request cancellation and progress: requests accept `RequestOptions` (`signal`, `timeout`, `maxTotalTimeout`, `onProgress`, `resetTimeoutOnProgress`). `onProgress` attaches a unique `_meta.progressToken` and routes matching `notifications/progress` updates until the request settles; `resetTimeoutOnProgress: true` resets `timeout` on each, while `maxTotalTimeout` stays a hard upper bound. On Streamable HTTP, abort or timeout cancels the HTTP request and closes any SSE response stream; on stdio and legacy SSE the client sends a best-effort `notifications/cancelled`. Late responses for a cancelled request ID are ignored.

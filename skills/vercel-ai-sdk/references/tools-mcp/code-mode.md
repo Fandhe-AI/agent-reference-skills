@@ -108,7 +108,8 @@ setMaxWorkers(4); // process-wide cap on concurrent workers
 ## Notes
 
 - In both discovery modes, each capability catalog is limited to 98,304 UTF-16 code units (`string.length`). Tool names and signatures take priority over descriptions and call examples; large schemas can use TypeScript aliases; a type that still cannot fit is shown as `unknown`; if even names and minimal signatures exceed the limit, the catalog says it omitted tools. For large tool sets, consider deferring tools.
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/code-mode (ai@7.1.19, retrieved 2026-12-24): added the `cpuTimeoutMs` execution limit.
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/code-mode (ai@7.1.19, retrieved 2026-12-24)
+- ai@7.0.173: added the `cpuTimeoutMs` execution limit.
 - Experimental: APIs may change. Requires Node.js 22 or newer; not available in browser or edge runtimes.
 - Generated programs support JavaScript and type-stripped TypeScript (no type checking), top-level `await` / `return`, `Promise.all`, `JSON.parse` / `JSON.stringify`, `console.log` / `info` / `debug` / `error`. Tool calls are async and must be awaited; returning with detached calls fails the invocation. Inputs/outputs cross the sandbox boundary as JSON.
 - Tool approval is not integrated: do not expose approval-requiring tools to code mode; a nested tool that requires approval is rejected rather than executed.
