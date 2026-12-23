@@ -138,36 +138,36 @@ Column keys: **H/N** = Gemini Helium, 4 Hydrogen, 4 Neon; **A/C** = Gemini 4 Arg
 
 | Model (released, stage) | Gemini Developer API | Agent Platform Gemini API |
 | --- | --- | --- |
-| `gemini-helium` S (Dec 18, 2026, Stable) | Shutdown --- | Shutdown --- |
-| `gemini-4-hydrogen` S (Nov 12, 2026, Stable) | Shutdown --- | Shutdown --- |
-| `gemini-4-neon` B S (Nov 18, 2026, Stable) | Shutdown --- | Shutdown --- |
-| `gemini-4-carbon` B S (Nov 10, 2026, Stable) | Shutdown --- | Shutdown --- |
-| `gemini-4-argon` B (Oct 13, 2026, Stable) | Shutdown --- | Shutdown --- |
-| `gemini-3.8-flash` (Sep 2, 2026, Stable) | Shutdown --- | Shutdown --- |
+| `gemini-helium` S (Dec 18, 2026, Stable) | No shutdown date announced | No shutdown date announced |
+| `gemini-4-hydrogen` S (Nov 12, 2026, Stable) | No shutdown date announced | No shutdown date announced |
+| `gemini-4-neon` B S (Nov 18, 2026, Stable) | No shutdown date announced | No shutdown date announced |
+| `gemini-4-carbon` B S (Nov 10, 2026, Stable) | No shutdown date announced | No shutdown date announced |
+| `gemini-4-argon` B (Oct 13, 2026, Stable) | No shutdown date announced | No shutdown date announced |
+| `gemini-3.8-flash` (Sep 2, 2026, Stable) | No shutdown date announced | No shutdown date announced |
 | `gemini-3.7-flash` S (Aug 13, 2026, Stable) | Requests routed to `gemini-3.8-flash`; replacement `gemini-3.8-flash` | Shutdown January 28, 2027; replacement `gemini-3.8-flash` |
-| `gemini-3.6-flash` S (Jul 21, 2026, Stable) | Shutdown ---; replacement `gemini-3.8-flash` | Shutdown November 19, 2026; replacement `gemini-3.8-flash` |
-| `gemini-3.5-flash` (May 19, 2026, Stable) | Requests routed to `gemini-3.6-flash`; replacement `gemini-3.8-flash` | Shutdown ---; replacement `gemini-3.8-flash` |
-| `gemini-3.5-flash-lite` (Jul 21, 2026, Stable) | Shutdown --- | Shutdown --- |
-| `gemini-3.1-flash-lite` (May 7, 2026, Stable) | Shutdown ---; replacement `gemini-3.5-flash-lite` | Shutdown ---; replacement `gemini-3.5-flash-lite` |
-| `gemini-3.1-pro-preview` (Feb 19, 2026, **Preview**) | Shutdown ---; replacement `gemini-4-hydrogen` | Shutdown ---; replacement `gemini-4-hydrogen` |
+| `gemini-3.6-flash` S (Jul 21, 2026, Stable) | No shutdown date announced; replacement `gemini-3.8-flash` | Shutdown November 19, 2026; replacement `gemini-3.8-flash` |
+| `gemini-3.5-flash` (May 19, 2026, Stable) | Requests routed to `gemini-3.6-flash`; replacement `gemini-3.8-flash` | No shutdown date announced; replacement `gemini-3.8-flash` |
+| `gemini-3.5-flash-lite` (Jul 21, 2026, Stable) | No shutdown date announced | No shutdown date announced |
+| `gemini-3.1-flash-lite` (May 7, 2026, Stable) | No shutdown date announced; replacement `gemini-3.5-flash-lite` | No shutdown date announced; replacement `gemini-3.5-flash-lite` |
+| `gemini-3.1-pro-preview` (Feb 19, 2026, **Preview**) | No shutdown date announced; replacement `gemini-4-hydrogen` | No shutdown date announced; replacement `gemini-4-hydrogen` |
 | `gemini-2.5-pro` (Jun 17, 2025, Stable) | Requests routed to `gemini-3.8-flash` (starting December 1, 2026); replacement `gemini-3.8-flash` | Shutdown October 20, 2026; replacement `gemini-3.8-flash` |
 | `gemini-2.5-flash` (Jun 17, 2025, Stable) | Requests routed to `gemini-3.5-flash-lite` (starting December 1, 2026); replacement `gemini-3.5-flash-lite` | Shutdown October 20, 2026; replacement `gemini-3.5-flash-lite` |
-| `gemini-2.5-flash-lite` (Jul 22, 2025, Stable) | Shutdown ---; replacement `gemini-3.5-flash-lite` | Shutdown October 20, 2026; replacement `gemini-3.5-flash-lite` |
+| `gemini-2.5-flash-lite` (Jul 22, 2025, Stable) | No shutdown date announced; replacement `gemini-3.5-flash-lite` | Shutdown October 20, 2026; replacement `gemini-3.5-flash-lite` |
 
 ### Available model names: image, TTS, and Live API
 
 | Model (released, stage) | Gemini Developer API | Agent Platform Gemini API |
 | --- | --- | --- |
-| `gemini-nano-banana-3` B S (Dec 8, 2026, Stable) | Shutdown --- | Shutdown --- |
-| `gemini-nano-banana-2.1` B S (Oct 6, 2026, Stable) | Shutdown --- | Shutdown --- |
-| `gemini-3.1-flash-image` B (May 28, 2026, Stable) | Shutdown --- | Shutdown --- |
-| `gemini-3.1-flash-lite-image` B (Jun 30, 2026, Stable) | Shutdown --- | Shutdown --- |
-| `gemini-3-pro-image` B (May 28, 2026, Stable) | Shutdown --- | Shutdown --- |
-| `gemini-3.8-flash-tts` (Sep 23, 2026, Stable) | Shutdown --- | Shutdown --- |
-| `gemini-3.8-flash-lite-tts` (Sep 23, 2026, Stable) | Shutdown --- | Shutdown --- |
+| `gemini-nano-banana-3` B S (Dec 8, 2026, Stable) | No shutdown date announced | No shutdown date announced |
+| `gemini-nano-banana-2.1` B S (Oct 6, 2026, Stable) | No shutdown date announced | No shutdown date announced |
+| `gemini-3.1-flash-image` B (May 28, 2026, Stable) | No shutdown date announced | No shutdown date announced |
+| `gemini-3.1-flash-lite-image` B (Jun 30, 2026, Stable) | No shutdown date announced | No shutdown date announced |
+| `gemini-3-pro-image` B (May 28, 2026, Stable) | No shutdown date announced | No shutdown date announced |
+| `gemini-3.8-flash-tts` (Sep 23, 2026, Stable) | No shutdown date announced | No shutdown date announced |
+| `gemini-3.8-flash-lite-tts` (Sep 23, 2026, Stable) | No shutdown date announced | No shutdown date announced |
 | `gemini-3.1-flash-tts-preview` (Jun 17, 2026, **Preview**) | Shutdown November 17, 2026; replacement `gemini-3.8-flash-tts` or `gemini-3.8-flash-lite-tts` | Shutdown November 17, 2026; replacement `gemini-3.8-flash-tts` or `gemini-3.8-flash-lite-tts` |
-| `gemini-4-live` (Stable) | Released Dec 2, 2026; shutdown --- | **Not supported** |
-| `gemini-3.8-live` (Stable) | Released Sep 15, 2026; shutdown --- | Released Sep 24, 2026; shutdown --- |
+| `gemini-4-live` (Stable) | Released Dec 2, 2026; no shutdown date announced | **Not supported** |
+| `gemini-3.8-live` (Stable) | Released Sep 15, 2026; no shutdown date announced | Released Sep 24, 2026; no shutdown date announced |
 
 ### Previous models: input and output
 
@@ -260,7 +260,7 @@ The official list also repeats the `gemini-3.7-flash`, `gemini-3.6-flash`, `gemi
 
 | Live API model (released, stage) | Gemini Developer API | Agent Platform Gemini API |
 | --- | --- | --- |
-| `gemini-3.1-flash-live-preview` (Mar 26, 2026, **Preview**) | Shutdown ---; replacement `gemini-3.8-live` | Not supported |
+| `gemini-3.1-flash-live-preview` (Mar 26, 2026, **Preview**) | No shutdown date announced; replacement `gemini-3.8-live` | Not supported |
 | `gemini-live-2.5-flash-native-audio` (Dec 12, 2025, Stable) | Not supported | Shutdown December 13, 2026; replacement `gemini-3.8-live` |
 | `gemini-2.5-flash-native-audio-preview-12-2025` (Dec 12, 2025, **Preview**) | Shutdown March 31, 2027; replacement `gemini-3.8-live` | Not supported |
 | `gemini-2.5-flash-native-audio-preview-09-2025` (Sep 18, 2025, **Preview**) | Shutdown March 31, 2027; replacement `gemini-3.8-live` | Not supported |

@@ -167,6 +167,7 @@ A very low `targetTokens` frees room but forgets older turns quickly; a value cl
 - Updating system instructions mid-session (by sending text content with the `system` role) is marked "Not yet supported for Web apps".
 - In `@firebase/ai` 3.2.0, `timeLeft` is in seconds, `resumeSession` throws if the session was not connected with a resumption configuration, and `receive()` supports only one consumer at a time.
 - The `@firebase/ai` 3.2.0 implementation defaults `send`'s `turnComplete` to `true`, although the doc comment in `ai-public.d.ts` says `false`. Pass it explicitly.
+- In the resumption example, the `for await` loop ends when the connection closes (`receive()` in `@firebase/ai` 3.2.0), and the resumption code after it then runs. To resume earlier, leave the loop with `break` when you get a `goingAwayNotice`.
 - `liveModel`, `session`, and `firebaseApp` come from your setup.
 
 ### Manual user activity signals

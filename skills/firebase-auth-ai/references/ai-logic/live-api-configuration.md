@@ -39,6 +39,8 @@ With the Agent Platform Gemini API, the official examples on this page use `new 
 
 Add `inputAudioTranscription`, `outputAudioTranscription`, or both:
 
+Adapted (not in the official docs): adds the missing `break` and moves the comment about other content out of the `else` branch.
+
 ```javascript
 // ...
 
@@ -69,9 +71,9 @@ for await (const message of messages) {
       if (message.outputTranscription) {
         // Handle transcription text of the audio output.
         console.log(`Output transcription: ${message.outputTranscription.text}`);
-      } else {
-      	 // Handle other message types (modelTurn, turnComplete, interruption).
       }
+      // Handle other content (modelTurn, turnComplete, interrupted).
+      break;
     default:
       // Handle other message types (toolCall, toolCallCancellation).
   }
@@ -144,6 +146,7 @@ Configuration of VAD is **not yet supported for Web apps** (see Notes). The offi
 
 - Source: https://firebase.google.com/docs/ai-logic/live-api/configuration (retrieved 2026-12-23)
 - **Preview**: not subject to any SLA or deprecation policy, and could change in backwards-incompatible ways.
+- Adapted: in the official transcription example, `case 'serverContent'` has no `break`, so it falls through to `default`, and other content is handled only when there is no output transcription. One `serverContent` message can carry several of these fields (`LiveServerContent` in `@firebase/ai` 3.2.0).
 - `GEMINI_LIVE_API_MODEL_NAME`, `VOICE_NAME`, `LANGUAGE`, and `data` (base64 audio) are placeholders or values from your app.
 - `gemini-4-live` is not listed for the Agent Platform Gemini API (see [Gemini Live API](./live-api.md)), so the `gemini-4-live`-only voice sources do not apply there.
 - Features not yet supported, such as input media resolution, are listed in [capabilities](./live-api-capabilities.md).

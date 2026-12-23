@@ -59,8 +59,9 @@ if (response?.usageMetadata?.thoughtsTokenCount != null) {
 ### Recommendations to manage costs
 
 - Avoid surprise bills: [monitor costs and usage](./monitoring.md), set up budget alerts, and set up spend caps.
-- With Gemini models (**except Live API models**), [count tokens](./count-tokens.md) with `countTokens` before sending, and read `usageMetadata` in responses. On Agent Platform, [Agent Studio](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/quickstart) also estimates tokens and visualizes text prompt tokenization.
-- Set an appropriate [thinking level](./thinking.md) (except Live API models) and `maxOutputTokens` (except Nano Banana models) in the [model configuration](./model-parameters.md).
+- [Count tokens](./count-tokens.md) with `countTokens` before sending (**not supported for Live API and TTS models**), and read `usageMetadata` in responses (**except Live API models**). On Agent Platform, [Agent Studio](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/quickstart) also estimates tokens and visualizes text prompt tokenization.
+- Set an appropriate [thinking level](./thinking.md) (except Live API and TTS models) and `maxOutputTokens` (except Nano Banana models) in the [model configuration](./model-parameters.md).
+- Corrected: the official pricing page excepts only Live API models from these two recommendations. The official [speech page](./generate-speech.md) says that `countTokens` is not supported, and the official [thinking page](./thinking.md) says that TTS models do not support thinking.
 - [Enable AI monitoring](./monitoring.md) for Firebase console dashboards, including token counts.
 
 ## Related

@@ -36,7 +36,9 @@ npm --prefix functions list firebase-functions
 
 ### Pre-request function
 
-This example guards only Agent Platform requests, rejects blocked topics, and caps output tokens for models whose name does not contain `image`.
+This example guards only Agent Platform requests, rejects blocked topics, and caps output tokens for models other than Nano Banana image models.
+
+Adapted (not in the official docs): the image model check also matches `nano-banana` names.
 
 ```ts
 import { logger } from "firebase-functions";
@@ -77,7 +79,7 @@ export const guardPrompts = beforeGenerateContent((event) => {
   });
 
   // 4. The next step truncates the response, but that will break images.
-  if (event.data.model.includes("image")) return;
+  if (/image|nano-banana/.test(event.data.model)) return;
 
   // 5. Return the WHOLE request, edited. Returning nothing leaves it untouched.
   return {
@@ -182,6 +184,7 @@ firebase functions:delete FUNCTION_NAME
 
 - Request and response objects differ between the two Gemini API providers: check `event.data.api` before casting.
 - Both examples return early unless the provider is Agent Platform, so Gemini Developer API requests pass without the blocked-topic check, the token cap or usage logging. Handle `geminiV1Beta` too if your app uses it.
+- Adapted: the official example skips the token cap only when the model name contains `image`, which misses `gemini-nano-banana-3` and `gemini-nano-banana-2.1` ([models](./models.md)). The latest Nano Banana models do not support `maxOutputTokens`, and it can cause a 400 error ([model parameters](./model-parameters.md)). Update the check when you add image models.
 - The pre-request example checks only text parts of `contents`, by substring.
 - Return the complete modified request. Returning nothing (or `undefined`) leaves it unchanged. Throwing `HttpsError` rejects the request.
 - API reference: [AIBlockingEvent](https://firebase.google.com/docs/reference/functions/2nd-gen/node/firebase-functions.ai.aiblockingevent).

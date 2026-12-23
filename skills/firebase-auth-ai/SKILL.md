@@ -1,7 +1,7 @@
 ---
 name: firebase-auth-ai
 description: >
-  Firebase Auth/App Check/AI Logic（Gemini）。Web/Node Admin SDK。getAI、構造化出力、prompt template、Live API、enforceAppCheck、signInWithPopup、signInWithRedirect、onAuthStateChanged、verifyIdToken・失効、createCustomToken、custom claims、session cookie、blocking functions、beforeUserCreated、TOTP/SMS MFA、電話・メールリンク・パスワード・匿名認証、OIDC/SAML、FirebaseUI、Google/GitHub/Yahoo/Facebookログイン、ユーザー管理・インポート、永続化、service worker
+  Firebase Authentication/App Check/AI Logic（Gemini）。Web/Node Admin SDK。getAI、構造化出力、prompt template、Live API、enforceAppCheck、signInWithPopup、signInWithRedirect、onAuthStateChanged、verifyIdToken・失効、createCustomToken、custom claims、session cookie、blocking functions、beforeUserCreated、TOTP/SMS MFA、電話・メールリンク・パスワード・匿名認証、OIDC/SAML、FirebaseUI、Google/GitHub/Yahoo/Facebookログイン、ユーザー管理・インポート、永続化、service worker
 user-invocable: false
 ---
 
