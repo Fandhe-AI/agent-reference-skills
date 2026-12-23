@@ -19,6 +19,11 @@ Tailscale Serve (tailnet-only HTTPS):
 ```bash
 tailscale serve status                  # check existing port-443 routes first
 tailscale serve --bg 9120               # prints https://<machine>.<tailnet>.ts.net/ -> http://127.0.0.1:9120
+hermes auth add nous                    # if not already logged into Nous Portal
+hermes webapp register --public-url https://<machine>.<tailnet>.ts.net
+hermes webapp --host 127.0.0.1 --port 9120 --no-open
+hermes gateway restart --detach         # reload public_url & OAuth registration if 9120 was already running
+hermes webapp --status                  # confirm: Serving at ...
 ```
 
 Direct LAN with Nous Portal (local network only; only if you cannot run a tunnel or TLS proxy, and never port-forward `9120`):
@@ -29,7 +34,7 @@ hermes webapp register --lan
 hermes webapp --host 0.0.0.0
 ```
 
-Username and password (discouraged; last resort on an isolated or offline LAN where OAuth/OIDC is unavailable, never on an internet-facing host):
+Username and password (discouraged; last resort on an isolated or offline LAN where OAuth/OIDC is unavailable, never on an internet-facing host; `0.0.0.0` serves plain HTTP, so traffic is not protected in transit):
 
 ```bash
 hermes webapp password --username admin
