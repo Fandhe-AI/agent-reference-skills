@@ -20,7 +20,7 @@ CLI 操作・設定カスタマイズ・機能活用・デプロイ時に参照�
 
 **未追従 / 据え置き**: v1.0.3 で全ページを公式と照合し、`Source:` を v1.0.3 の pin（取得 2026-12-13）に揃えた（v1.0.2 → v1.0.3 で公式に差分のあるページを引く 53 ファイルの更新は #2874、差分の無いページの pin 更新は #2873。どちらも main にマージ済み。`grep -rn "v1.0.3, retrieved 2026-12-13" references samples scripts` で確認できる）。v1.0.2 への追従は #2680〜#2682。例外: `guides/mcp-guide.md`・`guides/voice-mode-guide.md`・`reference/skills-hub.md` は `Source:` 行を持たないため pin で版を確かめられない。3 ページとも本文は v1.0.3 と照合済み（`voice-mode-guide.md` は公式 `guides/use-voice-mode-with-hermes` の v1.0.3 の差分〔設定例の `concise_responses`〕を #2874 で反映、他の 2 ページは公式側に v1.0.3 の差分なし）。feishu / wecom / weixin / wecom-callback / dingtalk / qqbot は v1.0.0 で plugin へ移った案内ページで、本文の設定詳細は v0.23.1 の core docs 由来のまま。`scripts/` の一部と `samples/docker-terminal.md` に v0.22.2 時点の注記が残る（コマンド・設定に影響しないことのみ確認、未再取得）。v1.0.2・v1.0.3 で公式の新規・削除ページは無い（v1.0.2 は `.md` → `.mdx` の改名 7 件のみで URL は不変、v1.0.3 は google-workspace のカタログページが `user-guide/skills/bundled/` から `optional/` へ移っただけ。google-workspace スキルは v1.0.3 で optional になった）。v1.0.0 の新設ページ: `user-guide/backup-and-transfer.md`（`hermes cloud` / Hermes Cloud）、`features/webapp-auth.md`、`features/execution-on-this-computer.md`、`integrations/nemo-relay.md`、`architecture/gateway-ssh-clients.md`。`features/web-dashboard.md` は非推奨で Webapp / Hermes Desktop に置き換え。Packaging & Releases 系 developer-guide ページ（contributing / stable-releases / shared-bundle-builds / relay-shared-metrics 等）と、スキルごとのカタログページ（`user-guide/skills/bundled/**`・`optional/**`）は未収録。
 
-**v1.0.8 は一部のみ追従**（2026-12-23）: `hermes cloud` / Backup & Transfer、cron（ツール名 `cronjob_manage`、`[SILENT]` の扱い、notepad、jitter）、dashboard 移行のコマンド、同梱スキル名の例（`github` / `requesting-code-review`）を更新した。他の差分は v1.0.3 のままで反映していない。
+**v1.0.8 は一部のみ追従**（2026-12-23）: `hermes cloud` / Backup & Transfer、cron（ツール名 `cronjob_manage`、`[SILENT]` の扱い、notepad、jitter）、dashboard 移行のコマンド、同梱スキル名の例（`github` / `requesting-code-review`）を更新した。CLI コマンドの表も更新し、v1.0.8 新設の mobile / advanced-settings / memory-explained / first-week / desktop-rig の 5 ページを追加した。他の差分は v1.0.3 のままで反映していない（新設の relay 系 developer-guide は未収録）。
 
 ## ディレクトリ構成
 
@@ -30,6 +30,8 @@ skills/hermes-agent/
   references/
     getting-started/
       README.md
+      memory-explained.md
+      first-week.md
       installation.md
       quickstart.md
       learning-path.md
@@ -54,6 +56,7 @@ skills/hermes-agent/
       remote-config.md
     user-guide/
       README.md
+      mobile.md
       desktop.md
       multi-connection-desktop.md
       bot-mode.md
@@ -256,6 +259,7 @@ skills/hermes-agent/
       trajectory-format.md
     developer-guide/
       README.md
+      desktop-rig.md
       plugins.md
       plugins-application-declarations.md
       plugins-catalog-submission.md
@@ -284,6 +288,7 @@ skills/hermes-agent/
       secret-source-plugin.md
     reference/
       README.md
+      advanced-settings.md
       faq.md
       skills-hub.md
       environment-variables.md
@@ -336,18 +341,18 @@ skills/hermes-agent/
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
-| インストール、クイックスタート、学習パス、Nix / Termux、更新、サポート対象プラットフォーム階層、公式ドメイン・フィッシング対策 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| インストール、クイックスタート、学習パス、Nix / Termux、更新、サポート対象プラットフォーム階層、公式ドメイン・フィッシング対策、初週の使い方、メモリーの平易な解説 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | CLI 起動オプション、TUI、スラッシュコマンド、profile コマンド、全 CLI コマンドリファレンス | cli | [references/cli/README.md](references/cli/README.md) |
 | config.yaml 設定、Terminal Backend (Docker/SSH/Modal 等)、モデル設定、managed scope、Remote Config、TTS/STT、Compression | configuration | [references/configuration/README.md](references/configuration/README.md) |
-| Hermes Desktop / Webapp、Backup & Transfer（`hermes cloud` / Hermes Cloud）、Bot Mode、Profiles、Sessions、Docker、Git worktrees、Local Models、Windows、OpenClaw / Claude Code / Codex / Cursor からの移行 (agent-importers, import-agent) | user-guide | [references/user-guide/README.md](references/user-guide/README.md) |
+| Hermes Desktop / Webapp、Backup & Transfer（`hermes cloud` / Hermes Cloud）、Bot Mode、Profiles、Sessions、Docker、Git worktrees、Local Models、Windows、OpenClaw / Claude Code / Codex / Cursor からの移行 (agent-importers, import-agent)、Hermes Mobile | user-guide | [references/user-guide/README.md](references/user-guide/README.md) |
 | Tools & Toolsets、Memory、Skills、MCP、Voice Mode、Plugin Catalog、Browser、Computer Use、Agent Screen、Execution on This Computer、Webapp Authentication、Web Dashboard（非推奨）、Personality | features | [references/features/README.md](references/features/README.md) |
 | Cron、Delegation、Kanban、Goals、Hooks、Loops、Heartbeat、Batch、Code Execution | automation | [references/automation/README.md](references/automation/README.md) |
 | Messaging Gateway、各プラットフォーム個別ページ (Telegram / Discord / Slack / WhatsApp / Teams / IRC 等)、サービス管理 | messaging | [references/messaging/README.md](references/messaging/README.md) |
 | セキュリティモデル、Dangerous Command Approval、egress proxy、secrets (Bitwarden / 1Password)、Container Isolation | security | [references/security/README.md](references/security/README.md) |
 | MCP 実践ガイド、Voice Mode、Bedrock / Azure / Gemini / Vertex、OAuth、cron 運用、Tips | guides | [references/guides/README.md](references/guides/README.md) |
 | agent loop、prompt assembly、compression、gateway / session storage / provider runtime、Config Backend、gateway local sessions / classic CLI / command parity / SSH clients 内部 | architecture | [references/architecture/README.md](references/architecture/README.md) |
-| plugin 開発、provider / tool / platform adapter 追加、Desktop Plugin SDK、Subagent Lifecycle API、Public Plugin API、browser vault / delegation provider プラグイン、skill 作成 | developer-guide | [references/developer-guide/README.md](references/developer-guide/README.md) |
-| FAQ、env vars、tools / toolsets、MCP config、model catalog、skills catalog、package management | reference | [references/reference/README.md](references/reference/README.md) |
+| plugin 開発、provider / tool / platform adapter 追加、Desktop Plugin SDK、Subagent Lifecycle API、Public Plugin API、browser vault / delegation provider プラグイン、skill 作成、Desktop Rig | developer-guide | [references/developer-guide/README.md](references/developer-guide/README.md) |
+| FAQ、env vars、tools / toolsets、MCP config、model catalog、skills catalog、package management、advanced settings（既定値一覧） | reference | [references/reference/README.md](references/reference/README.md) |
 | Nous Portal、プロバイダー、provider routing、fallback、credential pools、ACP、API server、NeMo Relay（トレース出力） | integrations | [references/integrations/README.md](references/integrations/README.md) |
 | 典型的な使い方を知りたい（チャット、MCP、音声、Docker、cron、webhook、Python library、移行等） | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンド・ゲートウェイ起動・認証・Cron 等を実行したい | scripts | [scripts/README.md](scripts/README.md) |

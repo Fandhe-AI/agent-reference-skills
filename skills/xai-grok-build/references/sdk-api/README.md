@@ -34,3 +34,4 @@
 | Deeplinks | `cursor://` deeplinks that pre-fill prompts, commands, and rules for the user to review | [reference-deeplinks.md](./reference-deeplinks.md) |
 | Ignore File (.cursorignore) | `.cursorignore` syntax and which directories and files Grok Build can access | [reference-ignore-file.md](./reference-ignore-file.md) |
 | Agents Window Keyboard Shortcuts | Keyboard shortcuts in the Agents Window | [reference-keyboard-shortcuts.md](./reference-keyboard-shortcuts.md) |
+| Background commands | Background commands in the Grok Build SDK | [background-commands.md](./background-commands.md) |

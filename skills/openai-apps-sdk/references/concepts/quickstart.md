@@ -16,7 +16,8 @@ Connect your MCP server (Add custom MCP server):
 Test the plugin:
 1. Open your personal plugins (chatgpt.com/plugins?view=personal); the plugin appears there.
 2. Open the plugin, select the plus button to install it.
-3. On the ChatGPT homepage, switch from Chat to Work, start a new Work chat.
+3. On the ChatGPT homepage, start a chat with access to plugins
+   (if you see separate Chat and Work options, select Work).
 4. Type @ and select the plugin to invoke it directly.
 5. Ask it to roll one 20-sided die; confirm it calls roll_dice once with sides = 20
    and returns one value from 1 through 20.

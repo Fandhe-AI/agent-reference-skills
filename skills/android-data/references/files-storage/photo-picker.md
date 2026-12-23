@@ -35,9 +35,11 @@ pickMultipleMedia.launch(PickVisualMediaRequest(PickVisualMedia.ImageAndVideo))
 
 - Native availability: Android 11+ (API level 30+) with Modular System Components; backported to Android 4.4+ (API level 19+) via Google Play services.
 - If the photo picker is unavailable, the contract automatically falls back to `ACTION_OPEN_DOCUMENT`.
-- Requires `androidx.activity` v1.7.0+ (v1.11.0-alpha01+ for HDR transcoding support).
+- Requires `androidx.activity` v1.7.0+ for the basic contracts. For ordered selection, accent color, default tab, and HDR transcoding, use `androidx.activity` 1.13.0 or higher (stable 1.13.1).
+- `androidx.photopicker:photopicker-activity:1.0.0-beta01` (beta; package `androidx.photopicker.activity`) is what the current guide uses for the full feature set, including selection constraints, highlighting, aspect ratio customization, and opt-in location metadata (`PickVisualMediaRequest.Builder.setLocationMetadataAccessRequested(true)`, API 37.1, or API 33 with SDK Extensions 23). There is no stable release.
 - Persist access to a returned `Uri` with `contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)`; capped at 5,000 media grants per app.
 - No `READ_MEDIA_IMAGES` / `READ_MEDIA_VIDEO` permission is required since access is scoped to user-selected items.
+- Source: https://developer.android.com/training/data-storage/shared/photo-picker/standard (retrieved 2026-12-23)
 
 ## Related
 

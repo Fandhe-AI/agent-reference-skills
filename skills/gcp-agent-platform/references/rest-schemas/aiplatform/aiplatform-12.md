@@ -270,6 +270,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Version: v1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
+### `GoogleCloudAiplatformV1SearchAgentsResponse`
+
+- Response message for AgentService.SearchAgents.
+- Version: v1
+
 ### `GoogleCloudAiplatformV1SearchDataItemsResponse`
 
 - Response message for DatasetService.SearchDataItems.
@@ -453,6 +458,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1SpeechMetadata`
 
 - Structured Metadata Sub-Message for Part
+- Version: v1
+
+### `GoogleCloudAiplatformV1SpreadsheetMetadata`
+
+- Metadata describes the input spreadsheet content. Set this in `Part.spreadsheet_metadata` or `FunctionResponsePart.spreadsheet_metadata` when `inline_data` or `file_data` contains a spreadsheet to configure static spreadsheet preprocessing.
 - Version: v1
 
 ### `GoogleCloudAiplatformV1StartNotebookRuntimeOperationMetadata`
@@ -1202,6 +1212,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `multiLabel` | boolean | Whether or not the classification label is multi_label. |
 
+### `GoogleCloudAiplatformV1SearchAgentsResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `agents` | `array<GoogleCloudAiplatformV1Agent>` | The agents matching the request. |
+| `nextPageToken` | string | A token to retrieve the next page of results. |
+
 ### `GoogleCloudAiplatformV1SearchDataItemsResponse` fields
 
 | Field | Type | Description |
@@ -1353,7 +1370,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `description` | string | Optional. The description of the ServingProfile. |
 | `displayName` | string | Required. The display name of the ServingProfile. The name can be up to 128 characters long and can consist of any UTF-8 characters. |
 | `name` | string | Identifier. The resource name of the ServingProfile. |
-| `scope` | string enum | Required. The specific API this ServingProfile applies to. Values: `SERVING_PROFILE_SCOPE_UNSPECIFIED`, `GEMINI_LIVE`, `INTERACTIONS_API`, `RESPONSE_API`. |
+| `scope` | string enum | Required. The specific API this ServingProfile applies to. Values: `SERVING_PROFILE_SCOPE_UNSPECIFIED`, `GEMINI_LIVE`, `INTERACTIONS_API`, `RESPONSE_API`, `VOICES_API`. |
 | `updateTime` | string (google-datetime) | Output only. Timestamp when the ServingProfile was last updated. |
 
 ### `GoogleCloudAiplatformV1ServingProfileCmekConfig` fields
@@ -1502,6 +1519,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `languageCode` | string | Optional. The language code (ISO 639-1) for the speech synthesis. |
 | `multiSpeakerVoiceConfig` | GoogleCloudAiplatformV1MultiSpeakerVoiceConfig | The configuration for a multi-speaker text-to-speech request. This field is mutually exclusive with `voice_config`. |
+| `textNormalization` | string enum | Optional. Controls text normalization before speech synthesis. Values: `TEXT_NORMALIZATION_UNSPECIFIED`, `AUTO`, `ENABLED`, `DISABLED`. `TEXT_NORMALIZATION_UNSPECIFIED` defaults to `AUTO`. |
 | `voiceConfig` | GoogleCloudAiplatformV1VoiceConfig | The configuration for the voice to use. |
 
 ### `GoogleCloudAiplatformV1SpeechMetadata` fields
@@ -1510,6 +1528,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `speaker` | string | Optional. Identifies which speaker is speaking this turn. |
 | `style` | string | Optional. Natural language description of the vocal style (e.g., "cheerful"). |
+
+### `GoogleCloudAiplatformV1SpreadsheetMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `contentLayers` | `array<string enum>` | Optional. Content layers to return. If empty, defaults to \[DATA, FORMULAS\] when SpreadsheetMetadata is set. Values: `CONTENT_LAYER_UNSPECIFIED`, `DATA`, `FORMULAS`, `VISUAL`. |
+| `sheetIndex` | integer (int32) | Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all sheets are extracted. |
+| `visibleCells` | string | Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full occupied area of the sheet is used. |
 
 ### `GoogleCloudAiplatformV1StartNotebookRuntimeOperationMetadata` fields
 
@@ -1967,7 +1993,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GoogleCloudAiplatformV1SupervisedTuningDataStats.totalBillableCharacterCount` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
