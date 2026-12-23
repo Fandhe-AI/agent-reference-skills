@@ -117,10 +117,6 @@ type Issue<A extends number, B extends A> =
 //   'B' is only assignable to the non-distributed 'A', but 'A' has been distributed here.
 ```
 
-### Error reporting under `--skipLibCheck`
-
-Conflicting declarations now consistently error in all contributing sites, so some projects with errors previously fully silenced by `--skipLibCheck` now see declaration conflict errors in non-`.d.ts` files. Source: https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/CHANGES.md (retrieved 2026-12-23).
-
 ## Related
 
 - [TypeScript 7.1 API](./typescript-7-1-api.md)
