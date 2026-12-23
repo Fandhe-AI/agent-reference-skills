@@ -33,7 +33,7 @@ let de = Locale(identifier: "de-DE")
 | `calendar` | `Calendar` | Calendar for this locale |
 | `timeZone` | `TimeZone?` | Time zone if defined by locale |
 | `language` | `Locale.Language` | Language properties |
-| `currency` | `Locale.Currency?` | Currency system |
+| `currency` | `Locale.Currency?` | Currency system. Available iOS 16.0+, macOS 13.0+, tvOS 16.0+, watchOS 9.0+, visionOS 1.0+ |
 | `measurementSystem` | `Locale.MeasurementSystem` | Metric vs. US |
 | `hourCycle` | `Locale.HourCycle` | 12h vs. 24h |
 | `firstDayOfWeek` | `Locale.Weekday` | First day of week |
