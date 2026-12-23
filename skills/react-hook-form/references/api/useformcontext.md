@@ -54,6 +54,7 @@ Supports a third generic since 7.44.0: `useFormContext<TFieldValues, TContext, T
 export const useProfileForm = () => useFormContext<ProfileFormValues>()
 ```
 
+- Documentation `7126dbe` marks [`useLens`](./uselens.md) (mentioned under Tips) as deprecated.
 - Source: https://react-hook-form.com/docs/useformcontext (documentation master c0511c9, fetched 2026-11-14)
 
 ### Tips

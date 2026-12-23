@@ -19,15 +19,20 @@ npx create-react-router@latest --template remix-run/react-router-templates/unsta
 
 ### RSC Framework Mode
 
-Uses a dedicated Vite plugin, `unstable_reactRouterRSC`, with a peer dependency on `@vitejs/plugin-rsc` (must be placed **after** `reactRouterRSC()`):
+Uses a dedicated Vite plugin, `unstable_reactRouterRSC`, with a peer dependency on `@vitejs/plugin-rsc` (must be placed **after** `reactRouterRSC()`). Unlike the non-RSC React Router Vite plugin, the RSC plugin doesn't include React Fast Refresh, so you also need `@vitejs/plugin-react`:
 
-```ts
-// vite.config.ts
+```tsx filename=vite.config.ts
+import { defineConfig } from "vite";
 import { unstable_reactRouterRSC as reactRouterRSC } from "@react-router/dev/vite";
+import react from "@vitejs/plugin-react";
 import rsc from "@vitejs/plugin-rsc";
 
-export default defineConfig({ plugins: [reactRouterRSC(), rsc()] });
+export default defineConfig({
+  plugins: [reactRouterRSC(), react(), rsc()],
+});
 ```
+
+Editing a route component or client component updates it in place and keeps its state (HMR). Editing a route module that also exports something other than components to the client, such as `meta`, `shouldRevalidate` or `clientLoader`, reloads the page instead.
 
 Loaders/actions can return React elements directly:
 
@@ -142,6 +147,49 @@ export async function updateFavorite(formData: FormData) {
 }
 ```
 
+#### Middleware and revalidation
+
+Calling a Server Function sends a `POST` to the current URL. React Router matches that URL and runs the server `middleware` of the matched routes, from the root route to the leaf route, and calls the Server Function where the route handlers would run, inside the leaf route's `next()`. In the same request, it then runs the matched loaders and renders the route's Server Components, so the result and the updated UI come back in a single response.
+
+Values middleware provides through `AsyncLocalStorage` before calling `next()` are available to the Server Function too. `clientMiddleware` doesn't run for Server Function calls. When middleware returns or throws before calling `next()`, or the URL matches no route, React Router responds without calling the Server Function.
+
+#### Setting Response Headers and Status
+
+Server functions don't return a `Response`, so use [`unstable_responseHeaders()`](../rsc/responseHeaders.md) to set response headers such as cookies. The headers are sent with the response that includes the revalidated UI, so no redirect is needed.
+
+```tsx
+"use server";
+
+import { unstable_responseHeaders } from "react-router";
+import { themeCookie } from "./cookies.server.ts";
+
+export async function setTheme(formData: FormData) {
+  let theme = String(formData.get("theme"));
+  unstable_responseHeaders().append(
+    "Set-Cookie",
+    await themeCookie.serialize(theme),
+  );
+}
+```
+
+Use [`unstable_responseStatus()`](../rsc/responseStatus.md) the same way to set the response status:
+
+```tsx
+"use server";
+
+import { unstable_responseStatus } from "react-router";
+
+export async function subscribe(formData: FormData) {
+  if (!formData.get("email")) {
+    unstable_responseStatus(400);
+    return { error: "Email is required" };
+  }
+  // ...
+}
+```
+
+### Client Properties
+
 `clientLoader`, `clientAction`, and `shouldRevalidate` are provided via a `"use client"` module and re-exported from the lazy-loaded route module:
 
 ```tsx
@@ -151,6 +199,8 @@ export function clientLoader() {}
 export function clientAction() {}
 export function shouldRevalidate() {}
 ```
+
+### Bundler Configuration
 
 Key APIs for wiring a custom RSC-compatible bundler:
 
@@ -194,6 +244,9 @@ export async function generateHTML(request: Request, serverResponse: Response) {
 - MDX routes are supported in RSC Framework Mode with `@mdx-js/rollup` v3.1.1+, but exported components must remain valid in RSC environments (no Hooks)
 - Server Function access-control guidance (docs-warning: treat as public endpoints, do not rely on route middleware, validate input) was documented in 8.4.0 ([`react-router` CHANGELOG](https://github.com/remix-run/react-router/blob/react-router@8.4.0/packages/react-router/CHANGELOG.md), [PR #15490](https://github.com/remix-run/react-router/pull/15490))
 - The default RSC Framework entry does not generate a CSP nonce; only add one if your app also sends a matching CSP header — prefer CSP hashes or external scripts for statically prerendered pages
+- 8.5.5 ([CHANGELOG](https://github.com/remix-run/react-router/blob/react-router@8.5.5/CHANGELOG.md), [PR #15936](https://github.com/remix-run/react-router/pull/15936)): in RSC production builds, errors passed to a server `ErrorBoundary` are sanitized: an `Error` is replaced with a generic `Error("Unexpected Server Error")` without a stack when `NODE_ENV` is `production`; `onError` still receives the original error
+- 8.5.4 ([CHANGELOG](https://github.com/remix-run/react-router/blob/react-router@8.5.5/CHANGELOG.md), [PR #15729](https://github.com/remix-run/react-router/pull/15729)): added `unstable_responseHeaders()` and `unstable_responseStatus()`
+- Source: https://reactrouter.com/how-to/react-server-components (docs/how-to/react-server-components.md at tag react-router@8.5.5: https://github.com/remix-run/react-router/blob/react-router@8.5.5/docs/how-to/react-server-components.md)
 
 ## Related
 

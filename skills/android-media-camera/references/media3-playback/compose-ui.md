@@ -61,6 +61,8 @@ fun rememberPlayPauseButtonState(player: Player?): PlayPauseButtonState
 - Include exactly one of `media3-ui-compose` or `media3-ui-compose-material3` depending on whether a custom design system or Material 3 is desired.
 - Google recommends building new Media3 UI Compose-first, or migrating existing `PlayerView` usage.
 - Artifact: `androidx.media3:media3-ui-compose` / `androidx.media3:media3-ui-compose-material3`.
+- The two-argument `Player(player, modifier)` overload (as in `Player(player = player)` above) keeps the playback controls hidden so they don't occlude the video. To show them, use the `@ExperimentalApi` overload with `showControls` (default `false`); see [Android TV](./android-tv.md).
+- Source: https://developer.android.com/media/media3/ui/compose-material3 (retrieved 2026-12-23); overloads checked against media3-ui-compose-material3-1.11.2-sources.jar (Google Maven)
 
 ## Related
 

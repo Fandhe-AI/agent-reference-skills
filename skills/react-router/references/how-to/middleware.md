@@ -145,14 +145,21 @@ export const clientMiddleware: Route.ClientMiddlewareFunction[] = [clientMiddlew
 Client middleware receives the return value of the active `dataStrategy` from `next()` (`Record<string, DataStrategyResult>`, keyed by route id), useful for conditional post-processing (e.g. a CMS redirect on 404):
 
 ```tsx
-async function cmsFallbackMiddleware({ request }, next) {
+async function cmsFallbackMiddleware({ url }, next) {
   const results = await next();
+
+  // Check if we got a 404 from any of our routes and if so, look for a
+  // redirect in our CMS
   const found404 = Object.values(results).some(
-    (r) => isRouteErrorResponse(r.result) && r.result.status === 404,
+    (r) =>
+      isRouteErrorResponse(r.result) &&
+      r.result.status === 404,
   );
   if (found404) {
-    const cmsRedirect = await checkCMSRedirects(request.url);
-    if (cmsRedirect) throw redirect(cmsRedirect, 302);
+    const cmsRedirect = await checkCMSRedirects(url.href);
+    if (cmsRedirect) {
+      throw redirect(cmsRedirect, 302);
+    }
   }
 }
 ```
@@ -223,11 +230,12 @@ export function getUser() {
 - `next()` can only be called once per middleware function
 - Middleware errors are caught by the nearest `ErrorBoundary`; `next()` never throws. Errors thrown *after* `next()` bubble up as if from the throwing route (`loaderData` available); errors thrown *before* `next()` bubble up to the highest route with a `loader` (no `loaderData` available)
 - Sharing context between `action` and `loader` only works reliably for document POST requests (SPA submissions use separate POST/GET requests); it always works in `clientMiddleware`/`clientLoader`/`clientAction`
-- Do not rely on route middleware to provide access control for React Server Functions (8.4.0 docs-warning). Server Functions are not inherently associated with a route, and a client can call the same Server Function through a URL with different middleware, so each Server Function must perform all of its own access control checks. Use a route `action` when you want middleware-driven access control
+- Do not rely on route middleware to provide access control for React Server Functions (8.4.0 docs-warning). A Server Function call runs the middleware of the routes matching the URL it's sent to, so the page it re-renders gets the same `context` as any other request (see [Middleware and revalidation](./react-server-components.md)). Server Functions are not inherently associated with a route, though, and a client can call the same Server Function through a URL with different middleware, so each Server Function must perform all of its own access control checks. Use a route `action` when you want middleware-driven access control
 - `AsyncLocalStorage` is not 100% cross-platform (Node API, though Cloudflare/Bun/Deno support it); React Router's `context` API is the runtime-agnostic alternative
 - Middleware on a protected route or a common ancestor can authenticate and authorize a request before the matched loaders and actions run. Loaders run in parallel and can be requested independently, so parent loaders cannot "protect" child route loaders or actions; each protected loader and action must perform its own checks unless appropriate server middleware enforces them first
 - Attach authorization middleware to the protected route or layout instead of gating checks with literal pathname-prefix comparisons such as `url.pathname.startsWith("/admin")`; literal checks may miss URL encodings that React Router route matching would cover (8.5.1 docs-warning)
-- Source: https://reactrouter.com/how-to/middleware (docs/how-to/middleware.md at tag react-router@8.5.1: https://github.com/remix-run/react-router/blob/react-router@8.5.1/docs/how-to/middleware.md)
+- Middleware doesn't run for a request that matches no route (a 404) or uses an unsupported method (a 405). The error page for these requests renders the root route's UI without running any middleware, including the root route's. Don't render data that requires authentication or authorization in any of the root route's components, such as its `Layout`, `ErrorBoundary`, `HydrateFallback`, or route component, including their server component equivalents in RSC Framework Mode
+- Source: https://reactrouter.com/how-to/middleware (docs/how-to/middleware.md at tag react-router@8.5.5: https://github.com/remix-run/react-router/blob/react-router@8.5.5/docs/how-to/middleware.md)
 
 ## Related
 

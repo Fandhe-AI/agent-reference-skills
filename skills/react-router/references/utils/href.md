@@ -41,6 +41,7 @@ const path = href("/:lang?/about", { lang: "en" });
 - Supports required (`:param`) and optional (`/:param?`) path parameters
 - Available in **Framework Mode** only (not Data Mode or Declarative Mode)
 - Provides a compile-time-friendly way to generate paths without string concatenation
+- 8.5.2 ([CHANGELOG](https://github.com/remix-run/react-router/blob/react-router@8.5.5/CHANGELOG.md), [PR #15754](https://github.com/remix-run/react-router/pull/15754)): `href()` throws for `null` required parameters and omits `null` splat parameters without a trailing slash, matching the behavior for `undefined`
 
 ## Related
 

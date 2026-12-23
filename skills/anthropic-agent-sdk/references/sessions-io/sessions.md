@@ -80,6 +80,8 @@ for await (const message of query({
 - Within a single `query()` call, permission prompts and `AskUserQuestion` are handled in-loop and don't end the call.
 - Source: https://code.claude.com/docs/en/agent-sdk/sessions.md (fetched 2026-11-14)
 - `listSessions()`/`list_sessions()`, `getSessionMessages()`/`get_session_messages()`, `get_session_info()`/`getSessionInfo()`, `rename_session()`/`renameSession()`, and `tag_session()`/`tagSession()` are available for enumerating, reading, and organizing sessions on disk.
+- From the TypeScript SDK CHANGELOG, not on the official page (checked 2026-12-23): `renameSession()`, `tagSession()` and `deleteSession()` errors carry `code: 'SESSION_NOT_FOUND'` for a session that was not found (0.3.352); a session resumed with `forkSession` leaves the original's `/goal` with the original while that one is still open in another process (0.3.349).
+- Source: https://raw.githubusercontent.com/anthropics/claude-agent-sdk-typescript/main/CHANGELOG.md (fetched 2026-12-23, up to 0.3.356).
 
 ## Related
 

@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/agent-sdk/python / last verified: 2026-12-10 -->
+<!-- source: https://code.claude.com/docs/en/agent-sdk/python / last verified: 2026-12-23 -->
 
 # Agent SDK reference - Python
 
@@ -270,7 +270,7 @@ class ClaudeSDKClient:
 | `connect(prompt)` | Connect with an optional initial prompt or message stream |
 | `query(prompt, session_id)` | Send a new request in streaming mode |
 | `receive_messages()` | Receive all messages as an async iterator |
-| `receive_response()` | Receive messages until and including a `ResultMessage` |
+| `receive_response()` | Receive messages until and including a `ResultMessage` (with `wait_for_background_agents`, the response can continue past it; see Notes) |
 | `interrupt()` | Send interrupt signal (streaming mode only) |
 | `set_permission_mode(mode)` | Change permission mode for the current session |
 | `set_model(model)` | Change the model; pass `None` to reset to Claude Code's default model. A session in `auto` mode changes to `default` mode if the new model doesn't support auto mode |
@@ -408,6 +408,7 @@ class ClaudeAgentOptions:
     verbatim_prompts: bool = False
     resume_session_at: str | None = None
     resume_drops_turn: str | None = None
+    ask_when_auto_mode_cannot_check: bool = False
     debug_stderr: Any = sys.stderr  # Deprecated
     max_thinking_tokens: int | None = None  # Deprecated: use thinking instead
 ```
@@ -420,6 +421,7 @@ class ClaudeAgentOptions:
 | `mcp_servers` | `dict[str, McpServerConfig] \| str \| Path` | `{}` | MCP server configs or path to config file |
 | `strict_mcp_config` | `bool` | `False` | When `True`, use only servers passed in `mcp_servers`; ignore project `.mcp.json`, user settings, plugin-provided servers, and claude.ai connectors |
 | `permission_mode` | `PermissionMode \| None` | `None` | Permission mode for tool usage |
+| `ask_when_auto_mode_cannot_check` | `bool` | `False` | Set to `True` to get tool calls in your `can_use_tool` callback instead of denials when auto mode's safety check isn't available. Claude Code denies some itself, such as when the check times out, and denies all if the session loads any custom auto mode block rule. Use it only if a person answers, because allowed calls run unchecked. Requires Python Agent SDK 0.2.194 and Claude Code v2.1.339 or later |
 | `continue_conversation` | `bool` | `False` | Continue the most recent conversation |
 | `resume` | `str \| None` | `None` | Session ID to resume |
 | `session_id` | `str \| None` | `None` | Specific UUID session ID. Can't combine with `continue_conversation`/`resume` unless `fork_session` is also set |
@@ -614,6 +616,7 @@ class ToolPermissionContext:
     title: str | None = None
     display_name: str | None = None
     description: str | None = None
+    auto_mode_unchecked: bool = False
 ```
 
 | Field | Description |
@@ -627,6 +630,7 @@ class ToolPermissionContext:
 | `title` | Full permission prompt sentence, e.g. `Claude wants to read foo.txt` |
 | `display_name` | Short noun phrase for the tool action, e.g. `Read file` |
 | `description` | Human-readable subtitle for the permission UI |
+| `auto_mode_unchecked` | `True` when Claude Code asks your app in place of auto mode's safety check. Show a person the `decision_reason` text, and say that auto mode didn't check the call. A `PermissionResultAllow` result covers only that call: Claude Code drops any `updated_permissions` you return. See `ask_when_auto_mode_cannot_check`. Requires Python Agent SDK 0.2.194 or later |
 
 ### `PermissionResult`
 
@@ -1016,7 +1020,7 @@ class SandboxSettings(TypedDict, total=False):
 
 Defaults: `enabled` `False`, `autoAllowBashIfSandboxed` `False` (Python SDK v0.2.182 or later; earlier versions defaulted to `True`), `excludedCommands` `[]` (commands that bypass the sandbox and run unsandboxed automatically without model involvement, e.g. `["docker *"]`), `allowUnsandboxedCommands` `True` (the model can set `dangerouslyDisableSandbox` in tool input, which falls back to the permissions system and your `can_use_tool`), `enableWeakerNestedSandbox` `False` (weaker nested sandbox for compatibility).
 
-By default, when `enabled` is `True` but the sandbox can't start (it depends on platform support and, on Linux, tools like `bubblewrap` and `socat`), commands run unsandboxed with a warning on stderr. This differs from the TypeScript SDK, where `failIfUnavailable` defaults to `true`. Set `"failIfUnavailable": True` to stop instead: `query()` then reports a `ResultMessage` with `subtype="error_during_execution"` and the reason in `errors`, and (single-shot) raises after yielding it, so wrap the loop in try. The SDK forwards undeclared keys such as `failIfUnavailable` and `filesystem` to Claude Code; e.g. `"filesystem": {"denyWrite": ["/home/user/project/.env"]}` blocks sandboxed writes to those absolute paths. With `permission_mode="bypassPermissions"` and `allowUnsandboxedCommands` enabled, the model can run commands outside the sandbox without approval prompts (apart from actions no mode auto-approves).
+By default, when `enabled` is `True` but the sandbox can't start (it depends on platform support and, on Linux, tools like `bubblewrap` and `socat`), commands run unsandboxed with a warning on stderr. This differs from the TypeScript SDK, where `failIfUnavailable` defaults to `true`. Set `"failIfUnavailable": True` to stop instead: `query()` then reports a `ResultMessage` with `subtype="error_during_execution"` and the reason in `errors`, and (single-shot) raises after yielding it, so wrap the loop in try. The SDK forwards keys such as `failIfUnavailable` and `filesystem`, which the official `SandboxSettings` declaration doesn't list, to Claude Code (the 0.2.203 sdist declares both; see Notes); e.g. `"filesystem": {"denyWrite": ["/home/user/project/.env"]}` blocks sandboxed writes to those absolute paths. With `permission_mode="bypassPermissions"` and `allowUnsandboxedCommands` enabled, the model can run commands outside the sandbox without approval prompts (apart from actions no mode auto-approves).
 
 ```python
 sandbox_settings: SandboxSettings = {
@@ -1310,6 +1314,12 @@ See `../operations/troubleshooting.md` for the specific `CLINotFoundError` and `
 - The WebFetch tool input has an `offset` field (characters to skip from the start of the page; requires Python Agent SDK 0.2.164 or later). Tool input/output types are not otherwise covered on this page.
 - Two-way field-name mismatch: `AgentDefinition` uses camelCase; `ClaudeAgentOptions` uses snake_case. This is intentional (wire-format vs. Python convention) — see the `AgentDefinition` section above.
 - Re-checked 2026-12-10 against https://code.claude.com/docs/en/agent-sdk/python and PyPI `claude-agent-sdk` 0.2.190 (GitHub releases v0.2.179-v0.2.190; the repository's `CHANGELOG.md` stops at 0.2.178). Changed since the 2026-11-14 pass: the `autoAllowBashIfSandboxed` default is `False` (v0.2.182+) and `TaskNotificationMessage` carries `duration_ms` in `data` (Claude Code v2.1.334+).
+- Re-checked 2026-12-23 against https://code.claude.com/docs/en/agent-sdk/python (Markdown twin) and the PyPI `claude-agent-sdk` 0.2.203 sdist (bundled CLI 2.1.356). The newest entry in the repository's `CHANGELOG.md` is now 0.2.194; the GitHub release bodies of 0.2.191, 0.2.192 and 0.2.196-0.2.203 list no features or fixes, and 0.2.193 and 0.2.195 have no GitHub release.
+- Reconciled against that twin on 2026-12-23: `ClaudeAgentOptions.ask_when_auto_mode_cannot_check`; `ToolPermissionContext.auto_mode_unchecked`; and, for the statements in these Notes and the sandbox section about what the page declares, `SandboxSettings` and `set_permission_mode()`. The rest of the page was not re-reconciled; the other items in the entries below come from the release notes and sdists.
+- Source: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194 , https://raw.githubusercontent.com/anthropics/claude-agent-sdk-python/main/CHANGELOG.md and the sdists from https://pypi.org/project/claude-agent-sdk/0.2.203/ and https://pypi.org/project/claude-agent-sdk/0.2.190/ (fetched 2026-12-23).
+- From the 0.2.194 release notes and the 0.2.203 sdist, not on the official page: `ClaudeAgentOptions.wait_for_background_agents: bool = False` makes `ClaudeSDKClient.receive_response()` keep yielding past the first `ResultMessage`, including the later turns' results, until Claude reports that it is idle, so background sub-agents are not lost on `disconnect()`. The wait ends early if another prompt is sent after the answer has arrived. It has no time limit while a background sub-agent or workflow that the SDK saw start is running; other between-turn work ends the wait after `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS` (milliseconds, read from `env` then the process environment, 10 minutes by default, `0` for no limit). It does not wait for a background `Bash` command, `query()` ignores it, and it needs Claude Code 2.1.284 or later. It has no effect if `CLAUDE_CODE_BG_TASKS_REPORT_RUNNING=0` or `CLAUDE_CODE_SDK_READS_SESSION_STATE=0` is set; `receive_response()` then stops at the first result.
+- 0.2.194 also fixed `anyio.ClosedResourceError` when `disconnect()` is called while a `receive_response()` / `receive_messages()` loop is handling a message (release notes).
+- In the 0.2.203 sdist and not in the 0.2.190 sdist (release notes don't mention them; not on the official page): `SandboxSettings` also declares `failIfUnavailable`, `filesystem`, `credentials`, `enableWeakerNetworkIsolation`, `allowAppleEvents` and `ripgrep`; `SandboxNetworkConfig` declares `strictAllowlist` and `tlsTerminate`; new `TypedDict`s `SandboxFilesystemConfig`, `SandboxCredentialsConfig`, `SandboxCredentialFileEntry`, `SandboxCredentialEnvVarEntry`, `SandboxAwsPair`, `SandboxSigv4Config`, `SandboxTlsTerminateConfig` and `SandboxRipgrepConfig`. The sdist docstrings say `enableWeakerNetworkIsolation` (macOS; access to the trustd service) reduces security and `allowAppleEvents` (macOS) lets sandboxed commands launch other applications outside the sandbox. `set_permission_mode()` returns `{"mode": ...}` (`SDKControlSetPermissionModeResponse`) or `None`, so keep the returned mode, not the argument (the official page declares `-> None`); `UserMessage.tool_use_result` is typed `Any` (it can be a dict, a list or a string, so check the type before reading keys).
 
 ## Related
 

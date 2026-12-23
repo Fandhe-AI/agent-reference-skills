@@ -120,6 +120,12 @@ From the v7.92.0 release notes:
 - "Fix `setValues` not updating dirty state for unregistered fields (#13946)"
 - "Fix `setValues` ignoring options when values remain unchanged (#13989)"
 
+From the v7.94.0 release notes:
+
+- "Fix `setValues` retaining references to supplied values (#14108)"
+- "Fix `setValues` unnecessarily remounting unchanged field array rows (#14110)"
+- "Fix `setValues` changing row IDs when validating an unchanged field array (#14139)"
+
 ## Related
 
 - [useForm — setValue](./useform-setvalue.md)

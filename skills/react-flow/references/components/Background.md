@@ -45,6 +45,7 @@ export default function Flow() {
 
 - When using multiple `<Background />` components, each **must** have a unique `id` prop.
 - `BackgroundVariant` enum values: `BackgroundVariant.Dots`, `BackgroundVariant.Lines`, `BackgroundVariant.Cross`.
+- 13.1.0 ([xyflow/xyflow#6165](https://github.com/xyflow/xyflow/pull/6165)): negative `offset` values are applied. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.1.0/packages/react/CHANGELOG.md (fetched 2026-12-23)
 
 ## 関連
 

@@ -8,7 +8,7 @@
 | Debug your configuration | Diagnose why CLAUDE.md, settings, hooks, MCP servers, or skills aren't loading | [debug-your-config.md](./debug-your-config.md) |
 | Environment variables | Reference for environment variables that control Claude Code behavior | [env-vars.md](./env-vars.md) |
 | Error reference | Runtime error messages Claude Code displays, with their meaning and fixes | [errors.md](./errors.md) |
-| Speed up responses with fast mode | Faster Opus responses in Claude Code by toggling fast mode | [fast-mode.md](./fast-mode.md) |
+| Speed up responses with fast mode | Get faster Opus and Fable responses in Claude Code by toggling fast mode with `/fast` | [fast-mode.md](./fast-mode.md) |
 | Customize keyboard shortcuts | Customize shortcuts with a keybindings configuration file | [keybindings.md](./keybindings.md) |
 | Model configuration | Which model Claude Code uses, effort levels, extended context, auto-compact window | [model-config.md](./model-config.md) |
 | Example settings files | Realistic settings.json files for a developer, a team, and an organization | [settings-example.md](./settings-example.md) |

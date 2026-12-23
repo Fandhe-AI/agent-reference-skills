@@ -37,7 +37,7 @@ AppRegistry.registerComponent('Appname', () => App);
 | `registerSection()` | `static registerSection(appKey: string, component: ComponentProvider);` | `appKey` and `component` required. |
 | `runApplication()` | `static runApplication(appKey: string, appParameters: any): void;` | Loads the JavaScript bundle and runs the app. Both parameters required. |
 | `setComponentProviderInstrumentationHook()` | `static setComponentProviderInstrumentationHook(hook: ComponentProviderInstrumentationHook);` | `hook` (required function) accepts `component` (ComponentProvider) and `scopedPerformanceLogger` (IPerformanceLogger), and must return a React Component. |
-| `setWrapperComponentProvider()` | `static setWrapperComponentProvider(provider: WrapperComponentProvider);` | `provider` (required, ComponentProvider). |
+| `setWrapperComponentProvider()` | `static setWrapperComponentProvider(provider: WrapperComponentProvider);` | `provider` (required, `WrapperComponentProvider`). |
 | `startHeadlessTask()` | `static startHeadlessTask(taskId: number, taskKey: string, data: any);` | Only called from native code. Starts a headless task. `taskId`: native id to track execution; `taskKey`: key of the task; `data`: data to pass. |
 | `unmountApplicationComponentAtRootTag()` | `static unmountApplicationComponentAtRootTag(rootTag: number);` | Stops an application when a view should be destroyed. `rootTag` required. |
 
@@ -45,6 +45,8 @@ AppRegistry.registerComponent('Appname', () => App);
 
 | Type | Definition |
 | --- | --- |
+| `AppParameters` | The object passed to a `Runnable` and to a `WrapperComponentProvider`: `initialProps` (object), `rootTag` (RootTag). |
+| `ComponentProvider` | A function that returns a React component. |
 | `AppConfig` | Object for `registerConfig`: `appKey` (string, required), `component` (ComponentProvider), `run` (function), `section` (boolean). Every config is expected to set either `component` or `run`. |
 | `Registry` | Object: `runnables` (array of Runnable), `sections` (array of strings). |
 | `Runnable` | Object: `component` (ComponentProvider), `run` (function). |
@@ -53,10 +55,12 @@ AppRegistry.registerComponent('Appname', () => App);
 | `TaskCanceller` | A function that accepts no argument and returns void. |
 | `TaskCancelProvider` | A function that returns a `TaskCanceller`. |
 | `TaskProvider` | A function that returns a `Task`. |
+| `WrapperComponentProvider` | A function that returns a React component used to wrap the root component. Parameters: `appParameters` (`AppParameters`, the parameters of the application being rendered), `appKey` (string, the key the application being rendered was registered with). |
 
 ## Notes
 
 - The official Parameters table describes `taskProvider` / `taskCancelProvider` as the executing functions themselves, but the same page's Type Definitions make them factories: `TaskProvider` returns a `Task`, `TaskCancelProvider` returns a `TaskCanceller` (e.g. `() => async (data) => {...}`). `registerHeadlessTask`'s `taskProvider` has the same contract.
+- Source inconsistency: the docs describe `Runnable` as an object with `component` and `run`, but react-native 0.89.1 `types_generated/Libraries/ReactNative/AppRegistry.flow.d.ts` declares `type Runnable = (appParameters: AppParameters, displayMode: DisplayModeType) => void`.
 - The official example omits `View` from the import; it is added here so the snippet runs as-is.
 - Project with native code required. With the managed Expo workflow there is only one entry component registered with `AppRegistry`, handled automatically (or through Expo's `registerRootComponent`); you do not need this API.
 - To "stop" an application when a view should be destroyed, call `AppRegistry.unmountApplicationComponentAtRootTag` with the tag passed into `runApplication`. These should always be used as a pair.

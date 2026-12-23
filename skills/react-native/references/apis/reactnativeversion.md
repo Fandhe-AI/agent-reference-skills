@@ -8,14 +8,16 @@ Exposes the version of the resolved `react-native` package on the JS side. Apps 
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the version values in the comments are updated to 0.89.1.
+
 ```tsx
 import {ReactNativeVersion} from 'react-native';
 
-const version = ReactNativeVersion.getVersionString(); // 0.89.0
+const version = ReactNativeVersion.getVersionString(); // 0.89.1
 const {major, minor, patch, prerelease} = ReactNativeVersion;
 major; // 0
 minor; // 89
-patch; // 0
+patch; // 1
 prerelease; // null
 ```
 
@@ -31,8 +33,9 @@ prerelease; // null
 
 ## Notes
 
+- The official 0.89 docs example shows `// 0.88.1` and `patch; // 1`; the version comments here are updated to 0.89.1.
 - `Platform.constants.reactNativeVersion` also exists, but is the per-platform native-reported React Native version.
-- Source: https://reactnative.dev/docs/0.89/reactnativeversion (react-native-website commit e679844, retrieved 2026-12-10)
+- Source: https://reactnative.dev/docs/0.89/reactnativeversion (react-native-website commit e1b10c3, retrieved 2026-12-23)
 
 ## Related
 
