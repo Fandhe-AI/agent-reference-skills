@@ -184,7 +184,7 @@ skills/gcp-apigee/
 ## 鮮度・ライセンス・既知の制約
 
 - 取得日: 2026-11-30（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin。個別ページの Notes の retrieved 日付で確認する）、2026-11-14（IAM roles-permissions）
-- gcloud は 593.0.0 / 596.0.1 の help（2026-11-30 生成）、REST は `google-api-python-client` v2.202.0 / v2.204.1 同梱の Discovery document（commit `ff24987` / `e891d4c`）
+- gcloud は 593.0.0 の help（2026-11-30 生成）と 596.0.1 の help（2026-12-23 生成）、REST は `google-api-python-client` v2.204.1 同梱の Discovery document（commit `e891d4c`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 22 カテゴリは公式ガイド由来の手書き
 - `gcloud apigee` は `archives` と `operations` が beta / alpha のみ
