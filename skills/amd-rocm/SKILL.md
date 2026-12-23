@@ -114,7 +114,7 @@ skills/amd-rocm/
     hip-graph-stream-capture.md
     hip-graph-explicit-nodes.md
     cooperative-groups-reduction.md
-    warp-shuffle-reduction.md
+    warp-shuffle.md
     multi-gpu-peer-to-peer.md
     occupancy-tuning.md
     hipify-cuda-to-hip.md

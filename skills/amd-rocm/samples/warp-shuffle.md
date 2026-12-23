@@ -1,4 +1,4 @@
-# Warp Shuffle Reduction
+# Warp Shuffle
 
 Exchange values between threads in the same wavefront/warp with `__shfl`, and query the architecture's actual `warpSize` at runtime rather than assuming a fixed width. The official sample transposes a matrix; it does not compute a reduction.
 

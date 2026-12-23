@@ -5,14 +5,14 @@ rocprofv3 tracing, ROCm Compute Profiler kernel analysis, and ROCm Systems Profi
 ## HIP API / カーネルトレース
 
 ```sh
-rocprofv3 --hip-trace --output-format csv -- <application_path>
+rocprofv3 --hip-trace --output-format csv -- ./app
 ```
 
 `--hip-trace` は HIP API 呼び出しをトレースする。`--output-format` を省くと rocpd（SQLite）形式で出力され、`rocpd convert -i <output-file>_results.db --output-format csv` で CSV に変換できる。
 
 ```sh
-rocprofv3 --kernel-trace --output-format csv -- <application_path>
-rocprofv3 --stats --hip-trace --output-format csv -- <application_path>
+rocprofv3 --kernel-trace --output-format csv -- ./app
+rocprofv3 --stats --hip-trace --output-format csv -- ./app
 ```
 
 `--kernel-trace` はカーネルの実行をトレースする。`--stats` は、有効にしたトレースの統計（所要時間の合計・平均など）を追加で出力する。`--` 以降にプロファイル対象の実行ファイルと引数を渡す。
@@ -20,7 +20,7 @@ rocprofv3 --stats --hip-trace --output-format csv -- <application_path>
 ## HIP event トレース
 
 ```sh
-rocprofv3 --hip-event-trace -- <application_path>
+rocprofv3 --hip-event-trace -- ./app
 ```
 
 `hipEventRecord` / `hipStreamWaitEvent` が生成する GPU 側の HIP event barrier をトレースする。`--hip-trace` と `--hip-runtime-trace` で自動的に有効化される。出力は JSON と rocpd のみで、CSV や Perfetto には `rocpd convert` で変換する。
@@ -28,7 +28,7 @@ rocprofv3 --hip-event-trace -- <application_path>
 ## kernel replay によるカウンター収集（Beta）
 
 ```sh
-rocprofv3 --pmc SQ_WAVES GRBM_COUNT --pmc GRBM_GUI_ACTIVE --replay-mode kernel --kernel-replay-beta-enabled -- <application_path>
+rocprofv3 --pmc SQ_WAVES GRBM_COUNT --pmc GRBM_GUI_ACTIVE --replay-mode kernel --kernel-replay-beta-enabled -- ./app
 ```
 
 複数の `--pmc` グループを 1 回のアプリ実行で収集する。dispatch ごとにグループ数だけ再実行し、パス間でデバイスメモリを復元する。`--kernel-replay-beta-enabled` は experimental である旨の明示。
