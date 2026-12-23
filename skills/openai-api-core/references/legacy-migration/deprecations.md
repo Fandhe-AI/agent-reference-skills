@@ -19,10 +19,10 @@ Schedule of retired/retiring OpenAI API models, endpoints, and products, with re
 | Jan 6, 2027 | `tts-1` | `gpt-realtime-2.1-mini` |
 | Jan 6, 2027 | `tts-1-hd` | `gpt-realtime-2.1-mini` |
 | Jan 6, 2027 | `gpt-4o-mini-tts`, `gpt-4o-mini-tts-2025-03-20`, `gpt-4o-mini-tts-2025-12-15` | `gpt-realtime-2.1-mini` |
-| Jan 14, 2027 | GPT-4o (`gpt-4o-2024-08-06`, `gpt-4o-2024-11-20`) | `gpt-6-luna` |
-| Jan 14, 2027 | GPT-4o mini (`gpt-4o-mini-2024-07-18`) | `gpt-6-luna` |
-| Jan 14, 2027 | GPT-4.1 (`gpt-4.1-2025-04-14`) | `gpt-6-luna` |
-| Jan 14, 2027 | GPT-4.1 mini (`gpt-4.1-mini-2025-04-14`) | `gpt-6-luna` |
+| Jan 14, 2027 | GPT-4o (`gpt-4o`, `gpt-4o-2024-08-06`, `gpt-4o-2024-11-20`) | `gpt-6-luna` |
+| Jan 14, 2027 | GPT-4o mini (`gpt-4o-mini`, `gpt-4o-mini-2024-07-18`) | `gpt-6-luna` |
+| Jan 14, 2027 | GPT-4.1 (`gpt-4.1`, `gpt-4.1-2025-04-14`) | `gpt-6-luna` |
+| Jan 14, 2027 | GPT-4.1 mini (`gpt-4.1-mini`, `gpt-4.1-mini-2025-04-14`) | `gpt-6-luna` |
 | Jan 20, 2027 | `gpt-realtime`, `gpt-realtime-2025-08-28` | `gpt-realtime-2.1` |
 | Jan 20, 2027 | `gpt-audio`, `gpt-audio-2025-08-28` | `gpt-audio-1.5` |
 | Jan 20, 2027 | `gpt-4o-audio` | `gpt-audio-1.5` |
@@ -90,6 +90,7 @@ Earlier shutdowns: Codex models (`code-davinci-002`, `code-cushman-002`) retired
 
 ## Notes
 
+- Updated 2026-12-23: the Jan 14, 2027 rows list the undated aliases as the official table does (https://developers.openai.com/api/docs/deprecations, `.md` twin retrieved 2026-12-23).
 - Source: https://developers.openai.com/api/docs/deprecations (Markdown twin, retrieved 2026-12-23). Always re-check the live page before relying on a specific shutdown date.
 - To monitor shutdowns programmatically, call `GET /v1/models` (List models) or Retrieve model and read each model's optional `shutdown_date` field: a `YYYY-MM-DD` string, or `null` if no shutdown date has been announced.
 - In some cases developers may be able to provision dedicated capacity for continued access after a model's shutdown date (contact sales).
