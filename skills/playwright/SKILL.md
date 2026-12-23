@@ -15,7 +15,7 @@ user-invocable: false
 Playwright の全 API ドキュメントを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象: Playwright v1.66.1（出典 microsoft/playwright v1.66.1 タグの docs/src、取得 2026-12-23）。v1.65.1（記録が v1.64.1 のページは v1.64.1）との差分があったページ（retries / configuration / web-server / projects / global-setup / reporters / parallelism / annotations / fixtures / browser-context / locator / page / request / screencast / tracing / locators / emulation / actions / aria-snapshots / dialogs-downloads / videos / api-testing / evaluate / browsers / ci / trace-viewer / playwright-cli / mcp）のみ v1.66.1 で更新した。他のページは `Source:` 行の版のまま。samples は dialog-handling / configuration の Notes 以外は v1.64 前提のまま未追従。
+対象: Playwright v1.66.1（出典 microsoft/playwright v1.66.1 タグの docs/src、取得 2026-12-23）。v1.65.1（記録が v1.64.1 のページは v1.64.1）との差分があったページ（retries / configuration / web-server / projects / global-setup / reporters / parallelism / annotations / fixtures / browser-context / locator / page / request / screencast / tracing / locators / emulation / actions / aria-snapshots / dialogs-downloads / videos / api-testing / evaluate / browsers / ci / trace-viewer / playwright-cli / mcp）のみ v1.66.1 で更新した。他のページは `Source:` 行の版のまま。samples は v1.65 / v1.66 の破壊的変更の影響が無いことを確認し、dialog-handling / configuration の Notes のみ更新した。
 
 ## ディレクトリ構成
 

@@ -10,7 +10,7 @@ Playwright およびブラウザバイナリのインストール・更新・管
 - WebKit は v1.59 で macOS 14 サポートを削除（release-notes-js.md）
 - Debian 12 / 13, Ubuntu 22.04 / 24.04 / 26.04 (x86-64 or arm64)
 
-出典: intro-js.md（v1.64.1）。
+出典: intro-js.md（v1.66.1）。
 
 ## 新規プロジェクトのセットアップ（npm）
 
