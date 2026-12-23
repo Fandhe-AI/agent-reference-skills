@@ -24,7 +24,7 @@ Cloud Functions for Firebase（主に 2nd gen）のリファレンス。Firebase
 
 - 出典: [Cloud Functions for Firebase](https://firebase.google.com/docs/functions)、[Firebase Hosting](https://firebase.google.com/docs/hosting)、[Firebase App Hosting](https://firebase.google.com/docs/app-hosting)、[Firebase Local Emulator Suite](https://firebase.google.com/docs/emulator-suite)（各ページの frontmatter と `## Notes` に URL）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（[Google Developers Site Policies](https://developers.google.com/terms/site-policies)）
-- 改変あり: 抜粋・再構成・訂正を加えている。公式と異なるコードは `Adapted (not in the official docs):` 行、別ページから借りたコードは `Snippet taken from` 行を直前に置く
+- 改変あり: 抜粋・再構成・訂正を加えている。公式と異なるコードは `Adapted (not in the official docs):` 行か、公式の誤りを直した内容を書く `Corrected:` 行、別ページから借りたコードは `Snippet taken from` 行を直前に置く
 
 ## 収録範囲外
 

@@ -33,9 +33,10 @@ env:
 
 With this `apphosting.yaml`:
 
+Corrected: `cpu` is `2`; the official sample has `3`, which Cloud Run does not accept.
 ```yaml
 runConfig:
-  cpu: 3
+  cpu: 2
   memoryMiB: 1024
   maxInstances: 4
   minInstances: 0
@@ -100,6 +101,7 @@ git push
 - Grant the service accounts access to the new secrets, as for any [secret](./configure.md).
 - Several environments as several backends in one project are possible but not recommended.
 - Tag the production project with the "production" [environment type](https://firebase.google.com/docs/projects/dev-workflows/overview-environments#prod-environment).
+- Corrected: the official `apphosting.yaml` sample sets `cpu: 3`. Cloud Run accepts 1, 2, 4, 6, or 8 vCPU, or a value from 0.08 to 1 ([vCPU limits](https://docs.cloud.google.com/run/docs/configuring/services/cpu)), so a backend without an override would use an unsupported value.
 - Adapted: the file name with the `<ENVIRONMENT_NAME>` placeholder is quoted, because an unquoted `<` or `>` is a shell redirection; the `$` prompts are removed so that the commands can be pasted.
 - Source: https://firebase.google.com/docs/app-hosting/multiple-environments (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

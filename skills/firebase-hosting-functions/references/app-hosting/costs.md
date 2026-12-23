@@ -25,10 +25,11 @@ runConfig:
 
 Formulas:
 
-- Cloud Run vCPU-seconds (or GiB-seconds) = vCPU (or GiB) per instance × latency × visits × requests per visit ÷ concurrency
+- Cloud Run vCPU-seconds (or GiB-seconds) = vCPU (or GiB) per instance × latency in seconds × visits × requests per visit ÷ concurrency
 - Million SSR requests = (visits × requests per visit ÷ 1M) × (1 − cache-hit rate)
 - Build minutes = builds × minutes per build
-- Uncached GiB = (1 − cache-hit rate) × visits × requests per visit × bytes per request; cached GiB uses the cache-hit rate instead
+- Uncached GiB = (1 − cache-hit rate) × visits × requests per visit × response bytes per request ÷ 2^30
+- Cached GiB = cache-hit rate × visits × requests per visit × response bytes per request ÷ 2^30
 
 ## Options / Props
 
@@ -56,6 +57,7 @@ Formulas:
 - Uncached bandwidth is data sent from the origin (between Cloud Run and Cloud CDN), including cache filling.
 - App Hosting typically keeps only the latest image in Artifact Registry and deletes older ones after 30 minutes.
 - [Route monitoring](./monitor-routes.md) may increase Cloud Logging usage. Prices change; confirm on the [pricing page](https://firebase.google.com/pricing).
+- The official bandwidth formulas use "outgoing bandwidth per request" without a unit; the division by 2^30 converts bytes to the GiB that the price table uses.
 - Omitted: the official sample bill. Its assumptions (10 requests per visit, 400 KiB average response, 1M visits) give about 3,815 GiB of bandwidth, but its table totals 400 GiB, and its image storage of 2 × 380 MB does not match the 0.6 GiB listed.
 - Source: https://firebase.google.com/docs/app-hosting/costs (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
