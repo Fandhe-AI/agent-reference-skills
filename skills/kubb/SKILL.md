@@ -4,8 +4,8 @@ description: >
   Kubb v5 (OpenAPI / Swagger コードジェネレーター, kubb 5.42)。
   kubb.config.ts、plugin-ts v6 TypeScript 型、plugin-client、Fetch / Axios / SWR / React Query
   クライアント (ValidationError・SSE streaming)、TanStack Query・Zod・Faker・MSW 生成。
-  CLI (remove、旧 search / list / self-update)、kubb add レジストリ、openapi-import、Kubb Studio、
-  Kit (kubb/kit)、parser-ts / parser-md、adapter-oas、diagnostics、モノレポ。
+  CLI (remove、旧 search / self-update)、kubb add レジストリ、openapi-import、Kubb Studio、
+  Kit (kubb/kit)、parser-ts / parser-md、adapter-oas、diagnostics、モノレポ対応。
   TanStack Query 本体は tanstack-query。
 user-invocable: false
 ---
