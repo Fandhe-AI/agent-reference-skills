@@ -6,7 +6,7 @@ Built-in Responses API tool that lets a mainline model generate or edit images a
 
 ```javascript
 const response = await openai.responses.create({
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
   input: "Generate an image of gray tabby cat hugging an otter with an orange scarf",
   tools: [{ type: "image_generation", model: "gpt-image-2.5-sunburst" }],
 });
@@ -40,7 +40,7 @@ Reference a previous image either via `previous_response_id`, or by re-sending t
 
 ```javascript
 const response_fwup = await openai.responses.create({
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
   previous_response_id: response.id,
   input: "Now make it look realistic",
   tools: [{ type: "image_generation", model: "gpt-image-2.5-sunburst" }],
@@ -51,7 +51,7 @@ const response_fwup = await openai.responses.create({
 
 ```javascript
 const stream = await openai.responses.create({
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
   input: "Draw a river of white owl feathers...",
   stream: true,
   tools: [{ type: "image_generation", model: "gpt-image-2.5-sunburst", partial_images: 2 }],
@@ -93,7 +93,7 @@ The following mainline models support the image generation tool:
 - `gpt-4o`
 - `gpt-4o-mini`
 
-Image models used by the tool (`model` field): `gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2`, `gpt-image-1.5`, `gpt-image-1`, `gpt-image-1-mini`. Official examples use `gpt-6-astra` as the top-level model.
+Image models used by the tool (`model` field): `gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2`, `gpt-image-1.5`, `gpt-image-1`, `gpt-image-1-mini`. Official examples use `gpt-6.3-astra` as the top-level model.
 
 ## Notes
 

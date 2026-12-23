@@ -9,7 +9,7 @@ import base64
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6-astra",
+    model="gpt-6.3-astra",
     input="Generate an image of gray tabby cat hugging an otter with an orange scarf",
     tools=[{"type": "image_generation", "model": "gpt-image-2.5-sunburst"}],
 )
@@ -31,7 +31,7 @@ import OpenAI from "openai";
 const openai = new OpenAI();
 
 const response = await openai.responses.create({
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
   input:
     "Generate an image of gray tabby cat hugging an otter with an orange scarf",
   tools: [{ type: "image_generation", model: "gpt-image-2.5-sunburst" }],
@@ -52,7 +52,7 @@ Refine the same image across turns by passing back the prior `image_generation_c
 
 ```python
 response_fwup = client.responses.create(
-    model="gpt-6-astra",
+    model="gpt-6.3-astra",
     input=[
         {
             "role": "user",

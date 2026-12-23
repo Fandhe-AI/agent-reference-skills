@@ -91,6 +91,47 @@ Use `POST /v1/images/edits` for markup-guided edits with supported GPT-Image-2.5
 
 Markup applies to the first input image; additional images serve as references. The first input image and the annotation layer can each contain at most 16,777,216 pixels. The annotation file also has a 50 MB size limit. Do not combine `markup` with `mask`.
 
+### Continue a saved edit by request ID
+
+For organizations with access to stored edits. Send the first edit as JSON to `POST /v1/images/edits` with `store: true`:
+
+```json
+{
+  "model": "gpt-image-2.6-sunburst",
+  "images": [{ "image_url": "data:image/png;base64,<base64_png>" }],
+  "prompt": "Make the background white.",
+  "store": true
+}
+```
+
+For each follow-up, copy the latest saved edit's `x-request-id` response header into `previous_request_id` and omit `images`, on the same endpoint and project:
+
+```json
+{
+  "previous_request_id": "req_example",
+  "prompt": "Add a soft shadow under the product."
+}
+```
+
+If the project supports stored edits, eligible JSON first edits with `gpt-image-2.6-sunburst` and follow-ups with `previous_request_id` are saved by default (`store: false` skips saving). All request IDs in the sequence expire 30 days after the first saved edit.
+
+### Continue an edit with Zero Data Retention
+
+Under ZDR the API ignores `store` and `previous_request_id`. Send the latest image with its matching `encrypted_edit_state` (from `data[0].encrypted_edit_state`) to `POST /v1/images/edits`:
+
+```json
+{
+  "model": "gpt-image-2.6-sunburst",
+  "images": [{ "image_url": "data:image/png;base64,<b64_json>" }],
+  "encrypted_edit_state": "<encrypted_edit_state>",
+  "prompt": "Add a soft shadow under the product."
+}
+```
+
+- Requirements: one PNG, JPEG, or WebP image per turn (`n` = `1`); no streaming or partial images; no masks or markup; same organization, project, and region for every request. `gpt-image-2.6-sunburst` / `flare` are recommended.
+- If `data[0].encrypted_edit_state` is missing or empty, stop and review the requirements. Multipart requests upload the decoded bytes in `image` and send `encrypted_edit_state` as a text field.
+- One reference image can follow the image being edited; send it again for every edit that should use it. Protect the edit state like the image; if it is missing or invalid, start a new sequence without it.
+
 ### Image input fidelity
 
 `input_fidelity` controls how strongly a model preserves details from input images during edits/reference workflows. Omit this parameter for `gpt-image-2` — it always processes image inputs at high fidelity, which can raise input token cost on edit requests with reference images.
@@ -195,7 +236,8 @@ The final cost is the sum of input text tokens, input image tokens (edits endpoi
 - `POST /v1/images/variations` is retired and no longer available (API reference); use the image edits endpoint with a GPT Image model and a prompt instead. `dall-e-2` and `dall-e-3` were removed from the API on May 12, 2026.
 - In the Responses API, `gpt-5` and newer models should support the image generation tool; check the model detail page to confirm.
 - This is distinct from the `image_generation` built-in tool exposed through the Responses API (`image-generation-tool.md`) — the basic Responses API request/response shape itself is covered by the `openai-api-core` skill.
-- Deprecations (official deprecations page, retrieved 2026-11-14): `gpt-image-1` was removed from the API on October 23, 2026 (its listed replacement is `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare`). `gpt-image-1-mini`, `gpt-image-1.5` (and `gpt-image-1.5-2025-12-16`), and `chatgpt-image-latest` are removed on December 1, 2026; `gpt-image-2` and `gpt-image-2-2026-04-21` on February 10, 2027 (announced November 10, 2026). The listed replacement for these is `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare`.
+- Deprecations (official deprecations page, retrieved 2026-11-14): `gpt-image-1` was removed from the API on October 23, 2026 (its listed replacement is `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare`). `gpt-image-1-mini`, `gpt-image-1.5` (and `gpt-image-1.5-2025-12-16`), and `chatgpt-image-latest` had a December 1, 2026 shutdown date, which has passed; `gpt-image-2` and `gpt-image-2-2026-04-21` on February 10, 2027 (announced November 10, 2026). The listed replacement for these is `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare`.
+- Source (edit continuation by request ID and with ZDR): https://developers.openai.com/api/docs/guides/image-generation (`.md` twin retrieved 2026-12-23).
 - Source (GPT-Image-2.6, complexity, SVG / GIF output, markup): https://developers.openai.com/api/docs/guides/image-generation (`.md` twin retrieved 2026-11-14); release date from https://developers.openai.com/api/docs/changelog (Nov 4).
 - The per-type token rate table below is the guide's GPT-Image-2.5 table; for GPT-Image-2.6 the guide states only the $30 per million image output tokens rate and points to the pricing page for the rest.
 - Complex prompts can take up to 2 minutes to process; text rendering, character/brand consistency, and precise layout placement remain limitations.
