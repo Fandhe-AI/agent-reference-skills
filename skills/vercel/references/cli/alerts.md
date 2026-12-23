@@ -14,7 +14,7 @@ vercel alerts rules schema --type built-in
 vercel alerts rules create --project my-app --body ./rule.json
 vercel alerts rules inspect ar_abc123
 vercel alerts rules update ar_abc123 --body ./patch.json
-vercel alerts rules rm ar_abc123 --yes
+vercel monitors remove ar_abc123 --confirm-name ar_abc123
 vercel alerts --view acknowledged
 vercel alerts --view muted
 ```

@@ -43,3 +43,14 @@ CI/CD 環境では発行したトークンを `VERCEL_TOKEN` に設定して使�
 ```sh
 vercel tokens revoke tok_abc123
 ```
+
+確認なしで失効（トークン ID を指定して承認。vercel@69.1.0。`--yes` は非推奨で、エージェントは使用不可で、人の承認後に `--confirm-name` を渡す。`--json` は出力形式だけを変え、承認にはならない）。
+
+```sh
+vercel tokens revoke tok_abc123 --confirm-name tok_abc123
+```
+
+## Notes
+
+- Source: https://vercel.com/docs/cli/tokens （`revoke` は last verified 2026-12-24）
+- Source: https://vercel.com/docs/cli/release-notes (last verified 2026-12-24)

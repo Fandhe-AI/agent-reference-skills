@@ -13,11 +13,12 @@ vercel schedules create daily-cleanup --cron "0 2 * * *" --topic scheduled-clean
 vercel schedules create send-reminder --at 2027-09-17T10:00 --timezone America/New_York --topic reminders
 vercel schedules list --namespace jobs --limit 50
 vercel schedules inspect daily-cleanup --json
+vercel schedules payload inspect daily-cleanup --json
 vercel schedules executions list daily-cleanup --since 7d --until 1d --json
 vercel schedules update daily-cleanup --cron "0 3 * * *"
 vercel schedules enable daily-cleanup --for 2h
 vercel schedules invoke daily-cleanup
-vercel schedules delete daily-cleanup --yes
+vercel schedules delete daily-cleanup --confirm-name daily-cleanup
 vercel schedules list --environment staging
 vercel schedules enable cleanup --git-branch feature-x --for 2h
 vercel schedules list --local
@@ -45,6 +46,7 @@ vercel schedules delete daily-cleanup
 |---------|-------------|
 | `list` | List schedules in a namespace |
 | `inspect <name>` | Show a schedule |
+| `payload inspect <name>` | Read a schedule payload (needs permission to update the schedule) |
 | `create <name>` | Create a dynamic schedule |
 | `update <name>` | Update a dynamic schedule |
 | `executions list <name>` | List execution history |
@@ -103,11 +105,12 @@ vercel schedules delete daily-cleanup
 - An expression can change only within its type (cron to cron); delete and recreate to switch to a one-time expression.
 - `executions list` defaults to the last 24 hours, descending, with a range up to 30 days. `--from` / `--to` (Unix ms) and `--execution-id` are deprecated; use `--since`, `--until`, `--execution`. An outcome is `unavailable` when no function request was recorded.
 - `enable` with `--for`/`--until` sets `activeUntil`, after which the schedule becomes inactive. Without either, it stays active indefinitely and clears the end time. If already active indefinitely, disable it before enabling with an end time. `invoke` runs immediately without changing state or cadence.
-- `delete` asks for confirmation unless `--yes`; `--yes` is required in non-interactive shells such as CI (as of the docs page fetched 2026-12-10; see the vercel@68.1.0 release-notes entry below for `--confirm-name`).
+- `delete` asks for confirmation; approve without a prompt with `--confirm-name <NAME>` (see the vercel@68.1.0 entry below). `--yes` is deprecated
 - Release notes (vercel@68.1.0): `vercel schedules delete` now takes an approval that names the schedule, `--confirm-name <NAME>`, in place of `--yes`. Before it asks, it shows the schedule with its namespace and says that it stops running. Agents can no longer delete a schedule with `--yes`. Without `--confirm-name` they get `confirmation_required` (exit 2), with the preview in `data.effects` and the command to run once the user approves. People and scripts keep today's exit codes, JSON, and piped answers, and `--yes` still works for them with a deprecation warning until the next major. With `--json`, the deprecation goes in the result's `warnings`.
 - Release notes (vercel@68.7.0): command schedules in `vercel.json` support a prebuilt Vercel Container Registry image, deriving an image with `schedules-command-dispatcher` on top of the prebuilt image. 68.3.0 added the `publishContainerImages` option in `vercel.json` (also under `schedules.<name>`) to push Dockerfile images to Vercel Container Registry when OCI layout output is enabled.
-- Source: https://vercel.com/docs/cli/schedules (fetched 2026-12-10)
-- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
+- Release notes (vercel@69.5.0): `vercel schedules payload inspect <name>` prints a schedule payload (`--json` returns the payload and content type, non-JSON payloads base64-encoded; `--local` reads from the `vercel dev` session). Schedules with an `entrypoint` or `image` in `vercel.json` accept `perimeter`.
+- Source: https://vercel.com/docs/cli/schedules (fetched 2026-12-10; commands, payload, and delete sections re-checked 2026-12-24)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 

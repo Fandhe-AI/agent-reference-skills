@@ -13,6 +13,8 @@ vercel deploy --environment=staging
 vercel --project my-project
 vercel deploy --turbo
 vercel deploy --temporary
+vercel deploy wait dpl_abc123 --timeout 5m --json
+vercel deploy --scope my-team --project my-project
 vercel index.html            # single-file deployment
 vercel index.html --dry      # preview without uploading
 vercel index.html --temporary  # unauthenticated, .html only
@@ -59,8 +61,13 @@ vercel index.html --temporary  # unauthenticated, .html only
 - Release notes (vercel@68.0.0, 68.3.0, 68.7.0, 67.0.0): `publishContainerImages` in `vercel.json` (top-level, `services.<name>`, `schedules.<name>`, and `builds[].config`) pushes Dockerfile images to Vercel Container Registry when OCI layout output is enabled (also the container images of Next.js `route.go` handlers); `image` in `services.<name>` and `daemons.<name>` runs a prebuilt Vercel Container Registry image instead of building one (an image without a tag or digest runs `:latest`); command schedules accept a prebuilt Vercel Container Registry image; services take a `proxy` field with the same shape as the top-level `proxy`
 - Release notes (vercel@66.5.0): the CLI no longer prints the `Vercel CLI <version>` line on stderr with `--non-interactive` or when an AI agent runs the command with no terminal on stdin; `--non-interactive=false` restores it, and `vercel --version` always prints it
 - Release notes (vercel@66.0.0, Major): `vercel` no longer falls back to the JS CLI on macOS, Linux and Windows x64/arm64; when the native binary can't be installed, downloaded or started it reports why, and suggests `vercel@65.16.0` (the last release that still falls back) if no fix works
-- Source: https://vercel.com/docs/cli/deploy (fetched 2026-12-10)
-- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
+- `vercel deploy wait <deployment>` follows an existing deployment by ID or URL (use after `--no-wait`; it does not create another deployment). It reports each stage, then the summary and URL; `--timeout` defaults to `45m`, and on timeout it exits with code `1` while the deployment can continue
+- If `--scope` selects a different team from the linked project's team, the CLI stops before uploading; keep `--scope` and add `--project` to deploy to the selected team
+- Release notes (vercel@69.0.0): `vercel deploy` reports the stages of a deployment: a detected agent gets one line on stderr when each stage starts, and JSON results have a `stages` list with the duration of each ended stage in milliseconds. `--no-wait` now gives `vercel deploy wait` as the next step.
+- Release notes (vercel@69.2.0): the Rust `target/` directory next to any `Cargo.toml` and a `.yarn/cache` directory at any depth are ignored by default during `vercel deploy` and `vercel dev`. Re-include one with a negation in `.vercelignore`, such as `!/services/api/target`.
+- Release notes (vercel@69.8.0): `vercel deploy --temporary` in a non-interactive run fails right away with a structured error when Vercel cannot create a temporary deployment, instead of starting a login. `network_error`, `service_unavailable`, and `rate_limited` can be retried later; `unknown_outcome` (reset, timeout, or another server error) may already have created a temporary project, so log in instead of retrying.
+- Source: https://vercel.com/docs/cli/deploy (fetched 2026-12-10; wait, scope, and temporary sections re-checked 2026-12-24)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 

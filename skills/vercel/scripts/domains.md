@@ -77,6 +77,12 @@ vercel domains add [domain] [project]
 vercel domains add my-domain.com my-project --force
 ```
 
+端末なしでは、移動するドメイン名を `--confirm-name` で指定して承認する。
+
+```sh
+vercel domains add my-domain.com my-project --force --confirm-name my-domain.com
+```
+
 ## ドメインの削除
 
 > **警告**: 削除したドメインはプロジェクトから外れ、Vercel の管理下から削除される。
@@ -85,10 +91,10 @@ vercel domains add my-domain.com my-project --force
 vercel domains remove [domain]
 ```
 
-確認をスキップして削除。
+確認なしで削除（ドメイン名を指定して承認。エイリアスと証明書も削除される。`--yes` は非推奨）。
 
 ```sh
-vercel domains remove [domain] --yes
+vercel domains remove example.com --confirm-name example.com
 ```
 
 ## ドメインの購入
@@ -189,6 +195,12 @@ vercel alias list
 vercel alias remove [custom-domain]
 ```
 
+確認なしで削除（ホスト名を指定して承認。`--yes` は非推奨で、エージェントは使用不可）。
+
+```sh
+vercel alias remove app.example.com --confirm-name app.example.com
+```
+
 ## DNS レコードの管理
 
 ドメインの DNS レコード一覧表示。
@@ -211,6 +223,12 @@ DNS レコードの削除。
 vercel dns remove [record-id]
 ```
 
+確認なしで削除（レコード ID を指定して承認。`--yes` は非推奨で、エージェントは使用不可）。
+
+```sh
+vercel dns remove rec_1a2b3c4d5e6f --confirm-name rec_1a2b3c4d5e6f
+```
+
 ## SSL 証明書の管理
 
 証明書の一覧表示。
@@ -230,3 +248,7 @@ vercel certs issue [domain]
 ```sh
 vercel certs delete [certificate-id]
 ```
+
+## Notes
+
+- Source: https://vercel.com/docs/cli/domains (last verified 2026-12-24)
