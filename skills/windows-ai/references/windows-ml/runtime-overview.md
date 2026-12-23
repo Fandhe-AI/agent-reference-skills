@@ -44,14 +44,14 @@ else
 | Model file | Backend | Hardware acceleration |
 | --- | --- | --- |
 | `.onnx`, `.ort` | ONNX Runtime | Execution providers (EPs) that Windows installs and keeps up to date through the Windows ML EP catalog |
-| `.oir`, `.mlirbc`, `.mlir` | CGC | Models compiled for a Direct3D 12 GPU target. See the CGC backend page (https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/runtime/model-compilation-execution; not distilled in this skill). |
+| `.oir`, `.mlirbc`, `.mlir` | CGC | Models compiled for a Direct3D 12 GPU target. See [CGC backend](./cgc-backend.md). |
 
 ## Notes
 
 - The Runtime API is experimental and **not supported** for production; apps trying it should not be published to the Microsoft Store.
 - Available in C++ and Python. C# is supported through a temporary wrapper that you copy into your project; a future update will include the C# APIs natively (see [Set up a project](./runtime-get-started.md)).
-- A Runtime pipeline doesn't take GGUF or SafeTensors models; those run only through the Task APIs (https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/tasks/overview). In Windows ML 2.9 you can specify a model for a Task instead of a pipeline (https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/tasks/choose-model-path). With `SetModel` on a Task, how you loaded the model decides the backend instead of the file extension.
-- The optional Task APIs compose the same Runtime objects into higher-level workflows over a model your app supplies: [text generation](./runtime-text-generation.md), chat completion, [speech recognition](./runtime-speech-recognition.md), and decisions. Chat completion and decision pages are not distilled in this skill.
+- A Runtime pipeline doesn't take GGUF or SafeTensors models; those run only through the [Task APIs](./tasks-overview.md). In Windows ML 2.9 you can specify a model for a Task instead of a pipeline (see [choose a model path](./tasks-choose-model-path.md)). With `SetModel` on a Task, how you loaded the model decides the backend instead of the file extension.
+- The optional Task APIs compose the same Runtime objects into higher-level workflows over a model your app supplies: [text generation](./runtime-text-generation.md), [chat completion](./tasks-chat-completion.md), [speech recognition](./runtime-speech-recognition.md), and [decisions](./tasks-decision.md). See [Task APIs overview](./tasks-overview.md).
 - Treat `ERROR_NOT_FOUND` and `ERROR_NOT_SUPPORTED` from `CreateExecutionTarget` alike and fall back to another hardware class. For ONNX models that depend on an installed EP, an optional ONNX Runtime compatibility surface lets you pin a provider you have already registered.
 - Use the Runtime API if the app targets only Windows and accepts experimental APIs (explicit control over hardware selection, tensor residency, pipeline placement, compilation). For cross-platform apps or existing ONNX Runtime session code, use the ONNX Runtime APIs included in Windows ML instead.
 - Reusing one execution target expresses same-target affinity; distinct targets make cross-target transfer boundaries explicit. `Build` places each stage on the backend for its target.

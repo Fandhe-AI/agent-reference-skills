@@ -7,7 +7,7 @@ source: https://docs.flutter.dev/cookbook/navigation/hero-animations
 Animate a widget across screens with `Hero`, and customize a route transition with `PageRouteBuilder`, `Tween` and `SlideTransition`.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const HeroApp());
 
@@ -101,3 +101,6 @@ Navigator.of(context).push(_createRoute());
 - `CurvedAnimation(parent: animation, curve: curve)` with `tween.animate(...)` is an alternative to `chain(CurveTween(...))`.
 - Flutter animation (Dart) is distinct from Motion (JS), Compose animation APIs, Rive, and Theatre.js.
 - Migration (Flutter 3.44): see the decouple-page-transition-builders breaking change for `ThemeData` page transitions.
+- `flutter pub add material_ui` is required to run this example; the recipe does not list the dependency step.
+- Source: https://docs.flutter.dev/cookbook/navigation/hero-animations (flutter/website `b3fb139`, fetched 2026-12-23).
+- Source: https://docs.flutter.dev/cookbook/animation/page-route-animation (flutter/website `b3fb139`, fetched 2026-12-23).

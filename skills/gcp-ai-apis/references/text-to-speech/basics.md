@@ -38,7 +38,8 @@ curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "x-goog-use
 - The response audio is a base64-encoded string; decode it into an audio file before an application can play it.
 - Corrected from the official docs: the original request body is a double-quoted shell string with single-quoted keys and values (`--data "{`, `'languageCode':'en-gb',`) and a trailing comma (`'name':'en-GB-Chirp3-HD-Charon',`), which is not valid JSON.
 - Cloud TTS output is subject to the Google Cloud Platform Terms of Service, including compliance with all applicable law.
-- Source: https://docs.cloud.google.com/text-to-speech/docs/basics (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Deprecated: "Long Audio Synthesis (the `synthesizeLongAudio` method in `v1` and `v1beta1`) is deprecated as of November 25, 2026, and will be shut down on January 28, 2027. Starting January 28, 2027, requests to the `synthesizeLongAudio` endpoint fail with HTTP `404` errors." To migrate before January 28, 2027, split long text on the client side at sentence or paragraph boundaries into chunks within the 5,000-byte per-request system limit, synthesize the chunks with the `text:synthesize` method or the `StreamingSynthesize` gRPC method, then concatenate the audio; for supported workloads you can also use [Gemini-TTS](./gemini-tts.md). Source: https://docs.cloud.google.com/text-to-speech/docs/create-audio-text-long-audio-synthesis (retrieved 2026-12-23).
+- Source: https://docs.cloud.google.com/text-to-speech/docs/basics (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

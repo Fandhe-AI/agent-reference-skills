@@ -6,7 +6,7 @@ Hosted `file_search` tool: retrieves information from uploaded files through sem
 
 ```javascript
 const response = await openai.responses.create({
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
   input: "What is deep research by OpenAI?",
   tools: [
     {

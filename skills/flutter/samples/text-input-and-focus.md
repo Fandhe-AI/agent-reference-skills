@@ -7,7 +7,7 @@ source: https://docs.flutter.dev/cookbook/forms/focus
 Move focus to a text field programmatically with a `FocusNode`, and read a field's value with a `TextEditingController`.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const MyApp());
 
@@ -100,3 +100,6 @@ Text(myController.text);
 
 - Use `autofocus: true` to focus a field as soon as it is visible; use `FocusNode.requestFocus()` to focus later (for example after an API call or validation error).
 - `FocusNode` and `TextEditingController` are long-lived; create them in `State` and call `dispose()`.
+- `flutter pub add material_ui` is required to run this example; the recipe does not list the dependency step.
+- Source: https://docs.flutter.dev/cookbook/forms/focus (flutter/website `b3fb139`, fetched 2026-12-23).
+- Source: https://docs.flutter.dev/cookbook/forms/retrieve-input (flutter/website `b3fb139`, fetched 2026-12-23).

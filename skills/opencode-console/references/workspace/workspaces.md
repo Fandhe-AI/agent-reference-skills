@@ -16,15 +16,15 @@ Console creates a workspace named **Personal** when you sign up, with you as its
 
 ### Create a workspace
 
-1. Open the workspace menu in the top bar.
-2. Click **Create Workspace**.
-3. Enter a **Workspace name** and click **Create**.
+1. Open the workspace menu at the top of the sidebar.
+2. Click **Create a team…**.
+3. Enter a **Team name** and click **Create**.
 
 You become the owner of the new workspace.
 
 ### Switch workspaces
 
-Pick another workspace from the workspace menu. Console keeps you on the same page, so switching from `/acme/settings/members` opens the other workspace's Members page.
+Pick another workspace from the workspace menu. Console keeps you on the same page when it's available. For example, switching from **Team › Members** opens the other workspace's member list.
 
 Pending invitations appear at the top of the same menu. See [Members](./members.md).
 
@@ -40,7 +40,7 @@ Run `/connect` again to switch OpenCode to another workspace. Workspace [policie
 
 ### Roles
 
-Every member has one role. New members always join as **Member**.
+Each person has one role. Invitations default to **Member**.
 
 | Role | Can do |
 | --- | --- |
@@ -48,7 +48,11 @@ Every member has one role. New members always join as **Member**.
 | Admin | Everything a member can, plus manage members, billing, budgets, providers, policies, service accounts, and settings. |
 | Owner | Everything an admin can, plus manage SSO and directory sync, grant the Owner role, and delete the workspace. |
 
-Members see their own usage and logs on **Activity**, plus the leaderboard when it is visible to members. When the workspace has a [Go Teams](../console/go-overview.md) subscription, they also see **Go**, with their own limits. They open **Account** from the account menu.
+- Open **Usage › My usage** for your own spending. If it's the only page in the group, select **Usage** directly.
+- Open **Logs › Requests** for individual requests or **Logs › Batches** for [batch jobs](../api/batches.md).
+- **Usage › Leaderboard** appears for members when the workspace shares it with them.
+- On [Go Teams](../console/go-overview.md), members can check their own limits under **Go subscription**.
+- Owners and admins can review workspace changes in **Logs › Audit**.
 
 #### Role rules
 
@@ -58,28 +62,28 @@ Members see their own usage and logs on **Activity**, plus the leaderboard when 
 
 #### Transfer ownership
 
-1. As an owner, open **Settings › Members** and set the new owner's role to **Owner**.
+1. As an owner, open **Team › Members** and set the new owner's role to **Owner**.
 2. Ask the new owner to change your role to **Admin** or **Member**.
 
 ### Delete a workspace
 
 Only owners can delete a workspace, and only when they belong to at least one other workspace.
 
-1. Open **Settings › General** and click **Delete workspace**.
-2. Tick every acknowledgment.
+1. Open **Settings › Workspace** and click **Delete workspace**.
+2. Review what will be deleted. If prompted, click **Continue** and type the workspace name.
 3. Click **Delete workspace** to confirm.
 
 Deletion is immediate and cannot be undone:
 
 - Members lose access right away.
 - All service account API keys and pending invitations are revoked.
-- Auto-recharge stops.
+- Automatic top-ups stop.
 - An active Go subscription ends.
 - Any remaining credit balance is forfeited.
 
 ### Leave a workspace
 
-1. Open **Account** from the account menu.
+1. Open **Account** from the sidebar. Owners and admins find it under **Settings › Account**.
 2. Under **Connected workspaces**, click **Leave** beside the workspace.
 3. Confirm with **Leave workspace**.
 
@@ -87,6 +91,7 @@ The last owner can't leave; make another member an owner first. In workspaces wi
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/workspaces/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Deletion is blocked while a payment is processing. Try again in a few minutes. Deleting a workspace is irreversible; confirm it is the intended (and not a production) workspace first.
 - OpenCode workspace policies are distinct from Claude Code settings / permissions (anthropic-claude-code-admin).
 - OpenCode Go (a Console subscription) is not the Go language (go-echo).

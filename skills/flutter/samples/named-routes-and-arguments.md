@@ -7,7 +7,7 @@ source: https://docs.flutter.dev/cookbook/navigation/navigate-with-arguments
 Declare a `routes` table with `initialRoute`, push by name with `Navigator.pushNamed`, and pass arguments read through `ModalRoute.of` or `onGenerateRoute`.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(
@@ -124,8 +124,11 @@ Navigator.pushNamed(
 
 ## Notes
 
+- Source: the first example comes from https://docs.flutter.dev/cookbook/navigation/named-routes (flutter/website `b3fb139`, fetched 2026-12-23).
 - The source states that named routes are no longer recommended for most applications; see the Limitations section of the navigation overview (https://docs.flutter.dev/ui/navigation#limitations).
 - The arguments example requires registering ExtractArgumentsScreen.routeName in MaterialApp.routes (or handling it in onGenerateRoute).
 - The source says not to define `home` when using `initialRoute`; in practice `home` and `initialRoute` can be combined (`home` becomes the `/` route) — what MaterialApp forbids is defining both `home` and `routes['/']`.
 - Arguments can alternatively be extracted in `onGenerateRoute: (settings) { ... settings.arguments as ScreenArguments ... }` and passed to the screen through its constructor.
 - Flutter `Navigator` named routes (Dart) are distinct from React Router / TanStack Router route definitions and Jetpack Navigation graphs.
+- `flutter pub add material_ui` is required to run this example; the recipe does not list the dependency step.
+- Source: https://docs.flutter.dev/cookbook/navigation/navigate-with-arguments (flutter/website `b3fb139`, fetched 2026-12-23).

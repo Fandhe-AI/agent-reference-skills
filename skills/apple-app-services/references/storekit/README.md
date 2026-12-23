@@ -5,6 +5,7 @@
 | AppStore | Namespace for App Store interactions: subscription management, device verification, payment capability checks, transaction sync, and offer code redemption. | [appstore.md](./appstore.md) |
 | AppTransaction | Information that represents the customer's purchase of the app, cryptographically signed by the App Store. | [apptransaction.md](./apptransaction.md) |
 | Message | An instance for receiving and displaying App Store messages (e.g., billing issue alerts) in your app. | [message.md](./message.md) |
+| Multiseat subscriptions | Seat-based auto-renewable subscriptions: purchase, entitlement, invitation, and data sharing consent. | [multiseat-subscriptions.md](./multiseat-subscriptions.md) |
 | Product.PromotionInfo | Information about a promoted in-app purchase that customizes its order and visibility on the device. | [product-promotioninfo.md](./product-promotioninfo.md) |
 | Product.PurchaseError | Error information for product purchase errors. | [product-purchaseerror.md](./product-purchaseerror.md) |
 | Product.PurchaseOption | Optional settings for a product purchase that add account info, offer details, or behavioral flags. | [product-purchaseoption.md](./product-purchaseoption.md) |

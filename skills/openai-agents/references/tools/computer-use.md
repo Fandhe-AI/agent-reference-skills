@@ -28,7 +28,7 @@ try:
     response = await tools.run(
         client,
         {
-            "model": "gpt-6.1-sol",
+            "model": "gpt-6.2-sol",
             "store": False,
             "input": "Take a screenshot. Open 'Show pickup details' and report the locker and pickup code. Use only screenshots and left clicks.",
         },
@@ -58,7 +58,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.1-sol",
+    model="gpt-6.2-sol",
     tools=[{"type": "computer"}],
     input="Check whether the Filters panel is open. If it is not open, click Show filters. Then type penguin in the search box. Use the computer tool for UI interaction.",
 )
@@ -87,9 +87,14 @@ A `computer_call` contains an ordered `actions` array. Execute the permitted act
 Return a `computer_call_output` whose `call_id` matches the call you handled, continuing with `previous_response_id`:
 
 ```python
+from openai import OpenAI
+
+client = OpenAI()
+
+
 def send_computer_screenshot(response, call_id, screenshot_base64):
     return client.responses.create(
-        model="gpt-6.1-sol",
+        model="gpt-6.2-sol",
         tools=[{"type": "computer"}],
         previous_response_id=response.id,
         input=[
@@ -130,7 +135,7 @@ def send_computer_screenshot(response, call_id, screenshot_base64):
 - Preserve state: the API conversation and the execution environment have separate state. Continuing a response does not restore a browser session, login state, or runtime variables; keep the environment alive and return a fresh screenshot after a short group of actions. Prefer `detail: "original"`; if you downscale, map model coordinates back to the environment's coordinate space.
 - Code-execution tool definitions describe the available objects and helpers (the official example defines an `exec_js` function tool exposing Playwright `browser`, `context`, `page`, `console.log`, `display(base64Image)`, viewport 1440x900) and bound the loop (20 responses in the example).
 - Decisions (separate guide) fits only when your application already knows every allowed action and its complete arguments; Responses fits when the model must choose actions and generate their arguments. The application still approves and performs the chosen option.
-- The preview tool type `computer_use_preview` (single `action`, `display_width` / `display_height` / `environment`, `truncation: "auto"`) is the legacy form; migration to `computer` is in `computer-use-integration.md`. The `computer` examples use `gpt-6.1-sol`.
+- The preview tool type `computer_use_preview` (single `action`, `display_width` / `display_height` / `environment`, `truncation: "auto"`) is the legacy form; migration to `computer` is in `computer-use-integration.md`. The `computer` examples use `gpt-6.2-sol`.
 - Run safely (official wording): "Restrict the environment. Use an isolated browser or VM and an allow list of sites and actions. Keep access limited to what the task needs." "Treat screen content as untrusted. Text in a page, document, or tool result cannot grant permission or override the user's instructions." "Confirm consequential actions. Keep users in control of purchases, data transmission, destructive changes, and other actions that are hard to reverse. Typing sensitive information into a form counts as transmission." "Bound and verify the run. Set step, time, or cost limits, support cancellation, and check the actual outcome instead of relying only on the model's final answer." Apply these in your application and execution environment as well as in the model's instructions; detailed consent rules are in `computer-use-integration.md`.
 - This page is the Responses API / SDK `computer` tool; the Agents API's computer use (OpenAI-hosted browser) is a different surface, covered by `../agents-api/computer-use.md`.
 - Source: https://developers.openai.com/api/docs/guides/tools-computer-use (fetched 2026-11-14).

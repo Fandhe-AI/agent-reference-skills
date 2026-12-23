@@ -210,6 +210,14 @@ Base URL: `https://agentregistry.googleapis.com`. Methods are listed by `id`; th
 - Scopes: `https://www.googleapis.com/auth/agentregistry.read-only`, `https://www.googleapis.com/auth/agentregistry.read-write`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
 - Request: —; Response: `Location`
 
+### `agentregistry.projects.locations.getSkillEncryptionSpec`
+
+- Versions: v1, v1alpha
+- `GET https://agentregistry.googleapis.com/v1/{+name}`
+- Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific project and location.
+- Scopes: `https://www.googleapis.com/auth/agentregistry.read-only`, `https://www.googleapis.com/auth/agentregistry.read-write`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
+- Request: —; Response: `SkillEncryptionSpec`
+
 ### `agentregistry.projects.locations.list`
 
 - Versions: v1, v1alpha
@@ -335,7 +343,7 @@ Base URL: `https://agentregistry.googleapis.com`. Methods are listed by `id`; th
 
 - Versions: v1, v1alpha
 - `POST https://agentregistry.googleapis.com/v1/{+parent}/skills`
-- ========================================================================= # Skills Collection APIs Creates a Skill resource container, optionally publishing the initial SkillRevision inline in a single, atomic CRUD roundtrip.
+- Creates a Skill resource container, optionally publishing the initial SkillRevision inline in a single, atomic CRUD roundtrip.
 - Scopes: `https://www.googleapis.com/auth/agentregistry.read-only`, `https://www.googleapis.com/auth/agentregistry.read-write`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
 - Request: `Skill`; Response: `Operation`
 
@@ -434,6 +442,14 @@ Base URL: `https://agentregistry.googleapis.com`. Methods are listed by `id`; th
 - Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
 - Scopes: `https://www.googleapis.com/auth/agentregistry.read-only`, `https://www.googleapis.com/auth/agentregistry.read-write`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
 - Request: `GoogleIamV1TestIamPermissionsRequest`; Response: `GoogleIamV1TestIamPermissionsResponse`
+
+### `agentregistry.projects.locations.updateSkillEncryptionSpec`
+
+- Versions: v1, v1alpha
+- `PATCH https://agentregistry.googleapis.com/v1/{+name}`
+- Updates the customer-managed encryption key (CMEK) configuration for Skills in a specific project and location. This method is only allowed when no Skills exist in the target project and location. If any Skill already exists in the location, the request fails with `FAILED_PRECONDITION`.
+- Scopes: `https://www.googleapis.com/auth/agentregistry.read-only`, `https://www.googleapis.com/auth/agentregistry.read-write`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
+- Request: `SkillEncryptionSpec`; Response: `Operation`
 
 ### Example request
 
@@ -631,6 +647,12 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Resource name for the location. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
+
+### `agentregistry.projects.locations.getSkillEncryptionSpec` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the SkillEncryptionSpec to retrieve. Format: `projects/{project}/locations/{location}/skillEncryptionSpec`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/skillEncryptionSpec`. |
 
 ### `agentregistry.projects.locations.list` parameters
 
@@ -843,9 +865,16 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `resource` | path | string | yes | REQUIRED: The resource for which the policy detail is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/skills/{skillsId}`. |
 
+### `agentregistry.projects.locations.updateSkillEncryptionSpec` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Identifier. Resource name of the SkillEncryptionSpec. Format: `projects/{project}/locations/{location}/skillEncryptionSpec`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/skillEncryptionSpec`. |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. Field mask is used to specify the fields to be overwritten in the SkillEncryptionSpec resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields present in the request will be overwritten. |
+
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1alpha of `agentregistry` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/agentregistry.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261029) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/agentregistry.v1.json, v1alpha (revision 20261029) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/agentregistry.v1alpha.json). Resources on this page: projects.
+- Generated from the Discovery document(s) v1, v1alpha of `agentregistry` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/agentregistry.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261204) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/agentregistry.v1.json, v1alpha (revision 20261114) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/agentregistry.v1alpha.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/agentregistry/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `agentregistry.projects.locations.skills.list` is "Lists logical Skills available in a project.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.

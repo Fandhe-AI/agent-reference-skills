@@ -6,7 +6,7 @@
 | Guide to app architecture | The recommended way to architect a Flutter app: UI and data layers split into Views, View models, Repositories, and Services (MVVM), with an optional domain layer. | [architecture-guide.md](./architecture-guide.md) |
 | Architecture recommendations and resources | Architecture best practices and why they matter; treat them as recommendations, not steadfast rules. | [architecture-recommendations.md](./architecture-recommendations.md) |
 | Architecting Flutter apps | Entry page of the Flutter app architecture guide: how to structure and design a Flutter app so it scales as projects and teams grow. | [architecture.md](./architecture.md) |
-| Choose a database for your Flutter app | Compare Cloud Firestore, Firebase SQL Connect, on-device SQLite, and key-value storage; Flutter has no built-in database. | [choose-a-database.md](./choose-a-database.md) |
+| Choose a database for your Flutter app | Compare Cloud Firestore, Firebase SQL Connect, SQLite, object databases, and key-value storage; Flutter has no built-in database. | [choose-a-database.md](./choose-a-database.md) |
 | Architecture design patterns | Index of articles about specific design problems that improve a Flutter code base regardless of the overall architecture. | [design-patterns.md](./design-patterns.md) |
 | Differentiate between ephemeral state and app state | Ephemeral (UI/local) state lives in a single widget with `StatefulWidget` and `setState()`; app state is shared across the app. | [ephemeral-vs-app-state.md](./ephemeral-vs-app-state.md) |
 | Firebase | Pointer page for using Firebase (a Backend-as-a-Service platform) with Flutter, including Cloud Firestore and Firebase SQL Connect. | [firebase.md](./firebase.md) |

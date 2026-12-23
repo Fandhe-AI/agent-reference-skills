@@ -1,5 +1,5 @@
 ---
-source: https://kotlinlang.org/docs/multiplatform/compose-compiler.html
+source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/d6459904bae9929642b87dedb9185a1455b8f5d3/topics/compose/compose-compiler.md
 ---
 
 # Updating Compose compiler
@@ -52,6 +52,8 @@ plugins {
 - Compose compiler 2.0.0 sometimes incorrectly infers the stability of types in multiplatform projects with non-JVM targets, which can lead to unnecessary (or even endless) recompositions. Update apps created with Kotlin 2.0.0 to 2.0.10 or later. Dependencies built with Compose compiler 2.0.0 may still cause recomposition issues; update them to versions built with the same Compose compiler as your app.
 - When the Compose compiler plugin is applied with the Android Gradle plugin (AGP), it overrides the Compose compiler coordinates supplied automatically by AGP.
 - Possible issue "Missing resource with path": switching from Kotlin 1.9.0 to 2.0.0, or back, may raise `org.jetbrains.compose.resources.MissingResourceException: Missing resource with path: ...`. Delete all `build` directories at the project root and in each module.
+- The page is removed from the official table of contents: https://kotlinlang.org/docs/multiplatform/compose-compiler.html redirects to `compose-multiplatform.html` (checked 2026-12-23). The source file is still in the docs repository.
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/d6459904bae9929642b87dedb9185a1455b8f5d3/topics/compose/compose-compiler.md (pinned, fetched 2026-12-23)
 - For a Jetpack Compose project, see the Compose compiler migration guide in the Kotlin docs; the common Jetpack Compose compiler topics belong to android-compose-ui.
 
 ## Related

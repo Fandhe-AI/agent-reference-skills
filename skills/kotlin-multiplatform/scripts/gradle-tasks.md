@@ -4,7 +4,7 @@ source: https://kotlinlang.org/docs/multiplatform/multiplatform-build-native-bin
 
 # Gradle Tasks
 
-Gradle tasks documented for KMP projects (web distributions, tests, XCFramework). Sources: `build-and-run-kmp` / `multiplatform-run-tests` / `multiplatform-build-native-binaries` (docs SHA `3ad4b02`).
+Gradle tasks documented for KMP projects (web distributions, tests, XCFramework). Sources: `multiplatform-run-tests` (docs SHA `d645990`); `build-and-run-kmp` / `multiplatform-build-native-binaries` (docs SHA `3ad4b02`).
 
 > Note: Where the official docs show only a task name and no full `./gradlew` command line, the item says so.
 
@@ -30,7 +30,18 @@ The official docs paste `wasmJsBrowserDistribution` into **Tasks and arguments**
 ./gradlew allTests
 ```
 
-Runs all tests in the project with the corresponding test runners. The HTML report is generated in `sharedLogic/build/reports/tests` (source: `multiplatform-run-tests`). The docs say "run the `allTests` Gradle task"; the `./gradlew` form is assembled from the task name.
+Runs all tests in the project with the corresponding test runners. HTML reports are generated in `shared/build/reports/tests`; `allTests/index.html` combines the Android local test and iOS simulator results (source: `multiplatform-run-tests`).
+
+## Run tests for a single target
+
+```sh
+# Android local tests
+./gradlew :shared:testAndroidHostTest
+# iOS simulator tests
+./gradlew :shared:iosSimulatorArm64Test
+```
+
+Add `--tests` with a test class or a pattern to run only some tests, for example `--tests "common.example.search.GrepTest"`. iOS tests need a macOS device with Xcode installed (source: `multiplatform-run-tests`).
 
 ## Assemble an XCFramework
 

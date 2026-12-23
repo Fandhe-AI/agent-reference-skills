@@ -89,6 +89,22 @@ kill -SIGPROF <pid>
 kill -SIGUSR1 <pid>
 ```
 
+### Illegal instruction at startup
+
+If `opencode` exits right away with `Illegal instruction` or `SIGILL`, check the CPU features OpenCode needs (SSE4.2 and POPCNT on x64; Intel Macs also need AVX).
+
+Linux:
+
+```bash
+grep -o -w -E 'sse4_2|popcnt|avx|avx2' /proc/cpuinfo | sort -u
+```
+
+macOS:
+
+```bash
+sysctl hw.optional.sse4_2 hw.optional.avx1_0 hw.optional.avx2_0
+```
+
 ### Report an issue
 
 ```bash

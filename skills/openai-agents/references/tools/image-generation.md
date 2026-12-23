@@ -6,7 +6,7 @@ Hosted `image_generation` tool: generates or edits images from a text prompt (an
 
 ```javascript
 const response = await openai.responses.create({
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
   input:
     "Generate an image of gray tabby cat hugging an otter with an orange scarf",
   tools: [{ type: "image_generation", model: "gpt-image-2.5-sunburst" }],

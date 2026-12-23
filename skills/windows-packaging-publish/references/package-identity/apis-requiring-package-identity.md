@@ -14,12 +14,12 @@ A subset of Windows platform features and APIs only work in a process that has *
 | File type and protocol associations | File/URI activation is routed to the AUMID declared for the association in the package manifest. |
 | Startup tasks | The `StartupTask` extension is declared and enabled per package. |
 | App services | App service connections are addressed by `PackageFamilyName` + service name. |
-| Toast notifications | Toast content and activation are associated with the sending package's identity. |
 | Privacy consent prompts (camera, microphone, location, etc.) | Per-package Settings toggles and brokered consent prompts require package identity to scope the grant. |
-| Windows App SDK notification APIs | Require package identity (full MSIX or sparse) at runtime. |
 
 ## Notes
 
+- Windows App SDK app notification APIs (`AppNotificationManager`, local app notifications) work in both packaged and unpackaged apps and do not require package identity. In framework-dependent unpackaged apps, registration still requires the Singleton package (see the deployment pages).
+- Source for the app notification statement: https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/modernize-packaged-apps (ms.date 2026-10-03, windows-dev-docs `9faccce`; fetched 2026-12-23).
 - Calling one of these APIs from an unpackaged process typically raises `E_ILLEGAL_METHOD_CALL` or `APPMODEL_ERROR_NO_PACKAGE`.
 - The lowest-friction fix for an existing unpackaged Win32/WPF/WinForms app is packaging with external location (a sparse package) rather than converting the whole app to MSIX — see Sparse Packages / External Location.
 - Apps without package identity remain fully unrestricted for general Win32 API surface, file system/registry access, elevation, and process model — package identity is required only for the extensibility points above, not for ordinary Win32 programming.
