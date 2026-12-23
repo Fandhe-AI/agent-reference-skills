@@ -36,7 +36,7 @@ Authorization: Bearer ya29.ElqKBGN2Ri_Uz...HnS_uNreA
 | Type | Behavior | How to set |
 | --- | --- | --- |
 | Non-collapsible | Every message is delivered (order not guaranteed). Android stores at most 100; beyond that all are discarded and the app is told | Default for all messages except notification messages |
-| Collapsible | A newer message replaces an older related one | `collapseKey` (AndroidConfig), `apns-collapse-id` (ApnsConfig), `Topic` (WebpushConfig) |
+| Collapsible | A newer message replaces an older related one | `collapseKey` (Admin SDK) or `collapse_key` (REST) in AndroidConfig, `apns-collapse-id` (ApnsConfig), `Topic` (WebpushConfig) |
 
 ## Notes
 

@@ -21,6 +21,8 @@ project_id:SENDER_ID
 
 2. Send to the group's tokens (`sendEachForMulticast`). Snippet taken from https://firebase.google.com/docs/cloud-messaging/send/admin-sdk
 
+Adapted (not in the official docs): each failure is reported by input index and error code instead of printing the registrations, and a rejected call is caught.
+
 ```javascript
 // These registration tokens come from the client FCM SDKs.
 const registrationTokens = [
@@ -41,10 +43,14 @@ getMessaging().sendEachForMulticast(message)
       response.responses.forEach((resp, idx) => {
         if (!resp.success) {
           failedTokens.push(registrationTokens[idx]);
+          console.error('Send failed, input index', idx, resp.error.code);
         }
       });
-      console.log('List of tokens that caused failures: ' + failedTokens);
+      // Use failedTokens to retry or clean up; do not log the values.
     }
+  })
+  .catch((error) => {
+    console.error('Error sending messages:', error);
   });
 ```
 

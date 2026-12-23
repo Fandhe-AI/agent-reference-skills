@@ -8,13 +8,13 @@ Handle FCM messages in the foreground with `onMessage` and in the background in 
 
 ## Signature / Usage
 
-Foreground:
+Foreground.
+
+Corrected: the official comment also says that `onMessage` is called when the user clicks a notification; it is not (see Notes).
 
 ```javascript
 // Handle incoming messages. Called when:
-// - a message is received while the app has focus
-// - the user clicks on an app notification created by a service worker
-//   `messaging.onBackgroundMessage` handler.
+// - a message is received while a page of the app is visible
 import { getMessaging, onMessage } from "firebase/messaging";
 
 const messaging = getMessaging();
@@ -80,7 +80,9 @@ firebase.initializeApp({
 const messaging = firebase.messaging();
 ```
 
-Customize the notification for background data messages:
+Customize the notification for background data messages.
+
+Adapted (not in the official docs): the promise of `showNotification()` is returned so that the service worker stays alive until the notification is shown.
 
 ```javascript
 import { getMessaging } from "firebase/messaging/sw";
@@ -96,7 +98,7 @@ onBackgroundMessage(messaging, (payload) => {
     icon: '/firebase-logo.png'
   };
 
-  self.registration.showNotification(notificationTitle,
+  return self.registration.showNotification(notificationTitle,
     notificationOptions);
 });
 ```
@@ -134,17 +136,18 @@ Authorization: bearer <YOUR-ACCESS-TOKEN>
 
 ## Notes
 
-- The page must handle `onMessage` in all cases. To receive it, the app must define `firebase-messaging-sw.js`, or pass an existing service worker to `getToken()`.
+- The page must handle `onMessage` in all cases. To receive it, the app must define `firebase-messaging-sw.js`, or pass an existing service worker as `serviceWorkerRegistration` to `register()` or `getToken()`.
 - In the background, the SDK shows a notification automatically only when the message has a `notification` payload; set its options in the send request. For a data-only message, call `self.registration.showNotification()` in the `onBackgroundMessage` handler as in the example above, or nothing is shown.
 - For a message with a `notification` payload, the handler also runs after the automatic notification, so calling `showNotification()` there adds a second one.
 - Corrected: the official text says that all messages received in the background trigger a display notification. That contradicts the table on the same page and the service worker code of `@firebase/messaging` 0.13.4 (`firebase` 13.5.1), which displays one only if `notification` is set.
-- `webpush.fcm_options.link` sets the page opened on click (an already open tab is focused). Click actions support only secure HTTPS URLs. Data messages do not support it, so add a notification payload or handle clicks in the service worker.
-- To customize click behavior, register the `notificationclick` handler before importing FCM, otherwise FCM may overwrite it.
+- `webpush.fcm_options.link` sets the page opened on click. It must be an HTTPS URL on the same host as the service worker: in `@firebase/messaging` 0.13.4 a click on a link to another host closes the notification and opens nothing. If any tab of that host is already open, the SDK only focuses it and does not navigate to the link. Replace the placeholder `https://dummypage.com` with a page on your own host. Click actions support only secure HTTPS URLs. Data messages do not support it, so add a notification payload or handle clicks in the service worker.
+- To customize click behavior, register the `notificationclick` handler before importing FCM and calling `getMessaging()`, otherwise FCM may overwrite it.
 - Practices: use `icon` for a recognizable image, make `title` specific, do not repeat the site name or domain, and add `fcm_options.link`.
 - The send example is request lines plus JSON although the official page labels it JavaScript; the placeholder `link` value is the official one. The `message` needs a target (for example `fid`) before it can be sent.
 - Official example correction: the `message` object of the send example starts with a line containing only `,`, which is not valid JSON.
 - The official compat example loads SDK 13.0.0 and its comment says to replace it with the latest version; the two `importScripts` URLs and that comment use 13.5.1, the `firebase` version this skill pins.
 - The platform-neutral [Receive messages](https://firebase.google.com/docs/cloud-messaging/receive-messages) page only links to per-platform guides and is merged here.
+- Corrected: `@firebase/messaging` 0.13.4 calls the `onMessage` handler only for messages of type `PUSH_RECEIVED`; a click posts `NOTIFICATION_CLICKED`, which the page SDK uses for analytics only. Handle clicks with `notificationclick` in the service worker.
 - Source: https://firebase.google.com/docs/cloud-messaging/web/receive-messages (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://firebase.google.com/docs/cloud-messaging/receive-messages (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

@@ -135,6 +135,7 @@ curl -X POST -H "Authorization: Bearer ya29.ElqKBGN2Ri_Uz...HnS_uNreA" -H "Conte
 - Client apps must be subscribed first. A fanout request, once received, cannot be cancelled by API, console, or Firebase support.
 - For frequent combinations of topics, create a dedicated topic instead of a condition.
 - The official curl condition example omits the `message` wrapper, nests single quotes inside a single-quoted argument, and both it and the REST example have trailing commas; the topic curl example ends with `HTTP/1.1`. All are fixed as marked above.
+- If a topic name or condition comes from a client, check it on the server against `[a-zA-Z0-9-_.~%]{1,900}` and a list of allowed topics; do not build a condition from raw input.
 - Source: https://firebase.google.com/docs/cloud-messaging/send-topic-messages (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

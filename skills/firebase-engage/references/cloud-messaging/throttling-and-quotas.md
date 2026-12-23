@@ -10,6 +10,8 @@ Downstream quotas, per-device limits, and how to tell apart `429 RESOURCE_EXHAUS
 
 The quota counts messages, not requests, so a multicast consumes one unit per target. Snippet taken from https://firebase.google.com/docs/cloud-messaging/send/admin-sdk
 
+Adapted (not in the official docs): each failure is reported by input index and error code instead of printing the registrations, and a rejected call is caught.
+
 ```javascript
 // These Firebase Installation IDs (FIDs) come from the client FCM SDKs.
 const fids = [
@@ -31,10 +33,14 @@ getMessaging().sendEachForMulticast(message)
       response.responses.forEach((resp, idx) => {
         if (!resp.success) {
           failedFids.push(fids[idx]);
+          console.error('Send failed, input index', idx, resp.error.code);
         }
       });
-      console.log('List of FIDs that caused failures: ' + failedFids);
+      // Use failedFids to retry or clean up; do not log the values.
     }
+  })
+  .catch((error) => {
+    console.error('Error sending messages:', error);
   });
 ```
 

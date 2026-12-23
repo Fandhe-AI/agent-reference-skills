@@ -10,7 +10,7 @@ Best practices for storing, refreshing, pruning, and recovering FCM registration
 
 Delete a registration when FCM reports it as unregistered.
 
-Adapted (not in the official docs): uses the Admin SDK modular API, checks `error.code` for the FID error code, and uses the Admin Firestore API.
+Adapted (not in the official docs): uses the Admin SDK modular API, checks `error.code` for the FID error code, rethrows other errors, and deletes the record in a transaction only if it still holds the failed FID.
 
 ```javascript
 import { getMessaging } from 'firebase-admin/messaging';
@@ -33,16 +33,25 @@ getMessaging().send(message)
 })
 .catch((error) => {
     // Delete registration for user if the Firebase Installation ID is not registered.
-    if (error.code === "messaging/installation-id-not-registered") {
-        // Get user ID from Firebase Auth or your own server
-        return getFirestore().collection("fcmRegistrations").doc(user.uid).delete();
+    if (error.code !== "messaging/installation-id-not-registered") {
+        throw error;
     }
+    // Get user ID from Firebase Auth or your own server
+    const db = getFirestore();
+    const ref = db.collection("fcmRegistrations").doc(user.uid);
+    return db.runTransaction(async (tx) => {
+        const doc = await tx.get(ref);
+        // The app may have uploaded a new FID in the meantime; keep that one.
+        if (doc.exists && doc.get("installationId") === firebaseInstallationId) {
+            tx.delete(ref);
+        }
+    });
 });
 ```
 
 Remove registrations older than your staleness window with a daily scheduled function.
 
-Adapted (not in the official docs): rewritten for 2nd gen `onSchedule` and the modular Admin Firestore API, awaits the deletions, and compares against a Firestore `Timestamp`.
+Adapted (not in the official docs): rewritten for 2nd gen `onSchedule` and the modular Admin Firestore API, awaits the deletions, skips records updated after the query, and compares against a Firestore `Timestamp`.
 
 ```javascript
 const { onSchedule } = require('firebase-functions/v2/scheduler');
@@ -59,7 +68,12 @@ exports.pruneRegistrations = onSchedule('every 24 hours', async (event) => {
       .where("timestamp", "<", Timestamp.fromMillis(Date.now() - EXPIRATION_TIME))
       .get();
   // Delete devices with stale registrations
-  await Promise.all(staleRegistrationsResult.docs.map((doc) => doc.ref.delete()));
+  const results = await Promise.allSettled(staleRegistrationsResult.docs.map(
+      (doc) => doc.ref.delete({ lastUpdateTime: doc.updateTime })));
+  const failed = results.filter((result) => result.status === 'rejected');
+  if (failed.length > 0) {
+    console.warn(failed.length + ' stale registrations were not deleted');
+  }
 });
 ```
 
@@ -72,7 +86,7 @@ exports.pruneRegistrations = onSchedule('every 24 hours', async (event) => {
 | `UNREGISTERED` (HTTP 404) | Invalid or expired registration; delete it |
 | `INVALID_ARGUMENT` (HTTP 400) | Signals an invalid registration only if the payload is certainly valid |
 | Timestamp | Store it with every upload of the FID, so the server knows when the app was last opened |
-| Refresh (FID APIs) | No periodic job needed; upload on `onRegistered()` |
+| Refresh (FID APIs) | No periodic job needed; upload the FID and the current time on every `onRegistered()`. On web, and wherever auto-initialization is off, call `register()` on every app startup |
 | Refresh (deprecated token APIs) | Re-read and upload periodically (monthly is a good balance; no benefit more often than weekly) |
 
 ## Notes
@@ -86,6 +100,9 @@ exports.pruneRegistrations = onSchedule('every 24 hours', async (event) => {
 - `user.uid` in the first example is a placeholder, as in the official snippet: look up the owner of the failed FID in your own records before deleting.
 - The official pruning example uses the 1st gen `functions.pubsub.schedule` API, `admin.firestore()`, does not await the deletions, and compares a `Date.now()` number to a `serverTimestamp()` value. A broken duplicate fragment (`pruneTokens`) below it is not copied.
 - Omitted: the Kotlin client examples (Android only); save the FID and a server timestamp in `fcmRegistrations`.
+- Without `register()` on each startup, web clients never refresh the stored timestamp, and the pruning job above deletes registrations that still work.
+- The examples store `installationId` and `timestamp` under the user ID, as the official Kotlin example does. That keeps one device per user; use one document per FID if a user can have several devices.
+- `lastUpdateTime` makes the delete fail if the app refreshed the record after the query; such a rejection is expected and the next run checks the record again.
 - Source: https://firebase.google.com/docs/cloud-messaging/manage-tokens (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

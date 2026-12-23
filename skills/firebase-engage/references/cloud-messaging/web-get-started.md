@@ -69,14 +69,18 @@ register(messaging, {
 });
 ```
 
-Pass the public VAPID key to `register()`:
+Pass the public VAPID key to `register()`.
+
+Adapted (not in the official docs): the `onRegistered()` handler is set before `register()`, and rejections are handled.
 
 ```javascript
-import { getMessaging, register } from "firebase/messaging";
+import { getMessaging, onRegistered, register } from "firebase/messaging";
 
 const messaging = getMessaging();
+onRegistered(messaging, (installationId) => sendRegistrationToServer(installationId));
 // Add the public key generated from the Firebase console here.
-register(messaging, {vapidKey: "BKagOny0KF_2pCJQ3m....moL0ewzQ8rZu"});
+register(messaging, {vapidKey: "BKagOny0KF_2pCJQ3m....moL0ewzQ8rZu"})
+  .catch((err) => console.error('An error occurred while registering', err));
 ```
 
 Deprecated registration token API:
@@ -108,10 +112,10 @@ getToken(messaging, { vapidKey: '<YOUR_PUBLIC_VAPID_KEY_HERE>' }).then((currentT
 | --- | --- |
 | Browser support | Browsers with the Push API, including Chrome extensions using it |
 | HTTPS | The SDK works only on pages served over HTTPS (service workers). Firebase App Hosting provides a no-cost HTTPS tier |
-| `firebase-messaging-sw.js` | Required; create it (may be empty) in the root of your domain before registering |
+| `firebase-messaging-sw.js` | Create it (may be empty) in the root of your domain before registering. Not needed if you pass your own `serviceWorkerRegistration` to `register()` or `getToken()` |
 | `vapidKey` | Public key of the Web Push certificate key pair |
 | `onRegistered(messaging, callback)` | Called when `register()` finishes, the FID changes, or a `pushsubscriptionchange` event fires |
-| `register(messaging, options)` | Triggers registration; recommended on app startup |
+| `register(messaging, options)` | Triggers registration; recommended on app startup. Needs an `onRegistered()` handler set first. Asks for notification permission if it is still undecided |
 | `getToken(messaging, options)` | Deprecated token retrieval (first call hits the network, later calls use the cache) |
 
 ## Notes
@@ -123,6 +127,9 @@ getToken(messaging, { vapidKey: '<YOUR_PUBLIC_VAPID_KEY_HERE>' }).then((currentT
 - VAPID keys: in the console, Cloud Messaging tab, Web configuration, Web Push certificates, click Generate Key Pair, or import an existing pair (owner-level access required, base64 URL-safe form).
 - Test message: keep the app in the background, then create a notification campaign in the Messaging page and use Send test message with the registration token.
 - Migration to FIDs: [Migrate from registration tokens to FIDs](https://firebase.google.com/docs/cloud-messaging/migrate/tokens-to-fids).
+- Official example correction: the VAPID snippet calls `register()` without an `onRegistered()` handler. `@firebase/messaging` 0.13.4 (`firebase` 13.5.1) then always rejects with `messaging/invalid-on-registered-handler`.
+- `register()` calls `Notification.requestPermission()` when the permission is `default`, and rejects with `messaging/permission-blocked` when it is not granted. Browsers may require a user gesture for the prompt, so request permission from a click handler first.
+- `sendRegistrationToServer()` is your own function, as in the official example.
 - Source: https://firebase.google.com/docs/cloud-messaging/web/get-started (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

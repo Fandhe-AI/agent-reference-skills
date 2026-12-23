@@ -66,7 +66,7 @@ Both:
 ## Notes
 
 - Maximum payload is 4096 bytes for both types; the Firebase console enforces a 1000 character limit.
-- Reserved data keys: `from`, `message_type`, and any word starting with `google.`, `gcm.`, or `gcm.notification.`.
+- Reserved data keys: `from`, `message_type`, and any word starting with `google.`, `gcm.`, or `gcm.notification.`. [Error codes](./error-codes.md) is stricter; avoid every key that starts with `google` or `gcm`.
 - The connection to FCM is encrypted but not end to end; see [end-to-end encryption](./encryption.md).
 - On Android with `AndroidConfigV2`, use `RemoteNotification` for every user-visible notification; see [AndroidConfigV2](./send-v2-api.md).
 - Official payload limits differ between pages: [error codes](./error-codes.md) says 2048 bytes for topic messages and [troubleshooting](./troubleshooting.md) lists notifications up to 2kb.

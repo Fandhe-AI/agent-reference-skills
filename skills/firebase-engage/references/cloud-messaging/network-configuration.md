@@ -27,6 +27,7 @@ curl -X POST -H "Authorization: Bearer ya29.ElqKBGN2Ri_Uz...HnS_uNreA" -H "Conte
 | --- | --- |
 | `fcm.googleapis.com` | Sending and v1 topic subscription management |
 | `accounts.google.com` | Authentication |
+| `oauth2.googleapis.com` | Access tokens for service account credentials (not in the official list) |
 | `iid.googleapis.com` | Legacy topic and device group management (deprecated) |
 
 | Device firewall option | Rules |
@@ -44,6 +45,7 @@ curl -X POST -H "Authorization: Bearer ya29.ElqKBGN2Ri_Uz...HnS_uNreA" -H "Conte
 - VPNs: FCM bypasses a bypassable VPN for the push connection (registration traffic still uses it); otherwise delivery may be delayed and use more battery.
 - [Troubleshooting](./troubleshooting.md) lists only ports 5228 to 5230 and recommends allowing Google ASN 15169 blocks, while this page adds 443 and strongly discourages IP filtering.
 - The page has no code; the request above is borrowed.
+- `oauth2.googleapis.com` is added because the Google auth library used by the Admin SDK requests tokens from `https://oauth2.googleapis.com/token` (`google-auth-library` 11.4.1). Without it, an egress allowlist blocks authentication.
 - Source: https://firebase.google.com/docs/cloud-messaging/network-configuration (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

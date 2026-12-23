@@ -8,7 +8,9 @@ Subscribe, unsubscribe, and list topic subscriptions with the Admin SDK or the v
 
 ## Signature / Usage
 
-Admin SDK subscribe and unsubscribe:
+Admin SDK subscribe and unsubscribe.
+
+Adapted (not in the official docs): the `then` handlers report the success count and each failed input, because the promise also resolves when some or all registrations fail.
 
 ```javascript
 // These registration tokens come from the client FCM SDKs.
@@ -24,7 +26,10 @@ getMessaging().subscribeToTopic(registrationTokens, topic)
   .then((response) => {
     // See the MessagingTopicManagementResponse reference documentation
     // for the contents of response.
-    console.log('Successfully subscribed to topic:', response);
+    console.log('Successfully subscribed to topic:', response.successCount);
+    response.errors.forEach(({ index, error }) => {
+      console.error('Error subscribing to topic, input index', index, error.code);
+    });
   })
   .catch((error) => {
     console.log('Error subscribing to topic:', error);
@@ -45,7 +50,10 @@ getMessaging().unsubscribeFromTopic(registrationTokens, topic)
   .then((response) => {
     // See the MessagingTopicManagementResponse reference documentation
     // for the contents of response.
-    console.log('Successfully unsubscribed from topic:', response);
+    console.log('Successfully unsubscribed from topic:', response.successCount);
+    response.errors.forEach(({ index, error }) => {
+      console.error('Error unsubscribing from topic, input index', index, error.code);
+    });
   })
   .catch((error) => {
     console.log('Error unsubscribing from topic:', error);
@@ -105,6 +113,8 @@ curl -X GET -H "Authorization: Bearer ya29.ElqKBGN2Ri_Uz...HnS_uNreA" -H "Conten
 - Recovery: a `409` on `POST` can be treated as success, `404` usually means the registration is invalid; spread bulk resubscribes and back off on `429`. Client-side resubscribe on app open no more than once a month.
 - The legacy Instance ID API is deprecated and removed on September 29, 2027. Client SDK subscription methods are platform pages not copied here.
 - The official curl examples put the URL on its own line without a continuation and leave variables unquoted; fixed as marked above.
+- Official example correction: the official handlers log "Successfully subscribed" for any resolved response. In 14.7.0 per-registration failures are in `response.failureCount` and `response.errors[]` (`index`, `error`). Use `index` to find the input; do not log the token itself.
+- Percent-encode `REGISTRATION_ID` and `TOPIC_NAME` before you put them in the URL. If a topic name comes from a client, check it on the server against `[a-zA-Z0-9-_.~%]{1,900}` and a list of the topics that user may join.
 - Source: https://firebase.google.com/docs/cloud-messaging/manage-topic-subscriptions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

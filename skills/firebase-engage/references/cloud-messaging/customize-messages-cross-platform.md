@@ -183,6 +183,8 @@ getMessaging().send(message)
 - The official Node.js image example uses `https://foo.bar.pizza-monster.png`, which is a host name without a path; the REST example on the same page uses `https://foo.bar/pizza-monster.png`, which is used here.
 - The official click action example sets `webpush.fcmOptions.link` to the relative `breakingnews.html`; the `WebpushFcmOptions.link` documentation in `firebase-admin` 14.7.0 states that HTTPS is required, so `https://example.com/breakingnews.html` (a placeholder host) is used.
 - Omitted: the REST forms of the same examples (color, image, click action).
+- Replace `example.com` in the web `link` with the host that serves your service worker; the web SDK ignores clicks on links to other hosts. See [Receive messages on web](./web-receive-messages.md).
+- Admin SDK `android.ttl` is a number in milliseconds; REST `ttl` is a string in seconds such as `4500s`.
 - Source: https://firebase.google.com/docs/cloud-messaging/customize-messages/cross-platform (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

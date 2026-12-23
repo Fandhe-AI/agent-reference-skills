@@ -122,7 +122,8 @@ Authorization: Bearer ya29.ElqKBGN2Ri_Uz...HnS_uNreA
 ## Notes
 
 - Define the keys in the app: Android `res/values/strings.xml` (and `values-<lang>` directories), Apple `Localizable.strings` or a String Catalog. Those resource files are omitted here.
-- All `*_loc_args` elements must be strings, even numbers; the client formatter converts them.
+- All `*_loc_args` elements must be strings, even numbers. They reach the client formatter as strings, so use string specifiers in the resources: `%1$s` on Android and `%@` (`%1$@`) on Apple, not `%1$d` or `%ld`.
+- Corrected: the official text says that the client formatter converts the strings by the format specifier (`%ld` or `%1$d`), and its sample resources use those specifiers. The Android SDK (`NotificationParams.getLocalizationArgsForKey`) builds a `String[]` and passes it to `Resources.getString()`, where `%d` does not accept a string. The Apple part is inferred from the arguments being JSON strings.
 - The Admin SDK uses `bodyLocKey` / `bodyLocArgs` under `android.notification` and `locKey` / `locArgs` under `apns.payload.aps.alert`; its Android `ttl` is in milliseconds, the REST `ttl` is a string such as `3600s`.
 - Official example correction: the REST example ends with `}'`; the `'` has no opening quote in this request-line form (it is not a `curl` command) and would make the body invalid JSON.
 - Source: https://firebase.google.com/docs/cloud-messaging/customize-messages/localize-messages (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
