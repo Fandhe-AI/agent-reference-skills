@@ -11,7 +11,6 @@ sudo apt install "./NVPAIR-Setup-VERSION-ARCH.deb"
 # Terminal interface (headless / SSH)
 nvpair --version
 nvpair
-
 ```
 
 Test through PAIR's llama.cpp proxy (default port 8080). `PAIR_BASE_URL` includes `/v1`:

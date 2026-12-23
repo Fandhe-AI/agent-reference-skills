@@ -55,7 +55,12 @@ docker stop sglang-server
 docker rm sglang-server
 ```
 
-Offline inference without an HTTP server runs inside the SGLang container; stop the server first and run from the playbook root:
+Offline inference without an HTTP server runs inside the SGLang container; stop the server first, clone the playbook repository, and run from the playbook root (the directory containing `assets/`):
+
+```bash
+git clone https://github.com/NVIDIA/dgx-spark-playbooks
+cd dgx-spark-playbooks/nvidia/playbook-sglang
+```
 
 ```bash
 docker run --rm \

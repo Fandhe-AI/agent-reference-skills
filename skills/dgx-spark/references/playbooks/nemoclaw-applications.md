@@ -13,15 +13,66 @@ nemoclaw list
 nemoclaw my-assistant status
 ```
 
-Apply a network preset (news digest):
+Create `news-sources.yaml` (news digest source allowlist):
+
+```yaml
+preset:
+  name: news-sources
+  description: "Daily news digest source allowlist"
+
+network_policies:
+  news-sources:
+    name: news-sources
+    endpoints:
+      - host: developer.nvidia.com
+        port: 443
+        access: full
+        tls: skip
+      - host: blogs.nvidia.com
+        port: 443
+        access: full
+        tls: skip
+      - host: news.ycombinator.com
+        port: 443
+        access: full
+        tls: skip
+    binaries:
+      - { path: /usr/local/bin/openclaw }
+      - { path: /usr/local/bin/node }
+      - { path: /usr/bin/node }
+      - { path: /usr/bin/curl }
+```
+
+Apply the network preset:
 
 ```bash
 nemoclaw $SANDBOX_NAME policy-add --from-file ./news-sources.yaml --yes
 ```
 
-Register the schedule after verifying a first briefing (`digest_prompt` holds the briefing instructions):
+Register the schedule after verifying a first briefing. Set your topics, source URLs, voice, length, city, VIPs, and exclusions in `digest_prompt` before registering the job:
 
 ```bash
+digest_prompt=$(cat <<'DIGEST_PROMPT'
+Topics: AI developer tools and open-source software.
+Sources: https://news.ycombinator.com/, https://blogs.nvidia.com/, and https://developer.nvidia.com/blog/.
+Voice: plain language. Length: five minutes. City: San Jose, California.
+VIPs: none. Exclusions: none.
+
+On US public holidays in the schedule timezone, return only NO_REPLY unless a major breaking story is unfolding.
+For a normal briefing, use these sections in order:
+1. Top 3: three stories and why each matters.
+2. Headlines by topic: short headlines grouped by topic.
+3. Deep dive: explain the most important story and what to watch next.
+4. Skip the noise: explain which stories I can safely skip.
+5. On my radar: relevant events or deadlines in the next seven days.
+6. Local: a short weather and local news summary if the permitted sources support one.
+Cite every claim with the source name and a working URL. Mark unavailable information and list sources you could not reach.
+Never invent quotes, numbers, dates, or events. If you cannot verify a detail, omit it or label it clearly as "unconfirmed".
+On Fridays in the schedule timezone, ask at the end of the briefing: "Want me to adjust your topics, length, sources, or delivery time?"
+Return the briefing as your final response.
+DIGEST_PROMPT
+)
+
 nemoclaw $SANDBOX_NAME exec -- openclaw cron add \
   --name news-digest --cron "0 8 * * 1-5" --tz America/Los_Angeles \
   --agent main --session isolated \
