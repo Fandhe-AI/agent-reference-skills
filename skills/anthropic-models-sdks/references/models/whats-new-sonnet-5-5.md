@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5 / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5 (now redirects) ; current: https://platform.claude.com/docs/en/models/sonnet-5-5/overview / last verified: 2026-10-17 -->
 
 # What's new in Claude Sonnet 5.5
 
@@ -37,6 +37,7 @@ client.messages.create(
 - **Behavior differences:** effort levels recalibrated (re-run sweeps); five `stop_details` categories: `cyber`, `bio`, `frontier_llm`, `reasoning_extraction`, `general_harms`. Server-side fallback retries `cyber` and `frontier_llm` declines on Sonnet 5 only.
 - **Pricing:** same as Sonnet 5 except prompt cache reads at $0.10 per MTok (half the Sonnet 5 rate).
 - **Availability:** Claude API `claude-sonnet-5-5`; Bedrock `anthropic.claude-sonnet-5-5`; Claude Platform on AWS, Google Cloud, Microsoft Foundry `claude-sonnet-5-5`.
+- The official URL of this page now redirects to https://platform.claude.com/docs/en/models/sonnet-5-5/overview (checked 2026-12-23); this page keeps the earlier content. For the successor see `whats-new-sonnet-5-6.md`.
 
 ## Related
 
