@@ -170,7 +170,7 @@ Packages exist for Red Hat Enterprise Linux 7, 8, 9, and 10; Fedora 41 and 42; a
    sudo CLOUDSDK_SKIP_PY_COMPILATION=1 dnf install google-cloud-cli
    ```
 
-4. Optional additional component packages (RPM list on this page): same as the APT list above except that it ends with `google-cloud-cli-terraform-validator` instead of `google-cloud-cli-terraform-tools`, and has no `google-cloud-cli-terraform-tools`.
+4. Optional additional component packages (RPM list on this page): same as the APT list above except that it has `google-cloud-cli-terraform-validator` instead of `google-cloud-cli-terraform-tools`.
 
    ```bash
    sudo dnf install google-cloud-cli-app-engine-java
@@ -242,7 +242,7 @@ curl https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo gpg --dearmor 
 sudo apt-get update && sudo apt-get install google-cloud-cli
 ```
 
-Optional components use the same APT package list as Debian/Ubuntu, except the Chromebook list ends with `google-cloud-cli-terraform-validator` instead of `google-cloud-cli-terraform-tools`. Downgrade:
+Optional components use the same APT package list as Debian/Ubuntu, except the Chromebook list has `google-cloud-cli-terraform-validator` instead of `google-cloud-cli-terraform-tools`. Downgrade:
 
 ```bash
 sudo apt-get update && sudo apt-get install google-cloud-cli=123.0.0-0

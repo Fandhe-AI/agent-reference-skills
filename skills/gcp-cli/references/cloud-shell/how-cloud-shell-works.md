@@ -92,7 +92,7 @@ sudo update-java-alternatives -s java-1.17.0-openjdk-amd64 && export JAVA_HOME=/
 
 ### Safe mode
 
-If there's a problem in your `.bashrc` or `.tmux.conf` files, Cloud Shell immediately closes after connection. Safe mode signs you in as root, bypassing your personal configuration files, so you can fix them. In the Cloud Shell window, click **More**, click **Safe Mode**, and then click **Restart**. Alternatively, append the query parameter `cloudshellsafemode=true` to the URL:
+Safe mode signs you in as root, bypassing your personal configuration files. It is useful if a problem in your `.bashrc` or `.tmux.conf` files causes Cloud Shell to crash. In the Cloud Shell window, click **More**, click **Safe Mode**, and then click **Restart**. Alternatively, append the query parameter `cloudshellsafemode=true` to the URL:
 
 ```
 https://console.cloud.google.com/?cloudshell=true&cloudshellsafemode=true

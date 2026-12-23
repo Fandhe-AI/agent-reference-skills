@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/shell/docs/quotas-limits
 
 # Quotas and limits
 
-Cloud Shell uses quotas and system limits to maintain fair resource allocation, prevent service overloads, and help you manage resource use. Quotas have default values you can typically request adjustments for; system limits are fixed values that can't be changed.
+Cloud Shell uses quotas and system limits to help maintain fairness and reduce spikes in resource use. Quotas have default values you can typically request adjustments for; system limits are fixed values that can't be changed.
 
 ## Signature / Usage
 
@@ -31,16 +31,16 @@ If the storage reaches 100% capacity or runs out of file system inodes, Cloud Sh
 
 4. Remove build caches and temporary files.
 
-   > **Warning:** the `rm -rf` below permanently deletes these cache directories. `.m2/repository` can also hold artifacts you installed locally that cannot be downloaded again. Check the listing first.
+   > **Warning:** the `rm -rf` below permanently deletes these cache directories. `.m2/repository` can also hold artifacts you installed locally that cannot be downloaded again. Check what they contain first; the `du` command below shows only their sizes.
 
-   Adapted (not in the official docs): the user name is held in one variable guarded by `${cs_user:?}` with quoted paths, and a listing of the same directories is added before the removal.
+   Adapted (not in the official docs): the user name is held in one variable guarded by `${cs_user:?}` with quoted paths, and a size check of the same directories is added before the removal.
 
    ```sh
    cs_user="${SUDO_USER:-$USER}"
    du -sh -- "/home/${cs_user:?}/.cache" "/home/${cs_user:?}/.npm" "/home/${cs_user:?}/.m2/repository" "/home/${cs_user:?}/.gradle/caches" "/home/${cs_user:?}/.gradle/wrapper"
    ```
 
-   Adapted (not in the official docs): same guarded variable and quoted paths as the listing above.
+   Adapted (not in the official docs): same guarded variable and quoted paths as the size check above.
 
    ```sh
    cs_user="${SUDO_USER:-$USER}"
@@ -121,9 +121,9 @@ gcloud config set accessibility/screen_reader false
 
 ## Notes
 
-- Adapted from the official docs: the official cache removal is a single `rm -rf` of `/home/${SUDO_USER:-$USER}/...` paths; here the user name goes through `${cs_user:?}` with quoted paths and a `du -sh` listing comes first. The `find` preview and removal are split into two fences.
+- Adapted from the official docs: the official cache removal is a single `rm -rf` of `/home/${SUDO_USER:-$USER}/...` paths; here the user name goes through `${cs_user:?}` with quoted paths and a `du -sh` size check comes first. The `find` preview and removal are split into two fences.
 - Cloud Shell is intended for interactive use only. Coin mining and network scanning using Cloud Shell are strictly prohibited; violating the Terms of Service results in Cloud Shell being disabled for your account.
-- If a session is terminated or can't be established because you exceeded a service limit, Cloud Shell displays an error with additional information; to appeal, open a ticket with details on your workload at Google Cloud console Support (https://console.cloud.google.com/support).
+- If your session is terminated and can't be re-established because you violated a service limit or the terms of service, Cloud Shell displays an error with additional information; to appeal, open a ticket with details on your workload at Google Cloud console Support (https://console.cloud.google.com/support).
 - The majority of these limits are not present in Cloud Workstations.
 - To prevent `$HOME` deletion due to 120 days of inactivity, start a session. For sensitive data you want to store long term, consider Cloud Storage.
 - Third-party cookies: the Cloud Shell Editor can't load if third-party cookies are disabled (default in many browsers' private modes). You can still use it in its own window via **Open in New Window**, or by navigating to port 970 using Web Preview.
