@@ -142,12 +142,26 @@ Deprecations (due for removal in a future release): `unstable_batchedUpdates` (a
 - Swift Package Manager rollout: experimental in 0.87, hardened in 0.88, default for new projects in 0.89; build settings move out of the project file (a configuration with its own xcconfig must `#include` the generated file; a target setting that hides React Native's value must add `$(inherited)`), and `pod install` stops with an error on an app that uses SwiftPM after `--deintegrate`.
 - `useVerticalBarEdgeIOS()` is not a device detection API: an iPhone Duo can report `null` when it is not rendering a vertical bar (for example unfolded in portrait). Per react-native 0.89.0 type definitions it returns `null | undefined | 'leading' | 'trailing'` and `StatusBar.getVerticalBarEdgeIOS()` is typed the same (`null` before iOS 27.1).
 - `structuredClone<T>(value: T): T` and `useAppState(): AppStateStatus` signatures were checked against react-native 0.89.0 (`src/types/globals.d.ts`, `types_generated/Libraries/AppState/useAppState.d.ts`).
-- Source inconsistency: the 0.89 docs (`global-intersectionobserver`) describe the `scrollMargin` option as supported, but react-native 0.89.0 `IntersectionObserver.js` throws when it is passed (see ../globals/intersection-observer.md).
+- Source inconsistency: the 0.89 docs (`global-intersectionobserver`) describe the `scrollMargin` option as supported, but react-native 0.89.0 and 0.89.1 `IntersectionObserver.js` throw when it is passed (see ../globals/intersection-observer.md).
 - Source inconsistency: the 0.89 docs React DevTools page labels the React Suspense panel "Since 0.90", while this release blog presents the Suspense panel (React DevTools 8) as part of 0.89 (see ../debugging-performance/react-native-devtools.md).
-- 0.89 is the latest stable and 0.86.x moves to unsupported (per the post). Expo projects get 0.89 as part of the Expo SDK 59 releases (per the post). npm `latest` is 0.89.0 (2026-12-09); 0.88.2 was published 2026-12-07.
-- The reference pages follow the 0.89 docs (react-native-website commit e679844, retrieved 2026-12-10); `0.89:` lines in individual pages add release-blog or type-definition content that the docs pages do not state.
+- 0.89 is the latest stable and 0.86.x moves to unsupported (per the post). Expo projects get 0.89 as part of the Expo SDK 59 releases (per the post). npm `latest` is 0.89.1 (2026-12-15); 0.89.0 was published 2026-12-09 and 0.88.2 on 2026-12-07.
+- The reference pages follow the 0.89 docs (react-native-website commit e1b10c3, retrieved 2026-12-23; pages unchanged since commit e679844 keep their earlier pin); `0.89:` lines in individual pages add release-blog or type-definition content that the docs pages do not state.
 - Distinct from Apple platform skills (apple-uikit, apple-swift) and Android skills (android-build-gradle) for native iOS / Android details.
 - Source: https://reactnative.dev/blog/2026/12/09/react-native-0.89 (retrieved 2026-12-10)
+
+### 0.89.1
+
+Patch release published 2026-12-15. The public type definitions (`types_generated/`, `src/types/`) are identical to 0.89.0.
+
+| Area | Change |
+| --- | --- |
+| React Native DevTools | `react-devtools-core` upgraded to 8.0.0; new Android / iOS network reporter methods for networking stacks that replace the built-in ones |
+| Fast Refresh | Fixes losing hook signatures and non-exported components with Metro 0.83.2 and later |
+| Lists | `VirtualizedList` (and `FlatList` / `SectionList`) no longer calls `onLayout` with the layout of `ListEmptyComponent` |
+| iOS | `ScrollView` applies safe area content padding in the first frame; local symbols stripped from the Release prebuilt frameworks; fixes for Mac Catalyst framework symlinks, `React-FabricImage` linking and prebuilt headers |
+| Android | Fixes a cookie loading crash in apps that depend on OkHttp 5, stale packager connections and the debugger staying connected to the previous Metro server |
+
+- Source: https://github.com/react/react-native/releases/tag/v0.89.1 (retrieved 2026-12-23)
 
 ## Related
 
