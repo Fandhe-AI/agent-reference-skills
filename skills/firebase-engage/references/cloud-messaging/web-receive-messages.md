@@ -140,6 +140,8 @@ Authorization: bearer <YOUR-ACCESS-TOKEN>
 - To customize click behavior, register the `notificationclick` handler before importing FCM, otherwise FCM may overwrite it.
 - Practices: use `icon` for a recognizable image, make `title` specific, do not repeat the site name or domain, and add `fcm_options.link`.
 - The send example is request lines plus JSON although the official page labels it JavaScript; the placeholder `link` value is the official one. The `message` needs a target (for example `fid`) before it can be sent.
+- Official example correction: the `message` object of the send example starts with a line containing only `,`, which is not valid JSON.
+- The official compat example loads SDK 13.0.0 and its comment says to replace it with the latest version; the two `importScripts` URLs and that comment use 13.5.1, the `firebase` version this skill pins.
 - The platform-neutral [Receive messages](https://firebase.google.com/docs/cloud-messaging/receive-messages) page only links to per-platform guides and is merged here.
 - Source: https://firebase.google.com/docs/cloud-messaging/web/receive-messages (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://firebase.google.com/docs/cloud-messaging/receive-messages (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

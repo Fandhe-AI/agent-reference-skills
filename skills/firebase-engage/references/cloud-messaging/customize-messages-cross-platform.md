@@ -176,6 +176,9 @@ getMessaging().send(message)
 - Image limit is 1MB (300KB for uploads from the Notifications composer). Cloud Storage images follow its quota limits.
 - Android `color` is `#rrggbb` and `icon` must be a drawable resource of the app.
 - The Admin examples need `getMessaging` from `firebase-admin/messaging`.
+- Official example corrections: the first JSON example lacks the colon in `"notification"{` under `android` and has a trailing comma after `"apns-priority": "5"`, so it is not valid JSON.
+- The official image example writes `apns.fcm_options.image` (the REST names) in Admin SDK code; the `ApnsConfig` type in `firebase-admin` 14.7.0 declares `fcmOptions.imageUrl`.
+- The official click action example sets `webpush.fcmOptions.link` to the relative `breakingnews.html`; the `WebpushFcmOptions.link` documentation in `firebase-admin` 14.7.0 states that HTTPS is required, so `https://example.com/breakingnews.html` (a placeholder host) is used.
 - Omitted: the REST forms of the same examples (color, image, click action).
 - Source: https://firebase.google.com/docs/cloud-messaging/customize-messages/cross-platform (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

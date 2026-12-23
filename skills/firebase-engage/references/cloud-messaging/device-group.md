@@ -8,7 +8,7 @@ Deprecated: removed on September 29, 2027, and new projects cannot onboard after
 
 ## Signature / Usage
 
-Create a group:
+Create a group (`POST`):
 
 ```http
 https://fcm.googleapis.com/fcm/notification
@@ -32,7 +32,7 @@ project_id:SENDER_ID
 }
 ```
 
-Get a notification key by name, then export the tokens:
+Get a notification key by name, then export the tokens (both `GET`):
 
 ```http
 https://fcm.googleapis.com/fcm/notification?notification_key_name=appUser-Chris
@@ -59,7 +59,7 @@ project_id:SENDER_ID
 }
 ```
 
-Add or remove devices:
+Add or remove devices (`POST`):
 
 ```http
 https://fcm.googleapis.com/fcm/notification
@@ -106,7 +106,7 @@ Authorization: Bearer ya29.ElqKBGN2Ri_Uz...HnS_uNreA
 ## Notes
 
 - A group holds at most 20 members and is managed only by your servers. Management requests go to `https://fcm.googleapis.com/fcm/notification` with `access_token_auth: true`, a bearer token, and `project_id: SENDER_ID`.
-- Invalid tokens are dropped when a group is created. `notification_key_name` is optional for add/remove but guards against a wrong key. Each GET returns a different encoded string that is a valid key.
+- Invalid tokens are dropped when a group is created. `notification_key_name` is optional for add/remove but guards against a wrong key; the official page is inconsistent here, as its parameter table (kept above) marks it `Required` while a note on the same page says it is not required for adding or removing tokens. Each GET returns a different encoded string that is a valid key.
 - The export endpoint also goes away on September 29, 2027; retrieve your group data before then.
 - Official pages disagree on onboarding: this page says new projects cannot onboard after December 1, 2026, while [troubleshooting](./troubleshooting.md) says new users can onboard before January 1, 2027. The removal date is the same.
 - Source: https://firebase.google.com/docs/cloud-messaging/device-group (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
