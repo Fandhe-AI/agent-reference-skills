@@ -78,7 +78,7 @@ fun DateRangePickerModal(
 
 ## Notes
 
-- Source: https://developer.android.com/develop/ui/compose/components/datepickers (Input modal date picker / Date range picker sections)
+- Source: https://developer.android.com/develop/ui/compose/components/datepickers (Input modal date picker / Date range picker sections, retrieved 2026-12-24)
 - There is no `DateRangeInput` composable in Material 3, and the official guide shows `DisplayMode.Input` only for the single-date modal picker. This page is a derived usage note.
 - Deviation from source: only `initialDisplayMode = DisplayMode.Input` was added to the guide's `DateRangePickerModal` example; with the guide's `showModeToggle = false` the picker stays in input mode.
 - Not experimental in material3 1.5.0: `DateRangePicker`, `rememberDateRangePickerState` and `DatePickerDialog` carry no `@ExperimentalMaterial3Api` annotation.

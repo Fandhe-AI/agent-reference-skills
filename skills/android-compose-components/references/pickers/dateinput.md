@@ -45,7 +45,7 @@ fun DatePickerModalInput(
 
 ## Notes
 
-- Source: https://developer.android.com/develop/ui/compose/components/datepickers (Input modal date picker / Date range picker sections)
+- Source: https://developer.android.com/develop/ui/compose/components/datepickers (Input modal date picker / Date range picker sections, retrieved 2026-12-24)
 - There is no `DateInput` composable in Material 3; this page documents the `DisplayMode.Input` usage described in the official guide (Input modal date picker). No separate API signature exists for it.
 - The only difference from the modal date picker example is `initialDisplayMode = DisplayMode.Input`.
 - Not experimental in material3 1.5.0: `DatePicker`, `rememberDatePickerState` and `DatePickerDialog` carry no `@ExperimentalMaterial3Api` annotation.
