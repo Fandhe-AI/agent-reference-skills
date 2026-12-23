@@ -1502,7 +1502,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `adapterSize` | string enum | Optional. Adapter size for Reinforcement Tuning. Values: `ADAPTER_SIZE_UNSPECIFIED`, `ADAPTER_SIZE_ONE`, `ADAPTER_SIZE_TWO`, `ADAPTER_SIZE_FOUR`, `ADAPTER_SIZE_EIGHT`, `ADAPTER_SIZE_SIXTEEN`, `ADAPTER_SIZE_THIRTY_TWO`. |
 | `batchSize` | integer (int32) | Optional. Batch size for the tuning job. How many prompts to process at a train step. If not set, the batch size will be determined automatically. |
-| `checkpointInterval` | integer (int32) | Optional. How often at steps to save checkpoints during training. If not set, one checkpoint per epoch will be set. = epoch_count \* samples_per_prompt / total_prompts_in_dataset |
+| `checkpointInterval` | integer (int32) | Optional. How often at steps to save checkpoints during training. If not set, one checkpoint per epoch will be set. `total_steps = epoch_count * samples_per_prompt / total_prompts_in_dataset` |
 | `epochCount` | string (int64) | Optional. Number of training epoches for the tuning job. |
 | `evaluateInterval` | integer (int32) | Optional. How often at steps to evaluate the tuning job during training. If not set, evel will be run per epoch. `total_steps = epoch_count * samples_per_prompt / total_prompts_in_dataset` |
 | `learningRateMultiplier` | number (double) | Optional. Learning rate multiplier for Reinforcement Tuning. |

@@ -1155,7 +1155,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `contentLayers` | `array<string enum>` | Optional. Content layers to extract from a paginated document. Values: `CONTENT_LAYER_UNSPECIFIED`, `PAGE_IMAGE`, `PAGE_TEXT`. `CONTENT_LAYER_UNSPECIFIED` defaults to `PAGE_IMAGE`. |
+| `contentLayers` | `array<string enum>` | Optional. Content layers to extract from a paginated document. Values: `CONTENT_LAYER_UNSPECIFIED`, `PAGE_IMAGE`, `PAGE_TEXT`. `CONTENT_LAYER_UNSPECIFIED` defaults to `PAGE_IMAGE` when page options are configured. |
 | `endPage` | integer (int32) | Optional. 1-indexed end page, inclusive. Must be >= `start_page` if `start_page` is set. |
 | `startPage` | integer (int32) | Optional. 1-indexed start page, inclusive. |
 
