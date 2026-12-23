@@ -19,6 +19,7 @@ See also: [AWS API Documentation](https://docs.aws.amazon.com/goto/WebAPI/dsql-2
 ```
   cluster-active
 --identifier <value>
+[--include-deleted | --no-include-deleted]
 [--cli-input-json | --cli-input-yaml]
 [--generate-cli-skeleton <value>]
 [--debug]
@@ -58,6 +59,7 @@ See also: [AWS API Documentation](https://docs.aws.amazon.com/goto/WebAPI/dsql-2
 ```
   cluster-not-exists
 --identifier <value>
+[--include-deleted | --no-include-deleted]
 [--cli-input-json | --cli-input-yaml]
 [--generate-cli-skeleton <value>]
 [--debug]
@@ -173,12 +175,14 @@ None
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `--identifier` | string | yes | The ID of the cluster to retrieve.<br>Constraints:<br>- pattern: `[a-z0-9]{26}` |
+| `--include-deleted` \| `--no-include-deleted` | boolean | no | Specifies whether to return a deleted cluster that you can still recover. If `true` , a deleted cluster is returned with the status `DELETED` until its `recoverableUntil` time. If you omit this parameter or specify `false` , a deleted cluster isn’t found. |
 
 ### cluster-not-exists
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `--identifier` | string | yes | The ID of the cluster to retrieve.<br>Constraints:<br>- pattern: `[a-z0-9]{26}` |
+| `--include-deleted` \| `--no-include-deleted` | boolean | no | Specifies whether to return a deleted cluster that you can still recover. If `true` , a deleted cluster is returned with the status `DELETED` until its `recoverableUntil` time. If you omit this parameter or specify `false` , a deleted cluster isn’t found. |
 
 ### stream-active
 
@@ -196,13 +200,13 @@ None
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/index.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/index.md; AWS CLI v2 command reference; retrieved 2026-12-02)
-- Source: https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/cluster-active.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/cluster-active.md; retrieved 2026-12-02)
-- Source: https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/cluster-not-exists.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/cluster-not-exists.md; retrieved 2026-12-02)
-- Source: https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/stream-active.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/stream-active.md; retrieved 2026-12-02)
-- Source: https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/stream-not-exists.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/stream-not-exists.md; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/index.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/index.md; AWS CLI v2 command reference; retrieved 2026-12-23)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/cluster-active.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/cluster-active.md; retrieved 2026-12-23)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/cluster-not-exists.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/cluster-not-exists.md; retrieved 2026-12-23)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/stream-active.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/stream-active.md; retrieved 2026-12-23)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/stream-not-exists.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/dsql/wait/stream-not-exists.md; retrieved 2026-12-23)
 - Generated from the AWS CLI v2 command reference pages above: descriptions, synopses, options, examples and output are copied verbatim. The Global Options section, the shared `--cli-input-json` / `--cli-input-yaml` and `--generate-cli-skeleton` options and the shared note at the top of each Examples section are omitted because they are the same on every command page.
-- Cross-checked against the waiter definitions of botocore 1.44.15 (`botocore/data/dsql/2018-05-10/waiters-2.json`): waiter names, polling interval, maximum attempts and polled operation.
+- Cross-checked against the waiter definitions of botocore 1.45.7 (`botocore/data/dsql/2018-05-10/waiters-2.json`): waiter names, polling interval, maximum attempts and polled operation.
 
 ## Related
 
