@@ -61,7 +61,7 @@ curl https://api.openai.com/v1/responses \
 ## Notes
 
 - The self-serve fine-tuning platform shut down on December 15, 2026. Already-tuned models keep serving until their base model is deprecated.
-- Source: https://developers.openai.com/api/docs/deprecations (fetched 2026-12-10; section "Update to OpenAI's self-serve fine-tuning")
+- Source: https://developers.openai.com/api/docs/deprecations (fetched 2026-12-23; section "Update to OpenAI's self-serve fine-tuning")
 - Minimum 10 training examples; 50 well-crafted demonstrations is a reasonable starting point. Set up evals before investing in fine-tuning.
 - Current models support 65,536 tokens of context per example; longer examples are truncated from the end.
 - All training examples must use the exact same format expected at inference time; keep the distribution of desired behaviors (e.g. refusal rate) matching real inference-time expectations, not skewed.

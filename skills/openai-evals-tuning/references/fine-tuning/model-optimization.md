@@ -24,7 +24,7 @@ Top-level workflow for improving LLM output quality in the OpenAI platform: eval
 ## Notes
 
 - Timeline: no new organizations could start fine-tuning from May 7, 2026, restrictions tightened on July 2, 2026, and the self-serve API and dashboard shut down on December 15, 2026. After the shutdown, `/checkpoints/{fine_tuned_model_checkpoint}/permissions` and `/model_limits` under `/v1/fine_tuning` also return HTTP 410; existing checkpoint permissions remain, and revoking them requires contacting Support. Files saved by ID can still be downloaded.
-- Source: https://developers.openai.com/api/docs/deprecations (fetched 2026-12-10; section "Update to OpenAI's self-serve fine-tuning")
+- Source: https://developers.openai.com/api/docs/deprecations (fetched 2026-12-23; section "Update to OpenAI's self-serve fine-tuning")
 - Base model shutdowns (deprecations page): `gpt-4.1-nano-2025-04-14` and `o4-mini-2025-04-16` on 2026-10-23 (date passed as of 2026-11-14); `gpt-4o-2024-08-06`, `gpt-4.1-2025-04-14`, `gpt-4.1-mini-2025-04-14` on 2027-01-14. Fine-tuned versions follow the same schedule as their base models.
 - Evals (not covered in this category — see the `evals` scope) should be set up before investing in fine-tuning.
 
