@@ -59,12 +59,12 @@ export GOOGLE_APPLICATION_CREDENTIALS="KEY_FILE_PATH"
 
 Mint an access token without the Admin SDK.
 
-Adapted (not in the official docs): the positional `google.auth.JWT` constructor is replaced with the options object accepted by current google-auth-library versions.
+Adapted (not in the official docs): the positional `google.auth.JWT` constructor is replaced with the options object accepted by current google-auth-library versions, and the key file path is replaced with a neutral placeholder.
 
 ```javascript
  function getAccessToken() {
   return new Promise(function(resolve, reject) {
-    const key = require('../placeholders/service-account.json');
+    const key = require('./service-account.json');
     const jwtClient = new google.auth.JWT({
       email: key.client_email,
       key: key.private_key,
@@ -139,6 +139,7 @@ POST https://fcm.googleapis.com/v1/projects/projectId/messages:send
 - The success response is `{"name": "projects/<project>/messages/<id>"}`.
 - The official URLs `v1/TARGET_PROJECT_ID/messages:send` and `v1/projectId/messages:send` lack `projects/`; the discovery document (revision 20261211) defines `v1/projects/{projectsId}/messages:send`.
 - The official ADC example uses `admin.credential.applicationDefault()`, which `firebase-admin` 14.7.0 does not export from the root; the modular example above is used instead.
+- `./service-account.json` stands for your own downloaded key file. Keep it out of version control; the official example uses `../placeholders/service-account.json`.
 - The token-minting example needs `google` from `googleapis` and a `SCOPES` value; `REGISTRATION_TOKEN` in the sample body is a placeholder to quote and replace.
 - The official token-minting example passes positional arguments to `google.auth.JWT`; `google-auth-library` 11.4.1 declares only an options-object constructor.
 - The official examples target `token` only. The discovery document marks `token` as deprecated and provides `fid`.
