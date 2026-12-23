@@ -55,7 +55,7 @@ gcloud vmware private-clouds nsx credentials describe \
 - VMware infrastructure maintenance can occur every 1-2 months (frequency expected to decline) and usually doesn't interrupt the VMware management plane and applications, vCenter access, all networking and storage, or all cloud traffic.
 - You can install a VM with any guest operating system supported by VMware for the ESXi version in your private cloud (VMware Compatibility Guide for Guest OS).
 - External storage can scale storage independently of compute; contact Google Support or your sales representative.
-- Licensing: choose a committed use discount (CUD) type that includes licenses, or bring your own licenses.
+- Licensing: bring your own VCF licenses. BYOL is mandatory from June 30, 2027, and committed use discount (CUD) types that include licenses are no longer sold; existing ones run to the end of their term. See [vcf-license-management.md](../vmware-engine-private-clouds/vcf-license-management.md).
 
 ## Options / Props
 
@@ -127,6 +127,9 @@ Customers who created their Google Cloud account on or before August 30, 2022 ca
 
 ## Notes
 
+- The licensing line follows the license management guide and the CUD page; on 2026-12-24 this page's source still said you can choose a CUD type "that includes licenses".
+- Source: https://docs.cloud.google.com/vmware-engine/docs/vcf-license-management (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/vmware-engine/docs/cud (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/vmware-engine/docs/concepts-vmware-components (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/vmware/private-clouds/nsx/credentials/describe (gcloud 593.0.0 help)
 - Source inconsistency: this page's source gives 21 as the maximum number of clusters per standard private cloud; the private cloud concepts page (`overview.md`) gives 32.

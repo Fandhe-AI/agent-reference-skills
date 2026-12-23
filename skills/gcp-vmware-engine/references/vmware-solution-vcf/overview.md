@@ -34,7 +34,7 @@ The source also shows the Console click-paths in more detail.
 |---|---|---|
 | VMware stack management | Google Cloud | Customer |
 | VMware software updates | Google Cloud | Customer |
-| VMware licensing | Included | Bring Your Own License (BYOL) |
+| VMware licensing | BYOL: portable VCF licenses that you register in the Google Cloud console (existing license-included on-demand usage ends on June 30, 2027; existing CUDs with bundled licenses run to the end of their term) | BYOL: portable VCF licenses that you provide |
 | Infrastructure | Google Cloud | Google Cloud |
 | Administrative control | Managed by Google Cloud (elevated access available) | Root and administrator access |
 | Primary management tool | Google Cloud console and VMware Engine API | VMware SDDC Manager and vCenter Server |
@@ -74,10 +74,10 @@ The source also shows the Console click-paths in more detail.
 - Upgrade your VCF environment only to ESXi versions that Google Cloud has qualified; qualification is announced in the VMware solution release notes.
 - Before maintenance, make sure the cluster has enough spare compute and storage to evacuate all VMs and satisfy the vSAN failure tolerance; otherwise add a bare-metal node first.
 - Source inconsistency: the maintenance page says "Each bare-metal maintenance event takes approximately 120 to 150 minutes to complete." and, in its steps, that the **Maintenance status** "changes to **Up-to-date** after approximately 150 to 180 minutes." Both figures are kept.
-- The Google Cloud-managed service (Google Cloud VMware Engine) manages vSphere, vSAN, NSX, and HCX and includes VMware licenses; its guides are in the other categories of this skill.
+- The Google Cloud-managed service (Google Cloud VMware Engine) manages vSphere, vSAN, NSX, and HCX; its guides are in the other categories of this skill. It also uses BYOL for VCF software: see [vcf-license-management.md](../vmware-engine-private-clouds/vcf-license-management.md).
 - Snippet taken from https://docs.cloud.google.com/vmware-engine/docs/vmware-solution/deploy; it clones the automation toolkit that the overview lists among the core components, and the `cd` lands in the toolkit's Cloud DNS scripts directory used by that guide.
 - Source: https://docs.cloud.google.com/vmware-engine/docs/vmware-solution/overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/vmware-engine/docs/vmware-solution/compare-models (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/vmware-engine/docs/vmware-solution/compare-models (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/vmware-engine/docs/vmware-solution/shared-responsibility (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/vmware-engine/docs/vmware-solution/maintenance (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Distance: `gcp-compute` holds Compute Engine host maintenance in general; `gcp-hybrid-migration` holds migration to VMware Engine.
