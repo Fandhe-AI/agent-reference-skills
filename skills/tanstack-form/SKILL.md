@@ -1,10 +1,10 @@
 ---
 name: tanstack-form
 description: >
-  TanStack Form (@tanstack/react-form v1、React) のヘッドレス型安全フォーム。
-  useForm, form.Field, FormApi/FieldApi, validators (onChange/onBlur/onSubmit/Async), useAppForm, createFormHook,
-  withForm, Subscribe, useSelector, formOptions, FormGroup, onDynamic/revalidateLogic, listeners, 配列,
-  Standard Schema (Zod/Valibot/ArkType), SSR (TanStack Start/Next.js/Remix), React Native, Devtools。
+  TanStack Form (@tanstack/react-form v1、React) のヘッドレス型安全フォームリファレンス。
+  useForm、form.Field、FormApi/FieldApi、validators (onChange/onBlur/onSubmit/Async)、useAppForm、createFormHook、
+  withForm、form.Subscribe、useSelector、formOptions、FormGroup、onDynamic/revalidateLogic、listeners、配列フィールド、
+  Standard Schema (Zod/Valibot/ArkType)、SSR (TanStack Start/Next.js/Remix)、React Native、Devtools。
   react-hook-form (RHF) とは別。
 user-invocable: false
 ---
