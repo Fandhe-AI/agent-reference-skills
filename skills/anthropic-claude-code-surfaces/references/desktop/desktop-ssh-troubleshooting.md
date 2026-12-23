@@ -51,7 +51,11 @@ On a Linux remote machine, variables from `/etc/profile`, `~/.profile`, `~/.zshr
 }
 ```
 
-If another file sets the same variable it can take precedence: find it with `ssh devbox env`, change it, and stop the helper processes (this interrupts running tasks). `Proxy program not found` on macOS or Linux: use the program's full path or export `PATH` in a shell startup file. To run a session inside a container with no SSH port, connect with a `ProxyCommand` (`RemoteCommand` entries run on the outer machine):
+If another file sets the same variable it can take precedence: find it with `ssh devbox env`, change it, and stop the helper processes (this interrupts running tasks).
+
+`Proxy program not found` on a macOS or Linux computer is about the `ProxyCommand` that runs on your own computer, not on the remote machine: give the program's full path in the `ProxyCommand` in your local `~/.ssh/config`, or export a `PATH` that includes its folder in your local shell startup file (such as `~/.zshrc`), then quit and reopen Desktop.
+
+To run a session inside a container with no SSH port, connect with a `ProxyCommand` (`RemoteCommand` entries run on the outer machine):
 
 ```text
 Host devbox-container
@@ -78,7 +82,7 @@ ssh -N -L 3000:localhost:3000 devbox
 
 - A rebuilt machine presents a new key, and so does an interception: if nothing changed, don't connect. Trust a key only when its fingerprint matches the machine's own (**Review new key** > **Trust new key** replaces every saved key for the host). `ssh -v -S none` shows the fingerprints `ssh` already trusts; remove a bad one with `ssh-keygen -R "<name>" -f <file>`.
 - Don't run `claude --resume` on the remote machine for a conversation whose Claude Code process is still running; add `--fork-session` to continue in a copy (both still work on the same files).
-- Logs: **Help > Troubleshooting** > **Show Logs…** saves a zip with `ssh.log` to Downloads; check it before sending, as it can include names and environment details.
+- Logs: **Help > Troubleshooting** > the item starting with **Show Logs** (**in Finder** / **in File Explorer** / **in File Manager** by OS) saves a zip with `ssh.log` to Downloads; check it before sending, as it can include names and environment details.
 - Source: https://code.claude.com/docs/en/desktop-ssh-troubleshooting.md (fetched 2026-12-23)
 
 ## Related

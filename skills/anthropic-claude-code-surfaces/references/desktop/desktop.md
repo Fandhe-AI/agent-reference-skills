@@ -72,7 +72,7 @@ A mode you pick in a local session is remembered per folder and outranks a `defa
 | `allowMobileSimulatorToolsOutsideSandbox` | JSON boolean `true` keeps Claude's iOS Simulator tools on where managed settings require the sandbox; set it wherever you require the sandbox. Build scripts and apps Claude runs with those tools then run on the Mac outside the sandbox. Requires Claude Desktop v5.1231.0+ (see `desktop-ios-simulator.md`) |
 | `disableBrowserExternalNavigation` | `true` (JSON boolean) blocks all external navigation in the Browser pane for users and Claude; localhost previews unaffected; HTML previews in SSH/WSL sessions don't run scripts |
 | `disableRemotePreviewScripts` | `true` (JSON boolean) turns off only scripts in HTML previews in SSH and WSL sessions. Not read from the remote machine or WSL distribution. Requires Claude Desktop v5.1231.0+ |
-| `sshConfigs` | Pre-configure SSH connections (details in `desktop-ssh-admin.md`) |
+| `sshConfigs` | Pre-configure SSH connections. Users can't delete managed connections or edit anything but their own **Worktree folder** (details in `desktop-ssh-admin.md`) |
 | `sshHostCommands` | SSH connections whose host comes from a command; ignored in server-managed settings. Requires Desktop v3.6556.0+ (macOS/Linux) or v4.16336.0+ (Windows, where Desktop must also connect through the OpenSSH client), Claude account sign-in (details in `desktop-ssh-admin.md`) |
 | `sshHostAllowlist` | Restrict SSH sessions to hostname patterns; empty array disables SSH sessions. Managed settings only (details in `desktop-ssh-admin.md`) |
 | `disableDesktopLocalSessions` | `true` (JSON boolean) turns off Code sessions that run on the device, leaving SSH and cloud sessions. Managed settings only. Requires Claude Desktop v1.37937.0+ |
@@ -95,6 +95,8 @@ Feature-off keys (`browserExternalPageTools`, `disableMobileSimulatorTools`, `di
 - Panes such as the diff or terminal can pop out into their own window and dock back
 - When one body of work needs many cloud sessions, use a project: Claude starts and tracks the sessions for you from one conversation (see `claude-projects.md`)
 - Source: https://code.claude.com/docs/en/desktop.md (fetched 2026-12-23)
+- The first block under Signature / Usage is an editorial outline of the official UI steps, not an official example.
+- Source: https://code.claude.com/docs/en/changelog.md (2.1.354, fetched 2026-12-23)
 
 ### Layout and workspace
 
@@ -114,7 +116,7 @@ Feature-off keys (`browserExternalPageTools`, `disableMobileSimulatorTools`, `di
 - Work across sessions: Claude can list (20 most recent, local/SSH/WSL only, not cloud, CLI, or VS Code sessions), read, message, rename, and archive other Code tab sessions; archiving asks for approval except in Auto and Bypass permissions mode. Messages are checked against the receiving session's `crossSessionInbound` (`refuse` drops them); before Claude Code v2.1.234 every message to a session without cross-session messaging was dropped
 - Suggested tasks: **Start**, **Do it here**, **Options**, **Start all** cards in local and SSH sessions on the current layout; a **Suggested task** card elsewhere
 - Continue in another surface: the session's **⋯** menu > **Open in** > **Cloud** (conversation carried as a summary; not for SSH or WSL sessions) or an editor / file manager
-- Remote Control: the **Use Remote Control from your phone and other devices** dropdown in **Settings > Code** or **Settings > Claude Code** sets **Off**, **Only continue existing sessions** (new sessions connect), **Only start new sessions** (other devices can start sessions in your folders), or **Continue and start new sessions**; some versions show a **Connect new sessions to Remote Control** switch instead. New sessions connect accordingly unless `remoteControlAtStartup` is `false` in managed settings. Turn off per session, in Settings, or with `disableRemoteControl: true` in `~/.claude/settings.json` (an already-connected session can stay connected)
+- Remote Control: the **Use Remote Control from your phone and other devices** dropdown in **Settings > Code** or **Settings > Claude Code** sets **Off**, **Only continue existing sessions** (new sessions connect), **Only start new sessions** (other devices can start sessions in your folders), or **Continue and start new sessions**; some versions show a **Connect new sessions to Remote Control** switch instead. New sessions connect accordingly unless `remoteControlAtStartup` is `false` in managed settings (managed `false` requires Claude Desktop v4.4212.0+). Turn off per session, in Settings, or with `disableRemoteControl: true` in `~/.claude/settings.json` (an already-connected session can stay connected)
 - Dispatch is retired; send work from your phone with the mobile app (see the Dispatch help article to save memory and chats)
 - Connectors are MCP servers with a graphical flow (**+** > **Add connectors**, manage under **Customize** > **Connectors**) in local and SSH sessions with a Claude account. Skills: local sessions load `~/.claude/skills/` (SSH reads the remote host's) plus skills enabled for your claude.ai account, except under `disableSideloadFlags`. Plugins: **+** > **Add plugins** in local and SSH sessions; not in cloud or WSL sessions
 
@@ -193,8 +195,6 @@ If the machine has no managed settings yet, also set `parentSettingsBehavior` to
 - Check your version: **Claude > About Claude** (macOS) or **Help > About Claude** (Windows). In a local session `/status` shows the Claude Code version, which is Desktop's own copy and can differ from the terminal `claude`; update with **Check for Updates…** (or the Microsoft Store; hidden when auto-updates are off) and start a new session
 - 403 / authentication: sign out and in, confirm an active paid plan (Pro, Max, Ultra, Team, or Enterprise), fully quit and reopen the app if the CLI works but Desktop doesn't. Blank screen: restart, check for updates (Linux: apt), allow the CDN hosts, check Event Viewer on Windows
 - `Failed to load session` means the folder may be gone, Git LFS may be missing, or permissions block access. "Git is required" for worktree sessions: install Git; "Git LFS is required…": install Git LFS and run `git lfs install`. A cloud branch that doesn't exist locally: copy the branch name from the session, then `git fetch origin <branch-name>`
-- The first block under Signature / Usage is an editorial outline of the official UI steps, not an official example.
-- Source: https://code.claude.com/docs/en/changelog.md (2.1.354, fetched 2026-12-23)
 
 ## Related
 
