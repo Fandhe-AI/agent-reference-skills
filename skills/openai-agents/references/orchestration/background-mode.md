@@ -108,6 +108,7 @@ curl "https://api.openai.com/v1/responses/resp_123?stream=true&starting_after=42
 
 ## Notes
 
+- Completion windows: `background_options.completion_window` is `soonest` (default, no discount), `2h` (30% below Standard model token rates), or `8h` (40% below Standard); for `2h` / `8h` the API targets completion within the window after accepting the request. They are in public beta on some models (see the official page). (https://developers.openai.com/api/docs/guides/background, `.md` twin retrieved 2026-12-23.)
 - Updated 2026-12-23: the example uses `gpt-6.3-astra`, as in the current official guide https://developers.openai.com/api/docs/guides/background.
 - Source: https://developers.openai.com/api/docs/guides/background (fetched 2026-11-14).
 - Limits: background requests can use `store=false`, but response data is temporarily stored to support asynchronous execution and polling. To cancel a synchronous (non-background) response, terminate the connection.

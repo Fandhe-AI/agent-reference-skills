@@ -71,6 +71,7 @@ Workflow:
 
 ## Notes
 
+- Availability: Responses API (not Chat Completions). Supported models: `gpt-5.2`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-pro`, `gpt-5.5`, `gpt-5.6-cyber`, `gpt-5.6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-6-astra`, `gpt-6-cyber`, `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.3-astra`. (https://developers.openai.com/api/docs/guides/tools-apply-patch, `.md` twin retrieved 2026-12-23.)
 - Use cases: multi-file refactors, bug fixes (diagnose and emit patches), tests and docs generation, migrations and mechanical edits.
 - No input schema is provided for the tool; the model constructs `operation` objects. The harness parses `apply_patch_call` items, applies V4A diffs, and emits exactly one `apply_patch_call_output` per `call_id`. Reference diff implementations: Python Agents SDK `apply_diff.py` and TypeScript Agents SDK `applyDiff.ts` (see Source).
 - Safety: validate paths (prevent directory traversal, restrict to allowed directories); consider backups or a scratch copy; always return `failed` with an informative `output` when a patch cannot be applied; decide between all-or-nothing and per-file semantics.
