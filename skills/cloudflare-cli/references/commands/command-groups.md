@@ -6,10 +6,6 @@ source: https://github.com/cloudflare/cf/blob/f1b4d09e2f154cf4b8a9a407091a123bff
 
 ## Signature / Usage
 
-```sh
-cf <group> <subcommand> [options]
-```
-
 To find the command for a task, describe the task to `cf cli search`.
 
 Snippet taken from https://developers.cloudflare.com/cf/get-started/

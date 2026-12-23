@@ -20,7 +20,7 @@ Wrangler CLI・設定ファイル (wrangler.jsonc / wrangler.toml)・ローカ�
 - @cloudflare/vite-plugin 2.0.1（v2 GA。v1 から v2 への移行は `vite-plugin/v2-migration.md`、既存 Worker への導入は `existing-worker.md`。他の vite-plugin ページは v1 記述のまま＝一部未追従。peer の vite は ^7 または ^8）
 - @cloudflare/vitest-plugin 1.11.1（Vitest 4.1 以降と 5 に対応。公式移行ガイドに「`@cloudflare/vitest-plugin` replaces `@cloudflare/vitest-pool-workers`」と明記。旧パッケージ 0.23.0。`/config` サブパスは無く、ヘルパーはパッケージルートから import）
 - 統合テストは公式で test harness から test server に改称（`/workers/testing/test-server/`）。`createTestHarness()`（wrangler）は 4.172.1 でも提供され `test-harness-*` ページが対応、`createTestServer()`（`@cloudflare/test-server` 0.1.6、experimental）は `miniflare/test-server-cf.md` と `miniflare/test-server-migrate-from-create-test-harness.md`
-- `cf` コマンド（npm `cf`、`cloudflare.config.ts`）は別スキル `cloudflare-cli` が担当し、本スキルは `wrangler` コマンドと `wrangler.jsonc` / `wrangler.toml` を扱う。コマンド表は公式サイトで生成されるため、Builds / observability tail / Previews 等の周辺で触れる箇所だけ該当ページの Notes に記載
+- `cf` コマンド（npm `cf`、`cloudflare.config.ts`）は別スキル `cloudflare-cli` が担当し、本スキルは `wrangler` コマンドと `wrangler.jsonc` / `wrangler.toml` を扱う。`cf` のコマンド表は公式サイトで生成されるため、Builds / observability tail / Previews 等の周辺で触れる箇所だけ該当ページの Notes に記載
 
 ## 他スキルとの使い分け
 

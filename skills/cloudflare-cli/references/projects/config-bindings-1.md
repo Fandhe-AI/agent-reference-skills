@@ -101,7 +101,7 @@ The builder API includes these methods:
 Required options differ by binding. TypeScript completion shows the options
 for each builder.
 
-#### Type cross-Worker bindings
+### Type cross-Worker bindings
 
 `bindings.worker()`, `bindings.durableObject()`, and `bindings.workflow()`
 accept a Worker name or a Worker definition. Import a Worker definition to

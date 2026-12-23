@@ -135,7 +135,7 @@ Most builders accept `dev?: BindingDevOptions`, "Options that only apply during 
 | `k2` | `id: string` (required) | The ID of the stream to write to. |
 | `k2` | `dev: BindingDevOptions` (optional) | Options that only apply during local development. The binding always uses the remote stream, so set `remote` to `true` to suppress the warning. `false` is not supported. |
 | `oidcToken` | `audience: string` (required) | The audience (`aud` claim) of the tokens that the binding issues. It must be 1 to 2048 printable ASCII characters, with no whitespace. |
-| `oidcToken` | `alg: "ES256" \| "RS256"` (optional) | The JWS algorithm that signs the tokens. Use `"RS256"` for verifiers that only accept RS256. |
+| `oidcToken` | `alg: "ES256" \| "RS256"` (optional) | The JWS algorithm that signs the tokens. Use `"RS256"` for verifiers that only accept RS256. Default: `"ES256"` |
 | `oidcToken` | `dev: BindingDevOptions` (optional) | Options that only apply during local development. There's no local signer: with `remote: true`, the binding signs real tokens through a remote dev session of the deployed Worker, with the subject `worker:<script tag>:dev`. |
 | `queue` | `name: string` (optional) | The name of the queue. |
 | `queue` | `deliveryDelay: number` (optional) | The number of seconds to wait before delivering a message. |
@@ -169,7 +169,7 @@ Most builders accept `dev?: BindingDevOptions`, "Options that only apply during 
 ## Notes
 
 - Source: https://developers.cloudflare.com/cf/projects/config-explorer/ (Generated from `@cloudflare/config` 1.3.1, retrieved 2026-12-23)
-- Source: https://registry.npmjs.org/@cloudflare/config/-/config-1.3.1.tgz (`@cloudflare/config` 1.3.1, `dist/public-sxv8fecx.d.mts`, MIT) for nested option properties and for the `federatedCredential` options, which the explorer does not list.
+- Source: https://registry.npmjs.org/@cloudflare/config/-/config-1.3.1.tgz (`@cloudflare/config` 1.3.1, `dist/public-sxv8fecx.d.mts`, MIT) for nested option properties, for the `oidcToken` `alg` default (`"ES256"`), and for the `federatedCredential` options, which the explorer does not list.
 - Mutually exclusive options: `sendEmail` takes at most one of `destinationAddress` and `allowedDestinationAddresses` (the published types also allow neither), and `vpcNetwork` takes exactly one of `tunnelId` and `networkId`.
 - For `gcp` credentials, `workloadIdentityProvider` is combined with one of three forms: an optional service account with scopes, domain-wide delegation with `subject`, or a Cloud Run `targetUrl`.
 
