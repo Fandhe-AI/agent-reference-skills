@@ -13,3 +13,4 @@
 | Skills Hub | The Skills Hub is the catalog and management interface for Hermes Agent skills — reusable procedure files that extend the agent's capabilities for specialized tasks. | [skills-hub.md](./skills-hub.md) |
 | Tools Reference | Authoritative list of Hermes built-in tools, grouped by toolset. | [tools-reference.md](./tools-reference.md) |
 | Toolsets Reference | Toolsets are named bundles of tools that control what the agent can do, per platform, session, or task. | [toolsets-reference.md](./toolsets-reference.md) |
+| Advanced settings | Look up configuration defaults for session recovery, automation, tools, gateways and diagnostics. | [advanced-settings.md](./advanced-settings.md) |
