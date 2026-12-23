@@ -46,6 +46,7 @@ function ViewportChangeLogger() {
 
 - `<ReactFlowProvider>` または `<ReactFlow>` の子コンポーネント内でのみ使用可能
 - 3つのコールバックはすべて省略可能
+- 13.1.0 ([xyflow/xyflow#6159](https://github.com/xyflow/xyflow/pull/6159)): the handlers are no longer called after the component using the hook unmounts. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.1.0/packages/react/CHANGELOG.md (fetched 2026-12-23)
 
 ## 関連
 
