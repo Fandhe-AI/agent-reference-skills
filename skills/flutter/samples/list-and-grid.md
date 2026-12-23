@@ -57,7 +57,6 @@ GridView.count(
 
 ## Notes
 
-- Sources: cookbook "Use lists" (https://docs.flutter.dev/cookbook/lists/basic-list) and "Create a grid list".
 - The default `ListView` constructor builds every child at once; use `ListView.builder` for long lists (see long-lists-builder).
 - Flutter `ListView` (Dart) is distinct from Compose `LazyColumn` / SwiftUI `List` / WinUI `ListView`.
 - `flutter pub add material_ui` is required to run this example; the recipe does not list the dependency step.

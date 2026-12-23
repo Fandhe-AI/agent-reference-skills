@@ -260,10 +260,6 @@ Download iOS platform support and the latest iOS Simulator runtimes:
 xcodebuild -downloadPlatform iOS
 ```
 
-## Ruby for CocoaPods (iOS and macOS)
-
-Source: https://docs.flutter.dev/platform-integration/ios/setup (last verified 2026-12-23)
-
 CocoaPods recommends installing a newer version of Ruby separately from the Ruby that comes with macOS; older Ruby versions can cause dependency installation errors. The same note is on https://docs.flutter.dev/platform-integration/macos/setup.
 
 ## Start the iOS simulator
