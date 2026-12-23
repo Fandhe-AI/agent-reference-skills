@@ -19,7 +19,7 @@ alias gcurl='curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -
 ```
 
 ```bash
-gcurl -X POST -d @cpu-cluster.json https://REGION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/REGION/modelDevelopmentClusters?model_development_cluster_id=CLUSTER_ID
+gcurl -X POST -d @cpu-cluster.json https://REGION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/modelDevelopmentClusters?model_development_cluster_id=CLUSTER_ID
 ```
 
 ## Notes
@@ -33,7 +33,9 @@ gcurl -X POST -d @cpu-cluster.json https://REGION-aiplatform.googleapis.com/v1be
 - The source page has no code block of its own; both snippets are taken from the create-cluster page.
 - Compute Engine VMs, GPUs and reservations are covered by the `gcp-compute` skill; Filestore and Managed Lustre by `gcp-storage`; VPC Network Peering and Private Service Connect by `gcp-networking`.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/training-clusters/create-cluster
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/training-clusters/overview (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/training-clusters/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- The `gcurl` request above uses `v1`, as the create-cluster page does now.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/training-clusters/create-cluster (retrieved 2026-12-24)
 
 ## Related
 

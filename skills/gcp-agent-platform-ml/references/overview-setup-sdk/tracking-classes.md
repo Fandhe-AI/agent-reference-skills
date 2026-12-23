@@ -120,10 +120,10 @@ tensorboard = aiplatform.Tensorboard.create(
 - Irreversible: the ExperimentRun sample ends with `run.delete()`, which deletes the experiment run; try it in a disposable project first.
 - The sample names `PREPROCESSED_DATASET_NAME` / `PREPROCESSED_DATASET_URI` for a `system.Model` artifact; kept verbatim from the source.
 - The source also lists tutorial notebooks for Experiments and TensorBoard on GitHub.
-- The source uses the names "Vertex AI Experiments" and "Vertex AI TensorBoard"; the current name of the former is Experiments on Gemini Enterprise Agent Platform. TensorBoard and ML Metadata keep their names.
+- The source uses the names "Vertex AI Experiments" and "Vertex AI TensorBoard"; the current name of the former is Experiments on Gemini Enterprise Agent Platform. The current page calls the TensorBoard product "TensorBoard in Gemini", although the name-changes table doesn't list it and other pages still write "Vertex AI TensorBoard". ML Metadata has no new name in that table.
 - The snippets are fragments as in the source: they assume `from google.cloud import aiplatform` (the import shown on the SDK introduction page, https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/use-python-sdk) and names such as `dataset` defined elsewhere.
 - Replace the uppercase placeholders with your values (string values need quotes in Python).
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/tracking-classes (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/tracking-classes (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

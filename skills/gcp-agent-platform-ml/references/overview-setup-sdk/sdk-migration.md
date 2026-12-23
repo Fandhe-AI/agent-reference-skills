@@ -134,7 +134,8 @@ client = agentplatform.Client(project="my-project", location="global")
 - Omitted: the task-based call changes of the source (streaming, asynchronous generation, chat sessions, configuration and safety settings, multimodal input, function calling and grounding, embeddings, token counting, context caching, batch prediction and tuning) with their Before / After blocks, the Before block of text generation, and the `client.rag.create_corpus(...)` call (a `...` elision). These are the Google Gen AI SDK side, covered by `gcp-agent-platform`.
 - The generative-AI side (Gen AI SDK, Gemini models, RAG Engine, Agent Runtime) is covered by the `gcp-agent-platform` skill.
 - Deprecated: `vertexai.Client` emits a `FutureWarning` on first instantiation: "The vertexai.Client class is deprecated. Please use agentplatform.Client instead." `vertexai.rag` emits a `UserWarning` at module import time, not on call (the last two table rows come from this step of the source, not from its table).
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/sdk-migration (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Starting in `google-cloud-agentplatform` version 2.12.0, `client.memory_banks.create()` and `client.memory_banks.list()` use the Preview `MemoryBank` resource and return `MemoryBank` resource names (`projects/{project}/locations/{location}/memoryBanks/{id}`) instead of `ReasoningEngine` names, and `list()` returns only `MemoryBank` resources (not `ReasoningEngine`-only instances). Existing `reasoningEngines/{id}` names still work with `get()`, `update()`, `delete()`, `ingest_events()` and `memories.*`. To keep creating or listing instances with the `ReasoningEngine` API, use a version before 2.12.0.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/sdk-migration (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

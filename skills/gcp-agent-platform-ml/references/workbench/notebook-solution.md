@@ -33,7 +33,9 @@ gcloud workbench instances create example-instance \
   - Editable Deep Learning VM instances: API methods for modifying the underlying VM through the Notebooks API. "You can't edit the underlying VM of an instance by using the Google Cloud console or the Compute Engine API."
 - Colab Enterprise has its own docs (https://docs.cloud.google.com/colab/docs/introduction), covered in the colab-enterprise category of this skill.
 - Name change: Vertex AI Colab Enterprise is now Gemini Enterprise Agent Platform Colab Enterprise.
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/notebook-solution (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- The `workbench-instances` family used in the example reached end of support on December 15, 2026; create new instances with `workbench-instances-2603` (see [image-versioning.md](./image-versioning.md)).
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/release-notes (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/notebook-solution (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/workbench/instances/create (gcloud 593.0.0 help)
 
 ## Related
