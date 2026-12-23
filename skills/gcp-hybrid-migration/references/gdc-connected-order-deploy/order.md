@@ -49,7 +49,7 @@ For the SKU list see the Distributed Cloud connected pricing page: https://docs.
 | Item | Description |
 |---|---|
 | Order contact | Person who manages the deployment; company representative for sales and contracting |
-| Site contact | Person responsible for the deployment site; schedules delivery, coordinates repairs and decommissioning |
+| Site contact | Person responsible for the selected deployment site |
 | Zone and network contact | Person who integrates the hardware into the networking and power infrastructure; assists with joint troubleshooting |
 | Order, site and zone identifiers | Meaningful identifiers; if you deploy one zone per site, use the site identifier as the zone identifier |
 | Deployment country | Affects billing currency and hardware availability; create a separate order for each country |
