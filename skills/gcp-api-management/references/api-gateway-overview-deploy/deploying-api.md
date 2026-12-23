@@ -125,8 +125,10 @@ gcloud api-gateway gateways delete GATEWAY_ID \
 ## Notes
 
 - Source: https://docs.cloud.google.com/api-gateway/docs/deploying-api (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/api-gateway/gateways/create (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the gateway-list filter example ended with `--filter="apiConfig:projects/PROJECT_ID/locations/global/apis/API_ID/*" \` with a dangling backslash.
 - A gateway can be updated to deploy a different API config, change the display name or change labels. Streaming mode cannot be changed by update.
+- Recreating a gateway within 34 days (from the `gcloud api-gateway gateways create` reference; the API Gateway guide for this page doesn't mention it): a gateway created without `--enable-streaming` that reuses the ID, project, and location of a non-streaming gateway deleted in the last 34 days is created as a non-streaming gateway and keeps the hostname it had before. This does not apply when the API config configures a Model Router. Otherwise, within that 34-day window, a backend deadline over 600 seconds requires `--enable-streaming` or the create fails. With the flag, the gateway is created as a streaming gateway, which gets a different hostname. This override is one-way: later recreates without the flag follow the default mode and may not get the earlier hostname back.
 - Gateways only support API configs created under the same API. To deploy an API config created under another API, create a new gateway or use a gateway that already serves configs under that API.
 - Zero-downtime update model: during deployment some requests might still be handled by the previous API config; with multiple regions and gateways, redeploy the updated API config in each region separately.
 - Model routing: "Gateways that use model routing can instead get a hostname in a second `gateway.dev` format, for example `https://my-gateway-123456789012.us-central1.gateway.dev`. Gateways created earlier keep their existing hostname, which for model routing is a `run.app` hostname."

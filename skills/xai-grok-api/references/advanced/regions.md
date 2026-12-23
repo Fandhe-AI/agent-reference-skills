@@ -67,6 +67,7 @@ print(response.output_text)
 
 ## Notes
 
+- As of 2026-12-23 the examples on the official page use `api.grok.com` and `us.api.grok.com`. This skill keeps `api.x.ai`: no official announcement of a host change, switch date or status of the old host was found in the release notes. Source: https://docs.grok.com/developers/advanced-api-usage/regions.md
 - Available to every team; existing API keys work on both endpoints. The Python SDK (`xai_sdk`) takes the bare host `us.api.x.ai`.
 - The US endpoint currently serves `grok-4.7` and `grok-4.6` only, and no image generation or video generation APIs. `GET https://us.api.x.ai/v1/models` and the console models page show the current list. Requesting another model, including `grok-latest`, fails with `404 Not Found`; if a globally available model returns this, confirm the client calls the intended endpoint first.
 - Pricing: token usage costs 10% more than on the global endpoint, applying to input, output and cached input tokens, including long-context rates; prompt caching discounts still apply.

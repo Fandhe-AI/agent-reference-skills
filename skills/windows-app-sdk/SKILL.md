@@ -13,7 +13,7 @@ user-invocable: false
 # Windows App SDK リファレンス
 
 WinUI 3 / Windows App SDK のアプリライフサイクル・ウィンドウ管理・通知・リソース管理・ウィジェット・配置に関する公式ドキュメントの主要 API を網羅したスキル。
-対象は Windows App SDK 2.x (最新安定版 2.7.2、2026-12-08 リリース。ドキュメント取得日 2026-11-14、デプロイ・リリース関連ページは 2026-12-10 に再取得)。2.0 は最初の SemVer 2.0.0 リリースで、SDK バージョンと NuGet バージョンが一致し、パッケージファミリー名はメジャーバージョンに追随する。1.8 は公式表では Maintenance 表示だが servicing 終了日 2026-09-24 を経過済み (取得日 2026-12-10 時点でも表は Maintenance のまま。以後の修正は期待できないため 2.x へ移行)。
+対象は Windows App SDK 2.x (最新安定版 2.7.2、2026-12-08 リリース。ドキュメント取得日 2026-11-14、デプロイ・リリース関連ページは 2026-12-10、ウィジェット・フィード・Focus・通知などの関連ページは 2026-12-23 に再取得)。2.0 は最初の SemVer 2.0.0 リリースで、SDK バージョンと NuGet バージョンが一致し、パッケージファミリー名はメジャーバージョンに追随する。1.8 は公式表では Maintenance 表示だが servicing 終了日 2026-09-24 を経過済み (取得日 2026-12-10 時点でも表は Maintenance のまま。以後の修正は期待できないため 2.x へ移行)。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
 ## ディレクトリ構成
@@ -86,6 +86,7 @@ skills/windows-app-sdk/
       widgets-create-a-template.md
       widget-header-customization.md
       feed-provider-manifest.md
+      feed-provider-announcements.md
       feedmanager.md
       ifeedprovider.md
       implement-feed-provider.md
@@ -153,6 +154,7 @@ skills/windows-app-sdk/
 | WidgetProvider を実装してウィジェットボード対応ウィジェットを作りたい | widgets | [references/widgets/README.md](references/widgets/README.md) |
 | WidgetManager / WidgetInfo でウィジェットの更新・状態管理を行いたい | widgets | [references/widgets/README.md](references/widgets/README.md) |
 | アダプティブカードテンプレートでウィジェット UI を作りたい | widgets | [references/widgets/README.md](references/widgets/README.md) |
+| Feed provider / タスクバーの feed announcement (FeedAnnouncement) を実装したい | widgets | [references/widgets/README.md](references/widgets/README.md) |
 | MSIX パッケージ配置 / 自己完結型デプロイでアプリを配布したい | deployment-versioning | [references/deployment-versioning/README.md](references/deployment-versioning/README.md) |
 | DeploymentManager / DeploymentResult でランタイム初期化・更新を扱いたい | deployment-versioning | [references/deployment-versioning/README.md](references/deployment-versioning/README.md) |
 | リリースチャネル・システム要件・プロジェクトプロパティを確認したい | deployment-versioning | [references/deployment-versioning/README.md](references/deployment-versioning/README.md) |

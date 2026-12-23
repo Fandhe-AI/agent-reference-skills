@@ -56,7 +56,11 @@ To fail a pull request that adds entries with `--suppress-all`, see Reject New S
 
 ### Editors and agents
 
-The editor extension, language server and MCP server all apply the same suppressions file, and hand back the suppressed issues separately from the live ones. Only the CLI writes to the suppressions file. The JSON reporter carries the same split, in a `suppressed` array beside `issues`.
+By default, the editor extension, language server and MCP server apply the same suppressions file, and hand back the suppressed issues separately from the live ones. Only the CLI writes to the suppressions file.
+
+To see suppressed issues as diagnostics in VS Code, set `knip.suppressions.enabled` to `false` and run `Knip: Restart`.
+
+The JSON reporter carries the same split, in a `suppressed` array beside `issues`.
 
 ### Custom fields
 
@@ -137,8 +141,8 @@ The default filenames are `.knip-suppressions.json`, `.knip-suppressions.product
 
 - Suppressions vs. JSDoc tags: the suppressions file is for bulk-ignoring existing issues when introducing Knip. For individual cases where you want to document why something is kept, prefer JSDoc tags like `@lintignore`, `@internal` or `@public` directly in the code (see JSDoc & TSDoc Tags). Additional fields in the JSON file are preserved.
 - Suppressions vs. ignore patterns: use `ignore*` items for false positives (i.e. when Knip is wrong), use suppressions for actual issues you want to fix later. `ignore` patterns are nearly always a bad idea: they might hurt performance and hide issues you do want to know about.
-- The five flags above were confirmed in the output of `npx knip@6.55.0 --help` (retrieved 2026-12-10).
-- Source: https://knip.dev/features/bulk-suppressions (knip@6.55.0 docs, retrieved 2026-12-10)
+- The five flags above were confirmed in the output of `npx knip@6.57.0 --help` (retrieved 2026-12-23).
+- Source: https://knip.dev/features/bulk-suppressions (knip@6.57.0 docs, retrieved 2026-12-23)
 
 ## Related
 
