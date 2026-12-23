@@ -305,9 +305,34 @@ You must also grant read permissions for the target AWS services to anyone who w
 }
 ```
 
+### Allow alias management for a specific stack
+
+The following policy grants permissions to set and remove the alias of one stack. The `Resource` element specifies the stack ARN, because CloudFormation resolves an alias to the ARN of its stack before it evaluates permissions. Don't specify an alias name in the `Resource` element.
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AliasManagement",
+            "Effect": "Allow",
+            "Action": [
+                "cloudformation:SetAlias",
+                "cloudformation:RemoveAlias"
+            ],
+            "Resource": "arn:aws:cloudformation:us-east-1:123456789012:stack/{{my-app-stack}}/*"
+        }
+    ]
+}
+```
+
+The wildcard at the end of the ARN matches the unique ID that CloudFormation appends to the stack name. It doesn't widen the policy to other stacks.
+
+This policy grants alias management only. It doesn't grant permission to describe, update, or delete the stack. To let a principal use the alias with other operations, grant those actions on the same stack ARN. For more information, see [Stack alias and IAM](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-aliases.html#stack-aliases-iam).
+
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/security_iam_id-based-policy-examples.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/security_iam_id-based-policy-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/security_iam_id-based-policy-examples.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/security_iam_id-based-policy-examples.md; retrieved 2026-12-23; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
 - Corrected from the official docs: the stack set example's prose cited account IDs `123456789012` / `987654321012` and Region `eu-west-2`, which differ from the policy (`111122223333` / `444455556666`, `eu-west-1`); the prose was aligned to the policy, and the `Condition` description now states how `ForAllValues` behaves.
 - Corrected from the official docs: the `ForAllValues` Region condition does not restrict operations that lack `cloudformation:TargetRegion` (the condition is true when the key is missing), so the Allow is not limited to the three Regions for those operations; pair it with a `Null` condition Deny if the key must be present.
