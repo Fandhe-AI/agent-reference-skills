@@ -3,7 +3,7 @@
 | Name | Description | Path |
 |---|---|---|
 | gcloud sql backups | 18 commands (alpha, beta, ga); sql backups create … | [sql-backups.md](./sql-backups.md) |
-| gcloud sql blue-green-deployments | 10 commands (alpha, beta); beta sql blue-green-deployments create … | [sql-blue-green-deployments.md](./sql-blue-green-deployments.md) |
+| gcloud sql blue-green-deployments | 15 commands (alpha, beta, ga); sql blue-green-deployments create … | [sql-blue-green-deployments.md](./sql-blue-green-deployments.md) |
 | gcloud sql connect | 3 commands (alpha, beta, ga); sql connect … | [sql-connect.md](./sql-connect.md) |
 | gcloud sql databases | 16 commands (alpha, beta, ga); sql databases create … | [sql-databases.md](./sql-databases.md) |
 | gcloud sql export | 12 commands (alpha, beta, ga); sql export bak … | [sql-export.md](./sql-export.md) |
