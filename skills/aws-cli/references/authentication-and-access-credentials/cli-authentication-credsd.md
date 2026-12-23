@@ -426,8 +426,10 @@ Tools built on older AWS SDKs, for example older versions of the AWS SDK for Pyt
 
 To let older tools use an AWS sign-in or access key profile, add a `credential_process` line that gets credentials from the daemon through the AWS CLI. Use the full path to `aws`.
 
+Adapted (not in the official docs): the path is enclosed in escaped double quotes, so that the quotes are saved in the setting and a path that contains spaces works.
+
 ```
-$ aws configure set credential_process "$(which aws) configure export-credentials --profile dev --format process" --profile dev
+$ aws configure set credential_process "\"$(which aws)\" configure export-credentials --profile dev --format process" --profile dev
 ```
 
 ### Check your credentials and sign out
@@ -440,8 +442,10 @@ Use the following commands to check daemon-backed profiles and to sign out.
   ```
 - Run the `aws sts get-caller-identity` command to confirm the identity. For moved access keys, the output still shows the IAM user, because `GetSessionToken` credentials keep the user's ARN.
 
+  Adapted (not in the official docs): `--profile ci` is added, so that the command checks the same profile as the previous example.
+
   ```
-  $ aws sts get-caller-identity
+  $ aws sts get-caller-identity --profile ci
   ```
 - Run the `creds list` command to see what the daemon holds.
 
@@ -491,7 +495,9 @@ The following table lists issues that can occur when you use AWS Credential Daem
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-authentication-credsd.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-authentication-credsd.md; retrieved 2026-12-24; guide Document history latest entry 2025-03-20)
-- Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
+- Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged except for the examples listed below.
+- Corrected from the official docs: the source says `"$(which aws) configure export-credentials --profile dev --format process"`; the shell removes the outer quotes, so the saved path isn't quoted. https://docs.aws.amazon.com/sdkref/latest/guide/feature-process-credentials.html (retrieved 2026-12-24) says "If the path or file name contains a space, surround the complete path and file name with double-quotation marks". The example saves the path in double quotes.
+- Corrected from the official docs: the source says `aws sts get-caller-identity` with no profile, which checks the default profile or `AWS_PROFILE`; https://docs.aws.amazon.com/cli/latest/userguide/getting-started-credsd-credential-process.html (retrieved 2026-12-24) tests a profile with `aws sts get-caller-identity --profile work`. The example names `ci`, the profile that the previous command checks.
 - The access key ID in the examples (`AKIAIOSFODNN7EXAMPLE`) is the AWS documentation example value; replace it with your own, and do not commit real credentials.
 
 ## Related
