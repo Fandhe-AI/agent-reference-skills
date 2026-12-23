@@ -134,6 +134,7 @@ The `worker` object has 21 top-level fields. Rows with a dotted name describe ne
 - Source: https://registry.npmjs.org/@cloudflare/config/-/config-1.3.1.tgz (`@cloudflare/config` 1.3.1, `dist/public-sxv8fecx.d.mts`, MIT) for types and for nested properties, including those without their own explorer entry, such as `assets.notFoundHandling`, `observability.headSamplingRate`, the targeted `placement` forms, and `domains[]`.
 - The field table of the guide lists 18 fields. The explorer and the published types also have `access`, `images`, and `experimental`.
 - `placement.mode` is required in the `"off"` / `"smart"` form and optional in the `"targeted"` form, which takes one of `region`, `host`, or `hostname`.
+- At least one of `production` and `previews` in a `CustomDomain` object must be `true` (published types).
 - `unsafe.capnp` takes one of two forms: `basePath` with `sourceSchemas` (both required), or `compiledSchema` alone (required).
 - `experimental.firstPartyWorker` is marked `@internal` in the published types.
 
