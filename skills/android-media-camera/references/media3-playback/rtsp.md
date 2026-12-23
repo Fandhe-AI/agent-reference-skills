@@ -5,7 +5,7 @@ Playing live and on-demand RTSP streams with ExoPlayer via `MediaItem` or `RtspM
 ## Signature / Usage
 
 ```kotlin
-implementation("androidx.media3:media3-exoplayer-rtsp:1.11.1")
+implementation("androidx.media3:media3-exoplayer-rtsp:1.11.2")
 ```
 
 ```kotlin
@@ -38,7 +38,7 @@ player.prepare()
 - Authentication: RTSP BASIC and DIGEST are supported. Put credentials in the URI: `rtsp://<username>:<password>@<host address>`.
 - UDP is the default RTP transport. Behind a NAT lacking UDP port mapping, if no RTP packets arrive and playback has not started, ExoPlayer tears down the session and retries with RTP-over-RTSP (TCP).
 - Setting a too-small timeout may cause an early end-of-stream signal under poor network conditions.
-- Artifact version shown (1.11.1) is as given on the source page.
+- Artifact version shown (1.11.2) is as given on the source page.
 
 ## Related
 

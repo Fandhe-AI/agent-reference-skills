@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/agent-sdk/session-storage.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/agent-sdk/session-storage.md / last verified: 2026-12-23 -->
 
 # Persist sessions to external storage
 
@@ -102,11 +102,13 @@ for await (const message of query({
 - Resume/continue: `resume` loads that session; `continue: true` (TypeScript) / `continue_conversation=True` (Python) loads the store's newest session (needs `listSessions` on the adapter). If the store has nothing: `resume` passes the ID to the subprocess (local transcript); `continue: true` in TypeScript starts a fresh session; `continue_conversation=True` in Python continues from the newest local session.
 - `listSubagents({ sessionStore })` needs `listSubkeys`; `getSubagentMessages({ sessionStore })` falls back to the direct subpath without it. Subagent transcripts mirror under `subpath: "subagents/agent-<id>"`.
 - A `SessionSummaryEntry` is `{ sessionId, mtime, data }` (Python: `session_id`, `mtime`, `data`); `mtime` must share a clock source with `listSessions` values and `data` is opaque SDK-owned state to persist verbatim.
-- Run the conformance suite to validate an adapter: TypeScript copy `shared/conformance.ts` from the example directory; Python `from claude_agent_sdk.testing import run_session_store_conformance` with a zero-argument factory returning an empty store each call (pytest is not an SDK dependency).
+- Run the conformance suite to validate an adapter: TypeScript import `runSessionStoreConformance` from `@anthropic-ai/claude-agent-sdk/testing` and call it in a test file as `runSessionStoreConformance(() => new MyStore(), { test })`, where the first argument returns an empty store and `test` comes from your test runner (Agent SDK v0.3.345+; the CHANGELOG marks the entry alpha); Python `from claude_agent_sdk.testing import run_session_store_conformance` with a zero-argument factory returning an empty store each call (pytest is not an SDK dependency).
 - Store-aware TypeScript functions: `query()`, `startup()`, `listSessions()`, `getSessionInfo()`, `getSessionMessages()`, `renameSession()`, `tagSession()`, `deleteSession()`, `forkSession()`, `listSubagents()`, `getSubagentMessages()`.
 - Source: https://code.claude.com/docs/en/agent-sdk/session-storage.md (fetched 2026-11-14)
 - Reference adapters for S3, Redis, and Postgres ship (unpublished) under `examples/session-stores/` in the TypeScript SDK repository. Both SDKs ship a conformance test suite (`run_session_store_conformance` in Python) to validate a custom adapter.
 - In Python, set `session_store` in `ClaudeAgentOptions` for `query()`; other operations use store-backed functions such as `list_sessions_from_store()`, `get_session_messages_from_store()`, `rename_session_via_store()`, `delete_session_via_store()`, `fork_session_via_store()`. `startup()` has no Python equivalent.
+- Source: https://code.claude.com/docs/en/agent-sdk/session-storage.md (re-checked 2026-12-23 for the conformance suite only).
+- Source: https://raw.githubusercontent.com/anthropics/claude-agent-sdk-typescript/main/CHANGELOG.md (fetched 2026-12-23, up to 0.3.356).
 
 ## Related
 

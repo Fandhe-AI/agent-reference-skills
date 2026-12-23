@@ -32,7 +32,7 @@ const form = useForm({
 | Schema library                                                            | Resolver                                                                  | Install                                 | Infers values | `criteriaMode`      |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------- | ------------- | ------------------- |
 | [AJV](https://github.com/ajv-validator/ajv)                               | `ajvResolver` from `@hookform/resolvers/ajv`                              | `ajv`                                   | No            | `firstError \| all` |
-| [ata-validator](https://github.com/nicholasgasior/ata-validator)          | `ataResolver` from `@hookform/resolvers/ata-validator`                    | `ata-validator`                         | No            | `firstError \| all` |
+| [ata-validator](https://github.com/ata-core/ata-validator)          | `ataResolver` from `@hookform/resolvers/ata-validator`                    | `ata-validator`                         | No            | `firstError \| all` |
 | [ArkType](https://github.com/arktypeio/arktype)                           | `arktypeResolver` from `@hookform/resolvers/arktype`                      | `arktype`                               | Yes           | `firstError`        |
 | [Class Validator](https://github.com/typestack/class-validator)           | `classValidatorResolver` from `@hookform/resolvers/class-validator`       | `class-validator`                       | Yes           | `firstError \| all` |
 | [computed-types](https://github.com/neuledge/computed-types)              | `computedTypesResolver` from `@hookform/resolvers/computed-types`         | `computed-types`                        | Yes           | `firstError`        |
@@ -71,7 +71,7 @@ For detailed working examples, see the dedicated [Zod guide](./zod.md) and [Yup 
 
 ## Notes
 
-- Source: https://react-hook-form.com/integrations/resolvers (documentation master 522f555, fetched 2026-12-10)
+- Source: https://react-hook-form.com/integrations/resolvers (documentation master 7126dbe, fetched 2026-12-23)
 - The `@hookform/resolvers` package adapts schema libraries; the schema libraries' own APIs (for example Zod) are outside this skill, see the zod skill for Zod.
 
 ## Related

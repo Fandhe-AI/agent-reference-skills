@@ -126,6 +126,37 @@ For apps without the UIScene lifecycle, call it from `application:didFinishLaunc
 }
 ```
 
+### Using OkHttp 5 on Android
+
+Starting with React Native 0.89.1, you can use OkHttp 5 in your Android app by adding it to `android/app/build.gradle`:
+
+```groovy
+// android/app/build.gradle
+dependencies {
+  implementation("com.squareup.okhttp3:okhttp:5.5.1")
+}
+```
+
+If your app or one of its libraries uses `JavaNetCookieJar` or `JavaNetAuthenticator`, you will also need to add `okhttp-urlconnection` at the same version:
+
+```groovy
+// android/app/build.gradle
+dependencies {
+  implementation("com.squareup.okhttp3:okhttp-urlconnection:5.5.1")
+}
+```
+
+`react-android` depends on the OkHttp 4 version of `okhttp-urlconnection`, which React Native does not use and which does not work with OkHttp 5. If you want to remove it from your app, you can exclude it from `react-android` and from any other dependency that brings it in:
+
+```groovy
+// android/app/build.gradle
+dependencies {
+  implementation("com.facebook.react:react-android") {
+    exclude group: "com.squareup.okhttp3", module: "okhttp-urlconnection"
+  }
+}
+```
+
 ## Notes
 
 - Don't forget to catch any errors that may be thrown by `fetch`, otherwise they will be dropped silently.
@@ -137,7 +168,7 @@ For apps without the UIScene lifecycle, call it from `application:didFinishLaunc
 - The `AppDelegate` snippet (unchanged in the 0.88 docs) is a legacy-bridge example (`-(void)` delegate method, `_bridge = [[RCTBridge alloc] ...]`); current templates return BOOL from `application:didFinishLaunchingWithOptions:` and start React Native via `RCTReactNativeFactory`, so only the `RCTSetCustomNSURLSessionConfigurationProvider` call (made early, before starting React Native) is the relevant part. The `_bridge` line is kept verbatim from the official page.
 - 0.88: iOS SceneDelegate lifecycle support is added (UIScene lifecycle); with it the startup code moves to a SceneDelegate (see the `scene:willConnectToSession:options:` snippet above). See the 0.88 release blog. On Android, `fetch` needs `android.permission.INTERNET`, which the community template manifest already declares.
 - The WebSocket example uses cleartext `ws://` as on the official page; per the ATS / Android API 28 cleartext rules above, use `wss://` in production.
-- Source: https://reactnative.dev/docs/0.89/network (react-native-website commit e679844, retrieved 2026-12-10)
+- Source: https://reactnative.dev/docs/0.89/network (react-native-website commit e1b10c3, retrieved 2026-12-23)
 
 ## Related
 

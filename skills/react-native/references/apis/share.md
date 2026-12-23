@@ -35,10 +35,29 @@ static dismissedAction: 'dismissedAction';
 
 | Name | Required | Type | Description |
 | --- | --- | --- | --- |
-| content | Yes | object | `message` - a message to share; `url` - a URL to share (iOS); `title` - title of the message (Android). At least one of `url` and `message` is required. |
-| options | No | object | `dialogTitle` (Android); `excludedActivityTypes` (iOS); `subject` - a subject to share via email (iOS); `tintColor` (iOS); `anchor` - the node to which the action sheet should be anchored, used for iPad (iOS). |
+| content | Yes | ShareContent | `message` - a message to share; `url` - a URL to share (iOS); `title` - title of the message (Android). At least one of `url` and `message` is required. |
+| options | No | ShareOptions | `dialogTitle` (Android); `excludedActivityTypes` (iOS); `subject` - a subject to share via email (iOS); `tintColor` (iOS); `anchor` - the node to which the action sheet should be anchored, used for iPad (iOS). |
 
 Properties: `sharedAction` (the content was successfully shared); `dismissedAction` (iOS; the dialog has been dismissed).
+
+### Type Definitions
+
+`ShareContent` takes one of two shapes: either `message` is required and `url` is optional, or `url` is required and `message` is optional.
+
+| Shape | message | title | url |
+| --- | --- | --- | --- |
+| Required `message` | string (required) | string | string |
+| Required `url` | string | string | string (required) |
+
+`ShareOptions`:
+
+| Name | Type |
+| --- | --- |
+| dialogTitle | string |
+| excludedActivityTypes | array of strings |
+| tintColor | color |
+| subject | string |
+| anchor | number |
 
 ## Notes
 

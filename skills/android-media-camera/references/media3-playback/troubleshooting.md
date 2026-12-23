@@ -37,7 +37,7 @@ fun functionUsingUnstableApi() { ... }
 | SSLHandshakeException / CertPathValidatorException / ERR_CERT_AUTHORITY_INVALID | Server SSL certificate problem, not ExoPlayer specific. |
 | Media not seekable | ExoPlayer does not support seeking where only a full file scan allows accurate seeks. Convert to a better container; for MP3 / ADTS / AMR enable constant bitrate seeking. |
 | Inaccurate seeking in MP3 | VBR MP3 is unsuitable for exact seeks. `FLAG_ENABLE_INDEX_SEEKING` via `DefaultExtractorsFactory.setMp3ExtractorFlags` scans the whole file (off by default; scales poorly). |
-| Slow video seeks | Mitigate loading latency by buffering more or pre-caching to disk; mitigate decode latency with `ExoPlayer.setSeekParameters` or re-encoding with more frequent I-frames. |
+| Slow video seeks | Mitigate loading latency by buffering more or pre-caching to disk; mitigate decode latency with `ExoPlayer.setSeekParameters` or re-encoding with more frequent I-frames. If seeking is slow while a user drags a seek bar, enable scrubbing mode (`ExoPlayer.setScrubbingModeEnabled`, `@UnstableApi`), which coalesces rapid seeks, increases decoder throughput, and supports a fractional seek tolerance based on the UI scrubber width. |
 | MPEG-TS fails to play (stuck buffering) | Missing AUDs or IDR keyframes. Use `FLAG_DETECT_ACCESS_UNITS` / `FLAG_ALLOW_NON_IDR_KEYFRAMES` via `DefaultExtractorsFactory.setTsExtractorFlags` or the `DefaultHlsExtractorFactory` constructor. |
 | MPEG-TS subtitles not found | Provide expected subtitle formats via `DefaultExtractorsFactory.setTsSubtitleFormats` (see snippet). |
 | MP4/FMP4 plays incorrectly (edit lists) | Set `Mp4Extractor.FLAG_WORKAROUND_IGNORE_EDIT_LISTS` / `FragmentedMp4Extractor.FLAG_WORKAROUND_IGNORE_EDIT_LISTS` via `setMp4ExtractorFlags` / `setFragmentedMp4ExtractorFlags`. |
@@ -66,6 +66,10 @@ fun functionUsingUnstableApi() { ... }
   </issue>
 </lint>
 ```
+
+- The guide also describes feature flags and Canary mode (`Flags.setCanaryModeEnabled`, `Flags.disableFlag`) for isolating regressions. `androidx.media3.common.Flags` is available from 1.12.0 (pre-release) and is not in stable 1.11.2.
+- Source: https://developer.android.com/media/media3/exoplayer/troubleshooting (retrieved 2026-12-23)
+- Source: https://developer.android.com/jetpack/androidx/releases/media3 (`Flags` added in 1.12.0-alpha01; retrieved 2026-12-23)
 
 ## Related
 

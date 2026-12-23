@@ -73,14 +73,32 @@ Returns:
 | Name | Type | Description |
 |------|------|-------------|
 | `formControl` | `Object` | Control object for the `useForm` hook. |
-| `control` | `Object` | Control object for `useController`, `useFormState`, `useWatch`. |
+| `control` | `Object` | Control object for `Controller`, `useController`, `useFormState`, `useWatch`, and `useFieldArray`. |
 | `subscribe` | `Function` | Subscribe for form state updates without rendering. |
 | `...returns` | `Functions` | `useForm` return methods. |
 
 ## Notes
 
-- This function is completely optional; consider using it instead of the `useFormContext` API. Useful to subscribe to `formState` while skipping React re-renders.
-- Use either this API or the Context API: `<FormProvider {...props} />` is not needed; use methods directly, e.g. `<input {...props.register('name')} />`.
+- This function is optional. Use it when you need to create or access form methods outside a React component, or subscribe to form state without causing a React render.
+- If you use methods directly from `createFormControl`, you don't need a `FormProvider`. To give nested components access through `useFormContext`, pass `formControl` to `useForm` and provide the returned methods:
+
+  ```tsx
+  const { formControl } = createFormControl()
+  const methods = useForm({ formControl })
+
+  <FormProvider {...methods}>
+    <NestedFields />
+  </FormProvider>
+  ```
+
+- If nested components don't need context, use the methods directly from `createFormControl`:
+
+  ```tsx
+  const { register } = createFormControl()
+
+  <input {...register("name")} />
+  ```
+
 - Create the control once. Passing a new instance to `useForm({ formControl })` re-initializes the form. A control created at module scope is a single form shared by every component that uses it and, during server rendering, by every request. For one form per component instance, create it lazily:
 
   ```tsx
@@ -88,7 +106,7 @@ Returns:
   const { register } = useForm({ formControl: form.formControl })
   ```
 
-- Source: https://react-hook-form.com/docs/createFormControl (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/createFormControl (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Tips
 
@@ -121,6 +139,12 @@ const [form] = useState(() =>
 
 - Why: Calling methods on a standalone control updates the form, but React components only re-render for state they subscribe to.
 - Fix: Connect the control with `useForm({ formControl })`, and read reactive state with `useFormState({ control })` or values with `useWatch({ control })`. Use `formControl.subscribe` only for side effects that do not render UI.
+
+### Changes since v7.90
+
+From the v7.94.0 release notes:
+
+- "Fix `useForm` not initialising `formState` from an external `formControl` (#14140)"
 
 ## Related
 

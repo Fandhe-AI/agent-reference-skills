@@ -79,6 +79,12 @@ useEffect(() => {
 }, [subscribe])
 ```
 
+### Changes since v7.90
+
+From the v7.94.0 release notes:
+
+- "Fix `watch` not re-rendering a watched nested field when its parent value changes (#14104)"
+
 ## Related
 
 - [useWatch](./usewatch.md)

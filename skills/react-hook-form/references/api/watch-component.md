@@ -33,13 +33,14 @@ const App = () => {
 
 | Name | Type | Description |
 |------|------|-------------|
-| `name` | `string \| string[] \| undefined` | Name of the field(s) to subscribe to. The deprecated `names` prop is still accepted for backwards compatibility but will be removed in a future major version; use `name`. |
+| `name` | `string \| string[] \| undefined` | Name of the field(s) to subscribe to. The `names` prop is deprecated and will be renamed to `name` in the next major release; use `name` in new code. |
 | `control` | `Object` | `control` object from `useForm`. Optional with `FormProvider`. |
 | `compute` | `function` | Subscribe to selective and computed form values. |
 | `defaultValue` | `unknown` | Fallback value returned before the form has mounted and no current value exists yet. |
 | `disabled` | `boolean = false` | Option to disable the subscription. |
 | `exact` | `boolean = false` | Exact name matching. When `false`, fires when the subscribed name is a prefix of the changed field name or vice versa. Since 7.81.0, when `true`, fires when the subscribed field or an ancestor path is updated, but not when a nested child path changes. |
 | `render` | `Function` | Subscribes to the specified form field(s) and re-renders its child function whenever the values change. |
+
 ## Notes
 
 - Show and hide fields without re-rendering the whole form:
@@ -53,8 +54,9 @@ const App = () => {
   ```
 
 - Use `compute` to re-render only when a derived value changes. For example, with `name="items"`, `compute={(items = []) => items.length}` re-renders only when the number of items changes.
+- The official `defaultValue` wording above predates the `useWatch` page, which now says the fallback applies whenever the field value is `undefined`, even after mount. See [useWatch](./usewatch.md).
 - `Watch` is a component, so you can render it conditionally or inside a list. Hooks such as `useWatch` cannot be called that way.
-- Source: https://react-hook-form.com/docs/usewatch/watch (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/usewatch/watch (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Troubleshooting
 

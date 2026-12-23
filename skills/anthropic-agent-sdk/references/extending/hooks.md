@@ -123,6 +123,9 @@ TypeScript-only events: `PostToolBatch`, `UserPromptExpansion`, `MessageDisplay`
 - `systemMessage` is shown to the user, not the model. On Claude Code v2.1.227+ it can surface in the message stream as an `SDKInformationalMessage` (depends on the event); before v2.1.227 hook output was surfaced in the stream only for `SessionStart` and `Setup`.
 - This is Claude Agent SDK (library) programmatic hooks (`options.hooks`, `HookCallback`). The Claude Code CLI's own hooks (shell-command hooks configured in `.claude/settings.json`, invoked from the terminal) are documented under anthropic-claude-code-extend — SDK sessions can still load those shell-command hooks via `settingSources`.
 - Source: https://code.claude.com/docs/en/agent-sdk/hooks (fetched 2026-11-14)
+- From the TypeScript SDK reference and CHANGELOG (checked 2026-12-23): `BaseHookInput` has optional `model` and `context_window: { context_window_size }` fields (0.3.345), and `UserPromptSubmitHookInput` has `attachments`, the images and documents sent with the prompt, with `type`, `media_type?` and `file_path?` (Claude Code v2.1.348+). Letting `SubagentStop` hooks block structured output was added in 0.3.353 and reverted in 0.3.354; use a `PreToolUse` hook on `StructuredOutput`. See the TypeScript reference.
+- Source: https://code.claude.com/docs/en/agent-sdk/typescript.md (fetched 2026-12-23).
+- Source: https://raw.githubusercontent.com/anthropics/claude-agent-sdk-typescript/main/CHANGELOG.md (fetched 2026-12-23, up to 0.3.356).
 
 ## Related
 
