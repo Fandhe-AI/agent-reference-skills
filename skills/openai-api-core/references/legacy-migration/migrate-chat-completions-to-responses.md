@@ -27,6 +27,7 @@ response = client.responses.create(model="gpt-6.3-astra", input=context)
 ## Notes
 
 - Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/migrate-to-responses (`.md` twin retrieved 2026-12-23).
+
 ### Migration steps
 
 1. **Update generation endpoints**: switch `POST /v1/chat/completions` calls to `POST /v1/responses`. Simple message arrays (no functions/multimodal input) are input-compatible across both.

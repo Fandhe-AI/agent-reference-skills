@@ -30,6 +30,7 @@ response = client.responses.create(
 ## Notes
 
 - Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object (`.md` twin retrieved 2026-12-23).
+
 ### Migration steps
 
 1. **Move prompt content into source code** so prompt changes go through the same review and release process as product logic.
