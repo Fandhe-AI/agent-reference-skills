@@ -123,7 +123,7 @@ Lambda tracks some features as capabilities on each runtime version and alias, a
 | Durable functions | No | No runtime changes needed. | The function needs the appropriate SDK and configuration. | 
 | Bundled SDKs | No | No runtime changes needed. | A runtime can package an SDK. Describe the SDK in the runtime or alias description. | 
 
-Lambda checks architecture and Lambda Managed Instances compatibility when a consumer creates or updates a function, or pins it to a runtime version in **Manual** mode.
+Lambda checks architecture and Lambda Managed Instances compatibility when a consumer creates or updates a function, or sets it to a specific runtime version in **Manual** mode.
 
 Lambda also checks that a runtime version supports at least the capabilities of any alias that points to the version. For more information, see [How Lambda checks alias compatibility](https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.html#cmr-aliases-compatibility-rules).
 
@@ -221,7 +221,7 @@ Don't do the following:
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-building-images.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-building-images.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-building-images.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-building-images.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Mechanical change (MD051): the in-page fragment links (`#cmr-building-images-architectures`, `#cmr-building-images-capability-annotations`, `#cmr-building-images-components`, `#cmr-building-images-libraries`, `#cmr-building-images-managed-instances`, `#cmr-building-images-required-paths`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/cmr-building-images.html#<fragment>); the wording is unchanged.
 - Distance: the Dockerfile and container image build steps are Lambda runtime image requirements; for Docker and Dockerfile usage in general, see the docker skill.
 

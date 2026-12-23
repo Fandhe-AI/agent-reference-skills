@@ -22,7 +22,7 @@ Each version has two identifiers:
 
 No function uses a new version until you point a runtime alias to it. As a result, you can test a new version before you release it. How you test depends on whether this is the first version of the runtime:
 - **First version** – Every function that uses a customer-managed runtime must specify a runtime alias. Before you can test the first version, create a test alias, such as `dev`, that points to it. Then create a test function that uses that alias, and invoke the function. For more information, see [Create a runtime alias](https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.html#cmr-aliases-create) and [Create a function that uses a customer-managed runtime](https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html#cmr-using-create).
-- **Later versions** – Pin a test function to the new version with the **Manual** runtime update mode. You can also point a test alias that only your test functions use, such as `dev`, to the new version. For more information, see [Using a customer-managed runtime](https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html) and [Deploying runtime updates](https://docs.aws.amazon.com/lambda/latest/dg/cmr-deploy-updates.html).
+- **Later versions** – Set a test function to the new version with the **Manual** runtime update mode. You can also point a test alias that only your test functions use, such as `dev`, to the new version. For more information, see [Using a customer-managed runtime](https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html) and [Deploying runtime updates](https://docs.aws.amazon.com/lambda/latest/dg/cmr-deploy-updates.html).
 
 To release the version, point an alias to it. For more information, see [Runtime aliases](https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.html).
 
@@ -83,7 +83,7 @@ The `State` field shows the status of a version. The following table describes e
 | State | Description | 
 | --- | --- | 
 | CREATING | Lambda is processing the image. You can't point an alias to the version or edit its release notes yet. | 
-| ACTIVE | The version is ready. You can point an alias to it, pin a function to it, and edit its release notes. | 
+| ACTIVE | The version is ready. You can point an alias to it, set a function to use it, and edit its release notes. | 
 | FAILED | Lambda couldn't process the image. You can't use the version. For more information, see [If the version fails](https://docs.aws.amazon.com/lambda/latest/dg/cmr-versions.html#cmr-publish-versions-troubleshoot). | 
 | PENDING\_DELETION | The version is scheduled for deletion. Functions can't use it, and you can't modify it. You can restore it until the waiting period ends. For more information, see [Resources scheduled for deletion](https://docs.aws.amazon.com/lambda/latest/dg/cmr-delete.html#cmr-delete-pending). | 
 | DELETING | Lambda is deleting the version. | 
@@ -293,7 +293,7 @@ The new runtime version starts in the `CREATING` state. After Lambda ingests and
    "ACTIVE"
    ```
 
-When the version is `ACTIVE`, you can test it with a pinned function, and then point an alias to it. For more information, see [Next steps](https://docs.aws.amazon.com/lambda/latest/dg/cmr-versions.html#cmr-publish-versions-next-steps).
+When the version is `ACTIVE`, you can test it with a function that uses it in **Manual** mode, and then point an alias to it. For more information, see [Next steps](https://docs.aws.amazon.com/lambda/latest/dg/cmr-versions.html#cmr-publish-versions-next-steps).
 
 #### If the version fails
 
@@ -392,7 +392,7 @@ You can delete versions that you don't need. You can't delete a version while a 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-versions.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-versions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-versions.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-versions.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Mechanical change (MD051): the in-page fragment links (`#cmr-publish-versions-compatibility`, `#cmr-publish-versions-ecr`, `#cmr-publish-versions-grant-ecr`, `#cmr-publish-versions-names`, `#cmr-publish-versions-next-steps`, `#cmr-publish-versions-troubleshoot`, `#cmr-publish-versions-update-notes`, `#cmr-publish-versions-view`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/cmr-versions.html#<fragment>); the wording is unchanged.
 
