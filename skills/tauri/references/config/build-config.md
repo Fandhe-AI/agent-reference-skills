@@ -52,6 +52,7 @@ The Build configuration object (`build` in `tauri.conf.json`), plus `RunnerConfi
 - `removeUnusedCommands`: tauri-cli reads this and sets environment variables for the build script and macros, which try to get all the allowed commands and remove the rest. It does not account for dynamically added ACLs when using the `dynamic-acl` feature flag (currently enabled by default). Requires tauri-plugin 2.1 and tauri 2.4.
 - Source: `tauri-apps/tauri@tauri-v2.13.0` `crates/tauri-schema-generator/schemas/config.schema.json` (`definitions.BuildConfig` and referenced types).
 - A relative `cwd` of a hook command in object form is resolved from the `src-tauri` folder (see [Develop](../develop/overview.md)).
+- Source: https://github.com/tauri-apps/tauri-docs/blob/6856fac941d56366b3f6dc72436674b9427b05fb/src/content/docs/develop/index.mdx — tauri-apps/tauri-docs@6856fac (fetched 2026-12-23); the hook command `cwd` note only
 
 ## Related
 

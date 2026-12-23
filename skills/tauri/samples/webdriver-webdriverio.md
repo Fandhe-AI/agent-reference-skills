@@ -28,6 +28,8 @@ Run end-to-end tests against a Tauri app through `tauri-driver` with the Webdriv
 
 `e2e-tests/wdio.conf.js`
 
+Adapted (not in the official docs): `specs` is `./test/specs/**/*.js` (the official config has `./tests/specs/**/*.js`) and the `spawnSync` result of the build step is checked.
+
 ```javascript
 import os from 'os';
 import path from 'path';
@@ -178,3 +180,4 @@ npm test
 - Full example: https://github.com/tauri-apps/webdriver-example/tree/main/v2/webdriver/webdriverio
 - Unlike the official snippet, the build step's spawnSync result is checked so a failed build aborts the run instead of testing a stale binary.
 - Remove the extra `--` in `onPrepare` if you do not use npm.
+- Source: https://github.com/tauri-apps/tauri-docs/blob/6856fac941d56366b3f6dc72436674b9427b05fb/src/content/docs/develop/Tests/WebDriver/Example/webdriverio.mdx (fetched 2026-12-23)

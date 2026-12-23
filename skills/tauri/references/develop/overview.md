@@ -21,9 +21,7 @@ Point Tauri at a dev server via `devUrl` and `beforeDevCommand`:
 }
 ```
 
-#### Where the command runs
-
-`beforeDevCommand`, `beforeBuildCommand` and `beforeBundleCommand` are run by a shell (`sh -c` on Linux and macOS, `cmd /S /C` on Windows). By default their working directory is your frontend folder: the folder you run the Tauri CLI from if it contains a `package.json`, otherwise the first subfolder (up to two levels deep, such as `apps/web`) that contains one. If no `package.json` is found, the parent folder of `src-tauri` is used.
+Where the command runs: `beforeDevCommand`, `beforeBuildCommand` and `beforeBundleCommand` are run by a shell (`sh -c` on Linux and macOS, `cmd /S /C` on Windows). By default their working directory is your frontend folder: the folder you run the Tauri CLI from if it contains a `package.json`, otherwise the first subfolder (up to two levels deep, such as `apps/web`) that contains one. If no `package.json` is found, the parent folder of `src-tauri` is used.
 
 To run a command in another folder, use the object form and set `cwd`. A relative `cwd` is resolved from the `src-tauri` folder (the folder that contains `tauri.conf.json`):
 
