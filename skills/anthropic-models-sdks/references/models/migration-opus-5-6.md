@@ -82,7 +82,7 @@ Breaking changes by starting model:
 | Computer use on Amazon Bedrock: `computer_20251124` returns 400 | Opus 5.5, Sonnet 5.5 |
 | Only `text_editor_20250728` is accepted | Opus 4.1 |
 | Some MCP server names (such as `localhost:8080`) return 400 | Opus 5.5, 5, 4.8, 4.7, 4.6, 4.5, 4.1, Sonnet 5.5, 5 |
-| `speed: "fast"` returns an error where fast mode isn't available | Opus 5.5, 5, 4.6 |
+| `speed: "fast"` returns an error where fast mode isn't available (including on the Claude API; see Notes) | Opus 5.5, 5, 4.6 |
 | Batch `max_tokens` above 128,000 returns an error, even with `output-300k-2026-03-24` | Opus 5.5, 5, 4.8, 4.7, 4.6, Sonnet 5.5, 5 |
 | Handle the `model_context_window_exceeded` stop reason | Opus 4.1 |
 
@@ -108,11 +108,13 @@ If you can't avoid editing earlier turns, send the header `anthropic-beta: think
 - **Compaction (beta):** set `max_tokens` to at least 16,000 on requests that can compact (at least 64,000 at `xhigh` / `max`).
 - **Context editing (beta):** there's no warning before tool results are cleared.
 - **System messages / responses:** open a system message that follows tool results with an introductory line; handle responses with no `text` block.
+- **Fast mode:** Claude Opus 5.6 has it only on Claude Models on Google Cloud (Anthropic managed) and Claude Models on Google Cloud (Google managed). It isn't available on the Claude API, so code that sends `speed: "fast"` to Claude Opus 5.5 there fails after a switch to Claude Opus 5.6. Stay on Claude Opus 5.5, or remove `speed` (and the `fast-mode-2026-02-01` beta header, if sent) to run at standard speed; for Claude Managed Agents, remove `speed` from the agent's `model` object. On Microsoft Foundry, keep the `claude-opus-5-5-fast` deployment for fast mode.
 - **Rate limits:** shared with Claude Opus 5.5 on the Claude API; the model has its own ramp limit.
 - **Refusals:** check `stop_reason: "refusal"` and `stop_details.category`. Categories include `bio`, `frontier_llm`, `cryptanalysis`, `cyber`. Server-side fallback needs the `server-side-fallback-2026-07-01` beta header; `general_harms` and `reasoning_extraction` refusals stand even with named fallback models.
 - **Recommended:** test several effort levels; at `xhigh` / `max` start `max_tokens` at 128,000 for agentic coding or 64,000 for other work and stream; reply to mixed server / client tool turns with only `tool_result` blocks; review prompts.
 - Claude Code: `/claude-api list what breaks moving to claude-opus-5-6. Don’t edit code.` checks what would break.
 - Source: https://platform.claude.com/docs/en/models/opus-5-6/migration-guide (retrieved 2026-12-23).
+- Source: https://platform.claude.com/docs/en/build-with-claude/fast-mode (platforms with fast mode, retrieved 2026-12-23).
 
 ## Related
 

@@ -28,7 +28,7 @@ Breaking changes for code written for Claude Opus 5.5:
 | Most nonstandard schema keywords return an error | Keywords that aren't part of JSON Schema, such as `nullable`, return a 400 error. |
 | Computer use on Amazon Bedrock requires the toolset | `computer_20251124` returns a 400 error; use `computer_toolset_20260801`. |
 | Some MCP server names return an error | For example, `localhost:8080` fails because it contains a colon. |
-| Fast mode requests can return an error | Setting `speed: "fast"` returns an error when fast mode isn't available for the request. |
+| Fast mode requests can return an error | Setting `speed: "fast"` returns an error when fast mode isn't available for the request, which includes every request on the Claude API (see Notes). |
 | Extended batch output isn't available | The `output-300k-2026-03-24` beta header has no effect; `max_tokens` over the standard limit returns an error. |
 
 | Platform | Model ID |
@@ -53,9 +53,11 @@ Breaking changes for code written for Claude Opus 5.5:
 - **Speed note:** the API adds a short note to the system prompt telling the model its approximate writing speed. No request parameter turns it off; it isn't billed, but counts toward the context window and any task budget.
 - **New capabilities:** builds 3D scenes, simulations, and animated explainers by writing code; reasons about how physical parts fit and work together.
 - **Feature support:** higher schema complexity limits (256 strict tools per request, compared with 20 on Claude Opus 5.5); thinking titles with `display: "titles"` (beta on Claude 4 and later).
+- **Fast mode:** Claude Opus 5.6 has it only on Claude Models on Google Cloud (Anthropic managed) and Claude Models on Google Cloud (Google managed). It isn't available on the Claude API. Claude Opus 5.5 has it on the Claude API.
 - **Refusals:** more refusals than Claude Opus 5.5 are possible in `"bio"`, `"frontier_llm"`, and `"cryptanalysis"` categories. If your application tells the model about a refusal and continues, it might say the refusal looks mistaken.
 - **Fallback:** server-side fallback (beta) can retry on Claude Opus 5.5, in addition to Claude Opus 5 and Claude Opus 4.8. `"general_harms"` and `"reasoning_extraction"` refusals are never retried.
 - Source: https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6 (retrieved 2026-12-23).
+- Source: https://platform.claude.com/docs/en/build-with-claude/fast-mode (platforms with fast mode, retrieved 2026-12-23).
 
 ## Related
 

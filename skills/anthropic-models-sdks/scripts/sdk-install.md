@@ -193,7 +193,7 @@ async fn main() -> anthropic::Result<()> {
 - Go: `option.WithAPIKey` defaults to `ANTHROPIC_API_KEY` when omitted.
 - Python / TypeScript / Ruby: the constructor shown above reads `ANTHROPIC_API_KEY` explicitly from the environment (`os.environ`, `process.env`, `ENV`).
 - The Rust SDK is in beta.
-- Go 1.25+ is required.
+- The Go SDK requires Go 1.25+.
 - Latest versions (official SDK overview and `sdk-versions.json`, 2026-12-23): ant CLI 2.24.0, Python 2.25.0, TypeScript 1.25.0, C# 13.25.0, Go 2.27.0 (`github.com/anthropics/anthropic-sdk-go/v2`), Java 3.27.0, PHP 1.25.0, Ruby 2.25.0, Rust 0.5.0. Each SDK major version sends one API version by default; the first majors that use API version `2026-10-21` are Python 2.0.0, TypeScript 1.0.0, C# 13.0.0, Go 2.0.0, Java 3.0.0, PHP 1.0.0, Ruby 2.0.0 (see `https://platform.claude.com/docs/en/api/migration-2026-10-21`).
 - Go: the old path `github.com/anthropics/anthropic-sdk-go` keeps resolving to the latest v1; change every import to start with `/v2`. PHP: `composer update` alone stays within the current constraint; run `composer require "anthropic-ai/sdk"`.
 - Starting with those majors the SDKs and the `ant` CLI are licensed under Apache 2.0 (earlier versions remain MIT).

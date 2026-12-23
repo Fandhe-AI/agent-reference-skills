@@ -86,7 +86,7 @@ Cache write tokens are charged when content is first stored; cache read tokens a
 
 ### Fast mode pricing
 
-Fast mode provides up to 2.5x higher output tokens per second at premium pricing. Pricing applies across the full context window, including requests over 200k input tokens. The platforms differ by model; see the official fast mode guide's feature availability. For Claude Opus 5.6, the prices below apply on Claude Models on Google Cloud (Anthropic managed). Fast mode is in research preview for Claude Opus 5. On Claude Models on Google Cloud (Google managed), Google Cloud sets fast mode prices, including the price for Claude Opus 5.6. Fast mode is not available with the Batch API.
+Fast mode provides up to 2.5x higher output tokens per second at premium pricing. Pricing applies across the full context window, including requests over 200k input tokens. For Claude Opus 5.6, the prices below apply on Claude Models on Google Cloud (Anthropic managed); fast mode isn't available for it on the Claude API. Fast mode is in research preview for Claude Opus 5. On Claude Models on Google Cloud (Google managed), Google Cloud sets fast mode prices, including the price for Claude Opus 5.6. Fast mode is not available with the Batch API.
 
 | Model | Input | Output |
 | --- | --- | --- |
@@ -97,6 +97,18 @@ Fast mode provides up to 2.5x higher output tokens per second at premium pricing
 | Claude Opus 5 | $10 USD / MTok | $50 USD / MTok |
 
 Stacks with prompt caching and data residency multipliers.
+
+Platforms with fast mode in the Messages API, by model:
+
+| Platform | Models |
+| --- | --- |
+| Claude API | Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Opus 5 (research preview) |
+| Claude Models on Google Cloud (Anthropic managed) | Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.6, Claude Opus 5.5 |
+| Claude Models on Google Cloud (Google managed) | Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.6 |
+| Microsoft Foundry (hosted on Azure) | Claude Opus 5.5 |
+| Microsoft Foundry (hosted on Anthropic) | Claude Fable 5.2, Claude Mythos 5.2 |
+
+On Microsoft Foundry, use a deployment of the model ID that ends in `-fast` and leave out `speed`. In Claude Managed Agents, fast mode is available for Claude Opus 5.5 (Claude API and Google Cloud, Anthropic managed) and Claude Opus 5.6 (Google Cloud, Anthropic managed only), and in research preview for Claude Opus 5 (Claude API). Claude Opus 5 needs the `fast-mode-2026-02-01` beta header in Messages API requests.
 
 ### Tool use system prompt token overhead
 
@@ -170,6 +182,7 @@ With prompt caching active and 40,000 of the input tokens as cache reads: uncach
 - **Credits:** the Claude API has no free tier or self-serve trial, and new accounts don't include free credits. The minimum credit purchase is $5 USD; Claude Max, Ultra, and Team plans include monthly API credits.
 - Rate limits vary by usage tier (Start, Build, Scale). Volume/enterprise discounts negotiated case-by-case.
 - Source: https://platform.claude.com/docs/en/about-claude/pricing (retrieved 2026-12-23).
+- Source: https://platform.claude.com/docs/en/build-with-claude/fast-mode (platforms with fast mode, retrieved 2026-12-23).
 
 ## Related
 

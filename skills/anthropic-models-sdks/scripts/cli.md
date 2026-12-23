@@ -11,11 +11,6 @@
 brew install anthropics/tap/ant
 ```
 
-```bash
-# Check the installation
-ant --version
-```
-
 Go 1.26.11 以降が必要。
 
 Adapted (not in the official docs): `@latest` pinned to a release tag.
@@ -32,6 +27,11 @@ Adapted (not in the official docs): download, inspect, then run instead of pipin
 curl -fsSL -o ant-install.sh https://platform.claude.com/install/ant.sh
 less ant-install.sh
 sh ant-install.sh 2.24.0
+```
+
+```bash
+# Check the installation
+ant --version
 ```
 
 Shell completion: `ant @completion <shell>` (bash, zsh, fish, PowerShell).
