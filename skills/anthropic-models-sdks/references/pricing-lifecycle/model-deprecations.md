@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/about-claude/model-deprecations / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/about-claude/model-deprecations / last verified: 2026-12-23 -->
 
 # Model deprecations
 
@@ -26,6 +26,7 @@ Dates on this page apply to Anthropic-operated platforms (Claude API, Claude Pla
 | claude-fable-5 | Active | N/A | Not sooner than June 9, 2027 |
 | claude-mythos-5 | Active | N/A | Not sooner than June 9, 2027 |
 | claude-mythos-preview | Deprecated | June 9, 2026 | To be announced |
+| claude-opus-5-6 | Active | N/A | Not sooner than December 21, 2027 |
 | claude-opus-5-5 | Active | N/A | Not sooner than September 22, 2027 |
 | claude-opus-5 | Active | N/A | Not sooner than July 24, 2027 |
 | claude-opus-4-8 | Active | N/A | Not sooner than May 28, 2027 |
@@ -34,6 +35,7 @@ Dates on this page apply to Anthropic-operated platforms (Claude API, Claude Pla
 | claude-opus-4-5-20251101 | Deprecated | November 23, 2026 | January 22, 2027 |
 | claude-opus-4-1-20250805 | Retired | June 5, 2026 | August 5, 2026 |
 | claude-opus-4-20250514 | Retired | April 14, 2026 | June 15, 2026 |
+| claude-sonnet-5-6 | Active | N/A | Not sooner than December 21, 2027 |
 | claude-sonnet-5-5 | Active | N/A | Not sooner than September 28, 2027 |
 | claude-sonnet-5 | Active | N/A | Not sooner than June 30, 2027 |
 | claude-sonnet-4-6 | Active | N/A | Not sooner than February 17, 2027 |
@@ -51,17 +53,19 @@ The model cards list Claude Fable 5, Claude Opus 5, and Claude Sonnet 5 with the
 
 Example of switching off a deprecated model ID (see the history table below):
 
+Adapted (not in the official docs): illustrative model ID swap based on the history table.
+
 ```python
 # claude-sonnet-4-5-20250929 was retired on November 30, 2026
-model = "claude-sonnet-5-5"
+model = "claude-sonnet-5-6"
 ```
 
 ### Deprecation history (most recent first)
 
 | Announced | Retirement date | Deprecated model | Recommended replacement |
 | --- | --- | --- | --- |
-| 2026-11-23 | January 22, 2027 | `claude-opus-4-5-20251101` (also the undated `claude-opus-4-5`) | `claude-opus-5-5` |
-| 2026-09-30 | November 30, 2026 | `claude-sonnet-4-5-20250929` | `claude-sonnet-5-5` |
+| 2026-11-23 | January 22, 2027 | `claude-opus-4-5-20251101` (also the undated `claude-opus-4-5`) | `claude-opus-5-6` or `claude-opus-5-5` |
+| 2026-09-30 | November 30, 2026 | `claude-sonnet-4-5-20250929` | `claude-sonnet-5-6` |
 | 2026-06-05 | August 5, 2026 | `claude-opus-4-1-20250805` | `claude-opus-4-8` |
 | 2026-04-14 | June 15, 2026 | `claude-sonnet-4-20250514` | `claude-sonnet-5-5` |
 | 2026-04-14 | June 15, 2026 | `claude-opus-4-20250514` | `claude-opus-4-8` |
@@ -87,9 +91,10 @@ A new API version can remove a deprecated parameter for every model (see `https:
 
 ## Notes
 
-- Claude Opus 4.5 (`claude-opus-4-5-20251101`, also the undated `claude-opus-4-5`) was announced as deprecated on 2026-11-23 with retirement on January 22, 2027 on the Claude API; to migrate, see "Migrating from Claude Opus 4.5 or earlier" in the Claude Opus 5.5 migration guide.
+- Claude Opus 4.5 (`claude-opus-4-5-20251101`, also the undated `claude-opus-4-5`) was announced as deprecated on 2026-11-23 with retirement on January 22, 2027 on the Claude API. Move to Claude Opus 5.6; if your organization can't meet that model's data retention requirement, move to Claude Opus 5.5 instead. See the Claude Opus 5.6 migration guide (`../models/migration-opus-5-6.md`).
 - Claude Sonnet 4.5 (`claude-sonnet-4-5-20250929`, also the undated `claude-sonnet-4-5`) was retired on Anthropic-operated platforms on November 30, 2026; it remains available as a deprecated model on Amazon Bedrock (`bedrock-runtime`). On the Claude API a retired model returns 404 `not_found_error`.
-- Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (retrieved 2026-12-10).
+- Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (retrieved 2026-12-23).
+- The `python` example above is not from the official page.
 - Auditing usage: Claude Console Usage page > Export > review the CSV, broken down by API key and model, to find deprecated-model usage.
 - Anthropic deprecates/retires models to ensure capacity for new releases, which has downsides (forced migration, lost access for comparative research, model-welfare risk); Anthropic has committed to long-term preservation of model weights (see "Commitments on Model Deprecation and Preservation").
 - Deprecated models are likely less reliable than active models; move workloads to active models for the highest level of support.

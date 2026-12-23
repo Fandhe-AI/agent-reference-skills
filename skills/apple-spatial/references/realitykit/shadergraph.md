@@ -67,11 +67,15 @@ Nested types:
 
 ## Notes
 
-- Introduced in iOS 27.0+, iPadOS 27.0+, tvOS 27.0+, visionOS 27.0+ (platform `introducedAt` of the `ShaderGraph` page and its child pages `Node`, `Edge`, `NodeDefinition`, `NodeLibrary`, `DataType`; no deprecation or beta flag on any of them). The RealityKit framework itself dates back to iOS 13.0 / macOS 10.15 / visionOS 1.0, so this class is new in the 27 SDK.
-- The official `ShaderGraph` page has no abstract and no code sample; the Signature / Usage block lists declarations only, taken from the symbol pages. The official page does not show how to turn a `ShaderGraph` into a material.
+- Introduced in iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+ (platform `introducedAt` of the `ShaderGraph` page and its child pages `Node`, `Edge`, `NodeDefinition`, `NodeLibrary`, `DataType`; no deprecation or beta flag on any of these type pages; initializers are covered separately below). The RealityKit framework itself dates back to iOS 13.0 / macOS 10.15 / visionOS 1.0, so this class is new in the 27 SDK.
+- Official abstract of `ShaderGraph`: "A graph of connected nodes that defines a shader, which you can build and edit in code."
+- `init(named:inputs:outputs:)` is deprecated. Official message: "Create a `ShaderGraph` instance with a NodeLibrary value instead." Use `init(named:inputs:outputs:nodeLibrary:)`.
+- The official `ShaderGraph` page has no code sample; the Signature / Usage block lists declarations only, taken from the symbol pages. The official page does not show how to turn a `ShaderGraph` into a material.
 - This builds a graph programmatically. The existing `ShaderGraphMaterial` (material driven by a Reality Composer Pro shader graph) is listed in the material page; this skill does not document how the two connect because the official pages do not say.
 - Where `ComputeNodeGraph` in the compute-graph category describes particle / compute simulation, `ShaderGraph` describes material appearance.
 - Source: https://developer.apple.com/documentation/realitykit/shadergraph (fetched 2026-11-14 via the tutorials JSON data endpoint, `/tutorials/data/documentation/realitykit/shadergraph.json` and child JSONs).
+- Source: https://developer.apple.com/documentation/realitykit/shadergraph (type page re-fetched 2026-12-23 from the DocC JSON; platform availability of the child pages `Node`, `Edge`, `NodeDefinition`, `NodeLibrary`, `DataType` re-checked the same day).
+- Source: https://developer.apple.com/documentation/realitykit/shadergraph/init(named:inputs:outputs:) (fetched 2026-12-23 from the DocC JSON).
 
 ## Related
 
