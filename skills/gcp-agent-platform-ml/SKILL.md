@@ -29,7 +29,7 @@ Google Cloud (GCP) の Gemini Enterprise Agent Platform（以下 Agent Platform�
 ## 重要な注意
 
 - **`aiplatform` の機械生成は `gcp-agent-platform` にある**。REST（`aiplatform` API。ML 運用側のメソッドを含む）、gcloud `ai` / `ai-platform`、IAM `aiplatform`（`roles/aiplatform.*`）は本スキルに置かない。本スキルの手書きガイドで CustomJob・endpoint・Feature Store 等の REST メソッドを調べるときは、`gcp-agent-platform` を引く
-- **`gcloud notebooks` は旧面**。managed notebooks / user-managed notebooks の時代のグループで、`runtimes` / `instances` / `environments` は gcloud 595.0.0 で削除され、596.0.1 に残るのは `locations list` だけ。移行先と現行の Workbench instances は `gcloud workbench instances`。Notebooks API の REST は、v1 の `Runtime` が managed notebooks、v1 の `instances.migrate` が user-managed notebooks から Workbench instances への移行で、v2 の `instances` が Workbench instances（各メソッドの Versions 行で確認する。他の v1 リソースの帰属は Discovery に記載なし）
+- **`gcloud notebooks` は旧面**。managed notebooks / user-managed notebooks の時代のグループで、`runtimes` / `instances` / `environments` は gcloud 595.0.0 で削除され、596.0.1 に残るのは `locations list` だけ。移行先と現行の Workbench instances は `gcloud workbench instances`。Notebooks API の REST は、v1 の `instances.migrate` が user-managed notebooks から Workbench instances への移行で、v2 の `instances` が Workbench instances（各メソッドの Versions 行で確認する。他の v1 リソースの帰属は Discovery に記載なし）
 - Colab Enterprise のランタイムの REST は `aiplatform`（`notebookRuntimes` 等）で、`colaboratory`（Colab API）とは別
 
 ## 非推奨・終了（原文のまま、範囲を限る）
@@ -56,7 +56,7 @@ skills/gcp-agent-platform-ml/
       workbench/                     # workbench-instances-1・2 / workbench-executions / workbench-schedules
         README.md
         workbench-<group>.md
-      notebooks/                     # notebooks-locations / notebooks-runtimes（595.0.0 で削除。593.0.0 の help で旧版専用）
+      notebooks/                     # notebooks-locations
         README.md
         notebooks-<group>.md
     rest/                            # 機械生成: Discovery 由来のメソッド表（2 API）
@@ -90,8 +90,8 @@ skills/gcp-agent-platform-ml/
 
 手書きの 15 カテゴリが合計 126 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
-- `references/gcloud/` のコマンド数（リリーストラック合算）: `colab` 52 / `notebooks` 13（現行は `locations` の 3。残りの `runtimes` 10 は 595.0.0 で削除済みの旧版専用） / `workbench` 60
-- `references/rest/` `references/rest-schemas/` の API（2）: `notebooks`（Notebooks API。スキーマ定義 112）/ `colaboratory`（Colab API。スキーマ 12）。各メソッドの `Versions` 行で v1 / v2 / v1beta を確認する
+- `references/gcloud/` のコマンド数（リリーストラック合算）: `colab` 52 / `notebooks` 3 / `workbench` 60
+- `references/rest/` `references/rest-schemas/` の API（2）: `notebooks`（Notebooks API。スキーマ定義 104）/ `colaboratory`（Colab API。スキーマ 12）。各メソッドの `Versions` 行で v1 / v2 / v1beta を確認する
 - `references/iam/` は Notebooks（`notebooks-1` ... `notebooks-4`。ロール 7）と Visual Inspection AI（`visualinspection`。ロール 5）の事前定義ロールと権限
 
 ## 探索手順
@@ -174,8 +174,8 @@ skills/gcp-agent-platform-ml/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions。`notebooks-1.md`・`notebooks-2.md` は 2026-12-23。`notebooks-3.md`・`notebooks-4.md` には、その間に公式ページから消えた `notebooks.runtimes.*` の権限が残る）
-- gcloud は 593.0.0 の help（グループ `colab` / `notebooks` / `workbench`。`notebooks-locations.md` は 596.0.1、取得 2026-12-23）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
+- 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-11-28 / 2026-12-23（IAM roles-permissions の機械生成ページ。`notebooks-1.md`・`notebooks-2.md` は 2026-12-23。`notebooks-3.md`・`notebooks-4.md` には、その間に公式ページから消えた `notebooks.runtimes.*` の権限が残る）
+- gcloud は 593.0.0 の help（グループ `colab` / `notebooks` / `workbench`。版は各ページに記載し、596.0.1 の分は取得 2026-12-23）、REST は `google-api-python-client` v2.202.0 / v2.204.1 同梱の Discovery document（commit `ff24987` / `e891d4c`）
 - 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 15 カテゴリは公式ガイド由来の手書き

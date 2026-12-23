@@ -18,7 +18,7 @@ NAME
 
 SYNOPSIS
     gcloud vector-search collections delete (COLLECTION : --location=LOCATION)
-        [--async] [--request-id=REQUEST_ID] [GCLOUD_WIDE_FLAG ...]
+        [--async] [--force] [--request-id=REQUEST_ID] [GCLOUD_WIDE_FLAG ...]
 
 DESCRIPTION
     Delete a collection.
@@ -29,6 +29,12 @@ EXAMPLES
 
         $ gcloud vector-search collections delete COLLECTION_ID \
             --location=us-central1 --project=PROJECT_ID
+
+    To delete a collection COLLECTION_ID and its sub-resources (indexes and
+    data objects) in project PROJECT_ID and location us-central1, run:
+
+        $ gcloud vector-search collections delete COLLECTION_ID \
+            --location=us-central1 --project=PROJECT_ID --force
 
 POSITIONAL ARGUMENTS
      Collection resource - Name of the resource The arguments in this group can
@@ -65,6 +71,11 @@ FLAGS
      --async
         Return immediately, without waiting for the operation in progress to
         complete.
+
+     --force
+        If set to true, any Indexes and DataObjects from this Collection will
+        also be deleted. (Otherwise, the request will only work if the
+        Collection has no Indexes and DataObjects.)
 
      --request-id=REQUEST_ID
         An optional request ID to identify requests. Specify a unique request
@@ -108,8 +119,8 @@ NAME
 
 SYNOPSIS
     gcloud beta vector-search collections delete
-        (COLLECTION : --location=LOCATION) [--async] [--request-id=REQUEST_ID]
-        [GCLOUD_WIDE_FLAG ...]
+        (COLLECTION : --location=LOCATION) [--async] [--force]
+        [--request-id=REQUEST_ID] [GCLOUD_WIDE_FLAG ...]
 ```
 
 ## Options / Props
@@ -119,13 +130,14 @@ SYNOPSIS
 | `gcloud vector-search collections delete` | `COLLECTION` | POSITIONAL ARGUMENTS | ID of the collection or fully qualified identifier for the collection. |
 | `gcloud vector-search collections delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the collection resource. |
 | `gcloud vector-search collections delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud vector-search collections delete` | `--force` | FLAGS | If set to true, any Indexes and DataObjects from this Collection will also be deleted. |
 | `gcloud vector-search collections delete` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`COLLECTION_ID`), also in their descriptions.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/vector-search/collections/delete (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

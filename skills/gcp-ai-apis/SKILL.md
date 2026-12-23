@@ -35,7 +35,7 @@ Google Cloud (GCP) の事前学習済み AI API 群のスキル。収録範囲�
 
 ## 非推奨・終了（原文のまま、範囲を限る）
 
-出典は `data/lifecycle.json` の各エントリ（`automl` / `translationhub` / `clouddocumentai` / `cloudjobdiscovery` / `recommendationengine` / `timeseriesinsights`）と、該当ページの Notes の `- Deprecated:` 行（Vision API・AI Commerce Search・Text-to-Speech）。取得 2026-11-28。
+出典は `data/lifecycle.json` の各エントリ（`automl` / `translationhub` / `clouddocumentai` / `cloudjobdiscovery` / `recommendationengine` / `timeseriesinsights`）と、該当ページの Notes の `- Deprecated:` 行（Vision API・AI Commerce Search・Text-to-Speech）、Video Intelligence の release notes（https://docs.cloud.google.com/video-intelligence/docs/release-notes ）。取得 2026-11-28（Long Audio Synthesis と Video Intelligence の `smiling` は 2026-12-23）。
 
 - **AutoML Translation**: deprecated 2024-09-16 / shutdown 2025-09-30。移行先は Cloud Translation - Advanced（`translation-documents-custom/automl-upgrade.md`）。レガシー AutoML Vision・Natural Language・Video Intelligence も終了済みで、docs は Agent Platform 側へリダイレクトされる。Translation 自体は終了していない
 - **Translation Hub**: 「Starting on June 30, 2025, Translation Hub is officially deprecated and will no longer be supported. You can continue using Translation Hub until September 20, 2026, when it will be shut down.」。日付は取得日より前だが原文は未来形のまま。ガイドは持たず IAM ページ（`translationhub`）のみ
@@ -44,7 +44,8 @@ Google Cloud (GCP) の事前学習済み AI API 群のスキル。収録範囲�
 - **Talent Solution**: v3 / v3p1beta1 / v4beta1 は deprecated で、v4 が現行。migrate ページは 2021-10-14 以降の呼び出し失敗、release notes は 2021-10-13 に停止と書き、原文のまま両方を残す
 - **Recommendations AI（`recommendationengine`、beta）**: 「remain available, but they will no longer be updated」で、deprecated とは書かれていない。移行先は Retail API（AI Commerce Search）
 - **AI Commerce Search**: Merchant Center connector は deprecated（新規ユーザーは Catalog API または BigQuery を使う）
-- **Text-to-Speech**: Gemini-TTS の旧 `relax_safety_filters` フィールドは deprecated
+- **Text-to-Speech**: Gemini-TTS の旧 `relax_safety_filters` フィールドは deprecated。Long Audio Synthesis（`v1` / `v1beta1` の `synthesizeLongAudio`）は 2026-11-25 に deprecated、2027-01-28 に停止し、以後は HTTP 404。移行先は分割して `text:synthesize` か gRPC の `StreamingSynthesize` で合成（対応する用途は Gemini-TTS も可。`text-to-speech/basics.md`）
+- **Video Intelligence**: face detection の `DetectedAttribute` の `smiling` 属性は deprecated。2026-10-15 から新規プロジェクトと最近 Face Detection を使っていないプロジェクトで返らず、2027-01-14 に全プロジェクトで削除される。Video Intelligence API 本体の終了ではない
 - **Timeseries Insights API**: 現行の Services Summary に残るが docs は 404。IAM ページ（`timeseriesinsights`）のみ収録
 
 ## ディレクトリ構成
@@ -133,7 +134,7 @@ skills/gcp-ai-apis/
 | Video Intelligence のコマンドラインのクイックスタート・ラベル・ショット検出・文字起こし・長時間オペレーション・ライブストリーミング / ストリーミング（Beta） | video-intelligence | [references/video-intelligence/README.md](references/video-intelligence/README.md) |
 | Document AI の概要・事前学習済みパーサー・プロセッサ一覧・Enterprise Document OCR・Form Parser・出力サンプル・非推奨 | document-ai-overview-processors | [references/document-ai-overview-processors/README.md](references/document-ai-overview-processors/README.md) |
 | Document AI のリクエスト送信（online / batch）・Layout Parser（Gemini layout parser・クイックスタート）・リージョン・対応ファイル形式 | document-ai-requests-layout | [references/document-ai-requests-layout/README.md](references/document-ai-requests-layout/README.md) |
-| Document AI のカスタム extractor / classifier / splitter・データセットとスキーマ・ラベル付け・評価・セキュリティ | document-ai-custom-security | [references/document-ai-custom-security/README.md](references/document-ai-custom-security/README.md) |
+| Document AI のカスタム extractor / classifier / splitter・データセットとスキーマ・ラベル付け・評価・grounding (Preview)・セキュリティ | document-ai-custom-security | [references/document-ai-custom-security/README.md](references/document-ai-custom-security/README.md) |
 | Agent Platform Vision（旧 Vertex AI Vision）の概要・環境設定（`vaictl`・SDK）・ストリームの作成と取り込み・アプリ構築・デプロイ・app instance・ストリーム出力と読み取り | vision-ai-apps-streams | [references/vision-ai-apps-streams/README.md](references/vision-ai-apps-streams/README.md) |
 | Vision Warehouse（画像・ストリーミング）の作成と検索・search config と hypernyms・事前構築モデル（占有分析・物体検出・PPE・人物 / 車両・person blur・モーションフィルタ） | vision-ai-warehouse-models | [references/vision-ai-warehouse-models/README.md](references/vision-ai-warehouse-models/README.md) |
 | AI Commerce Search の概要・仕組み・セットアップ・カタログのアップロードと管理・IAM | commerce-overview-catalog | [references/commerce-overview-catalog/README.md](references/commerce-overview-catalog/README.md) |
@@ -178,7 +179,7 @@ skills/gcp-ai-apis/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions。`translationhub.md` の Notes の非推奨告知のみ 2026-11-28）
+- 取得日: 2026-11-28（ガイド。更新したページは 2026-12-23。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions。`translationhub.md` の Notes の非推奨告知のみ 2026-11-28）
 - gcloud は 593.0.0 の help（`ml-speech-recognizers.md` は 596.0.1、取得 2026-12-23。グループ `ml`。`dialogflow` / `dlp` / `media` が alpha のみなのと異なり、`ml` は GA・beta・alpha の 3 トラックを持つ）、REST は `google-api-python-client` v2.202.0 / v2.204.1 同梱の Discovery document（commit `ff24987` / `e891d4c`）
 - 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）

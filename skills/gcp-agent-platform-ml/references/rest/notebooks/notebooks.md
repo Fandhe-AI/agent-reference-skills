@@ -95,7 +95,7 @@ Base URL: `https://notebooks.googleapis.com`. Methods are listed by `id`; the `V
 - Versions: v2
 - `GET https://notebooks.googleapis.com/v2/{+notebookInstance}:checkUpgradability`
 - Checks whether a notebook instance is upgradable.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`, `https://www.googleapis.com/auth/notebooks.readonly`
 - Request: —; Response: `CheckInstanceUpgradabilityResponse`
 
 ### `notebooks.projects.locations.instances.create`
@@ -136,7 +136,7 @@ Base URL: `https://notebooks.googleapis.com`. Methods are listed by `id`; the `V
 - Versions: v2, v1
 - `GET https://notebooks.googleapis.com/v2/{+name}`
 - Gets details of a single Instance.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`, `https://www.googleapis.com/auth/notebooks.readonly`
 - Request: —; Response: [`Instance` (v2)](../../rest-schemas/notebooks/notebooks.md#instance), [`Instance` (v1)](../../rest-schemas/notebooks/notebooks.md#instance-v1)
 
 ### `notebooks.projects.locations.instances.getConfig`
@@ -144,7 +144,7 @@ Base URL: `https://notebooks.googleapis.com`. Methods are listed by `id`; the `V
 - Versions: v2
 - `GET https://notebooks.googleapis.com/v2/{+name}/instances:getConfig`
 - Returns various configuration parameters.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`, `https://www.googleapis.com/auth/notebooks.readonly`
 - Request: —; Response: `Config`
 
 ### `notebooks.projects.locations.instances.getIamPolicy`
@@ -176,7 +176,7 @@ Base URL: `https://notebooks.googleapis.com`. Methods are listed by `id`; the `V
 - Versions: v2, v1
 - `GET https://notebooks.googleapis.com/v2/{+parent}/instances`
 - Lists instances in a given project and location.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`, `https://www.googleapis.com/auth/notebooks.readonly`
 - Request: —; Response: [`ListInstancesResponse`](../../rest-schemas/notebooks/notebooks.md#listinstancesresponse) (same fields in v2, v1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `notebooks.projects.locations.instances.migrate`
@@ -226,6 +226,14 @@ Base URL: `https://notebooks.googleapis.com`. Methods are listed by `id`; the `V
 - Allows notebook instances to report their latest instance information to the Notebooks API server. The server will merge the reported information to the instance metadata store. Do not use this method directly.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
 - Request: `ReportInstanceInfoSystemRequest`; Response: `Operation`
+
+### `notebooks.projects.locations.instances.reportTelemetry`
+
+- Versions: v2
+- `POST https://notebooks.googleapis.com/v2/{+name}:reportTelemetry`
+- Called by the telemetry agent on Workbench Instances to report usage events, such as notebook file actions in JupyterLab. Do not use this method directly. Design doc: (internal link)
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
+- Request: `ReportInstanceTelemetryRequest`; Response: `ReportInstanceTelemetryResponse`
 
 ### `notebooks.projects.locations.instances.reset`
 
@@ -395,7 +403,7 @@ Base URL: `https://notebooks.googleapis.com`. Methods are listed by `id`; the `V
 - Versions: v2, v1
 - `GET https://notebooks.googleapis.com/v2/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`, `https://www.googleapis.com/auth/notebooks.readonly`
 - Request: —; Response: `Operation`
 
 ### `notebooks.projects.locations.operations.list`
@@ -405,142 +413,6 @@ Base URL: `https://notebooks.googleapis.com`. Methods are listed by `id`; the `V
 - Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
 - Request: —; Response: `ListOperationsResponse`
-
-### `notebooks.projects.locations.runtimes.create`
-
-- Versions: v1
-- `POST https://notebooks.googleapis.com/v1/{+parent}/runtimes`
-- Creates a new Runtime in a given project and location.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: `Runtime`; Response: `Operation`
-
-### `notebooks.projects.locations.runtimes.delete`
-
-- Versions: v1
-- `DELETE https://notebooks.googleapis.com/v1/{+name}`
-- Deletes a single Runtime.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: —; Response: `Operation`
-
-### `notebooks.projects.locations.runtimes.diagnose`
-
-- Versions: v1
-- `POST https://notebooks.googleapis.com/v1/{+name}:diagnose`
-- Creates a Diagnostic File and runs Diagnostic Tool given a Runtime.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: `DiagnoseRuntimeRequest`; Response: `Operation`
-
-### `notebooks.projects.locations.runtimes.get`
-
-- Versions: v1
-- `GET https://notebooks.googleapis.com/v1/{+name}`
-- Gets details of a single Runtime. The location must be a regional endpoint rather than zonal.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: —; Response: `Runtime`
-
-### `notebooks.projects.locations.runtimes.getIamPolicy`
-
-- Versions: v1
-- `GET https://notebooks.googleapis.com/v1/{+resource}:getIamPolicy`
-- Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: —; Response: `Policy`
-
-### `notebooks.projects.locations.runtimes.list`
-
-- Versions: v1
-- `GET https://notebooks.googleapis.com/v1/{+parent}/runtimes`
-- Lists Runtimes in a given project and location.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: —; Response: `ListRuntimesResponse`
-
-### `notebooks.projects.locations.runtimes.migrate`
-
-- Versions: v1
-- `POST https://notebooks.googleapis.com/v1/{+name}:migrate`
-- Migrate an existing Runtime to a new Workbench Instance.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: `MigrateRuntimeRequest`; Response: `Operation`
-
-### `notebooks.projects.locations.runtimes.patch`
-
-- Versions: v1
-- `PATCH https://notebooks.googleapis.com/v1/{+name}`
-- Update Notebook Runtime configuration.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: `Runtime`; Response: `Operation`
-
-### `notebooks.projects.locations.runtimes.refreshRuntimeTokenInternal`
-
-- Versions: v1
-- `POST https://notebooks.googleapis.com/v1/{+name}:refreshRuntimeTokenInternal`
-- Gets an access token for the consumer service account that the customer attached to the runtime. Only accessible from the tenant instance.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: `RefreshRuntimeTokenInternalRequest`; Response: `RefreshRuntimeTokenInternalResponse`
-
-### `notebooks.projects.locations.runtimes.reportEvent`
-
-- Versions: v1
-- `POST https://notebooks.googleapis.com/v1/{+name}:reportEvent`
-- Reports and processes a runtime event.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: `ReportRuntimeEventRequest`; Response: `Operation`
-
-### `notebooks.projects.locations.runtimes.reset`
-
-- Versions: v1
-- `POST https://notebooks.googleapis.com/v1/{+name}:reset`
-- Resets a Managed Notebook Runtime.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: `ResetRuntimeRequest`; Response: `Operation`
-
-### `notebooks.projects.locations.runtimes.setIamPolicy`
-
-- Versions: v1
-- `POST https://notebooks.googleapis.com/v1/{+resource}:setIamPolicy`
-- Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: `SetIamPolicyRequest`; Response: `Policy`
-
-### `notebooks.projects.locations.runtimes.start`
-
-- Versions: v1
-- `POST https://notebooks.googleapis.com/v1/{+name}:start`
-- Starts a Managed Notebook Runtime. Perform "Start" on GPU instances; "Resume" on CPU instances See: https://cloud.google.com/compute/docs/instances/stop-start-instance https://cloud.google.com/compute/docs/instances/suspend-resume-instance
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: `StartRuntimeRequest`; Response: `Operation`
-
-### `notebooks.projects.locations.runtimes.stop`
-
-- Versions: v1
-- `POST https://notebooks.googleapis.com/v1/{+name}:stop`
-- Stops a Managed Notebook Runtime. Perform "Stop" on GPU instances; "Suspend" on CPU instances See: https://cloud.google.com/compute/docs/instances/stop-start-instance https://cloud.google.com/compute/docs/instances/suspend-resume-instance
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: `StopRuntimeRequest`; Response: `Operation`
-
-### `notebooks.projects.locations.runtimes.switch`
-
-- Versions: v1
-- `POST https://notebooks.googleapis.com/v1/{+name}:switch`
-- Switch a Managed Notebook Runtime.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: `SwitchRuntimeRequest`; Response: `Operation`
-
-### `notebooks.projects.locations.runtimes.testIamPermissions`
-
-- Versions: v1
-- `POST https://notebooks.googleapis.com/v1/{+resource}:testIamPermissions`
-- Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: `TestIamPermissionsRequest`; Response: `TestIamPermissionsResponse`
-
-### `notebooks.projects.locations.runtimes.upgrade`
-
-- Versions: v1
-- `POST https://notebooks.googleapis.com/v1/{+name}:upgrade`
-- Upgrades a Managed Notebook Runtime to the latest version.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
-- Request: `UpgradeRuntimeRequest`; Response: `Operation`
 
 ### `notebooks.projects.locations.schedules.create`
 
@@ -731,7 +603,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent of the instance. Formats: - `projects/{project_id}/locations/{location}` to list instances in a specific zone. - `projects/{project_id}/locations/-` to list instances in all locations. |
+| `parent` | path | string | yes | Required. Format: `parent=projects/{project_id}/locations/{location}` |
 | `filter` | query | string | no | Optional. List filter. |
 | `orderBy` | query | string | no | Optional. Sort results. Supported values are "name", "name desc" or "" (unsorted). |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum return size of the list call. |
@@ -741,7 +613,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/instances/{instancesId}`. |
+| `name` | path | string | yes | Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` |
 
 ### `notebooks.projects.locations.instances.patch` parameters
 
@@ -767,9 +639,15 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/instances/{instancesId}`. |
+| `name` | path | string | yes | Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` |
 
 ### `notebooks.projects.locations.instances.reportInfoSystem` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` |
+
+### `notebooks.projects.locations.instances.reportTelemetry` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -915,118 +793,6 @@ Authorization: Bearer ACCESS_TOKEN
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`ListOperationsResponse`); pass its value as `pageToken`. |
 | `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) The example `projects/example/locations/-` is the common `google.longrunning` text; whether this API supports `-` (reading across locations) is not documented, see Notes. |
 
-### `notebooks.projects.locations.runtimes.create` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. Format: `parent=projects/{project_id}/locations/{location}` |
-| `requestId` | query | string | no | Idempotent request UUID. |
-| `runtimeId` | query | string | yes | Required. User-defined unique ID of this Runtime. |
-
-### `notebooks.projects.locations.runtimes.delete` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. Format: `projects/{project_id}/locations/{location}/runtimes/{runtime_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/runtimes/{runtimesId}`. |
-| `requestId` | query | string | no | Idempotent request UUID. |
-
-### `notebooks.projects.locations.runtimes.diagnose` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. Format: `projects/{project_id}/locations/{location}/runtimes/{runtimes_id}` |
-
-### `notebooks.projects.locations.runtimes.get` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. Format: `projects/{project_id}/locations/{location}/runtimes/{runtime_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/runtimes/{runtimesId}`. |
-
-### `notebooks.projects.locations.runtimes.getIamPolicy` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/runtimes/{runtimesId}`. |
-| `options.requestedPolicyVersion` | query | integer (int32) | conditional | Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). |
-
-### `notebooks.projects.locations.runtimes.list` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. Format: `parent=projects/{project_id}/locations/{location}` |
-| `filter` | query | string | no | Optional. List filter. |
-| `orderBy` | query | string | no | Optional. Sort results. Supported values are "name", "name desc" or "" (unsorted). |
-| `pageSize` | query | integer (int32) | no | Maximum return size of the list call. |
-| `pageToken` | query | string | no | A previous returned page token that can be used to continue listing from the last result. In the REST JSON response the field is `nextPageToken` (`ListRuntimesResponse`); pass its value as `pageToken`. |
-
-### `notebooks.projects.locations.runtimes.migrate` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. Format: `projects/{project_id}/locations/{location}/runtimes/{runtime_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/runtimes/{runtimesId}`. |
-
-### `notebooks.projects.locations.runtimes.patch` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. The resource name of the runtime. Format: `projects/{project}/locations/{location}/runtimes/{runtimeId}` |
-| `requestId` | query | string | no | Idempotent request UUID. |
-| `updateMask` | query | string (google-fieldmask) | yes | Required. Specifies the path, relative to `Runtime`, of the field to update. For example, to change the software configuration kernels, the `update_mask` parameter would be specified as `software_config.kernels`, and the `PATCH` request body would specify the new value, as follows: { "software_config":{ "kernels": \[{ 'repository': 'gcr.io/deeplearning-platform-release/pytorch-gpu', 'tag': 'latest' }\], } } Currently, only the following fields can be updated: - `software_config.kernels` - `software_config.post_startup_script` - `software_config.custom_gpu_driver_path` - `software_config.idle_shutdown` - `software_config.idle_shutdown_timeout` - `software_config.disable_terminal` - `labels` In the REST URL, send each path in lowerCamelCase: `softwareConfig.kernels`, `softwareConfig.postStartupScript`, `softwareConfig.customGpuDriverPath`, `softwareConfig.idleShutdown`, `softwareConfig.idleShutdownTimeout`, `softwareConfig.disableTerminal` (see Notes). |
-
-### `notebooks.projects.locations.runtimes.refreshRuntimeTokenInternal` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. Format: `projects/{project_id}/locations/{location}/runtimes/{runtime_id}` |
-
-### `notebooks.projects.locations.runtimes.reportEvent` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. Format: `projects/{project_id}/locations/{location}/runtimes/{runtime_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/runtimes/{runtimesId}`. |
-
-### `notebooks.projects.locations.runtimes.reset` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. Format: `projects/{project_id}/locations/{location}/runtimes/{runtime_id}` |
-
-### `notebooks.projects.locations.runtimes.setIamPolicy` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being specified. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/runtimes/{runtimesId}`. |
-
-### `notebooks.projects.locations.runtimes.start` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. Format: `projects/{project_id}/locations/{location}/runtimes/{runtime_id}` |
-
-### `notebooks.projects.locations.runtimes.stop` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. Format: `projects/{project_id}/locations/{location}/runtimes/{runtime_id}` |
-
-### `notebooks.projects.locations.runtimes.switch` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. Format: `projects/{project_id}/locations/{location}/runtimes/{runtime_id}` |
-
-### `notebooks.projects.locations.runtimes.testIamPermissions` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | REQUIRED: The resource for which the policy detail is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/runtimes/{runtimesId}`. |
-
-### `notebooks.projects.locations.runtimes.upgrade` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. Format: `projects/{project_id}/locations/{location}/runtimes/{runtime_id}` |
-
 ### `notebooks.projects.locations.schedules.create` parameters
 
 | Parameter | In | Type | Required | Description |
@@ -1064,14 +830,15 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v2, v1 of `notebooks` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/notebooks.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v2 (revision 20261006) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/notebooks.v2.json, v1 (revision 20260812) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/notebooks.v1.json). Resources on this page: projects.
+- Generated from the Discovery document(s) v2, v1 of `notebooks` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/notebooks.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v2 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/notebooks.v2.json, v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/notebooks.v1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/notebooks/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `notebooks.projects.locations.environments.list` is "Lists environments in a project.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
-- Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `notebooks.projects.locations.instances.patch`, `name` in `notebooks.projects.locations.runtimes.patch`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".
+- Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `notebooks.projects.locations.instances.patch`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".
+- Added to the Discovery description: the `pageToken` rows of `notebooks.projects.locations.environments.list`, `notebooks.projects.locations.executions.list`, `notebooks.projects.locations.instances.list`, `notebooks.projects.locations.list`, `notebooks.projects.locations.operations.list` and `notebooks.projects.locations.schedules.list` end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
 - Field masks in a REST URL: the descriptions list proto field names in snake_case. In a REST URL the field mask is the JSON form, and the protobuf `field_mask.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto) says under "JSON Encoding of Field Masks": "In JSON, a field mask is encoded as a single string where paths are separated by a comma. Fields name in each path are converted to/from lower-camel naming conventions.".
-- Lifecycle (Vertex AI Workbench managed notebooks and user-managed notebooks only, not Workbench instances): the Agent Platform deprecations page says "On April 14, 2025, support for managed notebooks ended, and the ability to create managed notebooks instances was removed." and "Existing instances will continue to function until March 30, 2026, but patches, updates, and upgrades won't be available. On March 30, 2026, all managed notebooks instances and their associated data will be deleted.", lists user-managed notebooks with the same dates (deprecated January 16, 2024, shutdown April 14, 2025), and says "On March 30, 2026, your user-managed notebooks instances will be converted to standard Compute Engine virtual machines (VMs)." (https://docs.cloud.google.com/vertex-ai/docs/deprecations (retrieved 2026-11-28); the page still uses the future tense after that date). The successor is Workbench instances, which continue. In the v1 Discovery document, `Runtime` is "The definition of a Runtime for a managed notebook instance." and `instances.migrate` "Migrates an existing User-Managed Notebook to Workbench Instances."; the v2 `instances` methods (Workbench instances; a method whose `Versions` line lists v2 shows the v2 URL) continue. The Discovery documents do not say which product the other v1 resources belong to.
+- Lifecycle (Vertex AI Workbench managed notebooks and user-managed notebooks only, not Workbench instances): the Agent Platform deprecations page says "On April 14, 2025, support for managed notebooks ended, and the ability to create managed notebooks instances was removed." and "Existing instances will continue to function until March 30, 2026, but patches, updates, and upgrades won't be available. On March 30, 2026, all managed notebooks instances and their associated data will be deleted.", lists user-managed notebooks with the same dates (deprecated January 16, 2024, shutdown April 14, 2025), and says "On March 30, 2026, your user-managed notebooks instances will be converted to standard Compute Engine virtual machines (VMs)." (https://docs.cloud.google.com/vertex-ai/docs/deprecations (retrieved 2026-11-28); the page still uses the future tense after that date). The successor is Workbench instances, which continue. In the v1 Discovery document, `instances.migrate` is "Migrates an existing User-Managed Notebook to Workbench Instances."; the v2 `instances` methods (Workbench instances; a method whose `Versions` line lists v2 shows the v2 URL) continue. The Discovery documents do not say which product the other v1 resources belong to.
 - Google-internal links in the Discovery descriptions (short links `go/`, `b/`, `cs/`, `google3/` and `yaqs/`, their `http://` forms such as `http://go/...`, and links to Google-internal hosts such as `*.corp.google.com` and `*.googleplex.com`, with or without a scheme) are replaced with `(internal link)`; they are not reachable outside Google.
 - Source: https://notebooks.googleapis.com/$discovery/rest?version=v2, https://notebooks.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 

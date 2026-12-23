@@ -142,7 +142,7 @@ A successful health response verifies the local client-to-service connection. Ru
 
 ## Notes
 
-- Source: https://opencode.ai/docs/network/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/network/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - The client-certificate example shows only the `tls` settings. A custom provider such as `company` also needs a `models` map and credentials (for example `env`) to be usable.
 - `opencode service get env` prints persisted values including proxy credentials; do not share its output.
 - A proxy URL with embedded credentials typed in `export` stays in shell history; avoid committing or sharing that history.

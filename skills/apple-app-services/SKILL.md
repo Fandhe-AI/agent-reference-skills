@@ -21,6 +21,7 @@ skills/apple-app-services/
       apptransaction.md
       displaymessageaction.md
       message.md
+      multiseat-subscriptions.md
       paymentmethodbinding.md
       redeemoption.md
       storedownloaderextension.md
@@ -176,6 +177,7 @@ skills/apple-app-services/
 | In-App Purchase の実装・購入フローを知りたい | storekit | [references/storekit/README.md](references/storekit/README.md) |
 | サブスクリプションの状態・更新情報を確認したい | storekit | [references/storekit/README.md](references/storekit/README.md) |
 | StoreKit UI（StoreView / SubscriptionStoreView）を使いたい | storekit | [references/storekit/README.md](references/storekit/README.md) |
+| 席単位のサブスクリプション購入（multiseat）・招待・データ共有同意を扱いたい | storekit | [references/storekit/README.md](references/storekit/README.md) |
 | Transaction の検証・権利確認を行いたい | storekit | [references/storekit/README.md](references/storekit/README.md) |
 | プロモーション表示・購入エラーハンドリング・関連サブスクリプション判定を行いたい | storekit | [references/storekit/README.md](references/storekit/README.md) |
 | App Store の評価・レビューを依頼したい（SwiftUI requestReview / RequestReviewAction） | storekit | [references/storekit/README.md](references/storekit/README.md) |
@@ -212,4 +214,8 @@ skills/apple-app-services/
 
 ## 対象バージョン
 
-出典は developer.apple.com の DocC JSON（`/tutorials/data/documentation/<framework>/<path>.json`）。URL に版が無いため取得日で pin する。既存ページは過去取得分（個別の取得日は未記録）、2026-11-14 に追加した 11 ページ（`displaymessageaction` / `paymentmethodbinding` / `redeemoption` / `storedownloaderextension` / `ckoperationgroup` / `ckfetchwebauthtokenoperation` / `cksharerequestaccessoperation` / `UNNotificationActionIcon` / `UNNotificationSoundName` / `UNNotificationAttributedMessageContext` / `widgetpreviewcontext`）は各 Notes の `Source:` に取得日を記載。
+出典は developer.apple.com の DocC JSON（`/tutorials/data/documentation/<framework>/<path>.json`）。URL に版が無いため取得日で pin する。反映した正式リリースは 27.3（GA）。
+
+- 2026-12-23 に 27.3 の差分を再取得して反映した 24 ページ: `multiseat-subscriptions` / `ckasset` / `aswebauthenticationsession` / `hkhealthstore` / `hkobjecttype` / `hkquantitytype` / `hkquery` / `CLLocationManager` / `CLPlacemark` / `UNMutableNotificationContent` / `appstore` / `apptransaction` / `product-purchaseerror` / `product-purchaseoption` / `product-subscriptioninfo-status` / `product-subscriptioninfo` / `product` / `subscriptionstoreview` / `transaction` / `activityconfiguration` / `activitykit-activity` / `timelineprovidercontext` / `widgetconfiguration` / `widgetfamily`。取得元は各 Notes の `Source:` に記載（ページ全体の再点検ではなく、差分に関わる symbol の取得）
+- 2026-11-14 に追加した 11 ページ（`displaymessageaction` / `paymentmethodbinding` / `redeemoption` / `storedownloaderextension` / `ckoperationgroup` / `ckfetchwebauthtokenoperation` / `cksharerequestaccessoperation` / `UNNotificationActionIcon` / `UNNotificationSoundName` / `UNNotificationAttributedMessageContext` / `widgetpreviewcontext`）は各 Notes の `Source:` に取得日を記載
+- それ以外のページは過去取得分（個別の取得日は未記録）

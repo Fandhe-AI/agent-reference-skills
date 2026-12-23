@@ -26,8 +26,10 @@ Minimum required for completion: a **Description** and at least one **screenshot
 ## Notes
 
 - AI-generated keyword suggestions are available based on the entered description.
+- Manage languages with **Add/remove languages** on the app overview page; package languages appear under **Languages supported in packages**, above **Additional Store listing languages**.
 - Store listing must be completed separately for each language, unless imported via CSV.
 - Store logos are required (not optional) if the app is available on Xbox.
+- Source: https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-and-edit-store-listing-info (language management; ms.date 2026-12-18, windows-dev-docs `9faccce`; fetched 2026-12-23).
 
 ## Related
 

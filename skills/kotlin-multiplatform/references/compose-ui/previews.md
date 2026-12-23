@@ -4,49 +4,64 @@ source: https://kotlinlang.org/docs/multiplatform/compose-previews.html
 
 # Compose UI previews
 
-Preview composables render your UI in the IDE (IntelliJ IDEA and Android Studio) without running an emulator. Compose Hot Reload additionally shows code changes in a live app on the desktop JVM target.
+Composables annotated with `@Preview` are rendered in the IDE (IntelliJ IDEA and Android Studio) without running an emulator. Compose Hot Reload additionally shows code changes in a live app on the desktop JVM target. Since Compose Multiplatform 1.10.0 the original AndroidX `@Preview` annotation is multiplatform.
 
 ## Signature / Usage
 
-Add the annotation dependency to `commonMain`, and the tooling dependency in the root `dependencies {}` block:
+Projects created with the wizard are pre-configured (install the Kotlin Multiplatform IDE plugin first). For an existing project with Compose Multiplatform 1.10 or later and AGP 9.0 or later, add the annotation dependency to `commonMain` of the module that contains the shared UI:
 
 ```kotlin
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // The new annotation, available in CMP 1.10.0 and later
-            implementation("org.jetbrains.compose.ui:ui-tooling-preview:1.10.0")
-            // To import the new annotation:
-            // import androidx.compose.ui.tooling.preview.Preview
-
-            // The old annotation, deprecated in CMP 1.10.0
-            implementation("org.jetbrains.compose.components:components-ui-tooling-preview:1.10.0")
-            // To import the old annotation:
-            // import org.jetbrains.compose.ui.tooling.preview.Preview
+            implementation("org.jetbrains.compose.ui:ui-tooling-preview:1.13.0")
         }
     }
 }
 ```
 
-With `com.android.application` or `com.android.library`:
+Add the tooling dependency to the Android runtime classpath in the top-level `dependencies {}` block:
 
 ```kotlin
 dependencies {
-    debugImplementation("org.jetbrains.compose.ui:ui-tooling:1.10.0")
+    androidRuntimeClasspath("org.jetbrains.compose.ui:ui-tooling:1.13.0")
 }
 ```
 
-With `com.android.kotlin.multiplatform.library`:
+Annotate a composable:
 
 ```kotlin
-dependencies {
-    androidRuntimeClasspath("org.jetbrains.compose.ui:ui-tooling:1.10.0")
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+
+@Preview(widthDp = 50, heightDp = 50)
+@Composable
+fun SquareComposablePreview() {
+    Box {
+        Text("Hello World")
+    }
+}
+```
+
+Switch the editor to **Split** or **Design** mode to see the preview. If it is empty, build the project or sync it with Gradle files.
+
+Deprecated annotation (`org.jetbrains.compose.ui.tooling.preview.Preview`, for Compose Multiplatform older than 1.10.0), added to `commonMain`:
+
+```kotlin
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("org.jetbrains.compose.components:components-ui-tooling-preview:<your-CMP-version>")
+        }
+    }
 }
 ```
 
 ## Options / Props
 
-`@Preview` parameters supported in Compose Multiplatform:
+Examples of `androidx.compose.ui.tooling.preview.Preview` parameters (the same parameters as on Android are supported in common code; full list in the Android documentation):
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -55,25 +70,25 @@ dependencies {
 | widthDp | — | The maximum width, in dp |
 | heightDp | — | The maximum height, in dp |
 | locale | — | The current locale of the application |
+| fontScale | — | The scaling factor for fonts, relative to the base density scaling |
 | showBackground | — | Whether to apply the default background color to the preview |
-| backgroundColor | — | A 32-bit ARGB color integer defining the background color |
 
-Available annotations:
+Other preview tools in common code, from the same package:
 
-| Annotation | Runtime dependency | Status |
-| --- | --- | --- |
-| `androidx.compose.ui.tooling.preview.Preview` | `org.jetbrains.compose.ui:ui-tooling-preview` | Original Android Jetpack annotation, made multiplatform in CMP 1.10; supports all Android parameters in common code; recommended |
-| `org.jetbrains.compose.ui.tooling.preview.Preview` | `org.jetbrains.compose.components:components-ui-tooling-preview` | First multiplatform implementation with limited parameters; deprecated in CMP 1.10 |
+| Annotation | Purpose |
+| --- | --- |
+| `@PreviewLightDark`, `@PreviewScreenSizes`, `@PreviewFontScale` | Multipreview annotations |
+| `@PreviewParameter` with `PreviewParameterProvider` | Pass sample data to a preview |
 
 ## Notes
 
 - Previews in common code require an Android target, since previews rely on Android libraries.
-- The dependency versions in the source snippets are written as `1.10.0` (verbatim); the current Compose Multiplatform version in the docs is 1.13.0.
-- Supported configurations: CMP 1.9 with the old annotation and `androidTarget {}`; CMP 1.10 with the old annotation and `androidTarget {}`; CMP 1.10 with the new annotation and `androidTarget {}`; CMP 1.10 with the new annotation and `androidLibrary {}` with AGP 9.0.
-- AGP 8.x: use `com.android.application` or `com.android.library` with the `androidTarget {}` block. AGP 9.0: the new KMP Android library plugin (`com.android.kotlin.multiplatform.library`) introduces the `androidLibrary {}` block; using it with AGP 8.x has known issues and is not recommended.
-- The source says AGP 9.0 support in IntelliJ IDEA was expected in Q1 2026 (as of the pinned docs commit; not re-verified).
-- Migration (CMP 1.10): the original `@Preview` implementation of Compose Multiplatform was deprecated because the AndroidX annotation became fully multiplatform.
-- Distance line: Android Studio preview features themselves are documented by android-compose-ui; this page covers the multiplatform setup (annotation artifacts, AGP 9 configuration).
+- Alternative configurations: CMP 1.10 or later with the deprecated annotation and AGP 9.0 or later; CMP 1.10 or later with the new or deprecated annotation and AGP 8.x; CMP 1.9 with the deprecated annotation and AGP 8.x.
+- With AGP 8.x declare the tooling dependency using `debugImplementation` instead of `androidRuntimeClasspath`.
+- The deprecated annotation supports a limited number of parameters; since Compose Multiplatform 1.10 the compiler warns on each usage.
+- IDE previews support interactive mode, copying a preview as an image, and multiple versions of a composable with different parameters.
+- Distance line: Android Studio preview features themselves are documented by android-compose-ui; this page covers the multiplatform setup (annotation artifacts, AGP configuration).
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/d6459904bae9929642b87dedb9185a1455b8f5d3/topics/compose/compose-previews.md (pinned, fetched 2026-12-23)
 
 ## Related
 

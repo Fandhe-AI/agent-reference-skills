@@ -4,12 +4,12 @@ A concrete `HKSampleType` subclass identifying samples that store numerical valu
 
 ## Signature / Usage
 
-```swift
-// Modern initializer (iOS 16+)
-let stepType = HKQuantityType(.stepCount)
+Adapted (not in the official docs): uses `init(_:)` instead of the factory method deprecated in 27.3.
 
-// Legacy factory method
-let heartRateType = HKQuantityType.quantityType(forIdentifier: .heartRate)!
+```swift
+// init(_:) (iOS 15+)
+let stepType = HKQuantityType(.stepCount)
+let heartRateType = HKQuantityType(.heartRate)
 
 // Check unit compatibility
 let bpmUnit = HKUnit(from: "count/min")
@@ -34,6 +34,9 @@ default: break
 ## Notes
 
 iOS 8.0+, iPadOS 8.0+, macOS 13.0+, watchOS 2.0+, visionOS 1.0+. The `aggregationStyle` determines which `HKStatisticsOptions` are valid — use `.cumulativeSum` for cumulative types and `.discreteAverage`/`.discreteMin`/`.discreteMax` for discrete types. Identifiers are defined in `HKQuantityTypeIdentifier`.
+
+- The usage example is adapted to use `init(_:)`; `quantityType(forIdentifier:)` is deprecated in 27.3 except on macOS (see [HKObjectType](./hkobjecttype.md)).
+- Source: <https://developer.apple.com/documentation/healthkit/hkquantitytype/init(_:)> (fetched 2026-12-23)
 
 ## Related
 

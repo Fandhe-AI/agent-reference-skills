@@ -56,7 +56,11 @@ init(
 
 ## Notes
 
-iOS 12.0+, iPadOS 12.0+, macOS 10.15+, tvOS 16.0+, watchOS 6.2+, visionOS 1.0+, Mac Catalyst 13.0+. Keep a strong reference to the session object — if it's deallocated the session is cancelled. Set `prefersEphemeralWebBrowserSession = true` for flows that should not share cookies with Safari or other sessions. On iOS 13+, `presentationContextProvider` is required. The deprecated `callbackURLScheme:` initializer is replaced by `callback:`.
+iOS 12.0+, iPadOS 12.0+, macOS 10.15+, tvOS 16.0+, watchOS 6.2+, visionOS 1.0+, Mac Catalyst 12.0+. Keep a strong reference to the session object — if it's deallocated the session is cancelled. Set `prefersEphemeralWebBrowserSession = true` for flows that should not share cookies with Safari or other sessions. On iOS 13+, `presentationContextProvider` is required. The `callbackURLScheme:` initializer is deprecated in 27.3; use `init(url:callback:completionHandler:)`, which requires iOS 17.4+, iPadOS 17.4+, Mac Catalyst 17.4+, macOS 14.4+, tvOS 17.4+, watchOS 10.4+, or visionOS 1.1+. On earlier versions, use the `callbackURLScheme:` initializer.
+
+- Source: <https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession/init(url:callbackurlscheme:completionhandler:)-7fpox> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession/init(url:callback:completionhandler:)-6nut7> (fetched 2026-12-23)
 
 ## Related
 

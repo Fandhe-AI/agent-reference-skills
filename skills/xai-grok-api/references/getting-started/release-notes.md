@@ -4,7 +4,7 @@ source: https://docs.grok.com/developers/release-notes
 
 # Release notes
 
-Grok API release history from November 2024 through November 2026: models, APIs, retirements and features.
+Grok API release history from November 2024 through December 2026: models, APIs, retirements and features.
 
 ## Signature / Usage
 
@@ -40,6 +40,10 @@ Structured outputs schema from the December 2024 entry:
 
 - The official Grok Build install command is `curl -fsSL https://x.ai/cli/install.sh | bash`; the Adapted fence above downloads and inspects the script before running it.
 - Entries below are listed newest first, as in the source.
+
+### December (2026)
+
+- **Ramp limits**: Sudden sharp increases in usage on a model can return a `429` with code `slow_down`. See [Rate limits](./rate-limits.md).
 
 ### November (2026)
 
@@ -173,7 +177,7 @@ Structured outputs schema from the December 2024 entry:
 - **LangChain & SpaceXSI**: The API is now available through LangChain (https://python.langchain.com/integrations/providers/xai/, https://js.langchain.com/integrations/chat/xai/).
 - **API public beta**: Immediate availability of the API, giving developers programmatic access to the Grok series of foundation models, via console.x.ai.
 
-- Source: https://docs.grok.com/developers/release-notes (retrieved 2026-12-07)
+- Source: https://docs.grok.com/developers/release-notes (retrieved 2026-12-23)
 
 ## Related
 

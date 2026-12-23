@@ -33,7 +33,7 @@ window.Activate();
 | `Compositor` | `Compositor` (read-only) | Compositor for this window. |
 | `CoreWindow`, `Current`, `Dispatcher` | — | Carried over from UWP; always `null` in WinUI apps. |
 
-**Methods**: `Activate()` — brings the window to the foreground and focuses it (required for initial display); `Close()` — closes/destroys the window; `SetTitleBar(UIElement)` — enables title bar drag behavior on an element when `ExtendsContentIntoTitleBar` is `true`.
+**Methods**: `Activate()` — attempts to activate the window (required for initial display); `Close()` — closes/destroys the window; `SetTitleBar(UIElement)` — enables title bar drag behavior on an element when `ExtendsContentIntoTitleBar` is `true`.
 
 **Events**: `Activated`, `Closed`, `SizeChanged`, `VisibilityChanged`.
 
@@ -42,6 +42,9 @@ window.Activate();
 - Implements `IWindowNative` (`WindowHandle`) to interop with the window's HWND.
 - You can create more than one `Window` per thread (requires Windows App SDK 1.0.1+); each shares the same UI thread/dispatcher.
 - Package: `Microsoft.UI.Xaml` (Windows App SDK / WinUI 3). Distinct from `System.Windows.Window` (WPF) and the UWP `Windows.UI.Xaml.Window` class.
+- `Activate()` brings the window to the front and gives it input focus if the app is in the foreground; if the app is in the background, it doesn't force the window into the foreground (see `SetForegroundWindow` restrictions).
+- Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.window.activate (winapps-winrt-api commit a554305; fetched 2026-12-23)
+- Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.window (page updated_at 2026-12-01; fetched 2026-12-23)
 
 ## Related
 

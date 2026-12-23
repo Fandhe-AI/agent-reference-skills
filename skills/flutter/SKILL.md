@@ -12,12 +12,12 @@ user-invocable: false
 
 ## 対象バージョン
 
-- Flutter 3.50.2 stable / Dart 3.14.2（2026-12-05、`releases_linux.json` と flutter/flutter タグ `3.50.2` で確認。3.50.0 は 2026-11-11、3.50.1 は 2026-11-20。release notes・What's new の 3.50 ページは 3.50.0 時点のまま）
-- ドキュメント原本: flutter/website（リリースタグなし）を commit [`0a81940b79fd875949ceaee2c3dce47bf7cae2d0`](https://github.com/flutter/website/tree/0a81940b79fd875949ceaee2c3dce47bf7cae2d0)（2026-12-10）に pin。変更のあった `sites/docs` のページだけ再取得し、変更のないページの `source` 注記は旧 pin `acea4202`（2026-11-14）のまま据え置く
+- Flutter 3.50.4 stable / Dart 3.14.4（2026-12-21、2026-12-23 に `releases_linux.json` と flutter/flutter タグ `3.50.4` で確認。3.50.0 は 2026-11-11、3.50.1 は 2026-11-20、3.50.2 は 2026-12-05、3.50.3 / Dart 3.14.3 は 2026-12-10。release notes・What's new の 3.50 ページは 3.50.0 時点のまま）
+- ドキュメント原本: flutter/website（リリースタグなし）を commit [`b3fb139c6e9858c09613fea61cc648465e488950`](https://github.com/flutter/website/tree/b3fb139c6e9858c09613fea61cc648465e488950)（2026-12-22）に pin。変更のあった `sites/docs` のページだけ再取得し、再取得していないページの `source` 注記は旧 pin（`0a81940` は 2026-12-10、`acea4202` は 2026-11-14）のまま据え置く
 - API リファレンス: [api.flutter.dev](https://api.flutter.dev/)（dartdoc HTML、URL に版なし）。一部ページは 3.47 stable 時点の取得で 3.50 では未再照合（各ページ `## Notes` に記載）。`ChangeNotifier` / `Listenable` / `ValueListenable` / `ValueNotifier` は 3.50 から `package:listen` 定義（`package:flutter/foundation.dart` が再 export、API ページは `package-listen_listen`、旧 `foundation/` URL は 404）
 - `llms.txt` は版数の根拠にしない（更新が遅れる）
-- samples / scripts: 公式 cookbook 由来の samples は DartPad 互換の `package:flutter/material.dart` import を原文どおり残している（3.50 で deprecated だが動作する。`material_ui` 版の経緯は一部サンプルの Notes と `release/material-ui-and-cupertino-ui.md`）。samples は 3.50 の cookbook へ一括再同期していない（未追従。新規の Firestore サンプルのみ `material_ui` import）。scripts は `--web-content-hash` を追記済みで、install 手順は 3.50 向けに再確認していない
-- 「Not yet released to stable」の breaking changes は第一級に扱わない。例外は material_ui / cupertino_ui で、3.47 から opt-in 可能、3.50 で `package:flutter/material.dart` / `cupertino.dart` が正式 deprecated（移行は `dart fix --apply --code=migrate_design_widgets`）
+- samples / scripts: 公式 cookbook 由来の samples は `material_ui` import に同期済み（`flutter pub add material_ui` が必要）。scripts の install 手順の展開例のファイル名は 3.50 向けに再確認していない
+- 「Not yet released to stable」の breaking changes は第一級に扱わない。例外は material_ui / cupertino_ui で、3.47 から opt-in 可能、3.50 で `package:flutter/material.dart` / `cupertino.dart` が正式 deprecated（移行は `dart fix --apply --code=migrate_design_widgets`）。2026-12-23 時点の未リリースは `deferred-components-play-feature-delivery` と `vm-service-artifacts` の 2 件（`release/breaking-changes.md` の Notes のみ）
 
 ## ディレクトリ構成
 
@@ -51,7 +51,7 @@ skills/flutter/
       README.md
     release/                 # リリースノート・breaking changes・移行ガイド（31 ページ）
       README.md
-  samples/                   # 動く実例（24 件）
+  samples/                   # 動く実例（26 件）
     README.md
     <use-case>.md
   scripts/                   # 実行可能コマンド集（8 件）
@@ -79,6 +79,7 @@ skills/flutter/
 | 大画面・折りたたみ・アダプティブ/レスポンシブ設計をしたい | layout | [references/layout/README.md](references/layout/README.md) |
 | タップ・ドラッグ等のジェスチャー、フォーカス、Actions/Shortcuts を扱いたい | interaction-navigation | [references/interaction-navigation/README.md](references/interaction-navigation/README.md) |
 | 画面遷移・ディープリンク・URL 戦略を設定したい | interaction-navigation | [references/interaction-navigation/README.md](references/interaction-navigation/README.md) |
+| App Links / universal links を手順どおり設定したい | samples | [samples/README.md](samples/README.md) |
 | アクセシビリティ・国際化（i18n）に対応したい | interaction-navigation | [references/interaction-navigation/README.md](references/interaction-navigation/README.md) |
 | Widget / State / BuildContext / Key / InheritedWidget の API を調べたい | widgets-api | [references/widgets-api/README.md](references/widgets-api/README.md) |
 | ListView・Stack・Image・FutureBuilder・StreamBuilder 等の API を調べたい | widgets-api | [references/widgets-api/README.md](references/widgets-api/README.md) |

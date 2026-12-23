@@ -4,38 +4,63 @@ A badge conveys summary or status information specific to an app (e.g. unread ma
 
 ## Signature / Usage
 
+Windows App SDK badge API (add a `using Microsoft.Windows.BadgeNotifications;` directive):
+
 ```csharp
-using Microsoft.Windows.BadgeNotifications;
-
-// Set a numeric badge
-BadgeNotificationManager.Current.SetBadgeAsCount(20);
-
-// Set a glyph badge
-BadgeNotificationManager.Current.SetBadgeAsGlyph(BadgeNotificationGlyph.Alert);
-
-// Clear the badge
-BadgeNotificationManager.Current.ClearBadge();
+private void SetBadgeCountButton_Click(object sender, RoutedEventArgs e)
+{
+    // Show the number 5 on the app's taskbar icon.
+    BadgeNotificationManager.Current.SetBadgeAsCount(5);
+}
 ```
 
 ```csharp
-// Legacy UWP API (Windows.UI.Notifications), also usable from Windows App SDK apps
-private void SetBadgeNumber(int num)
+private void SetBadgeGlyphButton_Click(object sender, RoutedEventArgs e)
 {
+    // Show the alert glyph on the app's taskbar icon.
+    BadgeNotificationManager.Current.SetBadgeAsGlyph(BadgeNotificationGlyph.Alert);
+}
+```
+
+```csharp
+private void ClearBadgeButton_Click(object sender, RoutedEventArgs e)
+{
+    BadgeNotificationManager.Current.ClearBadge();
+}
+```
+
+UWP badge API (`Windows.UI.Notifications`):
+
+```csharp
+private void setBadgeNumber(int num)
+{
+
     // Get the blank badge XML payload for a badge number
     XmlDocument badgeXml =
         BadgeUpdateManager.GetTemplateContent(BadgeTemplateType.BadgeNumber);
 
-    // Set the value of the badge in the XML to the number
+    // Set the value of the badge in the XML to our number
     XmlElement badgeElement = badgeXml.SelectSingleNode("/badge") as XmlElement;
     badgeElement.SetAttribute("value", num.ToString());
 
-    var badge = new BadgeNotification(badgeXml);
-    var badgeUpdater = BadgeUpdateManager.CreateBadgeUpdaterForApplication();
-    badgeUpdater.Update(badge);
-}
+    // Create the badge notification
+    BadgeNotification badge = new BadgeNotification(badgeXml);
 
-// Clear a badge
-BadgeUpdateManager.CreateBadgeUpdaterForApplication().Clear();
+    // Create the badge updater for the application
+    BadgeUpdater badgeUpdater =
+        BadgeUpdateManager.CreateBadgeUpdaterForApplication();
+
+    // And update the badge
+    badgeUpdater.Update(badge);
+
+}
+```
+
+```csharp
+private void clearBadge()
+{
+    BadgeUpdateManager.CreateBadgeUpdaterForApplication().Clear();
+}
 ```
 
 ## Options / Props
@@ -58,7 +83,10 @@ BadgeUpdateManager.CreateBadgeUpdaterForApplication().Clear();
 ## Notes
 
 - `Microsoft.Windows.BadgeNotifications.BadgeNotificationManager` (available since Windows App SDK 1.7) is the Windows-App-SDK-native API — no XML payload required. Prefer it over the legacy API below for new code.
-- The legacy APIs (`BadgeUpdateManager`, `BadgeNotification`, `BadgeUpdater`) are UWP `Windows.UI.Notifications` types, usable from Windows App SDK apps; not part of `Microsoft.Windows.AppNotifications` or `Microsoft.Windows.BadgeNotifications`.
+- The XML-based APIs (`BadgeUpdateManager`, `BadgeNotification`, `BadgeUpdater`) are the badge API for UWP apps (`Windows.UI.Notifications`); apps on Windows App SDK 1.7 or later should use `BadgeNotificationManager` instead.
+- `BadgeNotificationManager` requires package identity: in an app without it (for example unpackaged), `SetBadgeAsCount`, `SetBadgeAsGlyph`, and `ClearBadge` throw an exception.
+- Setting a count of 0 or the `BadgeNotificationGlyph.None` glyph also clears the badge.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/notifications/badges (docs commit 9faccce, page ms.date 10/13/2026; fetched 2026-12-23)
 
 ## Related
 

@@ -321,7 +321,9 @@ winml perf -m models\qwen2.5-0.5b-instruct-q4_k_m.gguf --device gpu
 | `--memory/--no-memory` | Process RAM at the load and inference checkpoints. |
 | `--output`, `--overwrite`, `--format json` | Same as for the other runtimes. |
 
-Rejected options: `--ep`, `--ep-options`, `--backend`, `--device-luid`, `--input-data`, `--module`, `--submodel`. Ignored with a warning: build-only and ONNX-only options such as `--precision`, `--task`, `--compile`, `--op-tracing`, `--duration`, `--batch-size`, `--monitor`.
+These options describe the default llama.cpp path; `--backend cgc` is a separate path that runs a local GGUF file or safetensors folder on the GPU (see [CGC text generation](./winml-cli-cgc-text-generation.md); its GPU selection, context capacity, caching, and option restrictions differ, and `--evidence` isn't supported there).
+
+Rejected options: `--ep`, `--ep-options`, `--device-luid`, `--input-data`, `--module`, `--submodel`. Ignored with a warning: build-only and ONNX-only options such as `--precision`, `--task`, `--compile`, `--op-tracing`, `--duration`, `--batch-size`, `--monitor`.
 
 ### GGUF report (`schema_version: 3`)
 
@@ -351,7 +353,7 @@ Prefill, first-token, model-TTFT, model-compute, response-eval, sequence-fetch, 
 - Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/samples/bert-config-build (retrieved 2026-11-14)
 - Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/samples/clip-composite (retrieved 2026-11-14)
 - Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/samples/generative-model-bundle (retrieved 2026-11-14)
-- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/samples/language-model-benchmark (retrieved 2026-11-14)
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/samples/language-model-benchmark (retrieved 2026-12-23; page updated 2026-11-20)
 
 ## Related
 

@@ -50,11 +50,12 @@ struct AdventureActivityConfiguration: Widget {
 
 ## Notes
 
-- iOS 16.1+, iPadOS 16.1+, Mac Catalyst 16.1+
+- iOS 16.1+, iPadOS 16.1+, Mac Catalyst 27.3+, macOS 27.3+
 - Conforms to `WidgetConfiguration`, `Sendable`
 - `ActivityAttributes` is defined in the **ActivityKit** framework; the view is defined using WidgetKit
 - `ActivityViewContext` provides both `.attributes` (static) and `.state` (dynamic/updatable) to views
 - visionOS does not support Live Activities
+- Source: <https://developer.apple.com/documentation/widgetkit/activityconfiguration> (fetched 2026-12-23)
 
 ## Related
 

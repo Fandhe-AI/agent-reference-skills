@@ -345,7 +345,7 @@ The marker doesn't include a summary. An automatic compaction can fail without a
 
 ## Notes
 
-- Source: https://opencode.ai/docs/cli/acp/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/cli/acp/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - `opencode acp` is the Agent Client Protocol server; MCP servers passed by the client follow the MCP protocol spec (`mcp-spec`).
 - Run it from an ACP client; run directly in a terminal it waits on stdin and looks stuck.
 

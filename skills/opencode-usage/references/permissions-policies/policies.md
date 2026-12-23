@@ -302,14 +302,14 @@ Ordinary settings let the nearest configuration win. Policies reverse that: stat
 from broader configuration are evaluated later, so they override narrower ones. Managed
 configuration and the connected Console always outrank user and project files.
 
-| Authority   | Source                                                                                                         |
-| ----------- | -------------------------------------------------------------------------------------------------------------- |
-| 1 (highest) | macOS managed preferences (`/Library/Managed Preferences/ai.opencode.managed.plist`)                           |
-| 2           | System `opencode.json(c)` (`/Library/Application Support/opencode`, `/etc/opencode`, `%ProgramData%\opencode`) |
-| 3           | Connected OpenCode Console workspace                                                                           |
-| 4           | Global `~/.config/opencode/opencode.json(c)`                                                                   |
-| 5           | Direct `opencode.json(c)`; outer directories beat inner ones                                                   |
-| 6 (lowest)  | `.opencode/opencode.json(c)`; outer directories beat inner ones                                                |
+| Authority   | Source                                                                                                                                                               |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 (highest) | MDM / Group Policy: macOS managed preferences (`/Library/Managed Preferences/ai.opencode.managed.plist`) or the Windows registry (`HKLM\SOFTWARE\Policies\opencode`) |
+| 2           | System `opencode.json(c)` (`/Library/Application Support/opencode`, `/etc/opencode`, `%ProgramData%\opencode`)                                                       |
+| 3           | Connected OpenCode Console workspace                                                                                                                                 |
+| 4           | Global `~/.config/opencode/opencode.json(c)`                                                                                                                         |
+| 5           | Direct `opencode.json(c)`; outer directories beat inner ones                                                                                                         |
+| 6 (lowest)  | `.opencode/opencode.json(c)`; outer directories beat inner ones                                                                                                      |
 
 A repository cannot re-enable a provider you deny globally:
 
@@ -369,12 +369,12 @@ Fields of each policy statement:
 
 ## Notes
 
-- Source: https://opencode.ai/docs/policies/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/policies/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Adapted from the official docs: the `company-ai` example adds `env` and a `models` map, because a custom provider has no catalog models and denying every other provider would otherwise leave no usable model.
 - Deployment recipes (free-model blocking, approved providers, well-known endpoint, hardening template) are in [Enterprise](./enterprise.md).
 - Policies never prompt and never grant access; they only tighten permissions and providers.
 - Admin-enforced restrictions belong in `policies`, not ordinary settings such as `permissions`.
-- `experimental.server.pair` is listed as requiring the "Next release" at v2.5.1 (see [Enterprise](./enterprise.md)); it is experimental.
+- `experimental.server.pair` requires OpenCode 2.4.6 or later (see [Enterprise](./enterprise.md)); it is experimental.
 - Clients older than 2.2.3 (`integration.*`, `mcp.use`, `skill.use`, `plugin.use`) and 2.2.6 (`websearch.use`) ignore the newer actions.
 - OpenCode policies and permissions are distinct from Claude Code managed settings and permissions (anthropic-claude-code-admin / anthropic-claude-code).
 - OpenCode skills are distinct from Claude Code Agent Skills (anthropic-claude-code-extend) and Codex skills (openai-codex).

@@ -41,9 +41,12 @@ static void Main(string[] args)
 ## Notes
 
 - Only packaged apps can currently register as feed providers; unpackaged/plain Win32 exes are not supported.
-- The feed providers feature is in preview and, per the official docs, is available only to users in the European Economic Area (EEA); it requires the latest Windows App SDK.
-- C++/WinRT implementation follows the same `IFeedProvider` callback structure as C#; the primary differences are COM class-factory registration (WRL module) and language syntax. See "Implement a feed provider in a win32 app (C++/WinRT)" on Microsoft Learn for the full C++ listing.
+- The feed providers feature is in preview and, per the official docs, is available only to users in the European Economic Area (EEA).
+- C++/WinRT implementation follows the same `IFeedProvider` callback structure as C#; the primary differences are the class-factory implementation (`winrt::implements<..., IClassFactory>` with `CoRegisterClassObject`) and language syntax. See "Implement a feed provider in a win32 app (C++/WinRT)" on Microsoft Learn for the full C++ listing.
 - Structurally parallel to widget providers (`IWidgetProvider`) on the same Widgets Board surface, but a distinct interface, manifest extension name, and app-manifest namespace (`com.microsoft.windows.widgets.feeds` vs `com.microsoft.windows.widgets`).
+- Walkthrough prerequisites: Windows 11, version 23H2 (build 22631.2787) or later with developer mode enabled, and Microsoft.WindowsAppSDK 2.3.1 or later (the minimum version used by this walkthrough). The C# project targets .NET 10.0.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/feeds/implement-feed-provider-cs (docs commit 9faccce, page ms.date 08/19/2026; fetched 2026-12-23)
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/feeds/implement-feed-provider-win32 (docs commit 9faccce, page ms.date 08/19/2026; fetched 2026-12-23)
 
 ## Related
 

@@ -22,7 +22,7 @@ HTTP API operations of the `persistentPty` tag (operationId prefix `experimental
 | POST | `/api/experimental/persistent-pty/{ptyID}/connect-token` | `experimental.persistentPty.connectToken` | — |
 | GET | `/api/experimental/persistent-pty/{ptyID}/connect` | `experimental.persistentPty.connect` | Connect to a persistent PTY (WebSocket) |
 
-Excerpt from openapi.json (v2.5.1), operation `experimental.persistentPty.remove`:
+Excerpt from openapi.json (v2.6.7), operation `experimental.persistentPty.remove`:
 
 ```json
   {
@@ -291,6 +291,7 @@ Request body (`application/json`, required): PersistentPty.UpdateInput
 - Experimental and unstable: the spec states "Experimental: may change without compatibility guarantees." on the read operation, and every operation here is under `/api/experimental/`.
 - The spec marks no `required` flag on the `connect` query parameters, shown as `—`.
 - Unlike the `pty` tag (see `pty.md`), these operations do not take a `location` query parameter and respond with `{ data }` envelopes.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

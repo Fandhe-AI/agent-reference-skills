@@ -154,16 +154,16 @@ model.unload()
 
 ## Notes
 
-- Documented as of the page dated 2026-09-21 (learn.microsoft.com, en-us). The quick-start installs the current stable package without pinning a version; the WinUI tutorial pins versions for reproducibility.
+- Documented as of the page dated 2026-12-04 (learn.microsoft.com, en-us). The quick-start installs the current stable package without pinning a version; the WinUI tutorial pins versions for reproducibility.
 - A dedicated GPU, NPU, or Copilot+ PC is not required when the selected model has a compatible CPU variant. Acceleration and performance depend on the device, model, and execution provider.
-- The quick-start uses Phi-4 Mini via alias `phi-4-mini`; catalog aliases and recommended models can change. It is separate from Phi Silica (a Windows AI API model, still a Limited Access Feature needing an unlock token, scheduled to be replaced by Aion Instruct without a token requirement).
+- The quick-start uses Phi-4 Mini via alias `phi-4-mini`; catalog aliases and recommended models can change. It is separate from Phi Silica (a Windows AI API model; see [LanguageModel](../ai-apis/language-model.md) for its access requirements).
 - Troubleshooting: `OGA Error: N instances of struct Generators::Model were leaked` and `Error in cpuinfo: Unknown chip model name 'Snapdragon...'` are benign warnings. `Model '...' not found in catalog` means check the network (the catalog is fetched from the internet) or run `foundry model list`. Empty content: retry, or choose a smaller model or CPU variant and check available memory.
 - pip conflict `foundry-local-sdk-winml requires onnxruntime-core==X.Y.Z`: both Python packages are installed and cannot coexist; uninstall one (`pip uninstall foundry-local-sdk` or `pip uninstall foundry-local-sdk-winml`) or use a virtual environment.
 - The `foundry-local` package on PyPI (without `-sdk`) is an unrelated third-party package.
 - Namespace collision: `Microsoft.AI.Foundry.Local.WinML` (Foundry Local's C# client) is distinct from the `windows-ml` category's Windows ML (`LearningModel`, bring-your-own ONNX model) in this skill.
 - Full Foundry Local documentation (CLI, REST API, Python SDK, model management) lives in the Microsoft Foundry documentation, not the Windows AI docs.
 - The official page presents these snippets as continuations of step 5; `chatClient` is scoped to the `try` block and the runtime is disposed in `finally`, so they must run before `Dispose()`.
-- Source: https://learn.microsoft.com/en-us/windows/ai/foundry-local/get-started (retrieved 2026-10-16)
+- Source: https://learn.microsoft.com/en-us/windows/ai/foundry-local/get-started (retrieved 2026-12-23; page updated 2026-12-04)
 
 ## Related
 

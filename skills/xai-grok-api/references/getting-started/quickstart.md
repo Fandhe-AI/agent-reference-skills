@@ -178,6 +178,7 @@ For more advanced use cases like batch generation, aspect ratio control, and ima
 
 ## Notes
 
+- As of 2026-12-23 the examples on the official page use `https://api.grok.com/v1`. This skill keeps `api.x.ai`: no official announcement of a host change, switch date or status of the old host was found in the release notes. Source: https://docs.grok.com/developers/quickstart.md
 - Base URL for OpenAI-compatible clients is `https://api.x.ai/v1`; the API key is read from `XAI_API_KEY`.
 - This is the xAI Grok API, unrelated to the inference service spelled "Groq".
 - Next steps listed by the source: TypeScript SDK (https://docs.grok.com/developers/sdk/typescript, "Official typed ESM client for Node.js"), Streaming, Files & Collections, Tools ("Web search, X search, code execution, and function calling"), Models, Pricing, Grok Bot ("AI teammates on a persistent cloud computer"), Grok Build ("Agentic coding in the desktop app and terminal").

@@ -4,40 +4,50 @@ source: https://docs.flutter.dev/ui/navigation/deep-linking
 
 # Deep linking
 
-Navigate to routes when the app receives a new URL. Flutter supports deep linking on iOS, Android, and the web, using named routes (`routes` or `onGenerateRoute`) or the `Router` widget.
+Deep links open your app and take users directly to a specific screen instead of the home screen. Verified HTTP and HTTPS deep links (Android App Links and iOS universal links) open the app directly instead of showing a mobile browser or app-chooser dialog; verification is also required for accurate ad attribution and conversion measurement in app campaigns.
 
 ## Signature / Usage
 
-To opt out of Flutter's default deep link handler (when migrating from a plugin-based deep linking implementation):
+Flutter supports deep linking on Android, iOS, and the web. Use a declarative routing package built on the `Router` widget, such as `go_router`: when the platform delivers a URL, `Router` parses the path and updates the navigation stack to display the matching screen.
 
-```text
-Info.plist             FlutterDeepLinkingEnabled = false
-AndroidManifest.xml    flutter_deeplinking_enabled = false
+Starting in Flutter 3.27, Flutter's default deep link handler is enabled automatically. If your app uses a third-party plugin to handle deep links (such as `app_links`), disable the default handler so the two don't conflict.
+
+Android: add inside the `.MainActivity` `<activity>` tag in `android/app/src/main/AndroidManifest.xml`:
+
+```xml
+<meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
 ```
 
-In a web browser no additional setup is required. By default, web apps read the deep link path from the URL fragment using the pattern `/#/path/to/app/screen`; this can be changed by configuring the URL strategy.
+iOS: add to `ios/Runner/Info.plist`:
 
-### Behavior
+```xml
+<key>FlutterDeepLinkingEnabled</key><false/>
+```
 
-The behavior varies slightly based on the platform and whether the app is launched and running.
+On the web, no extra platform configuration is required. By default, Flutter web apps read the path from the URL fragment (for example `/#/path/to/app/screen`); this can be changed by configuring the URL strategy.
 
-| Platform / Scenario | Using Navigator | Using Router |
-|---------------------|-----------------|--------------|
-| iOS (not launched) | App gets initialRoute ("/") and a short time after gets a pushRoute | App gets initialRoute ("/") and a short time after uses the RouteInformationParser to parse the route and call RouterDelegate.setNewRoutePath, which configures the Navigator with the corresponding Page. |
-| Android (not launched) | App gets initialRoute containing the route ("/deeplink") | App gets initialRoute ("/deeplink") and passes it to the RouteInformationParser to parse the route and call RouterDelegate.setNewRoutePath, which configures the Navigator with the corresponding Pages. |
-| iOS (launched) | pushRoute is called | Path is parsed, and the Navigator is configured with a new set of Pages. |
-| Android (launched) | pushRoute is called | Path is parsed, and the Navigator is configured with a new set of Pages. |
+### Platform behavior
 
-When using the `Router` widget, your app can replace the current set of pages when a new deep link is opened while the app is running.
+| Platform / Scenario | Using `Navigator` | Using `Router` |
+|---------------------|-------------------|----------------|
+| iOS (not launched) | App receives `initialRoute` (`"/"`), followed shortly by `pushRouteInformation` (which calls `Navigator.pushNamed`). | App receives `initialRoute` (`"/"`), then handles `pushRouteInformation` via `RouteInformationParser` and `RouterDelegate.setNewRoutePath` to configure the `Navigator` with the matching `Page` list. |
+| Android (not launched) | App receives `initialRoute` containing the full URI (for example, `"https://example.com/deeplink"`). | App receives `initialRoute` containing the full URI and passes it to `RouteInformationParser` and `RouterDelegate.setInitialRoutePath` (which calls `setNewRoutePath` by default) to configure the `Navigator` with the matching `Page` list. |
+| iOS (launched) | `pushRouteInformation` is called (triggering `Navigator.pushNamed`). | Path is parsed from `pushRouteInformation` and the `Navigator` is configured with a new set of `Page` objects. |
+| Android (launched) | `pushRouteInformation` is called (triggering `Navigator.pushNamed`). | Path is parsed from `pushRouteInformation` and the `Navigator` is configured with a new set of `Page` objects. |
+
+With `Router` (or `go_router`), the app can replace the current set of pages when a new deep link arrives while it is already open.
 
 ## Notes
 
-- Named routes are no longer recommended for most applications; see Limitations on the navigation overview page.
-- Getting started: the page points to Flutter cookbook recipes for Android (`/cookbook/navigation/set-up-app-links`) and iOS (`/cookbook/navigation/set-up-universal-links`).
-- Migrating from plugin-based deep linking: if you wrote a plugin to handle deep links, opt out of Flutter's default deep link handler by setting `FlutterDeepLinkingEnabled` to false in `Info.plist` _or_ `flutter_deeplinking_enabled` to false in `AndroidManifest.xml`.
+- You can also handle deep links with named routes (`routes` or `onGenerateRoute` on `MaterialApp`), but named routes aren't recommended for most applications; see Limitations on the navigation overview page.
+- Setup and verification: see the Android App Links and iOS universal links samples, and validate with the DevTools Deep Links view. For migration details see the deep links flag change guide (`/release/breaking-changes/deep-links-flag-change`).
 - Flutter deep linking (Dart `Navigator` / `Router`, platform App Links and Universal Links setup); distinct from React Router and TanStack Router URL handling and from Jetpack Navigation deep links (`navDeepLink`) in the other skills.
+- Source: https://docs.flutter.dev/ui/navigation/deep-linking (flutter/website `b3fb139`, fetched 2026-12-23).
 
 ## Related
 
 - [Navigation and routing](./navigation.md)
 - [Configuring the URL strategy on the web](./url-strategies.md)
+- [Validate deep links](../tools/devtools-deep-links.md)
+- [Set up app links for Android](../../samples/set-up-app-links.md)
+- [Set up universal links for iOS](../../samples/set-up-universal-links.md)
