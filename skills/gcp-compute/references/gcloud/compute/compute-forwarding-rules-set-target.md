@@ -103,9 +103,9 @@ REQUIRED FLAGS
           protocol.
 
           Example: $ gcloud compute forwarding-rules create
-          my-grpc-forwarding-rule --global --target-grpc-proxy=my-target-proxy
-          --load-balancing-scheme=INTERNAL_MANAGED --network=default
-          --ports=8080
+          my-grpc-forwarding-rule --global --target-grpc-proxy=TARGET_GRPC_PROXY
+          --load-balancing-scheme=INTERNAL_SELF_MANAGED --address=IP_ADDRESS
+          --network=default --ports=8080 --project=PROJECT_ID
 
        --target-http-proxy=TARGET_HTTP_PROXY
           Target HTTP proxy that receives the traffic. For the acceptable
@@ -475,6 +475,8 @@ SYNOPSIS
 - Adapted from the official docs: the help of `gcloud compute forwarding-rules set-target` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute forwarding-rules set-target`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute forwarding-rules set-target --load-balancing-scheme`: "The --load-balancing-scheme option is deprecated and will be removed in an upcoming release. If you're currently using this argument, you should remove it from your workflows."; `gcloud compute forwarding-rules set-target --network`: "The --network option is deprecated and will be removed in an upcoming release. If you're currently using this argument, you should remove it from your workflows."; `gcloud compute forwarding-rules set-target --subnet`: "The --subnet option is deprecated and will be removed in an upcoming release. If you're currently using this argument, you should remove it from your workflows."; `gcloud compute forwarding-rules set-target --subnet-region`: "The --subnet-region option is deprecated and will be removed in an upcoming release. If you're currently using this argument, you should remove it from your workflows.".
 - Corrected from the official docs (`## Options / Props` table only; the help text above is verbatim): the help text of `--network` and `--subnet` has a closing parenthesis after the `--load-balancing-scheme` conditions without an opening one (`Only for ... INTERNAL_MANAGED) Network ...`); the table descriptions add the opening parenthesis (`(DEPRECATED) (Only for ...) ...`).
+- Adapted (not in the official docs): the examples inside the flag descriptions that change resources also use `--project=PROJECT_ID`, and placeholders for existing resources; replace them with your values.
+- Corrected from the official docs: the `--target-grpc-proxy` description names `INTERNAL_MANAGED` or `EXTERNAL_MANAGED`, but the `--load-balancing-scheme` description of this command lists `INTERNAL_SELF_MANAGED`, not those two, as used with `--target-grpc-proxy`. The example uses `INTERNAL_SELF_MANAGED` and adds `--address`, which the help requires for an internal self-managed forwarding rule (Adapted); the rest of the description is verbatim.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

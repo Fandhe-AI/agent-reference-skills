@@ -244,7 +244,8 @@ OPTIONAL FLAGS
 
             $ gcloud compute images import web-frontend-v1 \
                 --source-file=gs://images-bucket/ubuntu-disk.vmdk \
-                --os=ubuntu-2204 --family=web-frontend-servers --cmd-deprecated
+                --os=ubuntu-2204 --family=web-frontend-servers --cmd-deprecated \
+                --project=PROJECT_ID
 
      --guest-environment
         Installs the guest environment on the image. See
@@ -465,7 +466,8 @@ SYNOPSIS
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (the help text above is verbatim): the `--cloudbuild-service-account` description says "You must specify the --logs-location flag when you set a user-managed service account", but this command has no `--logs-location` flag; the flag in the SYNOPSIS and FLAGS is `--log-location`.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples omit `--cmd-deprecated`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --cmd-deprecated: Must be specified."); the runnable form adds it.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
+- Adapted (not in the official docs): the examples inside the flag descriptions that change resources also use `--project=PROJECT_ID`, and placeholders for existing resources; replace them with your values.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Deprecated alpha / beta commands (the 596.0.1 help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page leaves out for alpha and beta commands; quoted verbatim): `gcloud beta compute images import`: "This command is being deprecated. Instead, use the gcloud migration vms image-imports command. For more information, see https://cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/image_import."; `gcloud alpha compute images import`: "This command is being deprecated. Instead, use the gcloud migration vms image-imports command. For more information, see https://cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/image_import.". Do not start new work with them; use the command that the quote names, where it names one.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
