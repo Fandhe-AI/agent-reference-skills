@@ -78,7 +78,7 @@ GROUP BY 2 ORDER BY 2;
 ## Notes
 
 - Link the project under **Integrations > BigQuery**. The first export can take 48 hours; afterwards the data of a day arrives 12 to 24 hours after its end (Pacific Time). Backfills go back 30 days at most.
-- All apps of the project, including later ones, are linked by default. The dataset location cannot be changed later.
+- All apps of the project, including later ones, are linked by default. The location of an existing dataset cannot be changed, but the dataset can be copied to, or recreated in, another location.
 - The attribute name `file-extension` in the official example breaks the [naming rules](./attributes.md), which allow only letters and `_`. Use your own attribute name.
 - The export is free of charge, but BigQuery storage and queries beyond the no-cost limits are not. Keep the `_PARTITIONTIME` filter to limit the scanned data.
 - The queries were not run.
