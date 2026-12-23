@@ -36,6 +36,7 @@ export async function createPost(formData: FormData) {
 - Configure via `next.config.js` `experimental.serverActions.{allowedOrigins,bodySizeLimit}`.
 - Server Actions are stable and enabled by default in Next.js 14 and later; the `experimental.serverActions` configuration API remains experimental (checked against `next@16.5.1` `NextConfig['experimental']`).
 - Source: https://nextjs.org/docs/app/guides/server-actions (v16.5.1)
+- Security (GHSA-4f2j-f7g9-g3gf): on Vercel-hosted `next` 16.0.0 through 16.5.1, a Server Action redirect to an application route that then redirects to an external origin could disclose platform credential headers; fixed in 16.5.2 (15.5.31). No known workaround.
 
 ## Related
 

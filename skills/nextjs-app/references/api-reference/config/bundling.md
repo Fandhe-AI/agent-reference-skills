@@ -58,7 +58,7 @@ const nextConfig: NextConfig = {
 - Migrate from `experimental.turbo`: `npx @next/codemod@latest next-experimental-turbo-to-turbopack .`
 - `experimental.turbopackAdditionalRoots` (added `16.4.0`): lets Turbopack follow symbolic links whose targets are outside `turbopack.root` (e.g. `npm link`, pnpm global virtual store). Each key identifies one root, with `path` absolute or relative to where Next.js runs, e.g. `turbopackAdditionalRoots: { linkedPackages: { path: path.join(__dirname, '../packages') } }`. Roots can only be crossed at symlink boundaries (direct relative imports that escape a root are unsupported); the symlink and its target must exist on the build machine before `next dev` / `next build`; on Windows builds need Developer Mode or elevated permissions for symlinks. When using `output: 'standalone'`, unbundled files from these roots are copied to a subdirectory of the output directory named after the root; for roots configured in `next.config.js` it is the configured name with an `@` prefix (e.g. `next_additional_roots/@linkedPackages`).
 - `experimental.turbopackDetectGlobalVirtualStore` (added `16.5.0`, boolean): detects a package manager's global virtual store outside the project and adds it as an additional root named `gvs`. Currently only pnpm 11 or later with the global virtual store enabled is supported. Next.js reads `virtualStoreDir` in `node_modules/.modules.yaml`, searching from the project directory up to `turbopack.root`, and adds the root only when the store is outside `turbopack.root`. e.g. `experimental: { turbopackDetectGlobalVirtualStore: true }`.
-- Since `v16.5.0` the official page no longer lists "only loaders that return JavaScript are supported" as a limitation. The loader `as` option renames the loader output so it is processed by its new extension, e.g. `as: '*.js'` makes `icon.svg` be treated as `icon.svg.js`; with one leading `*` plus a suffix the file name already ends with, the name is kept as is, so `as: '*.css'` on a `'*.css'` rule leaves `styles.module.css` handled as a CSS Module.
+- Since `v16.5.0` the official page no longer lists "only loaders that return JavaScript are supported" as a limitation. The rule `as` option renames the file for rule matching (usable without `loaders`; rules run in order until the module type is determined; `type` selects the module type directly and stops further rules), e.g. `as: '*.js'` makes `icon.svg` be treated as `icon.svg.js`; with one leading `*` plus a suffix the file name already ends with, the name is kept as is, so `as: '*.css'` on a `'*.css'` rule leaves `styles.module.css` handled as a CSS Module.
 
 ## turbopackChunking
 
@@ -206,6 +206,49 @@ module.exports = {
 - Each entry is a bare npm package name (resolved from `node_modules`) or a path relative to the project root.
 - Run order: each entry in array order, then `instrumentation-client.{js,ts}`, then React hydration.
 - An injected module may export `onRouterTransitionStart` (same signature as in `instrumentation-client`); Next.js composes one hook calling them in array order, with the user file's hook last.
+
+## instrumentationInject
+
+Introduced `v16.5.0`. A list of modules whose `register` and `onRequestError` exports run on the server together with the project's `instrumentation.{js,ts}`. Primarily for deployment adapters and `next.config.js` plugins.
+
+```js filename="withMyInstrumentation.js"
+module.exports = function withMyInstrumentation(nextConfig = {}) {
+  return {
+    ...nextConfig,
+    instrumentationInject: [
+      ...(nextConfig.instrumentationInject ?? []),
+      'my-instrumentation-package/server',
+    ],
+  }
+}
+```
+
+- Each entry is a bare npm package name (resolved from the project root), a path relative to the project root, or an absolute path.
+- `register` order: each entry in array order, then the project's `instrumentation` file. `onRequestError` handlers run concurrently; errors are rethrown after all have run (`AggregateError` if several throw).
+- Keep setup code inside `register`: a top-level throw can stop all modules, including the project's file.
+- Modules can run in both Node.js and Edge runtimes (`process.env.NEXT_RUNTIME`).
+- Source: https://nextjs.org/docs/app/api-reference/config/next-config-js/instrumentationInject (v16.5.3)
+
+## turbopackSeedCacheFromWorktree
+
+**Experimental** (`v16.3.0`). Seeds the Turbopack FileSystem Cache of a new git worktree from another checkout of the same repository (`next dev` and `next build`). Default `false`.
+
+```ts filename="next.config.ts"
+import type { NextConfig } from 'next'
+
+const nextConfig: NextConfig = {
+  experimental: {
+    turbopackSeedCacheFromWorktree: true,
+  },
+}
+
+export default nextConfig
+```
+
+- Runs once at startup, only in a linked worktree that has no cache for the current Next.js version; picks the most recently written cache of the same version at the same project path.
+- Immutable cache files are hard-linked; the two caches are independent afterwards. On a different filesystem seeding fails with a warning and starts cold.
+- Requires the FileSystem Cache for the current command (`turbopackFileSystemCacheForDev` / `ForBuild`).
+- Source: https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackSeedCacheFromWorktree (v16.5.3)
 
 ## turbopackFileSystemCache
 

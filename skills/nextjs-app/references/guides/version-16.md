@@ -14,6 +14,23 @@ Recommended: have a coding agent do the upgrade. Run the latest upgrade CLI from
 npx next@canary upgrade --agent=latest
 ```
 
+```js filename="eslint.config.mjs"
+import { defineConfig } from 'eslint/config'
+import nextVitals from 'eslint-config-next/core-web-vitals'
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  {
+    rules: {
+      // Temporary: migrate effects that set state, then remove this override
+      'react-hooks/set-state-in-effect': 'warn',
+    },
+  },
+])
+
+export default eslintConfig
+```
+
 ## Requirements
 
 | Requirement | Detail |
@@ -45,13 +62,14 @@ npx next@canary upgrade --agent=latest
 
 ## Notes
 
-- Source: https://nextjs.org/docs/app/guides/upgrading/version-16 (v16.5.1)
+- Source: https://nextjs.org/docs/app/guides/upgrading/version-16 (v16.5.3)
 - Set up AI agent docs (AGENTS.md): before upgrading, point `AGENTS.md` at version-matched docs (`npx @next/codemod@canary agents-md`); after upgrading, check `AGENTS.md` points at the docs bundled in `node_modules/next/dist/docs/`. On 16.3 and later, `next dev` keeps the managed block up to date when it detects a coding agent (agentRules); 16.2 ships bundled docs but does not generate the block automatically. As of the v16.5.1 Version 16 guide, the sentence is unversioned ("Running `next dev` keeps this block up to date"); the earlier guide said 16.2 and the AI agents guide and the agentRules version history say 16.3 (not re-verified). Remove `.next-docs/` once nothing references it.
 - Turbopack file system caching is enabled by default for both `next dev` and `next build`, through `experimental.turbopackFileSystemCacheForDev` and `experimental.turbopackFileSystemCacheForBuild`.
 - Troubleshooting: if installation fails after upgrading to React 19, follow the React recovery checklist in the Version 15 guide. `next lint` is removed, but migrating to the ESLint CLI does not require upgrading ESLint: `eslint-config-next@16` requires ESLint 9 or later, and `eslint-config-next@16.4.0` or later supports ESLint 10. If an ESLint upgrade causes peer dependency conflicts, restore the previous compatible `eslint`, `eslint-config-next`, `@next/eslint-plugin-next` versions and lint configuration; if installation interrupted the upgrade, retry the same target with `--skip-eslint-upgrade`, replace `next lint` scripts with ESLint CLI commands, and confirm install and lint pass.
 - Migration checklist: Node.js / TypeScript / React requirements met; dev and build scripts agree with the effective bundler configuration (plugins, loaders, aliases, Sass imports); middleware-to-proxy changes preserve the required runtime (edge middleware is not blindly renamed); affected image requests succeed under the new defaults; cache API calls follow the documented signatures (do not enable React Compiler or Cache Components merely to finish the upgrade); removed APIs/config have no remaining consumers; scripts and CI no longer invoke `next lint`; supported checks and runtime behavior pass. App Router additionally: Async Request API callers migrated (resolve codemod error comments and `UnsafeUnwrapped` casts), dynamic metadata image and sitemap functions handle async params, parallel route slots have defaults.
 - The **Next.js DevTools MCP** (`next-devtools-mcp`) can automate the upgrade and Cache Components migration via natural-language prompts in MCP-compatible coding agents.
 - `sass-loader` bumped to v16 (modern Sass API); Turbopack's Sass doesn't support the legacy `~` import prefix — use `turbopack.resolveAlias` if you can't update imports.
+- React Hooks lint rules: `eslint-config-next@16` upgrades `eslint-plugin-react-hooks` from v5 to v7, which enables more rules as errors (e.g. `react-hooks/set-state-in-effect`), so code that passed lint on Next.js 15 can fail unchanged. Prefer fixing the code (e.g. `use(browser())` for browser-only state such as `localStorage`; Pages Router: `next/dynamic` with `ssr: false` and a lazy `useState` initializer). Any downgraded or disabled rule should be a temporary, tracked exception.
 
 ## Related
 

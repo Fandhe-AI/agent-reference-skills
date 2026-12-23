@@ -72,17 +72,25 @@ const nextConfig: NextConfig = {
 
 ## htmlLimitedBots
 
-Specifies user agents that receive blocking (non-streaming) metadata instead of [streaming metadata](/docs/app/api-reference/functions/generate-metadata#streaming-metadata).
+Overrides which user agents receive blocking metadata (in the initial `<head>`) instead of [streaming metadata](/docs/app/api-reference/functions/generate-metadata#streaming-metadata). Most applications should not set it.
 
 ```ts filename="next.config.ts"
+import type { NextConfig } from 'next'
+
 const config: NextConfig = {
-  htmlLimitedBots: /MySpecialBot|MyAnotherSpecialBot|SimpleCrawler/,
+  // Replaces the default list entirely: only MyMetadataBot or MySimpleCrawler are matched
+  htmlLimitedBots: /MyMetadataBot|MySimpleCrawler/,
 }
+
+export default config
 ```
 
-- Overrides (not extends) the built-in default bot list (Google crawlers, Bingbot, Twitterbot, Slackbot, etc.).
-- Set to `/.*/ ` to fully disable streaming metadata for all bots.
+- Replaces the built-in default list (Bingbot, Twitterbot, Slackbot, etc.); the two are not merged.
+- Add a bot only when it is missing from the default list and is known to require metadata in the initial `<head>`. Do not add `Googlebot`: it reads streamed metadata.
+- Matched requests wait for `generateMetadata` before the response starts, and large regexes with many groups can slow down every request.
+- Set to `/.*/` to fully disable streaming metadata.
 - Introduced in `15.2.0`.
+- Source: https://nextjs.org/docs/app/api-reference/config/next-config-js/htmlLimitedBots (v16.5.3)
 
 ## Related
 

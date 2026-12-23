@@ -85,3 +85,6 @@
 | Videos | Recommendations and best practices for embedding… | [videos.md](./videos.md) |
 | View Transitions | React's `<ViewTransition>` component integrates… | [view-transitions.md](./view-transitions.md) |
 | Testing: Vitest | Set up Vitest with Next.js for Unit Testing. | [vitest.md](./vitest.md) |
+| React Introspection | Inspect React components, Suspense boundaries, and re-renders with `agent-browser` | [react-introspection.md](./react-introspection.md) |
+| Calling AI Models | Stream model responses from a Route Handler with the AI SDK and AI Gateway | [ai-models.md](./ai-models.md) |
+| Migrating from webpack to Turbopack | Replace webpack loaders, aliases, and plugins with Turbopack options | [turbopack-migration.md](./turbopack-migration.md) |

@@ -21,6 +21,7 @@ module.exports = {
 | Name | Type | Description |
 | --- | --- | --- |
 | turbopack.rules | object | Additional webpack-loader-based file transformation rules. |
+| experimental.turbopackSeedCacheFromWorktree | boolean | Seed a new git worktree's filesystem cache from another checkout. Default `false`. |
 | turbopack.resolveAlias | object | Manual module aliases (like webpack's `resolve.alias`). |
 | turbopack.resolveExtensions | `string[]` | Custom/extended file extensions for module resolution. |
 | turbopack.ignoreIssue | — | Suppresses specific Turbopack errors/warnings from CLI output and the error overlay. |
@@ -39,6 +40,7 @@ module.exports = {
 
 ## Notes
 
+- Migrating a custom webpack config: see [Migrating from webpack to Turbopack](../../guides/turbopack-migration.md).
 - Version history: `v16.4.0` with the `base` option, `import.meta.glob` keys are relative to `base` (`'./alpha.md'`) instead of the importing file; `v16.0.0` Turbopack support for `build` is stable and Turbopack becomes the default bundler (automatic Babel support when a config file is found); `v15.5.0` `build` beta; `v15.3.0` experimental `build`; `v15.0.0` `dev` stable.
 - `import.meta.glob` (Turbopack only; not available with webpack): a pattern is either relative to the importing file (`./`, `../`) or absolute from the project root (`/`), and result keys follow the pattern (relative patterns give relative keys, root-absolute give root-absolute keys). Keys are always sorted bytewise and identically in dev and production. `node_modules` is matched like any directory (a broad pattern such as `/**/*.js` walks dependencies; `.next` is never traversed). The `base` option is a directory (resolved relative to the importing file) the patterns are resolved against, and result keys become relative to it, e.g. `import.meta.glob('*.md', { base: '../../content' })`.
 - `import.meta.glob` `query` is passed through to module rules and has no meaning on its own: Turbopack has no built-in `?raw` / `?url` handling (unlike Vite), so match the query with a rule, e.g. `turbopack.rules: { '*.txt': { condition: { query: '?raw' }, type: 'text' } }`. The `as` option and `import.meta.globEager()` are not supported.

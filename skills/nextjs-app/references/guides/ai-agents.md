@@ -41,12 +41,13 @@ This version has breaking changes — read the relevant guide in
 - The page is titled "How Next.js supports AI coding agents" in the `v16.4.6` docs; results are published at nextjs.org/evals.
 - Per-error pages under `/docs/messages` are available as Markdown over the network; the bundled docs tree now lists `messages/`, and the v16.4.6 statement that these pages are not bundled was removed in v16.5.1.
 - With Cache Components enabled, an agent can inspect a link's prefetched UI in `next dev` with the Navigation Inspector or Playwright's `instant()` (see the Instant Navigation guide, `instant-navigation.md`).
-- Runtime visibility comes from the [Next.js MCP server](./mcp.md) at `/_next/mcp` plus [`agent-browser`](https://github.com/vercel-labs/agent-browser) for DOM/console/network/Web Vitals inspection.
+- Runtime visibility comes from the [Next.js MCP server](./mcp.md) at `/_next/mcp` plus [`agent-browser`](https://github.com/vercel-labs/agent-browser) for DOM/console/network/Web Vitals inspection. To inspect the component tree, list Suspense boundaries, or record re-renders, see [React introspection](./react-introspection.md) (v16.5.3).
 - With Cache Components, blocking prerender errors present labeled fixes (`stream` / `cache` / `block`) and a "Copy prompt" button in the dev overlay; the same menu prints in terminal and `next build` output.
 - Multi-step workflows (adopting Cache Components, Partial Prefetching, `next-dev-loop`) are packaged as installable Skills via `npx skills add vercel/next.js --skill <name>`, browsable at [skills.sh/vercel/next.js](https://www.skills.sh/vercel/next.js).
 - Framework knowledge should come from the bundled docs, not Skills — Skills are reserved for multi-step workflows rather than lookups.
 
 ## Related
 
+- [React Introspection](./react-introspection.md)
 - [Next.js MCP Server](./mcp.md)
 - [Instant Navigation](./instant-navigation.md)

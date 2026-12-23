@@ -27,6 +27,25 @@ export async function getUsers() {
 }
 ```
 
+```tsx filename="page.tsx"
+import { io } from 'next/cache'
+import { Suspense } from 'react'
+
+async function UniqueContent() {
+  await io()
+  const uuid = crypto.randomUUID()
+  return <p>Request ID: {uuid}</p>
+}
+
+export default function Page() {
+  return (
+    <Suspense fallback={<p>Loading...</p>}>
+      <UniqueContent />
+    </Suspense>
+  )
+}
+```
+
 ## Options / Props
 
 | Name | Type | Description |
@@ -36,7 +55,8 @@ export async function getUsers() {
 | `"use cache"` | directive | Caches the return value of an async function or component; can be file-level to cache all exports |
 | `cacheLife(profile)` | `next/cache` | Sets stale/revalidate/expire durations inside a `use cache` scope |
 | `<Suspense fallback>` | React component | Streams uncached/runtime data at request time; fallback is included in the static shell |
-| `connection()` | `next/server` | Defers non-deterministic operations (`Math.random()`, `crypto.randomUUID()`) to request time |
+| `io()` | `next/cache` | Defers non-deterministic operations (`Math.random()`, `crypto.randomUUID()`) to request time |
+| `connection()` | `next/server` | Use instead of `io()` when the code must wait for a real user request |
 
 ## Notes
 
@@ -50,6 +70,9 @@ export async function getUsers() {
 - `use cache` entries are stored in-memory by default and may not persist across requests in serverless environments; consider `use cache: remote` for durable caching
 - Where a cached function's output lives (RSC payload): prerendered output (the HTML and the RSC payload are stored on disk when self-hosting, or in durable platform storage behind a CDN; a direct visit gets the HTML and a client navigation gets the RSC payload), a shared store (per-instance in-memory by default; `use cache: remote` moves it to a durable cache handler), and the browser (kept fresh for the `stale` window; `use cache: private` results live only here). An App Shell that reads `cookies()` or `headers()` is session-specific and cached per session on the client
 - Persistence across deploys: prerendered output and the in-memory store are scoped to a single deployment. Entries in a durable cache handler (such as the one behind `use cache: remote`) can carry over to a new deploy while the cached function's code is unchanged, because the cache key is derived from that code. Entries carry over in production builds with Turbopack; with webpack they are scoped to a single deployment (v16.5.1 docs; replaces the earlier statement that no entries carry over because the key includes the build id)
+- Prerendered content inside `<Suspense>` is normally part of the first paint; on a page with a lot of HTML a fallback may still show briefly on a direct visit (see the Streaming guide)
+- For per-request data from a synchronous source (e.g. `better-sqlite3`, `node:sqlite`), call `await io()` before the query, or `connection()` if the query must wait for a real user request
+- Source: https://nextjs.org/docs/app/getting-started/caching (v16.5.3)
 
 ## Related
 

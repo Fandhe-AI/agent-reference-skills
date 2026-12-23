@@ -39,6 +39,7 @@ export async function GET() {
 - Prerendering stops if the handler accesses network/database calls, request properties (`req.url`, headers, cookies, body), or runtime APIs (`cookies()`, `headers()`, `connection()`), or random values and timestamps (see the caching page, "Random values and timestamps")
 - The `dynamic` export (e.g. `dynamic = 'force-static'`) is not supported when Cache Components is enabled; use `use cache` in a helper function instead
 - Route Handlers don't participate in layouts or client-side navigations like `page`; link to them with a plain `<a>` element instead of `<Link>`
+- To call a language model from a Route Handler, see [Calling AI Models](../guides/ai-models.md)
 
 ## Related
 

@@ -38,6 +38,7 @@ export default function Page() {
 - `<Link>` assumes `href` points to a page. When it points to a Route Handler, Next.js may request the URL during prefetching and before navigating on click, which runs the handler (possibly more than once for file downloads; side-effects such as logging out can run before the user clicks). Use a plain `<a>` element for Route Handlers, file downloads, and other non-page URLs (e.g. `<a href="/reports/export" download>Download CSV</a>`). A `<Link>` with the `download` attribute skips client-side navigation and lets the browser download the file. `GET` Route Handlers should be safe to run at any time; use a `POST` (e.g. a Server Action from a form) for actions like logging out.
 - Source: https://nextjs.org/docs/app/api-reference/components/link (v16.5.1)
 - `transitionTypes` added in `v16.2.0`; `onNavigate` added in `v15.3.0`; `"auto"` alias added in `v15.4.0`.
+- Security (GHSA-v7pf-f7p7-pj9g): on `next` 16.0.0 through 16.5.1, a `<Link>` whose `href` is influenced by attacker-controlled input could lead to cross-site scripting through link prefetching, with no click needed; fixed in 16.5.2 (15.5.31). Validate such values against the application's own routes.
 
 ## Related
 

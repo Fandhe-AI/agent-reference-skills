@@ -59,6 +59,7 @@ export function proxy(req: NextRequest, event: NextFetchEvent) {
 - Static export is not supported for proxy (Node.js server / Docker: yes; Static export: no; Adapters: platform-specific).
 - Source: https://nextjs.org/docs/app/api-reference/file-conventions/proxy (v16.5.1)
 - Directives (`use cache`, `use server`) and `fetch` caching options have no effect in Proxy; see the Proxy getting-started page, section "Limitations" (v16.4.6).
+- Security (GHSA-v3w4-h9c5-whmh): on `next` 16.0.0 through 16.5.1, repeating a query parameter with different values could bypass authorization enforced by conditional query matchers; fixed in 16.5.2 (15.5.31). Enforce authorization in the destination route rather than relying only on the conditional matcher.
 
 ## Related
 

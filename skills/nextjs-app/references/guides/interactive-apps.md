@@ -23,6 +23,64 @@ export function TaskCard({ id, priority }) {
 }
 ```
 
+```tsx filename="features/task/components/create-task-modal.tsx"
+'use client'
+
+import { useActionState, startTransition, useState } from 'react'
+import { toast } from 'sonner'
+import { createTask } from '@/features/task/task-actions'
+
+export function CreateTaskModal() {
+  const [isOpen, setIsOpen] = useState(false)
+
+  function taskCreatedAction() {
+    setIsOpen(false)
+    toast.success('Task created')
+  }
+
+  return (
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <CreateTaskForm successAction={taskCreatedAction} />
+    </Dialog>
+  )
+}
+
+function CreateTaskForm({ successAction }) {
+  const [state, formAction, isPending] = useActionState(
+    async (_prev, formData) => {
+      const result = await createTask(formData)
+      if (!result.success) return result
+
+      startTransition(successAction)
+      return null
+    },
+    null
+  )
+  const titleError = state?.errors.title?.[0]
+
+  return (
+    <form action={formAction}>
+      <input
+        name="title"
+        placeholder="Task title..."
+        defaultValue={state?.values.title}
+        aria-required="true"
+        aria-invalid={titleError ? true : undefined}
+      />
+      {titleError && <p role="alert">{titleError}</p>}
+      <input
+        name="description"
+        placeholder="Describe the task..."
+        defaultValue={state?.values.description}
+      />
+      <button type="submit" disabled={isPending}>
+        {isPending ? 'Creating...' : 'Create Task'}
+      </button>
+    </form>
+  )
+}
+```
+
 ## Options / Props
 
 | Name | Type | Description |
@@ -30,7 +88,7 @@ export function TaskCard({ id, priority }) {
 | `<Suspense fallback={...}>` | React API | Streams slow reads in without blocking the rest of the page |
 | `useOptimistic(initial, reducer?)` | React hook | Renders a value in place of a stale prop while a transition is pending; reverts to fresh server data once resolved |
 | `useTransition()` | React hook | Runs a Server Function as a transition, providing `isPending` and forwarding thrown errors to the nearest error boundary |
-| `useActionState(action, initialState)` | React hook | Manages a form's pending state, key-based reset, and result together |
+| `useActionState(action, initialState)` | React hook | Manages a form's pending state and returned state (field values, errors) together |
 | `data-pending` attribute | convention | Exposes a component's pending state via CSS so ancestors can style (e.g. Tailwind `has-data-pending:`) without lifting state |
 | `refresh()` (`next/cache`) | function | Reruns dynamic work after a mutation without touching cached entries |
 | `updateTag(tag)` (`next/cache`) | function | Invalidates cached reads tagged with `cacheTag()`, replacing `refresh()` for cacheable data |
@@ -44,6 +102,9 @@ export function TaskCard({ id, priority }) {
 - For direct browser fetching, providing initial data from a Server Component and client cache coordination, see the Client-side data fetching guide (`client-side-data-fetching.md`); for a shared-reducer `useOptimistic` example see the Single-page applications guide (`single-page-applications.md`).
 - Step 8 (caching reusable reads + `prefetch={true}` per-link prefetching) requires Cache Components (`cacheComponents: true`), introduced in Next.js 16; without it, see Caching without Cache Components.
 - These patterns improve Core Web Vitals: streaming lowers FCP/LCP, optimistic UI/transitions lower INP, and prefetching makes destination-page metrics near-instant — but don't replace shipping less client JS.
+- Form lifecycle (v16.5.3 guide; replaces the earlier `key`-based reset): validate in the Server Function and return `{ success: false, values, errors }`; each input reads `state.values` through `defaultValue` because React resets uncontrolled fields after the action completes. Render the form in its own component inside the dialog so that closing the dialog discards the action state, and pass a `successAction` prop that runs inside `startTransition` (close the dialog, show the toast).
+- The example above expects a `Dialog` component with `open` / `onOpenChange` that unmounts its content on close, and a `createTask` Server Function that returns the shape above.
+- Source: https://nextjs.org/docs/app/guides/interactive-apps (v16.5.3)
 
 ## Related
 
