@@ -17,7 +17,7 @@ Windows アプリを MSIX 化して配布・デプロイし、Microsoft Store �
 パッケージ作成、パッケージ ID、配置アーキテクチャ、コード署名、ストア送信・審査・分析までを網羅する。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-出典: learn.microsoft.com (en-us)、取得日 2026-11-14（/windows/msix は MicrosoftDocs/msix-docs 01b8c55（2026-11-09）、/windows/apps はレンダリング版・ms.date 比較で取得日 2026-10-16 から変更なし）。
+出典: learn.microsoft.com (en-us)、取得日 2026-12-23（/windows/msix は MicrosoftDocs/msix-docs d0ff3bc（2026-12-08）、/windows/apps と /windows/uwp/monetize は MicrosoftDocs/windows-dev-docs 9faccce（2026-12-21）の差分を反映。差分の無いページは従前の取得内容）。
 
 ## ディレクトリ構成
 
@@ -176,6 +176,7 @@ skills/windows-packaging-publish/
       developer-account.md
       distribute-lob-apps.md
       distribute-win32-app.md
+      fix-submission-failures.md
       gradual-package-rollout.md
       health-report.md
       manage-submission-options.md
@@ -204,9 +205,11 @@ skills/windows-packaging-publish/
       store-listings.md
       store-policies.md
       store-product.md
+      store-readiness-checklist.md
       store-web-installer.md
       submission-api-msi.md
       submission-api-msix.md
+      submission-api-price-tiers.md
       transition-web-to-store.md
       upload-app-packages.md
       usage-report.md
@@ -233,7 +236,7 @@ skills/windows-packaging-publish/
 | パッケージ種別（Main / Framework / Resource / Optional / Bundle）・Windows 10 と 11 の MSIX 機能差を知りたい | msix-packaging | [references/msix-packaging/README.md](references/msix-packaging/README.md) |
 | Azure DevOps / GitHub Actions で MSIX をビルドしたい | msix-packaging | [references/msix-packaging/README.md](references/msix-packaging/README.md) |
 | MSIX コンテナ化の仕組み・App-V との比較・MSIX Toolkit/SDK を調べたい | msix-packaging | [references/msix-packaging/README.md](references/msix-packaging/README.md) |
-| パッケージ ID の5要素・PackageFamilyName・PackageFullName を理解したい | package-identity | [references/package-identity/README.md](references/package-identity/README.md) |
+| パッケージ ID の5要素・PackageFamilyName・PackageFullName を理解し、AUMID でパッケージ化アプリを起動したい | package-identity | [references/package-identity/README.md](references/package-identity/README.md) |
 | Package / PackageId / PackageManager クラスで実行時にパッケージ情報を取得・操作したい | package-identity | [references/package-identity/README.md](references/package-identity/README.md) |
 | スパースパッケージで非パッケージアプリにパッケージ ID を付与したい | package-identity | [references/package-identity/README.md](references/package-identity/README.md) |
 | パッケージ化デスクトップアプリに File Explorer コンテキストメニューを統合したい | package-identity | [references/package-identity/README.md](references/package-identity/README.md) |
@@ -243,7 +246,7 @@ skills/windows-packaging-publish/
 | App Installer アプリ / Web 配布（Azure / IIS / AWS）/ 認証マネージャー / インストールパラメータ / コードからの非 Store 更新を扱いたい | deployment | [references/deployment/README.md](references/deployment/README.md) |
 | パッケージボリューム・登録とライフタイム・使用中更新（ERROR_PACKAGES_IN_USE）・リセット / 修復・トラブルシューティングを知りたい | deployment | [references/deployment/README.md](references/deployment/README.md) |
 | MSIX Core（1703 以前）・Configuration Manager・PowerShell・Group Policy・プリインストール・ダウングレードを扱いたい | deployment | [references/deployment/README.md](references/deployment/README.md) |
-| Windows App SDK の Bootstrapper API・自己完結型デプロイ・Intune 配布を構成したい | deployment | [references/deployment/README.md](references/deployment/README.md) |
+| Windows App SDK の Bootstrapper API（unpackaged 向け）・自己完結型デプロイ・Intune 配布を構成したい | deployment | [references/deployment/README.md](references/deployment/README.md) |
 | Windows App SDK の配置概要・プロジェクトプロパティ・unpackage 化・配布機能の現状（ms-appinstaller、EV と SmartScreen）を知りたい | deployment | [references/deployment/README.md](references/deployment/README.md) |
 | Windows App SDK ランタイムのインストール済みバージョン確認・削除を行いたい | deployment | [references/deployment/README.md](references/deployment/README.md) |
 | パッケージの改ざん検知（Tamper Protection）・パッケージフォールディング・共有パッケージコンテナを理解したい | deployment | [references/deployment/README.md](references/deployment/README.md) |
@@ -252,9 +255,9 @@ skills/windows-packaging-publish/
 | 証明書の種類（自己署名 / OV / EV / Azure Artifact Signing（旧 Trusted Signing））を選定したい | code-signing | [references/code-signing/README.md](references/code-signing/README.md) |
 | CI/CD パイプラインで自動署名を組み込みたい | code-signing | [references/code-signing/README.md](references/code-signing/README.md) |
 | SmartScreen の評判メカニズムを理解したい | code-signing | [references/code-signing/README.md](references/code-signing/README.md) |
-| Partner Center でアプリを送信・審査に出したい | store-publish | [references/store-publish/README.md](references/store-publish/README.md) |
+| Partner Center でアプリを送信・審査に出したい（提出前チェック・提出失敗の切り分けを含む） | store-publish | [references/store-publish/README.md](references/store-publish/README.md) |
 | 価格・市場・年齢レーティング・ストアリスティングを設定したい | store-publish | [references/store-publish/README.md](references/store-publish/README.md) |
-| StoreContext / 送信 API / msstore CLI で購入・公開を自動化し、段階的ロールアウト・分析レポート（利用状況・クラッシュ率）を確認したい | store-publish | [references/store-publish/README.md](references/store-publish/README.md) |
+| StoreContext / 送信 API（価格帯の取得を含む） / msstore CLI で購入・公開を自動化し、段階的ロールアウト・分析レポート（利用状況・クラッシュ率）を確認したい | store-publish | [references/store-publish/README.md](references/store-publish/README.md) |
 | msstore CLI の gradual rollout・GitHub Actions を使いたい | store-publish | [references/store-publish/README.md](references/store-publish/README.md) |
 | アドオン送信・製品ページ実験・アトラクト施策・分析レポート群（利用状況・評価・パフォーマンス）を扱いたい | store-publish | [references/store-publish/README.md](references/store-publish/README.md) |
 | MSI/EXE アプリや PWA を Store に配布・検証したい | store-publish | [references/store-publish/README.md](references/store-publish/README.md) |

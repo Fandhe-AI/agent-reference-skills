@@ -54,6 +54,27 @@ Scenario guidance:
 - Framework-dependent vs self-contained Windows App SDK deployment is independent of the packaging model.
 - Source: https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/packaging/, last updated 2026-08-29 (ms.date).
 
+### Third-party tools and services
+
+The MSIX partner directory groups third-party offerings by task. The lists are not exhaustive or ranked, and features, supported environments, licensing, and support terms vary by provider and edition.
+
+| Task | Products / providers listed by the source |
+|------|-------------------------------------------|
+| Package authoring and build integration (you maintain binaries or an installer project) | Advanced Installer (Caphyon), FireGiant MSIX Extension, InstallAware, InstallShield (Revenera), Master Packager Dev, RAD Studio (Embarcadero) |
+| Repackaging, compatibility, and testing (existing applications; Advanced Installer and InstallShield also convert installers) | Access Capture (Access IT Automation), AdminStudio (Flexera), appCURE Studio, RayPack Studio (Raynet), WorkspaceDNA (formerly Rimo3) |
+| Packaging services (a provider does the work) | Camwood, Readiness, Revacom (AppTimized) |
+| Deployment and management of existing packages (not package creation) | AppVentiX |
+
+When evaluating a provider:
+
+- Confirm explicit MSIX support; MSI, APPX, Intune Win32 (`.intunewin`), and MSIX are not interchangeable.
+- Check target Windows releases, processor architectures, dependencies, and deployment environment.
+- Confirm which edition includes conversion, Package Support Framework, signing, automation, and testing features.
+- Agree how signing keys are protected, where application files and test data are processed, and who maintains packages after delivery.
+- Pilot representative applications and validate installation, updates, runtime behavior, and removal on target devices.
+- Source: https://learn.microsoft.com/en-us/windows/msix/partners (ms.date 2026-12-03, msix-docs `d0ff3bc`; fetched 2026-12-23).
+- Source: https://learn.microsoft.com/en-us/windows/msix/desktop/desktop-to-uwp-third-party-installer (ms.date 2026-12-03, msix-docs `d0ff3bc`; fetched 2026-12-23).
+
 ## Related
 
 - [MSIX Overview](./msix-overview.md)
