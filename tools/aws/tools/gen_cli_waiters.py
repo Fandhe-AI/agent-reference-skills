@@ -2,7 +2,7 @@
 """AWS CLI v2 の `aws <namespace> wait <waiter>` のページを機械生成する（ユーザー決定 guides 2、2026-12-02、decisions-guides.md）。
 
 出典と役割:
-  - 本文は AWS CLI v2 command reference（docs.aws.amazon.com/cli/latest/reference/<ns>/wait/...、取得 2026-12-02）の
+  - 本文は AWS CLI v2 command reference（docs.aws.amazon.com/cli/latest/reference/<ns>/wait/...、取得 2026-12-23）の
     Markdown twin を verbatim に写す（CC BY-SA 4.0 / コードは MIT-0。LICENSE.md の 1・2 章で足り、章の追加は要らない）。
     Synopsis と Examples の fence は公式の help のもの。`Generated example (not in the official docs)` の行は使わない
     （AGENTS.md の例外は `references/api/` と `references/iam-actions/` の要求行だけで、CLI のコマンド行は対象外）。
