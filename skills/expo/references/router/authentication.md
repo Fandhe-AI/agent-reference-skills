@@ -246,11 +246,13 @@ export default function AppLayout() {
 ## Notes
 
 - A navigation to a screen whose guard fails and has no `redirectTo` does nothing. If a screen becomes protected while active, the user is redirected to the anchor route (usually the index screen) or the first available screen in the stack. Opening the app with a deep link to a protected route shows the fallback screen (sign-in in this structure). See [Protected routes](./protected-routes.md).
+- Source inconsistency: the authentication guide says a screen that becomes protected while active redirects to the anchor route or the first available screen, while the Protected routes page says the stack first returns to the nearest available screen below it, and opens the anchor route or first available screen only when none remains. Follow [Protected routes](./protected-routes.md).
 - This is the current guide; the SDK 52 and earlier guide is [Authentication (redirects)](./authentication-rewrites.md).
 - Web: the official guide states Expo Router on the web only supports build-time static generation with no custom middleware or serving, and recommends client-side redirects plus a loading state. This applies to `web.output: 'static'`/`'single'`; with `web.output: 'server'` server rendering, API routes and `+middleware` are available (see App config and Notation).
 - Unlike the official snippet, read failures (unavailable localStorage, rejected `SecureStore.getItemAsync`) resolve to a signed-out state so `isLoading` cannot stay true.
 - Expo Router's `Stack.Protected` is client-side navigation logic, not an auth library; see better-auth and supabase for authentication providers.
-- Page modification date is not recorded in the saved source head used here; source fetched 2026-10-17.
+- Page modification date is not recorded in the saved source head used here; source fetched 2026-10-17; the protected-routes behavior was checked against main commit 6c77f16 on 2026-12-23.
+- Source: https://docs.expo.dev/router/advanced/authentication/ (docs/pages/router/advanced/authentication.mdx at main commit 6c77f16 (retrieved 2026-12-23)); protected-routes behavior.
 
 ## Related
 

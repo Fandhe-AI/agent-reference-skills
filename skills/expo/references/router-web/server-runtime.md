@@ -38,21 +38,6 @@ export async function GET(request: Request, { post }: Record<string, string>) {
 }
 ```
 
-## Options / Props
-
-### Runtime API (`expo-server`, SDK 54 and later)
-
-| Function | Description |
-| --- | --- |
-| `StatusError(status, message)` | Throw to abort and return an error `Response` with a JSON body `{ error }`. The message can also be passed as JSON or an `Error` object. |
-| `origin()` | Origin URL of the current request (the URL the user used, which may differ from an internal deployment URL behind a proxy). |
-| `environment()` | Environment name (`null` for production). |
-| `runTask(fn)` | Run a task concurrently without delaying the response; the runtime is aware of it and does not quit early (like `waitUntil()`). |
-| `deferTask(fn)` | Run a task after the response has been resolved. |
-| `setResponseHeaders(...)` | Set headers on the future `Response`, for example from middleware. |
-
-These helpers return values scoped to the current `Request` and can only be called in server-side code during ongoing requests. Signatures and types are in [Server (expo-server)](./server.md).
-
 ### Request metadata
 
 ```ts
@@ -295,8 +280,23 @@ Create **vercel.json** at the root of the project (v3 form; it serves public ass
 
 Run `vercel build`, then `vercel deploy --prebuilt`. The legacy v2 form uses `builds` and `routes` with `@vercel/static-build`, and needs a `vercel-build` script (`expo export -p web`) in **package.json**; see the official page.
 
+## Options / Props
+
+### Runtime API (`expo-server`, SDK 54 and later)
+
+| Function | Description |
+| --- | --- |
+| `StatusError(status, message)` | Throw to abort and return an error `Response` with a JSON body `{ error }`. The message can also be passed as JSON or an `Error` object. |
+| `origin()` | Origin URL of the current request (the URL the user used, which may differ from an internal deployment URL behind a proxy). |
+| `environment()` | Environment name (`null` for production). |
+| `runTask(fn)` | Run a task concurrently without delaying the response; the runtime is aware of it and does not quit early (like `waitUntil()`). |
+| `deferTask(fn)` | Run a task after the response has been resolved. |
+| `setResponseHeaders(...)` | Set headers on the future `Response`, for example from middleware. |
+
 ## Notes
 
+- These helpers return values scoped to the current `Request` and can only be called in server-side code during ongoing requests. Signatures and types are in [Server (expo-server)](./server.md).
+- The Bun example is adapted from the official one: the undefined `websocket` property passed to `Bun.serve` is removed.
 - `expo-server` does not load environment variables from **.env** files. If your hosting provider does not load them, load them in your server code.
 - Third-party adapters are subject to breaking changes. Older SDKs use `@expo/server`.
 - Source: https://docs.expo.dev/router/web/server-runtime/ (docs/pages/router/web/server-runtime.mdx at main commit 6c77f16 (retrieved 2026-12-23)). The page was split out of the API Routes guide.
