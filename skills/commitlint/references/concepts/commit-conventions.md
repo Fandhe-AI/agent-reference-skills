@@ -89,5 +89,5 @@ Snippet taken from https://github.com/conventional-changelog/commitlint/blob/v21
 ## Notes
 
 - Source: https://commitlint.js.org/concepts/commit-conventions (docs of v21.3.0, retrieved 2026-12-24)
-- Blank lines before the body and the footer are checked by the `body-leading-blank` and `footer-leading-blank` rules.
+- body と footer の前の空行は `body-leading-blank` と `footer-leading-blank` ルールで検査。
 - With an empty `value`, `scope-delimiter-style` falls back to `["/", "\\", ","]`. The value of `scope-delimiter-style` is `string[]` (`@commitlint/rules/src/scope-delimiter-style.ts` at tag v21.3.0). A plain string makes the rule throw.

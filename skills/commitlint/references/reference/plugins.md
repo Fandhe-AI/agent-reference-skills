@@ -112,9 +112,11 @@ export default {
 
 ### テスト
 
+Adapted (not in the official docs): the leading "> " prompt marker is removed from both commands.
+
 ```bash
-> echo "feat: random subject" | commitlint # fails
-> echo "feat: Hello World" | commitlint # passes
+echo "feat: random subject" | commitlint # fails
+echo "feat: Hello World" | commitlint # passes
 ```
 
 ### 別ファイルのローカルプラグイン
@@ -173,3 +175,4 @@ export default { plugins: [myPlugin] };
 - Source: https://commitlint.js.org/reference/plugins (docs of v21.3.0, retrieved 2026-12-24)
 - Corrected upstream in v21.3.0: the docs previously said rules are referenced as `pluginname/rulename` and that only one local plugin can be declared. v21.3.0 docs say the rule ID is used as-is and several local plugins work.
 - Type shapes (`PluginRecords`, `Rule` returning `Readonly<[boolean, string?]>`) were checked against `@commitlint/types/src/load.ts` and `rules.ts` at tag v21.3.0.
+- Adapted in the test example: docs/reference/plugins.md prefixes both commands with `> `. Pasted into a shell, `>` is a redirection that writes a file named `echo` and runs the quoted subject as a command, so nothing reaches commitlint.
