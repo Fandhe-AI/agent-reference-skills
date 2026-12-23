@@ -4,6 +4,8 @@ source: https://docs.cloud.google.com/generative-ai-app-builder/docs/agentic-ret
 
 # Stream answers using agentic retrieval
 
+**Deprecated**: the source says "Agentic retrieval with the stream answers method is deprecated and won't be available after January 31, 2027. To generate streamed answers, use the streaming answer method without agentic retrieval." See [stream-answer.md](./stream-answer.md). The steps below are kept for existing users until then.
+
 Agentic retrieval with the `streamAnswer` method enables multi-pass retrieval (for example across several data stores, plus tools such as Google Search and Google Maps), multi-turn follow-ups on blended search apps, and custom query classification. It adds some complexity in return for more control over results.
 
 ## Signature / Usage
@@ -130,7 +132,7 @@ curl -q --fail-with-body --no-buffer -X POST -H @<(printf 'Authorization: Bearer
 
 ## Notes
 
-- Availability: "GA with allowlist". Access to agentic retrieval with the stream answers method is available to select Google Cloud customers; contact your Google Cloud sales representative. The allowlisted feature needs a preview Discovery Engine SDK obtained through support, different from the generally available client libraries; the source shows a Python sample against `discoveryengine_v1alpha` (`stream_answer_query`), which is omitted here.
+- Availability: deprecated (announced 2026-11-24, unavailable after 2027-01-31), so don't adopt it for new work. The release notes call it "GA with allowlist". Access to agentic retrieval with the stream answers method is available to select Google Cloud customers; contact your Google Cloud sales representative. The allowlisted feature needs a preview Discovery Engine SDK obtained through support, different from the generally available client libraries; the source shows a Python sample against `discoveryengine_v1alpha` (`stream_answer_query`), which is omitted here.
 - Project of the service agent: this source uses one `PROJECT_NUMBER` both in the Discovery Engine service agent address (`service-PROJECT_NUMBER@gcp-sa-discoveryengine.iam.gserviceaccount.com`) and in the reasoning engine name, and defines it as "the number of the project that hosts the reasoning engine"; its Python sample builds the app, serving config and reasoning engine names from the same `PROJECT_ID`, so it assumes the Agent Search app and the reasoning engine are in the same project. The official docs don't describe a setup where the app and the reasoning engine are in different projects (which service agent to grant, and on which project), so this page covers only the same-project setup.
 - Suspected inconsistency left as in the source: the Python sample sets `LOCATION = "global"` and reuses it in the reasoning engine path, while the REST text says the reasoning engine location is for example `us-central1`. Verify the location before use.
 - Because of the allowlist, the `streamAnswer` REST reference doesn't show `enableAgentInvocation` or `reasoningEngine`; the `discoveryengine.v1` Discovery document does not list them as request fields either.
@@ -145,7 +147,8 @@ curl -q --fail-with-body --no-buffer -X POST -H @<(printf 'Authorization: Bearer
 - Adapted from the official docs: added the wait for the engine's creation operation before it is used; `engines.create` returns `GoogleLongrunningOperation` in the `discoveryengine.v1` Discovery document.
 - Adapted from the official docs: the commands that read values print each field name as a prompt on standard error (`printf '%s: ' NAME >&2`, `(hidden)` for a secret read with `-s`) before each `read`; the source commands take no input.
 - Adapted from the official docs: the source defines `PROJECT_ID` as "the ID of your Google Cloud project"; here the definition names the project of the app in the request URL.
-- Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/agentic-retrieval-stream-answer (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/feeds/gen-app-builder-release-notes.xml (retrieved 2026-12-23; the deprecation entry of 2026-11-24)
+- Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/agentic-retrieval-stream-answer (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
 - Adapted from the official docs: the subshell starts with `set +a` because it inherits `set -a` from the calling shell. With it on, in bash "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands." (`man bash`, GNU bash 5.3.9), and in zsh "All parameters subsequently defined are automatically exported." (`ALL_EXPORT`, `man zshoptions`, zsh 5.9), so `TOKEN`, `API_KEY` or `BODY` would reach the environment of `curl` and `jq`.
 
