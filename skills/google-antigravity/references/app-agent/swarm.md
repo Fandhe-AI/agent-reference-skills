@@ -44,7 +44,7 @@ Member states:
 
 ## Notes
 
-- Available on: Antigravity App, Antigravity CLI. Plan availability: all plans (on business and enterprise accounts, when allowed by organization admin settings), and in Remote Agents.
+- Available on: Antigravity App, Antigravity CLI, Web. Plan availability: all plans (on business and enterprise accounts, when allowed by organization admin settings), and in Remote Agents.
 - Preview: Swarm is in preview. Every worker is its own agent, so a swarm uses quota much faster than a single conversation.
 - Swarm, workers, and subagents here are Antigravity features, separate from Claude Code subagents (anthropic-claude-code-extend), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
 - For the comparison table of Subagents, Boost, Swarm, and Teamwork (Swarm column emphasized in the source), see the boost page in this directory.
@@ -78,7 +78,7 @@ The coordinator also adds a `@monitor` worker that stays asleep while the swarm 
 - App: open the worker's conversation from the **Members** tab, or from **Subagents** in the side panel's **Overview**, and type in its message box. Your message goes to that worker only, not to the board.
 - CLI: start your prompt with `@` followed by the worker's name and your message, for example, `@verifier also run the integration tests`. Your message goes to that worker only, not to the board.
 - When the work is done, the coordinator reports the result to you. Waiting workers use no tokens, but you can ask the coordinator to remove workers that have nothing left to do. Removing a worker is permanent.
-- Source: https://antigravity.google/docs/swarm (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/swarm (retrieved 2026-12-23)
 
 ## Related
 

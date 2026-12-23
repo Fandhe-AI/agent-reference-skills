@@ -79,18 +79,18 @@ To dictate a prompt instead, end voice mode first, and then run `/voice dictate`
 
 ### Voice settings
 
-- Antigravity App: **Settings** (Cmd + , on macOS or Ctrl + , on Windows and Linux) > **General** > **Voice mode**: **Change** next to **Voice** (then **Use**), the **Microphone** list (default **System default**; voice dictation uses the same microphone), and the **Volume** slider. Change voice speed with the call bar controls.
+- Antigravity App: **Settings** (Cmd + , on macOS or Ctrl + , on Windows and Linux) > **Voice** > **Voice mode**: **Change** next to **Voice** (then **Use**), the **Microphone** list (default **System default**; voice dictation uses the same microphone), and the **Volume** slider. Change voice speed with the call bar controls.
 - Antigravity CLI: `/settings` has **Voice Mode** (what `/voice` on its own starts: **auto**, **live**, or **dictation**) and **Live Mode** > **Voice**, **Full Duplex**, **Volume**, and **Playback Speed** (the same as `/voice speaker`, `/voice duplex`, `/voice volume`, `/voice speed`). If you haven't chosen a voice or volume in the CLI, it uses the ones from the Antigravity App.
 
 ### Troubleshooting
 
 - App, **Start Voice mode** doesn't appear: clear the message box, including attached files, and make sure voice mode isn't on in another conversation; check that you're signed in and haven't reached your usage limit. It might not be available for your account yet.
 - App, "Microphone blocked. Allow mic access.": allow microphone access in the OS privacy settings (macOS: **System Settings** > **Privacy & Security** > **Microphone**; Windows: **Settings** > **Privacy & security** > **Microphone**, with **Let desktop apps access your microphone** on).
-- App, **No audio from** your microphone's name, or **No mic audio detected**: click **Switch mic** and choose another microphone, or choose one in **Settings** > **General** > **Voice mode** > **Microphone**.
+- App, **No audio from** your microphone's name, or **No mic audio detected**: click **Switch mic** and choose another microphone, or choose one in **Settings** > **Voice** > **Voice mode** > **Microphone**.
 - App, "Couldn't connect" or "Disconnected": click **Try again**; it might not be available for your account yet. "Usage limit reached": you've reached a usage limit for your plan.
 - CLI, "Live mode isn't available in this session.": make sure you're using CLI version 1.5.0 or later; it might not be available for your account yet.
 - CLI, "This is an SSH session, so live mode needs your workstation's mic and speaker.": run `agy mic-serve` on your own computer, and start the CLI with `ANTIGRAVITY_MIC` set.
-- Source: https://antigravity.google/docs/voice-mode (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/voice-mode (retrieved 2026-12-23)
 
 ## Related
 

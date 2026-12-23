@@ -38,7 +38,7 @@ agy remote-control start --name "my-workstation"
 
 ### Run a session on Remote Agents
 
-Requires Antigravity CLI `1.4.12` or later (`agy update` installs the latest version) and a personal Google Account on an eligible plan.
+Requires Antigravity CLI `1.4.12` or later (`agy update` installs the latest version) and a personal Google Account (any plan). Eligible work accounts need `1.5.28` or later and **Hosted remote agents** enabled by an administrator.
 
 ```bash
 agy --remote-agent
@@ -105,7 +105,7 @@ $env:ANTIGRAVITY_MIC = "127.0.0.1:24713"; agy
 On a Windows remote host with Command Prompt:
 
 ```cmd
-set ANTIGRAVITY_MIC=127.0.0.1:24713 && agy
+set "ANTIGRAVITY_MIC=127.0.0.1:24713" && agy
 ```
 
 Check that audio streams across the reverse tunnel (about 32 kB/s means it works):
@@ -120,7 +120,7 @@ timeout 5 nc 127.0.0.1 24713 > /tmp/mic.raw
 - On Windows, registering the daemon to start at boot requires an Administrator prompt; `status` and `stop` work from a normal prompt.
 - To rename by editing settings, change `cliRemoteControlHostname` (not `remoteControlHostname`, which is the editor) in `~/.gemini/config/config.json`, then run `agy remote-control start` again.
 - Remote Control and Remote Agents are Antigravity features, separate from Claude Code Remote Control / web sessions (anthropic-claude-code-surfaces) and OpenAI Codex cloud tasks (openai-codex).
-- Source: https://antigravity.google/docs/remote-control (retrieved 2026-12-07); https://antigravity.google/docs/remote-agents and https://antigravity.google/docs/cli/commands/voice (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/remote-control (retrieved 2026-12-23); https://antigravity.google/docs/remote-agents and https://antigravity.google/docs/cli/commands/voice (retrieved 2026-12-23)
 
 ## Related
 

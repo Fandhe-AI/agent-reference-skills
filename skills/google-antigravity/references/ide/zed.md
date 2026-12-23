@@ -4,11 +4,36 @@ source: https://antigravity.google/docs/ide/extensions/zed
 
 # Zed
 
-Antigravity integrates into the Zed editor for high-performance, agentic editing within your native Rust-powered workflow.
+Antigravity in the Zed editor.
 
 ## Signature / Usage
 
-Installation:
+Snippet taken from https://antigravity.google/docs/ide/extensions/acp (running a local `agy` binary as a custom agent server in Zed `settings.json`):
+
+```json
+{
+  "agent_servers": {
+    "Antigravity": {
+      "type": "custom",
+      "command": "agy",
+      "args": ["acp"]
+    }
+  }
+}
+```
+
+Antigravity integrates directly into the **Zed** editor for high-performance, agentic editing within your native Rust-powered workflow.
+
+### Prerequisites
+
+Ensure that you meet the following prerequisites before installing the extension:
+
+- **Zed**: Version 0.140.0 or later on macOS or Linux.
+- **Antigravity entitlement**: A Google Account with any Antigravity plan (including the free tier) or **Gemini Enterprise**.
+
+### Installation and setup
+
+Complete the following steps to install Antigravity in Zed:
 
 1. Open Zed.
 2. Open the Command Palette (Cmd + Shift + P on macOS, Ctrl + Shift + P on Linux and Windows).
@@ -16,77 +41,22 @@ Installation:
 4. Navigate to **External Agents** > **Add** > **Install from Registry**.
 5. Search for **Antigravity**.
 6. Click **Install**.
+7. Open the **Agent Panel**, click **+**, choose **Antigravity** under **External Agents**, and sign in when prompted with your Google Account or **Gemini Enterprise** credentials.
 
-Authentication for individual Google AI subscription plans (including Free, Pro, and Ultra):
+> **Note**: **Upgrading from an earlier ACP extension release?** Zed now runs on the Antigravity CLI ACP server (`agy acp`). Sign in once when prompted after updating; your existing conversations are imported automatically when you reopen them.
 
-```json
-{
-  "auth": {
-    "type": "oauth-personal"
-  }
-}
-```
+### Permissions and file access
 
-## Options / Props
+Antigravity in Zed uses the Antigravity CLI permission model to control which files, directories, and tools the agent can access.
 
-| Auth method | `auth.type` | Extra settings | Description |
-| --- | --- | --- | --- |
-| Individual Google AI plans (Free, Pro, Ultra) | `oauth-personal` | — | See the example under Signature / Usage |
-| Gemini Enterprise | `oauth-business` | `gcp.project`, `gcp.location` | Ask your cloud administrator for the GCP Project ID and Region |
-| Gemini API | `gemini-api-key` | — | Authenticate using a Gemini API key |
-| API / ADC | `agent-platform` | `gcp.project`, `gcp.location` (when using ADC) | Authenticate with Gemini Enterprise using an API Key or Application Default Credentials (ADC) (Preview) |
+To configure allow/deny rules or restrict access to sensitive files, see Permissions.
 
 ## Notes
 
-- **Prerequisites**: Zed version 0.140.0 or later on macOS or Linux; a Google Account with any Antigravity plan (including the free tier) or Gemini Enterprise.
-- Zed can also run Antigravity as a custom ACP agent server through `agy acp`; see the ACP page.
-- Source: https://antigravity.google/docs/ide/extensions/zed (retrieved 2026-12-07)
-
-### Gemini Enterprise
-
-Reach out to your cloud administrator for your GCP Project ID and Region:
-
-```json
-{
-  "auth": {
-    "type": "oauth-business"
-  },
-  "gcp": {
-    "project": "<YOUR_GCP_PROJECT_ID>",
-    "location": "<YOUR_GCP_REGION>"
-  }
-}
-```
-
-### Gemini API
-
-Authenticate using a Gemini API key:
-
-```json
-{
-  "auth": {
-    "type": "gemini-api-key"
-  }
-}
-```
-
-### API / ADC
-
-Authenticate with Gemini Enterprise using an API Key or Application Default Credentials (ADC) (Preview). When using ADC, specify your GCP Project ID and Region:
-
-```json
-{
-  "auth": {
-    "type": "agent-platform"
-  },
-  "gcp": {
-    "project": "<YOUR_GCP_PROJECT_ID>",
-    "location": "<YOUR_GCP_REGION>"
-  }
-}
-```
+- Source: https://antigravity.google/docs/ide/extensions/zed (retrieved 2026-12-23). Images and on-page navigation links are not reproduced.
 
 ## Related
 
-- [acp](./acp.md)
-- [extensions](./extensions.md)
+- [ACP](./acp.md)
+- [ACP authentication](./acp-authentication.md)
+- [Extensions overview](./extensions.md)
