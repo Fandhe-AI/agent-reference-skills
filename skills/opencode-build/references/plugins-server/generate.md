@@ -27,6 +27,12 @@ const { answers } = await ctx.experimental.generate.decisions({
   input: [{ type: "text", text: "I was charged twice, please refund one." }],
   questions: [{ type: "predicate", name: "refund", instructions: "Is this a refund request?" }],
 })
+
+const { text } = await ctx.experimental.generate.transcription({
+  model: { providerID: "opencode", id: "gpt-transcribe" },
+  audio: { data: Buffer.from(recording).toString("base64"), mime: "audio/wav" },
+  language: "en",
+})
 ```
 
 ## Notes
@@ -34,6 +40,8 @@ const { answers } = await ctx.experimental.generate.decisions({
 - Experimental; shapes may change.
 - Source inconsistency: the Permissions hook example in the official docs still calls the deprecated `ctx.generate.text`.
 - Model IDs are transcribed as written in the official docs.
+- `ctx.experimental.generate.transcription` was added after v2.5.1.
+- Source: https://opencode.ai/docs/build/plugins/server/#generate-experimental (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

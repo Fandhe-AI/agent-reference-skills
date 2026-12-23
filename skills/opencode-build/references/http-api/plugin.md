@@ -4,18 +4,18 @@ source: https://opencode.ai/docs/build/api/#tag-plugin
 
 # Plugin
 
-Server plugin listing, GUI bundle retrieval, update checks, and updates.
+Server plugin listing, GUI manifest retrieval, update checks, and updates.
 
 ## Signature / Usage
 
 | Method | Path | operationId | Summary |
 |--------|------|-------------|---------|
 | GET | `/api/plugin` | `plugin.list` | List plugins |
-| GET | `/api/plugin/gui` | `plugin.gui` | Read plugin GUI bundle |
+| GET | `/api/plugin/gui` | `plugin.gui` | Read plugin GUI manifest |
 | POST | `/api/plugin/check` | `plugin.check` | Check plugin updates |
 | POST | `/api/plugin/update` | `plugin.update` | Update plugins |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -142,11 +142,13 @@ Retrieve enabled server plugins and their current status.
 
 ### plugin.gui
 
-Read an active plugin's prebuilt CommonJS `./gui-experimental` bundle. Desktop app windows run its default export; the desktop app's main process runs its `main` export. Fails with not found when no active plugin has the id or the plugin exports no `./gui-experimental`.
+Read an active plugin's Psychoscript `./gui-experimental` manifest descriptor (`directory`, `manifest`, `revision`, and `options`). Pass `include=files` to also return the folder's UTF-8 source and asset files for web and remote clients. Fails with not found when no active plugin has the id or the plugin exports no supported `./gui-experimental` manifest.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | id | query | `Plugin.ID` | yes | — |
+| include | query | `"files"` | no | — |
+| revision | query | string | no | — |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -154,6 +156,19 @@ Read an active plugin's prebuilt CommonJS `./gui-experimental` bundle. Desktop a
 | 400 | InvalidRequestError | `InvalidRequestErrorEncoded` |
 | 401 | UnauthorizedError | `UnauthorizedErrorEncoded` |
 | 404 | PluginNotFoundError \| LocationNotFoundError | `PluginNotFoundErrorEncoded` \| `LocationNotFoundErrorEncoded` |
+
+`Plugin.GuiBundle`:
+
+| Field | Type | Required | Description |
+|------|------|----------|-------------|
+| directory | string | yes | — |
+| manifest | string | yes | — |
+| revision | string | yes | — |
+| options | object | yes | — |
+| files | Plugin.GuiFile[] | no | — |
+| filesError | string | no | — |
+
+`Plugin.GuiFile`: `{ path: string, content: string }`.
 
 ### plugin.check
 
@@ -184,8 +199,10 @@ Request body (required, application/json): object `{ targets: string[] }`.
 
 ## Notes
 
-- `plugin.update` changes installed plugin packages and `plugin.gui` serves a bundle that the desktop app runs; call them only from trusted clients.
+- `plugin.update` changes installed plugin packages and `plugin.gui` with `include=files` returns the source of a plugin that the desktop app runs; call them only from trusted clients.
+- Changed after v2.5.1: `plugin.gui` returned a prebuilt CommonJS bundle in `code`. It now returns the `plugin.toml` manifest descriptor, and `code` is gone from `Plugin.GuiBundle`.
 - OpenCode plugins are distinct from Claude Code plugins (anthropic-claude-code / anthropic-claude-code-extend / anthropic-claude-code-admin).
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

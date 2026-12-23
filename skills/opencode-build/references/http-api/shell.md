@@ -16,7 +16,7 @@ Spawn and manage non-interactive shell commands for a location and page through 
 | DELETE | `/api/shell/{id}` | `shell.remove` | Remove shell command |
 | GET | `/api/shell/{id}/output` | `shell.output` | Read shell output |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -172,6 +172,7 @@ Page through captured combined output by absolute byte cursor.
 
 - `shell.create` executes an arbitrary command on the server host; call it only against a disposable or trusted environment.
 - These endpoints are non-interactive shell commands. Interactive terminals belong to the pty tags, which are documented separately.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 
