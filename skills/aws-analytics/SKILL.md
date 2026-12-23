@@ -111,7 +111,7 @@ skills/aws-analytics/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/api/` の「IAM actions」行と `references/iam-actions/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（MIT-0）は IAM アクションの `athena`・`aoss`・`cloudsearch`・`databrew`・`datapipeline`・`emr-serverless`・`es`・`firehose`・`glue`・`kinesis`・`osis`・`osm`・`redshift`・`aws-catalog` の 14 プレフィックス（15 ページ）のポリシー例（`Snippet taken from`）のみ。他 21 ページはポリシー例なし
+- AWS ドキュメントのコード（MIT-0）は `references/iam-actions/` のポリシー例（`Snippet taken from`）のみ。`dbqms`・`sqlworkbench` を除く全プレフィックスのページにある（この 2 ページは `## Notes` に理由を記載）。`cleanrooms-ml` はリソースベースのポリシー、`entityresolution` は `Action` 要素だけの断片
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
