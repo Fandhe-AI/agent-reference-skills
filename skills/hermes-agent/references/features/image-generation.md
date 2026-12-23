@@ -64,7 +64,11 @@ Tool inputs: `image_url` (primary source image to edit), `reference_image_urls` 
 - Resolution of the FAL model: `image_gen.model`, then `FAL_IMAGE_MODEL`, then `fal-ai/flux-2/klein/9b`. Returned URLs are temporary; Hermes materializes them to the local cache and delivers via `MEDIA:<url>`.
 - Token-billed image models (OpenRouter, OpenAI `gpt-image`) are recorded in `session_model_usage` as task `image_generation`; per-image backends are not.
 - Delivery: CLI prints markdown `![](url)`; Telegram photo with caption; Discord embed; Slack unfurl; WhatsApp media; others plain URL.
-- Source: https://hermesagent.com/docs/user-guide/features/image-generation (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/features/image-generation (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+
+### v1.0.8 additions
+
+- Adds `google/nano-banana-3`; `openai/gpt-image-2` runs at `medium` quality on FAL, and saved selections of `fal-ai/gpt-image-1.5` (retired) and `fal-ai/gpt-image-2` (renamed) run on it without a config change. On OpenRouter, `openai/gpt-image-1-mini` now selects `openai/gpt-image-2.5-flare`.
 
 ## Related
 

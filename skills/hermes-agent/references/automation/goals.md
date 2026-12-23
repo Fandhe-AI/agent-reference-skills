@@ -86,6 +86,12 @@ A gate proves the goal is done only if the agent can't change the check itself. 
 - The frozen paths are checked again after the command finishes, and a pass is discarded if one is still changed. A process that swaps a file in and restores it before the command exits is not caught: the freeze is not a sandbox against an agent racing the gate on purpose.
 - Freeze every input the check reads that must not change (a root `conftest.py`, `pytest.ini` or a runner script counts too). Freezing is opt-in per gate. To change a frozen file on purpose, `/goal gate remove` the gate and add it again (this takes a new snapshot). `/goal gate list` shows each gate's frozen paths; freezes persist across `/resume` and context compression.
 
+### v1.0.8 additions
+
+- `/goal resume [N]` / `/goal continue [N]`: without `N` the turn count and remaining turns are kept (an exhausted budget renews); with `N` a fresh round of `N` turns starts.
+- Desktop: copy and edit the goal text on the card; **✕ Dismiss goal** on finished goals or ones idle for 6 hours (same as `/goal clear`, without confirmation).
+- At most one automatic continuation waits at a time; running subagents of the session are waited for, background terminal processes are not; in Desktop, steering, Stop, Escape and `/stop` pause continuation.
+
 ## Related
 
 - [Recurring Loops](./loops.md)

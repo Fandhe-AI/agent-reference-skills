@@ -1330,7 +1330,7 @@ Source checkouts of the official repo default to `stable`; forks and mirrors def
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13; `hermes cloud`, the dashboard migration, the `cron`, `sessions` and `kanban` tables, `hermes verify` and the new rows of the other tables updated to v1.0.8, 2026-12-23)
+- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; `hermes cloud`, the dashboard migration, the `cron`, `sessions` and `kanban` tables, `hermes verify` and the new rows of the other tables updated to v1.0.8, 2026-12-23)
 - v1.0.3: the Desktop and dashboard System pages have a **Debug share** button that sends the private `--nous` bundle (always redacted); the v1.0.2 page described a dashboard "Share debug report" button that uploaded the public summary, and the gateway `/debug upload` command alone now uploads that summary.
 
 ### Migration (v0.23 -> v1.0)
@@ -1347,6 +1347,20 @@ Source checkouts of the official repo default to `stable`; forks and mirrors def
 - Migration (v0.22 -> v0.23): `hermes chat --safe-mode` runs in an isolated gateway worker, requires an explicit `--model`, and no longer sets `HERMES_SAFE_MODE`.
 - `hermes -z --usage-file`: auxiliary `web_extract` calls are no longer listed among the auxiliary LLM calls reported under `auxiliary`.
 - `hermes pause` / `hermes resume` now also hold interactive CLI, TUI and Desktop turns (they are gateway turns); turns already running finish.
+
+### v1.0.8 additions
+
+- Global flags: `--native` / `--tui-native` (with `--tui`, keep the conversation in the terminal's native scrollback, mouse tracking off; `display.tui_native: true` makes it default) and `--cpu-profile <path>` (cProfile the process).
+- New commands: `hermes verify` (detect and smoke-test a project's build/test/start recipe), `hermes worktree` (`list`, `prune`, `restore`), `hermes cloud`, `hermes connectors` (`enable <app>` / `disable <app>` per agent).
+- `hermes verify [path]` runs the project's own install, build, test and start commands: check the recipe first with `hermes verify --detect-only --json`. `--save` writes `.hermes/environment.json`; `--skip-start`, `--phase {bootstrap,build,test,start}`, `--port`, `--timeout` (default 600), `--ready-timeout` (default 60).
+- `hermes cloud transfer --agent <name or id>|--new [name]` copies agents to a Hermes Cloud machine (`--only NAME[=NEWNAME]`; `--replace` replaces the whole cloud agent); `hermes cloud undo --agent <name or id> --transfer <id>|--archive <path>` reverts it. Sign-ins are never copied; bots arrive switched off and scheduled jobs paused.
+- `hermes gateway run --listen HOST:PORT` overrides `webapp.host` / `webapp.port` for that run; `hermes gateway migrate --backends` previews moving `hermes serve` / `hermes dashboard` to the gateway (`--apply` makes the move). `hermes dashboard` is deprecated.
+- `hermes cron`: `cancel`, `runs`, `incidents`, `notepad`, `doctor`; `run` runs the job immediately including its side effects; `resume` on a fired one-shot needs `--at` or `--run-now`.
+- `hermes kanban boards export|import`; `create --body-file`; new task verbs include `set-model`, `promote`, `attach`, `swarm`, `repair`.
+- `hermes skills`: `list-modified`, `diff`, `repair-official`, `trust` / `untrust`; `hermes curator`: `usage`, `purge`, `ledger`, `lock` / `unlock`, `list-unmanaged` / `adopt`.
+- `hermes sessions`: `export --format`, `prune` and `archive` filters, `pin` / `unpin`, `discard`, `adopt`, `import --from claude-code|codex`, `recover`, `set-journal-mode`, `clean-markers`.
+- `hermes webhook subscribe --cron-job` accepts `--batch-window` / `--batch-max` (default 20); `hermes webhook pending <name>` / `flush <name>`.
+- `hermes update` adds `--plan` and `--list-venv-holders` (Windows, read-only).
 
 ## Related
 

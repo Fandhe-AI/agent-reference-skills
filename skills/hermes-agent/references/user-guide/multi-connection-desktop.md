@@ -49,6 +49,11 @@ Fields: **Name** (required, unique case-insensitively, max 64 chars); Remote mac
 
 - Migration (v0.22 -> v0.23): connections are no longer lazy / connect-on-demand (v0.22.2) but always connected; the optional "Encrypt saved secrets with the OS keychain" setting no longer applies, since tokens moved from the app's user-data `connections.json` / `native-oauth-tokens.json` to plain-text 0600 files in the Hermes home (`gateway-connections.json`, `gateway-connection-tokens.json`); Desktop no longer pools per-profile backends with idle reaping.
 
+### v1.0.8 additions
+
+- **Settings → Machines** shows each machine's Hermes version, an **Update available** badge with its own **Update** button, **Updated by Hermes Cloud** for cloud machines and **Version unknown** when unreachable.
+- SSH connections open the tunnel and attach to the host's gateway at Desktop launch; other remote machines need the gateway Webapp already running behind HTTPS (Tailscale Serve or Cloudflare Tunnel).
+
 ## Related
 
 - [desktop.md](./desktop.md)

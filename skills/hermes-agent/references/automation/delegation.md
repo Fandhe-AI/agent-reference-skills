@@ -73,7 +73,7 @@ delegation:
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/user-guide/features/delegation (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/features/delegation (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 - Subagents know nothing: pass everything needed in `goal` / `context`. `context` and `goal` arrive as the subagent's first user message, context first, kept verbatim through context compression; its system prompt carries nothing task-specific, so subagents of one parent share an identical prompt prefix and can read each other's prompt cache. If the parent has a workspace, the child's system prompt embeds project context files (`.hermes.md` > AGENTS.md chain > CLAUDE.md > `.cursorrules`; SOUL.md excluded), each capped at `context_file_max_chars` or 20,000 characters when unset.
 - `output_schema`: child gets one bounded correction turn on validation failure; result gains `schema_valid` and, on failure, `schema_errors` / `schema_note` while keeping `status: completed` with the raw text in `summary`.
 - Blocked for leaf subagents: `delegate_task`, `clarify`, `memory`, `send_message`, `cronjob_manage` (named `cronjob` in v0.23.1). A child above the leaf depth keeps `delegate_task` when `max_spawn_depth` is 2 or more. Both roles keep `execute_code`.
@@ -110,6 +110,14 @@ delegation:
 ### Migration (v0.22 -> v0.23): cancellation wording
 
 - v0.22.2 listed Ctrl+C / Esc / the Stop button / an ACP cancel together with `/stop` as ending background children; v0.23.1 says those only end the turn and only `/stop` or session close/reset ends the children.
+
+### v1.0.8 additions
+
+- Named routes can set `instructions` (added to each child's system prompt) and `toolsets` (can only remove tools); if the route's provider has no sign-in, only its configured backups are tried.
+- `delegation.inherit_mcp_toolsets` (default `true`), `delegation.subagent_auto_approve` (default `false`; leave off for untrusted tasks), `delegation.max_summary_chars` (default 24,000; `0` removes the static cap).
+- `delegate_task` `continue` gives a finished child a follow-up; `stop` stops one child. Follow-up messages and Ctrl+C do not cancel a background batch; `/stop` or closing / resetting the session does.
+- Leaf subagents cannot call `delegate_task`, `clarify`, `memory`, `send_message`, `cronjob_manage`, `desktop_project`.
+- A failed child wakes an unattended parent at most three times in a row.
 
 ## Related
 

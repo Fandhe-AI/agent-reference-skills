@@ -295,6 +295,12 @@ The task runs `wscript.exe` on a generated `.vbs` launcher under `%USERPROFILE%\
 - Source: https://hermesagent.com/docs/user-guide/messaging (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 - v1.0.3 (system service owned by another account): when `hermes gateway` commands act on a system unit whose `User=` is not the invoking account, they skip some writes into that account's tree and print a note for each. `stop` writes no planned-stop marker (units installed by current Hermes write it themselves from the `ExecStop=` hook; `hermes gateway install --system --force` adds the hook to an older unit). `restart --all` writes no restart marker, so that gateway comes back without its online notice to home channels. A stale `gateway.pid` is left for the gateway to replace on start. If stopping such a unit fails or times out, `stop`, `stop --all` and `restart --all` exit with an error and leave the gateway to systemd; there is no safe manual stop from the command. The unit's account comes from `systemctl show` (`User=`, with drop-ins; empty means root). A `--system` install does not publish the launcher into a checkout that account can change: the note names the command that publishes it as that account (`sudo -u <user> -- <python> -I <checkout>/hermes_cli/_launchers.py <checkout>/.hermes/bin`), and the install stops when no launcher is there yet. An installed system unit without `User=` is refreshed as root's only when its `[Service]` section holds nothing but keys Hermes writes (with `PrivateUsers=` and `DynamicUser=` absent or set to a false value); any other key or value leaves the unit untouched and `install --system` exits 1, so follow the printed repair instructions (a forced reinstall needs the intended account and, for a non-default unit, the same service home).
 
+### v1.0.8 additions
+
+- `/platforms list|pause <name>|resume <name>`; missing platform dependencies install in the background at startup while other platforms connect.
+- Folded command forms need their own allow entry: `goal-add`, `model-runtime`, `status-egress`, `help-pages`.
+- `hermes gateway install` tries `loginctl enable-linger` without sudo first.
+
 ## Related
 
 - [Security](../security/security.md)

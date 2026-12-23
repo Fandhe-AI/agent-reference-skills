@@ -50,11 +50,19 @@ hermes chat --toolsets web,file,terminal
 - Honcho tools, Home Assistant tools (`ha_*`) and Spotify tools (`spotify_*`) are no longer built-in; they come from catalog plugins (`hermes plugins install honcho|homeassistant|spotify`).
 - The `desktop_ui` toolset also exposes the `data-tour` HTML attribute convention for stable tour targets; `gui_tour` and `show_tip` can be switched off with `display.in_app_tours` / `display.in_app_tips`.
 - Yuanbao tools (`yb_query_group_info`, `yb_query_group_members`, `yb_send_dm`, `yb_search_sticker`, `yb_send_sticker`, toolset `yuanbao`) are no longer built-in; they come from the `yuanbao` Hermes Labs plugin (`hermes plugins install yuanbao`).
-- Source: https://hermesagent.com/docs/reference/tools-reference (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/reference/tools-reference (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)
 
 Migration (v0.22 -> v0.23): the per-action browser tools listed in v0.22 (`browser_back`, `browser_click`, `browser_console`, `browser_get_images`, `browser_navigate`, `browser_press`, `browser_scroll`, `browser_snapshot`, `browser_type`, `browser_vision`) are no longer in the tools reference; the `browser` toolset is `browser_exec`, `browser_cdp`, `browser_dialog` and `browser_vault`, and disabling the toolset turns browsing off. The registry count is about 85 (was about 100).
+
+### v1.0.8 additions
+
+- A2A tools: `a2a_discover`, `a2a_list`, `a2a_history`, `a2a_call`, `a2a_orchestrate` (send only what you intend to share with the peers).
+- `manage_connections` covers hosted connector accounts and plain MCP servers.
+- `delegate_task` actions: `spawn` (default), `list`, `steer`, `stop`, `continue`; `kanban_schedule` parks a task until a deadline or unblock.
+- `mobile_device` toolset (Hermes Mobile plugin): paired-phone tools for calendar, reminders, health, location, contacts and alarms; every agent starts with no device access and each capability is granted per agent. Requests are asynchronous and expire after five minutes.
+- `setup_beat` (desktop onboarding only). `video_generate` also accepts an end frame, camera motion and reference images / video / audio on models that support them.
 
 ## Related
 
