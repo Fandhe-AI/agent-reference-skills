@@ -81,7 +81,7 @@ Adapted (not in the official docs): the schedule uses `pattern` instead of `ever
 await myQueue.upsertJobScheduler(
   'immediate-job',
   {
-    pattern: '0 0 1 * *', // 毎月1日の0時
+    pattern: '0 0 0 1 * *', // 毎月1日の0時0分0秒（先頭の秒は省略可）
     immediately: true, // execute the first one immediately
   },
   {
