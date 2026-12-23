@@ -54,13 +54,13 @@ resetField("firstName", { defaultValue: "New" })
 | `options.keepError` | `boolean` | When `true`, field error is retained. |
 | `options.keepDirty` | `boolean` | When `true`, `dirtyFields` is retained. |
 | `options.keepTouched` | `boolean` | When `true`, `touchedFields` state is unchanged. |
-| `options.defaultValue` | `unknown` | When not provided, the field reverts to its defaultValue. When provided, the field is updated with the supplied value and its `defaultValue` is updated to it. Only non-`undefined` values are supported. |
+| `options.defaultValue` | `unknown` | If omitted, reset the field to its current default value. If provided, set the field to this value and update its default value as well. The value cannot be `undefined`. |
 
 ## Notes
 
 - With default options, `isValid` is reevaluated unless `keepError: true` is passed, and `isDirty` is reevaluated unless `keepDirty: true` is passed.
-- The name must match a registered field name: `resetField("test")` after `register("test")` works; `resetField("non-existent-name")` fails because the input is not found.
-- Source: https://react-hook-form.com/docs/useform/resetfield (documentation master c0511c9, fetched 2026-11-14)
+- `name` must match a registered field name: `resetField("test")` after `register("test")` works; `resetField("non-existent-name")` fails because the input is not found.
+- Source: https://react-hook-form.com/docs/useform/resetfield (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Tips
 
