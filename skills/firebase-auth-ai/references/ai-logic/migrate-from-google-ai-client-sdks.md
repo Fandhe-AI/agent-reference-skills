@@ -4,11 +4,11 @@ source: https://firebase.google.com/docs/ai-logic/migrate-from-google-ai-client-
 
 # Migrate from the Google AI client SDKs
 
-Move from the deprecated Google AI client SDKs (for web, `@google/generative-ai`) to the Firebase AI Logic SDKs, which give access to the Gemini Developer API with App Check protection, and keep the Gemini API key on the server.
+Move from the deprecated Google AI client SDKs (for web, `@google/generative-ai`) to the Firebase AI Logic SDKs, which give access to the Gemini Developer API with App Check protection, and need no Gemini API key in your app.
 
 ## Signature / Usage
 
-1. **Set up Firebase**: in the console, open **AI Services** > **AI Logic** > **Get started** and select the **Gemini Developer API**. **Do not add the new Gemini API key to your app's codebase.**
+1. **Set up Firebase**: in the console, open **AI Services** > **AI Logic** > **Get started** and select the **Gemini Developer API**. You do not need a Gemini API key; **do not add one to your app's codebase** (see Notes).
 2. **Add the SDK**.
 
 ```bash
@@ -81,6 +81,7 @@ const model = getGenerativeModel(ai, { model: "gemini-4-hydrogen" });
 
 - Source: https://firebase.google.com/docs/ai-logic/migrate-from-google-ai-client-sdks (retrieved 2026-12-23)
 - Adapted: the official snippet also imports `initializeAppCheck` and `DebugProvider` from `firebase/app-check` but uses neither, and `@firebase/app-check` 0.14.0 exports no `DebugProvider`. Set up App Check as described in [Protect AI Logic with App Check](./app-check.md). For local development, set `self.FIREBASE_APPCHECK_DEBUG_TOKEN` in a debug build as described in [Web debug provider](../app-check/web-debug-provider.md). Do not commit the debug token to a public repository, and do not ship the debug token or the debug build in production.
+- Corrected: the migration page still describes a Gemini API key that is created in your project and kept on the server. The official [FAQ](./faq-and-troubleshooting-2.md#how-to-migrate-a-gemini-api-key-to-an-auth-key) says that Firebase stopped creating these standard keys after late July 2026 and authorizes requests with a Google-managed service account. A project set up earlier can still contain the auto-created key.
 - Corrected: the migration page says that the SDKs do not support code execution and that Search Grounding is not yet supported on the web. Both statements are outdated: the official [code execution](https://firebase.google.com/docs/ai-logic/code-execution) and [Grounding with Google Search](https://firebase.google.com/docs/ai-logic/grounding-google-search) pages have web examples, and `@firebase/ai` 3.2.0 (`firebase` 13.5.1) exports `CodeExecutionTool` and `GoogleSearchTool` as members of `Tool`.
 - Integrate [App Check](./app-check.md) as soon as you start developing seriously.
 - If you use a "Vertex AI in Firebase" SDK instead, see [migrating from the GA version](./migrate-to-latest-sdk.md) or [from the preview version](https://firebase.google.com/docs/ai-logic/migrate-from-preview).
