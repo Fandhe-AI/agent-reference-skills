@@ -28,7 +28,7 @@ The following table summarizes resource attribute support by AWS SAM, subject to
 There are a number of exceptions to the resource attribute rules described previously:
 - For `AWS::Lambda::LayerVersion`, the AWS SAM-only custom field `RetentionPolicy` sets the `DeletionPolicy` for the generated CloudFormation resources. This has a higher precedence than `DeletionPolicy` itself. If neither is set, then by default `DeletionPolicy` is set to `Retain`.
 - For `AWS::Lambda::Version`, if `DeletionPolicy` is not specified, the default is `Retain`.
-- For the scenario where `DeploymentPreferences` is specified for a serverless function, resource attributes are not copied to the following generated CloudFormation resources:
+- For the scenario where `DeploymentPreference` is specified for a serverless function, resource attributes are not copied to the following generated CloudFormation resources:
   - `AWS::CodeDeploy::Application`
   - `AWS::CodeDeploy::DeploymentGroup`
   - The `AWS::IAM::Role` named `CodeDeployServiceRole` that is created for this scenario
@@ -65,6 +65,7 @@ Resources:
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-resource-attributes.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-resource-attributes.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/building-layers.html (retrieved 2026-12-24): it uses the `Metadata` resource attribute, one of the attributes in the table.
 - The spaces inside the bold markers in the table, as the Markdown twin writes them, were removed so that the names render in bold.
+- Corrected from the official docs: the source says "For the scenario where `DeploymentPreferences` is specified for a serverless function"; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html (retrieved 2026-12-24) shows that the property of `AWS::Serverless::Function` is `DeploymentPreference`.
 
 ## Related
 

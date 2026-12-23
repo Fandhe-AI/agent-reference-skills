@@ -77,7 +77,7 @@ The following scenarios generate CloudFormation resources based on event sources
 
 #### An Api event source is specified
 
-When the `Event` property of an `AWS::Serverless::Function` is set to `Api`, but the `RestApiId` property is *not* specified, AWS SAM generates the `AWS::ApiGateway::RestApi` CloudFormation resource.
+When the `Events.<event‑LogicalId>.Type` property of an `AWS::Serverless::Function` is set to `Api`, but the `RestApiId` property is *not* specified, AWS SAM generates the `AWS::ApiGateway::RestApi` CloudFormation resource.
 
 | CloudFormation resource | LogicalId | Referenceable property |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ When the `Event` property of an `AWS::Serverless::Function` is set to `Api`, but
 
 #### An HttpApi event source is specified
 
-When the `Event` property of an `AWS::Serverless::Function` is set to `HttpApi`, but the `ApiId` property is *not* specified, AWS SAM generates the `AWS::ApiGatewayV2::Api` CloudFormation resource.
+When the `Events.<event‑LogicalId>.Type` property of an `AWS::Serverless::Function` is set to `HttpApi`, but the `ApiId` property is *not* specified, AWS SAM generates the `AWS::ApiGatewayV2::Api` CloudFormation resource.
 
 | CloudFormation resource | LogicalId | Referenceable property |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ When the `Event` property of an `AWS::Serverless::Function` is set to `HttpApi`,
 
 #### A streaming event source is specified
 
-When the `Event` property of an `AWS::Serverless::Function` is set to one of the streaming types, AWS SAM generates the `AWS::Lambda::EventSourceMapping` CloudFormation resource. This applies to the following types: `DynamoDB`, `Kinesis`, `MQ`, `MSK`, and `SQS`.
+When the `Events.<event‑LogicalId>.Type` property of an `AWS::Serverless::Function` is set to one of the streaming types, AWS SAM generates the `AWS::Lambda::EventSourceMapping` CloudFormation resource. This applies to the following types: `DynamoDB`, `Kinesis`, `MQ`, `MSK`, and `SQS`.
 
 | CloudFormation resource | LogicalId | Referenceable property |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ When the `Event` property of an `AWS::Serverless::Function` is set to one of the
 
 #### An event bridge (or event bus) event source is specified
 
-When the `Event` property of an `AWS::Serverless::Function` is set to one of the event bridge (or event bus) types, AWS SAM generates the `AWS::Events::Rule` CloudFormation resource. This applies to the following types: `EventBridgeRule`, `Schedule`, and `CloudWatchEvents`.
+When the `Events.<event‑LogicalId>.Type` property of an `AWS::Serverless::Function` is set to one of the event bridge (or event bus) types, AWS SAM generates the `AWS::Events::Rule` CloudFormation resource. This applies to the following types: `EventBridgeRule`, `Schedule`, and `CloudWatchEvent`.
 
 | CloudFormation resource | LogicalId | Referenceable property |
 | --- | --- | --- |
@@ -109,7 +109,7 @@ When the `Event` property of an `AWS::Serverless::Function` is set to one of the
 
 #### An IotRule event source is specified
 
-When the `Event` property of an `AWS::Serverless::Function` is set to IoTRule, AWS SAM generates the `AWS::IoT::TopicRule` CloudFormation resource.
+When the `Events.<event‑LogicalId>.Type` property of an `AWS::Serverless::Function` is set to IoTRule, AWS SAM generates the `AWS::IoT::TopicRule` CloudFormation resource.
 
 | CloudFormation resource | LogicalId | Referenceable property |
 | --- | --- | --- |
@@ -163,6 +163,8 @@ Events:
 - Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-api.html (retrieved 2026-12-24): it declares an `Api` event source, one of the scenarios on this page.
 - Omitted: the Topics link list (page navigation).
 - The `{{...}}` values in the text and tables are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values.
+- Corrected from the official docs: the source says "When the `Event` property of an `AWS::Serverless::Function` is set to ..."; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html and https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-eventsource.html (retrieved 2026-12-24) show that the resource has an `Events` property and that each event source in it declares its event type in `Type`.
+- Corrected from the official docs: the source says "This applies to the following types: `EventBridgeRule`, `Schedule`, and `CloudWatchEvents`."; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-eventsource.html (retrieved 2026-12-24) lists `CloudWatchEvent` (singular) among the valid values of `Type`.
 
 ## Related
 
