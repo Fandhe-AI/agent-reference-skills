@@ -137,7 +137,7 @@ skills/gcp-cli/
 
 - 取得日: 2026-11-14 / 2026-12-01（gcloud 593.0.0）、2026-12-23（gcloud 596.0.1。版は各ページの Notes）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/commands/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help は取得 2026-11-14、596.0.1 の help は取得 2026-12-01 / 2026-12-23。Discovery の版は各ページの Notes）。`install-setup` `config-auth` `cloud-shell` `shell-tutorials` は公式ガイド由来の手書き
+- `references/commands/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help は取得 2026-11-14 / 2026-12-01、596.0.1 の help は取得 2026-12-23。Discovery の版は各ページの Notes）。`install-setup` `config-auth` `cloud-shell` `shell-tutorials` は公式ガイド由来の手書き
 - alpha / beta トラックのコマンドは NAME + SYNOPSIS のみ（フラグ全文は GA のみ）
 - 変更ログ（gcloud release notes）は未収録
 - `shell-tutorials/` は Cloud Shell チュートリアル作成ページと DeployStack ページを収録（DeployStack はソリューション集の概要）
