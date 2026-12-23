@@ -45,6 +45,8 @@ npx playwright install chromium
 npx playwright install firefox webkit
 ```
 
+Linux arm64 でも `npx playwright install chrome` で Google Chrome をインストールできる（v1.66）。出典: release-notes-js.md（v1.66.1）。
+
 ## OS 依存パッケージを含むブラウザのインストール
 
 ```sh

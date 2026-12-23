@@ -31,9 +31,13 @@ playwright-cli attach tw-87b59e
 
 # セッションを指定してステップ実行
 playwright-cli --session tw-87b59e step-over
+
+# 指定位置まで実行／テストを再開
+playwright-cli pause-at <file>:<line>
+playwright-cli resume
 ```
 
-`--debug [mode]` の mode は "inspector"（既定）または "cli"。"cli" は CLI 経由でのアタッチとデバッグを可能にする（test-cli-js.md）。`playwright-cli attach` の流れはリリースノート v1.59（release-notes-js.md「CLI debugger for agents」）にのみ記載。`playwright-cli` のインストールは `mcp-cli.md` を参照。
+`--debug [mode]` の mode は "inspector"（既定）または "cli"。"cli" は CLI 経由でのアタッチとデバッグを可能にする（test-cli-js.md）。`--debug=cli` から `attach` / `pause-at` / `step-over` / `resume` への流れは getting-started-cli.md（v1.66.1）の「Debugging tests」に記載。`playwright-cli` のインストールは `mcp-cli.md` を参照。
 
 ## UI モードでのデバッグ
 

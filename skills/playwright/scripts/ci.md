@@ -20,12 +20,12 @@ npx playwright test
 ## Docker イメージでの実行
 
 ```sh
-docker run -it --rm --ipc=host mcr.microsoft.com/playwright:v1.65.1-noble /bin/bash
+docker run -it --rm --ipc=host mcr.microsoft.com/playwright:v1.66.1-noble /bin/bash
 ```
 
 > **警告**: `--ipc=host` は必須。省略すると Chromium が共有メモリ不足でクラッシュする場合がある。
 
-公式 docker.md の公開タグ: `:v<version>` / `:v<version>-noble`（Ubuntu 24.04）、`:v<version>-jammy`（Ubuntu 22.04）、`:v<version>-resolute`（Ubuntu 26.04）。プロジェクトの Playwright バージョンとイメージのバージョンを一致させる（不一致だとブラウザ実行ファイルを見つけられない）。
+公開タグ: `:v<version>-noble`（Ubuntu 24.04）、`:v<version>-jammy`（Ubuntu 22.04）、`:v<version>-resolute`（Ubuntu 26.04）。接尾辞なしの `:v<version>` は、公式 docker.md では 24.04 と記載されるが v1.66.1 の公開スクリプトと MCR の実体は 26.04（`references/getting-started/ci.md` の Notes）。接尾辞つきのタグを指定する。プロジェクトの Playwright バージョンとイメージのバージョンを一致させる（不一致だとブラウザ実行ファイルを見つけられない）。
 
 ## Docker でのセキュア実行（信頼できないコンテンツ）
 
@@ -33,7 +33,7 @@ docker run -it --rm --ipc=host mcr.microsoft.com/playwright:v1.65.1-noble /bin/b
 docker run -it --rm --ipc=host \
   --user pwuser \
   --security-opt seccomp=seccomp_profile.json \
-  mcr.microsoft.com/playwright:v1.65.1-noble /bin/bash
+  mcr.microsoft.com/playwright:v1.66.1-noble /bin/bash
 ```
 
 > **警告**: 信頼できないサイトのスクレイピングやテストを行う場合は必ずセキュリティ制限を付与する。
@@ -43,9 +43,11 @@ docker run -it --rm --ipc=host \
 ```sh
 docker run -p 3000:3000 --rm --init -it \
   --workdir /home/pwuser --user pwuser \
-  mcr.microsoft.com/playwright:v1.65.1-noble \
-  /bin/sh -c "npx -y playwright@1.65.1 run-server --port 3000 --host 0.0.0.0"
+  mcr.microsoft.com/playwright:v1.66.1-noble \
+  /bin/sh -c "npx -y playwright@1.66.1 run-server --port 3000 --host 0.0.0.0"
 ```
+
+> **警告**: Playwright Server に認証は無い。ポートへ到達できる相手はブラウザを完全に操作できる。同一ホストから使う場合は `-p 127.0.0.1:3000:3000` で公開し、それ以外はファイアウォール・プライベートネットワーク・認証プロキシで制限する。他のローカルユーザーにも接続させない場合は `--path /<secret>` を併用する（公式 docker.md v1.66.1）。
 
 ## リモートサーバーへの接続
 
