@@ -17,6 +17,16 @@ Issue の CRUD 操作を行うエンドポイント。PR も Issue として扱�
 
 ## パラメータ
 
+### 作成・更新の status（public preview）
+
+| パラメータ | 型 | 説明 |
+|---|---|---|
+| `status` | string | 作成時: `Draft`, `Backlog`, `Todo`, `In progress`, `In review`（省略時は `Backlog`。権限が無い場合は無視されて `Backlog`）。更新時は `Done`, `Not planned`, `Duplicate` も指定でき、必要に応じて `state` / `state_reason` も更新される。issue status が使えないリポジトリでは無視される |
+| `duplicate_issue_id` | integer | 重複元 Issue の ID。`status: Duplicate` への変更では必須。`state_reason: duplicate` でも使う |
+| `issue_field_values` | array | 作成時に issue field の値を設定（`field_id` と `value`。multi-select は option 名の配列）。issue field が無効な場合は黙って破棄される |
+
+一覧の `issue_field_values` クエリは `field_slug:value` のカンマ区切り（例: `priority:Urgent,severity:High`）で、すべてに一致する Issue を返す。個人所有と Organization 所有の両方のリポジトリに対応する。
+
 ### 一覧取得パラメータ
 
 | パラメータ | 型 | 説明 |

@@ -24,6 +24,10 @@
 | `resolution` | string | `state` が `resolved` の場合必須。`false_positive`, `wont_fix`, `revoked`, `used_in_tests`, `null` |
 | `validity` | string | `active`, `inactive`, `unknown`（`null` でオーバーライド解除） |
 
+### 一覧のフィルタ
+
+`GET .../secret-scanning/alerts` の `resolution` クエリはカンマ区切りで、`false_positive`, `wont_fix`, `revoked`, `used_in_tests`, `pattern_edited`, `pattern_deleted`, `hidden_by_config` を指定できる。無効な state / sort / cursor は `400`、無効なフィルタや未対応の組み合わせは `422`。
+
 ### push protection バイパス作成パラメータ
 
 | パラメータ | 型 | 説明 |
@@ -32,6 +36,7 @@
 
 ## Notes
 
+- GitHub Actions のワークフローログから検出したアラートは、アラート一覧の `location:actions-logs` で絞り込める（2026-12-08 の changelog）
 - classic PAT は `repo` スコープまたは `security_events` スコープ（public リポジトリのみなら `public_repo` スコープでも可）が必要。push protection バイパス作成のみ `repo` スコープが必須
 - push protection のパターン設定自体は別エンドポイント（`/orgs/{org}/secret-scanning/pattern-configurations`）で管理する
 

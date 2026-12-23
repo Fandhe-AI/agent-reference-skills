@@ -23,6 +23,7 @@ Enterprise・Organization・リポジトリ単位で Dependabot の脆弱性ア�
 
 ## Notes
 
+- アラート更新（PATCH）は `503` を返すことがある
 - classic PAT は Organization/リポジトリ単位のアラートに `security_events` スコープが必要（public リポジトリのみなら `public_repo` スコープでも可）。Enterprise 単位のアラートは `repo` または `security_events` スコープ
 
 ## Related

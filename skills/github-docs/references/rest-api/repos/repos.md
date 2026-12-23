@@ -76,6 +76,9 @@ curl -X POST \
 | `allow_rebase_merge` | boolean | - | `true` | リベースマージを許可するか |
 | `delete_branch_on_merge` | boolean | - | `false` | マージ後にブランチを自動削除するか |
 | `custom_properties` | object | - | - | 組織が定義したカスタムプロパティ（キーと値のペア） |
+| `hash_algorithm` | string | - | - | `sha1` / `sha256`（作成後は変更不可。`sha256` は public preview で Git 2.30 以降が必要） |
+
+`POST .../transfer`（新しいオーナーの承認が不要な場合）と `POST .../generate` も `custom_properties` を受け付ける。`generate` では Organization 所有のリポジトリのみ対応し、user が owner の場合は `422`。
 
 ## リポジトリ一覧の取得
 

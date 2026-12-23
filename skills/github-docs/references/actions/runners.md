@@ -169,7 +169,7 @@ runs-on: [self-hosted, linux, x64, gpu]
 
 ### ソフトウェア更新の期限
 
-自動更新を無効にした場合、新しいバージョン（major / minor / patch）が利用可能になってから 63 日以内に更新しないと、ジョブが割り当てられなくなる。重要なセキュリティ更新が必要な場合は、更新するまで割り当てられない。期限は REST API の runner version end-of-life schedule で確認できる（[self-hosted-runners.md](../rest-api/actions/self-hosted-runners.md)）。
+自動更新を無効にした場合、新しいバージョン（major / minor / patch）が利用可能になってから 63 日以内に更新しないと、ジョブが割り当てられなくなる。重要なセキュリティ更新が必要な場合は、更新するまで割り当てられない。期限は REST API の `GET /repos/{owner}/{repo}/actions/runners/deprecations/{version}`（organization は `/orgs/{org}/...`）で確認できる。
 
 ### セキュリティ上の注意
 

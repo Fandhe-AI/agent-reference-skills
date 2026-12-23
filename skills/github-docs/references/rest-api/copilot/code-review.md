@@ -18,6 +18,7 @@ Endpoints to read and update Copilot code review policy, runner configuration an
 | PATCH | `/orgs/{org}/copilot/code-review/settings` | Update organization settings |
 | GET | `/repos/{owner}/{repo}/copilot/code-review/settings` | Get repository settings |
 | PATCH | `/repos/{owner}/{repo}/copilot/code-review/settings` | Update repository settings |
+| POST | `/repos/{owner}/{repo}/pulls/{pull_number}/copilot-code-review` | Request a Copilot code review for a pull request (optional body `review_effort`) |
 
 Send `X-GitHub-Api-Version: 2026-03-10` (the official curl examples omit this header).
 
@@ -52,8 +53,10 @@ curl -L \
 - A `labeled` runner requires at least one label in `runner_labels` or a `runner_group_name`; a `standard` runner accepts neither
 - Repository settings do not enable Copilot code review, and can be stored while an enterprise or organization policy disables it
 - Organization settings PATCH fails with `409` and code `SETTING_NOT_EDITABLE` when the organization cannot change a submitted setting. The whole request is validated before any change, so invalid input changes nothing
+- Requesting a review: `201` created; `409` a request is already pending; `422` with `failure_reason` when the actor or repository is not eligible, quota is exhausted, the licensing organization is unavailable, or the effort is invalid; `403` / `429` / `503` also occur. Existing human and team review requests are not changed
 - For cloud agent configuration see `coding-agent-management.md`; for usage reports see `usage-metrics.md`
 - Source: https://docs.github.com/en/rest/copilot/copilot-code-review (Article Body API, fetched 2026-11-14)
+- Source for the pull request review request: https://docs.github.com/en/rest/pulls/copilot-code-review (fetched 2026-12-24)
 
 ## Related
 

@@ -19,6 +19,7 @@
 
 ## Notes
 
+- `GET /notifications` と `GET /repos/{owner}/{repo}/notifications` は `is_done` クエリで完了状態を絞り込める（`true` は完了のみ、`false` は除外、省略時は絞り込まない）。完了通知は `all=true&is_done=true`。`all` が省略または `false` のとき `is_done=true` は何も返さない
 - classic PAT は `notifications` または `repo` スコープが必要。Issue・コミット関連の情報を取得する場合は `repo` スコープが必要
 
 ## Related
