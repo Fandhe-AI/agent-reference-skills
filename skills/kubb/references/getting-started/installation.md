@@ -69,6 +69,7 @@ Find extensions on the [registry](https://kubb.dev/extensions). `kubb update` mo
 
 ## Notes
 
+- Source inconsistency: the official 5.42.0 installation page still says `kubb update` regenerates. The changelog (5.41.6, #5010) and `packages/cli/src/runners/update/run.ts` show it does not; run `kubb generate` afterward.
 - Partial update (5.40 → 5.42, retrieved 2026-12-23): only the parts named here follow kubb@5.42.0; the rest of the page is as retrieved at the version in its Source line. Migration: `kubb search` / `kubb list` were removed (5.41.7, #5030) and `kubb update` no longer regenerates (5.41.6, #5010).
 - Source: https://kubb.dev/docs/5.x/introduction/installation (kubb@5.40.0 docs/5.x/introduction/installation.md, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): the official path moved from `how-to/installation` to `introduction/installation`. The description of `kubb init` adding the `generate` script, the addition of `kubb search` (5.34.0, #4912), and installation of `runtimeDependencies` (5.33.0, #4902) are reflected.

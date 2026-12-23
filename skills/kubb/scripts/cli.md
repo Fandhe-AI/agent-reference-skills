@@ -73,7 +73,7 @@ CI 向けの build と push（`KUBB_TOKEN` はシークレットから渡し、�
 
 ```sh
 kubb studio build --json
-kubb studio push ./openapi.yaml --runner "${KUBB_RUNNER}"
+kubb studio push ./openapi.yaml --runner "${KUBB_RUNNER_ID}"
 ```
 
 ## 削除されたコマンド
