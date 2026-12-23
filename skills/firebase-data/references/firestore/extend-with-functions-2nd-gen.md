@@ -173,6 +173,8 @@ exports.syncUser = onDocumentWrittenWithAuthContext("users/{userId}", (event) =>
 
 Use the Admin SDK for other documents:
 
+Adapted (not in the official docs): the first block is an excerpt of the official one; its two `writetofirestore` definitions are not part of it.
+
 ```javascript
 const { initializeApp } = require('firebase-admin/app');
 const { getFirestore, Timestamp, FieldValue } = require('firebase-admin/firestore');
@@ -205,6 +207,7 @@ Adapted (not in the official docs): `return` is added before the write to `some/
 
 - Adapted: `data` on a `DocumentSnapshot` is a method, so `after.data.get(...)` fails; `after.get(fieldPath)` is the accessor.
 - Adapted: the Admin SDK write example returns the promise from `set()`. A function keeps running until the returned promise settles; without `return` the write may not complete. See https://firebase.google.com/docs/functions/terminate-functions.
+- Adapted: of the two `writetofirestore` definitions in the official block, the `"some/doc"` one (`set({ ... })`) is omitted and the `'users/{userId}'` one is shown separately.
 - Adapted: the authentication context example is trimmed. The official code writes through `data.after.ref` (where `data` is the plain object from `snapshot.data()`) and uses the optional `authId` without a check.
 - `event.data.before` / `event.data.after` give the state before / after. A path must point to a document; a wildcard does not fire for changes in subcollections.
 - **Writing to the triggering document risks an infinite loop**; exit early when nothing changes.

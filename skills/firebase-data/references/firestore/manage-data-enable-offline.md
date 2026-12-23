@@ -36,11 +36,13 @@ initializeFirestore(app,
 
 Change the cache size threshold, or disable cleanup:
 
+Adapted (not in the official docs): the top-level `cacheSizeBytes` is moved into `persistentLocalCache()`, which also enables IndexedDB persistence.
+
 ```javascript
-import { initializeFirestore, CACHE_SIZE_UNLIMITED } from "firebase/firestore";
+import { initializeFirestore, persistentLocalCache, CACHE_SIZE_UNLIMITED } from "firebase/firestore";
 
 const firestoreDb = initializeFirestore(app, {
-  cacheSizeBytes: CACHE_SIZE_UNLIMITED
+  localCache: persistentLocalCache({ cacheSizeBytes: CACHE_SIZE_UNLIMITED })
 });
 ```
 
@@ -98,6 +100,7 @@ await enableNetwork(db);
 - Offline persistence exists only for Android, Apple and web; server client libraries do not support it, and pipeline operations do not either.
 - Offline queries scan the whole local collection by default. With persistent cache, automatic local index creation can be enabled (it must be enabled on every app start); the SDK also provides index deletion.
 - The official text says to call `enablePersistence` on web, while its code configures `localCache` with `persistentLocalCache()`. In `@firebase/firestore` 4.21.0 (`firebase` 13.5.1) `enableIndexedDbPersistence()` is deprecated in favor of `localCache`.
+- Adapted: the official example passes only the top-level `cacheSizeBytes`. Without `localCache` the default is the memory cache, and in `@firebase/firestore` 4.21.0 the default memory provider does not receive that value; only the deprecated `enableIndexedDbPersistence()` and `enableMultiTabIndexedDbPersistence()` read it.
 - Passing both the top-level `cacheSizeBytes` and `localCache` to `initializeFirestore` throws at initialization (per the 4.21.0 type definitions).
 - Source: https://firebase.google.com/docs/firestore/manage-data/enable-offline (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

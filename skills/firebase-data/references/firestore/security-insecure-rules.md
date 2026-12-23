@@ -179,11 +179,10 @@ service cloud.firestore {
 ## Notes
 
 - Adapted: `allow read: true;` lacks `if`; the documented form is `allow <methods> : if <condition>`.
-- Adapted: `request.auth.email` / `email_verified` are not request fields; they are claims under `request.auth.token`.
+- Adapted: `request.auth.email` / `email_verified` are not request fields; they are claims under `request.auth.token` (Rules reference for `rules.firestore.Request`).
 - Adapted: the Rules reference for `rules.String` lists no `endsWith` method; `matches()` tests the whole string against an RE2 expression.
 - **The Admin SDKs and Cloud Functions bypass Security Rules** and can still access the database when rules deny clients.
 - Confirm that you really want every signed-in user to have access whenever a rule only checks `request.auth != null`.
-- The `allow` syntax is `allow <methods> : if <condition>`; `request.auth.token` holds `email` and `email_verified` (Rules reference for `rules.firestore.Request`).
 - Several official examples omit the trailing `;` after `allow` statements; they are kept as published.
 - Rules conditions, query rules and IAM for server access are covered by the `gcp-databases-nosql` skill; see also the official [rules conditions](https://firebase.google.com/docs/firestore/security/rules-conditions) page.
 - Source: https://firebase.google.com/docs/firestore/security/insecure-rules (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

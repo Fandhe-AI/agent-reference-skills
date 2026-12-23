@@ -76,6 +76,7 @@ firebase firestore:delete  --database=DATABASE_ID PATH
 - The Node.js snippet is simplified and omits error handling, security and performance optimizations.
 - Many recent deletes can impact latency.
 - CLI deletes incur read and delete costs.
+- The CLI command as published fails for a collection path without `-r` / `--recursive` or `--shallow`, and rejects a document that has children without one of them (`firebase-tools` 16.0.1, `lib/firestore/delete.js`). `-r` deletes all documents and subcollections at and under the path; `--shallow` deletes only documents at that level, so subcollections remain. The two flags cannot be combined.
 - For server-side bulk delete and operations, see the `gcp-databases-nosql` skill.
 - Source: https://firebase.google.com/docs/firestore/manage-data/delete-data (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
