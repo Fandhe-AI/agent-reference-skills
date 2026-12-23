@@ -138,7 +138,7 @@ skills/gcp-media-apis/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions。各 IAM ページの Notes に記載）
+- 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-23（IAM roles-permissions。各 IAM ページの Notes に記載）
 - gcloud は 593.0.0 の help（`transcoder` は GA、`media` は `gcloud alpha media` のみ）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`。`transcoder` v1）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - 状態（2026-11-28 確認）: Live Stream API・Video Stitcher API は製品全体の廃止告知なし（Live Stream API の release notes に廃止の項目なし、Video Stitcher API は現行の Services Summary に掲載）。Media Asset は状態未確認（docs が 404、Services Summary に無く、告知も見つからない）。ページの preview / Pre-GA の表記は原文のまま
