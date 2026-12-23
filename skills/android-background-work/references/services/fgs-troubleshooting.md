@@ -20,6 +20,7 @@ Fatal Exception: android.app.RemoteServiceException: "A foreground service of
 - Before debugging further, check [Changes to foreground services](./fgs-changes.md) for a behavior change matching the app's target SDK version or the platform release being tested against — this is the first thing to check when previously working code starts failing.
 - Diagnostic tools: Logcat for the exact exception message, Android Studio stack traces, and ANR reports for `RemoteServiceException` traces.
 - Source: https://developer.android.com/develop/background-work/services/fgs/troubleshooting (fetched 2026-12-23)
+- Source: https://developer.android.com/develop/background-work/services/fgs/service-types (fetched 2026-12-23)
 
 ## Related
 
