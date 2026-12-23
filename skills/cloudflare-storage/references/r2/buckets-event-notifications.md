@@ -61,9 +61,20 @@ cf r2 buckets event-notifications get <QUEUE_ID> --bucket-name <BUCKET_NAME>
 cf r2 buckets event-notifications delete <QUEUE_ID> --bucket-name <BUCKET_NAME> --rule-ids <RULE_ID>
 ```
 
-To filter by `prefix` or `suffix`, include those fields in each rule object (or pass the contents of a JSON file with `--rules "$(cat rules.json)"`):
+To filter by `prefix` or `suffix`, choose one of these examples or pass the contents of a JSON file with `--rules "$(cat rules.json)"`:
 
 ```sh
+# Filter using prefix
+cf r2 buckets event-notifications create <QUEUE_ID> \
+  --bucket-name <BUCKET_NAME> \
+  --rules '[{"actions":["PutObject","CopyObject","CompleteMultipartUpload"],"prefix":"<PREFIX_VALUE>"}]'
+
+# Filter using suffix
+cf r2 buckets event-notifications create <QUEUE_ID> \
+  --bucket-name <BUCKET_NAME> \
+  --rules '[{"actions":["PutObject","CopyObject","CompleteMultipartUpload"],"suffix":"<SUFFIX_VALUE>"}]'
+
+# Filter using both prefix and suffix
 cf r2 buckets event-notifications create <QUEUE_ID> \
   --bucket-name <BUCKET_NAME> \
   --rules '[{"actions":["PutObject","CopyObject","CompleteMultipartUpload"],"prefix":"<PREFIX_VALUE>","suffix":"<SUFFIX_VALUE>"}]'
