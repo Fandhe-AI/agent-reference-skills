@@ -1,6 +1,6 @@
 # FeedManager
 
-Sealed class providing methods for querying enabled feed providers and setting custom query-string parameters from within a feed provider.
+Sealed class providing methods for querying enabled feed providers, setting custom query-string parameters, and requesting or removing announcements from within a feed provider.
 
 ## Signature / Usage
 
@@ -34,7 +34,7 @@ manager.SetCustomQueryParameters(updateOptions);
 
 - Package: `Microsoft.Windows.Widgets.Feeds.Providers`.
 - Call `SetCustomQueryParameters` both from `IFeedProvider.OnFeedProviderEnabled` (initial registration) and from `IFeedProvider.OnCustomQueryParametersRequested` (refresh, e.g. after a failed content fetch).
-- Parallel to `WidgetManager` on the widget-provider side, but scoped to feed enablement/query-parameter operations rather than widget content updates.
+- Parallel to `WidgetManager` on the widget-provider side, but scoped to feed enablement, query-parameter, and announcement operations rather than widget content updates.
 - Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.widgets.feeds.providers.feedmanager (winapps-winrt-api commit a554305; fetched 2026-12-23)
 
 ## Related

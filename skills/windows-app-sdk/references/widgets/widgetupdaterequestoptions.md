@@ -24,8 +24,8 @@ WidgetManager.GetDefault().UpdateWidget(updateOptions);
 | `WidgetId` | `String` | The ID of the widget to be updated (read-only, set via constructor). |
 | `CustomState` | `String` | Custom state string for the widget. |
 | `Data` | `String` | Adaptive Card data template for the widget. |
-| `IsPlaceholderContent` | `Boolean` | Whether the content of the update is placeholder content (Windows App SDK 1.6.6+). |
-| `Rank` | `Int32` | Rank of the widget relative to other widgets from the same package identity. |
+| `IsPlaceholderContent` | `Boolean?` | Whether the content of the update is placeholder content (Windows App SDK 1.6.6+). |
+| `Rank` | `Int32?` | Rank of the widget relative to other widgets from the same package identity. |
 | `Template` | `String` | Adaptive Card visual template for the widget. |
 | `UnsetValue` | (sentinel) | Sentinel value indicating that the associated property is unset. |
 

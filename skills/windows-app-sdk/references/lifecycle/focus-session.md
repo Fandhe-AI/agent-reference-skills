@@ -1,6 +1,6 @@
 # FocusSessionManager
 
-`Windows.UI.Shell.FocusSessionManager` detects whether Windows 11's Focus feature (Do Not Disturb, silenced icon flashing/badge notifications) is currently active, so an app can reduce its own distracting behavior (auto-playing GIFs, animations, sounds) while a Focus session is running.
+`Windows.UI.Shell.FocusSessionManager` detects whether a Windows 11 Focus session is currently active, so an app can reduce its own distracting behavior (auto-playing GIFs, animations, sounds) while the session is running. By default, a focus session turns on Do not disturb and hides taskbar flashing and badges; users can change these options.
 
 ## Signature / Usage
 
