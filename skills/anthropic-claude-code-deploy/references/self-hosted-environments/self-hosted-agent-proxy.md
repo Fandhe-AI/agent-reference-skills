@@ -6,19 +6,10 @@ Public beta, Linux. A proxy you run in your own network between self-hosted Clau
 
 ## Signature / Usage
 
-Start command inside a container image (snippet taken from https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy.md):
+Download the proxy as its own account (snippet taken from https://code.claude.com/docs/en/self-hosted-agent-proxy-setup.md):
 
-```dockerfile
-FROM debian:bookworm-slim
-ARG CLAUDE_CODE_VERSION
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl \
- && rm -rf /var/lib/apt/lists/*
-RUN curl -fsSL "https://downloads.claude.ai/claude-code-releases/${CLAUDE_CODE_VERSION:?set with --build-arg CLAUDE_CODE_VERSION}/linux-x64/claude" \
-      -o /usr/local/bin/claude && chmod 755 /usr/local/bin/claude
-RUN useradd --uid 10001 --user-group --create-home --home-dir /var/lib/agent-proxy agent-proxy
-ENV DISABLE_AUTOUPDATER=1
-USER 10001:10001
-ENTRYPOINT ["/usr/local/bin/claude", "self-hosted-agent-proxy", "run"]
+```bash
+sudo -u agent-proxy -H /var/lib/agent-proxy/.local/bin/claude self-hosted-agent-proxy download --key-file /etc/agent-proxy/agent-proxy-key
 ```
 
 ## Options / Props
