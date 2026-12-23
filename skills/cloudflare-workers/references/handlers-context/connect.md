@@ -269,7 +269,8 @@ Wrangler:
 ```toml
 name = "my-worker"
 main = "src/index.ts"
-compatibility_date = "$today"
+# Set this to today's date
+compatibility_date = "2026-12-23"
 
 [[connect]]
 protocol = "tcp"

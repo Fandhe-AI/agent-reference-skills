@@ -155,7 +155,8 @@ await env.ANOTHER_SERVICE.useCounter(counter);
 - `connect()`: reserved for handling a raw socket connection. Implement it on a `WorkerEntrypoint` or `DurableObject` to receive a `Socket` (https://developers.cloudflare.com/workers/runtime-apis/handlers/connect/). On the client side, call `connect()` on a service binding or Durable Object stub to open the socket (see also `DurableObjectStub.connect()`, https://developers.cloudflare.com/durable-objects/api/stub/#connect, in the cloudflare-stateful skill). Inbound TCP connections and Spectrum applications with Worker origins are in public beta; for a gRPC example see https://developers.cloudflare.com/containers/examples/bidirectional-grpc/. See also TCP sockets (https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/) and Hyperdrive (https://developers.cloudflare.com/hyperdrive/get-started/).
 - Disallowed on every RPC type (`WorkerEntrypoint`, `DurableObject`, `RpcTarget`): `dup` (reserved for duplicating a stub) and `constructor`.
 - Disallowed on `WorkerEntrypoint` and `DurableObject` but allowed on `RpcTarget`: `alarm`, `webSocketMessage`, `webSocketClose`, `webSocketError`.
-- Source: https://developers.cloudflare.com/workers/runtime-apis/rpc/reserved-methods/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
+- Source: https://developers.cloudflare.com/workers/runtime-apis/rpc/reserved-methods/ (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/runtime-apis/rpc/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24) for the `AbortSignal` supported type; the rest of this page was not re-fetched.
 
 ## Related
 
