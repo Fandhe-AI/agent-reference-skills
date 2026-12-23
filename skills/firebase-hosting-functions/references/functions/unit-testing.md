@@ -150,6 +150,8 @@ return wrapped(snap).then((makeUppercaseResult) => {
 In online mode, assert by reading the written data back with the `firebase-admin` SDK.
 ### HTTP functions
 To test HTTP onCall functions, use the same approach as [testing background functions](./unit-testing.md).
+
+For `onRequest` functions, call the exported function with fake request and response objects. `addMessage` also writes to the Realtime Database, so stub `admin.database()` as well.
 ```
 // A fake request object, with req.query.text set to 'input'
 const req = {query: {text: "input"}};

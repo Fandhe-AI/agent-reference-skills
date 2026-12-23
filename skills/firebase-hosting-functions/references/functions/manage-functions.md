@@ -97,7 +97,7 @@ The CLI uses the value set in `firebase.json` in preference to any value or rang
 ### Module system
 The default module system in Node.js is CommonJS (CJS), but current Node.js versions also support ECMAScript Modules (ESM). Cloud Functions supports both.
 
-To use ESM instead, set the `"type": "module"` field in your `package.json` file :
+To use ESM instead, set the `"type": "module"` field in your `package.json` file.
 
 Once you set this, use ESM `import` and `export` syntax:
 ```javascript

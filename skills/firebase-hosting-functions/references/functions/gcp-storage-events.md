@@ -110,7 +110,7 @@ A mismatch between locations can result in deployment failure. Also, distance be
 - Function may be in any location if the trigger region is set to `us-central1`
 
 ## Notes
-- Corrected: the official list says `onObjectMetadataUpdated`; the export in `firebase-functions` 7.4.1 is `onObjectMetadataUpdated`.
+- Corrected: the official list says `onMetadataUpdated`; the export in `firebase-functions` 7.4.1 is `onObjectMetadataUpdated`.
 - The archive description mentions `onArchive`; the 2nd gen handler is `onObjectArchived`.
 - Avoid writing back to the same bucket without an exit condition (the thumbnail sample checks the `thumb_` prefix).
 - Source: https://firebase.google.com/docs/functions/gcp-storage-events (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

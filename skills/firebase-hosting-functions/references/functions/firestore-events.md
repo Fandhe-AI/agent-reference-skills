@@ -38,9 +38,7 @@ exports.myfunction = onDocumentWritten("users/marie", (event) => {
 ```
 If you want to attach a trigger to a group of documents, such as any document in a certain collection, then use a `{wildcard}` in place of the document ID:
 
-In this example, when any field on any document in `users` is changed, it matches a wildcard called `userId`.
-
-Wildcard matches are extracted from the document path and stored into `event.params`. You may define as many wildcards as you like to substitute explicit collection or document IDs, for example:
+Wildcard matches are extracted from the document path and stored into `event.params`. You may define as many wildcards as you like to substitute explicit collection or document IDs, for example `users/{userId}`.
 
 If a document in `users` has subcollections and a field in one of those subcollections' documents is changed, the `userId` wildcard is *not* triggered.
 
@@ -168,7 +166,7 @@ The `WithAuthContext` variants add `event.authType` and `event.authId` to the ev
   - Events not delivered because of request size are logged in [platform logs](https://cloud.google.com/logging/docs/api/platform-logs) and count towards the log usage for the project.
 
 ## Notes
-- Corrected: the text says the document reference has `remove()` (see Notes); the Admin SDK `DocumentReference` method is `delete()`.
+- Corrected: the text says the document reference has `remove()`; the Admin SDK `DocumentReference` method is `delete()`.
 - Omitted: the authentication-context sample, which uses an undefined `data.after.ref` and treats unauthenticated callers as verified admins. In `firebase-functions` 7.4.1, `authType` is one of `service_account`, `api_key`, `system`, `unauthenticated`, or `unknown`.
 - The samples that import `Change` and `FirestoreEvent` with `require` use them as TypeScript types only.
 - The write-back sample in this page does not return the promise; return `db.doc(...).set(...)` in real code.

@@ -128,7 +128,7 @@ export const processNewUserData = onMutationExecuted(
 | `params` | `object` | A map of captured path patterns. |
 | `authType` | `string` | An enum representing the type of principal that triggered the event. |
 | `authId` | `string` | A unique identifier of the principal that triggered the event. |
-| `data` | `MutationEventData` | The payload of the SQL Connect event. See the next section. |
+| `data` | `MutationEventData` | The payload of the SQL Connect event. |
 
 ## Notes
 - The function region must match the SQL Connect service location; the default is `us-central1`.

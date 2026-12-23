@@ -29,15 +29,17 @@ exports.docCreated = functions
   });
 ```
 2nd gen:
+
+Adapted (not in the official docs): the document path is moved into the `document` option; `onDocumentCreated` takes two arguments.
 ```javascript
 const { onDocumentCreated } = require("firebase-functions/firestore");
 
 exports.docCreated = onDocumentCreated(
   {
+    document: "my-collection/{docId}",
     // retry on failure
     retry: true,
   },
-  "my-collection/{docId}",
   (event) => {
     /* ... */
   },
@@ -125,6 +127,7 @@ See [Pub/Sub documentation on handling failures](https://cloud.google.com/pubsub
 - The retry window is 24 hours for 2nd gen and 7 days for 1st gen. The "shorten the retry window from 7 days" text and the "multiple days" warning on the official page refer to longer windows; use the value for your generation.
 - Corrected: the official end-condition sample reads `event.timestamp`, which 2nd gen CloudEvents do not have (the SDK type defines `time`), so the age check never matched.
 - Corrected: the official `catch` sample rethrows fatal errors too, which contradicts the surrounding text and retries them.
+- Corrected: the official 2nd gen sample passes an options object, a path, and a handler to `onDocumentCreated`; the `firebase-functions` 7.4.1 types accept only a path or options object followed by the handler.
 - Source: https://firebase.google.com/docs/functions/retries (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
