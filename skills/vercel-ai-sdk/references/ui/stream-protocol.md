@@ -90,7 +90,7 @@ Uses Server-Sent Events (SSE) format. Custom backends must set the `x-vercel-ai-
 | Reasoning file | `data: {"type":"reasoning-file","url":"data:image/png;base64,iVBOR...","mediaType":"image/png"}` |
 | Source URL | `data: {"type":"source-url","sourceId":"https://example.com","url":"https://example.com"}` |
 | Source document | `data: {"type":"source-document","sourceId":"https://example.com","mediaType":"file","title":"Title"}` |
-| File | `data: {"type":"file","url":"https://example.com/file.png","mediaType":"image/png"}` |
+| File | `data: {"type":"file","url":"https://example.com/file.png","mediaType":"image/png","filename":"chart.png"}` |
 | Custom | `data: {"type":"custom","kind":"openai.compaction","providerMetadata":{"openai":{"itemId":"cmp_123"}}}` |
 | Data (`data-*`) | `data: {"type":"data-weather","data":{"location":"SF","temperature":100}}` |
 | Error | `data: {"type":"error","errorText":"error message"}` |
@@ -114,10 +114,11 @@ Uses Server-Sent Events (SSE) format. Custom backends must set the `x-vercel-ai-
 
 - Custom data parts use the `data-*` type pattern so the frontend can handle them by type.
 - Custom parts: the `kind` field identifies provider-specific content in the format `{provider}.{provider-type}`.
+- A file part includes a URL and media type; set `filename` to preserve the original name of the file in the UI message.
 - `tool-input-start` has an optional `inputEncoding`: omitted or `'json'` parses accumulated text as partial JSON; `'text'` uses the accumulated text directly as the string input (for raw custom-tool input such as code or HTML). The encoding is retained on persisted `input-streaming` tool parts.
 - `tool-approval-request`: when `isAutomatic` is omitted the request expects an explicit approval response from the client. `reason` is optional; `approvalDescriptor` is optional opaque metadata, available as `part.approval.descriptor` after processing into UI messages. For provider-executed tools the approval response can include `providerExecuted: true`.
 - `steering-message` (experimental): a user message that was added to the run with steering (see the agents loop-control page). It is sent before the `start-step` part of the step that received it, and `useChat` adds it to the assistant message as a `steering-message` part.
-- Source: https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol (ai@7.1.4, retrieved 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol (ai@7.1.19, retrieved 2026-12-24)
 - Message start (7.1.4) indicates the beginning of a new message and can optionally include a `messageId` and `messageMetadata`. When provided, `messageId` is used as the ID of the assistant message on the client, and `messageMetadata` is added to `message.metadata`.
 - Finish message (7.1.4) can optionally include a `finishReason` and `messageMetadata`; `finishReason` must be one of `stop`, `length`, `content-filter`, `tool-calls`, `interrupted`, `error`, or `other`.
 - Message metadata part (7.1.4) attaches metadata to the current message and can be sent at any point during the stream. Metadata from `start`, `message-metadata`, and `finish` parts is merged into `message.metadata` on the client instead of replacing it. If you pass a `messageMetadataSchema` to `useChat`, the merged metadata is validated against it (see Message Metadata). Optional fields confirmed against the `UIMessageChunk` type in the `ai` 7.1.4 `.d.ts`.

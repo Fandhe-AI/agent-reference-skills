@@ -9,7 +9,7 @@ The `@ai-sdk/tui` package runs a local `ToolLoopAgent`, or connects to a remote 
 ## Signature / Usage
 
 ```bash
-pnpm add @ai-sdk/tui ai @ai-sdk/openai
+pnpm add @ai-sdk/tui ai @ai-sdk/openai zod
 ```
 
 ```ts
@@ -68,6 +68,8 @@ await runAgentTUI({
 
 Controls: `Enter` submit; `y` / `n` approve or deny tool calls; `Up` / `Down` scroll; `PageUp` / `PageDown` scroll by a page; `Ctrl+L` repaint; `Esc` / `Ctrl+C` exit.
 
+Save the example as `agent.mts` and set `OPENAI_API_KEY` in your environment. Run `pnpm dlx tsx agent.mts` and ask about the weather in a city. Press `Esc` or `Ctrl+C` to exit.
+
 ## Notes
 
 - Tool approvals: `runAgentTUI` supports `ToolLoopAgent` tool approval flows; on a manual approval request the UI prompts to approve or deny before the agent continues (example: `toolApproval: { weather: ({ location }) => location.toLowerCase().includes('san francisco') ? 'approved' : 'user-approval' }`).
@@ -77,7 +79,7 @@ Controls: `Enter` submit; `y` / `n` approve or deny tool calls; `Up` / `Down` sc
 - The transport controls endpoint, authentication, and request body; the UI keeps its internal chat id and message history private to the transport contract.
 - Add the sandbox description to agent instructions if the model should know details such as working directory, public hostname, or exposed ports.
 - Distance: `ToolLoopAgent` here is the AI SDK agent class; model-vendor agent SDKs live in openai-agents / anthropic-agent-sdk. This TUI is unrelated to the Claude Code or Codex terminal apps (anthropic-claude-code*, openai-codex).
-- Source: https://ai-sdk.dev/docs/agents/terminal-ui (ai@7.1.4, retrieved 2026-12-10)
+- Source: https://ai-sdk.dev/docs/agents/terminal-ui (ai@7.1.19, retrieved 2026-12-24)
 
 ## Related
 

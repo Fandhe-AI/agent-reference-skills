@@ -20,7 +20,7 @@ const middleware = defaultSettingsMiddleware({
 });
 ```
 
-Adapted (not in the official docs): the `gateway` import is added to the official example.
+Adapted (not in the official docs): the `gateway` import is added to this second example.
 
 ```ts
 import { streamText, wrapLanguageModel, defaultSettingsMiddleware } from 'ai';
