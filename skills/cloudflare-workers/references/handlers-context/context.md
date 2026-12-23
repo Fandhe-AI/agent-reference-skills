@@ -33,7 +33,7 @@ export default {
 | Name | Description |
 |------|-------------|
 | `ctx.props` | Additional configuration passed to a Worker based on the context in which it was invoked (e.g. from a Service Binding `props` value). Arbitrary JSON value; can only be set by someone with permission to edit and deploy the receiving Worker, so its content is authentic. |
-| `ctx.exports` | Automatically-configured "loopback" bindings for all top-level exports. Requires the `enable_ctx_exports` compatibility flag. |
+| `ctx.exports` | Automatically-configured "loopback" bindings for all top-level exports. On by default for compatibility dates on or after `2025-11-17`; earlier dates need the `enable_ctx_exports` flag. |
 | `ctx.tracing` | Access to the custom spans API (same object as `import { tracing } from "cloudflare:workers"`). Tracing must be enabled on the Worker. |
 | `ctx.waitUntil(promise)` | Extends the lifetime of the Worker so work can continue after the response is returned. |
 | `ctx.passThroughOnException()` | Fail open: pass the request through to the origin server when the Worker throws an unhandled exception. |
@@ -65,9 +65,11 @@ Example Service Binding configuration with `props`:
 
 The `DocServiceApi` instance receiving the call can read this value as `this.ctx.props`. There is no need to use secret keys or cryptographic signatures in a `ctx.props` value. `ctx.props` can also configure an RPC interface to represent a specific resource (a "custom binding"), e.g. a `docId` property restricting access to one document.
 
+If the Worker receiving the call uses placement, `ctx.props` can be missing: placement does not pass on `props` when it forwards a `fetch()` call to the Worker's default entrypoint. RPC calls and calls to named entrypoints are not affected (see ../configuration/placement.md).
+
 ### exports
 
-Requires the `enable_ctx_exports` compatibility flag.
+`ctx.exports` is on by default for Workers with a `compatibility_date` of `2025-11-17` or later. You only need the `enable_ctx_exports` compatibility flag for earlier dates; omit it on `2025-11-17` or later to avoid a redundant-flag warning.
 
 - For each top-level export that `extends WorkerEntrypoint` (or simply implements a fetch handler), `ctx.exports` contains a Service Binding.
 - For each top-level export that `extends DurableObject` (and configured with storage via a migration), it contains a Durable Object namespace binding.
@@ -165,6 +167,8 @@ export default {
 ### Durable Objects
 
 The Context API is available strictly in stateless contexts, not Durable Objects. Durable Objects have a different object, the Durable Object State (`this.ctx` inside a Durable Object class), which provides some of the same functionality.
+
+- Source: https://developers.cloudflare.com/workers/runtime-apis/context/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 
 ## Related
 

@@ -131,7 +131,7 @@ await env.ANOTHER_SERVICE.useCounter(counter);
 - Adapted from the official docs: the two counter examples return `new Response(count)` with a number, which is not a valid `BodyInit`; `String(count)` is used. The two counter `fetch` blocks above carry this change.
 - Requires a compatibility date of `2024-04-03` or higher, or the `rpc` compatibility flag.
 - All calls are asynchronous: you must `await`. RPC results are custom thenables (implement `then()`), not real Promises.
-- Supported types: nearly all Structured Cloneable types; plus functions (replaced by stubs), classes extending `RpcTarget` (stubs), `ReadableStream` / `WritableStream` (with flow control), `Request` / `Response`, and RPC stubs themselves. Application-defined classes (custom prototypes) not extending `RpcTarget` cannot be sent at all, unlike Structured Clone.
+- Supported types: nearly all Structured Cloneable types; plus functions (replaced by stubs), classes extending `RpcTarget` (stubs), `ReadableStream` / `WritableStream` (with flow control), `Request` / `Response`, RPC stubs themselves, and `AbortSignal` (with the `enable_abortsignal_rpc` flag; the receiver's signal aborts when the sender's does, but disposing the call is usually the better way to cancel, see [rpc-lifecycle.md](./rpc-lifecycle.md)). Application-defined classes (custom prototypes) not extending `RpcTarget` cannot be sent at all, unlike Structured Clone.
 - Prefer returning a class instance (one stub) over a plain object of functions (one stub per function). Non-function properties of plain objects are sent by value when the object is sent; `RpcTarget` properties are fetched on demand by awaiting them.
 - Pipelining: if the initial RPC throws, pipelined calls fail with the same exception.
 - Streams: only byte-oriented streams (`type: "bytes"`) are supported; ownership transfers to the recipient. Use `tee()` / `clone()` to keep a copy (may buffer and lose flow control). This allows messages larger than the 32 MiB limit.
@@ -155,7 +155,7 @@ await env.ANOTHER_SERVICE.useCounter(counter);
 - `connect()`: reserved for handling a raw socket connection. Implement it on a `WorkerEntrypoint` or `DurableObject` to receive a `Socket` (https://developers.cloudflare.com/workers/runtime-apis/handlers/connect/). On the client side, call `connect()` on a service binding or Durable Object stub to open the socket (see also `DurableObjectStub.connect()`, https://developers.cloudflare.com/durable-objects/api/stub/#connect, in the cloudflare-stateful skill). Inbound TCP connections and Spectrum applications with Worker origins are in public beta; for a gRPC example see https://developers.cloudflare.com/containers/examples/bidirectional-grpc/. See also TCP sockets (https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/) and Hyperdrive (https://developers.cloudflare.com/hyperdrive/get-started/).
 - Disallowed on every RPC type (`WorkerEntrypoint`, `DurableObject`, `RpcTarget`): `dup` (reserved for duplicating a stub) and `constructor`.
 - Disallowed on `WorkerEntrypoint` and `DurableObject` but allowed on `RpcTarget`: `alarm`, `webSocketMessage`, `webSocketClose`, `webSocketError`.
-- Source: https://developers.cloudflare.com/workers/runtime-apis/rpc/reserved-methods/ (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/runtime-apis/rpc/reserved-methods/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 
 ## Related
 
