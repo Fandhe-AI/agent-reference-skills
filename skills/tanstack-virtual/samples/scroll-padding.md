@@ -1,5 +1,5 @@
 ---
-source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.14.21/examples/react/scroll-padding/src/main.tsx
+source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.15.4/examples/react/scroll-padding/src/main.tsx
 ---
 
 # Scroll padding below a sticky table header
@@ -149,5 +149,5 @@ The `src/index.css` rules that make the header sticky and the rows positionable:
 
 - `paddingStart` reserves space at the top of the scroll content for the header; `scrollPaddingStart` keeps `scrollToIndex` targets offset by the same amount so the row is not hidden behind it.
 - `useMeasure` comes from `@react-hookz/web` (not part of TanStack Virtual); it returns `undefined` until the first measurement, hence the `?? 0` fallback.
-- Pinned to the `@tanstack/react-virtual@3.14.21` tag; the `createRoot` / `NODE_ENV` boilerplate of the example is omitted.
+- Pinned to the `@tanstack/react-virtual@3.15.4` tag; the `createRoot` / `NODE_ENV` boilerplate of the example is omitted.
 - Full stylesheet: `examples/react/scroll-padding/src/index.css` (the `html` font rule is omitted here; the example's `Tailwind`-style utility classes such as `flex gap-2` and `border` are not defined in it).

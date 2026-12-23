@@ -61,6 +61,12 @@ const virtualizer = useVirtualizer({
 - Since 3.14.14, `directDomUpdates` rows that mount without the owner re-rendering are positioned as they register through `measureElement`.
 - `directDomUpdates` and `directDomUpdatesMode` are intended to be set once at mount — toggling them at runtime can leave stale inline styles on items and the container.
 
+- react-virtual 3.15.0 added a `TKey` type parameter to both hooks (the signatures above are the docs form). It is the third type parameter of `useVirtualizer` and the second of `useWindowVirtualizer`.
+- react-virtual 3.14.27: a horizontal `useWindowVirtualizer` seeds its default `initialOffset` from `window.scrollX`, and a list freezing while inspected with React DevTools was fixed.
+- react-virtual 3.15.0: fixed a blank list after `enabled` is toggled off and on with `directDomUpdates`.
+- Source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.15.4/packages/react-virtual/CHANGELOG.md (fetched 2026-12-23)
+- Source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.15.4/packages/react-virtual/src/index.tsx (fetched 2026-12-23)
+
 ## Related
 
 - [Introduction](./introduction.md)

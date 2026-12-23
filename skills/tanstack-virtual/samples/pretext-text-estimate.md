@@ -1,5 +1,5 @@
 ---
-source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.14.21/examples/react/pretext/src/main.tsx
+source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.15.4/examples/react/pretext/src/main.tsx
 ---
 
 # Text-height estimates with Pretext
@@ -294,5 +294,5 @@ The rules from `src/index.css` that the layout and the estimate constants depend
 - `layout()` reruns on width change; `prepare()` reruns only when text or font inputs change. After `document.fonts.ready`, both caches are cleared and `measure()` recalculates sizes.
 - For rows with media or other non-text content, the Pretext guide recommends `measureElement` or `resizeItem` instead (see `references/getting-started/pretext.md`).
 - `fallbackTextHeight` is the example's approximate estimate (about 7px per character) for runtimes without `Intl.Segmenter`, following the guide's advice to keep a fallback for unsupported runtimes.
-- `messages` is generated as in the pinned `@tanstack/react-virtual@3.14.21` example, but `sampleBodies` is trimmed to the first 3 of its 10 strings; replace it with your own data (unique `id` values). Omitted: the toolbar and the mount code. The layout constants above are kept as in the example.
+- `messages` is generated as in the pinned `@tanstack/react-virtual@3.15.4` example, but `sampleBodies` is trimmed to the first 3 of its 10 strings; replace it with your own data (unique `id` values). Omitted: the toolbar and the mount code. The layout constants above are kept as in the example.
 - Full stylesheet: `examples/react/pretext/src/index.css` (page, toolbar, button, and media-query rules omitted here).
