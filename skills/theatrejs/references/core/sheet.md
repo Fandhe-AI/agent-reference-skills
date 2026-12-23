@@ -4,6 +4,8 @@ A collection of animatable Objects that share a single Sequence timeline. Create
 
 ## Signature / Usage
 
+Declared as a member of `IProject`; call it on the `project` instance.
+
 ```ts
 sheet(sheetId: string, instanceId?: string): ISheet;
 ```
@@ -29,14 +31,6 @@ sheet.sequence.play()
 | `sheet.detachObject(key)` | `(string) => void` | Removes a child Object (v0.5.1+) |
 | `sheet.__experimental_getExistingObject(key)` | `(key: string) => ISheetObject \| undefined` | Returns the already-created child Object for `key`, or `undefined` (v0.7.1+, experimental) |
 
-## Notes
-
-- Use `instanceId` in `project.sheet(name, instanceId)` to create multiple independent timeline instances of the same sheet (e.g., multiple animated cards)
-- `detachObject()` does not automatically unsubscribe any `onValuesChange` listeners; unsubscribe manually before detaching
-- All objects on a sheet share the same sequence timeline
-- `__experimental_getExistingObject(key)` was added in v0.7.1; unlike `sheet.object()`, it never creates an object
-- Source: https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts (fetched 2026-12-24)
-
 ### `__experimental_getExistingObject` declaration
 
 ```ts
@@ -44,6 +38,14 @@ __experimental_getExistingObject<Props extends UnknownShorthandCompoundProps>(ke
 ```
 
 - Source: https://github.com/theatre-js/theatre/compare/0.7.0...0.7.1 (commit 368aa3f "Implement sheet.__experimental_getExistingObject()") and https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts (fetched 2026-12-24)
+
+## Notes
+
+- Use `instanceId` in `project.sheet(name, instanceId)` to create multiple independent timeline instances of the same sheet (e.g., multiple animated cards)
+- `detachObject()` does not automatically unsubscribe any `onValuesChange` listeners; unsubscribe manually before detaching
+- All objects on a sheet share the same sequence timeline
+- `__experimental_getExistingObject(key)` was added in v0.7.1; unlike `sheet.object()`, it never creates an object
+- Source: https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts (fetched 2026-12-24)
 
 ## Related
 

@@ -43,7 +43,7 @@ const obj = sheet.object('My Object', {
 - `types.stringLiteral` does not interpolate between values by default (stepped transitions); a custom `opts.interpolate` can be passed
 - `types.image` integrates with the Assets system; use `project.getAssetUrl(value)` to resolve URLs
 - Shorthand defaults (e.g., `x: 0`) are treated as `types.number` automatically
-- The manual's `types.rgba` example passes `r: 255`, while the API reference says all color channels are normalized between 0 and 1.
+- The `types.rgba` example in the official Prop types manual passes `r: 255`, while the API reference says all color channels are normalized between 0 and 1. The example above uses normalized values.
 - Source: https://www.theatrejs.com/docs/latest/manual/prop-types (fetched 2026-12-24), https://www.theatrejs.com/docs/latest/api/core and https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts
 
 ## Related

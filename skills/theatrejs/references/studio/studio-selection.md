@@ -4,6 +4,8 @@ Provides read and write access to the current selection of sheets and sheet obje
 
 ## Signature / Usage
 
+Declared as a member of `IStudio`; call it on the `studio` instance.
+
 ```ts
 readonly selection: Array<ISheetObject<{}> | ISheet>;
 onSelectionChange(fn: (s: Array<ISheetObject<{}> | ISheet>) => void): VoidFunction;

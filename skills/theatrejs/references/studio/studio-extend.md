@@ -4,6 +4,8 @@ Registers an extension to enhance Studio's UI and functionality.
 
 ## Signature / Usage
 
+Declared as a member of `IStudio`; call it on the `studio` instance.
+
 ```ts
 extend(
 extension: IExtension, opts?: {

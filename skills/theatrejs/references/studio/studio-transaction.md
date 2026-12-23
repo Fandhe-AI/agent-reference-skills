@@ -4,6 +4,8 @@ Executes a batch of property changes as a single undoable action. Rolls back aut
 
 ## Signature / Usage
 
+Declared as a member of `IStudio`; call it on the `studio` instance.
+
 ```ts
 transaction(fn: (api: ITransactionAPI) => void): void;
 ```

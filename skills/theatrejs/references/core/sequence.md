@@ -53,15 +53,6 @@ Returns `Promise<boolean>`: resolves `true` when playback completes, `false` if 
 
 `attachAudio()` returns `Promise<{ decodedBuffer, audioContext, destinationNode, gainNode }>`.
 
-## Notes
-
-- Setting `sequence.position` directly seeks the playhead without triggering playback
-- If `audioContext` is not passed and the context Theatre.js creates is suspended by the browser's autoplay policy, `attachAudio()` waits for a user gesture to resume it
-- `sequence.__experimental_getKeyframes(pointer)` returns the keyframe array for a given prop pointer (unstable API)
-- `sequence.pointer` also exposes `subUnitsPerUnit` (the sequence's sub-unit grid resolution) as of `@theatre/core` 0.7.2
-- `__experimental_getKeyframes` version: the API reference says since 0.6.1, the release notes list it under v0.6.2; the npm type declarations of 0.6.1 do not contain it, 0.6.2 does.
-- Source: https://www.theatrejs.com/docs/latest/api/core (fetched 2026-12-24), https://www.theatrejs.com/docs/latest/releases, https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts and https://github.com/theatre-js/theatre/blob/0.7.1/theatre/core/src/sequences/TheatreSequence.ts
-
 ### `sequence.pointer` type (0.7.2)
 
 ```ts
@@ -74,6 +65,15 @@ pointer: Pointer<{
 ```
 
 - Source: https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts (fetched 2026-12-24); `subUnitsPerUnit` is absent from the 0.7.1 declaration
+
+## Notes
+
+- Setting `sequence.position` directly seeks the playhead without triggering playback
+- If `audioContext` is not passed and the context Theatre.js creates is suspended by the browser's autoplay policy, `attachAudio()` waits for a user gesture to resume it
+- `sequence.__experimental_getKeyframes(pointer)` returns the keyframe array for a given prop pointer (unstable API)
+- `sequence.pointer` also exposes `subUnitsPerUnit` (the sequence's sub-unit grid resolution) as of `@theatre/core` 0.7.2
+- `__experimental_getKeyframes` version: the API reference says since 0.6.1, the release notes list it under v0.6.2; the npm type declarations of 0.6.1 do not contain it, 0.6.2 does.
+- Source: https://www.theatrejs.com/docs/latest/api/core (fetched 2026-12-24), https://www.theatrejs.com/docs/latest/releases, https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts and https://github.com/theatre-js/theatre/blob/0.7.1/theatre/core/src/sequences/TheatreSequence.ts
 
 ## Related
 

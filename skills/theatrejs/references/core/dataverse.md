@@ -56,14 +56,6 @@ Creates a derived, reactive computation. Re-evaluates when its dependencies chan
 | `prism.effect(key, cb, deps?)` | Runs a side-effect; `cb` must return a cleanup function |
 | `prism.ref(key, initialValue)` | Persistent ref scoped to the prism |
 
-## Notes
-
-- `@theatre/dataverse` is a lower-level primitive; most Theatre.js users interact with it only through `val()` and `onChange()` exported by `@theatre/core`
-- Full API documentation is maintained on the [GitHub repository](https://github.com/theatre-js/theatre/tree/main/packages/dataverse)
-- Pointers are type-safe property paths; they are stable (referentially equal) across renders
-- Adapted: the usage example is composed from the type declarations; `onChange` comes from `@theatre/core`.
-- Source: https://unpkg.com/@theatre/dataverse@0.7.2/dist/index.d.ts (fetched 2026-12-24), https://unpkg.com/@theatre/dataverse@0.7.2/dist/val.d.ts, https://unpkg.com/@theatre/dataverse@0.7.2/dist/Atom.d.ts and https://unpkg.com/@theatre/dataverse@0.7.2/dist/prism/prism.d.ts
-
 ### `val(input)` and `onChange`
 
 `val` from `@theatre/dataverse` accepts a pointer or a prism; `null` and `undefined` are returned as is. Its JSDoc also mentions plain values, but the declared parameter type (`Prism<any> | PointerType<any> | null | undefined`) rejects them, although the 0.7.2 build returns such a value unchanged at runtime. By contrast, [val](./val.md) from `@theatre/core` accepts pointers only. `onChange` is exported by `@theatre/core` (see [onChange](./on-change.md)), not by `@theatre/dataverse`.
@@ -71,6 +63,14 @@ Creates a derived, reactive computation. Re-evaluates when its dependencies chan
 ### `Ticker`
 
 Schedules batched computations outside React's render cycle. Used by Theatre.js internally to synchronise animation updates.
+
+## Notes
+
+- `@theatre/dataverse` is a lower-level primitive; most Theatre.js users interact with it only through `val()` and `onChange()` exported by `@theatre/core`
+- Full API documentation is maintained on the [GitHub repository](https://github.com/theatre-js/theatre/tree/main/packages/dataverse)
+- Pointers are type-safe property paths; they are stable (referentially equal) across renders
+- Adapted: the usage example is composed from the type declarations; `onChange` comes from `@theatre/core`.
+- Source: https://unpkg.com/@theatre/dataverse@0.7.2/dist/index.d.ts (fetched 2026-12-24), https://unpkg.com/@theatre/dataverse@0.7.2/dist/val.d.ts, https://unpkg.com/@theatre/dataverse@0.7.2/dist/Atom.d.ts and https://unpkg.com/@theatre/dataverse@0.7.2/dist/prism/prism.d.ts
 
 ## Related
 

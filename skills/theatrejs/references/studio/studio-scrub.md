@@ -4,6 +4,8 @@ Creates a scrub interface that accumulates multiple property captures into a sin
 
 ## Signature / Usage
 
+Declared as a member of `IStudio`; call it on the `studio` instance.
+
 ```ts
 scrub(): IScrub;
 debouncedScrub(threshhold: number): Pick<IScrub, 'capture'>;

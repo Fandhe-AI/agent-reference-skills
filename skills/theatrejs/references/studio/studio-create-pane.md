@@ -4,6 +4,8 @@ Opens a new pane window from an extension-registered pane class.
 
 ## Signature / Usage
 
+Declared as a member of `IStudio`; call it on the `studio` instance.
+
 ```ts
 createPane<PaneClass extends string>(paneClass: PaneClass): PaneInstance<PaneClass>;
 ```

@@ -4,6 +4,8 @@ Sets up the Theatre.js Studio UI once per application. Subsequent calls are sile
 
 ## Signature / Usage
 
+Declared as a member of `IStudio`; call it on the `studio` instance.
+
 ```ts
 initialize(opts?: _StudioInitializeOpts): void;
 ```

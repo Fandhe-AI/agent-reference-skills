@@ -39,12 +39,6 @@ studio.ui.renderToolset(toolsetId, domNode)     // Mount a toolbar into a DOM no
 | `isHidden` | `boolean` | Whether Studio is hidden |
 | `renderToolset(toolsetId, domNode)` | `(toolsetId: string, htmlNode: HTMLElement) => () => void` | Mount a toolbar into a DOM node; returns a function |
 
-## Notes
-
-- The Studio only appears when `studio.initialize()` is called; it has no effect in production if the call is guarded
-- `studio.ui.hide()` / `studio.ui.restore()` are useful for integrating with other overlays or entering a preview mode
-- Source: https://www.theatrejs.com/docs/latest/manual/Studio (fetched 2026-12-24), https://www.theatrejs.com/docs/latest/manual/sequences, https://www.theatrejs.com/docs/latest/manual/keyboard-shortcuts and https://unpkg.com/@theatre/studio@0.7.2/dist/index.d.ts
-
 ### Panels
 
 #### Outline Panel
@@ -65,6 +59,12 @@ Buttons and switches registered by extensions. Provides access to extension-defi
 
 #### Extension Panes
 Draggable, resizable windows opened by extensions via `studio.createPane()`. Can host custom HTML content and render toolsets via `studio.ui.renderToolset()`.
+
+## Notes
+
+- The Studio only appears when `studio.initialize()` is called; it has no effect in production if the call is guarded
+- `studio.ui.hide()` / `studio.ui.restore()` are useful for integrating with other overlays or entering a preview mode
+- Source: https://www.theatrejs.com/docs/latest/manual/Studio (fetched 2026-12-24), https://www.theatrejs.com/docs/latest/manual/sequences, https://www.theatrejs.com/docs/latest/manual/keyboard-shortcuts and https://unpkg.com/@theatre/studio@0.7.2/dist/index.d.ts
 
 ## Related
 

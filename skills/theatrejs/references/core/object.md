@@ -4,6 +4,8 @@ An animatable or tweak-able entity on a Sheet with typed props. Created via `she
 
 ## Signature / Usage
 
+Declared as a member of `ISheet`; call it on the `sheet` instance.
+
 ```ts
 object<Props extends UnknownShorthandCompoundProps>(key: string, props: Props, options?: {
     reconfigure?: boolean;
