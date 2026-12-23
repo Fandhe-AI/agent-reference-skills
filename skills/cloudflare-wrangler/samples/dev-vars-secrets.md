@@ -43,7 +43,7 @@ CLOUDFLARE_ENV=staging npx vite dev
 ## Notes
 
 - Use either `.dev.vars` or `.env`, not both; if `.dev.vars` exists, `.env` values are ignored.
-- If `.dev.vars.<env>` exists it replaces `.dev.vars` entirely; `.env` files are merged (precedence: `.env.<env>.local`, `.env.local`, `.env.<env>`, `.env`).
+- If `.dev.vars.<env>` exists it replaces `.dev.vars` entirely; `.env` files are merged (precedence, highest to lowest: `.env.<env>.local`, `.env.<env>`, `.env.local`, `.env`).
 - Add `.dev.vars*` and `.env*` to `.gitignore`; do not put secrets in `vars`.
-- The `secrets.required` config property restricts which keys are loaded. `vite build` copies the matching `.dev.vars` to the output only for `vite preview`; it is not deployed.
+- With the `secrets.required` config property, only keys listed there or overriding an existing `vars` entry are loaded. `vite build` copies the matching `.dev.vars` to the output only for `vite preview`; it is not deployed.
 - See [../references/local-development/README.md](../references/local-development/README.md).

@@ -74,6 +74,17 @@ Filter operators:
 - Result views: Visualizations (graphs plus a summary table of raw results), Invocations (logs grouped by invocation, ordered by timestamp), Events (all logs ordered by timestamp, customizable fields).
 - Saved queries (name, description, custom tags) are account-level, shared with all users via unique URL; delete from the **Queries** tab (deleted for all users). Stars are per user.
 - Example: to debug 5xx paths, visualize Count, filter `$workers.event.response.status` greater than or equal to 500, group by `$workers.event.request.path` and `$workers.event.response.status`, then inspect the Invocations tab.
+
+### Query telemetry via the REST API
+
+Run Query Builder queries through the API with `POST /accounts/{account_id}/workers/observability/telemetry/query`. List available dataset fields with `POST /accounts/{account_id}/workers/observability/telemetry/keys`.
+
+- **Granularity**: sets the bucket width in milliseconds (not the number of buckets), with a minimum of 1,000 ms and a maximum of 2,000 buckets per query. When omitted, the API divides the time range by 60 and rounds up to the next 1,000 ms.
+- **Timestamps**: `series[].time` uses UTC in `"YYYY-MM-DD HH:MM:SS"` format without a timezone suffix. `events[].timestamp` uses Unix epoch milliseconds.
+- **Empty buckets**: time buckets with no matching events return `data: []` instead of `0`.
+- **List filters (`in` and `not_in`)**: pass a comma-separated string (for example, `"ok,exception"`). Passing a JSON array returns HTTP `400`.
+- **Ingestion latency**: newly generated logs typically appear in query results within 15 to 60 seconds.
+
 ### Limits
 
 | Description | Limit |
@@ -89,7 +100,7 @@ Requests over the API or data-read limit return HTTP `429` with a `Retry-After` 
 
 - Use a shorter time range (largest effect), select a single dataset, filter on `$metadata.service` (the Worker name, or bucket name for R2), prefer Equals over Includes / Regex / Search (which compare text in every event in the range), and use a visualization with Group By to count or summarize instead of retrieving events.
 - If you query the API on a schedule to copy events elsewhere, check whether you can export the data instead (not available for every dataset).
-- Source: https://developers.cloudflare.com/workers/observability/query-builder/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/observability/query-builder/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 
