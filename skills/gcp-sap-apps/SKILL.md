@@ -111,7 +111,7 @@ skills/gcp-sap-apps/
 
 1. 下記マッピング表でタスクに対応するカテゴリを探す（ガイド直下に README.md は無く、各カテゴリ（サブディレクトリ）に README.md がある）
 2. そのカテゴリの `references/<category>/README.md` を Read し、目的のページを特定する
-3. 該当ページの `.md` を Read して詳細を確認する。エディション（on-premises v1.16 / BTP v1.1）の条件を確認してから当てはめる
+3. 該当ページの `.md` を Read して詳細を確認する。エディション（on-premises / BTP）の条件と、そのページの Notes の Source 行にある版・取得日を確認してから当てはめる（v1.15 のまま未照合のページがある。「鮮度・ライセンス・既知の制約」の節を参照）
 4. ABAP SDK の認証は `abap-sdk-authentication`、BigQuery Connector の認証は `bigquery-connector-authentication`（別の仕組み）。どちらの製品かを先に決める
 5. SAP 基盤（HANA・NetWeaver・HA・Agent for SAP・認定マシンタイプ・BMS）は `gcp-sap` を引く
 6. ABAP SDK のクラス・メソッドの詳細は公式のクラスリファレンス（対象外の節の URL）。本スキルはガイドのみ

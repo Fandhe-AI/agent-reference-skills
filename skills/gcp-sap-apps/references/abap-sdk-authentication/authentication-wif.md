@@ -19,8 +19,6 @@ Workload Identity Federation (WIF) lets on-premises or multicloud SAP workloads 
 
 Both variants need the IAM Service Account Credentials API (`iamcredentials.googleapis.com`) and the Security Token Service API (`sts.googleapis.com`) enabled; see `authentication-overview.md`.
 
-Version 1.16 and later: dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination.
-
 ### WIF with an external IdP
 
 1. Prepare your external IdP. For AWS or Azure follow "Workload Identity Federation with other clouds: prepare"; for other IdPs follow "with other providers: prepare".
@@ -31,6 +29,10 @@ Version 1.16 and later: dialog and background users who call Google Cloud APIs n
 6. Configure the client key and validate.
 
 Not all Google Cloud products support identity federation; before you start, check the products you call in https://docs.cloud.google.com/iam/docs/federated-identity-supported-services (the source labels this link "Workforce identity federation: supported products and limitations", although this page configures Workload Identity Federation). This procedure calls APIs by impersonating a service account (step 4), not with direct federated access, so check the products for the access method you use.
+
+### RFC destination authorization (both variants)
+
+Version 1.16 and later: dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination.
 
 ### Implement the ABAP token retrieval class
 

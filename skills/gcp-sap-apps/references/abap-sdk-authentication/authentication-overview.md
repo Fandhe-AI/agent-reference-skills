@@ -35,6 +35,8 @@ Regardless of where the SAP system is hosted:
 - OAuth 2.0 client credentials, to call Google Workspace APIs (for example Google Sheets) in the context of an end user; the SAP system must support OAuth 2.0: `authentication-workspace-oauth-and-cloud-run-id-tokens.md`.
 - ID tokens, required to invoke Cloud Run functions: `authentication-workspace-oauth-and-cloud-run-id-tokens.md`.
 
+### RFC destination authorization (all methods)
+
 Version 1.16 and later (on-premises or any cloud edition): dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination.
 
 ### SAP BTP edition

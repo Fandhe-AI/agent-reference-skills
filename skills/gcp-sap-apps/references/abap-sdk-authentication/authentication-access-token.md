@@ -71,12 +71,12 @@ Example: a disaster recovery (DR) standby SAP system in one project that must ac
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication-access-token (on-premises or any cloud edition v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (RFC destination authorization, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 - Source inconsistency: the Service Name values in the service mapping example (`iamcredentials.googleapis.com`, `pubsub:v1`) are written differently from the JWT page (`iamcredentials:v1`, `pubsub.googleapis.com`; see `authentication-jwt.md`). Use the Service Name that the SDK utility **Get RFC Settings for Google Cloud Services** returns for the service (install and configuration category).
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/create (gcloud 593.0.0 help); the source creates the service accounts in the console. The source also shows console click-paths (omitted).
 - Granting `Service Account Token Creator` to the VM's service account lets it mint tokens for the impersonated service account; keep it scoped to that target.
 - Cross-project guide referenced by the source: "Mastering cross-project service account impersonation in Google Cloud" (https://medium.com/google-cloud/mastering-cross-project-service-account-impersonation-in-google-cloud-265f6f352cf2).
 - Compute Engine VM scopes belong to `gcp-compute`; IAM and service accounts to `gcp-foundation`.
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (RFC destination authorization, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 
 ## Related
 

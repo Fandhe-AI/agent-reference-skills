@@ -42,6 +42,8 @@ gcloud functions add-invoker-policy-binding FUNCTION-1 \
     --member=MEMBER-1
 ```
 
+### RFC destination authorization (both methods)
+
 Version 1.16 and later: dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination.
 
 ## Options / Props
