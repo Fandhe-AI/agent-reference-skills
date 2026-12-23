@@ -8,56 +8,25 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `s3-object-lambda:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `s3-object-lambda` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-policies.html (lines 67-111 of its Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-policies.md, retrieved 2026-12-24, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.html (lines 150-163 of its Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.md, retrieved 2026-12-24, verbatim except for the placeholder braces removed as noted below: a resource-based policy example, not an identity-based policy, from the service's own documentation):
 
-Adapted (not in the official docs): the Markdown twin wraps 10 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+Adapted (not in the official docs): the Markdown twin wraps 3 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
 
 ```json
-{
-  "Version":"2012-10-17",
-  "Statement": [
-    {
-      "Sid": "AllowLambdaInvocation",
-      "Action": [
-        "lambda:InvokeFunction"
-      ],
-      "Effect": "Allow",
-      "Resource": "arn:aws:lambda:us-east-1:111122223333:function:MyObjectLambdaFunction:1",
-      "Condition": {
-        "ForAnyValue:StringEquals": {
-          "aws:CalledVia": [
-            "s3-object-lambda.amazonaws.com"
-          ]
-        }
-      }
-    },
-    {
-      "Sid": "AllowStandardAccessPointAccess",
-      "Action": [
-        "s3:Get*",
-        "s3:List*"
-      ],
-      "Effect": "Allow",
-      "Resource": "arn:aws:s3:us-east-1:111122223333:accesspoint/my-access-point/*",
-      "Condition": {
-        "ForAnyValue:StringEquals": {
-          "aws:CalledVia": [
-            "s3-object-lambda.amazonaws.com"
-          ]
-        }
-      }
-    },
-    {
-      "Sid": "AllowObjectLambdaAccess",
-      "Action": [
-        "s3-object-lambda:Get*",
-        "s3-object-lambda:List*"
-      ],
-      "Effect": "Allow",
-      "Resource": "arn:aws:s3-object-lambda:us-east-1:111122223333:accesspoint/my-object-lambda-ap"
-    }
-  ]
-}
+   {
+       "Version": "2008-10-17",
+       "Statement": [
+           {
+               "Sid": "Grant account 444455556666 GetObject access",
+               "Effect": "Allow",
+               "Action": "s3-object-lambda:GetObject",
+               "Principal": {
+                   "AWS": "arn:aws:iam::444455556666:root"
+               },
+               "Resource": "your-object-lambda-access-point-arn"
+           }
+       ]
+   }
 ```
 
 ## Options / Props
@@ -111,8 +80,8 @@ Adapted (not in the official docs): the Markdown twin wraps 10 placeholder value
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3-object-lambda.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-policies.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-policies.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
-- Adapted from the official docs: in lines 67-111 the Markdown twin wraps 10 placeholder values of the policy example in double curly braces (for example `{{us-east-1}}`); only the braces were removed, leaving the values unchanged.
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.md). The policy example in Signature / Usage (a resource-based policy example, not an identity-based policy) is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 150-163 the Markdown twin wraps 3 placeholder values of the policy example in double curly braces (for example `{{444455556666}}`); only the braces were removed, leaving the values unchanged.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - API operations without an entry: the "API operations defined by" section of the reference has 0 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
