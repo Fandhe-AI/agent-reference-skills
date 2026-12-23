@@ -33,14 +33,16 @@ const EditableCamera = editable(PerspectiveCamera, 'perspectiveCamera')
 | `visible` | `boolean \| 'editor'` | Visibility control; `'editor'` shows only in the snapshot editor |
 | `additionalProps` | `object` | Extra Theatre.js properties beyond standard r3f props |
 | `objRef` | `ref` | Ref that receives the backing `ISheetObject` instance |
-| `editableType` | `string` | THREE.js type hint used with `editable.primitive` |
+| `editableType` | `keyof JSX.IntrinsicElements` | Element type to assume for `editable.primitive` |
 
 ## Notes
 
 - `theatreKey` must be unique within its enclosing `SheetProvider`
-- `editable` as a function takes `(Component, editableType)` — `editableType` must match a valid THREE.js object type string (e.g., `'perspectiveCamera'`)
+- `editable` as a function takes `(Component, editableType)` — `editableType` is one of the supported types: `group`, `mesh`, `points`, `line`, `lineLoop`, `lineSegments`, `perspectiveCamera`, `orthographicCamera`, `spotLight`, `pointLight`, `directionalLight`, `hemisphereLight`, `ambientLight`, `fog`
+- The same names are available as `editable.<type>` elements, plus `editable.primitive`
 - `additionalProps` values are observable on the `ISheetObject` accessed via `objRef`
 - All `editable` elements must be inside a `<SheetProvider>`
+- Source: https://unpkg.com/@theatre/r3f@0.7.2/dist/main/editable.d.ts (fetched 2026-12-24) and https://www.theatrejs.com/docs/latest/api/r3f
 
 ## Related
 

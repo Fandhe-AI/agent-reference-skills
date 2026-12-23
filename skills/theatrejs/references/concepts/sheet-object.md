@@ -22,11 +22,12 @@ obj.onValuesChange((values) => {
 
 ## Notes
 
-- Calling `sheet.object()` with an existing key returns the same instance (idempotent)
+- Calling `sheet.object()` with an existing key returns the same instance; passing different props without `{ reconfigure: true }` throws an error in development builds
 - **Namespacing**: use `/` in the key (e.g. `'Scene / Boxes / box-1'`) to organise objects into collapsible groups in the Studio Outline Panel
 - **Reconfiguration** (v0.5.1+): pass `{ reconfigure: true }` as the third argument to add or remove props without a page reload
-- **Detachment** (v0.5.1+): call `obj.detach()` to remove the object while preserving its stored prop values; recreating with the same key restores them
+- **Detachment** (v0.5.1+): call `sheet.detachObject(key)` to remove the object while preserving its stored prop values; recreating with the same key restores them
 - Props without an explicit `types.*` wrapper default to the type inferred from their initial value
+- Source: https://www.theatrejs.com/docs/latest/api/core (fetched 2026-12-24) and https://unpkg.com/@theatre/core@0.7.2/dist/index.js
 
 ## Related
 

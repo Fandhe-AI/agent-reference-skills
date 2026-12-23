@@ -1,6 +1,6 @@
 # OrthographicCamera
 
-Pre-built editable orthographic camera component for Theatre.js + React Three Fiber. Wraps `@react-three/drei`'s `OrthographicCamera` with Theatre.js animation support.
+Pre-built editable orthographic camera component for Theatre.js + React Three Fiber. Implemented by `@theatre/r3f` itself (it does not depend on `@react-three/drei`).
 
 ## Signature / Usage
 
@@ -21,13 +21,16 @@ import { OrthographicCamera } from '@theatre/r3f'
 | `theatreKey` | `string` | **Required.** Unique identifier for the Theatre.js sheet object |
 | `makeDefault` | `boolean` | Sets this camera as the active rendering camera |
 | `position` | `[number, number, number]` | Initial camera position |
-| `lookAt` | `React.RefObject<THREE.Object3D>` | Ref to a Three.js object the camera tracks automatically |
+| `lookAt` | `[number, number, number] \| Vector3 \| MutableRefObject<Object3D \| null \| undefined>` | Target the camera tracks every frame |
+| `manual` | `boolean` | Skips the camera update that runs on canvas size changes |
 
 ## Notes
 
 - Must be inside a `<SheetProvider>`
-- Unlike `PerspectiveCamera`, there is no `fov` prop; use `zoom` instead (standard drei prop)
+- Unlike `PerspectiveCamera`, there is no `fov` prop; use `zoom` instead (standard Three.js camera prop)
 - See `PerspectiveCamera` for the perspective equivalent
+- `lookAt`: the API reference says it accepts any Three.js object or object ref; the type lists a position tuple, a `Vector3` or a ref.
+- Source: https://www.theatrejs.com/docs/latest/api/r3f (fetched 2026-12-24), https://unpkg.com/@theatre/r3f@0.7.2/dist/drei/OrthographicCamera.d.ts and https://github.com/theatre-js/theatre/blob/0.7.1/packages/r3f/src/drei/OrthographicCamera.tsx
 
 ## Related
 

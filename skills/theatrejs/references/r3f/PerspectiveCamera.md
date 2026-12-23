@@ -1,6 +1,6 @@
 # PerspectiveCamera
 
-Pre-built editable perspective camera component for Theatre.js + React Three Fiber. Wraps `@react-three/drei`'s `PerspectiveCamera` with Theatre.js animation support.
+Pre-built editable perspective camera component for Theatre.js + React Three Fiber. Implemented by `@theatre/r3f` itself (it does not depend on `@react-three/drei`).
 
 ## Signature / Usage
 
@@ -23,13 +23,16 @@ import { PerspectiveCamera } from '@theatre/r3f'
 | `makeDefault` | `boolean` | Sets this camera as the active rendering camera |
 | `position` | `[number, number, number]` | Initial camera position |
 | `fov` | `number` | Field of view in degrees |
-| `lookAt` | `React.RefObject<THREE.Object3D>` | Ref to a Three.js object the camera tracks automatically |
+| `lookAt` | `[number, number, number] \| Vector3 \| MutableRefObject<Object3D \| null \| undefined>` | Target the camera tracks every frame |
+| `manual` | `boolean` | Skips the camera update that runs on canvas size changes |
 
 ## Notes
 
 - Must be inside a `<SheetProvider>`
-- `lookAt` accepts a ref to any THREE.js Object3D; the camera updates its target each frame
+- With a ref, `lookAt` tracks the `position` of the referenced object; the camera updates its target each frame
 - An `OrthographicCamera` variant with the same props (except `fov`) is also available from `@theatre/r3f`
+- `lookAt`: the API reference says it accepts any Three.js object or object ref; the type lists a position tuple, a `Vector3` or a ref.
+- Source: https://www.theatrejs.com/docs/latest/api/r3f (fetched 2026-12-24), https://unpkg.com/@theatre/r3f@0.7.2/dist/drei/PerspectiveCamera.d.ts and https://github.com/theatre-js/theatre/blob/0.7.1/packages/r3f/src/drei/PerspectiveCamera.tsx
 
 ## Related
 

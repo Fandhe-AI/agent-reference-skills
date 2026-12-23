@@ -21,8 +21,9 @@ refreshSnapshot()
 
 - `refreshSnapshot()` is a plain function; call it after any async scene update
 - `RefreshSnapshot` is a React component with no props that calls `refreshSnapshot()` on mount
-- Both are no-ops in production (when Theatre Studio is not initialized)
+- Neither checks whether Studio is loaded: `refreshSnapshot()` clones the current r3f scene for the snapshot editor (a no-op only when no scene is bound)
 - Primarily relevant during development with `@theatre/studio` active
+- Source: https://www.theatrejs.com/docs/latest/api/r3f (fetched 2026-12-24) and https://github.com/theatre-js/theatre/blob/0.7.1/packages/r3f/src/main/store.ts (the 0.7.2 build differs from 0.7.1 only in the version string)
 
 ## Related
 

@@ -23,7 +23,7 @@ const obj = sheet.object('My Object', {
 })
 ```
 
-## Available Types
+## Options / Props
 
 | Type | Description |
 |------|-------------|
@@ -32,16 +32,19 @@ const obj = sheet.object('My Object', {
 | `types.string(default, opts?)` | Free-form string; `opts.label` |
 | `types.stringLiteral(default, labels, opts?)` | Predefined string options rendered as menu or radio; `opts.as: 'switch'` for toggle |
 | `types.compound(props, opts?)` | Groups related props; shown as expandable section in Details Panel |
-| `types.rgba(default?)` | Color value stored as `{r, g, b, a}`; accepts `#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA` |
+| `types.rgba(default?)` | Color value stored as `{r, g, b, a}`; the Studio editor UI accepts `#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA` |
 | `types.image(default, opts?)` | Image asset reference; empty string or `undefined` means no asset assigned |
+| `types.file(default, opts?)` | Arbitrary file asset reference (v0.7.0+); empty string or `undefined` means no asset assigned |
 
 ## Notes
 
 - Explicit type declarations unlock Studio's specialized editors and correct keyframe interpolation
 - `types.compound` does not itself animate; its child props animate individually
-- `types.stringLiteral` does not interpolate between values (stepped transitions only)
+- `types.stringLiteral` does not interpolate between values by default (stepped transitions); a custom `opts.interpolate` can be passed
 - `types.image` integrates with the Assets system; use `project.getAssetUrl(value)` to resolve URLs
 - Shorthand defaults (e.g., `x: 0`) are treated as `types.number` automatically
+- The manual's `types.rgba` example passes `r: 255`, while the API reference says all color channels are normalized between 0 and 1.
+- Source: https://www.theatrejs.com/docs/latest/manual/prop-types (fetched 2026-12-24), https://www.theatrejs.com/docs/latest/api/core and https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts
 
 ## Related
 

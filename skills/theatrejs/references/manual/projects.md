@@ -23,14 +23,16 @@ project.ready.then(() => console.log('Project loaded!'))
 | Name | Type | Description |
 |------|------|-------------|
 | `state` | `object` | Previously exported JSON state to initialize the project |
+| `assets.baseUrl` | `string` | Base URL where exported assets are hosted (default `'/'`) |
 
 ## Notes
 
-- Calling `getProject()` with an existing name returns the same instance (no duplicate)
+- Calling `getProject()` with an existing name returns the same instance; passing a different config object for it throws an error in development builds
 - When Studio is active, state is automatically persisted to `localStorage`
 - Export state as JSON via the Studio UI; load it back via the `state` option
 - `project.ready` is a Promise; `project.isReady` is a boolean for synchronous checks
 - Use `project.ready` to defer animation start until state is fully loaded
+- Source: https://www.theatrejs.com/docs/latest/manual/assets (fetched 2026-12-24), https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts and https://unpkg.com/@theatre/core@0.7.2/dist/index.js
 
 ## Related
 

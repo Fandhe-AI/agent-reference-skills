@@ -29,20 +29,22 @@ const obj = sheet.object('Torus Knot', {
 
 | Type | Initial value | Notable options | Studio widget |
 |------|--------------|-----------------|---------------|
-| `types.number(value, opts?)` | `number` | `range: [min, max]`, `nudgeMultiplier` | Slider |
-| `types.compound(props)` | object literal | — | Collapsible group |
-| `types.boolean(value)` | `boolean` | `true`/`false` labels | Toggle |
-| `types.string(value)` | `string` | — | Text input |
-| `types.stringLiteral(value, options)` | `string` | `{ value: label }` map, `as: 'menu' \| 'switch'` | Dropdown / radio |
-| `types.rgba(value)` | `{ r, g, b, a }` | — | Colour picker |
-| `types.image(value?)` | asset handle | — | Asset picker |
+| `types.number(value, opts?)` | `number` | `range: [min, max]`, `nudgeMultiplier`, `nudgeFn`, `label` | Slider |
+| `types.compound(props, opts?)` | object literal | `label` | Collapsible group |
+| `types.boolean(value, opts?)` | `boolean` | `label`, `interpolate` | Toggle |
+| `types.string(value, opts?)` | `string` | `label`, `interpolate` | Text input |
+| `types.stringLiteral(value, valuesAndLabels, opts?)` | `string` | `as: 'menu' \| 'switch'`, `label`, `interpolate` | Dropdown / radio |
+| `types.rgba(value?, opts?)` | `{ r, g, b, a }` | `label` | Colour picker |
+| `types.image(value, opts?)` | asset handle | `label`, `interpolate` | Asset picker |
+| `types.file(value, opts?)` | asset handle | `label`, `interpolate` | Asset picker |
 
 ## Notes
 
 - Props without an explicit `types.*` wrapper are typed by inference from their initial value (number → `types.number`, boolean → `types.boolean`, etc.)
-- `types.compound()` nests props into a collapsible group in the Details Panel; compound props are sequenced as a unit
-- `types.rgba()` accepts shorthand hex strings (`#RGB`, `#RRGGBB`, `#RRGGBBAA`) in the Studio UI
-- `types.image()` returns an asset handle; call `project.getAssetUrl(handle)` to get a usable URL
+- `types.compound()` nests props into a collapsible group in the Details Panel; compound props can be sequenced all at once
+- The Studio editor for `types.rgba()` accepts hex syntax (`#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA`); the default value passed in code is an `{ r, g, b, a }` object
+- `types.image()` and `types.file()` values are asset handles (`{ type, id }`); call `project.getAssetUrl(handle)` to get a usable URL
+- Source: https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts (fetched 2026-12-24) and https://www.theatrejs.com/docs/latest/manual/prop-types
 
 ## Related
 

@@ -29,8 +29,9 @@ const obj = sheet.object('Box', {
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | `default` | `number` | — | Initial value |
-| `opts.range` | `[number, number]` | none | Clamp range shown in Studio UI |
-| `opts.nudgeMultiplier` | `number` | `1` | Multiplier for arrow-key nudging in Studio |
+| `opts.range` | `[number, number]` | none | The range allowed in the UI (just a visual guide, not a validation rule) |
+| `opts.nudgeMultiplier` | `number` | — | Factor influencing the mouse-sensitivity when scrubbing the input |
+| `opts.nudgeFn` | `NumberNudgeFn` | — | Custom nudging function |
 | `opts.label` | `string` | — | Display label in Studio |
 
 ### `types.compound(props, opts?)`
@@ -42,13 +43,14 @@ Groups multiple props into a nested object.
 | `props` | `Record<string, PropType>` | Child prop definitions |
 | `opts.label` | `string` | Display label in Studio |
 
-### `types.rgba(default?)`
+### `types.rgba(default?, opts?)`
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | `default` | `{ r, g, b, a }` | `{ r:0, g:0, b:0, a:1 }` | Initial color; all channels are 0–1 normalized |
+| `opts.label` | `string` | — | Display label in Studio |
 
-Also accepts CSS hex strings: `#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA`.
+The default is an object only. Hex syntax (`#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA`) applies to the color input in the Studio UI.
 
 ### `types.boolean(default, opts?)`
 
@@ -56,6 +58,7 @@ Also accepts CSS hex strings: `#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA`.
 | --- | --- | --- |
 | `default` | `boolean` | Initial value |
 | `opts.label` | `string` | Display label in Studio |
+| `opts.interpolate` | `Interpolator<boolean>` | Custom interpolator between keyframes |
 
 ### `types.string(default, opts?)`
 
@@ -63,6 +66,7 @@ Also accepts CSS hex strings: `#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA`.
 | --- | --- | --- |
 | `default` | `string` | Initial value |
 | `opts.label` | `string` | Display label in Studio |
+| `opts.interpolate` | `Interpolator<string>` | Custom interpolator between keyframes |
 
 ### `types.stringLiteral(default, choices, opts?)`
 
@@ -73,20 +77,23 @@ Renders as a radio group or dropdown in Studio.
 | `default` | `string` | Initial choice key |
 | `choices` | `Record<string, string>` | Map of value → display label |
 | `opts.as` | `'menu' \| 'switch'` | UI style (default: `'menu'`) |
+| `opts.label` | `string` | Display label in Studio |
+| `opts.interpolate` | `Interpolator` | Custom interpolator between keyframes |
 
 ### `types.image(default, opts?)` (v0.6.0+)
 
-Asset handle prop for images. `default` is typically an empty string `''`.
+Asset handle prop for images. `default` is the id of the default asset (`''` or `undefined` for none). `opts`: `label`, `interpolate`.
 
 ### `types.file(default, opts?)` (v0.7.0+)
 
-Asset handle prop for arbitrary files. `default` is typically an empty string `''`.
+Asset handle prop for arbitrary files. `default` is the id of the default asset (`''` or `undefined` for none). `opts`: `label`, `interpolate`.
 
 ## Notes
 
 - Plain object literals in `sheet.object()` config are automatically treated as `types.compound`; explicit `types.compound` is needed only when passing `opts`
 - `types.rgba` channels are normalized 0–1, not 0–255
-- Asset types (`image`, `file`) return an asset handle string; use `project.getAssetUrl(handle)` to resolve to a URL
+- Asset prop values (`image`, `file`) are handle objects `{ type: 'image' \| 'file', id }`, not strings; use `project.getAssetUrl(handle)` to resolve to a URL
+- Source: https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts (fetched 2026-12-24), https://www.theatrejs.com/docs/latest/api/core and https://www.theatrejs.com/docs/latest/manual/prop-types
 
 ## Related
 

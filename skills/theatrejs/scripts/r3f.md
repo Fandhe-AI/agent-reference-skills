@@ -24,13 +24,15 @@ function App() {
 
 ## editable コンポーネントの使用
 
+Adapted (not in the official docs): the box geometry element of the official example is replaced by `boxGeometry`.
+
 ```jsx
 import { editable as e } from '@theatre/r3f'
 
 <e.pointLight theatreKey="Key light" />
 <e.group theatreKey="My group" />
 <e.mesh theatreKey="Marker" visible="editor">
-  <boxBufferGeometry />
+  <boxGeometry />
   <meshBasicMaterial color="yellow" />
 </e.mesh>
 ```
@@ -104,3 +106,8 @@ if (import.meta.env.DEV) {
 
 const demoSheet = getProject('Demo Project').sheet('Demo Sheet')
 ```
+
+## Notes
+
+- Adapted: `BoxBufferGeometry` does not exist in three 0.155, so `boxGeometry` is used.
+- Source: https://www.theatrejs.com/docs/latest/api/r3f (fetched 2026-12-24)

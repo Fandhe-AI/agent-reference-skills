@@ -1,45 +1,40 @@
 # studio.extend
 
-Registers an extension to enhance Studio's UI and functionality. Must be called before `studio.initialize()`.
+Registers an extension to enhance Studio's UI and functionality.
 
 ## Signature / Usage
 
 ```ts
-studio.extend(extension: IExtension, options?: { __experimental_reconfigure?: boolean }): void
+extend(
+extension: IExtension, opts?: {
+    __experimental_reconfigure?: boolean;
+}): void;
 ```
+
+Adapted (not in the official docs): combines the Buttons snippet of the Authoring extensions manual with import lines, a cleanup return and the `studio.extend()` call.
 
 ```ts
 import studio from '@theatre/studio'
+import type { IExtension, ToolsetConfig } from '@theatre/studio'
 
-const myExtension = {
-  id: 'my-extension',
+const extensionConfig: IExtension = {
+  id: 'hello-world-extension',
   toolbars: {
     global(set, studio) {
-      return [
-        {
+      const toolsetConfig: ToolsetConfig = [{
           type: 'Icon',
-          title: 'My Tool',
-          svgSource: '🔧',
-          onClick() {
-            studio.createPane('my-pane')
-          },
-        },
-      ]
+          title: 'Example Button',
+          svgSource: '👁',
+          onClick: () => console.log('button clicked!')
+      }]
+      set(toolsetConfig)
+      return () => console.log('toolbar removed!')
     },
   },
-  panes: [
-    {
-      class: 'my-pane',
-      mount({ paneId, node }) {
-        node.innerHTML = '<p>Hello from pane</p>'
-        return () => { /* cleanup */ }
-      },
-    },
-  ],
+  panes: [],
 }
 
-studio.extend(myExtension)
-studio.initialize()
+studio.extend(extensionConfig)
 ```
 
 ## Options / Props
@@ -49,8 +44,8 @@ studio.initialize()
 | Name | Type | Description |
 |------|------|-------------|
 | `id` | `string` | Unique identifier for the extension |
-| `toolbars` | `object` | Map of toolbar names to functions returning toolbar items |
-| `panes` | `array` | Pane class definitions with `class` and `mount` |
+| `toolbars` | `{ [name]: (set: (config: ToolsetConfig) => void, studio: IStudio) => () => void }` | Toolbar functions; each calls `set()` with the items and returns a cleanup function |
+| `panes` | `PaneClassDefinition[]` | Pane class definitions with `class` and `mount` |
 
 ### Toolbar item — Button
 
@@ -68,14 +63,22 @@ studio.initialize()
 | `type` | `'Switch'` | Renders as a mutually exclusive option group |
 | `value` | `string` | Currently selected option value |
 | `options` | `array` | Items with `value`, `label`, and `svgSource` |
-| `onChange` | `(value: string) => void` | Called when user changes selection |
+| `onChange` | `(value: string) => void` | Called when user changes selection; call `set()` again with the new `value` |
+
+### Toolbar item — Flyout
+
+| Name | Type | Description |
+|------|------|-------------|
+| `type` | `'Flyout'` | Renders as a flyout menu (v0.6.0+) |
+| `label` | `string` | Label of the trigger button |
+| `items` | `{ label: string; onClick?: () => void }[]` | Menu items |
 
 ### Pane definition
 
 | Name | Type | Description |
 |------|------|-------------|
-| `class` | `string` | Unique pane class identifier |
-| `mount` | `(instance: { paneId: string, node: HTMLElement }) => (() => void) \| void` | Called when pane opens; return cleanup function |
+| `class` | `string` | Unique pane class identifier (3 or more characters) |
+| `mount` | `(opts: { paneId: string, node: HTMLElement }) => () => void` | Called when pane opens; returns a cleanup function |
 
 ### extend() options
 
@@ -85,10 +88,12 @@ studio.initialize()
 
 ## Notes
 
-- `studio.extend()` must be called **before** `studio.initialize()`
+- Call order relative to `studio.initialize()`: the Authoring extensions manual calls `studio.extend()` first, while the React Three Fiber getting-started guide calls `studio.initialize()` first. Both orders appear in official examples.
 - Open a pane programmatically with `studio.createPane(paneClass)`
-- Render a toolset inside a pane's `node` with `studio.ui.renderToolset(toolbarName, node)`
+- Render a toolset inside a pane's `node` with `studio.ui.renderToolset(toolsetId, node)`
 - To persist extension state across reloads, use `studio.getStudioProject().sheet(...).object(...)`
+- Adapted: the usage example combines a manual snippet with import lines and a cleanup return.
+- Source: https://unpkg.com/@theatre/studio@0.7.2/dist/index.d.ts (fetched 2026-12-24), https://www.theatrejs.com/docs/latest/manual/authoring-extensions, https://www.theatrejs.com/docs/latest/releases and https://github.com/theatre-js/theatre/blob/0.7.1/theatre/studio/src/Studio.ts
 
 ## Related
 
