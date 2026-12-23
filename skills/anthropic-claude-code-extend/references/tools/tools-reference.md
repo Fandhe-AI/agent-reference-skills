@@ -36,17 +36,17 @@ Built-in tools (name — description — permission required by default inside t
 | `Grep` | Searches file contents (ripgrep-backed). Absent by default on macOS, Linux, WSL | No |
 | `ListAgents` | Lists the agents `SendMessage` can reach: subagents, agent-team teammates, your other local sessions, and (while connected to Remote Control) cloud and other-machine sessions. Backs `/list-agents`. v2.1.224+; only where cross-session messaging is enabled | No |
 | `ListConnectors` / `ListPlugins` / `ListSkills` / `Search*` / `Suggest*` | List, search and suggest claude.ai connectors, plugins and skills, for cloud sessions (the plugin and skill ones also in the desktop app, not on third-party providers) | Not stated in the official docs |
-| `McpEvents` | Lists the events that connected MCP servers offer and subscribes to one (see `mcp.md`) | Subscribing asks for approval (see `mcp.md`) |
 | `ListMcpResourcesTool` / `ReadMcpResourceTool` | List / read MCP server resources | No |
 | `LSP` | Code intelligence via language servers | No |
+| `McpEvents` | Lists the events that connected MCP servers offer and subscribes to one (see `mcp.md`) | Subscribing asks for approval (see `mcp.md`) |
 | `Monitor` | Watches a background command or WebSocket, feeding events back | Yes |
 | `NotebookEdit` | Modifies Jupyter notebook cells | Yes |
 | `PowerShell` | Native PowerShell execution | Yes |
 | `PushNotification` | Desktop/phone notification | No |
 | `Read` | Reads file contents (text, images, PDF, `.ipynb`) | No |
 | `ReadNotifications` | Reads MCP events and the notifications queued for a cloud or Remote Control session | Not stated in the official docs |
-| `REPL` | Runs the JavaScript that Claude writes in Code Mode; available only when Code Mode is on (see `code-mode.md`) | Depends on the permission mode and rules (see `code-mode.md`) |
 | `RemoteTrigger` | Manages claude.ai Routines; backs `/schedule` | No |
+| `REPL` | Runs the JavaScript that Claude writes in Code Mode; available only when Code Mode is on (see `code-mode.md`) | Depends on the permission mode and rules (see `code-mode.md`) |
 | `ReportFindings` | Structured code-review findings list | No |
 | `ScheduleWakeup` | Reschedules the next self-paced `/loop` iteration | No |
 | `SendFeedback` | Claude drafts a feedback report about Claude Code locally (`~/.claude/feedback/drafts/`); nothing is sent until you choose to send it. v2.1.238+ | No |
@@ -104,5 +104,6 @@ Permission rule formats by tool group:
 
 ## Related
 
+- [code-mode.md](./code-mode.md)
 - [advisor.md](./advisor.md) — server-side second-opinion tool, not in the permission-rule tool table
 - [ultrareview.md](./ultrareview.md) — cloud multi-agent review invoked via `/code-review ultra`, distinct from the `Agent` tool's local subagents
