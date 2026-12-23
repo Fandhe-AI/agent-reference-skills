@@ -10,7 +10,7 @@ One server binary that serves typed tools over stdio or Streamable HTTP, and a c
 
 ### `server.ts`
 
-Adapted (not in the official docs): the private `@mcp-examples/shared` helper is replaced with inline argument parsing.
+Adapted (not in the official docs): the private `@mcp-examples/shared` helper is replaced with inline argument parsing, and the Hono route forwards the parsed body.
 
 ```ts
 /**
@@ -26,6 +26,7 @@ import { createMcpHonoApp } from '@modelcontextprotocol/hono';
 import type { CallToolResult } from '@modelcontextprotocol/server';
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
+import type { Context } from 'hono';
 import * as z from 'zod/v4';
 
 function buildServer(): McpServer {
@@ -76,7 +77,7 @@ if (transport === 'stdio') {
     // `createMcpHonoApp()` binds the endpoint behind localhost host/origin
     // validation by default, matching the framework factories' defaults.
     const app = createMcpHonoApp();
-    app.all('/mcp', c => handler.fetch(c.req.raw));
+    app.all('/mcp', (c: Context) => handler.fetch(c.req.raw, { parsedBody: c.get('parsedBody') }));
     serve({ fetch: app.fetch, port, hostname: '127.0.0.1' }, () => {
         console.error(`[server] listening on http://127.0.0.1:${port}/mcp`);
     });
@@ -163,6 +164,7 @@ npx tsx client.ts --http
 ## Notes
 
 - Adapted: the original imports argument parsing (and, in the client, `check` and `siblingPath`) from `@mcp-examples/shared`, a private package of the SDK repository (`examples/shared/src/args.ts`). The replacement keeps `--http` and `PORT`, and drops `--port`, `--http <url>` and `--legacy`.
+- Adapted: the original route calls `handler.fetch(c.req.raw)`. It also works, because `createMcpHonoApp` parses a clone of the request; forwarding `parsedBody`, as [Serve with Hono](../references/ts-serving/hono.md) does, avoids parsing the body twice.
 - The HTTP branch has no authentication. It binds `127.0.0.1` and `createMcpHonoApp()` validates localhost `Host` and `Origin` headers; add authorization before you expose it.
 - On stdio, stdout is the protocol channel, so the server logs with `console.error`.
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/examples/tools/server.ts (pinned to v2.6.0, retrieved 2026-12-23)

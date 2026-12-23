@@ -10,7 +10,7 @@ A tool that asks for a form confirmation and then a URL sign-in by returning `in
 
 ### `server.ts`
 
-Adapted (not in the official docs): the private `@mcp-examples/shared` helper is replaced with inline argument parsing, and `env` is encoded in the sign-in URL.
+Adapted (not in the official docs): the private `@mcp-examples/shared` helper is replaced with inline argument parsing, `env` is encoded in the sign-in URL, a refused confirmation cancels the deployment, and the Hono route forwards the parsed body.
 
 ```ts
 /**
@@ -37,8 +37,9 @@ Adapted (not in the official docs): the private `@mcp-examples/shared` helper is
 import { serve } from '@hono/node-server';
 import { createMcpHonoApp } from '@modelcontextprotocol/hono';
 import type { CallToolResult, InputRequiredResult } from '@modelcontextprotocol/server';
-import { acceptedContent, createMcpHandler, createRequestStateCodec, inputRequired, McpServer } from '@modelcontextprotocol/server';
+import { acceptedContent, createMcpHandler, createRequestStateCodec, inputRequired, inputResponse, McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
+import type { Context } from 'hono';
 import * as z from 'zod/v4';
 
 const CONFIRM_SCHEMA = z.object({ confirm: z.boolean() });
@@ -78,16 +79,19 @@ function buildServer(): McpServer {
             console.error(`[server] tools/call deploy(${env}) step=${step}`);
 
             if (step === 'confirm') {
-                const confirmed = acceptedContent(ctx.mcpReq.inputResponses, 'confirm', CONFIRM_SCHEMA);
-                if (confirmed?.confirm !== true) {
+                // Ask only while no answer has arrived.
+                if (inputResponse(ctx.mcpReq.inputResponses, 'confirm').kind === 'missing') {
                     return inputRequired({
                         inputRequests: {
                             confirm: inputRequired.elicit({ message: `Deploy to ${env}?`, requestedSchema: CONFIRM_SCHEMA })
                         },
-                        // The next entry stays at the 'confirm' step until the
-                        // user actually accepts.
                         requestState: await stateCodec.mint({ step: 'confirm', env })
                     });
+                }
+                // Declined, cancelled, or accepted with `confirm: false`: stop.
+                const confirmed = acceptedContent(ctx.mcpReq.inputResponses, 'confirm', CONFIRM_SCHEMA);
+                if (confirmed?.confirm !== true) {
+                    return { isError: true, content: [{ type: 'text', text: 'deployment cancelled' }] };
                 }
                 // Move to the URL-mode sign-in step. URL elicitation rides
                 // the multi-round-trip flow on this revision — the throw-style
@@ -128,7 +132,7 @@ if (transport === 'stdio') {
     // `createMcpHonoApp()` binds the endpoint behind localhost host/origin
     // validation by default, matching the framework factories' defaults.
     const app = createMcpHonoApp();
-    app.all('/mcp', c => handler.fetch(c.req.raw));
+    app.all('/mcp', (c: Context) => handler.fetch(c.req.raw, { parsedBody: c.get('parsedBody') }));
     serve({ fetch: app.fetch, port, hostname: '127.0.0.1' }, () => {
         console.error(`[server] listening on http://127.0.0.1:${port}/mcp`);
     });
@@ -201,6 +205,8 @@ npx tsx client.ts --http
 - Adapted: the original imports argument parsing (and, in the client, `check` and `siblingPath`) from `@mcp-examples/shared`, a private package of the SDK repository (`examples/shared/src/args.ts`). The replacement keeps `--http` and `PORT`, and drops `--port`, `--http <url>` and `--legacy`.
 - Omitted from `client.ts`: the file header and the second half, which sets `inputRequired: { autoFulfill: false }` and drives the rounds by hand.
 - The client accepts every request without asking, because the example runs unattended. A real client shows the message to the user, and opens a URL only after the user agrees.
+- Adapted: the original asks again whenever `confirm` is not `true`, so a user who declines sees the same question until the client's round limit fails the call. Here only a missing answer is asked for; a refusal returns `deployment cancelled` ([Read the responses on re-entry](../references/ts-servers/input-required.md#read-the-responses-on-re-entry)).
+- Adapted: the original route calls `handler.fetch(c.req.raw)`. It also works, because `createMcpHonoApp` parses a clone of the request; forwarding `parsedBody`, as [Serve with Hono](../references/ts-serving/hono.md) does, avoids parsing the body twice.
 - The key is random per process, so a restart or a second instance rejects states already issued. Load a shared secret of at least 32 bytes when you run more than one instance.
 - The HTTP branch has no authentication. Add authorization before you expose it.
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/examples/mrtr/server.ts (pinned to v2.6.0, retrieved 2026-12-23)
