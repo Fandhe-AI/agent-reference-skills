@@ -45,31 +45,31 @@ curl -X POST "https://api.appstoreconnect.apple.com/v1/alternativeDistributionKe
 | Add a distribution domain | `POST /v1/alternativeDistributionDomains` | Base web domain from which all marketplace traffic flows |
 | Set up search details | `POST /v1/marketplaceSearchDetails` | Sitemap URL so Apple can crawl and surface apps in Spotlight |
 
-Adapted (not in the official docs): the official `POST /v1/webhooks` payload rewritten as `curl`, with alternative distribution event types and the secret read from an environment variable.
+Adapted (not in the official docs): the official `POST /v1/webhooks` payload rewritten as `curl`, with alternative distribution event types; `jq` reads the secret from an exported environment variable and escapes it as a JSON string.
 
 ```sh
-curl -X POST "https://api.appstoreconnect.apple.com/v1/webhooks" \
+jq -n '{
+    "data": {
+      "type": "webhooks",
+      "attributes": {
+        "enabled": true,
+        "eventTypes": [
+          "ALTERNATIVE_DISTRIBUTION_PACKAGE_VERSION_CREATED",
+          "ALTERNATIVE_DISTRIBUTION_PACKAGE_AVAILABLE_UPDATED",
+          "ALTERNATIVE_DISTRIBUTION_TERRITORY_AVAILABILITY_UPDATED"
+        ],
+        "name": "ALTERNATIVE_DISTRIBUTION_EVENTS",
+        "secret": env.WEBHOOK_SECRET,
+        "url": "https://marketplace.example.com/webhooks/apple"
+      },
+      "relationships": {
+        "app": { "data": { "type": "apps", "id": "6737412987" } }
+      }
+    }
+  }' | curl -X POST "https://api.appstoreconnect.apple.com/v1/webhooks" \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{
-        "data": {
-          "type": "webhooks",
-          "attributes": {
-            "enabled": true,
-            "eventTypes": [
-              "ALTERNATIVE_DISTRIBUTION_PACKAGE_VERSION_CREATED",
-              "ALTERNATIVE_DISTRIBUTION_PACKAGE_AVAILABLE_UPDATED",
-              "ALTERNATIVE_DISTRIBUTION_TERRITORY_AVAILABILITY_UPDATED"
-            ],
-            "name": "ALTERNATIVE_DISTRIBUTION_EVENTS",
-            "secret": "'"$WEBHOOK_SECRET"'",
-            "url": "https://marketplace.example.com/webhooks/apple"
-          },
-          "relationships": {
-            "app": { "data": { "type": "apps", "id": "6737412987" } }
-          }
-        }
-      }'
+  -d @-
 ```
 
 Verify each delivery's `x-apple-signature` header with the same secret; see [Configuring and Parsing Webhook Notifications](../asc-webhooks/configuring-webhook-notifications.md).
