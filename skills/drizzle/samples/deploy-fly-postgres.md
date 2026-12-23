@@ -152,11 +152,13 @@ fly apps open
 fly logs --no-tail
 ```
 
-To use Drizzle Studio from your machine, open a proxy (keep it running in a separate terminal), set `DATABASE_URL` in `.env` to the value `fly launch` printed with the host replaced by `localhost:16380`, and start Studio:
+To use Drizzle Studio from your machine, open a proxy (keep it running in a separate terminal), set `DATABASE_URL` in `.env` to the value `fly launch` printed with the host replaced by `localhost:16380`, and start Studio.
+
+Adapted (not in the official docs): the placeholder is quoted so that the shell does not read `<` and `>` as redirections.
 
 ```bash
 fly mpg list
-fly mpg proxy <cluster-id>
+fly mpg proxy "<cluster-id>"
 ```
 
 ```bash
@@ -167,6 +169,7 @@ npx drizzle-kit studio
 
 - Managed Postgres is billed monthly. Check the Postgres line in the launch summary before you confirm. The Basic plan costs $38 a month, and the Developer plan costs $4.
 - Omitted: the official page's placeholder connection string for `.env`.
+- Adapted: `<cluster-id>` is quoted in the proxy command; replace it with an ID from `fly mpg list`.
 - `fly launch` prints the `DATABASE_URL` value. Do not store it in a file tracked by git: add `.env` to `.gitignore` so the password stays out of git.
 - `tsx` is a regular dependency because the production image runs the TypeScript files with it; Drizzle Kit is a dev dependency and stays out of the image.
 - The fixed `id` with `onConflictDoNothing()` keeps later deploys from inserting the example row again. A failed migration stops the deploy and the running version stays up.

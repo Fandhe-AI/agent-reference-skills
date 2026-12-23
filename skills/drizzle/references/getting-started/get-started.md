@@ -154,7 +154,7 @@ import { users as usersTable } from './db/schema';
 
 ## Notes
 
-- Keep `.env` out of version control.
+- Keep `.env` out of version control. Set `DATABASE_URL` to the connection string of your database; the value is left empty in the example above.
 - `@rc` is required: an untagged install resolves to the v0 line.
 - The "existing project" flow replaces "create a table" with `npx drizzle-kit pull --init`, then transfers the generated `schema.ts` / `relations.ts` into `src/db/`, and optionally updates the schema and applies it again.
 - Provider quick starts that now import `drizzle-orm/postgres`: Supabase, Vercel, Xata, Nile, PlanetScale Postgres, Appwrite Postgres and [Prisma Postgres](./get-started-prisma-postgres.md). Neon imports `drizzle-orm/postgres/neon-http` (HTTP) or `drizzle-orm/postgres/neon-ws` (WebSocket).
