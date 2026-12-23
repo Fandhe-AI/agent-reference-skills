@@ -68,6 +68,7 @@ return (
 - Web only: exported from `@react-three/drei`, not from `@react-three/drei/native`.
 - The published type block differs from v10.7.9: it gives `2.5` as the default of `lineWidth` (actual `4`), types `onDragStart` as `() => void` (it receives the drag start information) and omits `translationLimits`, `rotationLimits` and `scaleLimits`.
 - The controlled example is adapted: the published snippet destructures `({ matrix })` from the `onDrag` argument, but the first argument is the local `THREE.Matrix4` itself. Its closing tags are elided, as published.
+- `scaleLimits` has no effect in v10.7.9: the `config` object passed through context includes `translationLimits` and `rotationLimits` but not `scaleLimits` (it appears only in the `useMemo` dependency array), so `ScalingSphere.tsx` always reads `undefined` from context and falls back to `[1e-5, undefined]`. See <https://github.com/pmndrs/drei/blob/v10.7.9/src/web/pivotControls/ScalingSphere.tsx>.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/web/pivotControls/index.tsx>, <https://github.com/pmndrs/drei/blob/v10.7.9/src/web/pivotControls/context.ts>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/gizmos/pivot-controls.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)
 
