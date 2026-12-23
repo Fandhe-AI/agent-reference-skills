@@ -52,6 +52,7 @@ curl https://api.stripe.com/v1/terminal/locations \
 - `configuration_overrides` allows setting default tip amounts, splash screens, and receipt behavior per location
 - Japan-specific fields `address_kana`, `address_kanji`, `display_name_kana`, `display_name_kanji` are accepted for Japanese addresses
 - Scoping a connection token to a location restricts it to internet-connected readers at that location only
+- Device deploy groups (`2026-12-16.endive`, non-breaking): Location gains `device_deploy_groups` and `device_deploy_group_details`, part of the generally available Terminal Deploy API (Apps on Devices access required). (Source: https://docs.stripe.com/changelog/endive/2026-12-16/launches-the-terminal-deploy-api-for-general-availability, retrieved 2026-12-24)
 
 ## Related
 
