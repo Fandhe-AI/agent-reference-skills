@@ -1,3 +1,7 @@
+---
+source: https://zod.dev/packages/mini
+---
+
 # Zod Mini
 
 A tree-shakable variant of Zod that uses a functional API for significantly smaller bundle sizes.
@@ -272,9 +276,10 @@ z.config(en());
 
 ## Notes
 
-- Recursive schemas with cyclical inputs require a memoizer in Zod Mini (for bundle size reasons), registered before schemas are defined: `z.config({ memoizer: z.memoizer() })`
+- Recursive schemas with cyclical inputs require a memoizer in Zod Mini (for bundle size reasons), registered before schemas are defined: `z.config({ memoizer: z.memoizer() })`. Register it for a recursive `z.union()` as well, or use `z.discriminatedUnion()`
 - Use the top-level `z.validate(schema, data)` for boolean validation (the method form `.validate()` is on Zod Classic schemas)
 - Bundle size with the compiler (gzipped, four-key object schema): Zod Mini 4.6 KB without, 13.2 KB with `z.compile()` / `zod/compile` (a bundle that never uses the compiler pays nothing)
+- Source: https://github.com/colinhacks/zod/blob/03e2223d5bdf5c0ff97d2eeb59ce9aa608d10c4a/packages/docs/content/api.mdx (fetched 2026-12-23)
 
 ## Related
 

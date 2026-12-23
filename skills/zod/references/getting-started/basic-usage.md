@@ -1,3 +1,7 @@
+---
+source: https://zod.dev/basics
+---
+
 # Basic Usage
 
 Core concepts for defining schemas, parsing data, handling errors, and inferring types.
@@ -120,6 +124,8 @@ z.validate(z.string(), "hi"); // true
 
 Use `.validateAsync()` for schemas with async refinements or transforms. On a compiled schema (`z.compile()`), `.validate()` answers directly from the compiled fast path.
 
+`.validate()` also stops at the first failure, so it never collects issues. That makes it the call to use on large untrusted input when only the yes-or-no answer matters. `.safeParse()` reports every issue in the input, so its work grows with the input: a million invalid array elements produce a million issues. Bound such inputs with `.max()` or a request body limit, or use `.validate()`.
+
 ## Inferring Types
 
 Zod infers a static type from your schema definitions. You can extract this type with the `z.infer<>` utility and use it however you like.
@@ -198,6 +204,8 @@ z.toZod<{ level: Level }>()(z.object({ level: z.enum(["noob", "pro"]) })); // ty
 - Since 4.6, `.safeParse()` builds its error lazily: error maps (global, locale, and per-schema `error`) run on the first read of `result.error`, not at parse time, so a `z.config()` swap between the parse and the read takes effect. An error map with a side effect never runs if nothing reads the error. `.parse()` is unaffected: it builds and throws its error immediately
 - Since 4.5, `.safeParse()` no longer captures a stack trace on failure (failure-path parses about 7.5x faster)
 - `.validate()` / `.validateAsync()` arrived in 4.6; `z.toZod<T>()` in 4.5
+- Scope of the early exit in 4.6.7 (measured with zod@4.6.7): it applies to aborting failures (a type mismatch, or `abort: true`). After a `.min()` or default `.refine()` failure, an uncompiled array still reads the remaining elements (with a default `.refine()`, a compiled one does too), so also bound large untrusted input with `.max()` or a request body limit. See https://github.com/colinhacks/zod/blob/v4.6.7/packages/zod/src/v4/core/schemas.ts#L1920
+- Source: https://github.com/colinhacks/zod/blob/03e2223d5bdf5c0ff97d2eeb59ce9aa608d10c4a/packages/docs/content/basics.mdx (fetched 2026-12-23)
 
 ## Related
 

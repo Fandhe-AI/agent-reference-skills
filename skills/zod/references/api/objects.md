@@ -1,3 +1,7 @@
+---
+source: https://zod.dev/api
+---
+
 # Objects
 
 Object schemas, property manipulation, and recursive types in Zod.
@@ -305,6 +309,8 @@ result.subcategories[0] === result; // true
 z.config({ memoizer: z.memoizer() });
 ```
 
+Register the memoizer in Zod Mini for a recursive `z.union()` as well, or use `z.discriminatedUnion()`.
+
 ## Mutually Recursive Types
 
 ```typescript
@@ -354,6 +360,7 @@ const Activity = z.object({
 - `.deepPartial()` as a method was removed in v4.0; it returned in 4.5 as the functional `z.deepPartial()`
 - Since 4.5, `__proto__` is always stripped by object and record parsers, and `.strict()` reports an own `__proto__` input key as `unrecognized_keys`. An `unrecognized_keys` issue no longer aborts its schema, so a strict object with an extra key and a bad value reports both issues
 - Since 4.6, recursive schemas no longer retain the last parsed input (fixes a 4.5 out-of-memory regression)
+- Source: https://github.com/colinhacks/zod/blob/03e2223d5bdf5c0ff97d2eeb59ce9aa608d10c4a/packages/docs/content/api.mdx (fetched 2026-12-23)
 
 ## Related
 - [Collections](../api/collections.md)
