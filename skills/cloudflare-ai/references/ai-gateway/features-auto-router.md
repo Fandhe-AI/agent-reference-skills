@@ -52,6 +52,39 @@ const response = await env.AI.run(
 );
 ```
 
+OpenCode V2 `opencode.json` (not the V1 format):
+
+```json
+{
+	"$schema": "https://opencode.ai/config.json",
+	"providers": {
+		"cloudflare-auto-gateway": {
+			"name": "Cloudflare AI Gateway",
+			"package": "@opencode/ai/providers/openai-compatible",
+			"settings": {
+				"baseURL": "https://gateway.ai.cloudflare.com/v1/{env:CLOUDFLARE_ACCOUNT_ID}/{env:CLOUDFLARE_GATEWAY_ID}/compat"
+			},
+			"headers": {
+				"cf-aig-authorization": "Bearer {env:CLOUDFLARE_API_TOKEN}"
+			},
+			"models": {
+				"cloudflare/auto": {
+					"name": "Cloudflare Auto",
+					"capabilities": {
+						"input": ["text", "image"],
+						"output": ["text"]
+					},
+					"limit": {
+						"context": 1000000,
+						"output": 32000
+					}
+				}
+			}
+		}
+	}
+}
+```
+
 ## Options / Props
 
 ### Request headers
@@ -110,13 +143,13 @@ To limit the models `cloudflare/auto` selects from for a single request. For a r
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/ (pin e254aca / fetched 2026-12-10). The page moved from `/ai-gateway/features/auto-router/` to the Routing section; the request-header table now lists only the three session headers, and `cf-aig-allowed-models` / `cf-aig-allowed-providers` moved into a collapsed "Restrict models with request headers" section.
+- Source: https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/ (pin 41582ade / fetched 2026-12-23). The page moved from `/ai-gateway/features/auto-router/` to the Routing section; the request-header table now lists only the three session headers, and `cf-aig-allowed-models` / `cf-aig-allowed-providers` moved into a collapsed "Restrict models with request headers" section.
 - To route between a set of models you choose, create a model alias and select **Smart routing** as its routing algorithm; the alias stores the models and algorithm on the gateway so they can change without updating the application. The Auto Router pool is managed by Cloudflare and may change.
 - Selection: builds a pool of eligible models (excludes models that do not support the request format or inputs such as images; accounts for credentials, billing, spend limits; unhealthy providers are excluded and restored on recovery), classifies the task, scores quality vs cost, tries the top-ranked model and falls back to the next if a provider cannot serve.
 - Supports Chat Completions, Responses, and Anthropic Messages (`/ai/v1/messages`) API formats; the WebSockets API is not yet supported.
 - `cf-aig-allowed-models` replaces the default models; entries may match any model in the page's supported models table (e.g. `anthropic/claude-fable-5.1`, `anthropic/claude-fable-5.2`, `google/gemini-3.8-flash`, `google/gemini-4-argon` / `-carbon` / `-hydrogen` / `-neon`, `openai/gpt-6-astra`, `openai/gpt-6.1-terra`, `openai/gpt-6.2-astra`, plus the default pool). Older models stay accepted for compatibility; in multi-model pools a retired model may be routed to a newer successor (`replaced_by_successor`) even if not listed, and billed at the serving model's price. `*` does not match `/`, so use `anthropic/*`, not `*`. An entry that matches nothing returns `400`. If both allow-list headers are sent, a model must match both.
 - Without a session ID each request may go to a different model, so the prompt cache cannot be reused. Auto Router switches mid-conversation only when the expected benefit outweighs losing the cache.
-- OpenCode: set `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_GATEWAY_ID`, `CLOUDFLARE_API_TOKEN` as environment variables and reference them from `opencode.json` (see [integrations-coding-agents.md](./integrations-coding-agents.md)). The plugin `@cloudflare/aig-opencode-plugin` (OpenCode 1.18.29 or later) shows the selected model, adds `/aig-show` and `/aig-capture`; install with `opencode plugin add @cloudflare/aig-opencode-plugin`.
+- OpenCode: set `CLOUDFLARE_ACCOUNT_ID` (account ID), `CLOUDFLARE_GATEWAY_ID` (gateway slug), and `CLOUDFLARE_API_TOKEN` (an AI Gateway token with Run permission) and add the configuration to `opencode.json`, merging into an existing file. Check the version with `opencode --version`: the V2 configuration is in Signature / Usage, and the V1 configuration (`provider` / `npm` / `options` keys) is on the official page. Start `opencode`, open `/models`, and select **Cloudflare Auto** (see [integrations-coding-agents.md](./integrations-coding-agents.md)). The plugin `@cloudflare/aig-opencode-plugin` (OpenCode 1.18.29 or later) shows the selected model, adds `/aig-show` and `/aig-capture`; install with `opencode plugin add @cloudflare/aig-opencode-plugin` (V2) or `opencode plugin @cloudflare/aig-opencode-plugin --global` (V1).
 - Provider model semantics belong to openai-api-core, anthropic-api-core, google-gemini-api.
 
 ## Related
