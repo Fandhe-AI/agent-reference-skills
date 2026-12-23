@@ -45,6 +45,7 @@ result = vmap_add(xs, ys)
 - `vmap` reports a `ValueError` for primitives that don't support vectorized execution — not every op has a vmap rule.
 - Transforms compose freely (`mx.grad(mx.vmap(fn))`, etc.), which is how `mlx.nn.value_and_grad` builds per-parameter gradients for a whole `Module` without a manual computational-graph API.
 - `compile()` is a related transform for graph optimization/specialization — see compilation.md.
+- Since 0.33.0, `grad` and `value_and_grad` accept Python scalars for the differentiated arguments (e.g. a `float` becomes a `float32` array). Source: https://github.com/ml-explore/mlx/blob/v0.33.0/python/src/transforms.cpp, https://github.com/ml-explore/mlx/pull/4952
 
 ## Related
 

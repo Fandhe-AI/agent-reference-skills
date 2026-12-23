@@ -4,6 +4,16 @@ Installing MLX from PyPI or building it from source (Python and C++ APIs) on App
 
 ## PyPI からインストールする
 
+PyPI から入れる場合の要件（MLX 0.33.0）。
+
+| 対象 | 要件 |
+| --- | --- |
+| macOS | Apple silicon、ネイティブ Python 3.11 以上、macOS 15.0 以上 |
+| Linux (CUDA) | Nvidia SM 7.5 以上、ドライバー 550.54.14 以上、CUDA toolkit 12.0 以上、glibc 2.39 以上、Python 3.11 以上 |
+| Linux (CPU のみ) | glibc 2.39 以上、Python 3.11 以上 |
+
+公式の同じページの注記は macOS 14.0 以上のままで、要件の箇条書き（15.0）と食い違う（表は箇条書きの値）。0.33.0 で macOS 14 / Ubuntu 22.04 / Python 3.10 向けのビルド済みバイナリは廃止された（ソースからのビルドは引き続き可能）。出典: <https://github.com/ml-explore/mlx/blob/v0.33.0/docs/src/install.rst> / <https://github.com/ml-explore/mlx/releases/tag/v0.33.0>
+
 ```sh
 pip install mlx
 ```
