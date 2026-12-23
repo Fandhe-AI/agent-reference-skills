@@ -84,9 +84,9 @@ A failure that occurs when a string cannot be parsed into generated content. Mem
 
 ## Notes
 
-- Availability: `GeneratedContent` and `Kind` are iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, visionOS 26.0+, watchOS 27.0+. `GeneratedContent.ParsingError` is iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, visionOS 27.0+, watchOS 27.0+.
+- Availability: `GeneratedContent` and `Kind` are iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, tvOS 27.0+, visionOS 26.0+, watchOS 27.0+. `GeneratedContent.ParsingError` is iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+.
 - `GeneratedContent` has default implementations of `ConvertibleFromGeneratedContent`, `ConvertibleToGeneratedContent` and `CustomDebugStringConvertible`.
-- Source fetched 2026-10-16 (no version in URL).
+- Source fetched 2026-10-16; Availability rechecked against DocC JSON 2026-12-23 (no version in URL).
 
 ## Related
 

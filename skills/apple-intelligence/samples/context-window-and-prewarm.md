@@ -72,7 +72,8 @@ let finalSummary = try await finalSession.respond(to: prompt).content
 
 ## Notes
 
-- The on-device model has a 4096-token context window per session; prompts, instructions, tool definitions and their input and output, generable schemas, and responses all count.
+- The on-device context window depends on the device and system version (AFM 3 Core: 4K tokens in 27.0 / 27.1, 8K in 27.2 and later except on the M1 family; AFM 3 Core Advanced: 8K); read `contextSize` at runtime. Source: https://developer.apple.com/documentation/foundationmodels/detecting-available-apple-foundation-models (fetched 2026-12-23).
+- Within that window, prompts, instructions, tool definitions and their input and output, generable schemas, and responses all count.
 - `tokenCount(for:)` and `contextSize` on `SystemLanguageModel` report token usage and the maximum size.
 - Preserving the first (often instructions) and last (most recent context) transcript entries keeps continuity while cutting token usage.
 - Use `maximumResponseTokens` only to prevent verbose responses; it can cut output into incomplete text.
