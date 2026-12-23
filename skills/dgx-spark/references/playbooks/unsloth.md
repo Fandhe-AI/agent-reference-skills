@@ -17,8 +17,14 @@ pip install transformers peft hf_transfer "datasets==4.3.0" "trl==0.26.1"
 pip install --no-deps unsloth unsloth_zoo bitsandbytes
 ```
 
+Adapted (not in the official docs): an inspect step was added before running the script downloaded from the `main` branch.
+
 ```bash
 curl -O https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/refs/heads/main/nvidia/playbook-unsloth/assets/test_unsloth.py
+```
+
+```bash
+less test_unsloth.py
 ```
 
 ```bash
@@ -35,6 +41,7 @@ python test_unsloth.py
 
 - Requires Blackwell GPU and CUDA 13.0 or later (`nvcc --version`, for example 13.0 or 13.5); training runs inside the pinned PyTorch container
 - Supports 4-bit and 16-bit dynamic quantization, compatible with LLaMA/Mistral/Qwen/DeepSeek
+- Adapted from the official docs: a `less` inspect step was added between downloading `test_unsloth.py` from the mutable `main` branch and running it.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-unsloth/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

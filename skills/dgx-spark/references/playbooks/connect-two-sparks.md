@@ -6,9 +6,12 @@ Physically connect two DGX Spark systems with a QSFP cable and configure 200GbE 
 
 Download the SSH discovery script and run it from one of the nodes:
 
+Adapted (not in the official docs): the official URL (`nvidia/playbook-connect-two-sparks/assets/discover-sparks`) returns 404, so the path was changed; an inspect step was added because the script distributes SSH keys.
+
 ```bash
 ## Example: download the script into the current directory
-curl -fsSL -o discover-sparks https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/refs/heads/main/nvidia/playbook-connect-two-sparks/assets/discover-sparks
+curl -fsSL -o discover-sparks https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/refs/heads/main/nvidia/connect-two-sparks/assets/discover-sparks
+less discover-sparks
 chmod +x discover-sparks
 
 bash ./discover-sparks
@@ -22,6 +25,7 @@ bash ./discover-sparks
 - Duration: ~1 hour; Risk: Medium
 - Recommended for DGX Spark: NVIDIA Sync Cluster Assistant configures and validates the cluster network. If it reports success, skip the manual network and SSH steps in this playbook and continue to your workload playbook.
 - Optional `avahi-utils` (provides `avahi-browse`) is needed for automatic SSH discovery (Instructions Step 4 Option 1).
+- Adapted from the official docs: the download URL was changed to `nvidia/connect-two-sparks/assets/discover-sparks` (the `playbook-connect-two-sparks` directory has no `assets/` at commit c2de3ce), and a `less` inspect step was added between download and run.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-connect-two-sparks/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

@@ -93,6 +93,7 @@ nemoclaw <sandbox-name> policy add telegram
 - Four isolation layers: filesystem, network, process, inference
 - The playbook also has coding-agent setup, DGX Station, Windows (WSL), and multi-node steps, which are not reproduced here
 - Duration: 30-60 minutes; Risk: Medium
+- Adapted from the official docs: the install one-liner (curl | sh) was split into download, inspect, and run steps.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-nemoclaw/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

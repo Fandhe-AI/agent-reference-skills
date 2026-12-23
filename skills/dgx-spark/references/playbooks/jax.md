@@ -4,9 +4,11 @@ Set up and optimize JAX (NumPy-style GPU code via `jit`/`grad`/`vmap`/`pmap` and
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the official path `nvidia/playbook-jax/assets` does not exist in the repository; the assets are in `nvidia/jax/assets`.
+
 ```bash
 git clone https://github.com/NVIDIA/dgx-spark-playbooks
-cd dgx-spark-playbooks/nvidia/playbook-jax/assets
+cd dgx-spark-playbooks/nvidia/jax/assets
 ```
 
 ```bash
@@ -32,6 +34,7 @@ docker run --gpus all --rm -it \
 - Requires ARM64 + Blackwell GPU, Docker with NVIDIA Container Toolkit, port 8080 free
 - Tutorial progresses from a NumPy SOM baseline to iteratively optimized JAX implementations
 - Duration: 2-3 hours
+- Adapted from the official docs: `cd .../nvidia/playbook-jax/assets` was changed to `cd .../nvidia/jax/assets`, because at commit c2de3ce `nvidia/playbook-jax/` contains only `README.md`.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-jax/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

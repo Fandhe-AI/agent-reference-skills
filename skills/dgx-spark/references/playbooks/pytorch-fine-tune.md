@@ -23,9 +23,11 @@ pip install transformers==4.57.1 peft==0.18.0 datasets trl==0.25.1 bitsandbytes
 hf auth login
 ```
 
+Adapted (not in the official docs): the official path `nvidia/playbook-pytorch-fine-tune/assets` does not exist in the repository; the assets are in `nvidia/pytorch-fine-tune/assets`.
+
 ```bash
 git clone https://github.com/NVIDIA/dgx-spark-playbooks
-cd dgx-spark-playbooks/nvidia/playbook-pytorch-fine-tune/assets
+cd dgx-spark-playbooks/nvidia/pytorch-fine-tune/assets
 ```
 
 ```bash
@@ -50,6 +52,7 @@ python Llama3_70B_qLoRA_finetuning.py
 
 - Multi-node setup requires two DGX Spark devices, Docker Swarm, and NVIDIA Container Toolkit
 - Duration: 30-45 minutes setup; fine-tuning time varies by model size
+- Adapted from the official docs: `cd .../nvidia/playbook-pytorch-fine-tune/assets` was changed to `cd .../nvidia/pytorch-fine-tune/assets`, because at commit c2de3ce `nvidia/playbook-pytorch-fine-tune/` contains only `README.md`.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-pytorch-fine-tune/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

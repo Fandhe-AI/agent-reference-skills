@@ -7,7 +7,7 @@ Run the self-improving Hermes Agent on DGX Spark against a locally served vLLM m
 Adapted (not in the official docs): the official one-liner pipes the installer to a shell; split into download, inspect, run.
 
 ```bash
-curl -sS http://localhost:8000/v1/models   # vLLM server from the vLLM playbook
+curl -sS http://localhost:8000/v1/models
 curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh -o install.sh
 less install.sh
 bash install.sh

@@ -29,6 +29,23 @@ hf download empiricearth/nexar_collision_prediction --repo-type dataset \
   --include "train/**" --local-dir /vlm_finetuning/ui_video/nexar_collision_prediction
 ```
 
+Video recipe: inside the container, start the Streamlit demo to evaluate the base model (`http://localhost:8501/`):
+
+```bash
+cd /vlm_finetuning/ui_video
+```
+
+```bash
+streamlit run Video_VLM.py
+```
+
+Stop the demo with `Ctrl+C`, then run the training notebook (`http://localhost:8888`):
+
+```bash
+cd /vlm_finetuning/ui_video/train
+jupyter notebook video_vlm.ipynb
+```
+
 ## Options / Props
 
 | Name | Type | Description |
