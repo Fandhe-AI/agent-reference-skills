@@ -21,7 +21,7 @@ skills/gcp-bigquery/
         bq-<sub>.md               # 6 ファイル（datasets / jobs / migration / migration-workflows / query / tables）
       data-catalog/               # Data Catalog（Policy Tag Manager のため本スキル）
         README.md
-        data-catalog-<sub>.md     # 24 ファイル（taxonomies・policy-tags・tag-templates・entries・entry-groups・tags・search・crawlers 等）
+        data-catalog-<sub>.md     # 16 ファイル（crawler-runs・crawlers・tag-templates・tags・taxonomies）
     rest/                         # 機械生成: Discovery 由来のメソッド表（9 API）
       README.md
       <api>/
