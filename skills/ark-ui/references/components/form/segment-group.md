@@ -39,6 +39,8 @@ import { SegmentGroup } from '@ark-ui/react/segment-group'
 - Complies with the Radio WAI-ARIA design pattern
 - Arrow keys navigate between items; Space selects
 - When used via Chakra UI v3, import from `@chakra-ui/react` instead; Chakra adds `size` / `variant` / `colorPalette` props.
+- 5.40.2 (Vue only): fixed `invalid` and `required` on `SegmentGroup.Root` being ignored and rendered as plain HTML attributes.
+- Source: https://github.com/chakra-ui/ark/blob/8ba3f39d38cc5dfcd9b0b7c0f0135911d0e8e215/packages/vue/CHANGELOG.md (@ark-ui/vue 5.40.3, fetched 2026-12-23)
 
 ## Related
 

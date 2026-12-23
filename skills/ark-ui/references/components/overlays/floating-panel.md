@@ -63,11 +63,13 @@ import { FloatingPanel } from '@ark-ui/react'
 ## Notes
 
 - Supports controlled and uncontrolled modes for position, size, and open state.
-- Exposes CSS custom properties for positioning: `--x`, `--y`, `--width`, `--height`.
+- Exposes CSS custom properties for positioning: `--x`, `--y`, `--width`, `--height`, `--z-index`.
 - Data attributes reflect states such as dragging, minimized, maximized, and topmost.
 - Context hook available: `useFloatingPanelContext`.
 - `initialFocusEl` may return `false` to open without moving focus; returning `null` still uses the default (5.39.3).
 - When used via Chakra UI v3, import from `@chakra-ui/react` instead; Chakra adds `size` / `variant` / `colorPalette` props.
+- 5.40.1 (migration required): the positioner no longer sets an inline `z-index`. Add `z-index: var(--z-index)` to the positioner to keep panel stacking.
+- Source: https://github.com/chakra-ui/ark/blob/8ba3f39d38cc5dfcd9b0b7c0f0135911d0e8e215/packages/react/CHANGELOG.md (@ark-ui/react 5.40.3, fetched 2026-12-23)
 
 ## Related
 

@@ -43,3 +43,4 @@ const Link = ark('a')
 
 - [Component State](./component-state.md)
 - [Styling](./styling.md)
+- [Custom Machines](./custom-machine.md)
