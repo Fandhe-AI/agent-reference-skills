@@ -9,7 +9,7 @@ curl https://api.openai.com/v1/responses \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6.3-astra",
     "background": true,
     "input": "Long running analysis task..."
   }'
@@ -26,6 +26,7 @@ curl https://api.openai.com/v1/responses \
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/background (`.md` twin retrieved 2026-12-23).
 - Background mode temporarily stores response data even when `store` is `false` or Zero Data Retention applies, to run the request and make the result retrievable; the API encrypts temporarily stored request content at rest for all completion windows (`soonest`, `2h`, `8h`).
 - Background responses can be cancelled via a POST request to the cancel endpoint; cancellation is idempotent (later calls return the final Response object). For a synchronous response, close the connection instead.
 - Time to first token for a background response can be higher than for a synchronous one.

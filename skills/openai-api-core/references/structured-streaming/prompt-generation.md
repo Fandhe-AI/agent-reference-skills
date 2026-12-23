@@ -13,7 +13,7 @@ META_PROMPT = "...".strip()  # meta-prompt with prompt-writing guidelines
 
 def generate_prompt(task_or_prompt: str):
     completion = client.chat.completions.create(
-        model="gpt-6.2-astra",
+        model="gpt-6.3-astra",
         messages=[
             {"role": "system", "content": META_PROMPT},
             {"role": "user", "content": "Task, Goal, or Current Prompt:\n" + task_or_prompt},
@@ -24,6 +24,7 @@ def generate_prompt(task_or_prompt: str):
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/prompt-generation (`.md` twin retrieved 2026-12-23).
 - Two generation modes: **prompts** use a meta-prompt (instructions incorporating prompt-engineering best practices) to generate or improve a system prompt; **schemas** use a meta-schema (a Structured Outputs schema describing valid schemas) to generate JSON Schema / function `parameters`.
 - Separate meta-prompts exist for text-out vs. audio-out (Realtime) targets; the audio-out variant biases toward short, conversational, multi-turn examples.
 - Prompt *edits* use a modified meta-prompt that first emits a `<reasoning>` block analyzing the current prompt (structure, examples, complexity) before producing the corrected prompt.
