@@ -115,6 +115,7 @@ aws cloudformation activate-type --type HOOK \
 - Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/lambda-hooks-activate-hooks.html (retrieved 2026-12-24): the activate-type call that creates a Lambda Hook in an account.
 - Omitted: the Topics link list (page navigation).
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
+- As of 2026-12-24, the newest entry in the guide's doc-history.md is dated November 13, 2025, although the 2026-12-02 retrieval of this page recorded 2026-11-29. This page follows the Markdown twin retrieved on 2026-12-24.
 
 ## Related
 

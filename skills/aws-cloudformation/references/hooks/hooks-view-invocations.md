@@ -243,6 +243,7 @@ For a description of the fields in the response, see [GetHookResult](https://doc
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-view-invocations.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-view-invocations.md; retrieved 2026-12-24; guide Document history latest entry 2025-11-13)
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
 - Corrected from the official docs: the source's target type / target ID example nests `HookResults` inside a `HookResults` element; the ListHookResults response returns `TargetType`, `TargetId` and `HookResults` (elements are HookResultSummary) at the top level, so the example is written that way.
+- As of 2026-12-24, the newest entry in the guide's doc-history.md is dated November 13, 2025, although the 2026-12-02 retrieval of this page recorded 2026-11-29. This page follows the Markdown twin retrieved on 2026-12-24.
 
 ## Related
 
