@@ -28,7 +28,7 @@ for tomorrow based on image 3.
 | Provider | Accepted URLs |
 | --- | --- |
 | Gemini Developer API | YouTube video URL of a public or unlisted video, one per request |
-| Agent Platform Gemini API | Cloud Storage for Firebase URL (file public, or readable by the signed-in user or client); Google Cloud Storage URL (file public; use the `https://storage.googleapis.com/BUCKET_NAME/PATH/TO/FILE` format for a bucket in another project); Browser/HTTP URL (publicly readable media, or a published Google Drive or Workspace file) |
+| Agent Platform Gemini API | Cloud Storage for Firebase URL (file public, or readable by the signed-in user or client); Google Cloud Storage URL (file public; use the `https://storage.googleapis.com/BUCKET_NAME/PATH/TO/FILE` format for a bucket in another project); Browser/HTTP URL (publicly readable media, or a published Google Drive or Workspace file); YouTube video URL of a public or unlisted video |
 
 ### Supported MIME types and limits
 
