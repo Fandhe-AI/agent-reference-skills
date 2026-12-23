@@ -32,10 +32,11 @@ console.log(res.data);
 - In most cases use Application Default Credentials (`adc-googleauth.md`); direct use of the `Compute` class is for very specific scenarios (README).
 - `GoogleAuth#getUniverseDomain()` falls back to `googleapis.com` only when no ADC credentials are found; other errors from resolving the client are re-thrown (`googleauth.ts`).
 - Applies to google-auth-library 11.4.1 (npm), `node>=22`. `Compute` and `ComputeOptions` are exported from the package index; `auth` is the default `GoogleAuth` instance exported by the same package.
-- `GoogleAuth.getUniverseDomain()` resolves the universe domain from `clientOptions`, then the existing or ADC `AuthClient`, and only then from the metadata server (`gcpMetadata.universe`) when the client is `Compute` (`googleauth.d.ts`).
+- Source inconsistency: the doc comment on `getUniverseDomain()` lists the metadata server (`gcpMetadata.universe`, for a `Compute` client) as a third step, but the 11.4.1 implementation reads only `universe_domain` in `clientOptions` and then `(await this.getClient()).universeDomain`; it does not call `getUniverseDomainFromMetadataServer()` (`googleauth.ts`). An `AuthClient` created without a universe domain has `googleapis.com` (`authclient.ts`), so on a VM in a non-default universe set `universeDomain` explicitly.
 - Fragment: the block uses top-level `await`.
 - Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/README.md (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1, Apache 2.0)
 - Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/src/auth/googleauth.ts (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/src/auth/authclient.ts (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1)
 
 ## Related
 
