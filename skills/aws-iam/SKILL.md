@@ -27,7 +27,7 @@ skills/aws-iam/
   references/
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
-      <model>/                    16 モデル
+      <model>/                    14 モデル
     overview/                     # 手書きガイド: 概要・Identities・Access management・Access Analyzer・Query API・トラブルシューティング（README + 9）
     getting-started/              # 手書きガイド: 入門・ベストプラクティス・チュートリアル（README + 30）
     identities/                   # 手書きガイド: root user・IAM ユーザー・アクセスキー・MFA・グループ・ロール・EC2 ロール・OIDC / SAML フェデレーション・TIP・outbound federation・STS 一時的認証情報・タグ・セッションタグ（README + 154）
