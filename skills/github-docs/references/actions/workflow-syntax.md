@@ -540,7 +540,7 @@ if: always()
 
 ## Notes
 
-- 例の `actions/checkout@v4`・`setup-node@v4`・`cache@v4`・`upload-artifact@v4`・`download-artifact@v4`・`setup-python@v5`・`github-script@v7` は `node20` を宣言する旧版。Node 20 はランナーから削除済みで、これらは Node 24 で実行される。実際のワークフローでは、入力と既定値の変更を確かめたうえで Node 24 対応の最新版を使う（Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/ 、2026-12-24 取得）
+- 例のアクションには `node20` を宣言する旧版（`@v4` 等）が残る。実際のワークフローでは Node 24 対応版を使う。対象と理由は [runners.md の Notes](./runners.md#runner-images-and-node-versions) を参照
 - ワークフローファイルは `.github/workflows/` ディレクトリに `.yml` または `.yaml` 拡張子で配置する
 - `workflow_dispatch` の入力は最大 25 個のトップレベルプロパティ
 - パスフィルタリングの Git diff は 300 ファイルまで（超過時はワークフローが自動トリガーされない）

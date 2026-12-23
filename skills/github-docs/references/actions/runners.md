@@ -219,7 +219,7 @@ GitHub ホステッドランナーの使用には、最低 70 kbps のアップ�
 ### Runner images and Node versions
 
 - `ubuntu-latest` は Ubuntu 26.04 を指す。Source: https://github.com/actions/runner-images/blob/main/README.md , https://github.com/actions/runner-images/issues/14748 (fetched 2026-12-24)
-- Node 20 はランナーから削除済みで、JavaScript アクションは Node 24 で実行される。例にある `actions/setup-node@v4` / `actions/setup-python@v5` は `node20` を宣言する旧版のため、実際のワークフローでは Node 24 対応の最新版を使う。Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/ (fetched 2026-12-24)
+- Node 20 はランナーから削除済みで、JavaScript アクションは Node 24 で実行される。このスキルの例にある `actions/checkout@v4`・`setup-node@v4`・`cache@v4`・`upload-artifact@v4`・`download-artifact@v4`・`setup-python@v5`・`github-script@v7` は `node20` を宣言する旧版。実際のワークフローでは、入力と既定値の変更を確かめたうえで Node 24 対応の最新版を使う。Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/ (fetched 2026-12-24)
 
 ### ARM32 job execution retirement
 

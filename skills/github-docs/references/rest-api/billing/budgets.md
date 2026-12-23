@@ -51,10 +51,10 @@ curl -L \
 | Name | Type | 説明 |
 |---|---|---|
 | `budget_amount` | integer | 予算額（整数ドル）。ライセンス型プロダクトではライセンス数 |
-| `prevent_further_usage` | boolean | 予算超過後の追加支出を止めるか。`false` はアラートだけの予算（user レベルのスコープを含むと原文は記すが、`user` スコープのアラートは常に無効） |
+| `prevent_further_usage` | boolean | 予算超過後の追加支出を止めるか。`false` にすると、user レベルのスコープでも支出は止まらない（原文では「アラートだけの予算」。`user` スコープはアラートも常に無効） |
 | `budget_alerting` | object | `will_alert`（boolean）と `alert_recipients`（login の配列）。`user` スコープでは指定すると拒否される（アラートは常に無効） |
 | `budget_scope` | string | `organization` / `repository` / `multi_user_customer` / `user`。`user` と `multi_user_customer` は `budget_product_sku` が `ai_credits` または `premium_requests` の場合のみ |
-| `budget_entity_name` | string | 予算対象のエンティティ名。`repository` スコープではリポジトリ名または `owner/repo`。`organization` / `multi_user_customer` / `user` では使わない（`user` は `user` フィールドで指定） |
+| `budget_entity_name` | string | 予算対象のエンティティ名。`repository` スコープではリポジトリ名または `owner/repo`。`organization` / `multi_user_customer` / `user` では値を使わない。`user` スコープは対象を `user` フィールドで指定し、このフィールドは空文字でよい |
 | `budget_type` | string | `BundlePricing`（全 AI credit SKU、`budget_product_sku` は `ai_credits`）/ `ProductPricing`（プロダクト配下の全 SKU、例 `actions` / `packages`）/ `SkuPricing`（単一 SKU、例 `actions_linux`） |
 | `budget_product_sku` | string | 予算の対象となる単一のプロダクトまたは SKU |
 | `user` | string | `budget_scope` が `user` のとき必須。対象ユーザー名 |
@@ -65,7 +65,7 @@ curl -L \
 | Name | Type | 説明 |
 |---|---|---|
 | `budget_amount` | integer | 予算額（整数ドル） |
-| `prevent_further_usage` | boolean | 予算超過後の追加支出を止めるか。`false` はアラートだけの予算（user レベルのスコープを含むと原文は記すが、`user` スコープのアラートは常に無効） |
+| `prevent_further_usage` | boolean | 予算超過後の追加支出を止めるか。`false` にすると、user レベルのスコープでも支出は止まらない（原文では「アラートだけの予算」。`user` スコープはアラートも常に無効） |
 | `budget_alerting` | object | `will_alert` / `alert_recipients`。`user` スコープでは無視される |
 | `expires_at` | string / null / integer | `YYYY-MM-DD`。`null` または `0` で失効日を削除。既存の `user` スコープ予算のみ |
 
