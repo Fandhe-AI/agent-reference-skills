@@ -44,14 +44,16 @@ Analytics sections:
 
 ## Notes
 
+- From the changelog only: v2.1.354 added optional monthly spend limits per repository in the Code Review admin settings (a default for each repository, or a limit for just one), and v2.1.353 added a "Pull request" choice to the cost CSV there (one row per pull request reviewed in the chosen dates, with review count and cost).
 - Billed on token usage through usage credits, separately from your plan's included usage, to the organization (not the developer who opened the PR or requested the review). Costs appear on your Anthropic bill even if the organization uses Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry for other Claude Code features.
 - A repository added from the admin page starts at **After every push**, the setting that runs the most reviews.
 - `@claude review always` in Once or Manual mode opts the PR into push-triggered reviews (extra cost per push thereafter); in Every-push mode it doesn't change per-push cost. `@claude review` runs a single review. Drafts and fork PRs are skipped by automatic reviews, so pushes there add no reviews.
-- Pilot: set a monthly spend limit, enable a few representative repositories with Once or Manual, then read each repository's **Average cost** column in **Repositories** (Admin settings > Claude Code, **Code review** section). The average moves with PR size and review level.
+- Pilot: set a monthly spend limit, enable a few representative repositories with Once or Manual, then after several reviews open `https://claude.ai/analytics/code-review`, select the week or month when most of the pilot's reviews ran, and read each repository's **Avg \$/run** value in the **Repository breakdown** table (estimated average cost, before credits, of the reviews Claude posted). The average moves with PR size and review level.
 - Code Review skips reviews when the Code Review spend limit (resets next billing period), the organization spend limit, or the usage credits balance runs out, and also when what's left is less than the expected cost of one review. Developers see a PR comment naming the cause and linking to usage settings.
 - The Code Review cost card shows an amount only for the current month. Analytics costs can differ from your invoice (estimated at list price, before discounts or credits, and only for reviews Claude posted on a PR); use your Anthropic bill for accurate spend.
 
-- Source: https://code.claude.com/docs/en/code-review-costs.md, fetched 2026-11-14
+- Source: https://code.claude.com/docs/en/code-review-costs.md, fetched 2026-11-14; the pilot step re-checked 2026-12-23
+- Source: https://code.claude.com/docs/en/changelog.md, fetched 2026-12-23
 
 ## Related
 

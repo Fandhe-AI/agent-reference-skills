@@ -67,6 +67,11 @@ Comment commands:
 - If the repository also runs the Claude Code GitHub Action in interactive mode with its default `@claude` trigger phrase, `@claude review` starts the Action as well; set the Action's `trigger_phrase` input to a different phrase to separate them.
 - If your plan doesn't include Code Review, use local `/code-review` from a Claude Code session.
 
+### Administration (2026-12-23)
+
+- An Owner or a Claude Ship admin controls when reviews run.
+- Source: https://code.claude.com/docs/en/code-review-pull-requests.md, fetched 2026-12-23
+
 ## Related
 
 - [Code Review](./code-review.md)
