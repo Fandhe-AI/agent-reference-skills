@@ -1,4 +1,4 @@
-# ResizeMode / ScaleToBounds
+# ResizeMode / scaleToBounds
 
 Controls how the child of a `Modifier.sharedBounds()` element is resized as its bounds animate between the initial and target rectangles.
 
