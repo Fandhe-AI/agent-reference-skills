@@ -54,7 +54,7 @@ A successful load prints `DROP DATABASE` and `CREATE DATABASE` with no error aft
 
 ### Swap the databases
 
-Stop the dispatcher, sandbox pods, and servers first, or sessions created since the backup can lose their files before you copy them. The current database stays on disk with `_upgraded` added to its name. Then run `ANALYZE` (on Kubernetes, connect to `<database>` as `<role>` and run `ANALYZE;`).
+Stop the dispatcher, sandbox pods, and servers first, or sessions created since the backup can lose their files before you copy them. The current database stays on disk with `_upgraded` added to its name.
 
 Kubernetes: with Argo CD or a similar tool, turn off automated sync first, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool's source matches what you deployed. Set `$server` to the name of your server's Deployment (if the output is empty, check that `kubectl` points to the right cluster):
 
@@ -86,7 +86,9 @@ ALTER DATABASE <database> RENAME TO <database>_upgraded;
 ALTER DATABASE <database>_restored RENAME TO <database>;
 ```
 
-Docker Compose:
+Then connect to `<database>` as `<role>` and run `ANALYZE;` to rebuild the statistics that PostgreSQL plans queries with (you can ignore warnings about system tables).
+
+Docker Compose (rename both databases, then rebuild the statistics):
 
 ```bash
 docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d postgres \
