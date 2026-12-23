@@ -40,4 +40,4 @@ end
 
 ## Related
 
-- [interface-transition-condition.md](./interface-transition-condition.md)
+- [interface-misc.md](./interface-misc.md)

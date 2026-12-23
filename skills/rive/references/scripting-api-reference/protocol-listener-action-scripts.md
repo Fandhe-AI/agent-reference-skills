@@ -33,5 +33,5 @@ end
 
 ## Related
 
-- [interface-listener-action.md](./interface-listener-action.md)
+- [interface-misc.md](./interface-misc.md)
 - [data-binding.md](./data-binding.md)

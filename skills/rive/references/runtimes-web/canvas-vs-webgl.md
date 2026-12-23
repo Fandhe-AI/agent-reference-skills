@@ -24,11 +24,13 @@ Both packages share the same high-level API — switching packages requires no c
 ## Notes
 
 - WebGL has browser limits on concurrent contexts; when rendering many `Rive` instances on one page, set `useOffscreenRenderer: true` to move rendering to a shared offscreen WebGL context.
-- Enabling the draft `WEBGL_shader_pixel_local_storage` extension in Chrome improves WebGL2 rendering performance; without it, Rive falls back to an MSAA-based path.
+- Per the docs page, `@rive-app/webgl2` by default draws through an MSAA path today. The faster path relies on the draft `WEBGL_shader_pixel_local_storage` (PLS) WebGL extension, and the page says `@rive-app/webgl2` picks it up automatically as browsers adopt it.
+- From 2.61.0, PLS is used only on Apple silicon Macs and every other device renders on the MSAA path by default, because Chrome 158 turns PLS on by default and stalls and lost drawing were reported (https://github.com/rive-app/rive-wasm/releases/tag/2.61.0).
+- Other 2.61.0 changes (https://github.com/rive-app/rive-wasm/releases/tag/2.61.0): images inside a group or artboard with reduced opacity no longer have it applied twice in `@rive-app/webgl2` / `@rive-app/webgpu`, so they look more opaque than before; on GPUs that can't create an antialiased WebGL2 context, `@rive-app/webgl2` falls back to a context without antialiasing and does its own multisampling; the runtime JavaScript is compiled to ES2020 instead of ES5.
 - GPU Canvas (3D and shader content) is an experimental `@rive-app/webgl2` 2.42.0+ feature, opt-in per instance via `enableGPUCanvas: true`. The Canvas2D packages (`@rive-app/canvas`, `@rive-app/canvas-lite`) do not support it yet, and `useOffscreenRenderer` must stay `false`. See the GPU Canvas page (`gpu-canvas.md`).
 - `@rive-app/webgl` is deprecated as of v2.37.0; use `@rive-app/webgl2` instead.
 - Performance guidance from the source: advanced blend modes (Screen, Multiply, Color Dodge, ...) on the MSAA path force the renderer to re-read the frame and are costly on mobile browsers; prefer additive blending (Normal blend mode with the **Additive strength** slider, authored in the Editor) where the design allows. `@rive-app/canvas` draws additive blending at full strength and ignores the strength amount. `@rive-app/canvas` also draws Rive's clockwise fill rule as non-zero, identical unless a path has self-intersecting, reversed or overlapping contours.
-- Source: https://rive.app/docs/runtimes/web/canvas-vs-webgl.md (fetched 2026-12-10)
+- Source: https://rive.app/docs/runtimes/web/canvas-vs-webgl.md (fetched 2026-12-23)
 
 ### Inkbleed antialiasing
 
