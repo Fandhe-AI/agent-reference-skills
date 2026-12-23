@@ -44,6 +44,20 @@ export type AriaLabelConfig = typeof defaultAriaLabelConfig;
 
 ## 使用例
 
+Passing custom labels to `<ReactFlow />`:
+
+```tsx
+const ariaLabels = {
+  'node.a11yDescription.default': 'Press [Enter] to select this node',
+  'node.a11yDescription.keyboardDisabled': 'Keyboard navigation is disabled',
+};
+
+<ReactFlow nodes={nodes} edges={edges} ariaLabelConfig={ariaLabels}>
+  <MiniMap />
+  <Controls />
+</ReactFlow>;
+```
+
 Default config (`@xyflow/system`):
 
 ```ts
@@ -80,6 +94,8 @@ export const defaultAriaLabelConfig = {
 - The `ariaLabelConfig` prop is typed as `Partial<AriaLabelConfig>`, so you can pass only the keys you want to change.
 - 13.1.0 ([xyflow/xyflow#6200](https://github.com/xyflow/xyflow/pull/6200)): `node.a11yDescription.default` is used when keyboard support is on, and `node.a11yDescription.keyboardDisabled` only when `disableKeyboardA11y` is set. If you set your node description on `node.a11yDescription.keyboardDisabled` to work around this, move it to `node.a11yDescription.default`. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.1.0/packages/react/CHANGELOG.md (fetched 2026-12-23)
 - The default strings above come from the 13.1.0 source. The API reference page still showed the two `node.a11yDescription` strings the other way around on 2026-12-23. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.1.0/packages/system/src/utils/constants.ts, https://reactflow.dev/api-reference/types/aria-label-config (fetched 2026-12-23)
+- Type declaration: https://unpkg.com/@xyflow/system@1.0.2/dist/index.d.ts (fetched 2026-12-23)
+- `ariaLabelConfig` usage example: https://reactflow.dev/learn/advanced-use/accessibility (fetched 2026-12-23)
 
 ## 関連
 
