@@ -17,4 +17,4 @@ commitlint はスポンサー付き OSS プロジェクトではない。その�
 
 ## リリース一覧
 
-すべてのリリースの一覧は [GitHub の README](https://github.com/conventional-changelog/commitlint) を参照。
+すべてのリリースの一覧は [GitHub の README](https://github.com/conventional-changelog/commitlint#releases) を参照。

@@ -237,6 +237,8 @@ def code_split(s):
 def md(doc):
     if not doc:
         return ''
+    # `(?<!` のような生の `<!` / `<?` は HTMLParser がコメント扱いで飲み込むため、文字として残す
+    doc = re.sub(r'<(?=[!?](?!--))', '&lt;', doc)
     p = _H2M()
     p.feed(doc)
     p.close()
@@ -1908,7 +1910,8 @@ def shape_block(model, sid, shape_page):
         L.append(f"- Deprecated{': ' + esc_emph(dp['message']) if dp.get('message') else ''}")
     if tr.get('smithy.api#documentation'):
         d1 = desc_text(model, sid) or md(tr['smithy.api#documentation'])
-        L.append(f"- {esc_emph(first_sentence(d1) if FIRST_SENTENCE else d1)}")
+        if d1:  # "<p/>" のように本文が無い説明は行を出さない
+            L.append(f"- {esc_emph(first_sentence(d1) if FIRST_SENTENCE else d1)}")
     L.append('')
     if s['type'] in ('enum', 'intEnum'):
         L += ['| Value | Description |', '|---|---|']

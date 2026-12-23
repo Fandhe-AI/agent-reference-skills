@@ -121,7 +121,7 @@ skills/aws-cost-billing/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/` と `references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例）は MIT-0（`iam-actions/` の `aco-automation`・`bcm-dashboards`・`bcm-data-exports`・`bcm-data-hub`・`billing`・`billingconductor`・`budgets`・`compute-optimizer`・`pricing`・`purchase-orders`・`finops-agent`・`invoicing`・`payments`）
+- AWS ドキュメントのコード（ポリシー例）は MIT-0（`iam-actions/` の `aco-automation`・`bcm-dashboards`・`bcm-data-exports`・`bcm-data-hub`・`billing`・`billingconductor`・`budgets`・`compute-optimizer`・`finops-agent`・`invoicing`・`payments`・`pricing`・`purchase-orders`）
 - Smithy モデル由来の `references/api/`（`smithy.api#examples` の例を含む）と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 

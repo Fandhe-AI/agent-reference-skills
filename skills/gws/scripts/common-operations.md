@@ -29,6 +29,12 @@ gws sheets --help
 gws gmail +send --to alice@example.com --subject "Hello" --body "Hi there"
 ```
 
+### メッセージ本文の読み取り
+
+```sh
+gws gmail +read --id 18f1a2b3c4d
+```
+
 ### 返信
 
 ```sh
@@ -38,13 +44,13 @@ gws gmail +reply --message-id MESSAGE_ID --body "Thanks!"
 ### 全員返信
 
 ```sh
-gws gmail +reply-all
+gws gmail +reply-all --message-id 18f1a2b3c4d --body 'Sounds good to me!'
 ```
 
 ### 転送
 
 ```sh
-gws gmail +forward
+gws gmail +forward --message-id 18f1a2b3c4d --to dave@example.com
 ```
 
 ### 未読受信トレイのトリアージ（送信者・件名・日付の一覧表示）
@@ -56,13 +62,15 @@ gws gmail +triage
 ### 受信メールのストリーミング監視
 
 ```sh
-gws gmail +watch
+gws gmail +watch --project my-gcp-project
 ```
+
+`--project` か `--subscription`、または環境変数 `GOOGLE_WORKSPACE_PROJECT_ID` が必須。
 
 ### メッセージ一覧の取得
 
 ```sh
-gws gmail users messages list --params '{"maxResults": 10}'
+gws gmail users messages list --params '{"userId": "me", "maxResults": 10}'
 ```
 
 ### Model Armor によるレスポンスサニタイズを有効にしてメッセージ取得
@@ -141,7 +149,7 @@ gws calendar +agenda --today --timezone America/New_York
 ### イベントの作成
 
 ```sh
-gws calendar +insert
+gws calendar +insert --summary 'Standup' --start '2026-06-17T09:00:00-07:00' --end '2026-06-17T09:30:00-07:00'
 ```
 
 ---
@@ -151,7 +159,7 @@ gws calendar +insert
 ### スプレッドシートの値を読み取る
 
 ```sh
-gws sheets +read
+gws sheets +read --spreadsheet ID --range "Sheet1!A1:D10"
 ```
 
 ### スプレッドシートに行を追記する
@@ -188,7 +196,7 @@ gws sheets spreadsheets create --json '{"properties": {"title": "Q1 Budget"}}'
 ### メッセージの送信
 
 ```sh
-gws chat +send
+gws chat +send --space spaces/AAAAxxxx --text 'Hello team!'
 ```
 
 ### メッセージ送信のドライラン
@@ -209,7 +217,7 @@ gws chat spaces messages create \
 ### ドキュメントへのテキスト追記
 
 ```sh
-gws docs +write
+gws docs +write --document DOC_ID --text 'Hello, world!'
 ```
 
 ---
@@ -218,13 +226,13 @@ gws docs +write
 
 | フラグ | 説明 |
 | --- | --- |
-| `--dry-run` | リクエストをプレビューするが実行しない |
+| `--dry-run` | リクエストをプレビューするが実行しない。`gmail +triage`・`gmail +watch`・`calendar +agenda`・`workflow`・`modelarmor` のヘルパーは v0.22.5 ではこのフラグを無視し、API を実行する。`gmail +read` は仮の内容、`events` のヘルパーは動作の要約を出す。`gmail` の送信系は宛先・件名・本文を表示しない |
 | `--json '...'` | JSON 形式のリクエストボディを指定する |
 | `--params '...'` | JSON 形式のリクエストパラメーターを指定する |
 | `--upload <path>` | マルチパートアップロードのファイルパスを指定する |
 | `--page-all` | 全ページを自動取得し NDJSON で出力する |
 | `--page-limit <N>` | 取得する最大ページ数（デフォルト: 10） |
 | `--page-delay <ms>` | ページ間の待機時間ミリ秒（デフォルト: 100） |
-| `--timezone` / `--tz` | 時刻を扱うヘルパーのタイムゾーンを上書きする |
+| `--timezone` / `--tz` | `calendar +agenda` のタイムゾーンを上書きする（v0.22.5 で受け付けるのはこのヘルパーだけ） |
 | `--today` | 本日の結果に絞り込む |
 | `--sanitize <template>` | Model Armor テンプレートでレスポンスをスキャンする |

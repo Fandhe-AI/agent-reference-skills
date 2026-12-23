@@ -233,6 +233,7 @@ org 内の任意のリポジトリから特定 reusable workflow のみ許可す
 
 ## Notes
 
+- GitHub App をクラウドプロバイダーと同様に信頼先にできる（workload federation、public preview）。秘密鍵を保存せず OIDC トークンで installation access token を得る。手順は [../apps/workload-federation.md](../apps/workload-federation.md)。
 - 「トークンの要求方法」のマスク付き curl 例は、原本の curl 行と `::add-mask::`（workflow-commands ページ）から構成したもの。原本の例そのものではない。
 - Dependabot の update ジョブ用トークンは `event_name` が `dynamic`。GitHub Actions ワークフローのみを許可したい trust policy では、期待するイベント名だけを許可する。
 - Dependabot は AWS CodeArtifact / Azure DevOps Artifacts / JFrog Artifactory 上の、`username` / `password` 認証を使うレジストリに対して OIDC で認証できる。
@@ -242,6 +243,7 @@ org 内の任意のリポジトリから特定 reusable workflow のみ許可す
 
 ## Related
 
+- [../apps/workload-federation.md](../apps/workload-federation.md)
 - [permissions.md](./permissions.md)
 - [reusable-workflows.md](./reusable-workflows.md)
 - [secrets.md](./secrets.md)

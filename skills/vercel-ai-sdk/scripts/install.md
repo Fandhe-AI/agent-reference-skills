@@ -55,12 +55,18 @@ Verbatim from the workflow agent guide (`docs/agents/workflow-agent`). `@ai-sdk/
 ## Harness (experimental)
 
 ```sh
-npm i @ai-sdk/harness @ai-sdk/harness-claude-code @ai-sdk/sandbox-vercel
-npm i @ai-sdk/harness @ai-sdk/harness-codex @ai-sdk/sandbox-vercel
+npm i @ai-sdk/harness @ai-sdk/harness-claude-code @ai-sdk/sandbox-vercel @workflow/world-local @workflow/world-vercel
+npm i @ai-sdk/harness @ai-sdk/harness-codex @ai-sdk/sandbox-vercel @workflow/world-local
+npm i @ai-sdk/harness @ai-sdk/harness-ai-sdk @ai-sdk/sandbox-vercel @workflow/world-local
+```
+
+From the HarnessAgent, Codex harness, and AI SDK harness pages. `@ai-sdk/harness` is experimental. Upgrade `@ai-sdk/harness` and the adapter packages together: a `HarnessV2` adapter with `@ai-sdk/harness` 1.x is not supported.
+
+```sh
 npm i @ai-sdk/workflow-harness workflow
 ```
 
-The first two are from the Claude Code and Codex harness pages, the third from the workflow utilities page. `@ai-sdk/harness` is experimental.
+From the workflow utilities page. `@ai-sdk/workflow-harness` is deprecated and only works with `HarnessV1` adapters.
 
 ## Terminal UI
 

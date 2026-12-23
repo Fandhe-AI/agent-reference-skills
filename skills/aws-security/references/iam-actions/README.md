@@ -15,7 +15,7 @@
 | `inspector-scan` | IAM actions of Amazon InspectorScan (1 actions, 0 resource types, 0 condition keys) | [inspector-scan.md](inspector-scan.md) |
 | `inspector2` | IAM actions of Amazon Inspector2 (84 actions, 6 resource types, 4 condition keys) | [inspector2.md](inspector2.md) |
 | `inspector2-telemetry` | IAM actions of Amazon Inspector2 Telemetry Channel (5 actions, 0 resource types, 0 condition keys) | [inspector2-telemetry.md](inspector2-telemetry.md) |
-| `kms` | IAM actions of AWS Key Management Service (58 actions, 2 resource types, 101 condition keys) | [kms.md](kms.md) |
+| `kms` | IAM actions of AWS Key Management Service (58 actions, 2 resource types, 102 condition keys) | [kms.md](kms.md) |
 | `macie2` | IAM actions of Amazon Macie (81 actions, 5 resource types, 3 condition keys) | [macie2.md](macie2.md) |
 | `network-security-manager` | IAM actions of AWS Network Security Manager (48 actions, 10 resource types, 4 condition keys) | [network-security-manager.md](network-security-manager.md) |
 | `payment-cryptography` | IAM actions of AWS Payment Cryptography (47 actions, 3 resource types, 16 condition keys) | [payment-cryptography.md](payment-cryptography.md) |

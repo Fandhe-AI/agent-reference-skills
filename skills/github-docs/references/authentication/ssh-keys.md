@@ -8,13 +8,15 @@ SSH 認証は公開鍵暗号方式に基づいています。秘密鍵をロー�
 
 ## SSH キーの生成
 
-### Ed25519（推奨）
+### ECDSA P-384（公式の既定例）
 
 ```bash
-ssh-keygen -t ed25519 -C "your_email@example.com"
+ssh-keygen -t ecdsa -b 384 -C "your_email@example.com"
 ```
 
-### RSA（レガシーシステム向け）
+公式ドキュメントの既定例は以前の Ed25519 から ECDSA P-384 に変わった。以下の手順は `id_ecdsa` を使う。既存の別種の鍵を使う場合はファイル名を読み替える。
+
+### RSA（ECDSA P-384 非対応のシステム向け）
 
 ```bash
 ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
@@ -23,12 +25,14 @@ ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 ### ハードウェアセキュリティキー
 
 ```bash
-# Ed25519-SK（推奨）
+# Ed25519-SK（公式の例）
 ssh-keygen -t ed25519-sk -C "your_email@example.com"
 
 # ECDSA-SK（Ed25519-SK がサポートされない場合）
 ssh-keygen -t ecdsa-sk -C "your_email@example.com"
 ```
+
+通常の鍵の既定例は ECDSA P-384 に変わったが、ハードウェアセキュリティキーの公式手順は Ed25519-SK のまま。
 
 プロンプトが表示されたら、デフォルトのファイルパスを受け入れるか、カスタムパスを指定します。パスフレーズの設定も推奨されます。
 
@@ -45,10 +49,10 @@ eval "$(ssh-agent -s)"
 # Host github.com
 #   AddKeysToAgent yes
 #   UseKeychain yes
-#   IdentityFile ~/.ssh/id_ed25519
+#   IdentityFile ~/.ssh/id_ecdsa
 
 # キーを追加
-ssh-add --apple-use-keychain ~/.ssh/id_ed25519
+ssh-add --apple-use-keychain ~/.ssh/id_ecdsa
 ```
 
 > パスフレーズを設定していない場合は `UseKeychain` 行を省略できます。
@@ -60,7 +64,7 @@ ssh-add --apple-use-keychain ~/.ssh/id_ed25519
 eval "$(ssh-agent -s)"
 
 # キーを追加
-ssh-add ~/.ssh/id_ed25519
+ssh-add ~/.ssh/id_ecdsa
 ```
 
 ### Windows
@@ -71,7 +75,7 @@ Get-Service -Name ssh-agent | Set-Service -StartupType Manual
 Start-Service ssh-agent
 
 # 通常のターミナルでキーを追加
-ssh-add c:/Users/YOU/.ssh/id_ed25519
+ssh-add c:/Users/YOU/.ssh/id_ecdsa
 ```
 
 Git がパスフレーズを求め続ける場合:
@@ -85,13 +89,13 @@ git config --global core.sshCommand "C:/Windows/System32/OpenSSH/ssh.exe"
 1. 公開鍵の内容をクリップボードにコピー:
    ```bash
    # macOS
-   pbcopy < ~/.ssh/id_ed25519.pub
+   pbcopy < ~/.ssh/id_ecdsa.pub
 
    # Linux (xclip が必要)
-   xclip -selection clipboard < ~/.ssh/id_ed25519.pub
+   xclip -selection clipboard < ~/.ssh/id_ecdsa.pub
 
    # Windows
-   clip < ~/.ssh/id_ed25519.pub
+   clip < ~/.ssh/id_ecdsa.pub
    ```
 2. GitHub にログインし、**Settings** > **SSH and GPG keys** に移動
 3. **New SSH key** をクリック
@@ -121,6 +125,10 @@ Hi USERNAME! You've successfully authenticated, but GitHub does not provide shel
 SAML SSO を使用する組織のリソースにアクセスする場合、SSH キーを組織用に認可する必要があります。
 
 **Settings** > **SSH and GPG keys** から対象のキーの **Configure SSO** をクリックし、対象組織を認可してください。
+
+## Notes
+
+- Source: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent （2026-12-24 取得）
 
 ## 参考リンク
 

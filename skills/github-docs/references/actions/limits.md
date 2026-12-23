@@ -28,11 +28,11 @@ jobs:
 | Workflow execution | Job Matrix | 256 jobs / run | GitHub-hosted / self-hosted 両方に適用 | 不可 |
 | Workflow execution | Re-run | 50 re-runs | 全体 / 一部ジョブの再実行を合算 | 可（Support ticket） |
 | Workflow file | Workflow file size | 500 KB / file | 超過するとランが開始されない | 不可 |
-| Checks | Check runs per check suite | 50,000 / suite | Checks API と Actions の両方に適用。到達後は追加不可 | 可（Support ticket） |
+| Checks | Check runs per check suite | 50,000 / suite | Checks API と Actions の両方に適用。到達後は追加不可 | 不可 |
 | Workflows queuing | Workflow trigger event rate | 1500 events / 10 秒 / repository | イベントによるランのトリガー | 可（Support ticket） |
 | Workflows queuing | Workflow run queued | 500 runs / 10 秒 | 到達時は webhook によるランがブロックされキューされない。reusable workflow は 1 件として数える | 不可 |
 | Workflows queuing | Concurrency group queue | 100 runs / group | `queue: max` 使用時。超過分は拒否 | 不可 |
-| Self-hosted | Runner registrations | 1500 runners / 5 分 / repo・org・enterprise | | 可（Support ticket） |
+| Self-hosted | Runner registrations | 1500 runners / 5 分 / repo・org・enterprise | | 不可 |
 | Self-hosted | Runners per runner group | 10,000 | | 不可 |
 | Self-hosted | Job execution time | 5 days | 超過でジョブ終了・失敗 | 不可 |
 | Self-hosted | Job queue time | 24 hours | 超過で自動取り消し | 不可 |
@@ -61,7 +61,7 @@ Support が引き上げ可能（support ticket）。
 | Larger runner | Team | 1000 | 5 | 100 |
 | Larger runner | Enterprise | 1000 | 50 | 100 |
 
-macOS の最大同時実行数は standard と larger runner で共有される。
+macOS の最大同時実行数は standard と larger runner で共有される。需要が高い時間帯は、macOS ランナーのジョブ開始が遅くなることがある。
 
 ## ストレージ制限（GitHub-hosted runner）
 

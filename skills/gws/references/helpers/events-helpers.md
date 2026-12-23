@@ -26,7 +26,7 @@ gws events +subscribe --subscription projects/MY_PROJECT/subscriptions/MY_SUB
 | `--project` | Yes (without `--subscription`) | GCP project ID; or set `GOOGLE_WORKSPACE_PROJECT_ID` env var |
 | `--subscription` | No | Existing Pub/Sub subscription name; skips resource creation |
 | `--max-messages` | No | Maximum messages per pull request (default: 10) |
-| `--poll-interval` | No | Seconds between polls (default: 2) |
+| `--poll-interval` | No | Seconds between pulls (default: 5) |
 | `--once` | No | Pull messages once and exit |
 | `--cleanup` | No | Delete created Pub/Sub resources on exit |
 | `--no-ack` | No | Skip acknowledging messages after processing |
@@ -49,7 +49,7 @@ Renew or reactivate existing Workspace Events subscriptions.
 
 ```bash
 # Renew a single subscription
-gws events +renew --name projects/MY_PROJECT/subscriptions/MY_SUB
+gws events +renew --name subscriptions/SUB_ID
 
 # Renew all subscriptions expiring within 2 hours
 gws events +renew --all --within 2h
@@ -62,7 +62,7 @@ gws events +renew --all --dry-run
 
 | Name | Required | Description |
 |------|----------|-------------|
-| `--name` | Yes (without `--all`) | Single subscription resource name to reactivate |
+| `--name` | Yes (without `--all`) | Single Workspace Events subscription name to reactivate (e.g. `subscriptions/SUB_ID`) |
 | `--all` | Yes (without `--name`) | Renew all subscriptions expiring within the threshold |
 | `--within` | No | Duration threshold for identifying expiring subscriptions (default: `1h`) |
 | `--dry-run` | No | Preview actions without making changes |
@@ -72,6 +72,8 @@ gws events +renew --all --dry-run
 - Either `--name` or `--all` must be provided; omitting both returns a validation error.
 - `--within` duration supports units: `s` (seconds), `m` (minutes), `h` (hours), `d` (days).
 - With `--all`, lists all subscriptions and filters those expiring within the specified duration, then reactivates matches.
+- `--dry-run` on `+subscribe` and `+renew` prints a summary of the planned actions, not the HTTP requests. `+renew --all --dry-run` doesn't list the subscriptions that would be renewed.
+- Source: https://github.com/googleworkspace/cli/blob/v0.22.5/crates/google-workspace-cli/src/helpers/events/mod.rs, https://github.com/googleworkspace/cli/blob/v0.22.5/crates/google-workspace-cli/src/helpers/events/subscribe.rs, https://github.com/googleworkspace/cli/blob/v0.22.5/crates/google-workspace-cli/src/helpers/events/renew.rs
 
 ## Related
 

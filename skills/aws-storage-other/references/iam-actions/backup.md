@@ -8,33 +8,25 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `backup:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `backup` from the Service Authorization Reference.
 
-Snippet taken from https://docs.aws.amazon.com/aws-backup/latest/devguide/create-a-vault-access-policy.html (lines 33-54 of its Markdown twin https://docs.aws.amazon.com/aws-backup/latest/devguide/create-a-vault-access-policy.md, retrieved 2026-12-24, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
-
-Adapted (not in the official docs): the Markdown twin wraps 2 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+Snippet taken from https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html (lines 37-52 of its Markdown twin https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
 
 ```json
-{
-  "Version":"2012-10-17",
-  "Statement": [
-    {
-      "Sid": "DenyRecoveryPointOperations",
-      "Effect": "Deny",
-      "Principal": {
-        "AWS": "arn:aws:iam::111122223333:role/MyRole"
+  {
+    "Statement": [
+      {
+        "Sid": "BackupVaultCopyPermissions",
+        "Effect": "Allow",
+        "Action": "backup:CopyFromBackupVault",
+        "Resource": "*"
       },
-      "Action": [
-        "backup:UpdateRecoveryPointLifecycle",
-        "backup:DescribeRecoveryPoint",
-        "backup:DeleteRecoveryPoint",
-        "backup:GetRecoveryPointRestoreMetadata",
-        "backup:StartRestoreJob"
-      ],
-      "Resource": [
-        "arn:aws:ec2:*:*:snapshot/*"
-      ]
-    }
-  ]
-}
+      {
+        "Sid": "BackupVaultPermissions",
+        "Effect": "Allow",
+        "Action": "backup:CopyIntoBackupVault",
+        "Resource": "arn:aws:backup:*:*:backup-vault:*"
+      }
+    ]
+  }
 ```
 
 ## Options / Props
@@ -320,8 +312,8 @@ Adapted (not in the official docs): the Markdown twin wraps 2 placeholder values
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_backup.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- Source: https://docs.aws.amazon.com/aws-backup/latest/devguide/create-a-vault-access-policy.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/aws-backup/latest/devguide/create-a-vault-access-policy.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
-- Adapted from the official docs: in lines 33-54 the Markdown twin wraps 2 placeholder values of the policy example in double curly braces (for example `{{111122223333}}`); only the braces were removed, leaving the values unchanged.
+- Source: https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
+- Caution about the policy example above (https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html): it allows `backup:CopyFromBackupVault` on `*` and `backup:CopyIntoBackupVault` on `arn:aws:backup:*:*:backup-vault:*` (backup vaults in any Region and account). Narrow the `Resource` of `backup:CopyIntoBackupVault` to the destination vaults you use. `backup:CopyFromBackupVault` takes the `recoveryPoint` resource type (see the actions table), so narrow its `Resource` to the source recovery points, not to the destination vaults. The example has no `Version` element in the source page. The page states that a cross-account copy also needs the permission in the access policy of the destination vault.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - API operations without an entry: the "API operations defined by" section of the reference has 115 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 

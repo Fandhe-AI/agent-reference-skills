@@ -53,7 +53,7 @@ Use `license-manager-user-subscriptions:<Action>` in the `Action` element of an 
 
 | Operation | SDK client | IAM actions |
 |---|---|---|
-| `AssociateUser` | not listed | `license-manager-user-subscriptions:AssociateUser` |
+| `AssociateUser` | not listed | `license-manager-user-subscriptions:AssociateUser`, `license-manager-user-subscriptions:TagResource` |
 | `CreateLicenseServerEndpoint` | not listed | `license-manager-user-subscriptions:CreateLicenseServerEndpoint`, `license-manager-user-subscriptions:TagResource` |
 | `DeleteLicenseServerEndpoint` | not listed | `license-manager-user-subscriptions:DeleteLicenseServerEndpoint` |
 | `DeregisterIdentityProvider` | not listed | `license-manager-user-subscriptions:DeregisterIdentityProvider` |
@@ -73,7 +73,7 @@ Use `license-manager-user-subscriptions:<Action>` in the `Action` element of an 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_license-manager-user-subscriptions.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_license-manager-user-subscriptions.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `license-manager-user-subscriptions:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 

@@ -82,6 +82,43 @@ gh repo delete OWNER/REPO --yes
 
 > **警告**: 削除は取り消せません。削除前にアーカイブを検討してください。
 
+private / internal リポジトリの削除で private fork も削除される場合、`--yes` でも追加の確認が必要（v2.104.0 以降）。非対話で fork ごと削除すると確認できたときだけ、次のように明示する。
+
+```shell
+gh repo delete OWNER/REPO --yes --accept-cascading-deletion-of-private-forks
+```
+
+## SHA-256 リポジトリの作成（public preview）
+
+```shell
+# Create a repository that uses SHA-256 object IDs
+gh repo create my-project --private --hash-algorithm sha256
+```
+
+## レビューへのファイル添付
+
+```shell
+# Request changes with an attached screenshot
+gh pr review 123 --request-changes --attach './login.png#The login error state'
+```
+
+## Issue artifacts の操作
+
+```shell
+# List or view artifacts
+gh issue artifact list 142
+gh issue artifact view 142 2
+```
+
+## PR イベントの待受け（preview）
+
+ウェイトリストで有効化されたアカウントのみ利用可。それ以外は `403 Forbidden`（"Event subscriptions are not enabled for this account"）。GitHub.com のみで、GHE.com は対象外。出典: https://docs.github.com/en/integrations/how-tos/using-github-event-streams
+
+```shell
+# Wait for a review event (exits with status 8 after 30 minutes without one)
+gh event listen --resource https://github.com/OWNER/REPO/pull/NUMBER --event com.github.pull_request.review.submitted.v1 --timeout 30m
+```
+
 ## Issue 操作
 
 ```sh
