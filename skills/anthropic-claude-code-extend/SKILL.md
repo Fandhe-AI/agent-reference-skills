@@ -1,11 +1,10 @@
 ---
 name: anthropic-claude-code-extend
 description: >
-  Claude Code (code.claude.com) の拡張機能リファレンス。
-  Agent Skills (SKILL.md), slash commands, output styles, subagents, agent teams,
-  workflows, routines, scheduled tasks, hooks (PreToolUse/PostToolUse/PreSkillShellCommand), plugins,
-  plugin marketplace (marketplace.json), MCP 設定 (.mcp.json / claude mcp add),
-  channels (--channels, webhook/telegram/discord/imessage), tools-reference, advisor, ultrareview。
+  Claude Code(code.claude.com) 拡張機能リファレンス。Agent Skills(SKILL.md)、slash commands、output styles、subagents、agent teams、
+  workflows、routines、scheduled tasks、hooks(PreToolUse/PostToolUse/PreSkillShellCommand)、plugins、
+  plugin marketplace(marketplace.json)、MCP 設定(.mcp.json/claude mcp add)、MCP events/skills、
+  channels(--channels、webhook/telegram/discord/imessage)、tools-reference、Code Mode、advisor、ultrareview。
 user-invocable: false
 ---
 
@@ -16,7 +15,7 @@ slash commands・output styles、subagents / agent teams / agent view / workflow
 scheduled tasks、hooks、plugins / plugin marketplace、MCP 設定、channels（`--channels` /
 `claude/channel` push events）、built-in tools（advisor / ultrareview 含む）をカバーする。
 
-対象: Claude Code 2.1.341（2026-12-09）まで。ページ先頭の `last verified` が各ページの取得日（2026-12-10 または 2026-11-14 / 2026-10-17 / 2026-08-07）。2026-12-10 の更新は hooks / skills / mcp / mods reference / plugins install・cli-reference / commands / sub-agents 等の差分反映で、他ページは 2026-11-14 時点の本文のまま（changelog の追記を除く）。
+対象: Claude Code 2.1.357（npm `latest`。`stable` は 2.1.352、2026-12-23 時点）まで。ページ先頭の `last verified` はページ全体を照合した日（2026-12-23 / 2026-12-10 / 2026-11-14 / 2026-10-17 / 2026-08-07）。2026-12-23 の更新は 2.1.341 以降の差分反映（hooks / mcp / channels / subagents・workflows / skills-commands / plugins / mods / tools、新規 code-mode）。全体を再照合したのは advisor と code-mode のみで、他は変更点だけを確認（各ページの `## Notes` の Source 行）。agent-teams / agent-view / agents / scheduled-tasks / desktop-scheduled-tasks / routines-fire / mcp-quickstart などは再照合していない。
 
 CLI 本体（インストール・設定・セッション）は `anthropic-claude-code`、Agent SDK の Skills / MCP /
 subagents / hooks は `anthropic-agent-sdk`、Claude API 側の Agent Skills / Skills API / MCP connector は
@@ -99,6 +98,7 @@ skills/anthropic-claude-code-extend/
     tools/
       README.md
       advisor.md
+      code-mode.md
       tools-reference.md
       ultrareview.md
   samples/
@@ -132,7 +132,7 @@ skills/anthropic-claude-code-extend/
 | セッション lifecycle イベント（SessionStart / PreToolUse / PostToolUse / PermissionRequest 等）で hook を設定・実装したい | hooks | [references/hooks/README.md](references/hooks/README.md) |
 | plugin をインストール・管理したい・Anthropic 公式 marketplace を使いたい・LSP による code intelligence を有効にしたい・plugin のセキュリティと信頼を確認したい・plugin eval（`claude plugin eval`）を書きたい・plugin を公開したい・コストと利用状況を計測したい・marketplace をホスト・改名したい・organization の plugin policy を設定したい・トラブルシュートや loading の仕組みを知りたい・plugin.json / marketplace.json / `claude plugin` コマンドのリファレンスを確認したい・dependency constraint を確認したい | plugins | [references/plugins/README.md](references/plugins/README.md) |
 | Claude Code 内に pane / band / button / command / tool-call rule を JavaScript / TypeScript の mod で追加したい・mods API / events / テスト / organization 管理を確認したい | mods | [references/mods/README.md](references/mods/README.md) |
-| Claude Code から MCP サーバーへ接続したい（.mcp.json / `claude mcp add`）・organization 単位で managed MCP access を制御したい | mcp | [references/mcp/README.md](references/mcp/README.md) |
+| Claude Code から MCP サーバーへ接続したい（.mcp.json / `claude mcp add`）・MCP events の購読や MCP skills を使いたい・organization 単位で managed MCP access を制御したい | mcp | [references/mcp/README.md](references/mcp/README.md) |
 | 実行中セッションへ webhook / アラート / チャットメッセージを push したい・`--channels` で channel plugin（telegram / discord / imessage）を有効化したい・独自 channel MCP サーバー（`claude/channel` capability）を実装したい | channels | [references/channels/README.md](references/channels/README.md) |
-| built-in tool（Agent / Bash / Read / Edit / Skill 等）の完全リファレンスを確認したい・advisor tool や ultrareview を使いたい | tools | [references/tools/README.md](references/tools/README.md) |
+| built-in tool（Agent / Bash / Read / Edit / Skill 等）の完全リファレンスを確認したい・advisor tool（非推奨）や ultrareview、Code Mode（`REPL`）を使いたい | tools | [references/tools/README.md](references/tools/README.md) |
 | 典型的な使い方を知りたい（SKILL.md 定義, slash command, hook 設定, subagent 定義, plugin manifest / marketplace, .mcp.json, output style, mod, plugin eval case） | samples | [samples/README.md](samples/README.md) |

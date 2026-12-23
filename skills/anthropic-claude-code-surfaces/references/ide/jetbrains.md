@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/jetbrains.md / last verified: 2026-12-10 -->
+<!-- source: https://code.claude.com/docs/en/jetbrains.md / last verified: 2026-12-23 -->
 
 # JetBrains IDEs
 
@@ -42,7 +42,7 @@ The plugin does not expose a code-execution tool to the model.
 
 ## Notes
 
-- Source: https://code.claude.com/docs/en/jetbrains.md (fetched 2026-12-10)
+- Source: https://code.claude.com/docs/en/jetbrains.md (fetched 2026-12-23)
 - Works with any paid Claude subscription (Pro, Max, Ultra, Team, Enterprise) or a Claude Console account; no API key required. The plugin comes from the JetBrains Marketplace (third-party; Anthropic submits the plugin) and shows a "Cannot launch Claude Code" notification when `claude` isn't on PATH
 - Diff viewing: changes open in the IDE diff viewer; set **Diff tool** to `auto` (IDE) or `terminal` in `/config`. The entry appears only while connected to the IDE (run `claude` from the JetBrains terminal, or `/ide` from an external one). Underlying setting: `diffTool`
 - Selection context is shared automatically; `Read` deny rules block sharing for matching files. Claude Code doesn't request diagnostics from the plugin on its own after edits. Start `claude` from the IDE project root to give Claude the same files; a successful `/ide` prints `Connected to IntelliJ IDEA.` (or the IDE name)
@@ -55,7 +55,7 @@ The plugin does not expose a code-execution tool to the model.
 - For JetBrains Remote Development, install the plugin on the remote host via Settings -> Plugin (Host), not the local client
 - WSL2 users hitting "No available IDEs detected" typically need a Windows Firewall rule for the WSL2 subnet or mirrored networking (`networkingMode=mirrored` in `.wslconfig`)
 - The `ide` MCP server (hidden from `/mcp`) listens on an OS-assigned ephemeral port (not configurable), unencrypted `ws://`, with a fresh random auth token per IDE start written to `~/.claude/ide/<port>.lock` (`$CLAUDE_CONFIG_DIR/ide/` if set); the CLI presents it as the `X-Claude-Code-Ide-Authorization` header. Only `getDiagnostics` is visible to the model; the other tools are internal RPC. Queued messages keep the selection from when you pressed `Enter`
-- **Accept connections from all network interfaces** makes the port reachable from the local network, with session traffic and token in cleartext. Enable only when loopback can't work; for WSL2 prefer mirrored networking
+- **Accept connections from all network interfaces** is on by default on Windows, so the port is reachable from your local network and session traffic and the auth token travel in cleartext when Claude Code connects over the network. Turn it off and restart the IDE unless Claude Code can't reach it over loopback (as with WSL2's default NAT networking); on WSL2, switch to mirrored networking before turning it off
 
 ### WSL2 firewall rule
 

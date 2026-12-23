@@ -100,7 +100,9 @@ Symptom to cause:
 - Before v2.1.307, a `ui.render (<site>) refused:` line reported any tree that did not validate (for `Pane` and `AbovePrompt` it ended `; the engine drew its own`); from v2.1.307 it means the tree exceeds a size limit, and a tree that fails validation reports `ui.render hook skipped: returned the wrong shape (...)`.
 - `settings.read: refused to the engine (engine: $.settings.read: <reason>)` means a hook refused Claude Code's own settings read with `{ deny: reason }`; Claude Code drops every hook's value and the settings' own values stand. Return `{ value }` when `next.origin` shows Claude Code's own read, or turn off other mods one at a time with a new `--debug-file` each time to find the refusing one.
 - In auto mode a denied call can give the reason `a hook changed this call's input after auto mode reviewed it` in some interactive terminal and VS Code sessions; the repeated call carries the mod's first change, a `tool.call` hook still runs on it, and a further change is dropped.
+- 2.1.347 (changelog): mods keep routine lines, such as loads and reloads, out of the transcript; failures still show.
 - Source: https://code.claude.com/docs/en/plugins/mods/troubleshoot.md (retrieved 2026-11-14)
+- Source: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (2.1.347, retrieved 2026-12-23; only the items above that changed were re-checked, so last verified is unchanged)
 
 ## Related
 

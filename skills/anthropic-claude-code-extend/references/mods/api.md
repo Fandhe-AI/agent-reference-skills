@@ -129,7 +129,9 @@ $.clock.every(60_000, async () => {
 - 2.1.318: `$.model.fork` takes an `effort` option, so a quick side job can run at `low` whatever effort the session uses; the result reports the effort sent.
 - 2.1.321: a mod's own tool calls (`$.tool.call`, `$.mcp.call`) raise no permission prompt, even under your own ask rules or in `dontAsk` and `-p` runs; deny rules and organization policy still apply.
 - 2.1.304: mods' `settings.read` hooks receive each settings layer and can rewrite the merged settings, so a managed mod can make an organization's setting a ceiling.
+- 2.1.353 (changelog): `$.mcp.call` takes an `{ asApp: true }` option to call MCP tools marked app-only (`_meta.ui.visibility: ["app"]`), which stay hidden from the model. The official API page doesn't describe it.
 - Source: https://code.claude.com/docs/en/plugins/mods/api.md (retrieved 2026-11-14)
+- Source: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (2.1.353, retrieved 2026-12-23; only the items above that changed were re-checked, so last verified is unchanged)
 - Source: https://code.claude.com/docs/en/changelog.md (2.1.325, 2.1.321, 2.1.318, 2.1.304, retrieved 2026-11-14)
 
 ## Related
