@@ -158,7 +158,7 @@ Group multiple skills under a single slash command for recurring task combinatio
 ```bash
 # Create a bundle
 hermes bundles create backend-dev \
-  --skill github-code-review \
+  --skill requesting-code-review \
   --skill test-driven-development
 ```
 

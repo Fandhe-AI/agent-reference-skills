@@ -26,7 +26,7 @@ platforms:
           prompt: |
             Review this pull request:
             PR #{number}: {pull_request.title}
-          skills: ["github-code-review"]
+          skills: ["requesting-code-review"]
           deliver: "github_comment"
           deliver_extra:
             repo: "{repository.full_name}"

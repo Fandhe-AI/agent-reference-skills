@@ -674,7 +674,7 @@ Launches a web-based configuration UI (default port: 9119).
 | `--stop` | Stop the running dashboard / serve backend of this Hermes home |
 | `--status` | List running `hermes dashboard` / `hermes serve` processes (always exit code 0) |
 
-**Deprecated** (v1.0): the gateway's Webapp (`hermes webapp`) and Hermes Desktop replace it; `hermes gateway migrate --backends --apply --dry-run` shows what a move would do. `hermes dashboard register` and `hermes dashboard password` are deprecated compatibility shims for `hermes webapp register` / `hermes webapp password`.
+**Deprecated** (v1.0): the gateway's Webapp (`hermes webapp`) and Hermes Desktop replace it; `hermes gateway migrate --backends` shows what a move would do (v1.0.8). `hermes dashboard register` and `hermes dashboard password` are deprecated compatibility shims for `hermes webapp register` / `hermes webapp password`.
 
 ## `hermes serve`
 

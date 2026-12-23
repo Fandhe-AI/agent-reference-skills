@@ -141,7 +141,7 @@ Then type `/status`, `/gpu`, or `/restart` in any chat.
 
 ```bash
 hermes -s hermes-agent-dev,github-auth
-hermes chat -s github-pr-workflow -s github-auth
+hermes chat -s github -s github-auth
 ```
 
 Each named skill is loaded into the session prompt before the first turn (interactive and single-query mode). To load skills at the start of every new session (CLI, TUI, gateway, cron, API), set `skills.auto_load` in `config.yaml`:
@@ -150,7 +150,7 @@ Each named skill is loaded into the session prompt before the first turn (intera
 skills:
   auto_load:
     - hermes-agent-dev
-    - github-pr-workflow
+    - github
 ```
 
 The list is resolved once when the system prompt is first built (prompt caching stays intact); missing or disabled skills log a warning and are skipped. `--ignore-rules` / `HERMES_IGNORE_RULES=1` skips auto-load, but explicit `-s` skills still load. The setting is profile-scoped.
