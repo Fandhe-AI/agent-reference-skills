@@ -59,6 +59,11 @@ Message types referenced by the methods listed under `references/rest/deepreview
 - Configuration for importing a document directly from Google Drive.
 - Version: v1
 
+### `DurationRange`
+
+- Estimated wall-clock duration range for a review run.
+- Version: v1
+
 ### `Empty`
 
 - A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }
@@ -72,7 +77,7 @@ Message types referenced by the methods listed under `references/rest/deepreview
 
 ### `EstimateReviewCostResponse`
 
-- Response message for estimating what a review would cost. When the cost can't be estimated, for example because too few past reviews used the same model, depth, and thinking level, the costs are unset and `past_review_count` is 0.
+- Response message for estimating what a review would cost and how long it will take on the caller's Gemini API key. Structural guidance fields (`document_token_count`, `estimated_model_calls`, `paid_tier1_estimated_duration`, `paid_tier2_plus_estimated_duration`, and `explicit_caching_supported`) are populated whenever the document can be measured and PAT is configured, even when too few past reviews exist (or the model has no listed price) to compute USD cost percentiles. When USD cost can't be estimated, `low_cost`, `median_cost`, and `high_cost` are unset and `past_review_count` is 0.
 - Version: v1
 
 ### `FieldComparison`
@@ -147,7 +152,7 @@ Message types referenced by the methods listed under `references/rest/deepreview
 
 ### `UserQuota`
 
-- Singleton resource representing the authenticated caller's review quota limits and sliding-window usage.
+- Singleton resource representing the authenticated caller's review quota limits, sliding-window usage, and non-expiring bonus credits.
 - Version: v1
 
 ### Shape of `AnchoredReviewComment`
@@ -282,6 +287,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `resourceKeySet` | boolean | Output only. Indicates whether a resource key was provided for this Drive source. |
 | `revisionId` | string | Optional. Input only. Immutable. Importing a specific revision is not currently supported; non-empty values return INVALID_ARGUMENT. |
 
+### `DurationRange` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `maxDuration` | string (google-duration) | Output only. Upper bound of the estimated review duration. |
+| `minDuration` | string (google-duration) | Output only. Lower bound of the estimated review duration. |
+
 ### `EstimateReviewCostRequest` fields
 
 | Field | Type | Description |
@@ -292,9 +304,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `documentTokenCount` | string (int64) | Output only. Estimated size of the document in tokens (matching the stored `Document.estimated_tokens` used by submission gates when available). |
+| `estimatedModelCalls` | integer (int32) | Output only. Planned PAT workflow topology model call budget for the configured depth and enabled modules (including dynamic prompt-writer calls when enabled and 3 progress slots for citation checking; actual citation verification runs additional per-reference lookups). |
+| `explicitCachingSupported` | boolean | Output only. Whether explicit context caching applies on Paid Tier Gemini API keys for the configured model and document size, and is reflected in the cost estimate (false when post-launch BYOK analytics show explicit caching is falling back inline; Free-Tier keys do not create explicit caches). |
 | `highCost` | Money | The 95th percentile of what comparable past reviews would cost for this document. |
 | `lowCost` | Money | The 20th percentile of what comparable past reviews would cost for this document. |
 | `medianCost` | Money | The median of what comparable past reviews would cost for this document. |
+| `paidTier1EstimatedDuration` | DurationRange | Output only. Estimated wall-clock turnaround range on a Paid Tier 1 Gemini API key (bounded by Paid Tier 1's 1M-2M tokens/min ceilings and retry/spend throttle backoff; single-attempt worker runs cap at 55 minutes until multi-slice continuations are enabled). |
+| `paidTier2PlusEstimatedDuration` | DurationRange | Output only. Estimated wall-clock turnaround range on a Paid Tier 2 or Paid Tier 3 Gemini API key (unconstrained up to worker concurrency). |
 | `pastReviewCount` | integer (int32) | Number of past reviews the estimate is based on. |
 
 ### `FieldComparison` fields
@@ -420,16 +437,17 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `bonusReviewCount` | integer (int32) | Output only. Remaining non-expiring bonus free-tier review credits. Bonus credits are consumed only after the rolling 7-day weekly allowance is exhausted and are included in `remaining_review_count`. |
 | `customLimitEnabled` | boolean | Output only. Whether a custom per-user quota override is active for this user. |
 | `maxReviewCountPerWeek` | integer (int32) | Output only. Maximum free-tier reviews allowed per rolling 7-day window. |
 | `name` | string | Identifier. Resource name of the singleton user quota (`userQuota`). |
 | `nextAvailableTime` | string (google-datetime) | Output only. Timestamp when the next review quota slot becomes available if `remaining_review_count` is 0; unset when quota is currently available. |
-| `remainingReviewCount` | integer (int32) | Output only. Remaining free-tier reviews available in the current rolling 7-day window (`max(0, max_review_count_per_week - used_review_count)`). |
+| `remainingReviewCount` | integer (int32) | Output only. Total remaining free-tier reviews currently available, combining the remaining rolling 7-day weekly allowance and any non-expiring bonus credits (`max(0, max_review_count_per_week - used_review_count) + bonus_review_count`). |
 | `usedReviewCount` | integer (int32) | Output only. Number of free-tier reviews used in the past 7 days. |
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `deepreview` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/deepreview.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261030) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/deepreview.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `deepreview` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/deepreview.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261124) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/deepreview.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - Source: https://deepreview.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 

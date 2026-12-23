@@ -268,7 +268,7 @@ for its unspecified states; an explicit state override still wins.
 
 ## Notes
 
-- Source: https://opencode.ai/docs/themes/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/themes/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Theme selection lives in `cli.json` (terminal client), not `opencode.json`.
 
 ## Related

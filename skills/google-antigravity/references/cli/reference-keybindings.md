@@ -8,7 +8,7 @@ Keyboard shortcut commands mapping global, prompt, navigation, and approval oper
 
 ## Signature / Usage
 
-Snippet taken from https://antigravity.google/docs/cli/vim-editor-mode (remappable actions in `~/.gemini/antigravity-cli/keybindings.json`)
+Snippet taken from https://antigravity.google/docs/cli/vim-editor-mode (remappable actions in `~/.gemini/antigravity-cli/keybindings.json`):
 
 ```json
 {
@@ -20,19 +20,25 @@ Snippet taken from https://antigravity.google/docs/cli/vim-editor-mode (remappab
 
 ## Options / Props
 
+The following tables list the keyboard shortcut commands mapping global, prompt, navigation, and approval operations. On macOS, Ctrl shortcuts stay Ctrl, and Alt shortcuts use the Option key out of the box without changing terminal Option-as-Meta settings (set `AGY_CLI_MAC_OPTION_AS_ALT=0` to disable).
+
 ### Global controls
 
-Always active regardless of which panel, overlay, or prompt is focused.
+These hotkeys are always active regardless of which panel, overlay, or prompt is currently focused.
 
 | Key | TUI Command | Action Behavior |
 | --- | --- | --- |
 | Esc | `cli.escape` | Closes active panels, halts active streams, or clears empty prompts. |
-| Esc twice | `cli.escape` | On an empty prompt while the agent is idle, opens [transcript mode](https://antigravity.google/docs/cli/conversations#browsing-and-rewinding-with-transcript-mode) in full-screen mode, or the chat-only rewind picker in inline mode (`v1.5.19+`). |
+| Esc twice | `cli.escape` | On an empty prompt while the agent is idle, opens transcript mode in full-screen mode, or the chat-only rewind picker in inline mode (`v1.5.19+`). |
 | Ctrl + C | `cli.escape` | Interrupts the agent’s current turn. When nothing is running, press it twice to exit the CLI. |
 | Ctrl + D | `cli.exit` | Exits the CLI session (only when the prompt box is empty). |
 | Ctrl + L | `cli.clear_screen` | Refreshes and clears the visual terminal buffer. |
+| Alt + \[ | `agent_view.focus_left` | Opens Agent View or steps one layout left toward the list-only view (`v1.6.0+`). See Agent View keyboard shortcuts for list actions. |
+| Alt + \] | `agent_view.focus_right` | Steps one Agent View layout right toward the single-conversation view (`v1.6.0+`). |
 
 ### Prompt focus keys
+
+These keys are active when writing instructions inside the prompt box.
 
 | Key | TUI Command | Action Behavior |
 | --- | --- | --- |
@@ -45,19 +51,21 @@ Always active regardless of which panel, overlay, or prompt is focused.
 | Ctrl + G | `edit.open_editor` | Opens your prompt in your external editor (the `editor` setting; defaults to `$EDITOR`). |
 | Alt + J | `subagent.jump_to_waiting` | Instantly switches focus to the next subagent awaiting confirmation. |
 | Ctrl + K | `subagent.approve_fast` | Instantly approves the pending subagent action listed in the status alert. |
-| Alt + S | `swarm.board` | Opens the [live swarm board](https://antigravity.google/docs/swarm#live-board) full screen. |
-| Alt + X | `swarm.dismiss` | Dismisses a finished swarm’s [status row](https://antigravity.google/docs/swarm#live-status-line). |
+| Alt + S | `swarm.board` | Opens the live swarm board full screen. |
+| Alt + X | `swarm.dismiss` | Dismisses a finished swarm’s status row. |
 | Ctrl + A | `—` | Moves the prompt insertion cursor to the beginning of the line. |
 | Ctrl + E | `—` | Moves the prompt insertion cursor to the end of the line. |
 | Ctrl + \_ / Ctrl + Shift + \- | `edit.undo` | Reverts the last edit. |
 | Ctrl + Shift + Z | `edit.redo` | Redoes the last undone text operation. |
 | Ctrl + D | `—` | Forward delete (only when the prompt box is non-empty). |
-| F5 | `voice.start_dictation` | Starts or stops [voice dictation](https://antigravity.google/docs/cli/commands/voice). |
+| F5 | `voice.start_dictation` | Starts or stops voice dictation. |
 | F6 | `live.toggle` | Starts a live voice call, or toggles mute during an active call. |
 | Shift + F6 | `live.mute` | Mutes or unmutes an active live voice call. |
 | F7 | `live.stop` | Ends an active live voice call. |
 
 ### Navigation and scrolling
+
+These keys are active inside select panels, menus, and scrollable text boxes.
 
 | Key | TUI Command | Action Behavior |
 | --- | --- | --- |
@@ -69,6 +77,8 @@ Always active regardless of which panel, overlay, or prompt is focused.
 
 ### Tool confirmations
 
+These keys are active during confirmation prompts.
+
 | Key | TUI Command | Action Behavior |
 | --- | --- | --- |
 | y | `confirm.yes` | Authorizes the proposed tool, command, or active artifact. |
@@ -78,7 +88,7 @@ Always active regardless of which panel, overlay, or prompt is focused.
 ## Notes
 
 - Available on: Antigravity CLI. A fuller table of defaults is in settings-and-tips.md.
-- Source: https://antigravity.google/docs/cli/reference (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/cli/reference (retrieved 2026-12-23). Images and on-page navigation links are not reproduced.
 
 ## Related
 

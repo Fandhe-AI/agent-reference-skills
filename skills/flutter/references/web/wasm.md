@@ -60,7 +60,7 @@ final isRunningWithWasm = identical(double.nan, double.nan);
 
 ### Serving headers
 
-Flutter web WebAssembly can use multiple threads, which requires specific HTTP response headers:
+Without the following HTTP response headers, Flutter web applications compiled with WebAssembly still run, but render on a single thread. The headers enable multi-threaded rendering.
 
 | Name | Value |
 | --- | --- |
@@ -191,7 +191,7 @@ void main() {
 - The `flutter_first_frame` mark records a timestamp relative to navigation start (`performance.timeOrigin`); the `flutter_first_frame_render` measure tracks Dart execution from `main()` (after engine and `.wasm` module instantiation) to the first rendered frame. For `@JS()` extension-type syntax, WasmGC representation details, and boundary performance guidelines see "WebAssembly support in JS interop" and "Dart WebAssembly compilation" on dart.dev.
 - Deploying Wasm in production (server headers, compression, cold-start latency, CDN) is covered in the Build and release a web app page (`/deployment/web#deploy-webassembly-in-production`).
 - Flutter Wasm here means Dart compiled with dart2wasm for Flutter web; it is distinct from Rust-to-Wasm toolchains (see the rust skill).
-- Source: https://docs.flutter.dev/platform-integration/web/wasm (flutter/website `0a81940`, fetched 2026-12-10).
+- Source: https://docs.flutter.dev/platform-integration/web/wasm (flutter/website `b3fb139`, fetched 2026-12-23).
 
 ## Related
 

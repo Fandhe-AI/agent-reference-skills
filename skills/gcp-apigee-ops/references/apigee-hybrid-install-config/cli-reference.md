@@ -25,12 +25,12 @@ helm upgrade ENV_RELEASE_NAME apigee-env/ \
 
 ## Notes
 
-- Applies to Apigee hybrid v1.17. The source lists v1.14 to v1.17 as supported versions and v1.13 and earlier as unsupported.
+- Applies to Apigee hybrid v1.17. The source lists v1.15 to v1.17 as supported versions and v1.14 and earlier as unsupported.
 - Deprecated: "`apigeectl` is deprecated in Apigee hybrid version 1.12 and later. Use Helm to install and manage Apigee hybrid instead."
 - Deprecated: `apigeectl` is deprecated as of April 17, 2024, with a shutdown date of April 17, 2025 (https://docs.cloud.google.com/apigee/docs/deprecations, retrieved 2026-11-30).
 - Source inconsistency: the `helm-reference` page says `apigeectl` "has not been supported since Apigee hybrid v1.11"; this page says it is deprecated in 1.12 and later. Both kept as the source writes them.
 - The source has no code of its own; the snippet above is borrowed from the `environment-create` page of the same category.
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/cli-reference (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/cli-reference (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

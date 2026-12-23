@@ -449,6 +449,11 @@ version: 3
 - Represents an Executable Agent Skill or a Composite Tool Suite (Bundle). Sibling resource with Agent and McpServer under agentregistry.googleapis.com.
 - Version: v1 (same fields in v1alpha)
 
+### `SkillEncryptionSpec`
+
+- Once the SkillEncryptionSpec is configured, new Skill payloads are protected using the provided customer-managed encryption key instead of a Google-managed encryption key. SkillEncryptionSpec cannot be set if any Skills have already been created in the project and location.
+- Version: v1 (same fields in v1alpha)
+
 ### `SkillRevision`
 
 - Represents an immutable, versioned snapshot of a Skill package.
@@ -728,7 +733,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `compatibility` | string | Optional. Environmental dependencies or local sidecars. |
+| `compatibility` | string | Optional. Environmental dependencies or companion services. |
 | `description` | string | Required. Functional description. |
 | `license` | string | Optional. License. |
 | `metadata` | `map<string, string>` | Optional. Extensible flattened map mapping custom tags, authors, and version parameters. |
@@ -1006,7 +1011,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `agents` | `array<Agent>` | A list of Agents that match the `search_string`. |
-| `nextPageToken` | string | If there are more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `nextPageToken` | string | If there are more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. In REST, pass the value as the `pageToken` field of the request body of the next request to the same method (`page_token` is the proto field name). |
 
 ### `SearchMcpServersRequest` fields
 
@@ -1021,7 +1026,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `mcpServers` | `array<McpServer>` | A list of McpServers that match the `search_string`. |
-| `nextPageToken` | string | If there are more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `nextPageToken` | string | If there are more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. In REST, pass the value as the `pageToken` field of the request body of the next request to the same method (`page_token` is the proto field name). |
 
 ### `SearchSkillsRequest` fields
 
@@ -1075,6 +1080,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `uid` | string | Output only. Universally unique identifier (UUID4) for the logical container. |
 | `updateTime` | string (google-datetime) | Output only. Update time. |
 
+### `SkillEncryptionSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `createTime` | string (google-datetime) | Output only. Creation timestamp. |
+| `cryptoKeyName` | string | Required. The Cloud KMS CryptoKey resource name used to protect Skill payloads in this project and location. This field can be set or updated only when no Skills exist in the target project and location. Once any Skill exists in the location, updating this field is rejected with `FAILED_PRECONDITION`. Format: `projects/{project}/locations/{location}/keyRings/{keyRing}/cryptoKeys/{cryptoKey}` |
+| `name` | string | Identifier. Resource name of the SkillEncryptionSpec. Format: `projects/{project}/locations/{location}/skillEncryptionSpec` |
+| `updateTime` | string (google-datetime) | Output only. Most recent update timestamp. |
+
 ### `SkillRevision` fields
 
 | Field | Type | Description |
@@ -1121,7 +1135,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1alpha of `agentregistry` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/agentregistry.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261029) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/agentregistry.v1.json, v1alpha (revision 20261029) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/agentregistry.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1alpha of `agentregistry` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/agentregistry.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261204) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/agentregistry.v1.json, v1alpha (revision 20261114) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/agentregistry.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Added to the Discovery description: the `nextPageToken` rows of `SearchAgentsResponse` and `SearchMcpServersResponse` end with "In REST, pass the value as the `pageToken` field of the request body of the next request to the same method (`page_token` is the proto field name)."; the Discovery descriptions do not say this. It restates the `pageToken` field that the request body type of the method returning this type defines in the same Discovery document.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Adapted from the Discovery document: the `AuditConfig` description embeds an "Example Policy with multiple AuditConfigs" in one line with the proto field names (`audit_configs`, `audit_log_configs`, `log_type`, `exempted_members`); this page shows it as a JSON block of a `Policy` with the REST JSON (camelCase) field names; the values are unchanged.
 - Corrected from the Discovery document: the JSON example in the `Policy` description (the `google.iam.v1` text shared by the IAM methods) has a trailing comma after the `condition.expression` value (`"expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } }`), which is not valid JSON; the same comma is in the proto comment. This page shows the example as a JSON block without that comma. The Discovery text of the YAML example has lost its line breaks and indentation, so the YAML block is taken from the proto comment (`google/iam/v1/policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/policy.proto, commit `5ce0245`, retrieved 2026-11-21).

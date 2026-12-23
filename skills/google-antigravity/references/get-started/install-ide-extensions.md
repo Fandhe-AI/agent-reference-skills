@@ -25,7 +25,7 @@ agent: open settings
 | Zed | Zed version 0.140.0 or later on macOS or Linux. | Open the Command Palette (Cmd + Shift + P / Ctrl + Shift + P), run `agent: open settings`, and navigate to **External Agents** > **Add** > **Install from Registry** to install **Antigravity**. |
 | Xcode | Xcode 27 beta 6 or later on macOS. | Open **Xcode** > **Settings** (Cmd + ,), select the **Intelligence** panel, and click **Get** next to **Antigravity**. |
 | Eclipse | Eclipse 2026-06 or later on macOS, Linux, or Windows. | [Install from Eclipse Marketplace](https://marketplace.eclipse.org/content/google-antigravity). Select **Help** > **Eclipse Marketplace...**, search for **Google Antigravity**, click **Install**, and restart Eclipse when prompted. |
-| Antigravity IDE | macOS 12 (Monterey)+, Windows 10 (64-bit)+, or Linux / Googlebook (glibc >= 2.28, glibcxx >= 3.4.25). | Download the standalone **Antigravity IDE** installer for your platform from antigravity.google/download. |
+| Antigravity IDE | macOS 12 (Monterey)+, Windows 10 (64-bit)+, or Linux / ChromeOS (Linux development environment) / Googlebook (glibc >= 2.28, glibcxx >= 3.4.25). | Download the standalone **Antigravity IDE** installer for your platform from antigravity.google/download. |
 
 ### Antigravity IDE updates
 
@@ -37,11 +37,11 @@ The agent runs in the **Agent** side panel on the right side of the editor. Pres
 
 ### Sign in
 
-Sign in with your personal Google Account or **Gemini Enterprise** credentials when prompted in the Antigravity panel or settings. Enterprise support is available in IDE extensions: GA in VS Code, Visual Studio, JetBrains, Zed, Xcode, and Eclipse, and in **Preview** for Android Studio.
+Sign in with your personal Google Account, Google Workspace account, or **Gemini Enterprise** credentials (business and enterprise sign-in is available in IDE extensions for VS Code, Visual Studio, JetBrains, Android Studio, Zed, Xcode, and Eclipse) when prompted in the Antigravity panel or settings.
 
 ### Open the agent panel
 
-Open the Antigravity panel or agent view in your IDE (for example, click the Antigravity icon in the VS Code Activity Bar, press Ctrl + \\, Ctrl + Alt + L in Visual Studio, select **Antigravity** > **Toggle Chat** in Eclipse, or select Antigravity in JetBrains AI, Zed External Agents, or Xcode Intelligence). Open your workspace folder, repository, or solution first, then enter a task prompt in the conversation panel to start an agent session that shares context and customizations with the rest of the Antigravity ecosystem.
+Open the Antigravity panel or agent view in your IDE (for example, click the Antigravity icon in the VS Code Activity Bar, press Ctrl + \\, Ctrl + Alt + L in Visual Studio, select **Antigravity** > **Toggle Chat** in Eclipse, or select Antigravity in JetBrains AI, Android Studio's **Agent** tool window, Zed External Agents, or Xcode Intelligence). Open your workspace folder, repository, or solution first, then enter a task prompt in the conversation panel to start an agent session that shares context and customizations with the rest of the Antigravity ecosystem.
 
 ## Options / Props
 
@@ -53,14 +53,14 @@ Editor commands and shortcuts:
 | Visual Studio | Ctrl + \\, Ctrl + Alt + L | Open the Antigravity tool window |
 | Zed | Cmd + Shift + P / Ctrl + Shift + P -> `agent: open settings` | Open Agent settings to configure **External Agents** |
 | JetBrains | **JetBrains AI** > **Settings** > **Agents** | Install or configure the **Antigravity** agent |
+| Android Studio | **Agent** tool window | Select **Google Antigravity** from the agent picker |
 | Xcode | Cmd + , -> **Intelligence** | Manage and authenticate **Antigravity** in Xcode Settings |
 | Eclipse | Cmd + Option + E / Ctrl + Alt + K | Toggle the **Antigravity** chat view |
 
 ## Notes
 
-- Source inconsistency kept verbatim: the Getting started page lists Android Studio enterprise support as Preview, while `oauth-business` is labeled Preview in the authentication-type table of the same page.
 - Antigravity IDE (standalone) is not supported for enterprise deployments; see the enterprise pages.
-- Source: https://antigravity.google/docs/getting-started (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/getting-started (retrieved 2026-12-23)
 
 ## Related
 

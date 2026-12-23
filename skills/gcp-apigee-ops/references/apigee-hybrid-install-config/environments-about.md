@@ -97,7 +97,7 @@ virtualhosts:
 ## Notes
 
 - The chart-relative rule for `serviceAccountPaths` comes from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-overrides (retrieved 2026-11-30): "Provide the names with the path relative to the chart directory."
-- Applies to Apigee hybrid v1.17. The source lists v1.14 to v1.17 as supported versions and v1.13 and earlier as unsupported.
+- Applies to Apigee hybrid v1.17. The source lists v1.15 to v1.17 as supported versions and v1.14 and earlier as unsupported.
 - Antipattern: deploy all of your proxies to one hybrid environment. Best practice: create multiple environments and deploy a limited number of proxies to each one. There is no set number; consider the product configuration limits in the Apigee "Limits" page for hybrid.
 - The ingress compares the `Host` header of the incoming request to the list of host aliases to choose the virtual host. `curl`, browsers and many utilities set `Host` automatically; if your app does not, set it manually.
 - Adapted from the official docs: the routing examples were `curl -k https://api.example.com/foo1` and `curl -k https://apiprod.example.com/foo1`; `-k` turns off TLS certificate verification, so it is removed. With a self-signed test certificate, trust that certificate with `--cacert`.
@@ -105,7 +105,7 @@ virtualhosts:
 - Corrected from the official docs: the first overrides example wrote `synchronizer: "your_keypath/synchronizer-manager-service-account.json` and `udca: "your_keypath/analytic-agent-service-account.json` without the closing quote. The second example wrote `virtualhosts:` twice at the same level (once for `group-1`, once for `group-2`); the entries are now in one list. The `...` elisions are from the source, so these fragments are shown as `text`.
 - Source inconsistency: the prose says the `prod` host alias is `apiprod.mydomain.net`, while the curl example uses `apiprod.example.com`. Kept as the source writes it.
 - Distance line: environment groups and environments in the management plane are covered by `gcp-apigee`.
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/environments-about (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/environments-about (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

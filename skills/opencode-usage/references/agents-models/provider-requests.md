@@ -140,7 +140,7 @@ WebSocket behavior follows these rules:
 
 ## Notes
 
-- Source: https://opencode.ai/docs/providers/#endpoint (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/providers/#endpoint (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

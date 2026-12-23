@@ -20,6 +20,7 @@ import {
 const provider = new ClientCredentialsProvider({
   clientId: "my-service",
   clientSecret: "s3cr3t",
+  expectedIssuer: "https://auth.example.com",
 });
 
 const client = new Client(
@@ -46,7 +47,8 @@ await transport.close();
 
 ## Notes
 
-- Source: tag `2026-07-28` raw `docs/extensions/auth/oauth-client-credentials.mdx`, retrieved 2026-10-16 (the site path is unversioned). Only the TypeScript client-secret variant is reproduced; the source also has a JWT private key variant (`PrivateKeyJwtProvider`) and Python variants.
+- Source: https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/fb2bcf7ed6be7c262d60b4323690b08d08b8c1ad/docs/extensions/auth/oauth-client-credentials.mdx (`main` commit `fb2bcf7`, retrieved 2026-12-23; unversioned site path `/extensions/`). Only the TypeScript client-secret variant is reproduced; the source also has a JWT private key variant (`PrivateKeyJwtProvider`) and Python variants.
+- `expectedIssuer` pins the authorization server that provisioned the credentials, so the client refuses to send them to any other authorization server the MCP server might advertise.
 - `s3cr3t` is the tutorial's placeholder; load real secrets from the environment, never from source.
 - Tutorial code is reproduced as published; SDK protocol-version support is not stated in the source.
 - Both official SDK examples state that token acquisition and refresh are handled automatically.

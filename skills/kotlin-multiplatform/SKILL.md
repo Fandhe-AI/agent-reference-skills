@@ -14,12 +14,12 @@ JetBrains の `kotlin-multiplatform-dev-docs`（`kotlinlang.org/docs/multiplatfo
 
 ## 対象バージョン
 
-- 原本: `JetBrains/kotlin-multiplatform-dev-docs` @ `0786b7cdaa9ce828bc12f6b630a1191ae05dd354`（2026-12-09、コミット "update: Shopping-By-KMP refactored with added Ktor server (#778)"）。タグ・リリースは存在せず、`master` 直参照は禁止。公開サイトと `llms.txt` は 2026-10-16 に取得。旧 pin `54ca714`（2026-11-12）との差分は 48 ファイル（`git diff --stat`）で、差分の無いページは再取得せず `54ca714` 時点の記述のまま（`v.list` の版数だけが変わったページは該当の版数を差し替え済み）。更新したページは Notes の `- Source:` に新 pin を記録
+- 原本: `JetBrains/kotlin-multiplatform-dev-docs` @ `d6459904bae9929642b87dedb9185a1455b8f5d3`（2026-12-22、コミット "update: clean up and update KMP testing articles (#827)"）。タグ・リリースは存在せず、`master` 直参照は禁止（2026-12-23 に取得）。前 pin `0786b7c` との `topics/` の差分は 12 ファイル（テスト 3 記事・previews の改稿、1.13 の破壊的変更の追記、`compose.desktop.currentOs` の非推奨化）で、差分の無いページは再照合せず旧 pin（`54ca714` / `0786b7c` など）の記述のまま。照合したページは Notes の `- Source:` に新 pin を記録
 - Kotlin 2.5.0 / Compose Multiplatform 1.13.0（stable、2026-12-01）/ Kotlin Toolchain 0.14（Alpha）/ lifecycle 2.11.0 / navigation 2.10.0 / material3 1.13.0（`v.list` の値）
-- 1.13 の What's new ページは `compatibility/whats-new-compose-1-13.md` に収録。EAP 側は Kotlin 2.5.0-RC2（`v.list` の `kotlinEapVersion`。SwiftPM import / export のページが参照する）/ Compose Multiplatform 1.13.0-rc01。公式の 1.13 ページ自身がリンクする変更一覧は `v1.13.0-beta01` のままで、stable は v1.13.0
+- 1.13 の What's new ページは `compatibility/whats-new-compose-1-13.md` に収録（破壊的変更と移行を含む）。EAP 側は Kotlin 2.5.0-RC2（`v.list` の `kotlinEapVersion`。SwiftPM import / export のページが参照する）/ Compose Multiplatform 1.13.0-rc01。EAP の What's new ページは原本から削除済み
 - material3 adaptive 1.4.0-alpha01 は公式ドキュメント自身が pin するプレリリース（stable ではない）
 - Gradle 8.14-9.8.1 / AGP 8.8.2-9.4.1 / Xcode 27.0（`v.list` 記載の対応範囲。2.4.x 以前の行は旧範囲のまま）
-- 未追従・未収録: `54ca714` から `0786b7c` の間で原本が変わっていないページは旧 pin のまま。変更のあった `journal/*`・`overview/use-cases-examples.md` は本スキルに対応ページが無く未収録（resources overview は `compose-resources/resources-setup.md` の Notes に統合）
+- 未追従・未収録: 新設の Community libraries 索引ページは PDF / 共有 / background tasks への入口だけのため未収録。`journal/*`・`overview/use-cases-examples.md` は本スキルに対応ページが無く未収録（resources overview は `compose-resources/resources-setup.md` の Notes に統合）
 
 ## ディレクトリ構成
 

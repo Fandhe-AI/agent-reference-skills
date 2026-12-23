@@ -14,7 +14,7 @@ try:
     response = await tools.run(
         client,
         {
-            "model": "gpt-6.1-sol",
+            "model": "gpt-6.2-sol",
             "store": False,
             "input": "Take a screenshot. Open 'Show pickup details' and report the locker and pickup code. Use only screenshots and left clicks.",
         },

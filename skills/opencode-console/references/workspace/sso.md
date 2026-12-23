@@ -4,7 +4,7 @@ source: https://opencode.ai/docs/console/sso/
 
 # SSO
 
-Single sign-on (SSO) sends workspace members through your company's identity provider when they sign in. Owners set it up in **Settings › Security**, and it's included with every workspace.
+Single sign-on (SSO) sends workspace members through your company's identity provider when they sign in. Owners set it up in **Settings › Identity**, and it's included with every workspace.
 
 | Protocol | Providers |
 | --- | --- |
@@ -17,7 +17,7 @@ Each workspace has one SSO connection.
 
 ### Set up OIDC
 
-1. Open **Settings › Security**, click **Configure SSO**, and choose **OpenID Connect** and your provider.
+1. Open **Settings › Identity**, click **Set up single sign-on**, and choose **OpenID Connect** and your provider.
 2. Create an app in your provider by following the steps shown, with the `openid`, `email`, and `profile` scopes.
 3. Enter the **Issuer URL**, or your tenant or domain, plus the **Client ID**, **Client Secret**, and a **Display Name**, then click **Save**.
 4. Copy the **Callback URL** from the connection into your provider's allowed redirect URIs.
@@ -30,7 +30,7 @@ Console checks that the issuer is reachable when you save. SSO is active as soon
 
 ### Set up SAML
 
-1. Open **Settings › Security**, click **Configure SSO**, and choose **SAML 2.0** and your provider.
+1. Open **Settings › Identity**, click **Set up single sign-on**, and choose **SAML 2.0** and your provider.
 2. Copy the **ACS URL** and **SP Entity ID** into your provider. Custom providers can use the **SP Metadata URL** or download the XML instead.
 3. Add your provider's metadata by URL, XML upload, or paste. You can also enter the **IdP Entity ID**, **IdP SSO URL**, and **IdP Certificate** by hand.
 4. Review the details and click **Activate SSO**.
@@ -44,7 +44,7 @@ Your provider must sign the response or the assertion, and send the user's email
 
 ### Verify email domains
 
-People who sign in to the [Console](https://opencode.ai/console) with an email on a verified domain are sent to your identity provider. Once SSO is active, click **Add domain** under **Email domains**, enter your domain, and publish the TXT record shown.
+People who sign in to the [Console](https://opencode.ai/console) with an email on a verified domain are sent to your identity provider. Once SSO is active, open **Settings › Identity** and click **Add domain** under **Email domains**. Enter your domain, click **Save**, and publish the TXT record shown.
 
 ```text
 Name:   _opencode-console-challenge.example.com
@@ -52,7 +52,7 @@ Type:   TXT
 Value:  oc-verify=...
 ```
 
-Click **Verify Domain** once the record is published. DNS changes can take a while to propagate. Each domain can belong to only one workspace.
+Click **Verify domain** once the record is published. DNS changes can take a while to propagate. Each domain can belong to only one workspace.
 
 ### SSO enforcement
 
@@ -62,11 +62,12 @@ Owners can also sign in without SSO, so a misconfigured provider cannot lock the
 
 ### Automatic membership
 
-People on a verified domain join the workspace as **Member** the first time they sign in through SSO. They are not added automatically when:
+People on a verified domain can join the workspace as **Member** when they sign in through SSO.
 
-- They have a pending invitation. The invitation is used instead.
-- The workspace uses [directory sync](./scim.md), which decides membership.
-- The workspace has a [Go](../console/go-overview.md) subscription.
+- An automatic join uses any pending **Member** invitation for that email address.
+- People invited as **Admin** or **Owner** must accept the invitation to join.
+- [Directory sync](./scim.md#sso-and-directory-sync) pauses automatic joins while the workspace has an active SCIM token or any SCIM users, including deactivated users.
+- Go and Go Plus allow automatic joins at no extra charge. [Go Teams](../console/go-overview.md) bills per active member.
 
 Invitations to an SSO workspace send the invitee to your identity provider when they open the link.
 
@@ -76,12 +77,13 @@ If someone already has a Console account with the same email, they sign in again
 
 ### Edit or delete
 
-Click **Edit** on the connection to change its details. Leave the secret or certificate blank to keep the current one. To switch between OIDC and SAML, delete the connection and create a new one.
+In **Settings › Identity**, edit the connection details under **Single sign-on**. To switch between OIDC and SAML, delete the connection and create a new one.
 
-Delete the connection from **⋯ › Delete...**. Members go back to their other sign-in methods, and directory sync stops with its tokens revoked. Email domains are kept.
+Delete the connection from **⋯ › Delete…**. Members go back to their other sign-in methods, and directory sync stops with its tokens revoked. Email domains are kept.
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/sso/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Each workspace has one SSO connection; each verified domain belongs to only one workspace.
 - Deleting the connection also stops directory sync and revokes its tokens; confirm before deleting in a live workspace.
 - OpenCode Go is a Console subscription name, not the Go programming language (go-echo).

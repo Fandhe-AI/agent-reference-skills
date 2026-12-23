@@ -16,10 +16,11 @@ The source installs these components with Helm, one environment at a time. The s
 2. Apigee datastore (chart `apigee-datastore/`, release `datastore`)
 3. Apigee telemetry (chart `apigee-telemetry/`, release `telemetry`)
 4. Apigee Redis (chart `apigee-redis/`, release `redis`)
-5. Apigee ingress manager (chart `apigee-ingress-manager/`, release `ingress-manager`)
-6. Apigee organization (chart `apigee-org/`, release `$ORG_NAME`)
-7. Your Apigee environment(s) (chart `apigee-env/`, one environment at a time)
-8. Environment groups (chart `apigee-virtualhost/`, one environment group at a time)
+5. Apigee Valkey (chart `apigee-valkey/`, release `valkey`; version 1.17.4 and later)
+6. Apigee ingress manager (chart `apigee-ingress-manager/`, release `ingress-manager`)
+7. Apigee organization (chart `apigee-org/`, release `$ORG_NAME`)
+8. Your Apigee environment(s) (chart `apigee-env/`, one environment at a time)
+9. Environment groups (chart `apigee-virtualhost/`, one environment group at a time)
 
 ### Helm guardrails output
 
@@ -70,17 +71,18 @@ Select the instructions for the service account authentication type in your hybr
 
 | Group | Versions |
 | --- | --- |
-| Supported versions | v1.17 (latest), v1.16, v1.15, v1.14 |
-| Unsupported versions | v1.13, v1.12, v1.11, v1.10, v1.9, v1.8, v1.7, v1.6, v1.5, v1.4, v1.3, v1.2, v1.1 |
+| Supported versions | v1.17 (latest), v1.16, v1.15 |
+| Unsupported versions | v1.14, v1.13, v1.12, v1.11, v1.10, v1.9, v1.8, v1.7, v1.6, v1.5, v1.4, v1.3, v1.2, v1.1 |
 
 ## Notes
 
 - The Helm v3 `helm upgrade` reference says "The --dry-run flag will output all generated chart manifests, including Secrets which can contain sensitive values. To hide Kubernetes Secrets use the --hide-secret flag." (https://github.com/helm/helm-www/blob/894e9827b5f52e0a547c6f754317cb9304f85bbe/versioned_docs/version-3/helm/helm_upgrade.md, retrieved 2026-11-30).
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - The source lists the list of supported versions at https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms#supported-versions.
 - The source ends the step with "You've successfully installed and configured the Apigee hybrid runtime plane." and points to the next step, "Step 1: Expose Apigee ingress": https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-expose-apigee-ingress (then https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-deploy-proxy).
 - Try the installation in a disposable cluster first; the `helm upgrade --install` commands create cluster resources.
-- The source's install order has no `apigee-valkey` step, although the hybrid v1.17 upgrade page says that for 1.17.4 "`ao.args.valkeyBackend` is `true` by default; the `apigee-valkey` chart is installed during the upgrade." (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/upgrade; see upgrade.md in the `apigee-hybrid-operations` category); the source does not say whether a fresh installation installs `apigee-valkey`.
+- Valkey (1.17.4 and later): keep the `apigee-redis` chart installed; skip the Valkey step for an earlier 1.17 version. If the overrides file has a `redis` block, add a `valkey` block with the same properties and values, without the `redis.image` properties. The chart's default `valkey.auth.password` is public: set your own password, or a Kubernetes secret in `valkey.auth.secret`.
+- Valkey capacity: by default the chart adds 2 pods on the `apigee-runtime` node pool, each requesting 500m CPU and 6Gi of memory (1 CPU and 12Gi in total). Without room, a Valkey pod stays `Pending`, the `ApigeeValkey` resource stays `releasing`, and Helm reports no error; `valkey.resources.requests.memory` lowers the memory request. The commands are in [install-steps-secrets-json-vault.md](./install-steps-secrets-json-vault.md).
 - Corrected from the official docs: "If you have not already installed Helm v3.14.2+, follow the instructions in Installing Helm"; the Apigee hybrid supported platforms page lists Helm "3.17.0 through 3.x.x" for hybrid 1.17 (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms, retrieved 2026-11-30; see supported-platforms.md in the `apigee-hybrid-overview-install` category).
 - Corrected from the official docs: "See `helm install --h`"; Helm's help flag is `-h` (or `--help`), as the source itself writes in "run `helm -h` or `helm install -h`".
 - Source inconsistency: the source writes the environment-group chart as `apigee-virtualhost/` in the commands and as "the `apigee-virtualhosts` chart" in prose.

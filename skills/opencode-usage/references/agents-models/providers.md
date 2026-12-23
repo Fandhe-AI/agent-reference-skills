@@ -40,17 +40,20 @@ Use a ChatGPT Plus or Pro plan instead of an OpenAI API key. Connect **OpenAI**,
 
 #### Context limits
 
-By default, OpenCode caps the context window for these sign-ins below each model's real limit. The caps match the defaults in Codex, so your plan usage is consumed at a similar rate as it would be in other OpenAI products.
+With a ChatGPT or legacy Codex sign-in, OpenCode follows Codex's default input limits: 272,000 tokens for Astra and models
+before GPT-6.1, and 500,000 for other GPT-6.1 and newer models.
 
-| Model | Input limit |
-| --- | --- |
-| GPT-6.1 Sol and newer | 500,000 |
-| Older models | 272,000 |
+Direct OpenAI API keys also use Codex's 500,000-token input window for GPT-6.1 and newer Sol and Terra models.
+OpenAI's long-context API rates still apply above 272,000 input tokens.
 
-To opt out, disable the cap plugin in your config. The `-` prefix turns off a built-in plugin; all other plugins stay enabled.
+For other GPT API models and providers such as Zen and OpenRouter, OpenCode caps input at the first context
+length where the provider's catalog prices increase. Models without a recorded price increase, such as GPT-4.1,
+keep their catalog limits. Automatic compaction starts before the input limit to leave room for the next step.
 
-```jsonc
-// opencode.jsonc
+To opt out across providers, disable the cap plugin in your config. The `-` prefix turns off a built-in plugin; all other plugins stay
+enabled.
+
+```jsonc title="opencode.jsonc"
 {
   "plugins": ["-opencode.provider.openai-context-caps"],
 }
@@ -75,6 +78,18 @@ as `claude-agent/opus#high`.
 ```
 
 See [Claude Agent](../getting-started/claude-agent.md) for details.
+
+### Google
+
+OpenCode supports Gemini models from Google with a Google AI Ultra plan or a Gemini API key. Run `/connect`, pick
+Google AI Ultra plan and choose Sign in with Google (AI Ultra), or pick Gemini API key and paste a key from
+[Google AI Studio](https://aistudio.google.com/apikey).
+
+Signing in with your Google AI Ultra plan is a pilot. It includes a monthly allowance shared across all Gemini models,
+separate from your limits in other Google apps. These requests follow Google's
+[Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services): Google logs prompts, code, tool calls
+and responses to improve its models, including through human review. Use a Gemini API key if you need Google's paid
+data terms. [Learn more](https://ai.dev/connect) about using your plan in other apps.
 
 ### Custom
 
@@ -117,10 +132,11 @@ The `providers` object is keyed by the provider ID used in model references, suc
 | `headers` | String-valued HTTP headers added to requests. |
 | `body` | JSON fields merged into request bodies. |
 | `models` | Models to add or override, keyed by the OpenCode model ID. |
+| `discovery` | Read the models from the gateway's model list. See [Gateway model discovery](./provider-ai-gateways.md). |
 
 ## Notes
 
-- Source: https://opencode.ai/docs/providers/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/providers/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Provider account management from the CLI is documented at https://opencode.ai/docs/cli/providers/ and belongs to the CLI category, not this one.
 - Do not commit credentials; use `env` or `{env:NAME}` substitutions.
 
@@ -131,5 +147,6 @@ The `providers` object is keyed by the provider ID used in model references, suc
 - [Azure](./provider-azure.md)
 - [Bedrock and Vertex](./provider-bedrock-vertex.md)
 - [Copilot, Ollama, runtimes, gateways](./provider-copilot-local-gateways.md)
+- [AI gateways and model discovery](./provider-ai-gateways.md)
 - [Provider errors](./provider-errors.md)
 - [Models](./models.md)

@@ -20,7 +20,7 @@ curl -X POST "https://opencode.ai/inference/custom/conn_.../chat/completions" \
 
 ### Provider URL
 
-Copy the **Console API URL** from the provider's page under **Providers**.
+Open **API › BYOK**, select the provider, and copy its **API URL**.
 
 ```text
 https://opencode.ai/inference/custom/<connection_id>
@@ -34,11 +34,11 @@ Replace `<token>` with a [service account key](./overview.md) created in Console
 Authorization: Bearer <token>
 ```
 
-Console also reads the key from `x-api-key`, `api-key`, or `x-goog-api-key`, so provider SDKs work when pointed at the Console API URL.
+Console also reads the key from `x-api-key`, `api-key`, or `x-goog-api-key`, so provider SDKs work when pointed at the connection URL.
 
 ### Endpoints
 
-Append the provider's API path to the Console API URL. Console forwards the request to the connection's base URL and returns the provider response unchanged.
+Append the provider's API path to the connection URL. Console forwards the request to the connection's base URL and returns the provider response unchanged.
 
 | Format | Path |
 | --- | --- |
@@ -108,9 +108,9 @@ Requests count toward [budgets](https://opencode.ai/docs/console/budgets/) using
 
 ## Notes
 
-- Source: https://opencode.ai/docs/console/api/providers/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/console/api/providers/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
-- `conn_...` in the examples is a placeholder for the connection ID shown as the **Console API URL** on the provider's page.
+- `conn_...` in the examples is a placeholder for the connection ID in the **API URL** on the provider's page (**API › BYOK**; it was labeled **Console API URL** up to v2.5.1).
 
 ## Related
 

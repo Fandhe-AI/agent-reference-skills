@@ -29,7 +29,7 @@ The `.appinstaller` file is an XML file that specifies where an MSIX app is loca
 - App Installer file downloads and updates support `https`, `http`, and `smb` protocols.
 - The `ms-appinstaller:` URI protocol (one-click browser install) is disabled by default since December 2023 — link directly to the `.appinstaller` file for download instead.
 - Full XML schema is documented in the [App Installer file (.appinstaller) reference](https://learn.microsoft.com/en-us/uwp/schemas/appinstallerschema/schema-root); minimum OS is Windows 10 version 1803 (build 17134) for the `2017/2` namespace elements.
-- Source: https://learn.microsoft.com/en-us/windows/msix/app-installer/app-installer-file-overview (MicrosoftDocs/msix-docs `01b8c55`, ms.date 11/04/2026, retrieved 2026-11-14)
+- Source: https://learn.microsoft.com/en-us/windows/msix/app-installer/app-installer-file-overview (MicrosoftDocs/msix-docs `d0ff3bc`, ms.date 11/04/2026, retrieved 2026-12-23)
 
 ### Automatic updates for packages distributed through GitHub
 

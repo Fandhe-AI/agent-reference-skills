@@ -8,5 +8,5 @@
 | gcloud ai-platform | 91 commands across release tracks; command syntax of the legacy AI Platform Training & Prediction (`ml.googleapis.com`), no longer available on Google Cloud after January 31, 2025; for the current service, see `gcloud ai` | [ai-platform/README.md](./ai-platform/README.md) |
 | gcloud developer-knowledge | 9 commands across release tracks | [developer-knowledge/README.md](./developer-knowledge/README.md) |
 | gcloud gemini | 96 commands across release tracks | [gemini/README.md](./gemini/README.md) |
-| gcloud mldiagnostics | 13 commands across release tracks | [mldiagnostics/README.md](./mldiagnostics/README.md) |
-| gcloud vector-search | 54 commands across release tracks | [vector-search/README.md](./vector-search/README.md) |
+| gcloud mldiagnostics | 14 commands across release tracks | [mldiagnostics/README.md](./mldiagnostics/README.md) |
+| gcloud vector-search | 56 commands across release tracks | [vector-search/README.md](./vector-search/README.md) |

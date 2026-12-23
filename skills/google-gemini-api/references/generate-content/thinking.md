@@ -15,7 +15,7 @@ from google.genai import types
 client = genai.Client()
 
 response = client.models.generate_content(
-    model="gemini-3.8-flash",
+    model="gemini-helium",
     contents="Provide a list of 3 famous physicists and their key contributions",
     config=types.GenerateContentConfig(
         thinking_config=types.ThinkingConfig(thinking_level="low")
@@ -30,77 +30,84 @@ import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 
 const ai = new GoogleGenAI({});
 
-async function main() {
-  const response = await ai.models.generateContent({
-    model: "gemini-3.8-flash",
+const response = await ai.models.generateContent({
+    model: "gemini-helium",
     contents: "Provide a list of 3 famous physicists and their key contributions",
     config: {
-      thinkingConfig: {
-        thinkingLevel: ThinkingLevel.LOW,
-      },
+        thinkingConfig: {
+            thinkingLevel: ThinkingLevel.LOW,
+        },
     },
-  });
+});
 
-  console.log(response.text);
-}
-
-main();
+console.log(response.text);
 ```
 
 ```bash
-curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent" \
--H "x-goog-api-key: $GEMINI_API_KEY" \
--H 'Content-Type: application/json' \
--X POST \
--d '{
-  "contents": [
-    {
-      "parts": [
-        {
-          "text": "Provide a list of 3 famous physicists and their key contributions"
-        }
-      ]
+curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -X POST \
+  -d '{
+    "contents": [
+      {
+        "parts": [
+          {
+            "text": "Provide a list of 3 famous physicists and their key contributions"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
     }
-  ],
-  "generationConfig": {
-    "thinkingConfig": {
-          "thinkingLevel": "low"
-    }
-  }
-}'
+  }'
 ```
 
 Thought summaries:
 
 ```python
+from google import genai
+from google.genai import types
+
+client = genai.Client()
+prompt = "What is the sum of the first 50 prime numbers?"
+
 response = client.models.generate_content(
-  model="gemini-3.8-flash",
-  contents="What is the sum of the first 50 prime numbers?",
-  config=types.GenerateContentConfig(
-    thinking_config=types.ThinkingConfig(
-      include_thoughts=True
-    )
-  )
+    model="gemini-helium",
+    contents=prompt,
+    config=types.GenerateContentConfig(
+        thinking_config=types.ThinkingConfig(
+            include_thoughts=True
+        )
+    ),
 )
 
 for part in response.candidates[0].content.parts:
-  if not part.text:
-    continue
-  if part.thought:
-    print("Thought summary:")
-    print(part.text)
-    print()
-  else:
-    print("Answer:")
-    print(part.text)
-    print()
+    if not part.text:
+        continue
+    if part.thought:
+        print("Thought summary:")
+        print(part.text)
+        print()
+    else:
+        print("Answer:")
+        print(part.text)
+        print()
 ```
 
 Thinking budget (Gemini 2.5):
 
 ```python
+from google import genai
+from google.genai import types
+
+client = genai.Client()
+
 response = client.models.generate_content(
-    model="gemini-2.5-flash",
+    model="gemini-2.5-flash-lite",
     contents="Provide a list of 3 famous physicists and their key contributions",
     config=types.GenerateContentConfig(
         thinking_config=types.ThinkingConfig(thinking_budget=1024)
@@ -110,6 +117,8 @@ response = client.models.generate_content(
         # thinking_config=types.ThinkingConfig(thinking_budget=-1)
     ),
 )
+
+print(response.text)
 ```
 
 Thinking token usage:
@@ -121,22 +130,30 @@ print("Output tokens:", response.usage_metadata.candidates_token_count)
 
 ## Options / Props
 
-`thinkingLevel` by model (from the source table):
+Default thinking and supported `thinkingLevel` values (Gemini 4 and Gemini 3):
 
-| Thinking Level | Gemini 3.8 Flash | Gemini 3.6 Flash | Gemini 4 Argon | Gemini 3.5 & 3.1 Flash-Lite | Gemini 3.1 Flash-Lite Image | Gemini 3 Flash | Gemini Robotics ER 2 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `minimal` | Not supported (error) | Supported | Not supported (error) | Supported (Default) | Supported (Default) | Supported | Supported |
-| `low` | Supported | Supported | Supported | Supported | Not Supported | Supported | Supported |
-| `medium` | Supported (Default) | Supported (Default) | Supported (Default) | Supported | Not supported | Supported | Supported |
-| `high` | Supported (Dynamic) | Supported (Dynamic) | Supported (Dynamic) | Supported (Dynamic) | Supported (Dynamic) | Supported (Default, Dynamic) | Supported (Default, Dynamic) |
+| Model | Default thinking | Levels supported |
+| --- | --- | --- |
+| gemini-4-carbon | On (medium) | low, medium, high |
+| gemini-4-neon | On (high) | low, medium, high, xhigh |
+| gemini-helium | On (high) | minimal, low, medium, high, xhigh |
+| gemini-4-hydrogen | On (high) | low, medium, high, xhigh |
+| gemini-3.8-flash | On (medium) | low, medium, high |
+| gemini-3.6-flash | On (medium) | minimal, low, medium, high |
+| gemini-3.5-flash-lite | On (minimal) | minimal, low, medium, high |
+| gemini-3.1-pro-preview | On (high) | low, medium, high |
+| gemini-3.1-flash-lite | On (minimal) | minimal, low, medium, high |
+| gemini-nano-banana-3 | On (medium) | minimal, medium, high |
+| gemini-nano-banana-2.1 | On (medium) | minimal, medium, high |
+| gemini-3.1-flash-lite-image | On (minimal) | minimal, high |
+| gemini-3-flash-preview | On (high) | minimal, low, medium, high |
+| gemini-3-pro-preview | On (high) | low, high |
+| gemini-robotics-er-2-preview | On (high) | minimal, low, medium, high |
 
 `thinkingBudget` by model:
 
 | Model | Default setting (Thinking budget is not set) | Range | Disable thinking | Turn on dynamic thinking |
 | --- | --- | --- | --- | --- |
-| 2.5 Pro | Dynamic thinking | `128` to `32768` | N/A: Cannot disable thinking | `thinkingBudget = -1` (Default) |
-| 2.5 Flash | Dynamic thinking | `0` to `24576` | `thinkingBudget = 0` | `thinkingBudget = -1` (Default) |
-| 2.5 Flash Preview | Dynamic thinking | `0` to `24576` | `thinkingBudget = 0` | `thinkingBudget = -1` (Default) |
 | 2.5 Flash Lite | Model does not think | `512` to `24576` | `thinkingBudget = 0` | `thinkingBudget = -1` |
 | 2.5 Flash Lite Preview | Model does not think | `512` to `24576` | `thinkingBudget = 0` | `thinkingBudget = -1` |
 | Robotics-ER 1.6 Preview | Dynamic thinking | `0` to `24576` | `thinkingBudget = 0` | `thinkingBudget = -1` (Default) |
@@ -145,18 +162,19 @@ print("Output tokens:", response.usage_metadata.candidates_token_count)
 ## Notes
 
 - API surface: generateContent (REST `generationConfig.thinkingConfig`).
-- `minimal` "does not guarantee that thinking is off". You cannot disable thinking for Gemini 4 Argon; Gemini 3 Flash and Flash-Lite also do not support full thinking-off. Gemini 2.5 models do not support `thinkingLevel`; use `thinkingBudget`.
-- `thinkingLevel` is "required for Gemini 4 and recommended for Gemini 3 models". Gemini 4 (`gemini-4-argon`) supports `low`, `medium` (default), `high`.
-- `xhigh` (Gemini 4 Hydrogen, `gemini-4-hydrogen`): a fourth thinking level alongside `low`, `medium`, and the default `high`; the REST `thinkingLevel` enum lists `MINIMAL`, `LOW`, `MEDIUM`, `HIGH`, `XHIGH`. Reserve it for hard, multi-step coding and agentic problems where `high` falls short; it increases latency and token use and can cause overthinking on simpler prompts. `gemini-4-hydrogen` defaults to `high` and rejects `minimal` with an error; Carbon and Argon default to `medium` and cap at `high`. Source: whats-new-gemini-4-hydrogen and the GenerateContent API reference (the generateContent thinking guide page itself was not re-fetched, so the table above has no Hydrogen / Carbon columns).
+- You cannot disable thinking for Gemini 4 models (Carbon, Neon, Helium, or Hydrogen). Gemini 3 Flash and Flash-Lite also do not support full thinking-off, but `minimal` (also supported on `gemini-helium`) means the model likely will not think, though it still potentially can. Gemini 2.5 models do not support `thinkingLevel`; use `thinkingBudget`.
+- `thinkingLevel` is "required for Gemini 4 and recommended for Gemini 3 models". If it is omitted, the model's default level applies.
+- `xhigh` is supported on `gemini-4-neon`, `gemini-helium`, and `gemini-4-hydrogen`. Reserve it for hard, multi-step coding and agentic problems where `high` falls short; it increases latency and token use and can cause overthinking or exhaust `max_output_tokens` on simpler prompts. The REST `thinkingLevel` enum lists `MINIMAL`, `LOW`, `MEDIUM`, `HIGH`, `XHIGH`.
 - Deprecated (Gemini 4 models): `thinkingBudget` / `thinking_budget`. If passed alone it maps to the nearest `thinkingLevel` with a warning; sending `thinkingBudget` and `thinkingLevel` together returns a `400` error.
 - Thought summaries: set `includeThoughts` to `true`, iterate `parts` and check the `thought` boolean. Levels and budgets apply to raw thoughts, not summaries. Pricing is based on the full thought tokens (`thoughtsTokenCount`), not only the summary; summaries are available in free and paid tiers; thought signatures sent back increase billed input tokens.
 - `max_output_tokens` includes thought tokens and is a hard cutoff; hitting it while reasoning stops with `finish_reason: MAX_TOKENS` and may return truncated or empty output (thinking tokens still billed). Lower `thinking_level` instead of setting a small `max_output_tokens`.
-- Gemini 4 (`gemini-4-argon`) limits per the source: shared 1M context window (`1,048,576` tokens); a streaming request (`streamGenerateContent`) returns up to `65,536` tokens and a non-streaming request (`generateContent`) up to `32,768` tokens; set `max_output_tokens` above the cap for long decode (SDK `automatic_continuation=True` by default, or loop with the returned `continuation_token` when `finish_reason: "CONTINUATION"`). See the inference-options page (long decode section).
+- Gemini 4 limits (`gemini-helium`, `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`): shared 1M context window (`1,048,576` tokens). A single request returns up to `65,536` tokens on `gemini-4-neon`, `gemini-helium`, and `gemini-4-hydrogen` (streaming and non-streaming) and on streaming or SDK calls for `gemini-4-carbon`; direct non-streaming REST calls on Carbon return up to `32,768`. Set `max_output_tokens` above the cap for long decode (SDK `automatic_continuation=True` by default, or loop with the returned `continuation_token` when `finish_reason: "CONTINUATION"`). See the inference-options page (long decode section).
 - Thought signatures: the Google GenAI SDK returns them automatically; manage manually only when modifying history or using REST. Do not concatenate parts with signatures or merge a signed part with an unsigned one.
 - Thinking is supported on all 4, 3, and 2.5 series models and works with all tools.
 - Distinct from Claude extended thinking (anthropic-api-core skill) and OpenAI reasoning effort (openai-api-core skill).
-
-- Source: https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen and https://aistudio.google.com/api-reference/generate-content/generate-content (fetched 2026-11-14)
+- Nano Banana image generation models don't support `maxOutputTokens`; omit it from image generation requests.
+- Source: https://aistudio.google.com/docs/thinking?generate-content=true (fetched 2026-12-23).
+- Source: https://aistudio.google.com/api-reference/generate-content/generate-content (fetched 2026-12-23) for the `thinkingLevel` enum.
 
 ## Related
 

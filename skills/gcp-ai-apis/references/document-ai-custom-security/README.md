@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 |------|-------------|------|
-| custom-extractor-overview | Custom extractor training methods and confidence scores | [custom-extractor-overview.md](./custom-extractor-overview.md) |
+| custom-extractor-overview | Custom extractor training methods, confidence scores and grounding (Preview) | [custom-extractor-overview.md](./custom-extractor-overview.md) |
 | custom-classifier | Custom document classifier: model versions, dataset, labeling, training | [custom-classifier.md](./custom-classifier.md) |
 | custom-splitter | Custom splitter: model versions, labels, human review best practice | [custom-splitter.md](./custom-splitter.md) |
 | create-dataset | Create a dataset, import and delete documents (v1beta3 API) | [create-dataset.md](./create-dataset.md) |

@@ -42,6 +42,13 @@ for await result in Transaction.currentEntitlements {
 | `appAccountToken` | `UUID?` | UUID linking purchase to your backend account |
 | `environment` | `AppStore.Environment` | App Store environment (production, sandbox, xcode) |
 | `signedDate` | `Date` | Date the JWS was signed by the App Store |
+| `ownershipType` | `Transaction.OwnershipType` | `.purchased`, `.familyShared`, or `.assigned` (access through an organization or group) |
+| `purchasedQuantity` | `Int` | Number of purchased seats or consumable products |
+| `multiSeatInfo` | `Transaction.MultiSeatInfo?` | Invitation model, price tiers, and revoked seats of a multiseat subscription (27.3+) |
+| `revocationType` | `Transaction.RevocationType?` | Type of refund or revocation, including `.assignmentRevocation` (26.4+) |
+| `additionalTransactionReason` | `Transaction.AdditionalTransactionReason?` | Why more than one transaction represents the period, such as `.seatAddition` (27.3+) |
+| `billingPlanType` | `SubscriptionInfo.BillingPlanType?` | Billing plan type (26.4+) |
+| `commitmentInfo` | `Transaction.CommitmentInfo?` | Commitment information (26.4+) |
 
 ## Notes
 
@@ -51,9 +58,20 @@ The App Store signs transactions in JWS format; StoreKit automatically verifies 
 
 Key sequences: `Transaction.updates`, `Transaction.currentEntitlements`, `Transaction.all`, `Transaction.unfinished`.
 
+When `additionalTransactionReason` isn't `nil`, evaluate every transaction in the period together to get the number of seats. For a multiseat subscription, `price` is the average price per seat; add up `multiSeatInfo.priceTiers` instead of multiplying `price` by `purchasedQuantity`.
+
+- Source: <https://developer.apple.com/documentation/storekit/transaction/multiseatinfo-swift.property> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/transaction/additionaltransactionreason-swift.property> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/transaction/revocationtype-swift.property> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/transaction/purchasedquantity> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/transaction/ownershiptype-swift.struct/assigned> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/transaction/billingplantype> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/transaction/commitmentinfo-swift.property> (fetched 2026-12-23)
+
 ## Related
 
 - [Transaction.updates](./transaction-updates.md)
 - [Transaction.currentEntitlements](./transaction-currententitlements.md)
 - [VerificationResult](./verificationresult.md)
 - [Product](./product.md)
+- [Multiseat subscriptions](./multiseat-subscriptions.md)

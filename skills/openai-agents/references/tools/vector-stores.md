@@ -9,11 +9,11 @@ from openai import OpenAI
 
 client = OpenAI()
 
-vector_store = client.vector_stores.create(
+vector_store = client.vector_stores.create(        # Create vector store
     name="Support FAQ",
 )
 
-client.vector_stores.files.upload_and_poll(
+client.vector_stores.files.upload_and_poll(        # Upload file
     vector_store_id=vector_store.id,
     file=open("customer_policies.txt", "rb")
 )
@@ -77,9 +77,9 @@ client.vector_stores.update(
 |------|------|-------------|
 | `query` | string | Natural-language search query; `rewrite_query=true` rewrites it for better results (result's `search_query` field holds the rewrite) |
 | `filters` | comparison / compound filter | Narrow results by file `attributes` before semantic search |
-| `ranking_options.ranker` | `auto` \| `default-2024-08-21` | Ranker |
+| `ranking_options.ranker` | `auto` \| `default-2024-08-21` \| `none` | Ranker; defaults to `auto`, `none` skips the ranking step |
 | `ranking_options.score_threshold` | `0.0`–`1.0` | Higher limits results to more relevant chunks, possibly excluding useful ones |
-| `ranking_options.hybrid_search` | object | `embedding_weight` (`rrf_embedding_weight`) and `text_weight` (`rrf_text_weight`) tune reciprocal rank fusion between semantic embedding and sparse keyword matches; at least one weight must be greater than zero |
+| `ranking_options.hybrid_search` | object | `file_search` tool only (direct vector store search does not accept it): `embedding_weight` (`rrf_embedding_weight`) and `text_weight` (`rrf_text_weight`) tune reciprocal rank fusion between semantic embedding and sparse keyword matches; at least one weight must be greater than zero |
 | `max_chunk_size_tokens` | `number` | Default `800`; must be between 100 and 4096 inclusive |
 | `chunk_overlap_tokens` | `number` | Default `400`; must be non-negative and should not exceed `max_chunk_size_tokens / 2` |
 | `attributes` | object | Per-file metadata on a `vector_store.file`; at most 16 keys, keys up to 64 characters, string values up to 512 characters |
@@ -92,9 +92,9 @@ client.vector_stores.update(
 - Operations covered by the official guide: create, retrieve, update, delete, list vector stores; create / upload-and-poll / retrieve / update / delete / list vector store files; file batches (create, retrieve, cancel, list files).
 - Pricing: storage across all vector stores is free up to 1 GB, then $0.10/GB/day. Once a vector store expires, its `vector_store.file` objects are deleted and no longer charged.
 - Limits: maximum file size 512 MB; each file no more than 5,000,000 tokens (computed on attach). Supported types (`text/` MIME types must be `utf-8`, `utf-16`, or `ascii`): `.c`, `.cpp`, `.cs`, `.css`, `.doc`, `.docx`, `.go`, `.html`, `.java`, `.js`, `.json`, `.md`, `.pdf`, `.php`, `.pptx`, `.py`, `.rb`, `.sh`, `.tex`, `.ts`, `.txt`.
-- Ranking: `ranker` and `score_threshold` improve relevance when file search results are not relevant enough.
+- Ranking: on direct search, use `ranking_options` to control which results you get; to balance semantic and keyword matches, set `hybrid_search` weights on the `file_search` tool.
 - The guide also shows synthesizing responses from search results by passing them to a model.
-- Source: https://developers.openai.com/api/docs/guides/retrieval (fetched 2026-11-14).
+- Source: https://developers.openai.com/api/docs/guides/retrieval (fetched 2026-11-14; ranking options re-checked 2026-12-23).
 
 ## Related
 

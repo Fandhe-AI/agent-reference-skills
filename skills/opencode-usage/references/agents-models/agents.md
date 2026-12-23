@@ -208,7 +208,7 @@ Global `permissions` apply before agent-specific rules, so later agent rules can
 
 ## Notes
 
-- Source: https://opencode.ai/docs/agents/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/agents/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - The `explainer` example relies on its prompt only; add `permissions` rules to enforce that it does not edit files.
 - With `shell` denied, the reviewer cannot run `git diff`; the parent agent must include the diff or the changed files in the subagent prompt.
 - Adapted from the official docs: the `reviewer` examples replace the `edit` (and `shell`) denies with a deny-all rule followed by `read` and `glob` allows and `.env` read denies. The last matching rule wins, and the base policy allows every action, so denying only `edit` and `shell` would still let the reviewer use `shell` or launch another agent through `subagent`.

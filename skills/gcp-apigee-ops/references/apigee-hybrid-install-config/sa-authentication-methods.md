@@ -87,13 +87,13 @@ gcp:
 ## Notes
 
 - The chart-relative rule for `serviceAccountPath` and `serviceAccountPaths` comes from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-overrides (retrieved 2026-11-30): "Provide the names with the path relative to the chart directory."
-- Applies to Apigee hybrid v1.17. The source lists v1.14 to v1.17 as supported versions and v1.13 and earlier as unsupported.
+- Applies to Apigee hybrid v1.17. The source lists v1.15 to v1.17 as supported versions and v1.14 and earlier as unsupported.
 - Workload Identity Federation on non-GKE platforms uses your cluster's OIDC provider to set up a trust relationship with Google Cloud and can be combined with credential configuration files (in place of key files), Kubernetes secrets or Vault. After initial setup no service account key files are needed.
 - Key files are credentials: the source notes the file-system method requires ensuring the security of the file system, and Kubernetes secrets as a more secure alternative to direct file storage. Vault needs a Vault instance that you set up and maintain.
 - The IDs in the YAML (`my-project`, the pool and provider `123123123123`) are placeholders from the source.
 - Corrected from the official docs: the source names the environment property `envs[].serviceAccountRefs`; the configuration property reference defines only `envs[].serviceAccountSecretRefs.runtime` and `envs[].serviceAccountSecretRefs.synchronizer` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/config-prop-ref, retrieved 2026-11-30), and the overrides page links those entries (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-overrides).
 - Distance line: Workload Identity Federation and service accounts in general are covered by `gcp-foundation`; Secret Manager is covered by `gcp-security`.
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/sa-authentication-methods (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/sa-authentication-methods (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

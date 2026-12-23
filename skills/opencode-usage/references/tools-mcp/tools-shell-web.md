@@ -63,9 +63,10 @@ Permission: `generate_image` with the selected model as its resource.
 
 ## Notes
 
-- Source: https://opencode.ai/docs/tools/#commands (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/tools/#commands (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - `shell` has the host user's filesystem, process, and network authority. Use narrow permission rules and prefer a disposable environment for untrusted tasks.
 - Renamed since v2.3.0: the experimental image tool `experimental_image_generate` is now `generate_image` (permission name included); the config key is `experimental.image_generate`.
+- There is also an experimental `generate_video` tool. The docs only describe its default model and duration (`experimental.video_generate`, see [config-experimental.md](../configuration/config-experimental.md)), not its parameters or permission resource.
 - The `websearch` tool is configured in OpenCode (`websearch` config key); it is unrelated to OpenCode Console's web search (see opencode-console).
 
 ## Related

@@ -12,8 +12,6 @@ Prompting controls and safety check settings for Gemini-TTS. Three levers contro
 
 Some safety checks cannot be disabled; the thresholds of the 4 harm categories can be adjusted, and one or more categories can be set to block harmful content.
 
-Adapted (not in the official docs): the official request repeats the `settings` key four times and has trailing commas; the `texttospeech` `v1` Discovery document defines `SafetySettings.settings` as an array of `SafetySetting`, so the four settings are one `settings` array.
-
 ```bash
 PROJECT_ID=YOUR_PROJECT_ID
 curl -X POST \
@@ -113,9 +111,8 @@ curl -X POST \
 - Key strategies from the source: keep the style prompt, text content and markup tags semantically consistent; use emotionally rich text; write specific, detailed prompts; always test a new tag or prompt combination before deploying to production, because a tag you assume is a style modifier might be vocalized.
 - A blocked request returns a message such as "Cloud Text-to-Speech could not generate audio because the input text or prompt violates Vertex AI's usage guidelines. If you think this was an error, send feedback. Support codes: **62263041**"; the code maps to a safety category in the table above.
 - Deprecated: "The legacy `relax_safety_filters` field is deprecated."
-- Corrected from the official docs: the safety request repeats `"settings": {` four times inside `"safetySettings"`, each with a trailing comma after `"threshold": "BLOCK_LOW_AND_ABOVE",`; the `texttospeech` `v1` Discovery document defines `SafetySettings.settings` as an array of `SafetySetting`.
 - Omitted: the source's Python safety sample, because it uses `texttospeech`, `client`, `synthesis_input`, `voice` and `audio_config` without defining them (the source's minimum version for safety settings is `google-cloud-texttospeech` 2.32.0). For safety settings in the Vertex AI API, the source points to https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/configure-safety-filters#api-examples.
-- Source: https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
