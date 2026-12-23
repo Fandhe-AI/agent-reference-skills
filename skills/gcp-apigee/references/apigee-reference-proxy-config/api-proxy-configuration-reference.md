@@ -202,7 +202,7 @@ Conditional flows run top to bottom; only the first whose condition is true runs
 | `Description` | Description shown in the Apigee UI | N/A | No |
 | `DisplayName` | User-friendly name that can differ from `name` | N/A | No |
 | `Policies` | Manifest of policies in `/policies` (normally present when created in the UI) | N/A | No |
-| `ProxyOperationMode` | `LLM` or `MCP`; validated at create / import and stored per revision. Omitted: standard REST proxy. `LLM` turns on LLM response formatting (`defaultFormat` attribute: `OPENAI_CHAT_COMPLETIONS`, `GEMINI_GENERATE_CONTENT`, `GEMINI_CHAT_COMPLETIONS`, `ANTHROPIC_MESSAGES`). `MCP` marks an MCP server; a custom basepath needs Apigee runtime `1-18-0-apigee-8` or later, and hybrid supports only `/mcp`. | N/A | No |
+| `ProxyOperationMode` | `LLM` or `MCP`; validated at create / import and stored per revision. Omitted: standard REST proxy. `LLM` turns on LLM response formatting (`defaultFormat` attribute: `OPENAI_CHAT_COMPLETIONS`, `GEMINI_GENERATE_CONTENT`, `GEMINI_CHAT_COMPLETIONS`, `ANTHROPIC_MESSAGES`); `LLM` proxies need Apigee runtime `1-18-0-apigee-11` or later. `MCP` marks an MCP server; a custom basepath needs Apigee runtime `1-18-0-apigee-8` or later, and hybrid supports only `/mcp`. | N/A | No |
 | `ProxyEndpoints` | Manifest of proxy endpoints in `/proxies` | N/A | No |
 | `Resources` | Manifest of resources (JavaScript, Python, Java, XSLT) in `/resources` | N/A | No |
 | `Spec` | OpenAPI Specification associated with the proxy: a URL or a path in the specification store | N/A | No |
@@ -302,6 +302,7 @@ Configure only one of HTTPTargetConnection, LocalTargetConnection (proxy chainin
 ## Notes
 
 - Applies to Apigee and Apigee hybrid; Apigee Edge is documented separately.
+- LLM API proxies: runtime version from the release notes of December 3, 2026, announced for Apigee X (https://docs.cloud.google.com/apigee/docs/release-notes, retrieved 2026-12-23).
 - Request pipeline order: Proxy Request PreFlow, conditional flows, PostFlow, then Target Request PreFlow, conditional flows, PostFlow. Response pipeline: Target Response PreFlow, conditional flows, PostFlow, Proxy Response PreFlow, conditional flows, PostFlow, then the optional PostClientFlow. PreFlow and PostFlow run regardless of where they appear in the endpoint file; policies in a flow run in attachment order.
 - PostClientFlow runs after the response is returned to the client and reduces latency; it exposes `client.sent.start.timestamp` and `client.sent.end.timestamp`.
 - Resources (scripts, JAR files, XSLT) can be stored in an API proxy, an environment or an organization; a name is resolved from proxy to environment to organization.

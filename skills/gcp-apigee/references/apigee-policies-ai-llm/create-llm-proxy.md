@@ -73,6 +73,36 @@ curl -X POST \
   -d '{"name": "api-key", "value": "OPENAI_API_KEY"}'
 ```
 
+### Caller authentication (before deploying)
+
+Adapted (not in the official docs): the official bundle does not authenticate callers; a VerifyAPIKey policy and a ProxyEndpoint that attaches it to the request PreFlow are added.
+
+```xml
+<!-- apiproxy/policies/VA-VerifyAPIKey.xml -->
+<VerifyAPIKey name="VA-VerifyAPIKey">
+  <APIKey ref="request.header.x-api-key"/>
+</VerifyAPIKey>
+```
+
+```xml
+<!-- apiproxy/proxies/default.xml -->
+<ProxyEndpoint name="default">
+  <PreFlow name="PreFlow">
+    <Request>
+      <Step><Name>VA-VerifyAPIKey</Name></Step>
+    </Request>
+  </PreFlow>
+  <HTTPProxyConnection>
+    <BasePath>/BASE_PATH</BasePath>
+  </HTTPProxyConnection>
+  <RouteRule name="default">
+    <TargetEndpoint>default</TargetEndpoint>
+  </RouteRule>
+</ProxyEndpoint>
+```
+
+To get `API_KEY`, create an API product that includes the proxy, register a developer and a developer app with that product, and use the app's key (see [configure-proxy-with-yaml-example.md](../apigee-yaml-proxy-ai-gateway/configure-proxy-with-yaml-example.md)).
+
 ### Import and deploy
 
 Replace `ORG`, `ENV` and `SA_EMAIL`. Zip the `apiproxy` directory, then import:
@@ -84,7 +114,7 @@ curl -X POST \
   -F "file=@my-llm-api.zip"
 ```
 
-Deploy (omit `serviceAccount` for OpenAI proxies):
+Deploy only a revision that has caller authentication attached (omit `serviceAccount` for OpenAI proxies):
 
 ```bash
 curl -X POST \
@@ -94,7 +124,7 @@ curl -X POST \
 
 ### Test request
 
-Adapted (not in the official docs): an `x-api-key` header is added to the OpenAI test request so that the proxy can verify the caller with VerifyAPIKey (see Notes).
+Adapted (not in the official docs): an `x-api-key` header is added to the OpenAI test request for the VerifyAPIKey policy added above.
 
 ```bash
 curl -X POST "https://apigee.example.com/BASE_PATH" \
@@ -180,12 +210,14 @@ Set `<StatusCode>` to `400` or higher to return the provider's error envelope:
 
 ## Notes
 
-- **Add caller authentication.** The official bundle examples authenticate Apigee to the provider but not the caller, so anyone who can reach the proxy can send billable requests. Attach a VerifyAPIKey (or OAuthV2) policy to the request PreFlow before exposing the proxy.
+- **Add caller authentication.** The official bundle examples authenticate Apigee to the provider but not the caller, so anyone who can reach the proxy can send billable requests. Attach a VerifyAPIKey (or OAuthV2) policy to the request PreFlow before deploying; do not deploy a wizard-created proxy before the policy is attached.
+- Adapted from the official docs: the VerifyAPIKey policy, the ProxyEndpoint PreFlow and the `x-api-key` header in the OpenAI test request are not in the source. Send the same header in Gemini and Claude requests.
+- The source says the OpenAI proxy reads the key from the KVM but shows no policy that does so. A hand-authored bundle needs its own policies for this (for example KeyValueMapOperations to read `api-key` and AssignMessage to set the outbound `Authorization` header).
 - Do not leave a real OpenAI key in shell history: the `OPENAI_API_KEY` in the KVM command is a placeholder.
 - Set `defaultFormat` on `<ProxyOperationMode>` so that request-path faults (Quota, VerifyAPIKey, OAuth, SpikeArrest) use the provider's format.
 - `<LLMResponse>` cannot be written inline in RaiseFault; put it in a named AssignMessage policy and reference that from a `<FaultRule>` or from RaiseFault.
 - `<ProxyOperationMode>` is stored per revision; an unsupported value returns HTTP `400` and creates no revision. `gcloud` and Terraform need no new flag because the element travels in the bundle XML.
-- The source page does not state whether it applies to Apigee hybrid.
+- Version requirement: the release notes entry "LLM API proxies" of December 3, 2026 says "Available in Apigee `1-18-0-apigee-11` and later" and "generally available to all Apigee X customers". Neither that entry nor the source page states support for Apigee hybrid (https://docs.cloud.google.com/apigee/docs/release-notes, retrieved 2026-12-23).
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/develop/create-llm-proxy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

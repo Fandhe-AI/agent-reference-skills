@@ -81,7 +81,7 @@ Extraction applies only to a JSON `Content-Type` with a body of 1 MB or less, fa
 - Set `defaultFormat` to format faults raised on the request path (Quota, VerifyAPIKey, OAuth, SpikeArrest): Apigee has not routed to the target yet, so without it these faults return a generic error.
 - The LLM template configures the standard chat or completions endpoint of each provider; edit the target URL for another endpoint.
 - The `ai.llm.request.*` table is condensed from the `ai` section of https://docs.cloud.google.com/apigee/docs/api-platform/reference/variables-reference (retrieved 2026-12-23).
-- The source page does not state whether it applies to Apigee hybrid.
+- Version requirement: the release notes entry "LLM API proxies" of December 3, 2026 says "Available in Apigee `1-18-0-apigee-11` and later" and "generally available to all Apigee X customers". Neither that entry nor the source page states support for Apigee hybrid (https://docs.cloud.google.com/apigee/docs/release-notes, retrieved 2026-12-23).
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/develop/llm-proxies-overview (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

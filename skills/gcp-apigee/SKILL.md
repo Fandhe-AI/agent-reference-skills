@@ -37,7 +37,7 @@ Google Cloud (GCP) の Apigee（Apigee と Apigee hybrid）の開発側のスキ
 
 ## 非推奨・終了（原文のまま、範囲を限る）
 
-出典は `data/lifecycle.json` の `apigee` エントリ（取得 2026-11-30。hybrid の旧版の行だけは 2026-12-23。https://docs.cloud.google.com/apigee/docs/deprecations.md.txt ほか）。**機能単位の告知であり、Apigee・Apigee hybrid は継続**する。
+出典は `data/lifecycle.json` の `apigee` エントリ（取得 2026-11-30。https://docs.cloud.google.com/apigee/docs/deprecations.md.txt ほか）。hybrid の旧版の行だけは supported-platforms ページ（https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms、取得 2026-12-23）が出典（`data/lifecycle.json` の該当記述は 1.13 以前のまま）。**機能単位の告知であり、Apigee・Apigee hybrid は継続**する。
 
 - **Apigee Classic UI**: 廃止告知 2025-05-29、終了日 2025-08-29。release notes（2025-11-02）は「The Apigee Classic UI shutdown is complete. The shutdown was finalized on November 2, 2025」。deprecations ページの現行の表は 2025-08-29 のままで、両方を原文のまま残す。移行先は Google Cloud コンソールの Apigee
 - **`apigeectl`**: deprecated 2024-04-17、終了日 2025-04-17。移行先は Helm（運用は `gcp-apigee-ops`）

@@ -159,6 +159,7 @@ Columns "Apigee" and "Hybrid" show "Currently enforced?" for Apigee and Apigee h
 - Enforced limits are fixed and cannot be increased for individual organizations or environments. Organization entitlement terms apply to all usage; exceeding entitlement limits can increase costs even within these technical limits (see Apigee pricing).
 - Apigee hybrid: the higher limits of Subscription 2024 require a newly provisioned organization using hybrid version 1.14 or later ("Enhanced per-environment proxy limits" in the hybrid v1.14 documentation).
 - Pay-as-you-go limits "vary" by environment type (see the Pay-as-you-go rows).
+- MCP tool capacity: on Apigee X, deployed MCP proxies keep their previous configuration until a new proxy revision is deployed (release notes of December 7, 2026: https://docs.cloud.google.com/apigee/docs/release-notes, retrieved 2026-12-23).
 - Snippet taken from https://docs.cloud.google.com/apigee/docs/api-platform/reference/api-proxy-configuration-reference
 - The source states: "The information above represents current product limits. Google reserves the right to change product features and functionality or the above limits upon posting or otherwise making them accessible."
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/limits (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
