@@ -63,7 +63,7 @@ https://sqladmin.googleapis.com/v1/projects/PROJECT_ID/instances/REPLICA_NAME/st
 - Your user account needs the Cloud SQL Admin, Storage Admin and Compute Viewer roles.
 - The external server must meet the requirements for replication (Set up the external server for replication: https://docs.cloud.google.com/sql/docs/mysql/replication/configure-replication-from-external#set_up_the_external_server_for_replication).
 - Create a replication user account on the external server if there isn't one; its user name and password are needed for the source representation instance.
-- The user that runs the backup (`--user=USERNAME`) must have the `BACKUP_ADMIN` privilege on the source database.
+- The user that runs the backup (`--user=USERNAME`) needs backup privileges on the source database. The source names only `BACKUP_ADMIN`, which MySQL 5.7 doesn't have. The minimum privileges for a full backup in the Percona docs are `RELOAD`, `LOCK TABLES`, `PROCESS` and `REPLICATION CLIENT` for XtraBackup 2.4 (MySQL 5.7); XtraBackup 8.0 and 8.4 add `BACKUP_ADMIN` and `SELECT` on `log_status`, `keyring_component_status` and `replication_group_members` in `performance_schema`.
 
 ### Procedure
 
@@ -88,6 +88,7 @@ https://sqladmin.googleapis.com/v1/projects/PROJECT_ID/instances/REPLICA_NAME/st
 - The target disk size must be larger than the uploaded physical files.
 - Database Migration Service can also perform this migration.
 - Source: https://docs.cloud.google.com/sql/docs/mysql/migrate-xtrabackup-physical-file (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.percona.com/percona-xtrabackup/2.4/using_xtrabackup/privileges.html, https://docs.percona.com/percona-xtrabackup/8.0/privileges.html and https://docs.percona.com/percona-xtrabackup/8.4/privileges.html (retrieved 2026-12-24; the backup user privileges)
 
 ## Related
 

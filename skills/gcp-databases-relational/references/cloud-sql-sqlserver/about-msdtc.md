@@ -132,6 +132,7 @@ Here `REGION` is the region of the instances, `NETWORK` is the short network nam
 - If the private IP address changes, the DNS records aren't updated automatically; run `gcloud sql instances patch` with `--reconcile-psa-networking` (no SQL Server restart).
 - Known issue: a clone, restore or point-in-time recovery copy inherits the source's MSDTC identity if the source had MSDTC enabled and had run at least one distributed transaction before the clone or backup; the same applies when you restore a backup onto an existing instance. Linked server distributed transactions between two instances sharing an identity fail with error `7391`; don't run them between an instance and its copy. Client-coordinated transactions aren't affected.
 - Because `1000` is the default firewall rule priority, if the network has allow rules at `1000` or lower, use lower numbers (for example `800` for allow and `850` for deny). Never use `0.0.0.0/0` as an allowed source range for ports `135` and `51999`.
+- `--source-ranges` is valid on an egress rule: it narrows the rule to packets sent from those addresses (https://docs.cloud.google.com/firewall/docs/using-firewalls, retrieved 2026-12-24).
 - Organizations that don't allow unauthenticated MSDTC can block it with a custom organization policy constraint.
 - There's no additional charge for enabling MSDTC.
 - Source: https://docs.cloud.google.com/sql/docs/sqlserver/about-msdtc (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
