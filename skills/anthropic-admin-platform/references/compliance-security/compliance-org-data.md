@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-org-data / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-org-data / last verified: 2026-12-23 -->
 
 # List organizations, users, roles, groups, and settings
 
@@ -66,6 +66,7 @@ Adapted (not in the official docs): the preceding command is assembled from the 
 Writes (approve or deny requests, set or remove blocks) need an Enterprise Admin API key with the connector-requests write scope and are recorded in the Activity Feed as `api_actor`: `admin_request_created` (member asks; `request_type` `enable_connector`), `admin_connector_request_resolved` (`decision` `approved` or `dismissed`, `resolved_count`; setting a block records `dismissed`, removing one alone records `approved` with count 0; `mcp_server_id` is the directory connector, not a connector `id`), and `mcp_server_created`. Reads record no activity.
 
 - Compliance Access Keys created at admin.claude.com (Centralized Management) are also accepted. Source: https://platform.claude.com/docs/en/manage-claude/compliance-org-data (retrieved 2026-12-10)
+- Plugins API read calls need no beta header, and a request without one must send a valid `anthropic-version`. Source: https://platform.claude.com/docs/en/manage-claude/plugins-api (retrieved 2026-12-23)
 
 ## Related
 

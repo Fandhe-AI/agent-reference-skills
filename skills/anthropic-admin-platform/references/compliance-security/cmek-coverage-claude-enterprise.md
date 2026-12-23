@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise / last verified: 2026-12-23 -->
 
 # What CMEK covers on Claude Enterprise
 
@@ -64,7 +64,7 @@ Encrypted with Anthropic's key (features stay available; you can turn off some i
 ## Notes
 
 - For Claude Platform see the Claude Platform coverage page.
-- Source: https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise (retrieved 2026-12-23)
 - Source (snippet): https://platform.claude.com/docs/en/manage-claude/cmek-troubleshooting (retrieved 2026-11-14)
 
 ## Related
