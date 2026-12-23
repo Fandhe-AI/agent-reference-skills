@@ -101,6 +101,10 @@ merges into `policies`.
 - Source: https://opencode.ai/docs/config/#experimental (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Changed since v2.5.1: the default of `subagent_depth` is `2` (v2.5.1 documented `1`).
 - Experimental settings may change, break, or be removed in any release without notice. Don't rely on them for stable workflows.
+- Other experimental flags are documented on the page of their feature:
+  - `bifrost` and `portkey` (`true` to turn the provider on in releases): [provider-ai-gateways.md](../agents-models/provider-ai-gateways.md)
+  - `litellm_gateways` (`true` to use several LiteLLM proxies in one session): [provider-copilot-local-gateways.md](../agents-models/provider-copilot-local-gateways.md)
+  - `terminal-results` (set in `cli.json`, not `opencode.json`): [CLI config](../cli/config.md)
 
 ## Related
 
