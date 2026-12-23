@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes , https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes/runc / last verified: 2026-11-14 -->
 
 # Deploy on Kubernetes
 

@@ -61,7 +61,7 @@ curl https://api.anthropic.com/v1/sessions \
 
 | Name | Type | Description |
 |------|------|-------------|
-| `model.id` | `BetaManagedAgentsModel` (e.g. `claude-sonnet-5`, `claude-opus-5`, `claude-sonnet-4-6`, ...) or string | Model powering the agent |
+| `model.id` | `BetaManagedAgentsModel` (e.g. `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-sonnet-5`, `claude-opus-5`, `claude-sonnet-4-6`, ...) or string | Model powering the agent |
 | `model.effort` | `"low"\|"medium"\|"high"\|"xhigh"\|"max"` or `{type: <level>}` | Reasoning depth vs latency tradeoff; invalid combos rejected at create |
 | `model.speed` | `"standard"\|"fast"` | `fast` = faster output tokens at premium price; not all models support it. Fast mode on Claude Opus 4.8 was removed on 2026-11-30 (see `../getting-started/migration.md`) |
 | `tools[].type` | `"agent_toolset_20260401"` \| `"mcp_toolset"` \| `"custom"` | Built-in toolset, MCP-server toolset, or client-executed custom tool |

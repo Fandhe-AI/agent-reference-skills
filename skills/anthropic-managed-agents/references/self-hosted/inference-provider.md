@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider , https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support / last verified: 2026-11-14 -->
 
 # Inference provider
 
