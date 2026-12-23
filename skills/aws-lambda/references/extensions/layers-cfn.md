@@ -99,6 +99,7 @@ If you set `LayerName` to the layer name of existing layer versions that don't h
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/layers-cfn.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/layers-cfn.md; retrieved 2026-12-23; guide Document history latest entry 2026-12-17)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
+- Distance: the template example defines `AWS::Lambda::Layer` and `AWS::Lambda::LayerVersion` resources for Lambda layers; CloudFormation itself is covered by the aws-cloudformation skill, and infrastructure as code on Google Cloud by gcp-iac.
 
 ## Related
 
