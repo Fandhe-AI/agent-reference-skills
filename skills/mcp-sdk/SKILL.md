@@ -1,24 +1,25 @@
 ---
 name: mcp-sdk
 description: >
-  MCP 公式 SDK（TypeScript SDK v2 = 2.6.0）、v1→v2 移行リファレンス。@modelcontextprotocol/server / client、McpServer,
-  requireBearerAuth, OAuthClientProvider, versionNegotiation, registerTool / registerResource / registerPrompt,
-  serveStdio, createMcpHandler, inputRequired / elicitInput, completable, TasksExtension, EventsExtension,
-  loadSkills, ProtocolError, OpenTelemetry。Model Context Protocol の仕様は mcp-spec。
+  MCP 公式 SDK（TypeScript 2.6.0 / Python mcp 2.4.1、MCPServer = 旧 FastMCP）、v1→v2 移行。
+  @modelcontextprotocol/server / client, McpServer, requireBearerAuth, OAuthClientProvider, versionNegotiation,
+  registerTool / registerResource / registerPrompt, serveStdio, createMcpHandler, inputRequired / elicitInput,
+  TasksExtension, EventsExtension, ProtocolError, OpenTelemetry。Model Context Protocol の仕様は mcp-spec。
 user-invocable: false
 ---
 
 # MCP SDK
 
-Model Context Protocol の公式 SDK の利用法リファレンス。現時点の収録範囲は TypeScript SDK の導入、サーバー実装と公開方法、クライアント、プロトコル版の違い、低レベル API と拡張、テストとトラブルシューティング、v1→v2 と 2026-07-28 への移行。
+Model Context Protocol の公式 SDK の利用法リファレンス。現時点の収録範囲は TypeScript SDK の導入、サーバー実装と公開方法、クライアント、プロトコル版の違い、低レベル API と拡張、テストとトラブルシューティング、v1→v2 と 2026-07-28 への移行、および Python SDK の導入、テスト、版の違い、トラブルシューティング、v1→v2 移行。
 
 ## 対象バージョン
 
 | SDK | 版 | tag / commit |
 | --- | --- | --- |
 | TypeScript `@modelcontextprotocol/server` / `client` | 2.6.0 | `v2.6.0` = `fae78de4b96fac9a5999e8dbbaf089750e60461f` |
+| Python `mcp` | 2.4.1 | `v2.4.1` = `8472c8a24364fe3015cae5948de5f58904edd708` |
 
-v1（`@modelcontextprotocol/sdk`）の API リファレンスは対象外。v2 への移行は `ts-migration`。v1 と v2 は import パスが異なる。
+v1（TypeScript の `@modelcontextprotocol/sdk`、Python の `mcp` 1.x）の API リファレンスは対象外。v2 への移行は `ts-migration`（TypeScript）と `py-get-started` の `migration-*`（Python）。v1 と v2 は import パスが異なる。
 
 ## 他スキルとの使い分け
 
@@ -94,12 +95,27 @@ mcp-sdk/
     │   ├── opentelemetry.md
     │   ├── testing.md
     │   └── troubleshooting.md
-    └── ts-migration/
+    ├── ts-migration/
+    │   ├── README.md
+    │   ├── overview.md
+    │   ├── upgrade-to-v2-1.md
+    │   ├── upgrade-to-v2-2.md
+    │   └── support-2026-07-28.md
+    └── py-get-started/
         ├── README.md
         ├── overview.md
-        ├── upgrade-to-v2-1.md
-        ├── upgrade-to-v2-2.md
-        └── support-2026-07-28.md
+        ├── installation.md
+        ├── first-steps.md
+        ├── real-host.md
+        ├── testing.md
+        ├── whats-new.md
+        ├── protocol-versions.md
+        ├── deprecated.md
+        ├── fastmcp.md
+        ├── troubleshooting.md
+        ├── migration-1.md
+        ├── migration-2.md
+        └── migration-3.md
 ```
 
 ## 探索手順
@@ -113,7 +129,7 @@ mcp-sdk/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
-| SDK の概要、最初のサーバー / クライアント、ホスト登録、パッケージ構成 | ts-get-started | [references/ts-get-started/README.md](references/ts-get-started/README.md) |
+| TypeScript の SDK の概要、最初のサーバー / クライアント、ホスト登録、パッケージ構成 | ts-get-started | [references/ts-get-started/README.md](references/ts-get-started/README.md) |
 | tools / resources / prompts / completion の公開 | ts-servers | [references/ts-servers/README.md](references/ts-servers/README.md) |
 | ユーザー入力の要求（elicitation / sampling / input_required） | ts-servers | [references/ts-servers/README.md](references/ts-servers/README.md) |
 | 通知、ログ、進捗、キャンセル、エラー | ts-servers | [references/ts-servers/README.md](references/ts-servers/README.md) |
@@ -123,16 +139,20 @@ mcp-sdk/
 | クライアントの接続と呼び出し、サーバーからの要求への応答、購読、middleware、キャッシュ | ts-clients | [references/ts-clients/README.md](references/ts-clients/README.md) |
 | OAuth、ユーザー不在の認証 | ts-clients | [references/ts-clients/README.md](references/ts-clients/README.md) |
 | 拡張（skills / events / tasks）のクライアント側 | ts-clients | [references/ts-clients/README.md](references/ts-clients/README.md) |
-| プロトコル版（legacy / modern）の違いとネゴシエーション | ts-advanced | [references/ts-advanced/README.md](references/ts-advanced/README.md) |
+| TypeScript のプロトコル版（legacy / modern）の違いとネゴシエーション | ts-advanced | [references/ts-advanced/README.md](references/ts-advanced/README.md) |
 | 低レベル `Server`、独自メソッド、拡張、スキーマライブラリ、wire schema | ts-advanced | [references/ts-advanced/README.md](references/ts-advanced/README.md) |
 | 独自 transport、gateway / worker fleet、OpenTelemetry | ts-advanced | [references/ts-advanced/README.md](references/ts-advanced/README.md) |
-| サーバーのテスト、エラー文からの逆引き | ts-advanced | [references/ts-advanced/README.md](references/ts-advanced/README.md) |
-| v1（`@modelcontextprotocol/sdk`）から v2 への移行 | ts-migration | [references/ts-migration/README.md](references/ts-migration/README.md) |
+| TypeScript のサーバーのテスト、エラー文からの逆引き | ts-advanced | [references/ts-advanced/README.md](references/ts-advanced/README.md) |
+| TypeScript の v1（`@modelcontextprotocol/sdk`）から v2 への移行 | ts-migration | [references/ts-migration/README.md](references/ts-migration/README.md) |
 | プロトコル 2026-07-28 への対応 | ts-migration | [references/ts-migration/README.md](references/ts-migration/README.md) |
+| Python の導入、最初のサーバー、ホスト登録（`mcp install`）、PyPI 公開、テスト | py-get-started | [references/py-get-started/README.md](references/py-get-started/README.md) |
+| Python の v2 の変更点、プロトコル版（`mode=`）、FastMCP との違い、非推奨機能 | py-get-started | [references/py-get-started/README.md](references/py-get-started/README.md) |
+| Python のエラー文からの逆引き、v1（`mcp` 1.x / `FastMCP`）から v2 への移行 | py-get-started | [references/py-get-started/README.md](references/py-get-started/README.md) |
 
 ## 出典・ライセンス・改変
 
 - 出典: [modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk/tree/v2.6.0/docs) の `docs/`（`skills` ページは `skills/mcp-typescript-sdk-skills/references/` の `server.md` と `client.md`、`upgrade-to-v2-*` は `skills/mcp-typescript-sdk-upgrade-to-v2/` も使用）
-- ライセンス: ドキュメントは CC BY 4.0、`examples/` 由来のコードは Apache-2.0（再許諾に未同意の寄稿は MIT）。Python SDK は MIT（該当ページは未収録）
+- 出典（Python）: [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk/tree/v2.4.1/docs) の `docs/` と `docs_src/`
+- ライセンス: TypeScript のドキュメントは CC BY 4.0、`examples/` 由来のコードは Apache-2.0（再許諾に未同意の寄稿は MIT）。Python SDK のドキュメントとコードは MIT
 - 改変: 文の選択と省略、見出しの再構成、注記の `## Notes` への移動、リンクの書き換え
 - 全文: [LICENSE.md](LICENSE.md)
