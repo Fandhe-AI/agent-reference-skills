@@ -107,6 +107,9 @@ Every command uses these exit codes, and `agent-sdk help --json` lists them as `
 
 ## Notes
 
+- `--cursor-events-repo` sets the repositories whose Grok Build events the deployment receives. Write `owner/name` for GitHub, `gitlab.com/<group>/<project>` for GitLab, or `bitbucket.org/<workspace>/<repo>` for Bitbucket. A GitLab path can include subgroups. Repeat the flag once per repository. Each deploy replaces the whole list. Without the flag, the deployment watches its GitHub source repository.
+- The repositories you pass replace the deployment's whole event repository list, and `--no-event-repos` clears it.
+- `secret delete`, `image delete`, `slack destroy`, and the `deployment` commands marked No in the [lifecycle table](#deployment-lifecycle-commands) can't be undone. On a terminal they ask you to type the slug or name, and a mismatch exits `1`. Without a terminal, they exit `2` unless you pass `--yes`.
 - Every command here that changes a deployment takes `--dry-run`, which runs the reads, stops at the first change, prints that request with secrets redacted, and exits `0`.
 - `secret delete`, `image delete`, `slack destroy`, and the `deployment` commands marked No in the lifecycle table above can't be undone. On a terminal they ask you to type the slug or name, and a mismatch exits `1`. Without a terminal, they exit `2` unless you pass `--yes`.
 - Deploying needs a team with agent hosting turned on, and a team service-account key with agent access can deploy. The CLI infers `--repo`, `--ref`, and `--path` from the current checkout, and the repository must use HTTPS.
@@ -116,7 +119,7 @@ Every command uses these exit codes, and `agent-sdk help --json` lists them as `
 - `deployment list` shows each deployment's slug, status, and update time, and `deployment get` adds the release, watched repositories, routes, secret names, and latest error. `--web` opens the deployment in Deployed Agents (https://grok.com/dashboard/cloud-agents/deployed-agents), and an early-alpha deployment shows the steps to migrate it.
 - `deployment update`: the repositories you pass replace the deployment's whole event repository list, and `--no-event-repos` clears it.
 - With several secret names, give one line per name. `set` rejects `NAME=VALUE` arguments unless you pass `--from-argv`, because shell history keeps them. Names use `UPPER_SNAKE_CASE`, and the `CURSOR_` prefix is reserved. `secret list` returns names, never values.
-- Source: https://docs.grok.com/build/agents-window/agent-sdk/reference/cli (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/agent-sdk/reference/cli (retrieved 2026-12-07; event repository and confirmation notes added 2026-12-23)
 
 ## Related
 

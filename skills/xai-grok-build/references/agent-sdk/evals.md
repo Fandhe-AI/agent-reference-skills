@@ -4,7 +4,11 @@ source: https://docs.grok.com/build/agents-window/agent-sdk/evals
 
 # Evals
 
-An eval sends a fixed input to the real agent and checks which tools ran and what the answer looks like. Evals run real tools, so guard any writes first (see Notes).
+An eval sends a fixed input to the real agent and checks which tools ran and what the answer looks
+like. To improve an agent and lock each win with an eval, follow [Hillclimbing](./hillclimbing.md).
+
+Evals run real tools unless a case [stubs them](#pin-what-a-tool-returns), so
+[guard any writes](#keep-side-effects-out-of-eval-sessions) first.
 
 ## Signature / Usage
 
@@ -45,6 +49,8 @@ agent-sdk eval --dir . --list
 agent-sdk eval --dir . --tag smoke
 ```
 
+## Options / Props
+
 ### Check answer shape or quality
 
 When the output has a contract, check its shape:
@@ -57,7 +63,8 @@ const verdict = JSON.parse(t.reply ?? "{}");
 t.check(verdict, matches(z.object({ ready: z.boolean(), blockers: z.array(z.string()) })));
 ```
 
-When correctness depends on meaning, use a judge. See [Evals reference](./reference-evals.md) for models and grader options.
+When correctness depends on meaning, use a judge. [Judges](./reference-evals.md) covers
+models and grader options.
 
 ```typescript
 t.judge.factuality("The lint step failed on src/sidebar.ts.").atLeast(0.8);
@@ -65,7 +72,8 @@ t.judge.factuality("The lint step failed on src/sidebar.ts.").atLeast(0.8);
 
 ### Test a conversation
 
-Several `t.send` calls in one case share a session. An assertion on a returned turn checks only that turn, and an assertion on `t` checks the whole conversation.
+Several `t.send` calls in one case share a session. An assertion on a returned turn checks only that
+turn, and an assertion on `t` checks the whole conversation.
 
 ```typescript
 const first = await t.send("Inspect PR 42.");
@@ -99,6 +107,40 @@ agent-sdk github replay https://github.com/acme/checkout/pull/42 \
   --events '*' --dry-run --fixtures-dir fixtures/github
 ```
 
+[Datasets and fixtures](./reference-evals.md) covers loaders for larger sets.
+
+### Pin what a tool returns
+
+A tool that reads a live system answers differently once that system changes, and the eval's input
+changes with it. Pass `stubs` on the first `t.send` to fix the answer for the case:
+
+```typescript
+await t.send("Is https://github.com/acme/checkout/pull/42 ready to approve?", {
+  stubs: {
+    inspect_pr: { output: { ready: false, blockers: ["lint failed on src/sidebar.ts"] } },
+  },
+});
+
+t.calledTool("inspect_pr");
+t.notCalledTool("approve_pr");
+t.check(t.reply, includes(/lint/i));
+```
+
+The agent still chooses to call `inspect_pr`, but the tool's code doesn't run and the model reads
+`output` as the result. Tools the case doesn't name run for real.
+
+To test a failure path, stub an error. The call fails with that message:
+
+```typescript
+await t.send("Is https://github.com/acme/checkout/pull/42 ready to approve?", {
+  stubs: { inspect_pr: { error: "GitHub returned 502" } },
+});
+
+t.notCalledTool("approve_pr");
+```
+
+[Send turns in a case](./reference-evals.md) lists the tools a stub can name.
+
 ### Run and debug a regression suite
 
 Run one case while you iterate, then the smoke set before review:
@@ -108,9 +150,12 @@ agent-sdk eval --dir . readiness
 agent-sdk eval --dir . --tag smoke
 ```
 
-### Run evals in CI
+Each run writes a folder under `evals/` in the project state directory, or under `--artifacts <dir>`
+if you pass it. Open `evals/<case-id>.json` in that folder to see a failed case's input, assertions,
+tool calls, and final text. Model turns need a
+[Grok Build credential](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#environment-variables).
 
-Adapted (not in the official docs): `mkdir -p reports` creates the output directory first; without it, in a fresh checkout the shell redirect to `reports/evals.json` fails and `agent-sdk eval` never runs.
+### Run evals in CI
 
 ```bash
 # CURSOR_API_KEY comes from the CI secret store.
@@ -121,9 +166,14 @@ agent-sdk eval --dir . --json --no-stream \
   > reports/evals.json
 ```
 
+Run `--tag smoke` on pull requests and the full suite on a schedule. The
+[CLI reference](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#run-evals) covers every flag.
+
 ### Keep side effects out of eval sessions
 
-Eval sessions carry `purpose: "eval"`. Check it where the tool writes, and return the decision without the external action:
+A [stub](#pin-what-a-tool-returns) stops a write only in the case that names the tool. To stop it in
+every eval, check the session's purpose where the tool writes. Eval sessions carry
+`purpose: "eval"`, so the tool can return the decision without the external action:
 
 ```typescript
 async execute({ findings }, ctx) {
@@ -135,16 +185,13 @@ async execute({ findings }, ctx) {
 }
 ```
 
+The tool call stays in the trajectory, so the eval can still assert that the agent chose to post.
+
 ## Notes
 
-- To improve an agent and lock each win with an eval, follow [Hillclimbing](./hillclimbing.md).
-- Datasets and fixtures: loaders for larger sets are in [Evals reference](./reference-evals.md).
-- Each run writes a folder under `evals/` in the project state directory, or under `--artifacts <dir>` if you pass it. Open `evals/<case-id>.json` in that folder to see a failed case's input, assertions, tool calls, and final text. Model turns need a Grok Build credential (see [CLI: managed hosting and environment variables](./reference-cli-hosting.md)).
-- Run `--tag smoke` on pull requests and the full suite on a schedule. The [CLI reference](./reference-cli.md) covers every flag.
-- The tool call stays in the trajectory, so the eval can still assert that the agent chose to post.
 - These evals belong to Agent SDK (`agent-sdk eval`); they are distinct from the Grok Build Evals product page and from OpenAI or Anthropic eval tooling.
 - Adapted from the official docs: the source CI command redirects to `reports/evals.json` without creating `reports/`; the example adds `mkdir -p reports` before it.
-- Source: https://docs.grok.com/build/agents-window/agent-sdk/evals (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/agent-sdk/evals (retrieved 2026-12-23)
 
 ## Related
 

@@ -51,3 +51,7 @@
 | Authenticate deployed agents with OIDC | Minting short-lived OIDC JWTs to exchange for cloud credentials without static keys in secrets | [guide-workload-identity.md](./guide-workload-identity.md) |
 | Review pull requests with owners policies | Template that risk-tiers pull requests, requests owners as reviewers, and approves what policy allows | [template-agentic-owners.md](./template-agentic-owners.md) |
 | Review and triage templates | Single-turn templates for a diff review comment and a triage comment on an existing ticket | [template-reviews.md](./template-reviews.md) |
+| Hosted route results | Reading a hosted custom channel route's session events, status, reply, and token usage with the alias token | [reference-hosted-results.md](./reference-hosted-results.md) |
+| Egress IPs | Public IPv4 addresses that hosted agents connect out from, for allowlists | [reference-egress-ips.md](./reference-egress-ips.md) |
+| Origin agents | Agents that work with Grok Build Origin repositories and pull requests | [guide-origin.md](./guide-origin.md) |
+| Linear agents | Agents that work with Linear | [guide-linear.md](./guide-linear.md) |
