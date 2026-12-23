@@ -75,7 +75,7 @@ export default {
 | contexts | array | — | bge-reranker-base, bge-reranker-base-v2. Required. List of provided contexts (objects with a `text` field in the example); the index in this array matters, as the response refers to it. |
 | top_k | integer | — | bge-reranker-base, bge-reranker-base-v2. Minimum 1. Number of returned results starting with the best score. |
 
-Output: distilbert returns an array of classification results for the input text (item shape not expanded in the source); bge-reranker-base returns a `response` array.
+Output: distilbert returns an array of classification results for the input text (item shape not expanded in the source); bge-reranker-base and bge-reranker-base-v2 return a `response` array.
 
 ## Notes
 
