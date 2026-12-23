@@ -440,6 +440,7 @@ cf o11y agents traces events <TRACE_ID>
 
 ## Notes
 
+- Placeholders: in the official snippets, `model`, `models`, `storage`, `context`, `registry` and `callModel()` are your own code.
 - **Migrating from Workers-traces-only tracing.** If you previously used agent traces through Workers traces alone, your agents no longer appear in the Agents dashboard until you update your setup: upgrade your packages, add the `otlp` binding, remove any `observability.agents` setting from your Wrangler configuration, and pass the binding to your framework's `tracing` option.
 - `storeMessages` and `storeTools` still work but do not limit what OTLP records (Agents SDK v0.37.0 release notes): with `tracing` set, the kinds of content they do not cover are recorded by default. Use the content options above.
 - Link with Workers traces: agent traces are stored separately. When Workers traces are turned on (`observability.traces`), each agent trace links to the Worker trace that ran it (provider `fetch` calls, KV reads, D1 queries); message and tool content stays out of Worker traces. The two are sampled independently, so a linked Worker trace may not be present.
