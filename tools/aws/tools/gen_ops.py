@@ -8,8 +8,8 @@
 <out>/<skill>/references/api/README.md（担当は service_map.M。OUT は <out>/OUT/）
 
 2026-12-01 改訂（ユーザー決定 6、aws-skills-phase0.md「試行前のユーザー決定」と main の判断）:
-- 公開物は SAR の Markdown・api-models-aws・botocore 1.44.15 だけから作る。SAR JSON は読まない。
-  IAM action 欄は md_ops.opmap（SAR Markdown の「API operations defined by」節）、boto3 欄は botocore 1.44.15 の
+- 公開物は SAR の Markdown・api-models-aws・botocore 1.45.7 だけから作る。SAR JSON は読まない。
+  IAM action 欄は md_ops.opmap（SAR Markdown の「API operations defined by」節）、boto3 欄は botocore 1.45.7 の
   service-2.json に operation があるときの xform_name(op, '_')。JSON との差は data/not_published.tsv の件数だけを Notes に書く。
 - 公式例（smithy.api#examples）は operation ごとに全件を 1 例 1 fence で、operation の節の中に載せる。
   秘密情報ゲートで要確認になる例は載せずに件数を Notes に書く（gate_ok。既定は許可リスト限定、--review-gate-examples で要確認の有無だけ）。
@@ -24,7 +24,7 @@
   正規表現で読む。コードは実行しない）。CLI v2 の removals（data/cli_v2_removals.py.txt）にある組は「CLI 無し」とする。
   CLI の名前空間は services.tsv の cli 列（models.py が作る）。
 - 派生欄（試行 PR の準備 2026-12-01 で一覧照合に変更。brief-trial-prep.md Task 2）:
-  CLI 欄は xform で作った名前が CLI v2 コマンドリファレンス 2.42.7 の一覧（cli_ref_commands.tsv、cli_ref_list.py が作る）に
+  CLI 欄は xform で作った名前が CLI v2 コマンドリファレンス 2.44.7 の一覧（cli_ref_commands.tsv、cli_ref_list.py が作る）に
   あるときだけ載せ、無ければ「not listed in the AWS CLI v2 command reference」。boto3 欄は xform を使わず SAR JSON の
   Operations[].SDK[].Method をそのまま載せ、無ければ「not listed」。IAM action 欄は SAR JSON の AuthorizedActions、無ければ
   「not listed in the Service Authorization Reference」（推測しない。'—' は使わない）。
@@ -44,10 +44,10 @@ from md_ops import BOTOCORE_COMMIT, BOTOCORE_TAG_OBJ  # noqa: E402
 from doc_tags import KNOWN as KNOWN_TAGS  # noqa: E402
 DATA = os.path.join(os.path.dirname(HERE), 'data')
 LIMIT = 1500  # 1 ページの行数の上限（_/tools/gcp/gen_machine.py の LIMIT と同じ。main の判断 2026-12-01）
-PIN = 'aws/api-models-aws@5f67801665323ce243c208079783ed895324e99a'
-PIN_DATE = '2026-11-30'          # pin コミットの日付（phase0-B.md）
-SAR_DATE = '2026-12-01'          # SAR Markdown（data/sar_full.md）と CLI v2 コマンドリファレンスの取得日
-CLI_VER = '2.42.7'               # CLI v2 コマンドリファレンスの版（phase0-B.md。cli_ref_commands.tsv の出典）
+PIN = 'aws/api-models-aws@b62fee37db08daa9e8155b8217b59c755bf40ea0'
+PIN_DATE = '2026-12-22'          # api-models-aws の pin コミットの日付
+SAR_DATE = '2026-12-23'          # SAR Markdown（data/sar_full.md）と CLI v2 コマンドリファレンスの取得日
+CLI_VER = '2.44.7'               # CLI v2 コマンドリファレンスの版（cli_ref_commands.tsv の出典）
 EX_CAP = 60                      # shapes ページの snippet が長いかどうかの集計用（例の掲載には上限を設けない）
 
 
@@ -56,7 +56,7 @@ _first_cap = re.compile('(.)([A-Z][a-z]+)')
 _end_cap = re.compile('([a-z0-9])([A-Z])')
 _special = re.compile('[A-Z]{2,}s$')
 _XCACHE = {}
-# botocore 1.44.15 の botocore/__init__.py 36〜199 行（_xform_cache の辞書リテラル）の写し
+# botocore 1.45.7 の botocore/__init__.py 36〜211 行（_xform_cache の辞書リテラル）の写し
 _cache_txt = os.path.join(DATA, 'botocore_xform_cache.py.txt')
 if os.path.exists(_cache_txt):
     for name, sep, val in re.findall(r"\(\s*'(\w+)',\s*'([_-])',?\s*\):\s*'([\w-]+)'",
@@ -1290,7 +1290,7 @@ def request_line(model, osid):
     return None, None
 
 
-# 2026-12-20（gen118）: botocore 1.44.15 の botocore/handlers.py が `creating-client-class.<serviceId をハイフン化した名前>` で
+# 2026-12-20（gen118）: botocore 1.45.7 の botocore/handlers.py が `creating-client-class.<serviceId をハイフン化した名前>` で
 # クライアントのメソッドを消す operation（docstring "Operation requires h2 which is currently unsupported in Python"）。
 # service-2.json には operation があるが boto3 のメソッドは無い。キーは (ハイフン化した serviceId, メソッド名)、値は handlers.py の関数名。
 # 全件は handlers.py の `del class_attributes[...]`（5 件）。tools/check_skills.py が handlers.py の写しから独立に検査する。
@@ -1314,7 +1314,7 @@ def boto_removed_note(row, names):
     if not hit:
         return []
     return ['- boto3: ' + ' | '.join(
-        f"`{n}`: botocore 1.44.15 `botocore/handlers.py` (https://github.com/boto/botocore/blob/{BOTOCORE_COMMIT}/botocore/handlers.py) "
+        f"`{n}`: botocore 1.45.7 `botocore/handlers.py` (https://github.com/boto/botocore/blob/{BOTOCORE_COMMIT}/botocore/handlers.py) "
         f"deletes the client method `{xform(n, '_')}` when the client class is created (`{f}`, registered for "
         f"`creating-client-class.{row['sdkId'].replace(' ', '-').lower()}`; docstring \"Operation requires h2 which is currently "
         "unsupported in Python\"), so the operation is in `service-2.json` but the boto3 client has no such method"
@@ -1322,9 +1322,9 @@ def boto_removed_note(row, names):
 
 
 def boto_line(model, name, boto_names, row):
-    """boto3 欄（botocore 1.44.15 の service-2.json に operation があり、botocore がメソッドを消さないときだけ xform_name の名前）と、出典のパス。"""
+    """boto3 欄（botocore 1.45.7 の service-2.json に operation があり、botocore がメソッドを消さないときだけ xform_name の名前）と、出典のパス。"""
     if not boto_names:
-        return 'not listed (no boto3 client for this service in botocore 1.44.15)', []
+        return 'not listed (no boto3 client for this service in botocore 1.45.7)', []
     got, paths, removed = [], [], []
     for bn in boto_names:
         s = BOTO.service(bn, row.get('version'))
@@ -1340,8 +1340,8 @@ def boto_line(model, name, boto_names, row):
             else:
                 got.append(f"`{xform(name, '_')}` (client `{bn}`)")
     if not got and removed:
-        return (f"not listed (botocore 1.44.15 removes the client method {', '.join(removed)}; see Notes)"), paths
-    return (', '.join(got) if got else 'not listed in botocore 1.44.15'), paths
+        return (f"not listed (botocore 1.45.7 removes the client method {', '.join(removed)}; see Notes)"), paths
+    return (', '.join(got) if got else 'not listed in botocore 1.45.7'), paths
 
 
 def alias_note(model_id, row):
@@ -1399,6 +1399,7 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
     # 2026-12-12（ユーザー決定、波 2・3）: TOPO_SKILLS のスキルは型の依存順（topo_shape_chunks）で割り付ける。
     # それ以外（波 1・aws-cognito = マージ済み）は従来のアルファベット順のまま（出力は gen38 と同一）。
     topo = skill in TOPO_SKILLS
+    pin_s = pinned_alloc(skill, model_id, 'shapes')
     if topo:
         shape_chunks, tdeps, tcomp = topo_shape_chunks(model, named)
     shape_page = {}
@@ -1413,10 +1414,14 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
     # snippet に使える短い shape（モデルの定義が EX_CAP 行以内）が 1 つも無いページ（ec2 の InstanceType のように定義だけで
     # 8,000 行を超える enum 1 つのページ）には、隣のページから短い shape を 1 つ移す（隣に短い shape が 2 つ以上あるときだけ）。
     # 長い定義をそのまま snippet にするとページが LIMIT を大きく超えるため（2026-12-01 の全件生成で shapes-7.md が 10,095 行）。
+    if pin_s:
+        items = [x for x in (named if not topo else [y for ch in shape_chunks for y in ch])]
+        shape_chunks = pin_pages(pin_s, items, lambda x: x.split('#')[1],
+                                 lambda x: (len(shape_block(model, x, {})), 0), LIMIT - SHAPE_OVERHEAD, None, 'shape')
     def short(x):
         return x in model.spans and model.spans[x][1] - model.spans[x][0] + 1 <= EX_CAP
     for k, ch in enumerate(shape_chunks):
-        if ch and not any(short(x) for x in ch):
+        if ch and not pin_s and not any(short(x) for x in ch):
             for nb in (k - 1, k + 1):
                 if 0 <= nb < len(shape_chunks):
                     sh_ = sorted((model.spans[x][1] - model.spans[x][0], x) for x in shape_chunks[nb] if short(x))
@@ -1475,7 +1480,7 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
         else:
             b.append('- CLI: ' + (', '.join(f'`{c}`' for c in clis) if clis else
                                   f'not listed in the AWS CLI v2 command reference ({CLI_VER})'))
-        # boto3: botocore 1.44.15 の service-2.json にある operation だけ xform_name で（SAR JSON は使わない）
+        # boto3: botocore 1.45.7 の service-2.json にある operation だけ xform_name で（SAR JSON は使わない）
         bl, bp = boto_line(model, name, boto_names, row)
         bc_paths.update(bp)
         STATS['boto_listed' if bl.startswith('`') else 'boto_not_listed'] += 1
@@ -1483,7 +1488,7 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
             abl, abp = boto_line(model, name, boto_for(al, None), al)
             if abl.startswith('`'):
                 bc_paths.update(abp)
-                bl = (f"not listed for this model (no botocore 1.44.15 client has serviceId `{row['sdkId']}`); {abl} "
+                bl = (f"not listed for this model (no botocore 1.45.7 client has serviceId `{row['sdkId']}`); {abl} "
                       f"serves this operation under model `{al['id']}` (botocore serviceId `{al['sdkId']}`)")
         b.append('- boto3: ' + bl)
         # IAM actions: SAR Markdown の「API operations defined by」節（md_ops.opmap）
@@ -1561,6 +1566,11 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
         cur.append(blk); n += len(blk[0]); nb += bb
     if cur:
         pages.append(cur)
+    pin_o = pinned_alloc(skill, model_id, 'operations')
+    if pin_o:
+        pages = pin_pages(pin_o, op_blocks, lambda b: b[2],
+                          lambda b: (len(b[0]), sum(len(l.encode()) + 1 for l in b[0])),
+                          LIMIT - OP_OVERHEAD, PAGE_BYTES - OP_OVERHEAD_BYTES, 'op')
 
     src = f'https://github.com/aws/api-models-aws/blob/{PIN.split("@")[1]}/models/{model_id}/service/' \
           f'{os.path.basename(os.path.dirname(model_path))}/{os.path.basename(model_path)}'
@@ -1611,8 +1621,8 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
                                                       for l in b_) else ''),
               ] + refined_note(model_id, [nm for _b, _o, nm, _w in pg]) + added_note(model_id, [nm for _b, _o, nm, _w in pg]) + added_drop_note(model_id, [nm for _b, _o, nm, _w in pg]) + [
               '- Source: ' + (', '.join(f'https://github.com/boto/botocore/blob/{BOTOCORE_COMMIT}/{p_}' for p_ in sorted(bc_paths))
-                              or 'https://github.com/boto/botocore/tree/1.44.15/botocore/data (no client directory for this service)') +
-              f' (botocore 1.44.15: tag object `{BOTOCORE_TAG_OBJ}`, commit `{BOTOCORE_COMMIT}`; Apache-2.0). boto3 '
+                              or 'https://github.com/boto/botocore/tree/1.45.7/botocore/data (no client directory for this service)') +
+              f' (botocore 1.45.7: tag object `{BOTOCORE_TAG_OBJ}`, commit `{BOTOCORE_COMMIT}`; Apache-2.0). boto3 '
               'method names are botocore\'s `xform_name(operation, "_")` for operations present in that file.',
               ] + review_lines(model_id, [o_ for _b, o_, _n, _w in pg] + [model.sh[o_][k_]['target'] for _b, o_, _n, _w in pg for k_ in ('input', 'output')
                                           if k_ in model.sh[o_] and not model.sh[o_][k_]['target'].startswith('smithy.api#')]) + [
@@ -1634,7 +1644,7 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
         open(os.path.join(outdir, fn), 'w', encoding='utf-8').write('\n'.join(L))
         written.append(fn)
     for i, ch in enumerate(shape_chunks, 1):
-        if not ch:
+        if not ch:  # 型が 1 つも無いモデル（割り付けが [[]]）
             continue
         sp = {**shape_page}
         L = ['---', f'source: {src}', '---', '',
@@ -1697,6 +1707,69 @@ SHAPE_OVERHEAD = 60   # shapes ページの見出し・snippet（最も短い sh
 # 空なら全モデルが従来のアルファベット順（gen38 と同一の出力）。
 TOPO_SKILLS = set()
 _WORD = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
+
+
+def pinned_alloc(skill, model_id, kind):
+    """PIN_ROOT（main の skills/）の <kind>-N.md から {節の名前: ページ番号} と {ページ番号: (節の行数, バイト数)} を読む。"""
+    root = os.environ.get('PIN_ROOT')
+    if not root or not skill:
+        return None
+    d = os.path.join(root, skill, 'references', 'api', model_id)
+    where, size = {}, {}
+    for f in (os.listdir(d) if os.path.isdir(d) else []):
+        m = re.fullmatch(kind + r'-(\d+)\.md', f)
+        if not m:
+            continue
+        k = int(m.group(1))
+        ls = open(os.path.join(d, f), encoding='utf-8').read().split('\n')
+        a = ls.index('## Options / Props') + 2
+        b = max(i for i, l in enumerate(ls) if l == '## Notes')
+        size[k] = (b - a, sum(len(l.encode()) + 1 for l in ls[a:b]))
+        for l in ls[a:b]:
+            h = re.fullmatch(r'### `?([A-Za-z0-9_]+)`?', l)
+            if h:
+                assert where.get(h.group(1), k) == k, (d, f, h.group(1))
+                where[h.group(1)] = k
+    return (where, size) if where else None
+
+
+def pin_pages(pin, items, name_of, size_of, cap, byte_cap, label):
+    """main にある節は同じページに置く。新しい節と、増えて容量を超えたページの末尾の節は、最後のページの空きか新ページへ。
+    節が 1 つも残らないページは除いて番号を詰める（空のページは書かず、part の総数にも数えない）。"""
+    where, size = pin
+    order = {name_of(x): i for i, x in enumerate(items)}
+    assert len(order) == len(items), 'duplicate section name'
+    pages = [[] for _ in range(max(size))]
+    new = []
+    for x in items:
+        k = where.get(name_of(x))
+        (pages[k - 1] if k else new).append(x)
+
+    def total(pg, j):
+        return sum(size_of(x)[j] for x in pg)
+
+    def over(n, b):
+        return n > cap or (byte_cap is not None and b > byte_cap)
+    moved = []
+    for k, pg in enumerate(pages, 1):
+        old = size.get(k, (0, 0))
+        spill = []
+        while len(pg) > 1 and ((total(pg, 0) > cap and total(pg, 0) > old[0]) or
+                               (byte_cap is not None and total(pg, 1) > byte_cap and total(pg, 1) > old[1])):
+            spill.insert(0, pg.pop())
+        moved += spill
+    STATS['pin_new_' + label] += len(new); STATS['pin_spilled_' + label] += len(moved)
+    queue = moved + new
+    grown = set()
+    for x in queue:
+        n, b = size_of(x)
+        if pages[-1] and over(total(pages[-1], 0) + n, total(pages[-1], 1) + b):
+            pages.append([]); STATS['pin_new_page_' + label] += 1
+        pages[-1].append(x); grown.add(len(pages) - 1)
+    for k in grown:
+        pages[k].sort(key=lambda x: order[name_of(x)])
+    STATS['pin_dropped_page_' + label] += sum(1 for c in pages if not c)
+    return [c for c in pages if c]
 
 
 def topo_shape_deps(model, named):

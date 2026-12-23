@@ -3,7 +3,7 @@
 使い方: python3 -I make_license_draft.py <lic dir（$A/lic）> <api-models-aws dir> <out（$A/LICENSE.draft.md）> [--skills <root>]
 --skills <root> を渡すと <root>/aws-*/LICENSE.md に {{SKILL}} を置き換えて書く（既存の LICENSE.md は上書きする）。
 2026-12-01 改訂（ユーザー決定 6）: SAR JSON は使わない（4 節を「使っていない」に）。SAR の Markdown（docs、CC BY-SA）
-と botocore 1.44.15（Apache-2.0、NOTICE を verbatim）を足した。botocore の LICENSE.txt は 3 節の Apache License 2.0 と
+と botocore 1.45.7（Apache-2.0、NOTICE を verbatim）を足した。botocore の LICENSE.txt は 3 節の Apache License 2.0 と
 空白と末尾の "END OF TERMS AND CONDITIONS" 行だけが違う（diff -w で確認）ので、本文は 3 節の 1 回だけ載せる。
 ライセンス本文は取得したファイルからそのまま写す（MIT-0 は github.com/aws/mit-0 の MIT-0、Apache-2.0 は
 api-models-aws の LICENSE、NOTICE は api-models-aws の NOTICE）。{{SKILL}} はスキル名に置き換えて使う。"""
@@ -12,10 +12,11 @@ lic, models, out = sys.argv[1:4]
 mit0 = open(os.path.join(lic, 'aws__mit-0__master__MIT-0'), encoding='utf-8').read().rstrip('\n')
 apache = open(os.path.join(models, 'LICENSE'), encoding='utf-8').read().rstrip('\n')
 notice = open(os.path.join(models, 'NOTICE'), encoding='utf-8').read().rstrip('\n')
-bc_notice = open(os.path.join(lic, 'boto__botocore__1.44.15__NOTICE'), encoding='utf-8').read().rstrip('\n')
+bc_notice = open(os.path.join(lic, 'boto__botocore__1.45.7__NOTICE'), encoding='utf-8').read().rstrip('\n')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from md_ops import BOTOCORE_TAG_OBJ, BOTOCORE_COMMIT  # noqa: E402
-PIN = '5f67801665323ce243c208079783ed895324e99a'
+PIN = 'b62fee37db08daa9e8155b8217b59c755bf40ea0'
+PREV_PIN = '5f67801665323ce243c208079783ed895324e99a'  # 内容差分の無いサービスのページはこの pin のまま
 T = f"""# License and attribution ({{{{SKILL}}}})
 
 This skill combines material from several sources under different terms. Each page names its source in the
@@ -25,7 +26,7 @@ This skill combines material from several sources under different terms. Each pa
 
 Pages whose source is a `docs.aws.amazon.com` URL contain text adapted from the AWS documentation. This includes
 the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/, read as its
-Markdown twin `full.md`, retrieved 2026-12-01): the pages under `references/iam-actions/` (actions, descriptions,
+Markdown twin `full.md`; each page names its retrieval date): the pages under `references/iam-actions/` (actions, descriptions,
 access levels, resource types, ARN formats, condition keys and their types, and the operation-to-action mapping), the
 "IAM actions" lines of the pages under `references/api/`, and the IAM prefixes of the service index.
 
@@ -53,8 +54,9 @@ license text, as published at https://github.com/aws/mit-0 (file `MIT-0`, retrie
 
 ## 3. Content generated from aws/api-models-aws: Apache-2.0
 
-Pages under `references/api/` are generated from the Smithy models in https://github.com/aws/api-models-aws at commit
-`{PIN}`, licensed under the Apache License, Version 2.0.
+Pages under `references/api/` are generated from the Smithy models in https://github.com/aws/api-models-aws at the
+commit named on each page, `{PIN}` or `{PREV_PIN}`,
+licensed under the Apache License, Version 2.0.
 
 - Changes: the Smithy JSON AST was converted into Markdown tables; `smithy.api#documentation` HTML was converted to
   Markdown; examples and shape definitions are quoted verbatim with their line numbers. Each generated page says so
@@ -73,12 +75,13 @@ Pages under `references/api/` are generated from the Smithy models in https://gi
 {apache}
 ```
 
-## 4. boto3 method names from boto/botocore 1.44.15: Apache-2.0
+## 4. boto3 method names from boto/botocore 1.45.7: Apache-2.0
 
 The "boto3" lines of the pages under `references/api/` give, for each operation that appears in
-`botocore/data/<client>/<version>/service-2.json` of https://github.com/boto/botocore at tag `1.44.15` (tag object
+`botocore/data/<client>/<version>/service-2.json` of https://github.com/boto/botocore at tag `1.45.7` (tag object
 `{BOTOCORE_TAG_OBJ}`, commit `{BOTOCORE_COMMIT}`), the method name that botocore's `xform_name` makes from the
-operation name. botocore is licensed under the Apache License, Version 2.0 (its `LICENSE.txt` at that commit is the
+operation name. Pages whose source lines name botocore `1.44.15` use that tag instead (tag object
+`5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`). botocore is licensed under the Apache License, Version 2.0 (its `LICENSE.txt` at that commit is the
 license text in section 3; the two files differ only in whitespace and a final "END OF TERMS AND CONDITIONS" line).
 
 - NOTICE file of boto/botocore at that commit (verbatim):
@@ -113,11 +116,11 @@ if '--skills' in sys.argv:
 # だけが違う。diff -w で確認）なので再掲せず、NOTICE だけを取得したファイルから verbatim で載せる。
 EXTRA = {
     'aws-sdk-python': """
-## 6. boto3 user guide from boto/boto3 1.44.15: Apache-2.0
+## 6. boto3 user guide from boto/boto3 1.45.7: Apache-2.0
 
 Pages whose `source:` is a `docs.aws.amazon.com/boto3/latest/guide/` URL are transcribed from the reStructuredText
-source of that guide, `docs/source/guide/*.rst` in https://github.com/boto/boto3 at tag `1.44.15` (commit
-`2719a1a0ab33c4ce0f0578704cae704e29f53994`), licensed under the Apache License, Version 2.0 (its `LICENSE` file at that
+source of that guide, `docs/source/guide/*.rst` in https://github.com/boto/boto3 at tag `1.45.7` (commit
+`56c98f4d4d2b58384431b994961ebec242596796`), licensed under the Apache License, Version 2.0 (its `LICENSE` file at that
 commit is the license text in section 3; the two files differ only in whitespace).
 
 - Changes: the reStructuredText was converted to Markdown, excerpted and reorganized into per-topic pages. Code that
@@ -149,7 +152,7 @@ section 3; the two files differ only in whitespace and the license's APPENDIX).
 }
 if '--extra' in sys.argv:
     vals = {
-        'boto3_notice': open(os.path.join(lic, 'boto__boto3__1.44.15__NOTICE'), encoding='utf-8').read().rstrip('\n'),
+        'boto3_notice': open(os.path.join(lic, 'boto__boto3__1.45.7__NOTICE'), encoding='utf-8').read().rstrip('\n'),
         'cdk_notice': open(os.path.join(lic, 'aws-cdk-lib__2.278.0__NOTICE'), encoding='utf-8').read().rstrip('\n'),
     }
     for sk, ch in EXTRA.items():

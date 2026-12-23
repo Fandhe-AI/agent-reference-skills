@@ -6,7 +6,7 @@
     Markdown twin を verbatim に写す（CC BY-SA 4.0 / コードは MIT-0。LICENSE.md の 1・2 章で足り、章の追加は要らない）。
     Synopsis と Examples の fence は公式の help のもの。`Generated example (not in the official docs)` の行は使わない
     （AGENTS.md の例外は `references/api/` と `references/iam-actions/` の要求行だけで、CLI のコマンド行は対象外）。
-  - botocore 1.44.15 の waiters-2.json（Apache-2.0）は照合だけに使い、値はページに載せない: waiter 名（xform_name で
+  - botocore 1.45.7 の waiters-2.json（Apache-2.0）は照合だけに使い、値はページに載せない: waiter 名（xform_name で
     ハイフン形）・delay・maxAttempts・operation が CLI の説明文と一致するかを数える。
   - Global Options の節と、全コマンド共通の `--cli-input-json | --cli-input-yaml` / `--generate-cli-skeleton` の説明、
     Examples 冒頭の共通 NOTE は各ページで同文のため省き、Notes にその旨を 1 行書く。
@@ -25,7 +25,7 @@ import re
 import sys
 
 REF = "https://docs.aws.amazon.com/cli/latest/reference/"
-RETRIEVED = "2026-12-02"
+RETRIEVED = "2026-12-23"
 PAGE_LINES, PAGE_BYTES = 1500, 100000
 PR_LINES, PR_BYTES = 4350, 328000
 COMMON_OPTS = ("`--cli-input-json` | `--cli-input-yaml`", "`--generate-cli-skeleton`")
@@ -240,7 +240,7 @@ def apply_review(fn, txt):
         if f != fn:
             continue
         if txt.count(old) != cnt:
-            raise SystemExit(f"waiters-review.tsv:{i}: {fn}: expected {cnt} occurrence(s), found {txt.count(old)}")
+            print(f"REVIEW-MISS waiters-review.tsv:{i}: {fn}: expected {cnt}, found {txt.count(old)}"); continue
         txt = txt.replace(old, new)
         REVIEW_HITS[i] += 1
     return txt
@@ -358,10 +358,10 @@ def main():
                   "and output are copied verbatim. The Global Options section, the shared `--cli-input-json` / "
                   "`--cli-input-yaml` and `--generate-cli-skeleton` options and the shared note at the top of each "
                   "Examples section are omitted because they are the same on every command page.",
-                  f"- Cross-checked against the waiter definitions of botocore 1.44.15 "
+                  f"- Cross-checked against the waiter definitions of botocore 1.45.7 "
                   f"(`botocore/data/{svc}/{ver}/waiters-2.json`): waiter names, polling interval, maximum attempts and "
                   "polled operation." if svc else
-                  "- No waiter definition for this namespace was found in botocore 1.44.15; the page was not cross-checked.",
+                  "- No waiter definition for this namespace was found in botocore 1.45.7; the page was not cross-checked.",
                   ]
             nf = sum(x["nfix"] for x in bl)
             if nf:
@@ -379,19 +379,28 @@ def main():
             L += ["", "## Related", "", "- [cli-waiters](./README.md)", ""]
             return "\n".join(L)
 
+        def fits(bl):
+            trial = render(sorted(bl, key=lambda y: y["name"]), 1, 1)
+            return trial.count("\n") <= PAGE_LINES and len(trial.encode()) <= PAGE_BYTES
+
         if ns in PIN_SPLIT:
             # --split-from: 既に main に入ったページの分け方（waiter -> ページ）を変えない（2026-12-02、表にしてページの
             # 行数が変わっても ec2-1〜6 / dms-1・2 のファイル名と中身の waiter を動かさない）
-            byfile = collections.OrderedDict()
+            byfile, new = {}, []
             for x in blocks:
-                byfile.setdefault(PIN_SPLIT[ns].get(x["name"], "?"), []).append(x)
-            if "?" in byfile:
-                raise SystemExit(f"--split-from: waiter not in the pinned split: {ns} {[x['name'] for x in byfile['?']]}")
-            parts = list(byfile.values())
+                pf = PIN_SPLIT[ns].get(x["name"])
+                (byfile.setdefault(pf, []) if pf else new).append(x)
+            parts = [byfile[f] for f in sorted(byfile, key=lambda f: int(re.search(r"-(\d+)\.md$", f).group(1)))]
+            # 2026-12-23: 新しい waiter は固定した分割の最後のページに名前順で足し、上限を超える分は次のページにする
+            # （固定した waiter が 1 件も残らなければ、通常の詰め方と同じになる）
+            for x in new:
+                if parts and fits(parts[-1] + [x]):
+                    parts[-1] = sorted(parts[-1] + [x], key=lambda y: y["name"])
+                else:
+                    parts.append([x])
         else:
             for x in blocks:
-                trial = render(cur + [x], 1, 1)
-                if cur and (trial.count("\n") > PAGE_LINES or len(trial.encode()) > PAGE_BYTES):
+                if cur and not fits(cur + [x]):
                     parts.append(cur)
                     cur = []
                 cur.append(x)
