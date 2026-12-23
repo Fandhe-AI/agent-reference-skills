@@ -195,6 +195,8 @@ Environment variables:
 - `PLAYWRIGHT_JUNIT_OUTPUT_NAME`
 - `PLAYWRIGHT_JUNIT_STRIP_ANSI`
 - `PLAYWRIGHT_JUNIT_OMIT_TAGS` -- `omitTags`
+- `PLAYWRIGHT_JUNIT_ADD_FILE_ATTRIBUTE` -- `addFileAttribute` (v1.66): whether to add a `file` attribute to every test case, with the path of the test file relative to `fileRoot`. Default `false`
+- `PLAYWRIGHT_JUNIT_FILE_ROOT` -- `fileRoot` (v1.66): directory that the `file` attribute is relative to, for example the repository root in a monorepo. The option is resolved relative to the config directory, the environment variable relative to `cwd`. Default: config directory
 - `PLAYWRIGHT_JUNIT_ONLY_FAILURES` -- `onlyFailures` (v1.65): see [Report only failures](#report-only-failures); retains every attempt regardless of `includeRetries`
 
 ### Report only failures
@@ -404,6 +406,9 @@ export default MyReporter;
 ## Notes
 
 - Since v1.65 the HTML reporter writes to `playwright-report` in the package.json directory, or the current working directory when no package.json is found.
-- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.65.1 `docs/src/release-notes-js.md`)
-- Source: https://playwright.dev/docs/test-reporters (microsoft/playwright v1.65.1 `docs/src/test-reporters-js.md`)
+- Since v1.66 the HTML report and Trace Viewer have a **Blink** mode that alternates between expected and actual images to help inspect screenshot mismatches.
+- With conditional retries (v1.66), `TestCase.retries` is updated after each failed attempt to the number of retries that applies to that failure.
+- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.66.1 `docs/src/release-notes-js.md`)
+- Source: https://playwright.dev/docs/test-reporters (microsoft/playwright v1.66.1 `docs/src/test-reporters-js.md`)
 - Source: https://playwright.dev/docs/api/class-testrun (microsoft/playwright v1.65.1 `docs/src/test-reporter-api/class-testrun.md`)
+- Source: https://playwright.dev/docs/api/class-testcase (microsoft/playwright v1.66.1 `docs/src/test-reporter-api/class-testcase.md`)

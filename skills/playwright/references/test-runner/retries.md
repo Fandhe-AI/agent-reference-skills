@@ -39,6 +39,25 @@ test.describe(() => {
 });
 ```
 
+### Conditional retries (v1.66)
+
+The number of retries can depend on the error. Give a list of entries, each with a `count` and an optional `condition` regular expression. After each failed attempt, the largest `count` among the entries whose condition matches an error message of that attempt applies. An entry without a condition always applies.
+
+```js title="playwright.config.ts"
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  retries: [
+    // Retry any failure once.
+    { count: 1 },
+    // Retry up to three times when the browser or the worker crashed.
+    { count: 3, condition: /Target crashed|worker process exited unexpectedly/ },
+  ],
+});
+```
+
+Worker crashes and timeouts are matched by their error message like any other failure. The latest failed attempt decides: a test that first crashes and then fails on an assertion only gets the retries of the assertion failure.
+
 ## Test Categories
 
 | Category | Description |
@@ -93,7 +112,7 @@ When a test fails, Playwright:
 1. Discards the worker process along with its browser instance.
 2. Starts a new worker process with a fresh browser.
 3. Re-runs `beforeAll` / `beforeEach` hooks.
-4. Retries the failed test.
+4. Retries the failed test. With the default `'immediate'` strategy the new worker then runs the remaining tests from the same file.
 
 This ensures a completely clean environment for each retry attempt.
 
@@ -101,12 +120,21 @@ This ensures a completely clean environment for each retry attempt.
 
 `retryStrategy` (config, v1.62) controls when failed tests are retried. Defaults to `'immediate'`.
 
-- `'immediate'`: A failed test is retried as soon as a worker is available, interleaved with the rest of the run. This is the default.
-- `'isolated'`: Retries are run at the end, after all other tests have finished, one by one in a single worker. This minimizes the interference between retried tests and the rest of the suite, at the expense of the total run time.
+- `'immediate'`: The retry runs before the tests that did not run yet. This is the default. You get the result of a flaky test early, but a test that fails on every attempt delays the first run of the other tests.
+- `'deferred'` (v1.66): The retry goes to the end of the queue, after the tests that did not run yet. Retries use any free worker, so they run in parallel with each other and with the tests that are still running. Use this strategy when every test must get its first attempt early, for example when the CI job has a time limit.
+- `'isolated'`: Retries wait until all other tests have finished, and then run one at a time. No other test runs in parallel with a retry. Use this strategy when tests fail because other tests run at the same time, for example under high load on the machine. The total run time is longer, because retries do not run in parallel.
 
-```typescript
-export default defineConfig({ retries: 2, retryStrategy: 'isolated' });
+```js title="playwright.config.ts"
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  retries: 2,
+  // Run retries after the tests that did not run yet.
+  retryStrategy: 'deferred',
+});
 ```
+
+With `'deferred'` and `'isolated'`, the remaining tests from the same file keep their place in the queue, and only the retry moves to the end. A test that fails again goes to the end of the queue again, so each test gets its first retry before any test gets its second retry. Tests in serial mode are retried together as a group with any strategy.
 
 ## Serial Mode Retries
 
@@ -200,3 +228,10 @@ Videos are recorded for all tests but only retained for tests that fail (includi
 - Use `trace: 'on-first-retry'` to capture diagnostics for flaky tests.
 - Use `testInfo.retry` to perform cleanup or reset state before retrying.
 - Set higher retries in CI where flakiness from infrastructure is more common.
+
+## Notes
+
+- `retries` of `TestConfig`, `TestProject` and `test.describe.configure` accepts either a number or a list of `{ count, condition? }` rules (v1.66). The v1.66.1 type declaration of `test.describe.configure` (`types/test.d.ts`) still declares `retries?: number`, while the API docs describe the list form.
+- Source: https://playwright.dev/docs/test-retries (microsoft/playwright v1.66.1 `docs/src/test-retries-js.md`)
+- Source: https://playwright.dev/docs/api/class-testconfig (microsoft/playwright v1.66.1 `docs/src/test-api/class-testconfig.md`)
+- Source: https://playwright.dev/docs/api/class-test (microsoft/playwright v1.66.1 `docs/src/test-api/class-test.md`)

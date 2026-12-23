@@ -34,7 +34,7 @@ npx create-turbo@latest [options]
 
 | フラグ | 説明 |
 |---|---|
-| `-m, --package-manager` | パッケージマネージャーを指定（npm / yarn / pnpm / bun / nub / aube） |
+| `-m, --package-manager` | パッケージマネージャーを指定（npm / yarn / pnpm / bun / vlt / nub / aube） |
 | `-e, --example` | テンプレート名または GitHub URL |
 | `--skip-install` | 依存関係のインストールをスキップ |
 | `--turbo-version` | インストールする turbo バージョンを指定 |
@@ -150,7 +150,7 @@ pnpm add turbo --save-dev --workspace-root
 }
 ```
 
-ルート `package.json` に記述する。将来のメジャーバージョンでトップレベル `packageManager` のサポートは終了予定。nub / aube は `name` に `nub` / `aube` を指定する（サポート対象は nub 0.8+ / aube 2.2+）。
+ルート `package.json` に記述する。将来のメジャーバージョンでトップレベル `packageManager` のサポートは終了予定。nub / aube は `name` に `nub` / `aube` を指定する（サポート対象は nub 0.8+ / aube 2.2+）。vlt 1.9+ は Experimental。
 
 ## @turbo/gen のインストール（カスタムジェネレーター使用時）
 

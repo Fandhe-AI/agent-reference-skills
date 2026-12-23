@@ -141,3 +141,5 @@ await yourCallableFunction();
 
 - [App Check overview](./overview.md)
 - [Monitor request metrics](./monitor-functions-metrics.md)
+- [Verify tokens on a custom backend](./custom-resource-backend.md)
+- [Web debug provider](./web-debug-provider.md)

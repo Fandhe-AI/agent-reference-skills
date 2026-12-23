@@ -48,3 +48,5 @@ export default defineConfig({
 - `default: false` (`TestProject.default`, v1.64) keeps a project in the config without running it by default. `npx playwright test --project=firefox` runs it, `--project="*"` runs all projects
 - Since v1.64 the `screen` of a `...devices['Desktop Chrome']` spread is forwarded, so `window.screen` and media queries see the emulated size. Opt out with `screen: undefined` in `use`
 - `webServer` starts a dev server before the test suite and waits until `url` is reachable
+- `retries` also accepts a list of `{ count, condition? }` rules that depend on the error message (v1.66)
+- A project can define its own `webServer`, started only when that project (or one that depends on it) is selected (v1.66)

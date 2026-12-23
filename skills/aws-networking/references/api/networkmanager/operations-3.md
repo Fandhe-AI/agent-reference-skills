@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json
 ---
 
 # AWS Network Manager operations (networkmanager) (part 3/3)
@@ -9,6 +9,449 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 Operations of `networkmanager` (sdkId `NetworkManager`, protocol `restJson1`), from the Smithy model. Nested types link to `shapes-N.md`.
 
 ## Options / Props
+
+### `AssociateNetworkScopePrincipal`
+
+- Associates an AWS account with a network scope as a principal. The network scope must be in the `AVAILABLE` state, and the account can't already be a principal of the network scope in any state. To associate a principal again, disassociate it and wait until `ListNetworkScopePrincipals` no longer returns it. The principal is returned in a transitional state. To track it, call `ListNetworkScopePrincipals`. An association becomes `ASSOCIATED` or `FAILED`. A disassociated principal is removed and is no longer returned.
+- HTTP: `POST /network-scopes/{NetworkScopeId}/principals` (success 200)
+- CLI: `aws networkmanager associate-network-scope-principal`
+- boto3: `associate_network_scope_principal` (client `networkmanager`)
+- IAM actions: `networkmanager:AssociateNetworkScopePrincipal`
+
+Request (`AssociateNetworkScopePrincipalRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `NetworkScopeId` | string | uri | yes | length 1..50; pattern `^[\s\S]*$` | The ID of the network scope to associate the principal with. |
+| `Principal` | string | body | yes | length 1..68; pattern `^[\s\S]*$` | The 12-digit ID of the AWS account to associate with the network scope. |
+
+Response (`AssociateNetworkScopePrincipalResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `NetworkScopeId` | string | body | length 1..50; pattern `^[\s\S]*$` | The ID of the network scope. |
+| `Principal` | string | body | length 1..68; pattern `^[\s\S]*$` | The principal. |
+| `PrincipalRegions` | list<string> | body | length 1..50 | The AWS Regions of the network scope. A principal always has all of the Regions of the network scope. To see whether the account is covered in each Region, call `ListNetworkScopePrincipals`. |
+| `State` | [NetworkScopePrincipalState](shapes-2.md#networkscopeprincipalstate) | body |  | The state of the principal, which is `ASSOCIATING` while the association is being applied. |
+| `StateReason` | [NetworkScopePrincipalStateReason](shapes-2.md#networkscopeprincipalstatereason) | body |  | The reason for the current state of the principal, if a reason applies. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
+
+Example from the model (`smithy.api#examples` of `AssociateNetworkScopePrincipal`, lines 566-581 of the model file, verbatim): Example – Associating an account with a network scope
+
+```json
+          {
+            "title": "Example \u2013 Associating an account with a network scope",
+            "input": {
+              "NetworkScopeId": "network-scope-0123456789abcdef0",
+              "Principal": "444455556666"
+            },
+            "output": {
+              "NetworkScopeId": "network-scope-0123456789abcdef0",
+              "Principal": "444455556666",
+              "PrincipalRegions": [
+                "us-east-1",
+                "us-west-2"
+              ],
+              "State": "ASSOCIATING"
+            }
+          }
+```
+
+### `CreateNetworkScope`
+
+- Creates a network scope for AWS Ops Agent for networking. A network scope defines the AWS accounts and Regions that AWS Ops Agent for networking analyzes.<br>The network scope starts in the `PENDING` state and moves to `AVAILABLE` when it's ready, or to `FAILED` if a prerequisite is missing. To associate accounts with it, call `AssociateNetworkScopePrincipal`.
+- HTTP: `POST /network-scopes` (success 200)
+- CLI: `aws networkmanager create-network-scope`
+- boto3: `create_network_scope` (client `networkmanager`)
+- IAM actions: `networkmanager:CreateNetworkScope`, `networkmanager:TagResource`
+
+Request (`CreateNetworkScopeRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `Name` | string | body | yes | length 1..128; pattern `^[\s\S]*$` | The name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . \_ : / + = @ - |
+| `AccessMode` | [NetworkScopeAccessMode](shapes-2.md#networkscopeaccessmode) | body | yes |  | How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With `ACCOUNTS`, the account can be any AWS account. With `ORGANIZATIONS`, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it. |
+| `NetworkScopeRegions` | list<string> | body | yes | length 1..50 | The AWS Regions that the network scope covers. Each Region must be one where AWS Ops Agent for networking is available and can appear only once. |
+| `Tags` | list<[Tag](shapes-1.md#tag)> | body | no |  | The tags to apply to the resource during creation. |
+| `ClientToken` | string | body | no | length 0..256; pattern `^[\s\S]*$` | A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry within 8 hours with the same client token and the same parameters, the operation returns the network scope that the first request created. If that network scope no longer exists, the operation returns `ConflictException`, and you need a new client token. If you reuse a client token with different parameters, the operation returns `ValidationException`. If you don't specify a client token, the AWS SDK generates one. |
+
+Response (`CreateNetworkScopeResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `NetworkScope` | [NetworkScope](shapes-2.md#networkscope) | body |  | Information about the network scope. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
+
+Example from the model (`smithy.api#examples` of `CreateNetworkScope`, lines 4369-4394 of the model file, verbatim): Example – Creating a network scope
+
+```json
+          {
+            "title": "Example \u2013 Creating a network scope",
+            "input": {
+              "Name": "production-network",
+              "AccessMode": "ACCOUNTS",
+              "NetworkScopeRegions": [
+                "us-east-1",
+                "us-west-2"
+              ],
+              "ClientToken": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+            },
+            "output": {
+              "NetworkScope": {
+                "NetworkScopeId": "network-scope-0123456789abcdef0",
+                "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0",
+                "Name": "production-network",
+                "AccessMode": "ACCOUNTS",
+                "NetworkScopeRegions": [
+                  "us-east-1",
+                  "us-west-2"
+                ],
+                "State": "PENDING",
+                "CreatedAt": "2026-12-02T17:00:00Z"
+              }
+            }
+          }
+```
+
+### `DeleteNetworkScope`
+
+- Deletes a network scope. You can delete a network scope that is in the `AVAILABLE`, `UPDATING`, or `FAILED` state. The response returns the network scope in the `DELETING` state. `GetNetworkScope` and `ListNetworkScopes` return the network scope while it's being deleted and for 2 hours after it's deleted. This operation is idempotent: if the network scope is already `DELETING`, or it became `DELETED` less than 2 hours ago, the operation returns it unchanged. After that, the operation returns `ResourceNotFoundException`.
+- HTTP: `DELETE /network-scopes/{NetworkScopeId}` (success 200)
+- CLI: `aws networkmanager delete-network-scope`
+- boto3: `delete_network_scope` (client `networkmanager`)
+- IAM actions: `networkmanager:DeleteNetworkScope`
+- Idempotent
+
+Request (`DeleteNetworkScopeRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `NetworkScopeId` | string | uri | yes | length 1..50; pattern `^[\s\S]*$` | The ID of the network scope to delete. |
+
+Response (`DeleteNetworkScopeResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `NetworkScope` | [NetworkScope](shapes-2.md#networkscope) | body |  | Information about the network scope. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
+
+Example from the model (`smithy.api#examples` of `DeleteNetworkScope`, lines 6179-6198 of the model file, verbatim): Example – Deleting a network scope
+
+```json
+          {
+            "title": "Example \u2013 Deleting a network scope",
+            "input": {
+              "NetworkScopeId": "network-scope-0123456789abcdef0"
+            },
+            "output": {
+              "NetworkScope": {
+                "NetworkScopeId": "network-scope-0123456789abcdef0",
+                "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0",
+                "Name": "production-network",
+                "AccessMode": "ACCOUNTS",
+                "NetworkScopeRegions": [
+                  "us-east-1",
+                  "us-west-2"
+                ],
+                "State": "DELETING",
+                "CreatedAt": "2026-12-02T17:00:00Z"
+              }
+            }
+          }
+```
+
+### `DisassociateNetworkScopePrincipal`
+
+- Disassociates a principal from a network scope. The network scope must be in the `AVAILABLE` state. This operation is idempotent: if the principal is already `DISASSOCIATING`, the operation returns it unchanged. When the removal is complete, the principal is deleted, and later requests return `ResourceNotFoundException`. The principal is returned in a transitional state. To track it, call `ListNetworkScopePrincipals`. An association becomes `ASSOCIATED` or `FAILED`. A disassociated principal is removed and is no longer returned.
+- HTTP: `DELETE /network-scopes/{NetworkScopeId}/principals/{Principal}` (success 200)
+- CLI: `aws networkmanager disassociate-network-scope-principal`
+- boto3: `disassociate_network_scope_principal` (client `networkmanager`)
+- IAM actions: `networkmanager:DisassociateNetworkScopePrincipal`
+- Idempotent
+
+Request (`DisassociateNetworkScopePrincipalRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `NetworkScopeId` | string | uri | yes | length 1..50; pattern `^[\s\S]*$` | The ID of the network scope to disassociate the principal from. |
+| `Principal` | string | uri | yes | length 1..68; pattern `^[\s\S]*$` | The principal to disassociate. |
+
+Response (`DisassociateNetworkScopePrincipalResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `NetworkScopeId` | string | body | length 1..50; pattern `^[\s\S]*$` | The ID of the network scope. |
+| `Principal` | string | body | length 1..68; pattern `^[\s\S]*$` | The principal. |
+| `State` | [NetworkScopePrincipalState](shapes-2.md#networkscopeprincipalstate) | body |  | The state of the principal, which is `DISASSOCIATING` while the principal is being removed. |
+| `StateReason` | [NetworkScopePrincipalStateReason](shapes-2.md#networkscopeprincipalstatereason) | body |  | The reason for the current state of the principal, if a reason applies. A reason is included only when the removal has already started and is blocked by a prerequisite that you must complete. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
+
+Example from the model (`smithy.api#examples` of `DisassociateNetworkScopePrincipal`, lines 7320-7331 of the model file, verbatim): Example – Disassociating an account from a network scope
+
+```json
+          {
+            "title": "Example \u2013 Disassociating an account from a network scope",
+            "input": {
+              "NetworkScopeId": "network-scope-0123456789abcdef0",
+              "Principal": "444455556666"
+            },
+            "output": {
+              "NetworkScopeId": "network-scope-0123456789abcdef0",
+              "Principal": "444455556666",
+              "State": "DISASSOCIATING"
+            }
+          }
+```
+
+### `GetNetworkScope`
+
+- Returns information about a network scope.
+- HTTP: `GET /network-scopes/{NetworkScopeId}` (success 200)
+- CLI: `aws networkmanager get-network-scope`
+- boto3: `get_network_scope` (client `networkmanager`)
+- IAM actions: `networkmanager:GetNetworkScope`
+- Read-only
+
+Request (`GetNetworkScopeRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `NetworkScopeId` | string | uri | yes | length 1..50; pattern `^[\s\S]*$` | The ID of the network scope to describe. |
+
+Response (`GetNetworkScopeResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `NetworkScope` | [NetworkScope](shapes-2.md#networkscope) | body |  | Information about the network scope. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
+
+Example from the model (`smithy.api#examples` of `GetNetworkScope`, lines 9767-9786 of the model file, verbatim): Example – Getting a network scope
+
+```json
+          {
+            "title": "Example \u2013 Getting a network scope",
+            "input": {
+              "NetworkScopeId": "network-scope-0123456789abcdef0"
+            },
+            "output": {
+              "NetworkScope": {
+                "NetworkScopeId": "network-scope-0123456789abcdef0",
+                "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0",
+                "Name": "production-network",
+                "AccessMode": "ACCOUNTS",
+                "NetworkScopeRegions": [
+                  "us-east-1",
+                  "us-west-2"
+                ],
+                "State": "AVAILABLE",
+                "CreatedAt": "2026-12-02T17:00:00Z"
+              }
+            }
+          }
+```
+
+### `ListCoreNetworkDryRunRoutes`
+
+- Returns the routes that a core network policy version produces in a segment or network function group at an edge location. Each route shows how it changes compared to the current routes of the core network.<br>Before you call this operation, use `StartCoreNetworkPolicyDryRun` to start a dry run of the policy version, and wait for the dry run to reach the `AVAILABLE` state.
+- HTTP: `POST /core-networks/{CoreNetworkId}/core-network-dry-run-routes` (success 200)
+- CLI: `aws networkmanager list-core-network-dry-run-routes`
+- boto3: `list_core_network_dry_run_routes` (client `networkmanager`)
+- IAM actions: `networkmanager:ListCoreNetworkDryRunRoutes`
+- Paginated: inputToken `NextToken`, outputToken `NextToken`, items `NetworkRoutes`, pageSize `MaxResults`
+- Read-only
+
+Request (`ListCoreNetworkDryRunRoutesRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `CoreNetworkId` | string | uri | yes | length 0..50; pattern `^core-network-([0-9a-f]{8,17})$` | The ID of the core network. |
+| `EdgeLocation` | string | body | yes | length 1..63; pattern `^[\s\S]*$` | The edge location to return routes for. |
+| `SegmentName` | string | body | no | length 0..256; pattern `^[\s\S]*$` | The name of the segment to return routes for. You must specify either `SegmentName` or `NetworkFunctionGroupName`, but not both. |
+| `NetworkFunctionGroupName` | string | body | no | length 0..256; pattern `^[\s\S]*$` | The name of the network function group to return routes for. You must specify either `SegmentName` or `NetworkFunctionGroupName`, but not both. |
+| `PolicyVersionId` | integer | body | yes |  | The ID of the policy version that the dry run was started for. |
+| `ExactCidrMatches` | list<string> | body | no | length 0..10 | The Classless Inter-Domain Routing (CIDR) blocks that the routes must exactly match. You can specify up to 10 values. |
+| `LongestPrefixMatches` | list<string> | body | no | length 0..10 | The CIDR blocks for which to return the most specific route (longest prefix match). You can specify up to 10 values. |
+| `SubnetOfMatches` | list<string> | body | no | length 0..10 | The CIDR blocks that the CIDR blocks of the routes must be subnets of. You can specify up to 10 values. |
+| `SupernetOfMatches` | list<string> | body | no | length 0..10 | The CIDR blocks that the CIDR blocks of the routes must encompass. For example, if you specify 10.24.34.0/23, the results include 10.24.34.0/22. You can specify up to 10 values. |
+| `PrefixListIds` | list<string> | body | no | length 0..10 | The IDs of the prefix lists that the routes must belong to. You can specify up to 10 values. |
+| `States` | list<[RouteState](shapes-1.md#routestate)> | body | no | length 0..10 | The states of the routes to return. You can specify up to 10 values. |
+| `Types` | list<[RouteType](shapes-1.md#routetype)> | body | no | length 0..10 | The types of the routes to return. You can specify up to 10 values. |
+| `DestinationFilters` | map<string, list<string>> | body | no | length 0..20 | Filters the routes by destination. Possible values: `TRANSIT_GATEWAY_ATTACHMENT_ID`, `RESOURCE_ID`, or `RESOURCE_TYPE`. You can specify up to 20 filters, with up to 20 values for each filter. |
+| `DryRunChangeStates` | list<[DryRunChangeState](shapes-2.md#dryrunchangestate)> | body | no | length 0..4 | The change states that the routes must have. For a description of each change state, see `NetworkRoute$DryRunChangeState`. |
+| `IsOverlappingRoute` | boolean | body | no | model default `false` | Specifies whether to return only overlapping routes. |
+| `MaxResults` | integer | query `maxResults` | no | range 1..500 | The maximum number of results to return. |
+| `NextToken` | string | query `nextToken` | no | length 0..2048; pattern `^[\s\S]*$` | The token for the next page of results. |
+
+Response (`ListCoreNetworkDryRunRoutesResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `NetworkRoutes` | list<[NetworkRoute](shapes-1.md#networkroute)> | body |  | The routes that the policy version produces. |
+| `NextToken` | string | body | length 0..2048; pattern `^[\s\S]*$` | The token for the next page of results. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
+
+Example from the model (`smithy.api#examples` of `ListCoreNetworkDryRunRoutes`, lines 12211-12243 of the model file, verbatim): Example – Listing the routes that a dry run adds to a segment
+
+```json
+          {
+            "title": "Example \u2013 Listing the routes that a dry run adds to a segment",
+            "input": {
+              "CoreNetworkId": "core-network-0123456789abcdef0",
+              "EdgeLocation": "aa-example-1",
+              "SegmentName": "prod",
+              "PolicyVersionId": 2,
+              "DryRunChangeStates": [
+                "ADDED"
+              ],
+              "MaxResults": 10
+            },
+            "output": {
+              "NetworkRoutes": [
+                {
+                  "DestinationCidrBlock": "10.24.34.0/24",
+                  "Destinations": [
+                    {
+                      "CoreNetworkAttachmentId": "attachment-0123456789abcdef0",
+                      "SegmentName": "prod",
+                      "EdgeLocation": "aa-example-1",
+                      "ResourceType": "vpc",
+                      "ResourceId": "vpc-0123456789abcdef0"
+                    }
+                  ],
+                  "State": "ACTIVE",
+                  "Type": "PROPAGATED",
+                  "IsOverlappingRoute": false,
+                  "DryRunChangeState": "ADDED"
+                }
+              ]
+            }
+          }
+```
+
+### `ListNetworkScopePrincipals`
+
+- Lists the principals associated with a network scope. Results are paginated. To get the next page of results, use `NextToken`.
+- HTTP: `GET /network-scopes/{NetworkScopeId}/principals` (success 200)
+- CLI: `aws networkmanager list-network-scope-principals`
+- boto3: `list_network_scope_principals` (client `networkmanager`)
+- IAM actions: `networkmanager:ListNetworkScopePrincipals`
+- Paginated: inputToken `NextToken`, outputToken `NextToken`, items `NetworkScopePrincipals`, pageSize `MaxResults`
+- Read-only
+
+Request (`ListNetworkScopePrincipalsRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `NetworkScopeId` | string | uri | yes | length 1..50; pattern `^[\s\S]*$` | The ID of the network scope. |
+| `Principals` | list<string> | query `principals` | no | length 1..100 | The principals to return. Only principals that are associated with the network scope are returned, so a page can contain fewer than `MaxResults` principals and still include a `NextToken`. You can specify from 1 to 100 principals. |
+| `MaxResults` | integer | query `maxResults` | no | range 1..500 | The maximum number of results to return. Valid values are from 1 to 500. |
+| `NextToken` | string | query `nextToken` | no | length 0..2048; pattern `^[\s\S]*$` | The token for the next page of results. |
+
+Response (`ListNetworkScopePrincipalsResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `NetworkScopePrincipals` | list<[NetworkScopePrincipal](shapes-2.md#networkscopeprincipal)> | body |  | Information about the principals. |
+| `NextToken` | string | body | length 0..2048; pattern `^[\s\S]*$` | The token for the next page of results. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
+
+Example from the model (`smithy.api#examples` of `ListNetworkScopePrincipals`, lines 12848-12876 of the model file, verbatim): Example – Listing the principals of a network scope
+
+```json
+          {
+            "title": "Example \u2013 Listing the principals of a network scope",
+            "input": {
+              "NetworkScopeId": "network-scope-0123456789abcdef0",
+              "MaxResults": 10
+            },
+            "output": {
+              "NetworkScopePrincipals": [
+                {
+                  "NetworkScopeId": "network-scope-0123456789abcdef0",
+                  "Principal": "444455556666",
+                  "PrincipalRegions": [
+                    "us-east-1",
+                    "us-west-2"
+                  ],
+                  "State": "ASSOCIATED"
+                },
+                {
+                  "NetworkScopeId": "network-scope-0123456789abcdef0",
+                  "Principal": "777788889999",
+                  "PrincipalRegions": [
+                    "us-east-1",
+                    "us-west-2"
+                  ],
+                  "State": "ASSOCIATING"
+                }
+              ]
+            }
+          }
+```
+
+### `ListNetworkScopes`
+
+- Lists the network scopes owned by your AWS account in the current Region. Results are paginated. To get the next page of results, use `NextToken`.
+- HTTP: `GET /network-scopes` (success 200)
+- CLI: `aws networkmanager list-network-scopes`
+- boto3: `list_network_scopes` (client `networkmanager`)
+- IAM actions: `networkmanager:ListNetworkScopes`
+- Paginated: inputToken `NextToken`, outputToken `NextToken`, items `NetworkScopes`, pageSize `MaxResults`
+- Read-only
+
+Request (`ListNetworkScopesRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `MaxResults` | integer | query `maxResults` | no | range 1..500 | The maximum number of results to return. Valid values are from 1 to 500. |
+| `NextToken` | string | query `nextToken` | no | length 0..2048; pattern `^[\s\S]*$` | The token for the next page of results. |
+
+Response (`ListNetworkScopesResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `NetworkScopes` | list<[NetworkScopeSummary](shapes-2.md#networkscopesummary)> | body |  | Information about the network scopes. |
+| `NextToken` | string | body | length 0..2048; pattern `^[\s\S]*$` | The token for the next page of results. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
+
+Example from the model (`smithy.api#examples` of `ListNetworkScopes`, lines 12980-13005 of the model file, verbatim): Example – Listing network scopes
+
+```json
+          {
+            "title": "Example \u2013 Listing network scopes",
+            "input": {
+              "MaxResults": 10
+            },
+            "output": {
+              "NetworkScopes": [
+                {
+                  "NetworkScopeId": "network-scope-0123456789abcdef0",
+                  "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0",
+                  "Name": "production-network",
+                  "AccessMode": "ACCOUNTS",
+                  "State": "AVAILABLE",
+                  "CreatedAt": "2026-12-02T17:00:00Z"
+                },
+                {
+                  "NetworkScopeId": "network-scope-0abcdef1234567890",
+                  "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0abcdef1234567890",
+                  "Name": "organization-network",
+                  "AccessMode": "ORGANIZATIONS",
+                  "State": "AVAILABLE",
+                  "CreatedAt": "2026-11-30T09:15:00Z"
+                }
+              ]
+            }
+          }
+```
 
 ### `PutResourcePolicy`
 
@@ -123,6 +566,50 @@ Response (`RestoreCoreNetworkPolicyVersionResponse`):
 | `CoreNetworkPolicy` | [CoreNetworkPolicy](shapes-1.md#corenetworkpolicy) | body |  | Describes the restored core network policy. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
+
+### `StartCoreNetworkPolicyDryRun`
+
+- Starts a dry run of a core network policy version. A dry run calculates the routes that the policy version produces, without applying the policy version to your core network. Use `ListCoreNetworkDryRunRoutes` to compare these routes to the current routes of your core network.<br>The dry run is in the `PENDING` state when it starts, and changes to `AVAILABLE` when its results are ready. To check the state of a dry run, call `GetCoreNetworkPolicy` and check the `DryRunState` of the policy version.
+- HTTP: `POST /core-networks/{CoreNetworkId}/core-network-policy-versions/{PolicyVersionId}/dry-run` (success 200)
+- CLI: `aws networkmanager start-core-network-policy-dry-run`
+- boto3: `start_core_network_policy_dry_run` (client `networkmanager`)
+- IAM actions: `networkmanager:StartCoreNetworkPolicyDryRun`
+
+Request (`StartCoreNetworkPolicyDryRunRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `CoreNetworkId` | string | uri | yes | length 0..50; pattern `^core-network-([0-9a-f]{8,17})$` | The ID of the core network. |
+| `PolicyVersionId` | integer | uri | yes |  | The ID of the policy version for which to start the dry run. |
+| `ClientToken` | string | body | no | length 0..256; pattern `^[\s\S]*$` | A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If a dry run is already in the `PENDING` state for the policy version, the service returns the current `DryRunState` of that dry run and doesn't start another dry run. |
+
+Response (`StartCoreNetworkPolicyDryRunResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `CoreNetworkId` | string | body | length 0..50; pattern `^core-network-([0-9a-f]{8,17})$` | The ID of the core network. |
+| `PolicyVersionId` | integer | body |  | The ID of the policy version. |
+| `DryRunState` | [DryRunState](shapes-2.md#dryrunstate) | body |  | The state of the dry run. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
+
+Example from the model (`smithy.api#examples` of `StartCoreNetworkPolicyDryRun`, lines 20828-20840 of the model file, verbatim): Example – Starting a dry run of a core network policy version
+
+```json
+          {
+            "title": "Example \u2013 Starting a dry run of a core network policy version",
+            "input": {
+              "CoreNetworkId": "core-network-0123456789abcdef0",
+              "PolicyVersionId": 2,
+              "ClientToken": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+            },
+            "output": {
+              "CoreNetworkId": "core-network-0123456789abcdef0",
+              "PolicyVersionId": 2,
+              "DryRunState": "PENDING"
+            }
+          }
+```
 
 ### `StartOrganizationServiceAccessUpdate`
 
@@ -444,6 +931,61 @@ Response (`UpdateNetworkResourceMetadataResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
+### `UpdateNetworkScope`
+
+- Updates the name or the Regions of a network scope. You must specify at least one of `Name` or `NetworkScopeRegions`. The network scope must be in the `AVAILABLE` state. You can't change the access mode of a network scope.<br>A change to the Regions takes effect asynchronously, and the network scope is in the `UPDATING` state until the change is complete. A change to the name only takes effect immediately.
+- HTTP: `PATCH /network-scopes/{NetworkScopeId}` (success 200)
+- CLI: `aws networkmanager update-network-scope`
+- boto3: `update_network_scope` (client `networkmanager`)
+- IAM actions: `networkmanager:UpdateNetworkScope`
+
+Request (`UpdateNetworkScopeRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `NetworkScopeId` | string | uri | yes | length 1..50; pattern `^[\s\S]*$` | The ID of the network scope to update. |
+| `Name` | string | body | no | length 1..128; pattern `^[\s\S]*$` | The new name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . \_ : / + = @ -. If you omit this parameter, the name is unchanged. |
+| `NetworkScopeRegions` | list<string> | body | no | length 1..50 | The complete set of AWS Regions for the network scope. The Regions that you specify replace the existing Regions of the network scope. Each Region must be one where AWS Ops Agent for networking is available. If you omit this parameter, the Regions are unchanged. |
+
+Response (`UpdateNetworkScopeResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `NetworkScope` | [NetworkScope](shapes-2.md#networkscope) | body |  | Information about the network scope. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
+
+Example from the model (`smithy.api#examples` of `UpdateNetworkScope`, lines 22471-22496 of the model file, verbatim): Example – Adding a Region to a network scope
+
+```json
+          {
+            "title": "Example \u2013 Adding a Region to a network scope",
+            "input": {
+              "NetworkScopeId": "network-scope-0123456789abcdef0",
+              "NetworkScopeRegions": [
+                "us-east-1",
+                "us-west-2",
+                "eu-west-1"
+              ]
+            },
+            "output": {
+              "NetworkScope": {
+                "NetworkScopeId": "network-scope-0123456789abcdef0",
+                "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0",
+                "Name": "production-network",
+                "AccessMode": "ACCOUNTS",
+                "NetworkScopeRegions": [
+                  "us-east-1",
+                  "us-west-2",
+                  "eu-west-1"
+                ],
+                "State": "UPDATING",
+                "CreatedAt": "2026-12-02T17:00:00Z"
+              }
+            }
+          }
+```
+
 ### `UpdateSite`
 
 - Updates the information for an existing site. To remove information for any of the parameters, specify an empty string.
@@ -475,7 +1017,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `PATCH /sse-connects/{SseConnectId}` (success 200)
 - CLI: `aws networkmanager update-sse-connect`
 - boto3: `update_sse_connect` (client `networkmanager`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `networkmanager:ListTagsForResource`, `networkmanager:UpdateSseConnect`
 
 Request (`UpdateSseConnectRequest`):
 
@@ -494,7 +1036,7 @@ Response (`UpdateSseConnectResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`DryRunOperation`](shapes-1.md#dryrunoperation), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `UpdateSseConnect`, lines 19108-19140 of the model file, verbatim): To update the Regions of an SSE connect
+Example from the model (`smithy.api#examples` of `UpdateSseConnect`, lines 22674-22706 of the model file, verbatim): To update the Regions of an SSE connect
 
 ```json
           {
@@ -559,11 +1101,11 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_networkmanager.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/networkmanager/2019-07-05/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 13 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/networkmanager/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_networkmanager.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/networkmanager/2019-07-05/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/networkmanager/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

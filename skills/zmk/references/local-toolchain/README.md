@@ -9,4 +9,4 @@
 | Native POSIX Board Target | Use the `native_sim` board target to build and run ZMK firmware directly on your workstation with simulated key events. | [posix-board.md](./posix-board.md) |
 | Native Setup | Set up a native local development environment for ZMK by installing Zephyr dependencies, cloning the repository, and configuring a Python virtual environment. | [setup-native.md](./setup-native.md) |
 | Pre-commit | ZMK uses pre-commit to enforce consistent formatting and catch common errors. Hooks run automatically on pull requests. | [pre-commit.md](./pre-commit.md) |
-| Tests | Run the ZMK automated test suite using the native POSIX board target. Tests must be executed from the `/zmk/app` directory. | [tests.md](./tests.md) |
+| Tests | Run the ZMK test suites from the `app` directory: regular tests (`west test`) and BabbleSim BLE tests (`run-ble-test.sh`). | [tests.md](./tests.md) |

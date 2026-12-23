@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud container vmware node-pools create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`), also in its description; the example in the `--node-taints` flag description uses `CLUSTER_ID` too; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -118,7 +118,7 @@ REQUIRED FLAGS
           Examples:
 
               $ gcloud container vmware node-pools create node-pool-1 \
-                  --cluster=example-cluster \
+                  --cluster=CLUSTER_ID \
                   --node-taints=key1=val1:NoSchedule,key2=val2:PreferNoSchedule
 
        --replicas=REPLICAS
@@ -535,7 +535,7 @@ NOTES
 
 ### gcloud container vmware node-pools update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `NODE_POOL_ID`), also in its description; the `update` example adds a field to change (`--display-name=DISPLAY_NAME`) (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `NODE_POOL_ID`), also in its description; the `update` example adds a field to change (`--display-name=DISPLAY_NAME`) (Notes); the example in the `--node-taints` flag description uses `NODE_POOL_ID` and `CLUSTER_ID` too; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -644,8 +644,8 @@ FLAGS
 
         Examples:
 
-            $ gcloud container vmware node-pools update node-pool-1 \
-                --cluster=example-cluster \
+            $ gcloud container vmware node-pools update NODE_POOL_ID \
+                --cluster=CLUSTER_ID \
                 --node-taints=key1=val1:NoSchedule,key2=val2:PreferNoSchedule
 
      --replicas=REPLICAS

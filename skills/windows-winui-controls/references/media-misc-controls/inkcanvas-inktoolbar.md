@@ -106,6 +106,13 @@ Source: [Ink controls - Changes from 2.4.1-experimental](https://learn.microsoft
 
 - Stable-channel alternatives: [Win2D](https://github.com/Microsoft/Win2D) with manual pointer input handling, or a custom toolbar. See [Known control gaps](https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/migrate-to-windows-app-sdk/what-is-supported#known-control-gaps).
 
+### Changes in 2.6.6-experimental
+
+- Adds UI Automation selection support for `InkToolbar` flyout items.
+- `InkToolbarStrokeWidthSlider` has an automation peer that lets Narrator announce stroke widths instead of percentages.
+- Fixes `InkCanvas` input clipping at display scaling above 100%.
+- Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0?pivots=experimental#version-26-experimental-266-experimental (fetched 2026-12-23).
+
 ## Related
 
 - [Image](./image.md)

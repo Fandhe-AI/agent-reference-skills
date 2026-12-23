@@ -25,12 +25,14 @@ DnssdRegistrationResult result = await serviceInstance.RegisterStreamSocketListe
 | `DnssdServiceInstance.RegisterStreamSocketListenerAsync(StreamSocketListener)` | method | Registers a TCP service listener for DNS-SD advertisement. |
 | `DnssdServiceInstance.RegisterDatagramSocketAsync(DatagramSocket)` | method | Registers a UDP service listener for DNS-SD advertisement. |
 | `DnssdRegistrationResult` | class | Result of a registration attempt, including `HasInstanceNameChanged` if a name conflict caused renaming. |
-| `DnssdServiceWatcher` | class | Enumerates available DNS-SD service instances via `Start()` / `Stop()` and `Added` / `EnumerationCompleted` / `Stopped` events. |
+| `DnssdServiceWatcher` | class | Not supported; use `Windows.Devices.Enumeration` for discovery. Formerly enumerated instances via `Start()` / `Stop()` and `Added` / `EnumerationCompleted` / `Stopped` events. |
 
 ## Notes
 
 - Namespace: `Windows.Networking.ServiceDiscovery.Dnssd` (WinRT). If a registered service name conflicts with an existing one, Windows renames it (for example, `mygame (2)`) and sets `HasInstanceNameChanged` on the result.
-- `DnssdServiceWatcher` and `DnssdServiceInstanceCollection` are marked by Microsoft as not supported for future releases; prefer the `Windows.Devices.Enumeration` API for discovering DNS-SD services going forward.
+- `DnssdServiceWatcher` isn't supported (and `DnssdServiceInstanceCollection` is marked as not supported for future releases); use `Windows.Devices.Enumeration` to discover DNS-SD services.
+- Native desktop apps can also use the `DnsServiceRegister` and `DnsServiceBrowse` functions.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/networking/which-networking-technology (ms.date 2026-12-15; fetched 2026-12-23).
 - Actual client/server data communication happens over the sockets whose ports/protocols were advertised via DNS-SD (typically `StreamSocket` / `StreamSocketListener` or `DatagramSocket`); DNS-SD itself only handles announcement and discovery.
 
 ## Related

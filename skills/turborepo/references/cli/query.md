@@ -37,8 +37,8 @@ turbo query --schema                     # print the GraphQL schema
   ```bash
   turbo query affected [flags]
   ```
-- Official docs (v2.11.11): a blobless clone with full history (`git clone --filter=blob:none`, without `--depth`) gives the comparison the history it needs. With `actions/checkout`, set `filter: blob:none` and `fetch-depth: 0`. (Earlier v2.11.8 docs suggested `--filter=blob:none --depth=0`, which Git rejects with `fatal: depth 0 is not a positive number`.) To get full history on an existing shallow checkout, run `git fetch --unshallow`.
-- Source: https://turborepo.dev/docs/reference/query (vercel/turborepo tag v2.11.11, fetched 2026-11-14).
+- Official docs (v2.11.17): a blobless clone with full history (`git clone --filter=blob:none`, without `--depth`) gives the comparison the history it needs. With `actions/checkout`, set `filter: blob:none` and `fetch-depth: 0`. (Earlier v2.11.8 docs suggested `--filter=blob:none --depth=0`, which Git rejects with `fatal: depth 0 is not a positive number`.) To get full history on an existing shallow checkout, run `git fetch --unshallow`.
+- Source: https://turborepo.dev/docs/reference/query (vercel/turborepo tag v2.11.17, fetched 2026-12-23).
 
   | Flag | Description |
   |---|---|
@@ -106,7 +106,7 @@ Task predicates support `and` / `or` / `not` and `equal` / `notEqual` on `NAME`,
 
 - `logFile` is the path to the log the task writes, relative to the repository root, and matches the `logFile` that `turbo run --dry=json` reports for that task. It is `null` when the task sets `cache: false`.
 - `hash` is the hash the task contributes to cache lookups and matches the dry run's `hash` for the same repository state, environment, and configuration. It is `null` when it cannot be known before the task runs (for example, inputs include files that dependencies produce); `hashReason` then explains why (matching the dry run's `hashReason`) and is `null` when the hash is known up front.
-- Source: https://turborepo.dev/docs/reference/query (vercel/turborepo tag v2.11.11, fetched 2026-11-14).
+- Source: https://turborepo.dev/docs/reference/query (vercel/turborepo tag v2.11.17, fetched 2026-12-23).
 
 ```graphql
 query {
@@ -131,7 +131,7 @@ Change-detection reason types:
 | `ConservativeRootLockfileChanged` | The root package is included after a lockfile change because it may depend on a workspace package |
 | `RootInternalDepChanged` | A direct or transitive internal workspace dependency of the root package changed; all packages selected and the global hash changes |
 | `GlobalDepsChanged` | A file configured in `globalDependencies` changed; all packages selected |
-| `DefaultGlobalFileChanged` | `turbo.json` or `turbo.jsonc` changed; all packages selected |
+| `DefaultGlobalFileChanged` | `turbo.json`, `turbo.jsonc`, or the root `.gitattributes` changed; all packages selected |
 | `LockfileChangeDetectionFailed` | Could not safely compare lockfile versions; all packages selected |
 | `LockfileChangedWithoutDetails` | Lockfile changed but its previous content was unavailable; all packages selected |
 | `GitRefNotFound` | The requested Git range could not be resolved; all packages selected |
@@ -148,6 +148,8 @@ Package-selection reason types (graph or filter expansion):
 | `RootTask` | A root task was included in the run |
 
 Task output uses task reasons such as `TaskFileChanged` (e.g. `{"name":"build","fullName":"web#build","package":{"name":"web"},"reason":{"__typename":"TaskFileChanged"}}`).
+
+- The official pages differ on the scope of a root internal dependency change: this query reference says all packages are selected (and `RootInternalDepChanged` changes the global hash), while the caching guide (https://turborepo.dev/docs/crafting-your-repository/caching#root-workspace-dependencies) limits the global hash to JavaScript and root tasks and says `turbo query affected --packages` reports the JavaScript packages and the root with this reason.
 
 ### Migrating from turbo-ignore
 
@@ -169,7 +171,7 @@ if [ "$count" -gt 0 ]; then echo "affected, proceeding"; else echo "skipping"; e
 
 - Adapted from the official turbo-ignore migration example; `set -euo pipefail`, `jq -e`, and a numeric check were added so a failed query does not skip CI. Alternatively use `--exit-code` (2 on errors).
 
-- `turbo query` is not marked Experimental in the v2.11.11 docs (only `ls --output` is); the docs do not state the version it became stable.
+- `turbo query` is not marked Experimental in the v2.11.17 docs (only `ls --output` is); the docs do not state the version it became stable.
 
 ## Related
 

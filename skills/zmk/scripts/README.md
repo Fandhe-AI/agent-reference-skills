@@ -9,3 +9,4 @@
 | Docs | ZMK 公式ドキュメントのローカル実行・検証コマンド。 | [docs.md](./docs.md) |
 | Flash | ZMK ファームウェアのデバイスへの書き込みコマンド。 | [flash.md](./flash.md) |
 | Install | ZMK CLI および依存ツールのインストール手順。 | [install.md](./install.md) |
+| Test | ZMK の通常テストと BabbleSim を使う BLE テストの実行コマンド。 | [test.md](./test.md) |

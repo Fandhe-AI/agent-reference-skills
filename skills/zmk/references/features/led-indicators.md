@@ -31,4 +31,4 @@ Available node labels: `num_lock_indicator`, `caps_lock_indicator`, `scroll_lock
 
 ## Related
 
-- [development/hardware-integration/lighting/led-indicators](../development/hardware-integration/lighting/led-indicators.md)
+- [hardware-integration/lighting/led-indicators](../hardware-integration/lighting/led-indicators.md)
