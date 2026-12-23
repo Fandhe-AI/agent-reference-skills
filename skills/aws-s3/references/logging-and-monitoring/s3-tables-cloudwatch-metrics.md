@@ -24,6 +24,9 @@ Monitor S3 Tables requests to quickly identify and act on operational issues. Th
 **PutRows metrics**  
 Monitor the health of data ingestion for tables that you write to with PutRows. These metrics tell you when S3 Tables can't commit the rows that PutRows accepted for a table because of an issue that you can fix, such as a disabled AWS KMS key. PutRows metrics are reported once every minute and are provided for all tables that PutRows writes to. You don't need to turn on request metrics to receive them.
 
+**Replication metrics**  
+Monitor how up to date your replica tables are. These metrics track replication latency, table updates pending replication, and replication failures for each table and destination. You turn them on in your replication configuration. Replication metrics are reported once every minute and are billed at the same rate as CloudWatch custom metrics. For more information, see [Using S3 Tables replication metrics](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-metrics.html).
+
 > [!NOTE]
 > **Best-effort CloudWatch metrics delivery**  
 > CloudWatch metrics are delivered on a best-effort basis. Most requests for an Amazon S3 object that have request metrics result in a data point being sent to CloudWatch.  
@@ -37,7 +40,7 @@ aws cloudwatch list-metrics --namespace AWS/S3/Tables
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-cloudwatch-metrics.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-cloudwatch-metrics.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-cloudwatch-metrics.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-cloudwatch-metrics.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-accessing-cloudwatch-metrics.html (retrieved 2026-12-02): it lists the S3 Tables CloudWatch metrics in the `AWS/S3/Tables` namespace that this page describes.
 
 ## Related
@@ -47,6 +50,7 @@ aws cloudwatch list-metrics --namespace AWS/S3/Tables
 - [AWS CloudTrail data event log file examples for S3 Tables](./s3-tables-log-files.md)
 - [Logging requests for S3 Tables using server access logging](./s3-tables-server-logs.md)
 - [Metrics and dimensions](./s3-tables-metrics-dimensions.md)
+- [Using S3 Tables replication metrics](../directly-ingest-data-into-s3-tables/s3-tables-replication-metrics.md)
 - [Accessing CloudWatch metrics](./s3-tables-accessing-cloudwatch-metrics.md)
 - [Managing CloudWatch metrics](./s3-tables-managing-cloudwatch-metrics.md)
 - [Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables](./s3-tables-storage-lens.md)
