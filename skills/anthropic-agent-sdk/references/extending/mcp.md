@@ -54,6 +54,8 @@ MCP servers can also be declared in a `.mcp.json` file at the project root, load
 - TypeScript: when a tool's input schema on a `createSdkMcpServer()` server can't be converted to JSON Schema, that tool is left out of the server's tool list and a warning is emitted (under Node.js a process warning with code `CLAUDE_SDK_MCP_TOOL_SCHEMA_UNCONVERTIBLE`). Before TypeScript Agent SDK v0.3.286, one unconvertible schema made the whole tool listing fail without a warning.
 - This is Claude Agent SDK (library) MCP configuration — connecting the SDK application to external MCP servers. The Claude Code CLI's own MCP configuration (installation scopes, `/mcp` commands) is documented under anthropic-claude-code-extend. The Claude API (Messages API) MCP connector for server-side tool use is documented under anthropic-api-tools-mcp. Building your own in-process MCP server is covered by custom tools (Agent SDK only, distinct from all three).
 - Source: https://code.claude.com/docs/en/agent-sdk/mcp (fetched 2026-11-14)
+- From the TypeScript SDK CHANGELOG, not on the official page (checked 2026-12-23): the peer dependency `@modelcontextprotocol/sdk` (MCP SDK v1) is deprecated, and a later 0.3.x release replaces it with `@modelcontextprotocol/server` `^2.3.0`. Add `@modelcontextprotocol/sdk` to your own dependencies if your app imports from it. `setMcpServers()` refuses a server whose `type` is empty or null (0.3.352).
+- Source: https://raw.githubusercontent.com/anthropics/claude-agent-sdk-typescript/main/CHANGELOG.md (fetched 2026-12-23, up to 0.3.356).
 
 ### Connection timing
 
