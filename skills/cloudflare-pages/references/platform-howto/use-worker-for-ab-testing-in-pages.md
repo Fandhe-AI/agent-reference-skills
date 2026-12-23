@@ -75,7 +75,7 @@ export const onRequest = [abTest];
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages).
 - The official final example now handles `ab-test-cookie=current` by calling `context.next()` (the earlier version re-randomized those visitors; the local `Corrected` note about that is no longer needed). The middleware handler is documented as `onRequest` receiving the request `context` (`request`, `env`, `next`).
 - Adapted from the official docs: the source detects the group with `cookie.includes(...)` on the whole Cookie header, which also matches `other-ab-test-cookie=new` or `ab-test-cookie=newer`. This page splits the header on `;`, splits each pair at the first `=`, and compares the name and value exactly.
 - The cookie is set without `Secure` or `SameSite` attributes in the source; add them if appropriate for your site.
