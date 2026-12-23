@@ -782,8 +782,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `locked` | boolean | — |
 | `name` | string | — |
 | `personalizationSettings` | GoogleCloudDialogflowCxV3AgentPersonalizationSettings | — |
-| `satisfiesPzi` | boolean | — |
-| `satisfiesPzs` | boolean | — |
+| `satisfiesPzi` | boolean | Output only. |
+| `satisfiesPzs` | boolean | Output only. |
 | `securitySettings` | string | — |
 | `speechToTextSettings` | GoogleCloudDialogflowCxV3SpeechToTextSettings | — |
 | `startFlow` | string | — |
@@ -1018,7 +1018,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `currentPage` | GoogleCloudDialogflowCxV3Page | — |
 | `diagnosticInfo` | `map<string, any>` | — |
-| `differences` | `array<GoogleCloudDialogflowCxV3TestRunDifference>` | — |
+| `differences` | `array<GoogleCloudDialogflowCxV3TestRunDifference>` | Output only. |
 | `sessionParameters` | `map<string, any>` | — |
 | `status` | GoogleRpcStatus | — |
 | `textResponses` | `array<GoogleCloudDialogflowCxV3ResponseMessageText>` | — |
@@ -1204,7 +1204,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | — |
 | `name` | string | — |
 | `testCasesConfig` | GoogleCloudDialogflowCxV3EnvironmentTestCasesConfig | — |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 | `versionConfigs` | `array<GoogleCloudDialogflowCxV3EnvironmentVersionConfig>` | — |
 | `webhookConfig` | GoogleCloudDialogflowCxV3EnvironmentWebhookConfig | — |
 
@@ -1233,7 +1233,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `event` | string | — |
-| `name` | string | — |
+| `name` | string | Output only. |
 | `targetFlow` | string | — |
 | `targetPage` | string | — |
 | `targetPlaybook` | string | — |
@@ -1251,15 +1251,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `actions` | `array<GoogleCloudDialogflowCxV3Action>` | — |
 | `conversationState` | string enum | — Values: `OUTPUT_STATE_UNSPECIFIED`, `OUTPUT_STATE_OK`, `OUTPUT_STATE_CANCELLED`, `OUTPUT_STATE_FAILED`, `OUTPUT_STATE_ESCALATED`, `OUTPUT_STATE_PENDING`. |
-| `createTime` | string (google-datetime) | — |
+| `createTime` | string (google-datetime) | Output only. |
 | `description` | string | — |
 | `displayName` | string | — |
 | `languageCode` | string | — |
 | `name` | string | — |
 | `playbookInput` | GoogleCloudDialogflowCxV3PlaybookInput | — |
 | `playbookOutput` | GoogleCloudDialogflowCxV3PlaybookOutput | — |
-| `tokenCount` | string (int64) | — |
-| `updateTime` | string (google-datetime) | — |
+| `tokenCount` | string (int64) | Output only. |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `GoogleCloudDialogflowCxV3Experiment` fields
 
@@ -1451,7 +1451,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `displayName` | string | — |
+| `displayName` | string | Output only. |
 | `flow` | string | — |
 | `flowState` | string enum | — Values: `OUTPUT_STATE_UNSPECIFIED`, `OUTPUT_STATE_OK`, `OUTPUT_STATE_CANCELLED`, `OUTPUT_STATE_FAILED`, `OUTPUT_STATE_ESCALATED`, `OUTPUT_STATE_PENDING`. |
 
@@ -1466,14 +1466,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `displayName` | string | — |
+| `displayName` | string | Output only. |
 | `flow` | string | — |
 
 ### `GoogleCloudDialogflowCxV3FlowTransition` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `displayName` | string | — |
+| `displayName` | string | Output only. |
 | `flow` | string | — |
 
 ### `GoogleCloudDialogflowCxV3FlowValidationResult` fields
@@ -1761,7 +1761,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `content` | string (byte) | — |
+| `content` | string (byte) | Output only. |
 
 ### `GoogleCloudDialogflowCxV3InlineSchema` fields
 
@@ -1837,7 +1837,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string | — |
+| `id` | string | Output only. |
 | `parts` | `array<GoogleCloudDialogflowCxV3IntentTrainingPhrasePart>` | — |
 | `repeatCount` | integer (int32) | — |
 

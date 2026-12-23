@@ -885,7 +885,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `request` | GoogleCloudDialogflowV2beta1InitializeEncryptionSpecRequest | — |
+| `request` | GoogleCloudDialogflowV2beta1InitializeEncryptionSpecRequest | Output only. |
 
 ### `GoogleCloudDialogflowV2beta1InitializeEncryptionSpecRequest` fields
 
@@ -928,7 +928,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | — |
 | `endInteraction` | boolean | — |
 | `events` | `array<string>` | — |
-| `followupIntentInfo` | `array<GoogleCloudDialogflowV2beta1IntentFollowupIntentInfo>` | — |
+| `followupIntentInfo` | `array<GoogleCloudDialogflowV2beta1IntentFollowupIntentInfo>` | Output only. |
 | `inputContextNames` | `array<string>` | — |
 | `isFallback` | boolean | — |
 | `liveAgentHandoff` | boolean | — |
@@ -941,7 +941,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `parentFollowupIntentName` | string | — |
 | `priority` | integer (int32) | — |
 | `resetContexts` | boolean | — |
-| `rootFollowupIntentName` | string | — |
+| `rootFollowupIntentName` | string | Output only. |
 | `trainingPhrases` | `array<GoogleCloudDialogflowV2beta1IntentTrainingPhrase>` | — |
 | `webhookState` | string enum | — Values: `WEBHOOK_STATE_UNSPECIFIED`, `WEBHOOK_STATE_ENABLED`, `WEBHOOK_STATE_ENABLED_FOR_SLOT_FILLING`. |
 
@@ -1313,7 +1313,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `name` | string | — |
+| `name` | string | Output only. |
 | `parts` | `array<GoogleCloudDialogflowV2beta1IntentTrainingPhrasePart>` | — |
 | `timesAddedCount` | integer (int32) | — |
 | `type` | string enum | — Values: `TYPE_UNSPECIFIED`, `EXAMPLE`, `TEMPLATE` (deprecated, see Notes). |
@@ -1356,8 +1356,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `answerRecord` | string | — |
-| `suggestedQuery` | GoogleCloudDialogflowV2beta1KnowledgeAssistAnswerSuggestedQuery | — |
+| `answerRecord` | string | Output only. |
+| `suggestedQuery` | GoogleCloudDialogflowV2beta1KnowledgeAssistAnswerSuggestedQuery | Output only. |
 
 ### `GoogleCloudDialogflowV2beta1KnowledgeAssistAnswerKnowledgeAnswer` fields
 
@@ -1473,7 +1473,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `doneTime` | string (google-datetime) | — |
 | `exportOperationMetadata` | GoogleCloudDialogflowV2beta1ExportOperationMetadata | — |
 | `knowledgeBase` | string | — |
-| `state` | string enum | — Values: `STATE_UNSPECIFIED`, `PENDING`, `RUNNING`, `DONE`. |
+| `state` | string enum | Output only. Values: `STATE_UNSPECIFIED`, `PENDING`, `RUNNING`, `DONE`. |
 
 ### `GoogleCloudDialogflowV2beta1ListAnswerRecordsResponse` fields
 
@@ -1626,15 +1626,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `content` | string | — |
-| `createTime` | string (google-datetime) | — |
+| `createTime` | string (google-datetime) | Output only. |
 | `languageCode` | string | — |
-| `messageAnnotation` | GoogleCloudDialogflowV2beta1MessageAnnotation | — |
+| `messageAnnotation` | GoogleCloudDialogflowV2beta1MessageAnnotation | Output only. |
 | `name` | string | — |
-| `participant` | string | — |
-| `participantRole` | string enum | — Values: `ROLE_UNSPECIFIED`, `HUMAN_AGENT`, `AUTOMATED_AGENT`, `END_USER`. |
+| `participant` | string | Output only. |
+| `participantRole` | string enum | Output only. Values: `ROLE_UNSPECIFIED`, `HUMAN_AGENT`, `AUTOMATED_AGENT`, `END_USER`. |
 | `responseMessages` | `array<GoogleCloudDialogflowV2beta1ResponseMessage>` | — |
 | `sendTime` | string (google-datetime) | — |
-| `sentimentAnalysis` | GoogleCloudDialogflowV2beta1SentimentAnalysisResult | — |
+| `sentimentAnalysis` | GoogleCloudDialogflowV2beta1SentimentAnalysisResult | Output only. |
 
 ### `GoogleCloudDialogflowV2beta1MessageAnnotation` fields
 
@@ -1706,10 +1706,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `allowedSipTrunks` | GoogleCloudDialogflowV2beta1PhoneNumberAllowedSipTrunks | — |
 | `conversationProfile` | string | — |
-| `lifecycleState` | string enum | — Values: `LIFECYCLE_STATE_UNSPECIFIED`, `ACTIVE`, `DELETE_REQUESTED`. |
+| `lifecycleState` | string enum | Output only. Values: `LIFECYCLE_STATE_UNSPECIFIED`, `ACTIVE`, `DELETE_REQUESTED`. |
 | `name` | string | — |
-| `phoneNumber` | string | — |
-| `purgeTime` | string (google-datetime) | — |
+| `phoneNumber` | string | Output only. |
+| `purgeTime` | string (google-datetime) | Output only. |
 
 ### `GoogleCloudDialogflowV2beta1PhoneNumberAllowedSipTrunks` fields
 
@@ -1722,9 +1722,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `initTime` | string (google-datetime) | — |
-| `optionsLatency` | string (google-duration) | — |
-| `probeStatus` | string enum | — Values: `PROBE_STATUS_UNSPECIFIED`, `PROBE_STATUS_SUCCESS`, `PROBE_STATUS_FAILED`. |
+| `initTime` | string (google-datetime) | Output only. |
+| `optionsLatency` | string (google-duration) | Output only. |
+| `probeStatus` | string enum | Output only. Values: `PROBE_STATUS_UNSPECIFIED`, `PROBE_STATUS_SUCCESS`, `PROBE_STATUS_FAILED`. |
 
 ### `GoogleCloudDialogflowV2beta1QueryInput` fields
 
@@ -1971,9 +1971,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `endIndex` | integer (int32) | — |
-| `startIndex` | integer (int32) | — |
-| `text` | string | — |
+| `endIndex` | integer (int32) | Output only. |
+| `startIndex` | integer (int32) | Output only. |
+| `text` | string | Output only. |
 
 ### `GoogleCloudDialogflowV2beta1Sentiment` fields
 
@@ -1993,7 +1993,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `queryTextSentiment` | GoogleCloudDialogflowV2beta1Sentiment | — |
-| `status` | GoogleRpcStatus | — |
+| `status` | GoogleRpcStatus | Output only. |
 
 ### `GoogleCloudDialogflowV2beta1ServiceLatency` fields
 
