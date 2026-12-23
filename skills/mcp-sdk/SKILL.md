@@ -10,7 +10,7 @@ user-invocable: false
 
 # MCP SDK
 
-Model Context Protocol の公式 SDK の利用法リファレンス。現時点の収録範囲は TypeScript SDK の導入、サーバー実装と公開方法、クライアント、プロトコル版の違い、低レベル API と拡張、テストとトラブルシューティング、v1→v2 と 2026-07-28 への移行、および Python SDK の導入、テスト、版の違い、トラブルシューティング、v1→v2 移行。
+Model Context Protocol の公式 SDK の利用法リファレンス。現時点の収録範囲は TypeScript SDK の導入、サーバー実装と公開方法、クライアント、プロトコル版の違い、低レベル API と拡張、テストとトラブルシューティング、v1→v2 と 2026-07-28 への移行、および Python SDK の導入、テスト、版の違い、トラブルシューティング、v1→v2 移行、サーバー実装（tools / resources / prompts とハンドラー内の機能）。
 
 ## 対象バージョン
 
@@ -101,21 +101,43 @@ mcp-sdk/
     │   ├── upgrade-to-v2-1.md
     │   ├── upgrade-to-v2-2.md
     │   └── support-2026-07-28.md
-    └── py-get-started/
+    ├── py-get-started/
+    │   ├── README.md
+    │   ├── overview.md
+    │   ├── installation.md
+    │   ├── first-steps.md
+    │   ├── real-host.md
+    │   ├── testing.md
+    │   ├── whats-new.md
+    │   ├── protocol-versions.md
+    │   ├── deprecated.md
+    │   ├── fastmcp.md
+    │   ├── troubleshooting.md
+    │   ├── migration-1.md
+    │   ├── migration-2.md
+    │   └── migration-3.md
+    ├── py-servers/
+    │   ├── README.md
+    │   ├── tools.md
+    │   ├── structured-output.md
+    │   ├── resources.md
+    │   ├── uri-templates.md
+    │   ├── prompts.md
+    │   ├── completions.md
+    │   ├── media.md
+    │   └── handling-errors.md
+    └── py-handlers/
         ├── README.md
-        ├── overview.md
-        ├── installation.md
-        ├── first-steps.md
-        ├── real-host.md
-        ├── testing.md
-        ├── whats-new.md
-        ├── protocol-versions.md
-        ├── deprecated.md
-        ├── fastmcp.md
-        ├── troubleshooting.md
-        ├── migration-1.md
-        ├── migration-2.md
-        └── migration-3.md
+        ├── context.md
+        ├── dependencies.md
+        ├── lifespan.md
+        ├── elicitation.md
+        ├── multi-round-trip.md
+        ├── sampling-and-roots.md
+        ├── progress.md
+        ├── cancellation.md
+        ├── logging.md
+        └── subscriptions.md
 ```
 
 ## 探索手順
@@ -148,6 +170,11 @@ mcp-sdk/
 | Python の導入、最初のサーバー、ホスト登録（`mcp install`）、PyPI 公開、テスト | py-get-started | [references/py-get-started/README.md](references/py-get-started/README.md) |
 | Python の v2 の変更点、プロトコル版（`mode=`）、FastMCP との違い、非推奨機能 | py-get-started | [references/py-get-started/README.md](references/py-get-started/README.md) |
 | Python のエラー文からの逆引き、v1（`mcp` 1.x / `FastMCP`）から v2 への移行 | py-get-started | [references/py-get-started/README.md](references/py-get-started/README.md) |
+| Python の tools / resources / prompts / completions の公開、構造化出力、画像・音声・アイコン | py-servers | [references/py-servers/README.md](references/py-servers/README.md) |
+| Python の URI テンプレートとパスの安全性、エラーの返し方 | py-servers | [references/py-servers/README.md](references/py-servers/README.md) |
+| Python のハンドラーで使う `Context`、依存の注入（`Resolve`）、lifespan | py-handlers | [references/py-handlers/README.md](references/py-handlers/README.md) |
+| Python のユーザー入力の要求（elicitation / 複数往復 / sampling / roots） | py-handlers | [references/py-handlers/README.md](references/py-handlers/README.md) |
+| Python の進捗、キャンセル、ログ、変更通知の購読 | py-handlers | [references/py-handlers/README.md](references/py-handlers/README.md) |
 
 ## 出典・ライセンス・改変
 
