@@ -6,7 +6,7 @@ source: https://firebase.google.com/docs/extensions/faq-and-troubleshooting
 
 Answers about the shutdown of the Firebase Extensions service, the migration paths, data loss and permission risks, and the manual workaround for custom Docker repositories and KMS keys.
 
-**Warning:** the Firebase Extensions service is deprecated and will shut down on **March 31, 2027**. Installed extensions keep executing indefinitely, but after that date you cannot update, reconfigure, or uninstall them with the console or the CLI, or download their configuration. Users: [migrate as a user](./users-migrate.md). Extension authors: [migrate as a publisher](./publishers-migrate.md). Additional migration guidance and tools were announced for release in September 2026.
+**Warning:** the Firebase Extensions service is deprecated and will shut down on **March 31, 2027**. Installed extensions keep executing indefinitely, but after that date you cannot update, reconfigure, or uninstall them with the console or the CLI, or download their configuration. Users: [migrate as a user](./users-migrate.md). Extension authors: [migrate as a publisher](./publishers-migrate.md). The official page, retrieved on 2026-12-23, still says that additional migration guidance and tools "will be released in September 2026".
 
 ## Signature / Usage
 
@@ -111,11 +111,13 @@ gcloud artifacts repositories add-iam-policy-binding "$REPO_NAME" \
 
 Then run this for **each** function in the kit. It deploys over the existing function, so confirm the project, region, and function name first.
 
+Adapted (not in the official docs): `--source` uses `SOURCE_DIR`, the directory where `.gcloudignore` was created, instead of repeating the path.
+
 ```bash
 gcloud functions deploy FUNCTION_NAME \
   --project="$PROJECT_ID" \
   --region="$FUNCTION_REGION" \
-  --source="./function-kits/${KIT_NAME}/source" \
+  --source="$SOURCE_DIR" \
   --docker-repository="projects/${PROJECT_ID}/locations/${FUNCTION_REGION}/repositories/${REPO_NAME}" \
   --kms-key="projects/${PROJECT_ID}/locations/${FUNCTION_REGION}/keyRings/${KEY_RING}/cryptoKeys/${KEY_NAME}"
 ```

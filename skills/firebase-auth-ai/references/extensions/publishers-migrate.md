@@ -353,7 +353,7 @@ Publish a release candidate first. Kits install by name and version, so a pre-re
 }
 ```
 
-`"tag": "next"` keeps a plain `npm publish` from overwriting `latest`. The first command below bumps the version and, when `package.json` is at the repository root, commits and tags in Git:
+`"tag": "next"` keeps a plain `npm publish` from overwriting `latest`. The first command below bumps the version and, when `package.json` is at the repository root, commits and tags in Git. The versions in this step are from the official example, which goes from `0.0.2-rc.3` to `0.0.2-rc.4`; use the version of your own package instead (from `1.0.0`, the command gives `1.0.1-rc.0`).
 
 ```bash
 npm version prerelease --preid rc
@@ -371,7 +371,7 @@ The website can lag a few minutes; `npm view` reads the registry:
 npm view @your-org/your-kit versions dist-tags
 ```
 
-Only after steps 11 and 12, promote to stable. This publishes and moves the `latest` and `next` tags:
+Only after steps 11 and 12, promote to stable. This publishes and moves the `latest` and `next` tags. Use the release candidate's version without the `-rc.N` suffix, here `0.0.2` for `0.0.2-rc.4`:
 
 ```bash
 npm version 0.0.2
