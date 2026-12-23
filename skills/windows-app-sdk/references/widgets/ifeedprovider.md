@@ -51,6 +51,7 @@ public sealed class FeedProvider : IFeedProvider
 - Requires activation via COM (`CreateInstance`), implemented the same way as `IWidgetProvider`: a class factory registered with `CoRegisterClassObject`, declared as a `com:Extension` (ComServer) in the package manifest.
 - To receive announcement callbacks (`OnAnnouncementInvoked`), implement `IFeedAnnouncementInvokedTarget` on the same class that implements `IFeedProvider`.
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/feeds/feed-provider-announcements (docs commit 9faccce, page ms.date 08/28/2026; fetched 2026-12-23)
+- Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.widgets.feeds.providers.ifeedprovider (page updated_at 2026-07-28; fetched 2026-12-23)
 
 ## Related
 

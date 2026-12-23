@@ -40,6 +40,7 @@ internal class WidgetProvider : IWidgetProvider
 - The host can activate and release the provider independently of the lifetime of pinned widgets; restore widget state when the provider starts.
 - The base interface remains required when you add optional interfaces for customization or web content.
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/widgets/widget-providers (docs commit 9faccce, page ms.date 10/23/2026; fetched 2026-12-23)
+- Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.widgets.providers.iwidgetprovider (page updated_at 2026-07-28; fetched 2026-12-23)
 
 ## Related
 

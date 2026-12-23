@@ -36,6 +36,7 @@ WidgetManager.GetDefault().UpdateWidget(updateOptions);
 - Setting a property to an empty string clears the stored value (e.g. setting `CustomState = ""` erases the widget's stored custom state).
 - `IsPlaceholderContent` was added in Windows App SDK 1.6.6. Set it to `true` for content that isn't yet personalized or actionable (the host may prioritize other widgets with customized content), and `false` when you supply personalized content.
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/widgets/implement-widget-provider-cs (docs commit 9faccce, page ms.date 12/03/2026; fetched 2026-12-23)
+- Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.widgets.providers.widgetupdaterequestoptions (page updated_at 2026-07-28; fetched 2026-12-23)
 
 ## Related
 

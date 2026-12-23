@@ -35,6 +35,7 @@ foreach (var widgetInfo in runningWidgets)
 - Package: `Microsoft.Windows.Widgets.Providers`.
 - Obtained via `WidgetManager.GetWidgetInfo(String)` or `WidgetManager.GetWidgetInfos()`.
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/widgets/widget-providers (docs commit 9faccce, page ms.date 10/23/2026; fetched 2026-12-23)
+- Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.widgets.providers.widgetinfo (page updated_at 2026-07-28; fetched 2026-12-23)
 
 ## Related
 
