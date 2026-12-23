@@ -79,7 +79,7 @@ Available across languages, naming per language convention.
 - On Windows, the current SDK generation also ships as `Microsoft.AI.Foundry.Local.WinML` (NuGet) / `foundry-local-sdk-winml` (PyPI) — a Windows-only variant with the identical API that bundles hardware acceleration (QNN NPU/NVIDIA GPU/CPU via WinML). See [Microsoft.AI.Foundry.Local.WinML](./winml-package.md) for setup and the required `Betalgo.Ranul.OpenAI` dependency for C#'s `ChatMessage` type.
 - Passing an **alias** (for example `qwen2.5-0.5b`) auto-selects the best model variant for the end-user's hardware at run time; passing a specific **model ID** pins an exact CPU/GPU/NPU variant.
 - Combine with the OpenAI SDK by pointing `base_url`/`Endpoint` at the manager's endpoint; the Azure AI Inference SDK and any other OpenAI-compatible HTTP client work the same way since the endpoint speaks the OpenAI wire format.
-- Browser/JS usage without Node.js must supply `host` manually and cannot call `init`/`isServiceRunning`/`startService` — start the service via `foundry service start` first.
+- Browser/JS usage without Node.js must supply `host` manually and cannot call `init`/`isServiceRunning`/`startService` — start the server with the CLI first (`foundry server start`).
 - Namespace: npm/PyPI/crates.io package `foundry-local-sdk`; NuGet package `Microsoft.AI.Foundry.Local`. Distinct from the Azure AI Foundry cloud SDKs (`azure-ai-projects`, etc.).
 
 ## Related

@@ -39,7 +39,7 @@ Predefined roles of `vectorsearch` (role ID, description, included permissions) 
 
 - Gives Vector Search access to read Cloud Storage buckets, read/create objects, use Vertex Models, and call Discovery Engine RankService.
 - **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
-- Permissions (15): `aiplatform.batchPredictionJobs.create`, `aiplatform.batchPredictionJobs.get`, `aiplatform.endpoints.predict`, `discoveryengine.rankingConfigs.rank`, `storage.buckets.get`, `storage.objects.create`, `storage.objects.get`, `storage.objects.list`, `vectorsearch.collections.create`, `vectorsearch.collections.delete`, `vectorsearch.dataObjects.create`, `vectorsearch.dataObjects.delete`, `vectorsearch.dataObjects.import`, `vectorsearch.dataObjects.update`, `vectorsearch.indexes.delete`
+- Permissions (16): `aiplatform.batchPredictionJobs.create`, `aiplatform.batchPredictionJobs.get`, `aiplatform.endpoints.predict`, `cloudquotas.quotas.get`, `discoveryengine.rankingConfigs.rank`, `storage.buckets.get`, `storage.objects.create`, `storage.objects.get`, `storage.objects.list`, `vectorsearch.collections.create`, `vectorsearch.collections.delete`, `vectorsearch.dataObjects.create`, `vectorsearch.dataObjects.delete`, `vectorsearch.dataObjects.import`, `vectorsearch.dataObjects.update`, `vectorsearch.indexes.delete`
 
 ### Example: inspect a role
 
@@ -58,12 +58,12 @@ This page gives no grant command: choose the least-privileged role that covers t
 | Permission | Roles |
 |---|---|
 | `vectorsearch.collections.create` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/vectorsearch.admin`, `roles/vectorsearch.collectionWriter` (+2 service agent roles) |
-| `vectorsearch.collections.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/vectorsearch.admin`, `roles/vectorsearch.collectionWriter` (+2 service agent roles) |
+| `vectorsearch.collections.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/vectorsearch.admin`, `roles/vectorsearch.collectionWriter` (+3 service agent roles) |
 | `vectorsearch.collections.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/vectorsearch.admin`, `roles/vectorsearch.viewer`, `roles/iam.supportUser`, `roles/vectorsearch.collectionWriter`, `roles/vectorsearch.dataObjectWriter`, `roles/vectorsearch.indexWriter` (+1 service agent role) |
 | `vectorsearch.collections.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/vectorsearch.admin`, `roles/vectorsearch.viewer`, `roles/iam.securityAuditor`, `roles/iam.supportUser`, `roles/vectorsearch.collectionWriter`, `roles/vectorsearch.dataObjectWriter`, `roles/vectorsearch.indexWriter`, `roles/wiz.cloudInventoryViewer` (+1 service agent role) |
 | `vectorsearch.collections.update` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/vectorsearch.admin`, `roles/vectorsearch.collectionWriter` (+1 service agent role) |
 | `vectorsearch.dataObjects.create` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/vectorsearch.admin`, `roles/vectorsearch.dataObjectWriter` (+2 service agent roles) |
-| `vectorsearch.dataObjects.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/vectorsearch.admin`, `roles/vectorsearch.dataObjectWriter` (+2 service agent roles) |
+| `vectorsearch.dataObjects.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/vectorsearch.admin`, `roles/vectorsearch.dataObjectWriter` (+3 service agent roles) |
 | `vectorsearch.dataObjects.export` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/vectorsearch.admin`, `roles/vectorsearch.viewer`, `roles/iam.supportUser`, `roles/vectorsearch.dataObjectWriter` |
 | `vectorsearch.dataObjects.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/vectorsearch.admin`, `roles/vectorsearch.viewer`, `roles/iam.supportUser`, `roles/vectorsearch.dataObjectWriter` (+1 service agent role) |
 | `vectorsearch.dataObjects.import` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/vectorsearch.admin`, `roles/vectorsearch.dataObjectWriter` (+2 service agent roles) |
@@ -71,7 +71,7 @@ This page gives no grant command: choose the least-privileged role that covers t
 | `vectorsearch.dataObjects.search` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/vectorsearch.admin`, `roles/vectorsearch.viewer`, `roles/iam.supportUser`, `roles/vectorsearch.dataObjectWriter` (+1 service agent role) |
 | `vectorsearch.dataObjects.update` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/vectorsearch.admin`, `roles/vectorsearch.dataObjectWriter` (+2 service agent roles) |
 | `vectorsearch.indexes.create` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/vectorsearch.admin`, `roles/vectorsearch.indexWriter` (+1 service agent role) |
-| `vectorsearch.indexes.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/vectorsearch.admin`, `roles/vectorsearch.indexWriter` (+2 service agent roles) |
+| `vectorsearch.indexes.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/vectorsearch.admin`, `roles/vectorsearch.indexWriter` (+3 service agent roles) |
 | `vectorsearch.indexes.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/vectorsearch.admin`, `roles/vectorsearch.viewer`, `roles/iam.supportUser`, `roles/vectorsearch.indexWriter` (+1 service agent role) |
 | `vectorsearch.indexes.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/vectorsearch.admin`, `roles/vectorsearch.viewer`, `roles/iam.securityAuditor`, `roles/iam.supportUser`, `roles/vectorsearch.indexWriter`, `roles/wiz.cloudInventoryViewer` (+1 service agent role) |
 | `vectorsearch.indexes.update` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/vectorsearch.admin`, `roles/vectorsearch.indexWriter` |
@@ -79,12 +79,12 @@ This page gives no grant command: choose the least-privileged role that covers t
 | `vectorsearch.locations.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/vectorsearch.admin`, `roles/vectorsearch.viewer`, `roles/iam.securityAuditor`, `roles/iam.supportUser`, `roles/vectorsearch.collectionWriter`, `roles/vectorsearch.dataObjectWriter`, `roles/vectorsearch.indexWriter`, `roles/wiz.cloudInventoryViewer` |
 | `vectorsearch.operations.cancel` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/vectorsearch.admin`, `roles/vectorsearch.collectionWriter`, `roles/vectorsearch.indexWriter` |
 | `vectorsearch.operations.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/vectorsearch.admin`, `roles/vectorsearch.collectionWriter`, `roles/vectorsearch.indexWriter` |
-| `vectorsearch.operations.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/vectorsearch.admin`, `roles/vectorsearch.viewer`, `roles/iam.supportUser`, `roles/vectorsearch.collectionWriter`, `roles/vectorsearch.indexWriter` (+1 service agent role) |
+| `vectorsearch.operations.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/vectorsearch.admin`, `roles/vectorsearch.viewer`, `roles/iam.supportUser`, `roles/vectorsearch.collectionWriter`, `roles/vectorsearch.indexWriter` (+2 service agent roles) |
 | `vectorsearch.operations.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/vectorsearch.admin`, `roles/vectorsearch.viewer`, `roles/iam.securityAuditor`, `roles/iam.supportUser`, `roles/vectorsearch.collectionWriter`, `roles/vectorsearch.indexWriter` (+1 service agent role) |
 
 ## Notes
 
-- Roles and permissions of the `vectorsearch` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
+- Roles and permissions of the `vectorsearch` service from the IAM roles and permissions reference (retrieved 2026-12-23); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
 - The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/vectorsearch (CC BY 4.0; https://developers.google.com/site-policies)
 

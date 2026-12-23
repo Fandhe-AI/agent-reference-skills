@@ -40,8 +40,8 @@ for provider in providers:
 |------|-------------|
 | `GetDefault()` | Retrieves the default `ExecutionProviderCatalog` instance providing access to all execution providers on the system |
 | `FindAllProviders()` | Retrieves a collection of all execution providers (`ExecutionProvider[]`) compatible with the current hardware, including not-yet-installed EPs |
-| `EnsureAndRegisterCertifiedAsync()` | Downloads/installs all compatible EPs and registers them all with ONNX Runtime in a single call. Not supported by the C API or recommended for Python's ORT env |
-| `RegisterCertifiedAsync()` | Registers all EPs already present on the machine, without downloading — avoids the potentially long download times of `EnsureAndRegisterCertifiedAsync()` |
+| `EnsureAndRegisterCertifiedAsync()` | Downloads/installs compatible certified EPs as needed and registers them with ONNX Runtime in a single call. Not supported by the C API; doesn't register EPs with Python's ORT env |
+| `RegisterCertifiedAsync()` | Registers compatible certified EPs already installed on the machine, without downloading — avoids the potentially long download times of `EnsureAndRegisterCertifiedAsync()` |
 
 `ExecutionProvider.ReadyState` values:
 
@@ -56,6 +56,8 @@ for provider in providers:
 - Namespace: `Microsoft.Windows.AI.MachineLearning` (WinRT, Windows App SDK). C API equivalents are declared in `WinMLEpCatalog.h` (`WinMLEpCatalogCreate`, `WinMLEpCatalogFindProvider`, `WinMLEpCatalogEnumProviders`, `WinMLEpEnsureReady`).
 - Python must not call `EnsureAndRegisterCertifiedAsync()` / `RegisterCertifiedAsync()` — Python and native ORT environments are separate; register EPs individually via `ort.register_execution_provider_library()`.
 - On first run, `EnsureAndRegisterCertifiedAsync()` can take multiple seconds to minutes depending on network speed and EPs to download.
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/initialize-execution-providers (retrieved 2026-12-23; page updated 2026-12-14)
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/register-execution-providers (retrieved 2026-12-23; page updated 2026-12-14)
 
 ## Related
 

@@ -1,6 +1,6 @@
 # HemisphereLightProbe
 
-**Removed in r157** (PR https://github.com/mrdoob/three.js/pull/26715, "Remove AmbientLightProbe, HemisphereLightProbe"). Kept here as a legacy page for code written against r156 or earlier; it does not exist in r186. Use [LightProbe](./LightProbe.md) with `LightProbeGenerator` instead.
+**Removed in r157** (PR https://github.com/mrdoob/three.js/pull/26715, "Remove AmbientLightProbe, HemisphereLightProbe"). Kept here as a legacy page for code written against r156 or earlier; it does not exist in r188. `LightProbe` and `LightProbeGenerator` are deprecated since r188 and have no effect, so use `Scene.environment` or a `LightProbeGrid` (see [LightProbe](./LightProbe.md)).
 
 A light probe variant that approximated hemisphere indirect lighting (sky color from above, ground color from below) using spherical harmonics. Extended [LightProbe](./LightProbe.md).
 
@@ -28,9 +28,9 @@ scene.add(lightProbe);
 
 ## Notes
 
-- Removed in r157 (https://github.com/mrdoob/three.js/pull/26715). Use `LightProbe` (set `.sh` directly or via `LightProbeGenerator`).
+- Removed in r157 (https://github.com/mrdoob/three.js/pull/26715). Since r188 `LightProbe` is deprecated too; use `Scene.environment` or a `LightProbeGrid` (https://github.com/mrdoob/three.js/pull/35615).
 - Does not emit light directly; encodes hemisphere lighting into spherical harmonics coefficients.
-- More accurate indirect lighting alternative to `HemisphereLight` when combined with PBR materials.
+- Source: `src/lights/HemisphereLightProbe.js` at tag r156 (last release with the class); the deprecation of `LightProbe` is from `src/lights/LightProbe.js` at tag r188.
 
 ## Related
 

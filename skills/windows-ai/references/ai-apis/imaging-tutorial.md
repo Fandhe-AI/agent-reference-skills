@@ -41,8 +41,8 @@ imageToShow = SoftwareBitmap.Convert(imageToShow, BitmapPixelFormat.Bgra8, Bitma
 - Changes from the ".NET MAUI App" template are in four files: `MauiWindowsAISample.csproj` (Windows-conditioned Windows App SDK package reference and Windows `TargetFramework`), `Platforms/Windows/MainPage.cs`, `MainPage.xaml`, `MainPage.xaml.cs`.
 - `ImageScaler.MaxSupportedScaleFactor` caps the requested scale.
 - Two ways to show the result: set a `SoftwareBitmapSource` on the native `Microsoft.UI.Xaml.Controls.Image`, or PNG-encode into an `InMemoryRandomAccessStream` and use `ImageSource.FromStream` (keep the stream alive).
-- Run: clone `microsoft/WindowsAppSDK-Samples`, switch to `release/experimental`, open `Samples/WindowsAIFoundry/cs-maui/MauiWindowsAISample.sln` in Visual Studio 2022, target "Windows Machine", press F5.
-- Source: https://learn.microsoft.com/en-us/windows/ai/apis/imaging-tutorial (retrieved 2026-12-10; page updated 2026-12-07)
+- Run: clone `microsoft/WindowsAppSDK-Samples` (the official links point at `main`), open `Samples/WindowsAIFoundry/cs-maui/MauiWindowsAISample.sln` in Visual Studio 2022, target "Windows Machine", press F5.
+- Source: https://learn.microsoft.com/en-us/windows/ai/apis/imaging-tutorial (retrieved 2026-12-23; page updated 2026-12-07)
 
 ## Related
 

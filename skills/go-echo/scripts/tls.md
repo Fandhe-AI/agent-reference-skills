@@ -52,6 +52,10 @@ if err := sc.StartTLS(context.Background(), e, "cert.pem", "key.pem"); err != ni
 }
 ```
 
+- Since v5.5.0, `StartConfig.StartTLS` clones `TLSConfig` before adding the certificate, so the caller's config is not changed. Source: https://github.com/labstack/echo/releases/tag/v5.5.0 and https://github.com/labstack/echo/blob/v5.5.0/server.go (fetched 2026-12-23).
+- Behavior change in v5.5.0: two setups that relied on the old mutation now fail the handshake with `tls: unrecognized name`: a listener built with `tls.NewListener(raw, cfg)` and passed with the same `cfg`, and a `GetConfigForClient` callback that returns `cfg.Clone()`. Set `cfg.Certificates` yourself in those setups. Source: https://github.com/labstack/echo/releases/tag/v5.5.0 (fetched 2026-12-23).
+- A `Listener` you pass is served as provided: Echo does not wrap it in TLS. Source: https://github.com/labstack/echo/releases/tag/v5.5.0 and https://github.com/labstack/echo/blob/v5.5.0/server.go (fetched 2026-12-23).
+
 ## Generate a self-signed cert/key for local HTTP/2 or TLS testing
 
 ```sh

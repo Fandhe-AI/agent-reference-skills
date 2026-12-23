@@ -4,11 +4,15 @@ source: https://ai.google.dev/gemini-api/docs/realtime-music-generation
 
 # Real-time music generation (Lyria RealTime)
 
-Lyria RealTime is an experimental, real-time, streaming instrumental music generation model, accessed over a persistent bidirectional WebSocket connection similar to the Live API.
+> Shut down: Lyria RealTime (`lyria-realtime-exp`) and the Live Music API (`BidiGenerateMusic`) were shut down on December 15, 2026. Sessions fail with WebSocket close errors, REST calls to `lyria-realtime-exp` return HTTP `4xx` errors, the GenAI SDK `live.music.connect` methods no longer work, and there is no automatic rerouting or drop-in real-time replacement. For non-real-time music generation use `lyria-4`, `lyria-3.5` or `lyria-3-clip-preview`. This page is kept to audit or remove existing integrations.
+
+Lyria RealTime was an experimental, real-time, streaming instrumental music generation model, accessed over a persistent bidirectional WebSocket connection similar to the Live API.
 
 ## Signature / Usage
 
 Python:
+
+Adapted (not in the official docs): adds a `server_content` check and iterates over all `audio_chunks`.
 
 ```python
 import asyncio
@@ -53,10 +57,11 @@ if __name__ == "__main__":
 
 JavaScript:
 
+Adapted (not in the official docs): reads the key from `process.env.GEMINI_API_KEY` and plays at 48000 Hz.
+
 ```javascript
 import { GoogleGenAI } from "@google/genai";
 import Speaker from "speaker";
-import { Buffer } from "buffer";
 
 const client = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
@@ -67,7 +72,7 @@ async function main() {
   const speaker = new Speaker({
     channels: 2,       // stereo
     bitDepth: 16,      // 16-bit PCM
-    sampleRate: 48000, // 48 kHz (per the output specification)
+    sampleRate: 48000, // 48 kHz
   });
 
   const session = await client.live.music.connect({
@@ -76,8 +81,10 @@ async function main() {
       onmessage: (message) => {
         if (message.serverContent?.audioChunks) {
           for (const chunk of message.serverContent.audioChunks) {
-            const audioBuffer = Buffer.from(chunk.data, "base64");
-            speaker.write(audioBuffer);
+            if (chunk.data) {
+              const audioBuffer = Buffer.from(chunk.data, "base64");
+              speaker.write(audioBuffer);
+            }
           }
         }
       },
@@ -102,12 +109,14 @@ async function main() {
   await session.play();
 }
 
-main().catch(console.error);
+await main();
 ```
 
-Steering: update prompts and the whole configuration (then reset context for bpm / scale changes):
+Steering: update the prompts:
 
 ```python
+from google.genai import types
+
 await session.set_weighted_prompts(
   prompts=[
     {"text": "Piano", "weight": 2.0},
@@ -115,6 +124,21 @@ await session.set_weighted_prompts(
     types.WeightedPrompt(text="Live Performance", weight=1.0),
   ]
 )
+```
+
+```javascript
+await session.setWeightedPrompts({
+  weightedPrompts: [
+    { text: 'Harmonica', weight: 0.3 },
+    { text: 'Afrobeat', weight: 0.7 }
+  ],
+});
+```
+
+Update the whole configuration, then reset context for bpm / scale changes:
+
+```python
+from google.genai import types
 
 await session.set_music_generation_config(
   config=types.LiveMusicGenerationConfig(
@@ -123,18 +147,13 @@ await session.set_music_generation_config(
     music_generation_mode=types.MusicGenerationMode.QUALITY
   )
 )
-await session.reset_context()
+await session.reset_context();
 ```
+
+Adapted (not in the official docs): imports `MusicGenerationMode` and calls `resetContext()` instead of `reset_context()`.
 
 ```javascript
 import { MusicGenerationMode } from "@google/genai";
-
-await session.setWeightedPrompts({
-  weightedPrompts: [
-    { text: 'Harmonica', weight: 0.3 },
-    { text: 'Afrobeat', weight: 0.7 }
-  ],
-});
 
 await session.setMusicGenerationConfig({
   musicGenerationConfig: {
@@ -171,16 +190,16 @@ Playback control: `session.play()`, `session.pause()`, `session.stop()`, `sessio
 
 ## Notes
 
-- Added a `server_content` presence check; setup / filtered-prompt messages carry no `server_content`. The Python example iterates over all `audio_chunks` (the source reads only `audio_chunks[0]`).
-- Lyria RealTime is an experimental model. The model ID in the source examples is `models/lyria-realtime-exp`, used with `api_version` `v1beta`.
+- The Python example adds a `server_content` presence check (setup / filtered-prompt messages carry none) and iterates over all `audio_chunks`; the source reads only `audio_chunks[0]`.
+- Lyria RealTime was an experimental model. The model ID in the source examples is `models/lyria-realtime-exp`, used with `api_version` `v1beta`.
 - A `WeightedPrompt` has `text` and `weight`; the weight can be any value except `0` (`1.0` is usually a good starting point). Prompt transitions can be abrupt, so cross-fade by sending intermediate weights.
 - Updating configuration: you can't update a single parameter; set the whole configuration or other fields reset to defaults. Changing bpm or scale also requires `reset_context()` (a hard transition; the stream continues). For `bpm`, `density`, `brightness`, and `scale`, if no value is provided the model decides from the initial prompts.
-- Specifications: output raw 16-bit PCM audio, 48kHz, 2 channels (stereo). The source's JavaScript example uses a 44.1 kHz speaker and `sampleRateHz: 44100`; changed to 48000 to match the 48kHz output specification. The source also sets `audioFormat: "pcm16"` / `sampleRateHz` in `musicGenerationConfig`; neither field exists in `LiveMusicGenerationConfig` (@google/genai 2.30.0, google-genai 2.31.0, API reference), so they are omitted.
-- The source's JavaScript examples use an undeclared `GEMINI_API_KEY` (here `process.env.GEMINI_API_KEY`) and call `session.reset_context()`; the @google/genai `LiveMusicSession` method is `resetContext()` (`reset_context()` is the Python name, and the JS method returns void). The JS steering example imports `MusicGenerationMode` from `@google/genai`.
+- Specifications: output raw 16-bit PCM audio, 48kHz, 2 channels (stereo). The source's JavaScript example uses a 44.1 kHz speaker; changed to 48000 to match the output specification.
+- The source's JavaScript examples use an undeclared `GEMINI_API_KEY` (here `process.env.GEMINI_API_KEY`) and call `session.reset_context()`; the @google/genai `LiveMusicSession` method is `resetContext()` (`reset_context()` is the Python name, and the JS method returns void). The JS configuration example adds the missing `MusicGenerationMode` import.
 - Limitations: instrumental only; prompts are checked by safety filters (triggering prompts are ignored, with an explanation in the output's `filtered_prompt` field); output audio is always watermarked.
 - Best practices: implement robust client audio buffering (network jitter, latency variation); be descriptive; iterate and steer gradually; experiment with prompt weights.
-- Non-streaming music generation is covered by the media-generation category (Lyria 3.5). Availability: v1beta only.
-- Shutdown (changelog December 8, 2026; https://aistudio.google.com/docs/deprecations fetched 2026-12-10): `lyria-realtime-exp` and the Live Music API (`BidiGenerateMusic`) shut down on December 15, 2026 with no automatic rerouting and no drop-in real-time replacement; SDK `live.music.connect` retires the same day. After that date this page's content no longer applies; use `lyria-3.5` or `lyria-3-clip-preview` for non-real-time generation.
+- Non-streaming music generation is covered by the media-generation category (Lyria 4 and Lyria 3.5). Availability: none since the shutdown (it was v1beta only).
+- Source: https://aistudio.google.com/docs/realtime-music-generation (fetched 2026-12-23; the official page marks the content as archived reference). The code examples above predate the shutdown and no longer run.
 
 ## Related
 

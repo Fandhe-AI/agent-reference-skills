@@ -130,6 +130,24 @@ resource "google_project_iam_member" "apihub_service_identity_cmek_permission" {
 }
 ```
 
+Optional (CMEK): a key from Cloud KMS Autokey instead of a key you create yourself. Autokey creates the key and grants `roles/cloudkms.cryptoKeyEncrypterDecrypter` on it to the API hub service identity, so the `apihub_service_identity_cmek_permission` resource isn't needed (keep `kms_service`). Enable Cloud KMS Autokey for the project, or a folder that contains it, before Terraform creates the key handle. Because this configuration creates the project, deploy in two stages: first without the key handle and the API hub instance; then enable Autokey, add the key handle and instance, and redeploy.
+
+```hcl
+resource "google_kms_key_handle" "apihub_key_handle" {
+  project                = "PROJECT_ID"
+  name                   = "KEY_HANDLE_ID"
+  location               = "HUB_LOCATION"
+  resource_type_selector = "apihub.googleapis.com/ApiHubInstance"
+  depends_on             = [google_project_service.kms_service]
+}
+```
+
+In the CMEK instance block below, replace the `cmek_key_name` value with the key from the key handle, and remove `google_project_iam_member.apihub_service_identity_cmek_permission` from its `depends_on`:
+
+```hcl
+cmek_key_name = google_kms_key_handle.apihub_key_handle.kms_key
+```
+
 API hub instance: put only one of the two blocks below in `main.tf`, the GMEK one or the CMEK one. You can provision only one API hub instance per host project, so with both blocks the second instance fails.
 
 Instance with the default GMEK:
@@ -235,6 +253,7 @@ The source lists these for your user account. The source's API enablement box sa
 | `VERTEX_AI_LOCATION` | Location of the Vertex AI instance where search data is stored (see https://docs.cloud.google.com/generative-ai-app-builder/docs/locations); the CLI provisioning page says you can use either `us` or `eu`. |
 | `API_HUB_INSTANCE_ID` | ID of the API hub instance: 4-40 characters, valid characters `/a-z[0-9]-_/` (see Notes). |
 | `DESCRIPTION` | A description of the API hub instance. |
+| `KEY_HANDLE_ID` | An ID for the Autokey key handle; `HUB_LOCATION` is where Autokey creates the key. |
 | `KEY_RING_ID`, `KEY_ID` | The CMEK key ring and key. They must already exist in the project `PROJECT_ID` and in `HUB_LOCATION` when the CMEK instance block is applied; this configuration does not create them. In Step 4 of `provision-cli.md` they are `KEY_RING_NAME` and `KEY_NAME`, with `YOUR_PROJECT_ID` = `PROJECT_ID` and `KEY_RING_LOCATION` / `KEY_LOCATION` = `HUB_LOCATION`. |
 
 ## Notes
@@ -245,13 +264,14 @@ The source lists these for your user account. The source's API enablement box sa
 - Corrected from the official docs: neither instance block depends on the earlier blocks. The source provisions the instance after registering the host project and granting the roles to the service identity; Terraform orders resources only by references and `depends_on`, so both instance blocks now depend on the host project registration and the role grants, and the CMEK block also on the Cloud KMS API enablement (`google_project_service.kms_service`).
 - Adapted from the official docs: the `google_project_service_identity` block has no dependency on the API hub API enablement; a `depends_on = [google_project_service.apihub_service]` is added so the identity is generated after the API is enabled, in the order the source lists the steps.
 - Corrected from the official docs: the source describes `ORG_ID` as "the ID of the Apigee organization". The value is passed to `google_project.org_id`, the Google Cloud organization the project is created in; in the Discovery document for Cloud Resource Manager v3, `Organization.name` says 'Its format is "organizations/[organization_id]". For example, "organizations/1234".' and `Project.parent` says "A reference to a parent Resource. eg., `organizations/123` or `folders/876`." The Terraform Google provider documentation (v8.12.0) describes `org_id` as "(Optional) The numeric ID of the organization this project belongs to." (https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/website/docs/r/google_project.html.markdown, retrieved 2026-11-30).
+- The Agent Search data store used by Semantic search is not encrypted with your CMEK key; it uses GMEK even when `encryption_type` is `"CMEK"`. To encrypt all stored API hub data exclusively with your CMEK, set `disable_search = true` and omit `vertex_location`.
 - Irreversible: the source's `google_project` block sets `deletion_policy = "DELETE"`, so destroying the configuration deletes the project. Try it in a disposable project first.
 - Irreversible: with CMEK, if the key is disabled or unavailable for more than 7 days, all data in the API hub instance is permanently deleted and the instance becomes unrecoverable.
 - Permissive: the configuration grants `roles/apihub.admin` and `roles/apihub.runtimeProjectServiceAgent` to the API hub service identity, and `roles/cloudkms.cryptoKeyEncrypterDecrypter` at project level to it for CMEK.
 - After a recent deprovisioning wait 7 days before provisioning again in the same project (the Apigee organization stays soft-deleted for 7 days). Enabling the API hub API also enables the Apigee API; API hub provisioning creates an Apigee organization if none exists, with no pricing or billing implications.
 - The source says the project must not have the `Google Cloud Platform - Resource Location Restriction` organization policy constraint: API hub uses Cloud Scheduler, which falls back to another location where it is not available, and a policy that prevents resources in the fallback location makes provisioning fail (see `provision-cli.md`). Terraform on Google Cloud itself belongs to `gcp-iac`.
 - Corrected from the official docs: the source's prerequisites grant roles to your user account with `gcloud projects add-iam-policy-binding PROJECT_ID` and ask you to verify billing for "your Google Cloud project", while `PROJECT_ID` is the project that the `google_project` block creates; before the first apply that project does not exist, and creating it by hand first would conflict with the `google_project` block. This page keeps only grants on existing resources (organization and billing account, from the provider documentation) as preparation, moves the project role grant after the first apply, and orders the steps in one procedure. Billing for the created project is set by its `billing_account` argument.
-- Source: https://docs.cloud.google.com/apigee/docs/apihub/provision-terraform (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/apihub/provision-terraform (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the `gcloud services enable` command has a no-break space (U+00A0) and a space between `cloudresourcemanager.googleapis.com` and `iam.googleapis.com`; the shell does not split on U+00A0, so the first argument would be the service name followed by U+00A0.
 - The source shows the GMEK and CMEK instance blocks one after the other in `main.tf`; the source's own procedure says "You can provision only one API hub instance per host project", so only one of the two belongs in the configuration.
 - Corrected from the official docs: the GMEK block sets `disable_search = SEMANTIC_SEARCH_BOOLEAN` without `vertex_location`, while the placeholder says `false` enables semantic search. The CLI provisioning page (https://docs.cloud.google.com/apigee/docs/apihub/provision-cli, retrieved 2026-11-30) says "If you don't specify a location for Vertex AI-based search data, omit this parameter and set the `disableSearch` parameter to `true`", and the provider's search example sets `disable_search = false` with `vertex_location = "us"`, while its basic example without `vertex_location` sets `disable_search = true` (https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/website/docs/r/apihub_api_hub_instance.html.markdown, retrieved 2026-11-30).

@@ -96,7 +96,7 @@ interface PushSend {
 
 - Experimental; shapes may change.
 - Hooks registered here are OpenCode plugin hooks, distinct from Claude Code hooks (anthropic-claude-code-extend).
-- Source: https://opencode.ai/docs/build/plugins/server/#push-experimental (OpenCode v2.5.1, tag `v2.5.1`, retrieved 2026-12-10). Added after v2.3.0.
+- Source: https://opencode.ai/docs/build/plugins/server/#push-experimental (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23). Added after v2.3.0.
 
 ## Related
 

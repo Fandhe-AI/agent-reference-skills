@@ -4,7 +4,7 @@ description: >
   Model Context Protocol (MCP 仕様 2026-07-28, modelcontextprotocol.io) リファレンス。
   JSON-RPC, server/discover, tools/call, subscriptions/listen, MRTR (InputRequiredResult),
   CacheableResult, Streamable HTTP, CIMD, MCP Apps (ui://),
-  MCP Registry (server.json, MCPB), tasks 拡張。ホスト設定・SDK は別スキル。
+  MCP Registry (server.json, MCPB), tasks / events / skills 拡張。ホスト設定・SDK は別スキル。
 user-invocable: false
 ---
 
@@ -13,8 +13,8 @@ user-invocable: false
 ## 対象バージョン
 
 - MCP specification 2026-07-28（GitHub `modelcontextprotocol/modelcontextprotocol` のタグ `2026-07-28`、non-prerelease、published 2026-07-28T16:47:49Z）
-- 本文の出典は `raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/2026-07-28/<path>` のみ。`main` / `draft` / `2026-07-28-RC` は使用しない
-- バージョン無しのサイトパス（`extensions/` `registry/` `community/`）は取得日 2026-10-16 を記録。サイトと `.md` twin は `main` からビルドされるため本文の出典にしない
+- 仕様本体の出典は `raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/2026-07-28/<path>` のみ。仕様本体に `main` / `draft` / `2026-07-28-RC` は使用しない（バージョン無しパスは次項）
+- バージョン無しのサイトパス（`extensions/` `registry/` `community/`）はタグに固定されないため、差分のあったページは `main` の commit `fb2bcf7` の raw ソースから取得（2026-12-23）。差分の無いページはタグ版のまま（取得日 2026-10-16 / 11-14）。サイトと `.md` twin は本文の出典にしない
 - サイトの `llms.txt` に載る Inspector 配下のサブページと `local-server-security` はタグに存在しないため収録しない
 - 本スキルはプロトコル仕様そのものを扱う。`.mcp.json` / `mcp_servers` などのホスト側設定と各 SDK の利用法は、`anthropic-claude-code-extend` / `anthropic-api-tools-mcp` / `anthropic-agent-sdk` / `openai-agents` / `openai-apps-sdk` など各ホストスキルの担当
 
@@ -102,6 +102,8 @@ skills/mcp-spec/
       README.md
       extensions-overview.md
       client-matrix.md
+      events.md
+      skills.md
       mcp-apps.md
       mcp-apps-build.md
       tasks.md
@@ -203,7 +205,7 @@ skills/mcp-spec/
 | `server/discover`・tools・resources・prompts・completion・logging・pagination・caching を実装したい | server-features | [references/server-features/README.md](references/server-features/README.md) |
 | sampling・elicitation（form / URL）・roots を実装したい | client-features | [references/client-features/README.md](references/client-features/README.md) |
 | MRTR・`subscriptions/listen`・cancellation・progress のパターンを知りたい | patterns | [references/patterns/README.md](references/patterns/README.md) |
-| MCP Apps・Tasks 拡張・認可拡張・拡張の対応クライアントを知りたい | extensions | [references/extensions/README.md](references/extensions/README.md) |
+| MCP Apps・Tasks / Events / Skills 拡張・認可拡張・拡張の対応クライアントを知りたい | extensions | [references/extensions/README.md](references/extensions/README.md) |
 | MCP Registry への公開・`server.json`・package types・認証・バージョニング・FAQ・モデレーション方針を知りたい | registry | [references/registry/README.md](references/registry/README.md) |
 | confused deputy・token passthrough・SSRF・ローカルサーバー侵害などの対策を知りたい | security | [references/security/README.md](references/security/README.md) |
 | SDK 一覧・Inspector・デバッグ・クライアント実装指針・コーディングアシスタント向け Agent Skills を知りたい | tooling | [references/tooling/README.md](references/tooling/README.md) |

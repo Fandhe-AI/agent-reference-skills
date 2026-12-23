@@ -13,7 +13,7 @@ List active AI providers and retrieve a single provider.
 | GET | `/api/provider` | `provider.list` | List providers |
 | GET | `/api/provider/{providerID}` | `provider.get` | Get provider |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -155,6 +155,10 @@ Retrieve a single AI provider so clients can inspect its availability and endpoi
 | 401 | UnauthorizedError | `UnauthorizedErrorEncoded` |
 | 404 | ProviderNotFoundError \| LocationNotFoundError | `ProviderNotFoundErrorEncoded` \| `LocationNotFoundErrorEncoded` |
 | 503 | ServiceUnavailableError | `ServiceUnavailableErrorEncoded` |
+
+## Notes
+
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

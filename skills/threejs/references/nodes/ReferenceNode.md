@@ -29,7 +29,6 @@ class ReferenceNode extends Node {
 
 | Method | Returns | Description |
 |--------|---------|-------------|
-| `element(indexNode)` | `ReferenceElementNode` | Access elements via an index node when the property is array-like |
 | `generateNodeType(builder)` | `string` | Node type inferred from the reference node's type |
 | `getValueFromReference(object = this.reference)` | `any` | Property value from the given object |
 | `label(name)` | `ReferenceNode` | Sets the label of the internal uniform (deprecated) |
@@ -44,7 +43,8 @@ class ReferenceNode extends Node {
 ## Notes
 
 - `label()` is marked deprecated in the r186 docs; use `setName()`.
-- Source: https://threejs.org/docs/pages/ReferenceNode.html (three.js r186, `src/nodes/accessors/ReferenceNode.js`)
+- Source: https://threejs.org/docs/pages/ReferenceNode.html (three.js r188, `src/nodes/accessors/ReferenceNode.js`; JSDoc from tag r188 / commit ef8cc64)
+- Migration (r187 → r188): the class-specific `element()` override (and its element node type) was removed; element access with `element( index )` uses the common node mechanism (https://github.com/mrdoob/three.js/pull/35656).
 
 ## Related
 

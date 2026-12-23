@@ -11,6 +11,12 @@
           ProcessorArchitecture="x64" />
 ```
 
+Application identity (`ApplicationUserModelID` / AUMID) of a packaged app:
+
+```text
+<PackageFamilyName>!<PackageRelativeApplicationId>
+```
+
 ## Options / Props
 
 | Field | Description |
@@ -32,6 +38,16 @@
 - Unsigned packages still require a `Publisher` field containing the Unsigned marker OID as the last component.
 - **Package identity vs. application identity**: a package identity (5-part tuple) uniquely identifies a *package* (unit of distribution/deployment); application identity (`ApplicationUserModelID` / AUMID) uniquely identifies an *application* within that package and is used by Windows for taskbar grouping, notification routing, and app lifecycle. A single package can declare 0-100 applications; framework and resource packages declare none.
 - The `PackageId` object (`Windows.ApplicationModel.PackageId`) exposes the 5-part tuple as individual properties.
+- The package-relative application ID is the `Id` attribute of the manifest's `Application` element, not its `Executable` value. Do not substitute a versioned package full name for the package family name.
+- Example: a package with family name `Contoso.PointOfSale_eh4htm4n7tdre` that declares `<Application Id="CardReader" Executable="PointOfSale.exe" ...>` has the AUMID `Contoso.PointOfSale_eh4htm4n7tdre!CardReader`. A second application in the same package has the same family name but a different application ID and AUMID.
+- Source: https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/package-identity-overview (ms.date 2026-12-16, windows-dev-docs `9faccce`; fetched 2026-12-23).
+
+### Activate a packaged app by AUMID
+
+- Use `IApplicationActivationManager::ActivateApplication`: pass the AUMID as `appUserModelId`, an optional app-specific argument string, and activation options such as `AO_NONE` for a normal launch. Check the returned `HRESULT` before using the output process ID.
+- This activates the app through Windows instead of treating the family name or AUMID as an executable path. The target package must already be registered for the user; activation does not install it.
+- A short-lived launcher creates the activation manager with `CLSCTX_LOCAL_SERVER` rather than `CLSCTX_INPROC_SERVER`, so the activation manager's lifetime is independent of the launcher and activation arguments remain available after the caller exits.
+- When adapting the C# example linked from the source (Inside MSIX blog, "Activation via AppUserModelId"), add `[PreserveSig]` to the COM interface's `ActivateApplication` declaration if it returns the native `HRESULT` as an `int`; without it, COM interop translates the HRESULT instead of returning it to `Marshal.ThrowExceptionForHR`.
 
 ## Related
 

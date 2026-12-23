@@ -94,6 +94,14 @@ Models and device support:
 | Gaming SR | Enhances lower-resolution game streams on the viewer's device (`Gaming`). | GPU only | CPU/NPU unsupported |
 | Stabilization | Reduces unwanted camera movement for steadier real-time video. | CPU only | GPU/NPU unsupported |
 
+Scenario limitations:
+
+| Scenario | Limitation |
+|------|-------------|
+| `TextFocused` | Estimates fine detail and doesn't guarantee that each character is reconstructed correctly. Not intended for screen sharing or desktop UI content. **Warning:** not recommended where exact characters matter, such as workflows that depend on accurate optical character recognition (OCR) or capturing legal, financial, or medical documents; use the original source instead. |
+| `Gaming` | For streamed gameplay video on the viewer's device, not in-game rendering. Can't recover detail lost to severe compression (very low bitrates or heavy artifacts can produce poor results); small on-screen text such as HUD elements, scores, or chat can be sharpened inaccurately. |
+| `Stabilization` | For live or recorded camera video; reduces unwanted camera movement and doesn't perform super resolution. Animated content, screen recordings, and other computer-generated video are out of scope; results can be limited with very fast motion, strong motion blur, or low light. |
+
 Face-focused resolution and frame-rate guidance:
 
 | Attribute | Supported content |
@@ -126,12 +134,14 @@ Face-focused resolution and frame-rate guidance:
 - Device selection happens once at creation, device first and quality second, within the requested scenario; it doesn't benchmark devices, and a frame failure, slow frame, or missed deadline doesn't switch the instance's device or model. An explicit device request that can't be supported fails creation (quality fallback can still occur on that device). FaceFocused models by quality request (names describe implementations, not API values): Automatic / FavorPerformance uses NPU WODQ, GPU Spatial SR, CPU ONNX SR; FavorQuality uses NPU M8 then WODQ, GPU Spatial SR at the available quality tier, CPU native SR then CPU ONNX SR.
 - GPU requirements: the driver must expose native 16-bit floating-point (FP16) shader operations and the GPU must have at least 512 driver-reported total lanes (`TotalLaneCount`); this establishes eligibility but doesn't guarantee a frame rate. The app uses the SDK's deployment model for runtime and model assets; `VideoScaler` doesn't accept application-supplied model filenames.
 - Recommended CPU specs (recommendations, not hard minimums or guarantees of thread count): CPU processing is supported on systems with 12 logical processors; 16 or more logical processors are recommended. When FaceFocused with FavorQuality or TextFocused uses native CPU inference, the thread limit depends on the input frame's pixel count. `GetReadyState()` is an optional capability check (not model or device preparation); the CPU check is a performance recommendation, not an API eligibility test, so use it to guide UX choices and handle creation and processing failures separately. Earlier revisions of this page listed 4+ physical cores, 3 GHz+ base clock, and 32 MB+ L3 cache; the official page no longer states them.
+- Fallback stays within the requested scenario: `TextFocused` doesn't switch to a `FaceFocused` model, `Gaming` doesn't fall back to CPU processing, and `Stabilization` doesn't substitute a super resolution model.
+- Changing input or output resolution affects performance depending on the selected model and device, and reducing either doesn't necessarily reduce inference work; choose dimensions that meet your quality requirements and measure on representative devices.
 - Each instance processes one scenario; changing the creation-options object afterward doesn't reconfigure it. Stabilization is CPU-only, requires full-frame processing with dimensions of at least 32 pixels per side, and keeps frame history, so use one ordered stream per instance.
 - `Scale` and `ScaleImageBuffer` are synchronous. Prefer `Scale` when frames already reside in D3D11 textures. Use different input and output textures; NV12 dimensions must be even; output surfaces must be writable; mip chains, texture arrays, and multisampling aren't supported; BGRA output is opaque.
 - NV12 output inherits the declared input range and matrix; RGB-family output is full-range. These options don't select output color, HDR transfer functions, or gamut conversion.
 - Frame calls can raise exceptions as well as return statuses. A frame failure doesn't automatically switch the instance to another device. Dispose or close the scaler when the stream finishes; calls after `Close()`/`Dispose()` are rejected.
 - Not recommended for sensitive content where upscaling could alter identity/facial features (e.g. medical imaging, legal/forensic evidence, identity verification).
-- Source: https://learn.microsoft.com/en-us/windows/ai/apis/video-super-resolution (retrieved 2026-12-10; page updated 2026-12-07); device selection and performance details: https://learn.microsoft.com/en-us/windows/ai/apis/video-super-resolution-device-selection (page updated 2026-11-30)
+- Source: https://learn.microsoft.com/en-us/windows/ai/apis/video-super-resolution (retrieved 2026-12-23; page updated 2026-12-10); device selection and performance details: https://learn.microsoft.com/en-us/windows/ai/apis/video-super-resolution-device-selection (page updated 2026-11-30)
 
 ## Related
 

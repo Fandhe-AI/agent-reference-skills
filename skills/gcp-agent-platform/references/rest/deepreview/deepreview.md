@@ -13,15 +13,15 @@ Base URL: `https://deepreview.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1
 - `DELETE https://deepreview.googleapis.com/v1/{+name}`
 - Deletes a document and its stored content. If `force` is set to `true`, any associated reviews are also deleted.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/drive.file`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Empty`
 
 ### `deepreview.documents.estimateReviewCost`
 
 - Versions: v1
 - `POST https://deepreview.googleapis.com/v1/{+document}:estimateReviewCost`
-- Estimates what a review of a document would cost on the caller's Gemini API key. The estimate comes from what past reviews with the same model, depth, and thinking level cost, adjusted to this document's size and repriced at the Gemini API's current list prices. It covers one review attempt that runs to completion, and doesn't include retries after errors.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/drive.file`
+- Estimates what a review of a document would cost and how long it will take on the caller's Gemini API key. The USD cost range comes from what comparable past reviews with the same model, depth, and thinking level cost, adjusted to this document's size, repriced at the Gemini API's current list prices, and including explicit context cache creation and storage fees when supported. It covers one review run to completion and doesn't include retries after errors. Structural guidance (document token count, estimated model calls, explicit context caching support, and tier-split turnaround durations) is populated whenever the document can be measured, even when too few comparable past reviews exist to compute USD cost percentiles.
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `EstimateReviewCostRequest`; Response: `EstimateReviewCostResponse`
 
 ### `deepreview.documents.get`
@@ -29,7 +29,7 @@ Base URL: `https://deepreview.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1
 - `GET https://deepreview.googleapis.com/v1/{+name}`
 - Retrieves document metadata. The returned document includes its `latest_review_summary` when a review exists.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/drive.file`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Document`
 
 ### `deepreview.documents.list`
@@ -37,7 +37,7 @@ Base URL: `https://deepreview.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1
 - `GET https://deepreview.googleapis.com/v1/documents`
 - Lists documents for the authenticated caller with cursor pagination. Each returned document includes its `latest_review_summary` when a review exists.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/drive.file`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListDocumentsResponse`
 
 ### `deepreview.documents.reviews.create`
@@ -45,7 +45,7 @@ Base URL: `https://deepreview.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1
 - `POST https://deepreview.googleapis.com/v1/{+parent}/reviews`
 - Creates and initiates an asynchronous multi-agent review for a document. Returns a google.longrunning.Operation. When the operation completes, the `response` field contains a `Review` and the `metadata` field contains `CreateReviewMetadata`.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/drive.file`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `Review`; Response: `Operation`
 
 ### `deepreview.documents.reviews.get`
@@ -53,7 +53,7 @@ Base URL: `https://deepreview.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1
 - `GET https://deepreview.googleapis.com/v1/{+name}`
 - Retrieves a specific review execution result.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/drive.file`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Review`
 
 ### `deepreview.documents.reviews.list`
@@ -61,7 +61,7 @@ Base URL: `https://deepreview.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1
 - `GET https://deepreview.googleapis.com/v1/{+parent}/reviews`
 - Lists all review execution runs for a document.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/drive.file`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListReviewsResponse`
 
 ### `deepreview.media.download`
@@ -69,7 +69,7 @@ Base URL: `https://deepreview.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1
 - `GET https://deepreview.googleapis.com/v1/{+name}:download`
 - Downloads the original document content (PDF binary) using media streaming. Pass `alt=media` as a query parameter to stream the binary PDF bytes. Without `alt=media`, a JSON response is returned.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/drive.file`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `DownloadDocumentResponse`
 
 ### `deepreview.media.upload`
@@ -80,7 +80,7 @@ Base URL: `https://deepreview.googleapis.com`. Methods are listed by `id`; the `
 - Media upload (resumable): `POST https://deepreview.googleapis.com/upload/v1/documents` with `uploadType=resumable` (starts a resumable upload session; the request that starts the session carries the `Document` JSON in its body; send the content to the session URI that the response returns); the Discovery document also lists the path `/resumable/upload/v1/documents` for this protocol
 - Media upload (simple): `POST https://deepreview.googleapis.com/upload/v1/documents` with `uploadType=media` (the body is the file content only) or `uploadType=multipart` (a `multipart/related` body with the JSON metadata part followed by the content part)
 - Media upload limits: accepted media types: `*/*`; maximum size: 20971520 bytes
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/drive.file`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `Document`; Response: `Document`
 
 ### `deepreview.operations.documents.reviews.get`
@@ -88,7 +88,7 @@ Base URL: `https://deepreview.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1
 - `GET https://deepreview.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/drive.file`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
 
 ### `deepreview.getUserQuota`
@@ -96,7 +96,7 @@ Base URL: `https://deepreview.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1
 - `GET https://deepreview.googleapis.com/v1/{+name}`
 - Retrieves the review quota limits and sliding-window usage for the authenticated caller.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/drive.file`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `UserQuota`
 
 ### Example request
@@ -191,7 +191,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `deepreview` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/deepreview.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261030) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/deepreview.v1.json). Resources on this page: documents, media, operations, v1.
+- Generated from the Discovery document(s) v1 of `deepreview` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/deepreview.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261124) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/deepreview.v1.json). Resources on this page: documents, media, operations, v1.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/deepreview/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Source: https://deepreview.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)

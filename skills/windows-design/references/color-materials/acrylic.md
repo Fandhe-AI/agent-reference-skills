@@ -5,12 +5,7 @@ Acrylic is a translucent `Brush` that replicates frosted glass, adding depth and
 ## Signature / Usage
 
 ```xaml
-<!-- In-app acrylic brush applied to a control's Background -->
-<Grid>
-    <Grid.Background>
-        <AcrylicBrush TintColor="White" TintOpacity="0.6" BackgroundSource="Backdrop"/>
-    </Grid.Background>
-</Grid>
+<Grid Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}" />
 ```
 
 ```xaml
@@ -37,10 +32,14 @@ Acrylic is a translucent `Brush` that replicates frosted glass, adding depth and
 ## Notes
 
 - Package: `Microsoft.UI.Xaml.Media.AcrylicBrush` / `Microsoft.UI.Xaml.Media.DesktopAcrylicBackdrop` (WinUI 3 / Windows App SDK). Distinct from CSS `backdrop-filter` and any JS/Compose blur brush.
+- In WinUI 3, `AcrylicBrush` provides in-app acrylic only (it blurs and tints XAML content within the app window); the UWP `BackgroundSource` property isn't available. For a window background that shows the desktop through, set `Window.SystemBackdrop` to a `DesktopAcrylicBackdrop`.
 - Avoid layering multiple acrylic surfaces edge-to-edge — it produces a visible seam/striping effect and distracting optical illusions.
-- Rendering acrylic is GPU-intensive; it is automatically disabled in Battery Saver mode, and users can turn off *Transparency effects* in Settings > Personalization > Colors. In High Contrast mode it is replaced by a solid color. Background acrylic additionally becomes solid when the window deactivates or on Xbox/HoloLens/tablet mode.
+- Rendering acrylic is GPU-intensive; it is automatically disabled in Battery Saver mode, and users can turn off *Transparency effects* in Settings > Personalization > Colors. In High Contrast mode it is replaced by a solid color. Background acrylic additionally becomes solid when the window deactivates or on Xbox or in tablet mode.
 - Don't place accent-colored text or hyperlinks over acrylic — see Accessible color contrast for the underlying contrast-ratio rule.
 - Prefer an opaque background over acrylic for large vertical panes that section off content; reserve in-app acrylic for panes that overlap content (e.g. `NavigationView` Compact/Minimal panes).
+- Adapted: the official in-app acrylic page shows only the opening `<Grid ...>` tag; it is self-closed here so the snippet is well-formed XAML.
+- Source: https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic (retrieved 2026-12-23, windows-dev-docs main 9faccce8e)
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/ui/in-app-acrylic (retrieved 2026-12-23, windows-dev-docs main 9faccce8e)
 
 ## Related
 

@@ -1,6 +1,6 @@
 # CLPlacemark
 
-A user-friendly description of a geographic coordinate: name, street address, city, country, time zone, and points of interest. Typically returned by `CLGeocoder`. Deprecated in 27.2 (iOS / iPadOS / macOS / visionOS / watchOS) and 27.0 (Mac Catalyst / tvOS); prefer `GeoToolbox.PlaceDescriptor` or MapKit for new code.
+A user-friendly description of a geographic coordinate: name, street address, city, country, time zone, and points of interest. Typically returned by `CLGeocoder`. Deprecated in 27.3 (iOS / iPadOS / macOS / visionOS / watchOS) and 27.0 (Mac Catalyst / tvOS); prefer `GeoToolbox.PlaceDescriptor` or MapKit for new code.
 
 ## Signature / Usage
 
@@ -49,9 +49,12 @@ Initializers:
 
 ## Notes
 
-- iOS 5.0+, iPadOS 5.0+, Mac Catalyst 13.1+, macOS 10.8+, tvOS 9.0+, watchOS 2.0+, visionOS 1.0+ — **deprecated**: 27.2 on iOS / iPadOS / macOS / visionOS / watchOS, 27.0 on Mac Catalyst / tvOS (deprecation summary: "Use either GeoToolbox.PlaceDescriptor or MapKit")
+- iOS 5.0+, iPadOS 5.0+, Mac Catalyst 13.1+, macOS 10.8+, tvOS 9.0+, watchOS 2.0+, visionOS 1.0+ — **deprecated**: 27.3 on iOS / iPadOS / macOS / visionOS / watchOS, 27.0 on Mac Catalyst / tvOS (deprecation summary: "Use either GeoToolbox.PlaceDescriptor or MapKit")
 - Conforms to `NSCoding`, `NSCopying`, `NSSecureCoding`, `Hashable`, `Sendable`.
 - Properties may be `nil` if the geocoder could not resolve that field.
+- The symbol page of `init(location:name:postalAddress:)` shows no deprecation.
+- Source: <https://developer.apple.com/documentation/corelocation/clplacemark> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/corelocation/clplacemark/init(location:name:postaladdress:)> (fetched 2026-12-23)
 
 ## Related
 

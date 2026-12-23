@@ -28,12 +28,14 @@ Available modifiers on `WidgetConfiguration`:
 | `.backgroundTask(_:action:)` | Runs actions for background tasks |
 | `.onBackgroundURLSessionEvents(matching:_:)` | Handles background URL session events |
 | `.contentMarginsDisabled()` | Disables default content margins |
+| `.supplementalActivityFamilies(_:)` | Sets the sizes that a Live Activity supports (iOS / iPadOS 18.0+, Mac Catalyst / macOS 27.3+) |
 
 ## Notes
 
 - iOS 14.0+, iPadOS 14.0+, macOS 11.0+, watchOS 9.0+, visionOS 1.0+
 - Do not conform to this protocol directly; use `StaticConfiguration` or `AppIntentConfiguration`
 - The `body` of a `Widget` returns `some WidgetConfiguration`
+- Source: <https://developer.apple.com/documentation/swiftui/widgetconfiguration/supplementalactivityfamilies(_:)> (fetched 2026-12-23)
 
 ## Related
 

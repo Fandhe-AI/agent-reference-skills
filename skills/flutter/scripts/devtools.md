@@ -27,6 +27,17 @@ flutter run
 
 A device must be connected or a simulator open. The terminal prints a DevTools URL containing a security token that changes on every run; open it in Chrome, or paste the VM service link into the **Connect** dialog.
 
+## Check deep link build options
+
+Source: https://docs.flutter.dev/tools/devtools/deep-links (last verified 2026-12-23)
+
+Run when the DevTools Deep Links view shows **No iOS or Android build options found**:
+
+```sh
+flutter analyze --android --list-build-variants <path-to-app>
+flutter analyze --ios --list-build-options <path-to-app>
+```
+
 ## Open the app size tool
 
 Source: https://docs.flutter.dev/perf/app-size

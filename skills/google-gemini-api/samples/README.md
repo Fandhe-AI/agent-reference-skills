@@ -9,7 +9,7 @@
 | Function Calling Loop | Declare a function, execute the model's call, and return the result. | [function-calling-loop.md](./function-calling-loop.md) |
 | First Interactions API Call | Install the SDK and generate text with one `interactions.create` call. | [get-started-first-call.md](./get-started-first-call.md) |
 | Google Search Grounding with Citations | Enable `google_search` and read inline `url_citation` annotations. | [google-search-grounding-citations.md](./google-search-grounding-citations.md) |
-| Live API WebSocket Audio Session | Stream 16 kHz PCM audio over a raw WebSocket to the Live API. | [live-api-websocket-audio-session.md](./live-api-websocket-audio-session.md) |
+| Live API WebSocket Audio Session | Set up a Live API session over a raw WebSocket, with a helper for streaming 16 kHz PCM audio. | [live-api-websocket-audio-session.md](./live-api-websocket-audio-session.md) |
 | Managed Agent Quickstart | Run a managed Antigravity agent in a fresh remote sandbox. | [managed-agent-quickstart.md](./managed-agent-quickstart.md) |
 | Migrate generateContent to Interactions | Before/after pairs for basic text and multi-turn generation. | [migrate-generate-content-to-interactions.md](./migrate-generate-content-to-interactions.md) |
 | Multi-turn Conversation with previous_interaction_id | Chain turns with `previous_interaction_id` so the API keeps history. | [multi-turn-previous-interaction-id.md](./multi-turn-previous-interaction-id.md) |

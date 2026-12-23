@@ -14,7 +14,7 @@ Snippet taken from https://antigravity.google/docs/changelog (inline code span f
 @terminal
 ```
 
-The latest releases at retrieval: VS Code v1.14.0 (November 30, 2026), Visual Studio v1.0.261130.0 (December 1, 2026), JetBrains / Zed / Xcode v1.5.0 (November 10, 2026), Eclipse v1.2.0 (November 19, 2026).
+The latest releases at retrieval: VS Code v1.14.0 (November 30, 2026), Visual Studio v1.0.261130.0 (December 1, 2026), JetBrains / Zed / Xcode v1.5.0 (November 10, 2026), Eclipse v1.2.1 (December 10, 2026).
 
 ## Options / Props
 
@@ -86,7 +86,8 @@ Xcode v1.0.0 to v1.5.0 carry the same versions, dates, and headlines as the JetB
 
 | Version | Date | Headline |
 | --- | --- | --- |
-| v1.2.0 (Latest) | November 19, 2026 | In-IDE issue reporting and retry actions, improved mid-session crash recovery, and sign-in flow reliability improvements |
+| v1.2.1 (Latest) | December 10, 2026 | Dynamic toolbar theme contrast synchronization, improved navigation handling for web content |
+| v1.2.0 | November 19, 2026 | In-IDE issue reporting and retry actions, improved mid-session crash recovery, and sign-in flow reliability improvements |
 | v1.1.0 | November 10, 2026 | Terminal context in chat, changelog viewer menu, external link handling, and editor persistence fixes |
 | v1.0.0 | October 27, 2026 | Initial release of Antigravity for Eclipse with agentic chat, side-by-side diff review, artifact previews, workspace trust, and theme synchronization. |
 
@@ -95,7 +96,7 @@ Xcode v1.0.0 to v1.5.0 carry the same versions, dates, and headlines as the JetB
 - Individual bullets and the per-release model announcement sub-sections are not collected (see the App changelog page for the reason).
 - The version heading of each entry links to the extension's documentation page (VS Code, Visual Studio, JetBrains, Zed, Xcode, Eclipse); no Android Studio section appears in the changelog.
 - Release notes of these extensions are separate from those of Claude Code, OpenAI Codex, OpenCode and Gemini CLI.
-- Source: https://antigravity.google/docs/changelog (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/changelog (retrieved 2026-12-23)
 
 ## Related
 

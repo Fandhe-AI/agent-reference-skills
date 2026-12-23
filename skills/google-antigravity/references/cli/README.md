@@ -43,7 +43,9 @@
 | /mcp-app-development | Load the MCP Apps development guide before building, theming, packaging, or debugging an MCP App plugin (Antigravity App only, not in the CLI) | [command-mcp-app-development.md](./command-mcp-app-development.md) |
 | /schedule | Set a one-time timer or recurring cron schedule that wakes the agent with an instruction | [command-schedule.md](./command-schedule.md) |
 | /agents | Open the Agent Manager panel to switch custom agents and monitor, inspect, or terminate background subagents | [command-agents.md](./command-agents.md) |
-| /codesearch | Search the workspace in a full-screen panel (aliases /cs, /search) and send line comments to the agent | [command-codesearch.md](./command-codesearch.md) |
+| /codesearch | Removed from Antigravity CLI; reference for older CLI versions | [command-codesearch.md](./command-codesearch.md) |
 | /diff | Review workspace changes, per-turn agent diffs, and the commit tree in an interactive diff viewer with line comments | [command-diff.md](./command-diff.md) |
+| Agent View | Full-screen split view to monitor, search, and triage parallel conversations (v1.6.0+) | [agent-view.md](./agent-view.md) |
+| Shared local CLI server | `agy server`, `/detach`, Remote Agents sessions, and related settings | [shared-local-server.md](./shared-local-server.md) |
 | /resume | Browse, search, rename, delete, and resume past conversations, or resume from the shell with `agy -c` | [command-resume.md](./command-resume.md) |
 | /voice | Dictate prompts by voice or start a spoken two-way session, including voice over SSH with `agy mic-serve` | [command-voice.md](./command-voice.md) |

@@ -69,7 +69,7 @@ Type `/` to list slash commands. Continue typing to filter the list, then press 
 
 Common commands include `/new`, `/sessions`, `/models`, `/agents`, `/undo`, `/redo`, and `/editor`. Press **Ctrl+P** to open the command palette for every action available in the current view.
 
-After an update, OpenCode shows what's new in the release once on the home screen. Run `/highlights` to see it again, or set `"highlights": false` in [`cli.json`](https://opencode.ai/docs/cli/config/#alerts) to stop it from opening automatically.
+Some stable releases include release highlights. After you update to one, OpenCode shows them once on the home screen, and `/highlights` reopens the dialog. Builds without them omit the command. Set `"highlights": false` in [`cli.json`](https://opencode.ai/docs/cli/config/#alerts) to turn off automatic opening; the command still works manually when available.
 
 ### Side questions
 
@@ -112,7 +112,7 @@ The leader key is **Ctrl+X** by default. See [Keybinds](https://opencode.ai/docs
 
 ## Notes
 
-- Source: https://opencode.ai/docs/cli/tui/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/cli/tui/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - OpenCode slash commands and shortcuts are distinct from Claude Code slash commands and keybindings (anthropic-claude-code).
 
 ## Related

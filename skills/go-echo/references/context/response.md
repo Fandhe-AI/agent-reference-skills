@@ -39,6 +39,7 @@ func Hello(c *echo.Context) error {
 
 - `Render` requires an `Echo#Renderer` to be registered first, e.g. `e.Renderer = &echo.TemplateRenderer{Template: tmpl}`, or a custom type implementing the `echo.Renderer` interface.
 - Prefer `HTML`/`String` for static content and `Render` for templated/dynamic HTML.
+- Since v5.5.0, `Stream` and `JSONP` commit the response only on the first write or flush, so an error before that reaches the error handler. See [Stream](../response/stream.md) and [JSONP](../response/jsonp.md). Source: https://github.com/labstack/echo/releases/tag/v5.5.0 (fetched 2026-12-23).
 
 ## Related
 

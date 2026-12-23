@@ -25,6 +25,12 @@ Entry point: `https://storedeveloper.microsoft.com` → "Get started" → choose
 - Company account onboarding via Entra ID is **tenant-wide**: all users in the tenant are marked as having an active developer account, but only the completing user gets Owner permissions by default; other users need roles assigned via Partner Center → Account settings → User management.
 - Manual document review for company verification can take 2-5 business days; up to three verification appeals are allowed per verification type.
 - After account creation, propagation across Partner Center can take up to 30 minutes before app submission becomes available.
+- Start registration and verification when you start building the app, not when it is ready to ship: you cannot submit until the account is created and verified. Many steps complete within seconds to a minute; manual review typically takes 2-5 business days. Company accounts must pass mandatory due diligence before business and employment verification can continue.
+- Publishing updates from the command line (Microsoft Store Developer CLI) needs a Microsoft Entra ID tenant associated with the Partner Center account and sign-in with Entra ID credentials, not a personal Microsoft account.
+- Enter details that match your documents: changing key details later (company name, address, email domain) restarts verification.
+- If verification stalls or is rejected: check the **Verification summary** page and email for required actions, upload current official documents that match the entered details, and if it cannot be resolved in Partner Center, raise a support ticket (`https://aka.ms/windowsdevelopersupport`).
+- The source states that a person must complete registration, verification, and acceptance of agreements.
+- Source: https://learn.microsoft.com/en-us/windows/apps/publish/prepare-developer-account (ms.date 2026-11-10, windows-dev-docs `9faccce`; fetched 2026-12-23).
 
 ## Related
 

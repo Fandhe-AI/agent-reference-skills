@@ -19,7 +19,7 @@ plugins {
 }
 
 dependencies {
-    implementation(compose.desktop.currentOs)
+    implementation("org.jetbrains.compose.ui:ui:1.13.0")
 }
 
 compose.desktop {
@@ -332,7 +332,7 @@ Gradle tasks:
 | --- | --- |
 | `package<FormatName>` | Packages the application into the format. No cross-compilation: build a format only on a compatible OS (for example `packageDmg` on macOS). Incompatible tasks are skipped by default. |
 | `packageDistributionForCurrentOS` | Lifecycle task aggregating all package tasks for an application. |
-| `packageUberJarForCurrentOS` | Single jar with all dependencies for the current OS; expects `compose.desktop.currentOS` as a `compile`, `implementation`, or `runtime` dependency. |
+| `packageUberJarForCurrentOS` | Single jar with all dependencies for the current OS. Use `implementation` for each Compose module your code uses directly (such as `org.jetbrains.compose.ui:ui`) and `runtimeOnly` for dependencies needed only at runtime. |
 | `run` | Runs a non-packaged JVM application with the full runtime from `mainClass`; faster and easier to debug. |
 | `createDistributable` | Creates a final application image without an installer. |
 | `runDistributable` | Runs a prepackaged application image. |
@@ -427,8 +427,7 @@ ProGuard options (`buildTypes.release.proguard`):
 ## Notes
 
 - Startup optimization with AppCDS or AOT (Compose Multiplatform 1.13.0): all modes except `None` increase the distributable size by including additional data. If you package the application in CI/CD, the build environment must provide a graphical environment for the training run. During a training run, wait until the application shows its initial window (and optionally use specific features to optimize their first use), then close it; the archive includes the classes used. For an automated build, wait for a signal that the initial window is displayed and any additional actions are complete before calling `exitApplication()`; the ten-second delay in the example only allows time to load. Benchmark results are in the Compose Multiplatform 1.13.0 release notes (see ../compatibility/whats-new-compose-1-13.md); the same notes recommend JetBrains Runtime (JBR) 25 for AOT.
-- Source inconsistency check: the 1.13.0 release notes write `application { aot { mode = AotMode.AotPrebuild } }` while this page uses `buildTypes.release.aot { ... }`. In the Compose Gradle plugin at tag v1.13.0, `aot` (`val aot` and `fun aot(Action)`) is declared on `JvmApplicationBuildType` (`JvmApplicationBuildTypes.kt`), not on `JvmApplication` or `JvmApplicationDistributions`; the plugin's own test project uses `buildTypes.release { aot { mode = ...; logging = true; exitAppOnAotFailure = true } }`; `AotConfiguration` has `mode`, `logging`, and `exitAppOnAotFailure` (checked 2026-12-10).
-- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/compose/compose-native-distribution.md (pinned, fetched 2026-12-10)
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/d6459904bae9929642b87dedb9185a1455b8f5d3/topics/compose/compose-native-distribution.md (pinned, fetched 2026-12-23)
 - The official example uses `0.1-SNAPSHOT`, which is not valid for dmg/pkg/msi/exe/rpm packaging; `1.0.0` is used here.
 - Output binaries are generated in `${project.buildDir}/compose/binaries`.
 - The `application` DSL here is unrelated to the deprecated Gradle `application` plugin.

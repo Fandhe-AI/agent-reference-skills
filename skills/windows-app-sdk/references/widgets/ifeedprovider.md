@@ -49,10 +49,14 @@ public sealed class FeedProvider : IFeedProvider
 - Objects passed into callback methods are only guaranteed valid within the callback — do not store references to them.
 - The feed providers feature is in preview and, per the official docs, is available only to users in the European Economic Area (EEA).
 - Requires activation via COM (`CreateInstance`), implemented the same way as `IWidgetProvider`: a class factory registered with `CoRegisterClassObject`, declared as a `com:Extension` (ComServer) in the package manifest.
+- To receive announcement callbacks (`OnAnnouncementInvoked`), implement `IFeedAnnouncementInvokedTarget` on the same class that implements `IFeedProvider`.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/feeds/feed-provider-announcements (docs commit 9faccce, page ms.date 08/28/2026; fetched 2026-12-23)
+- Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.widgets.feeds.providers.ifeedprovider (page updated_at 2026-07-28; fetched 2026-12-23)
 
 ## Related
 
 - [FeedManager](./feedmanager.md)
+- [Feed provider announcements](./feed-provider-announcements.md)
 - [implement-feed-provider](./implement-feed-provider.md)
 - [feed-provider-manifest](./feed-provider-manifest.md)
 - [IWidgetProvider](./iwidgetprovider.md)

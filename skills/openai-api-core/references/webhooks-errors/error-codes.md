@@ -11,7 +11,7 @@ from openai import OpenAI
 client = OpenAI()
 
 try:
-    response = client.responses.create(model="gpt-6.2-astra", input="Hello world")
+    response = client.responses.create(model="gpt-6.3-astra", input="Hello world")
 except openai.APIConnectionError as e:
     print(f"Failed to connect to OpenAI API: {e}")
 except openai.RateLimitError as e:
