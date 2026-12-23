@@ -20,7 +20,3 @@
 | `sso-oauth` | IAM actions of AWS IAM Identity Center OIDC service (3 actions, 1 resource types, 0 condition keys) | [sso-oauth.md](sso-oauth.md) |
 | `sts` | IAM actions of AWS Security Token Service (21 actions, 5 resource types, 134 condition keys) | [sts.md](sts.md) |
 | `user-subscriptions` | IAM actions of AWS User Subscriptions (26 actions, 0 resource types, 1 condition keys) | [user-subscriptions.md](user-subscriptions.md) |
-
-## Notes
-
-- Interim update: `iam` is being updated in two steps; [iam-1.md](iam-1.md) names the rows that are still as retrieved 2026-12-01 or not listed yet.

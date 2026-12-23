@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/iam/service/2010-05-08/iam-2010-05-08.json
 ---
 
 # AWS Identity and Access Management data types (iam) (part 2/2)
@@ -8,22 +8,16 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `iam`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json#L21687-L21703 (shape `policyType`, lines 21687-21703 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/iam/service/2010-05-08/iam-2010-05-08.json#L25329-L25339 (shape `workloadIdentityOutboundSignerDeletionStatusType`, lines 25329-25339 of the model file, verbatim):
 
 ```json
-    "com.amazonaws.iam#policyType": {
+    "com.amazonaws.iam#workloadIdentityOutboundSignerDeletionStatusType": {
       "type": "enum",
       "members": {
-        "INLINE": {
+        "SUCCEEDED": {
           "target": "smithy.api#Unit",
           "traits": {
-            "smithy.api#enumValue": "INLINE"
-          }
-        },
-        "MANAGED": {
-          "target": "smithy.api#Unit",
-          "traits": {
-            "smithy.api#enumValue": "MANAGED"
+            "smithy.api#enumValue": "SUCCEEDED"
           }
         }
       }
@@ -200,6 +194,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `EndSigningTime` | timestamp | no |  | The date and time, in ISO 8601 date-time format, when the signer stops or stopped signing. Absent while the signer has no scheduled end, which is the steady state. It is set once a rotation, a disable or a delete takes the signer out of service. |
 | `DiscoveryExpirationTime` | timestamp | no |  | The date and time, in ISO 8601 date-time format, when the signer's trust material stops being published. Absent while the trust material stays published. Once set, it is later than `EndSigningTime`, because the trust material outlives the signing window so that credentials the signer already issued keep verifying until they expire. |
 
+### permissionCheckResultType
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `ALLOWED` |  |
+| `DENIED` |  |
+| `UNSURE` |  |
+
 ### permissionCheckStatusType
 
 - Kind: enum
@@ -325,6 +329,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `NOT_AVAILABLE` |  |
 | `NOT_SUPPORTED` |  |
 | `FAILED` |  |
+
 ### workloadIdentityOutboundSignerDeletionStatusType
 
 - Kind: enum
@@ -375,8 +380,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
-- Interim update: the sections `OrganizationLevelResourcesExistException`, `WorkloadIdentityJwtOutboundSignerDetail`, `WorkloadIdentityJwtSignerConfiguration`, `WorkloadIdentityOutboundSignerConfiguration`, `WorkloadIdentityOutboundSignerDetailConfiguration`, `WorkloadIdentityOutboundSignerSummary`, `WorkloadIdentityOutboundSigners`, `WorkloadIdentityPrivateCa`, `WorkloadIdentityProviderListEntry`, `WorkloadIdentityReplacementValueEntry`, `WorkloadIdentityResourceScopeType`, `WorkloadIdentityTemplateDefinitionType`, `WorkloadIdentityTemplateDeletionStatusType`, `WorkloadIdentityTemplateSummary`, `WorkloadIdentityX509OutboundSignerDetail`, `workloadIdentityOutboundSignerDeletionStatusType`, `workloadIdentityOutboundSignerStatusType`, `workloadIdentityOutboundSignerTypeType`, `workloadIdentityProviderSchemeType`, `workloadIdentityProviderScopeType` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/iam/service/2010-05-08/iam-2010-05-08.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 
