@@ -40,7 +40,9 @@ const result = await client.live.create({
 | Active price per minute | $0.05 ($0.07 while sharing video) | $0.05 |
 | Standby price per minute | $0.02 | $0.02 |
 
-Backend model and tool usage is billed separately. Standby applies to WebRTC sessions while inference is paused. `gpt-live-1.1` (Nov 19, 2026) improved pronunciation, accent consistency, and transcription in multilingual conversations; its model page also lists structured_outputs, fine_tuning, and predicted_outputs as unsupported.
+Backend model and tool usage is billed separately. Standby applies to WebRTC sessions while inference is paused. `gpt-live-1.1` (Nov 19, 2026) improved pronunciation, accent consistency, and transcription in multilingual conversations.
+
+The `gpt-live-1.1` and `gpt-live-1` model pages mark these as not supported: Chat Completions, Responses, Realtime, Realtime translation, Realtime transcription, Batch, Fine-tuning, Embeddings, Image generation, Image edit, Speech generation, Transcription, Translation, Moderation, and Completions (legacy). The `gpt-live-1` page also lists structured_outputs, fine_tuning, and predicted_outputs as unsupported features; the `gpt-live-1.2` page lists only `v1/live/sessions` and no such lists (model pages retrieved 2026-12-23).
 
 `gpt-live-1.1` and `gpt-live-1` have separate concurrent-session limits, each applied across inference regions; the `gpt-live-1.1` model page lists no per-tier table (see the organization limits page). The `gpt-live-1.2` model page (retrieved 2026-12-23) states no concurrent-session limit (see the organization limits page). The `gpt-live-1` model page lists (Free tier unsupported):
 

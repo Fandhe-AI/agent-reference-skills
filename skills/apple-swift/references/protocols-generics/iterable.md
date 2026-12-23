@@ -8,7 +8,7 @@ A type that provides sequential, borrowing access to its elements.
 protocol Iterable<Element, Failure> : ~Copyable, ~Escapable
 ```
 
-Adapted (not in the official docs): minimal usage composed from the declarations on the `Iterable` and `BorrowingIteratorProtocol` pages (compiled with Swift 6.4.2 against the macOS 27.2 SDK).
+Adapted (not in the official docs): minimal usage composed from the declarations on the `Iterable` and `BorrowingIteratorProtocol` pages (compiled with Swift 6.4.4 against the macOS 27.3 SDK).
 
 ```swift
 @available(macOS 27.0, *)
@@ -40,8 +40,8 @@ func countElements(_ items: borrowing UniqueArray<Int>) -> Int {
 - Conforming types listed by Apple: `InlineArray`, `MutableRawSpan`, `MutableSpan`, `OutputRawSpan`, `OutputSpan`, `RawSpan`, `Span`, `UniqueArray`.
 - The `Iterable` page has no overview text beyond the abstract. The `Sequence` page lists `makeBorrowingIterator()` as an iOS 27.0 member (declared `func makeBorrowingIterator() -> BorrowingIteratorAdapter<Self.Iterator>`).
 - Apple's iteration entry point on this protocol is the borrowing iterator; see `BorrowingIteratorProtocol` for `nextSpan()` and `skip(by:)`.
-- Source: https://developer.apple.com/documentation/swift/iterable (fetched 2026-11-14)
-- Source: https://developer.apple.com/documentation/swift/sequence/makeborrowingiterator() (fetched 2026-11-14)
+- Source: https://developer.apple.com/documentation/swift/iterable (fetched 2026-12-23)
+- Source: https://developer.apple.com/documentation/swift/sequence/makeborrowingiterator() (fetched 2026-12-23)
 
 ## Related
 
