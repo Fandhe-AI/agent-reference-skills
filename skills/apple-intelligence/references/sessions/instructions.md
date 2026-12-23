@@ -53,10 +53,11 @@ protocol InstructionsRepresentable
 
 ## Notes
 
-- Availability (all three types): iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, visionOS 26.0+, watchOS 27.0+.
+- Availability (all three types): iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, tvOS 27.0+, visionOS 26.0+, watchOS 27.0+.
 - Don't include untrusted content in instructions: the model is typically trained to obey instructions over any commands it receives in prompts.
 - All input to the model (Instructions, Prompt, Tool, and Generable types, and the model's responses) contributes tokens to the session's context window; exceeding it throws `LanguageModelError.contextSizeExceeded(_:)`.
 - To reduce instruction size: write shorter instructions, provide only the information necessary, use concise and imperative language, aim for one to three paragraphs.
+- Availability checked against DocC JSON fetched 2026-12-23 (no version in URL).
 
 ## Related
 

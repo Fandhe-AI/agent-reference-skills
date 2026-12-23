@@ -60,5 +60,5 @@ Adapted (not in the official docs): third-party actions are pinned to commit SHA
 - `biome ci` is read-only — it never writes fixes; exits non-zero on any finding
 - GitHub Actions annotations are emitted automatically when running in that environment
 - Actions are pinned to commit SHAs (resolved 2026-12-10 from the `v5` / `v2` / `v4` tags); `biomejs/setup-biome` (`v2`) installs the Biome CLI without requiring it in `package.json`
-- Without a `version` input the action installs the version found in the lockfile, `package.json`, or the `$schema` of the Biome configuration, and falls back to the latest; set `version` (e.g., `2.6.10`) to pin explicitly
+- Without a `version` input the action installs the version found in the lockfile, `package.json`, or the `$schema` of the Biome configuration, and falls back to the latest; set `version` (e.g., `2.6.12`) to pin explicitly
 - `biome ci` accepts `--changed` but not `--staged`
