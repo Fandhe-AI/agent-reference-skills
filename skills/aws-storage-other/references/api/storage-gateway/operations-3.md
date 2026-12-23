@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json
 ---
 
 # AWS Storage Gateway operations (storage-gateway) (part 3/3)
@@ -32,7 +32,7 @@ Response (`ShutdownGatewayOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `ShutdownGateway`, lines 9043-9052 of the model file, verbatim): To shut down a gateway service
+Example from the model (`smithy.api#examples` of `ShutdownGateway`, lines 9167-9176 of the model file, verbatim): To shut down a gateway service
 
 ```json
           {
@@ -83,10 +83,10 @@ Request (`StartCacheReportInput`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `FileShareARN` | string | yes | length 50..500 |  |
-| `Role` | string | yes | length 20..2048; pattern `^arn:(aws(\|-cn\|-us-gov\|-iso[A-Za-z0-9_-]*\|-eusc)):iam::([0-9]+):role/(\S+)$` | The ARN of the IAM role used when saving the cache report to Amazon S3. |
+| `Role` | string | yes | length 20..2048; pattern `^arn:(aws(\|-cn\|-us-gov\|-iso[A-Za-z0-9_-]*\|-eusc)):iam::([0-9]+):role/(\S+)$` | The ARN of the IAM role used when saving the cache report to Amazon S3.<br>Note:<br>The IAM role you specify must have the following permissions to write objects and stop multipart uploads to the report bucket:<br>- `s3:PutObject`<br>- `s3:AbortMultipartUpload`<br>The role must also allow the `storagegateway.amazonaws.com` service to assume the role using the `sts:AssumeRole` action. |
 | `LocationARN` | string | yes | length 16..1400 | The ARN of the Amazon S3 bucket where you want to save the cache report.<br>Note:<br>We do not recommend saving the cache report to the same Amazon S3 bucket for which you are generating the report.<br>This field does not accept access point ARNs. |
 | `BucketRegion` | string | yes | length 1..25 | The Amazon Web Services Region of the Amazon S3 bucket where you want to save the cache report. |
-| `VPCEndpointDNSName` | string | no | length 1..255; pattern `^(([a-zA-Z0-9\-]*[a-zA-Z0-9])\.)*([A-Za-z0-9\-]*[A-Za-z0-9])$` | The DNS name of the VPC endpoint associated with the Amazon S3 where you want to save the cache report. Optional. |
+| `VPCEndpointDNSName` | string | no | length 1..255; pattern `^(([a-zA-Z0-9\-]*[a-zA-Z0-9])\.)*([A-Za-z0-9\-]*[A-Za-z0-9])$` | The DNS name of the VPC endpoint associated with the Amazon S3 bucket where you want to save the cache report. Optional.<br>Note:<br>If your file share uses a VPC endpoint to connect to Amazon S3 for normal operations, we recommend using the same VPC in your `StartCacheReport` request. Cache report creation will fail if the gateway can't connect to the Amazon S3 bucket for any reason, including invalid VPC configuration. |
 | `InclusionFilters` | list<[CacheReportFilter](shapes-1.md#cachereportfilter)> | no |  | The list of filters and parameters that determine which files are included in the report. You must specify at least one value for `InclusionFilters` or `ExclusionFilters` in a `StartCacheReport` request. |
 | `ExclusionFilters` | list<[CacheReportFilter](shapes-1.md#cachereportfilter)> | no |  | The list of filters and parameters that determine which files are excluded from the report. You must specify at least one value for `InclusionFilters` or `ExclusionFilters` in a `StartCacheReport` request. |
 | `ClientToken` | string | yes | length 5..100 | A unique identifier that you use to ensure idempotent report generation if you need to retry an unsuccessful `StartCacheReport` request. If you retry a request, use the same `ClientToken` you specified in the initial request. |
@@ -122,7 +122,7 @@ Response (`StartGatewayOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `StartGateway`, lines 9298-9307 of the model file, verbatim): To start a gateway service
+Example from the model (`smithy.api#examples` of `StartGateway`, lines 9422-9431 of the model file, verbatim): To start a gateway service
 
 ```json
           {
@@ -184,7 +184,7 @@ Response (`UpdateBandwidthRateLimitOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `UpdateBandwidthRateLimit`, lines 11444-11455 of the model file, verbatim): To update the bandwidth rate limits of a gateway
+Example from the model (`smithy.api#examples` of `UpdateBandwidthRateLimit`, lines 11581-11592 of the model file, verbatim): To update the bandwidth rate limits of a gateway
 
 ```json
           {
@@ -250,7 +250,7 @@ Response (`UpdateChapCredentialsOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `UpdateChapCredentials`, lines 11569-11582 of the model file, verbatim): To update CHAP credentials for an iSCSI target
+Example from the model (`smithy.api#examples` of `UpdateChapCredentials`, lines 11706-11719 of the model file, verbatim): To update CHAP credentials for an iSCSI target
 
 ```json
           {
@@ -322,7 +322,7 @@ Response (`UpdateGatewayInformationOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `UpdateGatewayInformation`, lines 11732-11744 of the model file, verbatim): To update a gateway's metadata
+Example from the model (`smithy.api#examples` of `UpdateGatewayInformation`, lines 11869-11881 of the model file, verbatim): To update a gateway's metadata
 
 ```json
           {
@@ -342,7 +342,7 @@ Example from the model (`smithy.api#examples` of `UpdateGatewayInformation`, lin
 
 ### `UpdateGatewaySoftwareNow`
 
-- Updates the gateway virtual machine (VM) software. The request immediately triggers the software update.<br>Note:<br>When you make this request, you get a `200 OK` success response immediately. However, it might take some time for the update to complete. You can call DescribeGatewayInformation to verify the gateway is in the `STATE_RUNNING` state.<br>Important:<br>A software update forces a system restart of your gateway. You can minimize the chance of any disruption to your applications by increasing your iSCSI Initiators' timeouts. For more information about increasing iSCSI Initiator timeouts for Windows and Linux, see [Customizing your Windows iSCSI settings](https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorWindowsClient.html#CustomizeWindowsiSCSISettings) and [Customizing your Linux iSCSI settings](https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorRedHatClient.html#CustomizeLinuxiSCSISettings), respectively.
+- Updates the gateway virtual machine (VM) software. The request immediately triggers the software update. By default, the gateway updates to the latest software version that is available to it. To update the gateway to a specific software version that was already made available to it instead, specify `TargetSoftwareVersion`. You can't specify `TargetSoftwareVersion` for Amazon FSx File Gateway.<br>For information about the software versions for each gateway type, see the release notes in the [Amazon S3 File Gateway User Guide](https://docs.aws.amazon.com/filegateway/latest/files3/release-notes.html), the [Volume Gateway User Guide](https://docs.aws.amazon.com/storagegateway/latest/vgw/release-notes.html), or the [Tape Gateway User Guide](https://docs.aws.amazon.com/storagegateway/latest/tgw/release-notes.html).<br>Note:<br>When you make this request, you get a `200 OK` success response immediately. However, it might take some time for the update to complete. You can call DescribeGatewayInformation to verify the gateway is in the `STATE_RUNNING` state.<br>Important:<br>A software update forces a system restart of your gateway. You can minimize the chance of any disruption to your applications by increasing your iSCSI Initiators' timeouts. For more information about increasing iSCSI Initiator timeouts for Windows and Linux, see [Customizing your Windows iSCSI settings](https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorWindowsClient.html#CustomizeWindowsiSCSISettings) and [Customizing your Linux iSCSI settings](https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorRedHatClient.html#CustomizeLinuxiSCSISettings), respectively.
 - HTTP: `POST /` with `X-Amz-Target: StorageGateway_20130630.UpdateGatewaySoftwareNow`
 - CLI: `aws storagegateway update-gateway-software-now`
 - boto3: `update_gateway_software_now` (client `storagegateway`)
@@ -353,16 +353,18 @@ Request (`UpdateGatewaySoftwareNowInput`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `GatewayARN` | string | yes | length 50..500 |  |
+| `TargetSoftwareVersion` | string | no | length 5..32; pattern `^(0\|[1-9][0-9]*)\.(0\|[1-9][0-9]*)\.(0\|[1-9][0-9]*)$` | The available software version that you want to update the gateway to. |
 
 Response (`UpdateGatewaySoftwareNowOutput`):
 
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `GatewayARN` | string | length 50..500 |  |
+| `TargetSoftwareVersion` | string | length 5..32; pattern `^(0\|[1-9][0-9]*)\.(0\|[1-9][0-9]*)\.(0\|[1-9][0-9]*)$` | The available software version that you want to update the gateway to. |
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `UpdateGatewaySoftwareNow`, lines 11820-11829 of the model file, verbatim): To update a gateway's VM software
+Example from the model (`smithy.api#examples` of `UpdateGatewaySoftwareNow`, lines 11957-11966 of the model file, verbatim): To update a gateway's VM software
 
 ```json
           {
@@ -404,7 +406,7 @@ Response (`UpdateMaintenanceStartTimeOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `UpdateMaintenanceStartTime`, lines 11879-11891 of the model file, verbatim): To update a gateway's maintenance start time
+Example from the model (`smithy.api#examples` of `UpdateMaintenanceStartTime`, lines 12028-12040 of the model file, verbatim): To update a gateway's maintenance start time
 
 ```json
           {
@@ -437,7 +439,7 @@ Request (`UpdateNFSFileShareInput`):
 | `FileShareARN` | string | yes | length 50..500 | The Amazon Resource Name (ARN) of the file share to be updated. |
 | `EncryptionType` | [EncryptionType](shapes-1.md#encryptiontype) | no |  | A value that specifies the type of server-side encryption that the file share will use for the data that it stores in Amazon S3.<br>Note:<br>We recommend using `EncryptionType` instead of `KMSEncrypted` to set the file share encryption method. You do not need to provide values for both parameters.<br>If values for both parameters exist in the same request, then the specified encryption methods must not conflict. For example, if `EncryptionType` is `SseS3`, then `KMSEncrypted` must be `false`. If `EncryptionType` is `SseKms` or `DsseKms`, then `KMSEncrypted` must be `true`. |
 | `KMSEncrypted` | boolean | no | deprecated: KMSEncrypted is deprecated, use EncryptionType instead. | Optional. Set to `true` to use Amazon S3 server-side encryption with your own KMS key (SSE-KMS), or `false` to use a key managed by Amazon S3 (SSE-S3). To use dual-layer encryption (DSSE-KMS), set the `EncryptionType` parameter instead.<br>Note:<br>We recommend using `EncryptionType` instead of `KMSEncrypted` to set the file share encryption method. You do not need to provide values for both parameters.<br>If values for both parameters exist in the same request, then the specified encryption methods must not conflict. For example, if `EncryptionType` is `SseS3`, then `KMSEncrypted` must be `false`. If `EncryptionType` is `SseKms` or `DsseKms`, then `KMSEncrypted` must be `true`.<br>Valid Values: `true` \| `false` |
-| `KMSKey` | string | no | length 7..2048; pattern `^(^arn:(aws(\|-cn\|-us-gov\|-iso[A-Za-z0-9_-]*\|-eusc)):kms:([a-zA-Z0-9-]+):([0-9]+):(key\|alias)/(\S+)$)\|(^alias/(\S+)$)$` | Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value must be set if `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or `DsseKms`. |
+| `KMSKey` | string | no | length 7..2048; pattern `^(^arn:(aws(\|-cn\|-us-gov\|-iso[A-Za-z0-9_-]*\|-eusc)):kms:([a-zA-Z0-9-]+):([0-9]+):(key\|alias)/(\S+)$)\|(^alias/(\S+)$)$` | Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value must be set if `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or `DsseKms`. |
 | `NFSFileShareDefaults` | [NFSFileShareDefaults](shapes-1.md#nfsfilesharedefaults) | no |  | The default values for the file share. Optional. |
 | `DefaultStorageClass` | string | no | length 5..50 | The default storage class for objects put into an Amazon S3 bucket by the S3 File Gateway. The default value is `S3_STANDARD`. Optional.<br>Valid Values: `S3_STANDARD` \| `S3_INTELLIGENT_TIERING` \| `S3_STANDARD_IA` \| `S3_ONEZONE_IA` |
 | `ObjectACL` | [ObjectACL](shapes-1.md#objectacl) | no |  | A value that sets the access control list (ACL) permission for objects in the S3 bucket that a S3 File Gateway puts objects into. The default value is `private`. |
@@ -474,7 +476,7 @@ Request (`UpdateSMBFileShareInput`):
 | `FileShareARN` | string | yes | length 50..500 | The Amazon Resource Name (ARN) of the SMB file share that you want to update. |
 | `EncryptionType` | [EncryptionType](shapes-1.md#encryptiontype) | no |  | A value that specifies the type of server-side encryption that the file share will use for the data that it stores in Amazon S3.<br>Note:<br>We recommend using `EncryptionType` instead of `KMSEncrypted` to set the file share encryption method. You do not need to provide values for both parameters.<br>If values for both parameters exist in the same request, then the specified encryption methods must not conflict. For example, if `EncryptionType` is `SseS3`, then `KMSEncrypted` must be `false`. If `EncryptionType` is `SseKms` or `DsseKms`, then `KMSEncrypted` must be `true`. |
 | `KMSEncrypted` | boolean | no | deprecated: KMSEncrypted is deprecated, use EncryptionType instead. | Optional. Set to `true` to use Amazon S3 server-side encryption with your own KMS key (SSE-KMS), or `false` to use a key managed by Amazon S3 (SSE-S3). To use dual-layer encryption (DSSE-KMS), set the `EncryptionType` parameter instead.<br>Note:<br>We recommend using `EncryptionType` instead of `KMSEncrypted` to set the file share encryption method. You do not need to provide values for both parameters.<br>If values for both parameters exist in the same request, then the specified encryption methods must not conflict. For example, if `EncryptionType` is `SseS3`, then `KMSEncrypted` must be `false`. If `EncryptionType` is `SseKms` or `DsseKms`, then `KMSEncrypted` must be `true`.<br>Valid Values: `true` \| `false` |
-| `KMSKey` | string | no | length 7..2048; pattern `^(^arn:(aws(\|-cn\|-us-gov\|-iso[A-Za-z0-9_-]*\|-eusc)):kms:([a-zA-Z0-9-]+):([0-9]+):(key\|alias)/(\S+)$)\|(^alias/(\S+)$)$` | Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value must be set if `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or `DsseKms`. |
+| `KMSKey` | string | no | length 7..2048; pattern `^(^arn:(aws(\|-cn\|-us-gov\|-iso[A-Za-z0-9_-]*\|-eusc)):kms:([a-zA-Z0-9-]+):([0-9]+):(key\|alias)/(\S+)$)\|(^alias/(\S+)$)$` | Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value must be set if `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or `DsseKms`. |
 | `DefaultStorageClass` | string | no | length 5..50 | The default storage class for objects put into an Amazon S3 bucket by the S3 File Gateway. The default value is `S3_STANDARD`. Optional.<br>Valid Values: `S3_STANDARD` \| `S3_INTELLIGENT_TIERING` \| `S3_STANDARD_IA` \| `S3_ONEZONE_IA` |
 | `ObjectACL` | [ObjectACL](shapes-1.md#objectacl) | no |  | A value that sets the access control list (ACL) permission for objects in the S3 bucket that a S3 File Gateway puts objects into. The default value is `private`. |
 | `ReadOnly` | boolean | no |  | A value that sets the write status of a file share. Set this value to `true` to set write status to read-only, otherwise set to `false`.<br>Valid Values: `true` \| `false` |
@@ -522,6 +524,63 @@ Response (`UpdateSMBFileShareVisibilityOutput`):
 | `GatewayARN` | string | length 50..500 |  |
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
+
+### `UpdateSMBLdapsSettings`
+
+- Sets the transport that an Amazon S3 file gateway uses to communicate with your Active Directory domain controllers, and optionally sets the certificate authority (CA) certificates that the gateway trusts for LDAPS. With `LDAPS`, the gateway sends LDAP traffic to the domain controller over TCP port 636 and no longer needs port 389. It checks that each domain controller's certificate chains to a CA certificate in the bundle and contains the domain controller's fully qualified domain name (FQDN). It doesn't check whether a certificate has been revoked. To stop trusting a CA, replace the bundle with one that doesn't contain it. This action is only supported for Amazon S3 file gateways.<br>You can call this operation before or after the gateway joins the domain. If your network blocks port 389, set `LDAPS` before you join the gateway to the domain. A join over LDAP needs port 389. Applying a change doesn't require you to join the gateway to the domain again.<br>On a joined gateway, setting `LDAPS` or switching from `LDAPS` to `LDAP` briefly restarts the gateway service that looks up Active Directory users and groups. Existing SMB connections stay open.<br>`UpdateSMBLdapsSettings` doesn't test the connection to your domain controllers. If the bundle doesn't contain the CA that issued their certificates, the call succeeds, but the gateway can't look up Active Directory users and groups over LDAPS, and a later `JoinDomain` fails.<br>The CA certificate bundle is replace-only. If you specify `LdapsCaCertificateBundle`, it replaces the bundle that the gateway stores. If you omit it, the gateway keeps the stored bundle. Switching the transport to `LDAP` keeps the stored bundle, so you can switch back to `LDAPS` later without supplying it again. The gateway reuses the stored bundle as it is and doesn't check whether its certificates have expired. To rotate CA certificates, first specify a bundle that contains both the old and the new CA certificates. After all your domain controllers use certificates from the new CA, specify a bundle that contains only the new CA certificates.<br>Note:<br>Supply the certificates of the root CA and of every intermediate CA that issued your domain controllers' certificates, not a domain controller's own certificate. If a domain controller uses a self-signed certificate, supply that certificate. If your domain controller certificates were issued by AWS Private CA, use the `Certificate` value and, if it is present, the `CertificateChain` value that the `GetCertificateAuthorityCertificate` operation returns. Don't use a domain controller certificate that `GetCertificate` returns. LDAPS stops working when that certificate is renewed.<br>This operation can return the following `errorCode` values in a StorageGatewayError:<br>- `LdapsCertificateInvalid`: The bundle isn't in PEM format, contains no certificate or more than 10 certificates, contains a certificate that can't be parsed, or contains a private key or another block that isn't a certificate. Nothing is changed.<br>- `LdapsCertificateExpired`: At least one certificate in the bundle has expired. Nothing is changed.<br>- `LdapsCertificateNotFound`: You specified `LDAPS`, but the request has no bundle and the gateway has none stored. Nothing is changed.<br>- `OutdatedGateway` or `NotSupported`: The gateway software version doesn't support LDAPS. Update the gateway software. Nothing is changed.<br>If the call fails with an `InternalServerError`, the change might be partly applied. Call `UpdateSMBLdapsSettings` again with the same parameters.<br>Note:<br>For information about the network ports that LDAPS requires, see [Use LDAPS with Active Directory](https://docs.aws.amazon.com/filegateway/latest/files3/smb-ldaps.html) in the Amazon S3 File Gateway User Guide.
+- HTTP: `POST /` with `X-Amz-Target: StorageGateway_20130630.UpdateSMBLdapsSettings`
+- CLI: `aws storagegateway update-smb-ldaps-settings`
+- boto3: `update_smb_ldaps_settings` (client `storagegateway`)
+- IAM actions: `storagegateway:UpdateSMBLdapsSettings`
+
+Request (`UpdateSMBLdapsSettingsInput`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `GatewayARN` | string | yes | length 50..500 | The Amazon Resource Name (ARN) of the gateway. Use the ListGateways operation to return a list of gateways for your account and Amazon Web Services Region. |
+| `Transport` | [LdapTransport](shapes-1.md#ldaptransport) | yes |  | The transport that the gateway uses to communicate with your Active Directory domain controllers. This parameter has no default, so specify it in every call, including a call that only replaces the bundle.<br>Valid values:<br>- `LDAP`: The gateway uses LDAP on TCP and UDP port 389.<br>- `LDAPS`: The gateway uses LDAP over TLS on TCP port 636 and validates the domain controller certificate against the CA certificates in the stored bundle and the domain controller's FQDN. A bundle must be included in the request or already stored on the gateway. |
+| `LdapsCaCertificateBundle` | string | no | length 1..32768; sensitive | The CA certificates that the gateway trusts when it connects to your domain controllers over LDAPS. If you omit this parameter, the gateway keeps the bundle that it stores. Specify 1 to 10 X.509 certificates in one string of up to 32,768 characters, each as its own PEM certificate block starting on a new line. If the certificate bundle has more than 10 certificates, the request fails with `LdapsCertificateInvalid`.<br>If you specify this parameter, it replaces the stored bundle. If you specify it with `LDAP`, the gateway validates and stores it for a later switch to `LDAPS`. You can't delete a stored bundle. The gateway ignores it while the transport is `LDAP`.<br>Specify CA certificates, not a domain controller's own certificate, unless the domain controller uses a self-signed certificate. Don't include a private key. |
+
+Response (`UpdateSMBLdapsSettingsOutput`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `GatewayARN` | string | length 50..500 | The Amazon Resource Name (ARN) of the gateway that you updated. |
+
+Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
+
+Example from the model (`smithy.api#examples` of `UpdateSMBLdapsSettings`, lines 12484-12494 of the model file, verbatim): To switch a gateway back to LDAP
+
+```json
+          {
+            "title": "To switch a gateway back to LDAP",
+            "documentation": "Sets an Amazon S3 File Gateway to use LDAP to communicate with Active Directory. The request omits LdapsCaCertificateBundle, so the gateway keeps its stored CA certificate bundle. You can switch the gateway back to LDAPS later without supplying the bundle again. When it switches back, the gateway reuses the stored bundle as it is and doesn't check whether its certificates have expired.",
+            "input": {
+              "GatewayARN": "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B",
+              "Transport": "LDAP"
+            },
+            "output": {
+              "GatewayARN": "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B"
+            }
+          },
+```
+
+Example from the model (`smithy.api#examples` of `UpdateSMBLdapsSettings`, lines 12495-12506 of the model file, verbatim): To switch a gateway to LDAPS with a CA certificate bundle
+
+```json
+          {
+            "title": "To switch a gateway to LDAPS with a CA certificate bundle",
+            "documentation": "Sets an Amazon S3 File Gateway to use LDAPS to communicate with Active Directory. The gateway stores the root CA and intermediate CA certificates as its CA certificate bundle and replaces any stored bundle. Each placeholder in the bundle value stands for one whole PEM-encoded certificate.",
+            "input": {
+              "GatewayARN": "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B",
+              "Transport": "LDAPS",
+              "LdapsCaCertificateBundle": "<PEM-encoded root CA certificate><PEM-encoded intermediate CA certificate>"
+            },
+            "output": {
+              "GatewayARN": "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B"
+            }
+          }
+```
 
 ### `UpdateSMBLocalGroups`
 
@@ -595,7 +654,7 @@ Response (`UpdateSnapshotScheduleOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `UpdateSnapshotSchedule`, lines 12439-12451 of the model file, verbatim): To update a volume snapshot schedule
+Example from the model (`smithy.api#examples` of `UpdateSnapshotSchedule`, lines 12675-12687 of the model file, verbatim): To update a volume snapshot schedule
 
 ```json
           {
@@ -636,7 +695,7 @@ Response (`UpdateVTLDeviceTypeOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `UpdateVTLDeviceType`, lines 12531-12541 of the model file, verbatim): To update a VTL device type
+Example from the model (`smithy.api#examples` of `UpdateVTLDeviceType`, lines 12767-12777 of the model file, verbatim): To update a VTL device type
 
 ```json
           {
@@ -655,13 +714,13 @@ Example from the model (`smithy.api#examples` of `UpdateVTLDeviceType`, lines 12
 ## Notes
 
 - Availability: the model description of the service `StorageGateway_20130630` says "Amazon FSx File Gateway is no longer available to new customers. Existing customers of FSx File Gateway can continue to use the service normally. For capabilities similar to FSx File Gateway, visit [this blog post](https://aws.amazon.com/blogs/storage/switch-your-file-share-access-from-amazon-fsx-file-gateway-to-amazon-fsx-for-windows-file-server/).".
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: input members of the operation `UpdateNFSFileShare`: `KMSEncrypted` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "KMSEncrypted is deprecated, use EncryptionType instead.").
 - Deprecated: input members of the operation `UpdateSMBFileShare`: `KMSEncrypted` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "KMSEncrypted is deprecated, use EncryptionType instead.").
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_storagegateway.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/storagegateway/2013-06-30/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_storagegateway.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/storagegateway/2013-06-30/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/storagegateway/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/storagegateway/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

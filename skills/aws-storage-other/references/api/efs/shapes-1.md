@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/efs/service/2015-02-01/efs-2015-02-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/efs/service/2015-02-01/efs-2015-02-01.json
 ---
 
 # Amazon Elastic File System data types (efs)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `efs`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/efs/service/2015-02-01/efs-2015-02-01.json#L5671-L5681 (shape `TransitionToPrimaryStorageClassRules`, lines 5671-5681 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/efs/service/2015-02-01/efs-2015-02-01.json#L5671-L5681 (shape `TransitionToPrimaryStorageClassRules`, lines 5671-5681 of the model file, verbatim):
 
 ```json
     "com.amazonaws.efs#TransitionToPrimaryStorageClassRules": {
@@ -200,7 +200,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `NumberOfMountTargets` | integer | yes | range 0..; model default `0` | The current number of mount targets that the file system has. For more information, see CreateMountTarget. |
 | `SizeInBytes` | [FileSystemSize](shapes-1.md#filesystemsize) | yes |  | The latest known metered size (in bytes) of data stored in the file system, in its `Value` field, and the time at which that size was determined in its `Timestamp` field. The `Timestamp` value is the integer number of seconds since 1970-01-01T00:00:00Z. The `SizeInBytes` value doesn't represent the size of a consistent snapshot of the file system, but it is eventually consistent when there are no writes to the file system. That is, `SizeInBytes` represents actual size only if the file system is not modified for a period longer than a couple of hours. Otherwise, the value is not the exact size that the file system was at any point in time. |
 | `PerformanceMode` | [PerformanceMode](shapes-1.md#performancemode) | yes |  | The performance mode of the file system. |
-| `Encrypted` | boolean | no |  | Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS encrypts all new file systems. |
+| `Encrypted` | boolean | no |  | Specifies whether the file system is encrypted. Starting in December 2026, Amazon EFS encrypts all new file systems. |
 | `KmsKeyId` | string | no | length 0..2048; pattern `^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\|mrk-[0-9a-f]{32}\|alias/[a-zA-Z0-9/_-]+\|(arn:aws[-a-z]*:kms:[a-z0-9-]+:\d{12}:((key/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\|(key/mrk-[0-9a-f]{32})\|(alias/[a-zA-Z0-9/_-]+))))$` | The ID of an KMS key used to protect the encrypted file system. |
 | `ThroughputMode` | [ThroughputMode](shapes-1.md#throughputmode) | no |  | Displays the file system's throughput mode. For more information, see [Throughput modes](https://docs.aws.amazon.com/efs/latest/ug/performance.html#throughput-modes) in the Amazon EFS User Guide. |
 | `ProvisionedThroughputInMibps` | double | no | range 1.0.. | The amount of provisioned throughput, measured in MiBps, for the file system. Valid for file systems using `ThroughputMode` set to `provisioned`. |
@@ -720,7 +720,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/efs/service/2015-02-01/efs-2015-02-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/efs/service/2015-02-01/efs-2015-02-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

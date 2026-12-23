@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/efs/service/2015-02-01/efs-2015-02-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/efs/service/2015-02-01/efs-2015-02-01.json
 ---
 
 # Amazon Elastic File System operations (efs)
@@ -59,7 +59,7 @@ Request (`CreateFileSystemRequest`):
 |---|---|---|---|---|---|
 | `CreationToken` | string | body | yes | length 1..64; pattern `^.+$` | A string of up to 64 ASCII characters. Amazon EFS uses this to ensure idempotent creation. |
 | `PerformanceMode` | [PerformanceMode](shapes-1.md#performancemode) | body | no |  | The performance mode of the file system. We recommend `generalPurpose` performance mode for all file systems. File systems using the `maxIO` performance mode can scale to higher levels of aggregate throughput and operations per second with a tradeoff of slightly higher latencies for most file operations. The performance mode can't be changed after the file system has been created. The `maxIO` mode is not supported on One Zone file systems.<br>Important:<br>Due to the higher per-operation latencies with Max I/O, we recommend using General Purpose performance mode for all file systems.<br>Default is `generalPurpose`. |
-| `Encrypted` | boolean | body | no |  | Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS encrypts all new file systems. The file system is encrypted even if you set this value to `false`. When creating a file system, you can specify an existing Key Management Service key (KMS key). If you don't specify a KMS key, then the default KMS key for Amazon EFS, `/aws/elasticfilesystem`, protects the file system. |
+| `Encrypted` | boolean | body | no |  | Specifies whether the file system is encrypted. Starting in December 2026, Amazon EFS encrypts all new file systems. The file system is encrypted even if you set this value to `false`. When creating a file system, you can specify an existing Key Management Service key (KMS key). If you don't specify a KMS key, then the default KMS key for Amazon EFS, `/aws/elasticfilesystem`, protects the file system. |
 | `KmsKeyId` | string | body | no | length 0..2048; pattern `^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\|mrk-[0-9a-f]{32}\|alias/[a-zA-Z0-9/_-]+\|(arn:aws[-a-z]*:kms:[a-z0-9-]+:\d{12}:((key/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\|(key/mrk-[0-9a-f]{32})\|(alias/[a-zA-Z0-9/_-]+))))$` | The ID of the KMS key that you want to use to protect the encrypted file system. This parameter is required only if you want to use a non-default KMS key. If this parameter is not specified, the default KMS key for Amazon EFS is used. You can specify a KMS key ID using the following formats:<br>- Key ID - A unique identifier of the key, for example `1234abcd-12ab-34cd-56ef-1234567890ab`.<br>- ARN - An Amazon Resource Name (ARN) for the key, for example `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`.<br>- Key alias - A previously created display name for a key, for example `alias/projectKey1`.<br>- Key alias ARN - An ARN for a key alias, for example `arn:aws:kms:us-west-2:444455556666:alias/projectKey1`.<br>Important:<br>EFS accepts only symmetric KMS keys. You cannot use asymmetric KMS keys with Amazon EFS file systems. |
 | `ThroughputMode` | [ThroughputMode](shapes-1.md#throughputmode) | body | no |  | Specifies the throughput mode for the file system. The mode can be `bursting`, `provisioned`, or `elastic`. If you set `ThroughputMode` to `provisioned`, you must also set a value for `ProvisionedThroughputInMibps`. After you create the file system, you can decrease your file system's Provisioned throughput or change between the throughput modes, with certain time restrictions. For more information, see [Specifying throughput with provisioned mode](https://docs.aws.amazon.com/efs/latest/ug/performance.html#provisioned-throughput) in the Amazon EFS User Guide.<br>Default is `bursting`. |
 | `ProvisionedThroughputInMibps` | double | body | no | range 1.0.. | The throughput, measured in mebibytes per second (MiBps), that you want to provision for a file system that you're creating. Required if `ThroughputMode` is set to `provisioned`. Valid values are 1-3414 MiBps, with the upper limit depending on Region. To increase this limit, contact Amazon Web Services Support. For more information, see [Amazon EFS quotas that you can increase](https://docs.aws.amazon.com/efs/latest/ug/limits.html#soft-limits) in the Amazon EFS User Guide. |
@@ -81,7 +81,7 @@ Response (`FileSystemDescription`):
 | `NumberOfMountTargets` | integer | body | range 0..; model default `0` | The current number of mount targets that the file system has. For more information, see CreateMountTarget. |
 | `SizeInBytes` | [FileSystemSize](shapes-1.md#filesystemsize) | body |  | The latest known metered size (in bytes) of data stored in the file system, in its `Value` field, and the time at which that size was determined in its `Timestamp` field. The `Timestamp` value is the integer number of seconds since 1970-01-01T00:00:00Z. The `SizeInBytes` value doesn't represent the size of a consistent snapshot of the file system, but it is eventually consistent when there are no writes to the file system. That is, `SizeInBytes` represents actual size only if the file system is not modified for a period longer than a couple of hours. Otherwise, the value is not the exact size that the file system was at any point in time. |
 | `PerformanceMode` | [PerformanceMode](shapes-1.md#performancemode) | body |  | The performance mode of the file system. |
-| `Encrypted` | boolean | body |  | Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS encrypts all new file systems. |
+| `Encrypted` | boolean | body |  | Specifies whether the file system is encrypted. Starting in December 2026, Amazon EFS encrypts all new file systems. |
 | `KmsKeyId` | string | body | length 0..2048; pattern `^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\|mrk-[0-9a-f]{32}\|alias/[a-zA-Z0-9/_-]+\|(arn:aws[-a-z]*:kms:[a-z0-9-]+:\d{12}:((key/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\|(key/mrk-[0-9a-f]{32})\|(alias/[a-zA-Z0-9/_-]+))))$` | The ID of an KMS key used to protect the encrypted file system. |
 | `ThroughputMode` | [ThroughputMode](shapes-1.md#throughputmode) | body |  | Displays the file system's throughput mode. For more information, see [Throughput modes](https://docs.aws.amazon.com/efs/latest/ug/performance.html#throughput-modes) in the Amazon EFS User Guide. |
 | `ProvisionedThroughputInMibps` | double | body | range 1.0.. | The amount of provisioned throughput, measured in MiBps, for the file system. Valid for file systems using `ThroughputMode` set to `provisioned`. |
@@ -98,7 +98,7 @@ Errors: [`BadRequest`](shapes-1.md#badrequest), [`FileSystemAlreadyExists`](shap
 - HTTP: `POST /2015-02-01/file-systems/{FileSystemId}/mount-sessions` (success 200)
 - CLI: `aws efs create-mount-session`
 - boto3: `create_mount_session` (client `efs`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `elasticfilesystem:ClientMount`, `elasticfilesystem:CreateMountSession`
 
 Request (`CreateMountSessionRequest`):
 
@@ -213,7 +213,7 @@ Errors: [`BadRequest`](shapes-1.md#badrequest), [`ConflictException`](shapes-1.m
 - Deprecated: Use TagResource.
 - Note:<br>DEPRECATED - `CreateTags` is deprecated and not maintained. To create tags for EFS resources, use the API action.<br>Creates or overwrites tags associated with a file system. Each tag is a key-value pair. If a tag key specified in the request already exists on the file system, this operation overwrites its value with the value provided in the request. If you add the `Name` tag to your file system, Amazon EFS returns it in the response to the DescribeFileSystems operation.<br>This operation requires permission for the `elasticfilesystem:CreateTags` action.
 - HTTP: `POST /2015-02-01/create-tags/{FileSystemId}` (success 204)
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `create_tags` (client `efs`)
 - IAM actions: `elasticfilesystem:CreateTags`
 
@@ -367,7 +367,7 @@ Errors: [`BadRequest`](shapes-1.md#badrequest), [`FileSystemNotFound`](shapes-1.
 - Deprecated: Use UntagResource.
 - Note:<br>DEPRECATED - `DeleteTags` is deprecated and not maintained. To remove tags from EFS resources, use the API action.<br>Deletes the specified tags from a file system. If the `DeleteTags` request includes a tag key that doesn't exist, Amazon EFS ignores it and doesn't cause an error. For more information about tags and related restrictions, see [Tag restrictions](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) in the Billing and Cost Management User Guide.<br>This operation requires permissions for the `elasticfilesystem:DeleteTags` action.
 - HTTP: `POST /2015-02-01/delete-tags/{FileSystemId}` (success 204)
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `delete_tags` (client `efs`)
 - IAM actions: `elasticfilesystem:DeleteTags`
 
@@ -687,7 +687,7 @@ Errors: [`BadRequest`](shapes-1.md#badrequest), [`FileSystemNotFound`](shapes-1.
 - Deprecated: Use ListTagsForResource.
 - Note:<br>DEPRECATED - The `DescribeTags` action is deprecated and not maintained. To view tags associated with EFS resources, use the `ListTagsForResource` API action.<br>Returns the tags associated with a file system. The order of tags returned in the response of one `DescribeTags` call and the order of tags returned across the responses of a multiple-call iteration (when using pagination) is unspecified.<br>This operation requires permissions for the `elasticfilesystem:DescribeTags` action.
 - HTTP: `GET /2015-02-01/tags/{FileSystemId}` (success 200)
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `describe_tags` (client `efs`)
 - IAM actions: `elasticfilesystem:DescribeTags`
 - Paginated: inputToken `Marker`, outputToken `NextMarker`, items `Tags`, pageSize `MaxItems`
@@ -977,7 +977,7 @@ Response (`FileSystemDescription`):
 | `NumberOfMountTargets` | integer | body | range 0..; model default `0` | The current number of mount targets that the file system has. For more information, see CreateMountTarget. |
 | `SizeInBytes` | [FileSystemSize](shapes-1.md#filesystemsize) | body |  | The latest known metered size (in bytes) of data stored in the file system, in its `Value` field, and the time at which that size was determined in its `Timestamp` field. The `Timestamp` value is the integer number of seconds since 1970-01-01T00:00:00Z. The `SizeInBytes` value doesn't represent the size of a consistent snapshot of the file system, but it is eventually consistent when there are no writes to the file system. That is, `SizeInBytes` represents actual size only if the file system is not modified for a period longer than a couple of hours. Otherwise, the value is not the exact size that the file system was at any point in time. |
 | `PerformanceMode` | [PerformanceMode](shapes-1.md#performancemode) | body |  | The performance mode of the file system. |
-| `Encrypted` | boolean | body |  | Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS encrypts all new file systems. |
+| `Encrypted` | boolean | body |  | Specifies whether the file system is encrypted. Starting in December 2026, Amazon EFS encrypts all new file systems. |
 | `KmsKeyId` | string | body | length 0..2048; pattern `^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\|mrk-[0-9a-f]{32}\|alias/[a-zA-Z0-9/_-]+\|(arn:aws[-a-z]*:kms:[a-z0-9-]+:\d{12}:((key/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\|(key/mrk-[0-9a-f]{32})\|(alias/[a-zA-Z0-9/_-]+))))$` | The ID of an KMS key used to protect the encrypted file system. |
 | `ThroughputMode` | [ThroughputMode](shapes-1.md#throughputmode) | body |  | Displays the file system's throughput mode. For more information, see [Throughput modes](https://docs.aws.amazon.com/efs/latest/ug/performance.html#throughput-modes) in the Amazon EFS User Guide. |
 | `ProvisionedThroughputInMibps` | double | body | range 1.0.. | The amount of provisioned throughput, measured in MiBps, for the file system. Valid for file systems using `ThroughputMode` set to `provisioned`. |
@@ -1014,14 +1014,14 @@ Errors: [`BadRequest`](shapes-1.md#badrequest), [`FileSystemNotFound`](shapes-1.
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/efs/service/2015-02-01/efs-2015-02-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/efs/service/2015-02-01/efs-2015-02-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the operation `CreateTags` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use TagResource.").
 - Deprecated: the operation `DeleteTags` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use UntagResource.").
 - Deprecated: the operation `DescribeTags` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use ListTagsForResource.").
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_efs.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/efs/2015-02-01/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 1 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"); lists 3 action(s) under another IAM prefix related to this service (name not shown), which the documentation does not list yet. The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/efs/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_efs.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/efs/2015-02-01/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/efs/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

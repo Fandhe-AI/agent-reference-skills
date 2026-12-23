@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/backup-external/service/2026-01-01/backup-external-2026-01-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/backup-external/service/2026-01-01/backup-external-2026-01-01.json
 ---
 
 # AWS Backup External operations (backup-external)
@@ -22,7 +22,7 @@ POST /appliances/appliance/{ApplianceArn}/node/{NodeArn}/associate-disk HTTP/1.1
 - HTTP: `POST /appliances/appliance/{ApplianceArn}/node/{NodeArn}/associate-disk` (success 201)
 - CLI: `aws backup-external associate-disk`
 - boto3: `associate_disk` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:AssociateDisk`
 
 Request (`AssociateDiskInput`):
 
@@ -43,7 +43,7 @@ Response (`AssociateDiskOutput`):
 - HTTP: `POST /appliances/appliance` (success 201)
 - CLI: `aws backup-external create-appliance`
 - boto3: `create_appliance` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:CreateAppliance`, `backup-external:TagResource`, `iam:PassRole`
 - Idempotent
 
 Request (`CreateApplianceInput`):
@@ -77,7 +77,7 @@ Errors: [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexcept
 - HTTP: `POST /resources/providers` (success 201)
 - CLI: `aws backup-external create-resource-provider`
 - boto3: `create_resource_provider` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:CreateResourceProvider`, `backup-external:TagResource`
 - Idempotent
 
 Request (`CreateResourceProviderInput`):
@@ -110,7 +110,7 @@ Errors: [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexcept
 - HTTP: `DELETE /appliances/appliance/{ApplianceArn}` (success 200)
 - CLI: `aws backup-external delete-appliance`
 - boto3: `delete_appliance` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:DeleteAppliance`
 - Idempotent
 
 Request (`DeleteApplianceInput`):
@@ -133,7 +133,7 @@ Response (`DeleteApplianceOutput`):
 - HTTP: `DELETE /appliances/appliance/{ApplianceArn}/node/{NodeArn}` (success 200)
 - CLI: `aws backup-external delete-node`
 - boto3: `delete_node` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:DeleteNode`
 - Idempotent
 
 Request (`DeleteNodeInput`):
@@ -157,7 +157,7 @@ Response (`DeleteNodeOutput`):
 - HTTP: `DELETE /resources/providers/{Arn}` (success 200)
 - CLI: `aws backup-external delete-resource-provider`
 - boto3: `delete_resource_provider` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:DeleteResourceProvider`
 - Idempotent
 
 Request (`DeleteResourceProviderInput`):
@@ -176,7 +176,7 @@ Response (`DeleteResourceProviderOutput`):
 - HTTP: `DELETE /resources/targets/{Arn}` (success 200)
 - CLI: `aws backup-external delete-resource-target`
 - boto3: `delete_resource_target` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:DeleteResourceTarget`
 - Idempotent
 
 Request (`DeleteResourceTargetInput`):
@@ -195,7 +195,7 @@ Response (`DeleteResourceTargetOutput`):
 - HTTP: `GET /appliances/activation-credentials/{ApplianceArn}` (success 200)
 - CLI: `aws backup-external get-activation-credentials`
 - boto3: `get_activation_credentials` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:GetActivationCredentials`
 - Read-only
 
 Request (`GetActivationCredentialsInput`):
@@ -219,7 +219,7 @@ Response (`GetActivationCredentialsOutput`):
 - HTTP: `GET /appliances/appliance/{ApplianceArn}/agent` (success 200)
 - CLI: `aws backup-external get-agent-download`
 - boto3: `get_agent_download` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:GetAgentDownload`
 - Read-only
 
 Request (`GetAgentDownloadInput`):
@@ -244,7 +244,7 @@ Response (`GetAgentDownloadOutput`):
 - HTTP: `GET /appliances/appliance/{ApplianceArn}/agent-upgrade-settings` (success 200)
 - CLI: `aws backup-external get-agent-upgrade-settings`
 - boto3: `get_agent_upgrade_settings` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:GetAgentUpgradeSettings`
 - Read-only
 
 Request (`GetAgentUpgradeSettingsInput`):
@@ -267,7 +267,7 @@ Response (`GetAgentUpgradeSettingsOutput`):
 - HTTP: `GET /appliances/appliance/{ApplianceArn}` (success 200)
 - CLI: `aws backup-external get-appliance`
 - boto3: `get_appliance` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:GetAppliance`
 - Read-only
 
 Request (`GetApplianceInput`):
@@ -302,7 +302,7 @@ Response (`GetApplianceOutput`):
 - HTTP: `POST /appliances/sizing-recommendation` (success 200)
 - CLI: `aws backup-external get-appliance-sizing-recommendation`
 - boto3: `get_appliance_sizing_recommendation` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:GetApplianceSizingRecommendation`
 - Read-only
 
 Request (`GetApplianceSizingRecommendationInput`):
@@ -326,7 +326,7 @@ Response (`GetApplianceSizingRecommendationOutput`):
 - HTTP: `GET /appliances/appliance/{ApplianceArn}/node/{NodeArn}` (success 200)
 - CLI: `aws backup-external get-node`
 - boto3: `get_node` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:GetNode`
 - Read-only
 
 Request (`GetNodeInput`):
@@ -358,7 +358,7 @@ Response (`GetNodeOutput`):
 - HTTP: `GET /resources/providers/{Arn}` (success 200)
 - CLI: `aws backup-external get-resource-provider`
 - boto3: `get_resource_provider` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:GetResourceProvider`
 - Read-only
 
 Request (`GetResourceProviderInput`):
@@ -400,7 +400,7 @@ Response (`GetResourceProviderOutput`):
 - HTTP: `GET /resources/targets/{Arn}` (success 200)
 - CLI: `aws backup-external get-resource-target`
 - boto3: `get_resource_target` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:GetResourceTarget`
 - Read-only
 
 Request (`GetResourceTargetInput`):
@@ -435,7 +435,7 @@ Response (`GetResourceTargetOutput`):
 - HTTP: `GET /appliances/appliance` (success 200)
 - CLI: `aws backup-external list-appliances`
 - boto3: `list_appliances` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:ListAppliances`
 - Paginated: inputToken `NextToken`, outputToken `NextToken`, pageSize `MaxResults`, items `Appliances`
 - Read-only
 
@@ -459,7 +459,7 @@ Response (`ListAppliancesOutput`):
 - HTTP: `GET /appliances/appliance/{ApplianceArn}/node/{NodeArn}/disks` (success 200)
 - CLI: `aws backup-external list-disks`
 - boto3: `list_disks` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:ListDisks`
 - Paginated: inputToken `NextToken`, outputToken `NextToken`, pageSize `MaxResults`, items `Disks`
 - Read-only
 
@@ -485,7 +485,7 @@ Response (`ListDisksOutput`):
 - HTTP: `GET /appliances/appliance/{ApplianceArn}/nodes` (success 200)
 - CLI: `aws backup-external list-nodes`
 - boto3: `list_nodes` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:ListNodes`
 - Paginated: inputToken `NextToken`, outputToken `NextToken`, pageSize `MaxResults`, items `Nodes`
 - Read-only
 
@@ -510,7 +510,7 @@ Response (`ListNodesOutput`):
 - HTTP: `GET /resources/providers` (success 200)
 - CLI: `aws backup-external list-resource-providers`
 - boto3: `list_resource_providers` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:ListResourceProviders`
 - Paginated: inputToken `NextToken`, outputToken `NextToken`, pageSize `MaxResults`, items `Items`
 - Read-only
 
@@ -536,7 +536,7 @@ Response (`ListResourceProvidersOutput`):
 - HTTP: `GET /resources/targets` (success 200)
 - CLI: `aws backup-external list-resource-targets`
 - boto3: `list_resource_targets` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:ListResourceTargets`
 - Paginated: inputToken `NextToken`, outputToken `NextToken`, pageSize `MaxResults`, items `Items`
 - Read-only
 
@@ -562,7 +562,7 @@ Response (`ListResourceTargetsOutput`):
 - HTTP: `GET /tags/{ResourceArn}` (success 200)
 - CLI: `aws backup-external list-tags`
 - boto3: `list_tags` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:ListTags`
 - Read-only
 
 Request (`ListTagsInput`):
@@ -583,7 +583,7 @@ Response (`ListTagsOutput`):
 - HTTP: `PUT /appliances/appliance/{ApplianceArn}/agent-upgrade-settings` (success 200)
 - CLI: `aws backup-external put-agent-upgrade-settings`
 - boto3: `put_agent_upgrade_settings` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:PutAgentUpgradeSettings`
 - Idempotent
 
 Request (`PutAgentUpgradeSettingsInput`):
@@ -605,7 +605,7 @@ Response (`PutAgentUpgradeSettingsOutput`):
 - HTTP: `PUT /resources/providers/{Arn}/agent-upgrade` (success 200)
 - CLI: `aws backup-external start-resource-provider-agent-upgrade`
 - boto3: `start_resource_provider_agent_upgrade` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:StartResourceProviderAgentUpgrade`
 - Idempotent
 
 Request (`StartResourceProviderAgentUpgradeInput`):
@@ -626,7 +626,7 @@ Response (`StartResourceProviderAgentUpgradeOutput`):
 - HTTP: `PUT /resources/providers/{Arn}/migrate` (success 200)
 - CLI: `aws backup-external start-resource-provider-migration`
 - boto3: `start_resource_provider_migration` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:StartResourceProviderMigration`
 - Idempotent
 
 Request (`StartResourceProviderMigrationInput`):
@@ -648,7 +648,7 @@ Response (`StartResourceProviderMigrationOutput`):
 - HTTP: `PUT /resources/providers/{Arn}/sync` (success 200)
 - CLI: `aws backup-external start-resource-provider-sync`
 - boto3: `start_resource_provider_sync` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:StartResourceProviderSync`
 - Idempotent
 
 Request (`StartResourceProviderSyncInput`):
@@ -669,7 +669,7 @@ Response (`StartResourceProviderSyncOutput`):
 - HTTP: `POST /tags/{ResourceArn}/add` (success 200)
 - CLI: `aws backup-external tag-resource`
 - boto3: `tag_resource` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:TagResource`
 - Idempotent
 
 Request (`TagResourceInput`):
@@ -691,7 +691,7 @@ Errors: [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexcept
 - HTTP: `POST /tags/{ResourceArn}/remove` (success 200)
 - CLI: `aws backup-external untag-resource`
 - boto3: `untag_resource` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:UntagResource`
 - Idempotent
 
 Request (`UntagResourceInput`):
@@ -711,7 +711,7 @@ Response (`UntagResourceOutput`):
 - HTTP: `PATCH /appliances/appliance/{ApplianceArn}` (success 200)
 - CLI: `aws backup-external update-appliance`
 - boto3: `update_appliance` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:UpdateAppliance`, `iam:PassRole`
 - Idempotent
 
 Request (`UpdateApplianceInput`):
@@ -739,7 +739,7 @@ Response (`UpdateApplianceOutput`):
 - HTTP: `PATCH /resources/providers/{Arn}` (success 200)
 - CLI: `aws backup-external update-resource-provider`
 - boto3: `update_resource_provider` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:TagResource`, `backup-external:UpdateResourceProvider`
 - Idempotent
 
 Request (`UpdateResourceProviderInput`):
@@ -765,7 +765,7 @@ Response (`UpdateResourceProviderOutput`):
 - HTTP: `PATCH /resources/targets/{Arn}` (success 200)
 - CLI: `aws backup-external update-resource-target`
 - boto3: `update_resource_target` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:UpdateResourceTarget`
 - Idempotent
 
 Request (`UpdateResourceTargetInput`):
@@ -787,7 +787,7 @@ Response (`UpdateResourceTargetOutput`):
 - HTTP: `POST /appliances/node/verify-nodes` (success 200)
 - CLI: `aws backup-external verify-nodes`
 - boto3: `verify_nodes` (client `backup-external`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `backup-external:VerifyNodes`
 
 Request (`VerifyNodesInput`):
 
@@ -804,11 +804,11 @@ Response (`VerifyNodesOutput`):
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/backup-external/service/2026-01-01/backup-external-2026-01-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html (no section maps operations of this service) (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/backup-external/2026-01-01/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 23 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"); lists 35 action(s) for the IAM prefix `backup-external`, which the documentation does not list yet. The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/backup-external/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/backup-external/service/2026-01-01/backup-external-2026-01-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_backup-external.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/backup-external/2026-01-01/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/backup-external/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
