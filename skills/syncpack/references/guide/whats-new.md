@@ -2,7 +2,31 @@
 
 Source: https://syncpack.dev/guide/whats-new/
 
-Summary of notable features added in recent Syncpack releases. Applies to syncpack 15.5.0 (the official page is a high-level summary of API and documentation changes since v15.0.0; the 15.3.4 to 15.5.0 entries below also draw on CHANGELOG.md at tag `15.5.0`).
+Summary of notable features added in recent Syncpack releases. Applies to syncpack 15.6.0 (the official page is a high-level summary of API and documentation changes since v15.0.0; the 15.3.4 to 15.6.0 entries below also draw on CHANGELOG.md at tag `15.6.0`).
+
+## v15.6.0
+
+**Release age settings are inherited** by `update` from `.npmrc`, `pnpm-workspace.yaml`, `.yarnrc.yml` or `bunfig.toml` when the rcfile does not set `minimumReleaseAge`; the new `minimumReleaseAgeExclude` exempts packages from it. Before, only `pnpm-workspace.yaml` was read, and not the exclude list. An invalid value fails `update` with `Invalid <key> in <source>`. See [minimumReleaseAge](../config/minimum-release-age.md) and [minimumReleaseAgeExclude](../config/minimum-release-age-exclude.md).
+
+**Override keys are read as the dependency they override**: `qar@1>zoo`, `zoo@<2`, `zoo:prod` and `qar/zoo` are all instances of `zoo`. An override which applies only to some dependents is a scoped override (`IsScopedOverride`): valid, left out of version mismatch checks, and selected only by a `dependencies` pattern that matches its key. See [dependency types](../reference/dependency-types.md#pnpm-override-keys).
+
+**Behaviour changes from 15.5.0**:
+
+- An override key is no longer its own dependency. The pnpm override `qar@1>zoo`, the npm override `zoo@^1` and the Yarn resolution `qar/zoo` were dependencies with those names; they are now scoped overrides of `zoo`. Nested npm overrides were ignored; they are now read.
+- The Yarn 1 resolution `**/zoo`, and the npm overrides `zoo@` and `zoo@*`, now join the version group of `zoo`, so a mismatch with `zoo` is reported and fixed.
+- In `json` output, `dependency` and `dependencyGroup` hold the dependency name, and the key is in `key`. Before, `dependency` was `qar@1>zoo`.
+- Three statuses are new, all valid: `IsScopedOverride`, `IsOverrideRemoval` and `IsOverrideReference`. `"-"` and `$zoo` were compared as versions, so `fix` could overwrite them.
+- A group with no `dependencies` no longer selects a scoped override, so a catch-all semver group no longer applies its range to one, and plain `update` no longer offers it updates.
+- `packageManager` decides which package manager a project uses before its lock files do.
+- A `dependencies` or `packages` pattern which starts with `**/`, such as `**/zoo`, matches `zoo`, `@scope/zoo` and `qar/zoo` but no longer `kazoo`.
+
+**Packages are found where your package manager finds them**: `packages` in `pnpm-workspace.yaml` for pnpm, `workspaces` in `package.json` for npm, Yarn and Bun. See [source](../config/source.md).
+
+**`catalog:` is checked in Highest Semver and Lowest Semver groups**, adding the status `DiffersToCatalogAndCatalogsDisagree`. A `catalog:` reference to a definition which does not exist is now reported as `DependsOnMissingCatalogDefinition` (before, it passed silently in these groups). Whether a catalog defines a dependency is judged against every catalog in the project, even when `--dependency-types` or other filters leave the definitions out of the run; this applies to Catalog groups too. `severity` accepts `MissingFromCatalog` on these groups. See [highest-semver](../version-groups/highest-semver.md).
+
+**Yarn catalogs** (Yarn 4.10+) are read from the root `.yarnrc.yml`; use `yarnCatalog` and `yarnCatalog:<name>`. See [dependency types](../reference/dependency-types.md). Catalog fixes no longer count instances already using `catalog:`, and choose the version per package. Catalog files are written before `package.json` files, so a catalog file which cannot be written leaves every `package.json` untouched. An empty `catalog:` key is filled in; any other non-mapping value is left alone and reported.
+
+**Other fixes** (CHANGELOG 15.6.0): a `package.json` which is a link to a file is found; `workspace` and `git` versions keep their short format; catalogs whose names contain `/` or `~` are read; YAML files with a BOM or only comments are handled. Writing a `pnpm-workspace.yaml` entry whose key contains `:`, such as `zoo:prod`, no longer fails or rewrites the key, and the spacing and trailing comment of an edited value are kept.
 
 ## v15.5.0
 

@@ -27,7 +27,7 @@ Report Suspect status codes as errors instead of warnings. Suspect codes are war
 
 ## Notes
 
-- Source: https://syncpack.dev/config/strict/ (tag `15.5.0`)
+- Source: https://syncpack.dev/config/strict/ (tag `15.6.0`, retrieved 2026-12-23)
 - Enable `strict: true` in CI/CD pipelines to fail on Suspect codes such as `InvalidLocalVersion` or `DependsOnMissingSnapTarget`
-- Source inconsistency: the 15.3.3 docs described `strict` as exiting non-zero on any version mismatch; the 15.5.0 page and `severity.md` define it only as the Suspect-to-error escalation. Fixable, Unfixable and Conflict codes already fail `lint` by default
+- Source inconsistency: the 15.3.3 docs described `strict` as exiting non-zero on any version mismatch; the 15.6.0 page and `severity.md` define it only as the Suspect-to-error escalation. Fixable, Unfixable and Conflict codes already fail `lint` by default
 - Related: [severity](./severity.md)

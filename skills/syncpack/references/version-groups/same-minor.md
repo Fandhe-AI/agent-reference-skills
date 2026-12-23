@@ -24,7 +24,7 @@ Set `policy: "sameMinor"` in a version group entry.
 | Property | Required | Description |
 |----------|----------|-------------|
 | `policy` | Yes | Must be `"sameMinor"` to activate this behavior. |
-| `dependencies` | No | Array of dependency names (exact or glob patterns). Omitting matches every dependency. |
+| `dependencies` | No | Array of dependency names (exact or glob patterns). Omitting matches every dependency except scoped overrides. |
 | `dependencyTypes` | No | Restricts to specific `package.json` locations. Supports negation. Omitting matches all locations. |
 | `specifierTypes` | No | Filters by version specifier format. Supports negation. Omitting matches all. |
 | `label` | No | Display name in syncpack output. Defaults to `"Version Group N"`. |
@@ -72,6 +72,9 @@ Set `policy: "sameMinor"` in a version group entry.
 |------|----------|-------------|
 | `IsNonSemverButIdentical` | Valid | Non-semver value, but identical across all instances |
 | `SatisfiesSameMinorGroup` | Valid | All instances satisfy the same minor version constraint |
+| `IsScopedOverride` | Valid | Override or resolution which applies only to some dependents (15.6.0) |
+| `IsOverrideRemoval` | Valid | pnpm override whose value is `"-"` (15.6.0) |
+| `IsOverrideReference` | Valid | Override whose value is `$name` (15.6.0) |
 | `DiffersToHighestOrLowestSemverMinor` | Fixable | Minor version differs; can be auto-corrected |
 | `SameMinorOverridesSemverRange` | Fixable | Policy overrides an existing semver range |
 | `SameMinorOverridesSemverRangeMismatch` | Fixable | Policy overrides an existing semver range, which also has an incorrect range format |
@@ -85,3 +88,5 @@ Set `policy: "sameMinor"` in a version group entry.
 - This policy results in **multiple package installations** for each distinct patch version, which may increase node_modules complexity.
 - Primarily useful when aliasing related packages (e.g., `@aws-sdk/**`) that may legitimately have different patch versions within the same minor release.
 - Only `~x.x.x` and exact `x.x.x` specifiers are valid under this policy.
+- A [scoped override](../reference/dependency-types.md#pnpm-override-keys) such as `qar@1>zoo` is only selected by a `dependencies` pattern that matches its key, such as `"qar@1>zoo"` or `"**>zoo"`; omitting `dependencies`, or naming only `zoo`, leaves it out (15.6.0)
+- Source: https://syncpack.dev/version-groups/same-minor/ (tag `15.6.0`, retrieved 2026-12-23)

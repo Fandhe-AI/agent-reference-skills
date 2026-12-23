@@ -22,7 +22,7 @@ Metadata filtering:
 
 ```javascript
 const response = await openai.responses.create({
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
   input: "What is deep research by OpenAI?",
   tools: [
     {
@@ -49,6 +49,8 @@ console.log(response);
 | `include` | `string[]` | Add `"file_search_call.results"` to obtain actual search results alongside the model response |
 
 ## Notes
+
+- Updated 2026-12-23: the examples use `gpt-6.3-astra`, as in the current official guide https://developers.openai.com/api/docs/guides/tools-file-search (`.md` twin retrieved 2026-12-23).
 
 ### Setup process
 

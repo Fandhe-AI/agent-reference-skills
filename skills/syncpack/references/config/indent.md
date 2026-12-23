@@ -30,6 +30,6 @@ Unset by default: syncpack detects the indentation each file already uses and pr
 
 ## Notes
 
-- Source: https://syncpack.dev/config/indent/ (tag `15.5.0`)
+- Source: https://syncpack.dev/config/indent/ (tag `15.6.0`, retrieved 2026-12-23)
 - Controls whitespace applied during all syncpack write operations
 - Set this to match your project's existing formatting preferences

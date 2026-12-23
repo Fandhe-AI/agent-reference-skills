@@ -77,7 +77,7 @@ client.vector_stores.update(
 |------|------|-------------|
 | `query` | string | Natural-language search query; `rewrite_query=true` rewrites it for better results (result's `search_query` field holds the rewrite) |
 | `filters` | comparison / compound filter | Narrow results by file `attributes` before semantic search |
-| `ranking_options.ranker` | `auto` \| `default-2024-08-21` \| `none` | Ranker; defaults to `auto`, `none` skips the ranking step |
+| `ranking_options.ranker` | `auto` \| `default-2024-11-15` \| `none` | Ranker; defaults to `auto`, `none` skips the ranking step |
 | `ranking_options.score_threshold` | `0.0`–`1.0` | Higher limits results to more relevant chunks, possibly excluding useful ones |
 | `ranking_options.hybrid_search` | object | `file_search` tool only (direct vector store search does not accept it): `embedding_weight` (`rrf_embedding_weight`) and `text_weight` (`rrf_text_weight`) tune reciprocal rank fusion between semantic embedding and sparse keyword matches; at least one weight must be greater than zero |
 | `max_chunk_size_tokens` | `number` | Default `800`; must be between 100 and 4096 inclusive |
@@ -87,6 +87,7 @@ client.vector_stores.update(
 
 ## Notes
 
+- Updated 2026-12-23: the `ranker` values follow the current API reference https://developers.openai.com/api/reference/resources/vector_stores/methods/search.
 - Vector stores back the `file_search` built-in tool — see [File Search](./file-search.md) for the tool-invocation shape (`vector_store_ids`, `filters`).
 - Objects: `file` (uploaded via the Files API), `vector_store` (container for searchable files), `vector_store.file` (a `file` that has been chunked, embedded, and associated with a store; carries the `attributes` map).
 - Operations covered by the official guide: create, retrieve, update, delete, list vector stores; create / upload-and-poll / retrieve / update / delete / list vector store files; file batches (create, retrieve, cancel, list files).
