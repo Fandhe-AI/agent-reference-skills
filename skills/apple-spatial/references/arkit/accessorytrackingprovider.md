@@ -28,7 +28,7 @@ func updateAccessories([Accessory]) async throws
 
 ## Notes
 
-- visionOS 26.0+. Conforms to `DataProvider`.
+- visionOS 26.0+. Conforms to `CustomStringConvertible`, `DataProvider`, `Sendable`, `SendableMetatype`.
 - `updateAccessories(_:)` is visionOS 27.0+; the provider itself is visionOS 26.0+.
 - visionOS 27.3 release notes (Spatial Accessories, New Features): "Spatial accessory tracking can now track two accessories at the same time, including two of the same accessory." (195394953)
 - Same section: "Spatial accessory tracking quality improvements. To get these improvements, retrain your accessories and regenerate their reference accessory bundles using macOS 27.3 or later and Xcode 27.3 or later." (195357383)
