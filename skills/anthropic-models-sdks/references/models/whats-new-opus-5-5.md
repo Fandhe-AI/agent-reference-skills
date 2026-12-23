@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5 / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5 (now redirects) ; current: https://platform.claude.com/docs/en/models/opus-5-5/overview / last verified: 2026-10-17 -->
 
 # What's new in Claude Opus 5.5
 
@@ -32,6 +32,7 @@ Then remove any `thinking: {"type": "disabled"}` or `thinking: {"type": "enabled
 - **Refusals:** `stop_reason: "refusal"` with `stop_details`; `fallbacks: "default"` (beta) retries on the model Anthropic recommends for that category.
 - **Pricing (USD per MTok):** input $4, output $20 (Opus 5: $5 / $25); 5m cache write $5, 1h cache write $8, cache read $0.20 (0.05x); batch $2 / $10.
 - **Availability:** Claude API `claude-opus-5-5`; Amazon Bedrock `anthropic.claude-opus-5-5`; Claude Platform on AWS `claude-opus-5-5`; Google Cloud `claude-opus-5-5`; Microsoft Foundry `claude-opus-5-5`.
+- The official URL of this page now redirects to https://platform.claude.com/docs/en/models/opus-5-5/overview (checked 2026-12-23); this page keeps the earlier content. For the successor see `whats-new-opus-5-6.md`.
 
 ## Related
 

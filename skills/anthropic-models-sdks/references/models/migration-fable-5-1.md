@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/models/fable-5-1/migration-guide / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/models/fable-5-1/migration-guide (now redirects) ; current: https://platform.claude.com/docs/en/models/fable-5-2/migration-guide / last verified: 2026-10-17 -->
 
 # Claude Fable 5.1 and Claude Mythos 5.1 migration guide
 
@@ -57,6 +57,7 @@ response = client.messages.create(
 - **Mythos 5.1 from Mythos 5:** same API-level delta, except Mythos 5.1 does not run the conversation check (edits do not invalidate its thinking blocks, though the prompt cache still restarts). Mythos 5.1 reads Mythos 5 blocks, not the reverse. Cache reads cost a quarter of the Mythos 5 rate.
 - Claude Code: `/claude-api migrate this project to claude-fable-5-1` applies model ID swaps and parameter changes and produces a verification checklist.
 - Superseded: since 2026-12 the official URL above serves the Claude Fable 5.2 and Claude Mythos 5.2 migration guide (see `migration-fable-5-2.md`); this page keeps the 5.1-specific content captured 2026-10-17 and is not re-verified against the current site.
+- The official URL of this page now redirects to https://platform.claude.com/docs/en/models/fable-5-2/migration-guide (checked 2026-12-23); this page keeps the earlier content. For the successor see `migration-fable-5-2.md`.
 
 ## Related
 

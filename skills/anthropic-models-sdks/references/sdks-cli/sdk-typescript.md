@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript / last verified: 2026-12-23 -->
 
 # TypeScript SDK
 
@@ -18,7 +18,7 @@ const client = new Anthropic({
 const message = await client.messages.create({
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5"
+  model: "claude-opus-5-6"
 });
 
 for (const block of message.content) {
@@ -30,7 +30,7 @@ Streaming with helpers:
 
 ```typescript
 const stream = anthropic.messages
-  .stream({ model: "claude-opus-5-5", max_tokens: 1024, messages: [{ role: "user", content: "Say hello there!" }] })
+  .stream({ model: "claude-opus-5-6", max_tokens: 1024, messages: [{ role: "user", content: "Say hello there!" }] })
   .on("text", (text) => console.log(text));
 
 const message = await stream.finalMessage();
@@ -50,7 +50,7 @@ const weatherTool = betaZodTool({
 });
 
 const finalMessage = await anthropic.beta.messages.toolRunner({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1000,
   messages: [{ role: "user", content: "What is the weather in San Francisco?" }],
   tools: [weatherTool]
@@ -77,7 +77,8 @@ Error codes: 400 `BadRequestError`, 401 `AuthenticationError`, 403 `PermissionDe
 - MCP helpers (`@anthropic-ai/sdk/helpers/beta/mcp`): `mcpTools`, `mcpMessages`, `mcpResourceToContent`, `mcpResourceToFile` convert MCP types to Claude API types for local MCP servers; the native `mcp_servers` request parameter is for remote MCP servers by URL.
 - File uploads accept `File`, `fetch` `Response`, `fs.ReadStream`, or the `toFile` helper's return value.
 - Auto-pagination via `for await...of`, or `.hasNextPage()` / `.getNextPage()`.
-- Platform SDKs are separate packages: `@anthropic-ai/vertex-sdk`, `@anthropic-ai/bedrock-sdk` (`AnthropicBedrockMantle` for new projects, `AnthropicBedrock` legacy), `@anthropic-ai/aws-sdk` (beta), `@anthropic-ai/foundry-sdk`.
+- Platform SDKs are separate packages: `@anthropic-ai/vertex-sdk`, `@anthropic-ai/bedrock-sdk` (`AnthropicBedrockMantle` for new projects, `AnthropicBedrock` legacy), `@anthropic-ai/aws-sdk` (beta), `@anthropic-ai/foundry-sdk`. Claude Models on Google Cloud (Anthropic managed) has a separate client, in beta.
+- Source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript (retrieved 2026-12-23).
 
 ## Related
 

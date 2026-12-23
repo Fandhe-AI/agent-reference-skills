@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/models/fable-5-1/whats-new-fable-5-1 / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/models/fable-5-1/whats-new-fable-5-1 (now redirects) ; current: https://platform.claude.com/docs/en/models/fable-5-1/overview / last verified: 2026-10-17 -->
 
 # What's new in Claude Fable 5.1
 
@@ -63,6 +63,7 @@ Turn-scoped system message (beta, header `mid-conversation-system-clear-at-2026-
 - **Availability:** Claude API `claude-fable-5-1`; Amazon Bedrock `anthropic.claude-fable-5-1`; Claude Platform on AWS `claude-fable-5-1`; Google Cloud `claude-fable-5-1`; Microsoft Foundry. Both models carry 30-day data retention and are not available under zero data retention unless expressly authorized; both are Covered Models.
 - Recommended starting point per the page: Claude Opus 5.5 for most workloads; Fable 5.1 for demanding reasoning and long-horizon agentic work.
 - Superseded by Claude Fable 5.2 (see `whats-new-fable-5-2.md`); this page was captured 2026-10-17 and Fable 5.1 is now a legacy model.
+- The official URL of this page now redirects to https://platform.claude.com/docs/en/models/fable-5-1/overview (checked 2026-12-23); this page keeps the earlier content. For the successor see `whats-new-fable-5-2.md`.
 
 ## Related
 

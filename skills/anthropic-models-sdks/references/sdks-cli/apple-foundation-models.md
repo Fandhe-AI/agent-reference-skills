@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/apple-foundation-models / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/apple-foundation-models / last verified: 2026-12-23 -->
 
 # Apple Foundation Models
 
@@ -60,6 +60,8 @@ let response = try await session.respond(to: "Plan a trip to Tokyo.", generating
 
 ## Notes
 
+- Status: beta on every model; the package is licensed under Apache 2.0.
+- Source: https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/apple-foundation-models (retrieved 2026-12-23).
 - Beta: targets the Foundation Models server-side language model API introduced in the OS 27 betas (iOS/macOS/visionOS/watchOS 27, Xcode 27 beta).
 - Requests go directly from the app to the Claude API — Apple is not in the request path and does not see prompts/responses. Usage is billed at standard API pricing.
 - Not a general-purpose Messages API client — its surface is the Foundation Models provider conformance plus `ClaudeLanguageModel`/`ClaudeModel`/`AuthMode`/`ClaudeServerTool`. For direct Messages API access, use one of the Client SDKs.

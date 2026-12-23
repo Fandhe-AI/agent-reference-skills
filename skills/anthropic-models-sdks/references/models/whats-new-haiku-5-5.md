@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5 / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5 / last verified: 2026-12-23 -->
 
 # What's new in Claude Haiku 5.5
 
@@ -29,8 +29,7 @@ Haiku 5.5 supports adaptive thinking with the `effort` parameter, a 1M token con
 | Manual extended thinking returns an error | Breaking | Replace `budget_tokens` with adaptive thinking |
 | Sampling parameters can return an error | Breaking | Omit `temperature`, `top_p`, `top_k` |
 | Assistant message prefill returns an error | Breaking | End `messages` with a user turn |
-| `computer_20250124` returns an error on Claude API, Google Cloud, Amazon Bedrock | Breaking | `computer_toolset_20260801` on Claude API / Google Cloud; `computer_20251124` on Bedrock |
-| Structured outputs aren't available on Amazon Bedrock | Breaking | Describe the format in the prompt or use a tool without `strict`; validate in code |
+| `computer_20250124` returns an error | Breaking | Replace with `computer_toolset_20260801`; on Amazon Bedrock, `computer_20251124` also works |
 | Changing earlier turns invalidates thinking blocks | Breaking | Keep conversations append-only |
 | Responses can begin with thinking blocks | Changed | Select content blocks by `type` |
 | Thinking text is omitted by default | Changed | Set `thinking.display` to `"summarized"` to receive summaries |
@@ -45,6 +44,8 @@ Haiku 5.5 supports adaptive thinking with the `effort` parameter, a 1M token con
 - Same newer tokenizer as Claude 4.7 and later: roughly 30% more tokens than on Haiku 4.5 for the same text.
 - Adaptive thinking is on by default; `thinking: {"type": "disabled"}` is still accepted at `high` effort or below, but `effort` is the recommended lever.
 - Thinking blocks work only in the account that produced them or a linked account.
+- Safety classifiers can decline a request (`stop_reason: "refusal"`); server-side fallback isn't available. Remove prompt instructions that ask the model to write its reasoning.
+- Source: https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5 (retrieved 2026-12-23).
 - Haiku 5.5 keeps thinking blocks from all earlier assistant turns in context (counted as input tokens); Haiku 4.5 kept only the latest turn's.
 
 ## Related

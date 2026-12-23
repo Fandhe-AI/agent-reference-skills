@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java / last verified: 2026-12-23 -->
 
 # Java SDK
 
@@ -8,7 +8,7 @@ Install and configure the Anthropic Java SDK with builder patterns and async sup
 
 ```kotlin
 // Gradle
-implementation("com.anthropic:anthropic-java:3.19.0")
+implementation("com.anthropic:anthropic-java:3.27.0")
 ```
 
 ```java
@@ -23,7 +23,7 @@ AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 MessageCreateParams params = MessageCreateParams.builder()
   .maxTokens(1024L)
   .addUserMessage("Hello, Claude")
-  .model(Model.CLAUDE_OPUS_5_5)
+  .model(Model.CLAUDE_OPUS_5_6)
   .build();
 
 Message message = client.messages().create(params);
@@ -61,7 +61,8 @@ Status code mapping: 400 `BadRequestException`, 401 `UnauthorizedException`, 403
 - `MessageAccumulator` / `BetaMessageAccumulator` reconstruct a full `Message` from a stream of events via `Stream.peek()`.
 - Message Batches under `client.messages().batches()`; auto-pagination via `.autoPager()`.
 - The SDK ships three artifacts: `anthropic-java-core` (no OkHttp dependency), `anthropic-java-client-okhttp`, and `anthropic-java` (both combined), allowing HTTP client replacement.
-- Platform integrations are separate Maven artifacts: `anthropic-java-vertex`, `anthropic-java-bedrock` (`BedrockMantleBackend` for new projects, `BedrockBackend` legacy), `anthropic-java-aws` (beta), `anthropic-java-foundry`.
+- Platform integrations are separate Maven artifacts: `anthropic-java-vertex`, `anthropic-java-bedrock` (`BedrockMantleBackend` for new projects, `BedrockBackend` legacy), `anthropic-java-aws` (beta), `anthropic-java-foundry`, `anthropic-java-google-cloud` (Claude Models on Google Cloud, Anthropic managed; beta). Client-side MCP helpers ship in the `anthropic-java-mcp` add-on; use the same version for all artifacts, alongside `anthropic-java`.
+- Source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java (retrieved 2026-12-23).
 
 ## Related
 
