@@ -185,7 +185,7 @@ There is exactly one thing left, and it is **change notifications**, because the
 - A `2026-07-28` client opens a `subscriptions/listen` stream and reads the subscriptions bus. `ctx.notify_resource_updated()` (and `notify_tools_changed()`, `notify_prompts_changed()`, `notify_resources_changed()`) publish there, and *only* there. **[Subscriptions](../py-handlers/subscriptions.md)** is that page.
 - A legacy client reads the standalone stream its session keeps open. `ctx.session.send_resource_updated()` (and `send_tool_list_changed()` and friends) write to the *connection* that carried the request: for a legacy session, that is its standalone stream. A modern connection has no place for it: over HTTP there is no such channel, and over stdio the four change-notification kinds ride `subscriptions/listen` streams only, so on a modern connection the notification is quietly dropped.
 
-Over HTTP, neither call reaches the other era's clients. To tell everyone, call both:
+Over HTTP, neither call reaches the other era's clients. To tell every `2026-07-28` subscriber and the legacy session that made the call, call both:
 
 `server.py`:
 
@@ -213,7 +213,7 @@ async def restock(title: str, copies: int, ctx: Context) -> str:
     return f"{STOCK[title]} in stock"
 ```
 
-Two lines, no `if`, no version check, and you are done. That is the entire list of things a handler does differently because a legacy client exists.
+Two lines, no `if`, no version check. Other legacy sessions don't get the notification: to reach them, keep track of their sessions yourself and send to each one. That is the entire list of things a handler does differently because a legacy client exists.
 
 ### Recap
 
@@ -221,7 +221,7 @@ Two lines, no `if`, no version check, and you are done. That is the entire list 
 - A legacy client costs you a session: an in-process `Mcp-Session-Id` record with no distributed store behind it. More than one worker means **sticky routing**, or the wrong worker answers `404 Session not found`. **[Deploy & scale](./deploy.md)** has the multi-worker story.
 - `stateless_http=True` is the one knob, and it is **legacy-leg-only**. It buys free load balancing for legacy clients at the price of both server-to-client channels on that leg: server-initiated requests raise `NoBackChannelError` (a top-level error at the client, not an `is_error` result), and notifications that aren't tied to a request are dropped.
 - A `2026-07-28` connection is sessionless either way. `stateless_http` never touches it.
-- Your handler code forks on era in exactly one place: change notifications. `ctx.notify_*` reaches `subscriptions/listen` clients; `ctx.session.send_*` reaches legacy sessions. Call both.
+- Your handler code forks on era in exactly one place: change notifications. `ctx.notify_*` reaches `subscriptions/listen` clients; `ctx.session.send_*` reaches only the legacy session that made the call. Call both.
 - Everything else (including asking the user for input, via `Resolve`) is era-portable by construction. Write the modern thing once.
 
 ## Options / Props
@@ -251,6 +251,7 @@ Session settings:
 
   `Resolve` did not save you. On a `2025-11-25` connection it *has* to send `elicitation/create`, and the channel it needs is exactly the thing `stateless_http=True` gave away. Era-portable code is not back-channel-free code.
 - Corrected from the official docs: the page says that all notifications are dropped. Evidence: `_NoChannelOutbound` in [`server/connection.py`](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/src/mcp/server/connection.py#L141-L159) covers only the connection-scoped channel, and [`server/streamable_http.py`](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/src/mcp/server/streamable_http.py) routes a message with a `related_request_id` to the response stream of that request.
+- Corrected from the official docs: the page says that calling both methods tells everyone. `ctx.session.send_*` writes only to the connection that carried the request, so a legacy client that waits in another session is not told. Evidence: `send_resource_updated` in [`server/session.py`](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/src/mcp/server/session.py#L207-L213).
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/legacy-clients.md (pinned to v2.4.1, retrieved 2026-12-23)
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs_src/legacy_clients/tutorial001.py (pinned to v2.4.1, retrieved 2026-12-23)
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs_src/legacy_clients/tutorial001_client.py (pinned to v2.4.1, retrieved 2026-12-23)
