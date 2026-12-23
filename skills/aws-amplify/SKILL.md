@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-amplify
 
-AWS (Amazon Web Services) の AWS Amplify 系スキル。収録するのは `amplify`・`amplifybackend`・`amplifyuibuilder` の operation・データ型・エラー型と、IAM アクション 4 プレフィックスのページ。
+AWS (Amazon Web Services) の AWS Amplify 系スキル。収録するのは `amplify`・`amplifybackend`・`amplifyuibuilder` の operation・データ型・エラー型、`amplifygen3` のデータ型・エラー型と、IAM アクション 4 プレフィックスのページ。
 
 - 収録済み `amplify`（AWS Amplify）: operation（アプリ・ブランチ・デプロイ / ジョブ・ドメイン関連付け・Webhook・バックエンド環境・タグなど）とデータ型・エラー型。operation ごとに HTTP・AWS CLI・boto3・IAM アクションの行がある
 - 収録済み `amplifybackend`（AmplifyBackend / Amplify Admin API）: operation（バックエンドの作成・複製・削除、Auth / API / Storage リソース、トークン、ジョブなど）とデータ型・エラー型
@@ -64,7 +64,7 @@ skills/aws-amplify/
 補足:
 
 - operation は各 README の表から `operations-1.md` へ。operation 見出しは `### \`CreateApp\`` の形式
-- データ型・エラー型 → 各 README から `shapes-1.md` へ。型は見出しで引ける
+- データ型・エラー型 → 各 README から `shapes-1.md`（`amplifygen3` は `shapes-2.md` まで）へ。型は見出しで引ける
 - IAM アクション → `references/iam-actions/README.md` からプレフィックスごとのページへ。アクセスレベル・リソース型・condition key と operation の対応が載る
 
 ## タスク → カテゴリ マッピング
