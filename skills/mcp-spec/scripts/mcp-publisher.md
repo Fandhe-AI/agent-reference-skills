@@ -46,14 +46,21 @@ mkdir -p "${HOME}/.local/bin" && mv mcp-publisher "${HOME}/.local/bin/"
 Adapted (not in the official docs): the quickstart one-liner downloads `releases/latest` and extracts it without verification; this pins the version and verifies the Sigstore bundle first.
 
 ```powershell
-$version = "v1.8.1"
-$arch = if ([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture -eq "Arm64") { "arm64" } else { "amd64" }
-$archive = "mcp-publisher_windows_$arch.tar.gz"
-$base = "https://github.com/modelcontextprotocol/registry/releases/download/$version"
-Invoke-WebRequest -Uri "$base/$archive" -OutFile $archive -ErrorAction Stop
-Invoke-WebRequest -Uri "$base/$archive.sigstore.json" -OutFile "$archive.sigstore.json" -ErrorAction Stop
-cosign verify-blob --bundle "$archive.sigstore.json" --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$version" --certificate-oidc-issuer "https://token.actions.githubusercontent.com" $archive
-if ($LASTEXITCODE -eq 0) { tar xf $archive mcp-publisher.exe; rm $archive, "$archive.sigstore.json" }
+& {
+  $ErrorActionPreference = "Stop"
+  if (-not (Get-Command cosign -ErrorAction SilentlyContinue)) { throw "cosign is required; nothing was downloaded" }
+  $version = "v1.8.1"
+  $arch = if ([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture -eq "Arm64") { "arm64" } else { "amd64" }
+  $archive = "mcp-publisher_windows_$arch.tar.gz"
+  $base = "https://github.com/modelcontextprotocol/registry/releases/download/$version"
+  Invoke-WebRequest -Uri "$base/$archive" -OutFile $archive
+  Invoke-WebRequest -Uri "$base/$archive.sigstore.json" -OutFile "$archive.sigstore.json"
+  $global:LASTEXITCODE = 1
+  cosign verify-blob --bundle "$archive.sigstore.json" --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$version" --certificate-oidc-issuer "https://token.actions.githubusercontent.com" $archive
+  if ($LASTEXITCODE -ne 0) { throw "signature verification failed; archive was not extracted" }
+  tar xf $archive mcp-publisher.exe
+  Remove-Item $archive, "$archive.sigstore.json"
+}
 # Move mcp-publisher.exe to a directory in your PATH
 ```
 
