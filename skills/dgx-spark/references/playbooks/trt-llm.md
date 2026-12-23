@@ -72,14 +72,14 @@ EOF
 
 | Name | Type | Description |
 | --- | --- | --- |
-| Nemotron-3 (30B, 120B) / Llama 3.1/3.3 (8B-70B) / Qwen3 (8B-235B) / Phi-4 / GPT-OSS (20B, 120B) | models | 21 supported models, BF16/FP8/NVFP4/MXFP4 quantizations |
+| Nemotron-3 (30B, 120B) / Llama 3.1/3.3 (8B-70B) / Qwen3 (8B-235B) / Phi-4 / GPT-OSS (20B, 120B) | models | validated starting points, BF16/FP8/NVFP4/MXFP4 quantizations |
 
 ## Notes
 
 - The server runs with `--network host`; use it only on a trusted network
-- Requires CUDA 12.x drivers, Docker with GPU support, HuggingFace token, 40GB+ VRAM recommended for 70B models
-- Ports 8355 (LLM) and 8356 (VLM) used for OpenAI-compatible serving
-- Multi-node (two Sparks) uses OpenMPI hostfile and dual-container MPI distribution
+- Requires the NVIDIA driver, Docker with NVIDIA Container Toolkit, and a Hugging Face token for gated or private models
+- TCP port 8355 serves the OpenAI-compatible API
+- Multi-node serving uses an OpenMPI hostfile with a container on every node and container tag `1.3.0rc5` (single node uses `1.3.0rc13`)
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-trt-llm/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
