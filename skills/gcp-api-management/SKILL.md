@@ -1,7 +1,7 @@
 ---
 name: gcp-api-management
 description: >
-  Google Cloud (GCP) の API 管理。API Gateway (apigateway・gcloud api-gateway)・Cloud Endpoints (ESP / ESPv2・OpenAPI / gRPC・Endpoints Frameworks・gcloud endpoints)・API hub (Apigee API hub・apihub・plugins・MCP)・Service Infrastructure (Service Management / Service Control)・Service Broker / Apigee Registry の IAM。Apigee 本体は gcp-apigee / gcp-apigee-ops
+  Google Cloud (GCP) の API 管理。API Gateway (apigateway・gcloud api-gateway)・Cloud Endpoints (ESP / ESPv2・OpenAPI / gRPC・Endpoints Frameworks・gcloud endpoints)・API hub (Apigee API hub・apihub・plugins・MCP・A2A agent)・Service Infrastructure (Service Management / Service Control)・Service Broker / Apigee Registry の IAM。Apigee 本体は gcp-apigee / gcp-apigee-ops
 user-invocable: false
 ---
 
@@ -9,9 +9,9 @@ user-invocable: false
 
 Google Cloud (GCP) の API 管理（Apigee 本体を除く）のスキル。収録範囲は次のとおり。
 
-- API Gateway（API・API config・gateway、OpenAPI 2.0 / 3.x・gRPC、認証（API key・JWT・service account）、Cloud Run / Cloud Run functions / App Engine バックエンド、MCP・model routing・streaming、監視・ログ、API hub 連携）
+- API Gateway（API・API config・gateway、OpenAPI 2.0 / 3.x・gRPC、認証（API key・JWT・service account）、Cloud Run / Cloud Run functions / App Engine バックエンド、MCP・model routing・streaming、監視・ログ、API hub 連携、TLS / PQC のトラブルシューティング、agent skills）
 - Cloud Endpoints（OpenAPI / gRPC の構成とデプロイ、ESP / ESPv2、ESPv2 の起動オプションと認証、CORS、ESP から ESPv2 への移行、監視・トレース・ログ、Endpoints Frameworks）
-- API hub（Apigee API hub。プロビジョニング、API・version・spec・operation・deployment・attribute、plugin・curation、MCP proxy / tool、依存関係、insights・security score・observation）
+- API hub（Apigee API hub。プロビジョニング、API・version・spec・operation・deployment・attribute、plugin・curation、MCP proxy / tool、A2A agent 登録（Preview）、依存関係、Insights（旧 API insights）・security score・observation、spec 生成（Preview））
 - Service Infrastructure（Service Management API・Service Control API・Service Consumer Management。Endpoints と API Gateway の基盤）
 - 機械生成の層として、gcloud 3 グループ（`api-gateway` / `apihub` / `endpoints`）、REST 2 API（`apigateway` / `apihub`）、メッセージスキーマ、IAM ロール・権限 5 サービス（`apigateway` / `apigeeregistry` / `apihub` / `endpoints` / `servicebroker`）
 
@@ -24,7 +24,7 @@ Google Cloud (GCP) の API 管理（Apigee 本体を除く）のスキル。収�
 - **Apigee 本体は別スキル**: Apigee X / hybrid のプロキシ開発・ポリシー・環境・運用は `gcp-apigee` / `gcp-apigee-ops`。本スキルの API hub は Apigee のドキュメント配下にあるが、API の登録・管理面（`apihub`）のみ
 - **ESP と ESPv2 を取り違えない**: Endpoints は ESP または ESPv2 で動く。プラットフォーム別の対応は `endpoints-overview-openapi/about-cloud-endpoints.md`（例: App Engine flexible は ESP のみ、App Engine standard と Cloud Run functions は ESPv2 のみ）。移行は `endpoints-espv2-config-auth/migrate-to-esp-v2.md`
 - **API Gateway と Cloud Endpoints は別製品**: OpenAPI の拡張（`x-google-*`）や quota の扱いが似ているが、デプロイ単位と用語（API config / gateway と service configuration / ESP）が異なる。Endpoints の OpenAPI を API Gateway に載せる手順は `api-gateway-openapi-grpc/endpoints-apis.md`
-- **Preview の機能が多い**: API Gateway のカスタムドメイン・ロードバランサ連携・MCP、API hub の spec linter / spec boost / API observation などは各ページが Preview と明記する。GA 前提で使わず、各ページの表記を確認する
+- **Preview の機能が多い**: API Gateway のカスタムドメイン・ロードバランサ連携・MCP、API hub の spec linter / spec boost / spec 生成 / agent 登録 / API observation などは各ページが Preview と明記する。GA 前提で使わず、各ページの表記を確認する
 - `gcloud endpoints services` は Service Management の操作で、Service Infrastructure の手書きガイド（`service-infrastructure/`）と同じ API を指す
 
 ## 非推奨・終了（原文のまま、範囲を限る）
@@ -44,7 +44,7 @@ Google Cloud (GCP) の API 管理（Apigee 本体を除く）のスキル。収�
 skills/gcp-api-management/
   SKILL.md
   references/
-    gcloud/                            # 機械生成: gcloud 593.0.0 の help
+    gcloud/                            # 機械生成: gcloud 593.0.0 / 596.0.1 の help（版は各ページの Notes）
       README.md
       api-gateway/                     # 4 ファイル（api-configs / apis / gateways / operations）
       apihub/                          # 35 ファイル
@@ -58,7 +58,7 @@ skills/gcp-api-management/
     iam/                               # 機械生成: IAM roles-permissions（5 ファイル）
       README.md
       apigateway.md apigeeregistry.md apihub.md endpoints.md servicebroker.md
-    api-gateway-overview-deploy/       # 10 ページ
+    api-gateway-overview-deploy/       # 11 ページ
     api-gateway-openapi-grpc/          # 12 ページ
     api-gateway-auth-ops/              # 10 ページ
     api-gateway-mcp-streaming-api-hub/ # 10 ページ
@@ -69,11 +69,11 @@ skills/gcp-api-management/
     endpoints-operations-frameworks/   # 12 ページ
     apihub-overview-provision/         # 14 ページ
     apihub-apis-specs-attributes/      # 9 ページ
-    apihub-plugins-mcp-insights/       # 12 ページ
+    apihub-plugins-mcp-insights/       # 13 ページ
     service-infrastructure/            # 19 ページ
 ```
 
-手書きの 13 カテゴリが合計 141 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
+手書きの 13 カテゴリが合計 143 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/` のコマンド数（リリーストラック合算）: `api-gateway` 75（api-configs 15 / apis 24 / gateways 24 / operations 12）、`apihub` 168（alpha と GA）、`endpoints` 46（configs 6 / operations 9 / quota 4（alpha のみ）/ services 27）。`apihub` の長いコマンド群は `-1` / `-2`（`apis update`・`specs`・`deployments`・`plugins instances`）に分割されている
 - `references/rest/` `references/rest-schemas/` は `apigateway`（v1 / v1beta）と `apihub`（v1）。`rest-schemas/apihub/` は `apihub-1.md` / `apihub-2.md` の 2 ファイル
@@ -100,9 +100,9 @@ skills/gcp-api-management/
 | API Gateway・API hub の REST メソッド・パスを調べたい | rest | [references/rest/README.md](references/rest/README.md) |
 | API Gateway・API hub のメッセージ型・enum を調べたい | rest-schemas | [references/rest-schemas/README.md](references/rest-schemas/README.md) |
 | API Gateway・Apigee Registry・API Hub・Cloud Endpoints・Service Broker の IAM ロール・権限を調べたい | iam | [references/iam/README.md](references/iam/README.md) |
-| API Gateway の概要・デプロイモデル・開発環境・API / API config / gateway の作成・クイックスタート・バックエンドの IAM・カスタムドメイン | api-gateway-overview-deploy | [references/api-gateway-overview-deploy/README.md](references/api-gateway-overview-deploy/README.md) |
+| API Gateway の概要・デプロイモデル・開発環境・API / API config / gateway の作成・クイックスタート・バックエンドの IAM・カスタムドメイン・agent skills | api-gateway-overview-deploy | [references/api-gateway-overview-deploy/README.md](references/api-gateway-overview-deploy/README.md) |
 | API Gateway の OpenAPI 2.0 / 3.x 拡張（`x-google-*`）・制限・OpenAPI 3.x への移行・パステンプレート・バックエンドへのデータ受け渡し・gRPC・Endpoints の OpenAPI を載せる | api-gateway-openapi-grpc | [references/api-gateway-openapi-grpc/README.md](references/api-gateway-openapi-grpc/README.md) |
-| API Gateway の認証（API key・service account・JWT）・ロードバランサ（serverless NEG）・マルチリージョン・監視・ログ・トラブルシューティング | api-gateway-auth-ops | [references/api-gateway-auth-ops/README.md](references/api-gateway-auth-ops/README.md) |
+| API Gateway の認証（API key・service account・JWT）・ロードバランサ（serverless NEG）・マルチリージョン・監視・ログ・トラブルシューティング（backend の TLS / PQC） | api-gateway-auth-ops | [references/api-gateway-auth-ops/README.md](references/api-gateway-auth-ops/README.md) |
 | API Gateway の MCP・model routing・streaming・監査ログ・API hub 連携・App Engine バックエンド | api-gateway-mcp-streaming-api-hub | [references/api-gateway-mcp-streaming-api-hub/README.md](references/api-gateway-mcp-streaming-api-hub/README.md) |
 | Cloud Endpoints の概要・ESP / ESPv2 の選択・アーキテクチャ・OpenAPI の構成・デプロイ・サービス名と config ID・バージョニング・custom nginx | endpoints-overview-openapi | [references/endpoints-overview-openapi/README.md](references/endpoints-overview-openapi/README.md) |
 | Cloud Endpoints を Cloud Run・GKE・App Engine flexible・Compute Engine にデプロイしたい（ESPv2、API の有効化と API key） | endpoints-openapi-espv2-deploy | [references/endpoints-openapi-espv2-deploy/README.md](references/endpoints-openapi-espv2-deploy/README.md) |
@@ -110,8 +110,8 @@ skills/gcp-api-management/
 | Endpoints for gRPC のサービス設定・transcoding・デプロイ・Cloud Run + ESPv2・認証・GKE のトラブルシューティング | endpoints-grpc | [references/endpoints-grpc/README.md](references/endpoints-grpc/README.md) |
 | Endpoints の監視・ログ・トレース・トラブルシューティング・独自ドメイン・`cloud.goog` の DNS・API の削除と復元・Endpoints Frameworks | endpoints-operations-frameworks | [references/endpoints-operations-frameworks/README.md](references/endpoints-operations-frameworks/README.md) |
 | API hub の概要・リソースの概念・プロビジョニング（CLI / Terraform / CMEK）・IAM・VPC Service Controls・プロジェクトの関連付け・検索・plugin・attribute | apihub-overview-provision | [references/apihub-overview-provision/README.md](references/apihub-overview-provision/README.md) |
-| API hub の API・version・spec・operation・deployment の管理・spec の検証（linter）・spec boost・attribute・タグ | apihub-apis-specs-attributes | [references/apihub-apis-specs-attributes/README.md](references/apihub-apis-specs-attributes/README.md) |
-| API hub の plugin・plugin instance・curation・MCP proxy / tool / API・依存関係・insights・security score・observation | apihub-plugins-mcp-insights | [references/apihub-plugins-mcp-insights/README.md](references/apihub-plugins-mcp-insights/README.md) |
+| API hub の API・version・spec・operation・deployment の管理・spec の検証（linter）・spec boost・spec 生成・attribute・タグ | apihub-apis-specs-attributes | [references/apihub-apis-specs-attributes/README.md](references/apihub-apis-specs-attributes/README.md) |
+| API hub の plugin・plugin instance・curation・MCP proxy / tool / API・A2A agent 登録・依存関係・Insights・security score・observation | apihub-plugins-mcp-insights | [references/apihub-plugins-mcp-insights/README.md](references/apihub-plugins-mcp-insights/README.md) |
 | Service Management・Service Control・Service Consumer Management の API・サービス設定のデプロイと rollout・quota・telemetry・tenancy unit | service-infrastructure | [references/service-infrastructure/README.md](references/service-infrastructure/README.md) |
 
 ## 他スキルとの使い分け
@@ -154,8 +154,9 @@ skills/gcp-api-management/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-30（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions）
-- gcloud は 593.0.0 の help（2026-11-30 生成。グループ `api-gateway` / `apihub` / `endpoints`。`apihub` は GA と alpha）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
+- 取得日: ガイドは 2026-11-30、更新したページは 2026-12-23（`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）。IAM roles-permissions は 2026-11-14、`apigateway.md` は 2026-12-23
+- gcloud は 593.0.0 の help（2026-11-30 生成。グループ `api-gateway` / `apihub` / `endpoints`。`apihub` は GA と alpha）。`api-gateway-gateways.md` は 596.0.1（取得 2026-12-23）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 13 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に元の記述を残す。公式のプレースホルダー（`PROJECT_ID` 等）は原文のまま残している
