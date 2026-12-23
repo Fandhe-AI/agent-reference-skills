@@ -30,3 +30,4 @@ Enforce consistent semver range formats across dependency types (e.g., `^` for d
 - Each dependency matches only the first semver group whose criteria it satisfies — order matters
 - A catch-all group at the end (with no filters) acts as the default rule for unmatched dependencies
 - Run `syncpack lint` then `syncpack fix` to detect and apply range corrections
+- A group with no `dependencies` does not select scoped overrides (such as `qar@1>zoo`); they stay `IsScopedOverride` and unchanged (syncpack 15.6.0)

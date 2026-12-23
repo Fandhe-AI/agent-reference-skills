@@ -13,7 +13,7 @@ All update groups share these optional filter properties:
 
 | Property | Description |
 |----------|-------------|
-| `dependencies` | Dependency names to match (exact or glob). Defaults to all. |
+| `dependencies` | Dependency names to match (exact or glob). Defaults to all except scoped overrides. |
 | `dependencyTypes` | `package.json` locations to match. Supports negation. Defaults to all. |
 | `specifierTypes` | Version specifier formats to match. Supports negation. Defaults to all. |
 | `packages` | Monorepo package names to match (exact or glob). Supports negation. |

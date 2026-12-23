@@ -21,7 +21,7 @@ Enforce consistent semver range prefixes (`^`, `~`, exact, etc.) across matched 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
 | `policy` | `"semverRangeOnly"` | Yes | Activates range-only enforcement |
-| `dependencies` | `string[]` | No | Dependency names to match (exact or glob, e.g. `@aws-sdk/**`). Defaults to all. |
+| `dependencies` | `string[]` | No | Dependency names to match (exact or glob, e.g. `@aws-sdk/**`). Defaults to all except scoped overrides. |
 | `dependencyTypes` | `string[]` | No | Locations in `package.json` to match. Supports negation. Defaults to all. |
 | `specifierTypes` | `string[]` | No | Version specifier formats to match. Supports negation. |
 | `label` | `string` | No | Display name for syncpack output. |
@@ -32,7 +32,7 @@ Enforce consistent semver range prefixes (`^`, `~`, exact, etc.) across matched 
 
 | Category | Status |
 |----------|--------|
-| Valid | `MatchesSemverGroup`, `IsLocalAndValid`, `IsIgnored` |
+| Valid | `MatchesSemverGroup`, `IsLocalAndValid`, `IsIgnored`, `IsScopedOverride`, `IsOverrideRemoval`, `IsOverrideReference` |
 | Fixable | `SemverRangeMismatch`, `DiffersToNpmRegistry` |
 
 ## Example with semver group coordination
@@ -64,6 +64,8 @@ Enforce consistent semver range prefixes (`^`, `~`, exact, etc.) across matched 
 
 - Added in v15.3.0
 - When updates occur, the registry version receives the semver group's designated prefix automatically
+- A [scoped override](../reference/dependency-types.md#pnpm-override-keys) such as `qar@1>zoo` is only selected by a `dependencies` pattern that matches its key, such as `"qar@1>zoo"` or `"**>zoo"`; omitting `dependencies`, or naming only `zoo`, leaves it out (15.6.0)
+- Source: https://syncpack.dev/version-groups/range-only/ (tag `15.6.0`, retrieved 2026-12-23)
 
 ## Related
 

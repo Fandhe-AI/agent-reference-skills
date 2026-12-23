@@ -38,7 +38,7 @@ syncpack format
 
 ## Notes
 
-- Source: https://syncpack.dev/value-groups/ (tag `15.5.0`, retrieved 2026-12-10); the config is the official example
+- Source: https://syncpack.dev/value-groups/ (tag `15.6.0`, retrieved 2026-12-23); the config is the official example
 - Every value group which matches a package is applied in order; the last group to set a property wins; other scripts each package has are left alone
 - `format --check` reports `PropertyDiffersFromValueGroup`, `PropertyIsBannedByValueGroup` or `PropertyIsNotInValueGroup`
 - A value of `null` removes the property (and any object left empty by it)
