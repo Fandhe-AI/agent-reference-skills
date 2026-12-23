@@ -33,10 +33,12 @@ The first command deploys rules for all databases configured in `firebase.json`;
 
 ### Admin SDK (Node.js)
 
-Adapted (not in the official docs): `admin.securityRules()` is replaced with `getSecurityRules()` from `firebase-admin/security-rules`.
+The examples below are ES modules (`.mjs` or `"type": "module"`) that use top-level `await` and need an initialized app (see Notes). The later Cloud Firestore examples reuse the import and `source` of the first one.
+
+Adapted (not in the official docs): an ES module `import` of `getSecurityRules` is added, `admin.securityRules()` is replaced with `getSecurityRules()`, and the commented-out `require('fs')` line is written as an `import`.
 
 ```javascript
-const { getSecurityRules } = require('firebase-admin/security-rules');
+import { getSecurityRules } from 'firebase-admin/security-rules';
 
 const source = `service cloud.firestore {
   match /databases/{database}/documents {
@@ -47,7 +49,7 @@ const source = `service cloud.firestore {
   }
 }`;
 // Alternatively, load rules from a file
-// const fs = require('fs');
+// import fs from 'node:fs';
 // const source = fs.readFileSync('path/to/firestore.rules', 'utf8');
 
 await getSecurityRules().releaseFirestoreRulesetFromSource(source);
@@ -65,10 +67,10 @@ await getSecurityRules().releaseFirestoreRuleset(rs);
 
 Realtime Database:
 
-Adapted (not in the official docs): `admin.database()` is replaced with `getDatabase()` from `firebase-admin/database`.
+Adapted (not in the official docs): an ES module `import` of `getDatabase` is added and `admin.database()` is replaced with `getDatabase()`.
 
 ```javascript
-const { getDatabase } = require('firebase-admin/database');
+import { getDatabase } from 'firebase-admin/database';
 
 const source = `{
   "rules": {
@@ -139,6 +141,8 @@ curl -X POST -d '{
 - Adapted: the `//` annotation lines in the CLI examples are not shell comments and are removed.
 - Adapted: `listRulesetMetadata(pageToken: pageToken)` is a syntax error; the method takes `(pageSize?, nextPageToken?)`.
 - Adapted: `admin.securityRules()` and `admin.database()` are not exported by the root of `firebase-admin` 14.7.0. For Storage rules use `releaseStorageRulesetFromSource()`; the official text names the Firestore method.
+- Adapted: the official Admin SDK snippets have no module setup; the `import` lines are added here and the examples are ES modules, so top-level `await` works.
+- Before these calls, run `initializeApp()` from `firebase-admin/app` once; for Realtime Database, pass `databaseURL` in its options.
 - Source: https://firebaserules.googleapis.com/$discovery/rest?version=v1 (`Ruleset.attachmentPoint`, `releases.patch`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/manage-deploy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

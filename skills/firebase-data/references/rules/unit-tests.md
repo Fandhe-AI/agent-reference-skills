@@ -15,7 +15,7 @@ import {
   initializeTestEnvironment
 } from "@firebase/rules-unit-testing"
 
-// Use `const { … } = require("@firebase/rules-unit-testing")` if imports are not supported
+// Use `const { ... } = require("@firebase/rules-unit-testing")` if imports are not supported
 // Or we suggest `const testing = require("@firebase/rules-unit-testing")` if necessary.
 ```
 
