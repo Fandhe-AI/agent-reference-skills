@@ -94,7 +94,7 @@ If you use Babel 8, you may receive the following error when running Storybook:
 Storybook attempts to detect when you use Babel 8 and to automatically remove the `bugfixes` option from your configuration. If version detection fails, you may set the `babelRemoveBugfixes` feature flag in your Storybook configuration file to forcefully disable the `bugfixes` option:
 
 ```js
-// .storybook/main.js
+// .storybook/main.mjs
 export default {
   framework: '@storybook/your-framework',
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|ts|tsx)'],

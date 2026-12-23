@@ -34,10 +34,10 @@ export default config;
 ## Notes
 
 - Requirements: React ≥ 16.8 (per the framework page; the Storybook 11 migration guide lists React 18 as the minimum), Vite ≥ 5.
-- Component documentation (Storybook 11): server-side docgen is the default (`react-component-meta`; no docgen configuration or extra packages needed). Builder-side `react-docgen` and `react-docgen-typescript` are deprecated and will be removed in Storybook 12; to use them set `features.docgenServer: false`, set `typescript.reactDocgen` (default `'react-docgen'`), and install the packages for that mode: `react-docgen`, or `@joshwooding/vite-plugin-react-docgen-typescript@^0.7.0` and `react-docgen-typescript`. A missing package stops Storybook with the install command; `typescript.reactDocgen: false` runs without docgen. TypeScript 7.0 projects cannot use server-side docgen (7.1+ can).
+- Component documentation (Storybook 11): server-side docgen is the default (`react-component-meta`; no docgen configuration or extra packages needed). Builder-side `react-docgen` and `react-docgen-typescript` are deprecated and will be removed in Storybook 12; to use them set `features.docgenServer: false`, set `typescript.reactDocgen` (default `'react-docgen'`), and install the packages for that mode: `react-docgen`, or `@joshwooding/vite-plugin-react-docgen-typescript@^0.7.0` and `react-docgen-typescript`. A missing package stops Storybook with the install command; `typescript.reactDocgen: false` runs without docgen. TypeScript 7.0 projects cannot use server-side docgen; upgrade to TypeScript 7.1 or newer.
 - Run with `npm run storybook`; build with the build command. Output goes to the configured `outputDir` (default `storybook-static`).
-- Migrating from the React Webpack framework: running the `upgrade` command should prompt you to migrate to `@storybook/react-vite`. Otherwise install the framework and change the `framework` property in `.storybook/main.js|ts`.
-- Source: https://storybook.js.org/docs/get-started/frameworks/react-vite (Storybook v11.0.3 docs)
+- Migrating from the React Webpack framework: running the `upgrade` command should prompt you to migrate to `@storybook/react-vite`. Otherwise install the framework and change the `framework` property in `.storybook/main.js|mjs|ts`.
+- Source: https://storybook.js.org/docs/get-started/frameworks/react-vite (Storybook v11.1.0, retrieved 2026-12-23)
 
 ## Related
 

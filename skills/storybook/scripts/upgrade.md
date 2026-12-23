@@ -8,7 +8,7 @@ Storybook のバージョンアップグレードとマイグレーションコ�
 storybook upgrade
 ```
 
-Storybook 11 へは 10.x から上げる（10 未満は先に 10 へ）。公式の 11 向けコマンド: `npx storybook@next upgrade`（pnpm: `pnpm --allow-build=esbuild dlx storybook@next upgrade`、yarn: `yarn dlx storybook@next upgrade`）。10 へ上げる場合は `npx storybook@^10 upgrade`。
+Storybook 11 へは 10.x から上げる（10 未満は先に 10 へ）。公式の 11 向けコマンド: `npx storybook@next upgrade`（pnpm: `pnpm --allow-build=esbuild dlx storybook@next upgrade`、yarn: `yarn dlx storybook@next upgrade`）。10 へ上げる場合は `npx storybook@^10 upgrade`。2026-12-23 時点の `next` はプレリリース（11.2.0-alpha.1）を指すため、正式版 11 は `@latest` を使う。
 
 ## ドライランでアップグレード確認（変更を適用しない）
 
@@ -67,6 +67,18 @@ npx storybook automigrate csf-factories
 ```
 
 Storybook 11 で追加された automigration（`docgen-server` / `set-config-layout` / `story-sort-to-main` / `typescript-dependency` / `vitest-setup-file` など）も同じ形式で個別に再実行できる。モノレポで設定ディレクトリを指定するときは `--config-dir`（短縮 `-c`）。
+
+```sh
+npx storybook automigrate typescript-native-api
+```
+
+React / Svelte プロジェクトを TypeScript 7.0 から `typescript@^7.1` へ上げる。
+
+```sh
+npx storybook automigrate viewport-default-viewport
+```
+
+`parameters.viewport.defaultViewport` を preview の `initialGlobals` と story の `globals` へ移す。
 
 ## 利用可能なオートマイグレーション一覧の表示
 
