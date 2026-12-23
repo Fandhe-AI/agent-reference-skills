@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/rate-limits / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/api/rate-limits / last verified: 2026-12-23 -->
 
 # Rate limits
 
@@ -36,16 +36,20 @@ anthropic-priority-input-tokens-* / anthropic-priority-output-tokens-*   # Prior
 
 **Managed Agents limits** (separate from Messages API): create endpoints 300 RPM, read endpoints 1,200 RPM.
 
-**Fast mode** (`speed: "fast"`; Fable 5.2, Mythos 5.2, Opus 5.5, Opus 5 — Opus 4.8 fast mode was removed 2026-11-30) has dedicated rate limits, separate from standard limits, plus its own ramp limits; exceeded → 429 with `retry-after`; not available on Opus 4.7 (errors) or Opus 4.6 (runs at standard speed).
+**Fast mode** (`speed: "fast"`; every model with fast mode, see the fast-mode page — Opus 5 is research preview, Opus 4.8 fast mode was removed 2026-11-30) has dedicated rate limits, separate from standard limits, plus its own ramp limits; exceeded → 429 with `retry-after`; not available on Opus 4.7 (errors) or Opus 4.6 (runs at standard speed).
 
 ## Notes
 
 - 429 error indicates a rate limit was exceeded; response includes `retry-after`.
-- Rate limits apply per model, so different models can be used simultaneously up to their own limits.
+- Rate limits apply per table row, not strictly per model: Claude Opus 5.6 and Opus 5.5 share one limit, and so do Claude Sonnet 5.6 and Sonnet 5.5 (including limit increases and workspace limits). Each model still has its own ramp limit, so move heavy traffic between models gradually.
+- Claude Opus 5.6 and Opus 5.5 share one fast mode rate limit on platforms where both have fast mode.
 - Rate limits are shared across `inference_geo` values (`"us"` and `"global"` draw from the same pool).
 - Workspace-level limits can be set below the org limit (can't set limits on the default workspace; unset workspace limits inherit org limits; org-wide limits always apply even if workspace limits sum to more).
 - Read current limits programmatically via the Rate Limits API, or in Console at Settings → Limits; request increases via **Request rate limit increase**.
 - Claude Platform on AWS: billed via AWS Marketplace, fixed on Start tier (no auto tier progression), no self-service rate-limit-increase flow (contact account rep/support), no per-workspace limit config, no fast mode.
+
+- The spend caps also apply on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed), even though the Console shows "Custom tier" there; see each platform's spend limits section.
+- Source: https://platform.claude.com/docs/en/api/rate-limits (retrieved 2026-12-23)
 
 ## Related
 
