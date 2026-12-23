@@ -42,6 +42,7 @@ function Scene() {
 ## Notes
 
 - The bridge component is created once; it reads the latest context values from a ref.
+- The published `Scene` returns parentheses that contain only a comment, which is a syntax error; it returns `<mesh />` instead.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/useContextBridge.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/misc/use-context-bridge.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

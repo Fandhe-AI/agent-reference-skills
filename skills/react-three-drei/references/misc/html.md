@@ -140,6 +140,7 @@ A caveat of transform mode is that on some devices and browsers, the rendered ht
 - `occlude="blending"` also changes the canvas style (`z-index`, `position: absolute`, `pointer-events: none`).
 - The published text spells the shadow prop `recieveShadow`; the prop is `receiveShadow`.
 - Web only: exported from `@react-three/drei`, not from `@react-three/drei/native`.
+- In the first published example, the bare `wrapperClass` passes `true` to a string prop, the `calculatePosition` value is a type signature rather than a function, and `<Grid>` is a layout tag of the docs site (drei's `Grid` is a 3D object, not a DOM child). They are written as `"wrapper"`, a variable and `<p>`.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/web/Html.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/misc/html.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

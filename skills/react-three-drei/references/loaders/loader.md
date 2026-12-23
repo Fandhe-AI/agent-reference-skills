@@ -47,6 +47,7 @@ Adapted (not in the official docs): the `{...name}` attribute values are written
 
 - It renders DOM elements: place it next to `<Canvas>`, not inside it. Progress comes from `useProgress`.
 - Web only: exported from `@react-three/drei`, not from `@react-three/drei/native`.
+- The published override example writes `containerStyles={...container}` (and the same for the other style props), which is not valid JSX, and leaves `<Loader>` unclosed; the values are written as `{container}` and the element is self-closed.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/web/Loader.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/loaders/loader.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

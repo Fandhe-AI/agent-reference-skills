@@ -116,6 +116,7 @@ Other `group` props are passed through. `useSpriteAnimator()` gives children the
 
 - The published first example passes only `textureImageURL`. The loading effect requires both `textureImageURL` and `textureDataURL`, so nothing would load.
 - The published `spriteDataset` type has no `aspect` and is not nullable.
+- The published page marks `SpriteAnimator` as DOM only ("Dom only" badge). In v10.7.9 it is nevertheless exported from `src/core`, which the `@react-three/drei/native` entry re-exports: <https://github.com/pmndrs/drei/blob/v10.7.9/src/native/index.ts>.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/SpriteAnimator.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/misc/sprite-animator.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

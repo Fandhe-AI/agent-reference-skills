@@ -33,7 +33,7 @@ Other `group` props are passed through.
 
 ## Notes
 
-- The published type block names the option `splitStrategy?: 'CENTER' \| 'AVERAGE' \| 'SAH'`. v10.7.9 has `strategy?: SplitStrategy`; pass the `CENTER`, `AVERAGE` or `SAH` constant exported by `three-mesh-bvh`.
+- The published type block names the option `splitStrategy?: 'CENTER' | 'AVERAGE' | 'SAH'`. v10.7.9 has `strategy?: SplitStrategy`; pass the `CENTER`, `AVERAGE` or `SAH` constant exported by `three-mesh-bvh`.
 - The published description of `indirect` says "If false" twice. According to the `three-mesh-bvh` 0.8.3 README the geometry index is modified unless `indirect` is `true`.
 - The tree is built once, in a mount effect; later prop changes and meshes added afterwards are not processed. Meshes that already have a `boundsTree` or a custom `raycast` are skipped.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.

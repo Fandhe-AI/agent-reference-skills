@@ -156,6 +156,7 @@ function App() {
 
 - Buffers are allocated on mount from `limit`; changing `limit` later does not resize them.
 - The `glsl` block is an outline of the two shader stages, not a compilable shader.
+- In the published examples, the `...` inside `<Instance>` and the `{...}` handler placeholders are not valid JSX, and the `//` line between the tags would be rendered as text; they are removed, replaced with handler names and written as a JSX comment.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/Instances.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/performances/instances.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

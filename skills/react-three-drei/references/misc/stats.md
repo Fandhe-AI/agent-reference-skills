@@ -40,6 +40,7 @@ return <Stats parent={node} />
 ## Notes
 
 - In the implementation the panel is updated with `addEffect` / `addAfterEffect` around each frame.
+- The published custom-element example ends with `parent={parent}`, but it declares no `parent`; the element it creates is held by `node`, so the example passes `parent={node}`.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/Stats.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/misc/stats.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

@@ -28,8 +28,8 @@ const projection = useBoxProjectedEnv(
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| position | `Vector3` | `new THREE.Vector3()` | Position of the projection box |
-| size | `Vector3` | `new THREE.Vector3()` | Size of the projection box |
+| position | `ReactThreeFiber.Vector3` | `new THREE.Vector3()` | Position of the projection box |
+| size | `ReactThreeFiber.Vector3` | `new THREE.Vector3()` | Size of the projection box |
 
 ## Notes
 

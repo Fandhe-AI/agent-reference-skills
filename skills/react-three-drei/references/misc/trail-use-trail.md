@@ -44,6 +44,7 @@ useFrame(() => {
 ## Notes
 
 - The published page gives the return type as `RefObject<Vector3[]>`; in v10.7.9 it is a ref holding a `Float32Array` of xyz values.
+- The published example calls `meshLineRef.current.position.setPoints`. A mesh `position` is a `Vector3` without `setPoints`; the method belongs to the `meshline` geometry (`MeshLineGeometry`, which `Trail` uses), so it is called on `geometry`.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/Trail.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/misc/trail-use-trail.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

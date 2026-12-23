@@ -67,6 +67,7 @@ Adapted (not in the official docs): `geometry={geometry | geometryRef}` is writt
 - Without `geometry` it must be a child of a mesh, line or points object.
 - Indexed geometry is converted to non-indexed geometry in place, with a console warning. `WireframeGeometry` is not supported.
 - `<geometry />` and `<material />` stand for your own geometry and material.
+- In the published examples, the `//` comment among the JSX children would be rendered as text, so it is a JSX comment here; `geometry={geometry | geometryRef}` means "either one" but evaluates as a bitwise OR, so `geometryRef` is passed.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/Wireframe.tsx>, <https://github.com/pmndrs/drei/blob/v10.7.9/src/materials/WireframeMaterial.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/misc/wireframe.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

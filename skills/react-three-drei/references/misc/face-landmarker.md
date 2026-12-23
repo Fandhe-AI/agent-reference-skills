@@ -69,6 +69,7 @@ The default options are `baseOptions` (`modelAssetPath` pointing to `face_landma
 - `options` replaces the default object as a whole.
 - The last snippet of the override section elides its closing tag, as published.
 - Web only: exported from `@react-three/drei`, not from `@react-three/drei/native`.
+- The published override example copies only the first level of `FaceLandmarkerDefaults.options` and then assigns `baseOptions.modelAssetPath`, which changes the shared default object; the example copies `baseOptions` too.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/web/FaceLandmarker.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/misc/face-landmarker.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)
