@@ -39,6 +39,7 @@ head_sampling_rate = 0.05
 - Debugging: errors and exceptions, source maps and stack traces, DevTools (breakpoints, CPU profiling, memory debugging), profiling in production, and local observability (https://developers.cloudflare.com/workers/local-development/local-explorer/).
 - Additional resources: Cloudflare API MCP server to query Workers observability data, and third-party integrations (https://developers.cloudflare.com/workers/observability/third-party-integrations/; not covered by this skill).
 - The `observability` key in the Wrangler configuration file is specified in [../configuration/observability.md](../configuration/observability.md); `wrangler tail` flags are in [../commands/workers.md](../commands/workers.md). The `tail()` handler API itself belongs to the cloudflare-workers skill.
+- Source: https://developers.cloudflare.com/workers/observability/ and https://developers.cloudflare.com/workers/observability/logs/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

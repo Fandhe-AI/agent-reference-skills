@@ -149,7 +149,7 @@ wrangler flagship flags delete <APP_ID> coming-soon old-banner --force
 
 Delete commands require `--force` when used with `--json` so prompts cannot corrupt JSON output. `rollout` and `split` have no `--force` option from wrangler 4.173.0 (see Notes).
 
-Refer to the Flagship Wrangler commands reference (https://developers.cloudflare.com/flagship/reference/cli-commands/) for a complete workflow guide covering targeting rules, rollouts, traffic splits, changelogs, and scripting with `--json`.
+Refer to the Flagship CLI commands reference (https://developers.cloudflare.com/flagship/reference/cli-commands/) for a complete workflow guide covering targeting rules, rollouts, traffic splits, changelogs, and scripting with JSON output.
 
 ## Options / Props
 

@@ -37,6 +37,7 @@ export default defineConfig({
 - Miniflare is not a security boundary for untrusted code. The hosted Workers platform applies additional layers of defense in depth (https://developers.cloudflare.com/workers/reference/security-model/) that Miniflare does not provide locally.
 - Vitest itself (test API, config, mocking): see the vitest skill. This package only provides the Workers runtime pool/plugin.
 - The test server, `createTestHarness()` and Miniflare are covered in the miniflare category of this skill.
+- Source: https://developers.cloudflare.com/workers/testing/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

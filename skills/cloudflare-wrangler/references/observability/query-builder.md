@@ -74,6 +74,7 @@ Filter operators:
 - Result views: Visualizations (graphs plus a summary table of raw results), Invocations (logs grouped by invocation, ordered by timestamp), Events (all logs ordered by timestamp, customizable fields).
 - Saved queries (name, description, custom tags) are account-level, shared with all users via unique URL; delete from the **Queries** tab (deleted for all users). Stars are per user.
 - Example: to debug 5xx paths, visualize Count, filter `$workers.event.response.status` greater than or equal to 500, group by `$workers.event.request.path` and `$workers.event.response.status`, then inspect the Invocations tab.
+
 ### Query telemetry via the REST API
 
 Run Query Builder queries through the API with `POST /accounts/{account_id}/workers/observability/telemetry/query`. List available dataset fields with `POST /accounts/{account_id}/workers/observability/telemetry/keys`.
