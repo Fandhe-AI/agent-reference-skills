@@ -82,6 +82,6 @@ Error codes: 400 `BadRequestError`, 401 `AuthenticationError`, 403 `PermissionDe
 
 ## Related
 
-- [CLI, SDKs, and libraries](./overview.md)
+- [SDKs, CLI, and libraries](./overview.md)
 - [Python SDK](./sdk-python.md)
 - [SDK middleware](./middleware.md)

@@ -58,6 +58,6 @@ Error mapping: HTTP 400 `BadRequestException`, 401 `AuthenticationException`, 40
 
 ## Related
 
-- [CLI, SDKs, and libraries](./overview.md)
+- [SDKs, CLI, and libraries](./overview.md)
 - [Ruby SDK](./sdk-ruby.md)
 - [SDK middleware](./middleware.md)

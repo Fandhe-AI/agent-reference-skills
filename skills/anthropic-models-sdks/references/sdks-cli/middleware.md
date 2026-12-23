@@ -121,7 +121,7 @@ const message = await client.messages.create(
 
 ## Related
 
-- [CLI, SDKs, and libraries](./overview.md)
+- [SDKs, CLI, and libraries](./overview.md)
 - [Python SDK](./sdk-python.md)
 - [TypeScript SDK](./sdk-typescript.md)
 - [Go SDK](./sdk-go.md)

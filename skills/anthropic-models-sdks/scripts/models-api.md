@@ -35,15 +35,7 @@ curl "https://api.anthropic.com/v1/models?before_id=$BEFORE_ID&limit=5" \
 
 ## ライフサイクル段階での絞り込み
 
-`lifecycle[]` は `active` / `deprecated` / `retired`（最大 3 値）。省略時は `active` と `deprecated` のみ。
-
-Adapted (not in the official docs): query parameter added to the official list request (`-g` keeps curl from treating `[]` as a glob).
-
-```bash
-curl -g "https://api.anthropic.com/v1/models?lifecycle[]=retired" \
-    -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
-```
+`lifecycle[]` は `active` / `deprecated` / `retired`（最大 3 値）。省略時は `active` と `deprecated` のみ。一覧リクエストのクエリパラメータとして指定する。
 
 ## 特定モデルの詳細取得
 

@@ -72,5 +72,5 @@ let response = try await session.respond(to: "Plan a trip to Tokyo.", generating
 
 ## Related
 
-- [CLI, SDKs, and libraries](./overview.md)
+- [SDKs, CLI, and libraries](./overview.md)
 - [Swift SDK client alternative: Client SDKs overview](./overview.md)

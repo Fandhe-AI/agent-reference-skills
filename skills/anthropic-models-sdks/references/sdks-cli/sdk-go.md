@@ -88,6 +88,6 @@ if err := stream.Err(); err != nil {
 
 ## Related
 
-- [CLI, SDKs, and libraries](./overview.md)
+- [SDKs, CLI, and libraries](./overview.md)
 - [Java SDK](./sdk-java.md)
 - [SDK middleware](./middleware.md)

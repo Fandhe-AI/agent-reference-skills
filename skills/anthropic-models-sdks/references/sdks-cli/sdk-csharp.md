@@ -66,6 +66,6 @@ Exception hierarchy: `AnthropicApiException` base, with `AnthropicBadRequestExce
 
 ## Related
 
-- [CLI, SDKs, and libraries](./overview.md)
+- [SDKs, CLI, and libraries](./overview.md)
 - [PHP SDK](./sdk-php.md)
 - [SDK middleware](./middleware.md)

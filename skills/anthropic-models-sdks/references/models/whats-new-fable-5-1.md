@@ -62,8 +62,7 @@ Turn-scoped system message (beta, header `mid-conversation-system-clear-at-2026-
 - **Pricing (USD per MTok):** base input $10, 5m cache write $12.50, 1h cache write $20, cache read $0.25 (0.025x base input, vs 0.05 on Opus 5.5 / Sonnet 5.5 and 0.1 on other models), output $50. Batch processing is $5 input / $25 output.
 - **Availability:** Claude API `claude-fable-5-1`; Amazon Bedrock `anthropic.claude-fable-5-1`; Claude Platform on AWS `claude-fable-5-1`; Google Cloud `claude-fable-5-1`; Microsoft Foundry. Both models carry 30-day data retention and are not available under zero data retention unless expressly authorized; both are Covered Models.
 - Recommended starting point per the page: Claude Opus 5.5 for most workloads; Fable 5.1 for demanding reasoning and long-horizon agentic work.
-- Superseded by Claude Fable 5.2 (see `whats-new-fable-5-2.md`); this page was captured 2026-10-17 and Fable 5.1 is now a legacy model.
-- The official URL of this page now redirects to https://platform.claude.com/docs/en/models/fable-5-1/overview (checked 2026-12-23); this page keeps the earlier content. For the successor see `whats-new-fable-5-2.md`.
+- Superseded by Claude Fable 5.2 (see `whats-new-fable-5-2.md`); this page was captured 2026-10-17 and Fable 5.1 is now a legacy model. The official URL of this page now redirects to https://platform.claude.com/docs/en/models/fable-5-1/overview (checked 2026-12-23).
 
 ## Related
 

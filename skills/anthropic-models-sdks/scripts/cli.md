@@ -84,8 +84,6 @@ ant profile set workspace_id wrkspc_01... --profile other-ws
 
 ## 基本操作
 
-Adapted (not in the official docs): the `--api-key-stdin` line shows one way to pipe a key.
-
 ```bash
 ant <resource>[:<subresource>] <action> [flags]
 
@@ -103,12 +101,11 @@ AGENT_ID=$(ant beta:agents create \
   --model '{id: claude-opus-5-6}' \
   --transform id --raw-output)
 
-# Override the API key for one run by piping it (pass the request body with flags)
-printf '%s' "$OTHER_API_KEY" | ant --api-key-stdin models list
-
 # Debug (prints full HTTP request/response to stderr, API keys redacted)
 ant --debug beta:agents list
 ```
+
+1 回の実行だけ API キーを差し替える場合は `--api-key-stdin` を指定し、キーを標準入力へパイプで渡す（stdin 全体を読むため、リクエスト本文はフラグで渡す）。
 
 ## スクリプティング・自動化
 

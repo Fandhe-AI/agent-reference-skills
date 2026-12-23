@@ -69,7 +69,7 @@ Internal repository-task benchmark, one attempt per task, each model at its defa
 
 ## Notes
 
-- Current models, lowest to highest cost and capability: Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5, Claude Fable 5.2 (frontier), as measured on the official page; a newer model can raise or lower cost per task, so test the upgrade. For most agent workloads start with Opus 5.5 at default effort (`medium`); try Haiku 5.5 first for high-volume work with checkable outputs.
+- Models measured on the official page, lowest to highest cost and capability: Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5, Claude Fable 5.2 (frontier); a newer model can raise or lower cost per task, so test the upgrade. For most agent workloads start with the newest Claude Opus model (currently Claude Opus 5.6) at its default effort; try Haiku 5.5 first for high-volume work with checkable outputs.
 - Measured examples (SWE-bench Pro subset): Sonnet 5.5 at `high` solved 87.6% at $0.11 per solved task; Opus 5.5 at `low` 87.4% at $0.12; Opus 5.5 at `medium` 92.8% at $0.22; Fable 5.1 at `high` 92.3% (single run) at $1.19. On the 463 problems of that subset that also pass with no network access: Fable 5.2 at `high` 96.3% at $1.39, Fable 5.2 at `low` 94.6% at $0.39, Fable 5.1 at its default 92.4% at $1.17, Opus 5.5 at its default 93.1% at $0.22.
 - Effort sweep on Opus 5.5 (SWE-bench Pro subset): `low` 87.4% / $0.11, `medium` 92.8% / $0.21, `high` 95.3% / $0.29, `xhigh` 96.7% (single run) / $0.74 per task.
 - Some models, such as Claude Fable 5.2, have data retention requirements; check them before you try the model.

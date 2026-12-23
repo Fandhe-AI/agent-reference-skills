@@ -78,6 +78,6 @@ Error mapping: HTTP 400 `BadRequestError`, 401 `AuthenticationError`, 403 `Permi
 
 ## Related
 
-- [CLI, SDKs, and libraries](./overview.md)
+- [SDKs, CLI, and libraries](./overview.md)
 - [PHP SDK](./sdk-php.md)
 - [SDK middleware](./middleware.md)

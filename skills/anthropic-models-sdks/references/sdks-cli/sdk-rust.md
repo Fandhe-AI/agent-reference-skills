@@ -235,6 +235,6 @@ Enable with `cargo add anthropic --features <feature>`.
 
 ## Related
 
-- [CLI, SDKs, and libraries](./overview.md)
+- [SDKs, CLI, and libraries](./overview.md)
 - [Go SDK](./sdk-go.md)
 - [SDK middleware](./middleware.md)

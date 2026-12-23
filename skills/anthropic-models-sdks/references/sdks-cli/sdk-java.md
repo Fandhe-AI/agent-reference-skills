@@ -66,6 +66,6 @@ Status code mapping: 400 `BadRequestException`, 401 `UnauthorizedException`, 403
 
 ## Related
 
-- [CLI, SDKs, and libraries](./overview.md)
+- [SDKs, CLI, and libraries](./overview.md)
 - [Go SDK](./sdk-go.md)
 - [SDK middleware](./middleware.md)

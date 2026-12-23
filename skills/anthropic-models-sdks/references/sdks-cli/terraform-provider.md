@@ -114,4 +114,4 @@ terraform apply
 
 - [CLI authentication options](./cli-authentication.md)
 - [Manage resources as code with ant apply](./cli-apply.md)
-- [CLI, SDKs, and libraries](./overview.md)
+- [SDKs, CLI, and libraries](./overview.md)

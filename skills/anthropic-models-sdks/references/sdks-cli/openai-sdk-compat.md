@@ -77,6 +77,6 @@ response = client.chat.completions.create(
 
 ## Related
 
-- [CLI, SDKs, and libraries](./overview.md)
+- [SDKs, CLI, and libraries](./overview.md)
 - [Python SDK](./sdk-python.md)
 - [TypeScript SDK](./sdk-typescript.md)

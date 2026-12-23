@@ -88,6 +88,6 @@ async with client.messages.stream(
 
 ## Related
 
-- [CLI, SDKs, and libraries](./overview.md)
+- [SDKs, CLI, and libraries](./overview.md)
 - [TypeScript SDK](./sdk-typescript.md)
 - [SDK middleware](./middleware.md)
