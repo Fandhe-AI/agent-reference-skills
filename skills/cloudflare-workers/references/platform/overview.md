@@ -34,7 +34,7 @@ Frameworks, languages: React, Vue, Svelte, Next, Astro, React Router, fate (http
 
 ### Integrate with Workers (bindings)
 
-Connect to external services via Bindings (https://developers.cloudflare.com/workers/runtime-apis/bindings/).
+Connect to Cloudflare services like databases, APIs, and storage via Bindings (https://developers.cloudflare.com/workers/runtime-apis/bindings/), or authenticate directly to AWS, Google Cloud, Anthropic, OpenAI, and any other OpenID Connect (OIDC) workload identity provider without storing static API keys using [Federated credentials (OIDC)](../federated-credentials/overview.md).
 
 | Group | Product | Description |
 | --- | --- | --- |
@@ -94,6 +94,7 @@ For KV, D1, R2, and Hyperdrive, see the cloudflare-storage skill.
 - The overview page itself contains no code; the snippet above is borrowed from the How Workers works page.
 - Wrangler configuration details belong to the cloudflare-wrangler skill; KV / D1 / R2 / Hyperdrive belong to the cloudflare-storage skill.
 - Glossary source trailer "View more terms" is a page artifact and not transcribed.
+- Source: https://developers.cloudflare.com/workers/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24); the glossary was not re-fetched in this update.
 
 ## Related
 
