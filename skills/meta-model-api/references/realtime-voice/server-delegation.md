@@ -50,7 +50,9 @@ Record each call, run the tool, and send the outputs in the order the calls came
         delegation_id, call_id = message["delegation_id"], message["call_id"]
         name, arguments = message.get("name", ""), message.get("arguments") or "{}"
         state = self.pending.setdefault(
-            delegation_id, {"calls": [], "outputs": {}, "sent": 0, "paused": False}
+            delegation_id,
+            # Adapted: "lock" is not in the source.
+            {"calls": [], "outputs": {}, "sent": 0, "paused": False, "lock": asyncio.Lock()},
         )
         state["calls"].append(call_id)
         self.log(f"tool call {name}({arguments})")
@@ -78,13 +80,16 @@ Record each call, run the tool, and send the outputs in the order the calls came
             self.log(f"dropped the output for {call_id}: its delegation has ended")
             return
         state["outputs"][call_id] = clip(output)
-        while (
-            state["sent"] < len(state["calls"])
-            and state["calls"][state["sent"]] in state["outputs"]
-        ):
-            next_call = state["calls"][state["sent"]]
-            await self.send_tool_output(next_call, state["outputs"][next_call])
-            state["sent"] += 1
+        # Adapted: one sender at a time, and stop if the delegation ended meanwhile.
+        async with state["lock"]:
+            while (
+                self.pending.get(delegation_id) is state
+                and state["sent"] < len(state["calls"])
+                and state["calls"][state["sent"]] in state["outputs"]
+            ):
+                next_call = state["calls"][state["sent"]]
+                await self.send_tool_output(next_call, state["outputs"][next_call])
+                state["sent"] += 1
         await self.continue_if_ready(delegation_id)
 
     async def send_tool_output(self, call_id: str, output: str) -> None:
@@ -155,6 +160,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 ## Notes
 
 - **Send outputs in call order.** The server matches them by arrival, not by `call_id`. A swapped pair attaches answers to the wrong calls without an error.
+- Adapted: the source has no lock. Its `sent` count changes only after the awaited send, so two tools that finish close together can send the same output twice and shift every later match. The example adds an `asyncio.Lock` per delegation and rechecks that the delegation is still pending.
 - A step that ends with neither `output_text` nor a final status is waiting for its tool outputs.
 - After `cancelled`, `superseded`, or `failed`, forget the calls of that delegation and do not continue it.
 - The limit to function tools and `web_search`, and the `delegation.item.created` acknowledgement, are stated in the recipe's `AGENTS.md` and do not appear in its code.
