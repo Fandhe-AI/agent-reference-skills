@@ -35,6 +35,7 @@ gws sheets spreadsheets values append \
 - A `--range` flag for `+append` exists only on `main` and is not in a release yet.
 - Source: https://github.com/googleworkspace/cli/blob/a03c82b81/.changeset/sheets-append-range.md
 - Source: https://github.com/googleworkspace/cli/blob/v0.22.5/crates/google-workspace-cli/src/helpers/sheets.rs
+- Source (`values append` example): https://github.com/googleworkspace/cli/blob/v0.22.5/README.md#google-sheets--shell-escaping
 
 ---
 

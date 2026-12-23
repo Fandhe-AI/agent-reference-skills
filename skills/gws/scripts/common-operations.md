@@ -29,6 +29,12 @@ gws sheets --help
 gws gmail +send --to alice@example.com --subject "Hello" --body "Hi there"
 ```
 
+### メッセージ本文の読み取り
+
+```sh
+gws gmail +read --id 18f1a2b3c4d
+```
+
 ### 返信
 
 ```sh

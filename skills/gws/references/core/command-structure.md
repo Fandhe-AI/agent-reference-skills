@@ -49,8 +49,8 @@ gws gmail +send --to alice@example.com --subject "Hello" --body "Hi there"
 gws sheets +append --spreadsheet SPREADSHEET_ID --values "Alice,95"
 gws calendar +agenda
 gws drive +upload ./report.pdf --name "Q1 Report"
-gws docs +write
-gws chat +send
+gws docs +write --document DOC_ID --text 'Hello, world!'
+gws chat +send --space spaces/AAAAxxxx --text 'Hello team!'
 ```
 
 Helper commands are distinct from Discovery-generated commands and are prefixed with `+` to indicate their hand-crafted nature.
@@ -81,6 +81,8 @@ gws schema drive.files.list
 - Commands are generated dynamically from the Discovery Document — new Google API endpoints are automatically available without CLI updates.
 - This project is not an officially supported Google product. Breaking changes are expected before v1.0.
 - Source (`+send` / `+append` examples): https://github.com/googleworkspace/cli/blob/v0.22.5/README.md#helper-commands
+- Source (`+write` example): https://github.com/googleworkspace/cli/blob/v0.22.5/skills/gws-docs-write/SKILL.md
+- Source (`chat +send` example): https://github.com/googleworkspace/cli/blob/v0.22.5/skills/gws-chat-send/SKILL.md
 
 ## Related
 
