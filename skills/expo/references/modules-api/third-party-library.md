@@ -29,11 +29,7 @@ Define the JavaScript props:
 
 ```ts
 // src/ExpoRadialChart.types.ts
-import { ViewStyle } from 'react-native/types';
-
-export type ChangeEventPayload = {
-  value: string;
-};
+import type { ViewStyle } from 'react-native';
 
 type Series = {
   color: string;
@@ -171,11 +167,23 @@ public class ExpoRadialChartModule: Module {
 }
 ```
 
-Use the view from JavaScript:
+Add the native dependency at the end of **android/build.gradle** of the module, and in **ios/ExpoRadialChart.podspec** after `ExpoModulesCore`:
+
+```groovy
+dependencies {
+  implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
+}
+```
+
+```ruby
+s.dependency 'DGCharts', '~> 5.1.0'
+```
+
+Use the view from JavaScript (for a local module update **src/app/index.tsx** of your app; for a standalone module update **example/App.tsx** and import from `expo-radial-chart`):
 
 ```tsx
 // src/app/index.tsx
-import { ExpoRadialChartView } from '@/modules/expo-radial-chart';
+import { ExpoRadialChartView } from '../../modules/expo-radial-chart';
 import { StyleSheet } from 'react-native';
 
 export default function App() {
@@ -201,16 +209,17 @@ const styles = StyleSheet.create({
 ## Notes
 
 - Per the create-expo-module reference, local modules do not generate an `index.ts` barrel by default; pass `--barrel` (with `--local`) to import from the module directory as shown, or import directly from the module's `src` files.
-- Native dependencies are added by editing **android/build.gradle** and **ios/ExpoRadialChart.podspec** (the published page shows the exact dependency lines in code tabs that are not preserved in the Markdown source; the lines are not reproduced here).
+- The dependency lines above are the added lines of docs/public/static/diffs/third-party-library/android-mpandroidchart-dependency.diff and ios-dgcharts-dependency.diff.
+- After adding the iOS dependency, run `npx pod-install` in the app directory before rebuilding.
 - `.aar` dependency, SDK 52 and later: place the **.aar** inside **android/libs** and add the file as a Gradle project from autolinking; then add the dependency to the `dependencies` list in **android/build.gradle** using the dependency's specified name with the `${project.name}$` prefix.
 - `.aar` dependency, SDK 51 and earlier: place the **.aar** inside **android/libs**, add the directory as a repository, and in `dependencies` use the package path ending in `@aar` instead of the filename.
 - `.xcframework` / `.framework` dependency on iOS: use the `vendored_frameworks` podspec option. The path pattern is relative to the podspec and cannot traverse the parent directory (`..`), so the framework must live inside **ios** (or a subdirectory). Make sure the `source_files` pattern matches no files inside the framework; one way is to move the Swift sources into an **ios/src** directory and set `source_files` to match only that directory.
 - Since the example does not implement web, replace **src/ExpoRadialChartView.web.tsx** with a placeholder component (`<div>Not implemented</div>`).
-- If a new standalone module was created, run `npm run build` in the module directory (TypeScript watch/rebuild) and run the example app from the generated **example** directory (`cd example`); import from `expo-radial-chart` instead of `@/modules/expo-radial-chart`.
+- If a new standalone module was created, run `npm run build` in the module directory (TypeScript watch/rebuild) and run the example app from the generated **example** directory (`cd example`); import from `expo-radial-chart` instead of the relative module path.
 - `Prop` is documented in the Module API reference.
-- The source page runs the standalone example from `example-expo-app`, but `create-expo-module` generates the example app in **example** (see create-expo-module / Get started), so this page uses `example`.
+- The official page now creates the module with `--features View --modules-api v1`. `--modules-api` is not in `create-expo-module` 58.0.5 (npm `latest`), so the commands above keep the earlier form.
 - Distinct from the apple-swift and android-architecture skills (MPAndroidChart and DGCharts are third-party native libraries, not covered here).
-- Source modificationDate: July 27, 2026 (unversioned guide page, fetched 2026-10-17).
+- Source: https://docs.expo.dev/modules/third-party-library/ (docs/pages/modules/third-party-library.mdx at main commit 6c77f16, retrieved 2026-12-23).
 
 ## Related
 

@@ -35,9 +35,18 @@ Allowed values: `android` / `apple` / `web`.
 ```sh
 npx create-expo-module@latest my-module --features Function AsyncFunction
 npx create-expo-module@latest my-module --features all
+npx create-expo-module@latest my-module --features SwiftUIView ComposeView
 ```
 
-Allowed values: `Constant` / `Function` / `AsyncFunction` / `Event` / `View` / `ViewEvent` / `SharedObject` / `all`. `--full-example` is equivalent to `--features all`.
+Allowed values: `Constant` / `Function` / `AsyncFunction` / `Event` / `View` / `ViewEvent` / `SharedObject` / `SwiftUIView` / `SwiftUIModifier` / `ComposeView` / `ComposeModifier` / `all`. `all` and `--full-example` exclude the four SwiftUI and Jetpack Compose examples. For a local module, install `@expo/ui` (`npx expo install @expo/ui`) before using them.
+
+## Local module in an older SDK
+
+```sh
+npx create-expo-module@latest --local --ignore-compatibility-check
+```
+
+The current version supports local modules in SDK 56 and later; with the flag, the generated native code may not build in older SDKs.
 
 ## Create without an example app
 
