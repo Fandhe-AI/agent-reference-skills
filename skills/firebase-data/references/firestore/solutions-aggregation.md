@@ -50,12 +50,14 @@ function addRating(restaurantRef, rating) {
 
 Cloud Functions alternative (1st gen style `functions.firestore`, from `firebase-functions/v1`):
 
+Adapted (not in the official docs): the trigger `onWrite` is changed to `onCreate`, and the handler reads the rating from the created snapshot.
+
 ```javascript
 exports.aggregateRatings = functions.firestore
     .document('restaurants/{restId}/ratings/{ratingId}')
-    .onWrite(async (change, context) => {
+    .onCreate(async (snapshot, context) => {
       // Get value of the newly added rating
-      const ratingVal = change.after.data().rating;
+      const ratingVal = snapshot.data().rating;
 
       // Get a reference to the restaurant
       const restRef = db.collection('restaurants').doc(context.params.restId);
@@ -90,6 +92,8 @@ exports.aggregateRatings = functions.firestore
 ## Notes
 
 - A document can be updated at most about once per second; for higher rates use [distributed counters](./solutions-counters.md). A transaction retries a finite number of times and then fails.
+- Adapted: the official example uses `onWrite`, which also fires when a rating is updated or deleted. An update would add to `numRatings` again, and a delete would throw a `TypeError` because `change.after.data()` is `undefined`. `onCreate` fires only for new documents and passes the created snapshot. The example still does not handle edited or deleted ratings, or an event delivered more than once.
+- The Cloud Functions snippet does not define `db`; it must be an Admin SDK `Firestore` instance.
 - The client snippets use the namespaced API, which in `firebase` 13.5.1 is provided by `firebase/compat/*`.
 - Source: https://firebase.google.com/docs/firestore/solutions/aggregation (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

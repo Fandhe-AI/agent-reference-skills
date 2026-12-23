@@ -181,9 +181,11 @@ initializeApp();
 const db = getFirestore();
 ```
 
+Adapted (not in the official docs): `return` is added before the write to `some/otherdoc`.
+
 ```javascript
   exports.writetofirestore = onDocumentWritten('users/{userId}', (event) => {
-    db.doc('some/otherdoc').set({
+    return db.doc('some/otherdoc').set({
       // Update otherdoc
     });
   });
@@ -202,6 +204,7 @@ const db = getFirestore();
 ## Notes
 
 - Adapted: `data` on a `DocumentSnapshot` is a method, so `after.data.get(...)` fails; `after.get(fieldPath)` is the accessor.
+- Adapted: the Admin SDK write example returns the promise from `set()`. A function keeps running until the returned promise settles; without `return` the write may not complete. See https://firebase.google.com/docs/functions/terminate-functions.
 - Adapted: the authentication context example is trimmed. The official code writes through `data.after.ref` (where `data` is the plain object from `snapshot.data()`) and uses the optional `authId` without a check.
 - `event.data.before` / `event.data.after` give the state before / after. A path must point to a document; a wildcard does not fire for changes in subcollections.
 - **Writing to the triggering document risks an infinite loop**; exit early when nothing changes.

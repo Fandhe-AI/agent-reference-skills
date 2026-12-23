@@ -30,6 +30,8 @@ function createCounter(ref, num_shards) {
 
 Increment a random shard:
 
+Web (compat):
+
 ```javascript
 function incrementCounter(ref, num_shards) {
     // Select a shard of the counter at random
@@ -41,6 +43,8 @@ function incrementCounter(ref, num_shards) {
 }
 ```
 
+Node.js (Admin SDK):
+
 ```javascript
 function incrementCounter(docRef, numShards) {
   const shardId = Math.floor(Math.random() * numShards);
@@ -50,6 +54,8 @@ function incrementCounter(docRef, numShards) {
 ```
 
 Read the total:
+
+Web (compat):
 
 ```javascript
 function getCount(ref) {
@@ -64,6 +70,8 @@ function getCount(ref) {
     });
 }
 ```
+
+Node.js (Admin SDK):
 
 ```javascript
 async function getCount(docRef) {
