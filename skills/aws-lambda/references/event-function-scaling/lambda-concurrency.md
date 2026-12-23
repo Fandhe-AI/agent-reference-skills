@@ -268,9 +268,9 @@ Concurrency = (30,000 requests/second) * (0.02 seconds/request) = 600
 
 By default, the account concurrency limit of 1,000 seems sufficient to handle this load. However, the requests per second limit of 10,000 isn't enough to handle the incoming 30,000 requests per second. To fully accommodate the 30,000 requests, you need to request an account concurrency limit increase to 3,000 or higher.
 
-The requests per second limit applies to all quotas in Lambda that involve concurrency. In other words, it applies to synchronous on-demand Event Functions, Event Functions that use provisioned concurrency, and [concurrency scaling behavior](https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.html). For example, here are a few scenarios where you must carefully consider both your concurrency and request per second limits:
-- An Event Function using on-demand concurrency can experience a burst increase of 1,000 concurrency every 10 seconds, or by 10,000 requests per second every 10 seconds, whichever happens first.
-- Suppose you have an Event Function that has a provisioned concurrency allocation of 10. This Event Function spills over into on-demand concurrency after 10 concurrency or 100 requests per second, whichever happens first.
+The requests per second limit applies to all quotas in Lambda that involve concurrency. In other words, it applies to synchronous on-demand Event Functions, Event Functions that use provisioned concurrency, and [concurrency scaling behavior](https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.html). For example, here is a scenario where you must carefully consider both your concurrency and request per second limits:
+
+Suppose you have an Event Function that has a provisioned concurrency allocation of 10. This Event Function spills over into on-demand concurrency after 10 concurrency or 100 requests per second, whichever happens first.
 
 ### Concurrency quotas
 
@@ -336,13 +336,12 @@ As long as your Event Function continues to receive increasing numbers of reques
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Event Function scaling behavior" (decision 2026-12-02).
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17): merged as "Event Function scaling behavior" (decision 2026-12-02).
 - Mechanical change (MD051): the in-page fragment links (`#calculating-concurrency`, `#concurrency-quotas`, `#concurrency-vs-requests-per-second`, `#reserved-and-provisioned`, `#understanding-concurrency`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html#<fragment>); the wording is unchanged.
 <!-- markdownlint-disable MD037 MD039 -->
 - Corrected from the official docs: the source says "** concurrency scaling rate**"; the space just inside the emphasis marker was removed (MD037).
 <!-- markdownlint-enable MD037 MD039 -->
-- Corrected from the official docs: the source says "a burst increase of 500 concurrency every 10 seconds, or by 5,000 requests per second every 10 seconds" in the requests-per-second example, which contradicts the concurrency scaling rate stated later on the same page and in `gettingstarted-limits` (overview category): 1,000 execution environment instances every 10 seconds, or 10,000 requests per second every 10 seconds. The example was changed to 1,000 and 10,000.
 - Corrected from the official docs: the source says "Cold start latency not possible" for provisioned concurrency in the comparison table; the same page states that cold starts can still occur when Lambda resets an execution environment and when requests spill over the provisioned amount, so the cell was reworded.
 - Corrected from the official docs: the source says "`UnreservedConcurrentExecutions` is the amount of reserved concurrency that you can still allocate to your Event Functions"; the AccountLimit API reference (https://docs.aws.amazon.com/lambda/latest/api/API_AccountLimit.html, retrieved 2026-12-06) defines `UnreservedConcurrentExecutions` as the number of concurrent executions available to functions that do not have concurrency limits set. It is not the amount that can still be reserved: you can reserve at most this value minus 100 (see the reserved concurrency page of this skill), so with the value 900 in the example output at most 800 units can be reserved.
 

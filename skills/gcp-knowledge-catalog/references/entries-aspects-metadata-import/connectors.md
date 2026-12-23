@@ -35,9 +35,29 @@ bq ls --transfer_run=true projects/myProject/locations/us/transferConfigs/12345
 | dbt Core and Cloud |
 | MySQL |
 | Oracle |
+| Palantir Foundry Ontology |
 | PostgreSQL |
 | Snowflake Horizon |
 | SQL Server |
+
+For additional third-party sources, use the Google-contributed, self-hosted open source connectors ([managed-connectivity-overview.md](./managed-connectivity-overview.md)).
+
+### Palantir Foundry Ontology connector
+
+Imports Ontology metadata only (object types, properties, link types, interface types, shared property types, value types, action types and functions), not object instances or backing data, into an entry group on a schedule through BigQuery Data Transfer Service (`dataSourceId` `palantir`). The default schedule is every 24 hours.
+
+| Point | Detail |
+|---|---|
+| Foundry side | An OAuth 2.0 client credentials application with scopes `api:ontologies-read` and `api:filesystem-read` (a run fails without the latter); the service user needs view access to what you import, and the Viewer role on the Foundry projects that hold the datasets backing the object types (without it, object types are imported without backing data source information) |
+| User roles | Entry group management: `roles/dataplex.catalogAdmin`, `roles/dataplex.catalogEditor` or `roles/dataplex.entryGroupOwner`; view metadata: `roles/dataplex.catalogViewer`; transfer jobs: `roles/bigquery.admin`; logs: `roles/logging.viewer` (all on the project) |
+| BigQuery Data Transfer Service agent | `roles/dataplex.entryGroupImporter` (destination entry group or its project) and `roles/dataplex.entryOwner` on the **project** (without it the run fails at import) |
+| APIs | Dataplex API and BigQuery Data Transfer Service API |
+| Networking | A Foundry reachable only through a private IP needs a network attachment (Private Service Connect); private domains with a network attachment aren't supported |
+| Entry group | One per connector configuration; a run can delete entries that another configuration imported into the same group. With REST, create it before the transfer configuration |
+| Limits | No lineage; default branch only; no name patterns; selecting individual object types follows relationships one step; only published query-type functions and current versions |
+| Secrets | Client ID and secret can be kept in Secret Manager (`paramConfig.secretManagerManagedParams`; the transfer service agent needs `roles/secretmanager.secretAccessor`) |
+
+Discovering the imported ontology with the Knowledge Studio exploration agent is Preview. REST configuration fields and limits are on the source page.
 
 ### Partner integrations
 
@@ -78,6 +98,12 @@ AbInitio, Anomalo, Atlan, Collibra, Datahub (these let parallel catalog tools sh
 - Connectors export logs and metrics to Cloud Monitoring and Cloud Logging (dashboards, run performance, error messages). Cloud Logging and Monitoring themselves are in `gcp-observability`.
 - To run SQL queries or Spark jobs against remote Databricks or Snowflake catalogs, use a Lakehouse cross-cloud connection instead (BigQuery and Lakehouse are in `gcp-bigquery`); connectors copy that metadata into Google Cloud.
 - BigQuery Data Transfer Service is in `gcp-bigquery`.
+- The source's list of connectors to which its transfer-service limitations apply names Databricks Unity Catalog, MySQL, Oracle, PostgreSQL, Snowflake Horizon and SQL Server, not Palantir.
+- Checked on 2026-12-24: the Palantir section only (from the next `Source:` URL).
+- Source: https://docs.cloud.google.com/knowledge-catalog/docs/palantir-foundry-transfer (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Checked on 2026-12-24: the supported sources only (from the next `Source:` URL).
+- Source: https://docs.cloud.google.com/knowledge-catalog/docs/connectors (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/feeds/dataplex-release-notes.xml (December 21, 2026 entry; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/knowledge-catalog/docs/connectors and https://docs.cloud.google.com/knowledge-catalog/docs/manage-connector-jobs (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
