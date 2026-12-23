@@ -18,11 +18,14 @@ application-signals	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitori
 application-signals	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/auth-and-access-control-cw.md	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/customer-managed-policies-cw.md
 appmesh	https://docs.aws.amazon.com/app-mesh/latest/userguide/security-iam.md	https://docs.aws.amazon.com/app-mesh/latest/userguide/security_iam_id-based-policy-examples.md
 appmesh-preview	https://docs.aws.amazon.com/app-mesh/latest/userguide/security-iam.md	https://docs.aws.amazon.com/app-mesh/latest/userguide/security_iam_id-based-policy-examples.md
+appmonetization	https://docs.aws.amazon.com/appmonetization/latest/userguide/security-iam.md	https://docs.aws.amazon.com/appmonetization/latest/userguide/security_iam_id-based-policy-examples.md
 aps	https://docs.aws.amazon.com/prometheus/latest/userguide/security-iam.md	https://docs.aws.amazon.com/prometheus/latest/userguide/security_iam_id-based-policy-examples.md
 arc-region-switch	https://docs.aws.amazon.com/r53recovery/latest/dg/security-iam-region-switch.md	https://docs.aws.amazon.com/r53recovery/latest/dg/security_iam_id-based-policy-examples-region-switch.md
 arc-zonal-shift	https://docs.aws.amazon.com/r53recovery/latest/dg/security-iam.md	https://docs.aws.amazon.com/r53recovery/latest/dg/security_iam_id-based-policy-examples.md
 auditmanager	https://docs.aws.amazon.com/audit-manager/latest/userguide/security-iam.md	https://docs.aws.amazon.com/audit-manager/latest/userguide/security_iam_id-based-policy-examples.md
 auditmanager	https://docs.aws.amazon.com/audit-manager/latest/userguide/security-iam.md	https://docs.aws.amazon.com/audit-manager/latest/userguide/security_iam_resource-based-policy-examples.md
+aws-catalog	https://docs.aws.amazon.com/glue/latest/dg/security-iam.md	https://docs.aws.amazon.com/glue/latest/dg/glue-policy-examples.md
+aws-catalog	https://docs.aws.amazon.com/glue/latest/dg/security-iam.md	https://docs.aws.amazon.com/glue/latest/dg/security_iam_id-based-policy-examples.md
 aws-portal	https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.md	https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/security_iam_id-based-policy-examples.md
 batch	https://docs.aws.amazon.com/batch/latest/userguide/IAM_policies.md	https://docs.aws.amazon.com/batch/latest/userguide/ExamplePolicies_BATCH.md
 bcm-data-hub	https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/security-iam.md	https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/security_iam_id-based-policy-examples.md
@@ -47,6 +50,10 @@ cloudtrail-data	https://docs.aws.amazon.com/awscloudtrail/latest/userguide/secur
 cloudtrail-data	https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_service-with-iam.md	https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_resource-based-policy-examples.md
 cloudwatch	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/auth-and-access-control-cw.md	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/security_iam_id-based-policy-examples.md
 cloudwatch	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/auth-and-access-control-cw.md	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/customer-managed-policies-cw.md
+coda	https://docs.aws.amazon.com/coda/latest/userguide/security-iam.md	https://docs.aws.amazon.com/coda/latest/userguide/security_iam_id-based-policy-examples.md
+coda	https://docs.aws.amazon.com/coda/latest/userguide/security-iam.md	https://docs.aws.amazon.com/coda/latest/userguide/security_iam_resource-based-policy-examples.md
+coda-access	https://docs.aws.amazon.com/coda/latest/userguide/security-iam.md	https://docs.aws.amazon.com/coda/latest/userguide/security_iam_id-based-policy-examples.md
+coda-access	https://docs.aws.amazon.com/coda/latest/userguide/security-iam.md	https://docs.aws.amazon.com/coda/latest/userguide/security_iam_resource-based-policy-examples.md
 codecatalyst	https://docs.aws.amazon.com/codecatalyst/latest/userguide/security-iam.md	https://docs.aws.amazon.com/codecatalyst/latest/userguide/index.md
 codecatalyst	https://docs.aws.amazon.com/codecatalyst/latest/userguide/security-iam.md	https://docs.aws.amazon.com/codecatalyst/latest/userguide/id-based-policy-examples-tags.md
 codecommit	https://docs.aws.amazon.com/codecommit/latest/userguide/auth-and-access-control-permissions-reference.md	https://docs.aws.amazon.com/codecommit/latest/userguide/customer-managed-policies.md
@@ -210,6 +217,8 @@ s3-outposts	https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control
 s3express	https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.md	https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.md
 s3files	https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-iam.md	https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_id-based-policy-examples.md
 s3files	https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-iam.md	https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access.md
+s3files-endpoint	https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-iam.md	https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_id-based-policy-examples.md
+s3files-endpoint	https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-iam.md	https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access.md
 sagemaker	https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam.md	https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_id-based-policy-examples.md
 sagemaker-geospatial	https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam.md	https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_id-based-policy-examples.md
 sagemaker-mlflow	https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam.md	https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_id-based-policy-examples.md
