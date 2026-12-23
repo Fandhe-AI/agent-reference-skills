@@ -15,7 +15,7 @@ user-invocable: false
 Android 公式アーキテクチャガイド（推奨レイヤー構成、ViewModel / Lifecycle、Hilt、Paging 3）を蒸留したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象: Paging 3.5.3 / Lifecycle 2.11.0
+対象: Paging 3.5.3 / Lifecycle 2.11.1 / androidx.hilt 1.4.0
 
 ## ディレクトリ構成
 

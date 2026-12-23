@@ -65,7 +65,7 @@ uvx --with "mcp<2" <package>
 
 This is not an MCP error. It is anyio noise, and your real error is the **last line** of the paste.
 
-`Client.__aenter__` starts a task group. anyio wraps anything that leaves a task group in an `ExceptionGroup`, so *every* exception that escapes an `async with Client(...)` block, other than an [`OAuthError`](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/client/oauth.md#handling-errors), arrives inside one:
+`Client.__aenter__` starts a task group. anyio wraps anything that leaves a task group in an `ExceptionGroup`, so *every* exception that escapes an `async with Client(...)` block, other than an [`OAuthError`](../py-client/oauth.md#handling-errors), arrives inside one:
 ```python
 async def main() -> None:
     async with Client("http://localhost:8000/mcp") as client:
@@ -206,7 +206,7 @@ result.structured_content  # None
 
 `Unknown tool: get_forecast` is the same shape for a name the server never registered, and a bad argument is rejected the same way, against the tool's input schema, before your function ever runs.
 
-The fix is in your client: **check `result.is_error`**. A `try/except` around `call_tool` catches none of these, because there is nothing to catch. This is deliberate, and it is the single most useful thing on this page to internalise: the *model* chose the call, so the model gets the message and a chance to try again. **[Handling errors](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/servers/handling-errors.md)** is the whole story, including the `MCPError` path that *does* raise.
+The fix is in your client: **check `result.is_error`**. A `try/except` around `call_tool` catches none of these, because there is nothing to catch. This is deliberate, and it is the single most useful thing on this page to internalise: the *model* chose the call, so the model gets the message and a chance to try again. **[Handling errors](../py-servers/handling-errors.md)** is the whole story, including the `MCPError` path that *does* raise.
 
 The bare form, `Error executing tool <name>` with no message, means the tool **crashed**: an exception it didn't anticipate escaped it (or its return value failed the output schema), and that exception's text is kept off the wire. The traceback is in the **server's log** at `ERROR`, as `Tool '<name>' raised an unexpected exception`.
 
@@ -230,7 +230,7 @@ Add the parentheses. `@mcp.resource(...)` and `@mcp.prompt()` say the same thing
 
 A tool argument is marked with `x-mcp-header` in a way the spec doesn't allow, and `<reason>` says which rule it breaks. Clients on `2026-07-28` would leave such a tool out of their listing, so the SDK refuses to register it.
 
-Only `str`, `int` and `bool` arguments can be marked, and `str | None` is none of them. **[Header parameters](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/advanced/header-parameters.md)** has the spelling for an optional argument.
+Only `str`, `int` and `bool` arguments can be marked, and `str | None` is none of them. **[Header parameters](../py-advanced/header-parameters.md)** has the spelling for an optional argument.
 
 Like the entry above, this raises when the module is **imported**, before any client connects.
 
@@ -337,7 +337,7 @@ app = mcp.streamable_http_app(
 )
 ```
 
-**[Deploy & scale](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/deploy.md)** covers what each field means, the reverse-proxy case, and everything else that changes at deploy time. And `421 Misdirected Request` / `Invalid Host header`, right below, is the same failure seen from the other side.
+**[Deploy & scale](../py-run/deploy.md)** covers what each field means, the reverse-proxy case, and everything else that changes at deploy time. And `421 Misdirected Request` / `Invalid Host header`, right below, is the same failure seen from the other side.
 
 ### `421 Misdirected Request` / `Invalid Host header`
 
@@ -361,7 +361,7 @@ The fix is the same `transport_security=TransportSecuritySettings(allowed_hosts=
 - An `allowed_hosts` entry must match exactly, apart from case. `"mcp.example.com"` matches a bare `Host` header and `"mcp.example.com:*"` matches any explicit port. List both.
 - A `403` with the body `Invalid Origin header` is the sibling check on the `Origin` header. It only fires for browsers (nothing else sends `Origin`), and `allowed_origins=` is its allowlist.
 
-**[Deploy & scale](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/deploy.md)** has the full treatment, including when switching the check off is the honest configuration.
+**[Deploy & scale](../py-run/deploy.md)** has the full treatment, including when switching the check off is the honest configuration.
 
 ### `RuntimeError: Task group is not initialized. Make sure to use run().`
 
@@ -408,13 +408,13 @@ async def lifespan(app: Starlette) -> AsyncIterator[None]:
 app = Starlette(routes=[Mount("/", app=mcp.streamable_http_app())], lifespan=lifespan)
 ```
 
-**[Add to an existing app](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/asgi.md)** is the page for this, including several servers in one app and FastAPI. Two neighbouring strings from the same class:
+**[Add to an existing app](../py-run/asgi.md)** is the page for this, including several servers in one app and FastAPI. Two neighbouring strings from the same class:
 - `StreamableHTTPSessionManager .run() can only be called once per instance. Create a new instance if you need to run again.` The manager is single-use; entering the same app's lifespan twice hits it.
 - `mcp.session_manager` only exists **after** `streamable_http_app()` has been called, so build the routes first and touch the manager only inside the lifespan.
 
 ### `SessionNotFoundError: Session not found`
 
-The server does not recognise the `Mcp-Session-Id` your client sent. Either the server **restarted** (or you were routed to a different instance), or the session **expired** because nothing was in flight for `session_idle_timeout`, which is 30 minutes by default. See [Session lifetime and limits](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/legacy-clients.md#session-lifetime-and-limits). Sessions live in that one process's memory.
+The server does not recognise the `Mcp-Session-Id` your client sent. Either the server **restarted** (or you were routed to a different instance), or the session **expired** because nothing was in flight for `session_idle_timeout`, which is 30 minutes by default. See [Session lifetime and limits](../py-run/legacy-clients.md#session-lifetime-and-limits). Sessions live in that one process's memory.
 
 There is no server bug to find. The HTTP response is a `404` whose body *is* JSON-RPC, so, unlike the `421` above, the python `Client` shows you this one verbatim:
 ```json
@@ -425,7 +425,7 @@ The fix is to reconnect: leave the `async with Client(...)` block and enter a ne
 
 The message depends on the body of the server's `404` response, so you may also see `SessionNotFoundError: Session terminated`.
 
-If it happens *without* a restart and without the client having gone quiet that long, you are running more than one worker without sticky sessions: each worker holds its own session table, so a request routed to the wrong one lands here. **[Deploy & scale](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/deploy.md)** and **[Serving legacy clients](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/legacy-clients.md)** own that story and its two fixes (sticky routing, or `stateless_http=True`).
+If it happens *without* a restart and without the client having gone quiet that long, you are running more than one worker without sticky sessions: each worker holds its own session table, so a request routed to the wrong one lands here. **[Deploy & scale](../py-run/deploy.md)** and **[Serving legacy clients](../py-run/legacy-clients.md)** own that story and its two fixes (sticky routing, or `stateless_http=True`).
 
 For the server operator, the matching log line is `Rejected request with unknown or expired session ID: <id>`. It is logged at `INFO`, so it is invisible at the usual `WARNING` threshold. Seeing it in bursts right after a deploy is normal; every connected client is reconnecting. When the session expired instead, that line is preceded by `Session <id> idle timeout`, also at `INFO`.
 
@@ -439,7 +439,7 @@ If it started after a server **restart**, an SSE client has probably reopened it
 
 ### `MCPError: Method not found`
 
-One side sent a JSON-RPC request the other has no handler for, and `e.error.data` names the method. The usual cause is an **era mismatch**: a method that exists in one protocol revision and not in the other, sent to a peer on the wrong one, such as a `2025`-era `resources/subscribe` arriving at a `2026-07-28` connection, or a `2026`-only `subscriptions/listen` sent by a client pinned to `mode="legacy"`. **[Protocol versions](./protocol-versions.md)** is the map of which side speaks what, and the other honest cause (an optional capability you never registered a handler for) is on **[Completions](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/servers/completions.md)**.
+One side sent a JSON-RPC request the other has no handler for, and `e.error.data` names the method. The usual cause is an **era mismatch**: a method that exists in one protocol revision and not in the other, sent to a peer on the wrong one, such as a `2025`-era `resources/subscribe` arriving at a `2026-07-28` connection, or a `2026`-only `subscriptions/listen` sent by a client pinned to `mode="legacy"`. **[Protocol versions](./protocol-versions.md)** is the map of which side speaks what, and the other honest cause (an optional capability you never registered a handler for) is on **[Completions](../py-servers/completions.md)**.
 
 One thing does **not** produce this error, despite being a request the modern protocol removed: a tool calling `ctx.elicit()` on a `2026-07-28` connection. The server refuses to *send* that request at all, so what you get instead is `Cannot send 'elicitation/create': ...`, further down this page.
 
@@ -494,19 +494,19 @@ async def main() -> None:
         result = await client.call_tool("book_table", {"date": "Friday"})
 ```
 
-**[Client callbacks](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/client/callbacks.md)** lists the others (`sampling_callback`, `list_roots_callback`), each of which is a declaration in the same way.
+**[Client callbacks](../py-client/callbacks.md)** lists the others (`sampling_callback`, `list_roots_callback`), each of which is a declaration in the same way.
 
 ### `MCPError: Elicitation not supported`
 
 The same gap as `Client did not declare the form elicitation capability ...`, spelled by the paths that don't check up front: the server needed an elicitation answered, and the connected client registered no `elicitation_callback`.
 
-You see this one from `ctx.elicit()` on a legacy connection, and on any connection at all from a returned multi-round-trip question (**[Multi-round-trip requests](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/handlers/multi-round-trip.md)**) that reaches a client with no callback to answer it. The fix is identical: pass `elicitation_callback=` to `Client(...)`. There is no version of "the user wasn't asked" that your tool receives as a `decline`; a client that cannot be asked is a failed call, so design your tools for it.
+You see this one from `ctx.elicit()` on a legacy connection, and on any connection at all from a returned multi-round-trip question (**[Multi-round-trip requests](../py-handlers/multi-round-trip.md)**) that reaches a client with no callback to answer it. The fix is identical: pass `elicitation_callback=` to `Client(...)`. There is no version of "the user wasn't asked" that your tool receives as a `decline`; a client that cannot be asked is a failed call, so design your tools for it.
 
 ### `MCPError: Elicitation mode 'url' not supported`
 
 The server sent an elicitation request in a mode that the client didn't declare in `elicitation_capabilities=`. For form mode, the message is `MCPError: Elicitation mode 'form' not supported`.
 
-If your callback can handle both modes, remove that argument. **[Client callbacks](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/client/callbacks.md#declare-only-one-elicitation-mode)** shows what it declares.
+If your callback can handle both modes, remove that argument. **[Client callbacks](../py-client/callbacks.md#declare-only-one-elicitation-mode)** shows what it declares.
 
 ### `MCPError: Cannot send 'elicitation/create': this transport context has no back-channel for server-initiated requests.`
 
@@ -611,13 +611,13 @@ async def book_table(date: str, answer: Annotated[Confirmation, Resolve(ask_to_c
     return "No booking made."
 ```
 
-Same question, same `elicitation_callback` on the client. The difference is under the hood: a resolver lets the server *return* the question from the call instead of pushing it, so nothing ever flows server-to-client. That rescues every `2026-07-28` client, whichever of the three configurations the server is in. A *legacy* client is not rescued by the rewrite alone: `2025-11-25` has no way to return a question, so on a legacy connection the resolver still sends `elicitation/create` down the request-scoped channel, and still needs a server that keeps it — neither `stateless_http=True` nor `json_response=True`. **[Elicitation](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/handlers/elicitation.md)** covers resolvers; **[Multi-round-trip requests](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/handlers/multi-round-trip.md)** covers what happens on the wire.
+Same question, same `elicitation_callback` on the client. The difference is under the hood: a resolver lets the server *return* the question from the call instead of pushing it, so nothing ever flows server-to-client. That rescues every `2026-07-28` client, whichever of the three configurations the server is in. A *legacy* client is not rescued by the rewrite alone: `2025-11-25` has no way to return a question, so on a legacy connection the resolver still sends `elicitation/create` down the request-scoped channel, and still needs a server that keeps it — neither `stateless_http=True` nor `json_response=True`. **[Elicitation](../py-handlers/elicitation.md)** covers resolvers; **[Multi-round-trip requests](../py-handlers/multi-round-trip.md)** covers what happens on the wire.
 
 ### `MCPError: Invalid or expired requestState`
 
 The server could not verify the `requestState` token your client echoed back, so it refused the round.
 
-`requestState` is the opaque resume token a **[multi-round-trip](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/handlers/multi-round-trip.md)** call carries between legs. `MCPServer` seals it on the way out and verifies every echo, and it verifies *every* inbound `request_state` on `tools/call`, `prompts/get`, and `resources/read`, even for a handler that never mints one. So a token this process didn't seal is refused wherever it lands:
+`requestState` is the opaque resume token a **[multi-round-trip](../py-handlers/multi-round-trip.md)** call carries between legs. `MCPServer` seals it on the way out and verifies every echo, and it verifies *every* inbound `request_state` on `tools/call`, `prompts/get`, and `resources/read`, even for a handler that never mints one. So a token this process didn't seal is refused wherever it lands:
 ```python
 async def main() -> None:
     async with Client("http://localhost:8000/mcp") as client:
@@ -645,7 +645,7 @@ The multi-process fix is one argument (the *same* `keys` on every instance) plus
 mcp = MCPServer("Weather", request_state_security=RequestStateSecurity(keys=[key]))
 ```
 
-`keys[0]` seals; every key in the list verifies, which is what makes zero-downtime rotation possible. **[Multi-round-trip requests](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/handlers/multi-round-trip.md#protecting-requeststate)** explains what the seal protects and the rotation sequence, and **[Deploy & scale](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/deploy.md)** walks the whole two-worker failure and its two-part fix.
+`keys[0]` seals; every key in the list verifies, which is what makes zero-downtime rotation possible. **[Multi-round-trip requests](../py-handlers/multi-round-trip.md#protecting-requeststate)** explains what the seal protects and the rotation sequence, and **[Deploy & scale](../py-run/deploy.md)** walks the whole two-worker failure and its two-part fix.
 
 ### Still stuck?
 
@@ -658,7 +658,7 @@ mcp = MCPServer("Weather", request_state_security=RequestStateSecurity(keys=[key
 - Tip (section: `ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)`): A failure during *connection* (a wrong URL, a server that isn't running, the `421` further down this page) escapes from `async with` itself, so there is no "inside" to catch it in. For those, read the bottom of the group.
 - Warning (section: `RuntimeError: Attempted to exit cancel scope in a different task than it was entered in`): A long-lived client doesn't recover from `MCPError: Connection closed`, even after the server comes back. Catch it where you make the call, and open a new `Client`.
 
-  To keep the client open instead, see **[Network errors](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/client/index.md#network-errors)**.
+  To keep the client open instead, see **[Network errors](../py-client/overview.md#network-errors)**.
 - Note (section: `TypeError: The @tool decorator was used incorrectly. Did you forget to call it? Use @tool() instead of @tool`): This raises when the module is **imported**, before any client connects. So a host that shows your server as *failed to start* (or *disconnected*), rather than as connected with zero tools, has this shape: run `python server.py` yourself and read the traceback. A type checker also catches it: a function is not a valid `name=`.
 - Check (section: `MCPError: Server returned an error response`): That is the whole change. The identical client now connects, negotiates `2026-07-28`, and calls `forecast`.
 - Info (section: `MCPError: Client did not declare the form elicitation capability required by resolver '<name>'`): `-32021` is `MISSING_REQUIRED_CLIENT_CAPABILITY`, one of three error codes the 2026-07-28 spec adds. None of them is an exception class: they all arrive as `MCPError`, and `e.error.code` is where to look. `mcp.types` exports the constants. The other two are `-32020` `HEADER_MISMATCH` (an HTTP header disagrees with the request body it accompanies) and `-32022` `UNSUPPORTED_PROTOCOL_VERSION` (the request named a version this server does not speak). A conforming SDK client cannot produce either, so if you see one, look at whatever is rewriting requests between your client and your server.

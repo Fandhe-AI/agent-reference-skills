@@ -6,7 +6,7 @@ Diagnose Hermes cron issues in four categories: timing, delivery, permissions, a
 
 ```bash
 hermes cron list                    # states, next_run times
-hermes cron run <job_id>            # schedule for next tick (testing)
+hermes cron run <job_id>            # request a real run now; may send messages
 hermes cron tick                    # manually trigger a tick (needs a running gateway)
 hermes cron edit <job_id>           # fix configuration
 hermes logs
@@ -60,7 +60,7 @@ Delivery target requirements:
 - The upstream guide (v0.22.2) lists bare `30m`/`1d` as one-shot (and says natural language is unsupported); the user-guide Cron page states bare durations are recurring and one-shots need the `in` prefix — this page follows the user guide.
 - Jobs use the local timezone.
 - Delivery targets are case-sensitive; misconfigured targets silently drop output (job still runs). Bot needs permissions: Telegram admin in group/channel, Discord send permission, Slack `chat:write`.
-- Empty output or a response containing `[SILENT]` suppresses delivery; use prompts like "respond with only [SILENT] if nothing changed".
+- A successful run with no output sends nothing. `[SILENT]` suppresses delivery when it is the whole reply, at its start, or on its own last line, not when it is mentioned mid-sentence; use prompts like "respond with only [SILENT] if nothing changed".
 - Relay-fronted platforms (Hermes Cloud / Team Gateway): the running gateway is the only sender. `hermes cron run <id>` forwards to the gateway via the api_server (`POST /api/jobs/{id}/run`), which needs `api_server` enabled with an `API_SERVER_KEY` (16+ characters).
 - Cron runs with `cronjob`, `messaging`, and `clarify` toolsets disabled; skills relying on them will not work.
 - Skill names are case-sensitive and must match the folder name; skills must be installed on the scheduler machine.
@@ -69,7 +69,7 @@ Delivery target requirements:
 - File-based locking: duplicate gateway processes cause delayed or skipped jobs. Jobs live in `~/.hermes/cron/jobs.json` (`chmod 600`, user-owned).
 - Logs: `~/.hermes/logs/agent.log`, `~/.hermes/logs/errors.log`.
 - Jobs due in the same tick run sequentially; stagger schedules. Filter large script output at the script level.
-- Source: https://hermesagent.com/docs/guides/cron-troubleshooting (v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/guides/cron-troubleshooting (v1.0.3, retrieved 2026-12-13; `[SILENT]` rule and `cron run` behavior updated to v1.0.8, 2026-12-23)
 
 ## Related
 

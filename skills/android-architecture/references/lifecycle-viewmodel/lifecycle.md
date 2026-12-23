@@ -53,7 +53,9 @@ lifecycle.removeObserver(observer)
 - `State` is cyclic between `CREATED`/`STARTED`/`RESUMED`; `DESTROYED` is terminal and no further events dispatch.
 - `Lifecycle.coroutineScope` (`LifecycleCoroutineScope`) and `Lifecycle.eventFlow` (`Flow<Lifecycle.Event>`) are also available as extensions.
 - `currentStateFlow` / `currentStateAsState()` were introduced in Lifecycle 2.7.0.
+- Since Lifecycle 2.11.1 (November 18, 2026), `LifecycleRegistry.currentStateFlow` returns the same instance on each invocation instead of creating a new one (b/579057749).
 - Package: `androidx.lifecycle` (module `lifecycle-common`).
+- Source: https://developer.android.com/jetpack/androidx/releases/lifecycle (2.11.1, fetched 2026-12-23).
 
 ## Related
 

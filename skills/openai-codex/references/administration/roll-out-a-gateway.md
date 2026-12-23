@@ -33,7 +33,7 @@ web_search = "disabled"
 [model_providers.enterprise-gateway]
 name = "Organization Gateway"
 base_url = "https://gateway.example.com/v1"
-model_catalog_url = "https://gateway.example.com/codex/models.json"
+model_catalog_url = "https://gateway.example.com/codex/models"
 wire_api = "responses"
 env_key = "CODEX_GATEWAY_API_KEY"
 ```
@@ -93,6 +93,7 @@ Troubleshooting:
 - Model routing and tool authorization are separate; configure MCP connections and plugin distribution separately. A `/v1/models` response doesn't prove a model supports the required behavior.
 - Reference implementations: the `openai-on-aws/guidance-codex` repository (pinned commit `adbc00f353effbf0252e667ba41eb89c99324c8f` in the source page).
 - Source: https://learn.chatgpt.com/docs/enterprise/roll-out-a-gateway (retrieved 2026-10).
+- Updated 2026-12-23: the catalog URL in the example follows the current guide (`.md` twin retrieved 2026-12-23).
 
 ## Related
 

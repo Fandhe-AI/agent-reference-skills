@@ -8,7 +8,7 @@ The Assistants API was officially sunset on **August 26, 2026** and is no longer
 # Assistants-era concepts map onto Responses/Conversations primitives
 # (see the mapping table below). A Run becomes a single Response call:
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input="Hello",
 )
 ```
@@ -24,6 +24,7 @@ response = client.responses.create(
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/assistants/migration (`.md` twin retrieved 2026-12-23).
 - The Responses API eliminates asynchronous run polling: instead of repeatedly checking run status, send input Items and receive output Items directly in a single call.
 - Migration is not automated: identify existing Assistants, recreate their instruction/tool configuration as named Prompts in the dashboard, and store the Prompt IDs in version control.
 - For Threads, the recommended approach is to route new conversations through the Conversations API going forward and backfill/convert legacy thread messages into conversation Items only as needed (rather than a bulk one-shot migration).

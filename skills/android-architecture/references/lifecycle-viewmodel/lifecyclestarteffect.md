@@ -17,10 +17,15 @@ fun LifecycleStartEffect(
 ```kotlin
 @Composable
 fun LocationMonitor(locationManager: LocationManager) {
+    // Starts monitoring when ON_START is dispatched.
+    // Stops monitoring when ON_STOP is dispatched
+    //   (or the composable leaves the screen).
     LifecycleStartEffect(locationManager) {
-        val listener = LocationListener { /* update UI */ }
-        locationManager.requestLocationUpdates(listener)
-
+        val listener = LocationListener { location ->
+            /* update UI */
+        }
+        locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 5000L, 0f, listener)
+        // The cleanup block automatically runs on ON_STOP or on disposal.
         onStopOrDispose {
             locationManager.removeUpdates(listener)
         }
@@ -41,6 +46,7 @@ fun LocationMonitor(locationManager: LocationManager) {
 - `onStopOrDispose` is mandatory; if no cleanup is needed, use `LifecycleEventEffect` instead.
 - Cleanup runs exactly when the lifecycle moves to `STOPPED`, or on composable disposal — whichever comes first.
 - Package: `androidx.lifecycle.compose` (module `lifecycle-runtime-compose`).
+- Source: https://developer.android.com/topic/libraries/architecture/compose (fetched 2026-12-23).
 
 ## Related
 

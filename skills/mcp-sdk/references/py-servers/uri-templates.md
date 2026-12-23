@@ -214,7 +214,7 @@ These checks are a heuristic pre-filter; for filesystem access, `safe_join` rema
 
 ### Resources on the low-level Server
 
-If you're building on the low-level `Server` (see **[The low-level Server](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/advanced/low-level-server.md)**), you register handlers for the `resources/list` and `resources/read` protocol methods directly. There's no decorator; you return the protocol types yourself.
+If you're building on the low-level `Server` (see **[The low-level Server](../py-advanced/low-level-server.md)**), you register handlers for the `resources/list` and `resources/read` protocol methods directly. There's no decorator; you return the protocol types yourself.
 
 #### Static resources
 

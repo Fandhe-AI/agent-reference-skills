@@ -8,7 +8,7 @@ Copy-pasteable `curl` calls for the main OpenAI API endpoints. All examples assu
 curl "https://api.openai.com/v1/responses" \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
-    -d '{"model": "gpt-6.2-astra","input": "Write a one-sentence bedtime story about a unicorn."}'
+    -d '{"model": "gpt-6.3-astra","input": "Write a one-sentence bedtime story about a unicorn."}'
 ```
 
 ## Chat Completions の作成（レガシー互換 API）
@@ -18,7 +18,7 @@ curl https://api.openai.com/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6.3-astra",
     "messages": [
       {
         "role": "developer",
@@ -122,3 +122,5 @@ curl https://api.openai.com/v1/images/generations \
 ```
 
 `gpt-image-1.5` は 2026-12-01 停止予定のため `gpt-image-2.5-sunburst` に置き換えている。
+
+2026-12-23: コマンド例のモデル ID を現行の公式ページ https://developers.openai.com/api/docs/guides/text （`.md` twin、同日取得）に合わせた。
