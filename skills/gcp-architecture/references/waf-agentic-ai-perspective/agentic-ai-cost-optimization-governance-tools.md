@@ -76,7 +76,7 @@ Large repetitive queries, pasted documents, and recursive conversations exhaust 
 ## Notes
 
 - Deterministic step, time, and retry bounds are on [agentic-ai-reliability-fault-tolerance.md](./agentic-ai-reliability-fault-tolerance.md).
-- Cloud Billing export is covered by `gcp-foundation`; Application Integration and Gemini platform by their product skills.
+- Cloud Billing export is covered by `gcp-foundation`; the Gemini platform by `gcp-agent-platform`.
 - The ROI table is from the source; documentation links are omitted.
 - Source: https://docs.cloud.google.com/architecture/framework/perspectives/agentic-ai/cost-optimization (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

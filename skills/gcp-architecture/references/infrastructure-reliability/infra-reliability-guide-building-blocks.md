@@ -76,7 +76,7 @@ The location scope determines how far an infrastructure failure can affect a res
 #### Global resources
 
 - Available across all Google Cloud locations. Examples: projects, VPC networks including associated routes, Cloud DNS zones, global external Application Load Balancers, global key rings in Cloud KMS, Pub/Sub topics, Global secrets in Secret Manager.
-- Resilient to zonal and regional incidents; these resources don't rely on infrastructure in any specific region. Google Cloud has systems and processes that help to minimize the risk of global infrastructure outages. Google also continually monitors the infrastructure, and quickly resolves any global outages.
+- Resilient to zonal and regional incidents; these resources don't rely on infrastructure in any specific region. Google Cloud uses systems and processes that help minimize the risk of global infrastructure outages, and continually monitors the infrastructure to detect and resolve global outages.
 
 ### Recommendations to manage the risk of outages of global resources
 

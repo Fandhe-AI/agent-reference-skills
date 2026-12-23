@@ -37,7 +37,7 @@ Google Cloud (GCP) の Architecture Center（`docs.cloud.google.com/architecture
 
 ## 名称の変更・終了（原文のまま、範囲を限る）
 
-出典は 2026-11-30 取得の twin。
+出典は 2026-11-30 取得の twin（301 の項目だけは 2026-12-23 の確認）。
 
 - **enterprise foundations blueprint**: 「The *enterprise foundations blueprint* (formerly known as the *security foundations blueprint*) is intended for architects, security practitioners, and ...」。改称のみで blueprint は継続。改称の日付は原文に無い。URL のパスは `blueprints/security-foundations` のまま
 - **Well-Architected Framework**: 旧称は Architecture Framework。改称を述べる文も日付も Architecture Center に無く、**確認できていない**。URL のパスは `architecture/framework` のまま。改称のみでフレームワークは継続

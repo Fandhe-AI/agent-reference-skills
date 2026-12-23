@@ -28,13 +28,13 @@ Starting-point questions (not exhaustive):
 ### Single-agent system
 
 - Uses an AI model, a defined set of tools and a comprehensive system prompt to autonomously handle a request. The agent relies on the model's reasoning to interpret the request, plan a sequence of steps and decide which tools to use. The system prompt defines the core task, persona, operations, and the conditions for using each tool.
-- Ideal for tasks that need multiple steps and access to external data (for example a customer support agent querying a database for order status, or a research assistant calling APIs to summarize news). A non-agentic system can't autonomously use tools or execute a multi-step plan.
+- Suitable for tasks that need multiple steps and access to external data (for example a customer support agent querying a database for order status, or a research assistant calling APIs to summarize news). A non-agentic system can't autonomously use tools or execute a multi-step plan.
 - "If you're early in your agent development, we recommend that you start with a single agent": refine the core logic, prompt and tool definitions before adding architectural complexity.
 - Performance can degrade with more tools and more complex tasks (increased latency, incorrect tool selection or use, failure to complete the task). Often mitigated by refining reasoning with techniques like the ReAct pattern; if the workflow needs several distinct responsibilities, consider a multi-agent system.
 
 ### Multi-agent systems
 
-- Orchestrate multiple specialized agents to solve a problem a single agent can't easily manage: decompose a large objective into sub-tasks, each assigned to a dedicated agent with a specific skill, interacting through collaborative or hierarchical workflows. The modular design can improve scalability, reliability and maintainability compared to a single agent with a monolithic prompt.
+- Orchestrate multiple specialized agents to solve a problem a single agent can't reliably manage: decompose a large objective into sub-tasks, each assigned to a dedicated agent with a specific skill, interacting through collaborative or hierarchical workflows. The modular design can improve scalability, reliability and maintainability compared to a single agent with a monolithic prompt.
 - Each agent needs specific context (documentation, historical preferences, links, conversational history, operational constraints). Managing this information flow is *context engineering*: isolating context for an agent, persisting information across steps, or compressing large amounts of data.
 - Security: AI agents introduce unique and critical risks that conventional, deterministic practices might not mitigate adequately. Use Agent Gateway for ingress and egress traffic routing and security, Agent Identity for workload-bound authentication and least-privilege access control, and Agent Registry to help ensure that verified tools and subagents are used.
 - Guidance is not exhaustive; see "Multi-agent AI system in Google Cloud" design considerations.
@@ -53,7 +53,7 @@ Starting-point questions (not exhaustive):
 
 #### Loop pattern
 
-- Repeatedly executes a predefined sequence of specialized subagents until a termination condition is met. After all subagents finish, the loop evaluates the exit condition (a maximum number of iterations or a custom state); the exit condition can be evaluated at any point in the flow.
+- Repeatedly executes a predefined sequence of specialized subagents until a termination condition is met. After all subagents finish, the loop agent evaluates the exit condition (a maximum number of iterations or a custom state); the exit condition can be evaluated at any point in the flow.
 - Use for iterative refinement or self-correction, such as generating content and having a critic agent review it until it meets a quality standard.
 - Primary trade-off: risk of an infinite loop if the termination condition isn't correctly defined or subagents fail to produce the required state, leading to excessive operational cost, high resource consumption and systems that stop responding.
 
@@ -81,14 +81,14 @@ Starting-point questions (not exhaustive):
 
 - An implementation of the coordinator pattern: a top-level root agent decomposes a complex task into sub-tasks and delegates each to a specialized subagent at a lower level; this can repeat through multiple layers until a worker agent at the lowest level can execute directly.
 - Use for ambiguous, open-ended problems needing multi-step reasoning (research, planning, synthesis). Example: decompose a research project into gathering information, analyzing findings and synthesizing the report, delegated to data gathering, analysis and report writing agents.
-- Ideal for highly complex and ambiguous problems and can give more comprehensive, higher-quality results than simpler patterns. Trade-offs: considerable architectural complexity (harder to design, debug and maintain) and a high number of model calls, which significantly increases latency and operational cost compared with other patterns.
+- Suitable for highly complex and ambiguous problems and can give more comprehensive, higher-quality results than simpler patterns. Trade-offs: considerable architectural complexity (harder to design, debug and maintain) and a high number of model calls, which significantly increases latency and operational cost compared with other patterns.
 
 #### Swarm pattern
 
 - A collaborative, all-to-all communication approach: multiple specialized agents iteratively refine a solution to a complex problem. A dispatcher agent interprets the request and routes it to the agent best suited to begin; each agent can communicate with every other agent to share findings, critique proposals and build on each other's work; any agent can hand off to a better-suited agent or communicate the final response to the user through the dispatcher agent.
 - A swarm typically lacks a central supervisor or coordinator; the dispatcher doesn't orchestrate the workflow (unlike the coordinator pattern) but facilitates communication between the swarm subagents and the user. "To ensure that the swarm eventually stops and returns a result, you must define an explicit exit condition", often a maximum number of iterations, a time limit, or achievement of a goal such as consensus.
 - Use for ambiguous or highly complex problems that benefit from debate and iterative refinement. Example: designing a new product with market researcher, engineering and financial modeling agents converging on a specification.
-- Can produce exceptionally high-quality and creative solutions, but is the most complex and costly multi-agent pattern. With no model-based orchestrator there is a risk of unproductive loops or failure to converge; you must design sophisticated logic for inter-agent communication, the iterative workflow, and the cost and latency of a dynamic multi-turn conversation.
+- Can produce high-quality and creative solutions, but is the most complex and costly multi-agent pattern. With no model-based orchestrator there is a risk of unproductive loops or failure to converge; you must design sophisticated logic for inter-agent communication, the iterative workflow, and the cost and latency of a dynamic multi-turn conversation.
 
 ## Options / Props
 

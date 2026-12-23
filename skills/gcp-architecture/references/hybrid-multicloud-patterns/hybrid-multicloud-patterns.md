@@ -21,8 +21,8 @@ Planning and architecting hybrid and multicloud environments with Google Cloud. 
 - Hybrid cloud: an architecture in which workloads are deployed across multiple computing environments, one based in the public cloud and at least one being private (for example an on-premises data center or a colocation facility).
 - Multicloud: an architecture that combines at least two public CSPs. Sometimes it also includes a private computing environment (which might include a private cloud component); that arrangement is called a hybrid and multicloud architecture.
 - The terms are sometimes used inconsistently because each hybrid cloud strategy must be adapted to the enterprise's own workloads, infrastructure and processes.
-- The source's diagram shows three architectures: hybrid, multicloud, and a mix of hybrid and multicloud.
-- "Hybrid and multicloud" refers to any combination of the three architectures (hybrid, multicloud, mix of both); where possible the source is specific about which one it means.
+- The source's diagram shows the three architectures discussed in the series: hybrid, multicloud, and a mix of hybrid and multicloud.
+- "Hybrid and multicloud" refers to any combination of the three architectures (hybrid, multicloud, mix of both); where possible the series is specific about which one it means.
 
 ## Notes
 

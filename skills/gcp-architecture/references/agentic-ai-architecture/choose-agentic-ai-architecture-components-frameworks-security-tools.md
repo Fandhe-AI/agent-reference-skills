@@ -28,7 +28,7 @@ First part of the guide to choosing architectural components for agentic AI appl
 ### Frontend framework
 
 - The frontend framework defines the backend requirements: a basic internal demo might need only a synchronous HTTP API; a production-grade application needs a backend with streaming protocols and persistent state management.
-- **Prototyping and internal tool frameworks**: prioritize developer experience and velocity with a direct synchronous request-response model, which is ideal for quickly testing agent logic and tool integrations but might not suit scalable, public-facing, real-time applications. Common options: the built-in ADK web interface and Gradio.
+- **Prototyping and internal tool frameworks**: prioritize developer experience and velocity with a direct synchronous request-response model, which is suitable for prototyping and testing agent logic and tool integrations, but the synchronous model might not suit highly scalable, public-facing, real-time applications. Common options: the built-in ADK web interface and Gradio.
 - **Production frameworks**: for scalable, responsive, feature-rich applications for external users, choose a framework that allows custom components. The backend should support streaming protocols, a stateless API design, and a persistent, externalized memory system to manage conversation state across sessions. Common: Streamlit, React, Flutter AI Toolkit.
 - Open agent-frontend protocols: **AG-UI** (Agent-User Interaction), an open, event-based protocol that tells the frontend when to render the agent's response, update application state or trigger a client-side action; **A2UI** (Agent-to-UI), an open format and protocol for backend agents to stream declarative, structured UI components to the client.
 
@@ -81,7 +81,7 @@ First part of the guide to choosing architectural components for agentic AI appl
 - Effects: **decreased accuracy** (irrelevant tokens dilute attention, making it hard to distinguish the correct tool); **increased costs and latency** (more hidden reasoning loops and tool executions per request).
 - Mitigations (not mutually exclusive; combine by architecture and workload):
   - **Limit tool complexity**: use primitive data types instead of complex nested objects; limit tools to fewer than five parameters; constrain the decision path using `enums` instead of free-text strings.
-  - **Provide granular toolsets**: unbundle monolithic servers into focused toolsets based on user journeys (for example a massive Cloud SQL server split into an administrator toolset for DevOps agents and a data toolset for app agents).
+  - **Provide granular toolsets**: unbundle monolithic servers into focused toolsets based on user journeys (for example a large Cloud SQL MCP server split into an administrator toolset for DevOps agents and a data toolset for app agents).
   - **Implement progressive disclosure**: dynamically unlock context and capabilities only when needed: a search tool pattern (one search tool loads only the relevant tool schema); Agent Skills (open standard for progressive discovery of instructions, scripts and resources; define skills in ADK or discover governed enterprise skills from Skill Registry); multi-agent delegation (a coordinator delegates to a specialized subagent so only relevant tools load and the coordinator's context stays concise).
 
 ## Options / Props

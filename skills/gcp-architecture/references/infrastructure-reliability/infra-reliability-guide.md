@@ -56,7 +56,6 @@ Depending on the purpose of the application, you might define different service 
 - Source: https://docs.cloud.google.com/architecture/infra-reliability-guide (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - The source notes that DR planning is related to reliability and essential for business continuity, and points to the Disaster recovery planning guide: https://docs.cloud.google.com/architecture/dr-scenarios-planning-guide (see the disaster-recovery-planning category in this skill).
 - The tables in Options / Props summarize the source's prose; the source has no such tables.
-- The source points to release notes for changes to this guide: https://docs.cloud.google.com/architecture/release-notes
 
 ## Related
 
