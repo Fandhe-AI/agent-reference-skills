@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/agent-sdk/subagents / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/agent-sdk/subagents / last verified: 2026-12-23 -->
 
 # Subagents in the SDK
 
@@ -82,7 +82,7 @@ options: {
 | `mcpServers` | array | No | MCP servers available to this agent |
 | `initialPrompt` | string | No | Auto-submitted first user turn when run as main thread agent |
 | `maxTurns` | number | No | Max agentic turns before stopping; the output is then marked partial (Claude Code v2.1.246+) and the agent can be resumed |
-| `autoCompactWindow` | number | No | Lower the auto-compact window for this agent when run as a subagent, `100000` to `1000000`. TypeScript SDK v0.3.296+; not in Python's `AgentDefinition` |
+| `autoCompactWindow` | number | No | Lower the auto-compact window for this agent when run as a subagent, to `100000` or more. TypeScript SDK v0.3.296+; not in Python's `AgentDefinition` |
 | `background` | boolean | No | Force non-blocking background execution |
 | `omitClaudeMd` | boolean | No | Leave user/project/local CLAUDE.md out of the agent's initial context (managed policy files still load); ignored for the main thread agent. TypeScript SDK v0.3.271+; not in Python's `AgentDefinition` |
 | `effort` | `'low'\|'medium'\|'high'\|'xhigh'\|'max'`\|number | No | Reasoning effort level |

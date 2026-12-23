@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/agent-sdk/session-storage.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/agent-sdk/session-storage.md / last verified: 2026-12-23 -->
 
 # Persist sessions to external storage
 
@@ -108,6 +108,7 @@ for await (const message of query({
 - Reference adapters for S3, Redis, and Postgres ship (unpublished) under `examples/session-stores/` in the TypeScript SDK repository. Both SDKs ship a conformance test suite (`run_session_store_conformance` in Python) to validate a custom adapter.
 - In Python, set `session_store` in `ClaudeAgentOptions` for `query()`; other operations use store-backed functions such as `list_sessions_from_store()`, `get_session_messages_from_store()`, `rename_session_via_store()`, `delete_session_via_store()`, `fork_session_via_store()`. `startup()` has no Python equivalent.
 - Source: https://code.claude.com/docs/en/agent-sdk/session-storage.md (re-checked 2026-12-23 for the conformance suite only).
+- Source: https://raw.githubusercontent.com/anthropics/claude-agent-sdk-typescript/main/CHANGELOG.md (fetched 2026-12-23, up to 0.3.356).
 
 ## Related
 

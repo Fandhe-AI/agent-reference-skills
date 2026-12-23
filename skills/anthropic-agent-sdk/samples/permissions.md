@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/agent-sdk/permissions.md , https://code.claude.com/docs/en/agent-sdk/user-input.md / last verified: 2026-10-17 -->
+<!-- source: https://code.claude.com/docs/en/agent-sdk/permissions.md , https://code.claude.com/docs/en/agent-sdk/user-input.md / last verified: 2026-12-23 -->
 
 # Permission Modes, Tool Allowlists, and canUseTool
 
@@ -45,3 +45,4 @@ const options = { canUseTool: handleToolRequest };
 - TypeScript: passing `canUseTool` with `permissionMode: 'bypassPermissions'` or with a bare `allowedTools` entry such as `"Read"` makes the SDK emit a Node.js process warning once at query construction, with code `CLAUDE_SDK_CAN_USE_TOOL_SHADOWED`. Entries with a specifier such as `Bash(ls *)` and `acceptEdits` do not trigger it. To gate every tool call regardless of mode and rules, use a `PreToolUse` hook.
 - `plan` mode: file edits are never auto-approved, even when an allow rule matches, and prompt through `canUseTool`. On Claude Code v2.1.212 or later, shell commands that modify files, such as `touch` and `rm`, reach `canUseTool` the same way.
 - Subagents inherit the parent's permission mode; an `AgentDefinition.permissionMode` can override it except when the parent uses `bypassPermissions`, `acceptEdits`, or `auto` (those apply unconditionally to every subagent).
+- Source: https://raw.githubusercontent.com/anthropics/claude-agent-sdk-typescript/main/CHANGELOG.md (fetched 2026-12-23, up to 0.3.356).

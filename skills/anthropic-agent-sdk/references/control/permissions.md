@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/agent-sdk/permissions.md / last verified: 2026-12-10 -->
+<!-- source: https://code.claude.com/docs/en/agent-sdk/permissions.md / last verified: 2026-12-23 -->
 
 # Configure permissions
 
@@ -47,6 +47,7 @@ const options = {
 - Source inconsistency: the official page (retrieved 2026-12-10) still lists `mv` under `acceptEdits`, while the TypeScript SDK changelog for 0.3.340 says `acceptEdits` no longer covers `mv`, which goes to `canUseTool` unless a rule such as `Bash(mv *)` allows it.
 - Source: https://code.claude.com/docs/en/agent-sdk/permissions.md (re-checked 2026-12-23 for the items above only; TypeScript SDK 0.3.356 / Python SDK 0.2.203). The official page still lists `mv` under `acceptEdits`.
 - From the TypeScript SDK CHANGELOG, not on the official page: read-only or `acceptEdits` Bash commands with `$`, brackets, comments, assignments, newlines or non-ASCII letters now go to `canUseTool`, and `dontAsk` or no callback denies them (breaking, 0.3.347); in `auto` mode Claude is shown the block rules from settings and the `disallowedTools` patterns (0.3.353); an MCP tool that `toolAliases` puts in place of `Bash` is checked the same way as `Bash` (0.3.348).
+- Source: https://raw.githubusercontent.com/anthropics/claude-agent-sdk-typescript/main/CHANGELOG.md (fetched 2026-12-23, up to 0.3.356).
 
 ## Related
 
