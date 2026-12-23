@@ -292,6 +292,7 @@ export default defineEval({
 
 ## Notes
 
+- `t.loadedSkill` refers to a skill of this SDK's agent, not a Claude Code, Codex, or OpenCode skill.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/reference/evals (retrieved 2026-12-23)
 
 ## Related

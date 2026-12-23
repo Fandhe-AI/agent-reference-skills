@@ -6,14 +6,9 @@ source: https://docs.grok.com/build/agents-window/agent-sdk/reference/limits
 
 Grok Build caps deployments for every team. These are the default values.
 
-| Limit | Default | What counts |
-| - | - | - |
-| `owner.deployments` | 20 | Each installed slug, including a stopped slug. An uninstalled slug counts when a build from the last 2 hours is still in progress or has finished successfully. |
-| `owner.deploysPerDay` | 100 | Each accepted deploy in a rolling 24-hour window, including a redeploy. |
+## Signature / Usage
 
 The error looks like this:
-
-## Signature / Usage
 
 ```json
 {
@@ -29,6 +24,13 @@ The error looks like this:
 To free a slot, run `agent-sdk deployment delete <slug>`, or wait until the
 oldest counted deploy is 24 hours old. A deploy can also answer `503` with a
 `Retry-After` header, and you can retry it after that many seconds.
+
+## Options / Props
+
+| Limit | Default | What counts |
+| - | - | - |
+| `owner.deployments` | 20 | Each installed slug, including a stopped slug. An uninstalled slug counts when a build from the last 2 hours is still in progress or has finished successfully. |
+| `owner.deploysPerDay` | 100 | Each accepted deploy in a rolling 24-hour window, including a redeploy. |
 
 ## Notes
 

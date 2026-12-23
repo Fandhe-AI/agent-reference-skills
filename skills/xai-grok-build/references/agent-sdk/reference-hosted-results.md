@@ -342,6 +342,7 @@ on every later read. Don't wait for it to return to `0`.
 
 ## Notes
 
+- Adapted (not in the official docs): the `waitForTurn` sample reads a session from its first event and returns at the first `turn.completed` or `turn.failed`. In a session shared by several requests, that is an earlier turn, not necessarily the one your request started. Use it as written only for the first turn of a new session; otherwise pick out your turn before using its reply or token usage.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results (retrieved 2026-12-23)
 
 ## Related

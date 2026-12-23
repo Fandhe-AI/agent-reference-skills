@@ -186,6 +186,12 @@ hosted agent on a cluster shares them. If your collector filters by IP,
 allowlist them, and also require a token in `OTEL_EXPORTER_OTLP_HEADERS` on
 the collector. Don't rely on the allowlist alone.
 
+Set the hosted values after deploy:
+
+```bash
+agent-sdk secret set my-agent OTEL_SERVICE_NAME OTEL_EXPORTER_OTLP_ENDPOINT OTEL_EXPORTER_OTLP_HEADERS
+```
+
 ### Record and tag
 
 ```typescript
@@ -238,7 +244,7 @@ sum by (work_item) (cursor_token_usage_total)
 - Import Agent SDK before any other OpenTelemetry setup. Otherwise the
   turn's tags may not reach your spans.
 
-### Migrating from serve(\{ otel })
+### Migrating from `serve({ otel })`
 
 Delete `serve({ otel })`, `bot/otel.ts`, `bot/instrumentation.ts`, and
 any `defineOtel` call. Set these variables instead.
@@ -264,12 +270,6 @@ any `defineOtel` call. Set these variables instead.
 | `logs.userPrompts` | `OTEL_LOGS_EXPORTER=otlp` and `OTEL_LOG_USER_PROMPTS=1` |
 | `logs.toolContent` | `OTEL_LOGS_EXPORTER=otlp` and `OTEL_LOG_TOOL_CONTENT=1` |
 | `otel: false` | No endpoint, or `OTEL_SDK_DISABLED=true` |
-
-Set the hosted values after deploy:
-
-```bash
-agent-sdk secret set my-agent OTEL_SERVICE_NAME OTEL_EXPORTER_OTLP_ENDPOINT OTEL_EXPORTER_OTLP_HEADERS
-```
 
 ## Notes
 
