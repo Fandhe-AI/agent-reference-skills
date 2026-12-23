@@ -124,6 +124,11 @@ An OAuth token provider obtains tokens with one of three flows: the client crede
 | Operation timing | Background, scheduled, or batch work. | Interactive, with a one-time consent step before the first token. | No prompt for the user. Works wherever the caller's session carries the user's identity and a subject token exists for that user. | 
 | Permission scope | Permissions are fixed at the application level. | Permissions follow the scopes the user consented to. | Permissions derive from the signed-in user's identity and the provider configuration. | 
 
+### Related resources
+
+- [Credential Broker API Reference](https://docs.aws.amazon.com/credentialbroker/latest/APIReference/)
+- [AWS CLI commands for Credential Broker](https://docs.aws.amazon.com/cli/latest/reference/credentialbroker/)
+
 ## Notes
 
 - Corrected from the official docs: the source page's commands use the service name `credential-broker`, options `--pool-id` / `--provider-id` / `--grant-type` / `--provider-config-input` / `--kms-key-arn`, and omit the required `grantType` of `GetOAuthToken`; the AWS CLI / API model uses `credentialbroker` and `credentialbroker-control`, `--credential-provider-pool-identifier`, `--credential-provider-identifier`, `--provider-configuration-input` (`oauthConfiguration.allowedGrantTypes` and `vendorConfigurationInput`), `--encryption-configuration` (`customerManaged.kmsKeyIdentifier`), and a required `--grant-type` on `get-o-auth-token`.
