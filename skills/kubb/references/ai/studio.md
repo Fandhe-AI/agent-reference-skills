@@ -12,7 +12,7 @@ The connector is a remote [Model Context Protocol](https://modelcontextprotocol.
 
 ### Add the connector
 
-##### Claude (web and desktop)
+##### Claude
 
 - Open Settings, then Connectors.
 - Select Add custom connector.
