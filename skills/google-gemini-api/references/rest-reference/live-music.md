@@ -4,33 +4,37 @@ source: https://ai.google.dev/api/live_music
 
 # Live Music API - WebSockets API reference
 
-Reference for Lyria RealTime music generation over a persistent, bidirectional, low-latency WebSocket connection (`BidiGenerateMusic`).
+> Shut down: Lyria RealTime (`lyria-realtime-exp`) and the Live Music API (`BidiGenerateMusic`) were shut down on December 15, 2026. Sessions fail with WebSocket close errors, the GenAI SDK `live.music.connect` methods no longer work, and there is no automatic rerouting or drop-in real-time replacement. For non-real-time music generation use `lyria-4`, `lyria-3.5` or `lyria-3-clip-preview`. This page is kept to audit or remove existing integrations.
+
+Archived reference for Lyria RealTime music generation, which used a persistent, bidirectional, low-latency WebSocket connection (`BidiGenerateMusic`).
 
 ## Signature / Usage
 
 ```text
-wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateMusic
+wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateMusic
 ```
 
-Each client message is one JSON object with exactly one of:
+Each client message is one JSON object with exactly one of (type names are placeholders, as in the source):
 
-```json
+```text
 {
-  "setup": "BidiGenerateMusicSetup",
-  "client_content": "BidiGenerateMusicClientContent",
-  "music_generation_config": "BidiGenerateMusicGenerationConfig",
-  "playback_control": "BidiGenerateMusicPlaybackControl"
+  "setup": BidiGenerateMusicSetup,
+  "clientContent": BidiGenerateMusicClientContent,
+  "musicGenerationConfig": BidiGenerateMusicGenerationConfig,
+  "playbackControl": BidiGenerateMusicPlaybackControl
 }
 ```
 
 Python SDK:
+
+Adapted (not in the official docs): adds the imports, the client, and a guard for messages without `server_content`.
 
 ```python
 import asyncio
 from google import genai
 from google.genai import types
 
-client = genai.Client()
+client = genai.Client(http_options={'api_version': 'v1beta'})
 
 async def receive_audio(session):
   """Example background task to process incoming audio."""
@@ -92,17 +96,19 @@ Client messages:
 
 Server messages (`BidiGenerateMusicServerMessage`), union `messageType`: `setupComplete`, `serverContent` (`audioChunks[]`), `filteredPrompt` (`filteredReason`, `text`), `warning` (string; warnings won't terminate the stream).
 
-`AudioChunk`: `data` (bytes), `mimeType` (e.g. "audio/wav"), `sourceMetadata` (`clientContent`, `musicGenerationConfig`; output only).
+`AudioChunk`: `data` (string, raw bytes of the chunk), `mimeType` (e.g. "audio/wav"), `sourceMetadata` (`clientContent`, `musicGenerationConfig`; output only).
 
 ## Notes
 
-- Availability: Live Music API, `v1alpha` WebSocket endpoint. The source page warns "Preview: The Live Music API is in preview."
-- The session configuration cannot be changed by re-sending `setup`; steer with `client_content`, `music_generation_config`, and `playback_control` messages.
+- Availability: none (shut down December 15, 2026). The archived reference documents the `v1beta` WebSocket endpoint.
+- `setup` is sent only in the first message; steer with `clientContent`, `musicGenerationConfig`, and `playbackControl` messages.
 - Distinct from openai-realtime-audio (speech sessions); this API streams generated music audio chunks.
-- A guard for messages without `server_content` and the imports were added; the source snippet indexes `audio_chunks[0]` unconditionally.
-- Docs fetched 2026-10-16.
-- Shutdown (changelog December 8, 2026; https://aistudio.google.com/docs/deprecations fetched 2026-12-10): `lyria-realtime-exp` and the Live Music API (`BidiGenerateMusic`) shut down on December 15, 2026 with no automatic rerouting and no drop-in real-time replacement; SDK `live.music.connect` retires the same day. After that date this page's content no longer applies; use `lyria-3.5` or `lyria-3-clip-preview` for non-real-time generation.
+- The Python example adds the imports, a `v1beta` client, and a guard for messages without `server_content`; the source snippet indexes `audio_chunks[0]` unconditionally.
+- The reference page lists `lyria-3.5` and `lyria-3-clip-preview` as alternatives; `lyria-4` comes from the guide (https://aistudio.google.com/docs/realtime-music-generation, fetched 2026-12-23).
+- Source: https://aistudio.google.com/api-reference/live-music (fetched 2026-12-23).
+- Source for the endpoint and examples: https://aistudio.google.com/api-reference/live-music/bidi-generate-music (fetched 2026-12-23).
 
 ## Related
 
 - [Live API](./live.md)
+- [Real-time music generation (Lyria RealTime)](../live-realtime/realtime-music-generation.md)

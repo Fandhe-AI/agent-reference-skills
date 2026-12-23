@@ -14,9 +14,9 @@ Python:
 import asyncio
 from google import genai
 
-client = genai.Client(api_key="YOUR_API_KEY")
+client = genai.Client(api_key="YOUR_API_KEY", http_options={"api_version": "v1beta"})
 
-model = "gemini-3.8-live"
+model = "gemini-live-1"
 config = {"response_modalities": ["AUDIO"]}
 
 async def main():
@@ -33,8 +33,8 @@ JavaScript:
 ```javascript
 import { GoogleGenAI, Modality } from '@google/genai';
 
-const ai = new GoogleGenAI({ apiKey: "YOUR_API_KEY"});
-const model = 'gemini-3.8-live';
+const ai = new GoogleGenAI({ apiKey: "YOUR_API_KEY", httpOptions: { apiVersion: "v1beta" } });
+const model = 'gemini-live-1';
 const config = { responseModalities: [Modality.AUDIO] };
 
 async function main() {
@@ -64,7 +64,7 @@ async function main() {
   session.close();
 }
 
-main();
+await main();
 ```
 
 Sending text, audio (raw 16-bit PCM, 16kHz, little-endian) and video frames (max 1 frame per second):
@@ -147,7 +147,7 @@ async for response in session.receive():
 
 | Name | Type | Description |
 |------|------|-------------|
-| model | string | Example in source: `gemini-3.8-live` |
+| model | string | Example in source: `gemini-live-1` |
 | config | object | Modalities (audio/text), voice, and system instructions; example `{"response_modalities": ["AUDIO"]}` (Python) / `{ responseModalities: [Modality.AUDIO] }` (JavaScript) |
 | `send_realtime_input` / `sendRealtimeInput` | method | Send text, audio, or video as real-time input |
 | `send_tool_response` / `sendToolResponse` | method | Send function responses back for a tool call |
@@ -156,12 +156,17 @@ async for response in session.receive():
 
 - Key concepts: Session (a persistent connection to the model), Config, Real-time Input (audio and video frames as blobs).
 - Python uses `client.aio.live.connect(...)`; JavaScript uses `ai.live.connect({ model, callbacks, config })`.
+- The connect examples use `gemini-live-1` and set `v1beta` explicitly. `google-genai >= 3.0.0` (Python) and `@google/genai >= 3.0.0` (JavaScript/TypeScript) default to `v1`; omitting `v1beta` returns a `404` on connection.
+- Pin `v1beta` on the client, not inside `LiveConnectConfig`: request-level `httpOptions` raises errors on `google-genai <= 2.33.0` (Python 3.10, `ValueError`) and is not yet supported by any current version of `@google/genai`.
+- This guide covers `BidiGenerateContent`. `gemini-live-1` also works on the Live Interactions API; use that API for browser WebRTC or `gemini-live-duplex-1`.
 - Availability: Live API is v1beta only. Distinct from the OpenAI Realtime API (see the openai-realtime-audio skill).
+- Source: https://aistudio.google.com/docs/live-api/get-started-sdk (fetched 2026-12-23).
 
 ## Related
 
 - [Get started with Live API (WebSockets)](./get-started-websocket.md)
 - [Live API capabilities guide](./capabilities.md)
+- [Live Interactions API](./live-interactions.md)
 - [Tool use with Live API](./tool-use.md)
 - [Session management with Live API](./session-management.md)
 - [Ephemeral tokens](./ephemeral-tokens.md)
