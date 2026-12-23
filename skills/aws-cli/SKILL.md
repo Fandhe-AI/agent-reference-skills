@@ -99,11 +99,11 @@ skills/aws-cli/
 
 出典（各ページの `source:` と Notes の `- Source:` 行に取得日を記載）:
 
-- 手書きガイド（sdkref）: AWS SDKs and Tools Reference Guide (https://docs.aws.amazon.com/sdkref/latest/guide/) の Markdown twin、取得 2026-12-02、Document history 最新 2026-08-14（CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド（sdkref）: AWS SDKs and Tools Reference Guide (https://docs.aws.amazon.com/sdkref/latest/guide/) の Markdown twin、取得 2026-12-02 または 2026-12-23（ページごと）、Document history 最新 2026-08-14（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド（cli-service-customizations・cli-high-level-commands）: AWS CLI v2 command reference (https://docs.aws.amazon.com/cli/latest/reference/) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
-- 手書きガイド: AWS Command Line Interface User Guide for Version 2 (https://docs.aws.amazon.com/cli/latest/userguide/) の Markdown twin、取得 2026-12-02、Document history の最新エントリ 2025-03-20（CC BY-SA 4.0、コードは MIT-0）
-- waiter の説明・Synopsis・Options・Examples: AWS CLI v2 command reference の `aws <service> wait` ページ（`https://docs.aws.amazon.com/cli/latest/reference/`、Markdown twin、取得 2026-12-02、CC BY-SA 4.0 / コードは MIT-0）
-- waiter の照合: `boto/botocore` 1.44.15 の `waiters-2.json`（Apache-2.0）。照合のみでページに値は載せていない
+- 手書きガイド: AWS Command Line Interface User Guide for Version 2 (https://docs.aws.amazon.com/cli/latest/userguide/) の Markdown twin、取得 2026-12-02 または 2026-12-23（ページごと）、Document history の最新エントリ 2025-03-20（CC BY-SA 4.0、コードは MIT-0）
+- waiter の説明・Synopsis・Options・Examples: AWS CLI v2 command reference の `aws <service> wait` ページ（`https://docs.aws.amazon.com/cli/latest/reference/`、Markdown twin、取得 2026-12-02 または 2026-12-23（ページごと）、CC BY-SA 4.0 / コードは MIT-0）
+- waiter の照合: `boto/botocore` 1.44.15 または 1.45.7（ページごと）の `waiters-2.json`（Apache-2.0）。照合のみでページに値は載せていない
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
