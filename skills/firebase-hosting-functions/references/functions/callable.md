@@ -73,15 +73,33 @@ Your function must return a value or, in the case of Node.js, a Promise that res
 ### Streaming results
 To efficiently stream results that are generated over time, such as from a number of separate API requests or a generative AI API, check the `acceptsStreaming` property on your callable request. When this property is set to `true`, you can stream results back to the client with `response.sendChunk()`.
 
-Adapted (not in the official docs): the guard also rejects a request without `locations`.
+Adapted (not in the official docs): the guard checks that `locations` is an array of valid coordinates with a bounded length.
 ```javascript
+// Example limit on the number of parallel forecast requests.
+const MAX_LOCATIONS = 20;
+
+const isCoordinate = (value, limit) =>
+  Number.isFinite(value) && Math.abs(value) <= limit;
+
 exports.getForecast = onCall(async (request, response) => {
-  if (!request.data?.locations?.length) {
+  const locations = request.data?.locations;
+  if (!Array.isArray(locations) || locations.length === 0) {
     throw new HttpsError("invalid-argument", "Missing locations to forecast");
+  }
+  if (locations.length > MAX_LOCATIONS) {
+    throw new HttpsError("invalid-argument", "Too many locations to forecast");
+  }
+  const allValid = locations.every(
+    (location) =>
+      isCoordinate(location?.latitude, 90) &&
+      isCoordinate(location?.longitude, 180),
+  );
+  if (!allValid) {
+    throw new HttpsError("invalid-argument", "Invalid latitude or longitude");
   }
 
   // fetch forecast data for all requested locations
-  const allRequests = request.data.locations.map(
+  const allRequests = locations.map(
     async ({latitude, longitude}) => {
       const forecast = await weatherForecastApi(latitude, longitude);
       const result = {latitude, longitude, forecast};
@@ -231,7 +249,7 @@ Before you launch your app, you should enable [App Check](https://firebase.googl
 - `request.auth` is undefined for unauthenticated calls; check it before reading `request.auth.uid`.
 - The server sample exports `addmessage`, while the client samples call `addMessage`. Use the exported name.
 - Omitted: the namespaced web API, Apple, Android, C++, Unity, and the experimental Dart SDK.
-- Adapted: the missing `);` is added to the server snippet, the streaming sample rejects requests without `locations`, and the CORS regular expression is anchored.
+- Adapted: the missing `);` is added to the server snippet, the streaming sample validates the type, number, and coordinate range of `locations` (`MAX_LOCATIONS` is an example value), and the CORS regular expression is anchored.
 - Source: https://firebase.google.com/docs/functions/callable (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
