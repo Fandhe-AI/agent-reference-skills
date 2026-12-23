@@ -155,7 +155,8 @@ if (response?.usageMetadata?.thoughtsTokenCount != null) {
 | `gemini-helium` | Yes | Yes | Yes | Yes (default) |
 | `gemini-4-hydrogen`, `gemini-4-neon` | No (400 error) | Yes | Yes | Yes (default) |
 | `gemini-4-argon`, `gemini-4-carbon` | No (400 error) | Yes | Yes (default) | Yes |
-| `gemini-3.8-flash`, `gemini-3.7-flash`, `gemini-3.6-flash`, `gemini-3.5-flash` | Yes; `gemini-3.8-flash` and `gemini-3.7-flash`: No (400 error) | Yes | Yes (default) | Yes |
+| `gemini-3.8-flash`, `gemini-3.7-flash` | No (400 error) | Yes | Yes (default) | Yes |
+| `gemini-3.6-flash`, `gemini-3.5-flash` | Yes | Yes | Yes (default) | Yes |
 | `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite` | Yes (default) | Yes | Yes | Yes |
 | `gemini-nano-banana-3` | Yes | No | Yes (default) | Yes |
 | `gemini-nano-banana-2.1` | Yes | No | Yes (default) | Yes |
