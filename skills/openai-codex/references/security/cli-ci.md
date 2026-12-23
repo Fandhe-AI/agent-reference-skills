@@ -67,7 +67,7 @@ permissions:
     category: codex-security-repository
 ```
 
-For the PR workflow use `category: codex-security-pr`. To require a successful, completed scan (a skipped job otherwise counts as success), expose `scan-status` from the `security` job and add a gate job:
+For the PR workflow use `category: codex-security-pr`. The following gate applies to the pull-request workflow only (its expressions use pull-request event data and it does not work with the scheduled workflow above). To require a successful, completed scan (a skipped job otherwise counts as success), add `outputs: { scan-status: "${{ steps.security.outputs.scan-status }}" }` to the `security` job of the pull-request workflow and add this job:
 
 ```yaml
 security-gate:
