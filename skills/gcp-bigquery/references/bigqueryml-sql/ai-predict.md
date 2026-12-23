@@ -37,6 +37,7 @@ AI.PREDICT(
   { TABLE TRAINING_TABLE | (TRAINING_QUERY)  },
   { TABLE PREDICTION_TABLE | (PREDICTION_QUERY)  }
   [, label_col => 'LABEL_COL' ]
+  [, n_ensembles => NUM_ENSEMBLES]
 )
 ```
 
@@ -49,7 +50,9 @@ AI.PREDICT(
   column named `label` or the column that you specify in the `LABEL_COL`
   argument. Every other column is considered a feature column. The feature and
   label columns must be one of the following types: `STRING`, `BOOL`,
-  `INT64`, `FLOAT64`, `NUMERIC` or `BIGNUMERIC`.
+  `INT64`, `FLOAT64`, `NUMERIC` or `BIGNUMERIC`. All feature columns in
+  `TRAINING_TABLE` (except `label_col`) must be present in `PREDICTION_TABLE`
+  with the exact same data type. Column ordering doesn't have to match.
 
 - `PREDICTION_TABLE | PREDICTION_QUERY`: the table or
   query that contains the data to run prediction on. The table or query result
@@ -58,7 +61,15 @@ AI.PREDICT(
 
 - `LABEL_COL`: a `STRING` value that specifies
   the name of the label column in the training data. The
-  default value is `'label'`.
+  default value is `'label'`. If the column is of type `STRING` or `BOOL`,
+  then classification is evaluated. If the column is of type `INT64`,
+  `FLOAT64`, `NUMERIC` or `BIGNUMERIC`, then regression is evaluated.
+
+- `NUM_ENSEMBLES`: an `INT64` value
+  between `1` and `32` that specifies the number of in-context ensemble members
+  to run and average. The default value is `4`. Increasing `n_ensembles`
+  improves prediction accuracy and stability with a linear increase in token
+  consumption. Setting the value to `1` or `2` reduces latency and cost.
 
 ### Output
 
@@ -85,10 +96,12 @@ regression and classification tasks.
 The following query uses `AI.PREDICT` to perform regression to predict the
 body mass of penguins:
 
-```sql
+```googlesql
 WITH prepared_data AS (
-  SELECT *, RAND() <= 0.8 AS training
-  FROM `bigquery-public-data.ml_datasets.penguins`
+  SELECT
+    *,
+    ABS(MOD(FARM_FINGERPRINT(TO_JSON_STRING(t)), 10)) < 8 AS training
+  FROM `bigquery-public-data.ml_datasets.penguins` AS t
   WHERE body_mass_g > 0
 )
 SELECT
@@ -104,13 +117,94 @@ FROM AI.PREDICT(
 The result is similar to the following:
 
 ```text
-+-------------------+--------+------------------+-----------------+-------------------+-------------+--------+-----------------------+
-| species           | island | culmen_length_mm | culmen_depth_mm | flipper_length_mm | body_mass_g | sex    | predicted_body_mass_g |
-+-------------------+--------+------------------+-----------------+-------------------+-------------+--------+-----------------------+
-| Adelie Penguin... | Dream  | 40.9             | 18.9            | 184.0             | 3900.0      | MALE   | 3904.0                |
-| Adelie Penguin... | Dream  | 37.0             | 16.9            | 185.0             | 3000.0      | FEMALE | 3168.0                |
-| ...               | ...    | ...              | ...             | ...               | ...         | ...    | ...                   |
-+-------------------+--------+------------------+-----------------+-------------------+-------------+--------+-----------------------+
++----------------------+--------+------------------+-----------------+-------------------+-------------+--------+-----------------------+
+| species              | island | culmen_length_mm | culmen_depth_mm | flipper_length_mm | body_mass_g | sex    | predicted_body_mass_g |
++----------------------+--------+------------------+-----------------+-------------------+-------------+--------+-----------------------+
+| Chinstrap penguin... | Dream  | 50.5             | 18.4            | 200.0             | 3400.0      | FEMALE | 3705.773              |
+| Adelie Penguin...    | Dream  | 37.0             | 16.9            | 185.0             | 3000.0      | FEMALE | 3309.7644             |
+| ...                  | ...    | ...              | ...             | ...               | ...         | ...    | ...                   |
++----------------------+--------+------------------+-----------------+-------------------+-------------+--------+-----------------------+
+```
+
+The following query uses `AI.PREDICT` to perform regression with the TabFM
+model. `n_ensembles` is set to `8` to predict the body mass of penguins using
+the `body_mass_g` numerical column:
+
+```googlesql
+WITH
+  prepared_data AS (
+    SELECT
+      species,
+      island,
+      culmen_length_mm,
+      culmen_depth_mm,
+      flipper_length_mm,
+      sex,
+      body_mass_g,
+      ROW_NUMBER()
+        OVER (
+          ORDER BY
+            species,
+            island,
+            culmen_length_mm,
+            culmen_depth_mm,
+            flipper_length_mm,
+            sex,
+            body_mass_g
+        ) AS row_num
+    FROM
+      `bigquery-public-data.ml_datasets.penguins`
+    WHERE
+      body_mass_g IS NOT NULL
+  )
+SELECT
+  *
+FROM
+  AI.PREDICT(
+    -- 1. Training Data
+    (
+      SELECT
+        species,
+        island,
+        culmen_length_mm,
+        culmen_depth_mm,
+        flipper_length_mm,
+        sex,
+        body_mass_g
+      FROM
+        prepared_data
+      WHERE
+        row_num <= 292
+    ),
+    -- 2. Prediction Data
+    (
+      SELECT
+        species,
+        island,
+        culmen_length_mm,
+        culmen_depth_mm,
+        flipper_length_mm,
+        sex
+      FROM
+        prepared_data
+      WHERE
+        row_num > 292
+    ),
+    -- 3. Options
+    label_col => 'body_mass_g',
+    n_ensembles => 8);
+```
+
+The result is similar to the following:
+
+```text
++-------------------+--------+------------------+-----------------+-------------------+--------+-----------------------+
+| species           | island | culmen_length_mm | culmen_depth_mm | flipper_length_mm | sex    | predicted_body_mass_g |
++-------------------+--------+------------------+-----------------+-------------------+--------+-----------------------+
+| Gentoo penguin... | Biscoe | 48.4             | 14.4            | 203.0             | FEMALE | 4614.56                |
+| Gentoo penguin... | Biscoe | 48.4             | 14.6            | 213.0             | MALE   | 5149.17                |
+| ...               | ...    | ...              | ...             | ...               | ...    | ...                   |
++-------------------+--------+------------------+-----------------+-------------------+--------+-----------------------+
 ```
 
 #### Calculate prediction accuracy
@@ -118,10 +212,12 @@ The result is similar to the following:
 You can compute regression metrics for the predictions using the
 [`ML.METRICS` function](metrics.md):
 
-```sql
+```googlesql
 WITH prepared_data AS (
-  SELECT *, RAND() <= 0.8 AS training
-  FROM `bigquery-public-data.ml_datasets.penguins`
+  SELECT
+    *,
+    ABS(MOD(FARM_FINGERPRINT(TO_JSON_STRING(t)), 10)) < 8 AS training
+  FROM `bigquery-public-data.ml_datasets.penguins` AS t
   WHERE body_mass_g > 0
 )
 SELECT *
@@ -145,11 +241,11 @@ FROM ML.METRICS(
 The result is similar to the following:
 
 ```text
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
++---+---+---+---+---+---+
 | mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score            | explained_variance  |
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
++---+---+---+---+---+---+
 | 158.33734939759032  | 46334.843373493975 | 0.0027285838904596953  | 104.0                 | 0.91609072642998024 | 0.91803270745448851 |
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
++---+---+---+---+---+---+
 ```
 
 #### Perform classification
@@ -157,10 +253,12 @@ The result is similar to the following:
 The following query uses `AI.PREDICT` to perform classification to predict
 the sex of a penguin:
 
-```sql
+```googlesql
 WITH prepared_data AS (
-  SELECT *, RAND() <= 0.8 AS training
-  FROM `bigquery-public-data.ml_datasets.penguins`
+  SELECT
+    *,
+    ABS(MOD(FARM_FINGERPRINT(TO_JSON_STRING(t)), 10)) < 8 AS training
+  FROM `bigquery-public-data.ml_datasets.penguins` AS t
   WHERE sex IS NOT NULL and sex != "."
 )
 SELECT
@@ -178,33 +276,51 @@ The result is similar to the following:
 
 ```text
 +----------------------+--------+------------------+-----+--------+---------------+---------------------------+--------------------------+
-| species                | island | culmen_length_mm | ... | sex    | predicted_sex | predicted_sex_probs.label | predicted_sex_probs.prob |
+| species              | island | culmen_length_mm | ... | sex    | predicted_sex | predicted_sex_probs.label | predicted_sex_probs.prob |
 +----------------------+--------+------------------+-----+--------+---------------+---------------------------+--------------------------+
-| Chinstrap Penguin... | Dream  | 40.9             | ... | FEMALE | FEMALE        | MALE                      | 0.006192990157855187     |
-|                      |        |                  |     |        |               | FEMALE                    | 0.99380700984214487      |
-| Adelie Penguin...    | Dream  | 37.0             | ... | MALE   | MALE          | MALE                      | 0.99561766335926927      |
-|                      |        |                  |     |        |               | FEMALE                    | 0.0043823366407307451    |
-| ...                  | ...    | ...              | ... |        | ...           | ...                       | ...                      |
+| Chinstrap penguin... | Dream  | 50.5             | ... | FEMALE | MALE          | FEMALE                    | 0.39326849579811096      |
+|                      |        |                  |     |        |               | MALE                      | 0.6067314743995667       |
+| Adelie Penguin...    | Dream  | 37.0             | ... | FEMALE | FEMALE        | FEMALE                    | 0.9989350438117981       |
+|                      |        |                  |     |        |               | MALE                      | 0.0010649627074599266    |
+| ...                  | ...    | ...              | ... | ...    | ...           | ...                       | ...                      |
 +----------------------+--------+------------------+-----+--------+---------------+---------------------------+--------------------------+
 ```
 
+### Locations
+
+`AI.PREDICT` and the TabFM model are available in all
+[supported BigQuery ML locations](https://docs.cloud.google.com/bigquery/docs/locations#locations-for-non-remote-models).
+
+#### Data processing and residency
+
+Data processing and residency for `AI.PREDICT` depend on your query location:
+
+- Queries run in the `US` multi-region or any US single region are processed in the US.
+- Queries run in the `EU` multi-region or any EU single region other than `europe-west2` (London) and `europe-west6` (Switzerland) are processed in the EU.
+- All other locations, including `europe-west2` (London) and `europe-west6` (Switzerland), have no data residency commitment, and data might be processed outside your query region.
+
 ### Pricing
 
-During Preview, usage of TabFM in BigQuery is billed in the
-following ways:
+`AI.PREDICT` usage is billed at the evaluation, inspection, and prediction
+rate documented in the **BigQuery ML on-demand pricing** section
+of the [BigQuery ML pricing](https://cloud.google.com/bigquery/pricing#bigquery-ml-pricing)
+page.
 
-- If you use Enterprise or Enterprise Plus edition, then your usage is billed in slots.
-- If you use on-demand pricing, then your usage is billed based on the number of bytes processed.
+BigQuery TabFM uses token-based pricing in addition to standard
+[BigQuery compute pricing](https://cloud.google.com/bigquery/pricing#compute-pricing-models).
+You are charged for two components:
 
-BigQuery TabFM will use a token based pricing from 10/30/2026
-onwards. At that time, you will be charged for TabFM tokens consumed by the
-model in your query and BigQuery slots used or bytes processed
-for the rest of the query.
+- **TabFM tokens** : tokens consumed by the TabFM model in your query. For rates, see [BigQuery ML pricing](https://cloud.google.com/bigquery/pricing#bigquery-ml-pricing).
+- **BigQuery compute**: slots used under Enterprise or Enterprise Plus edition, or bytes processed under on-demand pricing, for the rest of the query.
 
 ### Limitations
 
-- Your data can include up to 50 feature columns. If you need to use more than 50 feature columns, contact [bqml-feedback@google.com](mailto:bqml-feedback@google.com).
+The following limitations apply to `AI.PREDICT`:
+
+- Your training data can include up to 80,000 sampled training rows.
+- Your data can include up to 128 feature columns. If you need to use more than 128 feature columns, contact [bqml-feedback@google.com](mailto:bqml-feedback@google.com).
 - You can classify data into at most 10 different categories.
+- `AI.PREDICT` can't be used in [Assured Workloads](https://docs.cloud.google.com/assured-workloads/docs/overview) projects.
 
 ### What's next
 
@@ -213,8 +329,8 @@ for the rest of the query.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-predict (Markdown twin and rendered page fetched 2026-11-19).
-- Converted mechanically from the official Markdown twin: headings are one level lower than on the page; indented code blocks are fenced; and the text of each code block is taken from the rendered page, because the twin shortens the dashes in result-table borders. The prose is otherwise unchanged.
+- Source: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-predict (Markdown twin and rendered page fetched 2026-12-24).
+- Converted mechanically from the official Markdown twin: headings are one level lower than on the page; indented code blocks are fenced; the text of 8 of the 9 code blocks is taken from the rendered page, because the twin shortens the dashes in result-table borders (the other one has no matching block on the rendered page and is kept as in the twin); and 5 code blocks whose twin text is damaged (links expanded into URLs, `<...>` dropped, table borders shortened) are matched to the rendered page by position and similarity, and the text is taken from the page. The prose is otherwise unchanged.
 - Links to other pages of this reference point to the local files when the target heading exists here; all other links point to the official docs.
 - The Output section says `AI.PREDICT` returns "the columns from the training table or query result"; the predictions are made for the second argument (`PREDICTION_TABLE` / `PREDICTION_QUERY`), so the returned input columns are read as those of the prediction table or query result. The source does not say this explicitly.
 

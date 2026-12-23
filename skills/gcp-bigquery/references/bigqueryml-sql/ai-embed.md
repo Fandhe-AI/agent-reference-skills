@@ -15,7 +15,7 @@ The function works by sending a request to a
 or a [built-in embedding model](#choose-a-model) in BigQuery,
 and then returning that model's response.
 
-```sql
+```googlesql
 SELECT AI.EMBED("Some text to embed!", endpoint => 'text-embedding-005');
 ```
 
@@ -41,8 +41,18 @@ Using the `AI.EMBED` function, you can use the following types
 of input:
 
 - Text data.
-- [`ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref). You can create an `ObjectRef` value by passing a Cloud Storage URI to the [`OBJ.MAKE_REF` function](../googlesql-functions/objectref_functions.md#objmake_ref) or using an `ObjectRef` column from a table.
-- Combinations of unstructured data, including text, images, audio, video, and PDFs, represented by a `STRUCT` that contains `STRING`, `ARRAY<STRING>`, `ObjectRef`, and `ARRAY<ObjectRef>` values.
+- [`ObjectRef` values](https://docs.cloud.google.com/bigquery/docs/work-with-objectref).
+  You can create an `ObjectRef` value by passing a Cloud Storage or
+  Google Drive URI to the
+  [`OBJ.MAKE_REF` function](../googlesql-functions/objectref_functions.md#objmake_ref)
+  or using an `ObjectRef` column from a table.
+
+  > [!NOTE]
+  > **Note:** To use this function with Google Drive, you must be added to the allowlist. To request access for your project, send an email to [bq-objectref-feedback@google.com](mailto:bq-objectref-feedback@google.com) with your project ID.
+
+- Combinations of unstructured data, including text, images, audio, video, and
+  PDFs, represented by a `STRUCT` that contains
+  `STRING`, `ARRAY<STRING>`, `ObjectRef`, and `ARRAY<ObjectRef>` values.
 
 When you analyze image data, the content must be in one of the supported image
 formats that are described in the Gemini API model
@@ -67,7 +77,7 @@ AI.EMBED(
 
 `AI.EMBED` takes the following arguments:
 
-- `content`: a `STRING` value that provides the text to embed.
+- `content`: a `STRING` value that provides the text or code to embed.
 
   The `content` value can be a string literal, the name of a table
   column, or the output of an expression that evaluates to a string.
@@ -101,17 +111,25 @@ AI.EMBED(
 
   <br />
 
-- `model` ([Preview](https://cloud.google.com/products#product-launch-stages)): a `STRING` value that specifies a built-in text embedding model. The only supported value is the [`embeddinggemma-300m` model](https://ai.google.dev/gemma/docs/embeddinggemma/model_card). For more information, see [Choose a model](#choose-a-model).
+- `model` ([Preview](https://cloud.google.com/products#product-launch-stages)): a `STRING` value that specifies a built-in embedding model. Supported values include the following:
+  - [`embeddinggemma-2`](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2)
+  - [`embeddinggemma-300m`](https://ai.google.dev/gemma/docs/embeddinggemma/model_card)
 
-  If you specify
-  this parameter, you can't specify the `endpoint`, `title`,
-  `model_params`, or `connection_id` parameters.
-  Your data stays in BigQuery and your slots are used to create the embeddings;
-  no data is sent to Agent Platform and no charges are incurred in
-  Agent Platform.
-
-  To request feedback or support for this feature, send email to
+  For more information, see [Choose a
+  model](#choose-a-model). To request support or provide feedback for these models, send an email to
   [bqml-feedback@google.com](mailto:bqml-feedback@google.com).
+
+  If you specify `model`, then you can't specify the
+  `endpoint`, `title`, `model_params`, or
+  `connection_id` arguments. If you specify
+  `model => 'embeddinggemma-2'`, then you also can't specify
+  `task_type`.
+
+  Embeddings are generated directly in BigQuery; no data is
+  sent to Agent Platform and no charges are
+  incurred in Agent Platform. For more
+  information, see [Billing and
+  permissions](#billing-and-permissions).
 - `task_type`: a `STRING` literal that specifies the intended downstream application to help the model produce better quality embeddings. The `task_type` argument accepts the following values:
   - `RETRIEVAL_QUERY`: specifies that the given text is a query in a search or retrieval setting.
   - `RETRIEVAL_DOCUMENT`: specifies that the given text is a document in a search or retrieval setting.
@@ -122,7 +140,7 @@ AI.EMBED(
   - `FACT_VERIFICATION`: specifies that the embeddings will be used for fact verification.
   - `CODE_RETRIEVAL_QUERY`: specifies that the embeddings will be used for code retrieval.
 
-  Not compatible with the `gemini-embedding-2` model endpoint.
+  Not compatible with the `gemini-embedding-2` model endpoint. Must be `NULL` or omitted when used with the `embeddinggemma-2` built-in model.
 - `title`: A `STRING` value that specifies the document title, which the model uses to improve embedding quality. You can only use this parameter if you specify `RETRIEVAL_DOCUMENT` for the `task_type` value. Not compatible with the `gemini-embedding-2` model endpoint.
 - `model_params`: a `JSON` literal that provides additional parameters to the model. You can use any of the [`parameters`
   object](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-reference/text-embeddings-api#parameter-list) fields. One of these fields, `outputDimensionality`, lets you specify the number of dimensions to use when generating embeddings. For example, if you specify `256` for the `outputDimensionality` field, then the model returns a 256-dimensional embedding for each input value.
@@ -140,7 +158,7 @@ AI.EMBED(
   Replace the following:
   - <var translate="no">`PROJECT_ID`</var>: the project ID of the project that contains the connection.
   - <var translate="no">`LOCATION`</var>: the [location](https://docs.cloud.google.com/bigquery/docs/locations) used by the connection. The connection must be in the same region in which the query is run.
-  - <var translate="no">`CONNECTION_ID`</var>: the connection ID---for example, `myconnection`.
+  - <var translate="no">`CONNECTION_ID`: the connection ID---for example, `myconnection`.
 
     You can get this value by
     [viewing the
@@ -189,7 +207,7 @@ AI.EMBED(
   Replace the following:
   - <var translate="no">`PROJECT_ID`</var>: the project ID of the project that contains the connection.
   - <var translate="no">`LOCATION`</var>: the [location](https://docs.cloud.google.com/bigquery/docs/locations) used by the connection. The connection must be in the same region in which the query is run.
-  - <var translate="no">`CONNECTION_ID`</var>: the connection ID---for example, `myconnection`.
+  - <var translate="no">`CONNECTION_ID`: the connection ID---for example, `myconnection`.
 
     You can get this value by
     [viewing the
@@ -234,8 +252,8 @@ AI.EMBED(
 `AI.EMBED` returns a `STRUCT` value for each row in the table. The struct
 contains the following fields:
 
-- `result`: an `ARRAY<FLOAT64>` value containing the generated embeddings.
-- `status`: a `STRING` value that contains the API response status for the corresponding row. This value is empty if the operation was successful.
+- `result`: an `ARRAY<FLOAT64>` value that contains the generated embeddings, or `NULL` if embedding generation fails.
+- `status`: a `STRING` value that contains the status for the corresponding row. This value is empty if the operation was successful, or contains an error message if embedding generation fails.
 
 ### Examples
 
@@ -244,7 +262,7 @@ contains the following fields:
 The following example shows how to embed a string literal using an
 Agent Platform endpoint:
 
-```sql
+```googlesql
 SELECT
   AI.EMBED(
     'A piece of text to embed',
@@ -270,11 +288,11 @@ indicates that the embedding was successful.
 Alternatively, you can perform the embedding by using a built-in embedding
 model in BigQuery:
 
-```sql
+```googlesql
 SELECT
   AI.EMBED(
     'A piece of text to embed',
-    model => 'embeddinggemma-300m') AS embedding;
+    model => 'embeddinggemma-2') AS embedding;
 ```
 
 If you need to reuse embeddings of the same data across many queries, you
@@ -282,7 +300,7 @@ should save the results to table. The following example generates
 768-dimensional embeddings for publicly
 available BBC news articles and writes the results to a table:
 
-```sql
+```googlesql
 CREATE OR REPLACE TABLE mydataset.bbc_news_embeddings AS
 SELECT
   title,
@@ -301,7 +319,7 @@ five articles that are most related to the topic "latest news in tech".
 It calls the `VECTOR_SEARCH` function and uses `AI.EMBED` to create
 an embedding to pass to the function as the search query.
 
-```sql
+```googlesql
 SELECT base.title, base.body
 FROM
   VECTOR_SEARCH(
@@ -342,6 +360,25 @@ FROM
 LIMIT 2;
 ```
 
+The following query lists files in a Google Drive folder, filters out
+sub-folders and shortcuts, and generates embeddings for two files using
+`gemini-embedding-2`:
+
+```googlesql
+SELECT
+  uri,
+  AI.EMBED(
+    ref,
+    endpoint => 'gemini-embedding-2') AS embedding
+FROM
+  OBJ.LIST('https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j')
+WHERE
+  content_type NOT IN (
+    'application/vnd.google-apps.folder',
+    'application/vnd.google-apps.shortcut')
+LIMIT 2;
+```
+
 The following query uses the `gemini-embedding-2` model to embed
 the combination of a text description and an image:
 
@@ -359,22 +396,95 @@ Use the following table to help you choose an embedding model for your data:
 
 | Model specification | Output dimension | Max sequence length | Supported text languages | Description | Embedding location | Billing and permissions |
 |---|---|---|---|---|---|---|
-| `model => 'embeddinggemma-300m'` | 768 | 2048 tokens | [Supported text languages](https://ai.google.dev/gemma/docs/embeddinggemma) | Best for embedding short strings (\<= 128 tokens). Specialized for multilingual tasks. | BigQuery query engine | Uses and scales with BigQuery slots. No Gemini Enterprise Agent Platform charges or setup. |
+| `model => 'embeddinggemma-2'` | 768 | 8,192 tokens | [Supported text languages](https://ai.google.dev/gemma/docs/embeddinggemma) | Best for embedding long text and code strings. Specialized for multilingual and coding tasks. Runs on BigQuery-managed Tensor Processing Units (TPUs) with automatic scaling. | BigQuery | Incurs charges for model input tokens, plus standard BigQuery query compute charges (slots or bytes processed). No Agent Platform charges or setup. |
+| `model => 'embeddinggemma-300m'` | 768 | 2048 tokens | [Supported text languages](https://ai.google.dev/gemma/docs/embeddinggemma) | Best for embedding short strings (\<= 128 tokens). Specialized for multilingual tasks. | BigQuery | Uses and scales with BigQuery slots. No Agent Platform charges or setup. |
 | `endpoint => 'gemini-embedding-001'` | up to 3072 | 2048 tokens | [Supported text languages](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-reference/text-embeddings-api#supported_text_languages) | Best performance for multilingual and coding tasks. | Agent Platform endpoint | Incurs Agent Platform charges. Might require Agent Platform permission setup depending on your project settings. |
 | `endpoint => 'text-embedding-005'` | up to 768 | 2048 tokens | English | Best for embedding long English strings. Specialized in English and coding tasks. | Agent Platform endpoint | Incurs Agent Platform charges. Might require Agent Platform permission setup depending on your project settings. |
 | `endpoint => 'text-multilingual-embedding-002'` | up to 768 | 2048 tokens | [Supported text languages](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-reference/text-embeddings-api#supported_text_languages) | Best for embedding long strings. Specialized in multilingual tasks. | Agent Platform endpoint | Incurs Agent Platform charges. Might require Agent Platform permission setup depending on your project settings. |
 | `endpoint => 'gemini-embedding-2'` | up to 3072 | 8192 tokens | [Supported text languages](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models#expandable-4) | Best for embedding long strings, including multilingual and unstructured data. Supports a mix of text, images, audio, video, and PDF files. | Agent Platform endpoint | Incurs Agent Platform charges. Might require Agent Platform permission setup depending on your project settings. |
 
+### Best practices
+
+The `embeddinggemma-2` model runs on BigQuery-managed TPUs for
+low-latency, high-throughput inference with automatic scaling, and requires no
+manual setup. When you run the `AI.EMBED` function with the `embeddinggemma-2`
+model, follow these best practices:
+
+- Call the function in a single query run on a large table rather than in
+  multiple queries split across smaller tables. A single large job improves
+  scalability and scheduling efficiency and reduces overhead.
+
+- If your input data spans multiple source tables with the same schema,
+  combine them into a single SQL query by using the `UNION ALL` operator
+  rather than running one job per table.
+
+- Save the results of long-running jobs to a destination table.
+  Query jobs time out after 6 hours. As a query approaches the 6-hour limit,
+  the `AI.EMBED` function stops processing new rows early so that it can
+  finish with partial results instead of timing out. Completed rows contain
+  embeddings and an empty status, while the
+  remaining rows contain an empty array in the `result` field and a
+  non-empty status. You
+  can run a follow-up query to identify and process the remaining rows.
+
+  For example, the following query combines data from two tables, generates
+  embeddings for the combined data, and writes the results to a new table:
+
+  ```googlesql
+  CREATE OR REPLACE TABLE mydataset.all_embeddings AS
+  WITH combined_inputs AS (
+    SELECT 'table_a' AS source_table, id, content FROM mydataset.table_a
+    UNION ALL
+    SELECT 'table_b' AS source_table, id, content FROM mydataset.table_b
+  )
+  SELECT
+    source_table,
+    id,
+    content,
+    AI.EMBED(content, model => 'embeddinggemma-2') AS embedding
+  FROM combined_inputs
+  WHERE content IS NOT NULL AND content != '';
+  ```
+
+  The following query identifies rows that are missing embeddings and retries
+  them:
+
+  ```googlesql
+  MERGE
+    mydataset.all_embeddings AS target
+  USING (
+    SELECT
+      source_table,
+      id,
+      AI.EMBED(content, model => 'embeddinggemma-2') AS embedding
+    FROM mydataset.all_embeddings
+    WHERE embedding.status != ''
+  ) AS src
+    ON target.source_table = src.source_table AND target.id = src.id
+  WHEN MATCHED THEN
+    UPDATE SET target.embedding = src.embedding;
+  ```
+
 ### Billing and permissions
 
-The project that is billed for Agent Platform usage and the
-permissions required for the connection depend on how you specify the
-`endpoint` value and the context in which the `AI.EMBED` function is called.
+Billing and required permissions depend on whether you specify a built-in model
+with the `model` argument or a remote model with the `endpoint` argument.
 
 #### Billing model
 
-The following table describes which project is billed for
-Agent Platform usage based on the `endpoint` value and the context:
+When you specify a `model` value, BigQuery uses a built-in model
+and doesn't incur charges in
+Agent Platform. For rates, see
+[BigQuery ML pricing](https://cloud.google.com/bigquery/pricing#bigquery-ml-pricing).
+
+- `embeddinggemma-300m`: billed only for BigQuery compute, based on slots used or bytes processed.
+- `embeddinggemma-2`: billed to the project in which the query runs for two components:
+  - **Model input tokens** : input tokens processed by `embeddinggemma-2`. Output embeddings aren't billed. `NULL` values, empty strings (`""`), and input tokens truncated past 8,192 tokens aren't billed. To view billed input tokens, see [Cloud Billing reports](https://docs.cloud.google.com/billing/docs/how-to/reports) for BigQuery. For more information, read about EmbeddingGemma 2 on the [BigQuery pricing page](https://cloud.google.com/bigquery/pricing#embeddinggemma-2-on-bigquery).
+  - **BigQuery compute**: slots used or bytes processed for the rest of the query under your on-demand or editions pricing model.
+
+When you specify an `endpoint` value, the following table describes which
+project is billed for Agent Platform usage
+based on the `endpoint` format and the context:
 
 | Endpoint format | Context | Billed project |
 |---|---|---|
@@ -383,11 +493,17 @@ Agent Platform usage based on the `endpoint` value and the context:
 | Model name only. For example, `text-embedding-005` | Standard query or search query | The project ID in which the query is run. |
 | Model name only. For example, `text-embedding-005` | Autonomous embedding background job | The project ID that contains the table. |
 
-#### Connection permissions
+#### Permissions
 
-The connection used by the `AI.EMBED` function must have the Agent Platform User
-(`roles/aiplatform.user`) role in the project that is billed for
-Agent Platform usage.
+If you specify a built-in `model` value, you need the `bigquery.jobs.create`
+permission on the project that runs the query and the `bigquery.tables.getData`
+permission on the source tables. No Cloud resource connection or
+Agent Platform role is required.
+
+If you specify an `endpoint` value, the connection used by the `AI.EMBED`
+function must have the Agent Platform User (`roles/aiplatform.user`) role in the
+project that is billed for Agent Platform
+usage:
 
 - If you specify a full path for the endpoint, the connection must have permissions in the project specified in that path.
 - If you specify only a model name:
@@ -396,14 +512,28 @@ Agent Platform usage.
 
 ### Locations
 
-You can run `AI.EMBED` in all of the
-[locations](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations)
-that support Agent Platform embedding models, and also in the `US`
-and `EU` multi-regions.
+If you specify an `endpoint` value, you can run `AI.EMBED` in all of the
+[locations](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations) that support
+Agent Platform embedding models, and also in
+the `us` and `eu` multi-regions.
+
+If you specify `model => 'embeddinggemma-2'`, then the following data residency
+rules apply:
+
+- If you run the query in the `us` multi-region or any single region in the US, then data is processed in the US.
+- If you run the query in the `eu` multi-region or any single region in the EU other than `europe-west2` or `europe-west6`, then data is processed in the EU.
+- For all other locations, including `europe-west2` and `europe-west6`, there is no data residency commitment and data might be processed outside your query region.
 
 ### Quotas
 
 See [generative AI functions quotas and limits](https://docs.cloud.google.com/bigquery/quotas#generative_ai_functions).
+
+### Limitations
+
+The `embeddinggemma-2` built-in model has the following limitations:
+
+- Embeddings generated by `embeddinggemma-2` can vary slightly across repeated runs, with a cosine distance of up to `1e-4`. Compare vectors using distance thresholds rather than exact floating-point equality.
+- The `embeddinggemma-2` model isn't available in Assured Workloads projects. Use `model => 'embeddinggemma-300m'` in these projects instead.
 
 ### What's next
 
@@ -412,7 +542,7 @@ See [generative AI functions quotas and limits](https://docs.cloud.google.com/bi
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed (Markdown twin and rendered page fetched 2026-11-19).
+- Source: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed (Markdown twin and rendered page fetched 2026-12-24).
 - Converted mechanically from the official Markdown twin: headings are one level lower than on the page; indented code blocks are fenced; and the text of each code block is taken from the rendered page, because the twin shortens the dashes in result-table borders. The prose is otherwise unchanged.
 - Links to other pages of this reference point to the local files when the target heading exists here; all other links point to the official docs.
 
