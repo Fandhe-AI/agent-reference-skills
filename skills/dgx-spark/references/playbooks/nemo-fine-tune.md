@@ -28,6 +28,14 @@ docker run \
   --rm nvcr.io/nvidia/nemo-automodel:26.08
 ```
 
+Llama 3.1 8B is a gated model. On its [model page](https://huggingface.co/meta-llama/Llama-3.1-8B), accept the license and wait for access approval with the same Hugging Face account that issued the token. Then, inside the container, export the token:
+
+```bash
+export HF_TOKEN=<your_huggingface_token>
+```
+
+Run the LoRA recipe:
+
 ```bash
 cd /opt/Automodel
 automodel examples/llm_finetune/llama3_1/llama3_1_8b_squad_peft_rtx_spark.yaml \
@@ -48,6 +56,7 @@ automodel examples/llm_finetune/llama3_1/llama3_1_8b_squad_peft_rtx_spark.yaml \
 ## Notes
 
 - Requires Blackwell GPU, CUDA 12.0+, Python 3.10+, min 32GB system RAM, Docker/Podman
+- Exporting `HF_TOKEN` does not request or grant gated-model access; request it on each model's page first (for example Llama-3.1-8B and Llama-3.3-70B-Instruct)
 - NeMo AutoModel does not overwrite a completed checkpoint. Runs that share a checkpoint directory fail with `FileExistsError: Checkpoint directory ... already holds a published checkpoint` when the later run saves an already saved step. To repeat an example from the start, remove its directory first
 - Publish with `hf upload my-cool-model checkpoints/llama3_1_8b_lora/LATEST/model` (the token needs Write permission)
 - Duration: 45-90 minutes for setup and initial fine-tuning

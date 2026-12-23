@@ -4,6 +4,12 @@ Deploy NVIDIA's VSS blueprint on DGX Spark combining VLM, LLM, and RAG for real-
 
 ## Signature / Usage
 
+Install Git LFS if it is not already present:
+
+```bash
+sudo apt-get install -y git-lfs && git lfs install
+```
+
 ```bash
 ## Clone the VSS AI Blueprint repository
 git clone https://github.com/NVIDIA-AI-Blueprints/video-search-and-summarization.git
@@ -20,7 +26,7 @@ docker login nvcr.io
 ## Password: <PASTE_NGC_API_KEY_HERE>
 ```
 
-Standard VSS (base) with a remote LLM on DGX Spark:
+Standard VSS with a remote LLM on DGX Spark. Choose one of the three scenarios and run only its commands:
 
 ```bash
 ## Start Standard VSS (Base)
@@ -41,7 +47,9 @@ export LLM_ENDPOINT_URL=https://your-llm-endpoint.com
 deploy/docker/scripts/dev-profile.sh up -p alerts -m real-time -H DGX-SPARK --use-remote-llm --llm <REMOTE LLM MODEL NAME>
 ```
 
-Then open `http://localhost:7777`. Stop with:
+Then open `http://localhost:7777`.
+
+**Warning:** the following teardown command destroys all processed video data and analysis results. Run it only to remove the deployment:
 
 ```bash
 ## For Standard VSS deployment
@@ -60,7 +68,9 @@ deploy/docker/scripts/dev-profile.sh down
 
 - Requires DGX OS 7.4.0+, driver 580.95.05+, CUDA 13.0, Docker + Docker Compose, NGC API Key
 - Requires >10GB available in `/tmp/`
-- Rollback: `deploy/docker/scripts/dev-profile.sh down`
+- Docker must use the NVIDIA Container Runtime: `sudo nvidia-ctk runtime configure --runtime=docker`, then `sudo systemctl restart docker`
+- Step 4 of the playbook also starts a root background script that disables hugepages and drops the system caches every 3 seconds to optimize memory use; it is not reproduced here
+- Rollback: `deploy/docker/scripts/dev-profile.sh down` destroys all processed video data and analysis results
 - Duration: 30-45 minutes plus processing time
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-vss/README.md (commit c2de3ce, 2026-12-18)
 

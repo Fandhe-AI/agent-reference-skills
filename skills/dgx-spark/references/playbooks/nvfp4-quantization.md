@@ -4,6 +4,18 @@ Quantize a model (DeepSeek-R1-Distill-Llama-8B) to NVFP4, a 4-bit floating-point
 
 ## Signature / Usage
 
+Create the output directory and export a Hugging Face token:
+
+```bash
+mkdir -p ./output_models
+chmod 755 ./output_models
+```
+
+```bash
+## Get a token from: https://huggingface.co/settings/tokens
+export HF_TOKEN="your_token_here"
+```
+
 DGX Spark:
 
 ```bash

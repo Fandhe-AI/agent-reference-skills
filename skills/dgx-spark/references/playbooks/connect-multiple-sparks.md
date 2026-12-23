@@ -7,8 +7,23 @@ Cable two to four DGX Sparks (direct, two-device link, three- or four-device rin
 ```bash
 git clone https://github.com/eugr/spark-vllm-docker.git
 cd spark-vllm-docker
+```
+
+Preview the setup (two Sparks with a direct link shown). Fix any failed check before you continue:
+
+```bash
 ./setup-cluster.sh 192.168.1.11 192.168.1.12 --topology direct --mtu 9000 --dry-run
+```
+
+Run the setup while the cluster is idle, because `netplan apply` can briefly interrupt networking:
+
+```bash
 ./setup-cluster.sh 192.168.1.11 192.168.1.12 --topology direct --mtu 9000
+```
+
+Open a new login session on each device so that the `docker` group change applies, then verify from the head node:
+
+```bash
 ./setup-cluster.sh --doctor --dry-run
 ```
 

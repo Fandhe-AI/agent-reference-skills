@@ -4,7 +4,7 @@ Configure three DGX Spark systems in a 200GbE QSFP ring topology for high-speed 
 
 ## Signature / Usage
 
-Download the SSH discovery script, inspect it, and run it from one of the nodes.
+After connecting the cables and configuring the network on each node (Steps 2 and 3 of the playbook), download the SSH discovery script, inspect it, and run it from one of the nodes. It needs `avahi-utils` on all systems.
 
 Adapted (not in the official docs): the official `nvidia/playbook-connect-three-sparks/assets/discover-sparks` does not exist; the download uses the script in `nvidia/connect-two-sparks/assets`, with an inspect step because it distributes SSH keys.
 

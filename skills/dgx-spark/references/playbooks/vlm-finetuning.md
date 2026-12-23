@@ -7,13 +7,42 @@ Fine-tune Vision-Language Models for image and video understanding with LoRA, GR
 ```bash
 git clone https://github.com/NVIDIA/dgx-spark-playbooks
 cd dgx-spark-playbooks/nvidia/playbook-vlm-finetuning/assets
+```
+
+```bash
 docker build -t vlm_demo .
+```
+
+`launch.sh` opens a shell inside the container; run everything after it there:
+
+```bash
 sh launch.sh
 cd /vlm_finetuning
-# Authenticate at runtime inside the container
-hf auth login
-# Image recipe
+```
+
+Image recipe: download the model and create the dataset directory:
+
+```bash
 hf download Qwen/Qwen3.5-9B
+```
+
+```bash
+mkdir -p ui_image/data
+cd ui_image/data
+```
+
+On the Kaggle [Wildfire Prediction Dataset](https://www.kaggle.com/datasets/abdelghaniaaba/wildfire-prediction-dataset) page (log in and accept the terms), use **Download Via** > **cURL**, add `--http1.1 -f`, and set the `-o` destination to `wildfire-prediction-dataset.zip`. Run that command in `ui_image/data`, then unzip; the last `cd ..` leaves you in `ui_image`, where `Image_VLM.py` is:
+
+```bash
+## Paste and run the curl command from Kaggle, then unzip
+unzip -qq wildfire-prediction-dataset.zip
+rm wildfire-prediction-dataset.zip
+cd ..
+```
+
+Start the Streamlit demo (`http://localhost:8501/`):
+
+```bash
 streamlit run Image_VLM.py
 ```
 

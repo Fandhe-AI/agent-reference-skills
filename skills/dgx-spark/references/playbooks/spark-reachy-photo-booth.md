@@ -13,6 +13,8 @@ cd spark-reachy-photo-booth
 cp .env.example .env
 ```
 
+Edit `.env` and set `NVIDIA_API_KEY` and `HF_TOKEN`. On Hugging Face, accept the license agreements of [FLUX.1-Kontext-dev](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev) and [FLUX.1-Kontext-dev-onnx](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev-onnx). Connect and power on Reachy Mini, then sign in to nvcr.io (the password is your NGC personal API key) and start the stack:
+
 ```bash
 docker login nvcr.io -u "\$oauthtoken"
 ```
@@ -21,7 +23,7 @@ docker login nvcr.io -u "\$oauthtoken"
 docker compose up --build -d
 ```
 
-Set `NVIDIA_API_KEY` and `HF_TOKEN` in `.env` before starting, then open `http://127.0.0.1:3001`.
+Then open `http://127.0.0.1:3001`.
 
 ## Options / Props
 

@@ -8,6 +8,8 @@ Build local CLI coding agents (Claude Code, OpenCode, Codex CLI) backed by a loc
 ollama pull qwen3.6:35b-a3b-mtp-q4_K_M
 ```
 
+Install the coding agent itself before launching it: Claude Code, OpenCode (installed under `~/.opencode/bin`; add it to `PATH`), or Codex CLI (`npm install -g @openai/codex`). Then launch one of them from your project directory:
+
 ```bash
 ollama launch claude --model qwen3.6:35b-a3b-mtp-q4_K_M
 ```

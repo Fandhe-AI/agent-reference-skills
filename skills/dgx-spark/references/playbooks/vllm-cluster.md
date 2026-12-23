@@ -15,19 +15,38 @@ sh uv-install.sh
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-Intermediate path on the head Spark (two 64GB Sparks shown; recipe file saved in `recipes/` from the playbook assets):
+Intermediate path on the head Spark (two 64GB Sparks shown). Check that the discovered `.env` names exactly two Sparks, with this Spark first:
 
 ```bash
 git clone https://github.com/eugr/spark-vllm-docker.git
 cd spark-vllm-docker
 uv run --with pyyaml python run-recipe.py --discover
 uv run --with pyyaml python run-recipe.py --show-env
+```
+
+Copy the contents of [qwen38-flash-next-2x64gb.yaml](https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/c2de3cef48dad40df22556dec43e08798bcd731e/nvidia/playbook-vllm-cluster/assets/qwen38-flash-next-2x64gb.yaml) into the `recipes` folder:
+
+```bash
+nano recipes/qwen38-flash-next-2x64gb.yaml
+```
+
+Download the image, launch the model, and keep this terminal open:
+
+```bash
 docker pull eugr/spark-vllm-b12x:nightly-20261015
 uv run --with pyyaml python run-recipe.py recipes/qwen38-flash-next-2x64gb.yaml --setup
-# second head terminal
+```
+
+Check the API from a second terminal on the head:
+
+```bash
 curl --fail-with-body -i http://127.0.0.1:8000/health
 curl --fail-with-body -sS http://127.0.0.1:8000/v1/models
-# stop (or Ctrl+C in the launch terminal)
+```
+
+Stop from the `spark-vllm-docker` directory (or press `Ctrl+C` in the launch terminal):
+
+```bash
 ./launch-cluster.sh stop
 ./launch-cluster.sh status
 ```

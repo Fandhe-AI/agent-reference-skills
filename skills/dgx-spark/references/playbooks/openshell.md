@@ -12,7 +12,50 @@ less install.sh
 OPENSHELL_VERSION=v0.1.2 sh install.sh
 ```
 
-Provider profile for the local vLLM server (Step 6), then lint, import, and create the provider:
+Open a new shell so `openshell` is on your `PATH`, then confirm that the CLI reaches the gateway (`Status: Connected`):
+
+```bash
+openshell status
+```
+
+With the vLLM server running on port `8000`, export the model ID that it reports:
+
+```bash
+curl -sf http://localhost:8000/v1/models
+```
+
+```bash
+export MODEL_HANDLE=your-model-id
+```
+
+Save the provider profile for the local vLLM server (Step 6):
+
+```bash
+cat > local-vllm.yaml <<'EOF'
+id: local-vllm
+display_name: Local vLLM
+description: Host-local vLLM OpenAI-compatible API
+category: inference
+inference_capable: true
+credentials: []
+endpoints:
+  - host: host.openshell.internal
+    port: 8000
+    protocol: rest
+    access: read-write
+    enforcement: enforce
+binaries:
+  - /usr/local/bin/node
+  - /usr/bin/curl
+  - /usr/local/bin/curl
+  - /usr/bin/python3
+  - /usr/local/bin/python
+  - /sandbox/.uv/python/**
+  - /sandbox/.venv/**
+EOF
+```
+
+Lint and import the profile, then create the provider:
 
 ```bash
 openshell profile lint -f local-vllm.yaml
@@ -20,7 +63,52 @@ openshell profile import -f local-vllm.yaml
 openshell provider create --name local-vllm --type local-vllm
 ```
 
-Deploy the sandbox from the Pi agent image (Step 8; `MODEL_HANDLE` is the model ID returned by `curl http://localhost:8000/v1/models`):
+Build the Pi agent image (Step 7) from a Dockerfile and a `models.json` that uses `$MODEL_HANDLE`:
+
+```bash
+cat > Dockerfile.pi <<'EOF'
+FROM node:24-bookworm-slim
+
+ARG PI_VERSION=latest
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends bash ca-certificates fd-find git ripgrep \
+    && ln -s /usr/bin/fdfind /usr/local/bin/fd \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN npm install -g --ignore-scripts "@earendil-works/pi-coding-agent@${PI_VERSION}"
+
+RUN mkdir -p /sandbox && chown node:node /sandbox
+USER node
+WORKDIR /sandbox
+
+ENV PI_CODING_AGENT_DIR=/tmp/pi-agent
+COPY --chown=node:node models.json /tmp/pi-agent/models.json
+EOF
+```
+
+```bash
+cat > models.json <<EOF
+{
+  "providers": {
+    "local-vllm": {
+      "baseUrl": "http://host.openshell.internal:8000/v1",
+      "api": "openai-completions",
+      "apiKey": "not-needed",
+      "models": [
+        { "id": "$MODEL_HANDLE" }
+      ]
+    }
+  }
+}
+EOF
+```
+
+```bash
+docker build -t pi-agent:local -f Dockerfile.pi .
+```
+
+Deploy the sandbox from that image (Step 8), in the same shell:
 
 ```bash
 export SANDBOX_NAME=openshell-demo

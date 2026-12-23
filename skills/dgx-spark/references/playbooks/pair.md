@@ -4,11 +4,15 @@ NVIDIA PAIR (Personal AI Router) 1.1.0 connects computers on a local network and
 
 ## Signature / Usage
 
-```bash
-# Debian/Ubuntu (DGX Spark: arm64 package)
-sudo apt install "./NVPAIR-Setup-VERSION-ARCH.deb"
+Debian or Ubuntu, from the directory with the downloaded package (DGX Spark: `arm64`; replace `VERSION` and `ARCH` with the values in the filename):
 
-# Terminal interface (headless / SSH)
+```bash
+sudo apt install "./NVPAIR-Setup-VERSION-ARCH.deb"
+```
+
+Terminal interface, for a headless system or SSH (quit the desktop application first):
+
+```bash
 nvpair --version
 nvpair
 ```

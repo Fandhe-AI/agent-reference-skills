@@ -4,6 +4,17 @@ Build Isaac Sim (Omniverse-based robotics simulation) and Isaac Lab (RL framewor
 
 ## Signature / Usage
 
+Install GCC/G++ 11 and Git LFS, and confirm that version 11.x is the default compiler:
+
+```bash
+sudo apt update && sudo apt install -y gcc-11 g++-11
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 200
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 200
+sudo apt install git-lfs
+gcc --version
+g++ --version
+```
+
 ```bash
 git clone --depth=1 --recursive --branch=v6.2.0 https://github.com/isaac-sim/IsaacSim
 cd IsaacSim
@@ -18,6 +29,13 @@ git lfs pull
 ```bash
 export ISAACSIM_PATH="${PWD}/_build/linux-aarch64/release"
 export ISAACSIM_PYTHON_EXE="${ISAACSIM_PATH}/python.sh"
+```
+
+Run Isaac Sim, then close it before continuing with Isaac Lab:
+
+```bash
+export LD_PRELOAD="$LD_PRELOAD:/lib/aarch64-linux-gnu/libgomp.so.1"
+${ISAACSIM_PATH}/isaac-sim.sh
 ```
 
 ```bash
@@ -38,6 +56,13 @@ ls -l "${PWD}/_isaac_sim/python.sh"
 sudo apt update
 sudo apt install -y cmake build-essential python3.12-dev libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev
 ./isaaclab.sh --install
+```
+
+Validate with headless training:
+
+```bash
+export LD_PRELOAD="$LD_PRELOAD:/lib/aarch64-linux-gnu/libgomp.so.1"
+./isaaclab.sh train --rl_library rsl_rl --task Isaac-Velocity-Rough-H1 physics=isaacsim_physx --viz none
 ```
 
 ## Notes

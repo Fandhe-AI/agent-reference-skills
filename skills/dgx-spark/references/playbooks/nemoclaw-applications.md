@@ -80,12 +80,21 @@ nemoclaw $SANDBOX_NAME exec -- openclaw cron add \
   --no-deliver --token ""
 ```
 
-Push a project copy into the sandbox and pull the results back:
+Software Development Agent: make a working copy first, because the agent modifies the files (Warning: do not use your only working tree; commit or back up before granting write access):
+
+```bash
+mkdir -p ~/nemoclaw-projects
+cp -r ~/projects/my-app ~/nemoclaw-projects/my-app
+```
+
+Push the copy into the sandbox:
 
 ```bash
 tar czf - -C ~/nemoclaw-projects/my-app . \
   | nemoclaw $SANDBOX_NAME exec --stdin -- bash -lc 'mkdir -p /sandbox/project && tar xzf - -C /sandbox/project'
 ```
+
+After the agent finishes, pull the results back into the same host copy (this overwrites the files there):
 
 ```bash
 nemoclaw $SANDBOX_NAME exec -- bash -lc 'cd /sandbox/project && tar czf - .' | tar xzf - -C ~/nemoclaw-projects/my-app

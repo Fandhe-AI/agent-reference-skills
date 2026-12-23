@@ -1,7 +1,7 @@
 ---
 name: dgx-spark
 description: >
-  NVIDIA DGX Spark User Guide リファレンス。GB10 Grace Blackwell Superchip 仕様、Release Notes (DGX OS 7.6.0)、first-boot/UEFI、ConnectX-7 Networking、複数 Spark 接続、NVIDIA Sync Cluster Assistant/DGX Spark Skills、DGX OS/NGC/container runtime、known issues、PXE/cloud-init、fleet 運用、recovery/Repair、build.nvidia.com/spark playbook (vLLM/TensorRT-LLM/Ollama/ComfyUI/NIM/NeMo/NCCL/HPC SDK)、Tailscale。
+  NVIDIA DGX Spark User Guide リファレンス。GB10 Grace Blackwell Superchip 仕様、Release Notes (DGX OS 7.6.0)、HPC SDK、first-boot/UEFI、ConnectX-7 Networking、複数 Spark 接続、NVIDIA Sync Cluster Assistant/DGX Spark Skills、DGX OS/NGC/container runtime、known issues、PXE/cloud-init、fleet 運用、recovery/Repair、build.nvidia.com/spark playbook (vLLM/TensorRT-LLM/Ollama/ComfyUI/NIM/NeMo/NCCL)、Tailscale。
 user-invocable: false
 ---
 

@@ -18,6 +18,13 @@ Download and verify the toolkit on node1:
 )
 ```
 
+Adapted (not in the official docs): an inspect step was added before running the toolkit, because it is downloaded from the mutable `main` branch and changes system settings with `sudo` on all four Sparks.
+
+```bash
+less ~/spark-hpc/README.md
+less ~/spark-hpc/spark-hpc
+```
+
 Put the four management IP addresses, node1 first, in the `mgmt =` line of `cluster.conf`:
 
 ```bash
@@ -35,7 +42,16 @@ for h in $(sed -n 's/^mgmt *= *//p' cluster.conf | tr ',' ' '); do
 done
 ```
 
-Check, set up (inside `tmux`), and validate:
+Verify all four connections; every address must print its hostname without asking for a password:
+
+```bash
+for h in $(sed -n 's/^mgmt *= *//p' cluster.conf | tr ',' ' '); do
+  printf '\nChecking %s\n' "$h"
+  ssh -o BatchMode=yes -o ConnectTimeout=10 -i ~/.ssh/id_ed25519 "$h" hostname
+done
+```
+
+Check, set up (inside `tmux`), and validate. Fix every `FAIL` line from `check` before running `setup`:
 
 ```bash
 ./spark-hpc check
@@ -79,7 +95,7 @@ cd ~/spark-hpc
 ./spark-hpc validate
 ```
 
-Undo the setup (Warning: removes settings from all four Sparks; restart them afterwards):
+Undo the setup (Warning: removes settings from all four Sparks; restart them only after cleanup succeeds):
 
 ```bash
 cd ~/spark-hpc
@@ -104,7 +120,8 @@ cd ~/spark-hpc
 - Neighbors communicate at 200 Gb/s with RDMA; the diagonal pairs (node1 and node3, node2 and node4) go through a neighbor over TCP and are slower
 - Setup changes ring networking, firewall forwarding, user limits (removes the stack size limit for every user), NFS, MPI settings, and shell startup files; node1 exports `/srv/hpc-shared`. Management-port settings are unchanged
 - Rollback keeps the installed SDK, the files in `/srv/hpc-shared`, and the SSH keys. It restores files that existed before setup from `/var/backups/spark-hpc/originals`; with no ownership record, cleanup stops instead of deleting
-- The toolkit URL tracks the `main` branch; the checksum is downloaded from the same location
+- The toolkit URL tracks the `main` branch, and the checksum is downloaded from the same location, so it detects a corrupted download but not a changed or tampered toolkit
+- Adapted from the official docs: `less` inspect steps were added between extracting the toolkit and running it.
 - Duration: 60 minutes; Risk: Medium. Last updated 11/23/2026
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-hpc-sdk/README.md (commit c2de3ce, 2026-12-18)
 

@@ -11,6 +11,17 @@ curl -sS http://localhost:8000/v1/models
 curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh -o install.sh
 less install.sh
 bash install.sh
+```
+
+In the setup wizard choose **Blank Slate** and a Custom endpoint at `http://localhost:8000/v1`. Afterwards reload the shell so that `hermes` resolves:
+
+```bash
+source ~/.bashrc
+export PATH="$HOME/.local/bin:$PATH"
+which hermes
+```
+
+```bash
 hermes tools
 ```
 
@@ -32,7 +43,7 @@ hermes uninstall
 ## Notes
 
 - Requires Docker with NVIDIA Container Toolkit and a HuggingFace token
-- The Agent-ready Models tab was removed; set up the inference backend from the vLLM playbook (single device) or the vLLM cluster playbook (cluster), and choose a model that supports tool calling
+- Set up the inference backend from the vLLM playbook (single device) or the vLLM cluster playbook (cluster), and choose a model that supports tool calling
 - Install steps were verified against Hermes Agent v0.18.0; the setup wizard is run with Blank Slate and a Custom endpoint pointing at `http://localhost:8000/v1`
 - QA on 2026-10-21 (DGX Station GB300, `vllm/vllm-openai:v0.31.0`, DeepSeek V4 Flash 0731) validated CLI chat, a terminal-tool round trip and a multi-turn TUI session with `medium` reasoning
 - In a terminal session the installer registers a user-level systemd gateway service (`hermes-gateway.service`) and enables `loginctl` linger so background services survive SSH logout

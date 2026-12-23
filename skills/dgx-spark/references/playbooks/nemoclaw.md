@@ -34,7 +34,7 @@ nemoclaw my-assistant connect
 openclaw tui
 ```
 
-Update, stop, and uninstall:
+Update and stop:
 
 ```bash
 nemoclaw update --check
@@ -51,6 +51,8 @@ nemoclaw upgrade-sandboxes --check
 ```bash
 nemoclaw tunnel stop
 ```
+
+Uninstall (Warning: `--yes` skips the confirmation prompt; this removes all sandboxes, the OpenShell gateway, and their containers, images, and volumes):
 
 ```bash
 nemoclaw uninstall --yes

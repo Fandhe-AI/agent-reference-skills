@@ -4,7 +4,7 @@ Physically connect two DGX Spark systems with a QSFP cable and configure 200GbE 
 
 ## Signature / Usage
 
-Download the SSH discovery script and run it from one of the nodes:
+After connecting the cable and configuring the network on each node (Steps 2 and 3 of the playbook), download the SSH discovery script and run it from one of the nodes:
 
 Adapted (not in the official docs): the official URL (`nvidia/playbook-connect-two-sparks/assets/discover-sparks`) returns 404, so the path was changed; an inspect step was added because the script distributes SSH keys.
 

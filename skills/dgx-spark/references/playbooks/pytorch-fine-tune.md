@@ -19,6 +19,8 @@ docker run --gpus all -it --rm --ipc=host \
 pip install transformers==4.57.1 peft==0.18.0 datasets trl==0.25.1 bitsandbytes
 ```
 
+The Llama recipes use gated models. Accept the license and wait for access approval on the model page, using the account that issued the token, then sign in (this does not itself request access):
+
 ```bash
 hf auth login
 ```

@@ -28,7 +28,7 @@ Standard launch:
   --port 30000
 ```
 
-Launch with MTP speculative decoding:
+Or launch with MTP speculative decoding (same port, so stop the standard server first):
 
 ```bash
 ./build/bin/llama-server \
