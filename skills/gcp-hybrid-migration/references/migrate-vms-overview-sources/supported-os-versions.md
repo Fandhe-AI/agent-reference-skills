@@ -237,6 +237,7 @@ gcloud migration vms image-imports create my-image-import \
 - Distance: Compute Engine OS details and machine series in `gcp-compute`.
 - Source inconsistency: the source says "Migrate to Virtual Machines supports the migration of 64-bit x86 VMs for Linux (all flavours) and Windows Server operating systems only.", while its AWS, Azure and image import tables have an Arm column (for example AlmaLinux 8.3 - 8.10: Arm "Yes" for AWS) and the image import page (https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/image_import) says "Arm is supported in regions where Arm machines are available." The text states both.
 - Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/discover/supported-os-versions (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/migrate-aws-linux2 (Amazon Linux 2 conversion; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

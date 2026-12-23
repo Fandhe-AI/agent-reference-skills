@@ -166,6 +166,7 @@ Copy the file to the `mcdc` CLI host and import it (replace `PATH_TO_TAR`):
 ## Notes
 
 - Source: https://docs.cloud.google.com/migration-center/docs/run-guest-discovery (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/migration-center/docs/release-notes?hl=en (HTML version; the `.md.txt` twin doesn't contain the 6.3.16 entry; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - The twin shows each command for Linux (`./mcdc`) and Windows (`mcdc.exe`); most Windows forms, the `-v` variant for default SSH mode, and the tar file layout block are omitted.
 - Snippet taken from https://docs.cloud.google.com/migration-center/docs/download-collector-cli (guest collection script downloads). Adapted from the official docs: the source writes `curl -O "https://mc-release.storage.googleapis.com/mcdc/$(curl -s https://mc-release.storage.googleapis.com/mcdc/latest)/mcdc-linux-collect.sh"`.
 - Adapted from the official docs: the source writes the SOCKS proxy example as `-x 127.0.0.1:proxy port %h %p`; the example uses `PROXY_PORT`.
@@ -178,7 +179,7 @@ Copy the file to the `mcdc` CLI host and import it (replace `PATH_TO_TAR`):
 - Passing a password on the command line (`--passphrase PASSWORD`, `--password PASSWORD` in embedded mode, which the source describes as the way "To specify the password on the command line") exposes it in the shell history and process list; prefer default mode with the prompt.
 - Source inconsistency: the embedded-mode examples use `--passphrase PASSWORD` with password login and `--password PASSWORD` with a key file; no verification source settles which flag the CLI accepts for which secret.
 - Supported SSH modes on Linux: default (`native`) uses the `ssh` binary and local configuration files such as `~/.ssh/config`; embedded uses the built-in library, does not read `~/.ssh/config`, and needs `-i` for a private key.
-- Trust-on-first-use verification in the embedded SSH client arrived with discovery client 6.3.16 (release notes, 2026-12-05): https://docs.cloud.google.com/migration-center/docs/release-notes (the 6.3.16 entry is in the HTML version; the `.md.txt` twin retrieved 2026-12-24 does not contain it)
+- Trust-on-first-use verification in the embedded SSH client arrived with discovery client 6.3.16 (release notes, 2026-12-05).
 - Adapted from the official docs: the commands that skip host key verification (`--insecure-ignore-host-key`, and `-a` options that set `StrictHostKeyChecking=no` with `UserKnownHostsFile=/dev/null`) are not reproduced; the text states that they exist and quotes the source warning.
 - The `discover` commands connect to real hosts with real credentials; try them on a few test machines first.
 

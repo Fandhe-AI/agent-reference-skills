@@ -268,6 +268,7 @@ kubectl get pods -n robinio
 - Distance lines: Cloud Storage, Filestore and Backup and DR are covered by `gcp-storage`; the GKE side by `gcp-gke`; networking by `gcp-networking`.
 - Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/storage (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/clusters (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/release-notes (release notes; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

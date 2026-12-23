@@ -181,7 +181,7 @@ spec:
 
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Symcloud Storage is a third-party solution integrated into the Distributed Cloud connected software since release 1.14; its updates are included in Distributed Cloud connected software updates. Cluster-level storage details: [storage.md](./storage.md).
-- If you've configured artifact caching on the cluster (Preview), you can create a disk from a locally cached virtual disk image (https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/artifact-caching).
+- If you've configured artifact caching on the cluster (Preview), you can create a disk from a locally cached virtual disk image; see the artifact-caching source below.
 - If `storageClassName` is omitted, the default in the `VMRuntime` resource is used. For an empty disk the source describes `DISK_SIZE` in gibibytes.
 - Without IAM conditions, every cluster in the fleet that has the same Kubernetes ServiceAccount in the same namespace can read the bucket (identity sameness risk). The source recommends the fleet Workload Identity Federation best practices and also describes a legacy method that uses a secret generated from a Google service account's active key.
 - Adapted from the official docs: this page writes `kubectl describe robincluster` without a namespace; the command above adds `-n robinio` as the storage page (https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/storage, retrieved 2026-12-24) writes it (`kubectl describe robinclusters -n robinio`). The source's sample output of `kubectl describe robincluster` shows `Namespace:` empty for the `RobinCluster` named `robin`; kubectl ignores `-n` for a resource that is not namespaced, so the added `-n robinio` does not change the result.
@@ -191,6 +191,7 @@ spec:
 - The expected output of `kubectl describe robincluster -n robinio` shows `Phase: Ready`. The source also shows the Console steps; its second IAM-condition `gcloud` command is merged into the binding step above.
 - Distance lines: GKE fleet membership and Workload Identity Federation are covered by `gcp-gke` and `gcp-foundation`; Cloud Storage buckets and IAM bindings by `gcp-storage`.
 - Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/virtual-machines (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/artifact-caching (artifact caching; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the two `VirtualMachineDisk` manifests (from a Cloud Storage image, and empty) are indented by one space on every line in the source; the indentation is removed.
 
 ## Related
