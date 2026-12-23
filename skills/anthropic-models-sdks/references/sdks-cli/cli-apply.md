@@ -31,7 +31,7 @@ tools:
 You are a helpful assistant that writes concise summaries.
 ```
 
-Run in CI with GitHub Actions and Workload Identity Federation, applying on every push to `main`:
+Run in CI with GitHub Actions and Workload Identity Federation, applying on every push to `main`. Before you turn the workflow on, run the first `ant apply` on your machine and commit `claude-lock.json`: the last step commits changes only to a lockfile that Git already tracks, and if a run's lockfile never reaches the default branch, the next run creates the resources again.
 
 Adapted (not in the official docs): `actions/checkout` is pinned to a commit SHA instead of `@v5`.
 
