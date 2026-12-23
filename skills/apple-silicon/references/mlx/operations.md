@@ -67,7 +67,7 @@ Newer per-op signatures (from `python/src/ops.cpp`, 0.33.0):
   mx.unique(a, 5)   # array([1, 2, 3, 1, 1], dtype=int32)
   ```
 
-- New in 0.33.0: `signbit` (`True` where the sign bit is set, including negative zero and NaNs with a set sign bit; `False` for unsigned integers and booleans), `diff`'s `prepend` / `append`, `searchsorted`'s `sorter` and scalar `values`, sequences for `moveaxis`, `quantized_matmul`'s `global_scale` (the per-input float32 scale for `nvfp4` quantization of `w`), and Python scalars in `result_type`. Many element-wise unary ops also declare `scalar \| array` inputs.
+- New in 0.33.0: `signbit` (`True` where the sign bit is set, including negative zero and NaNs with a set sign bit; `False` for unsigned integers and booleans), `diff`'s `prepend` / `append`, `searchsorted`'s `sorter` and scalar `values`, sequences for `moveaxis`, `quantized_matmul`'s `global_scale` (the per-input float32 scale for `nvfp4` quantization of `w`), and Python scalars in `result_type`. Many element-wise unary ops also declare `scalar | array` inputs.
 - `broadcast_shapes()` with no arguments returns an empty tuple (0.33.0).
 - `grouped_mm(a, b, /, *, token_offsets, stream=None)` is bound in 0.33.0 but not listed in `ops.rst`. In mlx 0.33.0 it raises `RuntimeError` (not yet implemented) on both the Metal and CPU back-ends; the release notes list it as a CUDA feature. Source: https://github.com/ml-explore/mlx/blob/v0.33.0/python/src/ops.cpp, https://github.com/ml-explore/mlx/releases/tag/v0.33.0
 - `minmax`, `searchsorted` and `unique` are new relative to earlier pages of this skill; other ops are only indexed here, see the official per-op pages under `python/_autosummary/` for details.
