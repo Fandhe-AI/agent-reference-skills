@@ -20,7 +20,7 @@ The service is designed primarily for international users and provides stable gl
 
 ## Signature / Usage
 
-1. Sign in to the [OpenCode Console](https://opencode.ai/console), subscribe to Go, Go Plus, or Go Teams, and add your billing details.
+1. Sign in to the [OpenCode Console](https://opencode.ai/console), open **Go subscription**, and choose Go, Go Plus, or Go Teams.
 2. Run `/connect` in the TUI, select **OpenCode**, and sign in with your OpenCode account.
 
    ```text
@@ -33,7 +33,7 @@ The service is designed primarily for international users and provides stable gl
    /models
    ```
 
-Go and Go Plus cover the member who subscribes and the workspace's API keys. Other members you invite use free models or the workspace balance. Either can upgrade to Go Teams at any time. The unused share of the current month and what you paid per month for each unstarted month of the term are credited. Go Teams covers every member of the workspace at $20 per member per month, starting from one member. A member who joins mid-period is charged $20 and gets a full monthly allowance. Service accounts are not covered by Go Teams.
+Go and Go Plus cover the member who subscribes and the workspace's API keys. Other members you invite use free models or the workspace balance. Either can upgrade to Go Teams at any time. The unused share of the current month and what you paid per month for each unstarted month of the term are credited. Go Teams covers every member of the workspace at $20 per member per month, starting from one member. A member who joins mid-period is charged a prorated share of $20 for the days left in the cycle (minimum $1) and gets a matching share of the monthly allowance, then renews at $20 with a full allowance. Service accounts are not covered by Go Teams.
 
 See the [current list of models](https://opencode.ai/console/go#models). It may change as we test and add new ones.
 
@@ -43,16 +43,15 @@ Workspace privacy settings apply to Go. By default, paid endpoints that train on
 
 In **Settings › Privacy**, an owner or admin can enable:
 
-- **DeepSeek V4.1 Flash and V4 Pro:** select **Global** under **Regions**.
+- **DeepSeek V4.1 Flash 1214 and V4 Pro:** select **Global** under **Regions**.
 - **LongCat 2.5:** select **Global** under **Regions**.
-- **Muse Spark 1.3 Contributor and Muse Spark 1.2 Contributor:** turn on **Allow paid endpoints that train on request data**.
 - **Beam Contributor:** turn on **Allow paid endpoints that train on request data**.
 
 See [Privacy](./go-privacy.md) for each model's training and retention terms.
 
 ### Pay with credit
 
-Owners and admins can pay for Go, including renewals and upgrades, from the workspace's credit. Choose **Credit** as the payment method when you subscribe, or later in **Manage subscription**. This is separate from [Extra Usage](./go-usage-limits.md#usage-beyond-limits), which pays for usage past your limits.
+Owners and admins can pay for Go, including renewals and upgrades, from the workspace's credit. Choose **Credit** as the payment method when you subscribe. To change it later, open **Go subscription** and use the **⋯** menu beside **Subscription**. This is separate from [Use balance](./go-usage-limits.md#usage-beyond-limits), which pays for usage past your limits.
 
 - The full price comes from your credit balance. If the balance is short, you can add credit first.
 - Renewals take the price from your credit when the period ends. If there isn't enough, Go stays active while the renewal retries 1, 3, and 7 days after the period ends, and again as soon as enough credit is added. If the last retry fails, Go ends.
@@ -75,6 +74,17 @@ Go Teams is monthly only. Go and Go Plus also come in 3-, 6-, and 12-month terms
 - In India, a 6- or 12-month Go Plus term costs more than UPI AutoPay's ₹15,000 limit including tax, so you pay once and the term does not renew automatically.
 - In Brazil, Pix renews every month, quarter, half year, or year, matching your term.
 - We email a reminder 3 days before a monthly renewal, 7 days before a 3- or 6-month renewal, and 30 days before a 12-month renewal.
+
+### Gift Go
+
+You can buy 1, 3, 6, or 12 months of Go for someone else as a one-off gift from the **Go subscription** page or **Billing › Gifts**. Gifts are paid once up front in Checkout (not from workspace balance), never auto-renew for the giver, and cost the same as a Go term of the same length: **$10** for 1 month, **$28.50** for 3 (5% off), **$55.50** for 6 (7.5% off), or **$108** for 12 (10% off), plus applicable tax.
+
+We're starting to roll Go gifting out, so it isn't widely available yet. Availability and which gift lengths are offered depend on your account and payment history.
+
+- **Sending:** Workspace owners and admins can send up to 5 gifts every 30 days, with up to 5 unclaimed at a time (and 1 active 12-month gift at a time). You can't gift Go to your own email address. 12-month gifts are card only and require a quick email confirmation code.
+- **Claiming:** We email the recipient a link. They sign in or sign up with that exact verified email address and pick an eligible workspace where they're an owner or admin (not Go Teams, Go Plus, or [invoiced billing](../workspace/billing.md#invoiced-billing)). If their account already has Go, the gifted months stack after their current paid period (up to 12 queued gift months).
+- **Resends & expiry:** Unclaimed gifts send reminders automatically and refund in full if not accepted within 30 days. You can resend the gift email from **Billing › Gifts**.
+- **Refunds:** Unclaimed gifts can be cancelled for a full refund at any time from **Billing › Gifts** or the receipt email, or declined by the recipient (cancelled gifts still count toward your 5 gifts in 30 days). Once accepted, gifts are final, except in some jurisdictions where buyers can withdraw within 14 days from **Billing › Gifts** for a refund of what hasn't been used.
 
 ### Where can I use it?
 
@@ -143,7 +153,7 @@ We created OpenCode Go to:
 
 ## Notes
 
-- Source: https://opencode.ai/docs/console/go/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/console/go/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - OpenCode Go is a Console subscription name, not the Go programming language (go-echo covers the Go web framework).
 - Claude Code, Codex, Hermes and OpenClaw appear here only as validated clients; those tools themselves are covered by the anthropic-claude-code, openai-codex and hermes-agent skills.
 - Since v2.5.1 the docs no longer list the per-model monthly limits, token prices and AI SDK packages for Go; they moved to the live Console Go page (https://opencode.ai/console/go) and the `/inference/go/v1/models` endpoint (see [Model list API](../api/models.md)).

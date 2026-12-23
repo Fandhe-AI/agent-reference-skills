@@ -22,11 +22,11 @@ sudo tailscale up
 - Also configures SSH key authentication after Tailscale connects
 - Duration: 15-30 minutes; Risk: Medium (potential SSH configuration conflicts); rollback via package removal
 - Memory: 128 GB Unified Memory (DGX Spark, DGX OS); install uses the official Tailscale apt repository for Ubuntu noble
-- Replaced the earlier `curl ... | sh` install one-liner with the official apt repository steps from the playbook (no pipe-to-shell)
+- Tailscale is installed from its official apt repository, as in the playbook
 - Last Updated 07/31/2026
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/3088315/nvidia/playbook-tailscale/README.md (commit 3088315, 2026-10-23)
 
 ## Related
 
-- [Set Up Local Network Access](./connect-to-your-spark.md)
+- [Connect Remotely to Your AI Compute](./connect-to-your-spark.md)
 - [Register DGX Spark to Brev](./register-to-brev.md)

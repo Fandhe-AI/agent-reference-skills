@@ -85,7 +85,8 @@ By default, a budget covers **All spend**. You can narrow it to selected models;
 ## Notes
 
 - Source: https://opencode.ai/docs/console/budgets/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
-- Up to v2.5.1 all budgets were policies built in **Controls**; the workspace budget is now set in **Billing** and the others in **Rules**. The [Budget policies API](https://opencode.ai/docs/console/api/budget-policies/) still calls them policies.
+- The v2.6.7 docs no longer state three points that the v2.5.1 docs did: spend is unlimited without any budget, a larger allowance never overrides a smaller one, and an all-member budget applies together with a member's own budget.
+- Up to v2.5.1 all budgets were policies built in **Controls**; the workspace budget is now set in **Billing** and the others in **Rules**. The [Budget policies API](../api/budget-policies.md) still calls them policies.
 - Budget policies are part of workspace policies; they are distinct from Claude Code permission or spend settings (anthropic-claude-code-admin).
 - OpenCode Go is a Console subscription name, not the Go programming language (go-echo).
 
@@ -95,3 +96,4 @@ By default, a budget covers **All spend**. You can narrow it to selected models;
 - [Members](./members.md)
 - [Providers](../console/providers.md)
 - [Web search](../console/websearch.md)
+- [Budget policies API](../api/budget-policies.md)

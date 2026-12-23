@@ -21,7 +21,7 @@ The paid models you use on Go share one allowance. On Go Teams, each member has 
 - The **weekly limit** is 50% of your monthly allowance. It resets on Monday at 00:00 UTC.
 - Your **monthly allowance** resets every month of your billing cycle.
 
-Switching models draws from the same allowance. If you reach a limit, you can use a free model or turn on [Extra Usage](#usage-beyond-limits) to use your Console credits until you have allowance available again.
+Switching models draws from the same allowance. If you reach a limit, you can use a free model or turn on [Use balance](#usage-beyond-limits) to use your workspace balance until you have allowance available again.
 
 Each model's [monthly limit](https://opencode.ai/console/go#limits) shows how much usage your plan covers if you use only that model over the month. For example, $1.50 of usage on a model with a $15 limit uses 10% of your monthly allowance. So does $6 on a model with a $60 limit. Go responses report how much each request counted in [`opencode.allowance`](https://opencode.ai/docs/console/api/inference/#cost).
 
@@ -33,13 +33,13 @@ Each model's [monthly limit](https://opencode.ai/console/go#limits) shows how mu
 
 **SubQ Savant 1.4 Free:** Free for a limited time.
 
-**Muse Ember 1.1 Free:** Free for a limited time. Availability is limited to regions permitted by Meta's [Geographic Use Policy](https://ai.developer.meta.com/legal/geographic-use-policy).
+**Muse Ember 1.1:** Availability is limited to regions permitted by Meta's [Geographic Use Policy](https://ai.developer.meta.com/legal/geographic-use-policy).
 
 ### Estimated requests
 
 Console's Go page [estimates requests per 5 hours](https://opencode.ai/console/go#limits) for each model, based on typical Go usage patterns. Actual usage varies.
 
-You can track your current usage in the [console](https://opencode.ai/console), or with the [usage endpoint](./go-endpoints.md#usage).
+Track your current usage under **Go subscription** in the [Console](https://opencode.ai/console) or with the [usage endpoint](./go-endpoints.md#usage).
 
 If you reach the usage limit, you can continue using the free models.
 
@@ -47,9 +47,9 @@ Usage limits may change as we learn from early usage and feedback.
 
 ### Usage beyond limits
 
-If you also have credits in your Console balance, you can turn on **Extra Usage** on the **Go** page. When enabled, Go will fall back to your [pay-as-you-go balance](https://opencode.ai/docs/console/models/#pricing) after you've reached your usage limits instead of blocking requests.
+If you also have funds in your Console balance, you can turn on **Use balance** on the **Go subscription** page. When enabled, Go will fall back to your [pay-as-you-go balance](./models-pricing.md) after you've reached your usage limits instead of blocking requests.
 
-Go Teams starts with **Extra Usage** on, and you can turn it off or on again on the **Go** page.
+Go Teams starts with **Use balance** on, and you can turn it off or on again on the **Go subscription** page.
 
 ### Why some models have lower usage
 
@@ -63,10 +63,10 @@ For these models, you still get a little more than if you paid the model provide
 
 ## Notes
 
-- Source: https://opencode.ai/docs/console/go/#usage-limits (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/console/go/#usage-limits (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - OpenCode Go is a Console subscription name, not the Go programming language (go-echo covers the Go web framework).
 - Since v2.5.1 the docs no longer include the per-plan tables of monthly limits, token prices and estimated requests per model (they were in this section up to v2.3.0). They moved to the live Console Go page (https://opencode.ai/console/go#limits and #pricing); the models endpoint (`/inference/go/v1/models`) also returns each model's monthly usage limit per plan in its `go` object. See [Model list API](../api/models.md).
-- "Estimated requests", "Usage beyond limits" and "Why some models have lower usage" are H3 headings under "Usage limits" in the source; their anchors were not measured, so `source` points at `#usage-limits`.
+- The **Use balance** switch was called **Extra Usage** up to v2.5.1.
 
 ## Related
 

@@ -12,11 +12,7 @@ Use Antigravity in any editor that supports the Agent Client Protocol (https://a
 
 `agy acp` starts an ACP server that talks JSON-RPC over `stdin` and `stdout`. Your editor launches it as a subprocess, sends prompts, and renders the agent’s replies, tool calls, file diffs, and permission requests in its native UI. The agent, its tools, and your settings come from Antigravity CLI, so the agent behaves the same in the editor as it does in the terminal.
 
-Using JetBrains IDEs, Android Studio, or Zed?
-
-Install Antigravity in one click from the ACP Registry (https://agentclientprotocol.com/get-started/registry) using the IntelliJ-based IDEs, Android Studio, or Zed guide—your editor downloads and manages `agy acp` automatically, with no local Antigravity CLI install required. Jump straight to Work with the agent, Authentication, or Troubleshooting.
-
-This video demo shows how to configure a custom local `agy acp` agent in the Zed editor:
+If you use JetBrains IDEs, Android Studio, or Zed, install Antigravity in one click from the ACP Registry (https://agentclientprotocol.com/get-started/registry) using the [IntelliJ-based IDEs](./jetbrains.md), [Android Studio](./android-studio.md), or [Zed](./zed.md) guide—your editor downloads and manages `agy acp` automatically, with no local Antigravity CLI install required.
 
 ### Before you begin
 
@@ -28,7 +24,7 @@ Skip this section if you installed Antigravity from the ACP Registry (JetBrains 
     agy --version
     ```
 
-- Sign in once with an interactive `agy` session (or run `agy acp --login` for a personal Google Account). `agy acp` reuses the cached credentials. To authenticate from the editor instead, refer to Authentication.
+- Sign in once with an interactive `agy` session (or run `agy acp --login` for a personal Google Account). `agy acp` reuses the cached credentials. To authenticate from the editor instead, refer to [ACP authentication](./acp-authentication.md).
 
 - Find the absolute path to `agy`. Some editors launch agents without your shell’s `PATH`:
 
@@ -61,11 +57,11 @@ To start a session:
 2. Run **ACP: Connect to Agent** from the Command Palette and choose **Antigravity**.
 3. Type a prompt in the **Chat** panel.
 
-> **Note**: The ACP Client extension is maintained by the community, not by Google. For the official Antigravity extension for VS Code, refer to VS Code.
+> **Note**: The ACP Client extension is maintained by the community, not by Google. For the official Antigravity extension for VS Code, refer to [VS Code](./vscode.md).
 
 #### Zed
 
-For one-click installation from the ACP Registry, refer to the dedicated Zed guide. To run a local `agy` binary instead, add Antigravity as a custom agent server in your Zed `settings.json` (**zed: open settings file**):
+For one-click installation from the ACP Registry, refer to the dedicated [Zed](./zed.md) guide. To run a local `agy` binary instead, add Antigravity as a custom agent server in your Zed `settings.json` (**zed: open settings file**):
 
 ```json
 {
@@ -83,7 +79,7 @@ To start a session, open the Agent Panel, click **+**, and choose **Antigravity*
 
 #### JetBrains IDEs
 
-For one-click installation from the ACP Registry, refer to the dedicated IntelliJ-based IDEs guide. To run a local `agy` binary instead, JetBrains IDEs (IntelliJ IDEA, PyCharm, GoLand, WebStorm, and others) run custom ACP agents in the **AI Chat** tool window, which comes with the **AI Assistant** plugin. If AI Chat asks you to install the plugin, click **Install Plugin**.
+For one-click installation from the ACP Registry, refer to the dedicated [IntelliJ-based IDEs](./jetbrains.md) guide. To run a local `agy` binary instead, JetBrains IDEs (IntelliJ IDEA, PyCharm, GoLand, WebStorm, and others) run custom ACP agents in the **AI Chat** tool window, which comes with the **AI Assistant** plugin. If AI Chat asks you to install the plugin, click **Install Plugin**.
 
 The IDE reads custom agents from `~/.jetbrains/acp.json`. Open it from the **AI Chat** tool window with **Add Custom Agent**, or create it yourself:
 
@@ -104,11 +100,11 @@ Reopen the **AI Chat** tool window, then pick **Antigravity** from the agent sel
 
 #### Android Studio
 
-In Android Studio, Antigravity is available through the ACP Registry. For installation, setup, and permissions guidance, refer to the dedicated Android Studio guide.
+In Android Studio, Antigravity is available through the ACP Registry. For installation, setup, and permissions guidance, refer to the dedicated [Android Studio](./android-studio.md) guide.
 
 #### Xcode
 
-For built-in installation through Xcode Intelligence, refer to the dedicated Xcode guide. To connect a local `agy` binary manually instead:
+For built-in installation through Xcode Intelligence, refer to the dedicated [Xcode](./xcode.md) guide. To connect a local `agy` binary manually instead:
 
 1. Open **Xcode > Settings > Intelligence**.
 2. Under **Agents**, click **Add an Agent**.

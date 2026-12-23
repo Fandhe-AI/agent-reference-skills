@@ -35,7 +35,7 @@ Complete the following steps to install the VS Code extension:
 
 Antigravity uses a unified sign-in across all surfaces. The **Antigravity** status bar item shows your sign-in state and opens the sign-in panel or the grouped **Antigravity: Show Menu** (`antigravity.statusMenu`) command menu. To sign out from any window, run **Antigravity: Sign Out** (`antigravity.signOut`) from the Command Palette or the status bar menu; sign-in and sign-out state syncs across open VS Code windows automatically.
 
-Learn more about authentication and entitlements:
+To learn more, see [Authenticate: IDE extensions](../get-started/authenticate-ide-extensions.md).
 
 #### Remote and cloud environments
 

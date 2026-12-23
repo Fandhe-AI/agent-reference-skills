@@ -108,7 +108,7 @@ Installation flags (append when executing the CLI installation scripts):
 
 ## Notes
 
-- The piped one-liners were replaced by a download, inspect, run sequence. The split sequences were not executed. The PowerShell run line uses the `-ExecutionPolicy Bypass -File` form that the official install page shows for passing flags.
+- The piped one-liners were replaced by a download, inspect, run sequence. The split sequences were not executed. The PowerShell run line uses the `-ExecutionPolicy Bypass -File` form that the official install page shows for passing flags. It skips the execution policy (including signature checks) for that one PowerShell process, so read `install.ps1` before you run it.
 - To pass a flag on Windows, the official install page downloads the script first and appends the flag when running it: `powershell -ExecutionPolicy Bypass -File .\install.ps1 --skip-path` or `install.cmd --skip-path`. It gives no macOS or Linux example.
 - The App installers for macOS (`Antigravity.dmg`) and Windows (`.exe`) are graphical downloads with no shell command in the source. Googlebook installs the App through Google Play.
 - No uninstall command for the CLI or the App appears in the source docs, so none is listed. Plugins can be removed with `agy plugin uninstall` (see `cli-plugins.md`).

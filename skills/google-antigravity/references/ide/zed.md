@@ -49,7 +49,7 @@ Complete the following steps to install Antigravity in Zed:
 
 Antigravity in Zed uses the Antigravity CLI permission model to control which files, directories, and tools the agent can access.
 
-To configure allow/deny rules or restrict access to sensitive files, see Permissions.
+To configure allow/deny rules or restrict access to sensitive files, see [Antigravity CLI permissions](../customize/permissions-cli.md).
 
 ## Notes
 
@@ -60,3 +60,4 @@ To configure allow/deny rules or restrict access to sensitive files, see Permiss
 - [ACP](./acp.md)
 - [ACP authentication](./acp-authentication.md)
 - [Extensions overview](./extensions.md)
+- [Antigravity CLI permissions](../customize/permissions-cli.md)

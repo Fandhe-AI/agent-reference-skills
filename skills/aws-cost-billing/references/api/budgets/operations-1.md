@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/budgets/service/2016-10-20/budgets-2016-10-20.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/budgets/service/2016-10-20/budgets-2016-10-20.json
 ---
 
 # AWS Budgets operations (budgets)
@@ -306,6 +306,7 @@ Request (`DescribeBudgetActionsForAccountRequest`):
 | `AccountId` | string | yes | length 12..12; pattern `^\d{12}$` |  |
 | `MaxResults` | integer | no | range 1..100 |  |
 | `NextToken` | string | no | length 0..2147483647; pattern `.*` |  |
+| `Metrics` | list<[Metric](shapes-1.md#metric)> | no | length 1..10 | The metrics to filter by. If you specify this parameter, the response includes only the actions for budgets that use one of the specified metrics. |
 
 Response (`DescribeBudgetActionsForAccountResponse`):
 
@@ -359,6 +360,7 @@ Request (`DescribeBudgetNotificationsForAccountRequest`):
 | `AccountId` | string | yes | length 12..12; pattern `^\d{12}$` |  |
 | `MaxResults` | integer | no | range 1..1000 | An integer that represents how many budgets a paginated response contains. The default is 50. |
 | `NextToken` | string | no | length 0..2147483647; pattern `.*` |  |
+| `Metrics` | list<[Metric](shapes-1.md#metric)> | no | length 1..10 | The metrics to filter by. If you specify this parameter, the response includes only the notifications for budgets that use one of the specified metrics. |
 
 Response (`DescribeBudgetNotificationsForAccountResponse`):
 
@@ -397,6 +399,67 @@ Response (`DescribeBudgetPerformanceHistoryResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`BillingViewHealthStatusException`](shapes-1.md#billingviewhealthstatusexception), [`ExpiredNextTokenException`](shapes-1.md#expirednexttokenexception), [`InternalErrorException`](shapes-1.md#internalerrorexception), [`InvalidNextTokenException`](shapes-1.md#invalidnexttokenexception), [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception)
 
+### `DescribeBudgetSpend`
+
+- Describes the spend of a budget for the budget's current period. Use this operation with a budget that uses the `PublicOnDemandCost` or `EstimatedContractedCost` metric.<br>By default, the response has one row for each budget limit. If the budget has `BudgetLimitDimensions`, set `GroupBy` to the budget's `SpendAttributions` key to get one row for each principal instead. Use `FilterExpression` to return only some principals. Rows are sorted by spend, from highest to lowest.<br>Results are paginated. Use the `NextToken` parameter to retrieve additional results.
+- HTTP: `POST /` with `X-Amz-Target: AWSBudgetServiceGateway.DescribeBudgetSpend`
+- CLI: `aws budgets describe-budget-spend`
+- boto3: `describe_budget_spend` (client `budgets`)
+- IAM actions: `aws-portal:ViewBilling`
+- Paginated: inputToken `NextToken`, outputToken `NextToken`, items `SpendByGroup`, pageSize `MaxResults`
+
+Request (`DescribeBudgetSpendRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `AccountId` | string | yes | length 12..12; pattern `^\d{12}$` | The `accountId` that is associated with the budget. |
+| `BudgetName` | string | yes | length 1..100; pattern `^(?![^:\\]*/action/\|(?i).*<script>.*</script>.*)[^:\\]+$` | The name of the budget whose spend you want to describe. |
+| `GroupBy` | list<[GroupDefinition](shapes-1.md#groupdefinition)> | no | length 0..2 | How to group the spend. You can specify no entry or one entry. To get one row for each principal, specify one `DIMENSION` entry whose key is the budget's `SpendAttributions` value. If you don't specify `GroupBy`, the response uses the budget's `BudgetLimitDimensions`. |
+| `FilterExpression` | [Expression](shapes-1.md#expression) | no |  | The principals to return spend for. Specify one `Dimensions` clause whose key is the budget's `SpendAttributions` value, with the `EQUALS` match option and 1 to 20 principal IDs. If you don't specify `FilterExpression`, Amazon Web Services Budgets returns spend for every principal that has spend in the budget. |
+| `MaxResults` | integer | no | range 1..1000 | The maximum number of results to return in one page. Valid range is 1 to 1000. If you don't specify `MaxResults`, the default is 100. |
+| `NextToken` | string | no | length 1..4096; pattern `^[A-Za-z0-9+/=_-]+$`; sensitive | The pagination token that you include in your request to indicate the next set of results that you want to retrieve. |
+
+Response (`DescribeBudgetSpendResponse`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `BudgetLimit` | [Spend](shapes-1.md#spend) |  | The budget limit of the budget. |
+| `BudgetLimitDimensions` | list<[BudgetLimitDimension](shapes-1.md#budgetlimitdimension)> | length 0..1 | The dimension that the budget limit applies to. With this value and `BudgetLimit`, you can tell whether a row is a principal's own limit or a share of a limit for all principals. |
+| `GroupDefinitions` | list<[GroupDefinition](shapes-1.md#groupdefinition)> | length 0..2 | The grouping that the response uses. The `Keys` of each row in `SpendByGroup` follow this order. |
+| `SpendByGroup` | list<[SpendGroup](shapes-1.md#spendgroup)> |  | The rows of spend for the current period. |
+| `TimePeriod` | [TimePeriod](shapes-1.md#timeperiod) |  | The current period of the budget. |
+| `LastUpdatedTime` | timestamp |  | The time when Amazon Web Services Budgets last updated the spend for the current period. |
+| `NextToken` | string | length 1..4096; pattern `^[A-Za-z0-9+/=_-]+$`; sensitive | The pagination token in the service response that indicates the next set of results that you can retrieve. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ExpiredNextTokenException`](shapes-1.md#expirednexttokenexception), [`InternalErrorException`](shapes-1.md#internalerrorexception), [`InvalidNextTokenException`](shapes-1.md#invalidnexttokenexception), [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception)
+
+### `DescribeBudgetSpendForPrincipal`
+
+- Describes one principal's spend in each user-based budget in the account, for each budget's current period. A user-based budget uses the `PublicOnDemandCost` or `EstimatedContractedCost` metric.<br>Results are paginated. Use the `NextToken` parameter to retrieve additional results.
+- HTTP: `POST /` with `X-Amz-Target: AWSBudgetServiceGateway.DescribeBudgetSpendForPrincipal`
+- CLI: `aws budgets describe-budget-spend-for-principal`
+- boto3: `describe_budget_spend_for_principal` (client `budgets`)
+- IAM actions: `budgets:ViewBudget`, `aws-portal:ViewBilling`
+- Paginated: inputToken `NextToken`, outputToken `NextToken`, items `SpendByBudget`, pageSize `MaxResults`
+
+Request (`DescribeBudgetSpendForPrincipalRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `AccountId` | string | yes | length 12..12; pattern `^\d{12}$` | The `accountId` that is associated with the budgets. |
+| `Principal` | [SpendPrincipal](shapes-1.md#spendprincipal) | yes |  | The principal whose spend you want to describe. |
+| `MaxResults` | integer | no | range 1..1000 | The maximum number of results to return in one page. Valid range is 1 to 1000. If you don't specify `MaxResults`, the default is 100. |
+| `NextToken` | string | no | length 1..4096; pattern `^[A-Za-z0-9+/=_-]+$`; sensitive | The pagination token that you include in your request to indicate the next set of results that you want to retrieve. |
+
+Response (`DescribeBudgetSpendForPrincipalResponse`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `SpendByBudget` | list<[PerBudgetSpendItem](shapes-1.md#perbudgetspenditem)> |  | The principal's spend in each budget. Each item has the budget's own current period. |
+| `NextToken` | string | length 1..4096; pattern `^[A-Za-z0-9+/=_-]+$`; sensitive | The pagination token in the service response that indicates the next set of results that you can retrieve. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ExpiredNextTokenException`](shapes-1.md#expirednexttokenexception), [`InternalErrorException`](shapes-1.md#internalerrorexception), [`InvalidNextTokenException`](shapes-1.md#invalidnexttokenexception), [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`ThrottlingException`](shapes-1.md#throttlingexception)
+
 ### `DescribeBudgets`
 
 - Lists the budgets that are associated with an account.<br>Important:<br>The Request Syntax section shows the `BudgetLimit` syntax. For `PlannedBudgetLimits`, see the [Examples](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_DescribeBudgets.html#API_DescribeBudgets_Examples) section.
@@ -414,6 +477,7 @@ Request (`DescribeBudgetsRequest`):
 | `MaxResults` | integer | no | range 1..1000 | An integer that represents how many budgets a paginated response contains. The default is 100. |
 | `NextToken` | string | no | length 0..2147483647; pattern `.*` | The pagination token that you include in your request to indicate the next set of results that you want to retrieve. |
 | `ShowFilterExpression` | boolean | no |  | Specifies whether the response includes the filter expression associated with the budgets. By showing the filter expression, you can see detailed filtering logic applied to the budgets, such as Amazon Web Services services or tags that are being tracked. |
+| `Metrics` | list<[Metric](shapes-1.md#metric)> | no | length 1..10 | The metrics to filter by. If you specify this parameter, the response includes only budgets that use one of the specified metrics. |
 
 Response (`DescribeBudgetsResponse`):
 
@@ -674,11 +738,11 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Duplicat
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/budgets/service/2016-10-20/budgets-2016-10-20.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_budgets.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/budgets/2016-10-20/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/budgets/service/2016-10-20/budgets-2016-10-20.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_budgets.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/budgets/2016-10-20/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/budgets/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/budgets/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

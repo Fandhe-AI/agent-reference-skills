@@ -40,7 +40,7 @@ You can also install and manage agents in **Settings > Tools > AI > Agents**, on
 
 Antigravity in Android Studio uses the Antigravity CLI permission model to control which files, directories, and tools the agent can access.
 
-To configure allow/deny rules or restrict access to sensitive files, see Permissions.
+To configure allow/deny rules or restrict access to sensitive files, see [Antigravity CLI permissions](../customize/permissions-cli.md).
 
 > **Note**: `.aiexclude` files are not used by the Antigravity agent’s built-in tools. Use Antigravity permission rules to restrict file access instead.
 
@@ -54,3 +54,4 @@ To configure allow/deny rules or restrict access to sensitive files, see Permiss
 - [ACP](./acp.md)
 - [ACP authentication](./acp-authentication.md)
 - [Extensions overview](./extensions.md)
+- [Antigravity CLI permissions](../customize/permissions-cli.md)

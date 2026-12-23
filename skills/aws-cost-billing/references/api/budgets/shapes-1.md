@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/budgets/service/2016-10-20/budgets-2016-10-20.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/budgets/service/2016-10-20/budgets-2016-10-20.json
 ---
 
 # AWS Budgets data types (budgets)
@@ -8,20 +8,18 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `budgets`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/budgets/service/2016-10-20/budgets-2016-10-20.json#L1680-L1692 (shape `AccessDeniedException`, lines 1680-1692 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/budgets/service/2016-10-20/budgets-2016-10-20.json#L2124-L2134 (shape `BlockedService`, lines 2124-2134 of the model file, verbatim):
 
 ```json
-    "com.amazonaws.budgets#AccessDeniedException": {
-      "type": "structure",
+    "com.amazonaws.budgets#BlockedService": {
+      "type": "enum",
       "members": {
-        "Message": {
-          "target": "com.amazonaws.budgets#errorMessage"
+        "BEDROCK": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "BEDROCK"
+          }
         }
-      },
-      "traits": {
-        "smithy.api#documentation": "<p>You are not authorized to use this operation with the given parameters.</p>",
-        "smithy.api#error": "client",
-        "smithy.api#httpError": 403
       }
     },
 ```
@@ -122,6 +120,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `APPLY_IAM_POLICY` |  |
 | `APPLY_SCP_POLICY` |  |
 | `RUN_SSM_DOCUMENTS` |  |
+| `BLOCK_SERVICE` |  |
 
 ### ApprovalModel
 
@@ -161,6 +160,23 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `Message` | string | no |  |  |
 
+### BlockServiceActionDefinition
+
+- Kind: structure
+- The block service action definition details. A `BLOCK_SERVICE` action blocks new requests to the specified service when the action runs. You can use this action only with a `COST` budget whose metric is `PublicOnDemandCost` or `EstimatedContractedCost`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Service` | [BlockedService](shapes-1.md#blockedservice) | yes |  | The service to block. |
+
+### BlockedService
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `BEDROCK` |  |
+
 ### Budget
 
 - Kind: structure
@@ -170,6 +186,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `BudgetName` | string | yes | length 1..100; pattern `^(?![^:\\]*/action/\|(?i).*<script>.*</script>.*)[^:\\]+$` | The name of a budget. The name must be unique within an account. The `:` and `\` characters, and the "/action/" substring, aren't allowed in `BudgetName`.<br>Budget names are validated for content. Names that contain phone numbers, URLs, or email addresses combined with certain terms may be rejected. |
 | `BudgetLimit` | [Spend](shapes-1.md#spend) | no |  | The total amount of cost, usage, RI utilization, RI coverage, Savings Plans utilization, or Savings Plans coverage that you want to track with your budget.<br>`BudgetLimit` is required for cost or usage budgets, but optional for RI or Savings Plans utilization or coverage budgets. RI and Savings Plans utilization or coverage budgets default to `100`. This is the only valid value for RI or Savings Plans utilization or coverage budgets. You can't use `BudgetLimit` with `PlannedBudgetLimits` for `CreateBudget` and `UpdateBudget` actions. |
+| `BudgetLimitDimensions` | list<[BudgetLimitDimension](shapes-1.md#budgetlimitdimension)> | no | length 0..1 | The dimension that the budget limit applies to. When you set a dimension, the `BudgetLimit` applies to each value of that dimension separately instead of to the budget as a whole. For example, with the `IDENTITY_CENTER_USER` key, each IAM Identity Center user gets their own limit of `BudgetLimit`.<br>If you don't set `BudgetLimitDimensions`, the limit applies to the total spend of the budget. You can specify at most one dimension. The dimension key must be the same value as the budget's `SpendAttributions`. |
+| `SpendAttributions` | list<[SpendAttribution](shapes-1.md#spendattribution)> | no | length 1..1 | The kind of principal whose spend counts toward the budget. You can specify exactly one value. |
 | `PlannedBudgetLimits` | map<string, [Spend](shapes-1.md#spend)> | no |  | A map containing multiple `BudgetLimit`, including current or future limits.<br>`PlannedBudgetLimits` is available for cost or usage budget and supports both monthly and quarterly `TimeUnit`.<br>For monthly budgets, provide 12 months of `PlannedBudgetLimits` values. This must start from the current month and include the next 11 months. The `key` is the start of the month, `UTC` in epoch seconds.<br>For quarterly budgets, provide four quarters of `PlannedBudgetLimits` value entries in standard calendar quarter increments. This must start from the current quarter and include the next three quarters. The `key` is the start of the quarter, `UTC` in epoch seconds.<br>If the planned budget expires before 12 months for monthly or four quarters for quarterly, provide the `PlannedBudgetLimits` values only for the remaining periods.<br>If the budget begins at a date in the future, provide `PlannedBudgetLimits` values from the start date of the budget.<br>After all of the `BudgetLimit` values in `PlannedBudgetLimits` are used, the budget continues to use the last limit as the `BudgetLimit`. At that point, the planned budget provides the same experience as a fixed budget.<br>`DescribeBudget` and `DescribeBudgets` response along with `PlannedBudgetLimits` also contain `BudgetLimit` representing the current month or quarter limit present in `PlannedBudgetLimits`. This only applies to budgets that are created with `PlannedBudgetLimits`. Budgets that are created without `PlannedBudgetLimits` only contain `BudgetLimit`. They don't contain `PlannedBudgetLimits`. |
 | `CostFilters` | map<string, list<string>> | no | deprecated: CostFilters lack support for newer dimensions and filtering options. Please consider using the new 'FilterExpression' field. | The cost filters, such as `Region`, `Service`, `LinkedAccount`, `Tag`, or `CostCategory`, that are applied to a budget.<br>Amazon Web Services Budgets supports the following services as a `Service` filter for RI budgets:<br>- Amazon EC2<br>- Amazon Redshift<br>- Amazon Relational Database Service<br>- Amazon ElastiCache<br>- Amazon OpenSearch Service |
 | `CostTypes` | [CostTypes](shapes-1.md#costtypes) | no | deprecated: CostTypes lack support for newer record type dimensions and filtering options. Please consider using the new 'Metrics' field. | The types of costs that are included in this `COST` budget.<br>`USAGE`, `RI_UTILIZATION`, `RI_COVERAGE`, `SAVINGS_PLANS_UTILIZATION`, and `SAVINGS_PLANS_COVERAGE` budgets do not have `CostTypes`. |
@@ -183,6 +201,26 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Metrics` | list<[Metric](shapes-1.md#metric)> | no | length 0..1 | The definition for how the budget data is aggregated. |
 | `BillingViewArn` | string | no | length 20..2048; pattern `^arn:aws[a-z-]*:(billing)::[0-9]{12}:billingview/[a-zA-Z0-9/:_\+=\.\-@]{0,75}[a-zA-Z0-9]$` | The Amazon Resource Name (ARN) that uniquely identifies a specific billing view. The ARN is used to specify which particular billing view you want to interact with or retrieve information from when making API calls related to Amazon Web Services Billing and Cost Management features. The BillingViewArn can be retrieved by calling the ListBillingViews API. |
 | `HealthStatus` | [HealthStatus](shapes-1.md#healthstatus) | no |  | The current operational state of a Billing View derived resource. |
+| `SpendSummary` | [SpendSummary](shapes-1.md#spendsummary) | no |  | A read-only summary of the budget's spend for the current period. `DescribeBudget` and `DescribeBudgets` return this field for budgets that use the `PublicOnDemandCost` or `EstimatedContractedCost` metric. You can't set it in `CreateBudget` or `UpdateBudget`. |
+
+### BudgetLimitDimension
+
+- Kind: structure
+- A dimension that a budget limit applies to separately for each value.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Type` | [BudgetLimitDimensionType](shapes-1.md#budgetlimitdimensiontype) | yes |  | The type of the dimension. The only valid value is `DIMENSION`. |
+| `Key` | string | yes | length 1..1024 | The key of the dimension. The key must be the same value as the budget's `SpendAttributions`. Valid values are the following:<br>- `IDENTITY_CENTER_USER` – Applies separately to each IAM Identity Center user.<br>- `IAM_PRINCIPAL` – Applies separately to each IAM user or role. |
+
+### BudgetLimitDimensionType
+
+- Kind: enum
+- The type of a budget limit dimension.
+
+| Value | Description |
+|---|---|
+| `DIMENSION` |  |
 
 ### BudgetNotificationsForAccount
 
@@ -306,6 +344,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `IamActionDefinition` | [IamActionDefinition](shapes-1.md#iamactiondefinition) | no |  | The Identity and Access Management (IAM) action definition details. |
 | `ScpActionDefinition` | [ScpActionDefinition](shapes-1.md#scpactiondefinition) | no |  | The service control policies (SCPs) action definition details. |
 | `SsmActionDefinition` | [SsmActionDefinition](shapes-1.md#ssmactiondefinition) | no |  | The Amazon Web Services Systems Manager (SSM) action definition details. |
+| `BlockServiceActionDefinition` | [BlockServiceActionDefinition](shapes-1.md#blockserviceactiondefinition) | no |  | The block service action definition details. |
 
 ### Dimension
 
@@ -320,6 +359,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `OPERATION` |  |
 | `PURCHASE_TYPE` |  |
 | `REGION` |  |
+| `IDENTITY_CENTER_USER` |  |
+| `IDENTITY_CENTER_GROUP` |  |
+| `IAM_PRINCIPAL` |  |
 | `SERVICE` |  |
 | `SERVICE_CODE` |  |
 | `USAGE_TYPE` |  |
@@ -399,6 +441,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `And` | list<[Expression](shapes-1.md#expression)> | no |  | Return results that match both Dimension objects. |
 | `Not` | [Expression](shapes-1.md#expression) | no |  | Return results that don't match a Dimension object. |
 | `Dimensions` | [ExpressionDimensionValues](shapes-1.md#expressiondimensionvalues) | no |  | The specific Dimension to use for Expression. |
+| `IdentityCenterAttributes` | [IdentityCenterAttributeValues](shapes-1.md#identitycenterattributevalues) | no |  | The filter that limits results based on the attributes of IAM Identity Center users. |
 | `Tags` | [TagValues](shapes-1.md#tagvalues) | no |  | The specific Tag to use for Expression. |
 | `CostCategories` | [CostCategoryValues](shapes-1.md#costcategoryvalues) | no |  | The filter that's based on CostCategoryValues. |
 | `ProductAttributes` | [ProductAttributeValues](shapes-1.md#productattributevalues) | no |  | The filter that limits results based on the values of specific product attributes. |
@@ -414,6 +457,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Values` | list<string> | yes | length 1.. | The metadata values you can specify to filter upon, so that the results all match at least one of the specified values. |
 | `MatchOptions` | list<[MatchOption](shapes-1.md#matchoption)> | no |  | The match options that you can use to filter your results. You can specify only one of these values in the array. |
 
+### GroupDefinition
+
+- Kind: structure
+- How to group the spend of a budget. A group definition has the same shape as the group definition of the Cost Explorer `GetCostAndUsage` operation.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Type` | [BudgetLimitDimensionType](shapes-1.md#budgetlimitdimensiontype) | yes |  | The type of the group. The only valid value is `DIMENSION`. |
+| `Key` | string | yes | length 1..1024 | The key to group by. The key must be the same value as the budget's `SpendAttributions`. Valid values are `IDENTITY_CENTER_USER` and `IAM_PRINCIPAL`. |
+
 ### HealthStatus
 
 - Kind: structure
@@ -422,7 +475,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Status` | [HealthStatusValue](shapes-1.md#healthstatusvalue) | no |  | The current status of the billing view resource. |
-| `StatusReason` | [HealthStatusReason](shapes-1.md#healthstatusreason) | no |  | The reason for the current status.<br>- `BILLING_VIEW_NO_ACCESS`: The billing view resource does not grant `billing:GetBillingViewData` permission to this account.<br>- `BILLING_VIEW_UNHEALTHY`: The billing view associated with the budget is unhealthy.<br>- `FILTER_INVALID`: The filter contains reference to an account you do not have access to.<br>- `MULTI_YEAR_HISTORICAL_DATA_DISABLED`: The budget is not being updated. Enable multi-year historical data in your Cost Management preferences. |
+| `StatusReason` | [HealthStatusReason](shapes-1.md#healthstatusreason) | no |  | The reason for the current status.<br>- `BILLING_VIEW_NO_ACCESS`: The billing view resource does not grant `billing:GetBillingViewData` permission to this account.<br>- `BILLING_VIEW_UNHEALTHY`: The billing view associated with the budget is unhealthy.<br>- `FILTER_INVALID`: The filter contains reference to an account you do not have access to.<br>- `MULTI_YEAR_HISTORICAL_DATA_DISABLED`: The budget is not being updated. Enable multi-year historical data in your Cost Management preferences.<br>- `IDENTITY_CENTER_PREFERENCE_CHANGED`: The IAM Identity Center instance that the budget uses no longer matches the instance in your account's Cost Management preferences. |
 | `LastUpdatedTime` | timestamp | no |  |  |
 
 ### HealthStatusReason
@@ -435,6 +488,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `BILLING_VIEW_UNHEALTHY` |  |
 | `FILTER_INVALID` |  |
 | `MULTI_YEAR_HISTORICAL_DATA_DISABLED` |  |
+| `IDENTITY_CENTER_PREFERENCE_CHANGED` |  |
 
 ### HealthStatusValue
 
@@ -467,6 +521,29 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Groups` | list<string> | no | length 1..100 | A list of groups to be attached. There must be at least one group. |
 | `Users` | list<string> | no | length 1..100 | A list of users to be attached. There must be at least one user. |
 
+### IdentityCenterAttributeName
+
+- Kind: enum
+- The name of an IAM Identity Center user attribute.
+
+| Value | Description |
+|---|---|
+| `organization` |  |
+| `division` |  |
+| `department` |  |
+| `costCenter` |  |
+
+### IdentityCenterAttributeValues
+
+- Kind: structure
+- The IAM Identity Center user attribute values used for filtering the costs by key and value pairs.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Key` | [IdentityCenterAttributeName](shapes-1.md#identitycenterattributename) | yes |  | The name of the Identity Center user attribute to filter on. Valid values are `organization`, `division`, `department`, and `costCenter`. |
+| `Values` | list<string> | no | length 1..200; sensitive | The specific values of the Identity Center user attribute. You can specify 1 to 200 values. Each value is 1 to 1,024 characters long and can't contain control characters. |
+| `MatchOptions` | list<[MatchOption](shapes-1.md#matchoption)> | no |  | The match options that you can use to filter your results. |
+
 ### InternalErrorException
 
 - Kind: structure (error, server, HTTP 500)
@@ -493,6 +570,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Message` | string | no |  |  |
+
+### LimitStatus
+
+- Kind: enum
+- Specifies whether spend has reached its budget limit. Valid values are `WITHIN_LIMIT` and `LIMIT_REACHED`.
+
+| Value | Description |
+|---|---|
+| `WITHIN_LIMIT` |  |
+| `LIMIT_REACHED` |  |
 
 ### MatchOption
 
@@ -523,6 +610,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `UsageQuantity` |  |
 | `NormalizedUsageAmount` |  |
 | `Hours` |  |
+| `PublicOnDemandCost` |  |
+| `EstimatedContractedCost` |  |
 
 ### NotFoundException
 
@@ -545,6 +634,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Threshold` | double | yes | range 0..15000000000000; model default `0` | The threshold that's associated with a notification. Thresholds are always a percentage, and many customers find value being alerted between 50% - 200% of the budgeted amount. The maximum limit for your threshold is 1,000,000% above the budgeted amount. |
 | `ThresholdType` | [ThresholdType](shapes-1.md#thresholdtype) | no |  | The type of threshold for a notification. For `ABSOLUTE_VALUE` thresholds, Amazon Web Services notifies you when you go over or are forecasted to go over your total cost threshold. For `PERCENTAGE` thresholds, Amazon Web Services notifies you when you go over or are forecasted to go over a certain percentage of your forecasted spend. For example, if you have a budget for 200 dollars and you have a `PERCENTAGE` threshold of 80%, Amazon Web Services notifies you when you go over 160 dollars. |
 | `NotificationState` | [NotificationState](shapes-1.md#notificationstate) | no |  | Specifies whether this notification is in alarm. If a budget notification is in the `ALARM` state, you passed the set threshold for the budget. |
+| `InAlarmCount` | integer | no | range 0.. | The number of budget limits that are at or above the notification threshold in the current period. Amazon Web Services Budgets returns this field only for a budget that has `BudgetLimitDimensions` set and uses the `PublicOnDemandCost` or `EstimatedContractedCost` metric. Amazon Web Services Budgets ignores this field in a request. |
 
 ### NotificationState
 
@@ -574,6 +664,23 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `Notification` | [Notification](shapes-1.md#notification) | yes |  | The notification that's associated with a budget. |
 | `Subscribers` | list<[Subscriber](shapes-1.md#subscriber)> | yes | length 1..11 | A list of subscribers who are subscribed to this notification. |
+
+### PerBudgetSpendItem
+
+- Kind: structure
+- A principal's spend in one budget for that budget's current period.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `BudgetName` | string | no | length 1..100; pattern `^(?![^:\\]*/action/\|(?i).*<script>.*</script>.*)[^:\\]+$` | The name of the budget. |
+| `BudgetLimit` | [Spend](shapes-1.md#spend) | no |  | The budget limit that applies to the principal. |
+| `TimePeriod` | [TimePeriod](shapes-1.md#timeperiod) | no |  | The current period of the budget. |
+| `Spend` | [Spend](shapes-1.md#spend) | no |  | The principal's spend in the budget for the current period. |
+| `LimitStatus` | [LimitStatus](shapes-1.md#limitstatus) | no |  | Specifies whether the principal's spend has reached the budget limit. |
+| `LastUsageTime` | timestamp | no |  | The time of the principal's most recent usage that counts toward the budget. |
+| `BudgetLimitDimensions` | list<[BudgetLimitDimension](shapes-1.md#budgetlimitdimension)> | no | length 0..1 | The dimension that the budget limit applies to. |
+| `LastUpdatedTime` | timestamp | no |  | The time when Amazon Web Services Budgets last updated the spend for the current period. |
+| `Keys` | list<string> | no | length 0..2; sensitive | The values of the budget's `BudgetLimitDimensions`, in the same order. For a budget with a limit for each principal, this is the ID of the principal. For a budget with one limit for all principals, the list is empty. |
 
 ### ProductAttributeValues
 
@@ -633,6 +740,60 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `Amount` | string | yes | length 1..2147483647; pattern `^([0-9]*\.)?[0-9]+$` | The cost or usage amount that's associated with a budget forecast, actual spend, or budget threshold. |
 | `Unit` | string | yes | length 1..2147483647; pattern `.*` | The unit of measurement that's used for the budget forecast, actual spend, or budget threshold. |
+
+### SpendAttribution
+
+- Kind: enum
+- The kind of principal whose spend counts toward a budget. Valid values are `IDENTITY_CENTER_USER` and `IAM_PRINCIPAL`.
+
+| Value | Description |
+|---|---|
+| `IDENTITY_CENTER_USER` |  |
+| `IAM_PRINCIPAL` |  |
+
+### SpendGroup
+
+- Kind: structure
+- One row of a budget's spend for the current period. The row is the spend of one limit, or of one principal's share when you group by the budget's `SpendAttributions` key.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Keys` | list<string> | no | length 0..2; sensitive | The values that identify the row, one for each entry in `GroupDefinitions`, in the same order. When you group by the budget's `SpendAttributions` key, the value is the ID of the principal. The list is empty for the total spend of a budget without `BudgetLimitDimensions`. |
+| `Spend` | [Spend](shapes-1.md#spend) | no |  | The spend of the row in the current period. |
+| `LimitStatus` | [LimitStatus](shapes-1.md#limitstatus) | no |  | Specifies whether the spend has reached the budget limit that the row counts toward. That limit is the principal's own limit, or the limit of the whole budget. |
+| `LastUsageTime` | timestamp | no |  | The time of the most recent usage that counts toward the row. Amazon Web Services Budgets doesn't return this field when the budget has no `BudgetLimitDimensions` or when the budget has no usage in the current period yet. |
+
+### SpendPrincipal
+
+- Kind: structure
+- A principal whose spend you want to query.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Type` | [SpendPrincipalType](shapes-1.md#spendprincipaltype) | yes |  | The kind of principal. Valid values are `IDENTITY_CENTER_USER` and `IAM_PRINCIPAL`. |
+| `Id` | string | yes | length 1..2048; pattern `^(([0-9a-f]{10}-)?[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}\|arn:aws(-[a-z]+)*:(iam::[0-9]{12}:(root\|(role\|user)/([\x21-\x7E]{1,510}/)?[A-Za-z0-9+=,.@_-]{1,64})\|sts::[0-9]{12}:(assumed-role/[A-Za-z0-9+=,.@_-]{1,64}/[A-Za-z0-9+=,.@_-]{2,64}\|federated-user/[A-Za-z0-9+=,.@_-]{2,32})))$`; sensitive | The ID of the principal. The value depends on the principal type:<br>- For an Identity Center user, specify the user ID.<br>- For an IAM principal, specify the ARN of the IAM root user, IAM user or role, or the STS assumed-role or federated-user ARN. |
+
+### SpendPrincipalType
+
+- Kind: enum
+- The kind of principal that you can query spend for.
+
+| Value | Description |
+|---|---|
+| `IDENTITY_CENTER_USER` |  |
+| `IAM_PRINCIPAL` |  |
+
+### SpendSummary
+
+- Kind: structure
+- A read-only summary of a budget's spend for the current budget period.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `PrincipalsWithSpend` | integer | no | range 0.. | The number of principals that have spend in the current period. Amazon Web Services Budgets doesn't return this field for a budget without `BudgetLimitDimensions`. |
+| `LimitsReached` | integer | no | range 0.. | The number of budget limits that have been reached in the current period. Amazon Web Services Budgets doesn't return this field for a budget that has no `BudgetLimitDimensions`. |
+| `TotalSpend` | [Spend](shapes-1.md#spend) | no |  | The total spend of the budget in the current period. |
+| `LastUpdatedTime` | timestamp | no |  | The time when Amazon Web Services Budgets last updated the spend for the current period. |
 
 ### SsmActionDefinition
 
@@ -713,6 +874,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Value | Description |
 |---|---|
 | `DAILY` |  |
+| `WEEKLY` |  |
 | `MONTHLY` |  |
 | `QUARTERLY` |  |
 | `ANNUALLY` |  |
@@ -720,7 +882,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/budgets/service/2016-10-20/budgets-2016-10-20.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/budgets/service/2016-10-20/budgets-2016-10-20.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `Budget`: `CostFilters` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "CostFilters lack support for newer dimensions and filtering options. Please consider using the new 'FilterExpression' field.", since "2025-04-18"); `CostTypes` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "CostTypes lack support for newer record type dimensions and filtering options. Please consider using the new 'Metrics' field.", since "2025-04-18").
 
 ## Related

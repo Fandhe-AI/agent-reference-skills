@@ -17,6 +17,8 @@
 | `DescribeBudgetActionsForBudget` | Describes all of the budget actions for a budget. | [operations-1.md](operations-1.md#describebudgetactionsforbudget) |
 | `DescribeBudgetNotificationsForAccount` | Lists the budget names and notifications that are associated with an account. | [operations-1.md](operations-1.md#describebudgetnotificationsforaccount) |
 | `DescribeBudgetPerformanceHistory` | Describes the history for `DAILY`, `MONTHLY`, and `QUARTERLY` budgets. | [operations-1.md](operations-1.md#describebudgetperformancehistory) |
+| `DescribeBudgetSpend` | Describes the spend of a budget for the budget's current period. | [operations-1.md](operations-1.md#describebudgetspend) |
+| `DescribeBudgetSpendForPrincipal` | Describes one principal's spend in each user-based budget in the account, for each budget's current period. | [operations-1.md](operations-1.md#describebudgetspendforprincipal) |
 | `DescribeBudgets` | Lists the budgets that are associated with an account. | [operations-1.md](operations-1.md#describebudgets) |
 | `DescribeNotificationsForBudget` | Lists the notifications that are associated with a budget. | [operations-1.md](operations-1.md#describenotificationsforbudget) |
 | `DescribeSubscribersForNotification` | Lists the subscribers that are associated with a notification. | [operations-1.md](operations-1.md#describesubscribersfornotification) |
