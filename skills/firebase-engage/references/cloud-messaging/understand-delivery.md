@@ -37,13 +37,14 @@ Adapted (not in the official docs): the missing closing brace is added.
 
 Allow or deny delivery data export per app instance on web.
 
-Adapted (not in the official docs): the web service worker API is imported from `firebase/messaging/sw`, where `getMessaging` is the public export, and a comment says where `app` comes from.
+Adapted (not in the official docs): the web service worker API is imported from `firebase/messaging/sw`, where `getMessaging` is the public export, a comment says where `app` comes from, and the elided `userConsent` value is set to `false`.
 
 ```javascript
 import { getMessaging, experimentalSetDeliveryMetricsExportedToBigQueryEnabled } from "firebase/messaging/sw";
 
 // userConsent holds the decision of the user to give big query export consent.
-const userConsent = ...;
+// Replace false with the stored decision of the user.
+const userConsent = false;
 
 // app is the instance returned by initializeApp() in this service worker.
 const messaging = getMessaging(app);
