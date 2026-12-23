@@ -46,6 +46,7 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-microvmimage.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-microvmimage.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-microvmimage.html (retrieved 2026-12-24): it declares a MicroVM image without `BuildRoleArn`, the scenario on this page.
+- Omitted: the Topics link list (page navigation).
 
 ## Related
 

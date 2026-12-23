@@ -161,6 +161,7 @@ Events:
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-function.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-function.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-api.html (retrieved 2026-12-24): it declares an `Api` event source, one of the scenarios on this page.
+- Omitted: the Topics link list (page navigation).
 
 ## Related
 

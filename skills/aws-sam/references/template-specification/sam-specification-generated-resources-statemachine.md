@@ -55,6 +55,7 @@ EBRule:
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-statemachine.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-statemachine.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-statemachine-statemachineeventbridgerule.html (retrieved 2026-12-24): it declares an `EventBridgeRule` event source, one of the scenarios on this page.
+- Omitted: the Topics link list (page navigation).
 
 ## Related
 

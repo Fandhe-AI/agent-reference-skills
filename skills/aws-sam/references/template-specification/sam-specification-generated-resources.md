@@ -77,6 +77,7 @@ Outputs:
 - Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-webfunction.html (retrieved 2026-12-24): it references a generated resource (`MyWebFunctionEndpoint`) by LogicalId.
 - Source inconsistency: the source says "The following table summarizes the AWS SAM resources and properties that make up the scenarios that generate CloudFormation resources."; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-websocketapi.html (retrieved 2026-12-24) states "When an `AWS::Serverless::WebSocketApi` is specified, AWS Serverless Application Model (AWS SAM) generates an `AWS::ApiGatewayV2::Api` base CloudFormation resource." The table has no row for `AWS::Serverless::WebSocketApi`, `AWS::Serverless::GraphQLApi` or `AWS::Serverless::Connector`.
 - Source inconsistency: the source says "The following table summarizes the AWS SAM resources and properties that make up the scenarios that generate CloudFormation resources."; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-function.html (retrieved 2026-12-24) states "When the `FunctionUrlConfig` property is specified, AWS SAM generates different CloudFormation resources based on the `AuthType`." The table does not list that scenario.
+- Omitted: the Topics link list (page navigation).
 
 ## Related
 

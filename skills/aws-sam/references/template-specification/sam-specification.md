@@ -51,6 +51,7 @@ Outputs:
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.html (retrieved 2026-12-24): it is the YAML skeleton of an AWS SAM template, the file this page describes.
+- Omitted: the Topics link list (page navigation).
 
 ## Related
 

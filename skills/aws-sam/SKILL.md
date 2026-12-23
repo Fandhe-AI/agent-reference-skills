@@ -13,7 +13,7 @@ AWS (Amazon Web Services) の AWS SAM と AWS Serverless Application Repository 
 - 収録済み: `AWS::Serverless::Function` のプロパティ型（`references/resources-function/`、11 ページ）: `AcceleratorConfig`・`AlexaSkill`・`Api`・`ApiFunctionAuth`・`CapacityProviderConfig`・`CloudWatchEvent`・`CloudWatchLogs`・`Cognito`・`DeadLetterConfig`・`DeadLetterQueue`・`DeploymentPreference`
 - 収録済み: `serverlessapplicationrepository` の全 operation（14 件、`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
 - 収録済み: IAM アクション（`references/iam-actions/serverlessrepo.md`）
-- 未収録: AWS SAM CLI のコマンド、`AWS::Serverless::*` の各リソース頁、残りの Function プロパティ、開発ガイド
+- 未収録: AWS SAM CLI のコマンド、`AWS::Serverless::*` の各リソースページ、残りの Function プロパティ、開発ガイド
 
 参照本文は英語。`template-specification/` と `resources-function/` は AWS SAM Developer Guide の転記、`api/` と `iam-actions/` は Smithy モデル・Service Authorization Reference からの生成物。
 

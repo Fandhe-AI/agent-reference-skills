@@ -58,6 +58,7 @@ Domain:
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-api.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-api.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-api-domainconfiguration.html (retrieved 2026-12-24): it sets the `DomainName` property of the `Domain` property, one of the scenarios on this page.
+- Omitted: the Topics link list (page navigation).
 
 ## Related
 

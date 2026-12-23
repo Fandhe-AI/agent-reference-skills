@@ -79,6 +79,7 @@ Domain:
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-websocketapi.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-websocketapi.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-websocketapi-websocketapidomainconfiguration.html (retrieved 2026-12-24): it sets `DomainName`, `BasePath` and `Route53`, scenarios on this page.
+- Omitted: the Topics link list (page navigation).
 
 ## Related
 

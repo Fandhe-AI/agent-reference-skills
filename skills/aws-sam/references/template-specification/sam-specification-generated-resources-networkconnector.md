@@ -52,6 +52,7 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-networkconnector.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-networkconnector.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-networkconnector.html (retrieved 2026-12-24): it declares a network connector without `OperatorRole`, the scenario on this page.
+- Omitted: the Topics link list (page navigation).
 
 ## Related
 

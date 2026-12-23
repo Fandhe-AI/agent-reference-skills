@@ -44,6 +44,7 @@ MyCapacityProvider:
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-capacityprovider.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-capacityprovider.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-capacityprovider.html (retrieved 2026-12-24): it declares a capacity provider without `OperatorRole`, the scenario on this page.
+- Omitted: the Topics link list (page navigation).
 
 ## Related
 
