@@ -41,13 +41,13 @@ Levers, in two groups. Free wins cut spend without touching quality; tradeoffs e
 
 | Lever | Group | Guidance |
 | --- | --- | --- |
-| Prompt caching | Free win | Turn on first; usually the largest lever. Cache reads cost about 0.1x input (0.05x Opus 5.5 / Sonnet 5.5, 0.025x Fable 5.2 / Mythos 5.2 / Fable 5.1 / Mythos 5.1). Healthy agent loops read a median 84% of input from cache; below about 80% look for something breaking the cache |
+| Prompt caching | Free win | Turn on first; usually the largest lever. Cache reads cost about 0.1x input (0.05x Opus 5.6 / 5.5 and Sonnet 5.6 / 5.5, 0.025x Fable 5.2 / Mythos 5.2 / Fable 5.1 / Mythos 5.1). Healthy agent loops read a median 84% of input from cache; below about 80% look for something breaking the cache |
 | Cache duration | Free win | 5-minute default when turns are seconds apart; 1-hour once about 1 turn in 20 follows a pause between 5 minutes and an hour (break-even about 1 in 30) |
 | Token hygiene | Free win | Dynamic filtering, image resizing, tool search with `defer_loading`, programmatic tool calling, upload data files via Files API plus code execution instead of pasting; context editing / compaction pay only on long sessions |
 | Batch processing | Free win | 50% off every token (cached included), results within 24 hours; not for Claude Managed Agents sessions |
 | Prompt audit | Free win | Re-audit prompts for each model generation (`/claude-api prompt-audit` in Claude Code) |
 | Upgrade the model | Tradeoff | Check data retention requirements first; compare on cost per completed task, not per token (same text is about 30% more tokens on Claude 4.7 and later) |
-| Tune effort | Tradeoff | Sweep two or three levels on own traffic, each in a separate session (changing top-level effort mid-session invalidates the cache). Default is `high` on most models, `medium` on Opus 5.5 and Haiku 5.5 |
+| Tune effort | Tradeoff | Sweep two or three levels on own traffic, each in a separate session (changing top-level effort mid-session invalidates the cache). Default is `high` on most models, `medium` on Opus 5.6 / 5.5, Sonnet 5.6, and Haiku 5.5 |
 | Re-run failures at higher effort | Tradeoff | With a checkable outcome: `low` then failures at `high` was about 97% solved at about $0.17 per task vs 95.3% at $0.29 for everything at `high` (Opus 5.5, SWE-bench Pro subset) |
 | Budgets and caps | Tradeoff | Managed Agents session budget (`stop_reason: budget_reached`); `max_tokens` 64,000 for agentic work (128,000 maximum); treat `stop_reason: max_tokens` as a failure |
 | Elapsed time | Tradeoff | Tell the model time matters and show elapsed time on every request: 47% less time, 60% less cost on typical DRACO task for Opus 5.5 at `medium`, 4.1 points lower score |
@@ -83,6 +83,8 @@ Internal repository-task benchmark, one attempt per task, each model at its defa
 - The `/claude-api cost-optimize` and `/claude-api hillclimb` commands of the Claude API skill automate the search for savings.
 - The official page's benchmark reference list is not transcribed here.
 - Source: https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence (retrieved 2026-12-23).
+- Source: https://platform.claude.com/docs/en/about-claude/pricing (retrieved 2026-12-23; cache-read multipliers for the 5.6 models).
+- Source: https://platform.claude.com/docs/en/about-claude/models/overview (retrieved 2026-12-23; default effort for the 5.6 models).
 
 ## Related
 

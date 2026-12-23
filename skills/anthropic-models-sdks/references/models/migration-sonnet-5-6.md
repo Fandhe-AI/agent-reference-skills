@@ -85,14 +85,15 @@ Default fallback by refusal category:
 ## Notes
 
 - **Model ID:** `claude-sonnet-5-6` (no date suffix, no alias). Amazon Bedrock `bedrock-runtime` uses `global.anthropic.claude-sonnet-5-6`. In Microsoft Foundry, choose the hosting option; the default, Hosted on Azure, lacks some features.
-- **Default effort:** a request that sets no effort level runs at `medium`, down from `high`.
+- **Default effort (from Sonnet 5.5, 5, 4.6):** a request that sets no effort level runs at `medium`, down from `high`.
 - **Thinking summaries** arrive only after the reasoning ends.
 - **Thinking block carry-over:** to Sonnet 5.6, reasoning carries over from Sonnet 5.5 or earlier, Opus 5.5 or earlier, and Haiku 5.5 or earlier; from Sonnet 5.6 only to Opus 5.6. Blocks work only in the account that produced them or a linked one.
 - **Context editing:** no warning before `clear_tool_uses_20250919` clears old tool results.
 - **Removed tools:** dropping a tool mid-conversation counts as an edit; use a `tool_removal` block (beta).
 - **Rate limits:** shared with Claude Sonnet 5.5 on the Claude API; the model has its own ramp limit.
 - **Fallback models:** if you name your own or redeem a fallback credit, the permitted models are `claude-sonnet-5-5` and `claude-sonnet-5`. Server-side fallback uses `fallbacks: "default"` with the `server-side-fallback-2026-07-01` beta header.
-- **From Sonnet 5 and earlier or Haiku 4.5:** about 30% more tokens (new tokenizer), larger per-image limits (2,576px long edge, 4,784 visual tokens), no Priority Tier, minimum cacheable prompt 512 tokens.
+- **From Sonnet 4.6, 4.5, 4, or Haiku 4.5:** about 30% more tokens (new tokenizer), larger per-image limits (2,576px long edge, 4,784 visual tokens), no Priority Tier.
+- **From Sonnet 5, 4.6, 4.5, 4, or Haiku 4.5:** the minimum cacheable prompt drops to 512 tokens.
 - **Recommended:** start effort at `medium` (`low` if your code ran without thinking); remove `context-1m-2025-08-07` and `interleaved-thinking-2025-05-14`; replace `fine-grained-tool-streaming-2025-05-14` with `eager_input_streaming: true`.
 - Claude Code: `/claude-api list what breaks moving to claude-sonnet-5-6. Don’t edit code.` checks what would break.
 - Source: https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide (retrieved 2026-12-23).

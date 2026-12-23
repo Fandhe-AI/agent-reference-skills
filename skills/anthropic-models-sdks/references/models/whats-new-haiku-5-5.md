@@ -45,8 +45,8 @@ Haiku 5.5 supports adaptive thinking with the `effort` parameter, a 1M token con
 - Adaptive thinking is on by default; `thinking: {"type": "disabled"}` is still accepted at `high` effort or below, but `effort` is the recommended lever.
 - Thinking blocks work only in the account that produced them or a linked account.
 - Safety classifiers can decline a request (`stop_reason: "refusal"`); server-side fallback isn't available. Remove prompt instructions that ask the model to write its reasoning.
-- Source: https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5 (retrieved 2026-12-23).
 - Haiku 5.5 keeps thinking blocks from all earlier assistant turns in context (counted as input tokens); Haiku 4.5 kept only the latest turn's.
+- Source: https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5 (retrieved 2026-12-23).
 
 ## Related
 
