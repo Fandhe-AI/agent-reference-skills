@@ -197,10 +197,12 @@ test('invoke', async () => {
 ## Notes
 
 - In 2.12.4 `mockWindows()` ignores the additional labels and only sets current-window metadata; `getAllWebviewWindows()` invokes `plugin:window|get_all_windows`, so the example mocks it with `mockIPC()`.
+- Corrected from the official docs: the comment in the `spawn` mock says that `'Terminated'` resolves the promise. In the shell plugin 2.6.0, `Command.spawn()` resolves with the value the mock returns (the process id). `'Terminated'` makes the `Command` emit its `close` event, so send it when the code under test waits for `close`.
 - Remember to clear mocks after each test run to undo mock state changes between runs; see `clearMocks()` in the JS API reference.
 - `mockWindows()` only fakes the existence of windows, not window properties. To simulate window properties, intercept the corresponding calls with `mockIPC()`.
 - `mockIPC` fakes `invoke` under the mock runtime; no real webview or Rust backend runs. To mock the same commands in end-to-end tests, `@wdio/tauri-service` provides an equivalent `browser.tauri.mock()` (see WebDriver).
 - Source: https://github.com/tauri-apps/tauri-docs/blob/6856fac941d56366b3f6dc72436674b9427b05fb/src/content/docs/develop/Tests/mocking.mdx — tauri-apps/tauri-docs@6856fac (fetched 2026-12-23)
+- Source: https://github.com/tauri-apps/plugins-workspace/blob/shell-v2.6.0/plugins/shell/guest-js/index.ts (`Command.spawn()`, tag shell-v2.6.0, fetched 2026-12-24)
 
 ## Related
 
