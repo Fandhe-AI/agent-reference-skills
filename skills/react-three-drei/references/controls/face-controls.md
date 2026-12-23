@@ -52,7 +52,6 @@ Prerequisite: wrap into a [`FaceLandmarker`](../misc/face-landmarker.md) provide
 - Web only: exported from `@react-three/drei`, not from `@react-three/drei/native`.
 - The published type marks `videoTexture` as required; in v10.7.9 it is optional and defaults to `{ start: true }`.
 - Automatic detection uses the webcam unless `videoTexture.src` is given.
-- `<Facemesh>` is not covered by this skill yet.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/web/FaceControls.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/controls/face-controls.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)
@@ -77,5 +76,6 @@ Following api methods/fields were deleted:
 ## Related
 
 - [FaceLandmarker](../misc/face-landmarker.md)
+- [Facemesh](../shapes/facemesh.md)
 - [VideoTexture](../loaders/video-texture-use-video-texture.md)
 - [WebcamVideoTexture](../loaders/webcam-video-texture.md)

@@ -64,3 +64,5 @@ const renderTargetRef = useRef()
 ## Related
 
 - [useDepthBuffer](./use-depth-buffer.md)
+- [MeshTransmissionMaterial](../shaders/mesh-transmission-material.md)
+- [RenderTexture](../portals/render-texture.md)
