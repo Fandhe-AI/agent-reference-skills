@@ -75,6 +75,7 @@ API mapping, ProtoLayout tiles → Remote Compose widgets:
 
 - Adapt the full-screen tile's `mainSlot` content into the widget's partial-height container; drop dense secondary layout that doesn't fit a glanceable 2x1/2x2 card.
 - The widget provider XML's `group` attribute (`androidx.glance.wear.core.WearWidgetProviderInfo.group`) links a new widget declaration to an existing `TileService` so the system treats them as one logical surface and migrates the user's carousel slot automatically on Wear OS 7+, when running tile and widget as two separate services instead of one dual-intent-filter service.
+- The XML comment "If you already have a Tile, omit the following line ..." (from the get-started guide) applies to the dual-service setup, where a separate `TileService` is kept. When a single service replaces an existing tile, keep both intent-filter actions and the schema version metadata, as the migration guide requires.
 - Single-service tile compatibility requires renderer 1.6+ and the schema version metadata above; devices with a lower renderer ignore the service. Test on each OS / device class in the tables.
 - Versions of Wear OS lower than 7 identify the "same" component by service name: with a new service name, users on Wear OS 6 or lower must re-add the widget manually.
 - Official migration sample: [Wear OS Samples — WearWidget](https://github.com/android/wear-os-samples/tree/main/WearWidget).

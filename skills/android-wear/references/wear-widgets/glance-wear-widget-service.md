@@ -29,7 +29,8 @@ class HelloWidget : GlanceWearWidget() {
     }
 }
 
-@RemoteComposable @Composable
+@RemoteComposable
+@Composable
 fun HelloWidgetContent() {
     RemoteBox(
         modifier = RemoteModifier.fillMaxSize(),
@@ -37,7 +38,7 @@ fun HelloWidgetContent() {
     ) {
         RemoteText(
             text = "Hello World".rs,
-            color = Color.White.rc
+            color = Color.White.rc,
         )
     }
 }
