@@ -38,7 +38,7 @@ func clearTransformOperations()
 | Topic | Members |
 |-------|---------|
 | Creating | `init()`, `init(_:)` |
-| Identity | `path`, `primPath`, `isValid`, `specifier`, `stage`, `parent`, `Specifier` |
+| Identity | `path`, `primPath`, `isValid`, `specifier`, `stage`, `parent`, `Specifier`, `isPrototype`, `prototype` |
 | Traversal | `children(where:)`, `descendants(where:)`, `nextSibling`, `nextSibling(where:)`, `prim(at:)`, `Predicate` ("a filter which returns true or false for prims based on their flags") |
 | Properties | `properties`, `propertyNames`, `property(named:)`, `hasProperty(named:)`, `property(at:)`, `object(at:)`, `Property` |
 | Attributes | `makeAttribute(named:as:custom:variability:)`, `Attribute` |
@@ -56,7 +56,16 @@ func clearTransformOperations()
 - Conforms to `Copyable`, `CustomStringConvertible`, `Equatable`, `Escapable`, `Hashable`, `USDStage.Object.MetadataCollection`.
 - `addTransformOperation(type:)` adds a transform operation of the given kind to the prim's transform stack.
 - A prim is a handle owned by its `USDStage` and becomes invalid if the stage is closed.
-- Source: https://developer.apple.com/documentation/usdkit/usdprim (fetched 2026-10 from the DocC JSON).
+- Deprecated `subscript(_:as:)` overloads, with the official messages:
+  - `Int`: `Use Int32 for int or Int64 for int64.`
+  - `UInt`: `Use UInt32 for uint or UInt64 for uint64.`
+  - `USDArray<Int>`: `Use USDArray<Int32> for int[] or USDArray<Int64> for int64[].`
+  - `USDArray<UInt>`: `Use USDArray<UInt32> for uint[] or USDArray<UInt64> for uint64[].`
+- Source: https://developer.apple.com/documentation/usdkit/usdprim (fetched 2026-12-23 from the DocC JSON).
+- Source: https://developer.apple.com/documentation/usdkit/usdprim/subscript(_:as:)-127jz (fetched 2026-12-23 from the DocC JSON).
+- Source: https://developer.apple.com/documentation/usdkit/usdprim/subscript(_:as:)-okns (fetched 2026-12-23 from the DocC JSON).
+- Source: https://developer.apple.com/documentation/usdkit/usdprim/subscript(_:as:)-7uc7b (fetched 2026-12-23 from the DocC JSON).
+- Source: https://developer.apple.com/documentation/usdkit/usdprim/subscript(_:as:)-2pr71 (fetched 2026-12-23 from the DocC JSON).
 
 ## Related
 
