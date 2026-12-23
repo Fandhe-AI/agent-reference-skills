@@ -535,6 +535,7 @@ Type and Default per key, copied from each key's entry on the official page. `un
 - Precedence change (changelog 2.1.353): `disableAllHooks`, `disableSkillShellExecution`, and `"skipWebFetchPreflight": false` in user settings win over a project's `.claude/settings.json`, but not over `settings.local.json`.
 - `advisorModel`: set `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` (v2.1.353+) to keep the deprecated advisor after it turns off.
 - `sandbox.filesystem.ask` (v2.1.354+): a blocked command that names the path prompts after Claude finishes responding; approval lasts for the session, or "always" saves an allow rule.
+- The `sandbox` row in Value types lists `allowNewRepositories` (v2.1.346+) although the official `sandbox` Type omits it; the key has its own entry on the official page.
 - Changelog-only keys, not on the official page: `permissions.webFetchAllowRulesSkipAsk` and `sandbox.allowManagedExcludedCommandsOnly` (2.1.345), `sandbox.network.allowLocalPorts` and `pluginRedirects` (2.1.352).
 - Source: https://code.claude.com/docs/en/settings-reference.md (retrieved 2026-12-23; keys, changed rows, and the entries for the new keys were re-checked, not every description, so `last verified` is unchanged)
 - Source: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (retrieved 2026-12-23)
