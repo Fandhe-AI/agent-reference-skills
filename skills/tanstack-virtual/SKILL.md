@@ -12,7 +12,7 @@ user-invocable: false
 
 # TanStack Virtual リファレンス
 
-TanStack Virtual (`@tanstack/react-virtual` 3.14.26 / `@tanstack/virtual-core` 3.19.11、2026-11-14 タグ。docs 本文は 3.14.21 から変更なし、table サンプルのみ追従) の API ドキュメントを蒸留したスキル。
+TanStack Virtual (`@tanstack/react-virtual` 3.15.4 / `@tanstack/virtual-core` 3.22.2、commit `8fdfad5ea`、取得日 2026-12-23) の API ドキュメントを蒸留したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
 ## ディレクトリ構成
@@ -28,10 +28,12 @@ skills/tanstack-virtual/
       react-virtual.md
       pretext.md
       chat.md
+      testing.md
     api/
       README.md
       virtualizer.md
       virtual-item.md
+      core-without-framework.md
       utilities.md
   samples/
     README.md
@@ -66,6 +68,9 @@ skills/tanstack-virtual/
 | 導入・基本概念・インストール手順を知りたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | `useVirtualizer` / `useWindowVirtualizer` フックの使い方（React 専用オプション `useFlushSync` / `directDomUpdates` / `containerRef` を含む） | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | テキスト行の高さ推定（pretext）・チャット/ログ末尾追従（anchorTo 等） | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| テスト環境（jsdom / happy-dom）で項目が描画されない・要素サイズのモック | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| framework なしで `@tanstack/virtual-core` を直接使う | api | [references/api/README.md](references/api/README.md) |
+| スクロール完了の検知（`onSettled`）・見積り変更後の再レイアウト（`measure({ keepMeasured: true })`） | api | [references/api/README.md](references/api/README.md) |
 | `Virtualizer` クラスの初期化オプション一覧 | api | [references/api/README.md](references/api/README.md) |
 | `getVirtualItems` / `getTotalSize` / `scrollToIndex` / `cancelScroll` / `measure` 等のインスタンスメソッド | api | [references/api/README.md](references/api/README.md) |
 | `VirtualItem` の構造・座標情報を知りたい | api | [references/api/README.md](references/api/README.md) |
