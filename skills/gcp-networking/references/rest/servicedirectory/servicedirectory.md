@@ -34,7 +34,7 @@ Base URL: `https://servicedirectory.googleapis.com`. Methods are listed by `id`;
 - Creates a namespace, and returns the new namespace.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Namespace` (v1)](../../rest-schemas/servicedirectory/servicedirectory.md#namespace), [`Namespace` (v1beta1)](../../rest-schemas/servicedirectory/servicedirectory.md#namespace-v1beta1); Response: [`Namespace` (v1)](../../rest-schemas/servicedirectory/servicedirectory.md#namespace), [`Namespace` (v1beta1)](../../rest-schemas/servicedirectory/servicedirectory.md#namespace-v1beta1)
-- Request body fields that not every version has (Discovery documents): `createTime`, `updateTime` (v1beta1 only). Send only the fields of the version you call.
+- Output-only response fields that not every version has (Discovery documents): `createTime`, `updateTime` (v1beta1 only; defined as `Output only` in the v1beta1 schema, so do not send them in a request body).
 
 ### `servicedirectory.projects.locations.namespaces.delete`
 
@@ -75,7 +75,7 @@ Base URL: `https://servicedirectory.googleapis.com`. Methods are listed by `id`;
 - Updates a namespace.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Namespace` (v1)](../../rest-schemas/servicedirectory/servicedirectory.md#namespace), [`Namespace` (v1beta1)](../../rest-schemas/servicedirectory/servicedirectory.md#namespace-v1beta1); Response: [`Namespace` (v1)](../../rest-schemas/servicedirectory/servicedirectory.md#namespace), [`Namespace` (v1beta1)](../../rest-schemas/servicedirectory/servicedirectory.md#namespace-v1beta1)
-- Request body fields that not every version has (Discovery documents): `createTime`, `updateTime` (v1beta1 only). Send only the fields of the version you call.
+- Output-only response fields that not every version has (Discovery documents): `createTime`, `updateTime` (v1beta1 only; defined as `Output only` in the v1beta1 schema, so do not send them in a request body).
 
 ### `servicedirectory.projects.locations.namespaces.services.create`
 
@@ -84,7 +84,7 @@ Base URL: `https://servicedirectory.googleapis.com`. Methods are listed by `id`;
 - Creates a service, and returns the new service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Service` (v1)](../../rest-schemas/servicedirectory/servicedirectory.md#service), [`Service` (v1beta1)](../../rest-schemas/servicedirectory/servicedirectory.md#service-v1beta1); Response: [`Service` (v1)](../../rest-schemas/servicedirectory/servicedirectory.md#service), [`Service` (v1beta1)](../../rest-schemas/servicedirectory/servicedirectory.md#service-v1beta1)
-- Request body fields that not every version has (Discovery documents): `annotations` (v1 only); `createTime`, `metadata`, `updateTime` (v1beta1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `annotations` (v1 only); `metadata` (v1beta1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `createTime`, `updateTime` (v1beta1 only; defined as `Output only` in the v1beta1 schema, so do not send them in a request body).
 
 ### `servicedirectory.projects.locations.namespaces.services.delete`
 
@@ -101,7 +101,7 @@ Base URL: `https://servicedirectory.googleapis.com`. Methods are listed by `id`;
 - Creates an endpoint, and returns the new endpoint.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Endpoint` (v1)](../../rest-schemas/servicedirectory/servicedirectory.md#endpoint), [`Endpoint` (v1beta1)](../../rest-schemas/servicedirectory/servicedirectory.md#endpoint-v1beta1); Response: [`Endpoint` (v1)](../../rest-schemas/servicedirectory/servicedirectory.md#endpoint), [`Endpoint` (v1beta1)](../../rest-schemas/servicedirectory/servicedirectory.md#endpoint-v1beta1)
-- Request body fields that not every version has (Discovery documents): `annotations` (v1 only); `createTime`, `metadata`, `updateTime` (v1beta1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `annotations` (v1 only); `metadata` (v1beta1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `createTime`, `updateTime` (v1beta1 only; defined as `Output only` in the v1beta1 schema, so do not send them in a request body).
 
 ### `servicedirectory.projects.locations.namespaces.services.endpoints.delete`
 
@@ -134,7 +134,7 @@ Base URL: `https://servicedirectory.googleapis.com`. Methods are listed by `id`;
 - Updates an endpoint.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Endpoint` (v1)](../../rest-schemas/servicedirectory/servicedirectory.md#endpoint), [`Endpoint` (v1beta1)](../../rest-schemas/servicedirectory/servicedirectory.md#endpoint-v1beta1); Response: [`Endpoint` (v1)](../../rest-schemas/servicedirectory/servicedirectory.md#endpoint), [`Endpoint` (v1beta1)](../../rest-schemas/servicedirectory/servicedirectory.md#endpoint-v1beta1)
-- Request body fields that not every version has (Discovery documents): `annotations` (v1 only); `createTime`, `metadata`, `updateTime` (v1beta1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `annotations` (v1 only); `metadata` (v1beta1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `createTime`, `updateTime` (v1beta1 only; defined as `Output only` in the v1beta1 schema, so do not send them in a request body).
 
 ### `servicedirectory.projects.locations.namespaces.services.get`
 
@@ -167,7 +167,7 @@ Base URL: `https://servicedirectory.googleapis.com`. Methods are listed by `id`;
 - Updates a service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Service` (v1)](../../rest-schemas/servicedirectory/servicedirectory.md#service), [`Service` (v1beta1)](../../rest-schemas/servicedirectory/servicedirectory.md#service-v1beta1); Response: [`Service` (v1)](../../rest-schemas/servicedirectory/servicedirectory.md#service), [`Service` (v1beta1)](../../rest-schemas/servicedirectory/servicedirectory.md#service-v1beta1)
-- Request body fields that not every version has (Discovery documents): `annotations` (v1 only); `createTime`, `metadata`, `updateTime` (v1beta1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `annotations` (v1 only); `metadata` (v1beta1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `createTime`, `updateTime` (v1beta1 only; defined as `Output only` in the v1beta1 schema, so do not send them in a request body).
 
 ### `servicedirectory.projects.locations.namespaces.services.resolve`
 
