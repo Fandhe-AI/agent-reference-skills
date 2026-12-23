@@ -20,7 +20,7 @@ Adapted (not in the official docs): `QUERY` and `PAGE_SIZE` are read at prompts 
 ( set +x; set +a; unset TOKEN QUERY PAGE_SIZE BODY; { [ -t 0 ] || { printf '%s\n' 'Run this command interactively from a terminal.' >&2; false; }; } && printf '%s: ' QUERY >&2 && IFS= read -r QUERY &&
 printf '%s: ' PAGE_SIZE >&2 && IFS= read -r PAGE_SIZE &&
 [ -n "${QUERY}" ] &&
-case "${PAGE_SIZE}" in ''|0*|*[!0-9]*) false ;; *) ;; esac &&
+printf '%s\n' "${PAGE_SIZE}" | grep -Eq '^[1-9][0-9]*$' &&
 BODY=$(printf '%s\n' "${QUERY}" |
 jq -Rn --argjson page_size "${PAGE_SIZE}" '[inputs] as [$query] | {
 "query": $query,
@@ -84,6 +84,7 @@ When the query was enriched, `queryEnhanced` in the response is `true`. Example 
 
 ## Notes
 
+- Launch stage: Preview (announced 2026-12-07).
 - Limitations: it only enriches queries about movies and television shows, and only applies to custom search apps with data stores of type structured data.
 - It is off by default and applied to each request individually. You don't need to update the data store schema, reindex the data store or change a serving config.
 - It is available only through the API, not in the Google Cloud console.
@@ -95,6 +96,7 @@ When the query was enriched, `queryEnhanced` in the response is `true`. Example 
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the example passes it as a header file from a subshell that starts with `set +x; set +a; unset`.
 - Adapted from the official docs: the field names are printed as prompts, the command stops when standard input is not a terminal, `-q` and `--fail-with-body` are added.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/enhance-queries-with-knowledge-graph (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/feeds/gen-app-builder-release-notes.xml (retrieved 2026-12-23; CC BY 4.0)
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (revision 20261216; retrieved 2026-12-23; also `v1` and `v1beta`)
 
 ## Related
