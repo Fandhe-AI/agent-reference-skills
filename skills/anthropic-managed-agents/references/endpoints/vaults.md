@@ -22,8 +22,10 @@ A `vault` is a named container for `credentials` (MCP OAuth tokens, static beare
 | POST | `/v1/vaults/{vault_id}/credentials/{credential_id}/archive` | Archive a credential |
 | POST | `/v1/vaults/{vault_id}/credentials/{credential_id}/mcp_oauth_validate` | Live-probe a credential against its MCP server |
 
+Adapted (not in the official docs): the URL is quoted so that the shell does not split or expand the variable's value.
+
 ```bash
-curl https://api.anthropic.com/v1/vaults/$VAULT_ID/credentials \
+curl "https://api.anthropic.com/v1/vaults/${VAULT_ID}/credentials" \
   -H 'Content-Type: application/json' \
   -H 'anthropic-version: 2026-10-21' \
   -H 'anthropic-beta: managed-agents-2026-04-01' \
@@ -81,6 +83,7 @@ No body. Live-probes the credential against its configured MCP server (`initiali
 
 ## Notes
 
+- Adapted from the official docs: URLs that contain a shell variable are quoted (the official examples leave them unquoted).
 - All vault/credential endpoints use `anthropic-beta: managed-agents-2026-04-01` (same as sessions/environments — distinct from memory-stores' `agent-memory-2026-07-22`).
 - Secrets are write-only: create/update accept them, but no read path (retrieve, list, or even update's response) ever echoes back `secret_value`, `access_token`, `token`, `refresh_token`, or `client_secret`.
 - `mcp_oauth_validate` is applicable only to `mcp_oauth`-type credentials.

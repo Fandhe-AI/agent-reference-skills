@@ -53,7 +53,7 @@ Common Python data and document libraries (NumPy, pandas, Matplotlib, openpyxl, 
 | Architecture | x86_64 (amd64) |
 | Memory | Up to 8 GB |
 | Disk space | Up to 10 GB |
-| Network | `unrestricted` or `limited`, set on each environment |
+| Network | `unrestricted` or `limited`, set on each environment (default when created through the API: `unrestricted`) |
 
 ## Notes
 

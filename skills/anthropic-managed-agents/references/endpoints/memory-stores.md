@@ -23,8 +23,10 @@ A `memory_store` is a named, workspace-scoped container of hierarchical text `me
 | GET | `/v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}` | Retrieve a version |
 | POST | `/v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}/redact` | Redact a version's content (GDPR-style erasure) |
 
+Adapted (not in the official docs): the URL is quoted so that the shell does not split or expand the variable's value.
+
 ```bash
-curl https://api.anthropic.com/v1/memory_stores/$MEMORY_STORE_ID/memories \
+curl "https://api.anthropic.com/v1/memory_stores/${MEMORY_STORE_ID}/memories" \
   -H 'Content-Type: application/json' \
   -H 'anthropic-version: 2026-10-21' \
   -H 'anthropic-beta: agent-memory-2026-07-22' \
@@ -87,6 +89,7 @@ Redact (`POST .../memory_versions/{id}/redact`) takes no body; returns the versi
 
 ## Notes
 
+- Adapted from the official docs: URLs that contain a shell variable are quoted (the official examples leave them unquoted).
 - All memory-store endpoints use `anthropic-beta: agent-memory-2026-07-22` — **not** `managed-agents-2026-04-01` (which covers sessions/environments/vaults). Attaching a memory store to a session (via `sessions` create/update `resources[]`) still requires `managed-agents-2026-04-01` on that call.
 - The agent accesses memories as a mounted filesystem at `/mnt/memory/<store-slug>/`, not via this API directly; this API is for the client-side management/sync/audit surface.
 - Redaction is a version-level content erasure, distinct from deleting a memory or the whole store — deletion of the store is the only operation that removes version history entirely.

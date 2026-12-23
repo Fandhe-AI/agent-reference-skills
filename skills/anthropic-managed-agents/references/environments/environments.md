@@ -18,6 +18,15 @@ environment = client.beta.environments.create(
 print(f"Environment ID: {environment.id}")
 ```
 
+Reference it when you create a session:
+
+```python
+session = client.beta.sessions.create(
+    agent=agent.id,
+    environment_id=environment.id,
+)
+```
+
 ## Options / Props
 
 | Name | Type | Description |

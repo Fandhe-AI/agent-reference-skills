@@ -63,8 +63,10 @@ curl https://api.anthropic.com/v1/sessions \
 
 ## Send an Event to a Session (user.message)
 
+Adapted (not in the official docs): the URL is quoted so that the shell does not split or expand the variable's value.
+
 ```bash
-curl https://api.anthropic.com/v1/sessions/$SESSION_ID/events \
+curl "https://api.anthropic.com/v1/sessions/${SESSION_ID}/events" \
     -H 'Content-Type: application/json' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
@@ -86,8 +88,10 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/events \
 
 ## Stream Session Events (SSE)
 
+Adapted (not in the official docs): the URL is quoted so that the shell does not split or expand the variable's value.
+
 ```bash
-curl https://api.anthropic.com/v1/sessions/$SESSION_ID/events/stream \
+curl "https://api.anthropic.com/v1/sessions/${SESSION_ID}/events/stream" \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY"
@@ -110,8 +114,10 @@ Check the `status` field: `idle` / `running` / `rescheduling` / `terminated`.
 
 > **警告**: A `running` session cannot be archived — send a `user.interrupt` event first. Archiving blocks new events while preserving history.
 
+Adapted (not in the official docs): the URL is quoted so that the shell does not split or expand the variable's value.
+
 ```bash
-curl https://api.anthropic.com/v1/sessions/$SESSION_ID/archive \
+curl "https://api.anthropic.com/v1/sessions/${SESSION_ID}/archive" \
     -X POST \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
@@ -122,8 +128,10 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/archive \
 
 > **警告**: Irreversible. Permanently removes the session's record, event history, and sandbox. A `running` session cannot be deleted. Files the session produced are deleted with the sandbox (files uploaded via the Files API are unaffected).
 
+Adapted (not in the official docs): the URL is quoted so that the shell does not split or expand the variable's value.
+
 ```bash
-curl https://api.anthropic.com/v1/sessions/$SESSION_ID \
+curl "https://api.anthropic.com/v1/sessions/${SESSION_ID}" \
     -X DELETE \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \

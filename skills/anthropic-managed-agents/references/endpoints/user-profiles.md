@@ -21,7 +21,7 @@ A `user_profile` represents the end customer behind a platform's API usage (for 
 | GET | `/v1/user_profiles/{user_profile_id}/providers/google/data_controls` | Get Google-managed data controls |
 | POST | `/v1/user_profiles/{user_profile_id}/providers/google/data_controls` | Update Google-managed data controls |
 
-```http
+```bash
 curl https://api.anthropic.com/v1/user_profiles \
     -H 'Content-Type: application/json' \
     -H 'anthropic-version: 2026-10-21' \
@@ -41,8 +41,10 @@ curl https://api.anthropic.com/v1/user_profiles \
 
 Action URL for enrollment:
 
+Adapted (not in the official docs): the URL is quoted so that the shell does not split or expand the variable's value.
+
 ```bash
-curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID/action_urls \
+curl "https://api.anthropic.com/v1/user_profiles/${USER_PROFILE_ID}/action_urls" \
     -H 'Content-Type: application/json' \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
@@ -93,6 +95,8 @@ Only platforms that Anthropic has approved can call these; send `anthropic-beta:
 
 ## Notes
 
+- Adapted from the official docs: URLs that contain a shell variable are quoted (the official examples leave them unquoted).
+- With `anthropic-version: 2026-10-21`, the official examples send no user-profiles beta header. They send the API key as `Authorization: Bearer`, where most other examples in this skill use `X-Api-Key`.
 - The `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers are legacy: they take a top-level `external_id` (and, under the second, `external_user_onboarded_at`) instead of `external_user_details`.
 - Google-managed data controls (encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status) are in beta and require `google-managed-data-controls-2026-09-01`.
 - Source: the API reference pages listed above (fetched 2026-12-23).
