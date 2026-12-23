@@ -3,7 +3,7 @@
 | Name | Description | Path |
 |------|-------------|------|
 | Agents (Bot Mode) | The Agents view turns Hermes agents into a roster of named teammates with Bot Chats, routines and group chats… | [bot-mode.md](./bot-mode.md) |
-| Backup & Transfer | Back up your whole agent to one file, or replace a Hermes Cloud agent with it (undoable); `hermes backup`, `hermes cloud transfer` / `undo`… | [backup-and-transfer.md](./backup-and-transfer.md) |
+| Backup & Transfer | Back up your whole agent to one file, or copy your agents into a Hermes Cloud machine (undoable); `hermes backup`, `hermes cloud transfer` / `undo`… | [backup-and-transfer.md](./backup-and-transfer.md) |
 | Checkpoints and /rollback | Hermes can snapshot your project before destructive operations… | [checkpoints-and-rollback.md](./checkpoints-and-rollback.md) |
 | Hermes Desktop & Webapp | The native Hermes desktop app (Electron shell plus React chat… | [desktop.md](./desktop.md) |
 | Docker Backend | Running Hermes Agent inside Docker (image `nousresearch/hermes-agent`)… | [docker.md](./docker.md) |

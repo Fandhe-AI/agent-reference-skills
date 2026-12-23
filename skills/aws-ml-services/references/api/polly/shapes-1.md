@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/polly/service/2016-06-10/polly-2016-06-10.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/polly/service/2016-06-10/polly-2016-06-10.json
 ---
 
 # Amazon Polly data types (polly)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `polly`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/polly/service/2016-06-10/polly-2016-06-10.json#L127-L133 (shape `CloseStreamEvent`, lines 127-133 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/polly/service/2016-06-10/polly-2016-06-10.json#L127-L133 (shape `CloseStreamEvent`, lines 127-133 of the model file, verbatim):
 
 ```json
     "com.amazonaws.polly#CloseStreamEvent": {
@@ -800,6 +800,14 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Leo` |  |
 | `Nate` |  |
 | `Tina` |  |
+| `Gergely` |  |
+| `Kieran` |  |
+| `Lubomir` |  |
+| `Maitane` |  |
+| `Nick` |  |
+| `Sadie` |  |
+| `Spencer` |  |
+| `Tereixa` |  |
 
 ### VoiceOrigin
 
@@ -822,7 +830,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/polly/service/2016-06-10/polly-2016-06-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/polly/service/2016-06-10/polly-2016-06-10.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

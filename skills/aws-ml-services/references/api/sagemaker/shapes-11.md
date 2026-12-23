@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
 ---
 
 # Amazon SageMaker Service data types (sagemaker) (part 11/12)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `sagemaker`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L15806-L15819 (shape `CollectionConfig`, lines 15806-15819 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L16482-L16495 (shape `CollectionConfig`, lines 16482-16495 of the model file, verbatim):
 
 ```json
     "com.amazonaws.sagemaker#CollectionConfig": {
@@ -1462,7 +1462,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `PendingProductionVariantSummary`: the model description of `AcceleratorType` says "This parameter is no longer supported. Elastic Inference (EI) is no longer available.".
 
 ## Related

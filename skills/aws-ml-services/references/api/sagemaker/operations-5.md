@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
 ---
 
 # Amazon SageMaker Service operations (sagemaker) (part 5/9)
@@ -537,6 +537,7 @@ Response (`DescribeReservedCapacityResponse`):
 | `ReservedCapacityType` | [ReservedCapacityType](shapes-8.md#reservedcapacitytype) |  | The type of reserved capacity. |
 | `Status` | [ReservedCapacityStatus](shapes-8.md#reservedcapacitystatus) |  | The current status of the reserved capacity. |
 | `AvailabilityZone` | string | length 1..32; pattern `^[a-z]+\-[0-9a-z\-]+$` | The Availability Zone where the reserved capacity is provisioned. |
+| `AvailabilityZoneId` | string | pattern `^[a-z]{3}\d-az\d$` | The ID of the Availability Zone where the reserved capacity is provisioned, for example `usw2-az1`. |
 | `DurationHours` | long | range 0..87600 | The total duration of the reserved capacity in hours. |
 | `DurationMinutes` | long | range 0..59 | The number of minutes for the duration of the reserved capacity. For example, if a reserved capacity starts at 08:55 and ends at 11:30, the minutes field would be 35. |
 | `StartTime` | timestamp |  | The timestamp when the reserved capacity becomes active. |
@@ -727,6 +728,7 @@ Response (`DescribeTrainingJobResponse`):
 | `MlflowDetails` | [MlflowDetails](shapes-6.md#mlflowdetails) |  | The MLflow details of this job. |
 | `ProgressInfo` | [TrainingProgressInfo](shapes-10.md#trainingprogressinfo) |  | The Serverless training job progress information. |
 | `OutputModelPackageArn` | string | length 1..2048; pattern `^arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]{9,16}:[0-9]{12}:model-package/[\S]{1,2048}$` | The Amazon Resource Name (ARN) of the output model package containing model weights or checkpoints. |
+| `DetailedObservabilityConfig` | [DetailedObservabilityConfig](shapes-12.md#detailedobservabilityconfig) |  | The detailed metrics configuration of the training job. |
 
 Errors: [`ResourceNotFound`](shapes-8.md#resourcenotfound)
 
@@ -764,7 +766,8 @@ Response (`DescribeTrainingPlanResponse`):
 | `UnhealthyInstanceCount` | integer | range 0.. | The number of instances in the training plan that are currently in an unhealthy state. |
 | `AvailableSpareInstanceCount` | integer | range 0.. | The number of available spare instances in the training plan. |
 | `TotalUltraServerCount` | integer | range 1.. | The total number of UltraServers reserved to this training plan. |
-| `TargetResources` | list<[SageMakerResourceName](shapes-9.md#sagemakerresourcename)> | length 1.. | The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) that can use this training plan.<br>Training plans are specific to their target resource.<br>- A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.<br>- A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.<br>- A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.<br>- A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity. |
+| `TargetResources` | list<[SageMakerResourceName](shapes-9.md#sagemakerresourcename)> | length 1.. | The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) that can use this training plan.<br>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using [UpdateTrainingPlan](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html).<br>- SageMaker training jobs use the capacity to schedule and run training jobs.<br>- HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.<br>- SageMaker endpoints use the capacity to provide compute resources for model deployment.<br>- Studio apps use the capacity to launch JupyterLab and Code Editor apps.<br>The first value is the target resource that the plan was bought for. The other values are the other target resources that can use the plan's capacity. |
+| `ResourceAssociations` | list<[ResourceAssociation](shapes-12.md#resourceassociation)> | length 0.. | The target resources that the training plan is associated with by using `[UpdateTrainingPlan](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html)`, and the status of each association. The target resource that the plan was bought for isn't included. A target resource that can use the plan's capacity without an association appears only in `TargetResources`. |
 | `ReservedCapacitySummaries` | list<[ReservedCapacitySummary](shapes-8.md#reservedcapacitysummary)> | length 0..5 | The list of Reserved Capacity providing the underlying compute resources of the plan. |
 
 Errors: [`ResourceNotFound`](shapes-8.md#resourcenotfound)
@@ -1116,7 +1119,7 @@ Errors: [`ResourceNotFound`](shapes-8.md#resourcenotfound)
 - HTTP: `POST /` with `X-Amz-Target: SageMaker.GetCandidate`
 - CLI: `aws sagemaker get-candidate`
 - boto3: `get_candidate` (client `sagemaker`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `sagemaker:GetCandidate`
 
 Request (`GetCandidateRequest`):
 
@@ -1227,7 +1230,7 @@ Errors: [`ResourceNotFound`](shapes-8.md#resourcenotfound)
 - HTTP: `POST /` with `X-Amz-Target: SageMaker.GetLeaderboard`
 - CLI: `aws sagemaker get-leaderboard`
 - boto3: `get_leaderboard` (client `sagemaker`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `sagemaker:GetLeaderboard`
 
 Request (`GetLeaderboardRequest`):
 
@@ -1274,11 +1277,11 @@ Errors: [`ResourceNotFound`](shapes-8.md#resourcenotfound)
 
 ### `GetModelMonitorConfig`
 
-- Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).<br>Note:<br>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+- Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).
 - HTTP: `POST /` with `X-Amz-Target: SageMaker.GetModelMonitorConfig`
 - CLI: `aws sagemaker get-model-monitor-config`
 - boto3: `get_model_monitor_config` (client `sagemaker`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `sagemaker:GetModelMonitorConfig`
 - Read-only
 
 Request (`GetModelMonitorConfigRequest`):
@@ -1307,11 +1310,11 @@ Errors: [`ResourceNotFound`](shapes-8.md#resourcenotfound)
 
 ### `GetModelMonitorExecution`
 
-- Returns information about one execution of a model monitor configuration. You identify the execution by the name or Amazon Resource Name (ARN) of the configuration and the time that the execution was scheduled to run.<br>Note:<br>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+- Returns information about one execution of a model monitor configuration. You identify the execution by the name or Amazon Resource Name (ARN) of the configuration and the time that the execution was scheduled to run.
 - HTTP: `POST /` with `X-Amz-Target: SageMaker.GetModelMonitorExecution`
 - CLI: `aws sagemaker get-model-monitor-execution`
 - boto3: `get_model_monitor_execution` (client `sagemaker`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `sagemaker:GetModelMonitorExecution`
 - Read-only
 
 Request (`GetModelMonitorExecutionRequest`):
@@ -1442,7 +1445,7 @@ Response (`GetSearchSuggestionsResponse`):
 - HTTP: `POST /` with `X-Amz-Target: SageMaker.ImportHubContent`
 - CLI: `aws sagemaker import-hub-content`
 - boto3: `import_hub_content` (client `sagemaker`)
-- IAM actions: `sagemaker:AddTags`, `sagemaker:ImportHubContent`, `iam:PassRole`
+- IAM actions: `sagemaker:AddTags`, `sagemaker:DescribeHubContent`, `sagemaker:ImportHubContent`, `iam:PassRole`
 
 Request (`ImportHubContentRequest`):
 
@@ -1472,14 +1475,14 @@ Errors: [`ResourceInUse`](shapes-8.md#resourceinuse), [`ResourceLimitExceeded`](
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: output members of the operation `DescribeNotebookInstance`: the model description of `AcceleratorTypes` says "This parameter is no longer supported. Elastic Inference (EI) is no longer available.".
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
 - Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `GetDeviceFleetReport`: `sagemaker:GetDeviceFleetReport` (linked to https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetDeviceFleetReport.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/sagemaker/2017-07-24/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/sagemaker/2017-07-24/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Source inconsistency: the model documentation of `DescribeTrainingJobResponse.EnableNetworkIsolation` says "If you want to allow inbound or outbound network calls, except for calls between peers within a training cluster for distributed training, choose `True`", which reads as if `True` allows network calls. The model documentation of `CreateTrainingJobRequest.EnableNetworkIsolation` in the same model says "Isolates the training container. No inbound or outbound network calls can be made, except for calls between peers within a training cluster for distributed training", and the next sentence of the same `DescribeTrainingJobResponse.EnableNetworkIsolation` text says that the training container does not have network access when network isolation is enabled. Read `True` as network isolation enabled (no inbound or outbound network calls except between peers within a training cluster). The table keeps the model text.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 14 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"); maps 1 operation(s) to a different set of actions (the documentation's set is shown). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/sagemaker/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/sagemaker/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/proton/service/2020-07-20/proton-2020-07-20.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/proton/service/2020-07-20/proton-2020-07-20.json
 ---
 
 # AWS Proton operations (proton) (part 2/2)
@@ -22,7 +22,7 @@ X-Amz-Target: AwsProton20200720.ListEnvironmentTemplateVersions
 - Deprecated: AWS Proton is not accepting new customers.
 - List major or minor versions of an environment template with detail data.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.ListEnvironmentTemplateVersions`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_environment_template_versions` (client `proton`)
 - IAM actions: `proton:ListEnvironmentTemplateVersions`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, pageSize `maxResults`, items `templateVersions`
@@ -51,7 +51,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - Deprecated: AWS Proton is not accepting new customers.
 - List environment templates.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.ListEnvironmentTemplates`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_environment_templates` (client `proton`)
 - IAM actions: `proton:ListEnvironmentTemplates`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, pageSize `maxResults`, items `templates`
@@ -78,7 +78,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - Deprecated: AWS Proton is not accepting new customers.
 - List environments with detail data summaries.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.ListEnvironments`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_environments` (client `proton`)
 - IAM actions: `proton:ListEnvironments`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, pageSize `maxResults`, items `environments`
@@ -106,7 +106,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - Deprecated: AWS Proton is not accepting new customers.
 - List linked repositories with detail data.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.ListRepositories`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_repositories` (client `proton`)
 - IAM actions: `proton:ListRepositories`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, pageSize `maxResults`, items `repositories`
@@ -133,7 +133,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - Deprecated: AWS Proton is not accepting new customers.
 - List repository sync definitions with detail data.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.ListRepositorySyncDefinitions`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_repository_sync_definitions` (client `proton`)
 - IAM actions: `proton:ListRepositorySyncDefinitions`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, items `syncDefinitions`
@@ -162,7 +162,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - Deprecated: AWS Proton is not accepting new customers.
 - Get a list service of instance Infrastructure as Code (IaC) outputs.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.ListServiceInstanceOutputs`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_service_instance_outputs` (client `proton`)
 - IAM actions: `proton:ListServiceInstanceOutputs`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, items `outputs`
@@ -191,7 +191,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - Deprecated: AWS Proton is not accepting new customers.
 - List provisioned resources for a service instance with details.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.ListServiceInstanceProvisionedResources`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_service_instance_provisioned_resources` (client `proton`)
 - IAM actions: `proton:ListServiceInstanceProvisionedResources`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, items `provisionedResources`
@@ -219,7 +219,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - Deprecated: AWS Proton is not accepting new customers.
 - List service instances with summary data. This action lists service instances of all services in the Amazon Web Services account.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.ListServiceInstances`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_service_instances` (client `proton`)
 - IAM actions: `proton:ListServiceInstances`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, pageSize `maxResults`, items `serviceInstances`
@@ -250,7 +250,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - Deprecated: AWS Proton is not accepting new customers.
 - Get a list of service pipeline Infrastructure as Code (IaC) outputs.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.ListServicePipelineOutputs`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_service_pipeline_outputs` (client `proton`)
 - IAM actions: `proton:ListServicePipelineOutputs`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, items `outputs`
@@ -278,7 +278,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - Deprecated: AWS Proton is not accepting new customers.
 - List provisioned resources for a service and pipeline with details.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.ListServicePipelineProvisionedResources`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_service_pipeline_provisioned_resources` (client `proton`)
 - IAM actions: `proton:ListServicePipelineProvisionedResources`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, items `provisionedResources`
@@ -305,7 +305,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - Deprecated: AWS Proton is not accepting new customers.
 - List major or minor versions of a service template with detail data.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.ListServiceTemplateVersions`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_service_template_versions` (client `proton`)
 - IAM actions: `proton:ListServiceTemplateVersions`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, pageSize `maxResults`, items `templateVersions`
@@ -334,7 +334,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - Deprecated: AWS Proton is not accepting new customers.
 - List service templates with detail data.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.ListServiceTemplates`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_service_templates` (client `proton`)
 - IAM actions: `proton:ListServiceTemplates`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, pageSize `maxResults`, items `templates`
@@ -361,7 +361,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - Deprecated: AWS Proton is not accepting new customers.
 - List services with summaries of detail data.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.ListServices`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_services` (client `proton`)
 - IAM actions: `proton:ListServices`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, pageSize `maxResults`, items `services`
@@ -388,7 +388,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - Deprecated: AWS Proton is not accepting new customers.
 - List tags for a resource. For more information, see [Proton resources and tagging](https://docs.aws.amazon.com/proton/latest/userguide/resources.html) in the Proton User Guide.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.ListTagsForResource`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_tags_for_resource` (client `proton`)
 - IAM actions: `proton:ListTagsForResource`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, pageSize `maxResults`, items `tags`
@@ -416,7 +416,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - Deprecated: AWS Proton is not accepting new customers.
 - Notify Proton of status changes to a provisioned resource when you use self-managed provisioning.<br>For more information, see [Self-managed provisioning](https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html#ag-works-prov-methods-self) in the Proton User Guide.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.NotifyResourceDeploymentStatusChange`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `notify_resource_deployment_status_change` (client `proton`)
 - IAM actions: `proton:NotifyResourceDeploymentStatusChange`
 
@@ -441,7 +441,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - In a management account, reject an environment account connection from another environment account.<br>After you reject an environment account connection request, you can't accept or use the rejected environment account connection.<br>You can’t reject an environment account connection that's connected to an environment.<br>For more information, see [Environment account connections](https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html) in the Proton User guide.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.RejectEnvironmentAccountConnection`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `reject_environment_account_connection` (client `proton`)
 - IAM actions: `proton:RejectEnvironmentAccountConnection`
 - Idempotent
@@ -465,7 +465,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - Tag a resource. A tag is a key-value pair of metadata that you associate with an Proton resource.<br>For more information, see [Proton resources and tagging](https://docs.aws.amazon.com/proton/latest/userguide/resources.html) in the Proton User Guide.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.TagResource`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `tag_resource` (client `proton`)
 - IAM actions: `proton:TagResource`
 - Idempotent
@@ -488,7 +488,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - Remove a customer tag from a resource. A tag is a key-value pair of metadata associated with an Proton resource.<br>For more information, see [Proton resources and tagging](https://docs.aws.amazon.com/proton/latest/userguide/resources.html) in the Proton User Guide.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.UntagResource`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `untag_resource` (client `proton`)
 - IAM actions: `proton:UntagResource`
 - Idempotent
@@ -511,7 +511,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - Update Proton settings that are used for multiple services in the Amazon Web Services account.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.UpdateAccountSettings`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_account_settings` (client `proton`)
 - IAM actions: `proton:UpdateAccountSettings`, `iam:PassRole`
 
@@ -537,7 +537,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - Update a component.<br>There are a few modes for updating a component. The `deploymentType` field defines the mode.<br>Note:<br>You can't update a component while its deployment status, or the deployment status of a service instance attached to it, is `IN_PROGRESS`.<br>For more information about components, see [Proton components](https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html) in the Proton User Guide.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.UpdateComponent`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_component` (client `proton`)
 - IAM actions: `proton:UpdateComponent`
 
@@ -567,7 +567,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - Update an environment.<br>If the environment is associated with an environment account connection, don't update or include the `protonServiceRoleArn` and `provisioningRepository` parameter to update or connect to an environment account connection.<br>You can only update to a new environment account connection if that connection was created in the same environment account that the current environment account connection was created in. The account connection must also be associated with the current environment.<br>If the environment isn't associated with an environment account connection, don't update or include the `environmentAccountConnectionId` parameter. You can't update or connect the environment to an environment account connection if it isn't already associated with an environment connection.<br>You can update either the `environmentAccountConnectionId` or `protonServiceRoleArn` parameter and value. You can’t update both.<br>If the environment was configured for Amazon Web Services-managed provisioning, omit the `provisioningRepository` parameter.<br>If the environment was configured for self-managed provisioning, specify the `provisioningRepository` parameter and omit the `protonServiceRoleArn` and `environmentAccountConnectionId` parameters.<br>For more information, see [Environments](https://docs.aws.amazon.com/proton/latest/userguide/ag-environments.html) and [Provisioning methods](https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html) in the Proton User Guide.<br>There are four modes for updating an environment. The `deploymentType` field defines the mode.<br>`NONE`<br>In this mode, a deployment doesn't occur. Only the requested metadata parameters are updated.<br>`CURRENT_VERSION`<br>In this mode, the environment is deployed and updated with the new spec that you provide. Only requested parameters are updated. Don’t include minor or major version parameters when you use this `deployment-type`.<br>`MINOR_VERSION`<br>In this mode, the environment is deployed and updated with the published, recommended (latest) minor version of the current major version in use, by default. You can also specify a different minor version of the current major version in use.<br>`MAJOR_VERSION`<br>In this mode, the environment is deployed and updated with the published, recommended (latest) major and minor version of the current template, by default. You can also specify a different major version that's higher than the major version in use and a minor version.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.UpdateEnvironment`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_environment` (client `proton`)
 - IAM actions: `proton:UpdateEnvironment`, `iam:PassRole`
 
@@ -600,7 +600,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - In an environment account, update an environment account connection to use a new IAM role.<br>For more information, see [Environment account connections](https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html) in the Proton User guide.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.UpdateEnvironmentAccountConnection`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_environment_account_connection` (client `proton`)
 - IAM actions: `proton:UpdateEnvironmentAccountConnection`, `iam:PassRole`
 - Idempotent
@@ -627,7 +627,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - Update an environment template.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.UpdateEnvironmentTemplate`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_environment_template` (client `proton`)
 - IAM actions: `proton:UpdateEnvironmentTemplate`
 
@@ -652,7 +652,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - Update a major or minor version of an environment template.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.UpdateEnvironmentTemplateVersion`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_environment_template_version` (client `proton`)
 - IAM actions: `proton:UpdateEnvironmentTemplateVersion`
 
@@ -679,7 +679,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - Edit a service description or use a spec to add and delete service instances.<br>Note:<br>Existing service instances and the service pipeline can't be edited using this API. They can only be deleted.<br>Use the `description` parameter to modify the description.<br>Edit the `spec` parameter to add or delete instances.<br>Note:<br>You can't delete a service instance (remove it from the spec) if it has an attached component.<br>For more information about components, see [Proton components](https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html) in the Proton User Guide.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.UpdateService`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_service` (client `proton`)
 - IAM actions: `proton:UpdateService`
 
@@ -704,7 +704,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - Update a service instance.<br>There are a few modes for updating a service instance. The `deploymentType` field defines the mode.<br>Note:<br>You can't update a service instance while its deployment status, or the deployment status of a component attached to it, is `IN_PROGRESS`.<br>For more information about components, see [Proton components](https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html) in the Proton User Guide.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.UpdateServiceInstance`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_service_instance` (client `proton`)
 - IAM actions: `proton:UpdateServiceInstance`
 
@@ -733,7 +733,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - Update the service pipeline.<br>There are four modes for updating a service pipeline. The `deploymentType` field defines the mode.<br>`NONE`<br>In this mode, a deployment doesn't occur. Only the requested metadata parameters are updated.<br>`CURRENT_VERSION`<br>In this mode, the service pipeline is deployed and updated with the new spec that you provide. Only requested parameters are updated. Don’t include major or minor version parameters when you use this `deployment-type`.<br>`MINOR_VERSION`<br>In this mode, the service pipeline is deployed and updated with the published, recommended (latest) minor version of the current major version in use, by default. You can specify a different minor version of the current major version in use.<br>`MAJOR_VERSION`<br>In this mode, the service pipeline is deployed and updated with the published, recommended (latest) major and minor version of the current template by default. You can specify a different major version that's higher than the major version in use and a minor version.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.UpdateServicePipeline`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_service_pipeline` (client `proton`)
 - IAM actions: `proton:UpdateServicePipeline`
 
@@ -760,7 +760,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - Update the service sync blocker by resolving it.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.UpdateServiceSyncBlocker`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_service_sync_blocker` (client `proton`)
 - IAM actions: `proton:UpdateServiceSyncBlocker`
 
@@ -786,7 +786,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - Update the Proton Ops config file.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.UpdateServiceSyncConfig`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_service_sync_config` (client `proton`)
 - IAM actions: `proton:UpdateServiceSyncConfig`
 
@@ -813,7 +813,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - Update a service template.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.UpdateServiceTemplate`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_service_template` (client `proton`)
 - IAM actions: `proton:UpdateServiceTemplate`
 
@@ -838,7 +838,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - Update a major or minor version of a service template.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.UpdateServiceTemplateVersion`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_service_template_version` (client `proton`)
 - IAM actions: `proton:UpdateServiceTemplateVersion`
 
@@ -867,7 +867,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: AWS Proton is not accepting new customers.
 - Update template sync configuration parameters, except for the `templateName` and `templateType`. Repository details (branch, name, and provider) should be of a linked repository. A linked repository is a repository that has been registered with Proton. For more information, see CreateRepository.
 - HTTP: `POST /` with `X-Amz-Target: AwsProton20200720.UpdateTemplateSyncConfig`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_template_sync_config` (client `proton`)
 - IAM actions: `proton:UpdateTemplateSyncConfig`
 
@@ -892,7 +892,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/proton/service/2020-07-20/proton-2020-07-20.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/proton/service/2020-07-20/proton-2020-07-20.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the operation `ListEnvironmentTemplateVersions` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "AWS Proton is not accepting new customers.", since "10/07/2025").
 - Deprecated: the operation `ListEnvironmentTemplates` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "AWS Proton is not accepting new customers.", since "10/07/2025").
 - Deprecated: the operation `ListEnvironments` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "AWS Proton is not accepting new customers.", since "10/07/2025").
@@ -925,11 +925,11 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: the operation `UpdateServiceTemplate` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "AWS Proton is not accepting new customers.", since "10/07/2025").
 - Deprecated: the operation `UpdateServiceTemplateVersion` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "AWS Proton is not accepting new customers.", since "10/07/2025").
 - Deprecated: the operation `UpdateTemplateSyncConfig` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "AWS Proton is not accepting new customers.", since "10/07/2025").
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_proton.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `UpdateServiceSyncConfig`: `proton:UpdateServiceSyncConfig` (linked to https://docs.aws.amazon.com/proton/latest/APIReference/API_UpdateServiceSyncConfig.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/proton/2020-07-20/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_proton.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `UpdateServiceSyncConfig`: `proton:UpdateServiceSyncConfig` (linked to https://docs.aws.amazon.com/proton/latest/APIReference/API_UpdateServiceSyncConfig.html) | `UpdateTemplateSyncConfig`: `proton:UpdateTemplateSyncConfig` (linked to https://docs.aws.amazon.com/proton/latest/APIReference/API_UpdateTemplateSyncConfig.html).
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/proton/2020-07-20/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/proton/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/proton/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

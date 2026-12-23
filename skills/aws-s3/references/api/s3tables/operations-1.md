@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json
 ---
 
 # Amazon S3 Tables operations (s3tables) (part 1/2)
@@ -135,7 +135,7 @@ Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`ConflictExce
 - HTTP: `DELETE /storagelens/{storageLensId}`
 - CLI: `aws s3tables delete-storage-lens-configuration`
 - boto3: `delete_storage_lens_configuration` (client `s3tables`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `s3tables:DeleteStorageLensConfiguration`
 - Idempotent
 
 Request (`DeleteStorageLensConfigurationRequest`):
@@ -333,7 +333,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`BadReque
 - HTTP: `GET /tables/channel` (success 200)
 - CLI: `aws s3tables get-channel`
 - boto3: `get_channel` (client `s3tables`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `s3tables:GetChannel`
 - Read-only
 
 Request (`GetChannelRequest`):
@@ -389,7 +389,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`BadReque
 - HTTP: `GET /storagelens/{storageLensId}`
 - CLI: `aws s3tables get-storage-lens-configuration`
 - boto3: `get_storage_lens_configuration` (client `s3tables`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `s3tables:GetStorageLensConfiguration`
 - Read-only
 
 Request (`GetStorageLensConfigurationRequest`):
@@ -1008,7 +1008,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`BadReque
 - HTTP: `GET /storagelens`
 - CLI: `aws s3tables list-storage-lens-configurations`
 - boto3: `list_storage_lens_configurations` (client `s3tables`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `s3tables:ListStorageLensConfigurations`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, items `storageLensConfigurations`
 - Read-only
 
@@ -1141,7 +1141,7 @@ Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`ConflictExce
 
 ### `PutRows`
 
-- The `PutRows` operation writes rows to a channel of a table in Amazon S3 Tables, so that you can stream data into the table.<br>The following limits apply to each request:<br>- The maximum payload size is 50 MiB (52,428,800 bytes). If the payload is larger, the request fails with a `BadRequestException` error.<br>- The maximum number of rows in a payload is 500,000. If the payload contains more rows, the request fails with a `BadRequestException` error.<br>- Only the `default` channel is supported. If you specify any other `channelId`, the request fails with a `BadRequestException` error.<br>You can gzip-compress the request body and set `Content-Encoding: gzip`. The 50 MiB limit applies to the request body and, if the body is compressed, also to the decompressed body. The data decoded from the payload is also limited to 50 MiB.<br>To send Avro, set `payloadFormat` to `AVRO`. The payload of each request must be a single Apache Avro Object Container File (OCF) with at least one row. To write more files, send a separate request for each one. Each field of the writer schema must match a column of the table. The row limit counts the rows in the file.<br>Permissions<br>To use this operation, you must have all of the following permissions on the table. Amazon S3 Tables doesn't have a separate `s3tables:PutRows` permission.<br>- `s3tables:GetTableData`<br>- `s3tables:PutTableData`<br>- `s3tables:GetTableMetadataLocation`<br>- `s3tables:UpdateTableMetadataLocation`
+- The `PutRows` operation writes rows to a channel of a table in Amazon S3 Tables, so that you can stream data into the table.<br>The following limits apply to each request:<br>- The maximum payload size is 50 MiB (52,428,800 bytes). If the payload is larger, the request fails with a `BadRequestException` error.<br>- The maximum number of rows in a payload is 100,000. If the payload contains more rows, the request fails with a `BadRequestException` error.<br>- Only the `default` channel is supported. If you specify any other `channelId`, the request fails with a `BadRequestException` error.<br>You can gzip-compress the request body and set `Content-Encoding: gzip`. The 50 MiB limit applies to the request body and, if the body is compressed, also to the decompressed body. The data decoded from the payload is also limited to 50 MiB.<br>To send Avro, set `payloadFormat` to `AVRO`. The payload of each request must be a single Apache Avro Object Container File (OCF) with at least one row. To write more files, send a separate request for each one. Each field of the writer schema must match a column of the table. The row limit counts the rows in the file.<br>Permissions<br>To use this operation, you must have all of the following permissions on the table. Amazon S3 Tables doesn't have a separate `s3tables:PutRows` permission.<br>- `s3tables:GetTableData`<br>- `s3tables:PutTableData`<br>- `s3tables:GetTableMetadataLocation`<br>- `s3tables:UpdateTableMetadataLocation`
 - HTTP: `POST /tables/rows` (success 200)
 - CLI: `aws s3tables put-rows`
 - boto3: `put_rows` (client `s3tables`)
@@ -1154,7 +1154,7 @@ Request (`PutRowsRequest`):
 |---|---|---|---|---|---|
 | `tableARN` | string | query `tableArn` | yes | length 1..2048; pattern `^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})$` | The Amazon Resource Name (ARN) of the table to write rows to. |
 | `channelId` | string | query `channelId` | no | length 1..64; pattern `^[a-z0-9-]+$`; model default `"default"` | The identifier of the channel to write rows to. If you don't specify a channel, the operation uses `default`. Only `default` is supported. |
-| `payload` | blob | payload | yes |  | The rows to write, encoded in the format that you specify in `payloadFormat`. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 500,000. |
+| `payload` | blob | payload | yes |  | The rows to write, encoded in the format that you specify in `payloadFormat`. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 100,000. |
 | `payloadFormat` | [PayloadFormat](shapes-1.md#payloadformat) | header `x-amz-payload-format` | yes |  | Specifies the format of the rows in `payload`. The following values are valid:<br>- `JSON` – Newline-delimited JSON: each row is one JSON object on its own line.<br>- `AVRO` – Apache Avro data in the Object Container File (OCF) format. Other Avro encodings, such as single-object encoding or Avro data without the container, aren't accepted. Each field of the writer schema must match a column of the table. |
 | `checksumAlgorithm` | [ChecksumAlgorithm](shapes-1.md#checksumalgorithm) | header `x-amz-sdk-checksum-algorithm` | no |  | (Optional) The algorithm to use to calculate the checksum of the payload. Each `PutRows` request must include a payload checksum. If you use an AWS SDK, the SDK calculates the checksum for you. If the checksum doesn't match the payload, the request fails with a `BadRequestException` error. |
 
@@ -1172,8 +1172,8 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`BadReque
 - HTTP: `PUT /storagelens/{storageLensId}`
 - CLI: `aws s3tables put-storage-lens-configuration`
 - boto3: `put_storage_lens_configuration` (client `s3tables`)
-- IAM actions: not listed in the Service Authorization Reference
-- Also named in the description (not mapped to this operation by the Service Authorization Reference): `s3tables:TagResource`, `s3tables:UntagResource`, `s3tables:CreateTableBucket`, `s3tables:PutTableBucketPolicy`, `organizations:DescribeOrganization`, `organizations:ListAWSServiceAccessForOrganization`, `organizations:ListDelegatedAdministrators`, `iam:CreateServiceLinkedRole`
+- IAM actions: `s3tables:PutStorageLensConfiguration`, `s3tables:TagResource`, `s3tables:UntagResource`
+- Also named in the description (not mapped to this operation by the Service Authorization Reference): `s3tables:CreateTableBucket`, `s3tables:PutTableBucketPolicy`, `organizations:DescribeOrganization`, `organizations:ListAWSServiceAccessForOrganization`, `organizations:ListDelegatedAdministrators`, `iam:CreateServiceLinkedRole`
 - Idempotent
 
 Request (`PutStorageLensConfigurationRequest`):
@@ -1467,13 +1467,14 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`BadReque
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/s3tables/2018-05-10/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 4 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `GetChannel`: `s3tables:GetChannel` (linked to https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_GetChannel.html).
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/s3tables/2018-05-10/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Source inconsistency: the model documentation of `PutTableBucketReplication` says "s3tables:GetTableMaintenanceConfig permission"; the Service Authorization Reference (Amazon S3 Tables, action `GetTableMaintenanceConfiguration`) (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html, retrieved 2026-12-01) states "Grants permission to retrieve a maintenance configuration on a table"; the IAM actions are `s3tables:GetTableMaintenanceConfiguration` and `s3tables:PutTableMaintenanceConfiguration`; the reference lists no actions `s3tables:GetTableMaintenanceConfig` or `s3tables:PutTableMaintenanceConfig`. The table keeps the model text.
 - Source inconsistency: the model documentation of `PutTableReplication` says "s3tables:GetTableMaintenanceConfig permission"; the Service Authorization Reference (Amazon S3 Tables, action `GetTableMaintenanceConfiguration`) (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html, retrieved 2026-12-01) states "Grants permission to retrieve a maintenance configuration on a table"; the IAM actions are `s3tables:GetTableMaintenanceConfiguration` and `s3tables:PutTableMaintenanceConfiguration`; the reference lists no actions `s3tables:GetTableMaintenanceConfig` or `s3tables:PutTableMaintenanceConfig`. The table keeps the model text.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/s3tables/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/s3tables/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

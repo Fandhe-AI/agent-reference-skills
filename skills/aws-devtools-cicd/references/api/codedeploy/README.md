@@ -44,7 +44,7 @@
 | `RegisterOnPremisesInstance` | Registers an on-premises instance. | [operations-1.md](operations-1.md#registeronpremisesinstance) |
 | `RemoveTagsFromOnPremisesInstances` | Removes one or more tags from one or more on-premises instances. | [operations-1.md](operations-1.md#removetagsfromonpremisesinstances) |
 | `SkipWaitTimeForInstanceTermination` | In a blue/green deployment, overrides any specified wait time and starts terminating instances immediately after the ... | [operations-1.md](operations-1.md#skipwaittimeforinstancetermination) |
-| `StopDeployment` | Attempts to stop an ongoing deployment. | [operations-1.md](operations-1.md#stopdeployment) |
+| `StopDeployment` | Attempts to stop an ongoing deployment, or a deployment that is waiting to start. | [operations-1.md](operations-1.md#stopdeployment) |
 | `TagResource` | Associates the list of tags in the input `Tags` parameter with the resource identified by the `ResourceArn` input ... | [operations-1.md](operations-1.md#tagresource) |
 | `UntagResource` | Disassociates a resource from a list of tags. | [operations-1.md](operations-1.md#untagresource) |
 | `UpdateApplication` | Changes the name of an application. | [operations-1.md](operations-1.md#updateapplication) |

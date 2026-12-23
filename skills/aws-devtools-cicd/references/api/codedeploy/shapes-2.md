@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json
 ---
 
 # AWS CodeDeploy data types (codedeploy) (part 2/2)
@@ -8,21 +8,21 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `codedeploy`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json#L8452-L8465 (shape `OnPremisesTagSet`, lines 8452-8465 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json#L4276-L4289 (shape `DeploymentQueue`, lines 4276-4289 of the model file, verbatim):
 
 ```json
-    "com.amazonaws.codedeploy#OnPremisesTagSet": {
+    "com.amazonaws.codedeploy#DeploymentQueue": {
       "type": "structure",
       "members": {
-        "onPremisesTagSetList": {
-          "target": "com.amazonaws.codedeploy#OnPremisesTagSetList",
+        "status": {
+          "target": "com.amazonaws.codedeploy#DeploymentQueueStatus",
           "traits": {
-            "smithy.api#documentation": "<p>A list that contains other lists of on-premises instance tag groups. For an instance\n            to be included in the deployment group, it must be identified by all of the tag groups\n            in the list.</p>"
+            "smithy.api#documentation": "<p>Indicates whether deployment queuing is turned on for the deployment group. If this\n            option is set to <code>ENABLED</code>, a deployment created while another deployment is\n            in progress waits with status <code>Queued</code> and starts when the deployment group\n            is free. Only one such deployment can wait at a time. If this option is set to\n            <code>DISABLED</code> or is unspecified, a deployment created while another deployment\n            is in progress fails with <code>DeploymentLimitExceededException</code>.</p>"
           }
         }
       },
       "traits": {
-        "smithy.api#documentation": "<p>Information about groups of on-premises instance tags.</p>"
+        "smithy.api#documentation": "<p>Information about deployment queuing for the deployment group.</p>"
       }
     },
 ```
@@ -89,6 +89,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `computePlatform` | [ComputePlatform](shapes-1.md#computeplatform) | no |  | The destination platform type for the deployment (`Lambda`, `Server`, or `ECS`). |
 | `ecsServices` | list<[ECSService](shapes-1.md#ecsservice)> | no |  | The target Amazon ECS services in the deployment group. This applies only to deployment groups that use the Amazon ECS compute platform. A target Amazon ECS service is specified as an Amazon ECS cluster and service name pair using the format `<clustername>:<servicename>`. |
 | `ec2DeploymentOptions` | [EC2DeploymentOptions](shapes-1.md#ec2deploymentoptions) | no |  |  |
+| `deploymentQueue` | [DeploymentQueue](shapes-2.md#deploymentqueue) | no |  | Information about deployment queuing for the deployment group. |
 | `terminationHookEnabled` | boolean | no | model default `false` | Indicates whether the deployment group was configured to have CodeDeploy install a termination hook into an Auto Scaling group.<br>For more information about the termination hook, see [How Amazon EC2 Auto Scaling works with CodeDeploy](https://docs.aws.amazon.com/codedeploy/latest/userguide/integrations-aws-auto-scaling.html#integrations-aws-auto-scaling-behaviors) in the CodeDeploy User Guide. |
 
 ### DeploymentInfo
@@ -130,6 +131,37 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `relatedDeployments` | [RelatedDeployments](shapes-2.md#relateddeployments) | no |  |  |
 | `overrideAlarmConfiguration` | [AlarmConfiguration](shapes-1.md#alarmconfiguration) | no |  |  |
 | `ec2DeploymentOptions` | [EC2DeploymentOptions](shapes-1.md#ec2deploymentoptions) | no |  |  |
+| `waitInfo` | [DeploymentWaitInfo](shapes-2.md#deploymentwaitinfo) | no |  | Information about why the deployment has not started yet and which deployment it is waiting behind. Present only while the deployment's status is `Queued` and it is waiting to start. It can also be absent for a waiting deployment, when its wait details could not be read. |
+| `priority` | [DeploymentPriority](shapes-2.md#deploymentpriority) | no |  | The priority from the `CreateDeployment` request. Valid values are `NORMAL` and `EXPEDITED`. If the request didn't specify a priority, the value is `NORMAL`. This value isn't set for rollbacks, for 'auto-update outdated instances' deployments, for deployments that Amazon EC2 Auto Scaling creates, or for blue/green deployments that CloudFormation creates. It also isn't set for deployments that were created before CodeDeploy started recording the priority. |
+
+### DeploymentPriority
+
+- Kind: enum
+- The priority of a deployment. Valid values are `NORMAL` (the default) and `EXPEDITED`.
+
+| Value | Description |
+|---|---|
+| `NORMAL` |  |
+| `EXPEDITED` |  |
+
+### DeploymentQueue
+
+- Kind: structure
+- Information about deployment queuing for the deployment group.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `status` | [DeploymentQueueStatus](shapes-2.md#deploymentqueuestatus) | no |  | Indicates whether deployment queuing is turned on for the deployment group. If this option is set to `ENABLED`, a deployment created while another deployment is in progress waits with status `Queued` and starts when the deployment group is free. Only one such deployment can wait at a time. If this option is set to `DISABLED` or is unspecified, a deployment created while another deployment is in progress fails with `DeploymentLimitExceededException`. |
+
+### DeploymentQueueStatus
+
+- Kind: enum
+- Indicates whether deployment queuing is turned on for a deployment group. Valid values are `ENABLED` and `DISABLED`.
+
+| Value | Description |
+|---|---|
+| `ENABLED` |  |
+| `DISABLED` |  |
 
 ### DeploymentTarget
 
@@ -143,6 +175,25 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `lambdaTarget` | [LambdaTarget](shapes-2.md#lambdatarget) | no |  | Information about the target for a deployment that uses the Lambda compute platform. |
 | `ecsTarget` | [ECSTarget](shapes-2.md#ecstarget) | no |  | Information about the target for a deployment that uses the Amazon ECS compute platform. |
 | `cloudFormationTarget` | [CloudFormationTarget](shapes-2.md#cloudformationtarget) | no |  |  |
+
+### DeploymentWaitInfo
+
+- Kind: structure
+- Information about a deployment that is waiting to start.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `reason` | [DeploymentWaitReason](shapes-2.md#deploymentwaitreason) | yes |  | Why the deployment is waiting. The valid value is:<br>- `TARGET_BUSY`: Another deployment is running in the deployment group, or the group is reserved for a rollback. The deployment starts when the group is free. Rollbacks start before deployments that you create.<br>A waiting deployment fails with error code `TIMEOUT` if it waits longer than the maximum wait time, measured from when it was created. The default is 48 hours. Your account can have a different limit, from 1 hour to 7 days. Rollbacks can wait up to 7 days. |
+| `waitingBehindDeploymentId` | string | no |  | The ID of the deployment that this deployment is waiting behind. It can be a deployment that CodeDeploy created in your account, such as a rollback or an update of outdated instances. Deployments that Amazon EC2 Auto Scaling starts never block a waiting deployment, so they never appear here. Absent when no deployment is running in the deployment group. |
+
+### DeploymentWaitReason
+
+- Kind: enum
+- Why a waiting deployment has not started yet. The valid value is `TARGET_BUSY`. New values might be added. Treat a value you don't recognize as waiting for an unknown reason.
+
+| Value | Description |
+|---|---|
+| `TARGET_BUSY` |  |
 
 ### ECSTarget
 
@@ -705,7 +756,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: the data type `RawString` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "RawString and String revision type are deprecated, use AppSpecContent type instead.").
 
 ## Related
