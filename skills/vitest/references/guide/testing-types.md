@@ -69,11 +69,11 @@ expectTypeOf<string>().not.toBeNumber()
 VITEST_DISABLE_EXPERIMENTAL_LOG=true vitest --typecheck
 ```
 
-- Source: https://vitest.dev/guide/testing-types and https://vitest.dev/config/typecheck (Vitest v5.1.2)
 - Best practices:
   - Using type arguments gives clearer error messages than relying on inference: `expectTypeOf(value).toEqualTypeOf<Expected>()`
   - Combine with `@ts-expect-error` to also catch typos in a runtime test
   - `--allowOnly` and `-t` flags also work with type tests
+- Source: https://vitest.dev/guide/testing-types and https://vitest.dev/config/typecheck (Vitest v5.1.2)
 
 ## Related
 
