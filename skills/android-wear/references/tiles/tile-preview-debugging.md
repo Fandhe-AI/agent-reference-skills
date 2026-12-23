@@ -72,6 +72,8 @@ adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE \
 - The `androidx.wear.tiles:tiles-testing` artifact (declared `testImplementation`) supports unit-testing tile-building logic outside the Preview panel.
 - Package/dependency: `androidx.wear.tiles:tiles-tooling-preview`, `androidx.wear.tiles:tiles-tooling`, `androidx.wear:wear-tooling-preview`.
 - This `@Preview` annotation is from a different package than the one used for composable previews. Other `@Preview` options such as `device`, `name`, `group`, `fontScale`, and `locale` work the same for tile previews as for components that use Compose on Wear OS (see wear-compose `screen-sizes.md` and `previews.md`).
+- The tile debugging guide shows `androidx.wear:wear-tooling-preview:1.1.0-alpha01`; the dependency block above keeps the stable 1.0.0.
+- Source: https://developer.android.com/training/wearables/tiles/debug (retrieved 2026-12-23)
 
 ## Related
 

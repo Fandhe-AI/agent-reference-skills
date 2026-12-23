@@ -115,6 +115,9 @@ Parameters used in the official examples:
   - Restore defaults: `adb shell cmd IWearGestureService override-constraints reset`
   - Troubleshooting: wake the screen with `adb shell input keyevent KEYCODE_WAKEUP` (gestures are not dispatched when the screen is off or in ambient mode); `adb shell cmd IWearGestureService get-active-gestures -readable` returns `[DoublePinch]` or `[DoublePinch, WristTurn]` when the app is foreground and the screen is awake (empty `[]` means no window focus or off-body constraints block activation); `adb shell dumpsys IWearGestureService` shows service state.
 - Source: https://developer.android.com/training/wearables/compose/one-handed-gestures
+- Wear Compose 1.7.2 fixes `Modifier.oneHandedGesture` calling `onGestureAvailable` again on every recomposition (repeated indicator hints); the hint is now shown only on the initial composition.
+- The physical gesture mapped to each action can vary by manufacturer or emulator image. Before simulating, query the mapping with `adb shell cmd IWearGestureService get-supported-actions -readable` and use the names listed under `"local"`.
+- Source: https://developer.android.com/jetpack/androidx/releases/wear-compose (retrieved 2026-12-23)
 
 ## Related
 
