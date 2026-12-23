@@ -5,9 +5,9 @@ Run a GPU-accelerated Mean-CVaR portfolio optimization workflow using NVIDIA cuO
 ## Signature / Usage
 
 ```bash
-git clone https://github.com/NVIDIA-AI-Blueprints/quantitative-portfolio-optimization
-./start_playbook.sh
-# open JupyterLab, select "Portfolio Optimization" kernel, run cvar_basic.ipynb
+git clone https://github.com/NVIDIA/dgx-spark-playbooks
+cd dgx-spark-playbooks/nvidia/playbook-portfolio-optimization/assets
+bash ./setup/start_playbook.sh
 ```
 
 ## Options / Props
@@ -21,6 +21,7 @@ git clone https://github.com/NVIDIA-AI-Blueprints/quantitative-portfolio-optimiz
 - Requires min 40GB unified memory, 30GB+ storage, Docker, Git
 - Implements real-world constraints: concentration, leverage, turnover, cardinality limits
 - Duration: ~20 minutes setup, ~7 minutes notebook processing
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-portfolio-optimization/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
 

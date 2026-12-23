@@ -5,10 +5,47 @@ Deploy NVIDIA's VSS blueprint on DGX Spark combining VLM, LLM, and RAG for real-
 ## Signature / Usage
 
 ```bash
-git clone https://github.com/NVIDIA-AI-Blueprints/video-search-and-summarization
+## Clone the VSS AI Blueprint repository
+git clone https://github.com/NVIDIA-AI-Blueprints/video-search-and-summarization.git
+cd video-search-and-summarization
+git checkout tags/v3.2.0
+git lfs install
+git lfs pull
+```
+
+```bash
+## Log in to NVIDIA Container Registry
 docker login nvcr.io
-./deploy/docker/scripts/dev-profile.sh up
-# open http://localhost:7777
+## Username: $oauthtoken
+## Password: <PASTE_NGC_API_KEY_HERE>
+```
+
+Standard VSS (base) with a remote LLM on DGX Spark:
+
+```bash
+## Start Standard VSS (Base)
+## Set NGC CLI API key and Hugging Face token (required for VA-MCP)
+export NGC_CLI_API_KEY='your_ngc_api_key'
+export HF_TOKEN='hf_your_token_here'
+export LLM_ENDPOINT_URL=https://your-llm-endpoint.com
+deploy/docker/scripts/dev-profile.sh up -p base -H DGX-SPARK --use-remote-llm --llm <REMOTE LLM MODEL NAME>
+
+## Start Standard VSS (Alert Verification)
+export NGC_CLI_API_KEY='your_ngc_api_key'
+export LLM_ENDPOINT_URL=https://your-llm-endpoint.com
+deploy/docker/scripts/dev-profile.sh up -p alerts -m verification -H DGX-SPARK --use-remote-llm --llm <REMOTE LLM MODEL NAME>
+
+## Start Standard VSS (Real-Time Alerts)
+export NGC_CLI_API_KEY='your_ngc_api_key'
+export LLM_ENDPOINT_URL=https://your-llm-endpoint.com
+deploy/docker/scripts/dev-profile.sh up -p alerts -m real-time -H DGX-SPARK --use-remote-llm --llm <REMOTE LLM MODEL NAME>
+```
+
+Then open `http://localhost:7777`. Stop with:
+
+```bash
+## For Standard VSS deployment
+deploy/docker/scripts/dev-profile.sh down
 ```
 
 ## Options / Props
@@ -25,6 +62,7 @@ docker login nvcr.io
 - Requires >10GB available in `/tmp/`
 - Rollback: `deploy/docker/scripts/dev-profile.sh down`
 - Duration: 30-45 minutes plus processing time
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-vss/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
 

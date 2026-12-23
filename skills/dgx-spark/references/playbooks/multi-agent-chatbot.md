@@ -5,12 +5,25 @@ Prototype and deploy a fully local multi-agent system on DGX Spark: a gpt-oss-12
 ## Signature / Usage
 
 ```bash
-sudo usermod -aG docker $USER && newgrp docker
-git clone https://github.com/NVIDIA/dgx-spark-playbooks
-./download-models.sh
-docker compose up -d
-# open http://localhost:3000
+sudo usermod -aG docker $USER
+newgrp docker
 ```
+
+```bash
+git clone https://github.com/NVIDIA/dgx-spark-playbooks
+cd dgx-spark-playbooks/nvidia/playbook-multi-agent-chatbot/assets
+```
+
+```bash
+chmod +x model_download.sh
+./model_download.sh
+```
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose-models.yml up -d --build
+```
+
+Then open `http://localhost:3000`.
 
 ## Options / Props
 
@@ -25,6 +38,7 @@ docker compose up -d
 - Total download ~74GB; default setup uses ~120 of 128GB memory
 - Uses llama.cpp servers, TensorRT-LLM servers, Docker, and MCP servers
 - Duration: 30 minutes to 2 hours including downloads
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-multi-agent-chatbot/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
 

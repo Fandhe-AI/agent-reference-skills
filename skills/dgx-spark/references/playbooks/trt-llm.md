@@ -5,10 +5,67 @@ Install and serve LLMs with TensorRT-LLM on DGX Spark, single-node or multi-node
 ## Signature / Usage
 
 ```bash
-docker pull nvcr.io/nvidia/tensorrt-llm/release:1.3.0rc13
-docker run --gpus all -p 8355:8355 \
-  nvcr.io/nvidia/tensorrt-llm/release:1.3.0rc13 \
-  trtllm-serve <model> --port 8355
+export HF_TOKEN="<YOUR_HUGGINGFACE_TOKEN>"
+export MODEL_HANDLE="nvidia/Llama-3.1-8B-Instruct-FP4"
+export TRTLLM_IMAGE="nvcr.io/nvidia/tensorrt-llm/release:1.3.0rc13"
+
+mkdir -p "$HOME/.cache/huggingface"
+```
+
+Validate the installation with a single prompt:
+
+```bash
+docker run --rm -it \
+  --gpus all \
+  --ipc host \
+  --ulimit memlock=-1 \
+  --ulimit stack=67108864 \
+  -e MODEL_HANDLE="$MODEL_HANDLE" \
+  -e HF_TOKEN="$HF_TOKEN" \
+  -v "$HOME/.cache/huggingface:/root/.cache/huggingface" \
+  "$TRTLLM_IMAGE" \
+  bash -c '
+    hf download "$MODEL_HANDLE" &&
+    python examples/llm-api/quickstart_advanced.py \
+      --model_dir "$MODEL_HANDLE" \
+      --prompt "Paris is great because" \
+      --max_tokens 64
+  '
+```
+
+Serve an OpenAI-compatible API (Llama 3.1 8B default path):
+
+```bash
+export MODEL_HANDLE="nvidia/Llama-3.1-8B-Instruct-FP4"
+
+docker run --name trtllm-server --rm -it \
+  --gpus all \
+  --ipc host \
+  --network host \
+  --ulimit memlock=-1 \
+  --ulimit stack=67108864 \
+  -e MODEL_HANDLE="$MODEL_HANDLE" \
+  -e HF_TOKEN="$HF_TOKEN" \
+  -v "$HOME/.cache/huggingface:/root/.cache/huggingface" \
+  "$TRTLLM_IMAGE" \
+  bash -c '
+    hf download "$MODEL_HANDLE" &&
+    cat > /tmp/extra-llm-api-config.yml <<EOF
+print_iter_log: false
+kv_cache_config:
+  dtype: "auto"
+  free_gpu_memory_fraction: 0.9
+cuda_graph_config:
+  enable_padding: true
+disable_overlap_scheduler: true
+EOF
+    trtllm-serve "$MODEL_HANDLE" \
+      --host 0.0.0.0 \
+      --port 8355 \
+      --max_batch_size 64 \
+      --trust_remote_code \
+      --extra_llm_api_options /tmp/extra-llm-api-config.yml
+  '
 ```
 
 ## Options / Props
@@ -19,9 +76,11 @@ docker run --gpus all -p 8355:8355 \
 
 ## Notes
 
+- The server runs with `--network host`; use it only on a trusted network
 - Requires CUDA 12.x drivers, Docker with GPU support, HuggingFace token, 40GB+ VRAM recommended for 70B models
 - Ports 8355 (LLM) and 8356 (VLM) used for OpenAI-compatible serving
 - Multi-node (two Sparks) uses OpenMPI hostfile and dual-container MPI distribution
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-trt-llm/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
 

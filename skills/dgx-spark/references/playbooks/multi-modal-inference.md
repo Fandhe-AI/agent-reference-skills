@@ -5,9 +5,16 @@ Set up multi-modal (text/image/audio) inference with TensorRT on DGX Spark, test
 ## Signature / Usage
 
 ```bash
-docker run --gpus all -it -v ~/.cache/huggingface:/root/.cache/huggingface \
-  nvcr.io/nvidia/pytorch:25.11-py3
-git clone https://github.com/NVIDIA/TensorRT
+docker run --gpus all --ipc=host --ulimit memlock=-1 \
+  --ulimit stack=67108864 -it --rm \
+  -v $HOME/.cache/huggingface:/root/.cache/huggingface \
+  nvcr.io/nvidia/pytorch:26.03-py3
+```
+
+```bash
+git clone https://github.com/NVIDIA/TensorRT.git -b main --single-branch && cd TensorRT
+export TRT_OSSPATH=/workspace/TensorRT/
+cd $TRT_OSSPATH/demo/Diffusion
 ```
 
 ## Options / Props
@@ -21,6 +28,7 @@ git clone https://github.com/NVIDIA/TensorRT
 
 - Requires Blackwell GPU, Docker with NVIDIA Container Runtime, HuggingFace token, min 48GB VRAM for FP16 Flux.1 Schnell
 - Uses `nvidia-modelopt` for quantization across precision levels
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-multi-modal-inference/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
 

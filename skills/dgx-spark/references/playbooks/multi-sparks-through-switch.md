@@ -4,10 +4,11 @@ Connect four or more DGX Spark systems via a QSFP switch for 200Gbps inter-node 
 
 ## Signature / Usage
 
+After configuring the network on each node (`sudo netplan apply`), download the SSH discovery script and run it from one node:
+
 ```bash
-# connect each node to switch via QSFP, then on each node:
-netplan apply
-./discover-sparks.sh
+curl -O https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/refs/heads/main/nvidia/connect-two-sparks/assets/discover-sparks
+bash ./discover-sparks
 ```
 
 ## Notes
@@ -17,6 +18,7 @@ netplan apply
 - Verify with NCCL tests after setup
 - Duration: 2 hours; Risk: Medium
 - Recommended for two to four DGX Spark systems: NVIDIA Sync Cluster Assistant configures and validates the switch-connected cluster. If it reports success, skip the manual network and SSH steps. For more than four systems, use the manual setup.
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-multi-sparks-through-switch/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
 

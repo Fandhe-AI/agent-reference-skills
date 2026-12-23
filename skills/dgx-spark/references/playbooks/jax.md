@@ -6,15 +6,25 @@ Set up and optimize JAX (NumPy-style GPU code via `jit`/`grad`/`vmap`/`pmap` and
 
 ```bash
 git clone https://github.com/NVIDIA/dgx-spark-playbooks
-docker build -t jax-on-spark .
-docker run --gpus all -p 8080:8080 jax-on-spark
+cd dgx-spark-playbooks/nvidia/playbook-jax/assets
+```
+
+```bash
+docker build -t jax-playbook .
+```
+
+```bash
+docker run --gpus all --rm -it \
+    --shm-size=1g --ulimit memlock=-1 --ulimit stack=67108864 \
+    -p 8080:8080 \
+    jax-playbook
 ```
 
 ## Options / Props
 
 | Name | Type | Description |
 | --- | --- | --- |
-| nvcr.io/nvidia/cuda:13.0.1-ubuntu24.04 | container | base image for the custom `jax-on-spark` image |
+| nvcr.io/nvidia/cuda:13.0.1-ubuntu24.04 | container | base image for the custom `jax-playbook` image |
 | marimo | tool | interactive notebook environment used for the tutorial |
 
 ## Notes
@@ -22,6 +32,7 @@ docker run --gpus all -p 8080:8080 jax-on-spark
 - Requires ARM64 + Blackwell GPU, Docker with NVIDIA Container Toolkit, port 8080 free
 - Tutorial progresses from a NumPy SOM baseline to iteratively optimized JAX implementations
 - Duration: 2-3 hours
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-jax/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
 

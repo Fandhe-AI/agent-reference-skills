@@ -4,9 +4,10 @@ Configure three DGX Spark systems in a 200GbE QSFP ring topology for high-speed 
 
 ## Signature / Usage
 
+Run the SSH discovery script from one of the nodes (from the playbook assets):
+
 ```bash
-# on each node: verify username match, connect QSFP cables in ring, then
-./discover-sparks.sh
+bash ./discover-sparks
 ```
 
 ## Notes
@@ -17,7 +18,7 @@ Configure three DGX Spark systems in a 200GbE QSFP ring topology for high-speed 
 - Duration: ~1 hour; Risk: Medium
 - Recommended for DGX Spark: NVIDIA Sync Cluster Assistant configures and validates the three-node ring. If it reports success, skip the manual network and SSH steps in this playbook and continue to your workload playbook.
 - Release notes (June 2026): NCCL 2.30u1 has updated support for connecting three DGX Spark systems in a ring topology (per https://docs.nvidia.com/dgx/dgx-spark/release-notes.html).
-- Source: https://build.nvidia.com/spark/connect-three-sparks (playbook source: NVIDIA/dgx-spark-playbooks@c035e0a nvidia/playbook-connect-three-sparks/README.md).
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-connect-three-sparks/README.md (commit c2de3ce, 2026-12-18)
 
 ### Field notes: identity-IP overlay for a switchless 3-node mesh
 

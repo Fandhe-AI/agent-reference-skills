@@ -4,10 +4,25 @@ Quantize a model (DeepSeek-R1-Distill-Llama-8B) to NVFP4, a 4-bit floating-point
 
 ## Signature / Usage
 
+DGX Spark:
+
 ```bash
-docker run --gpus all -it -v $(pwd)/output:/output \
-  nvcr.io/nvidia/tensorrt-llm/release:spark-single-gpu-dev
-# run Model-Optimizer quantization script against DeepSeek-R1-Distill-Llama-8B
+docker run --rm -it --gpus all --ipc=host --ulimit memlock=-1 --ulimit stack=67108864 \
+  -v "./output_models:/workspace/output_models" \
+  -v "$HOME/.cache/huggingface:/root/.cache/huggingface" \
+  -e HF_TOKEN=$HF_TOKEN \
+  nvcr.io/nvidia/tensorrt-llm/release:spark-single-gpu-dev \
+  bash -c "
+    git clone -b 0.41.0 --single-branch https://github.com/NVIDIA/Model-Optimizer.git /app/Model-Optimizer && \
+    cd /app/Model-Optimizer && pip install -e '.[dev]' && \
+    export ROOT_SAVE_PATH='/workspace/output_models' && \
+    /app/Model-Optimizer/examples/llm_ptq/scripts/huggingface_example.sh \
+    --model 'deepseek-ai/DeepSeek-R1-Distill-Llama-8B' \
+    --quant nvfp4 \
+    --tp 1 \
+    --tasks quant \
+    --calib_dataset cnn_dailymail
+  "
 ```
 
 ## Options / Props

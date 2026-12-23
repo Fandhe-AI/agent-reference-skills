@@ -5,9 +5,21 @@ Accelerate pandas and scikit-learn workloads on DGX Spark with zero code changes
 ## Signature / Usage
 
 ```bash
-conda create -n rapids-test -c rapidsai -c conda-forge -c nvidia rapids=* python=3.12 cuda-version=13.0
+conda create -n rapids-test -c rapidsai -c conda-forge -c nvidia  \
+  rapids=26.06 python=3.12 'cuda-version=13.0' \
+  jupyter hdbscan umap-learn
+```
+
+```bash
 conda activate rapids-test
+```
+
+```bash
 jupyter notebook cudf_pandas_demo.ipynb
+```
+
+```bash
+jupyter notebook cuml_sklearn_demo.ipynb
 ```
 
 ## Options / Props
@@ -22,7 +34,8 @@ jupyter notebook cudf_pandas_demo.ipynb
 - Requires conda and a Kaggle API key for dataset download
 - Demonstrated on datasets up to 8GB
 - Duration: 20-30 minutes setup, 2-3 minutes per notebook run
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-cuda-x-data-science/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
 
-- [DGX Dashboard](./dgx-dashboard.md)
+- [DGX Dashboard](./dgx-dashboard-playbook.md)

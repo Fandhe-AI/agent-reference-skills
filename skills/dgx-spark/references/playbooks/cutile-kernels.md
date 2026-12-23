@@ -6,7 +6,13 @@ Run cuTile kernel benchmarks, a Flash Multi-Head Attention (FMHA) build tutorial
 
 ```bash
 docker pull nvcr.io/nvidia/cuda:13.2.0-devel-ubuntu22.04
-git clone --branch v1.3.0 https://github.com/NVIDIA/TileGym
+```
+
+```bash
+git clone https://github.com/NVIDIA/TileGym
+cd TileGym
+git checkout v1.3.0
+pip install .
 ```
 
 ## Options / Props
@@ -21,6 +27,7 @@ git clone --branch v1.3.0 https://github.com/NVIDIA/TileGym
 
 - Requires Docker with GPU support, CUDA Toolkit 13.x, HuggingFace token, min 16GB GPU memory
 - Same cuTile code compiles for both DGX Spark and B300 architectures
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-cutile-kernels/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
 

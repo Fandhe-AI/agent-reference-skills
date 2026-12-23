@@ -4,9 +4,14 @@ Physically connect two DGX Spark systems with a QSFP cable and configure 200GbE 
 
 ## Signature / Usage
 
+Download the SSH discovery script and run it from one of the nodes:
+
 ```bash
-./discover-sparks.sh   # verify link and assign IPs
-ssh <user>@<peer-hostname>
+## Example: download the script into the current directory
+curl -fsSL -o discover-sparks https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/refs/heads/main/nvidia/playbook-connect-two-sparks/assets/discover-sparks
+chmod +x discover-sparks
+
+bash ./discover-sparks
 ```
 
 ## Notes
@@ -17,6 +22,7 @@ ssh <user>@<peer-hostname>
 - Duration: ~1 hour; Risk: Medium
 - Recommended for DGX Spark: NVIDIA Sync Cluster Assistant configures and validates the cluster network. If it reports success, skip the manual network and SSH steps in this playbook and continue to your workload playbook.
 - Optional `avahi-utils` (provides `avahi-browse`) is needed for automatic SSH discovery (Instructions Step 4 Option 1).
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-connect-two-sparks/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
 
