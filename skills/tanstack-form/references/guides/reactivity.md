@@ -42,7 +42,7 @@ const firstName = useSelector(form.store, (state) => state.values.firstName)
 
 ### Field components outside the render function
 
-Components that read the field through `useFieldContext` subscribe to the field store themselves.
+Field components that read the field with `useFieldContext` live outside that render function, so they must subscribe themselves: read field state such as `meta` with `useSelector` and the field's store.
 
 ```tsx
 import { useSelector } from '@tanstack/react-form'

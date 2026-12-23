@@ -35,7 +35,6 @@ Adapted (not in the official docs): the validator destructures `value` from its 
 - Source: https://github.com/TanStack/form/blob/@tanstack/react-form@1.33.6/docs/framework/react/guides/react-native.md (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
 - Adapted: the official code is `onChange: (val) => val < 13 ? ...`, which compares the whole argument object with 13; a validator receives `{ value, fieldApi }`.
 - Use `onChangeText={field.handleChange}` in place of the DOM `onChange` event.
-- A validator receives an object such as `{ value, fieldApi }`, not the raw value.
 - For focusing the first invalid input, see [Focus Management](./focus-management.md).
 
 ## Related

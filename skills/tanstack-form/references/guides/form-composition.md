@@ -351,6 +351,7 @@ const Parent = () => {
 - Source: https://github.com/TanStack/form/blob/@tanstack/react-form@1.33.6/docs/framework/react/guides/form-composition.md (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
 - Adapted: the official `AppForm.tsx` imports `createFormHookContexts` from `./AppFormContext` but passes undefined `fieldContext` and `formContext`; the two contexts exported by that file are imported instead.
 - Adapted: the official lazy-loading example imports `../components/text-fields.tsx`, but the file it defines is `text-field.tsx`.
+- The official `TextField` example imports `useFieldContext` from `./form-context.tsx`, although this page defines the contexts in `AppFormContext.tsx`; the code is kept as is, so point the import at the file that exports your contexts.
 - `useFieldContext` must be the one exported by the same contexts that were given to `createFormHook`.
 - Context values are static class instances with reactive properties, so providing them does not cause extra re-renders. Read meta such as `errors` with `useSelector` in field components.
 - Extending with a component name that the parent already has is a TypeScript error. Limit chained extensions to 3-5 to keep TypeScript performance acceptable.

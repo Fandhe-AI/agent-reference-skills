@@ -175,6 +175,7 @@ const form = useForm({
 ## Notes
 
 - Source: https://github.com/TanStack/form/blob/@tanstack/react-form@1.33.6/docs/framework/react/guides/custom-errors.md (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
+- Source: https://github.com/TanStack/form/blob/@tanstack/react-form@1.33.6/packages/form-core/src/FormApi.ts (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
 - The guide presents `disableErrorFlat` as the way to read errors by source. In the source code it only stops `errors` from being flattened; `errorMap` is keyed by validator either way.
 
 ## Related

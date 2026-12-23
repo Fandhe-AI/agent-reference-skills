@@ -353,6 +353,7 @@ return (
 ## Notes
 
 - Source: https://github.com/TanStack/form/blob/@tanstack/react-form@1.33.6/docs/framework/react/guides/validation.md (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
+- Source: https://github.com/TanStack/form/blob/@tanstack/react-form@1.33.6/packages/form-core/src/FieldApi.ts (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
 - Adapted: the official example tests `!errorMap['onChange']?.isOldEnough`, which is also true when there is no error, so the message would always show; it now tests `=== false`.
 - Synchronous validators run first; the async one runs only if the sync one succeeds, unless `asyncAlways` is `true`.
 - The official text says `onChangeAsync` runs "every 1500ms" and `onBlurAsync` every 500ms. These are debounce delays (the timer is cleared and restarted), not intervals.
