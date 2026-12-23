@@ -99,7 +99,7 @@ Do not set `GOOGLE_APPLICATION_CREDENTIALS` if you want to use the credentials g
 - The ADC section is not part of the current Authenticate page; it follows the `gcloud auth application-default login` help (see [auth-application-default.md](../commands/auth/auth-application-default.md)). ADC concepts belong to the `gcp-foundation` skill.
 - Source: https://docs.cloud.google.com/sdk/docs/authenticate (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default (gcloud 596.0.1 help, retrieved 2026-12-23)
-- Source: https://docs.cloud.google.com/sdk/gcloud/reference/auth/revoke (gcloud 596.0.1 help, retrieved 2026-12-23)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/auth/revoke (gcloud 593.0.0 help, retrieved 2026-11-14)
 
 ## Related
 
