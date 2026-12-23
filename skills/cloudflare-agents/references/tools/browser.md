@@ -10,8 +10,6 @@ A persistent remote browser (Browser Run) that an agent returns to across turns,
 
 Pi Durable example. Install: `npm i agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/pi-schema @earendil-works/chord @cloudflare/codemode`.
 
-Adapted (not in the official docs): `ask()` calls `await this.lifecycle.start()` before using the harness, because the Worker calls it over RPC, which does not start the Lifecycle. See Notes.
-
 ```ts
 import { DurableObject } from "cloudflare:workers";
 import { createModels } from "@earendil-works/pi-ai/models";
@@ -49,8 +47,6 @@ export class BrowserAssistant extends DurableObject<Env> {
 	lifecycle = Lifecycle.install(this).use(this.browser).use(this.harness);
 
 	async ask(prompt: string) {
-		// Native RPC does not go through fetch() and does not start the Lifecycle.
-		await this.lifecycle.start();
 		const { text } = await this.harness.prompt(prompt);
 		return text;
 	}
@@ -224,7 +220,6 @@ Application-side APIs (Agents SDK v0.35.0 or later):
 ## Notes
 
 - Source inconsistency: the official `hostObserver` example logs `params.frame.url` while its comment says the URL can carry tokens and to redact it before logging; the fence logs only `origin + pathname` (see the Adapted line above it).
-- Corrected from the official docs: the Worker calls `ask()` on the stub over native Durable Object RPC, which bypasses `fetch()` and does not start the Lifecycle, so after a cold start or eviction the harness could be used before its `onStart()` ran; `ask()` now begins with `await this.lifecycle.start()` (see the runtime lifecycle reference).
 - Isolation: the model's code runs in a new Dynamic Worker for each call with no network access (`fetch()` and `connect()` blocked); `browser` is its only way out. The browser itself runs outside your Durable Object.
 - Results are cut to about 24,000 characters, console output to 100 lines; a screenshot is at most 1 MB (use a viewport screenshot or JPEG for long pages). `sessionId: "active"` addresses the scope's active tab; `Browser.*` and `Target.*` commands take no `sessionId`.
 - Blocked from the model: `Browser.close`, `Browser.crash`, `Browser.crashGpuProcess` (your application owns the browser), `Cloudflare.getLiveView`, `Cloudflare.handoff` (your application owns the Live View links), `Target.sendMessageToTarget`, `Target.exposeDevToolsProtocol`, and (new at the 2026-12-09 pin) `Fetch.enable` and `Network.setRequestInterception` (model code never receives the events it would have to answer, so every intercepted request would hang the tab; the model blocks URLs with `Network.setBlockedURLs` and adds headers with `Network.setExtraHTTPHeaders`). To close a tab the model sends `Target.closeTarget`.

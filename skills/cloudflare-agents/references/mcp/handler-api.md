@@ -100,6 +100,7 @@ type McpHandlerRequestOptions = { authInfo?: AuthInfo; parsedBody?: unknown };
 ## Notes
 
 - Adapted from the official docs: the official install commands pin `@modelcontextprotocol/server@2.3.1`, `@modelcontextprotocol/client@2.3.1`, and `@modelcontextprotocol/sdk@1.32.1`. `agents` 0.38.1 declares the peer ranges `@modelcontextprotocol/client@^2.4.0`, `@modelcontextprotocol/server@^2.4.0`, and `@modelcontextprotocol/sdk@1.32.2`, so `npm install` of each official pin with `agents@0.38.1` fails with `ERESOLVE`, while `2.4.0` / `1.32.2` resolve (checked with npm on 2026-12-23; other package managers not checked).
+
 ### Origin validation and CORS
 
 - Every present browser Origin is validated; malformed, opaque, and non-HTTP Origins get `403`. Origin-less non-browser clients remain valid. Host checks apply to localhost and `workers.dev` endpoints.

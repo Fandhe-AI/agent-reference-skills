@@ -8,8 +8,6 @@ source: https://developers.cloudflare.com/agents/harnesses/pi/, https://develope
 
 ## Signature / Usage
 
-Adapted (not in the official docs): `ask()` calls `await this.lifecycle.start()` before using the harness, because the Worker calls it over RPC, which does not start the Lifecycle. See Notes.
-
 ```ts
 import { DurableObject } from "cloudflare:workers";
 import { createModels } from "@earendil-works/pi-ai/models";
@@ -38,8 +36,6 @@ export class Assistant extends DurableObject<Env> {
 	lifecycle = Lifecycle.install(this).use(this.harness);
 
 	async ask(prompt: string) {
-		// Native RPC does not go through fetch() and does not start the Lifecycle.
-		await this.lifecycle.start();
 		const { text } = await this.harness.prompt(prompt);
 		return text;
 	}
@@ -133,7 +129,6 @@ Without a model, a session's prompts end unanswered until you set one. A run tha
 ## Notes
 
 - Adapted from the official docs: `fetch_page` read the whole response with `response.text()`, so a large page could exhaust Worker memory and flood the model context; it now stops after 256 KiB (example value) and cancels the rest.
-- Corrected from the official docs: the Worker calls `ask()` on the stub over native Durable Object RPC, which bypasses `fetch()` and does not start the Lifecycle, so after a cold start or eviction the harness could be used before its `onStart()` ran; `ask()` now begins with `await this.lifecycle.start()` (see the runtime lifecycle reference).
 - Corrected from the official docs: the Skills extension example's `async` factory installs the extension and then ends with the comment `// ...models, then Harness.open() with onWake`, so it resolves to `undefined` instead of a `Harness`. The fence fills in the same model setup and `Harness.open()` call as the main example (`createModels`, `Harness`, and `this.ai` come from that example).
 - Pi packages are optional peer dependencies of `agents` at `~1.11.0`; install all of them at the same version. Pi Durable is experimental and its API can change in minor releases, so each `agents` release supports at most two Pi minor versions. Agents SDK 0.38 uses Pi 1.11 and does not support Pi 1.10 or earlier. Do not roll back to an earlier version after you upgrade, because an earlier Pi cannot always read what a later Pi stored; fix a bad deploy by deploying a fix on your current version. `agents/models/pi-ai` supports AI Gateway and Workers AI models.
 - The `harness` factory receives `storage`, `context`, `onWake`, and `instrument`. Pass `Harness.open()`'s options through `instrument`: it adds `onWake`, so the object can hibernate while Pi's tasks sleep, and tracing when `tracing` is set (passing `onWake` yourself works without `tracing`). Every `PiHarness` operation waits for startup, so a call that arrives over RPC before startup does not open Pi on its own. Without `onWake`, Pi's timer keeps the object in memory, and billed, while a task sleeps, and the harness logs a warning.
