@@ -1,13 +1,13 @@
 ---
 name: firebase-auth-ai
 description: >
-  Firebase Authentication/App Check/AI Logic（Gemini）。Web/Node Admin SDK。getAI、構造化出力、prompt template、Live API、enforceAppCheck、signInWithPopup、signInWithRedirect、onAuthStateChanged、verifyIdToken・失効、createCustomToken、custom claims、session cookie、blocking functions、beforeUserCreated、TOTP/SMS MFA、電話・メールリンク・パスワード・匿名認証、OIDC/SAML、FirebaseUI、Google/GitHub/Yahoo/Facebookログイン、ユーザー管理・インポート、永続化、service worker
+  Firebase Authentication/App Check/AI Logic/Gemini/Extensions。Web/Node Admin SDK。getAI、構造化出力、prompt template、Live API、enforceAppCheck、signInWithPopup/Redirect、onAuthStateChanged、verifyIdToken・失効、createCustomToken、custom claims、session cookie、blocking functions、beforeUserCreated、TOTP/SMS MFA、電話・メールリンク・パスワード・匿名認証、OIDC/SAML、FirebaseUI、Google/GitHub/Yahoo/Facebookログイン、ユーザー管理・インポート、永続化、service worker
 user-invocable: false
 ---
 
-# Firebase Authentication / App Check / AI Logic（firebase-auth-ai）
+# Firebase Authentication / App Check / AI Logic / Extensions（firebase-auth-ai）
 
-Firebase の認証・AI 系スキル。分割作成の途中で、現在の収録は Authentication（`references/auth/`）、App Check（`references/app-check/`）、AI Logic（`references/ai-logic/`）。サーバー側プロンプトテンプレートの構文・チャット・版の切り替え・強制・運用上の注意と、Extensions は未収録。
+Firebase の認証・AI 系スキル。分割作成の途中で、現在の収録は Authentication（`references/auth/`）、App Check（`references/app-check/`）、AI Logic（`references/ai-logic/`）、Extensions の基本（`references/extensions/`）。Extensions は非推奨で 2027-03-31 に終了するので、新規には使わず Cloud Functions / function kit を選ぶ。Extensions の残り（拡張機能の開発・公開、公式拡張ごとの説明、移行、権限、FAQ）は未収録。
 
 - 対象: Web（JavaScript / TypeScript、modular API）、Node.js（Admin SDK / Cloud Functions）、言語に依存しない内容
 - 版: `firebase` 13.5.1、`firebase-admin` 14.7.0、`firebase-functions` 7.4.1、`firebase-tools` 16.0.1
@@ -50,12 +50,15 @@ firebase-auth-ai/
       hybrid.md / hybrid-web-get-started.md / hybrid-web-generate-structured-output.md / hybrid-web-configuration-options.md
       live-api.md / live-api-*.md
       imagen-models-migration.md / migrate-from-google-ai-client-sdks.md / migrate-from-preview.md
+    extensions/
+      README.md
+      overview.md / install-extensions.md / manage-installed-extensions.md / manifest.md
 ```
 
 ## 探索手順
 
 1. 下のマッピング表でタスクに当たるページを選ぶ
-2. 当たらなければ `references/auth/README.md`、`references/app-check/README.md`、`references/ai-logic/README.md` の索引から選ぶ
+2. 当たらなければ `references/auth/README.md`、`references/app-check/README.md`、`references/ai-logic/README.md`、`references/extensions/README.md` の索引から選ぶ
 3. 長いページは `grep -n '^#'` で見出しを出し、必要な節だけ読む
 
 ## タスク → ページ
@@ -110,6 +113,7 @@ firebase-auth-ai/
 | URL / Google 検索 / Google Maps / コード実行のツール | ai-logic | references/ai-logic/README.md（url-context、grounding-google-search、grounding-google-maps、code-execution） |
 | 音声合成（TTS） | ai-logic | references/ai-logic/README.md（generate-speech） |
 | プロンプトをサーバーに置く | ai-logic | references/ai-logic/README.md（server-prompt-templates-get-started、server-prompt-templates-manage-templates、server-prompt-templates-advanced-workflows） |
+| テンプレートの構文・チャット・版の切り替え・強制 | ai-logic | references/ai-logic/README.md（server-prompt-templates-syntax-and-examples、server-prompt-templates-multi-turn-interactions、server-prompt-templates-versioning-with-remote-config、server-prompt-templates-template-only-mode、server-prompt-templates-best-practices-and-considerations） |
 | モデル名や設定をリリースなしで変える（Remote Config） | ai-logic | references/ai-logic/README.md（change-model-name-remotely、solutions-overview、solutions-remote-config） |
 | AI Logic の FAQ（レート制限、モデル停止、API key） | ai-logic | references/ai-logic/README.md（faq-and-troubleshooting-1、faq-and-troubleshooting-2） |
 | AI Logic の保護（App Check、replay protection、ログイン必須化） | ai-logic | references/ai-logic/README.md（app-check、security-checklist、auth-mode） |
@@ -122,6 +126,7 @@ firebase-auth-ai/
 | ハイブリッド推論・オンデバイス推論 | ai-logic | references/ai-logic/README.md（hybrid、hybrid-web-get-started、hybrid-web-generate-structured-output、hybrid-web-configuration-options） |
 | AI Logic のエラー対処 | ai-logic | references/ai-logic/README.md（error-codes） |
 | Imagen・旧 Google AI SDK・Vertex AI in Firebase からの移行 | ai-logic | references/ai-logic/README.md（imagen-models-migration、migrate-from-google-ai-client-sdks、migrate-to-latest-sdk、migrate-from-preview） |
+| Firebase Extensions の導入・管理・構成の共有（2027-03-31 終了） | extensions | references/extensions/README.md（overview、install-extensions、manage-installed-extensions、manifest） |
 
 ## 対象外
 
@@ -136,6 +141,6 @@ firebase-auth-ai/
 
 ## 出典・ライセンス
 
-- 出典: 各ページの `source` / `Source:` の Firebase 公式ドキュメント（<https://firebase.google.com/docs/auth>、<https://firebase.google.com/docs/app-check>、<https://firebase.google.com/docs/ai-logic>）
+- 出典: 各ページの `source` / `Source:` の Firebase 公式ドキュメント（<https://firebase.google.com/docs/auth>、<https://firebase.google.com/docs/app-check>、<https://firebase.google.com/docs/ai-logic>、<https://firebase.google.com/docs/extensions>）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（<https://developers.google.com/site-policies>）
 - 改変: 要約・表への整理・対象外言語の除去を行った。公式コードを直した箇所は `Adapted (not in the official docs)` 行と各ページの `## Notes` に記した
