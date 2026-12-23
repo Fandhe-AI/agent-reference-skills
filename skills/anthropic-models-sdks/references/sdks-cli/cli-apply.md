@@ -33,7 +33,7 @@ You are a helpful assistant that writes concise summaries.
 
 Run in CI with GitHub Actions and Workload Identity Federation, applying on every push to `main`. Before you turn the workflow on, run the first `ant apply` on your machine and commit `claude-lock.json`: the last step commits changes only to a lockfile that Git already tracks, and if a run's lockfile never reaches the default branch, the next run creates the resources again.
 
-Adapted (not in the official docs): `actions/checkout` is pinned to a commit SHA instead of `@v5`.
+Adapted (not in the official docs): `actions/checkout` is pinned to a commit SHA instead of `@v5`, and the CLI is installed in a user-writable directory instead of with `sudo` in `/usr/local/bin`.
 
 ```yaml
 name: ant apply
@@ -62,8 +62,10 @@ jobs:
       - name: Install the ant CLI
         run: |
           VERSION=2.24.0
+          mkdir -p "$RUNNER_TEMP/bin"
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_linux_amd64.tar.gz" \
-            | sudo tar -xz -C /usr/local/bin ant
+            | tar -xz -C "$RUNNER_TEMP/bin" ant
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Fetch GitHub OIDC token
         run: |
           curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
@@ -107,7 +109,7 @@ jobs:
 - Deleting a file leaves its resource in place with a warning; `--prune` removes it (archive, or delete for a skill). Renaming a file declares a new resource.
 - It cannot adopt resources created in the Console or with `ant beta:agents create`; applying a file for an existing agent creates a second one. Console **Export as code** downloads include their own `claude-lock.json`.
 - CI: without a terminal it stops with `cannot ask for confirmation without a terminal; re-run with --yes to apply, or --dry-run to see the plan only`. Run `ant apply --yes .` on the default branch (a bare `ant apply --yes` skips newly added files), `ant apply --dry-run .` on pull requests, commit the updated `claude-lock.json` even after a partial failure, run one apply at a time (a second run is stopped only for the same user, machine, and lockfile), and authenticate with Workload Identity Federation as an identity that reaches the organization and workspace in the lockfile.
-- Adapted from the official workflow: only the `actions/checkout` ref is pinned to the commit SHA of its `v5.1.0` tag.
+- Adapted from the official workflow: the `actions/checkout` ref is pinned to the commit SHA of its `v5.1.0` tag, and the CLI archive is extracted into `$RUNNER_TEMP/bin`, which is added to `$GITHUB_PATH`, instead of into `/usr/local/bin` with `sudo`, because the install doesn't need administrator rights.
 - Source: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/apply (retrieved 2026-12-23).
 - This is the CLI for the Claude API (platform.claude.com), distinct from the Claude Code CLI (see anthropic-claude-code). The "skill" resource here is a Managed Agents skill bundle, not a Claude Code Agent Skill.
 
