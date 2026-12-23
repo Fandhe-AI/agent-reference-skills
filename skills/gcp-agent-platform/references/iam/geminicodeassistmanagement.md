@@ -14,7 +14,7 @@ Predefined roles of `geminicodeassistmanagement` (role ID, description, included
 
 - Gives Gemini Code Assist Management Service Agent access to Cloud Platform resources.
 - **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
-- Permissions (5): `developerconnect.connections.get`, `developerconnect.connections.httpProxyRead`, `developerconnect.connections.httpProxyWrite`, `developerconnect.gitRepositoryLinks.get`, `developerconnect.operations.get`
+- Permissions (6): `developerconnect.connections.get`, `developerconnect.connections.httpProxyRead`, `developerconnect.connections.httpProxyWrite`, `developerconnect.connections.use`, `developerconnect.gitRepositoryLinks.get`, `developerconnect.operations.get`
 
 ### Example: inspect a role
 
@@ -26,7 +26,7 @@ gcloud iam roles describe roles/geminicodeassistmanagement.serviceAgent
 
 ## Notes
 
-- Roles and permissions of the `geminicodeassistmanagement` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
+- Roles and permissions of the `geminicodeassistmanagement` service from the IAM roles and permissions reference (retrieved 2026-12-23); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
 - The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/geminicodeassistmanagement (CC BY 4.0; https://developers.google.com/site-policies)
 
