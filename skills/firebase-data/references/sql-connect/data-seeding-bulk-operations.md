@@ -145,6 +145,7 @@ const resp = await dc.insertMany("movie" /*table name*/, data);
 ## Notes
 
 - `dataconnect:execute` runs against production unless `FIREBASE_DATA_CONNECT_EMULATOR_HOST` is set. See [Firebase CLI](./cli-reference.md).
+- The Admin SDK writes to production too, unless `DATA_CONNECT_EMULATOR_HOST` is set. See [Admin SDK](./admin-sdk.md).
 - These mutations have no name and no `@auth`. Run them as an administrator, and do not put them in a connector.
 - The users in the nested examples must exist first.
 - Leave out the foreign key of the parent (`movieId`) in nested rows; it is filled in.

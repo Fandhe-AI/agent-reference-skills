@@ -81,17 +81,19 @@ mutation AddReview($movieId: UUID!, $rating: Int!, $reviewText: String!) @auth(l
 firebase emulators:start
 ```
 
+While the emulator runs, add sample data to it from a second terminal:
+
+Adapted (not in the official docs): the emulator host is set, so that the data does not go to production, and the CLI version is pinned instead of `@latest`.
+
 ```bash
-firebase deploy --only dataconnect
+FIREBASE_DATA_CONNECT_EMULATOR_HOST="127.0.0.1:9399" npx -y firebase-tools@16.0.1 \
+  dataconnect:execute dataconnect/seed_data.gql
 ```
 
-Add sample data:
-
-Adapted (not in the official docs): the CLI version is pinned instead of `@latest`.
+Deploy the schema and the operations:
 
 ```bash
-npx -y firebase-tools@16.0.1 \
-  dataconnect:execute dataconnect/seed_data.gql
+firebase deploy --only dataconnect
 ```
 
 Generate the SDK:
@@ -170,7 +172,7 @@ npm run dev
 
 - A review refers to a user row. Insert the user (`user_insert` or `user_upsert`) before the first `AddReview`, or the foreign key constraint rejects it.
 - `npm i firebase` installs version 13, which `@tanstack-query-firebase/react` 2.1.1 does not accept (`^11.3.0 || ^12.0.0`), so `npm` stops with a peer conflict. Use version 12 until a release supports 13.
-- `dataconnect:execute` runs against production unless `FIREBASE_DATA_CONNECT_EMULATOR_HOST` is set. It runs arbitrary GraphQL with administrator rights.
+- `dataconnect:execute` runs against production unless `FIREBASE_DATA_CONNECT_EMULATOR_HOST` is set, as in the command above. It runs arbitrary GraphQL with administrator rights. The deployed database stays empty until you add data on purpose.
 - Creating a Cloud SQL instance can take up to 15 minutes, and it is billed after the trial.
 - `firebase-tools` 16.0.1 needs Node.js 22 or later.
 - In VS Code, the SQL Connect extension runs the emulator and single operations with a click.

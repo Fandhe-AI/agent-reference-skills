@@ -196,7 +196,8 @@ mutation CreateTodoInNamedList(
 - An update or delete that matches nothing is not an error, and it does not roll back a transaction.
 - An upsert finds the row by its primary key. If `data` has no key and the table generates one, each call inserts a new row. For a one-to-one table, make the reference the key: `@table(key: "movie")`.
 - `favorite_movie_upsert` needs a table with `singular: "favorite_movie"` and `key: ["user", "movie"]`. By default, a type `FavoriteMovie` gives `favoriteMovie_upsert`.
-- Corrected: the official text example `movie_delete(...) { key }`, the unbalanced bracket in `movie_updateMany`, and `response.todoLists[0].id`.
+- Corrected: the official text shows `movie_delete(...) { key }`. The field returns the key as one value, so the selection is left out.
+- Corrected: the official to-do example reads `response.todoLists[0].id`. The list is inside the `query` step, so the path is `response.query.todoLists[0].id`.
 - Source: https://firebase.google.com/docs/reference/sql-connect/gql/mutation (arguments and return types, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/reference/sql-connect/gql/directive (`@transaction`, `@table`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/sql-connect/cel-reference (path of `response.query`, retrieved 2026-12-23)

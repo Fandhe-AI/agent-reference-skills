@@ -235,6 +235,7 @@ export class MovieListComponent {
 ## Notes
 
 - Call `initializeApp` first. `getDataConnect` is only needed for the emulator or for settings. `getDataConnect(connectorConfig)` is valid too and uses the default app.
+- The React and Angular examples use a query named `ListAllMovies`, for example `query ListAllMovies @auth(level: PUBLIC) { movies { id title description } }`. The names in the table follow `ListMovies`.
 - `queryRef` is a reference such as `listMoviesRef()`. `QueryFetchPolicy` is exported by `firebase/data-connect`.
 - `getOldestMovie` stands for a query that selects `movies(orderBy: [{releaseYear: ASC}], limit: 1) { originalAspectRatio }`.
 - Changing the cache settings needs a new SDK generation.
