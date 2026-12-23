@@ -101,7 +101,6 @@ exports.getForecast = onCall(async (request, response) => {
 });
 ```
 1. If the client requests a streaming response: `response.sendChunk(data)` sends the data piece immediately.
-
 2. If the client does not request a streaming response: `response.sendChunk()` does nothing for that call. The full response is sent once all data is ready.
 
 To determine whether the client is requesting a streaming response, check the `request.acceptsStreaming` property. For example, if `request.acceptsStreaming` is false, you might decide to skip any resource-intensive work specifically related to preparing or sending individual chunks, as the client isn't expecting an incremental delivery.
@@ -205,7 +204,7 @@ addMessage({ text: messageText })
 ### Handle errors on the client
 The client receives an error if the server threw an error or if the resulting promise was rejected.
 
-If the error returned by the function is of type `function.https.HttpsError`, then the client receives the error `code`, `message`, and `details` from the server error. Otherwise, the error contains the message `INTERNAL` and the code `INTERNAL`. See guidance for how to [handle errors](./callable.md) in your callable function.
+If the error returned by the function is of type `function.https.HttpsError`, then the client receives the error `code`, `message`, and `details` from the server error. Otherwise, the error contains the message `INTERNAL` and the code `INTERNAL`. See guidance for how to [handle errors](#handle-errors) in your callable function.
 
 Add `.catch((error) => { ... })` to the call and read `error.code`, `error.message`, and `error.details`.
 ### Client timeout
@@ -232,6 +231,7 @@ Before you launch your app, you should enable [App Check](https://firebase.googl
 - `request.auth` is undefined for unauthenticated calls; check it before reading `request.auth.uid`.
 - The server sample exports `addmessage`, while the client samples call `addMessage`. Use the exported name.
 - Omitted: the namespaced web API, Apple, Android, C++, Unity, and the experimental Dart SDK.
+- Adapted: the missing `);` is added to the server snippet, the streaming sample rejects requests without `locations`, and the CORS regular expression is anchored.
 - Source: https://firebase.google.com/docs/functions/callable (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

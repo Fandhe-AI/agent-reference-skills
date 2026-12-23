@@ -36,7 +36,7 @@ exports.myfunction = onDocumentWritten("users/marie", (event) => {
   // Your code here
 });
 ```
-If you want to attach a trigger to a group of documents, such as any document in a certain collection, then use a `{wildcard}` in place of the document ID:
+If you want to attach a trigger to a group of documents, such as any document in a certain collection, then use a `{wildcard}` in place of the document ID.
 
 Wildcard matches are extracted from the document path and stored into `event.params`. You may define as many wildcards as you like to substitute explicit collection or document IDs, for example `users/{userId}`.
 
@@ -167,10 +167,11 @@ The `WithAuthContext` variants add `event.authType` and `event.authId` to the ev
 
 ## Notes
 - Corrected: the text says the document reference has `remove()`; the Admin SDK `DocumentReference` method is `delete()`.
-- Omitted: the authentication-context sample, which uses an undefined `data.after.ref` and treats unauthenticated callers as verified admins. In `firebase-functions` 7.4.1, `authType` is one of `service_account`, `api_key`, `system`, `unauthenticated`, or `unknown`.
+- Omitted: the wildcard trigger samples, and the authentication-context sample, which uses an undefined `data.after.ref` and treats unauthenticated callers as verified admins. In `firebase-functions` 7.4.1, `authType` is one of `service_account`, `api_key`, `system`, `unauthenticated`, or `unknown`.
 - The samples that import `Change` and `FirestoreEvent` with `require` use them as TypeScript types only.
 - Corrected: the official write-back sample does not return the `set()` promise, so the function can end before the write completes; `return` is added.
 - Server-side Firestore administration is covered by the `gcp-databases-nosql` skill.
+- Adapted: `get()` is called on the `after` snapshot, and the duplicate placeholder write-back function is removed.
 - Source: https://firebase.google.com/docs/functions/firestore-events (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

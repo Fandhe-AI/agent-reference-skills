@@ -19,9 +19,9 @@ You can use the `codebase` property of the functions configuration object in `fi
 ```
 The `codebase` property is supported in Firebase CLI v10.7.1 and above.
 #### Multiple repositories
-The `codebase` property can help simplify the management of multiple repositories. Let's examine a case where you have two different repositories that deploy functions to the same Firebase project:
+The `codebase` property can help simplify the management of multiple repositories. Let's examine a case where you have two different repositories that deploy functions to the same Firebase project.
 
-Without codebase annotations, the Firebase CLI would have prompted you to delete functions defined in the other repository at the time of deploy:
+Without codebase annotations, the Firebase CLI would have prompted you to delete functions defined in the other repository at the time of deploy.
 
 You can avoid this problem by adding a unique codebase annotation in the functions configuration section of the `firebase.json` in each project repository:
 ```json
@@ -35,7 +35,7 @@ You can avoid this problem by adding a unique codebase annotation in the functio
   "codebase": "repo-b"
 }
 ```
-With codebase annotation, the Firebase CLI no longer prompts you to delete functions defined outside of your immediate repository:
+With codebase annotation, the Firebase CLI no longer prompts you to delete functions defined outside of your immediate repository.
 #### Monorepo source packages
 The `codebase` property can help simplify the management of multiple source packages in a single repository. Let's examine a case where you have a firebase project directory with function definitions spread across several sub-packages:
 ```text
@@ -119,13 +119,14 @@ This setup fits the following use cases:
 - You have a function with a heavy external dependency and a long-running initialization, and want to isolate that function from other, latency-sensitive functions.
 ### Cold starts
 > [!NOTE]
-> **Note:** While [organizing functions in codebases](./organize-functions.md) lets you benefit by skipping unmodified functions during deploy, writing functions in multiple files will still affect the node module for your functions and you won't benefit from skipped deploys. Splitting functions across files or groups is for code organization only. At cold start, `index.js` or `main.py` still loads every imported file's dependencies. To isolate heavy dependencies from latency-sensitive functions, use [codebase isolation](./organize-functions.md) or [lazy-load dependencies](https://firebase.google.com/docs/functions/tips#lazy-load-dependencies).
+> **Note:** While [organizing functions in codebases](#codebases) lets you benefit by skipping unmodified functions during deploy, writing functions in multiple files will still affect the node module for your functions and you won't benefit from skipped deploys. Splitting functions across files or groups is for code organization only. At cold start, `index.js` or `main.py` still loads every imported file's dependencies. To isolate heavy dependencies from latency-sensitive functions, use [codebase isolation](#codebases) or [lazy-load dependencies](https://firebase.google.com/docs/functions/tips#lazy-load-dependencies).
 
 ## Notes
 - `codebase` requires Firebase CLI 10.7.1 or later.
 - Without distinct codebases, deploying one repository prompts you to delete the functions of the other.
 - The JSON fragments of `firebase.json` are shown as in the source (without the outer braces and, in places, with comments or a trailing comma); add braces and remove comments and trailing commas in a real file.
 - The multiple-file samples use the 1st gen `firebase-functions/v1` API.
+- Omitted: the repository directory tree and the CLI output listings for multiple repositories.
 - Source: https://firebase.google.com/docs/functions/organize-functions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -107,6 +107,7 @@ Replace:
 ## Notes
 - Never commit a real token in `.npmrc`; use `${NPM_TOKEN}` from the environment and a read-only token.
 - Omitted: the Python section.
+- Adapted: `onRequest` is destructured from `require("firebase-functions/https")`.
 - Source: https://firebase.google.com/docs/functions/handle-dependencies (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

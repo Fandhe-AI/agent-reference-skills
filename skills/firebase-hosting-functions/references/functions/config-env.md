@@ -285,7 +285,7 @@ Secret Manager allows 10,000 unbilled monthly access operations on a secret. Fun
 ### Emulator overrides
 When using a local Cloud Functions emulator, you can override environment variables for your project by setting up a `.env.local` file. Contents of `.env.local` take precedence over `.env` and the project-specific `.env` file.
 
-The Cloud Functions emulator supports the use of secrets to [store and access sensitive configuration information](./config-env.md). By default, the emulator tries to access your production secrets using [application default credentials](https://cloud.google.com/docs/authentication/production). In certain situations like CI environments, the emulator might fail to access secret values due to permission restrictions.
+The Cloud Functions emulator supports the use of secrets to [store and access sensitive configuration information](#secret-parameters). By default, the emulator tries to access your production secrets using [application default credentials](https://cloud.google.com/docs/authentication/production). In certain situations like CI environments, the emulator might fail to access secret values due to permission restrictions.
 
 Similar to Cloud Functions emulator support for environment variables, you can override secrets values by setting up a `.secret.local` file. This makes it straightforward for you to test your functions locally, especially if you don't have access to the secret value.
 
@@ -296,6 +296,7 @@ Similar to Cloud Functions emulator support for environment variables, you can o
 - The phone validation regex is not anchored; add `^` and `$` to require an exact match.
 - Corrected: some official JavaScript samples use `export const` together with `require`, which fails in both CommonJS (syntax error) and ES modules (`require` is not defined); they use `exports.` here.
 - Omitted: the TypeScript and service account file initialization samples, and the `FIREBASE_CONFIG` and multi-environment output listings.
+- Adapted: missing `params` and `define*` imports are added, split strings are joined, `params.PICK_STORAGE_BUCKET` becomes `params.BUCKET_PICKER`, `export const` becomes `exports.`, and the missing `firebase` command name is added to the Secret Manager commands.
 - Source: https://firebase.google.com/docs/functions/config-env (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -99,17 +99,11 @@ If there are any other fields present in the request, the backend considers the 
 There are several cases that could result in different HTTP status codes and string status codes for [errors](https://cloud.google.com/apis/design/errors) in the response.
 
 1. In the case of an HTTP error before the `client` trigger is invoked, the response is not handled as a client function. For example, if a client tries to invoke a non-existent function, it receives a `404 Not Found` response.
-
 2. If the client trigger is invoked, but the request is in the wrong format, such as not being JSON, having invalid fields, or missing the `data` field, the request is rejected with `400 Bad Request`, with an error code of `INVALID_ARGUMENT`.
-
 3. If the auth token supplied in the request is invalid, the request is rejected with `401 Unauthorized`, with an error code of `UNAUTHENTICATED`.
-
 4. If the FCM registration token supplied in the request is invalid, the behavior is undefined. The token is not checked on every request, except when it is used to send a push notification with FCM.
-
 5. If the callable trigger is invoked, but fails with an unhandled exception or returns a failed promise, the request is rejected with `500 Internal Server Error`, with an error code of `INTERNAL`. This prevents coding errors from accidentally being exposed to end users.
-
 6. If the callable is invoked and returns an explicit error condition using the API provided for callable functions, then the request fails. The HTTP status code returned is based on the official mapping of error status to HTTP status, as defined in [code.proto](https://github.com/googleapis/googleapis/blob/master/google/rpc/code.proto). The specific error code, message, and details returned are encoded in the response body as detailed below. This means that if the function returns an explicit error with status `OK`, then the response has status `200 OK`, but the `error` field is set in the response.
-
 7. If the client trigger is successful, the response status is `200 OK`.
 ### Response headers
 The response has the following headers:

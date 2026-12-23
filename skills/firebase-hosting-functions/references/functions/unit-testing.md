@@ -150,7 +150,7 @@ return wrapped(snap).then((makeUppercaseResult) => {
 ```
 In online mode, assert by reading the written data back with the `firebase-admin` SDK.
 ### HTTP functions
-To test HTTP onCall functions, use the same approach as [testing background functions](./unit-testing.md).
+To test HTTP onCall functions, use the same approach as [testing background functions](#wrap-and-invoke-background-functions).
 
 For `onRequest` functions, call the exported function with fake request and response objects. `addMessage` also writes to the Realtime Database, so stub `getDatabase()` from `firebase-admin/database` as well.
 ```
@@ -195,6 +195,7 @@ To get your Firebase configuration values, open the Firebase console **Settings*
 - The `onCreate` and `onWrite` examples use the 1st gen API (`firebase-functions/v1`), and `wrapped(data, { params })` and `wrapped(snap)` are 1st gen calls. `firebase-functions-test` 4.0.0 routes 2nd gen functions to `wrapV2`: a wrapped event handler takes one partial CloudEvent (such as `{ data, params }`) that is merged into a generated event, and a wrapped callable takes a partial request object.
 - Corrected: the official page stubs `admin.database()`; the `firebase-admin` 14.7.0 root entry point has no `database` export, so use `getDatabase()` from `firebase-admin/database`.
 - Never commit the service account key used in online mode.
+- Adapted: the backquotes inside the `storageBucket` string are removed.
 - Source: https://firebase.google.com/docs/functions/unit-testing (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

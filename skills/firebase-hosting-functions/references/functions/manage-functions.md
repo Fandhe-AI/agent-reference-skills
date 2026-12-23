@@ -21,22 +21,29 @@ All deletion operations prompt you to confirm before removing the function from 
 
 Explicit function deletion in the Firebase CLI supports multiple arguments as well as functions groups, and allows you to specify a function running in a particular region. Also, you can override the confirmation prompt.
 
-Adapted (not in the official docs): the separate deletion commands are combined into one commented block; run only the line you need.
-```bash
-# all regions
-firebase functions:delete FUNCTION-1_NAME
-# a non-default region
-firebase functions:delete FUNCTION-1_NAME --region REGION_NAME
-# several functions, or a group
-firebase functions:delete FUNCTION-1_NAME FUNCTION-2_NAME
-firebase functions:delete GROUP_NAME
-# skip the confirmation prompt
-firebase functions:delete FUNCTION-1_NAME --force
-```
+- Deletes all functions that match the specified name in all regions:
+  ```
+  firebase functions:delete FUNCTION-1_NAME
+  ```
+- Deletes a specified function running in a non-default region:
+  ```
+  firebase functions:delete FUNCTION-1_NAME --region REGION_NAME
+  ```
+- Deletes more than one function:
+  ```
+  firebase functions:delete FUNCTION-1_NAME FUNCTION-2_NAME
+  ```
+- Deletes a specified functions group:
+  ```
+  firebase functions:delete GROUP_NAME
+  ```
+- Bypasses the confirmation prompt:
+  ```
+  firebase functions:delete FUNCTION-1_NAME --force
+  ```
 With implicit function deletion, `firebase deploy` parses your source and removes from production any functions that have been removed from the file.
 ### Rename a function or change its region
-To rename a function, create a new renamed version of the function in your source and then run two separate deployment commands. The first command deploys the newly named function, and the second command removes the previously deployed version. For example, if you have an HTTP-triggered webhook you'd like to rename, revise the code as follows:
-
+To rename a function, create a new renamed version of the function in your source and then run two separate deployment commands. The first command deploys the newly named function, and the second command removes the previously deployed version.
 Then run the following commands to deploy the new function:
 ```
 # Deploy new function
@@ -47,6 +54,7 @@ firebase deploy --only functions:webhookNew
 # Delete webhook
 firebase functions:delete webhook
 ```
+If you are changing the specified [regions](https://firebase.google.com/docs/functions/locations) for a function that's handling production traffic, you can prevent event loss by performing these steps in order:
 1. Rename the function, and change its region or regions as desired.
 2. Deploy the renamed function, which results in temporarily running the same code in both sets of regions.
 3. Delete the previous function.
@@ -188,7 +196,7 @@ In Cloud Functions for Firebase (1st gen), each instance could handle one reques
 Functions with higher concurrency settings can absorb spikes of traffic without cold starting because each instance likely has some headroom. If an instance is configured to handle up to 50 concurrent requests but is currently handling only 25, it can handle a spike of 25 additional requests without requiring a new instance to cold start. By contrast, with a concurrency setting of just 1, that spike in requests could lead to 25 cold starts.
 
 > [!IMPORTANT]
-> **Important:** Concurrency is available only to functions with at least 1 full CPU. Setting a function's CPU to a fractional value or setting CPU to `gcf_gen1` for a function with less than 2GB RAM will disable concurrency. See [Override CPU defaults](./manage-functions.md).
+> **Important:** Concurrency is available only to functions with at least 1 full CPU. Setting a function's CPU to a fractional value or setting CPU to `gcf_gen1` for a function with less than 2GB RAM will disable concurrency. See [Override CPU defaults](#cpu).
 ### Default service accounts
 - **2nd gen functions:** PROJECT_NUMBER-compute@developer.gserviceaccount.com (named *Compute Engine default service account*)
 - **1st gen functions:** PROJECT_ID@appspot.gserviceaccount.com (named *App Engine default service account*)
@@ -217,7 +225,7 @@ $ firebase functions:artifacts:setpolicy --none
 > **Note:** For [HTTP callable functions](./callable.md), the client SDKs enforce a separate default request timeout of 70 seconds (or 60 seconds on Flutter). If you increase a callable function's server-side timeout beyond 70 seconds, you must also [increase the client-side timeout](./callable.md) in your client app to avoid `DEADLINE_EXCEEDED` (`deadline-exceeded`) errors.
 
 ## Notes
-- Corrected: the official page lists Node.js 22, 20, and 18 (deprecated). The runtime table bundled with `firebase-tools` 16.0.1 gives decommission dates of 2025-10-30 for Node.js 18 and 2026-10-30 for Node.js 20; Node.js 22 and 24 are GA and 26 is beta (checked 2026-12-23). The CLI itself requires Node.js 22 or later.
+- Corrected: the official page lists Node.js 22, 20, and 18 (deprecated). The runtime table bundled with `firebase-tools` 16.0.1 gives decommission dates of 2025-10-30 for Node.js 18 and 2026-10-30 for Node.js 20; Node.js 22 and 24 are GA and 26 is beta (checked 2026-12-23). The CLI itself requires Node.js 22 or later. The `engines` and `firebase.json` samples use 22 for that reason.
 - `firebase functions:delete --force` skips the confirmation prompt, and implicit deletion removes functions that are missing from the source. Name the functions and check the target project first.
 - Make functions idempotent before running the old and new versions side by side.
 - A minimum number of instances incurs idle-rate billing.

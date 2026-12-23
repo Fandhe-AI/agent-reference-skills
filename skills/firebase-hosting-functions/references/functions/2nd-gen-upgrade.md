@@ -202,10 +202,8 @@ During the transition period, both functions will trigger on the same event. Thi
    > **Tip:** Use a passthrough for verification. To avoid duplicating your business logic in your codebase during the transition, or to verify that the 2nd gen function is correctly receiving events before fully trusting it, make the 2nd gen function a passthrough that calls the 1st gen function using the `run` method.
 
 2. Run `firebase deploy`. Both functions are now active and listening to the same events.
-
 3. Verify the 2nd gen function is receiving traffic. Monitor the logs for both functions. Ensure that the 2nd gen function is invoked for all events and that calls are succeeding.
-
-4. Once you're confident that the function is performing correctly, move the actual business logic from the 1st gen function into the 2nd gen function's body. If you used the passthrough method, remove the call to `myPubSub.run()`.
+4. Once you're confident that the function is performing correctly, move the actual business logic from the 1st gen function into the 2nd gen function's body. If you used the passthrough method, remove the call to the 1st gen function's `run` method.
 
    Deploy this change.
 5. Remove the 1st gen function definition from your code and redeploy. The CLI will prompt you to delete the 1st gen function from Google Cloud.
@@ -215,7 +213,7 @@ During the transition period, both functions will trigger on the same event. Thi
 - Corrected: the official sample writes `<my-project-number>@appspot.gserviceaccount.com`. The App Engine default service account is `PROJECT_ID@appspot.gserviceaccount.com` (see the version comparison table).
 - `functions.config()` was removed in `firebase-functions` 7.0.0 (the 7.4.1 types declare it as `never`), so code that calls it only runs on older SDK versions. The page states that deployments using `functions.config` fail after March 2027.
 - Corrected: the official page puts the delimiter row of the provider mapping table above its header row.
-- Omitted: the sample output of `functions:config:export` (broken code fence in the source), the 1st gen "before" samples for parameterized configuration and runtime options, and some passthrough and destructuring migration code.
+- Omitted: the sample output of `functions:config:export` (broken code fence in the source), the 1st gen "before" samples for parameterized configuration and runtime options, and some passthrough (including the `myPubSub.run()` sample) and destructuring migration code.
 - Source: https://firebase.google.com/docs/functions/2nd-gen-upgrade (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

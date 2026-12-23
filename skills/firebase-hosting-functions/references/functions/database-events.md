@@ -203,6 +203,7 @@ For functions triggered by RTDB eventarc events, authentication context is inclu
 - Realtime Database triggers are labeled public preview on the official page.
 - The auth context sample checks `event.authType === "admin"` and compares a stored `senderId` with `event.authId`. A client can write `senderId` itself, so enforce ownership with Realtime Database Security Rules as well.
 - Path wildcards do not support the multi-segment `**`.
+- Adapted: the syntax error `exports makeUppercase` is written as `exports.makeUppercase`.
 - Source: https://firebase.google.com/docs/functions/database-events (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

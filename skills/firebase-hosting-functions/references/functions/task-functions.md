@@ -92,7 +92,6 @@ exports.enqueuebackuptasks = onRequest(async (_request, response) => {
 });
 ```
 - The sample code tries to spread out execution of tasks by associating a delay of Nth minutes for the Nth task. This translates to triggering \~ 1 task/minute. Note that you can also use `scheduleTime` (Node.js) or `schedule_time` (Python) if you want Cloud Tasks to trigger a task at a specific time.
-
 - The sample code sets the maximum amount of time Cloud Tasks will wait for a task to complete. Cloud Tasks will retry the task following the retry configuration of the queue or until this deadline is reached. In the sample, the queue is configured to retry the task up to 5 times, but the task is automatically cancelled if the whole process (including retry attempts) takes more than 5 minutes.
 
 ## Options / Props
@@ -143,6 +142,7 @@ gcloud functions add-iam-policy-binding "${FUNCTION_NAME}" \
 - The text names `rateLimits.maxConcurrentDispatch`; the option in the code is `maxConcurrentDispatches`.
 - The sample code enqueuing function is a public `onRequest` handler. Protect it (for example with IAM or your own authorization check) before production use.
 - Task queue functions can have a timeout of up to 30 minutes.
+- Adapted: the broken line continuations in the `curl` command are fixed, and shell variables in the `gcloud` commands are quoted.
 - Source: https://firebase.google.com/docs/functions/task-functions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

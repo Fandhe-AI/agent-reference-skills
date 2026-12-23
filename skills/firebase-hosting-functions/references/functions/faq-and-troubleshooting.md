@@ -15,17 +15,12 @@ Adapted (not in the official docs): version `20` is changed to `22`.
 ```
 ### Upgrade to a supported Node.js version
 1. Make sure you're on the [pay-as-you-go Blaze pricing plan](https://console.firebase.google.com/project/_/overview?purchaseBillingPlan=metered).
-
 2. Make sure you are using the latest version of the Firebase CLI.
-
 3. [Update the `engines` field](https://firebase.google.com/docs/functions/manage-functions#set-node.js) in your functions' `package.json`.
-
 4. Optionally, test your changes using the [Firebase Local Emulator Suite](https://firebase.google.com/docs/emulator-suite).
-
 5. Redeploy all functions.
 ### Check which runtime a function uses
 1. In the Firebase console, go to the **Hosting \& Serverless** \> [**Functions** dashboard](https://console.firebase.google.com/project/_/functions/list)
-
 2. Select a function, and then check the function's language under **Additional details**.
 ### Pricing
 > [!CAUTION]
@@ -57,7 +52,7 @@ In the Firebase console, go to the **Settings** \> [**Usage and billing** dashbo
 
 ## Notes
 - The code sample is borrowed from the manage-functions page because this page has no code of its own.
-- Corrected: the official page still lists Node.js 20 (and 18) as usable versions. The runtime table bundled with `firebase-tools` 16.0.1 gives decommission dates of 2025-10-30 for Node.js 18 and 2026-10-30 for Node.js 20, after which the CLI refuses to deploy them; Node.js 22 and 24 are GA and 26 is beta (checked 2026-12-23). The CLI itself requires Node.js 22 or later.
+- Adapted: the borrowed `engines` sample uses `22` where the manage-functions page shows `20`. The runtime table bundled with `firebase-tools` 16.0.1 gives decommission dates of 2025-10-30 for Node.js 18 and 2026-10-30 for Node.js 20, after which the CLI refuses to deploy them; Node.js 22 and 24 are GA and 26 is beta (checked 2026-12-23). The CLI itself requires Node.js 22 or later.
 - Omitted: storage pricing for Firebase CLI 11.1.x and earlier, and the questions about Firebase Extensions.
 - Source: https://firebase.google.com/docs/functions/faq-and-troubleshooting (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

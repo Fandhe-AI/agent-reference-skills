@@ -28,7 +28,7 @@ exports.helloWorld = onRequest((request, response) => {
   response.send("Hello from Firebase!");
 });
 ```
-Use different log levels for different types of log in your function code. Structured data can be attached to a log as the last argument. Here is an example of how a function can use each log type:
+Use different log levels for different types of log in your function code. Structured data can be attached to a log as the last argument.
 
 Attach an error object as the second argument, for example `error("Unable to read quote from Firestore, sending default instead", err)`; use `debug()`, `warn()`, and `info()` the same way with a structured object.
 
@@ -71,15 +71,10 @@ firebase help functions:log
 ## Options / Props
 ### Logger severity
 - `logger.log()` commands have the **INFO** log level.
-
 - `logger.info()` commands have the **INFO** log level.
-
 - `logger.warn()` commands have the **WARNING** log level.
-
 - `logger.error()` commands have the **ERROR** log level.
-
 - `logger.debug()` commands have the **DEBUG** log level.
-
 - Internal system messages have the **DEBUG** log level.
 ### `console` severity
 - `console.log()` commands have the **INFO** log level.
@@ -103,13 +98,13 @@ The execution ID uniquely identifies all logs associated with a single request h
 To disable logging execution ID in your log entries, set the [environment variable](./config-env.md) `LOG_EXECUTION_ID` to false in your dotenv file.
 
 1. Expand the log entry from your function. The execution ID is located within the structured log data, nested under labels as `labels.execution_id`.
-
 2. Click the value of the `execution_id` and select "Show matching entries" from the drop-down menu to see all other logs associated with that same function execution.
 
 ## Notes
 - The official page says `console.warn()` has the ERROR level; `firebase-functions/logger/compat` in 7.4.1 maps `console.warn` to `WARNING`.
 - Cloud Logging is billed beyond the no-cost quota.
 - Do not log secrets, tokens, or personal data.
+- Omitted: the sample that uses each log type.
 - Source: https://firebase.google.com/docs/functions/writing-and-viewing-logs (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

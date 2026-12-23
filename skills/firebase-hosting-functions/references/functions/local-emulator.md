@@ -104,6 +104,7 @@ Note that emulator output simulates deployment of functions by default in a spec
 - Corrected: the official page calls `admin.auth()`; the `firebase-admin` 14.7.0 root entry point has no `auth` export, so use `getAuth()` from `firebase-admin/auth`.
 - Omitted: the `.runtimeconfig.json` steps, which apply to `functions.config()` (removed in `firebase-functions` 7.0.0), and the namespaced web API.
 - Emulated triggers default to `us-central1`, which may differ from your production region.
+- Adapted: the `helloWorld` emulator URL uses `http` instead of `https`.
 - Source: https://firebase.google.com/docs/functions/local-emulator (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
