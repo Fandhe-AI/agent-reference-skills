@@ -81,7 +81,9 @@ Control which plugins Claude Code installs and allows across an organization thr
 - Changelog 2.1.325: plugins of a remote marketplace that managed settings declare, enable and list in `prependPlugins` or `appendPlugins` count as the organization's; `pluginDigests` is deprecated and ignored.
 - Changelog 2.1.321: managed `extraKnownMarketplaces`: a declared name can't be added from another source, an entry from elsewhere is hidden, and plugins the declared marketplace lists are reinstalled from it. Take-overs from an undeclared source set saved data aside for `cleanupPeriodDays`, and options and secrets until `claude plugin restore-set-aside`. The official page of 2026-11-14 does not describe these.
 - Changelog 2.1.323: a managed `strictPluginOnlyCustomization` lock on agents and skills now takes effect in sessions that were already running. Load errors of plugins enabled by managed settings appear in `init.plugin_errors` in SDK and Desktop sessions.
+- Changelog 2.1.352: a `pluginRedirects` managed setting lets organizations move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options. The official pages fetched on 2026-12-23 don't document it, including its shape. 2.1.353 fixed a plugin's settings, secrets and data being deleted before `pluginRedirects` could move it, when its old marketplace stopped listing it and `forceRemoveDeletedPlugins` was on.
 - Source: https://code.claude.com/docs/en/plugins/org.md (retrieved 2026-11-14)
+- Source: https://code.claude.com/docs/en/plugins/org.md and https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (2.1.352, 2.1.353, retrieved 2026-12-23; only the items above that changed were re-checked, so last verified is unchanged)
 - Source: https://code.claude.com/docs/en/changelog.md (2.1.321, 2.1.323, 2.1.325, retrieved 2026-11-14)
 
 ## Related
