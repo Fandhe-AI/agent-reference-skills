@@ -4,7 +4,7 @@ source: https://opencode.ai/docs/console/api/usage-export/
 
 # Usage export API
 
-`GET https://opencode.ai/console/api/v2/usage/export` returns a workspace's usage as CSV, with one row per UTC day, member or service account, provider, and model. It's the same file the **Export usage** button downloads from **Activity › Usage**.
+`GET https://opencode.ai/console/api/v2/usage/export` returns a workspace's usage as CSV, with one row per UTC day, member or service account, provider, and model. To download usage for a single person instead, open their [member page](../workspace/members.md#member-details) in the Console and click **Export usage**.
 
 ```bash
 curl --fail-with-body "https://opencode.ai/console/api/v2/usage/export?range=30d" \
@@ -22,10 +22,10 @@ Send an [API key](https://opencode.ai/docs/console/api/#api-keys) as a bearer to
 Authorization: Bearer oc_sk_...
 ```
 
-The key needs **Usage › Read**. Keys with **All** or **Read only** have it. A restricted key needs:
+The key needs **Usage › Read**. Keys with **Full access** or **Read only** have it. A **Custom** key needs:
 
 ```text
-Permissions: Restricted
+Permissions: Custom
 Usage:       Read
 ```
 
@@ -108,7 +108,7 @@ day,user_type,user_id,user_name,provider,model,requests,input_tokens,output_toke
 
 ## Notes
 
-- Source: https://opencode.ai/docs/console/api/usage-export/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/console/api/usage-export/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
 
 ## Related

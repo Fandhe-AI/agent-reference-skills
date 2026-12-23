@@ -121,7 +121,8 @@ Every result comes back in OpenAI's Images format, whichever provider ran it, wi
 }
 ```
 
-- Image batches generate from a prompt only. Image edits (`image`, `images`, `mask`), `partial_images`, and `response_format: "url"` return `400`. Use the [Inference API](https://opencode.ai/docs/console/api/inference/#endpoints) for those.
+- Image batches generate from a prompt only. Image edits (`image`, `images`, `mask`) and `partial_images` return `400`. Generate and edit images outside a batch with the [Images API](./images.md).
+- `response_format: "url"` returns `400` in a batch. The [Images API](./images.md) also returns base64, so leave it out there too.
 - Gemini models make one image per request: send `n: 1`, or leave it out, and add a request for each image. `size` sets the aspect ratio and resolution (`1024x1024` is 1:1 at 1K, `1536x1024` is 3:2 at 2K), and OpenAI-only fields such as `quality` and `background` return `400`.
 - A request that returns no image, such as one Gemini blocks for safety, has an `error` row and isn't charged.
 - Images as input work in text batches: send them in `/v1/messages`, `/v1/chat/completions`, or `/v1/responses` requests as you would on their own.
@@ -235,6 +236,10 @@ There are no webhooks, so poll to learn when a batch ends.
 
 ### List batches
 
+In the [Console](https://opencode.ai/console), open **Logs › Batches** to search batches or filter by status and provider. Owners and admins see all batches in the workspace. Members see only their own.
+
+Open a batch and choose **Cancel batch** while it's running or **Download results** when they're ready. Choose **View request logs** to open **Logs › Requests** filtered to that batch.
+
 `GET /inference/v1/batches` returns the workspace's batches, newest first, without their results.
 
 ```bash
@@ -283,7 +288,7 @@ Batches run on OpenCode's paid [models](https://opencode.ai/docs/console/models/
 | GPT | 50% of the model's price. |
 | Gemini | 50% of the model's price. Some keep cached input at full price, per their models.dev entry. |
 | Grok 4.5–4.7 | 80% of the model's price. |
-| Image models | 50% of the model's price, on Nano Banana 2.1 and GPT Image 2.5 Sunburst. |
+| Image models | 50% of the model's price, on Nano Banana 3, Nano Banana 2.1, and GPT Image 2.5 Sunburst. |
 
 - Reasoning tokens count as output.
 - A model without a batch price returns `400` saying it has no batch price.
@@ -301,7 +306,7 @@ The hold is an estimate: when the batch ends, each result is charged at its actu
 - [Budgets](https://opencode.ai/docs/console/budgets/) must have room for the estimate when you submit.
 - When the batch ends, the hold is released and each result is charged at its actual usage.
 
-Each charged result appears in **Activity › Logs** with the request ID `<batch id>/<custom_id>`, such as `batch_01KBX9Q8H6T2M4N7P3R5S8V0WZ/greeting`. Filter Logs by batch to see one batch's results together.
+Each charged result appears in **Logs › Requests** with the request ID `<batch id>/<custom_id>`, such as `batch_01KBX9Q8H6T2M4N7P3R5S8V0WZ/greeting`.
 
 ### Limits
 
@@ -354,7 +359,8 @@ Errors return `{ "error": { "code", "message" } }`, and the message names the fi
 
 ## Notes
 
-- Source: https://opencode.ai/docs/console/api/batches/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/console/api/batches/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
+- The statement that the Images API "also returns base64" is verbatim, but the [Images API](./images.md#minimax-images) documents `response_format: "url"` as the default for `minimax-h3-image`. Batches still refuse `"url"`.
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
 - The request formats are the vendors' own Batch / Messages APIs; vendor batch details are covered by openai-api-core and anthropic-api-core.
 
@@ -362,4 +368,5 @@ Errors return `{ "error": { "code", "message" } }`, and the message names the fi
 
 - [API Overview](./overview.md)
 - [Inference API](./inference.md)
+- [Images API](./images.md)
 - [Model pricing and privacy](../console/models-pricing.md)
