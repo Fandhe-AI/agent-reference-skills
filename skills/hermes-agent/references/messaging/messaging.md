@@ -298,7 +298,6 @@ The task runs `wscript.exe` on a generated `.vbs` launcher under `%USERPROFILE%\
 ### v1.0.8 additions
 
 - `/platforms list|pause <name>|resume <name>`; missing platform dependencies install in the background at startup while other platforms connect.
-- Folded command forms need their own allow entry: `goal-add`, `model-runtime`, `status-egress`, `help-pages`.
 - `hermes gateway install` tries `loginctl enable-linger` without sudo first.
 
 ## Related

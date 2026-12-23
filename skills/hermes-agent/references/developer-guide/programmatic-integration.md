@@ -136,7 +136,6 @@ const gw = new GatewayClient({
 ### v1.0.8 additions
 
 - The gateway now serves part of the JSON-RPC method set itself and the rest through older handlers (see the official method lists).
-- `session.interrupt` with `hold_queue: true` keeps queued input (`queue_held: true` in snapshots) until `prompt.resume_queue`.
 
 ## Related
 

@@ -114,7 +114,6 @@ hermes logs gui -f
 - Register the URL in **Settings → Providers** plus **Settings → Machines → Web access → My own URL**, or with `hermes auth add nous` and `hermes webapp register --public-url https://<your-hostname>`.
 - The Webapp listener also serves the host terminal to the same callers it already authorizes.
 - New UI: suggested next prompt (Tab / → to accept, never sent for you), mark chat as read/unread, Markdown report export, interactive HTML preview (isolated frame; external scripts, API requests, pop-ups and form submissions blocked), **Window…** capture attached to a prompt (Linux needs X11 or XWayland, `xprop`, `xwininfo`), Pinned split resizing, project reordering.
-- Local `.html` previews load only files in their own folder and subfolders; credential files such as `.env` or SSH keys are refused.
 - While disconnected, drafts and attachments are kept and nothing is sent automatically.
 
 ## Related

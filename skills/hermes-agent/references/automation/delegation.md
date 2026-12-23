@@ -114,7 +114,6 @@ delegation:
 ### v1.0.8 additions
 
 - Named routes can set `instructions` (added to each child's system prompt) and `toolsets` (can only remove tools); if the route's provider has no sign-in, only its configured backups are tried.
-- `delegate_task` adds `stop` for one child and `continue` for a follow-up to a finished child.
 - `delegation.inherit_mcp_toolsets` (default `true`), `delegation.subagent_auto_approve` (default `false`; leave off for untrusted tasks), `delegation.max_summary_chars` (default 24,000; `0` removes the static cap).
 - A failed child wakes an unattended parent at most three times in a row.
 

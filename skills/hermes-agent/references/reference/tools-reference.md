@@ -60,7 +60,7 @@ Migration (v0.22 -> v0.23): the per-action browser tools listed in v0.22 (`brows
 
 - A2A tools: `a2a_discover`, `a2a_list`, `a2a_history`, `a2a_call`, `a2a_orchestrate` (send only what you intend to share with the peers).
 - `manage_connections` covers hosted connector accounts and plain MCP servers.
-- `delegate_task` actions: `spawn` (default), `list`, `steer`, `stop`, `continue`; `kanban_schedule` parks a task until a deadline or unblock.
+- `kanban_schedule` parks a task until a deadline or unblock.
 - `mobile_device` toolset (Hermes Mobile plugin): paired-phone tools for calendar, reminders, health, location, contacts and alarms; every agent starts with no device access and each capability is granted per agent. Requests are asynchronous and expire after five minutes.
 - `setup_beat` (desktop onboarding only). `video_generate` also accepts an end frame, camera motion and reference images / video / audio on models that support them.
 

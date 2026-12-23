@@ -113,7 +113,6 @@ distribution_owned:   # optional
 ### v1.0.8 additions
 
 - `hermes profile create` flags: `--clone-channels` (also copies bot tokens; refused while a running multiplexed gateway serves the source), `--sync-imports`, `--isolated-auth`, `--no-credentials` (not combinable with `--clone*`).
-- Default export path is under `~/.hermes/profile-exports/`, never the current directory.
 
 ## Related
 
