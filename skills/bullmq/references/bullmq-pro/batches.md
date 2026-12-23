@@ -82,7 +82,7 @@ From version 7.52.0:
 
 #### Batch concurrency
 
-To have only one batch per group processed at a time, set `group.concurrency` equal to `batch.size`; batches from different groups can still run in parallel across workers.
+`group.concurrency` limits the number of jobs of a group that are processed at the same time, not the number of batches. When it equals `batch.size`, one full batch uses all the slots of its group, so no second batch of that group starts until the first completes. A batch with fewer jobs leaves slots free, so a second batch of the same group can start; do not rely on this setting for mutual exclusion. Batches from different groups can still run in parallel across workers.
 
 ```typescript
 const batchSize = 10;
@@ -141,6 +141,7 @@ worker.on('completed', async (job) => {
   - 動的レート制限
   - 手動ジョブ処理
   - 動的ジョブ遅延
+- Corrected from the official docs: the page says that `group.concurrency` equal to `batch.size` ensures one batch per group at a time. Its own reasoning covers full batches only, the same page says that batches can have fewer jobs than `size`, and the [groups concurrency page](https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/bullmq-pro/groups/concurrency.md) defines the limit as a number of jobs per group.
 - Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/bullmq-pro/batches.md (tag v6.9.1, fetched 2026-12-23).
 
 ## Related
