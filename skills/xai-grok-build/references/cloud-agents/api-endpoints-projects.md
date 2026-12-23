@@ -8,6 +8,36 @@ Beta endpoints to create, read, update, and archive Projects. A Project's coordi
 
 ## Signature / Usage
 
+A first request from this page (all operations are under Options / Props):
+
+```bash
+curl --request POST \
+  --url https://api.cursor.com/v1/projects \
+  -u YOUR_API_KEY: \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "prompt": {
+      "text": "Move checkout from the legacy payments client to the new one"
+    },
+    "name": "Payments migration",
+    "model": {
+      "id": "composer-2"
+    },
+    "repos": [
+      {
+        "url": "https://github.com/your-org/your-repo",
+        "startingRef": "main"
+      }
+    ],
+    "appearance": {
+      "icon": "rocket",
+      "color": "blue"
+    }
+  }'
+```
+
+## Options / Props
+
 ### Projects
 
 [Projects](../agents-window/projects.md) take on larger bodies of work: a coordinator agent plans the work and delegates it to other agents. Use these endpoints to create Projects, join a teammate's Project, read the Projects you own or have joined, list the agents your coordinator started, choose who can join the Projects you own, invite teammates or revoke their invites, and update or archive them. A service account can also create a Project of its own; see [Service Account Projects](#service-account-projects).
@@ -716,8 +746,6 @@ curl --request DELETE \
   "status": "revoked"
 }
 ```
-
-## Options / Props
 
 ### Project chats
 

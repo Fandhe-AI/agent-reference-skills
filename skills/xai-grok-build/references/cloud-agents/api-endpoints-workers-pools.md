@@ -8,66 +8,15 @@ Endpoints to monitor Self-Hosted Machines workers, register durable pools, and r
 
 ## Signature / Usage
 
-### Worker tokens
-
-#### Create a user-scoped worker token
-
-**POST /v1/sub-tokens**
-
-Create a one-hour user-scoped token for a worker to run as an active team member.
-
-Requires an agent-scoped team service account API key. User-scoped tokens can't mint other user-scoped tokens.
-
-> [!NOTE]
->
-> The returned token expires after 1 hour and cannot refresh itself. Mint a new token with the service account API key when you need to refresh a running worker.
-
-##### Request body
-
-Specify exactly one of the following to identify the target user:
-
-`forUserEmail` string (optional) — Active team member email. Case-insensitive.
-
-`forUserId` integer (optional) — Active team member's numeric Grok Build user ID.
-
-By email:
+A first request from this page (all operations are under Options / Props):
 
 ```bash
-curl --request POST \
-  --url https://api.cursor.com/v1/sub-tokens \
-  --header "Authorization: Bearer $CURSOR_SERVICE_ACCOUNT_API_KEY" \
-  --header "Content-Type: application/json" \
-  --data '{
-    "forUserEmail": "alice@company.com"
-  }'
-```
-
-By user ID:
-
-```bash
-curl --request POST \
-  --url https://api.cursor.com/v1/sub-tokens \
-  --header "Authorization: Bearer $CURSOR_SERVICE_ACCOUNT_API_KEY" \
-  --header "Content-Type: application/json" \
-  --data '{
-    "forUserId": 42
-  }'
-```
-
-**Response:**
-
-```json
-{
-  "accessToken": "eyJ...",
-  "expiresAt": "2026-04-24T19:00:00.000Z",
-  "userId": 42,
-  "teamId": 456
-}
+curl --request GET \
+  --url "https://api.cursor.com/v0/private-workers?status=idle&scope=team_pool&limit=50" \
+  -u "$CURSOR_API_KEY:"
 ```
 
 ## Options / Props
-
-### Workers and pools
 
 Monitor worker utilization and build autoscaling for your pools. Durable pools stay registered after the last worker disconnects, so you can scale to zero and bring capacity back when [pending requests](#list-pending-pool-requests) appear.
 
@@ -75,13 +24,13 @@ The endpoint paths keep the older `private-workers` name; they refer to the same
 
 Authenticate with an API key via Basic auth or Bearer token. The pool controller endpoints (pending requests, claims, and session tokens) require a team service account API key with the `agent` scope. The other endpoints also accept a user API key.
 
-#### List workers
+### List workers
 
 **GET /v0/private-workers**
 
 List pool workers for the authenticated service account's team, newest first.
 
-##### Query parameters
+#### Query parameters
 
 `status` string (optional, default: \`all\`) — Filter by worker status. One of all, in\_use, or idle.
 
@@ -91,7 +40,7 @@ List pool workers for the authenticated service account's team, newest first.
 
 `pageToken` string (optional) — Pagination cursor. Pass the nextPageToken from the previous response.
 
-##### Response fields
+#### Response fields
 
 `workers` array — Connected workers. Each entry includes:
 
@@ -140,7 +89,7 @@ curl --request GET \
 }
 ```
 
-#### Get worker summary
+### Get worker summary
 
 **GET /v0/private-workers/summary**
 
@@ -165,11 +114,11 @@ if (team && team.totalConnected > 0) {
 }
 ```
 
-#### Get worker by ID
+### Get worker by ID
 
 Retrieve a single pool worker by its ID.
 
-##### Path parameters
+#### Path parameters
 
 `id` string — Unique identifier for the worker (for example, pw\_123).
 
@@ -179,7 +128,7 @@ curl --request GET \
   -u "$CURSOR_API_KEY:"
 ```
 
-#### List workers by ID
+### List workers by ID
 
 **GET /v0/private-workers?workerIds=**
 
@@ -189,13 +138,13 @@ This endpoint accepts personal user API keys as well as team service account key
 
 The call answers in full or fails; it never returns part of the answer. A `503` means the lookup is temporarily unavailable. Try again later, and don't treat the requested workers as gone.
 
-##### Query parameters
+#### Query parameters
 
 `workerIds` string (required) — Comma-separated worker IDs. A repeated workerIds key adds more IDs. Send 1 to 100 IDs, each at most 64 characters. Duplicates are collapsed, and a blank entry returns 400.
 
 `workerIds` can't be combined with `status`, `scope`, `limit`, or `pageToken`. That returns `400`.
 
-##### Response fields
+#### Response fields
 
 `workers` array — Workers found, in request order. Each entry has the same fields as List Workers.
 
@@ -205,7 +154,7 @@ The call answers in full or fails; it never returns part of the answer. A `503` 
 
 Every distinct requested ID appears exactly once, in either `workers` or `notFoundWorkerIds`.
 
-##### Rate limits
+#### Rate limits
 
 Each call counts once, whatever the number of IDs, against its own limit of **120 requests per minute** and **7,200 requests per hour**. Over the limit, it returns `429` with a `Retry-After` header.
 
@@ -240,7 +189,7 @@ curl --request GET \
 }
 ```
 
-#### List pools
+### List pools
 
 **GET /v0/private-workers/pools**
 
@@ -248,7 +197,7 @@ List durable pools for the authenticated service account's team. Pools remain re
 
 A [restricted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#pool-access) appears only for callers on its list, team admins, and service account API keys with the `agent` scope.
 
-##### Query parameters
+#### Query parameters
 
 `scope` string (optional) — Filter by pool list scope. One of all, team\_pool, or personal.
 
@@ -256,7 +205,7 @@ A [restricted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-h
 
 `pool` string (optional, repeatable) — Return only the pools with this name. Repeat the parameter to name up to 100 pools. Names are exact and case-sensitive. A name that doesn't exist, or that belongs to a pool the caller can't see, is left out, so the answer can be 200 with an empty pools array. More than 100 names returns 400 with \{ "error": "One list names at most 100 pools" }. An empty name returns 400 with \{ "error": "pool must be a pool name" }.
 
-##### Response fields
+#### Response fields
 
 `pools` array — Registered pools. Each entry includes:
 
@@ -320,7 +269,7 @@ curl --request GET \
   -u "$CURSOR_API_KEY:"
 ```
 
-#### Register a pool
+### Register a pool
 
 **POST /v0/private-workers/pools**
 
@@ -328,7 +277,7 @@ Register a durable pool without starting a worker. Use this to make a pool selec
 
 A team pool takes a service account API key with **Run Cloud Agents**, or a team admin's user API key. A service account key without **Run Cloud Agents** returns `403`, and one limited to specific repositories can register only pools for those repositories. The body takes no access fields: `mode` and `entries` are ignored. A new team pool follows the team's default [access setting](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#pool-access). To choose who can use it before its workers start, see [Create a pool and set who can use it](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#create-a-pool-and-set-who-can-use-it).
 
-##### Request body
+#### Request body
 
 `scope` string (required) — Pool ownership scope. One of user or team.
 
@@ -342,7 +291,7 @@ Repository metadata when the pool is tied to a repo. Provide both together, or o
 
 `workerReadyTimeoutSeconds` integer (optional, default: 0) — Seconds a claimed request waits for an offline worker from this pool to reconnect before the claim expires and the request returns to the queue. Set this when machines hibernate between turns and can be revived. With 0, follow-ups for an offline worker reacquire from the pool immediately. Must be a non-negative integer.
 
-##### Response fields
+#### Response fields
 
 `registered` boolean — Whether the pool was registered.
 
@@ -368,7 +317,7 @@ curl --request POST \
 }
 ```
 
-#### Deregister a pool
+### Deregister a pool
 
 **DELETE /v0/private-workers/pools**
 
@@ -378,7 +327,7 @@ A team pool takes a service account API key with **Run Cloud Agents**, or a team
 
 Deleting a team pool keeps its access setting and its [access list](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#pool-access). A pool registered again under the same name has both back, so close the pool before you delete it. See [Retire a pool](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#retire-a-pool).
 
-##### Query parameters
+#### Query parameters
 
 `scope` string (required) — Pool ownership scope. One of user or team.
 
@@ -388,7 +337,7 @@ Deleting a team pool keeps its access setting and its [access list](https://docs
 
 `repo_name` string (optional) — Repository name when deregistering a repo-scoped pool record. Provide repo\_owner and repo\_name together, or omit both for an any-repo pool.
 
-##### Response fields
+#### Response fields
 
 `deregistered` boolean — Whether a pool was deregistered. false when no registered pool matches the name and repository.
 
@@ -406,7 +355,7 @@ curl --request DELETE \
 }
 ```
 
-#### List pending pool requests
+### List pending pool requests
 
 **GET /v0/private-workers/pending-requests**
 
@@ -418,7 +367,7 @@ This endpoint requires a service account API key. It returns requests for the ke
 
 The response includes a `streamCursor`. Pass it to [Watch Pending Pool Requests](#watch-pending-pool-requests) to follow queue changes in real time after this snapshot.
 
-##### Query parameters
+#### Query parameters
 
 `limit` number (optional) — Number of pending requests to return. Default: 50, Max: 100.
 
@@ -428,7 +377,7 @@ The response includes a `streamCursor`. Pass it to [Watch Pending Pool Requests]
 
 `pool` string (optional) — Filter by pool name. Exact, case-sensitive match against the request's pool label. Omit to list requests for every pool on the team.
 
-##### Response fields
+#### Response fields
 
 `requests` array — Pending requests. Each entry includes:
 
@@ -480,7 +429,7 @@ curl --request GET \
 
 `repoUrl` omits embedded credentials when the original repository URL includes userinfo.
 
-#### Watch pending pool requests
+### Watch pending pool requests
 
 **GET /v0/private-workers/pending-requests/stream**
 
@@ -488,7 +437,7 @@ Stream pending-request lifecycle events over Server-Sent Events (SSE) so control
 
 This endpoint requires a service account API key. Controllers list-then-watch: call [List Pending Pool Requests](#list-pending-pool-requests) to build your view of the queue, keep the response's `streamCursor`, then open the watch from that exact position. Use the same `repository` and `pool` filters for the list and the watch; cursors are bound to the filters that issued them.
 
-##### Query parameters
+#### Query parameters
 
 `cursor` string (required) — The streamCursor from a list response, or the SSE id: of the last event you processed. On reconnect, a native EventSource resends that id as the Last-Event-ID header, which takes precedence over the query parameter.
 
@@ -496,7 +445,7 @@ This endpoint requires a service account API key. Controllers list-then-watch: c
 
 `pool` string (optional) — Watch only events for this pool. Exact, case-sensitive match against the request's pool label. Must match the filter used by the list that issued the cursor. Omit to watch every pool on the team.
 
-##### Events
+#### Events
 
 The watch replays the retained transitions after the cursor, then follows live. Every event's SSE `id:` is the cursor to resume from if the connection drops.
 
@@ -506,11 +455,11 @@ The watch replays the retained transitions after the cursor, then follows live. 
 - `expired` *event*: The request left the queue without being claimed. Payload: `{ id }`.
 - `heartbeat` *event*: Grok Build checkpoint with no state change, sent about every 20 seconds on a quiet stream. Payload: `{}`. Heartbeats advance an idle watch's resume position but do not extend the cursor's lifetime.
 
-##### Grok Build lifetime
+#### Grok Build lifetime
 
 Every cursor in a watch chain expires **five minutes after the list that issued it**. Heartbeats and reconnects do not extend it. When the cursor expires, or the retained event window no longer covers it, the endpoint returns HTTP `410 Gone` with `{"code": "cursor_expired"}`: re-list and watch from the fresh `streamCursor`. This is routine, not an error path. Re-list proactively on a five-minute timer with jitter instead of riding the `410`, so a fleet of controllers does not synchronize its list calls.
 
-##### Delivery guarantees
+#### Delivery guarantees
 
 Delivery is best-effort, and the list is the source of truth. Events are published after each transition commits, with retries, but a rare failure can drop one, and a dropped event is never redelivered. Between re-lists, treat events as low-latency hints: apply them idempotently (upsert `created` and `claimed_offline` requests, remove `claimed` and `expired` requests by `id`) and let the next list correct any drift. A `claimed` event for a request you never saw is a no-op. Claims stay atomic server-side regardless of your local view.
 
@@ -548,7 +497,7 @@ data: {"id":"bc-00000000-0000-0000-0000-000000000002"}
 3. On disconnect, reconnect with the latest event id as `?cursor=`, or rely on a native `EventSource`, which resends it as `Last-Event-ID` automatically.
 4. On HTTP `410 Gone`, go back to step 1 and re-list.
 
-#### Claim a pending request
+### Claim a pending request
 
 **POST /v0/private-workers/claim**
 
@@ -558,7 +507,7 @@ A second claim while a live claim exists is rejected. [Release A Claim](#release
 
 This endpoint requires a service account API key.
 
-##### Request body
+#### Request body
 
 `id` string (required) — Pending request id. Same value as id from List Pending Pool Requests.
 
@@ -572,7 +521,7 @@ This endpoint requires a service account API key.
 
 `identityToken.nonce` string (optional) — Value echoed into the JWT nonce claim. Printable ASCII, up to 512 characters. Send a fresh value with each claim.
 
-##### Response fields
+#### Response fields
 
 `id`, `workerId` string
 
@@ -643,7 +592,12 @@ curl --request POST \
 
 Start the worker with the token instead of the key:
 
+Adapted (not in the official docs): `install -d -m 700 /run/cursor` creates the token directory if it is missing, and `umask 077` and `install -m 600 /dev/null` make the token file readable only by its owner (also when the file already exists) before the token is written.
+
 ```bash
+umask 077
+install -d -m 700 /run/cursor
+install -m 600 /dev/null /run/cursor/token
 printf '%s' "$TOKEN" > /run/cursor/token
 export CURSOR_AGENT_WORKER_ID="pw_123"
 cursor-agent worker --pool gpu --worker-dir /workspace --auth-token-file /run/cursor/token start
@@ -683,7 +637,7 @@ When the request sends `identityToken` and Grok Build can't issue the token, not
 
 HTTP `409` returns no token, and nothing is signed. Grok Build returns it when another agent holds `workerId`, or when an earlier try of this claim committed but its response never arrived. After a lost response, [release the claim](#release-a-claim), then claim again.
 
-#### Create a session token
+### Create a session token
 
 **POST /v0/private-workers/tokens**
 
@@ -693,7 +647,7 @@ The token serves only this claim. It stops working when the claim is released, o
 
 This endpoint requires an agent-scoped service account API key from the team that holds the claim. A repository-scoped key can mint tokens only for agents on repositories in its scope.
 
-##### Request body
+#### Request body
 
 `id` string (required) — Agent id the claim is for. Same value as id on Claim A Pending Request.
 
@@ -723,7 +677,7 @@ curl --request POST \
 
 HTTP `404` means your team holds no claim binding that worker to that agent.
 
-#### Release a claim
+### Release a claim
 
 Release the claim that binds an agent to its self-hosted worker so the worker can serve another agent.
 
@@ -737,7 +691,7 @@ A second [Claim A Pending Request](#claim-a-pending-request) while a live claim 
 
 This endpoint requires a service account API key.
 
-##### Path parameters
+#### Path parameters
 
 `id` string — Pending request / agent id. Same value as id on Claim A Pending Request. No request body.
 
@@ -766,7 +720,7 @@ HTTP `400` means a turn is using the worker. Nothing changed. Retry after the tu
 
 HTTP `404` means there is no live claim: already released, expired, or adopted. Do not retry a 404.
 
-#### Fail a claim
+### Fail a claim
 
 Report that you can't start the worker you claimed for an agent, for example because your infrastructure is out of quota or is missing a permission. Instead of waiting for a worker that won't connect, the agent's turn ends with your reason as its error the next time it checks for the worker.
 
@@ -780,15 +734,15 @@ If the claimed worker connects, or the claim ends, before the turn picks up your
 
 This endpoint requires an agent-scoped service account API key from the team that holds the claim. A repository-scoped key can fail claims only for agents on repositories in its scope.
 
-##### Path parameters
+#### Path parameters
 
 `id` string — Agent id the claim is for. Same value as id on Claim A Pending Request.
 
-##### Request body
+#### Request body
 
 `message` string (required) — Plain-text reason shown to the agent's user. Grok Build removes control characters other than newlines and tabs and trims surrounding whitespace. The result must be 1 to 500 characters. Other body fields are rejected.
 
-##### Response fields
+#### Response fields
 
 `id`, `workerId` string
 

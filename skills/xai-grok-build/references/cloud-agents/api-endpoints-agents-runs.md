@@ -8,6 +8,54 @@ Cloud Agents API v1 (public beta) endpoints to create and manage a durable agent
 
 ## Signature / Usage
 
+A first request from this page (all operations are under Options / Props):
+
+```bash
+curl --request POST \
+  --url https://api.cursor.com/v1/agents \
+  -u YOUR_API_KEY: \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "prompt": {
+      "text": "Add a README with setup instructions"
+    },
+    "model": {
+      "id": "composer-2",
+      "params": [
+        { "id": "fast", "value": "true" }
+      ]
+    },
+    "repos": [
+      {
+        "url": "https://github.com/your-org/your-repo",
+        "startingRef": "main"
+      }
+    ],
+    "mcpServers": [
+      {
+        "name": "linear",
+        "type": "http",
+        "url": "https://mcp.linear.app/sse",
+        "headers": {
+          "Authorization": "Bearer YOUR_LINEAR_API_KEY"
+        }
+      },
+      {
+        "name": "github",
+        "type": "stdio",
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-github"],
+        "env": {
+          "GITHUB_TOKEN": "YOUR_GITHUB_TOKEN"
+        }
+      }
+    ],
+    "autoCreatePR": true
+  }'
+```
+
+## Options / Props
+
 ### Create an agent
 
 **POST /v1/agents**
@@ -803,6 +851,7 @@ curl --request GET \
 
 ## Notes
 
+- Source inconsistency: the agent status table describes `ARCHIVED` as "Terminal; claims end and workspace state can be deleted", while the Archive agent endpoint says archived agents "remain readable but cannot accept new runs until unarchived" and offers Unarchive for "reversible \"soft delete\" flows" (see the archive / unarchive endpoints in the artifacts and lifecycle page). Both are reproduced as written; the source does not say whether an agent that expired, or whose workspace state was deleted, can be unarchived, so do not treat `ARCHIVED` as permanent without checking Unarchive.
 - This is the Grok Build Cloud Agents API, distinct from the Claude Agent SDK / Managed Agents (skills `anthropic-agent-sdk`, `anthropic-managed-agents`) and OpenAI Codex cloud tasks (`openai-codex`). The `mcpServers` field defines MCP servers for Grok Build agents only. Source text keeps `cursor.com` / `api.cursor.com` hosts verbatim.
 - List items include only identity fields; `nextCursor` is omitted (not `null`) when there are no more pages. `Get an agent` metadata: execution status lives on runs (`latestRunId`). `IDLE` agents' machines may be hibernated or snapshotted; the status table calls `ARCHIVED` terminal, but archived agents can be unarchived (see the Source inconsistency note above).
 - Source: https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints (retrieved 2026-12-23)

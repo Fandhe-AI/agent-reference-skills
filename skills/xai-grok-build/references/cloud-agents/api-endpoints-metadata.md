@@ -8,6 +8,16 @@ Endpoints that describe the caller and the choices available when creating an ag
 
 ## Signature / Usage
 
+A first request from this page (all operations are under Options / Props):
+
+```bash
+curl --request GET \
+  --url https://api.cursor.com/v1/me \
+  -u YOUR_API_KEY:
+```
+
+## Options / Props
+
 ### API key info
 
 **GET /v1/me**

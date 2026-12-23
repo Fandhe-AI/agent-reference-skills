@@ -8,6 +8,26 @@ Endpoints to script saved Cloud Agent environments (repositories plus `environme
 
 ## Signature / Usage
 
+A first request from this page (all operations are under Options / Props):
+
+```bash
+curl --request POST \
+  --url https://api.cursor.com/v1/environments \
+  -u YOUR_API_KEY: \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "owner": "team",
+    "name": "Web app",
+    "repos": [
+      { "url": "https://github.com/your-org/your-web-app" },
+      { "url": "https://github.com/your-org/your-api" }
+    ],
+    "environmentJson": "{\"install\": \"pnpm install\", \"start\": \"sudo service docker start\"}"
+  }'
+```
+
+## Options / Props
+
 Environments are the saved [Cloud Agent environments](https://docs.grok.com/build/agents-window/cloud-agent/setup) that agents run in: the repositories and `environment.json` configuration you manage in the [Cloud Agents dashboard](https://grok.com/dashboard/cloud-agents). Use these endpoints to script the same work.
 
 ### Create an environment

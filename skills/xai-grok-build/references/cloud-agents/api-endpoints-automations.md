@@ -8,6 +8,18 @@ Endpoints to list and get automations, change an automation's model, and mint on
 
 ## Signature / Usage
 
+A first request from this page (all operations are under Options / Props):
+
+```bash
+curl --request GET \
+  --url 'https://api.cursor.com/v1/automations?scope=team&teamId=456&limit=20' \
+  -u YOUR_API_KEY:
+```
+
+## Options / Props
+
+### Automations
+
 [Automations](https://docs.grok.com/build/agents-window/cloud-agent/automations) run Cloud Agents on a schedule or when something happens in a connected tool. These endpoints read the automations your API key can see and change an automation's model. Create, edit, and delete automations in the [Automations dashboard](https://cursor.com/automations). To start a run from your own code, call the automation's [webhook](https://docs.grok.com/build/agents-window/cloud-agent/automations#webhook-triggers).
 
 - **Use a user API key or a team API key with an automations permission.** A team API key, one that starts with `grok_`, needs **View automations** (`team.automations.read`) to list and get automations, and **Manage automations** (`team.automations.manage`) to change them. Neither includes the other, and **Run Cloud Agents** (`cloud-agents:*`) doesn't reach these endpoints. A team key missing the permission an endpoint needs gets `403 permission_required`. Other team service account API keys, and API keys created for an automation's webhook, get `403 key_not_supported`.
@@ -15,7 +27,7 @@ Endpoints to list and get automations, change an automation's model, and mint on
 - **You see what the dashboard shows you.** You see your own automations and your team's shared automations. A team admin also sees teammates' private automations, but only with the admin's own API key, not a user-scoped token. With that key, an admin can [change the model](#change-an-automations-model) on teammates' automations, but nothing else. A user-scoped token sees only the team it was created for. An automation you can't see returns `404 automation_not_found`.
 - **Cloud automations only.** Built-in automations, such as Security Reviewer, are listed with their `managedType` and can't be changed through the API. Project routines aren't listed.
 
-#### The automation object
+##### The automation object
 
 `id` string — Automation ID, a UUID.
 
@@ -50,7 +62,7 @@ Endpoints to list and get automations, change an automation's model, and mint on
 
 When the automation was created and last changed, in ISO 8601 format.
 
-#### Errors
+##### Errors
 
 Errors from these endpoints use the same body as the rest of this API, `{ "error": { "code": "...", "message": "..." } }`. Branch on `code`; the `message` wording can change. Any of the three endpoints can return:
 
@@ -63,13 +75,13 @@ Errors from these endpoints use the same body as the rest of this API, `{ "error
 
 Each endpoint below lists its own errors.
 
-### List automations
+#### List automations
 
 **GET /v1/automations**
 
 List the automations your API key can see, newest first: your personal automations, or one team's.
 
-#### Query parameters
+##### Query parameters
 
 `scope` string — personal for your personal automations, or team for one team's automations.
 
@@ -79,7 +91,7 @@ List the automations your API key can see, newest first: your personal automatio
 
 `cursor` string (optional) — Pagination cursor from nextCursor on the previous response. Send the same scope and teamId with each cursor.
 
-#### Response fields
+##### Response fields
 
 `items` array — Automation objects.
 
@@ -128,11 +140,11 @@ curl --request GET \
 }
 ```
 
-### Get an automation
+#### Get an automation
 
 Retrieve one [automation](#the-automation-object).
 
-#### Path parameters
+##### Path parameters
 
 `id` string — Automation ID, the UUID at the end of its dashboard URL.
 
@@ -146,7 +158,7 @@ curl --request GET \
 
 **Response:** an [automation object](#the-automation-object), as in [List Automations](#list-automations).
 
-### Change an automation's model
+#### Change an automation's model
 
 Set the model an automation runs with. Nothing else about the automation changes, including its schedule. The response is the updated [automation](#the-automation-object).
 
@@ -159,11 +171,11 @@ Who can change an automation's model:
 
 Built-in automations return `409 managed_automation`, and automations a config-as-code deploy owns return `409 deploy_managed`; change those in their spec instead.
 
-#### Path parameters
+##### Path parameters
 
 `id` string — Automation ID.
 
-#### Request body
+##### Request body
 
 `modelSelection` object — The model to use. The body takes no other fields.
 
@@ -186,6 +198,63 @@ curl --request PATCH \
 ```
 
 **Response:** the updated [automation object](#the-automation-object), with the new `modelSelection`.
+
+### Worker tokens
+
+#### Create a user-scoped worker token
+
+**POST /v1/sub-tokens**
+
+Create a one-hour user-scoped token for a worker to run as an active team member.
+
+Requires an agent-scoped team service account API key. User-scoped tokens can't mint other user-scoped tokens.
+
+> [!NOTE]
+>
+> The returned token expires after 1 hour and cannot refresh itself. Mint a new token with the service account API key when you need to refresh a running worker.
+
+##### Request body
+
+Specify exactly one of the following to identify the target user:
+
+`forUserEmail` string (optional) — Active team member email. Case-insensitive.
+
+`forUserId` integer (optional) — Active team member's numeric Grok Build user ID.
+
+By email:
+
+```bash
+curl --request POST \
+  --url https://api.cursor.com/v1/sub-tokens \
+  --header "Authorization: Bearer $CURSOR_SERVICE_ACCOUNT_API_KEY" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "forUserEmail": "alice@company.com"
+  }'
+```
+
+By user ID:
+
+```bash
+curl --request POST \
+  --url https://api.cursor.com/v1/sub-tokens \
+  --header "Authorization: Bearer $CURSOR_SERVICE_ACCOUNT_API_KEY" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "forUserId": 42
+  }'
+```
+
+**Response:**
+
+```json
+{
+  "accessToken": "eyJ...",
+  "expiresAt": "2026-04-24T19:00:00.000Z",
+  "userId": 42,
+  "teamId": 456
+}
+```
 
 ## Notes
 

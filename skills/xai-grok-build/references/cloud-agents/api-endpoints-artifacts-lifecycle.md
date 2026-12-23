@@ -8,6 +8,16 @@ Endpoints to list and download agent artifacts and to archive, unarchive, or per
 
 ## Signature / Usage
 
+A first request from this page (all operations are under Options / Props):
+
+```bash
+curl --request GET \
+  --url https://api.cursor.com/v1/agents/bc-00000000-0000-0000-0000-000000000001/artifacts \
+  -u YOUR_API_KEY:
+```
+
+## Options / Props
+
 ### Artifacts
 
 Artifacts are agent-scoped because the workspace persists across runs.
@@ -70,8 +80,6 @@ curl --request GET \
   "expiresAt": "2026-04-13T19:00:00.000Z"
 }
 ```
-
-## Options / Props
 
 ### Agent lifecycle
 
@@ -151,6 +159,7 @@ curl --request DELETE \
 
 ## Notes
 
+- Source inconsistency: the source says each artifact `path` "is relative to the workspace's `artifacts/` directory", but its List Artifacts response example and the Download `path` parameter description (for example, `artifacts/screenshot.png`; "Must be under artifacts/") include the `artifacts/` prefix. Pass the `path` value exactly as returned by List Artifacts, as the source also instructs, rather than building it yourself.
 - Source: https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints (retrieved 2026-12-23)
 
 ## Related

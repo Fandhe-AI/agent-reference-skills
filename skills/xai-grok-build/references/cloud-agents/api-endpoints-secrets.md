@@ -8,11 +8,21 @@ Endpoints for the environment variables Grok Build gives cloud agents: environme
 
 ## Signature / Usage
 
+A first request from this page (all operations are under Options / Props):
+
+```bash
+curl --request GET \
+  --url 'https://api.cursor.com/v1/secrets?limit=100' \
+  -u YOUR_API_KEY:
+```
+
+## Options / Props
+
 Secrets are the environment variables Grok Build gives cloud agents, the values you also manage in the **Secrets** tab of the [Cloud Agents dashboard](https://grok.com/dashboard/cloud-agents). The secrets endpoints cover the secrets that belong to one environment, the secrets that belong to your team, and your personal secrets. To choose a type for a secret, see [Secret protection](https://docs.grok.com/build/agents-window/cloud-agent/security-network#secret-protection).
 
 - **Responses never include values.** They list names, types, and repositories.
 - **A name can have versions for different repositories.** An environment, a team, or a user can hold one name several times, each version for repositories the others don't cover. Each version is listed separately and has its own `id`.
-- **Use a user API key, an agent-scoped service account API key, or a user-scoped token.** Each works within one team: a user API key in its user's default team, a user-scoped token in the team that minted it, and a service account API key in its own team. User-scoped tokens come from [Create A User-Scoped Worker Token](./api-endpoints-workers-pools.md#create-a-user-scoped-worker-token). Team API keys and automation webhook API keys aren't supported, and API keys that start with `grok_` get `403 key_not_supported`.
+- **Use a user API key, an agent-scoped service account API key, or a user-scoped token.** Each works within one team: a user API key in its user's default team, a user-scoped token in the team that minted it, and a service account API key in its own team. User-scoped tokens come from [Create A User-Scoped Worker Token](./api-endpoints-automations.md#create-a-user-scoped-worker-token). Team API keys and automation webhook API keys aren't supported, and API keys that start with `grok_` get `403 key_not_supported`.
 
 #### Secret versions
 
