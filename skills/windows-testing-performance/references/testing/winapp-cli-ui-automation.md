@@ -1,6 +1,6 @@
 # winapp CLI: UI Automation
 
-`winapp ui` inspects and interacts with running Windows app UIs from the terminal, built on Windows UI Automation (UIA). It works with WPF, WinForms, Win32, Electron, and WinUI 3 apps; no test project or SDK reference is needed. Most commands drive the app through UIA patterns. The exceptions inject real OS-level input ([input commands](./winapp-cli-ui-input.md)). Screenshots and video are covered in [screenshot and record](./winapp-cli-ui-capture.md).
+`winapp ui` inspects and interacts with running Windows app UIs from the terminal, built on Windows UI Automation (UIA). It works with WPF, WinForms, Win32, and WinUI 3 apps, with limited support for Electron and basic support for Flutter; no test project or SDK reference is needed. Most commands drive the app through UIA patterns. The exceptions inject real OS-level input ([input commands](./winapp-cli-ui-input.md)). Screenshots and video are covered in [screenshot and record](./winapp-cli-ui-capture.md).
 
 ## Signature / Usage
 
@@ -98,7 +98,7 @@ Assert-ExitCode "Screenshot"
 | `set-value <selector> <value>` | Programmatic write: ValuePattern → RangeValuePattern → LegacyIAccessible; no keystrokes |
 | `focus [selector]` | Focus a control; without a selector, restore and activate the window |
 | `scroll-into-view <selector>` | Scroll an element into the visible area |
-| `wait-for <selector>` | Poll for an element or value; `--timeout`, `--gone`, `--value`, `--property`, `--contains`; exit 0 on match, 1 on timeout |
+| `wait-for <selector>` | Poll for an element or value; `--timeout` / `-t` (milliseconds), `--gone`, `--value`, `--property`, `--contains`; exit 0 on match, 1 on timeout |
 | `scroll <selector>` | `--direction` / `--to` use `ScrollPattern`; `--wheel` / `--wheel-horizontal` inject wheel input ([details](./winapp-cli-ui-input.md)); pass exactly one |
 | `get-focused` | Show the element that has keyboard focus in the app |
 | `list-windows` | List visible windows, including popups and dialogs; `--show-hidden` |
@@ -113,6 +113,7 @@ Assert-ExitCode "Screenshot"
 | `--class-name <literal>` | Whole UIA `ClassName`, ignoring case (not a substring, wildcard, or regex) |
 | `--on sandbox` | Run the command in Windows Sandbox; keep it on every guest command |
 | `--json` | Structured output |
+| `--quiet` | Suppress informational output |
 
 | `invoke --action` | Operation |
 |-------------------|-----------|
@@ -123,6 +124,10 @@ Assert-ExitCode "Screenshot"
 | `expand` / `collapse` | ExpandCollapsePattern.Expand / Collapse |
 
 ## Notes
+
+### Framework support
+
+- Electron exposes the Chromium tree: `search` is limited, and `invoke` and `set-value` vary by app. Flutter has only basic `inspect` and `search`, minimal `invoke`, and no `set-value`. `screenshot` works for both.
 
 ### Selectors and filters
 

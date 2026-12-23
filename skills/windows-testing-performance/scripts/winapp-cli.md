@@ -59,7 +59,7 @@ winapp ui invoke Close -a notepad
 
 # 値の書き込みと読み取り
 winapp ui set-value txt-textbox-a4b1 "Hello world" -a notepad
-winapp ui get-value SearchBox -a myapp                      # read TextBox content
+winapp ui get-value SearchBox -a myapp                      # TextBox の内容を読み取り
 ```
 
 ## `winapp ui`: 入力注入
@@ -67,9 +67,9 @@ winapp ui get-value SearchBox -a myapp                      # read TextBox conte
 実際の OS 入力を送るため、ロックされていない対話デスクトップで対象を前面にする必要がある。座標指定は画面上のその位置に入力される。
 
 ```bash
-winapp ui click "Column1" -a myapp                      # single click by text search
-winapp ui drag itm-card-9f8e itm-slot-2c1a -a myapp           # reorder: card center → slot center
-winapp ui send-keys "ctrl+a delete" -a myapp                   # select all, then delete
+winapp ui click "Column1" -a myapp                      # テキスト検索で見つけた要素をクリック
+winapp ui drag itm-card-9f8e itm-slot-2c1a -a myapp           # 並べ替え: カードの中心からスロットの中心へ
+winapp ui send-keys "ctrl+a delete" -a myapp                   # すべて選択して削除
 ```
 
 `send-keys` の既定の `post-message` は WinUI 3 / UWP のコントロールに届かない。`--via send-input` を使う。`--allow-system-keys` は OS 全体に効くショートカットを許可するため、必要な場合だけ付ける。
@@ -82,7 +82,7 @@ winapp ui send-keys "ctrl+a delete" -a myapp                   # select all, the
 # スクリーンショット取得
 winapp ui screenshot -a notepad
 
-# Record for 10 seconds
+# 10 秒間録画
 winapp ui record -a myapp --duration-sec 10 --fps 15 --output demo.mp4
 ```
 
@@ -95,22 +95,22 @@ function Assert-ExitCode([string]$Step) {
     if ($LASTEXITCODE -ne 0) { throw "$Step failed with exit code $LASTEXITCODE" }
 }
 
-# Launch
+# 起動
 $app = winapp run .\build-output --detach --json | ConvertFrom-Json
 Assert-ExitCode "Launch"
 
-# Verify app loaded
+# アプリの読み込みを確認
 winapp ui wait-for "Main Page" -a $app.ProcessId -t 30000
 Assert-ExitCode "Wait for main page"
 
-# Interact and assert
+# 操作して結果を検証
 winapp ui invoke "Add Item" -a $app.ProcessId
 Assert-ExitCode "Add item"
 winapp ui set-value "Item Name" "Test Item" -a $app.ProcessId
 Assert-ExitCode "Set item name"
 winapp ui invoke "Save" -a $app.ProcessId
 Assert-ExitCode "Save"
-winapp ui wait-for "Test Item" -a $app.ProcessId -t 5000              # assert item appeared in list
+winapp ui wait-for "Test Item" -a $app.ProcessId -t 5000              # 一覧に項目が現れたことを確認
 Assert-ExitCode "Wait for item"
 ```
 
@@ -124,5 +124,5 @@ $env:WINAPP_UI_WORKFLOW_ID = [guid]::NewGuid().ToString()
 winapp ui invoke File -a notepad
 winapp ui click "Save As..." -a notepad
 winapp ui set-value txt-filename-a1b2 "notes.txt" -a notepad
-winapp ui yield                      # done — a waiting workflow starts now, not in four seconds
+winapp ui yield                      # 完了。待機中のワークフローが 4 秒待たずに始まる
 ```
