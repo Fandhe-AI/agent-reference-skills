@@ -153,6 +153,8 @@ If your function uses the JSON log format, Lambda emits a `platform.initStart` e
 
 To view the history of runtime versions that your function used, run the following CloudWatch Logs Insights query. For each runtime version, the query lists its ARN and the date and time that your function first used it. Replace {{my-function}} with the name of your function.
 
+(Not in the official docs: the queries on this page match JSON log events without a space after the colon, such as `"type":"platform.initStart"`. If the events in your log group have a space there, as in the indented examples above, adjust the patterns.)
+
 ```text
 fields "{{my-function}}" as targetFunction
 | filter @message like /^INIT_START/ or @message like /"type":"platform.initStart"/
