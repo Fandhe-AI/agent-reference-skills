@@ -1,9 +1,7 @@
 ---
 name: react-three-drei
 description: >
-  Drei (@react-three/drei v10、React Three Fiber 用ヘルパー) リファレンス。useGLTF、useTexture、Html、View、MeshTransmissionMaterial、shaderMaterial、Instances、CameraControls、
-  ScrollControls/useScroll、KeyboardControls、PresentationControls、PerspectiveCamera makeDefault、PivotControls、TransformControls、GizmoHelper、useHelper、Text、Text3D、Image、Decal、Clone、
-  Billboard、Outlines、useAnimations、CurveModifier、PerformanceMonitor。
+  Drei (@react-three/drei v10、React Three Fiber ヘルパー)。useGLTF、useTexture、Environment、Html、View、MeshTransmissionMaterial、shaderMaterial、Instances、CameraControls、ScrollControls/useScroll、KeyboardControls、PresentationControls、PerspectiveCamera makeDefault、PivotControls、TransformControls、GizmoHelper、useHelper、Text、Text3D、Image、Decal、Clone、Billboard、Outlines、useAnimations、CurveModifier、PerformanceMonitor
 user-invocable: false
 ---
 
@@ -11,7 +9,9 @@ user-invocable: false
 
 対象バージョン: `@react-three/drei` 10.7.9（GitHub tag `v10.7.9`、commit `66b9bda91eee0ae98837e16c053888c34341421e`、npm latest）。peer は `@react-three/fiber ^9.0.0` / `react ^19` / `react-dom ^19`（任意）/ `three >=0.159`。取得日 2026-12-23。v11 alpha は対象外。
 
-分割追加の途中のため、このスキルが収録するのは下記の 12 カテゴリのみ。
+公式ドキュメントの全 13 カテゴリを収録する。公式に個別ページが無い API（`OrbitControls` などの controls）は対象外。
+
+`Environment` / `Stage` の preset、`Cloud` の既定テクスチャ、`useMatcapTexture` / `useNormalTexture` は第三者 CDN から読み込む。本番では自前で配信する（各ページの Notes と [scripts/self-host-assets.md](scripts/self-host-assets.md)）。
 
 ## 使い分け
 
@@ -21,7 +21,7 @@ user-invocable: false
 
 ## 出典とライセンス
 
-`references/` は `pmndrs/drei`（MIT License、Copyright (c) 2020 react-spring）の tag `v10.7.9` の `docs/` と `src/` を基に改変して収録（サイト専用の装飾の削除、props 型の表への変換、一部のコード例の修正）。全文は [LICENSE.md](LICENSE.md)。
+`references/`、`samples/`、`scripts/` は `pmndrs/drei`（MIT License、Copyright (c) 2020 react-spring）の tag `v10.7.9` の `docs/`、`src/`、`test/`、`.storybook/` などを基に改変して収録（サイト専用の装飾の削除、props 型の表への変換、一部のコード例の修正）。全文は [LICENSE.md](LICENSE.md)。
 
 ## ディレクトリ構成
 
@@ -163,6 +163,44 @@ skills/react-three-drei/
       quadratic-bezier-line.md
       rounded-box.md
       screen-quad.md
+    staging/
+      README.md
+      accumulative-shadows.md
+      backdrop.md
+      bb-anchor.md
+      bounds.md
+      camera-shake.md
+      caustics.md
+      center.md
+      cloud.md
+      contact-shadows.md
+      environment.md
+      float.md
+      lightformer.md
+      matcap-texture-use-matcap-texture.md
+      normal-texture-use-normal-texture.md
+      randomized-light.md
+      resize.md
+      shadow-alpha.md
+      shadow.md
+      sky.md
+      sparkles.md
+      spot-light-shadow.md
+      spot-light.md
+      stage.md
+      stars.md
+      use-environment.md
+  samples/
+    README.md
+    environment-lit-scene.md
+    fading-object-shadow.md
+    keyboard-controlled-object.md
+    loading-progress.md
+    volumetric-spotlights.md
+  scripts/
+    README.md
+    install.md
+    self-host-assets.md
 ```
 
 ## 探索手順
@@ -170,7 +208,7 @@ skills/react-three-drei/
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する:
 
 1. 下記マッピング表でタスクに対応するカテゴリを探す
-2. そのカテゴリの `references/{category}/README.md` を参照して目的のページを特定する
+2. そのカテゴリの `references/{category}/README.md`（実例は `samples/README.md`、コマンドは `scripts/README.md`）を参照して目的のページを特定する
 3. 該当ページの `.md` を Read して詳細を確認する
 
 ## タスク → カテゴリ マッピング
@@ -189,3 +227,6 @@ skills/react-three-drei/
 | 別シーンをテクスチャ・ポータル・HUD・マスクで描く、1 つの Canvas を複数の View に分けたい | portals | [references/portals/README.md](references/portals/README.md) |
 | ガラス・屈折・反射・歪みなどのマテリアル、独自シェーダー、ソフトシャドウを使いたい | shaders | [references/shaders/README.md](references/shaders/README.md) |
 | 線・曲線、基本形状、角丸ボックス、全画面三角形、顔メッシュを描きたい | shapes | [references/shapes/README.md](references/shapes/README.md) |
+| 環境マップ・空・雲・星、ライト、接地影・ソフトシャドウ・コースティクス、中央寄せ・サイズ調整・カメラの自動フィット、浮遊・カメラの揺れで場面を整えたい | staging | [references/staging/README.md](references/staging/README.md) |
+| 典型的な使い方の実例を見たい | samples | [samples/README.md](samples/README.md) |
+| インストール、CDN アセットの自前配信のコマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |
