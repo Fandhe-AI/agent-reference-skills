@@ -32,7 +32,7 @@ project.ready.then(() => console.log('Project loaded!'))
 - Export state as JSON via the Studio UI; load it back via the `state` option
 - `project.ready` is a Promise; `project.isReady` is a boolean for synchronous checks
 - Use `project.ready` to defer animation start until state is fully loaded
-- `assets.baseUrl` default: the Assets manual says `'/'`, while the 0.7.2 core build concatenates `config.assets?.baseUrl` with no fallback of its own. Set it explicitly.
+- `assets.baseUrl` default: the Assets manual says `'/'`, while the 0.7.2 core build concatenates `config.assets?.baseUrl` with no fallback of its own. Set it explicitly. Give a value without a trailing slash (e.g. `'/theatrejs-assets'`), because the core build appends `/<assetId>` itself.
 - Source: https://www.theatrejs.com/docs/latest/manual/assets (fetched 2026-12-24), https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts and https://unpkg.com/@theatre/core@0.7.2/dist/index.js
 
 ## Related

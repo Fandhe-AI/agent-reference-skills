@@ -34,7 +34,7 @@ const project = getProject('My Project')
 - Project IDs must be unique per application; reusing an ID returns the same instance, and passing a `config` with different contents for it throws an error in development builds
 - In production (without `@theatre/studio`), always pass `config.state` with exported state, otherwise animations have no keyframe data
 - `project.ready` is a Promise that resolves once the project finishes loading its state
-- `assets.baseUrl` default: the Assets manual says `'/'`, while the 0.7.2 core build concatenates `config.assets?.baseUrl` with no fallback of its own. Set it explicitly.
+- `assets.baseUrl` default: the Assets manual says `'/'`, while the 0.7.2 core build concatenates `config.assets?.baseUrl` with no fallback of its own. Set it explicitly. Give a value without a trailing slash (e.g. `'/theatrejs-assets'`), because the core build appends `/<assetId>` itself.
 - Source: https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts (fetched 2026-12-24), https://unpkg.com/@theatre/core@0.7.2/dist/index.js and https://www.theatrejs.com/docs/latest/manual/assets
 
 ## Related
