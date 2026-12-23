@@ -181,7 +181,7 @@ Launch request body:
 - `repoUrl` omits embedded credentials when the original repository URL includes userinfo.
 - Artifacts: `absolutePath` is a filesystem path, not a URL; pass it as `path` to the download endpoint. If the agent is older than 6 months, the request returns a `400` error. Both artifact endpoints are rate limited to 300 requests per minute and 6000 requests per hour.
 - Stop pauses execution without deleting the agent; a follow-up to a stopped agent starts it running again. Delete is permanent.
-- Pending pool requests require a service account API key, return the key's team requests and exclude My Machines requests; for repository-scoped keys pass `repository` (must be in scope). Response: `requests` (id, userId, optional userEmail / serviceAccountId / repo fields, labels, createdAtMs) `nextPageToken`, and `streamCursor` (opaque resume position for the SSE watch endpoint; expires five minutes after the list that issued it). See [api-endpoints-workers-pools.md](./api-endpoints-workers-pools.md) for the full controller endpoints.
+- Pending pool requests require a service account API key, return the key's team requests and exclude My Machines requests; for repository-scoped keys pass `repository` (must be in scope). Response: `requests` (id, userId, optional userEmail / serviceAccountId / repo fields, labels, createdAtMs), `nextPageToken`, and `streamCursor` (opaque resume position for the SSE watch endpoint; expires five minutes after the list that issued it). See [api-endpoints-workers-pools.md](./api-endpoints-workers-pools.md) for the full controller endpoints.
 
 ## Related
 
