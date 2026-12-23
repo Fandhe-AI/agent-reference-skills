@@ -32,7 +32,7 @@ config:{
 | Gateways, free plan | 10 per account |
 | Gateways, paid plan | 20 per account |
 | Gateway name length | 64 characters |
-| Unified Billing request rate | 200 requests per 60 seconds per account, shared by all gateways in the account (applies to Cloudflare-managed credentials only; not BYOK) |
+| Unified Billing request rate | 200 requests per 60 seconds per account, shared by all gateways in the account (applies to Cloudflare-managed credentials only; not BYOK). Enterprise accounts can configure higher custom limits (see [reference-pricing.md](./reference-pricing.md)) |
 
 ### Log limits
 
@@ -63,7 +63,7 @@ config:{
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/ai-gateway/reference/limits/ (pin 34d908a / fetched 2026-11-14).
+- Source: https://developers.cloudflare.com/ai-gateway/reference/limits/ (pin 41582ade / fetched 2026-12-23).
 - No separate limit on the number of DLP policies per gateway; profiles can be reused across gateways.
 - Limit increases are requested through a form linked from the official page; Cloudflare contacts you if one can be granted.
 
