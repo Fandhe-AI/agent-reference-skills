@@ -18,7 +18,7 @@ By default, if passed a directory, `uv build` will build a source distribution (
 
 ## Options / Props
 
-Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--verbose`) are omitted here.
+Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--tls-ca-store`, `--verbose`) are omitted here.
 
 ### Build
 
@@ -47,9 +47,9 @@ Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-fil
 | `--require-build-hashes` | | Require hashes for all build dependencies. Hashes can be provided in `tool.uv.build-constraint-dependencies` or URL fragments (e.g., `#sha256=...`) in `build-system.requires`. No hash is required when uv uses its bundled `uv_build` backend. When build isolation is disabled, build dependencies must already be installed and their hashes are not checked. |
 | `--no-require-build-hashes` | | Do not require hashes for every build dependency |
 | `--no-build` | | Don't build source distributions. First-party packages, such as projects in the workspace, will still be built. [env: `UV_NO_BUILD`] |
-| `--no-build-package` | `no-build-package` | Don't build source distributions for a specific package [env: `UV_NO_BUILD_PACKAGE`] |
+| `--no-build-package` | `no-build-package` | Don't build source distributions for a specific package [env: `UV_NO_BUILD_PACKAGE`]. Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line. |
 | `--no-binary` | | Don't install pre-built wheels. [env: `UV_NO_BINARY`] |
-| `--no-binary-package` | `no-binary-package` | Don't install pre-built wheels for a specific package [env: `UV_NO_BINARY_PACKAGE`] |
+| `--no-binary-package` | `no-binary-package` | Don't install pre-built wheels for a specific package [env: `UV_NO_BINARY_PACKAGE`]. Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line. |
 | `--link-mode` | `clone`, `copy`, `hardlink`, `symlink` | The method to use when installing packages from the global cache. Only used when building source distributions. Defaults to `clone` on macOS and Linux, and `hardlink` on Windows. [env: `UV_LINK_MODE`] |
 
 ### Resolution and indexes
@@ -84,8 +84,11 @@ Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-fil
 
 - Global options are listed in the project-commands uv page (`uv.md`) and are not repeated here.
 - Changed in 0.13.0: `uv build --clear` now rejects output directories that contain a build source (including equivalent paths via symlinks) before clearing. Previously `--clear` could delete a project or input source distribution when the output directory contained the source. Choose an output directory without build sources or omit `--clear`.
-- Changed in 0.13.0: `tar-codec` is used for tar archives by default, including when building source distributions with `uv_build`; such source distributions can have different archive bytes and hashes. Opt out with `UV_LEGACY_TAR_BACKEND=1`.
+- Changed in 0.13.0: `tar-codec` is used for tar archives by default, including when building source distributions with `uv_build`; such source distributions can have different archive bytes and hashes. The `UV_LEGACY_TAR_BACKEND=1` opt-out introduced in 0.13.0 was removed in 0.14.0; uv ignores the variable and always uses `tar-codec`.
+- Changed in 0.13.14: `uv build` selects its exit code from the underlying failure.
+- Changed in 0.14.0: `uv_build` checks console and GUI script names when building wheels (only letters, numbers, `.`, `-`, and `_`; names consisting entirely of periods are invalid). There is no opt-out. See [Build backend](./build-backend.md).
 - When the `--require-hashes` option applies to `uv pip` installs it covers runtime requirements; for `uv build`, `--require-build-hashes` applies to command-line build constraints and does not require hashes for runtime dependencies.
+- Source: https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 
@@ -93,3 +96,4 @@ Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-fil
 - [uv publish](./uv-publish.md)
 - [Build failures](./build-failures.md)
 - [Breaking changes in 0.13.0](../getting-started/breaking-changes-0-13.md)
+- [Breaking changes in 0.14.0](../getting-started/breaking-changes-0-14.md)
