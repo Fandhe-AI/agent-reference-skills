@@ -9,13 +9,13 @@ Session creation (server side, WebRTC transport; from the quickstart):
 ```javascript
 const result = await client.live.create({
   session: {
-    model: "gpt-live-1.1",
+    model: "gpt-live-1.2",
     instructions:
       "Be concise. Delegate requests needing current information to the backend, which can search the web.",
     delegation: {
       type: "responses",
       responses: {
-        model: "gpt-5.6-terra",
+        model: "gpt-6-luna",
         instructions:
           "Use web search when current facts are needed. Return concise, grounded results for a spoken conversation.",
         tools: [{ type: "web_search" }],
@@ -29,19 +29,18 @@ const result = await client.live.create({
 
 ## Options / Props
 
-`gpt-live-1.2` (added Dec 18, 2026) accepts live video input over the same WebRTC connection and takes `speech_eagerness`. Input modalities: audio, text, video; output: audio, text; supported features: streaming, function_calling; endpoint `v1/live/sessions`. Pricing: Active $0.05 per minute, Active with video $0.07 per minute, Standby $0.02 per minute. The official quickstart and migration guide set `gpt-live-1.2`.
+`gpt-live-1.2` (added Dec 18, 2026) accepts live video input over the same WebRTC connection and takes `speech_eagerness`; the official quickstart and migration guide set it. `gpt-live-1` is deprecated and shuts down Jun 1, 2027.
 
-Model (`gpt-live-1.1`; `gpt-live-1` is deprecated and shuts down Jun 1, 2027):
+| Item | `gpt-live-1.2` | `gpt-live-1.1` |
+|------|----------------|----------------|
+| Input modalities | audio, text, video | audio, text (image, video unsupported) |
+| Output modalities | audio, text | audio, text |
+| Supported features | streaming, function_calling | streaming, function_calling |
+| Endpoint | `v1/live/sessions` | `v1/live/sessions` |
+| Active price per minute | $0.05 ($0.07 while sharing video) | $0.05 |
+| Standby price per minute | $0.02 | $0.02 |
 
-| Item | Value |
-|------|-------|
-| Model ID / default snapshot | `gpt-live-1.1` (Nov 19, 2026; better pronunciation, accent consistency, and transcription in multilingual conversations) |
-| Input modalities | audio, text (image, video unsupported) |
-| Output modalities | audio, text |
-| Supported features | streaming, function_calling |
-| Unsupported features | structured_outputs, fine_tuning, predicted_outputs |
-| Endpoint | `v1/live/sessions` (Chat Completions, Responses, Realtime, Realtime translation / transcription, Assistants, Batch, Embeddings, Images, Videos, Speech, Transcription, Moderation, Completions are not supported) |
-| Pricing (`gpt-live-1.1`) | Active $0.05 per minute; Standby $0.02 per minute (WebRTC sessions while inference is paused); backend model and tool usage billed separately |
+Backend model and tool usage is billed separately. Standby applies to WebRTC sessions while inference is paused. `gpt-live-1.1` (Nov 19, 2026) improved pronunciation, accent consistency, and transcription in multilingual conversations; its model page also lists structured_outputs, fine_tuning, and predicted_outputs as unsupported.
 
 `gpt-live-1.1` and `gpt-live-1` have separate concurrent-session limits, each applied across inference regions; the `gpt-live-1.1` model page lists no per-tier table (see the organization limits page). The `gpt-live-1` model page lists (Free tier unsupported):
 
@@ -62,6 +61,7 @@ Connection choices:
 
 ## Notes
 
+- Updated 2026-12-23: the example uses `gpt-live-1.2` with the `gpt-6-luna` backend, following the current official guides.
 - GPT-Live handles conversation (short prompt for style and when to delegate); the backend handles delegated tasks (detailed instructions, business rules, tool workflows).
 - Responses delegation: OpenAI runs the backend model. Client delegation: connect any model, agent harness, or service your application runs. Choose the mode at session creation; to change modes, start a new session.
 - Your application checks permissions, obtains confirmations, runs functions that access your systems, and saves task progress. Backend work can continue when the caller interrupts; your application decides whether to finish or cancel.

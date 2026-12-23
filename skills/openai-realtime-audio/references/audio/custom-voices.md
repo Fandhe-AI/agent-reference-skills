@@ -133,9 +133,8 @@ const sessionConfig = JSON.stringify({
 - A deleted or revoked voice, a consent from another project, or missing custom-voice access can appear as a `404`. Malformed audio, a mismatched speaker, or a non-project-scoped key is rejected.
 - Refer to the Text-to-Speech Supplemental Agreement for additional terms of use.
 - Changed since the 2026-10-17 pin: the guide now leads with prompt-to-voice, raised the sample limit from 30 to 60 seconds and the GPT-Live recommended length from 10-30 to 10-60 seconds, uses `gpt-realtime-2.1-mini` in the Realtime example (previously `gpt-realtime-2`), and no longer includes the `/v1/audio/speech` custom-voice curl example (the guide still lists the Text to Speech API as a target for voices from recordings).
-- Source: https://developers.openai.com/api/docs/guides/custom-voices (Markdown twin, fetched 2026-11-14)
+- Source: https://developers.openai.com/api/docs/guides/custom-voices (Markdown twin, fetched 2026-11-14; GPT-Live example and accent note re-fetched 2026-12-23)
 - Source: https://developers.openai.com/api/docs/changelog (Oct 16, 2026 entry, fetched 2026-11-14)
-- Updated 2026-12-23: the GPT-Live example and accent note use `gpt-live-1.1`, following https://developers.openai.com/api/docs/guides/custom-voices.
 
 ## Related
 

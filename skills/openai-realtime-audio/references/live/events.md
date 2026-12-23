@@ -11,13 +11,20 @@ Primary WebSocket first message (`wss://api.openai.com/v1/live/sessions`, no que
   "type": "session.start",
   "event_id": "evt_start_001",
   "session": {
-    "model": "gpt-live-1",
+    "model": "gpt-live-1.2",
     "instructions": "Help the caller plan a restaurant reservation. Confirm details before booking.",
     "audio": {
-      "format": { "type": "audio/pcm", "rate": 24000 },
-      "output": { "voice": "marin" }
+      "format": {
+        "type": "audio/pcm",
+        "rate": 24000
+      },
+      "output": {
+        "voice": "marin"
+      }
     },
-    "delegation": { "type": "client" }
+    "delegation": {
+      "type": "client"
+    }
   }
 }
 ```
@@ -31,8 +38,7 @@ Server confirmation:
   "session": {
     "id": "live_123",
     "expires_at": 1788307200,
-    "status": "active",
-    "model": "gpt-live-1"
+    "status": "active"
   }
 }
 ```
@@ -126,6 +132,7 @@ Server events:
 
 ## Notes
 
+- Updated 2026-12-23: the `session.start` / `session.started` examples follow the current API reference.
 - Authenticate from your backend with the API key; keep the key on your server.
 - `session.delegation.created` contains metadata, not the task text. `delegation.id` is used as `delegation_id` when replying to client-owned work or correlating backend events; `response_id` is omitted for client delegations.
 - `error.client_event_id` identifies the client command that caused the error, when supplied.
