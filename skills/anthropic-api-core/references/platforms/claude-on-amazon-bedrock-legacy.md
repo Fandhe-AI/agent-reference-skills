@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy / last verified: 2026-12-23 -->
 
 # Claude on Amazon Bedrock (Opus 4.6 and earlier)
 
@@ -34,6 +34,10 @@ Install: `pip install -U "anthropic[bedrock]"` / `npm install @anthropic-ai/bedr
 
 ## Notes
 
+- Claude Opus 5.6 (`anthropic.claude-opus-5-6`) and Claude Sonnet 5.6 (`anthropic.claude-sonnet-5-6`) take only the `global` and `us` inference profile prefixes (e.g. `global.anthropic.claude-opus-5-6`).
+- Data retention: unless Anthropic or AWS has confirmed zero data retention for your account, Opus 5.6 runs only in a retention mode that retains prompts and responses (such as `aws_review`); with retention off the request is rejected. The setting applies per account and region.
+- Betas can be sent through InvokeModel (in the request body); see the official page.
+- Source: https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy (retrieved 2026-12-23)
 - Global endpoints: dynamic routing, no pricing premium. Regional endpoints (CRIS, prefix `us.`/`eu.`/etc.): guaranteed geographic routing, 10% pricing premium (Sonnet 4.5+ only; older models keep existing pricing).
 - Supported/not-supported feature lists match claude-in-amazon-bedrock.md, plus: automatic (top-level) prompt caching is *not* supported here — use explicit `cache_control` breakpoints instead.
 - PDF: visual analysis (charts/images/layout) via the Converse API requires citations enabled; without citations only basic text extraction works. Use InvokeModel for full control without forced citations.

@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock / last verified: 2026-12-23 -->
 
 # Claude in Amazon Bedrock (Opus 4.7 and later)
 
@@ -48,6 +48,9 @@ Install: `pip install -U "anthropic[bedrock]"` / `npm install @anthropic-ai/bedr
 
 ## Notes
 
+- Claude Opus 5.6 and Claude Sonnet 5.6 are not listed for this endpoint; use `bedrock-runtime` (see claude-on-amazon-bedrock-legacy.md).
+- Resumable Messages are listed as a supported feature, in beta.
+- Source: https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock (retrieved 2026-12-23)
 - Claude Fable 5.2 and Claude Mythos 5.2 are not available in Claude in Amazon Bedrock (bedrock-mantle); Amazon Bedrock serves them on the `bedrock-runtime` endpoint only (see claude-on-amazon-bedrock-legacy.md).
 - Access is set per model by Amazon Bedrock: Fable 5.1, Fable 5, Opus 4.8, Sonnet 5, Opus 4.7, and Haiku 4.5 are open to all customers; for any other model check the Bedrock model access console. Mythos Preview requires an invitation through Project Glasswing.
 - Three auth paths: Bedrock service role (recommended), IAM assumed roles (12h max session), bearer tokens (12h max, least preferred).
