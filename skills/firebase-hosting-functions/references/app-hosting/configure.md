@@ -8,7 +8,7 @@ Set environment variables and secrets, Cloud Run settings, build overrides, and 
 
 ## Signature / Usage
 
-Create `apphosting.yaml` in the app root (safe to commit, because secrets are referenced, not stored):
+Create `apphosting.yaml` in the app root (safe to commit, because secrets are referenced, not stored), by hand or with the command below. The command needs the Blaze plan; it also enables APIs, creates a backend (the default choice) or links an existing one, and writes `firebase.json`:
 
 ```bash
 firebase init apphosting
@@ -157,12 +157,19 @@ Corrected: the official command has no `--backend` or `--emails` flag, and `fire
 firebase apphosting:secrets:grantaccess SECRET_NAME --backend BACKEND_ID
 ```
 
-Or grant `roles/secretmanager.secretAccessor` to the App Hosting service agent or the backend's runtime service account:
+Prefer this command: it grants every role that App Hosting needs. With `gcloud`, make the same three grants on the secret. `BACKEND_SERVICE_ACCOUNT` is the backend's service account, by default `firebase-app-hosting-compute@PROJECT_ID.iam.gserviceaccount.com`:
 
+Corrected: the official command grants `secretAccessor` only to the App Hosting service agent, not to the account that runs the container.
 ```bash
 gcloud secrets add-iam-policy-binding SECRET_NAME \
-    --member="serviceAccount:service-PROJECT_NUMBER@gcp-sa-apphosting.iam.gserviceaccount.com" \
+    --member="serviceAccount:BACKEND_SERVICE_ACCOUNT" \
     --role="roles/secretmanager.secretAccessor"
+gcloud secrets add-iam-policy-binding SECRET_NAME \
+    --member="serviceAccount:BACKEND_SERVICE_ACCOUNT" \
+    --role="roles/secretmanager.viewer"
+gcloud secrets add-iam-policy-binding SECRET_NAME \
+    --member="serviceAccount:service-PROJECT_NUMBER@gcp-sa-apphosting.iam.gserviceaccount.com" \
+    --role="roles/secretmanager.secretVersionManager"
 ```
 
 ### Build, run, and output overrides
@@ -250,6 +257,7 @@ Then remove the images in `firebaseapphosting-images` in Artifact Registry and t
 - Adapted: the `fetchData` example checks `response.ok`, because `fetch` does not reject on HTTP error statuses.
 - Corrected: the `FIREBASE_CONFIG` and `FIREBASE_WEBAPP_CONFIG` samples have leftover markup on the official page (backticks around the bucket name, and a `</span>` in the second one), which makes the JSON invalid.
 - Corrected: the official `apphosting:secrets:grantaccess` command names no backend or user. `firebase-tools` 16.0.1 requires `--backend` or `--emails`.
+- Corrected: the `gcloud` grants follow `firebase-tools` 16.0.1 (`lib/apphosting/secrets/index.js`), which gives `secretAccessor` to the build and run service accounts, `viewer` to the build service account, and `secretVersionManager` to the service agent. Cloud Run requires `secretAccessor` on the [service identity](https://docs.cloud.google.com/run/docs/configuring/services/secrets).
 - Source: https://firebase.google.com/docs/app-hosting/configure (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

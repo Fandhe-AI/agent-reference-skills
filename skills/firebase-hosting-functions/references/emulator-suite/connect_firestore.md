@@ -30,14 +30,18 @@ The edition comes from `firestore.edition`, or `emulators.firestore.edition` whi
     }
 ```
 
-Web SDK, modular and namespaced:
+Web SDK, modular and namespaced.
+
+Adapted (not in the official docs): the emulator is used only on `localhost`, so that a deployed app does not connect to it.
 
 ```javascript
 import { getFirestore, connectFirestoreEmulator } from "firebase/firestore";
 
 // firebaseApps previously initialized using initializeApp()
 const db = getFirestore();
-connectFirestoreEmulator(db, '127.0.0.1', 8080);
+if (location.hostname === "localhost") {
+  connectFirestoreEmulator(db, '127.0.0.1', 8080);
+}
 ```
 
 ```javascript
@@ -119,6 +123,7 @@ The **Firestore > Requests** tab shows each request's Rules evaluation.
 - Compound indexes are not tracked, and not all production limits are enforced. Test indexes and limits against a real instance ([quotas](https://firebase.google.com/docs/firestore/quotas)).
 - Firestore triggers work automatically when both emulators run.
 - The corrected coverage report URLs follow [Test your Cloud Firestore Security Rules](https://firebase.google.com/docs/firestore/security/test-rules-emulator).
+- Adapted: the official modular example does not check where the app runs. The `location.hostname` check is the one that the official namespaced Firestore example uses.
 - Adapted: the clear-data command is shown without the `$` prompt and the comment so that it can be pasted.
 - Source: https://firebase.google.com/docs/emulator-suite/connect_firestore (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

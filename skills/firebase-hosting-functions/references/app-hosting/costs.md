@@ -25,7 +25,7 @@ runConfig:
 
 Formulas:
 
-- Cloud Run vCPU-seconds (or GiB-seconds) = vCPU (or GiB) per instance × latency in seconds × visits × requests per visit ÷ concurrency
+- Cloud Run vCPU-seconds (or GiB-seconds) = vCPU (or GiB) per instance × latency in seconds × visits × requests per visit × (1 − cache-hit rate) ÷ concurrency
 - Million SSR requests = (visits × requests per visit ÷ 1M) × (1 − cache-hit rate)
 - Build minutes = builds × minutes per build
 - Uncached GiB = (1 − cache-hit rate) × visits × requests per visit × response bytes per request ÷ 2^30
@@ -55,8 +55,9 @@ Formulas:
 
 - Cloud Storage is used only for [deploys from source](./alt-deploy.md), and its Always Free quotas apply to backends in US-CENTRAL1 only.
 - Uncached bandwidth is data sent from the origin (between Cloud Run and Cloud CDN), including cache filling.
-- App Hosting typically keeps only the latest image in Artifact Registry and deletes older ones after 30 minutes.
+- App Hosting typically keeps only the latest image in Artifact Registry and deletes older ones after 30 minutes. Cloud Run stores the images of deployed revisions separately, so this does not shorten the retention for rollbacks in [the build process](./build.md).
 - [Route monitoring](./monitor-routes.md) may increase Cloud Logging usage. Prices change; confirm on the [pricing page](https://firebase.google.com/pricing).
+- Corrected: the official CPU and memory formulas count all requests. Only uncached requests reach Cloud Run, as the official formula for SSR requests assumes, so `(1 − cache-hit rate)` is added. The result assumes that instances run at full `concurrency`, and excludes the idle time of `minInstances`.
 - The official bandwidth formulas use "outgoing bandwidth per request" without a unit; the division by 2^30 converts bytes to the GiB that the price table uses.
 - Omitted: the official sample bill. Its assumptions (10 requests per visit, 400 KiB average response, 1M visits) give about 3,815 GiB of bandwidth, but its table totals 400 GiB, and its image storage of 2 × 380 MB does not match the 0.6 GiB listed.
 - Source: https://firebase.google.com/docs/app-hosting/costs (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

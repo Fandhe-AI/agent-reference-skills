@@ -14,18 +14,24 @@ Start the suite:
 firebase emulators:start
 ```
 
-Web SDK, modular and namespaced:
+Web SDK, modular and namespaced.
+
+Adapted (not in the official docs): the emulator is used only on `localhost`, so that a deployed app does not connect to it.
 
 ```javascript
 import { getAuth, connectAuthEmulator } from "firebase/auth";
 
 const auth = getAuth();
-connectAuthEmulator(auth, "http://127.0.0.1:9099");
+if (location.hostname === "localhost") {
+  connectAuthEmulator(auth, "http://127.0.0.1:9099");
+}
 ```
 
 ```javascript
 const auth = firebase.auth();
-auth.useEmulator("http://127.0.0.1:9099");
+if (location.hostname === "localhost") {
+  auth.useEmulator("http://127.0.0.1:9099");
+}
 ```
 
 Admin SDKs connect automatically when this variable is set (no `http://`):
@@ -96,6 +102,7 @@ firebase.auth().signInWithCredential(firebase.auth.GoogleAuthProvider.credential
 - Differences from production: custom token signatures and expiry are not checked; no rate limiting or anti-abuse; no IAM; no emails or SMS are sent; test phone numbers with fixed codes are unsupported; reCAPTCHA and APN flows are disabled.
 - Blocking functions: the emulator writes the user twice, so `getAuth().getUser()` works in `beforeSignIn` there but fails for a new user in production.
 - On mobile, email-link sign-in opens on the web platform in the emulator.
+- Adapted: the official examples do not check where the app runs. The `location.hostname` check is the one that the official namespaced Firestore example uses.
 - Corrected: the official text writes `signinWithPopup` and `signInWithCredentials`; the methods are `signInWithPopup` and `signInWithCredential`.
 - Source: https://firebase.google.com/docs/emulator-suite/connect_auth (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

@@ -29,6 +29,7 @@ Errors from the Cloud Run instances are collected by [Error Reporting](https://c
 
 ## Notes
 
+- On Next.js 14 and earlier, this `GET` handler is cached by default, so it does not log every request; add `export const dynamic = 'force-dynamic'` to run it each time.
 - Do not write secrets or personal data to logs.
 - Static rendering logs go to Cloud Build logs; server rendering logs go to Cloud Run logs.
 - Source: https://firebase.google.com/docs/app-hosting/logging (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

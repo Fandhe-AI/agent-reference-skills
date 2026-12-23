@@ -8,7 +8,7 @@ Every request goes through Cloud CDN first. The basic CDN configuration cannot b
 
 ## Signature / Usage
 
-Next.js sets cache directives implicitly; override them in `next.config.js`, for example to keep a page out of the CDN:
+Next.js sets cache directives implicitly. In Next.js 15 and later, override them in `next.config.js`, for example to keep a page out of the CDN:
 
 Adapted (not in the official docs): the config object is exported so that Next.js reads it.
 ```javascript
@@ -25,6 +25,8 @@ Adapted (not in the official docs): the config object is exported so that Next.j
 
   module.exports = nextConfig;
 ```
+
+**Next.js 14 and earlier overwrite `Cache-Control` from `next.config.js` for pages in production, so this example does not keep a private page out of the CDN there.** Make a user-specific page dynamic instead, for example with `export const dynamic = 'force-dynamic'` in the App Router, and check the `Cache-Control` header of the deployed response.
 
 Angular SSR sets none by default. To cache all prerendered pages for an hour:
 
@@ -80,6 +82,7 @@ A response is cached only if **all** of these hold: it is a `GET`; the status is
 ## Notes
 
 - The Angular `path: '**'` example puts **every** page in the shared cache. Do not use it if any page depends on the user; send `private` or `no-store` for those.
+- The Next.js version limit is from the Next.js documentation, not the App Hosting page: [version 14](https://nextjs.org/docs/14/app/api-reference/next-config-js/headers#cache-control) says that these headers "will be overwritten in production"; the [current version](https://nextjs.org/docs/app/api-reference/config/next-config-js/headers#cache-control) excludes only immutable assets.
 - Next.js appends the headers that components read to `Vary`, and routes affected by middleware are not cached.
 - Next.js also caches on the server; see [server caching](./configure-server-caching.md).
 - Measure cached and uncached bytes in **App Hosting > Usage** (Cloud CDN outgoing bandwidth), and hit rate per route with [route monitoring](./monitor-routes.md).

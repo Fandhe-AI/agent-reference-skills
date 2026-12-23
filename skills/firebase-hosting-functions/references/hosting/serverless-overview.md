@@ -45,10 +45,10 @@ Co-locate the backend with the Hosting servers in `us-west1`, `us-central1`, `us
 | Consideration | Cloud Functions for Firebase | Cloud Run |
 | --- | --- | --- |
 | Setup | The Firebase CLI bundles initializing, building, and deploying into single commands | Containers are more customizable; setup, build, and deploy are discrete steps |
-| Runtime environment | Node.js; you can [choose the version](../functions/manage-functions.md) | You specify it when [building the container](./cloud-run.md) |
-| Languages and frameworks | JavaScript and TypeScript, including web frameworks such as Express.js | Any language that Dockerfiles support |
+| Runtime environment | Node.js or Python; you can [choose the version](../functions/manage-functions.md) | You specify it when [building the container](./cloud-run.md) |
+| Languages and frameworks | JavaScript, TypeScript, and Python, including web frameworks such as Express.js | Any language that Dockerfiles support |
 | Timeout for a Hosting request | 60 seconds | 60 seconds |
-| Concurrency | 2nd gen functions can handle concurrent requests (default 80) | Up to 1,000 concurrent requests per container instance |
+| Concurrency | 2nd gen functions with at least 1 CPU can handle concurrent requests (default 80) | Up to 1,000 concurrent requests per container instance |
 | Billing | Cloud Functions usage; no-cost quota, but a Cloud Billing account is required | Cloud Run usage plus container image storage; no-cost quota, but a Cloud Billing account is required |
 
 ## Notes
@@ -56,6 +56,7 @@ Co-locate the backend with the Hosting servers in `us-west1`, `us-central1`, `us
 - Hosting applies a 60-second request timeout even though Cloud Functions and Cloud Run allow longer ones. A longer request gets HTTP `504`.
 - Associating a Cloud Billing account with a Spark plan project upgrades it to the Blaze plan automatically.
 - Corrected: the official table says Cloud Functions handles "1 request per function instance (no concurrency per instance)". That is the 1st gen behavior; 2nd gen supports concurrency, see [Manage functions](../functions/manage-functions.md).
+- Corrected: the official table lists only Node.js, JavaScript, and TypeScript for Cloud Functions; `firebase-tools` 16.0.1 also deploys Python functions.
 - Corrected: the official table names Container Registry storage for Cloud Run. Container Registry is shut down as of March 18, 2025 (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr); images are stored in Artifact Registry.
 - Corrected: the official page recommends "the preview of" App Hosting. The [App Hosting documentation](../app-hosting/overview.md) does not describe it as a preview. Use App Hosting for full-stack Next.js or Angular apps with server-side rendering.
 - Corrected: the `rewrites` sample lacks the comma after `"region": "us-central1"` on the official page.

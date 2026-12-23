@@ -43,14 +43,18 @@ Adapted (not in the official docs): `original` is checked to be a string before 
 
 Open `http://localhost:4000` (the default UI port). Under **Firestore > Data**, create a document in `messages` with `original: "test"`; `uppercase` appears. Inspect Rules evaluations under **Firestore > Requests** and errors under **Logs**.
 
-Connect the web app (modular API):
+Connect the web app (modular API).
+
+Adapted (not in the official docs): the emulator is used only on `localhost`, so that a deployed app does not connect to it.
 
 ```javascript
 import { getFirestore, connectFirestoreEmulator } from "firebase/firestore";
 
 // firebaseApps previously initialized using initializeApp()
 const db = getFirestore();
-connectFirestoreEmulator(db, '127.0.0.1', 8080);
+if (location.hostname === "localhost") {
+  connectFirestoreEmulator(db, '127.0.0.1', 8080);
+}
 ```
 
 Namespaced API:
@@ -75,6 +79,7 @@ firebase emulators:exec "./testdir/test.sh"
 - Install the CLI and SDKs first. Writes to production databases do not trigger local functions.
 - The Firestore emulator clears data on shutdown, but the SDK offline cache is not cleared; persistence is off by default in the Web SDK.
 - The npm installation command follows the [CLI documentation](https://firebase.google.com/docs/cli).
+- Adapted: the official modular example does not check where the app runs. The `location.hostname` check is the one that the official namespaced Firestore example uses.
 - Adapted: `makeUppercase` returns early when `original` is not a string, because `toUpperCase()` throws on a missing or non-string field.
 - Source: https://firebase.google.com/docs/emulator-suite/connect_and_prototype (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

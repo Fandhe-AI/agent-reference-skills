@@ -52,7 +52,7 @@ Deploy to a preview channel. `CHANNEL_ID` is a string with no spaces (for exampl
 firebase hosting:channel:deploy CHANNEL_ID
 ```
 
-The URL looks like `PROJECT_ID--CHANNEL_ID-RANDOM_HASH.web.app`. See [channels and expiration](./manage-hosting-resources.md), or create preview URLs from pull requests with the [GitHub integration](./github-integration.md).
+The URL looks like `SITE_ID--CHANNEL_ID-RANDOM_HASH.web.app`. See [channels and expiration](./manage-hosting-resources.md), or create preview URLs from pull requests with the [GitHub integration](./github-integration.md).
 
 ### Deploy live
 

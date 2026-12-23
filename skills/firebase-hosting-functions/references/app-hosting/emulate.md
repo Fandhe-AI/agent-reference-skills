@@ -96,6 +96,7 @@ If `start` times out for Angular, the dev server is probably on another port. Se
 | `startCommand` | Command that starts the app. Generated at initialization; if absent, the package manager's dev command |
 | `rootDirectory` | App directory relative to `firebase.json`, for monorepos |
 | `port` | Port of the app (default 5002) |
+| `host` | Accepted by the schema, but `firebase-tools` 16.0.1 always uses the default host |
 
 ## Notes
 

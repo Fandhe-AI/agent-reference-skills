@@ -22,7 +22,7 @@ firebase init
 firebase init emulators
 ```
 
-Emulators that are not configured use default ports, and Firestore, Realtime Database, and Storage run with **open rules**. Configure rules and ports in `firebase.json`:
+Emulators that are not configured use default ports. Without a rules file, Firestore and Realtime Database run with **open rules**; Storage does so only for `demo-` projects, and does not start for other projects. Configure rules and ports in `firebase.json`:
 
 Corrected: the official sample writes `port` values as strings (the CLI schema requires numbers), has no comma after the `storage` block, and contains a stray `// ...` line; all three are fixed.
 ```json
@@ -117,7 +117,7 @@ The response is `{"enabled": false}` or `{"enabled": true}`.
 | --- | --- | --- |
 | `--only` | start, exec | Comma-separated emulators to start |
 | `--inspect-functions DEBUG_PORT` | start, exec | Breakpoint debugging (default `9229`); functions run sequentially in one process |
-| `--import=DIR` | start, exec | Load exported data, overwriting what is in memory (Auth, Firestore, Realtime Database, Storage) |
+| `--import=DIR` | start, exec | Load exported data, overwriting what is in memory (Auth, Firestore, Realtime Database, Storage, Data Connect) |
 | `--export-on-exit=DIR` | start, exec | Export on shutdown; defaults to the `--import` path |
 | `--log-verbosity=VERBOSITY` | start, exec | `DEBUG`, `INFO`, `QUIET`, `SILENT` |
 | `--ui` | exec | Run the Emulator UI during the script |
@@ -138,8 +138,9 @@ The response is `{"enabled": false}` or `{"enabled": true}`.
 ## Notes
 
 - Corrected: the official `--only` lists name only some emulators (`auth`, `database`, `firestore`, `functions`, `hosting`, `pubsub`). `firebase-tools` 16.0.1 accepts `apphosting`, `auth`, `functions`, `firestore`, `database`, `hosting`, `pubsub`, `storage`, `eventarc`, `dataconnect`, and `tasks`.
+- Corrected: the official page says that Storage also runs with open rules when it is not configured. `firebase-tools` 16.0.1 does that only for `demo-` projects and otherwise stops with an error that asks for a rules file.
 - Ports missing from the official table (from `firebase-tools` 16.0.1): Data Connect 9399, Cloud Tasks 9499, Emulator Hub 4400, logging 4500.
-- CI: only the Hosting emulator requires login for `emulators:exec`; if you do not need it, exclude it with `--only`. Without a `firebase.json`, `--only` is required. Cache `~/.cache/firebase/emulators/`.
+- CI: the official page says that only the Hosting emulator requires login for `emulators:exec`; if you do not need it, exclude it with `--only`. `firebase-tools` 16.0.1 only warns when you are not logged in. Without a `firebase.json`, `--only` is required. Cache `~/.cache/firebase/emulators/`.
 - `firebase login:ci` tokens, `--token`, and `FIREBASE_TOKEN` are deprecated in `firebase-tools` 16.0.1. Use a service account key with `GOOGLE_APPLICATION_CREDENTIALS`, kept in the CI secret store. The official instructions to put a token in the build script are omitted.
 - No update checks run for an installed emulator until you update the CLI.
 - Project ID mismatches between the CLI (`firebase use`, `--project`), tests (`initializeTestEnvironment`), and app config trigger warnings.
