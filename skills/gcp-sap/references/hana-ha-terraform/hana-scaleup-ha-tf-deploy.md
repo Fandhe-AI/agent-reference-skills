@@ -215,6 +215,7 @@ While Terraform has control, status messages go to Cloud Shell; after the script
 - Lifecycle (copied from https://docs.cloud.google.com/sap/docs/release-notes, retrieved 2026-11-30): "[November 25, 2020] The `sap_hana_ha/template.yaml` file that is provided by Google Cloud to deploy SAP HANA in a SLES high-availability cluster that uses a virtual IP address (VIP) with an alias-IP implementation is deprecated." This guide uses the internal passthrough Network Load Balancer VIP.
 - Boundary: SBD, load balancer and instance group resources are Compute Engine / load balancing objects (gcp-compute, gcp-load-balancing); Secret Manager secrets belong to gcp-security; Terraform on Google Cloud in general is covered by gcp-iac.
 - Corrected from the official docs: the source points to `/.terraform/modules/sap_hana_ha/variables.tf` (an absolute path); `terraform init` places modules in `.terraform/modules/<module name>` under the working directory.
+- Source inconsistency: `variables.tf` of the official `sap_hana_ha` module (https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sap_hana_ha/sap_hana_ha_module.zip, checked 2026-12-24) has no `sap_hana_double_volume_size` variable, although the guide lists it.
 
 ## Related
 

@@ -140,7 +140,7 @@ skills/gcp-media-apis/
 
 - 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-23（IAM roles-permissions。各 IAM ページの Notes に記載）
 - gcloud は 593.0.0 の help（`transcoder` は GA、`media` は `gcloud alpha media` のみ）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`。`transcoder` v1）
-- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページを最後に生成・更新した時点を示す。内容に差分が無かったページは再生成していないため、`references/iam/` の取得日は 2026-11-14（`mediaasset` / `transcoder` / `videostitcher`）と 2026-12-23（`livestream`）が混在する（gcloud は全ページ 593.0.0、REST・スキーマは全ページ google-api-python-client v2.202.0）
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版（版の無いものは再取得した内容）と差分が無かったページは元の表記のままにしているため、`references/iam/` の取得日は 2026-11-14（`mediaasset` / `transcoder` / `videostitcher`）と 2026-12-23（`livestream`）が混在する（gcloud は全ページ 593.0.0、REST・スキーマは全ページ google-api-python-client v2.202.0）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - 状態（2026-11-28 確認）: Live Stream API・Video Stitcher API は製品全体の廃止告知なし（Live Stream API の release notes に廃止の項目なし、Video Stitcher API は現行の Services Summary に掲載）。Media Asset は状態未確認（docs が 404、Services Summary に無く、告知も見つからない）。ページの preview / Pre-GA の表記は原文のまま
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 10 カテゴリは公式ガイド由来の手書き

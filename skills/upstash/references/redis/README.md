@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 |------|-------------|------|
-| Database Branching | Create an independent copy of a global database with its own endpoint and password for staging, tests, or experiments. | [branching.md](./branching.md) |
+| Database Branching | Create an independent copy of a database with its own endpoint and password for staging, tests, or experiments. | [branching.md](./branching.md) |
 | Commands: Array (AR*) | Commands for a sparse, index-addressed array of string values under unsigned integer indexes (`0` to `18446744073709551614`), with an append cursor and fixed-size ring support. | [commands-array.md](./commands-array.md) |
 | Bitmap Commands | Bit-level operations: BITCOUNT, BITPOS, GETBIT, SETBIT, and BITOP (and, or, xor, not, diff, diff1, andor, one). | [commands-bitmap.md](./commands-bitmap.md) |
 | Commands: Functions (FCALL / FUNCTION *) | Commands for loading Lua function libraries once and invoking the registered functions by name, atomically on the server. | [commands-functions.md](./commands-functions.md) |
@@ -18,15 +18,20 @@
 | Sorted Set Commands | Redis sorted set operations for ordered collections where each member has a numeric score. | [commands-zset.md](./commands-zset.md) |
 | Command Compatibility | Upstash Redis supports the Redis client protocol up to version 8.4 and gradually adds changes introduced in later versions. Over 200 commands are implemented across all major data types. | [compatibility.md](./compatibility.md) |
 | Connection & Authentication | How to obtain credentials and connect to an Upstash Redis database from various clients and environments. | [connection-auth.md](./connection-auth.md) |
+| Connect a TCP Client | Endpoint / Port / Token mapping and go-redis (pool settings), redigo, redis-rs, fred over `rediss://`. | [connect-client.md](./connect-client.md) |
 | Deployment Environments | Platform-specific configuration for `@upstash/redis` across Node.js, Cloudflare Workers, Fastly, and Deno/edge runtimes. | [deployment.md](./deployment.md) |
-| Durability | Upstash Redis uses always-on persistence backed by cloud block storage (AWS EBS). Data is written to both memory and block storage on every write. | [durability.md](./durability.md) |
+| Durability | Upstash Redis uses always-on persistence backed by cloud block storage (such as AWS EBS). Data is written to both memory and block storage on every write. | [durability.md](./durability.md) |
 | Eviction | Upstash Redis supports an optional eviction policy that automatically removes keys when the database reaches its size limit. | [eviction.md](./eviction.md) |
-| Global Replication | Multi-region Upstash Redis that automatically replicates data across selected AWS regions. Read commands are routed to the nearest replica; writes go to the primary region. | [global-replication.md](./global-replication.md) |
+| Global Replication (Read Regions) | Read regions (formerly Global Database): replicate a database across regions, reads routed to the nearest region, writes to the primary region. | [global-replication.md](./global-replication.md) |
 | Key-Based Locking | Hash-tag based locks that let independent keys run in parallel; Lua scripts and Redis functions opt in with the `allow-key-locking` flag. | [key-locking.md](./key-locking.md) |
 | Pipelining & Transactions | Batch multiple Redis commands into a single HTTP request to reduce network roundtrips. Pipelining is non-atomic; transactions (`multi()`) are atomic. | [pipelining-transactions.md](./pipelining-transactions.md) |
 | Python SDK — Pipelining & Transactions | Batch multiple Redis commands into a single HTTP request using the Python SDK. Pipelines are non-atomic; transactions are atomic. | [py-pipelining.md](./py-pipelining.md) |
 | upstash-redis — Python SDK Overview | Connectionless, HTTP-based Redis client for Python, designed for serverless and serverful environments. Requires Python 3.8+. Supports both synchronous and asynchronous operation. | [py-sdk-overview.md](./py-sdk-overview.md) |
-| Replication | Upstash Redis automatically replicates data across multiple instances within a region for high availability and read scalability. Available on all paid plans. | [replication.md](./replication.md) |
+| Quickstart: Go | go-redis in `net/http` and AWS Lambda, cache-aside helper, `redis_rate` middleware. | [quickstart-go.md](./quickstart-go.md) |
+| Quickstart: Rust | redis-rs with Axum (cache, counter, rate limit) and AWS Lambda (cargo-lambda). | [quickstart-rust.md](./quickstart-rust.md) |
+| Quickstart: Rust on Cloudflare Workers | REST API calls from workers-rs, `/pipeline` and `/multi-exec`. | [quickstart-rust-cloudflare-workers.md](./quickstart-rust-cloudflare-workers.md) |
+| Quickstart: Vite | Server-side Redis for Vite apps: Express / Hono, Cloudflare Vite plugin, Vercel / Netlify functions. | [quickstart-vite.md](./quickstart-vite.md) |
+| Replication | Primary + candidate replicas in the primary region, plus optional read replicas; all databases, free or paid. | [replication.md](./replication.md) |
 | REST API | HTTP-based interface for Upstash Redis: command endpoints, JSON / base64 / RESP2 responses, `/pipeline`, `/multi-exec`, SSE `/monitor` and `/subscribe`, tokens and ACL, command compatibility. | [rest-api.md](./rest-api.md) |
 | Redis Search — node-redis / ioredis Adapters | Use Redis Search with an existing node-redis or ioredis client via the `@upstash/search-redis` and `@upstash/search-ioredis` adapter packages, without switching to `@upstash/redis`. | [search-adapters.md](./search-adapters.md) |
 | Redis Search — Aggregation Operators | Per-operator arguments, field compatibility, and output shapes for metric and bucket aggregations. | [search-aggregation-operators.md](./search-aggregation-operators.md) |

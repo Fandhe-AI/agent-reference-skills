@@ -53,7 +53,7 @@ JWT claims in `Upstash-Signature` (HS256, signed with the current signing key):
 | --- | --- | --- |
 | Read-only token | Console, QStash tab, Quickstart section | Can read logs, messages, schedules and other resources; cannot publish, create or modify |
 | Reset token | Console, QStash region, Settings tab, Reset Token card (**Reset...**); or Developer API `POST /v2/qstash/next-token/{id}` then `POST /v2/qstash/roll-token/{id}` | Zero-downtime rotation: every region has a current and a next token and both are accepted; move applications to the next token, then **Rotate Tokens** invalidates the old token (and old read-only token) |
-| Roll signing keys | Console, "Roll keys" button | `currentKey = nextKey`, `nextKey = generateNewKey()` |
+| Roll signing keys | Console, "Roll keys" button; or Upstash MCP server tool `qstash_roll_signing_keys` | `currentKey = nextKey`, `nextKey = generateNewKey()` |
 
 ## Notes
 
@@ -62,6 +62,7 @@ JWT claims in `Upstash-Signature` (HS256, signed with the current signing key):
 - Use the raw body string: re-serializing parsed JSON can break verification
 - A read-only token can still read sensitive logs and messages; combine with redact-fields.md to hide sensitive data
 - Keep signing keys in a secure location; anyone holding them can forge requests to your API
+- The MCP tool `qstash_roll_signing_keys` is annotated **destructive**: it rolls the region's signing keys, shared by QStash and Workflow. It returns no keys; `qstash_list_users` returns the new pair when called with `include_credentials`
 - Reset token flow: the dialog shows the next token (check **Read-only token** for the next read-only token); the current token keeps working until you click **Rotate Tokens**, and the next token stays the same until you rotate. Rotate only after every application uses the new token, since requests with the old token are rejected afterwards. QStash and Upstash Workflow share the same token. With the Vercel Marketplace integration the next token is written to the project's `QSTASH_TOKEN` when the dialog opens, and Vercel does not redeploy on its own, so redeploy before you rotate. Developer API: `roll-token` takes `next_token_hash` (hex SHA-256 of the next token or next read-only token you deployed); a hash that does not match returns `409`. To invalidate a leaked token right away, `POST /v2/qstash/rotate-token/{id}` replaces the current token and read-only token at once and discards the next token; all requests with the old tokens are rejected immediately (Source: https://upstash.com/docs/qstash/howto/reset-token, re-fetched 2026-12-10 from upstash/docs `cf874bcd`)
 - The `qstash_token` query parameter is for environments where setting the header is not possible; keep tokens safe and reset them if compromised
 - Source: https://upstash.com/docs/qstash/features/security (fetched 2026-11-14; no version pin on the site)
@@ -70,6 +71,7 @@ JWT claims in `Upstash-Signature` (HS256, signed with the current signing key):
 - Source: https://upstash.com/docs/qstash/howto/reset-token (fetched 2026-11-14; no version pin on the site)
 - Source: https://upstash.com/docs/qstash/howto/roll-signing-keys (fetched 2026-11-14; no version pin on the site)
 - Source: https://upstash.com/docs/qstash/api/authentication (fetched 2026-11-14; no version pin on the site)
+- Source: https://upstash.com/docs/agent-resources/mcp (fetched 2026-12-24 from upstash/docs `1edb649b`)
 
 ## Related
 

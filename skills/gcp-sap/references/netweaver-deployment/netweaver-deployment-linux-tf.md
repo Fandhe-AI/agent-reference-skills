@@ -16,7 +16,7 @@ The VM is for a 3-tier configuration, where SAP NetWeaver runs on one VM and the
 - Network: do not use a default VPC network; create your own custom mode network and a subnetwork with a region and IP range, so that only the firewall rules you create are in effect. Instances need internet access during deployment (to download Google Cloud's Agent for SAP and, with SAP-certified Linux images, to register the license and reach OS vendor repositories); a NAT gateway with VM network tags provides it without external IPs.
 - Cloud NAT: specify at least 160 as the minimum number of ports per compute instance (Console field **Minimum ports per VM** under **Advanced configurations**), because certain OS updates run concurrent processes that can exceed the default and cause activation or download errors.
 - Firewall rules: allow the default SAP NetWeaver ports, connections from your computer or corporate network, communication between VMs of a 3-tier, scaleout or high-availability configuration (traffic from the subnetwork), SSH on port `22` (including SSH from the browser), and third-party tools such as PuTTY.
-- To avoid exposing the VM to the internet: use a NAT gateway, create firewall rules that block external access you don't require, specify a network tag (`network_tags = "TAG"`) and create the VM without an external IP (`public_ip = false`).
+- To avoid exposing the VM to the internet: use a NAT gateway, create firewall rules that block external access you don't require, specify a network tag (`network_tags = ["TAG"]`) and create the VM without an external IP (`public_ip = false`).
 
 ### Deploy the VM
 
@@ -57,7 +57,7 @@ The VM is for a 3-tier configuration, where SAP NetWeaver runs on one VM and the
      }
    ```
 
-   This example does not set `public_ip`, so the default `true` applies and the VM gets a public IP address. To create the VM without one, add `public_ip = false` and `network_tags = "TAG"` to the module and have a NAT gateway with that network tag in place first (see Before you deploy).
+   This example does not set `public_ip`, so the default `true` applies and the VM gets a public IP address. To create the VM without one, add `public_ip = false` and `network_tags = ["TAG"]` to the module and have a NAT gateway with that network tag in place first (see Before you deploy).
 
 3. Initialize the working directory (add `--upgrade` to force a refresh of the provider plugin and configuration files; without it, and with no changes in the working directory, Terraform uses the locally cached copies even if `latest` is specified in the `source` URL):
 
@@ -162,6 +162,7 @@ gcloud compute --project "[VM_PROJECT_ID]" ssh --zone "[VM_ZONE]" "[VM_NAME]"
 - The source also shows Console steps and screenshots for the file-system and swap checks; the screenshots are omitted. The "Creating a project" section in the source has no steps in the collected text.
 - The Linux deployment guide index is at https://docs.cloud.google.com/sap/docs/netweaver-deployment-guide-linux (not collected).
 - Source: https://docs.cloud.google.com/sap/docs/netweaver-deployment-linux-tf (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source writes `network_tags = "TAG"`, but `variables.tf` of the official module (https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sap_nw/sap_nw_module.zip, checked 2026-12-24) declares `network_tags` as `list(string)`.
 
 ## Related
 

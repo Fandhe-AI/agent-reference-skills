@@ -184,11 +184,11 @@ df -Th | grep FILE_SHARE_NAME
 
 The output lists the NFS export mounted on `/hana/shared` and on `/hanabackup` (type `nfs`).
 
-Configure `autofs` the same way on all instances that run the worker and standby nodes (repeat the steps from installing `autofs` to starting the service).
+Configure `autofs` the same way on all instances that run the worker and standby nodes (repeat the steps from installing `autofs` through accessing each directory to trigger the mount).
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-with-standby-nodes-manual-config-sles (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-with-standby-nodes-manual-config-sles (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the source's boot parameter block shows `GRUB_CMDLINE_LINUX_DEFAULT="transparent_hugepage=never intel_idle.max_cstate=1 processor.max_cstate=1 intel_iommu=off` without the closing quotation mark, and its nested code fences around the `vi`, `grub2-mkconfig` and `grep` commands contain stray fence lines; the commands are reproduced without the stray lines.
 - `SELINUX=disabled` with `setenforce 0` turns SELinux enforcement off on every node; the source requires it.
 - Passwordless SSH as `root` between all nodes means a compromise of one node reaches all of them; the keys are placed in project / instance metadata. Per the gcloud help for `gcloud compute instances add-metadata`, only the metadata keys you provide are changed, so `--metadata-from-file ssh-keys=...` sets the `ssh-keys` value from your file; check any existing `ssh-keys` entries before running it.

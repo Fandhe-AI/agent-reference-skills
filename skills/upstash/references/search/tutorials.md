@@ -138,6 +138,7 @@ npm install @upstash/search @upstash/search-ui lucide-react
 ## Notes
 
 - Both tutorials carry the warning that creating new Upstash Search databases is no longer supported; for new projects the official docs point to Upstash Vector
+- Source inconsistency: both tutorials point to Upstash Vector for new projects, while https://upstash.com/docs/search/overall/getstarted (fetched 2026-12-24 from upstash/docs `1edb649b`) points to Redis Search
 - The docs search bar tutorial fills the index by running `npx @upstash/search-crawler` and answering its prompts: Search URL, REST token, index name (`default` for convenience; change `client.index("default")` otherwise) and the docs URL to crawl (the tutorial uses `https://upstash.com/docs`)
 - The quickstart page component (`app/page.tsx`, a client component with an "Upsert Data" button and a search box that POSTs to `/api/search`) and the Docs landing page layout are plain React/Tailwind and are not reproduced here
 - Both walk-throughs start with `npm run dev` and open `http://localhost:3000`

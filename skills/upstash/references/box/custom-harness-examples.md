@@ -1,4 +1,4 @@
-# Custom Harness Examples (Aider / Amp / Copilot / CrewAI / Gemini / Goose / Pi / Pydantic AI)
+# Custom Harness Examples (Aider / Amp / Copilot / CrewAI / Freehand / Gemini / Goose / Pi / Pydantic AI)
 
 Official runnable examples of `Agent.Custom` harnesses in the `upstash/box` repo, each translating a third-party agent into the `box-sse-v1` protocol.
 
@@ -53,6 +53,7 @@ try {
 | Copilot CLI (`custom-copilot-agent.ts`) | node | `npm install -g --prefix /home/boxuser/.local @github/copilot` | `COPILOT_PROVIDER_TYPE` / `COPILOT_PROVIDER_BASE_URL` / `COPILOT_PROVIDER_API_KEY`, or `COPILOT_GITHUB_TOKEN` (fine-grained, "Copilot Requests") | provider model id, or Copilot model id / `auto` | `--resume` / `--session-id` |
 | Aider (`custom-aider-agent.ts`) | python | uv + `uv tool install aider-chat --python 3.12` | `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` | model id | per-session history files under `.aider-sessions` |
 | Goose (`custom-goose-agent.ts`) | node | release tarball of `aaif-goose/goose` into `/home/boxuser/.local/bin` | `ANTHROPIC_API_KEY`, `GOOSE_PROVIDER` | provider prefix stripped | named sessions (`--name`, `--resume`) |
+| Freehand (`custom-freehand-agent.ts`) | node | uv + `uv tool install --python 3.12 freehand-ai==0.1.5` | only the selected provider's key: `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` | `anthropic/<id>` or `openai/<id>` | `--resume` |
 | Amp (`custom-amp-agent.ts`) | node | `npm install -g --prefix /home/boxuser/.local @sourcegraph/amp` | `AMP_API_KEY` (starts with `sgamp_`) | Amp mode: `low` / `medium` / `high` / `ultra` | sessions map to Amp threads |
 | CrewAI (`custom_crewai_agent.py`) | python | `pip install 'crewai[anthropic]' 'crewai-tools[mcp]' upstash-box` | provider keys | `<provider>/<model-id>` (LiteLLM) | single-turn; one `text` event |
 | Pydantic AI (`custom_pydantic_ai_agent.py`) | python | `pip install 'pydantic-ai-slim[anthropic,mcp]' upstash-box` | provider keys | `<provider>:<model-id>` | multi-turn via `--session`, history JSON under `.pydantic-ai-sessions` |
@@ -69,6 +70,8 @@ try {
 - Version check: the table rows were re-checked on 2026-11-14 against the example sources in those fetched docs pages (install commands, auth env vars, model formats, session handling; Pi harness pins `@earendil-works/pi-coding-agent` 0.99.2). They were not checked against the `@upstash/box` 0.8.0 tag; the earlier pin (tag `@upstash/box@0.7.9`) no longer applies
 - The Gemini, Copilot, and Amp examples run `sudo -n npm install -g <pkg>` for the CLI; the Gemini example also writes its MCP defaults with `sudo -n`
 - The examples create the box with `apiKey: process.env.UPSTASH_BOX_API_KEY` and pass the model provider key through `env` (the harness's own process), not through the built-in agent `apiKey`
+- Freehand passes the keys in its environment on to the commands the model runs, so pass only the key of the provider in use. It ignores `JSON_SCHEMA`; `AGENT_OPTIONS` is merged into its `config.json`
+- Source: https://github.com/upstash/box/blob/2362523c54/packages/sdk/examples/custom-freehand-agent.ts (fetched 2026-12-24)
 
 ## Related
 

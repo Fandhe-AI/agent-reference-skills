@@ -98,10 +98,10 @@ pip install upstash-redis
 
 Python 3.8 以上が必要。
 
-## upstash-qstash（Python）
+## qstash（Python）
 
 ```sh
-pip install upstash-qstash
+pip install qstash
 ```
 
 ## upstash-workflow（Python）
@@ -132,6 +132,22 @@ pip install upstash-vector
 
 ```sh
 pip install upstash-box
+```
+
+```sh
+uv add upstash-box
+```
+
+## go-redis（Go、TCP 接続）
+
+```sh
+go get github.com/redis/go-redis/v9
+```
+
+## qstash-go（Go、experimental）
+
+```sh
+go get github.com/upstash/qstash-go
 ```
 
 ## upstash（Upstash CLI）
