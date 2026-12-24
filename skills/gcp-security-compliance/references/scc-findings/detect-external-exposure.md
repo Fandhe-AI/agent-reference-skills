@@ -142,13 +142,11 @@ If VPC Service Controls perimeters protect projects that you want to scan, add a
 
 ### Modules that you can enable or disable
 
-| Module |
-| --- |
-| `EXTERNALLY_EXPOSED_UI` |
-| `EXTERNALLY_EXPOSED_API` |
-| `EXTERNALLY_EXPOSED_WEAK_CREDENTIALS` |
-| `EXTERNALLY_EXPOSED_RCE_VULNERABILITY` |
-| `EXTERNALLY_EXPOSED_ARBITRARY_DATA_READ` |
+- `EXTERNALLY_EXPOSED_UI`
+- `EXTERNALLY_EXPOSED_API`
+- `EXTERNALLY_EXPOSED_WEAK_CREDENTIALS`
+- `EXTERNALLY_EXPOSED_RCE_VULNERABILITY`
+- `EXTERNALLY_EXPOSED_ARBITRARY_DATA_READ`
 
 All other External Exposure detections are enabled by default and don't appear on the modules configuration page. The finding categories are listed in [finding-classes.md](./finding-classes.md).
 
@@ -182,7 +180,7 @@ All other External Exposure detections are enabled by default and don't appear o
 | Web and HTTP(S) ports | 80, 443, 8000, 8080, 8081, 8082, 8443, 8800, 9000, 9080, 9180, 9443 |
 | Database ports | 1433, 1521, 3306, 5432, 6333, 6334, 6379, 7474, 7687, 8086, 8098, 9200, 11211, 19530, 27017 |
 | Kubernetes and service gateway ports | 6443, 10250, 10255, 15020, 15021, 30080, 50051 |
-| Other developer, data and AI tool ports | See the source page for the full list |
+| Other developer, data and AI tool ports | 1099, 1880, 2323, 2375, 2376, 2379, 2746, 3000, 3100, 4000, 4040, 4444, 4646, 5000, 5173, 5678, 6006, 6066, 6274, 6277, 6820, 7001, 7002, 7070, 7077, 7091, 7860, 7990, 8001, 8002, 8042, 8083, 8088, 8090, 8097, 8111, 8123, 8153, 8154, 8188, 8265, 8500, 8501, 8787, 8888, 8890, 8983, 8998, 9001, 9004, 9010, 9090, 9091, 9092, 9100, 9870, 9876, 10000, 10911, 11235, 11434, 15672, 18080, 18789, 25333, 40000, 54321, 61616 |
 | Network path insights | One network path per exposed resource; not included when the service is activated only at the project level |
 | Load-balanced VMs | If several VMs are behind a load balancer, findings are reported for only one of them |
 
