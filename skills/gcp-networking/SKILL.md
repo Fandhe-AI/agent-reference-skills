@@ -131,7 +131,7 @@ skills/gcp-networking/
 - 取得日: 2026-11-17 / 2026-12-24（ガイド。2026-12-24 に取得し直したページは、各ページの Source 行に記載。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1。Google Distributed Cloud connected のページは正規 URL `distributed-cloud/connected/latest/` を `source:` に使う
 - 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページを最後に生成した時点を示す。596.0.1 で内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM roles-permissions reference / `google-api-python-client` 同梱の Discovery document（`main` 時点、commit SHA は未記録））。他の 20 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM roles-permissions reference / `google-api-python-client` 同梱の Discovery document（v2.202.0 / v2.204.1。タグと commit は各ページの Notes に記載））。他の 20 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）
 - `number-registry` と `zone-management` は README 上 alpha コマンドのみ。`gcloud` のグループ名と製品名の対応は公式 reference で確認する
 - 非推奨: Classic VPN の動的ルーティング（BGP）は 2025-08-01 に非推奨（`cloud-vpn/classic-vpn-deprecation.md`）。
