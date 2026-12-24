@@ -3452,6 +3452,7 @@ def gen_rest():
                                 L.append('- ' + _ol)
                 # パラメータ表はテンプレートの ## Options / Props に置く（ページ組み立て時に OPTSEP で分ける）
                 P = []
+                assert e['mv'][e['v'][0]] is m, mid  # 表の元は最初に登録した版
                 _vmark, _vextra = param_versions(e['mv'], e['v'][0])
                 if m.get('parameters') or _vextra:
                     P += ['| Parameter | In | Type | Required | Description |', '|---|---|---|---|---|']
@@ -3553,7 +3554,7 @@ def gen_rest():
                     # 代表の版に無く、ほかの版だけにある引数（説明と型はその版の定義）
                     for pn, _xv, _xt in _vextra:
                         p = e['mv'][_xv]['parameters'][pn]
-                        P.append(f'| `{pn}` | {p.get("location", "")} | {tcell(p)} | {req_of(p, "." in pn)} | {cell(one_line(p.get("description"), 300))}{enum_of(p)}{_xt} |')
+                        P.append(f'| `{pn}` | {p.get("location", "")} | {tcell(p)} | {"conditional" if (mid, pn) in OPT_PATH_ALT else ("yes" if nested_req(mid, pn) else req_of(p, "." in pn))} | {cell(one_line(p.get("description"), 300))}{enum_of(p)}{_xt} |')
                 blocks.append((gk, '\n'.join(L) + (OPTSEP + '\n'.join(P) if P else '')))
         pages, _rfns = pin_pages('rest', name, blocks, lambda k, x: x.split('`', 2)[1])
         for i, pb in enumerate(pages, 1):
@@ -3563,7 +3564,7 @@ def gen_rest():
             srcs = ', '.join(src_url(name, v) for v in used)
             res_names = sorted({k for k, _ in pb})
             L = [f'---\n{fm_source([src_url(name, v) for v in used])}\n---\n', f'# {info.get("title", name)} REST API ({name})' + (f' (part {i}/{len(pages)})' if len(pages) > 1 else ''), '',
-                 '## Signature / Usage', '', f'Base URL: `{base}`. {BASE_URL_NOTE.get(name, "")}Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: {vers[0]}). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.', '']
+                 '## Signature / Usage', '', f'Base URL: `{base}`. {BASE_URL_NOTE.get(name, "")}Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: {vers[0]}). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.', '']
             # 例は分割後のこのページに載っているメソッドから選ぶ（同じリソース群でも別パートのメソッドを参照しない）
             onpage = [re.match(r'### `([^`]+)`', t).group(1) for _, t in pb]
             # 非推奨のメソッド（Notes で新規コードでの使用を避けるよう書くもの）は例に使わない

@@ -7,6 +7,7 @@ data は README の手順で復元したもの（生成器が読み込み時に 
 import json, os, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if len(sys.argv) < 2 or sys.argv[1].startswith('-'): sys.exit(__doc__)
 DATA = os.path.abspath(sys.argv[1])
 GEN = os.path.abspath(sys.argv[sys.argv.index('--gen') + 1]) if '--gen' in sys.argv else HERE
 API = 'servicedirectory'  # gcp-networking の API 名を借りる（中身は架空）
@@ -61,7 +62,7 @@ def check(tmp):
         ('v1 だけにある引数に版の印が付く', 'Only in v1 (not in v1beta1, v1alpha1).' in row('onlyStable')),
         ('引数の enum の、v1beta1 だけの値が版つきで出る', '`FULL_BETA` (v1beta1, v1alpha1)' in row('view')),
         ('引数の enum の、v1 だけの値に版の印が付く', '`OLD_STABLE` (v1)' in row('view')),
-        ('全部の版にある値に印を付けない', '`BASIC` (' not in row('view')),
+        ('全部の版にある値に印を付けない', '`BASIC`' in row('view') and '`BASIC` (' not in row('view')),
         ('v1 に無い引数の enum の、v1alpha1 だけの値が版つきで出る', '`M_ALPHA` (v1alpha1)' in row('mode')),
         ('v1 に enum が無い引数の、ほかの版の値が版つきで出る', '`L_BETA` (v1beta1, v1alpha1)' in row('level') and 'No enum values in v1.' in row('level')),
         ('全部の版にある引数に印を付けない', row('parent') != '' and 'Only in' not in row('parent'))]
