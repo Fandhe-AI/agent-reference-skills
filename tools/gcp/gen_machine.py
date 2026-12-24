@@ -4100,7 +4100,8 @@ def _perm_scope(svc, prow, blocks):
     return txt
 
 def gen_iam():
-    svcs = sorted(s for s, k in P.items() if k == a.skill)
+    # jobfunctions（職務別ロール）のページは `## ... roles` の見出しが無く、ロールを 1 件も拾えないため生成しない
+    svcs = sorted(s for s, k in P.items() if k == a.skill and s != 'jobfunctions')
     if a.iam: svcs = a.iam.split(',')
     top = []
     for svc in svcs:
