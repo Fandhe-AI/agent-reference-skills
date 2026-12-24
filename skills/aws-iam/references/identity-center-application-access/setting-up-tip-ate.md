@@ -28,6 +28,8 @@ To set up trusted identity propagation with Athena, the Athena administrator mus
 
 Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/setting-up-tip-emr.html
 
+Corrected (not in the official docs): `s3:ListAllMyBuckets` is in its own statement with `"Resource": "*"` (see Notes).
+
 ```json
 {
     "Version":"2012-10-17",
@@ -95,9 +97,15 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/set
             "Effect": "Allow"
         },
         {
+            "Effect": "Allow",
+            "Action": [
+                "s3:ListAllMyBuckets"
+            ],
+            "Resource": "*"
+        },
+        {
             "Sid": "AllowS3ListAndLocationPermissions",
             "Action": [
-                "s3:ListAllMyBuckets",
                 "s3:ListBucket",
                 "s3:GetBucketLocation"
             ],
@@ -202,6 +210,7 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/set
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/setting-up-tip-ate.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/setting-up-tip-ate.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/setting-up-tip-emr.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed policy includes the Amazon Athena permissions of the legacy-experience setup.
 - Caution: the example is intentionally broad (`"Resource": "*"` and wildcard ARNs in several `Allow` statements, for example for Secrets Manager, Athena, AWS Glue, and Amazon EC2 describe actions); narrow the resources and the `{{...}}` placeholders to your own environment before real use.
+- Corrected from the official docs: in the borrowed policy, `s3:ListAllMyBuckets` is moved out of the `AllowS3ListAndLocationPermissions` statement (`arn:aws:s3:::*`) into its own statement with `"Resource": "*"`. The Service Authorization Reference lists no resource type for it (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, retrieved 2026-12-24), and an action with an empty resource types column must be given all resources (https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html, retrieved 2026-12-24).
 
 ## Related
 

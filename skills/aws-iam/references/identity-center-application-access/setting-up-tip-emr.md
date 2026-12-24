@@ -83,6 +83,8 @@ In this step, the Amazon EMR Studio administrator creates and IAM service role a
 
    *JSON*
 
+   Corrected (not in the official docs): `s3:ListAllMyBuckets` is in its own statement with `"Resource": "*"` (see Notes).
+
    ```json
    {
        "Version":"2012-10-17",
@@ -150,9 +152,15 @@ In this step, the Amazon EMR Studio administrator creates and IAM service role a
                "Effect": "Allow"
            },
            {
+               "Effect": "Allow",
+               "Action": [
+                   "s3:ListAllMyBuckets"
+               ],
+               "Resource": "*"
+           },
+           {
                "Sid": "AllowS3ListAndLocationPermissions",
                "Action": [
-                   "s3:ListAllMyBuckets",
                    "s3:ListBucket",
                    "s3:GetBucketLocation"
                ],
@@ -310,6 +318,7 @@ The following diagram shows a trusted identity propagation configuration for Ama
 - Adapted (not in the official docs): the source indents the two links under "You can find more information with the following links:" by three spaces; the list is written at the margin to satisfy markdownlint MD007.
 - Source inconsistency: the source says "The following trust policy allows EMR Studio to assume the role:" but the page and its Markdown twin (retrieved 2026-12-02) contain no trust policy JSON after it (the preceding JSON is a permissions policy). Complete the trust relationship of the EMR Studio user role by following the official procedure in [Create an EMR Studio user role for IAM Identity Center authentication](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-studio-user-permissions.html#emr-studio-create-user-role); no trust policy is reproduced here.
 - Caution: the example is intentionally broad (`"Resource": "*"` and wildcard ARNs in several `Allow` statements, for example for Secrets Manager, Athena, AWS Glue, and Amazon EC2 describe actions); narrow the resources and the `{{...}}` placeholders to your own environment before real use.
+- Corrected from the official docs: in the example policy of the EMR Studio user role, `s3:ListAllMyBuckets` is moved out of the `AllowS3ListAndLocationPermissions` statement (`arn:aws:s3:::*`) into its own statement with `"Resource": "*"`. The Service Authorization Reference lists no resource type for it (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, retrieved 2026-12-24), and an action with an empty resource types column must be given all resources (https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html, retrieved 2026-12-24).
 
 ## Related
 
