@@ -179,7 +179,7 @@ FROM scratch
 COPY --exclude=Dockerfile --exclude=.git --exclude=.gitignore . /
 ```
 
-Adapted (not in the official docs): the `$IMAGE_NAME`, `$ENGINE_TYPE` and `$ENGINE_VERSION` expansions are quoted. Skip `docker buildx create` if you already have a `docker-container` builder (and pass its name to `--builder`).
+Adapted (not in the official docs): `-t $IMAGE_NAME` is quoted and the source's first line `cd alm_terraform` is left out; run the commands in the `alm_terraform` directory. Skip `docker buildx create` if you already have a `docker-container` builder (and pass its name to `--builder`).
 
 ```bash
 docker buildx create --name container --driver=docker-container
