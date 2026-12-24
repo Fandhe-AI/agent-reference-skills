@@ -15,7 +15,7 @@ skills/gcp-run/
       README.md
       <group>/
         README.md
-        <group>-<sub>.md          # GA は gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS
+        <group>-<sub>.md          # GA は gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）
                                   # 大きいものは <group>-<sub>-<N>.md に分割（例: tasks/tasks-queues-1.md・workstations/workstations-configs-1.md）
     iam/                          # 機械生成: IAM roles-permissions reference、取得日は各ページの Notes
       README.md
@@ -128,7 +128,7 @@ skills/gcp-run/
 - `run`（compose / deploy / domain-mappings / instances（alpha / beta のみ）/ jobs / multi-region-services / regions / revisions / services / worker-pools）
 - `functions`（`local` は alpha のみ）
 - `app`（`gen-config` / `repair` / `migrate-config` は beta のみ、`migrate-to-run` は alpha / beta）
-- `tasks`（`acknowledge` / `cancel-lease` / `create-pull-task` / `lease` / `renew-lease` は alpha のみ、`batch-create` は alpha / beta）
+- `tasks`（`acknowledge` / `cancel-lease` / `create-pull-task` / `lease` / `renew-lease` は alpha のみ）
 - `scheduler`
 - `workstations`（`suspend` は alpha / beta のみ）
 
