@@ -10,7 +10,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://cloudfunctions.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://cloudfunctions.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `cloudfunctions.operations.get`
 
@@ -125,7 +125,7 @@ Base URL: `https://cloudfunctions.googleapis.com`. Methods are listed by `id`; t
 - `GET https://cloudfunctions.googleapis.com/v2/{+parent}/functions`
 - Returns a list of functions that belong to the requested project.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListFunctionsResponse` (v2)](../../rest-schemas/cloudfunctions/cloudfunctions.md#listfunctionsresponse), [`ListFunctionsResponse` (v1)](../../rest-schemas/cloudfunctions/cloudfunctions.md#listfunctionsresponse-v1), [`ListFunctionsResponse` (v2beta, v2alpha)](../../rest-schemas/cloudfunctions/cloudfunctions.md#listfunctionsresponse)
+- Request: —; Response: [`ListFunctionsResponse` (v2)](../../rest-schemas/cloudfunctions/cloudfunctions.md#listfunctionsresponse), [`ListFunctionsResponse` (v1)](../../rest-schemas/cloudfunctions/cloudfunctions.md#listfunctionsresponse-v1), [`ListFunctionsResponse`](../../rest-schemas/cloudfunctions/cloudfunctions.md#listfunctionsresponse) (same fields in v2beta, v2alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `cloudfunctions.projects.locations.functions.patch`
 
@@ -265,8 +265,9 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The project and location in which the function should be created, specified in the format `projects/*/locations/*` |
-| `functionId` | query | string | no | The ID to use for the function, which will become the final component of the function's resource name. This value should be 4-63 characters, and valid characters are /a-z-/. |
+| `parent` | path | string | yes | Required. The project and location in which the function should be created, specified in the format `projects/*/locations/*`. Only in v2, v2beta, v2alpha (not in v1). |
+| `functionId` | query | string | no | The ID to use for the function, which will become the final component of the function's resource name. This value should be 4-63 characters, and valid characters are /a-z-/. Only in v2, v2beta, v2alpha (not in v1). |
+| `location` | path | string | yes | Required. The project and location in which the function should be created, specified in the format `projects/*/locations/*`. Only in v1 (not in v2, v2beta, v2alpha). |
 
 ### `cloudfunctions.projects.locations.functions.delete` parameters
 
@@ -297,7 +298,8 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The name of the function which details should be obtained. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/functions/{functionsId}`. |
-| `revision` | query | string | no | Optional. The optional version of the 1st gen function whose details should be obtained. The version of a 1st gen function is an integer that starts from 1 and gets incremented on redeployments. GCF may keep historical configs for old versions of 1st gen function. This field can be specified to fetch the historical configs. This field is valid only for GCF 1st gen function. |
+| `revision` | query | string | no | Optional. The optional version of the 1st gen function whose details should be obtained. The version of a 1st gen function is an integer that starts from 1 and gets incremented on redeployments. GCF may keep historical configs for old versions of 1st gen function. This field can be specified to fetch the historical configs. This field is valid only for GCF 1st gen function. Only in v2, v2beta, v2alpha (not in v1). |
+| `versionId` | query | string (int64) | no | Optional. The optional version of the function whose details should be obtained. The version of a 1st Gen function is an integer that starts from 1 and gets incremented on redeployments. Each deployment creates a config version of the underlying function. GCF may keep historical configs for old versions. This field can be specified to fetch the historical configs. Leave it blank or set to 0 to get the latest version of the function. Only in v1 (not in v2, v2beta, v2alpha). |
 
 ### `cloudfunctions.projects.locations.functions.getIamPolicy` parameters
 
@@ -311,8 +313,8 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The project and location from which the function should be listed, specified in the format `projects/*/locations/*` If you want to list functions in all locations, use "-" in place of a location. When listing functions in all locations, if one or more location(s) are unreachable, the response will contain functions from all reachable locations along with the names of any unreachable locations. |
-| `filter` | query | string | no | The filter for Functions that match the filter expression, following the syntax outlined in https://google.aip.dev/160. |
-| `orderBy` | query | string | no | The sorting order of the resources returned. Value should be a comma separated list of fields. The default sorting order is ascending. See https://google.aip.dev/132#ordering. |
+| `filter` | query | string | no | The filter for Functions that match the filter expression, following the syntax outlined in https://google.aip.dev/160. Only in v2, v2beta, v2alpha (not in v1). |
+| `orderBy` | query | string | no | The sorting order of the resources returned. Value should be a comma separated list of fields. The default sorting order is ascending. See https://google.aip.dev/132#ordering. Only in v2, v2beta, v2alpha (not in v1). |
 | `pageSize` | query | integer (int32) | no | Maximum number of functions to return per call. The largest allowed page_size is 1,000, if the page_size is omitted or specified as greater than 1,000 then it will be replaced as 1,000. The size of the list response can be less than specified when used with filters. |
 | `pageToken` | query | string | no | The value returned by the last `ListFunctionsResponse`; indicates that this is a continuation of a prior `ListFunctions` call, and that the system should return the next page of data. In the REST JSON response the field is `nextPageToken` (`ListFunctionsResponse`); pass its value as `pageToken`. |
 

@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://oslogin.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://oslogin.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `oslogin.projects.locations.signSshPublicKey`
 
@@ -124,6 +124,8 @@ Authorization: Bearer ACCESS_TOKEN
 | `name` | path | string | yes | Required. The unique ID for the user in format `users/{user}`. |
 | `projectId` | query | string | yes | Required. The project ID of the Google Cloud Platform project. |
 | `systemId` | query | string | no | Optional. A system ID for filtering the results of the request. |
+| `view` | query | string enum | no | The view configures whether to retrieve security keys information. Values: `LOGIN_PROFILE_VIEW_UNSPECIFIED`, `BASIC`, `SECURITY_KEY`. Only in v1beta, v1alpha (not in v1). |
+| `operatingSystemType` | query | string enum | no | Optional. The type of operating system associated with the account. Values: `OPERATING_SYSTEM_TYPE_UNSPECIFIED`, `LINUX`, `WINDOWS`. Only in v1alpha (not in v1, v1beta). |
 
 ### `oslogin.users.importSshPublicKey` parameters
 
@@ -132,12 +134,14 @@ Authorization: Bearer ACCESS_TOKEN
 | `parent` | path | string | yes | Required. The unique ID for the user in format `users/{user}`. |
 | `projectId` | query | string | no | The project ID of the Google Cloud Platform project. |
 | `regions` | query | repeated string | no | Optional. The regions to which to assert that the key was written. If unspecified, defaults to all regions. Regions are listed at https://cloud.google.com/about/locations#region. |
+| `view` | query | string enum | no | The view configures whether to retrieve security keys information. Values: `LOGIN_PROFILE_VIEW_UNSPECIFIED`, `BASIC`, `SECURITY_KEY`. Only in v1beta, v1alpha (not in v1). |
 
 ### `oslogin.users.projects.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. A reference to the POSIX account to update. POSIX accounts are identified by the project ID they are associated with. A reference to the POSIX account is in format `users/{user}/projects/{project}`. Format for this method (from its `flatPath`): `users/{usersId}/projects/{projectsId}`. |
+| `operatingSystemType` | query | string enum | no | Optional. The type of operating system associated with the account. Values: `OPERATING_SYSTEM_TYPE_UNSPECIFIED`, `LINUX`, `WINDOWS`. Only in v1alpha (not in v1, v1beta). |
 
 ### `oslogin.users.projects.locations.signSshPublicKey` parameters
 

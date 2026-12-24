@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://run.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://run.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `run.namespaces.authorizeddomains.list`
 
@@ -496,7 +496,7 @@ Base URL: `https://run.googleapis.com`. Methods are listed by `id`; the `Version
 - `POST https://run.googleapis.com/v2/{+resource}:setIamPolicy`
 - Sets the IAM Access control policy for the specified Instance. Overwrites any existing policy.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/run`
-- Request: [`GoogleIamV1SetIamPolicyRequest` (v2)](../../rest-schemas/run/run-2.md#googleiamv1setiampolicyrequest), [`SetIamPolicyRequest` (v1)](../../rest-schemas/run/run-2.md#setiampolicyrequest); Response: [`GoogleIamV1Policy` (v2)](../../rest-schemas/run/run-2.md#googleiamv1policy), [`Policy` (v1)](../../rest-schemas/run/run-2.md#policy)
+- Request: [`GoogleIamV1SetIamPolicyRequest` (v2)](../../rest-schemas/run/run-2.md#googleiamv1setiampolicyrequest), [`SetIamPolicyRequest` (v1)](../../rest-schemas/run/run-3.md#setiampolicyrequest); Response: [`GoogleIamV1Policy` (v2)](../../rest-schemas/run/run-2.md#googleiamv1policy), [`Policy` (v1)](../../rest-schemas/run/run-2.md#policy)
 
 ### `run.projects.locations.instances.start`
 
@@ -520,7 +520,7 @@ Base URL: `https://run.googleapis.com`. Methods are listed by `id`; the `Version
 - `POST https://run.googleapis.com/v2/{+resource}:testIamPermissions`
 - Returns permissions that a caller has on the specified Instance. There are no permissions required for making this API call.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/run`, `https://www.googleapis.com/auth/run.readonly`
-- Request: [`GoogleIamV1TestIamPermissionsRequest` (v2)](../../rest-schemas/run/run-2.md#googleiamv1testiampermissionsrequest), [`TestIamPermissionsRequest` (v1)](../../rest-schemas/run/run-2.md#testiampermissionsrequest); Response: [`GoogleIamV1TestIamPermissionsResponse` (v2)](../../rest-schemas/run/run-2.md#googleiamv1testiampermissionsresponse), [`TestIamPermissionsResponse` (v1)](../../rest-schemas/run/run-2.md#testiampermissionsresponse)
+- Request: [`GoogleIamV1TestIamPermissionsRequest` (v2)](../../rest-schemas/run/run-2.md#googleiamv1testiampermissionsrequest), [`TestIamPermissionsRequest` (v1)](../../rest-schemas/run/run-3.md#testiampermissionsrequest); Response: [`GoogleIamV1TestIamPermissionsResponse` (v2)](../../rest-schemas/run/run-2.md#googleiamv1testiampermissionsresponse), [`TestIamPermissionsResponse` (v1)](../../rest-schemas/run/run-3.md#testiampermissionsresponse)
 
 ### `run.projects.locations.jobs.create`
 
@@ -640,7 +640,7 @@ Base URL: `https://run.googleapis.com`. Methods are listed by `id`; the `Version
 - `POST https://run.googleapis.com/v2/{+resource}:setIamPolicy`
 - Sets the IAM Access control policy for the specified Job. Overwrites any existing policy.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/run`
-- Request: [`GoogleIamV1SetIamPolicyRequest` (v2)](../../rest-schemas/run/run-2.md#googleiamv1setiampolicyrequest), [`SetIamPolicyRequest` (v1)](../../rest-schemas/run/run-2.md#setiampolicyrequest); Response: [`GoogleIamV1Policy` (v2)](../../rest-schemas/run/run-2.md#googleiamv1policy), [`Policy` (v1)](../../rest-schemas/run/run-2.md#policy)
+- Request: [`GoogleIamV1SetIamPolicyRequest` (v2)](../../rest-schemas/run/run-2.md#googleiamv1setiampolicyrequest), [`SetIamPolicyRequest` (v1)](../../rest-schemas/run/run-3.md#setiampolicyrequest); Response: [`GoogleIamV1Policy` (v2)](../../rest-schemas/run/run-2.md#googleiamv1policy), [`Policy` (v1)](../../rest-schemas/run/run-2.md#policy)
 
 ### `run.projects.locations.jobs.testIamPermissions`
 
@@ -648,7 +648,7 @@ Base URL: `https://run.googleapis.com`. Methods are listed by `id`; the `Version
 - `POST https://run.googleapis.com/v2/{+resource}:testIamPermissions`
 - Returns permissions that a caller has on the specified Project. There are no permissions required for making this API call.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/run`, `https://www.googleapis.com/auth/run.readonly`
-- Request: [`GoogleIamV1TestIamPermissionsRequest` (v2)](../../rest-schemas/run/run-2.md#googleiamv1testiampermissionsrequest), [`TestIamPermissionsRequest` (v1)](../../rest-schemas/run/run-2.md#testiampermissionsrequest); Response: [`GoogleIamV1TestIamPermissionsResponse` (v2)](../../rest-schemas/run/run-2.md#googleiamv1testiampermissionsresponse), [`TestIamPermissionsResponse` (v1)](../../rest-schemas/run/run-2.md#testiampermissionsresponse)
+- Request: [`GoogleIamV1TestIamPermissionsRequest` (v2)](../../rest-schemas/run/run-2.md#googleiamv1testiampermissionsrequest), [`TestIamPermissionsRequest` (v1)](../../rest-schemas/run/run-3.md#testiampermissionsrequest); Response: [`GoogleIamV1TestIamPermissionsResponse` (v2)](../../rest-schemas/run/run-2.md#googleiamv1testiampermissionsresponse), [`TestIamPermissionsResponse` (v1)](../../rest-schemas/run/run-3.md#testiampermissionsresponse)
 
 ### `run.projects.locations.list`
 
@@ -746,7 +746,7 @@ Base URL: `https://run.googleapis.com`. Methods are listed by `id`; the `Version
 - `DELETE https://run.googleapis.com/v2/{+name}`
 - Deletes a Service. This will cause the Service to stop serving traffic and will delete all revisions.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/run`
-- Request: —; Response: [`GoogleLongrunningOperation` (v2)](../../rest-schemas/run/run-2.md#googlelongrunningoperation), [`Status` (v1)](../../rest-schemas/run/run-2.md#status)
+- Request: —; Response: [`GoogleLongrunningOperation` (v2)](../../rest-schemas/run/run-2.md#googlelongrunningoperation), [`Status` (v1)](../../rest-schemas/run/run-3.md#status)
 
 ### `run.projects.locations.services.get`
 
@@ -826,7 +826,7 @@ Base URL: `https://run.googleapis.com`. Methods are listed by `id`; the `Version
 - `POST https://run.googleapis.com/v2/{+resource}:setIamPolicy`
 - Sets the IAM Access control policy for the specified Service. Overwrites any existing policy.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/run`
-- Request: [`GoogleIamV1SetIamPolicyRequest` (v2)](../../rest-schemas/run/run-2.md#googleiamv1setiampolicyrequest), [`SetIamPolicyRequest` (v1)](../../rest-schemas/run/run-2.md#setiampolicyrequest); Response: [`GoogleIamV1Policy` (v2)](../../rest-schemas/run/run-2.md#googleiamv1policy), [`Policy` (v1)](../../rest-schemas/run/run-2.md#policy)
+- Request: [`GoogleIamV1SetIamPolicyRequest` (v2)](../../rest-schemas/run/run-2.md#googleiamv1setiampolicyrequest), [`SetIamPolicyRequest` (v1)](../../rest-schemas/run/run-3.md#setiampolicyrequest); Response: [`GoogleIamV1Policy` (v2)](../../rest-schemas/run/run-2.md#googleiamv1policy), [`Policy` (v1)](../../rest-schemas/run/run-2.md#policy)
 
 ### `run.projects.locations.services.testIamPermissions`
 
@@ -834,7 +834,7 @@ Base URL: `https://run.googleapis.com`. Methods are listed by `id`; the `Version
 - `POST https://run.googleapis.com/v2/{+resource}:testIamPermissions`
 - Returns permissions that a caller has on the specified Project. There are no permissions required for making this API call.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/run`, `https://www.googleapis.com/auth/run.readonly`
-- Request: [`GoogleIamV1TestIamPermissionsRequest` (v2)](../../rest-schemas/run/run-2.md#googleiamv1testiampermissionsrequest), [`TestIamPermissionsRequest` (v1)](../../rest-schemas/run/run-2.md#testiampermissionsrequest); Response: [`GoogleIamV1TestIamPermissionsResponse` (v2)](../../rest-schemas/run/run-2.md#googleiamv1testiampermissionsresponse), [`TestIamPermissionsResponse` (v1)](../../rest-schemas/run/run-2.md#testiampermissionsresponse)
+- Request: [`GoogleIamV1TestIamPermissionsRequest` (v2)](../../rest-schemas/run/run-2.md#googleiamv1testiampermissionsrequest), [`TestIamPermissionsRequest` (v1)](../../rest-schemas/run/run-3.md#testiampermissionsrequest); Response: [`GoogleIamV1TestIamPermissionsResponse` (v2)](../../rest-schemas/run/run-2.md#googleiamv1testiampermissionsresponse), [`TestIamPermissionsResponse` (v1)](../../rest-schemas/run/run-3.md#testiampermissionsresponse)
 
 ### `run.projects.locations.sourceUploads.upload`
 
@@ -1679,16 +1679,21 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The location and project in which this service should be created. Format: projects/{project}/locations/{location}, where {project} can be project id or number. Only lowercase characters, digits, and hyphens. |
-| `serviceId` | query | string | no | Optional. The unique identifier for the Service. It must begin with letter, and cannot end with hyphen; must contain fewer than 50 characters. The name of the service becomes {parent}/services/{service_id}. If not provided, the server will generate a unique `service_id`. |
-| `validateOnly` | query | boolean | no | Indicates that the request should be validated and default values populated, without persisting the request or creating any resources. |
+| `serviceId` | query | string | no | Optional. The unique identifier for the Service. It must begin with letter, and cannot end with hyphen; must contain fewer than 50 characters. The name of the service becomes {parent}/services/{service_id}. If not provided, the server will generate a unique `service_id`. Only in v2 (not in v1). |
+| `validateOnly` | query | boolean | no | Indicates that the request should be validated and default values populated, without persisting the request or creating any resources. Only in v2 (not in v1). |
+| `dryRun` | query | string | no | Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all`. Only in v1 (not in v2). |
 
 ### `run.projects.locations.services.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The full name of the Service. Format: projects/{project}/locations/{location}/services/{service}, where {project} can be project id or number. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/services/{servicesId}`. |
-| `etag` | query | string | no | A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. |
-| `validateOnly` | query | boolean | no | Indicates that the request should be validated without actually deleting any resources. |
+| `etag` | query | string | no | A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. Only in v2 (not in v1). |
+| `validateOnly` | query | boolean | no | Indicates that the request should be validated without actually deleting any resources. Only in v2 (not in v1). |
+| `apiVersion` | query | string | no | Not supported, and ignored by Cloud Run. Only in v1 (not in v2). |
+| `dryRun` | query | string | no | Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all`. Only in v1 (not in v2). |
+| `kind` | query | string | no | Not supported, and ignored by Cloud Run. Only in v1 (not in v2). |
+| `propagationPolicy` | query | string | no | Not supported, and ignored by Cloud Run. Only in v1 (not in v2). |
 
 ### `run.projects.locations.services.get` parameters
 
@@ -1708,9 +1713,16 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The location and project to list resources on. Location must be a valid Google Cloud region, and cannot be the "-" wildcard. Format: projects/{project}/locations/{location}, where {project} can be project id or number. |
-| `pageSize` | query | integer (int32) | no | Maximum number of Services to return in this call. |
-| `pageToken` | query | string | no | A page token received from a previous call to ListServices. All other parameters must match. In the REST JSON response the field is `nextPageToken` (`GoogleCloudRunV2ListServicesResponse`); pass its value as `pageToken`. |
-| `showDeleted` | query | boolean | no | If true, returns deleted (but unexpired) resources along with active ones. |
+| `pageSize` | query | integer (int32) | no | Maximum number of Services to return in this call. Only in v2 (not in v1). |
+| `pageToken` | query | string | no | A page token received from a previous call to ListServices. All other parameters must match. In the REST JSON response the field is `nextPageToken` (`GoogleCloudRunV2ListServicesResponse`); pass its value as `pageToken`. Only in v2 (not in v1). |
+| `showDeleted` | query | boolean | no | If true, returns deleted (but unexpired) resources along with active ones. Only in v2 (not in v1). |
+| `continue` | query | string | no | Encoded string to continue paging. Only in v1 (not in v2). |
+| `fieldSelector` | query | string | no | Not supported, and ignored by Cloud Run. Only in v1 (not in v2). |
+| `includeUninitialized` | query | boolean | no | Not supported, and ignored by Cloud Run. Only in v1 (not in v2). |
+| `labelSelector` | query | string | no | Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. Only in v1 (not in v2). |
+| `limit` | query | integer (int32) | no | The maximum number of records that should be returned. Only in v1 (not in v2). |
+| `resourceVersion` | query | string | no | Not supported, and ignored by Cloud Run. Only in v1 (not in v2). |
+| `watch` | query | boolean | no | Not supported, and ignored by Cloud Run. Only in v1 (not in v2). |
 
 ### `run.projects.locations.services.patch` parameters
 
