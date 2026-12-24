@@ -87,7 +87,7 @@ skills/aws-sam/
 | AWS SAM とは何か、仕組みと変換後の CloudFormation テンプレート、サーバーレスの概念、他の IaC ツールとの使い分け | overview | [overview](references/overview/README.md) |
 | 前提条件、SAM CLI のインストールとトラブル対処、インストーラーの署名・ハッシュ検証、Hello World チュートリアル、Lambda 関数からの移行 | getting-started | [getting-started](references/getting-started/README.md) |
 | SAM CLI の概要とコマンドの表記、`samconfig` の作り方、主要コマンド一覧、ローカルテストの対応範囲 | sam-cli-usage | [sam-cli-usage](references/sam-cli-usage/README.md) |
-| DynamoDB / Amazon S3 イベントを処理するサンプルアプリの作成・デプロイ手順 | example-applications | [example-applications](references/example-applications/README.md) |
+| DynamoDB / Amazon S3 イベントを処理するサンプルアプリの作成・パッケージ手順（デプロイ手順は DynamoDB のみ） | example-applications | [example-applications](references/example-applications/README.md) |
 | テンプレートの構成、`Globals`、組み込み関数、`Fn::ForEach` などの言語拡張、リソース属性、API Gateway 拡張、生成される CloudFormation リソースと LogicalId | template-specification | [template-specification](references/template-specification/README.md) |
 | `AWS::Serverless::Function` 本体の全プロパティと戻り値、Function のイベントソース（`Api`・`HttpApi`・`Cognito`・`CloudWatchLogs`・`S3`・SQS / SNS / 自己管理 Kafka・DynamoDB / Kinesis / MSK / MQ / DocumentDB、EventBridge とスケジュール）、API の認可、関数 URL、非同期呼び出しの送信先、`DeploymentPreference`、デッドレター、durable 実行、customer-managed runtime、キャパシティープロバイダーの指定 | resources-function | [resources-function](references/resources-function/README.md) |
 | `AWS::Serverless::Api` 本体の全プロパティと戻り値、認可（Cognito / Lambda オーソライザー・IAM）、CORS、カスタムドメインと Route 53、エンドポイント種別、OpenAPI 定義の指定、使用量プラン、リソースポリシー | resources-api | [resources-api](references/resources-api/README.md) |
