@@ -19,7 +19,8 @@ Google Cloud (GCP) のデータパイプライン（バッチ / ストリーミ�
 
 ## 非推奨・終了（原文のまま、範囲を限る）
 
-- **Managed Airflow の Legacy Gen 1 と Gen 2 の 2.0.x**: 2026-09-15 に planned end of life。Legacy Gen 1 の原文は「On **September 15, 2026** , all Managed Airflow (Legacy Gen 1) environments will reach their planned end of life, and you won't be able to use them.」。取得時点（2026-11-28）のページはまだ未来形で書かれている。製品全体の終了ではなく、Gen 3 は対象外。Gen 2 の 2.1.x 以降も対象外（`airflow-overview-versions/composer-versioning-overview.md`・`airflow-create-environments/create-environments.md`）。本スキルのガイドは Gen 3 が中心で、Gen 2 / Legacy Gen 1 のガイド本文は収録しない
+- **Managed Airflow の Legacy Gen 1 と Gen 2 の 2.0.x**: 2026-09-15 に planned end of life。Legacy Gen 1 の原文は「On **September 15, 2026** , all Managed Airflow (Legacy Gen 1) environments will reach their planned end of life, and you won't be able to use them.」。2026-12-24 に再取得したページもまだ未来形で書かれている。製品全体の終了ではなく、Gen 3 は対象外。Gen 2 の 2.1.x 以降も対象外（`airflow-overview-versions/composer-versioning-overview.md`・`airflow-create-environments/create-environments.md`）。本スキルのガイドは Gen 3 が中心で、Gen 2 / Legacy Gen 1 のガイド本文は収録しない
+- **Managed Airflow の Gen 2 の新版**: 2027 年 4 月より後は新しい版を出さない（2026-12-02 の release note）。既存版の利用、リリース済みの版への upgrade、リリース済みの版での新規環境作成（版のリリースから 12 か月以内。延長対象の版は 18 か月）は続けられる。asia-south2・me-central2・me-west1・northamerica-northeast2・southamerica-west1 では Gen 2 環境を新規作成できない（2026-12-04 の release note。既存環境は影響なし）。上の 2.0.x の終了とは別（`airflow-overview-versions/composer-versioning-overview.md`）
 - **Dataflow の NVIDIA T4 / P4 GPU**: 2027-08-01 に End of Life（`dataflow-overview-beam-pipelines/service-options.md` の `worker_accelerator`）。**Dataflow SQL** は 2024-07-31 に非推奨、2025-01-31 に終了。この告知は公式の deprecations ページ（https://docs.cloud.google.com/dataflow/docs/deprecations ）に基づき、references 本文には専用ページがない（Dataflow SQL のガイドは収録しない）
 - **Dataproc Metastore の Hive Metastore 1.2.2 / 2.2.0**: 非推奨で、これらの版ではサービスを新規作成できない。既存サービスは動作を続ける（`dataproc-metastore/version-policy.md` の Notes。同ページの本文の対応表には両版が載っており、release notes との食い違いを Notes に記載）
 - **Datastream の API v1alpha1**: 非推奨で、v1 が GA（機械生成の REST リファレンス `references/rest/` の Datastream API のページの Notes に公式の原文を引用）。新しいコードは v1 を使う
@@ -130,13 +131,15 @@ skills/gcp-data-pipelines/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-28（gcloud 593.0.0 の help の機械生成ページ）、2026-12-23（gcloud 596.0.1 の help の機械生成ページ）、2026-11-14 / 2026-12-23（機械生成の IAM roles-permissions と Discovery document）。REST は `google-api-python-client` v2.202.0 / v2.204.1 同梱の Discovery document
+- 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-12-24（`airflow-*` の一部ページの追記・版の例の更新。該当ページは Notes の `Source:` 行に日付を持ち、ページ全体の取得日 2026-11-28 と混在する）、2026-11-28（gcloud 593.0.0 の help の機械生成ページ）、2026-12-23（gcloud 596.0.1 の help の機械生成ページ）、2026-11-14 / 2026-12-23（機械生成の IAM roles-permissions と Discovery document）。REST は `google-api-python-client` v2.202.0 / v2.204.1 同梱の Discovery document
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM roles-permissions reference / Discovery document）。他の 21 カテゴリは公式ガイド由来の手書き
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA の無いコマンドは 1 トラック分の `--help` の EXAMPLES、無ければ SYNOPSIS から作った最小の例も）。`data-fusion` と `orchestration-pipelines` は beta のみ
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に理由を残す。gcloud help の例の誤りを直したものは、生成ページの Notes に `Corrected from the official docs:` と記す
 - 非推奨・終了（references で確認したもの）:
-  - Managed Airflow の Legacy Gen 1 と Gen 2 の 2.0.x は 2026-09-15 に planned end of life。取得時点のページは未来形のまま（`airflow-overview-versions/composer-versioning-overview.md`）。製品全体の終了ではない
+  - Managed Airflow の Legacy Gen 1 と Gen 2 の 2.0.x は 2026-09-15 に planned end of life。2026-12-24 の再取得でもページは未来形のまま（`airflow-overview-versions/composer-versioning-overview.md`）。製品全体の終了ではない
+  - Managed Airflow の Gen 2 は 2027 年 4 月より後に新版なし。一部の 5 リージョンでは Gen 2 を新規作成できない（上の「非推奨・終了」）
   - Dataflow の NVIDIA T4 / P4 GPU は 2027-08-01 に End of Life（`dataflow-overview-beam-pipelines/service-options.md`）
   - Dataproc Metastore の Hive Metastore 1.2.2 / 2.2.0 は非推奨（`dataproc-metastore/version-policy.md`）
 - 非推奨・終了のうち、Dataflow SQL（2024-07-31 非推奨・2025-01-31 終了）は references 本文に専用ページが無い。必要なときは公式の deprecations ページ（https://docs.cloud.google.com/dataflow/docs/deprecations ）を確認する
