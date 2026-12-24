@@ -169,7 +169,7 @@ gcloud access-context-manager cloud-bindings delete \
 | Item | Rule |
 |---|---|
 | Principal | `principalSet://cloudresourcemanager.googleapis.com/organizations/ORG_ID/type/WorkforcePool` (all workforce pools in the organization) |
-| Scopes | `restricted_project` (`projects/PROJECT_NUMBER`) or `restricted_client_application` (the application `name`) inside `scopedAccessSettings`; `clientId` is rejected |
+| Scopes | `restrictedProject` (`projects/PROJECT_NUMBER`) or `restrictedClientApplication` (the application `name`) under `clientScope` in `scopedAccessSettings`; `clientId` is rejected |
 | Application names (case-sensitive) | `Gemini Enterprise mobile Android`, `Gemini Enterprise mobile IOS`, `Gemini Enterprise Desktop` |
 | Session length | 1 hour (`3600s`) to 90 days (`7776000s`); `sessionLengthEnabled` must be `true` |
 | `sessionReauthMethod` | Unset or `LOGIN` |
@@ -182,7 +182,7 @@ gcloud access-context-manager cloud-bindings delete \
 - If attributes cannot be refreshed from the IdP within 24 hours, the session is terminated. To sign a user out immediately, revoke the user's sessions.
 - The guide also shows the equivalent REST calls (`gcpUserAccessBindings`, `updateMask=scopedAccessSettings`, `append=true`).
 - Source inconsistency: the list filter is `principal:federatedPrincipal` in the `gcloud` command and `principal:federated_principal` in the REST URL.
-- The generated schema page `rest-schemas/accesscontextmanager/accesscontextmanager.md` (Discovery document) still says that these bindings support only the `restricted_project` client scope; the guide and the release notes also document `restricted_client_application`.
+- The generated schema page `rest-schemas/accesscontextmanager/accesscontextmanager.md` (Discovery document) still says that these bindings support only the `restricted_project` client scope; the guide also documents `restricted_client_application` (`restrictedProject` and `restrictedClientApplication` in the YAML and JSON).
 - The guide's "at most one access binding per organization" in its listing section refers to the workforce pool binding; group and service account bindings are separate (see [manage-access-bindings.md](./manage-access-bindings.md)).
 - Source: https://docs.cloud.google.com/access-context-manager/docs/extended-session-length-for-workforce-identity-federation (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/access-context-manager/docs/release-notes (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
