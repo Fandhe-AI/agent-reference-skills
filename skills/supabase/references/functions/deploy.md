@@ -39,7 +39,7 @@ verify_jwt = true          # JWT 検証を有効化（デフォルト）
 
 ### GitHub Actions での自動デプロイ
 
-Adapted (not in the official docs): `supabase/setup-cli` is pinned to a commit SHA, `PROJECT_ID` comes from the `SUPABASE_PROJECT_ID` secret instead of a literal, and the variable is quoted.
+Adapted (not in the official docs): `actions/checkout` and `supabase/setup-cli` are pinned to commit SHAs, `PROJECT_ID` comes from the `SUPABASE_PROJECT_ID` secret instead of a literal, and the variable is quoted.
 
 ```yaml
 name: Deploy Function
@@ -59,7 +59,7 @@ jobs:
       PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
         with:
@@ -70,7 +70,7 @@ jobs:
 
 ### 特定の関数のみデプロイする GitHub Actions
 
-Adapted (not in the official docs): adds a `paths:` filter and a function name, renames the workflow, pins `supabase/setup-cli` to a commit SHA, reads `PROJECT_ID` from the `SUPABASE_PROJECT_ID` secret, and quotes the variable.
+Adapted (not in the official docs): adds a `paths:` filter and a function name, renames the workflow, pins `actions/checkout` and `supabase/setup-cli` to commit SHAs, reads `PROJECT_ID` from the `SUPABASE_PROJECT_ID` secret, and quotes the variable.
 
 ```yaml
 name: Deploy Specific Function
@@ -92,7 +92,7 @@ jobs:
       PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
         with:
@@ -117,7 +117,7 @@ supabase functions delete hello-world
 - デプロイには `SUPABASE_ACCESS_TOKEN` が必要（`supabase login` で取得）
 - 既定の対象は `supabase link` でリンクしたプロジェクト。別のプロジェクトは `--remote=<ref|branch>` で指定する（`--project-ref` は deprecated）
 - 非対話・agent 実行では `--yes` が必要
-- Adapted workflow (deploy all functions): `supabase/setup-cli` is moved from the official `@v1` to the v3.2.0 commit SHA, `PROJECT_ID` comes from the `SUPABASE_PROJECT_ID` secret, and the variable is quoted.
+- Adapted workflow (deploy all functions): `actions/checkout` is moved from the official `@v4` to the v6.0.2 commit SHA and `supabase/setup-cli` from `@v1` to the v3.2.0 commit SHA, `PROJECT_ID` comes from the `SUPABASE_PROJECT_ID` secret, and the variable is quoted.
 - Adapted workflow (deploy a specific function): in addition to the changes above, adds a `paths:` filter and a function name and renames the workflow.
 
 ### 無変更の deploy のスキップ

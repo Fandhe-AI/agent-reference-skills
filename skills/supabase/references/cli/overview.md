@@ -83,6 +83,8 @@ export SUPABASE_ACCESS_TOKEN=<access_token>
 | `--dns-resolver <resolver>` | | DNS リゾルバを指定（`native`, `https`） |
 | `--help` | `-h` | ヘルプを表示 |
 
+グローバルフラグではないが、`db` / `migration` / `gen types` / `test db` などリモートを対象にできるコマンドは `--remote[=<ref|branch|url>]` を受け付ける（省略時はローカル。値は `=` で付ける。URL はデータベース系のみ）。
+
 ### `--debug` の使い方
 
 ```bash

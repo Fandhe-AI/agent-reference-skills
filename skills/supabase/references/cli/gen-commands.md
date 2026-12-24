@@ -228,7 +228,7 @@ type UserUpdate = TablesUpdate<"users">
 
 ### GitHub Actions 例
 
-Adapted (not in the official docs): this workflow is written for this page; third-party actions are pinned to commit SHAs, the `SUPABASE_PROJECT_REF` secret is passed through `PROJECT_ID`, and the variable is quoted.
+Adapted (not in the official docs): this workflow is written for this page; all actions are pinned to commit SHAs, the `SUPABASE_PROJECT_ID` secret is passed through `PROJECT_ID`, and the variable is quoted.
 
 ```yaml
 name: Generate Types
@@ -240,12 +240,12 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
       - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
       - run: supabase gen types typescript --remote="$PROJECT_ID" > src/types/database.types.ts
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_REF }}
+          PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
       - uses: stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403 # v5
         with:
           commit_message: "chore: update database types"
@@ -266,7 +266,7 @@ jobs:
 
 - 言語は位置引数（`gen types typescript`）か `--lang` で指定する（CLI 3.8.0 の `gen types -h`、取得日 2026-12-24）。`typegen` の C# 出力は 3.7.0 で追加: https://github.com/supabase/cli/releases/tag/v3.7.0
 - Source: https://github.com/supabase/cli/releases/tag/v3.3.0（Swift 型生成の変更）、v3.2.0（`--schema` の警告、`RETURNS TABLE` / Postgres 14 の型の改善）、取得日 2026-12-10
-- Adapted workflow (Generate Types): written for this page, not copied from the official docs; third-party actions are pinned to commit SHAs (`supabase/setup-cli` at v3.2.0), and the `SUPABASE_PROJECT_REF` secret is passed through a quoted `PROJECT_ID` variable.
+- Adapted workflow (Generate Types): written for this page, not copied from the official docs; all actions are pinned to commit SHAs (`supabase/setup-cli` at v3.2.0), and the `SUPABASE_PROJECT_ID` secret is passed through a quoted `PROJECT_ID` variable.
 
 ## Related
 

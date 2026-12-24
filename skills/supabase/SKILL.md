@@ -293,7 +293,7 @@ skills/supabase/
 | プロジェクトセットアップ、クイックスタート、API キー、アーキテクチャ概要 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | テーブル操作、RLS、Extensions、クエリ最適化、トリガー、ロール権限、バックアップ、Vault | database | [references/database/README.md](references/database/README.md) |
 | ログイン、サインアップ、OAuth、MFA、セッション、JWT、SSO、匿名認証、サーバーパッケージ選択・JWT クレーム・カスタム OAuth/OIDC プロバイダ | auth | [references/auth/README.md](references/auth/README.md) |
-| ファイルアップロード、画像変換、CDN、バケット、S3 互換、Storage Vectors | storage | [references/storage/README.md](references/storage/README.md) |
+| ファイルアップロード、画像変換、CDN、バケット、S3 互換、Storage Vectors、オブジェクトの versioning・lifecycle policy | storage | [references/storage/README.md](references/storage/README.md) |
 | Edge Functions、Deno、デプロイ、バックグラウンドタスク、WebSocket、WASM | functions | [references/functions/README.md](references/functions/README.md) |
 | Broadcast、Presence、Postgres Changes、リアルタイム認可 | realtime | [references/realtime/README.md](references/realtime/README.md) |
 | pgvector、埋め込み、セマンティック検索、ハイブリッド検索、RAG | ai | [references/ai/README.md](references/ai/README.md) |

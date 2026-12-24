@@ -507,7 +507,7 @@ Deno.serve(async (req: Request) => {
 
 GitHub Actions での自動デプロイ（deploy.md 参照）。Edge Functions のテストとデプロイを CI/CD パイプラインに組み込む。
 
-Adapted (not in the official docs): this workflow (including the `paths:` filter, the Deno test step and the `PROJECT_ID` secret) is written for this page; both third-party actions are pinned to commit SHAs.
+Adapted (not in the official docs): this workflow (including the `paths:` filter, the Deno test step and the `PROJECT_ID` secret) is written for this page; all actions are pinned to commit SHAs.
 
 ```yaml
 name: Test and Deploy Edge Functions
@@ -520,7 +520,7 @@ jobs:
   test-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
       - uses: denoland/setup-deno@11b63cf76cfcafb4e43f97b6cad24d8e8438f62d # v1
       - run: deno test supabase/functions/tests/
       - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
@@ -685,7 +685,7 @@ Deno.serve(async (req: Request) => {
 - 画像処理系は CPU/メモリを多く消費するため、[制限](./limits.md)（最大メモリ 256MB、CPU Time 2 秒）に収まるよう処理対象のサイズを抑えること
 - レート制限は外部ストレージ（Redis 等）を使うことで、Edge Functions のステートレス性に対応する
 - MCP サーバーは実験的な機能であり、仕様が変更される可能性がある
-- Adapted workflow (github-actions): written for this page, not copied from the official docs; third-party actions are pinned to commit SHAs, and `supabase/setup-cli` uses v3.2.0 where the official Edge Functions GitHub Actions guide uses `@v1`.
+- Adapted workflow (github-actions): written for this page, not copied from the official docs; all actions are pinned to commit SHAs, and `supabase/setup-cli` uses v3.2.0 where the official Edge Functions GitHub Actions guide uses `@v1`.
 - Source: https://supabase.com/docs/guides/functions/examples/github-actions.md （取得日 2026-12-24）
 
 ## 関連

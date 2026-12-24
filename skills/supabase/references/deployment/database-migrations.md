@@ -78,7 +78,9 @@ supabase db push --dry-run --remote
 
 ### GitHub Actions
 
-Adapted (not in the official docs): `supabase/setup-cli` is pinned to a commit SHA and the project ref variable is quoted.
+この例は、main への push のたびに、未適用の migration を承認なしで本番へ適用する。承認を挟む場合は、job に `environment:` を指定し、GitHub の environment の保護ルールで承認者を必須にする。
+
+Adapted (not in the official docs): `actions/checkout` and `supabase/setup-cli` are pinned to commit SHAs and the project ref variable is quoted.
 
 ```yaml
 # .github/workflows/production.yml
@@ -100,7 +102,7 @@ jobs:
       SUPABASE_PROJECT_ID: ${{ secrets.PRODUCTION_PROJECT_ID }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
         with:
@@ -158,7 +160,7 @@ psql "postgresql://postgres:<password>@db.<ref>.supabase.co:5432/postgres" \
 
 - CLI v3 の対象指定: ローカルが既定、リモートは `--remote`。CI のような非対話の実行で確認を通すには `--yes`
 - Source: https://supabase.com/docs/guides/deployment/database-migrations.md 、 https://supabase.com/docs/guides/deployment/managing-environments.md 、 https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）
-- Adapted workflow: `supabase/setup-cli` is moved from the official `@v1` to the v3.2.0 commit SHA, and the project ref variable is quoted.
+- Adapted workflow: `actions/checkout` is moved from the official `@v4` to the v6.0.2 commit SHA and `supabase/setup-cli` from `@v1` to the v3.2.0 commit SHA, and the project ref variable is quoted.
 
 ## 関連
 
