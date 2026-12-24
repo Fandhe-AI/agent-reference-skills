@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute sign-url
 
+Adapted (not in the official docs): in this help text, the `sign-url` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute sign-url - sign specified URL for use with Cloud CDN Signed
@@ -48,9 +50,21 @@ DESCRIPTION
         Signature, since they are used for signing.
       o The URL must not have a fragment.
 
+EXAMPLES
+    To generate a signed URL for https://example.com/files/report.pdf that is
+    valid for 1 hour using the key my-cdn-key stored in /path/to/cdn.key, run:
+
+        $ gcloud compute sign-url https://example.com/files/report.pdf \
+            --key-name=my-cdn-key --key-file=/path/to/cdn.key \
+            --expires-in=1h \
+            --project=PROJECT_ID
+
 POSITIONAL ARGUMENTS
      URL
-        The URL to sign.
+        Fully-qualified HTTP or HTTPS URL to sign for granting temporary,
+        authenticated access to restricted Cloud CDN content, including the
+        protocol scheme, domain name, path, and any query parameters (for
+        example, https://example.com/files/report.pdf).
 
 REQUIRED FLAGS
      --expires-in=EXPIRES_IN
@@ -98,15 +112,6 @@ NOTES
         $ gcloud beta compute sign-url
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud compute sign-url URL_ID \
-    --expires-in=EXPIRES_IN \
-    --key-file=LOCAL_FILE_PATH \
-    --key-name=KEY_NAME
-```
-
 ### gcloud beta compute sign-url
 
 ```text
@@ -137,7 +142,7 @@ SYNOPSIS
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
-| `gcloud compute sign-url` | `URL` | POSITIONAL ARGUMENTS | The URL to sign. |
+| `gcloud compute sign-url` | `URL` | POSITIONAL ARGUMENTS | Fully-qualified HTTP or HTTPS URL to sign for granting temporary, authenticated access to restricted Cloud CDN content, including the protocol scheme, domain name, path, and any query parameters (for example, https://example.com/files/report.pdf). |
 | `gcloud compute sign-url` | `--expires-in=EXPIRES_IN` | REQUIRED FLAGS | The duration for which the signed URL will be valid. |
 | `gcloud compute sign-url` | `--key-file=LOCAL_FILE_PATH` | REQUIRED FLAGS | The file containing the RFC 4648 Section 5 base64url encoded 128-bit secret key for Cloud CDN Signed URL. |
 | `gcloud compute sign-url` | `--key-name=KEY_NAME` | REQUIRED FLAGS | Name of the Cloud CDN Signed URL key. |
@@ -145,10 +150,10 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Adapted from the official docs: the help of `gcloud compute sign-url` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute sign-url`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the `sign-url` example adds `--project=PROJECT_ID`, like the other examples in this skill. Replace it, the URL, the key name and the key file path with your values.
+- Text taken verbatim (except the examples marked Adapted (see the Adapted line above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Adapted line above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/sign-url (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

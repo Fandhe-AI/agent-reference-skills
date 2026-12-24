@@ -352,13 +352,14 @@ POSITIONAL ARGUMENTS
 
 FLAGS
      --security-policy=SECURITY_POLICY
-        The security policy that will be set for this target instance. To
-        remove the policy from this target instance set the policy to an empty
-        string.
+        Name or URI of the Google Cloud Armor security policy to attach to this
+        target instance. To remove the currently attached policy from this
+        target instance, set the value to an empty string ("").
 
      --security-policy-region=SECURITY_POLICY_REGION
-        Region of the security policy to operate on. Overrides the default
-        compute/region property value for this command invocation.
+        Google Cloud region of the security policy to be operated on, specified
+        as a standard region name (for example, us-central1). Overrides the
+        default compute/region property value for this command invocation.
 
      --zone=ZONE
         Zone of the target instance to update. If not specified and the
@@ -614,8 +615,8 @@ SYNOPSIS
 | `gcloud compute target-instances list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
 | `gcloud compute target-instances list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
 | `gcloud compute target-instances update` | `NAME` | POSITIONAL ARGUMENTS | Name of the target instance to update. |
-| `gcloud compute target-instances update` | `--security-policy=SECURITY_POLICY` | FLAGS | The security policy that will be set for this target instance. |
-| `gcloud compute target-instances update` | `--security-policy-region=SECURITY_POLICY_REGION` | FLAGS | Region of the security policy to operate on. |
+| `gcloud compute target-instances update` | `--security-policy=SECURITY_POLICY` | FLAGS | Name or URI of the Google Cloud Armor security policy to attach to this target instance. |
+| `gcloud compute target-instances update` | `--security-policy-region=SECURITY_POLICY_REGION` | FLAGS | Google Cloud region of the security policy to be operated on, specified as a standard region name (for example, us-central1). |
 | `gcloud compute target-instances update` | `--zone=ZONE` | FLAGS | Zone of the target instance to update. |
 | `gcloud alpha compute target-instances config export` | `TARGET_INSTANCE` | POSITIONAL ARGUMENTS | ID of the target instance or fully qualified identifier for the target instance. |
 | `gcloud alpha compute target-instances config export` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine zone. |
@@ -628,13 +629,13 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Adapted from the official docs: the help of `gcloud compute target-instances create` / `gcloud compute target-instances delete` / `gcloud compute target-instances describe` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute target-instances create` / `gcloud compute target-instances delete`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `export` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--zone` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--zone=ZONE`.
 - Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute target-instances list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute target-instances list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute target-instances list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute target-instances list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23), except the examples marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/target-instances (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
