@@ -57,7 +57,7 @@ Source deployments: Cloud Build builds the code into an image stored in Artifact
 
 ### Worker pools
 
-No endpoint/URL, no requirement to listen on a port, no automatic scaling (manual, or CREMA with external metrics). Deploying or updating creates a new revision. With VPC connectivity each instance gets a VPC IP address.
+No endpoint/URL, no requirement to listen on a port, scaling is manual by default, on CPU utilization (Preview), or with CREMA on external metrics. Deploying or updating creates a new revision. With VPC connectivity each instance gets a VPC IP address.
 
 ### Instances (Preview)
 
@@ -65,13 +65,13 @@ Top-level singleton resource with a dedicated URL (can be disabled), restart pol
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/run/docs/resource-model (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/run/docs/resource-model (retrieved 2026-11-15, worker pool scaling 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - The resource-model page has no code block; the two gcloud commands are taken from https://docs.cloud.google.com/run/docs/deploying.
 - `gcloud run services replace` replaces the whole service configuration with the YAML.
 - If the exported file has `spec.template.metadata.name` (a revision name), delete it or set a new revision name before applying; revision names are immutable, so reusing the existing name with a changed configuration is rejected.
 - The 7 days in the jobs "Lifecycle" row is the maximum task timeout per attempt (168 hours; 12 hours with GPUs); the create-jobs and task-timeout pages say there is no explicit timeout on the job execution itself (https://docs.cloud.google.com/run/docs/configuring/task-timeout).
 - Source inconsistency: this page says tasks run in parallel "up to a maximum of 100" by default; the parallelism page says the maximum "varies depending on how many CPUs you are using" (https://docs.cloud.google.com/run/docs/configuring/parallelism) and the quotas page says it depends on region, CPU and memory (https://docs.cloud.google.com/run/quotas).
-- Source inconsistency: this page's comparison table says worker pools scale manually or with "built-in autoscaling based on CPU utilization or Pub/Sub message backlog" (KEDA based external autoscaler); the container runtime contract says "Worker pools don't automatically scale" (https://docs.cloud.google.com/run/docs/container-contract), and the overview page points to the separate CREMA autoscaler (https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run).
+- Source inconsistency: this page's comparison table says worker pools scale manually or with "built-in autoscaling based on CPU utilization or Pub/Sub message backlog" (KEDA based external autoscaler) and CPU autoscaling is in Preview since November 18, 2026 (https://docs.cloud.google.com/run/docs/configuring/workerpools/cpu-autoscaling), but the same page also lists "No automatic scaling" for worker pools; the container runtime contract says "Worker pools don't automatically scale" (https://docs.cloud.google.com/run/docs/container-contract), and the overview page points to the separate CREMA autoscaler (https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run).
 - Source inconsistency: this page says a task exceeding its maximum retries marks "the job as failed"; the create-jobs overview says the execution is marked failed "after Cloud Run has tried all of the tasks" (https://docs.cloud.google.com/run/docs/create-jobs).
 
 ## Related

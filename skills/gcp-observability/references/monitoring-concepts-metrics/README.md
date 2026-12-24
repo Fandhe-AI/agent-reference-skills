@@ -11,5 +11,6 @@
 | Filtering and aggregation | Alignment, reduction, grouping, aligners and reducers | [aggregation.md](./aggregation.md) |
 | Metrics scopes overview | Metrics scope, scoping project, roles | [settings.md](./settings.md) |
 | Configure a metrics scope (console) | Add, remove, list projects; 375-project default | [multiple-projects.md](./multiple-projects.md) |
+| Metrics scopes for management projects | Automatic synchronization with member projects (Preview), quota, roles | [metrics-scope-for-management-projects.md](./metrics-scope-for-management-projects.md) |
 | Access control (IAM) | Monitoring roles, permissions, access scopes, custom roles | [access-control.md](./access-control.md) |
 | User-defined metrics overview | Custom metric prefixes, resource types, API methods | [custom-metrics.md](./custom-metrics.md) |

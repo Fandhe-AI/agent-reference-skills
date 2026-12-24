@@ -70,9 +70,13 @@ Read-only access to resources. Base role: `contactcenterinsights.googleapis.com/
 
 Query access to agents. Permissions as IAM permission IDs confirmed in `roles/ces.client` in the IAM reference: `ces.sessions.runSession`, `ces.sessions.bidiRunSession`, `ces.tools.execute`.
 
+**Do not grant this role to end users**: it includes `tools.execute`. Never expose OAuth access tokens for this role to browsers or end-user clients; use `GenerateChatToken` or session-scoped self-signed service account JWTs instead.
+
 #### Gemini Enterprise for Customer Experience App Editor (`ces.googleapis.com/appEditor`; IAM role ID `roles/ces.appEditor`)
 
 Full control over app-level settings; manages global logging, audio/voice configurations, storage buckets, and app versions. Base role: `ces.googleapis.com/viewer` (`roles/ces.viewer`). Additional permissions as IAM permission IDs confirmed in `roles/ces.appEditor` in the IAM reference: `ces.apps.create`, `ces.apps.update`, `ces.apps.delete`, `ces.apps.import`, `ces.apps.export`, `ces.apps.runEvaluation`, `ces.apps.createTagBinding`, `ces.apps.deleteTagBinding`, `ces.appVersions.create`, `ces.appVersions.delete`, `ces.appVersions.restore`.
+
+App Editor covers app settings and versions only: it cannot create, update or delete agents or run test sessions. To edit agents and test them in the simulator, also grant `roles/ces.agentEditor` (which includes the `roles/ces.client` permissions).
 
 #### Gemini Enterprise for Customer Experience Agent Editor (`ces.googleapis.com/agentEditor`; IAM role ID `roles/ces.agentEditor`)
 
@@ -98,8 +102,15 @@ Full control over project-wide Security Settings. Base role: `ces.googleapis.com
 
 Ability to manage environments and deploy specific App Versions to them. Base role: `ces.googleapis.com/viewer` (`roles/ces.viewer`). Additional permissions as IAM permission IDs confirmed in `roles/ces.deploymentEditor` in the IAM reference: `ces.deployments.create`, `ces.deployments.update`, `ces.deployments.delete`.
 
+### Service Usage, redaction and tags
+
+- Predefined `ces` roles and minimal custom roles don't include Service Usage permissions. Loading a project in the console without basic roles needs `serviceusage.services.get` (`roles/serviceusage.serviceUsageViewer`); using the project as quota and billing project for REST or gcloud calls needs `serviceusage.services.use` (`roles/serviceusage.serviceUsageConsumer`, which also includes `get`).
+- Redaction needs the Sensitive Data Protection API (`dlp.googleapis.com`). `roles/ces.appEditor` or `roles/ces.admin` configures and tests it; DLP template work needs DLP template reader or editor roles plus `serviceusage.services.use`; cross-project or organization-level templates also need `roles/dlp.inspectTemplatesReader` and `roles/dlp.deidentifyTemplatesReader` for the Customer Engagement Suite service agent.
+- Resource Manager tags can be bound to agent applications only (`ces.googleapis.com/App`; child resources inherit them), through gcloud, the Resource Manager API or Terraform. Managing bindings needs tag roles on the value plus `ces.apps.createTagBinding` / `deleteTagBinding`. CX Agent Studio resources don't support labels.
+
 ## Notes
 
+- There is no `roles/ces.editor` role: write access is split into `appEditor`, `agentEditor`, `toolsEditor`, `guardrailsEditor`, `evalsEditor`, `securitySettingsEditor` and `deploymentEditor` (all `roles/ces.*`).
 - Corrected from the official docs: the source's single condition is `resource.name == "projects/PROJECT_ID" || resource.name.startsWith("projects/PROJECT_ID/locations/LOCATION_ID/apps/APP_ID") || resource.name.startsWith("projects/PROJECT_ID/locations/LOCATION_ID/operations") || ...` (followed by the `sipDomains`, `omnichannels`, `dataStores`, `routes` and `endpointConfigs` clauses) in one binding. In one binding, the project clause gives the app's editing role on the project resource, a prefix without the trailing `/` also matches `.../apps/APP_ID2` and its children, and the location-wide clauses give the editing role over every operation and shared resource in the location. The page uses `resource.name == ".../apps/APP_ID"` and `resource.name.startsWith(".../apps/APP_ID/")` in binding 1 with the editing role, gives no condition for the project clause (binding 2), and the six location-wide clauses as the source writes them in a separate, optional binding 3 with a narrower role. The single-app restriction is binding 1; binding 3 still matches the shared resources and operations of every app in the location, so it is added only when that read access is acceptable.
 - Not in the official docs: binding 1 covers only the app and its child resources. In the `ces.v1` / `ces.v1beta` Discovery documents, `projects.locations.apps.list`, `projects.locations.apps.create` and `projects.locations.apps.importApp` take the location as `parent` (`^projects/[^/]+/locations/[^/]+$`), so listing or creating apps (IAM permissions `ces.apps.list`, `ces.apps.create`) needs the known `APP_ID` instead, or a separate grant that is not limited to the app.
 - Operations paths are from the `ces.v1` / `ces.v1beta` Discovery documents (`projects.locations.operations` `get`, `list`, `cancel`, `delete`). The product guide also lists create / update / delete permissions for `sipDomains`, `omnichannels`, `routes` and `endpointConfigs` under the Admin role, but the IAM reference does not list them.
@@ -110,7 +121,7 @@ Ability to manage environments and deploy specific App Versions to them. Base ro
 - The source's project clause is `resource.name == "projects/PROJECT_ID"`. The Resource Manager `Project` resource defines `name` as "Output only. The unique resource name of the project. It is an int64 generated number prefixed by "projects/". Example: `projects/415104041262`" (Discovery document `cloudresourcemanager.v3`), and the IAM Conditions resource attributes page notes "You can't substitute the project ID for the project number, or the project number for the project ID". That page lists `cloudresourcemanager.googleapis.com/Project` as a resource type only with the Apigee footnote quoted in binding 2 and has no resource name format row for Resource Manager projects, so whether a project clause (with the project ID or the number) matches the project in CX Agent Studio permission checks is not stated in the official docs, and this page gives no project condition. The `ces` resource names in bindings 1 and 3 are not changed.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/ces (role IDs and permission IDs per role; retrieved 2026-12-23)
 - The source also shows Console click-paths for adding, changing and removing principals.
-- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/access-control (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/access-control (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://ces.googleapis.com/$discovery/rest?version=v1 (Discovery document `ces.v1`, revision 20261016)
 - Source: https://ces.googleapis.com/$discovery/rest?version=v1beta (Discovery document `ces.v1beta`, revision 20261016)
 - Source: https://cloudresourcemanager.googleapis.com/$discovery/rest?version=v3 (Discovery document `cloudresourcemanager.v3`, revision 20261107)
