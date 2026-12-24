@@ -5,7 +5,7 @@
   --base <ref>        この ref から HEAD までに変わったページを調べる
   --help-dir <v>=<d>  取得と生成をせず、生成済みの help を使う(手元の確認とテスト用。CI では使わない)
   --exceptions <tsv>  例外の一覧を差し替える(テスト用。CI では使わない)
-この検査か ci.yml を変えたときは、対象のページが無くても、取得と生成が動くことを 3 コマンドで確かめる。
+この検査か ci.yml を変えたときは、対象のページが無くても、取得と生成が動くことを数コマンドで確かめる。
 終了コード: 0 = 一致(対象なしを含む) / 1 = 原文に無い差がある / 2 = 検査そのものの失敗
 
 照合するもの
@@ -48,7 +48,7 @@ PRE = ('alpha', 'beta')
 ADAPTED = 'Adapted (not in the official docs): in this help text, '
 FIRST = 'Adapted (not in the official docs): the EXAMPLES section at the end of this help text is the first example from the help of '
 OFFICIAL = ('https://storage.googleapis.com/cloud-sdk-release/', 'https://dl.google.com/dl/cloudsdk/channels/rapid/')
-SMOKE = ('compute networks list', 'beta compute networks list', 'alpha compute networks list')
+SMOKE = ('compute networks list', 'beta compute networks list', 'alpha compute networks list', 'alpha run worker-pools revisions delete')  # 最後は grpc を使う
 REMOVED = re.compile(r'`set-iam-policy` examples? (?:is|are) removed')
 
 
@@ -234,6 +234,7 @@ def generate(ver, spec, cmds, tmp):
     for d in (out, home, cfg): os.mkdir(d)
     env = {'PATH': '/usr/bin:/bin', 'HOME': home, 'CLOUDSDK_CONFIG': cfg, 'CLOUDSDK_CORE_DISABLE_PROMPTS': '1', 'CLOUDSDK_CORE_DISABLE_USAGE_REPORTING': 'true',
             'CLOUDSDK_COMPONENT_MANAGER_DISABLE_UPDATE_CHECK': '1', 'CLOUDSDK_SURVEY_DISABLE_PROMPTS': '1', 'CLOUDSDK_CORE_CHECK_GCE_METADATA': 'false'}
+    env['CLOUDSDK_PYTHON_SITEPACKAGES'] = '1'  # 同梱の Python に入っている grpc を使う(bin/gcloud が同梱の Python を選ぶときと同じ)
     env['CLOUDSDK_PYTHON'] = os.path.join(sdk, 'platform/bundledpythonunix/bin/python3') if sys.platform == 'linux' else sys.executable
     # コマンド名は blocks() の正規表現で英小文字・数字・ハイフンだけに絞ってある。シェルは使わない
     q = subprocess.run([os.path.join(sdk, 'bin/gcloud'), 'meta', 'generate-help-docs', '--help-text-dir=' + out, *sorted('gcloud.' + c.replace(' ', '.') for c in cmds)],
@@ -249,7 +250,7 @@ def git(*a):
 
 
 def smoke(known, tmp):
-    """取得・検証・生成が動くことを、版ごとに GA・beta・alpha の 1 コマンドで確かめる"""
+    """取得・検証・生成が動くことを、版ごとに GA・beta・alpha のコマンドで確かめる"""
     for v in sorted(known):
         d = generate(v, known[v], SMOKE, tmp)
         for c in SMOKE:
