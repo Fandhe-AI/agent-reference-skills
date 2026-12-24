@@ -8,7 +8,7 @@ source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/local/logs.
 
 ### Description
 
-Tail the local backend container’s logs via “docker logs”. Use `--follow` to stream new lines (Ctrl-C to stop) and `--tail` to control how many lines of history to show. Use `--log-type` backend-access or database to read the backend’s request log or Postgres log instead, the same records the deployed backend delivers to CloudWatch.
+Tail the local backend container’s logs via "docker logs". Use `--follow` to stream new lines (Ctrl-C to stop) and `--tail` to control how many lines of history to show. Use `--log-type` backend-access or database to read the backend’s request log or Postgres log instead, the same records the deployed backend delivers to CloudWatch.
 
 ### Synopsis
 
@@ -55,6 +55,7 @@ Tail the local backend container’s logs via “docker logs”. Use `--follow` 
 - The Global Options section is omitted because it is the same on every command page.
 - The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
+- Curly double quotes that the source renders (U+201C and U+201D) are written as straight double quotes so that names and values can be copied.
 
 ## Related
 

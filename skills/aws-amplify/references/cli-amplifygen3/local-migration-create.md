@@ -41,7 +41,7 @@ Scaffold a timestamped SQL migration file under migrations/. The filename is mig
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--description` | string, required | — | Short description of the migration; used to build the migration filename slug. Quote multi-word values, for example: `--description` “add orders table”. |
+| `--description` | string, required | — | Short description of the migration; used to build the migration filename slug. Quote multi-word values, for example: `--description` "add orders table". |
 
 ## Notes
 
@@ -49,6 +49,7 @@ Scaffold a timestamped SQL migration file under migrations/. The filename is mig
 - The Global Options section is omitted because it is the same on every command page.
 - The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
+- Curly double quotes that the source renders (U+201C and U+201D) are written as straight double quotes so that names and values can be copied.
 
 ## Related
 

@@ -8,7 +8,7 @@ source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/local/db/re
 
 ### Description
 
-Run every read-only Postgres diagnostic against the local development stack and write one \<name>.csv per diagnostic into `--output-dir` (default: current directory). Runs psql in the running stack’s container (Docker required). On a database without the pg_stat_statements extension, calls and outliers are skipped with a warning (listed under “skipped” in JSON) and the report still succeeds. Any other failed diagnostic fails the report before it writes a CSV. Use “db inspect \<name>” to run a single diagnostic.
+Run every read-only Postgres diagnostic against the local development stack and write one \<name>.csv per diagnostic into `--output-dir` (default: current directory). Runs psql in the running stack’s container (Docker required). On a database without the pg_stat_statements extension, calls and outliers are skipped with a warning (listed under "skipped" in JSON) and the report still succeeds. Any other failed diagnostic fails the report before it writes a CSV. Use "db inspect \<name>" to run a single diagnostic.
 
 ### Synopsis
 
@@ -49,6 +49,7 @@ Run every read-only Postgres diagnostic against the local development stack and 
 - The Global Options section is omitted because it is the same on every command page.
 - The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
+- Curly double quotes that the source renders (U+201C and U+201D) are written as straight double quotes so that names and values can be copied.
 
 ## Related
 

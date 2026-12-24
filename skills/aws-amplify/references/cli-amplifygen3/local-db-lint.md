@@ -43,8 +43,8 @@ Type-check the local development stack’s Postgres schema. Uses the plpgsql_che
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--schema` | string | — | Schema to check. Repeatable, and accepts a comma-separated list. Defaults to “public”. |
-| `--level` | string | — | Minimum severity to report (error, warning, performance, notice, info). Defaults to “warning”.<br>• `error`<br>• `warning`<br>• `performance`<br>• `notice`<br>• `info` |
+| `--schema` | string | — | Schema to check. Repeatable, and accepts a comma-separated list. Defaults to "public". |
+| `--level` | string | — | Minimum severity to report (error, warning, performance, notice, info). Defaults to "warning".<br>• `error`<br>• `warning`<br>• `performance`<br>• `notice`<br>• `info` |
 | `--fail-on` | string | — | Exit non-zero when a reported finding is at or above this severity. Omitted by default (always exit 0 on a clean run).<br>• `error`<br>• `warning`<br>• `performance`<br>• `notice`<br>• `info` |
 
 ## Notes
@@ -53,6 +53,7 @@ Type-check the local development stack’s Postgres schema. Uses the plpgsql_che
 - The Global Options section is omitted because it is the same on every command page.
 - The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
+- Curly double quotes that the source renders (U+201C and U+201D) are written as straight double quotes so that names and values can be copied.
 
 ## Related
 
