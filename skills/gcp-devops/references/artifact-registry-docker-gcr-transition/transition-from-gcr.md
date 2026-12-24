@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/artifact-registry/docs/transition/transiti
 
 # Transition from Container Registry
 
-Container Registry is deprecated. Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable. `gcr.io` URLs hosted on Artifact Registry, including Google-owned images with `gcr.io` URLs, are not affected by the shutdown. Artifact Registry is the recommended service for container image storage and management and provides the same container management features plus more.
+Container Registry is shut down as of March 18, 2025. Writing images to Container Registry is unavailable. `gcr.io` URLs hosted on Artifact Registry, including Google-owned images with `gcr.io` URLs, are not affected by the shutdown. Artifact Registry is the recommended service for container image storage and management and provides the same container management features plus more.
 
 ## Signature / Usage
 

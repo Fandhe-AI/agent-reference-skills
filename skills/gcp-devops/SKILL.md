@@ -1,17 +1,17 @@
 ---
 name: gcp-devops
 description: >
-  Google Cloud (GCP) の Cloud Build (cloudbuild.yaml・trigger)・Artifact Registry (Docker・remote / virtual・GCR 移行)・Cloud Deploy (pipeline・rollout・Skaffold)。Secure Source Manager・Developer Connect・App Hub・Application Design Center・App Lifecycle Manager (SaaS Runtime)・App Optimize・Developer Device Platform (DDP・Device Run)・Workload Manager。Artifact Analysis は gcp-security、Cloud Run は gcp-run。
+  Google Cloud (GCP) の Cloud Build (cloudbuild.yaml・trigger)・Artifact Registry (Docker・remote / connector / virtual・GCR 移行)・Cloud Deploy (pipeline・rollout・Skaffold)。Secure Source Manager・Developer Connect・App Hub・Application Design Center・App Lifecycle Manager (SaaS Runtime)・App Optimize・Developer Device Platform (DDP・Device Run)・Workload Manager。Artifact Analysis は gcp-security、Cloud Run は gcp-run。
 user-invocable: false
 ---
 
 # gcp-devops
 
-Google Cloud (GCP) の CI/CD・成果物管理・ソース管理・アプリケーション管理系スキル。Cloud Build（`cloudbuild.yaml` のスキーマ・steps・substitutions・secrets・成果物・トリガー（Pub/Sub / webhook / 手動 / 承認 / スケジュール）・2nd gen リポジトリ接続（GitHub / GitLab / Bitbucket Cloud）・サービス アカウント・ビルドの来歴（provenance）・CMEK・private pool・言語別ビルドと Cloud Run / GKE へのデプロイ）、Artifact Registry（standard / remote / virtual リポジトリ・Docker / npm / Python / 汎用形式・認証・アクセス制御・CMEK・VPC Service Controls・cleanup policy・Container Registry からの移行）、Cloud Deploy（delivery pipeline / target / release / rollout・`clouddeploy.yaml`・Skaffold・GKE / Cloud Run / custom target・canary・automation・deploy hooks・検証・deploy policy）、Secure Source Manager と Cloud Source Repositories（廃止告知と移行）、Developer Connect（リポジトリ接続・insights）、App Hub（application・service・workload の登録）、Application Design Center（space・application template・catalog）、App Lifecycle Manager（旧 SaaS Runtime。SaaS オファリング・テナント・rollout・feature flags）、App Optimize・Developer Device Platform（Device Run）、Workload Manager（評価・カスタム ルール・SAP）を扱う。加えて gcloud 12 グループ・REST（Discovery）9 API・IAM 20 ファイルを収録する。
+Google Cloud (GCP) の CI/CD・成果物管理・ソース管理・アプリケーション管理系スキル。Cloud Build（`cloudbuild.yaml` のスキーマ・steps・substitutions・secrets・成果物・トリガー（Pub/Sub / webhook / 手動 / 承認 / スケジュール）・2nd gen リポジトリ接続（GitHub / GitLab / Bitbucket Cloud）・サービス アカウント・ビルドの来歴（provenance）・CMEK・private pool・言語別ビルドと Cloud Run / GKE へのデプロイ）、Artifact Registry（standard / remote / connector / virtual リポジトリ・Docker / npm / Python / 汎用形式・認証・アクセス制御・CMEK・VPC Service Controls・cleanup policy・Container Registry からの移行）、Cloud Deploy（delivery pipeline / target / release / rollout・`clouddeploy.yaml`・Skaffold・GKE / Cloud Run / custom target・canary・automation・deploy hooks・検証・deploy policy）、Secure Source Manager と Cloud Source Repositories（廃止告知と移行）、Developer Connect（リポジトリ接続・insights）、App Hub（application・service・workload の登録）、Application Design Center（space・application template・catalog）、App Lifecycle Manager（旧 SaaS Runtime。SaaS オファリング・テナント・rollout・feature flags）、App Optimize・Developer Device Platform（Device Run）、Workload Manager（評価・カスタム ルール・SAP）を扱う。加えて gcloud 13 グループ・REST（Discovery）9 API・IAM 20 ファイルを収録する。
 
 参照本文は英語（公式ドキュメント・`gcloud help` の原語）。
 
-**Container Registry は停止済み**（`artifact-registry-docker-gcr-transition/transition-from-gcr.md`）。公式の記述は「Container Registry is deprecated. Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable.」で、Artifact Registry 上でホストされる `gcr.io` の URL（Google 提供のイメージを含む）は停止の影響を受けない（`gcr-repositories.md`）。生成ページの `iam/containerregistry.md` の Notes にも同じ告知がある。移行は Artifact Registry へ。
+**Container Registry は停止済み**（`artifact-registry-docker-gcr-transition/transition-from-gcr.md`）。公式の記述は「Container Registry is shut down as of March 18, 2025. Writing images to Container Registry is unavailable.」で、Artifact Registry 上でホストされる `gcr.io` の URL（Google 提供のイメージを含む）は停止の影響を受けない（`gcr-repositories.md`）。生成ページの `iam/containerregistry.md` の Notes にも同じ告知がある。移行は Artifact Registry へ。
 
 **Cloud Source Repositories は新規顧客が利用できない**（End of Sale）。`secure-source-manager/enable-disable-cloud-source-repositories.md` に「effective June 17, 2024」と記載され、停止日は未告知（`migration-guides.md` は「A shutdown date will be communicated at least one year before」の趣旨）。移行先は Secure Source Manager（`csr-ssm-migration-guide.md`・`csr-ssm-permission-mapping.md`）。gcloud の `source` グループと `iam/source.md` の Notes にも同日付の告知を出している。
 
@@ -27,7 +27,7 @@ skills/gcp-devops/
   task-map.md                     # タスク → カテゴリ マッピングの詳細表（SKILL.md から分離）
   layout.md                       # このディレクトリツリー（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0（取得 2026-11-14 / 2026-11-30 / 2026-12-01）/ 596.0.1（取得 2026-12-23）（device-run は 2026-11-30）
+    gcloud/                       # 機械生成: gcloud 593.0.0（取得 2026-11-14 / 2026-11-30 / 2026-12-01）/ 596.0.1（取得 2026-12-23）（device-run は sessions 以外が 2026-11-30 のまま）
     iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
     rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
     rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
@@ -77,7 +77,7 @@ skills/gcp-devops/
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
 | `gcloud builds`（submit・triggers・connections・repositories・worker-pools 等）のフラグを調べたい | gcloud/builds | [references/gcloud/builds/README.md](references/gcloud/builds/README.md) |
-| Artifact Registry の概要・リポジトリのモード（standard / remote / virtual）・対応形式・リポジトリの作成・ロケーション | artifact-registry-repositories | [references/artifact-registry-repositories/README.md](references/artifact-registry-repositories/README.md) |
+| Artifact Registry の概要・リポジトリのモード（standard / remote / connector / virtual）・対応形式・リポジトリの作成・ロケーション | artifact-registry-repositories | [references/artifact-registry-repositories/README.md](references/artifact-registry-repositories/README.md) |
 | Docker イメージの push / pull・認証（credential helper）・イメージ名・管理（タグ・削除）・コピー・Docker Hub キャッシュの pull・Container Registry からの移行・`gcr.io` リポジトリ | artifact-registry-docker-gcr-transition | [references/artifact-registry-docker-gcr-transition/README.md](references/artifact-registry-docker-gcr-transition/README.md) |
 | Cloud Build の概要・`cloudbuild.yaml` のスキーマ（steps・substitutions・availableSecrets・artifacts・images・options・timeout）・Cloud Builders | cloud-build-config-schema | [references/cloud-build-config-schema/README.md](references/cloud-build-config-schema/README.md) |
 | 基本構成の作成・substitutions・Secret Manager のシークレットの使用・ステップ間のデータ受け渡し・`waitFor`・Artifact Registry への成果物の保存・CLI / API からのビルド送信 | cloud-build-config-steps | [references/cloud-build-config-steps/README.md](references/cloud-build-config-steps/README.md) |
@@ -118,8 +118,8 @@ skills/gcp-devops/
 次は収録していない。必要なときは公式ドキュメントを確認する（https://docs.cloud.google.com/ 配下）。
 
 - 料金（取得していない）。公式の料金ページ（`artifact-registry/pricing`・`build/pricing`・`deploy/pricing`・`app-hub/pricing`・`developer-connect/pricing`・`developer-device-platform/pricing`・`source-repositories/pricing`、いずれも docs.cloud.google.com 配下のパス）と各 `billing-questions` で確認する
-- Artifact Registry: Maven / Java・Go・Helm・Apt / Yum・Ruby・Conda・KFP の形式別ガイド（リポジトリ作成と remote の認証の形式別の節で代替）・形式別の remote 認証の個別ページ・リポジトリのラベルと削除・gcloud の既定値・App Engine / Compute Engine / Cloud Run functions / GKE との連携・GKE private cluster・Pub/Sub 通知・監査ログ・トラブルシューティング（形式別を含む）・Trusted Partner Cloud との差異（取得できなかったページ）。Artifact Analysis は `gcp-security`
-- Container Registry: 旧パスの移行サブページ（すべて `transition-from-gcr` へリダイレクト）
+- Artifact Registry: connector リポジトリの作成手順と上流の認証（`repositories/connector-repo`・`repositories/configure-connector-authentication`。モードの説明と制限は `artifact-registry-remote-virtual/remote-overview.md` にある）・Maven / Java・Go・Helm・Apt / Yum・Ruby・Conda・KFP の形式別ガイド（リポジトリ作成と remote の認証の形式別の節で代替）・形式別の remote 認証の個別ページ・リポジトリのラベルと削除・gcloud の既定値・App Engine / Compute Engine / Cloud Run functions / GKE との連携・GKE private cluster・Pub/Sub 通知・監査ログ・トラブルシューティング（形式別を含む）・Trusted Partner Cloud との差異（取得できなかったページ）。Artifact Analysis は `gcp-security`
+- Container Registry: 旧パスの移行サブページ。`transition-from-gcr` 自体も、現在は Artifact Registry の概要ページ（`artifact-registry/docs/overview`）へリダイレクトする（2026-12-24 確認）。収録済みの `transition-from-gcr.md` は以前のページの内容
 - Cloud Build: 通知（notifier 別 9 件）・GitHub Enterprise / GitLab Enterprise / Bitbucket Data Center の接続とビルド・private pool からの private GKE cluster / 静的外部 IP / JFrog Artifactory へのアクセス・Packer・Compute Engine / App Engine / Firebase / Cloud Run functions へのデプロイ・Java / Go のビルド・規制対応・トラブルシューティング。取得できなかったページ（Workflows へのデプロイ・experimental features・ビルドの summary と insights）
 - Cloud Deploy: チュートリアル（`deploy-app-*`）・Cloud Monitoring による分析・Pub/Sub 通知・CMEK・ラベル / アノテーション・タグ・pipeline の削除
 - Secure Source Manager: pull request・issue・webhook・Private Service Connect・Cloud Build への接続・脆弱性スキャン・CMEK・Terraform の CI/CD（`gcp-iac` の範囲）・インスタンスの削除・トラブルシューティング。Cloud Source Repositories のリポジトリ作成・ミラーリング・コード検索等（廃止済みのため）
@@ -127,14 +127,15 @@ skills/gcp-devops/
 - App Hub: application template・モニタリング・最適化・メタデータ スキーマ・VPC Service Controls・リージョン エンドポイント・トラブルシューティング
 - Application Design Center: リソース別の構成（`configure-*`）・クイックスタート・Google 提供 template・composite template・GKE 構成例・モニタリング・チュートリアル
 - App Lifecycle Manager: blueprint の作成とアップロード・テナントの関連付け・feature flags の詳細（manifests・sets・targeting・experimentation・Go / Java SDK）・リソースの削除・用語集
-- App Optimize・Developer Device Platform: レポートの削除・一覧・メタデータ取得・MCP・最適化データ・Device Streaming（`devicestreaming` は担当外）・デバイス カタログ・Android executable テスト・Firebase Test Lab からの移行・用語集。Cloud Hub の Optimize は `gcp-foundation`
+- App Optimize・Developer Device Platform: Device Run の smart sharding の専用ページ（`device-run/smart-sharding`。使い方の例は `app-optimize-device-platform/android-instrument.md` にある）・レポートの削除・一覧・メタデータ取得・MCP・最適化データ・Device Streaming（`devicestreaming` は担当外）・デバイス カタログ・Android executable テスト・Firebase Test Lab からの移行・用語集。Cloud Hub の Optimize は `gcp-foundation`
 - Workload Manager: SAP 以外のワークロード別の agent 設定とデプロイ・監視（Oracle・SQL Server・MySQL・Redis・OpenShift）・ベスト プラクティスのルール一覧・クライアント ライブラリ
 - 各プロダクトの監査ログ ページ（メソッドと権限タイプの対応表）、MCP のツール定義、Java / C# / PHP / C++ / Ruby の SDK 固有の手順、Console の操作手順（各ページの Notes に省略した形式を記載）
 - `software-delivery-trust`・`progressiverollout`・`remotebuildexecution` のガイド（機械生成ページのみ。製品の説明は書かない）
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-19（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-11-30 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1。Container Registry と Cloud Source Repositories の告知を加えた `iam/containerregistry.md`・`iam/source.md` の Notes は 2026-11-19 の取得に基づく
+- 取得日: 2026-11-19 / 2026-12-24（ガイド。2026-12-24 に取得し直したページは、各ページの Source 行に記載。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-11-30 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1。Container Registry と Cloud Source Repositories の告知を加えた `iam/containerregistry.md`・`iam/source.md` の Notes は 2026-11-19 の取得に基づく
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページを最後に生成した時点を示す。596.0.1 で内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM roles-permissions reference / `google-api-python-client` 同梱の Discovery document）。他の 22 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）。`workload-manager` は alpha / beta のみ、`software-delivery-trust` は alpha のみ、`app-optimize` は beta のみ
