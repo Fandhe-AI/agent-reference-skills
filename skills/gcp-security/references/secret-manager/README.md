@@ -9,6 +9,7 @@
 | Choose a replication policy | Automatic vs user-managed replication | [choosing-replication.md](./choosing-replication.md) |
 | Locations | Regional, multi-region and Parameter Manager availability | [locations.md](./locations.md) |
 | Create a secret | gcloud and REST secret creation, naming and size limits | [creating-and-accessing-secrets.md](./creating-and-accessing-secrets.md) |
+| Secret backup and restore (Preview) | Back up global and regional secrets and restore them to a new secret (REST) | [backup-and-restore.md](./backup-and-restore.md) |
 | Secret rotation schedules | Pub/Sub rotation notifications, create/update/disable | [secret-rotation.md](./secret-rotation.md) |
 | Rotation recommendations | Version binding approaches and rotation workflow | [rotation-recommendations.md](./rotation-recommendations.md) |
 | Data integrity | CRC32C checksums when adding and accessing versions | [data-integrity.md](./data-integrity.md) |

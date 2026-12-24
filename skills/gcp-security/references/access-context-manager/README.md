@@ -9,3 +9,4 @@
 | create-basic-access-level | Create basic access levels with gcloud and REST, with examples | [create-basic-access-level.md](./create-basic-access-level.md) |
 | create-custom-access-level | Create CEL-based custom access levels | [create-custom-access-level.md](./create-custom-access-level.md) |
 | manage-access-bindings | List, view, update, delete access bindings and session controls | [manage-access-bindings.md](./manage-access-bindings.md) |
+| extended-session-length | Workforce Identity Federation sessions up to 90 days (project or application scope) | [extended-session-length.md](./extended-session-length.md) |
