@@ -682,12 +682,26 @@ def ex_req_ph(pn, p, v):
 
 # 値の例に使わない列挙値と、代わりに選ぶ理由（例をそのまま送ると既存のデータを上書きする）
 EX_ENUM_AVOID = {'WRITE_TRUNCATE': 'which overwrites an existing table'}
+def ex_enum_default(p):
+    """enum の先頭が `*_UNSPECIFIED` で、出典（その値の enumDescriptions かフィールドの説明）がその既定を EX_ENUM_AVOID の値と
+    書いていれば (先頭の値, 既定の値)。ほかは None（`*_UNSPECIFIED` 一般は飛ばさない）。"""
+    x = p['enum'][0]
+    if not x.endswith('_UNSPECIFIED'): return None
+    m = _ENUM_DEF_RE.search((p.get('enumDescriptions') or [''])[0] or '') or _ENUM_DEF_RE.search(p.get('description') or '')
+    return (x, m.group(1)) if m and m.group(1) in EX_ENUM_AVOID and m.group(1) in p['enum'] else None
 def ex_enum_avoided(p):
     """ex_value が EX_ENUM_AVOID のために飛ばした列挙値（無ければ None）。"""
     if p.get('type') != 'string' or not p.get('enum'):
         return None
     v = ex_value(p)
     return next((x for x in p['enum'] if x in EX_ENUM_AVOID and x != v), None)
+def ex_enum_why(pn, p):
+    """EX_ENUM_AVOID のために値を飛ばしたとき、例の fence の直前の行に足す文（飛ばしていなければ空）。"""
+    x = ex_enum_avoided(p)
+    if not x: return ''
+    v, d = ex_value(p), ex_enum_default(p)
+    first = f'`{d[0]}`, which defaults to `{d[1]}`, or ' if d and v != d[0] else ''
+    return f' `{pn}` takes `{v}` rather than {first}`{x}`, {EX_ENUM_AVOID[x]}; check the default in the table before you omit the field.'
 
 def ex_value(p, depth=0):
     """スキーマ表の型に適合する最小の値（空文字列・0・false・空の配列 / オブジェクト。enum は最初の値、日付・時刻は空文字列。AGENTS.md の gcp-* 例外 (1)）。"""
@@ -696,14 +710,16 @@ def ex_value(p, depth=0):
     if t == 'array': return []
     if t == 'object': return {}
     if t == 'boolean': return False
-    # 説明が正の値だけを許す数値は 1（0 だと説明の制約に反する例になる）
-    _pos = bool(re.search(r'(?i)only positive values|must be (?:a )?positive|must be greater than (?:0|zero)|positive (?:integer|number|value)s? (?:only|are allowed)', p.get('description') or ''))
+    # 説明が正の値だけを許す数値は 1（0 だと説明の制約に反する例になる）。「must be positive or zero」は 0 を許すので除く
+    _pos = bool(re.search(r'(?i)only positive values|must be (?:a )?positive(?!(?:\s+(?:integer|number|value))?\s+or\s+(?:zero|0)\b)|must be greater than (?:0|zero)|positive (?:integer|number|value)s? (?:only|are allowed)', p.get('description') or ''))
     if t in ('integer', 'number'): return 1 if _pos else 0
     if t == 'any': return None
     if t == 'string':
         if p.get('enum'):
             # AGENTS.md の gcp-* 例外 (1): 値は型から決める（enum は先頭値）。UNSPECIFIED や非推奨の値を飛ばして別の値を選ばない
-            return next((x for x in p['enum'] if x not in EX_ENUM_AVOID), p['enum'][0])  # 上書きになる値（EX_ENUM_AVOID）だけは避ける（安全性の訂正）
+            # 上書きになる値（EX_ENUM_AVOID）と、既定がその値になる先頭の `*_UNSPECIFIED` だけは避ける（安全性の訂正）
+            _d = ex_enum_default(p)
+            return next((x for x in p['enum'] if x not in EX_ENUM_AVOID and not (_d and x == _d[0])), p['enum'][0])
         if _pos and f in ('int64', 'uint64'): return '1'
         if ex_vv(p): return ex_vv(p).group(1)
         return {'int64': '0', 'uint64': '0', 'google-duration': '0s'}.get(f, '')  # 日付・時刻（date / date-time / google-datetime）は空文字列（AGENTS.md の例外 (1): 空文字列・0・false・空の配列とオブジェクト）
@@ -3725,7 +3741,7 @@ def gen_rest():
                        + (' Of each set of mutually exclusive fields (proto `oneof`), only the first is shown (' + ', '.join(f'`{x}`' for x in _ooff) + ' are left out; see the table and Notes).' if _ooff and not _ov else '')
                        + (' A string field whose description lists its valid values takes the first value listed.' if not _ov and any(ex_vv(p) for pn, p in schemas[sk][1]['properties'].items() if pn in inst) else '')
                        + (' A required string field (`Required.` in its description) takes a placeholder in capitals named after the field, for example `' + next(v for k, v in inst.items() if isinstance(v, str) and _PH_RE.fullmatch(v) and v == ex_req_ph(k, schemas[sk][1]['properties'][k], '')) + '`; replace it with your value.' if not _ov and any(isinstance(v, str) and _PH_RE.fullmatch(v) and v == ex_req_ph(k, schemas[sk][1]['properties'][k], '') for k, v in inst.items()) else '')
-                       + ''.join(f' `{pn}` takes `{ex_value(p)}` rather than `{ex_enum_avoided(p)}`, {EX_ENUM_AVOID[ex_enum_avoided(p)]}; check the default in the table before you omit the field.' for pn, p in schemas[sk][1]['properties'].items() if not _ov and pn in inst and ex_enum_avoided(p))), '',
+                       + ''.join(ex_enum_why(pn, p) for pn, p in schemas[sk][1]['properties'].items() if not _ov and pn in inst)), '',
                       fence(json.dumps(inst, indent=2), 'json'), '']
             if opts:
                 L += ['## Options / Props', '']

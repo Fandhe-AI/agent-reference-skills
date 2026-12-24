@@ -1,4 +1,4 @@
-"""gen_machine.py の自己テスト: 版ごとの差（enum の値だけの差・片方の版だけの引数）がページから落ちないか。
+"""gen_machine.py の自己テスト: 版ごとの差（enum の値だけの差・片方の版だけの引数）がページから落ちないか、値の例（ex_value）が安全な値になるか。
 v1・v1beta1・v1alpha1 の小さな Discovery を作って生成し、出力を確かめる。書き込みは一時ディレクトリだけ。
 使い方: python3 -I selftest_gen_versions.py <復元した data ディレクトリ> [--gen <gen_machine.py のあるディレクトリ>]
 data は README の手順で復元したもの（生成器が読み込み時に `data/discovery/notebooks.v1.json` や `data/cmds.txt` などの実物を参照するため。読むだけで変えない）。
@@ -20,6 +20,18 @@ def doc(ver, color, tags, params):
         'id': f'{API}:{ver}', 'name': API, 'version': ver, 'revision': '20260101', 'title': 'Test API', 'documentationLink': 'https://example.com/',
         'rootUrl': f'https://{API}.googleapis.com/', 'servicePath': '', 'baseUrl': f'https://{API}.googleapis.com/',
         'schemas': {
+            # 名前順で先頭の型だけに値の例が付く
+            'Export': {'id': 'Export', 'type': 'object', 'properties': {
+                'riskyDefault': {'type': 'string', 'enum': ['W_UNSPECIFIED', 'WRITE_TRUNCATE', 'WRITE_APPEND'],
+                                 'enumDescriptions': ['Not specified. Defaults to WRITE_TRUNCATE.', '', ''], 'description': 'What to do.'},
+                'riskyInText': {'type': 'string', 'enum': ['W_UNSPECIFIED', 'WRITE_TRUNCATE', 'WRITE_APPEND'], 'description': 'Defaults to `WRITE_TRUNCATE`.'},
+                'safeDefault': {'type': 'string', 'enum': ['W_UNSPECIFIED', 'WRITE_EMPTY', 'WRITE_TRUNCATE'],
+                                'enumDescriptions': ['Defaults to WRITE_EMPTY.', '', ''], 'description': 'What to do.'},
+                'plainEnum': {'type': 'string', 'enum': ['P_UNSPECIFIED', 'P_ONE'], 'enumDescriptions': ['Defaults to P_ONE.', ''], 'description': 'A value.'},
+                'zeroOk': {'type': 'integer', 'format': 'int32', 'description': 'Must be positive or zero.'},
+                'zeroOkInt': {'type': 'integer', 'format': 'int32', 'description': 'Must be a positive integer or 0.'},
+                'positive': {'type': 'integer', 'format': 'int32', 'description': 'Must be positive.'},
+                'positive64': {'type': 'string', 'format': 'int64', 'description': 'Must be a positive integer.'}}},
             'Paint': {'id': 'Paint', 'type': 'object', 'properties': {'color': prop(color), 'tags': {'type': 'array', 'items': prop(tags)}}},
             'Same': {'id': 'Same', 'type': 'object', 'properties': {'kind': prop(['A', 'B'] if ver == 'v1' else ['B', 'A'])}}},
         'resources': {'projects': {'resources': {'paints': {'methods': {'list': {
@@ -54,7 +66,14 @@ def check(tmp):
     read = lambda k: open(os.path.join(ref, k, API, f'{API}.md'), encoding='utf-8').read()
     rest, sch = read('rest'), read('rest-schemas')
     row = lambda pn: next((l for l in rest.split('\n') if l.startswith(f'| `{pn}` |')), '')
+    shown = sch.split('### Example `Export` value', 1)[-1]
+    why, _, rest_ex = shown.partition('```json\n'); ex = json.loads(rest_ex.split('\n```', 1)[0])
     checks = [
+        ('既定が上書きになる先頭の UNSPECIFIED を飛ばす（enumDescriptions / フィールドの説明）', ex['riskyDefault'] == ex['riskyInText'] == 'WRITE_APPEND'),
+        ('飛ばした理由が fence の直前の行に出る', '`riskyDefault` takes `WRITE_APPEND` rather than `W_UNSPECIFIED`, which defaults to `WRITE_TRUNCATE`, or `WRITE_TRUNCATE`' in why),
+        ('ほかの enum は UNSPECIFIED でも先頭値のまま', ex['safeDefault'] == 'W_UNSPECIFIED' and ex['plainEnum'] == 'P_UNSPECIFIED'),
+        ('0 を許す説明の数値は 0', ex['zeroOk'] == ex['zeroOkInt'] == 0),
+        ('正の値だけを許す説明の数値は 1', ex['positive'] == 1 and ex['positive64'] == '1'),
         ('enum の値だけが違う型の、v1beta1 だけの値が出る', '`BLUE_BETA`' in sch and '`Y_BETA`' in sch),
         ('値だけが違う型は版ごとの定義に分かれる', '`Paint` (v1beta1)' in sch),
         ('値の並び順だけが違う型は分けない', '`Same` (v1beta1)' not in sch and '### `Same`' in sch),
