@@ -180,7 +180,7 @@ The workaround breaks in these cases:
 
 ### Secrets, instances, and package managers
 
-- Secrets: `ext:migrate` and `ext:export --mode functions` stop extensions from managing the bound Secret Manager secrets, so they stay in your project after uninstall. Delete them manually in the Google Cloud console if you want them removed. If the secret transfer is declined or fails, see the `--force` warning in [the migration guide](./users-migrate.md).
+- Secrets: `ext:migrate` and `ext:export --mode functions` stop extensions from managing the bound Secret Manager secrets, so they stay in your project after uninstall. Delete them manually in the Google Cloud console if you want them removed. If the secret transfer is declined or fails, the secrets can stay managed by Extensions; see step 3 and the `--force` warning in [the migration guide](./users-migrate.md).
 - Multiple instances: each kit has a unique kit instance ID, similar to a codebase and usable interchangeably with codebases in CLI commands. Its deployed functions are prefixed `kit-<instance-id>-`, like `ext-<extension-instance-id>-` for extensions.
 - Yarn and other package managers are not supported by kit install, which runs npm commands directly. Alternative: create a source directory, install the kit package yourself, set up builds and exports (see the `index-kit` [templates](https://github.com/firebase/firebase-tools/tree/main/templates/init/functions/typescript) or an npm-installed kit), then install it as a local kit with `--directory` instead of `--package`. You then identify the kit by directory or ID, and can still add and remove instances with the kit commands.
 

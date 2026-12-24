@@ -148,7 +148,7 @@ With [jq](https://jqlang.org/) installed, print only the IDs:
 firebase ext:list --json --project <project-id> | jq -r '.result[].instanceId'
 ```
 
-2. Export each instance. Secrets bound to it stop being managed by Extensions (see [FAQ](./faq-and-troubleshooting.md)), and local `.env` files are written, so confirm the project first.
+2. Export each instance. If you accept the CLI prompt and the transfer succeeds, secrets bound to it stop being managed by Extensions (see [FAQ](./faq-and-troubleshooting.md)); check the output for secret errors. Local `.env` files are written, so confirm the project first.
 
 ```bash
 firebase ext:export --mode functions --project <project-id> --instance <your-instance-id>
