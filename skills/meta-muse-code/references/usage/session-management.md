@@ -39,7 +39,7 @@ You can have one side conversation open at a time. While you're in it, `/side`, 
 - To branch from an earlier user message, run `/rewind` or press `Esc` twice from an idle, empty composer. Rewind restores the selected message as an unsent draft in a new retained session and leaves workspace files unchanged.
 - To keep independent sessions active at the same time, start Muse Code in separate terminals.
 - Sessions here are Muse Code's own; they are unrelated to Claude Code, OpenAI Codex or OpenCode sessions.
-- Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-24)
 
 ## Related
 

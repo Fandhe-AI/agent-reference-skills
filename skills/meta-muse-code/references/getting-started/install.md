@@ -39,7 +39,7 @@ muse --version
 ## Notes
 
 - Adapted from the official docs: the piped one-liners were replaced by a download, inspect, run sequence. The Windows variant (`irm ... -OutFile`) was not executed and is not in the official docs.
-- Source: https://dev.meta.ai/docs/muse-code (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code (retrieved 2026-12-24)
 
 ## Related
 

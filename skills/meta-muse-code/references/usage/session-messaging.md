@@ -58,9 +58,10 @@ Names are normalized to lowercase before validation, then must:
 - Muse Code uses the session's exact canonical name or full session UUID. Asking it to list peers first avoids sending to a stale or mistyped target. The receiving session may ask its user to approve the sender.
 - `/name API-Review-482731` is stored as `api-review-482731`. The names `all`, `self`, and `current` are reserved. An ordinary retained interactive session receives an automatic name when you don't set one. A session started with `muse --no-session-log` has no retained name and cannot participate in peer messaging.
 - Names are unique across your Muse Code sessions, not only within one workspace. Renaming leaves previous names reserved to that session (tombstoned); another session cannot claim them, although the original can reclaim them.
+- The changelog differs: 1.4.0 says "Allow sessions to share the same name" and "Use Unicode, spaces, punctuation and single words in session names with `/name`", while the source page states the ASCII name rules above and that names are unique. The page also accepts the full session UUID as the target.
 - The sender can also request that a session stay idle, wake when idle, or wake at a safe point. Muse Code defaults to waking the recipient when it is idle.
 - Muse Code session messaging is its own local feature; it is unrelated to Claude Code, OpenAI Codex or OpenCode inter-agent mechanisms and to MCP or ACP.
-- Source: https://dev.meta.ai/docs/muse-code/session-messaging (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/session-messaging (retrieved 2026-12-24)
 
 ## Related
 

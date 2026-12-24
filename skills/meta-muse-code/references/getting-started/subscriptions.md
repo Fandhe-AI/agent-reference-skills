@@ -54,7 +54,7 @@ There are 4 subscription plans for Muse Code.
 
 ### Usage allowance
 
-Your subscription includes a usage allowance shared by the work you do in Muse Code, including coding, image generation and 3D asset creation. Your plan has a five-hour allowance and a weekly allowance. Both limits apply, separately from your monthly billing cycle. If you reach either limit, wait for it to refresh or upgrade your plan.
+Your subscription includes a usage allowance shared by the work you do in Muse Code, including coding, image generation, video creation and 3D asset creation. Your plan has a five-hour allowance and a weekly allowance. Both limits apply, separately from your monthly billing cycle. If you reach either limit, wait for it to refresh or upgrade your plan.
 
 ### 3D asset creation
 
@@ -106,8 +106,8 @@ Your subscription renews automatically each month on the date you first subscrib
 ## Notes
 
 - No refunds for canceled subscriptions: if you cancel your subscription, you won't receive a credit or refund unless required by law.
-- How Meta uses your content depends on whether Contributor mode is on; see the contributor-mode page.
-- Source: https://dev.meta.ai/docs/muse-code/subscriptions (retrieved 2026-12-07)
+- How Meta uses your content (the prompts, code, files, and context you send, plus the model responses you get back) depends on whether [Contributor mode](./contributor-mode.md) is on in your settings, and is described in the Meta Model API Terms of Service (https://dev.meta.ai/legal/terms-of-service).
+- Source: https://dev.meta.ai/docs/muse-code/subscriptions (retrieved 2026-12-24)
 
 ## Related
 

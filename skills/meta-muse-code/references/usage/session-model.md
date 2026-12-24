@@ -26,7 +26,7 @@ muse exec --no-session-log
 - Treat a resumed destructive step as "verify, then continue." Resume does **not** de-duplicate work that was in flight. Muse Code records a side effect interrupted mid-execution (for example a `write_file` that partially landed) with an **unknown** outcome, and tells the agent to verify the actual state before it retries.
 - The same log powers `/export trajectory` and post-hoc inspection with `muse trace inspect`.
 - `--no-session-log` forfeits resume, trajectory export and reattach, automatic retained-session naming and peer messaging, and retained workflow recovery.
-- Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-24)
 
 ## Related
 

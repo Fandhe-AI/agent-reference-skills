@@ -40,9 +40,10 @@ Lifecycle events (a hook binds to exactly one): `SessionStart`, `UserPromptSubmi
 - Warning: hooks run outside the sandbox. Only add hooks whose commands you've read. A hook's command runs directly through your shell, outside the [sandbox and approval](https://dev.meta.ai/docs/muse-code/permissions) that govern the agent's own tools. The only hardening is a cleared environment with a small allowlist.
 - Muse Code discovers and validates hooks at session startup. A malformed project or managed hook file contributes no handlers from that source and produces a startup warning. A malformed user settings file fails settings validation. Unsupported events, matchers, or handlers skip the affected entry and produce a source-specific warning.
 - There is no active `muse hooks` command family or per-hook trust command. Fix the reported configuration and start a new session to reload it.
+- Changelog 1.5.5 adds that `/compact` runs `PreCompact` hooks, and that compaction hooks can use the `auto` matcher.
 - The source page does not document the hook file schema (matchers, handler fields); none is stated here.
 - Muse Code hooks are distinct from Claude Code hooks (anthropic-claude-code-extend), OpenAI Codex hooks (openai-codex) and OpenCode plugins (opencode-usage).
-- Source: https://dev.meta.ai/docs/muse-code/extending (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/extending (retrieved 2026-12-24)
 
 ## Related
 

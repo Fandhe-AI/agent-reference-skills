@@ -4,7 +4,7 @@ description: >
   Meta Muse Code (muse CLI、Muse Spark のターミナル / CI コーディングエージェント) の利用・拡張リファレンス。
   muse exec (headless / CI), permission profiles, approval modes, sandbox, settings.json, AGENTS.md,
   local memory, subagents, workflows, Agent Skills (muse), lifecycle hooks, MCP servers,
-  /goal /loop /rewind, 3D asset 生成, changelog 1.4.28。
+  /goal /loop /rewind, 3D asset 生成, 画像・動画生成, Azure / GCP, changelog 1.5.5。
   Claude Code・Codex・OpenCode・Meta Model API 本体とは別。
 user-invocable: false
 ---
@@ -16,18 +16,20 @@ Meta Muse Code — Muse Spark モデルを使うターミナル / CI 向けコ�
 
 ## 対象バージョン
 
-- 出典: https://dev.meta.ai/docs/muse-code の Markdown twin（`.md`）。公式リポジトリは無く、タグも無いため取得日 2026-12-07 で pin する（changelog のみ 1.4.28 追加のため 2026-12-10 取得）
-- changelog の最新版は 1.4.28（1.4.26 / 1.4.27 は公式 changelog に節なし）。各ページの挙動は取得日時点の公式ドキュメントに従い、版ごとの追加・変更は `references/changelog/` で引く
+- 出典: https://dev.meta.ai/docs/muse-code の Markdown twin（`.md`）。URL に版が無いため取得日 2026-12-24 で pin する（日付の違うページは各ページの Source 行）
+- SDK の公式リポジトリは https://github.com/meta-models/muse-code-sdk （MIT、2026-12-24 確認）。SDK / session protocol の API は未収録で、起動コマンドだけを `scripts/sdk-and-protocol.md` に置く
+- changelog の最新版は 1.5.5（1.5.1〜1.5.4 と 1.4.26 / 1.4.27 は公式 changelog に節なし）。各ページの挙動は取得日時点の公式ドキュメントに従い、版ごとの追加・変更は `references/changelog/` で引く
 - バージョン固有のフラグ・設定キーは changelog の該当ページと突き合わせて確認する
 
 ## 対象外
 
-- Meta Model API（`api.meta.ai` のモデル API 本体）は対象外。Muse Code 経由の利用は扱うが、API のエンドポイント・SDK 仕様は収録しない（別スキル化もしていない）
-- Cookbook は「Building with Muse Code」のレシピ（`dev.meta.ai/docs/cookbook/muse-code` 配下）のうち Muse Code の操作を含むものを `samples/` に収録。Meta Model API 主体のレシピ、`muse` の呼び出しを含まない `python-to-rust` は収録しない
+- Meta Model API（`api.meta.ai` のモデル API 本体）は対象外。Muse Code 経由の利用は扱うが、API のエンドポイント・SDK 仕様は `meta-model-api` が担当する
+- Cookbook（`dev.meta.ai/docs/cookbook/`）は「Building with Muse Code」のレシピと、Muse Ember・Muse Image 2 / Muse Video 2 の節のうち Muse Code で動かすレシピを `samples/` に収録。Meta Model API 主体のレシピ（Realtime Voice の `talk-to-your-coding-agent` を含む）は収録しない
 
 ## 他スキルとの使い分け
 
 - `anthropic-claude-code` / `anthropic-claude-code-extend` / `anthropic-claude-code-admin` — Claude Code は別製品。Agent Skills (SKILL.md)・hooks・subagents・MCP の名前が同じでも、設定形式・置き場所・意味に互換性はない（muse は `AGENTS.md` / `CLAUDE.md` を読み込むが解釈は本スキルのページに従う）
+- `meta-model-api` — Meta Model API（`api.meta.ai/v1`）をコードから直接呼ぶ要求（Chat Completions / Responses、画像・動画・音声の API）。`muse` CLI の中での画像・動画の生成は本スキル
 - `openai-codex` — OpenAI Codex は別製品。`AGENTS.md` は共通して読まれるが、承認・サンドボックス・設定は各製品に従う
 - `opencode-usage` — OpenCode は別製品。OpenCode skills / plugins / permissions は muse の設定と別物
 - `hermes-agent` — Hermes Agent は別製品。エージェントの設定・ツール連携は互換しない
@@ -47,6 +49,9 @@ skills/meta-muse-code/
       billing.md
       subscriptions.md
       contributor-mode.md
+      cloud-providers.md
+      cloud-providers-azure.md
+      cloud-providers-gcp.md
     usage/
       README.md
       slash-commands.md
@@ -57,6 +62,9 @@ skills/meta-muse-code/
       clarifying-questions.md
       voice-input.md
       images-and-reasoning.md
+      image-generation.md
+      video-generation.md
+      video-editing-recovery.md
       session-model.md
       workflows-run.md
       workflows-saved.md
@@ -96,6 +104,7 @@ skills/meta-muse-code/
     changelog/
       README.md
       overview.md
+      v1-5-0-to-1-5-5.md
       v1-4-26-to-1-4-28.md
       v1-4-21-to-1-4-25.md
       v1-4-16-to-1-4-20.md
@@ -128,6 +137,8 @@ skills/meta-muse-code/
     loop-and-cron.md
     side-chats.md
     organize-photos-with-subagents.md
+    port-python-to-rust.md
+    image-video-site.md
   scripts/
     README.md
     install.md
@@ -158,10 +169,11 @@ skills/meta-muse-code/
 |--------|---------|------------|
 | Muse Code の概要・インストール・サインイン・API キーを知りたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | 従量課金・サブスクリプションプラン・使用量上限・Contributor mode を確認したい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| Azure / Google Cloud 上の Muse モデルを Muse Code から使いたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | スラッシュコマンド・実行中ターンの操作（steering）を知りたい | usage | [references/usage/README.md](references/usage/README.md) |
 | セッションの再開・fork・rewind・compact・export・メッセージ送信をしたい | usage | [references/usage/README.md](references/usage/README.md) |
 | /goal・/loop・バックグラウンドタスク・マルチエージェント workflows を使いたい | usage | [references/usage/README.md](references/usage/README.md) |
-| 音声入力・画像添付・確認質問と /plan・3D アセット生成を使いたい | usage | [references/usage/README.md](references/usage/README.md) |
+| 音声入力・画像添付・確認質問と /plan・3D アセット生成・画像の生成と編集・動画の生成を使いたい | usage | [references/usage/README.md](references/usage/README.md) |
 | settings.json・起動フラグ・モデルと reasoning effort・AGENTS.md・メモリを設定したい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | permission profiles・approval modes・trust scopes・sandbox を設計したい、ガードレールを外したい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | Meta に送信されるデータ（web search / telemetry / feedback）を制御したい | configuration | [references/configuration/README.md](references/configuration/README.md) |

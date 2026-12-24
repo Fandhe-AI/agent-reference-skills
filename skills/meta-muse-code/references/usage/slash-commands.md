@@ -17,7 +17,7 @@ Run `muse` in a project to get a terminal UI. Type a prompt to start a turn and 
 /fork      # branch a new session from the current point
 ```
 
-Type `/` in the composer to open the command palette. Keep typing to filter. Every command is built in; run `/help` to see the full set in your workspace, and `/keymap` for keyboard shortcuts.
+Type `/` in the composer to open the command palette. Keep typing to filter. Every command on the source page is built in; run `/help` to see the full set in your workspace, and `/keymap` for keyboard shortcuts.
 
 A command is either **safe to run mid-turn** or **held until the turn ends**. The UI tells you which when a run is active. A few commands are unavailable inside a side conversation, and say so when you try them.
 
@@ -46,7 +46,7 @@ While a turn is running:
 
 - If you interrupt a turn while background work is still running, Muse Code sets a reminder to run `/stop`. `Esc` interrupts the turn, and `/stop` stops background processes.
 - Muse Code is a different product from Claude Code (anthropic-claude-code-* skills), OpenAI Codex (openai-codex) and OpenCode (opencode-usage); their slash commands are not interchangeable.
-- Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-24)
 
 ## Related
 
