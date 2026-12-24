@@ -21,10 +21,10 @@ skills/gcp-security/
   layout.md                       # ディレクトリ構成の全一覧（SKILL.md から分離）
   task-map.md                     # タスク → カテゴリ マッピング（手書きガイド。SKILL.md から分離）
   references/
-    gcloud/          # 機械生成: gcloud 593.0.0、取得 2026-11-14 / 2026-12-01（11 グループ。グループごとの README・ページ）
+    gcloud/          # 機械生成: gcloud 593.0.0 / 596.0.1、取得 2026-11-14 / 2026-12-01 / 2026-12-23（11 グループ。グループごとの README・ページ）
     iam/             # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23（16 サービス）
-    rest/            # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14（13 API）
-    rest-schemas/    # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14（13 API）
+    rest/            # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23（13 API）
+    rest-schemas/    # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23（13 API）
     access-context-manager/
     artifact-analysis/
     binary-authorization/
@@ -128,9 +128,9 @@ skills/gcp-security/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-18（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0
+- 取得日: 2026-11-18（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help / IAM roles-permissions reference / `google-api-python-client` 同梱の Discovery document（`main` 時点、commit SHA は未記録））。他の 22 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM roles-permissions reference / `google-api-python-client` 同梱の Discovery document（`main` 時点、commit SHA は未記録））。他の 22 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）。`fault-testing` は README 上 alpha コマンドのみ
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に理由を残す
 - 取得後に公式ページの URL が移動したものがある。証明書ベースのアクセス（CBA）のページは内容が Chrome Enterprise Premium だが、現行の公式 URL は `access-context-manager/docs/` 配下（`chrome-enterprise-premium/` カテゴリに収録）。ページの `source:` と Notes は現行 URL を指す

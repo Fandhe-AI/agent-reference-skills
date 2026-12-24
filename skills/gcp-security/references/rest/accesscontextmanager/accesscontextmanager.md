@@ -236,7 +236,7 @@ Base URL: `https://accesscontextmanager.googleapis.com`. Methods are listed by `
 
 - Versions: v1
 - `GET https://accesscontextmanager.googleapis.com/v1/{+resource}:lookupConfiguredServicePerimeter`
-- Looks up the configured service perimeter for a given resource. Format: `['projects/{projectNumber}', 'folders/{folderNumber}']`.
+- Looks up the configured ServicePerimeter for a given resource.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `LookupConfiguredServicePerimeterResponse`
 
@@ -324,7 +324,7 @@ Base URL: `https://accesscontextmanager.googleapis.com`. Methods are listed by `
 
 - Versions: v1
 - `GET https://accesscontextmanager.googleapis.com/v1/{+resource}:lookupConfiguredServicePerimeter`
-- Looks up the configured service perimeter for a given resource. Format: `['projects/{projectNumber}', 'folders/{folderNumber}']`.
+- Looks up the configured ServicePerimeter for a given resource.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `LookupConfiguredServicePerimeterResponse`
 
@@ -539,7 +539,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `resource` | path | string | yes | Required. The resource to resolve (for example, `projects/123` or `folders/456`). Format for this method (from its `flatPath`): `folders/{foldersId}`. |
+| `resource` | path | string | yes | Required. The resource name. Format: `projects/{project_number}` or `folders/{folder_number}` (for example, `projects/123` or `folders/456`). Format for this method (from its `flatPath`): `folders/{foldersId}`. |
 
 ### `accesscontextmanager.operations.cancel` parameters
 
@@ -615,7 +615,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `resource` | path | string | yes | Required. The resource to resolve (for example, `projects/123` or `folders/456`). Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `resource` | path | string | yes | Required. The resource name. Format: `projects/{project_number}` or `folders/{folder_number}` (for example, `projects/123` or `folders/456`). Format for this method (from its `flatPath`): `projects/{projectsId}`. |
 
 ### `accesscontextmanager.services.get` parameters
 
@@ -632,7 +632,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `accesscontextmanager` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/accesscontextmanager.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261027) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/accesscontextmanager.v1.json). Resources on this page: accessPolicies, folders, operations, organizations, permissions, projects, services.
+- Generated from the Discovery document(s) v1 of `accesscontextmanager` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/accesscontextmanager.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261108) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/accesscontextmanager.v1.json). Resources on this page: accessPolicies, folders, operations, organizations, permissions, projects, services.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/accesscontextmanager/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `accesscontextmanager.accessPolicies.patch`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".
