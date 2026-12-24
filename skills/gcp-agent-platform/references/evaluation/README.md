@@ -12,5 +12,6 @@
 | Evaluate a deployed agent with the GenAI Client | ADK agent on Agent Runtime and an evaluation run (Preview) | [evaluation-agents-client.md](./evaluation-agents-client.md) |
 | Agent evaluation overview | Eval cases, traces, metrics, capabilities, coding-assistant skills | [agent-evaluation.md](./agent-evaluation.md) |
 | Evaluate your agents | Quality Flywheel SDK workflow and evaluation types | [evaluate-agents.md](./evaluate-agents.md) |
+| Evaluate agents in Harbor sandboxes (Preview) | Environment-based evaluation: dataset, import, runs, roles, isolation limits | [evaluate-harbor.md](./evaluate-harbor.md) |
 | Continuous evaluation with online monitors | Online monitors, telemetry requirements, troubleshooting | [evaluate-online.md](./evaluate-online.md) |
 | View and triage agent evaluation results | Dashboard, failure clusters, loss pattern taxonomies | [view-results.md](./view-results.md) |
