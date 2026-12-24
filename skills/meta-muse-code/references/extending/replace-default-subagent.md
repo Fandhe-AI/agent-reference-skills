@@ -58,6 +58,7 @@ muse --model muse-wonder-1.0 --reasoning-effort high --agents "$(cat agents.json
 - Source inconsistency: this page gives the 64-agent default to a lead at `max` or `ultra` effort, and changelog 1.4.0 says the same for `max`; https://dev.meta.ai/docs/muse-code/extending#multi-agent mentions only an unconfigured `ultra` root.
 - Muse Code's built-in subagents are unrelated to those of Claude Code, OpenAI Codex and OpenCode.
 - Source: https://dev.meta.ai/docs/muse-code/agents (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

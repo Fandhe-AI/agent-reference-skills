@@ -32,6 +32,7 @@ That setting runs the lead and up to 16 subagents at once. `agents.execution_cap
 - Muse Code subagents are distinct from Claude Code subagents (anthropic-claude-code-extend), OpenAI Codex subagents (openai-codex) and OpenCode agents (opencode-usage).
 - Source inconsistency: https://dev.meta.ai/docs/muse-code/agents says the default is 64 when the lead runs at `max` or `ultra` effort, and changelog 1.4.0 says new sessions at `max` allow 64 concurrent agents; https://dev.meta.ai/docs/muse-code/extending#multi-agent names only `ultra`.
 - Source: https://dev.meta.ai/docs/muse-code/extending (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ### Background observer agents
 

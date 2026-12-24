@@ -34,6 +34,7 @@ Use your image tool for every new picture, and pass the matching files in assets
 - This page covers making and editing images. Attaching an image as input and its `[Image #N]` label are in [images-and-reasoning.md](./images-and-reasoning.md); turning an image into a video is in [video-generation.md](./video-generation.md).
 - The Muse Image API itself is not covered by this skill (meta-model-api).
 - Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

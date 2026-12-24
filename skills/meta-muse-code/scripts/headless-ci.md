@@ -73,6 +73,7 @@ Prints the model IDs your provider offers, one per line.
 - Adapted from the official docs: the 1.4.24 changelog entry spells the command `exec --list-models`; the `muse` prefix is added so the shell does not run its built-in `exec`.
 - Muse Code is separate from Claude Code, OpenAI Codex (`codex exec`) and OpenCode (opencode-usage).
 - Source: https://dev.meta.ai/docs/muse-code/extending#headless (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

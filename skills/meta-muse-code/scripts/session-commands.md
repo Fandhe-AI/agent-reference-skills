@@ -101,6 +101,7 @@ muse -w
 - Session messaging is unavailable on Windows; session names are 3-32 characters of lowercase letters, digits and single hyphens.
 - Slash commands here are Muse Code's own and differ from Claude Code, OpenAI Codex and OpenCode slash commands.
 - Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

@@ -80,6 +80,7 @@ muse trace inspect --session-log "$F" --render-mode compact
 - `muse acp` is experimental and may change.
 - This protocol and its plugins are Muse Code's own, separate from Claude Code plugins, OpenAI Codex, OpenCode and the Agent SDK of Anthropic.
 - Source: https://dev.meta.ai/docs/muse-code (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

@@ -36,6 +36,7 @@ Skills load from four sources:
 - The bundled `migrate` skill imports your Claude Code or Codex memory notes and MCP servers into Muse Code. Invoke it with `/migrate`. It complements `muse skills import`, which brings in skills from those agents.
 - Muse Code skills are a separate product feature from Claude Code Agent Skills (anthropic-claude-code-extend), OpenAI Codex skills (openai-codex) and OpenCode skills (opencode-usage), even though it also scans `.claude/skills`, `.codex/skills` and `.agents/skills`.
 - Source: https://dev.meta.ai/docs/muse-code/extending (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

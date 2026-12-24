@@ -36,6 +36,7 @@ Connect external tools through the Model Context Protocol (MCP). Declare servers
 - This is MCP as configured in Muse Code (consumer side); it is separate from MCP in Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex) and OpenCode (opencode-usage), and from the protocol specification (mcp-spec).
 - The `mcp_servers` example is a block to put in an existing `settings.json`, not a complete file: `settings.json` must also set `"schema_version": 1`, and a file without it fails every command at startup with `malformed settings file` (https://dev.meta.ai/docs/muse-code/configuration#settings-file).
 - Source: https://dev.meta.ai/docs/muse-code/extending (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

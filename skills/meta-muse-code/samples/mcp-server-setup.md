@@ -29,6 +29,7 @@ muse mcp logout <server>
 - Sign-ins done in another terminal are picked up without a restart. The example goes in the Muse Code settings file, not in Claude Code settings (anthropic-claude-code-extend), Codex config (openai-codex) or OpenCode config (opencode-usage). Changelog 1.4.0 adds that trusted project `.mcp.json` files also load MCP servers and override user settings.
 - The `mcp_servers` example is a block to put in an existing `settings.json`, not a complete file: `settings.json` must also set `"schema_version": 1`, and a file without it fails every command at startup with `malformed settings file` (https://dev.meta.ai/docs/muse-code/configuration#settings-file).
 - Source: https://dev.meta.ai/docs/muse-code/extending (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 
