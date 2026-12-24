@@ -57,3 +57,4 @@ DeadLetterConfig:
 ## Related
 
 - [resources-function](./README.md)
+- [AWS::Serverless::Function](./sam-resource-function.md)

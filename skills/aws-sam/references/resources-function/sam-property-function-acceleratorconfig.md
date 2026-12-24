@@ -66,3 +66,4 @@ Resources:
 
 - [resources-function](./README.md)
 - [CapacityProviderConfig](./sam-property-function-capacityproviderconfig.md)
+- [AWS::Serverless::Function](./sam-resource-function.md)

@@ -59,7 +59,7 @@ This example policy lets a platform team in a member account create and manage t
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_agent-workload-member-templates.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_agent-workload-member-templates.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Note: agent and workload identity is a preview release (see the source). The `iam:*WorkloadIdentity*` actions in this policy are not listed in the `iam-actions` pages of this skill, so confirm each action's resource types and condition keys in the Service Authorization Reference before narrowing `Resource`.
+- Note: agent and workload identity is a preview release (see the source). The `iam:*WorkloadIdentity*` actions in this policy are listed with their resource types and condition keys in `references/iam-actions/iam-1.md` of this skill; check them before narrowing `Resource`. `iam:ListWorkloadIdentityProviders` lists no resource type there, so it needs `*`.
 - Caution: the first and third statements use `"Resource": "*"`; only the first is limited by an `iam:WorkloadIdentityPathPrefix` condition built from `${aws:PrincipalAccount}`. Check the provider's resource policy as well, as the source states.
 
 ## Related
