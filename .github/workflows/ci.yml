@@ -83,6 +83,8 @@ jobs:
         uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         with:
           persist-credentials: false
+          # 下の gcloud help の照合が HEAD^1（PR では base の先端、main への push では直前の commit）と比べる
+          fetch-depth: 2
 
       - name: Run node:test (vendored skills, while present)
         # 同期で tests/ が消えるまでは従来どおり実行する（検証ゲートを移行完了前に
@@ -106,6 +108,16 @@ jobs:
         run: |
           shopt -s globstar failglob
           node --test skills/make/tests/**/*.test.mjs
+
+      # gcp-* の gcloud ページの help 本文を、ページに書いた版の公式 gcloud の help と照合する。
+      # 必須チェックであるこのジョブの中に置く（別ジョブにすると、必須にならないか、skip が成功扱いになる）。
+      # 照合の範囲・認める差・限界は check.py の冒頭に書いてある。変わったページが無ければすぐ終わり、
+      # 対象や版を判定できないとき、gcloud を取得・検証できないときは失敗にする。
+      - name: Test the gcloud help check
+        run: python3 -I .github/scripts/gcloud-help-check/test_check.py
+
+      - name: Check gcloud help text against the official gcloud
+        run: python3 -I .github/scripts/gcloud-help-check/check.py --base 'HEAD^1'
 
   # --------------------------------------------------
   # lint-docs（ドキュメント／設定ファイル系 lint）

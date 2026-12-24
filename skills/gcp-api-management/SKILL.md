@@ -156,7 +156,7 @@ skills/gcp-api-management/
 
 - 取得日: ガイドは 2026-11-30、更新したページは 2026-12-23（`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）。IAM roles-permissions は 2026-11-14、`apigateway.md` と `cloudapiregistry.md` は 2026-12-23
 - gcloud は 593.0.0 の help（2026-11-30 生成。グループ `api-gateway` / `apihub` / `endpoints`。`apihub` は GA と alpha）。`api-gateway-gateways.md` は 596.0.1（取得 2026-12-23）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
-- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版（版の無いものは再取得した内容）と差分が無かったページは元の表記のままにしているため、gcloud 593.0.0 と 596.0.1、IAM の取得日 2026-11-14 と 2026-12-23 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 13 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に元の記述を残す。公式のプレースホルダー（`PROJECT_ID` 等）は原文のまま残している

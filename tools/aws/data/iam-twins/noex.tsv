@@ -2,123 +2,57 @@ prefix	kind	own_pages	iamug_pages	gated	excluded	excluded_urls	excluded_reasons	
 a2c	none	1	655	0	0			2026-12-01
 a4b	unreachable	0	655	0	0			
 account-resolution-center	none	1	655	0	0			2026-12-23
-acm-pca	none	1	655	0	0			2026-12-01
 action-recommendations	none	1	655	0	0			2026-12-01
 activate	unreachable	0	655	0	0			
 agent-discovery	unreachable	0	655	0	0			
-agent-registry	unreachable	0	655	0	0			
 agentaccess-mcp	none	1	655	0	0			2026-12-01
-aiops	none	3	655	0	0			2026-12-01
-airflow	none	1	655	0	0			2026-12-01
-airflow-serverless	none	2	655	0	0			2026-12-01
 amplifybackend	none	1	655	0	0			2026-12-17
 amplifyuibuilder	none	2	655	0	0			2026-12-01
-apigateway	none	1	655	0	0			2026-12-01
-apiportal	unreachable	0	655	0	0			
-appconfig	none	1	655	0	0			2026-12-01
 appfabric	none	1	655	0	0			2026-12-01
-application-autoscaling	none	1	655	0	0			2026-12-01
-application-signals	none	3	655	0	0			2026-12-01
 application-signals-mcp	unreachable	0	655	0	0			
-application-transformation	none	1	655	0	0			2026-12-01
-applicationinsights	none	1	655	0	0			2026-12-01
 appmesh-preview	none	2	655	0	0			2026-12-01
-apprunner	no-link	0	655	0	0			
 appstream	none	1	655	0	0			2026-12-01
 appstudio	unreachable	0	655	0	0			
-appsync	none	1	655	0	0			2026-12-01
 apptest	unreachable	0	655	0	0			
-aps	none	2	655	0	0			2026-12-01
-arc-region-switch	none	2	655	0	0			2026-12-01
-arc-zonal-shift	none	2	655	0	0			2026-12-01
 arsenal	none	1	655	0	0			2026-12-01
-artifact	none	1	655	0	0			2026-12-01
 assurance	unreachable	0	655	0	0			
-autoscaling-plans	none	1	655	0	0			2026-12-01
 aws-marketplace-management	none	1	655	0	0			2026-12-01
-aws-portal	none	2	655	0	0			2026-12-01
 awsconnector	unreachable	0	655	0	0			
 b2bi	none	1	655	0	0			2026-12-01
 backup-external	unpublished	0	655	0	0			
 backup-gateway	none	1	655	0	0			2026-12-01
 backup-search	none	1	655	0	0			2026-12-01
-batch	none	2	655	0	0			2026-12-01
 bcm-pricing-calculator	none	2	655	0	0			2026-12-01
 bcm-recommended-actions	none	2	655	0	0			2026-12-01
-bedrock	none	1	655	0	0			2026-12-01
-bedrock-agentcore	unreachable	0	655	0	0			
-bedrock-mantle	none	1	655	0	0			2026-12-01
 braket	none	1	655	0	0			2026-12-01
 bugbust	unreachable	0	655	0	0			
 cases	none	1	655	0	0			2026-12-01
-ce	none	1	655	0	0			2026-12-01
-cleanrooms	none	2	655	0	0			2026-12-01
-cleanrooms-ml	none	2	655	0	0			2026-12-01
-clouddirectory	none	1	655	0	0			2026-12-01
 cloudfront-keyvaluestore	none	2	655	0	0			2026-12-01
-codedeploy-commands-secure	none	1	655	0	0			2026-12-01
-codeguru	none	1	655	0	0			2026-12-01
-codeguru-profiler	none	1	655	0	0			2026-12-01
 codeguru-reviewer	none	2	655	0	0			2026-12-01
 codeguru-security	unpublished	0	655	0	0			
-codestar-notifications	none	1	655	0	0			2026-12-01
-cognito-identity	none	1	655	0	0			2026-12-01
-cognito-idp	none	2	655	0	0			2026-12-01
-cognito-sync	none	1	655	0	0			2026-12-01
 comprehendmedical	unreachable	0	655	0	0			
 consolidatedbilling	none	2	655	0	0			2026-12-01
-continuum	none	2	655	0	0			2026-12-01
-controltower	none	1	655	0	0			2026-12-01
-cost-optimization-hub	none	3	655	0	0			2026-12-01
-cur	excluded	1	655	0	1	https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_understand-policy-summary.md	The SummaryAllElements policy is not intended for you to use to define permissions in your account. Rather, it is included to demonstrate the errors and warnings that you might encounter while viewing a policy summary.	2026-12-01
-dataexchange	none	1	655	0	0			2026-12-01
-datazone	none	1	655	0	0			2026-12-01
-dax	unreachable	0	655	0	0			
 dbqms	unpublished	0	655	0	0			
-dlm	none	1	655	0	0			2026-12-01
-dms	none	1	655	0	0			2026-12-01
-docdb-elastic	none	2	655	0	0			2026-12-01
-ds	none	1	655	0	0			2026-12-01
-ds-data	none	1	655	0	0			2026-12-01
-ebs	none	1	655	0	0			2026-12-01
-ec2-instance-connect	none	3	655	0	0			2026-12-01
 ec2messages	none	1	655	0	0			2026-12-01
-ecr	none	1	655	0	0			2026-12-01
-ecr-public	unreachable	0	655	0	0			
-eks-auth	none	2	655	0	0			2026-12-01
-eks-mcp	none	1	655	0	0			2026-12-01
-elasticache	none	2	655	0	0			2026-12-01
-elasticmapreduce	none	1	655	0	0			2026-12-01
 elastictranscoder	unreachable	0	655	0	0			
 elemental-activations	none	1	655	0	0			2026-12-01
 elemental-appliances-software	unreachable	0	655	0	0			
 elemental-inference	none	1	655	0	0			2026-12-01
 elemental-support-cases	none	1	655	0	0			2026-12-01
 elemental-support-content	none	1	655	0	0			2026-12-01
-emr-containers	none	2	655	0	0			2026-12-01
 end-user-messaging	unreachable	0	655	0	0			
-entityresolution	none	1	655	0	0			2026-12-01
-events	none	1	655	0	0			2026-12-01
 eventsbilltoaws	none	1	655	0	0			2026-12-01
-execute-api	none	1	655	0	0			2026-12-01
 finspace	unreachable	0	655	0	0			
 finspace-api	none	1	655	0	0			2026-12-01
 freertos	unreachable	0	655	0	0			
-freetier	none	3	655	0	0			2026-12-01 2026-12-17
-globalaccelerator	unreachable	0	655	0	0			
-grafana	none	2	655	0	0			2026-12-01
 greengrass	none	2	655	0	0			2026-12-01
 greenlight	none	10	655	0	0			2026-12-23
 groundstation	none	2	655	0	0			2026-12-01
 healthlake	unreachable	0	655	0	0			
 honeycode	unreachable	0	655	0	0			
-identity-sync	none	3	655	0	0			2026-12-01
 identitystore-auth	none	3	655	0	0			2026-12-01
 importexport	unreachable	0	655	0	0			
 inspector	unpublished	0	655	0	0			
-inspector-scan	none	2	655	0	0			2026-12-01
-inspector2-telemetry	none	2	655	0	0			2026-12-01
-internetmonitor	none	3	655	0	0			2026-12-01
 iot	none	1	655	0	0			2026-12-01
 iot-device-tester	none	1	655	0	0			2026-12-01
 iotanalytics	unreachable	0	655	0	0			
@@ -131,25 +65,14 @@ iottwinmaker	none	2	655	0	0			2026-12-01
 iotwireless	none	1	655	0	0			2026-12-01
 iq	unreachable	0	655	0	0			
 iq-permission	unreachable	0	655	0	0			
-kafka	none	2	655	0	0			2026-12-01
-kafka-cluster	none	1	655	0	0			2026-12-01
-kafkaconnect	none	1	655	0	0			2026-12-01
-kendra-ranking	none	2	655	0	0			2026-12-01
-kinesisanalytics	none	1	655	0	0			2026-12-01
-lakeformation	none	1	655	0	0			2026-12-01
-lambda	excluded	1	655	0	2	https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.md	Using unsupported tag condition keys in the `Condition` element of a policy with `"Effect": "Deny"` can be overly permissive, because the condition is ignored for that service. | IAM Access Analyzer returns findings for the service actions that are not supported.	2026-12-01
 launchwizard	none	1	655	0	0			2026-12-01
-license-manager	none	1	655	0	0			2026-12-01
 license-manager-linux-subscriptions	none	1	655	0	0			2026-12-01
 license-manager-user-subscriptions	none	1	655	0	0			2026-12-01
-lightsail	no-link	0	655	0	0			
 lookoutequipment	unpublished	0	655	0	0			
 lookoutmetrics	unreachable	0	655	0	0			
 lookoutvision	unreachable	0	655	0	0			
 m2	none	2	655	0	0			2026-12-01
-macie2	none	1	655	0	0			2026-12-01
 managedblockchain	unreachable	0	655	0	0			
-mapcredits	none	2	655	0	0			2026-12-01
 marketplacecommerceanalytics	no-link	0	655	0	0			
 mechanicalturk	unreachable	0	655	0	0			
 mediaconnect	none	1	655	0	0			2026-12-01
@@ -161,120 +84,46 @@ mediapackage-vod	none	1	655	0	0			2026-12-01
 mediapackagev2	none	1	655	0	0			2026-12-01
 mediastore	unreachable	0	655	0	0			
 mediatailor	unreachable	0	655	0	0			
-memorydb	none	2	655	0	0			2026-12-01
 mgh	none	1	655	0	0			2026-12-01
 mgn	none	1	655	0	0			2026-12-01
 migrationhub-orchestrator	unreachable	0	655	0	0			
 migrationhub-strategy	none	2	655	0	0			2026-12-01
 mobileanalytics	unreachable	0	655	0	0			
-neptune-db	none	1	655	0	0			2026-12-01
-neptune-graph	none	1	655	0	0			2026-12-01
 network-security-director	none	1	655	0	0			2026-12-01
-networkflowmonitor	none	1	655	0	0			2026-12-01
 networkmanager-chat	none	1	655	0	0			2026-12-01
-networkmonitor	none	3	655	0	0			2026-12-01
 nimble	unreachable	0	655	0	0			
-notifications-contacts	none	2	655	0	0			2026-12-01
-nova-act	none	2	655	0	0			2026-12-01
-oam	none	3	655	0	0			2026-12-01
-observabilityadmin	none	3	655	0	0			2026-12-01
 omics	none	2	655	0	0			2026-12-01
 one	unreachable	0	655	0	0			
-opensearch	none	1	655	0	0			2026-12-01
 opsworks	unreachable	0	655	0	0			
 opsworks-cm	unreachable	0	655	0	0			
 panorama	unreachable	0	655	0	0			
 partnercentral-account-management	none	1	655	0	0			2026-12-01
-pca-connector-ad	none	1	655	0	0			2026-12-01
-pca-connector-scep	none	1	655	0	0			2026-12-01
-pcs	none	2	655	0	0			2026-12-01
-personalize	none	1	655	0	0			2026-12-01
-pi	none	1	655	0	0			2026-12-01
 pipes	none	1	655	0	0			2026-12-01
-pricingplanmanager	unpublished	0	655	0	0			
 private-networks	unreachable	0	655	0	0			
 profile	unreachable	0	655	0	0			
 proton	none	3	655	0	0			2026-12-01
-qapps	none	2	655	0	0			2026-12-01
-qbusiness	no-link	0	655	0	0			
-qdeveloper	none	2	655	0	0			2026-12-01
 qldb	unreachable	0	655	0	0			
-quicksight	none	1	655	0	0			2026-12-01
-ram	none	1	655	0	0			2026-12-01
-redshift-data	none	1	655	0	0			2026-12-01
-redshift-serverless	none	1	655	0	0			2026-12-01
 refactor-spaces	none	2	655	0	0			2026-12-01
 repostspace	none	2	655	0	0			2026-12-01
 researchstudio	unreachable	0	655	0	0			
 rhelkb	none	2	655	0	0			2026-12-01
 robomaker	unreachable	0	655	0	0			
-rolesanywhere	none	1	655	0	0			2026-12-01
-route53-recovery-cluster	none	2	655	0	0			2026-12-01
-route53-recovery-control-config	none	2	655	0	0			2026-12-01
-route53-recovery-readiness	none	2	655	0	0			2026-12-01
-route53domains	unreachable	0	655	0	0			
-route53globalresolver	none	1	655	0	0			2026-12-01
-route53profiles	none	1	655	0	0			2026-12-01
-route53resolver	unreachable	0	655	0	0			
 rtbfabric	none	1	655	0	0			2026-12-01
-rum	none	3	655	0	0			2026-12-01
-s3-object-lambda	none	3	655	0	0			2026-12-01
 s3-outposts	none	3	655	0	0			2026-12-01
-s3files	none	3	655	0	0			2026-12-01
-s3tables	none	1	655	0	0			2026-12-01
-s3vectors	none	1	655	0	0			2026-12-01
-sagemaker-data-science-assistant	unpublished	0	655	0	0			
-sagemaker-geospatial	none	2	655	0	0			2026-12-01
-sagemaker-mlflow	none	2	655	0	0			2026-12-01
 sagemaker-unified-studio-mcp	unreachable	0	655	0	0			
-savingsplans	none	1	655	0	0			2026-12-01
-schemas	none	1	655	0	0			2026-12-01
 scn	unreachable	0	655	0	0			
-security-ir	none	1	655	0	0			2026-12-01
-securityagent	none	1	655	0	0			2026-12-01
-serverlessrepo	none	1	655	0	0			2026-12-01
-servicecatalog	none	1	655	0	0			2026-12-01
 serviceextract	none	1	655	0	0			2026-12-01
-servicequotas	none	1	655	0	0			2026-12-01
-shield	none	2	655	0	0			2026-12-01
-signin	none	3	655	0	0			2026-12-01
 simspaceweaver	unreachable	0	655	0	0			
 sms	unreachable	0	655	0	0			
 social-messaging	none	2	655	0	0			2026-12-01
 sqlworkbench	none	1	655	0	0			2026-12-01
-ssm-guiconnect	none	2	655	0	0			2026-12-01
-ssm-quicksetup	none	2	655	0	0			2026-12-01
 ssm-sap	none	1	655	0	0			2026-12-01
-ssmmessages	none	1	655	0	0			2026-12-01
-sso-oauth	none	3	655	0	0			2026-12-01
-states	none	1	655	0	0			2026-12-01
-support-console	none	1	655	0	0			2026-12-01
-supportapp	none	2	655	0	0			2026-12-01
-supportauthz	none	2	655	0	0			2026-12-01
-supportplans	none	1	655	0	0			2026-12-01
-sustainability	none	2	655	0	0			2026-12-01
-swf	none	3	655	0	0			2026-12-01
-synthetics	none	3	655	0	0			2026-12-01
-tag	none	1	655	0	0			2026-12-01
-tax	none	2	655	0	0			2026-12-01
-timestream-influxdb	none	2	655	0	0			2026-12-01
 tiros	none	1	655	0	0			2026-12-01
-transform-custom	none	2	655	0	0			2026-12-01
-translate	none	2	655	0	0			2026-12-01
-trustedadvisor	none	1	655	0	0			2026-12-01
-ts	unpublished	0	655	0	0			
-user-subscriptions	none	2	655	0	0			2026-12-01
 vendor-insights	none	1	655	0	0			2026-12-01
-verifiedpermissions	none	2	655	0	0			2026-12-01
-vpc-lattice	none	1	655	0	0			2026-12-01
 vpce	none	2	655	0	0			2026-12-01
-waf	none	2	655	0	0			2026-12-01
-waf-regional	none	2	655	0	0			2026-12-01
 wam	unreachable	0	655	0	0			
-wellarchitected	none	1	655	0	0			2026-12-01
 workdocs	unreachable	0	655	0	0			
 worklink	unreachable	0	655	0	0			
-workload-telemetry	none	1	655	0	0			2026-12-01
 workmail	none	1	655	0	0			2026-12-01
 workmailmessageflow	none	1	655	0	0			2026-12-01
 workspaces-web	none	2	655	0	0			2026-12-01

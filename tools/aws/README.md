@@ -7,11 +7,13 @@ AWS スキル（`aws-*`）の作業ディレクトリ `_/tools/aws/` のスナ�
 
 2026-12-23 に、生成器と判断データを新しい pin（下の「pin した出典」）へ更新した。`skills/aws-*` は内容差分のあるサービスのページだけを再生成したため、直前の pin（api-models-aws `5f678016…`・botocore 1.44.15・CLI v2 2.42.7・SAR 取得 2026-12-01）のページも残る。
 
-2026-12-24 に、`data/errata.tsv`・`review_notes.tsv`・`iam_notes.tsv`、`data/iam-twins/` の `picks.tsv`・`noex.tsv`・`links-extra.tsv`・`exclude-fences.tsv`、`iam-no-example.txt`、`tools/gen_ops.py` を作業ディレクトリの版にそろえた（`data/iam-twins/` と `iam-no-example.txt` は gen131 の版ではなくこの日の版）。
+2026-12-24 に、`data/errata.tsv`・`review_notes.tsv`・`iam_notes.tsv`、`data/iam-twins/` の `picks.tsv`・`noex.tsv`・`links-extra.tsv`・`exclude-fences.tsv`、`iam-no-example.txt`、`tools/gen_ops.py` を作業ディレクトリの版にそろえた（`data/iam-twins/` と `iam-no-example.txt` は gen131 の版ではなくこの日の版）。同じ日の 2 回目の同期で、`review_notes.tsv`・`iam_notes.tsv`・`picks.tsv`・`noex.tsv`・`iam-no-example.txt` を更新し、`unpublished.tsv` から例の見つかった 3 行を除き、`data/iam-twins/pinned.tsv`・`noex-text.tsv` と、これらを読む `tools/gen_iam.py`・`iam_twins.py`・`fence_audit.py`・`verify_twin_snippets.py` を加えた。
 
 - `noex.tsv` の `none` は「SAR の "using IAM" リンク先とそのリンク 1 段、IAM User Guide」しか見ていない。「サービス自身の docs に例が無い」の根拠にする前に、そのサービスの全ガイドの全ページを確かめ、見つかったページは `links-extra.tsv` に足して選び直す。
 - `iam_twins.py pick` には `--extra-links`・`--exclude-fences`・`--alias`・`--unpublished`・`--successor` に加えて `--indented-fences amplify,amplifygen3,backup,cloudsearch` を渡す（`backup` の例は字下げした fence）。収録の `picks.tsv`・`noex.tsv` は 1 回の実行の出力ではない（2026-12-23 に増えた prefix などは別に選んで追記した）。収録の `plan.tsv` にはその prefix の一部が無く、そのまま渡すと `backup-external` で止まる。下の差は、使う `sar_full.md` から `iam_twins.py plan` で作り直した `<plan.tsv>` を渡した結果。
-- 作り直した結果と収録版の既知の差: `elasticfilesystem` の行は、同じ内容の twin が `9b0d6effcaf95018.md`（取得日 2026-12-23）になる。`iam-no-example.txt` の `backup-external` の行の文言と、`workload-telemetry` の区分（`none` → `unreachable`。`noex.tsv` も同じ）も一致しない。`flagged.tsv` は `finops-agent` の 1 行が増える。
+- `pinned.tsv` は、手で選んで Service Authorization Reference と照合した例（列 `prefix`・`url`・`start`・`end`・`sha256`・`label`・`lang`・`strip`）。`iam_twins.py pick --pinned data/iam-twins/pinned.tsv` で渡すと、その prefix は自動で選ばずこの行範囲を使う（本文の sha256 が変わっているか、秘密情報の検査 `allowlisted_only` を通らなければ止まる）。`label` は identity-based でない例や断片の説明、`lang` は fence の言語、`strip` の `line-numbers` は twin が付けた行番号だけを除く指定。
+- `noex-text.tsv` は、全ガイドの全ページを確かめても例が無かった prefix の「No policy example」の行（確かめたガイドを名指しする）。`noex.tsv` の `kind`・`own_pages`・取得日は `pick` が候補として見た範囲の記録で、全ページの調査は反映しない。載っている prefix のページの文は `noex-text.tsv` を正とする。`gen_iam.py` は `pinned.tsv` と `noex-text.tsv` を `picks.tsv` と同じディレクトリから読む（無ければ使わない）。
+- 作り直した結果と収録版の既知の差（2026-12-24、`--pinned` も渡した全件の実行）: `elasticfilesystem` の行は、同じ内容の twin が `9b0d6effcaf95018.md`（取得日 2026-12-23）になる。`iam-no-example.txt` の `backup-external` の行の文言も一致しない。`noex.tsv` は一致する。`flagged.tsv` は `finops-agent` の 1 行が増える。
 
 - 中身は作業時のファイルを無加工でコピーしたもの（コード・メモ・表とも編集なし）。例外は下記「パスのプレースホルダー」の置き換えと、リポジトリ側だけで入った #3033 の `tools/check_skills.py` の変更（スキル直下の補助ファイル `coverage.md`・`layout.md`・`task-map.md`・`freshness.md` を日本語の検査から外し、件数の照合に含める）を gen85 の版に当て直したこと（作業ディレクトリの `check_skills.py` には入っていない）
 - 配布スキル（`skills/`）ではなく、`npx skills add` の対象外
@@ -102,7 +104,7 @@ git show 368886548afa9300d2cafa498559ab10bf788c9d:skills/aws-iam/LICENSE.md | se
 | `tools/unit_tree.py` | 機械生成の unit（PR 1 本分）を worktree に組み立てて検査する（`build` / `check`） | 生成物 → worktree |
 | `tools/guide_inventory.py` → `guide_fetch.py` → `guide_scope_v2.py` / `guide_scope_v3.py` → `guide_units.py` → `guide_check_unit.py` | 手書きガイドの棚卸し・取得・範囲決め・unit 分割・出力の機械照合（`decisions-guides.md`・`brief-guides.md`） | 手書きガイドのカテゴリ |
 | `tools/guide_w2.py` | 波 2・3 の手書きガイドの入力を 1 スキルずつ作る（`inventory` → `fetch` → `html` → `dochist` → `clean` → `rows`。書き込み先は `data/guides/w2/<skill>/` と `data/guides/pages/<skill>/` に限る） | 波 2・3 のスキルの手書きガイド |
-| `tools/secret_gate.py` | 差分（stdin）または Markdown（`--files` / `--root`）の秘密情報パターン検査。値は表示しない | 全差分 |
+| `tools/secret_gate.py` | 差分（stdin）または Markdown（`--files` / `--root`）の秘密情報パターン検査。値は表示しない。AWS 以外の鍵形式（`FORMATS`: GitHub・Google・Slack・PEM・JWT・`sk-`・URL 内の認証情報）は例外なしで報告する。手書きガイドの公式例（PEM の見出し行、プロキシの `username:password@`）も当たるため、該当行を確かめる。自己テストは `secret_gate_selftest.py <新しいディレクトリ>` | 全差分 |
 
 使い方は各ツールの docstring（`python3 -I -c "import ast; print(ast.get_docstring(ast.parse(open('tools/<name>.py').read())))"`）と `phase0-B.md`・`decisions-guides.md` を参照する。
 
@@ -174,7 +176,7 @@ cat "$W/checks/exits.txt"
 | --- | --- | --- |
 | `data/models/`・`data/models-pinned/`（約 190 MB） | pin した `api-models-aws` の clone | `git clone https://github.com/aws/api-models-aws` → `git checkout b62fee37db08daa9e8155b8217b59c755bf40ea0` |
 | `data/sar/`（約 18 MB、470 件）・`data/sar_full.md`（約 19 MB）・`data/sar_llms.txt`・`sar_root.json` | SAR の JSON・Markdown・索引の取得物 | `tools/fetch_list.py` / `tools/a_fetch_urls.py` で取り直す（`phase0-A.md`・`phase0-B.md` の実行記録）。新しい取得日になるため `gen_iam.py` / `gen_ops.py` の `SAR_DATE` を更新する。`data/not_published.tsv`（収録）は `sar_json_counts.py` で作り直す |
-| `data/iam-twins/tw/`（約 24 MB）・`refetch-20261202/`・`manifest.tsv`（約 385 KB）・`fetch*.tsv`（`fetch-20261214.tsv`〜`fetch-20261217.tsv` の追加取得を含む）・`redirects-raw.tsv`・`bad1*` | IAM ポリシー例の twin の取得物と取得記録 | `iam_twins.py plan` → `fetch_twins.sh <fetch.tsv> <out dir> <manifest.tsv>` → `iam_twins.py links` → `iam_twins.py pick`（docstring 参照。並列 4 まで、429 は `--retry` で待つ）。選択結果の `picks.tsv`・`noex.tsv`・`plan.tsv`・`links.tsv`・`alias.tsv`・`flagged.tsv`・`redirects.tsv` と、`pick` の入力の判断表 `links-extra.tsv`・`exclude-fences.tsv`・`unpublished.tsv`・`successor.tsv` は収録。追加取得の取得日は `fetch_twins.sh` に環境変数 `RETRIEVED` で渡す |
+| `data/iam-twins/tw/`（約 24 MB）・`refetch-20261202/`・`manifest.tsv`（約 385 KB）・`fetch*.tsv`（`fetch-20261214.tsv`〜`fetch-20261217.tsv` の追加取得を含む）・`redirects-raw.tsv`・`bad1*` | IAM ポリシー例の twin の取得物と取得記録 | `iam_twins.py plan` → `fetch_twins.sh <fetch.tsv> <out dir> <manifest.tsv>` → `iam_twins.py links` → `iam_twins.py pick`（docstring 参照。並列 4 まで、429 は `--retry` で待つ）。選択結果の `picks.tsv`・`noex.tsv`・`plan.tsv`・`links.tsv`・`alias.tsv`・`flagged.tsv`・`redirects.tsv` と、`pick` の入力の判断表 `links-extra.tsv`・`exclude-fences.tsv`・`unpublished.tsv`・`successor.tsv`・`pinned.tsv`、`gen_iam.py` が読む `noex-text.tsv` は収録。追加取得の取得日は `fetch_twins.sh` に環境変数 `RETRIEVED` で渡す |
 | `data/guides/`（約 190 MB。下の 4 表を除く。波 2・3 の `w2/<skill>/` を含む） | 手書きガイドの llms.txt・twin・TOC・整形結果・棚卸しの出力 | `guide_inventory.py <A>` → `guide_fetch.py fetch|dochist|clean <A>` → `guide_scope_v3.py` → `guide_units.py`（波 2・3 は `guide_w2.py`）。収録したのは `sources.tsv`・`_doc_history.tsv`・`_guides.tsv`・`boto3/listing-1.45.7.tsv` |
 | `data/errata-src/`（約 1.9 MB） | errata・`data/iam_notes.tsv` の根拠として取得した docs ページ | `check_errata.py` と `gen_iam.py`（iam_notes の evidence の照合）が使う。`data/errata.tsv` と `data/iam_notes.tsv` の URL から取り直す |
 | `data/botocore-1.45.7/`（約 24 MB） | PyPI の wheel `botocore-1.45.7-py3-none-any.whl` の `botocore/data` の写し（`gen_all.sh` の 2 番目の引数） | `pip download botocore==1.45.7 --no-deps` で取り直して展開する（wheel の sha256 は PyPI の digest と照合） |
@@ -194,7 +196,7 @@ cat "$W/checks/exits.txt"
 
 - `tools/unit_tree.py` は既定で `out/`（`units-v11/`・`gen38/`・`cli-waiters-v12/`）の生成物と unit 一覧を前提にし（`--units` / `--gen` で別の一覧・生成物を渡せる）、`tools/plan_units.py` は `out/` の生成物を引数に取る。`out/` は保管していないため、再生成した生成物から unit 一覧を作り直してから使う
 - `tools/run_checks.sh` の `base` / `prev` 引数は比較の基準になる過去の生成物（`out/base13-reference` など）を前提にする。保管していないため、初回は main の `skills/aws-*` の写しなどを基準に渡す
-- `tools/secret_gate.py` をこのファイル自身に通すと、`NOT_SECRET_TOKEN = {...` の行（48 行目）が鍵名の規則に 1 件当たる（誤検出）。`tools/azure/` の同じ扱いで、利用者の判断で許容している
+- `tools/secret_gate.py` をこのファイル自身に通すと、`NOT_SECRET_TOKEN = {...` の行（51 行目）が鍵名の規則に 1 件当たる（誤検出）。`tools/azure/` の同じ扱いで、利用者の判断で許容している
 - 試行 PR のメモ `trial-prep.md`・`trial-rounds.md` は上記のとおり収録していない。`tools/gen_ops.py`・`tools/unit_tree.py`・`tools/fence_audit.py`・`tools/cli_ref_list.py`・`tools/make_trial_tree.py` と指示書（`brief-*.md`）にはこれらへの参照が残る
 - `tools/secret_gate.py` は未定義のオプションを受けると stdin モードへ流れ、標準入力が空なら未検査のまま終了コード 0 になる。`--root` に複数のパスを渡しても最初のパスしか検査しない（docstring の「不正な引数は exit 2」と食い違う）
 - `tools/fetch_twins.sh` は出力ディレクトリ `$out` を `bash -c` の文字列へ直接埋め込むため、`"`・`$`・`` ` `` を含むパスを渡すと子シェルで評価される。`curl` の URL の前に `--` が無い。manifest の取得日の列は環境変数 `RETRIEVED` で渡し、省略すると `2026-12-01` になる（再取得では必ず渡す）
@@ -219,7 +221,7 @@ cat "$W/checks/exits.txt"
 - `data/`: `errata.tsv`（モデル・docs の誤りの訂正）、`iam_notes.tsv`（`iam-actions` ページの Notes に足す行と根拠）、`example_fixes.tsv`、`review_notes.tsv`（レビューで足した Notes）、`not_published.tsv`（SAR JSON にだけあるものの件数）、
   `model_alias.tsv`（同じ API を別モデルが提供する対応）、`model_notes.tsv`（モデル単位の Notes の行と根拠）、`added_drop.tsv`（足さなかった同名 action と根拠）、
   `refine_drop.tsv`・`refine_explicit.tsv`（SAR の節の action の除外・衝突扱いしない明示）、`sar_fixes.tsv`（Service Authorization Reference の表の誤りの訂正）
-- `data/iam-twins/`: `picks.tsv`・`noex.tsv`・`plan.tsv`・`links.tsv`・`alias.tsv`・`flagged.tsv`・`redirects.tsv`・`links-extra.tsv`・`exclude-fences.tsv`・`unpublished.tsv`・`successor.tsv`
+- `data/iam-twins/`: `picks.tsv`・`noex.tsv`・`plan.tsv`・`links.tsv`・`alias.tsv`・`flagged.tsv`・`redirects.tsv`・`links-extra.tsv`・`exclude-fences.tsv`・`unpublished.tsv`・`successor.tsv`・`pinned.tsv`・`noex-text.tsv`
 - `data/guides/`: `sources.tsv`・`_doc_history.tsv`・`_guides.tsv`・`boto3/listing-1.45.7.tsv`
 - `tools/` の機械生成: `gen_all.sh`、`gen_ops.py`、`gen_iam.py`、`gen_index.py`、`overview.py`、`gen_cli_waiters.py`、`make_license_draft.py`、`md_ops.py`、`sar_md.py`、`service_map.py`、`models.py`、`doc_tags.py`、`op_links.py`
 - `tools/` の検査: `run_checks.sh`、`check_skills.py`、`check_operations.py`、`check_assign.py`、`check_op_actions.py`、`check_doc_tokens.py`、`check_errata.py`、`check_json_leak.py`、`fence_audit.py`、`verify_twin_snippets.py`、`sum_np_notes.py`、`compare_op_actions.py`、`compare_three.py`、`xcheck_refined_iam.py`、`secret_gate.py`、`secret_gate_selftest.py`、`make_stub_skills.py`、`preaudit.py`、`preaudit_triage.py`、`scan_*.py`、`show_fences.py`、`pr_blob_compare.py`
