@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud design-center spaces catalogs templates revisions create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APPLICATION_TEMPLATE_ID`, `CATALOG_ID`, `CONNECTION_ID`, `GIT_REPOSITORY_LINK_ID`, `SPACE_ID`, `TEMPLATE_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APPLICATION_TEMPLATE_ID`, `CATALOG_ID`, `CONNECTION_ID`, `GIT_REPOSITORY_LINK_ID`, `SPACE_ID`, `TEMPLATE_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the example URI in the `--oci-repo-uri` description names the project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

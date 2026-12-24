@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud dataflow config-store-settings create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FOLDER_ID`, `ORGANIZATION_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder (`PROJECT_NUMBER` in the example that gives a project number) and the existing resources with placeholders (`FOLDER_ID`, `ORGANIZATION_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -131,7 +131,7 @@ NOTES
 
 ### gcloud dataflow config-store-settings delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FOLDER_ID`, `ORGANIZATION_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder (`PROJECT_NUMBER` in the example that gives a project number) and the existing resources with placeholders (`FOLDER_ID`, `ORGANIZATION_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
