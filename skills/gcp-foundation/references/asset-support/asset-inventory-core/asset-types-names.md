@@ -77,7 +77,8 @@ Unless stated, resource types are available in export, list, monitor, search, an
 
 | Case | Behavior |
 |------|----------|
-| Cloud SQL, Cloud Run functions, BigQuery Data Transfer Service, Workflows | Synced every 7 hours; asset change history might be incomplete |
+| BigQuery Data Transfer Service, Cloud Healthcare API, Cloud Logging, Cloud Next Generation Firewall Enterprise, Cloud OS Config, Cloud Run functions, Cloud SQL, Dataflow, Network Security Integration, Secret Manager, Secure Source Manager, Secure Web Proxy, Service Management, Vertex AI, Workflows | Synced every 7 hours; asset change history might be incomplete |
+| `autoscaling.k8s.io/HorizontalPodAutoscaler` (Google Kubernetes Engine) | Synced every 7 hours; asset change history might be incomplete. The other Google Kubernetes Engine types carry no such note |
 | Compute Engine `Address`, `BackendService`, `Disk`, `ForwardingRule` | Search and analysis APIs return global and regional (or zonal and regional) resources; list, export, query, and monitor APIs return only regional (or zonal) |
 | `GlobalAddress`, `GlobalForwardingRule`, `RegionBackendService`, `RegionDisk` | Not available in analysis and search APIs; use `Address`, `ForwardingRule`, `BackendService`, `Disk` instead |
 | `compute.googleapis.com/Instance` searchable attributes | `deletionProtection`, `externalIPs`, `internalIPs`, `machineType`, `networkInterfaceNetworks`, `networkInterfaceNames`, `osLongName`, `osShortName`; metadata fields `block-project-ssh-keys`, `enable-oslogin`, `enable-osconfig`, `serial-port-enable` |
@@ -87,7 +88,7 @@ Unless stated, resource types are available in export, list, monitor, search, an
 
 ### Relationship types
 
-Relationship types require Security Command Center Premium or Enterprise tier, are supported in the export, list, search-history, and monitor APIs, and (unless a type says otherwise) not in analysis and search APIs. Examples by asset type:
+Relationship types require Security Command Center Premium or Enterprise tier, are supported in the export, list, search, and monitor APIs. The analysis APIs don't support relationship types, and most types are also marked as not available in the search APIs. Examples by asset type:
 
 | Asset type | Relationship types (examples) |
 |------------|-------------------------------|
@@ -101,13 +102,13 @@ Relationship types require Security Command Center Premium or Enterprise tier, a
 | `appengine.googleapis.com/Application`, `Service`, `Version` | `APP_ENGINE_APPLICATION_TO_SERVICE`, `APP_ENGINE_SERVICE_TO_VERSION`, `VERSION_TO_SERVICE`, and others |
 | `bigtableadmin.googleapis.com/Instance` | `BIGTABLE_INSTANCE_TO_CLUSTER`, `BIGTABLE_INSTANCE_TO_TABLE`, `BIGTABLE_INSTANCE_TO_APP_PROFILE` |
 
-Types marked in the official table as available in analysis/search: `INSTANCE_TO_INSTANCEGROUP`, `INSTANCE_TO_INSTANCEGROUPMANAGER`, `COMPUTE_INSTANCE_IS_IN_TARGET_POOL`, `INSTANCEGROUP_TO_INSTANCEGROUPMANAGER`, `SERVICE_TO_APPLICATION`, `VERSION_TO_APPLICATION`, `VERSION_TO_SERVICE`, `NODE_TO_CLUSTER`, `NODE_TO_COMPUTE_INSTANCE`, `NAMESPACE_TO_CLUSTER` (these rows carry no "Not available in the analysis and search APIs" text).
+Types that you can use in the search APIs (not in the analysis APIs), because the official table doesn't mark them as unavailable: `INSTANCE_TO_INSTANCEGROUP`, `INSTANCE_TO_INSTANCEGROUPMANAGER`, `COMPUTE_INSTANCE_IS_IN_TARGET_POOL`, `INSTANCEGROUP_TO_INSTANCEGROUPMANAGER`, `SERVICE_TO_APPLICATION`, `VERSION_TO_APPLICATION`, `VERSION_TO_SERVICE`, `NODE_TO_CLUSTER`, `NODE_TO_COMPUTE_INSTANCE`, `NAMESPACE_TO_CLUSTER`.
 
 ## Notes
 
 - Compute Engine instance names use `INSTANCE` as the name; Project can be addressed by ID or number; Pub/Sub deleted topics use `//pubsub.googleapis.com/_deleted-topic_`.
 - The official lists change often; check the official asset types, asset names, and relationship types pages before relying on a specific entry.
-- Source: https://docs.cloud.google.com/asset-inventory/docs/asset-types, https://docs.cloud.google.com/asset-inventory/docs/asset-names, https://docs.cloud.google.com/asset-inventory/docs/relationship-types (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/asset-inventory/docs/asset-types, https://docs.cloud.google.com/asset-inventory/docs/asset-names, https://docs.cloud.google.com/asset-inventory/docs/relationship-types (retrieved 2026-11-14; the per-type exceptions, the 7-hour services, and the relationship types were rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

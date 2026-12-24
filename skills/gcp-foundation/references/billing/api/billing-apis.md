@@ -89,7 +89,26 @@ curl -X GET \
 | `pageToken` | From `nextPageToken`; absent when all items are listed |
 | `filter` | For example `service="services/6F81-5844-456A"` (Compute Engine) |
 | SKU ID `-` | In `skus/-/prices`, returns prices for all SKUs |
-| Custom price permissions | for example `billing.billingAccountSkuGroupSkus.list` |
+
+### SKU groups
+
+A SKU group is a collection of related SKUs that defines which SKUs apply to a product family, contract, commitment, or program. A SKU can belong to more than one group. With a custom pricing contract, discounts, commitments, and conditional incentives might apply to SKU groups instead of individual SKUs.
+
+| Way to look up | What it gives |
+|----------------|---------------|
+| Pricing page in the console | The `SKU group` column shows the groups of each SKU, and a filter by SKU group lists the SKUs of a group. `Discount from SKU group` shows the group that a percent discount comes from (contract pricing only) |
+| Pricing page CSV download | The columns you selected. The filters set on the page are not applied, but the table view option is: with "View SKUs with historical usage", only those SKUs are downloaded |
+| Pricing API | `billingAccounts.skuGroups` and `billingAccounts.skuGroups.skus` (v1beta), shown above |
+
+Permissions on the billing account for account-specific requests (Billing Account Administrator and Billing Account Viewer have them):
+
+| Resource | Permissions |
+|----------|-------------|
+| `billingAccounts.services` | `billing.billingAccountServices.get`, `billing.billingAccountServices.list` |
+| `billingAccounts.skus` | `billing.billingAccountSkus.get`, `billing.billingAccountSkus.list` |
+| `billingAccounts.skuGroups` | `billing.billingAccountSkuGroups.get`, `billing.billingAccountSkuGroups.list` |
+| `billingAccounts.skuGroups.skus` | `billing.billingAccountSkuGroupSkus.get`, `billing.billingAccountSkuGroupSkus.list` |
+| `billingAccounts.skus.price` | `billing.billingAccountPrice.get` |
 
 ## Notes
 
@@ -104,7 +123,9 @@ curl -X GET \
 - Source: https://docs.cloud.google.com/billing/docs/authentication
 - Source: https://docs.cloud.google.com/billing/docs/access-control
 - Source: https://docs.cloud.google.com/billing/docs/how-to/get-pricing-information-api
-- Fetched 2026-11-14. Content is CC BY 4.0; code samples are Apache 2.0.
+- Source: https://docs.cloud.google.com/billing/docs/how-to/pricing-table
+- Source: https://docs.cloud.google.com/billing/docs/release-notes (November 20, 2026 entry)
+- Fetched 2026-11-14; the SKU groups section and its permissions were fetched 2026-12-24. Content is CC BY 4.0; code samples are Apache 2.0.
 
 ## Related
 
