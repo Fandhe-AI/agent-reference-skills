@@ -131,7 +131,8 @@ gcloud artifacts repositories add-iam-policy-binding REPOSITORY \
 
 - Roles:
   - `roles/serviceusage.serviceUsageAdmin`: Needed for the `serviceusage.services.enable` permission to enable APIs.
-  - `roles/aiplatform.user` (Agent Platform User): Permissions to use Agent Runtime; also needed by a custom service account.
+  - `roles/aiplatform.user` (Agent Platform User): Permissions to use Agent Runtime; also needed by a custom service account. It doesn't include permissions to access Sessions or Memory Bank (retrieved 2026-12-24); see the next item.
+  - `roles/aiplatform.sessionUser` / `sessionEditor` / `sessionViewer` and `roles/aiplatform.memoryUser` / `memoryEditor` / `memoryViewer`: Needed by users and custom service accounts that access Sessions or Memory Bank directly. Agent identity has default access to only the agent's own sessions, memories and sandboxes (`roles/aiplatform.agentContextEditor`); the default service agent also has default access.
   - `roles/aiplatform.agentDefaultAccess`: Default for agent identity: basic project-wide logging and model calling permissions.
   - `roles/aiplatform.agentContextEditor`: Default for agent identity: limits an agent to its own sessions, memories and sandboxes.
   - `roles/aiplatform.reasoningEngineServiceAgent`: Default Service Agent role (AI Platform Reasoning Engine Service Agent).
@@ -142,7 +143,7 @@ gcloud artifacts repositories add-iam-policy-binding REPOSITORY \
 - Identity options:
   - Agent identity (Recommended): IAM agent identity tied to each individual agent. Some features accessible by these roles may be in Preview.
   - Default Service Agent: `service-PROJECT_NUMBER@gcp-sa-aiplatform-re.iam.gserviceaccount.com`, shared across agents, provisioned automatically during deployment.
-  - Custom service account: Your own account for granular control; grant `roles/aiplatform.user` plus any roles your code needs; specify its email when deploying.
+  - Custom service account: Your own account for granular control; grant `roles/aiplatform.user`, the dedicated Sessions and Memory Bank roles if the agent uses them, plus any roles your code needs; specify its email when deploying.
 - SDK extras:
   - `agent_engines`: Packages required for deployment to Agent Runtime.
   - `adk`: Compatible ADK packages.
@@ -166,7 +167,7 @@ gcloud artifacts repositories add-iam-policy-binding REPOSITORY \
 - Corrected from the official docs: the staging bucket example was `gcloud storage buckets create gs://BUCKET_NAME --default-storage-class STORAGE_CLASS --location LOCATION`, which uses the gcloud default project instead of the `PROJECT_ID` passed to the SDK client.
 - `google-cloud-agentplatform` 2.10.0 (wheel METADATA): `Name: google-cloud-agentplatform`, `Provides-Extra` `agent-engines`, `a2a`, `adk`, `langchain`, `ag2`, `llama-index`, `evaluation`, `bigquery`, `live`, `all`; it does not depend on `google-cloud-aiplatform`.
 - Corrected from the official docs: the two Artifact Registry Reader examples granted the role at project level (`gcloud projects add-iam-policy-binding PROJECT_NUMBER --member="serviceAccount:service-PROJECT_NUMBER@gcp-sa-aiplatform-re.iam.gserviceaccount.com" --role="roles/artifactregistry.reader"` and the same with `AR_REPO_PROJECT_NUMBER` and the `gcp-sa-aiplatform` service agent), which lets the service agent read every repository in the project. The examples use `gcloud artifacts repositories add-iam-policy-binding`, whose gcloud 593.0.0 help lists the positional `REPOSITORY`, `--location`, the required `--member` and `--role`, and `--project` under GCLOUD WIDE FLAGS.
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup (retrieved 2026-11-21; roles and service accounts rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source writes `pip install google-adk[a2a]` unquoted.
 - Adapted from the official docs: the setup client was `vertexai.Client(project="PROJECT_ID", location="LOCATION")` without `http_options`.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.

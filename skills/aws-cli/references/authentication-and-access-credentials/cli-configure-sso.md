@@ -10,6 +10,8 @@ This topic provides instructions on how to configure the AWS CLI with AWS IAM Id
 - **(Recommended)** SSO token provider configuration.
 - Legacy non-refreshable configuration.
 
+To keep the sign-in in AWS Credential Daemon instead of in `~/.aws/sso/cache`, see [Storing an AWS IAM Identity Center sign-in in the daemon](https://docs.aws.amazon.com/cli/latest/userguide/cli-authentication-credsd.html#cli-authentication-credsd-sso).
+
 For information on using bearer auth, which uses no account ID and role, see [Setting up to use the AWS CLI with CodeCatalyst](https://docs.aws.amazon.com/codecatalyst/latest/userguide/set-up-cli.html) in the *Amazon CodeCatalyst User Guide*.
 
 > [!NOTE]
@@ -533,7 +535,7 @@ Additional resources are as follows.
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
+- Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.md; retrieved 2026-12-24; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Corrected from the official docs: the source says "sso_role_name = {{readOnly}}"; the wizard example selects `ReadOnly`, and https://github.com/aws/aws-cli/blob/2.43.2/awscli/customizations/configure/sso_commands.py (tag 2.43.2, retrieved 2026-12-03) shows that `aws configure sso` writes the selected `roleName` as `sso_role_name`; the generated-configuration examples use `sso_role_name = {{ReadOnly}}`.
@@ -554,3 +556,4 @@ Additional resources are as follows.
 - [Using Amazon EC2 instance metadata as credentials in the AWS CLI](./cli-configure-metadata.md)
 - [Sourcing credentials with an external process in the AWS CLI](./cli-configure-sourcing-external.md)
 - [Configuration and credential file settings in the AWS CLI](../configure-the-aws-cli/cli-configure-files.md)
+- [Sealing credentials with AWS Credential Daemon](./cli-authentication-credsd.md)
