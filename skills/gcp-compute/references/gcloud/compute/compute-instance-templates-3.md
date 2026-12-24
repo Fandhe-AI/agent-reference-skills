@@ -257,8 +257,8 @@ FLAGS
         Default: --no-container-privileged.
 
      --container-restart-policy=POLICY; default="always"
-        Specify whether to restart a container on exit. POLICY must be one of:
-        never, on-failure, always.
+        Restart policy for containers running on the VM instance. Default is
+        always. POLICY must be one of: never, on-failure, always.
 
      --container-stdin
         Keep container STDIN open even if not attached.
@@ -548,10 +548,16 @@ FLAGS
             (https://cloud.google.com/compute/docs/startupscript).
 
      --metadata-from-file=KEY=LOCAL_FILE_PATH,[...]
-        Same as --metadata except that the value for the entry will be read
-        from a local file. A value can be read from standard input by
-        specifying ``-'' as the file path. This is useful for values that are
-        too large such as startup-script contents.
+        Comma-separated list of key-value pairs where the key is the metadata
+        entry name and the value is the path to a local file containing the
+        metadata content (for example,
+        startup-script=./startup.sh,ssh-keys=./keys.pub). If a file path
+        contains spaces, then enclose the path or the flag value in double
+        quotes (for example, "startup-script=./my script.sh"). You can also
+        read a value from standard input by specifying '-' as the file path.
+        This flag reads values directly from the local filesystem and is
+        functionally equivalent to the --metadata flag, but is suitable for
+        payloads that are too large to pass inline.
 
      --min-cpu-platform=PLATFORM
         When specified, the VM will be scheduled on host with specified CPU
@@ -614,7 +620,8 @@ FLAGS
 
          nic-type
             Specifies the Network Interface Controller (NIC) type for the
-            interface. NIC_TYPE must be one of: GVNIC, VIRTIO_NET.
+            interface. NIC_TYPE must be one of: GVNIC, IDPF, IRDMA, MRDMA,
+            VIRTIO_NET.
 
          stack-type
             Specifies whether IPv6 is enabled on the interface. STACK_TYPE must
@@ -878,30 +885,35 @@ FLAGS
      Custom machine type extensions.
 
      --custom-cpu=CUSTOM_CPU
-        A whole number value specifying the number of cores that are needed in
-        the custom machine type.
-
-        For some machine types, shared-core values can also be used. For
-        example, for E2 machine types, you can specify micro, small, or medium.
+        Number of vCPUs required for a custom machine type configuration. Must
+        be provided as a whole number (for example, 4) for dedicated cores, or
+        as a specific string identifier (micro, small, or medium) when
+        configuring shared-core machine families such as E2. Must be specified
+        with --custom-memory.
 
         This flag argument must be specified if any of the other arguments in
         this group are specified.
 
      --custom-memory=CUSTOM_MEMORY
-        A whole number value indicating how much memory is desired in the
-        custom machine type. A size unit should be provided (eg. 3072MB or 9GB)
-        - if no units are specified, GB is assumed.
+        Amount of memory allocated for a custom machine type instance. A size
+        unit can be provided (for example, 3072MB or 9GB). If no unit is
+        specified, GB is assumed. Must be specified with --custom-cpu.
 
         This flag argument must be specified if any of the other arguments in
         this group are specified.
 
      --custom-extensions
-        Use the extended custom machine type.
+        Enables extended custom machine types for the instance, allowing the
+        memory-to-vCPU ratio to exceed standard limitations. Must be specified
+        with --custom-cpu and --custom-memory.
 
      --custom-vm-type=CUSTOM_VM_TYPE
-        Specifies a custom machine type. The default is n1. For more
-        information about custom machine types, see:
-        https://cloud.google.com/compute/docs/general-purpose-machines#custom_machine_types
+        Base machine series used to construct a custom machine type when
+        configuring custom vCPU and memory dimensions. Accepts a string value
+        representing the machine family series (for example, n1, n2, e2, or
+        n2d). The default is n1. Must be specified with --custom-cpu and
+        --custom-memory. For more information, see Custom machine types
+        (https://cloud.google.com/compute/docs/general-purpose-machines#custom_machine_types).
 
      --image-project=IMAGE_PROJECT
         The Google Cloud project against which all image and image family
@@ -1010,7 +1022,11 @@ FLAGS
           manage your Google SQL Service instances.
 
        --no-scopes
-          Create instance without scopes
+          Create the instance without default Google Cloud API access scopes.
+          When specified, the instance is configured without default access
+          scopes, preventing attached service accounts from authenticating with
+          Google Cloud APIs unless alternative credentials are provided.
+          Mutually exclusive with --scopes.
 
      At most one of these can be specified:
 
@@ -1025,7 +1041,10 @@ FLAGS
           account.
 
        --no-service-account
-          Create instance without service account
+          Create the instance without an attached service account. Applications
+          running on the VM instance do not have automatic access to Google
+          Cloud APIs. Must be specified with --no-scopes. This flag is mutually
+          exclusive with --service-account.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -1555,7 +1574,7 @@ NOTES
 | `gcloud compute instance-templates create-with-container` | `--container-mount-host-path=[host-path=HOSTPATH,mount-path=MOUNTPATH[,mode=MODE],...]` | FLAGS | Mounts a volume by using host-path. |
 | `gcloud compute instance-templates create-with-container` | `--container-mount-tmpfs=[mount-path=MOUNTPATH,...]` | FLAGS | Mounts empty tmpfs into container at MOUNTPATH. |
 | `gcloud compute instance-templates create-with-container` | `--container-privileged` | FLAGS | Specify whether to run container in privileged mode. |
-| `gcloud compute instance-templates create-with-container` | `--container-restart-policy=POLICY` | FLAGS | Specify whether to restart a container on exit. Default: "always". |
+| `gcloud compute instance-templates create-with-container` | `--container-restart-policy=POLICY` | FLAGS | Restart policy for containers running on the VM instance. Default: "always". |
 | `gcloud compute instance-templates create-with-container` | `--container-stdin` | FLAGS | Keep container STDIN open even if not attached. |
 | `gcloud compute instance-templates create-with-container` | `--container-tty` | FLAGS | Allocate a pseudo-TTY for the container. |
 | `gcloud compute instance-templates create-with-container` | `--create-disk=[PROPERTY=VALUE,...]` | FLAGS | Creates and attaches persistent disks to the instances. |
@@ -1573,7 +1592,7 @@ NOTES
 | `gcloud compute instance-templates create-with-container` | `--machine-type=MACHINE_TYPE` | FLAGS | Specifies the machine type used for the instances. |
 | `gcloud compute instance-templates create-with-container` | `--maintenance-policy=MAINTENANCE_POLICY` | FLAGS | Specifies the behavior of the VMs when their host machines undergo maintenance. |
 | `gcloud compute instance-templates create-with-container` | `--metadata=KEY=VALUE,[KEY=VALUE,...]` | FLAGS | Metadata to be made available to the guest operating system running on the instances. |
-| `gcloud compute instance-templates create-with-container` | `--metadata-from-file=KEY=LOCAL_FILE_PATH,[...]` | FLAGS | Same as --metadata except that the value for the entry will be read from a local file. |
+| `gcloud compute instance-templates create-with-container` | `--metadata-from-file=KEY=LOCAL_FILE_PATH,[...]` | FLAGS | Comma-separated list of key-value pairs where the key is the metadata entry name and the value is the path to a local file containing the metadata content (for example, startup-script=./startup.sh,ssh-keys=./keys.pub). |
 | `gcloud compute instance-templates create-with-container` | `--min-cpu-platform=PLATFORM` | FLAGS | When specified, the VM will be scheduled on host with specified CPU architecture or a newer one. |
 | `gcloud compute instance-templates create-with-container` | `--network=NETWORK` | FLAGS | Specifies the network that the VM instances are a part of. |
 | `gcloud compute instance-templates create-with-container` | `--network-interface=[PROPERTY=VALUE,...]` | FLAGS | Adds a network interface to the instance. |
@@ -1596,19 +1615,19 @@ NOTES
 | `gcloud compute instance-templates create-with-container` | `--no-address` | FLAGS | If provided, the instances are not assigned external IP addresses. |
 | `gcloud compute instance-templates create-with-container` | `--confidential-compute` | FLAGS | (DEPRECATED) The instance boots with Confidential Computing enabled. |
 | `gcloud compute instance-templates create-with-container` | `--confidential-compute-type=CONFIDENTIAL_COMPUTE_TYPE` | FLAGS | The instance boots with Confidential Computing enabled. |
-| `gcloud compute instance-templates create-with-container` | `--custom-cpu=CUSTOM_CPU` | FLAGS | A whole number value specifying the number of cores that are needed in the custom machine type. |
-| `gcloud compute instance-templates create-with-container` | `--custom-memory=CUSTOM_MEMORY` | FLAGS | A whole number value indicating how much memory is desired in the custom machine type. |
-| `gcloud compute instance-templates create-with-container` | `--custom-extensions` | FLAGS | Use the extended custom machine type. |
-| `gcloud compute instance-templates create-with-container` | `--custom-vm-type=CUSTOM_VM_TYPE` | FLAGS | Specifies a custom machine type. |
+| `gcloud compute instance-templates create-with-container` | `--custom-cpu=CUSTOM_CPU` | FLAGS | Number of vCPUs required for a custom machine type configuration. |
+| `gcloud compute instance-templates create-with-container` | `--custom-memory=CUSTOM_MEMORY` | FLAGS | Amount of memory allocated for a custom machine type instance. |
+| `gcloud compute instance-templates create-with-container` | `--custom-extensions` | FLAGS | Enables extended custom machine types for the instance, allowing the memory-to-vCPU ratio to exceed standard limitations. |
+| `gcloud compute instance-templates create-with-container` | `--custom-vm-type=CUSTOM_VM_TYPE` | FLAGS | Base machine series used to construct a custom machine type when configuring custom vCPU and memory dimensions. |
 | `gcloud compute instance-templates create-with-container` | `--image-project=IMAGE_PROJECT` | FLAGS | The Google Cloud project against which all image and image family references will be resolved. |
 | `gcloud compute instance-templates create-with-container` | `--image=IMAGE` | FLAGS | Specifies the boot image for the instances. |
 | `gcloud compute instance-templates create-with-container` | `--image-family=IMAGE_FAMILY` | FLAGS | The image family for the operating system that the boot disk will be initialized with. |
 | `gcloud compute instance-templates create-with-container` | `--reservation=RESERVATION` | FLAGS | The name of the reservation, required when --reservation-affinity=specific. |
 | `gcloud compute instance-templates create-with-container` | `--reservation-affinity=RESERVATION_AFFINITY` | FLAGS | The type of reservation for instances created from this template. Default: "any". |
 | `gcloud compute instance-templates create-with-container` | `--scopes=[SCOPE,...]` | FLAGS | If not provided, the instance will be assigned the default scopes, described below. |
-| `gcloud compute instance-templates create-with-container` | `--no-scopes` | FLAGS | Create instance without scopes |
+| `gcloud compute instance-templates create-with-container` | `--no-scopes` | FLAGS | Create the instance without default Google Cloud API access scopes. |
 | `gcloud compute instance-templates create-with-container` | `--service-account=SERVICE_ACCOUNT` | FLAGS | A service account is an identity attached to the instance. |
-| `gcloud compute instance-templates create-with-container` | `--no-service-account` | FLAGS | Create instance without service account |
+| `gcloud compute instance-templates create-with-container` | `--no-service-account` | FLAGS | Create the instance without an attached service account. |
 | `gcloud compute instance-templates delete` | `NAME [NAME ...]` | POSITIONAL ARGUMENTS | Names of the instance templates to delete. |
 | `gcloud compute instance-templates delete` | `--global` | FLAGS | If set, the instance templates are global. |
 | `gcloud compute instance-templates delete` | `--region=REGION` | FLAGS | Region of the instance templates to delete. |
@@ -1642,14 +1661,16 @@ NOTES
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create-with-container` / `delete` / `export` / `import` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The `$ gcloud` examples inside the flag descriptions and the command descriptions of the help text do not name the project (this page does not add `--project` to them); add `--project` with the ID of the target project (and your resource IDs) when you run one.
 - Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute instance-templates create-with-container`: "The option to deploy a container during VM creation using the container startup agent is deprecated. Use alternative services to run containers on your VMs. Learn more at https://cloud.google.com/compute/docs/containers/migrate-containers."; `gcloud compute instance-templates create-with-container --confidential-compute`: "The --confidential-compute flag will soon be deprecated. Please use --confidential-compute-type=SEV instead"; `gcloud compute instance-templates create-with-container --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances."; `gcloud compute instance-templates list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute instance-templates list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute instance-templates create-with-container`: "The option to deploy a container during VM creation using the container startup agent is deprecated. Use alternative services to run containers on your VMs. Learn more at https://cloud.google.com/compute/docs/containers/migrate-containers."; `gcloud compute instance-templates create-with-container --confidential-compute`: "The --confidential-compute flag will soon be deprecated. Please use --confidential-compute-type=SEV instead"; `gcloud compute instance-templates create-with-container --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances."; `gcloud compute instance-templates list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute instance-templates list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): angle-bracket placeholders such as `<path-to-file>` are shell redirections when pasted into bash. In a shell, `<` and `>` are redirections, so a pasted example fails with "No such file or directory" (tested with bash and zsh), and if a file of that name exists, the command runs without the value and writes its output to a file named by the word after `>` (such as the next flag, which the command then does not receive). The runnable form writes them as upper-case placeholders (`PATH_TO_FILE`), and a Caution line before the help text points to it.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Note on the help text of `--no-scopes`: it says that the flag prevents attached service accounts from authenticating with Google Cloud APIs unless alternative credentials are provided. Access scopes limit only requests that authenticate through OAuth; the official page https://docs.cloud.google.com/compute/docs/access/service-accounts says "Access scopes don't apply for calls made using gRPC." Do not rely on this flag to block API access: use `--no-service-account` together with `--no-scopes`, which its help text requires, or grant the service account only the IAM roles that it needs.
+- The flag descriptions on this page are the `gcloud help` text of 596.0.1, whose wording differs in many places from the previous release, including what it says about required and mutually exclusive flags; example values in them such as `my-project` are the help's own, so replace them with yours.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instance-templates (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

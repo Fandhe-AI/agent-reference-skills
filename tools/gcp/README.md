@@ -3,7 +3,8 @@
 GCP スキル（`gcp-*`）の作業ディレクトリ `_/tools/gcp/` の 2026-12-11 時点のスナップショット。
 `_/` は gitignore 対象のため、ローカルの `_/` が失われても既存の `gcp-*` スキルを更新できる（機械生成ページの再生成、`/update-skill` の作業、検査の再実行）よう、ツールと小さな判断データだけをリポジトリに置く。`tools/azure/`・`tools/aws/` と同じ扱い。
 
-- 中身は作業時のファイルを無加工でコピーしたもの（コード・メモ・表とも編集なし）。例外は下記「パスのプレースホルダー」の置き換えだけ
+- 中身は作業時のファイルを無加工でコピーしたもの（コード・メモ・表とも編集なし）。例外は下記「パスのプレースホルダー」の置き換えと、`gen_sqlref.py` の部分更新（`--write` / `--existing`）と訂正（`SQL_FIXES` への `ai-forecast.md` の 1 件、`STALE_TWIN_FIXES` の `ai-predict.md` の 1 件）の追加だけ。訂正はオプションなしの実行にも効き、公式の原文が変わって置換前の文字列が見つからないと生成が止まる
+- `gen_machine.py` は、版ごとの差も出す。enum の値だけが違う型は版ごとの定義に分け、片方の版だけにある引数と引数の enum の値には版の印を付ける。復元した後に `python3 -I selftest_gen_versions.py data` で確かめられる（enum の値と引数が違う 3 版の小さな例を一時ディレクトリで生成する）
 - 配布スキル（`skills/`）ではなく、`npx skills add` の対象外
 - このディレクトリから直接実行する想定ではない。下記の手順で `_/tools/gcp/` へ戻してから使う
 
@@ -68,7 +69,7 @@ PY
 | `add_runnable.py`・`rerun_runnable.py` | gcloud ページの help の例に実行可能な Adapted 版と Notes を足す（`HELP_TEXT_FIXES`・`PAGE_NOTES`・`WARN` などの訂正表） | 同上（`gen_machine.py` の後に当てる） |
 | `add_options_table.py`・`gcloud_readme_counts.py`・`add_preview_examples.py` | gcloud ページの `## Options / Props` 表、README のコマンド数、alpha / beta の例 | 同上 |
 | `gen_index.py` | `gcp-services-index` の references（製品 → 担当スキル・gcloud グループ・IAM role prefix・旧名・Lifecycle・対象外） | `gcp-services-index` |
-| `gen_sqlref.py` | GoogleSQL の関数・構文・INFORMATION_SCHEMA・BigQuery ML の SQL・GQL・legacy SQL・bq CLI・Dataform CLI（訂正は `SQL_FIXES`） | `gcp-bigquery` |
+| `gen_sqlref.py` | GoogleSQL の関数・構文・INFORMATION_SCHEMA・BigQuery ML の SQL・GQL・legacy SQL・bq CLI・Dataform CLI（訂正は `SQL_FIXES`）。一部のページだけを直すときは、全ページの取得物を渡したうえで `--write <一覧>`（`<group>/<file>.md`）と `--existing skills/gcp-bigquery/references` を付ける（README は書かないため手で直す） | `gcp-bigquery` |
 | `derive_block_modes.py`・`block_modes.json` | gcloud の例の書き換えモード表（`add_runnable.py` が読む）と、その作成 | gcloud ページの再生成 |
 | `gen_oneofs.py` | `data/oneofs.json`（proto の oneof → REST スキーマ表の「同時に指定できるのは 1 つまで」） | `gen_machine.py` の入力 |
 | `check_gcp_skills.py` | 構造検査（frontmatter・description・禁止 lead word・旧名・`source:` と fenced code・`.md.txt` 残存・ルート外リンク） | 全 `gcp-*` |

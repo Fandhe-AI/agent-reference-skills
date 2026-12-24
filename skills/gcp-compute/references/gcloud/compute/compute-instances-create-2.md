@@ -6,9 +6,11 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instances/cre
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest). One command below also carries an EXAMPLES entry (marked Adapted).
 
 ### gcloud beta compute instances create
+
+Adapted (not in the official docs): the EXAMPLES section at the end of this help text is the first example from the help of `gcloud beta compute instances create`, added so that this split page has a code example, with `--project=PROJECT_ID` to name the target project; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -109,6 +111,15 @@ SYNOPSIS
         [--scopes=[SCOPE,...] | --no-scopes]
         [--service-account=SERVICE_ACCOUNT | --no-service-account]
         [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To create an instance with the latest 'Red Hat Enterprise Linux 8' image
+    available, run:
+
+        $ gcloud beta compute instances create example-instance \
+            --image-family=rhel-8 --image-project=rhel-cloud \
+            --zone=us-central1-a \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha compute instances create
@@ -231,8 +242,8 @@ SYNOPSIS
 ## Notes
 
 - The alpha / beta commands on this page have GA versions; the help text and EXAMPLES of the GA commands are on [compute-instances-create-1.md](./compute-instances-create-1.md).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the example marked Adapted) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta.
+- The example is from `gcloud help` with `--project=PROJECT_ID` added. Replace `PROJECT_ID`, `example-instance` and the zone with your values, and before running it check the target with the `describe` command of the same group, using the same project, location and ID.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instances/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

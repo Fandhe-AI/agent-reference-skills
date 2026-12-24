@@ -22,7 +22,6 @@ gcloud iam roles describe roles/cloudsecuritycompliance.admin
 
 | Permission | Roles |
 |---|---|
-| `cloudsecuritycompliance.frameworks.update` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/assuredworkloads.admin`, `roles/assuredworkloads.editor`, `roles/cloudsecuritycompliance.admin`, `roles/securitycenter.admin` |
 | `cloudsecuritycompliance.locations.enrollResource` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/cloudsecuritycompliance.admin`, `roles/securitycenter.admin` |
 | `cloudsecuritycompliance.locations.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/cloudsecuritycompliance.admin`, `roles/cloudsecuritycompliance.viewer`, `roles/designcenter.admin`, `roles/designcenter.editor`, `roles/designcenter.viewer`, `roles/securitycenter.admin`, `roles/apphub.appManagementViewer`, `roles/cloudhub.operator`, `roles/designcenter.applicationAdmin`, `roles/designcenter.applicationEditor`, `roles/designcenter.applicationViewer`, `roles/designcenter.user`, `roles/iam.securityAuditor`, `roles/iam.supportUser`, `roles/securitycenter.adminEditor`, `roles/securitycenter.adminViewer` |
 | `cloudsecuritycompliance.locations.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/cloudsecuritycompliance.admin`, `roles/cloudsecuritycompliance.viewer`, `roles/designcenter.admin`, `roles/designcenter.editor`, `roles/designcenter.viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/securitycenter.admin`, `roles/apphub.appManagementViewer`, `roles/cloudhub.operator`, `roles/designcenter.applicationAdmin`, `roles/designcenter.applicationEditor`, `roles/designcenter.applicationViewer`, `roles/designcenter.user`, `roles/iam.securityAuditor`, `roles/iam.supportUser`, `roles/securitycenter.adminEditor`, `roles/securitycenter.adminViewer` |
@@ -35,7 +34,7 @@ gcloud iam roles describe roles/cloudsecuritycompliance.admin
 
 ## Notes
 
-- Roles and permissions of the `cloudsecuritycompliance` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
+- Roles and permissions of the `cloudsecuritycompliance` service from the IAM roles and permissions reference (retrieved 2026-12-23); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
 - The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/cloudsecuritycompliance (CC BY 4.0; https://developers.google.com/site-policies)
 

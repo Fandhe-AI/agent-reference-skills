@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Authentication overview (ABAP SDK for Google Cloud)
 
-Applications built with ABAP SDK for Google Cloud must authenticate to Google Cloud APIs. The SDK mainly uses tokens and also supports API keys for the few APIs that use them. This page covers the on-premises or any cloud edition (v1.15) and the SAP BTP edition (v1.1).
+Applications built with ABAP SDK for Google Cloud must authenticate to Google Cloud APIs. The SDK mainly uses tokens and also supports API keys for the few APIs that use them. This page covers the on-premises or any cloud edition (v1.16) and the SAP BTP edition (v1.1).
 
 ## Signature / Usage
 
@@ -35,6 +35,10 @@ Regardless of where the SAP system is hosted:
 - OAuth 2.0 client credentials, to call Google Workspace APIs (for example Google Sheets) in the context of an end user; the SAP system must support OAuth 2.0: `authentication-workspace-oauth-and-cloud-run-id-tokens.md`.
 - ID tokens, required to invoke Cloud Run functions: `authentication-workspace-oauth-and-cloud-run-id-tokens.md`.
 
+### RFC destination authorization (all methods)
+
+Version 1.16 and later (on-premises or any cloud edition): dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination.
+
 ### SAP BTP edition
 
 The SAP BTP edition supports two methods, both configured with the XSUAA service, communication management artifacts and the Fiori app **Google SDK: Main Configuration**: tokens through Workload Identity Federation (communication scenario `/GOOG/COM_SDK_WIF`) and an API key stored in Secret Manager (communication scenario `/GOOG/COM_SDK_APIKSM`). See `authentication-btp.md`.
@@ -58,7 +62,9 @@ The SAP BTP edition supports two methods, both configured with the XSUAA service
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication (on-premises or any cloud edition v1.15) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/authentication (SAP BTP edition v1.1), retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
+- Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/authentication (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0).
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (RFC destination authorization, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/services/enable (gcloud 593.0.0 help); replace `service1 service2 service3` with the API service names above. The source enables the APIs in the Google Cloud console only. The source also shows console click-paths (omitted).
 - The class names in the "Authentication class by method" table are collected from the per-method pages of the same source; the overview page itself does not list them.
 - Enabling and IAM details live in other skills: `gcp-foundation` (IAM, service accounts, Workload Identity Federation, Service Usage) and `gcp-security` (Secret Manager).

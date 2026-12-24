@@ -49,7 +49,7 @@ gcloud scc manage services describe sha --parent=organizations/123
 | Sensitive Data Protection discovery (1) | Yes (3) | No | Yes (3) | Yes |
 | Vulnerability Assessment for Google Cloud: critical and high severity software vulnerabilities in Compute Engine VMs, agentless | No | Yes (4) | Yes | Yes |
 | Agent Platform Vulnerability Assessment (Preview): vulnerable agentic workloads and plaintext secrets in container images | No | No | Yes | Yes |
-| External Exposure (Preview) | No | No | Yes | Yes |
+| External Exposure: discover exposed external assets, trace the network path, and validate exploitability | No | No | Yes | Yes |
 | Notebook Security Scanner (Preview): Python package vulnerabilities in Colab Enterprise notebooks | No | No | Yes | Yes |
 | VM Manager vulnerability reports (Preview) (1) | No | No | Yes (2) | Yes |
 | Vulnerability Assessment for AWS: EC2 software and ECR images | No | No | No | Yes |
@@ -96,7 +96,7 @@ gcloud scc manage services describe sha --parent=organizations/123
 | Cloud Infrastructure Entitlement Management (CIEM) | Yes | Yes | Yes | Yes (6) |
 | Cyber Insurance Hub (1) | Yes (2) | Yes (2) | Yes (2) | Yes |
 | Infrastructure as code (IaC) validation | Yes (2) | No | Yes (2) | Yes |
-| Policy Controller (1) | Yes (2) | Yes (2) | Yes (2) | Yes |
+| Policy Controller (1) (Deprecated) | Yes (2) | Yes (2) | Yes (2) | Yes |
 | Policy Intelligence (some features at no charge, such as basic-role recommendations and a limited number of queries per month; advanced features for Premium and Enterprise) | Yes | Yes | Yes | Yes |
 | AI Protection | No | Yes (4) | Yes | Yes |
 | Compliance Manager | No | Yes (4) | Yes (7, 8) | Yes (8) |
@@ -138,7 +138,6 @@ gcloud scc manage services describe sha --parent=organizations/123
 | Application Design Center integration for IaC validation | No | Yes | Yes | Yes |
 | Assured Open Source Software | No | No | Yes (2) | Yes |
 | Graph Search (Preview) | No | No | Yes (2) | Yes |
-| Privileged Access Manager (multi-level and multi-party approvals: Preview, up to two sequential approval levels per entitlement; scope customization: Preview) | No | No | Yes (2) | Yes |
 | Query assets with SQL in Cloud Asset Inventory | No | No | Yes | Yes |
 | Request more Cloud Asset Inventory quota | No | No | Yes | Yes |
 | Multicloud support (AWS, Azure) | No | No | No | Yes |
@@ -146,10 +145,12 @@ gcloud scc manage services describe sha --parent=organizations/123
 ## Notes
 
 - Enterprise tier shutdown: May 21, 2027 (see [deprecations.md](./deprecations.md)). For Google SecOps features supported with the Enterprise tier, see https://docs.cloud.google.com/security-command-center/docs/secops-limits.
-- DSPM is marked (Deprecated); see [deprecations.md](./deprecations.md) for its shutdown date. Artifact guard is also marked (Deprecated) in the table.
+- DSPM is marked (Deprecated); see [deprecations.md](./deprecations.md) for its shutdown date. Artifact guard and Policy Controller are also marked (Deprecated) in the table.
 - Source inconsistency: the table has "Standard-legacy" as a fourth column even though the prose says "three service tiers"; the Standard-legacy tier might be migrated to Standard (see https://docs.cloud.google.com/security-command-center/docs/migrate-standard-legacy).
 - Descriptions in the table above are shortened; tier availability, footnote markers, and Preview / Deprecated markers are as in the source.
-- Source: https://docs.cloud.google.com/security-command-center/docs/service-tiers (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Privileged Access Manager is no longer in the table: since December 8, 2026 its multi-level and multi-party approvals and scope customization (both Preview) don't require the Premium or Enterprise tier.
+- Source: https://docs.cloud.google.com/security-command-center/docs/release-notes (December 8 and 10, 2026 entries; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/security-command-center/docs/service-tiers (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/scc/manage/services/describe (gcloud 593.0.0 help). `sha` is the abbreviated service name of `security-health-analytics`.
 
 ## Related

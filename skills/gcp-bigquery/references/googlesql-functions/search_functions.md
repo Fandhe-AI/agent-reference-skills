@@ -182,7 +182,6 @@ Rules for `backtick_term` in [`search_query`](https://docs.cloud.google.com/bigq
       }'''
     ) AS results
   ```
-
 - The backtick itself can be escaped using a backslash,
   as in `` \`foobar\` ``.
 
@@ -226,7 +225,6 @@ Rules for `phrase_term` in [`search_query`](https://docs.cloud.google.com/bigque
   -- 'foo baz.bar'.
   SEARCH('foo baz.bar', '"foo baz"')
   ```
-
 - A single quote inside of the phrase is analyzed as a special character.
 
 - An escaped double quote (double quote after a backslash) is analyzed
@@ -748,12 +746,12 @@ VECTOR_SEARCH(
 )
 ```
 
-Use the following syntax (in [Preview](https://cloud.google.com/products#product-launch-stages)) for single searches, when you
-want to find the vectors closest to a single embedding value. When you call the
-function with this syntax, it's optimized to perform better than if you call the
-batch version on a table with a single row. Using single query syntax, you can
-also perform a hybrid search (in [Preview](https://cloud.google.com/products#product-launch-stages)) that combines a semantic
-search with a lexical search.
+Use the following syntax for single searches, when you want to find the vectors
+closest to a single embedding value. When you call the function with this
+syntax, it's optimized to perform better than if you call the batch version on a
+table with a single row. Using single query syntax, you can also perform a
+hybrid search (in [Preview](https://cloud.google.com/products#product-launch-stages)) that combines a semantic search with a
+lexical search.
 
 > [!NOTE]
 > **Note:** To give feedback or request support for this feature, contact [bq-vector-search@google.com](mailto:bq-vector-search@google.com)
@@ -1199,7 +1197,7 @@ FROM
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions (Markdown twin and rendered page fetched 2026-11-19).
+- Source: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions (Markdown twin and rendered page fetched 2026-12-24).
 - Converted mechanically from the official Markdown twin: headings are one level lower than on the page; indented code blocks are fenced; and the text of each code block is taken from the rendered page, because the twin shortens the dashes in result-table borders. The other changes to the text and the code examples, beyond this conversion, are listed in the Notes below.
 - Links to other pages of this reference point to the local files when the target heading exists here; all other links point to the official docs.
 - Corrected from the official docs: The last select item reuses the alias `c`, but the result table has columns `a` to `e`. The alias is changed to `e` and the trailing comma before the end of the query is removed. The result comment ends with `+/` instead of `*/`, which leaves the `/*` comment unterminated; it is closed with `*/`.

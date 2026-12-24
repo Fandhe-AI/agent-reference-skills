@@ -108,7 +108,7 @@ skills/aws-bedrock/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行と `references/iam-actions/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0。`references/iam-actions/` の `bedrock-websearch.md`（Amazon Bedrock User Guide）と `aws-external-anthropic.md`（Claude Platform on AWS User Guide）のポリシー例が該当し、他の 8 ページの Notes には No policy example と記載。全モデルの shapes ページには Smithy モデル抜粋の fence があり（`Snippet taken from`）、Apache-2.0 の対象
+- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0。`references/iam-actions/` の `bedrock-websearch.md`（Amazon Bedrock User Guide）と `aws-external-anthropic.md`（Claude Platform on AWS User Guide）のほか、`agent-discovery.md` 以外の全ページのポリシー例が該当する（転記元と取得日は各ページの Notes の `Source:` 行）。`agent-discovery.md` は公式の例が見つからず、`## Notes` に理由を記載。全モデルの shapes ページには Smithy モデル抜粋の fence があり（`Snippet taken from`）、Apache-2.0 の対象
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 

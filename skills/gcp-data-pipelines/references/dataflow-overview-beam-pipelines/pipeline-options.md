@@ -234,6 +234,11 @@ Snippet taken from https://docs.cloud.google.com/dataflow/docs/guides/setting-pi
 - Corrected from the official docs: three option rows link the gcloud flag as `--additional_experiments`; the gcloud 593.0.0 help for `gcloud dataflow flex-template run` names it `--additional-experiments`, and the rows use that name.
 - Snippet taken from https://docs.cloud.google.com/dataflow/docs/guides/setting-pipeline-options
 
+### Launcher VM placement
+
+- The pipeline options reference says the default `launcherMachineType` is typically `e2-standard-2` (retrieved 2026-12-24). Since December 15, 2026, Dataflow falls back across compatible machine types when it isn't set; see "Launcher VM placement" in [run-flex-templates.md](../dataflow-templates-data-pipelines/run-flex-templates.md).
+- Source: https://docs.cloud.google.com/dataflow/docs/release-notes (retrieved 2026-12-24; December 15, 2026 entry)
+
 ## Related
 
 - [setting-pipeline-options.md](./setting-pipeline-options.md)

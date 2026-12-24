@@ -20,15 +20,20 @@ Use the API access deployment option when you implement a custom user interface 
 
 A dialog shows the deployment ID and a sample `curl` command. The sample command authenticates with your user credentials through `gcloud`; for a production system, use service accounts for authentication.
 
-### Required IDs
+### Required and optional IDs
 
-You need the static IDs `PROJECT_ID`, `REGION_ID`, `APPLICATION_ID`, and `DEPLOYMENT_ID` (shown in the **Deployment ID** field of the dialog's command sample), defined in named path segments:
+You need the static IDs `PROJECT_ID`, `REGION_ID` and `APPLICATION_ID`. `DEPLOYMENT_ID` is optional; after you create a channel, all of them are shown in the **Deployment ID** field of the channel dialog, in named path segments:
 
 ```text
 projects/PROJECT_ID/locations/REGION_ID/apps/APPLICATION_ID/deployments/DEPLOYMENT_ID
 ```
 
 You also need a dynamic `SESSION_ID`, a unique conversation ID of your choosing that matches the regular expression `[a-zA-Z0-9][a-zA-Z0-9-_]{4,62}`.
+
+`config.deployment` (in `runSession`, `streamRunSession` and `BidiRunSession` requests) selects what serves the request:
+
+- Omitted: the draft version of the agent application and its default channel profile (test draft changes without creating a version or channel).
+- Set: the immutable version attached to that deployment, with its channel-specific behavior settings and traffic splitting. Set it for production traffic so that draft edits don't affect live users. The examples below set it.
 
 ### Call runSession (REST)
 
@@ -278,7 +283,7 @@ If you use `ces.us.rep.googleapis.com` or `ces.eu.rep.googleapis.com`, you don't
 - The sample `curl` command uses user credentials from `gcloud`; use a service account for production (see the CX Agent Studio authentication page).
 - Adapted from the official docs: the gcloud logging settings are our addition, not from the official docs. Measured only on gcloud 593.0.0: with `log_http=false`, `gcloud auth print-access-token` and its `application-default` form wrote the token to the gcloud log file; with `CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true`, no log file was written.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
-- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/deploy/api-access (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/deploy/api-access (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://github.com/websockets/ws/blob/8.23.0/doc/ws.md (`websocket.close()` and `websocket.terminate()`; retrieved 2026-11-21, pinned at tag 8.23.0)
 - Source: https://ces.googleapis.com/$discovery/rest?version=v1 (Discovery document `ces.v1`, revision 20261016)
 - Source: https://ces.googleapis.com/$discovery/rest?version=v1beta (Discovery document `ces.v1beta`, revision 20261016)

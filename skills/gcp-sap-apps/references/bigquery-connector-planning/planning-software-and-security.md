@@ -27,6 +27,14 @@ For very large volumes (billions of records with millions of deltas) the connect
 
 Control who can configure and work with the connector with standard SAP role-based authorization. The transport installs the authorization object `ZGOOG_MTID`. Define a role with administrative access in SAP LT Replication Server, for example `ZGOOGLE_BIGQUERY_ADMIN`, holding all SAP authorizations and the `ZGOOG_MTID` authorizations needed to configure and operate replication (https://docs.cloud.google.com/sap/docs/bq-connector/latest/config-with-bq-storage-write-api#bqc4sap-define-authorized-sap-roles). For more, see the *Security Guide* of your SAP LT Replication Server version in the SAP Help Portal.
 
+### Post-quantum cryptography (PQC) support
+
+PQC for TLS connections between the connector and Google Cloud is optional; without it the connector keeps working with standard TLS/SSL, and you don't need to modify or upgrade the connector. For PQC on outbound TLS connections the SAP system needs:
+
+- SAP Kernel 793 or later with TLS 1.3 support (SAP Note 3318423).
+- CommonCryptoLib (`SAPCRYPTOLIB`) 8.6.2 or later (SAP Notes 3685428 and 1848999).
+- TLS 1.3 enabled through the `ssl/client_ciphersuites` profile parameter in transaction `RZ10` (SAP Note 3346659). With CommonCryptoLib 8.6.2 or later, hybrid PQC key exchange (`EC_X25519MLKEM768`) is then enabled automatically.
+
 ### Google Cloud security
 
 Controls: IAM permissions, roles, service accounts and keys; BigQuery controls at dataset or table level (https://docs.cloud.google.com/bigquery/docs/dataset-access-controls, https://docs.cloud.google.com/bigquery/docs/table-access-controls-intro); VPC Service Controls; Private Service Connect endpoints. VPC firewall rules do not apply to API-based interactions with BigQuery; use VPC Service Controls (https://docs.cloud.google.com/vpc-service-controls/docs/overview). If the SAP workload runs on Google Cloud define service perimeters (https://docs.cloud.google.com/bigquery/docs/data-governance#service_perimeters); if not, implement VPC Service Controls as part of Private Google Access for on-premises hosts (https://docs.cloud.google.com/vpc/docs/configure-private-google-access-hybrid).
@@ -92,6 +100,7 @@ For CDC replication through Pub/Sub the Pub/Sub service agent also needs BigQuer
 - Solution accelerators for SAP data modeling in BigQuery: Google Cloud Cortex Framework (https://cloud.google.com/solutions/cortex).
 - Boundary: IAM roles and service accounts in general are covered by the gcp-foundation skill; BigQuery by gcp-bigquery; Pub/Sub by gcp-messaging-workflows; Cloud Storage by gcp-storage; VPC Service Controls by gcp-security; the SAP on Google Cloud version lifecycle (including BigQuery Connector for SAP 2.0 / 2.1) is in the sap-overview category of the gcp-sap skill (https://docs.cloud.google.com/sap/docs/sap-on-gc-versions).
 - Corrected from the official docs: the file-based replication roles in the source (Storage Object Creator, Storage Object Viewer) do not include `storage.buckets.get`, which the connector's bucket check needs (troubleshooting page and the `storage` IAM page of the gcp-storage skill); the page adds a role that grants it.
+- Source: https://docs.cloud.google.com/sap/docs/bq-connector/latest/planning#pqc-support (only the PQC section was checked; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 
 ## Related
 

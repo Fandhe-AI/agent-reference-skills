@@ -36,8 +36,6 @@ gcloud secrets add-iam-policy-binding SECRET_ID \
 
 `MEMBER` is an IAM member such as a user, group, or service account (here: `serviceAccount:` followed by the service agent identifier above).
 
-Adapted (not in the official docs): the Node.js sample's `require` and constructor were reduced to link text in the source; restored to the `@google-cloud/secret-manager` package and `SecretManagerServiceClient` (the package name and class as the `gcp-client-libraries` skill shows them; the source's link URL points to the `secret-manager` Node.js reference).
-
 ```javascript
 /**
  * TODO(developer): Uncomment these variables before running the sample.
@@ -149,12 +147,12 @@ The credentials are used the next time the remote repository requests an artifac
 
 - The secret holds a long-lived upstream credential. Never put the token in a repository config, command line or `cloudbuild.yaml`; reference the secret version only.
 - Grant the Secret Accessor role on the individual secret (as shown), not on the whole project. Binding the service agent only to this one secret limits its reach.
-- Adapted from the official docs: the gcloud command was shown as `$ gcloud secrets add-iam-policy-binding secret-id --member="member" ...`. The Node.js sample showed `require('https://docs.cloud.google.com/nodejs/docs/reference/secret-manager/latest/overview.html')` and `new https://docs.cloud.google.com/nodejs/docs/reference/secret-manager/latest/overview.html()` (link text substituted for identifiers).
+- Adapted from the official docs: the gcloud command was shown as `$ gcloud secrets add-iam-policy-binding secret-id --member="member" ...`.
 - The source also shows a REST `setIamPolicy` curl call that replaces the entire IAM policy of the secret (no etag, existing bindings lost); it is omitted because it overwrites policy. Use the gcloud or client-library forms above, which read-modify-write.
 - A remote repository's authentication mode can be changed from unauthenticated to authenticated, but not back (see `remote-repo.md`).
 - Adapted from the official docs: the Python sample's return annotation `-> iam_policy_pb2.SetIamPolicyRequest` (undefined name) is removed.
 - The source also shows Console and the C#, Go, Java, PHP and Ruby samples. Client libraries need Application Default Credentials set up first.
-- Source: https://docs.cloud.google.com/artifact-registry/docs/repositories/configure-remote-authentication (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/artifact-registry/docs/repositories/configure-remote-authentication (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

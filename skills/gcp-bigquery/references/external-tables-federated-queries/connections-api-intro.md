@@ -56,6 +56,8 @@ CREATE OR REPLACE EXTERNAL TABLE
 - BigLake is now called Lakehouse; the twin uses the name BigLake. The "Agent Platform" remote models call Vertex AI models from BigQuery; the Gemini Developer API and the `google-genai` SDK are in `google-gemini-api`.
 - Snippet taken from https://docs.cloud.google.com/bigquery/docs/external-data-cloud-storage
 - Source: https://docs.cloud.google.com/bigquery/docs/connections-api-intro (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Cross-cloud connections are an alternative to standard connections that use BigQuery Omni for AWS, Azure, and Salesforce Data 360 data (see cross-cloud-connections.md).
+- Source: https://docs.cloud.google.com/bigquery/docs/cross-cloud-connections (retrieved 2026-12-24)
 
 ## Related
 
@@ -63,3 +65,4 @@ CREATE OR REPLACE EXTERNAL TABLE
 - [cloud-sql-federated-queries.md](./cloud-sql-federated-queries.md)
 - [external-data-sources.md](./external-data-sources.md)
 - [external-data-cloud-storage.md](./external-data-cloud-storage.md)
+- [cross-cloud-connections.md](./cross-cloud-connections.md)

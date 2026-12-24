@@ -12,9 +12,9 @@ Run an Android instrumentation test APK on physical or virtual devices with `gcl
 
 ```bash
 gcloud beta device-run sessions submit instrumentation \
-  --device shiba-34 \
-  --apps /path/to/app.apk \
-  --test /path/to/test.apk
+  --device=shiba-34 \
+  --target-app=/path/to/app.apk \
+  --test=/path/to/test.apk
 ```
 
 Results are at `gs://BUCKET_NAME/automation/sessions/SESSION_ID/`; the command output links to `https://console.cloud.google.com/storage/browser/BUCKET_NAME/automation/sessions/SESSION_ID/`.
@@ -68,8 +68,8 @@ gcloud beta device-run software-versions list
 ID                                NAME                              SOFTWARE_TYPE               VERSION  STATE   IS_DEFAULT
 androidx-test-orchestrator-1-4-1  AndroidX Test Orchestrator 1.4.1  ANDROIDX_TEST_ORCHESTRATOR  1.4.1    ACTIVE  True
 androidx-test-orchestrator-1-6-1  AndroidX Test Orchestrator 1.6.1  ANDROIDX_TEST_ORCHESTRATOR  1.6.1    ACTIVE
-xcode-16-4                        Xcode 16.4                        XCODE                       16.4     ACTIVE
 xcode-26-2                        Xcode 26.2                        XCODE                       26.2     ACTIVE  True
+xcode-27-2                        Xcode 27.2                        XCODE                       27.2     ACTIVE
 ```
 
 ```bash
@@ -92,9 +92,9 @@ gcloud beta device-run devices list
 ```
 
 ```text
-ID        MAKE    NAME     MODEL FORM      OS_VERSION CAPACITY  AVAILABILITY  PRODUCTS
-tegu-35   Google  Pixel 9a tegu  PHYSICAL  35         MEDIUM    LOW           Automation, Streaming
-tokay-34  Google  Pixel 9  tokay PHYSICAL  34         HIGH      HIGH          Automation, Streaming
+ID        MAKE    NAME      MODEL  HARDWARE_TYPE  OS_VERSION  CAPACITY  AVAILABILITY  PRODUCTS
+tegu-35   Google  Pixel 9a  tegu   PHYSICAL       35          MEDIUM    LOW           Automation, Streaming
+tokay-34  Google  Pixel 9   tokay  PHYSICAL       34          HIGH      HIGH          Automation, Streaming
 ```
 
 ### Uniform sharding
@@ -110,8 +110,6 @@ gcloud beta device-run sessions submit instrumentation \
 Output shows `Job status: 2 running`; one job per device is created, and because the inputs are identical, validation runs once.
 
 ### Smart sharding
-
-Adapted (not in the official docs): `--smart-sharding-record-name=test.yaml` becomes `--smart-sharding-record-name=test` because the flag takes the record file name without the extension.
 
 ```bash
 gcloud beta device-run sessions submit instrumentation \
@@ -141,7 +139,7 @@ gcloud beta device-run sessions list --limit 5
 ```
 
 ```bash
-gcloud beta device-run sessions list --filter RUNNING
+gcloud beta device-run sessions list --filter="STATE=RUNNING"
 ```
 
 Cancellation is only marked immediately and happens asynchronously in the backend; cancelling a finished session is not an error and prints the current status:
@@ -162,12 +160,19 @@ gcloud beta device-run sessions cancel SESSION_ID
 | `--paths-to-pull=DEVICE_PATH,...` | Pull files or directories from the device after execution. |
 | `--bucket-name=` | Existing bucket name without `gs://` scheme or path; default `PROJECT_ID-devicerun` (used or created). |
 | `--flaky-test-attempts=3` | Maximum attempts per job or shard; default `1`. |
+| `--flaky-test-retry-level` | `shard` (default) or `test`; with `--flaky-test-attempts`. |
+| `--[no-]flaky-test-parallel-retry` | Parallel retries; retries run sequentially by default. |
 | `--orientation` | `portrait` or `landscape`. |
 | `--locale=en-US` | Device locale. |
 | `--coordinates=LATITUDE,LONGITUDE` | Mock GPS location. |
 | `--video`, `--dumpsys`, `--bugreport` | Each `always` or `on-failure`. |
 | `--labels=KEY=VALUE,...` | User-defined labels on the session. |
-| `--apps=path1,path2,...` | APKs, AABs or APKS installed before the test, in the order given. |
+| `--target-app=APP_PATH` | Primary app under test (`.apk`, `.aab` or `.apks`). |
+| `--pre-target-apps=APP_PATH,...` / `--post-target-apps=APP_PATH,...` | Helper apps installed before or after the target app, in list order. |
+| `--apps` | Deprecated (legacy). |
+| `--test-targets=KEY=VALUE,...` | Filter tests; keys `package`, `notPackage`, `class` (including `ClassName#methodName`), `notClass`, `annotation`, `notAnnotation`, `size` (`small`, `medium`, `large`). |
+| `--test-runner-class=CLASS_NAME` | Override the manifest's default runner class. |
+| `--additional-test-options=KEY=VALUE,...` | Custom runner arguments. |
 | `--instrumentation-timeout=10m` | Valid range `1m` to `3h`; default `5m`. |
 | `--orchestrator-version=VERSION` | Enables Android Test Orchestrator; `auto` for the system default. |
 | `--additional-test-options clearPackageData=true` | With Orchestrator, removes all shared state after each test. |
@@ -180,18 +185,17 @@ gcloud beta device-run sessions cancel SESSION_ID
 | `--uniform-sharding-count=` | Number of shards for uniform sharding. |
 | `--smart-sharding-max-shard-count=` | Maximum shards; unset or `0` uses system-defined limits; valid range 0 to 20 for physical devices and 0 to 200 for virtual devices. |
 | `--smart-sharding-target-duration=` | Target time per shard (such as `2m`, `10m`, `1h`); valid range `2m` to `1h`; required with `--sharding-option=smart`. |
-| `--smart-sharding-record-name=` | Record file name without extension; required with smart sharding. The YAML file is in the `--bucket-name` bucket under `smart-sharding/`; created if missing, updated when the session completes. |
+| `--smart-sharding-record-name=` | Record file name without extension; required with smart sharding. The YAML file is in the `--bucket-name` bucket under `automation/smart-sharding/`; created if missing, updated when the session completes. |
 
 ## Notes
 
 - Status: Preview.
-- Deprecated: `gcloud beta device-run sessions submit instrumentation --apps` is marked "(DEPRECATED) ... The --apps flag is deprecated and will be removed in an upcoming release. Use --target-app, --pre-target-apps and --post-target-apps instead." (gcloud 593.0.0 help). The source examples use `--apps`; they are kept as written.
-- Sharding can cost more: it shortens total time but app start-up overhead on each shard may increase individual device times. Use uniform sharding when test cases take similar time and smart sharding when durations vary greatly. Keep the number of `--device` values less than or equal to the number of shards to avoid device availability bottlenecks. Sharding is unnecessary for few or short test suites.
+- `--apps` is deprecated; use `--target-app`, `--pre-target-apps` and `--post-target-apps`.
+- Sharding can cost more: it shortens total time but app start-up overhead on each shard may increase individual device times. Use uniform sharding when test cases take similar time and smart sharding when durations vary greatly. Each `--device` entry creates a job that runs the shards on that device model and OS pool, so keep the shard count per device model (and total `devices * shards`) within available lab capacity. Sharding is unnecessary for few or short test suites.
 - Orchestrator runs each test in its own `Instrumentation`, which can increase run time, quota usage or billed time and exceed device timeout limits; raise `--instrumentation-timeout` if needed.
-- The source's smart sharding sample output reads "finished with result [ERROR]" while all three jobs show `PASSED`; that output block is omitted. The source also shows sample `sessions list` output tables and the `--filter RUNNING` empty result `Listed 0 items.`.
-- Corrected from the official docs: the smart sharding example passes `--smart-sharding-record-name=test.yaml`, while the flag description (and the gcloud 593.0.0 help) says the name excludes the file extension and the file is stored with a `.yaml` extension; the example uses `test`.
+- A test case that fails and then passes on a retry is marked `flaky="true"` in the merged job-level `junit.xml` (suite-level `flakes` count).
 - Prerequisites: a project, the Quickstart, `gcloud` authentication, the Device Run overview, and a built instrumented test.
-- Source: https://docs.cloud.google.com/developer-device-platform/device-run/android-instrument (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/developer-device-platform/device-run/android-instrument (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

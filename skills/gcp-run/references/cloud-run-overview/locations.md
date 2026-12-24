@@ -31,6 +31,7 @@ gcloud run deploy SERVICE --region REGION
 | GPU | Regions |
 |---|---|
 | NVIDIA RTX PRO 6000 Blackwell | `asia-southeast1`, `asia-south2`, `europe-west4`, `us-central1` |
+| Fractional NVIDIA RTX PRO 6000 Blackwell (Preview) | `europe-west4`, `us-central1` |
 | L4 | `asia-southeast1`, `asia-south1` (invitation only; contact your Google Account team), `europe-west1`, `europe-west4`, `us-central1` (extra scaling may need a quota increase request), `us-east4` (extra scaling may need a quota increase request) |
 
 ### Other location facts
@@ -44,7 +45,7 @@ gcloud run deploy SERVICE --region REGION
 ## Notes
 
 - Choose a region by latency, availability, and nearness to other Google Cloud products your service uses.
-- Source: https://docs.cloud.google.com/run/docs/locations (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/run/docs/locations (retrieved 2026-11-15, GPU regions 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - The source page has no code block; the snippet is taken from https://docs.cloud.google.com/run/docs/deploying.
 
 ## Related

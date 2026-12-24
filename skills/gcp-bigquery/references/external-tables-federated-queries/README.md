@@ -8,3 +8,4 @@
 | Introduction to federated queries | EXTERNAL_QUERY, regions, quotas, SQL pushdowns, collations | [federated-queries-intro.md](./federated-queries-intro.md) |
 | Cloud SQL federated queries | Query Cloud SQL from BigQuery, connection properties, troubleshooting | [cloud-sql-federated-queries.md](./cloud-sql-federated-queries.md) |
 | Introduction to connections | BigQuery Connection API connection types | [connections-api-intro.md](./connections-api-intro.md) |
+| Cross-cloud connections | AWS, Azure, and Data 360 connections in standard BigQuery regions | [cross-cloud-connections.md](./cross-cloud-connections.md) |

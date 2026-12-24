@@ -110,8 +110,8 @@ curl -X POST -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 - Status: Preview. The REST call is an HTTP `POST` to the `:read` custom method on the report.
 - Interpret the `cost` record (`currency_code`, `units`, `nanos`) as described on the About reports page; the source also points to the overview page for data limitations.
 - Reports are deleted 24 hours after creation, so read them within that window.
-- The source also shows a Python client-library sample (`AppOptimizeClient.read_report()`); it is omitted because its code was replaced by documentation hyperlinks in the retrieved text and cannot be copied verbatim. The source also shows Cloud Shell and Application Default Credentials setup.
-- Source: https://docs.cloud.google.com/app-optimize/read-report (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- The source also shows a Python client-library sample (`AppOptimizeClient.read_report()`); it is omitted here; see the source page. The source also shows Cloud Shell and Application Default Credentials setup.
+- Source: https://docs.cloud.google.com/app-optimize/read-report (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

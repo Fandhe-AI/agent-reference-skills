@@ -42,7 +42,7 @@
 | Identity Platform | 2 roles | [identityplatform.md](./identityplatform.md) |
 | Identity Toolkit | 4 roles, permission index: 7 rows | [identitytoolkit.md](./identitytoolkit.md) |
 | Cloud License Manager | 2 roles, permission index: 17 rows | [licensemanager.md](./licensemanager.md) |
-| Maintenance API | 2 roles, permission index: 4 rows | [maintenance.md](./maintenance.md) |
+| Maintenance API | 2 roles, permission index: 5 rows | [maintenance.md](./maintenance.md) |
 | Managed Service for Microsoft Active Directory | 10 roles, permission index: 45 rows | [managedidentities.md](./managedidentities.md) |
 | OAuthConfig | 2 roles, permission index: 6 rows | [oauthconfig.md](./oauthconfig.md) |
 | Organization Policy Service | 2 roles, permission index: 12 rows | [orgpolicy.md](./orgpolicy.md) |
@@ -63,7 +63,7 @@
 | Service Consumer Management | 4 roles, permission index: 8 rows | [serviceconsumermanagement.md](./serviceconsumermanagement.md) |
 | Service Management | 10 roles, permission index: 11 rows | [servicemanagement.md](./servicemanagement.md) |
 | Service Networking | 5 roles, permission index: 22 rows | [servicenetworking.md](./servicenetworking.md) |
-| Service Usage part 1 | 5 roles, permission index: 23 rows | [serviceusage-1.md](./serviceusage-1.md) |
-| Service Usage part 2 | permission index: 3 rows | [serviceusage-2.md](./serviceusage-2.md) |
+| Service Usage part 1 | 5 roles, permission index: 22 rows | [serviceusage-1.md](./serviceusage-1.md) |
+| Service Usage part 2 | permission index: 4 rows | [serviceusage-2.md](./serviceusage-2.md) |
 | Workload Certificate | 5 roles, permission index: 13 rows | [workloadcertificate.md](./workloadcertificate.md) |
 | Workload Identity API | 2 roles, permission index: 7 rows | [workloadidentity.md](./workloadidentity.md) |

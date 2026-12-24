@@ -44,8 +44,8 @@ Existing bucket requirements: you can use APIs; the bucket is in the same manage
 
 | Task | Required roles |
 |---|---|
-| Single-project initial setup | Project Owner (`roles/owner`), or both Application Design Center Admin (`roles/designcenter.admin`) and Service Usage Admin (`roles/serviceusage.serviceUsageAdmin`) |
-| Folder-level initial setup | Both Application Design Center Admin (`roles/designcenter.admin`) and Application Admin (`roles/designcenter.applicationAdmin`) |
+| Single-project initial setup | Project Owner (`roles/owner`), or all of the following on the project: Application Design Center Admin (`roles/designcenter.admin`), Service Usage Admin (`roles/serviceusage.serviceUsageAdmin`), and App Hub Viewer (`roles/apphub.viewer`) or App Hub Admin (`roles/apphub.admin`). In production, grant the predefined roles rather than Owner |
+| Folder-level initial setup | Both Application Design Center Admin (`roles/designcenter.admin`) on either the management project (recommended) or the app-enabled folder (not both), after the folder is configured, and Folder Viewer (`roles/resourcemanager.folderViewer`) on the app-enabled folder when selecting the folder in the console. Application Design Center Admin includes all permissions in Application Admin (`roles/designcenter.applicationAdmin`) |
 
 ## Notes
 
@@ -54,7 +54,7 @@ Existing bucket requirements: you can use APIs; the bucket is in the same manage
 - Folder-level prerequisites: an organization resource; roles to enable application management; configure a folder for application management; link a billing account to the management project; configure the observability scope for the management project. Console setup requires a space name (cannot be edited later); clearing "Enable Google opinionated templates" leaves only components and templates you import or create.
 - To store deployed resources, create standard projects in your organization (single-project) or in the app-enabled folder (folder-level).
 - Console steps are summarized only; the source also shows console click paths.
-- Source: https://docs.cloud.google.com/application-design-center/docs/setup (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-design-center/docs/setup (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/design-center/spaces/create (gcloud 593.0.0 help).
 
 ## Related

@@ -34,7 +34,7 @@
 | Recommender API (recommender) | 69 schemas | [recommender/README.md](./recommender/README.md) |
 | Service Consumer Management API (serviceconsumermanagement) | 132 schemas | [serviceconsumermanagement/README.md](./serviceconsumermanagement/README.md) |
 | Service Control API (servicecontrol) | 75 schemas | [servicecontrol/README.md](./servicecontrol/README.md) |
-| Service Management API (servicemanagement) | 110 schemas | [servicemanagement/README.md](./servicemanagement/README.md) |
+| Service Management API (servicemanagement) | 112 schemas | [servicemanagement/README.md](./servicemanagement/README.md) |
 | Service Networking API (servicenetworking) | 133 schemas | [servicenetworking/README.md](./servicenetworking/README.md) |
 | Service Usage API (serviceusage) | 159 schemas | [serviceusage/README.md](./serviceusage/README.md) |
 | Security Token Service API (sts) | 15 schemas | [sts/README.md](./sts/README.md) |

@@ -305,6 +305,11 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 - Settings for Go client libraries.
 - Version: v1
 
+### `GoogleApiFieldInfo`
+
+- Rich semantic information of an API field beyond basic typing.
+- Version: v1
+
 ### `Http`
 
 - Defines the HTTP configuration for an API service. It contains a list of HttpRule, each specifying the mapping of an RPC method to one or more HTTP REST API methods.
@@ -637,6 +642,11 @@ version: 3
 - A protocol buffer message type. New usages of this message as an alternative to DescriptorProto are strongly discouraged. This message does not reliability preserve all information necessary to model the schema and preserve semantics. Instead make use of FileDescriptorSet which preserves the necessary information.
 - Version: v1
 
+### `TypeReference`
+
+- A reference to a message type, for use in FieldInfo.
+- Version: v1
+
 ### `UndeleteServiceResponse`
 
 - Response message for UndeleteService method.
@@ -853,7 +863,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `destinations` | `array<string enum>` | The destination where API teams want this client library to be published. Values: `CLIENT_LIBRARY_DESTINATION_UNSPECIFIED`, `GITHUB`, `PACKAGE_MANAGER`. |
+| `destinations` | `array<string enum>` | Deprecated: Client libraries are published for all supported languages by default when a `library_settings` entry is present with a `version` and `launch_stage`. The destination where API teams want this client library to be published. Values: `CLIENT_LIBRARY_DESTINATION_UNSPECIFIED`, `GITHUB`, `PACKAGE_MANAGER`. |
 | `referenceDocsUri` | string | Link to automatically generated reference documentation. Example: https://cloud.google.com/nodejs/docs/reference/asset/latest Deprecated (`deprecated: true` in the Discovery document; see Notes). |
 | `selectiveGapicGeneration` | SelectiveGapicGeneration | Configuration for which RPCs should be generated in the GAPIC client. Note: This field should not be used in most cases. |
 
@@ -1088,6 +1098,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `common` | CommonLanguageSettings | Some settings. |
 | `renamedServices` | `map<string, string>` | Map of service names to renamed services. Keys are the package relative service names and values are the name to be used for the service client and call options. Example: publishing: go_settings: renamed_services: Publisher: TopicAdmin |
+
+### `GoogleApiFieldInfo` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `format` | string enum | The standard format of a field value. This does not explicitly configure any API consumer, just documents the API's format for the field it is applied to. Values: `FORMAT_UNSPECIFIED`, `UUID4`, `IPV4`, `IPV6`, `IPV4_OR_IPV6`. |
+| `referencedTypes` | `array<TypeReference>` | The type(s) that the annotated, generic field may represent. Currently, this must only be used on fields of type `google.protobuf.Any`. Supporting other generic types may be considered in the future. |
 
 ### `Http` fields
 
@@ -1578,6 +1595,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `sourceContext` | SourceContext | The source context. |
 | `syntax` | string enum | The source syntax. Values: `SYNTAX_PROTO2`, `SYNTAX_PROTO3`, `SYNTAX_EDITIONS`. |
 
+### `TypeReference` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `typeName` | string | The name of the type that the annotated, generic field may represent. If the type is in the same protobuf package, the value can be the simple message name e.g., `"MyMessage"`. Otherwise, the value must be the fully-qualified message name e.g., `"google.library.v1.Book"`. See AIP-202 (https://google.aip.dev/202#type-references) for more details. |
+
 ### `UndeleteServiceResponse` fields
 
 | Field | Type | Description |
@@ -1602,7 +1625,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `servicemanagement` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/servicemanagement.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260731) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/servicemanagement.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `servicemanagement` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/servicemanagement.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/servicemanagement.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Adapted from the Discovery document: the `AuditConfig` description embeds an "Example Policy with multiple AuditConfigs" in one line with the proto field names (`audit_configs`, `audit_log_configs`, `log_type`, `exempted_members`); this page shows it as a JSON block of a `Policy` with the REST JSON (camelCase) field names; the values are unchanged.
@@ -1613,6 +1636,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `HttpRule`, `LoggingDestination.logs`, `MetricDescriptor.unit`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `BackendRule.minDeadline` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated, do not use."
+- Deprecated: `CommonLanguageSettings.destinations` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
 - Deprecated: `CommonLanguageSettings.referenceDocsUri` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `Method.edition` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "This field should be ignored, instead the edition should be inherited from Api."
 - Deprecated: `Method.syntax` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "This field should be ignored, instead the syntax should be inherited from Api."

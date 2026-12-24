@@ -48,7 +48,7 @@ gcloud builds triggers run TRIGGER_NAME \
 | `--repository` | `projects/PROJECT_ID/locations/REGION/connections/CONNECTION_NAME/repositories/REPO_NAME` (host connection and repository) |
 | `--branch` | Branch name; alternatively `--tag` for a tag or `--sha` for a commit ID |
 | `--build-config` | Path to the build config file; alternatively `--inline-config`, or a Dockerfile with `--dockerfile`, `--dockerfile-dir` and `--dockerfile-image` (the source writes `dockerfile-image`) |
-| `--service-account` | Service account email; if omitted a default service account is used |
+| `--service-account` | Service account email; can be omitted only in projects that use the legacy Cloud Build service account (see Notes) |
 
 ### Run flags
 
@@ -79,12 +79,12 @@ gcloud builds triggers run TRIGGER_NAME \
 ## Notes
 
 - Preview: the source marks "Manual triggers: Cloud Build repositories (2nd gen) support" as Preview, subject to the Pre-GA Offerings Terms (available "as is", limited support). In gcloud 593.0.0 the GA `gcloud builds triggers create manual` help already lists `--repository`; the source links the alpha reference.
-- If you omit `--service-account` a default service account is used; this is not recommended. Prefer a user-specified service account with only the roles the trigger needs, which also needs a logs bucket configured (see the trigger creation page). The help documents the service account format `projects/PROJECT_ID/serviceAccounts/ACCOUNT_ID_OR_EMAIL`.
+- Source inconsistency: this page says a default service account is used if you omit `--service-account`, while https://docs.cloud.google.com/build/docs/securing-builds/configure-user-specified-service-accounts (retrieved 2026-12-24) says that works only in projects that use the legacy Cloud Build service account; in other projects trigger creation fails with `INVALID_ARGUMENT`. Prefer a user-specified service account with only the roles the trigger needs, which also needs a logs bucket configured (see the trigger creation page). The help documents the service account format `projects/PROJECT_ID/serviceAccounts/ACCOUNT_ID_OR_EMAIL`.
 - When running a trigger in the console you can override branch, tag and substitution values but cannot add new fields or variables; use gcloud for that. If the repository has more than 500 branches or tags, some are missing from suggestions; enter the name manually.
 - Cloud Source Repositories: effective June 17, 2024 it is unavailable to new customers; organizations that used it before that date are not affected.
 - To run on a schedule see the schedule page. To build from the working directory or to submit builds without a trigger use `gcloud builds submit`.
 - The source also shows Console steps.
-- Source: https://docs.cloud.google.com/build/docs/manually-build-code-source-repos (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/build/docs/manually-build-code-source-repos (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

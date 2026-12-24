@@ -83,7 +83,7 @@ On task timeout: `SIGTERM`, then `SIGKILL` after 10 seconds; CPU is allocated an
 
 ### Lifecycle (worker pools)
 
-- No autoscaling; instance count defaults to `1` (`0` = disabled, the worker won't start even if deployment succeeds). Default 1 CPU. Startup probe optional; without health checks containers start in order even if dependencies failed.
+- Manual scaling by default (CPU autoscaling is in Preview, see Notes); instance count defaults to `1` (`0` = disabled, the worker won't start even if deployment succeeds). Default 1 CPU. Startup probe optional; without health checks containers start in order even if dependencies failed.
 - Never idle: CPU always allocated and billed while running. No scale-down on idle. Shutdown: `SIGTERM`, then `SIGKILL` after 10 seconds; CPU billed; install a `SIGTERM` handler.
 
 ### Instance resources
@@ -133,9 +133,11 @@ On task timeout: `SIGTERM`, then `SIGKILL` after 10 seconds; CPU is allocated an
 - The source also links Cloud Run runtime base images and the Runtime support schedule for functions.
 - Source inconsistency: this page says a first-generation instance that does not trap `SIGTERM` shuts down immediately; the execution environments page (https://docs.cloud.google.com/run/docs/configuring/execution-environments) says a container that does not catch `SIGTERM` still gets 10 seconds, which are billed.
 - Source inconsistency: this page says that with minimum instances "you must use instance-based billing so that CPU is allocated outside of requests"; the minimum instances page bills idle minimum instances "at a lower rate" under request-based billing (https://docs.cloud.google.com/run/docs/configuring/min-instances).
-- Source inconsistency: this page says "Worker pools don't automatically scale" (scale manually; the overview page points to the separate CREMA autoscaler, https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run); the resource model page lists "built-in autoscaling based on CPU utilization or Pub/Sub message backlog" for worker pools (https://docs.cloud.google.com/run/docs/resource-model).
+- Source inconsistency: this page says "Worker pools don't automatically scale" (scale manually; the overview page points to the separate CREMA autoscaler, https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run); the resource model page lists "built-in autoscaling based on CPU utilization or Pub/Sub message backlog" for worker pools (https://docs.cloud.google.com/run/docs/resource-model), and CPU autoscaling is in Preview since November 18, 2026 (https://docs.cloud.google.com/run/docs/configuring/workerpools/cpu-autoscaling).
 - Source inconsistency: this page sets a file descriptor limit of 25000 per process and says second-generation `/proc/sys/fs/file-max` uses the default of about 10% of memory; the quotas page lists "Files opened" (`/proc/sys/fs/file-max`) as 25000 per container instance (https://docs.cloud.google.com/run/quotas).
-- Source: https://docs.cloud.google.com/run/docs/container-contract (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/run/docs/container-contract (retrieved 2026-11-15, worker pool scaling statement 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/run/docs/configuring/workerpools/cpu-autoscaling (Preview status; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/run/docs/release-notes (November 18, 2026 entry; retrieved 2026-12-24)
 
 ## Related
 

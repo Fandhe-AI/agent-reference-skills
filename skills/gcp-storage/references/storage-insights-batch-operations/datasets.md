@@ -20,7 +20,7 @@ Select objects for batch operations directly from dataset fields with Common Exp
 
 | Table group | Contents |
 |-------------|----------|
-| Metadata | Snapshot of metadata for projects, buckets, and objects |
+| Metadata | Snapshot of metadata for projects, buckets, and objects, and a live catalog of object metadata in select locations (`object_live_metadata_catalog_view`) |
 | Activity data | Mutation and error records for objects; aggregated activity for buckets and projects |
 | Errors and events | Snapshot processing events and errors |
 
@@ -42,6 +42,21 @@ Select objects for batch operations directly from dataset fields with Common Exp
 | Initial dataset load, or newly added buckets or objects | 24 to 48 hours to appear in BigQuery |
 | Activity data | Typically within four hours of the activity |
 | Metadata snapshots | Updated every 24 hours |
+| `object_live_metadata_catalog_view` | Typically within one hour of a change; the initial load and objects in newly created, newly scoped or relocated buckets might take 24 to 48 hours |
+
+### Live metadata catalog or snapshot views
+
+| Need | View |
+|------|------|
+| More frequent updates than daily snapshots, including objects created and deleted within the same day | `object_live_metadata_catalog_view` |
+| All locations, historical trends, or computed attributes (`securityInsights`, `encryptionType`), `contexts` and `ref` | `object_attributes_view` or `object_attributes_latest_snapshot_view` |
+
+Limits of `object_live_metadata_catalog_view`:
+
+- Includes objects only from buckets in `asia-south1`, `europe-west1`, `us-central1` and `us-west8`. With buckets in other locations, its object counts and aggregate storage metrics do not match the snapshot views.
+- The dataset must contain fewer than 100 billion objects.
+- Buckets with hierarchical namespace: shows objects from the most recent daily snapshot; same-day updates appear the next day.
+- Covers live objects, noncurrent versions (Object Versioning) and soft-deleted objects.
 
 ### Supported BigQuery locations for the linked dataset
 
@@ -53,10 +68,12 @@ Select objects for batch operations directly from dataset fields with Common Exp
 - Security: the object metadata schema includes a computed public access status that considers public access prevention, uniform bucket-level access, ACLs, IAM policies, organization policy constraints, IAM deny policies, and tagged IAM policies. Query it in BigQuery and monitor with Looker dashboards. Public access status is unavailable for objects in managed folders, and VPC Service Controls and IP filtering are not considered.
 - Encryption and retention: audit with `encryption.defaultEncryptionType`, `encryption.defaultKmsKeyName`, `encryptionType`, `retentionExpirationTime`, `softDeletePolicy`, and `softDeleteTime`.
 - Renaming a folder in a hierarchical namespace bucket changes object names; the linked dataset ingests them as new entries.
-- CRC32C checksums and MD5 hashes are not available for CMEK-encrypted objects in the object metadata table.
+- CRC32C checksums and MD5 hashes are not available for CMEK-encrypted objects in the object metadata tables or `object_live_metadata_catalog_view`.
 - Benefits: custom scope, SQL and Gemini natural-language queries, Looker dashboards (a Storage Intelligence dashboard template is available).
 - Distance: Cloud Storage is Google Cloud's object storage; distinct from Cloudflare R2 (`cloudflare-storage`) and Supabase Storage (`supabase`).
-- Source: https://docs.cloud.google.com/storage/docs/insights/datasets (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- `object_live_metadata_catalog_view` was added on December 18, 2026 (Cloud Storage release notes). On 2026-12-24 only the rendered HTML page described it; the Markdown twin did not yet.
+- Source: https://docs.cloud.google.com/storage/docs/insights/dataset-tables-and-schemas (object live metadata catalog; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/storage/docs/insights/datasets (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
