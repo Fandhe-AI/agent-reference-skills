@@ -43,8 +43,9 @@ vercel setup --yes
 - The previous `--plugin` / `--gateway` step flags are not listed in the current official page (not confirmed); use the `plugin` / `gateway` subcommands.
 - The Vercel CLI skill (written by `setup skills`) guides a coding agent through deployment, configuration, and troubleshooting with the CLI version you have installed. If your agent reads skills from another directory, pass `--output`.
 - Release notes (vercel@66.5.0): `vercel setup plugin` expands to additional coding agents: Grok Build, Kimi Code, GitHub Copilot CLI, and VS Code. The docs page above still lists only `claude-code`, `codex`, and `opencode` for `--agent`; the release notes do not give the exact `--agent` values for the new agents.
+- Release notes (vercel@69.9.0): `vercel setup --dry-run` and `vercel setup gateway --dry-run` no longer start a login when they can't prompt, such as for a coding agent or with `--non-interactive`. The preview reads only local agent configs.
 - Source: https://vercel.com/docs/cli/setup (fetched 2026-12-10)
-- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 

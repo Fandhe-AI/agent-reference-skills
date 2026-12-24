@@ -10,9 +10,9 @@ description: >
 user-invocable: false
 ---
 
-対象バージョン: vercel.com/docs Markdown twins (各ページの取得日は Notes の Source。取得日の記載がない限り 2026-11-14、`references/cli/` は 2026-12-10、差分反映箇所は 2026-12-24) / Vercel CLI 69.8.0 / @vercel/blob 3.0.1 / @vercel/global-config 1.5.1 / @vercel/functions 4.0.8
+対象バージョン: vercel.com/docs Markdown twins (各ページの取得日は Notes の Source。取得日の記載がない限り 2026-11-14、`references/cli/` は 2026-12-10、差分反映箇所は 2026-12-24) / Vercel CLI 69.10.0 / @vercel/blob 3.0.1 / @vercel/global-config 1.5.1 / @vercel/functions 4.0.8
 
-2026-12-24 の追従範囲は CLI のリリースノート差分・Schedules 移行告知・SDK / ランタイム版のみ。functions / deployment / storage の各ページと公式本文の全文照合は未追従。CLI は `logs` / `daemons` / `alerts` / `logout` / `signup` の 69.x 追加分と、69.7.0 の `ai-gateway access-policies`（非公開コマンド）、69.8.0 の `ai traces`（alpha）も未反映。
+2026-12-24 の追従範囲は CLI のリリースノート差分・Schedules 移行告知・SDK / ランタイム版のみ。functions / deployment / storage の各ページと公式本文の全文照合は未追従。CLI は `logs` / `daemons` / `alerts` / `logout` / `signup` の 69.x 追加分と、69.7.0 の `ai-gateway access-policies`（非公開コマンド）、69.8.0・69.9.0 の `ai` 系（`ai traces` / `ai setup` / `ai gateway`、alpha）も未反映。69.10.0 の `vercel reviews` は公式ページが無く、`overview.md` にリリースノートの 1 行だけを収録。
 
 ## ディレクトリ構成
 

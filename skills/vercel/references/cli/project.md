@@ -47,8 +47,8 @@ vercel project protection enable my-app --sso
 vercel project protection enable my-app --git-fork-protection
 vercel project protection enable my-app --protection-bypass
 vercel project protection disable my-app --protection-bypass --protection-bypass-secret <secret>
-vercel project priority enable [name] --scope my-team
-vercel project priority disable [name] --scope my-team
+vercel project buy priority my-project --scope my-team
+vercel project cancel priority my-project --confirm-name my-project --scope my-team
 vercel project members my-project --json
 vercel project members add my-project user@example.com --role PROJECT_VIEWER
 vercel project members remove my-project user@example.com
@@ -126,7 +126,11 @@ At least one setting option is required; omitted settings are unchanged. Default
 
 | Name | Description |
 |------|-------------|
-| `enable` / `disable` `[name]` | Enable or disable Priority (paid bot-protection features) for a project; `priority-project` is an alias. Both actions need confirmation from a person in an interactive terminal. Omit `[name]` to use the linked project. `--json` or `--format json` for structured output; without a terminal the command exits non-zero and reports the required action instead of changing the project |
+| `buy priority <name>` | Buy Priority (paid add-on in Public Beta; Pro or Enterprise team outside a Pro trial). The project name or ID is required; the linked directory is never used. A person must confirm the price and the Public Beta Agreement in an interactive terminal; without one the command exits non-zero and reports the interactive command to run |
+| `cancel priority <name>` | Stop Priority. The charge ends with the current billing period, Firewall rules with bot or response conditions stop running, and Page Integrity turns off. Asks in a terminal, or approve with `--confirm-name` |
+| `--confirm-name <NAME>` | `cancel priority`: approve without an interactive prompt by naming the project (without its team), once a person approves |
+| `--json` | Output the result as JSON |
+| `priority enable` / `priority disable` `[name]` | Deprecated (`priority-project` is an alias). `enable` no longer buys Priority; use `buy priority` and `cancel priority` |
 
 ### delete
 
@@ -206,7 +210,8 @@ At least one setting option is required; omitted settings are unchanged. Default
 - Release notes (vercel@69.1.0): in a run that cannot prompt, `vercel project protection enable` / `disable` no longer link a project that only shares the folder name; without a linked or named project they stop with `not_linked` and change nothing.
 - Release notes (vercel@69.4.0): `vercel project members add` shows pending and expired team invitations when it cannot assign a role.
 - Release notes (vercel@69.5.0): `vercel project update --git-branch` on a project with no connected Git repository says that nothing was changed and that other settings were not sent.
-- Source: https://vercel.com/docs/cli/project (fetched 2026-12-10)
+- Release notes (vercel@69.10.0): `vercel project buy priority` applies the team's promotional offer for Priority, as the dashboard does. The preview shows the offer's terms instead of the charge, and the receipt and the `--json` result (`promo.applied`, `promo.freeUntil`) say it was applied. If the offer is gone when you confirm, nothing is charged and the command asks again at the regular price; with `--json` it stops with `price_changed`. If the offer can't be confirmed, nothing is charged and it stops with `service_unavailable`. If the CLI can't check for an offer, it buys at the regular price and links the project's Firewall page.
+- Source: https://vercel.com/docs/cli/project (fetched 2026-12-10; `buy priority` and `cancel` sections re-checked 2026-12-24)
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related

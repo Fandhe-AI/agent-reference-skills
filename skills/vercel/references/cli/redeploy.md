@@ -25,7 +25,9 @@ vercel redeploy https://example-app.vercel.app --environment=staging
 - The current official page documents `--environment` only; `--target` is not confirmed in official docs
 - Example redeploying a preview deployment to a custom environment named `staging`: `vercel redeploy https://example-app-6vd6bhoqt.vercel.app --environment=staging`
 - Check `stderr` and exit code in CI scripts for error handling
+- Release notes (vercel@69.9.0): for a deployment blocked by its commit author on a Hobby team, `vercel redeploy` says that only commits by the team owner deploy and points to Account Settings > Authentication to connect the owner's Git login. `--json` adds `blocked.accountAuthenticationUrl` (`null` unless that applies) and explains the recovery in `hint`.
 - Source: https://vercel.com/docs/cli/redeploy (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 
