@@ -111,6 +111,8 @@ You can't drop a UDF that another UDF, view, column expression or task depends o
 - SQL UDF support for both dialects is in the December 09, 2026 release note (https://docs.cloud.google.com/spanner/docs/release-notes).
 - Source: https://docs.cloud.google.com/spanner/docs/user-defined-functions (rendered HTML, retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/spanner/docs/create-manage-user-defined-functions (rendered HTML, retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_function (retrieved 2026-12-24; `SQL SECURITY INVOKER`)
+- Source: https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#create_function (retrieved 2026-12-24; volatility, `DEFAULT` and `AS`)
 
 ## Related
 

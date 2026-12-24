@@ -214,7 +214,7 @@ With `default_transaction_isolation` set and no isolation level from the client,
 - Changing a database default changes the behavior of every transaction that doesn't set its own level or lock mode; review those transactions first (Not from the source).
 - Setting the isolation option to `null` (GoogleSQL) or `DEFAULT` (PostgreSQL) uses serializable; for the lock mode option it restores the per-level system default. PostgreSQL also has `ALTER DATABASE name RESET ...`.
 - You can't set repeatable read isolation on partitioned DML transactions. The source doesn't say how they behave when the database default is repeatable read.
-- Set the database defaults with DDL. In REST, `Database.defaultTransactionIsolation` and `Database.defaultReadLockMode` are output only.
+- Set the database defaults with DDL. In REST, `Database.defaultTransactionIsolation` and `Database.defaultReadLockMode` are output only (see [the Spanner REST schemas](../rest-schemas/spanner/spanner-1.md)).
 - Adapted from the official docs: the source writes `my-database` unquoted in the `ALTER DATABASE` statements. A hyphenated name needs backticks in GoogleSQL (https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-database) and double quotes in PostgreSQL, where unquoted identifiers allow only letters, numbers and underscores (https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical). The statements were not run.
 - Database-wide defaults are in the December 16, 2026 release note (https://docs.cloud.google.com/spanner/docs/release-notes).
 - Write skew example from the source: a hospital needs at least one doctor on call; if both Dr. Richards and Dr. Smith, scheduled for the same shift, concurrently request to go off call, under repeatable read both requests succeed because each transaction saw another on-call doctor at its start. Serializable isolation detects the anomaly and aborts, accepting a higher abort rate.
@@ -226,6 +226,7 @@ With `default_transaction_isolation` set and no isolation level from the client,
 - Source: https://docs.cloud.google.com/spanner/docs/use-repeatable-read-isolation (retrieved 2026-12-24; database defaults, isolation precedence and the partitioned DML restriction; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/spanner/docs/concurrency-control (retrieved 2026-12-24; read lock mode defaults and precedence; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#alter-database (retrieved 2026-12-24; `DEFAULT` and `RESET`)
+- Source: https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-database (retrieved 2026-12-24; `null` and quoted names)
 - Source: https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical (retrieved 2026-12-24; quoted identifiers)
 
 ## Related

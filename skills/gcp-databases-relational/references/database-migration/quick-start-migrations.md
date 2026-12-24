@@ -126,7 +126,7 @@ gcloud database-migration connection-profiles fetch-static-ips \
 
 ### gcloud: connection profiles
 
-Source profile. `PRIVATE_CONN` is the name of the private connection created above; after the public IP steps, pass that `CONNECTION_ID` to `--private-connection`.
+Source profile. `PRIVATE_CONN` is the name of the private connection created above; after the public IP steps, pass that `CONNECTION_ID` to `--private-connection` (Not from the source: the guide doesn't say which value to use for public IP).
 
 Adapted (not in the official docs): replaced --password=SOURCE_PASSWORD with --prompt-for-password so the password is not stored in shell history.
 
@@ -242,11 +242,16 @@ On Cloud SQL sources, set `cloudsql.logical_decoding` to `on` and `wal_sender_ti
 - Not from the source: `--producer-accept-list` sets the list, so check a reused network attachment's current list before updating it; `wal_sender_timeout = 0` disables the timeout for inactive replication connections, so consider restoring the previous value after the migration.
 - Source inconsistency: the overview says quick-start reaches sources over private IP, VPC peering or public IP and its limitations list PSC interfaces, VPC peering or public IP (https://docs.cloud.google.com/database-migration/docs/about-quick-start-migrations); the guide lists only public IP and PSC interfaces (https://docs.cloud.google.com/database-migration/docs/postgres/quick-start-migrations-guide).
 - Source inconsistency: the overview table says standard migrations don't support tables without primary keys (https://docs.cloud.google.com/database-migration/docs/about-quick-start-migrations); the known limitations page says their initial snapshot and `INSERT` statements are migrated (https://docs.cloud.google.com/database-migration/docs/postgres/known-limitations).
+- Source inconsistency: the overview table says that the destination of a standard migration "Must be empty and demoted (for Cloud SQL)"; the page on creating a standard migration job says that a destination instance created with Database Migration Service "isn't demoted" (https://docs.cloud.google.com/database-migration/docs/postgres/create-migration-job).
+- Source inconsistency: the guide's connection profile commands have no `--database`; the gcloud help says "For Native Logical Postgres migrations, one of the replicating databases must be specified" (https://docs.cloud.google.com/sdk/gcloud/reference/database-migration/connection-profiles/create/postgresql). If the command or the migration job fails because no database is set, add `--database` with a database that you migrate (Not from the source; not run).
+- The predefined roles in the table are broad. The guide lists the exact permissions under "Required permissions (source)" and "Required permissions (destination)". Not from the source: a custom role with only those permissions limits the access.
 - The console can also start a quick-start migration from a Cloud SQL or AlloyDB instance. The source also shows Windows PowerShell and cmd.exe tabs, omitted here.
 - Source: https://docs.cloud.google.com/database-migration/docs/postgres/quick-start-migrations-guide (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/database-migration/docs/postgres/promote-migration (retrieved 2026-12-24; the replication delay step)
 - Source: https://docs.cloud.google.com/database-migration/docs/about-quick-start-migrations (retrieved 2026-12-24; CC BY 4.0)
 - Source: https://docs.cloud.google.com/database-migration/docs/release-notes (retrieved 2026-12-24; general availability date)
+- Source: https://docs.cloud.google.com/database-migration/docs/postgres/create-migration-job (retrieved 2026-12-24; destination state only)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/database-migration/connection-profiles/create/postgresql (retrieved 2026-12-24; `--database` and `--prompt-for-password`)
 
 ## Related
 

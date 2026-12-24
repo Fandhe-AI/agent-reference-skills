@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/database-migration/docs/postgres/configure
 
 # Configure your source database
 
-How to prepare a source PostgreSQL instance for standard homogeneous migrations with Database Migration Service: network client authentication, a dedicated migration user, the `pglogical` extension, primary keys, and WAL / replication parameters. Sections exist for self-managed PostgreSQL, Amazon RDS, Amazon Aurora, Azure Database for PostgreSQL Flexible Server and Cloud SQL for PostgreSQL. Quick-start migrations (`pgnative` replication; Private Service Connect interfaces or public IP) use a different flow: see [quick-start-migrations.md](./quick-start-migrations.md).
+How to prepare a source PostgreSQL instance for standard homogeneous migrations with Database Migration Service: network client authentication, a dedicated migration user, the `pglogical` extension, primary keys, and WAL / replication parameters. Sections exist for self-managed PostgreSQL, Amazon RDS, Amazon Aurora, Azure Database for PostgreSQL Flexible Server and Cloud SQL for PostgreSQL. Quick-start migrations (`pgnative` replication; the guide offers Private Service Connect interfaces or public IP) use a different flow: see [quick-start-migrations.md](./quick-start-migrations.md).
 
 ## Signature / Usage
 
