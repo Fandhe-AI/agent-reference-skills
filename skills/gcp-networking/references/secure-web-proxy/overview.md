@@ -31,12 +31,16 @@ routingMode: EXPLICIT_ROUTING_MODE
 |------|------------------|
 | AI agent governance | With Agent Gateway: centralized policies for agent-to-tool/endpoint/model access, agent identity verification, MCP tool-call inspection, Model Armor sanitization |
 | Identity-aware access | Agentic identities (IAM, Identity-Aware Proxy through Service Extensions extension bindings); workload identities (service accounts, secure tags, client certificates with frontend mTLS) |
-| Default security | Default `deny-all`: all outbound traffic is blocked until explicitly allowed |
+| Default security | With gateway security policies, default `deny-all`: all outbound traffic is blocked until explicitly allowed. With authorization policies, configure the `DENY_BY_DEFAULT` action (Preview) for the same posture |
 | Centralized inspection | One inspection point for outbound web requests from cloud workloads and connected offices |
 | Observability | Logging in Cloud Logging; integration with Cloud Trace and OpenTelemetry; Cloud Audit Logs record administrative actions and access requests |
 | Autoscaling | Envoy proxy pool size and capacity adjusted automatically per region |
 | Service rate limiting | Request-count and client-identity based limits on outbound traffic (for example mTLS principals or source IP addresses); see [policies-and-rules-overview.md](./policies-and-rules-overview.md) |
 | End-to-end encryption | Client-proxy tunnels can use TLS; HTTP and HTTPS `CONNECT` supported for client-initiated end-to-end TLS |
+
+### Organization policy custom constraints
+
+Organization Policy Service custom constraints can restrict these resources: `networksecurity.googleapis.com/AuthzPolicy`, `GatewaySecurityPolicy`, `GatewaySecurityPolicyRule`, `TlsInspectionPolicy` and `UrlList`.
 
 ### Policy models
 
@@ -66,10 +70,13 @@ routingMode: EXPLICIT_ROUTING_MODE
 
 - Policy models: You configure only one primary policy model on a single gateway; service rate limiting policies are optional on top of either.
 - Request flow: workloads send outbound requests to the central instance; the proxy applies policies to allow or deny; allowed traffic is routed out through Google Cloud infrastructure, typically Cloud NAT, and Cloud DNS resolves external addresses.
-- Agent Gateway: for agents running on GKE or Cloud Run, a Secure Web Proxy instance can be deployed as an Agent Gateway; a Secure Web Proxy instance can be associated with one Agent Gateway (see [quotas.md](./quotas.md)).
+- Agent Gateway: for agents running on GKE or Cloud Run, a Secure Web Proxy instance can be deployed as an Agent Gateway (Preview; access is requested with a sign-up form, see https://docs.cloud.google.com/secure-web-proxy/docs/deploy-swp-as-agent-gateway). Traffic governance policies go on the `agentGateway` resource, while TLS inspection and server TLS policies stay on the `Gateway`; a Secure Web Proxy instance can be associated with one Agent Gateway (see [quotas.md](./quotas.md)).
+- Token management policies (Preview) monitor and attribute LLM token usage and enforce shared token budgets for outbound LLM traffic on Agent Gateway.
+- `DENY_BY_DEFAULT` is Preview since 2026-11-25 and custom constraints are generally available since 2026-12-11 (Secure Web Proxy release notes, https://docs.cloud.google.com/secure-web-proxy/docs/release-notes, retrieved 2026-12-24).
 - Related Google Cloud tools named in the source: frontend mTLS, Certificate Manager (trust anchors and intermediate CAs for client certificate validation), VPC Service Controls (data exfiltration prevention), Cloud Trace.
 - The source page has no code block. Snippet taken from https://docs.cloud.google.com/secure-web-proxy/docs/quickstart.
-- Source: https://docs.cloud.google.com/secure-web-proxy/docs/overview (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/secure-web-proxy/docs/custom-constraints (resource list; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/secure-web-proxy/docs/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/secure-web-proxy/docs/quickstart (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
 - This is Google Cloud Secure Web Proxy (an outbound forward proxy), not a load balancer; load balancing is in the `gcp-load-balancing` skill, and Service Extensions / Media CDN plugins are there as well.
 

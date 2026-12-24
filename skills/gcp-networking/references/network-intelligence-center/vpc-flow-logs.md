@@ -44,18 +44,32 @@ gcloud network-management vpc-flow-logs-configs \
 | Log retention in Logging | 30 days by default; set a custom retention period or export |
 | TCP connection logging | Optional; up to 100 connections per vCPU per second (maximum 800 per second per VM); excess might not be logged |
 
+### Encryption state of a flow
+
+Log records include the base field `encryption_details`, whose `encryption_state` is one of:
+
+| Value | Meaning |
+|---|---|
+| `PSP_V1` | Encrypted by using PSP version 1 (256-bit encryption) |
+| `PSP_V0` | Encrypted by using PSP version 0 (128-bit encryption) |
+| `APP_LEVEL_ENCRYPTION` | Encrypted at the application layer by using TLS or ALTS; populated for flows to Google APIs and services and flows that use direct connectivity |
+| `NOT_APPLICABLE` | Outbound traffic was dropped before transmission |
+| `NOT_ENCRYPTED` | Transmitted without PSP or application-level encryption |
+| `UNKNOWN` | The state couldn't be determined from the sampled packets |
+
 ## Notes
 
 - Processing order: filtering, aggregation, secondary flow log sampling, metadata, write to Logging. The primary sampling rate is dynamic and cannot be controlled.
 - TCP connection logging (configurable for a subnet through the Network Management API, a VPC network, or an organization) captures the outbound initial `SYN` (reporter `SRC`, direction `EGRESS`) and the inbound `SYN-ACK` (reporter `DEST`, direction `INGRESS`); identify these with the `connection_direction` field. VPC Flow Logs also generates separate records for dropped traffic.
 - Specifications: no delay or performance penalty; VPC networks only (not legacy networks); samples TCP, UDP, ICMP, ESP, GRE, and RDMA flows (for RoCE only outbound flows). Egress packets are sampled before egress firewall rules (denied egress packets can be logged); ingress packets are sampled after ingress firewall rules (denied ingress packets are not).
-- For VMs with multiple network interfaces, enable flow logs for each subnet with an interface. To log flows between Pods on the same GKE node, enable intranode visibility. Not supported for subnets with purpose `INTERNAL_HTTPS_LOAD_BALANCER` (proxy-only subnets).
+- For VMs with multiple network interfaces, enable flow logs for each subnet with an interface. To log flows between Pods on the same GKE node, enable intranode visibility. For subnets, flow logs are generated only when VM instances or serverless endpoints are present, so none are generated for proxy-only subnets (`GLOBAL_MANAGED_PROXY`, `INTERNAL_HTTPS_LOAD_BALANCER` or `REGIONAL_MANAGED_PROXY`).
 - Logs are written to the project of the reporting VPC network (host project for Shared VPC). Billing goes to the project containing the reporting resource; with organization-level enablement each project is billed separately. Pricing: see https://cloud.google.com/vpc/pricing#network-telemetry.
 - Enabling flow logs increases Cloud Logging volume and cost; changing or deleting configurations affects log collection, so try changes on a disposable network first. To analyze all packets, use Packet Mirroring.
 - The `{...}` values in the gcloud examples are placeholders to replace. Other targets use `--subnet`, `--interconnect-attachment`, `--vpn-tunnel` or `--organization` instead of `--network`; see the gcloud reference. The source also shows Console and API forms.
 - Snippets taken from https://docs.cloud.google.com/sdk/gcloud/reference/network-management/vpc-flow-logs-configs/create and https://docs.cloud.google.com/sdk/gcloud/reference/network-management/vpc-flow-logs-configs/show-effective-flow-logs-configs (gcloud 593.0.0 help); the source page has no code. The `gcloud compute networks subnets update --enable-flow-logs` flag is in the `gcp-compute` skill.
-- Clarified from the official docs: the source names only the purpose `INTERNAL_HTTPS_LOAD_BALANCER` for subnets that cannot use VPC Flow Logs. The Compute Engine API (`Subnetwork.purpose`) marks it as a legacy purpose ("please use REGIONAL_MANAGED_PROXY instead"); the current proxy-only purposes are `GLOBAL_MANAGED_PROXY` and `REGIONAL_MANAGED_PROXY` (VPC subnets page, https://docs.cloud.google.com/vpc/docs/subnets, retrieved 2026-11-17). The source does not state flow log support for those purposes separately.
-- Source: https://docs.cloud.google.com/vpc/docs/flow-logs (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- `encryption_details` is generally available since 2026-12-14 (VPC release notes, https://docs.cloud.google.com/vpc/docs/release-notes, retrieved 2026-12-24).
+- Source for the encryption state table: https://docs.cloud.google.com/vpc/docs/about-flow-logs-records (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/vpc/docs/flow-logs (retrieved 2026-11-17, proxy-only subnet statement rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

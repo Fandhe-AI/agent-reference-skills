@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/nat/docs/nat-rules-overview
 
 # Cloud NAT rules
 
-A NAT rule defines a match condition and an action; when a packet matches, Cloud NAT applies the action. Public NAT supports source-based and destination-based rules; Private NAT supports only source-based rules (Preview).
+A NAT rule defines a match condition and an action; when a packet matches, Cloud NAT applies the action. Both Public NAT and Private NAT support source-based and destination-based rules; for Private NAT, matching on a source or destination address is Preview, and every rule must include the next hop.
 
 ## Signature / Usage
 
@@ -12,6 +12,13 @@ A NAT rule defines a match condition and an action; when a packet matches, Cloud
 
 ```text
 inIpRange(destination.ip, "198.51.100.0/24")
+```
+
+### Rule expressions for Private NAT (CEL)
+
+```text
+inIpRange(source.ip, "192.168.1.0/24") && nexthop.hub == "//networkconnectivity.googleapis.com/projects/PROJECT_ID/locations/global/hubs/HUB"
+destination.ip == "192.168.2.2" && nexthop.hub == "//networkconnectivity.googleapis.com/projects/PROJECT_ID/locations/global/hubs/HUB"
 ```
 
 ### Create a rule (gcloud help example)
@@ -29,21 +36,22 @@ gcloud compute routers nats rules create 1 --nat=my-nat \
 
 | Characteristic | Public NAT | Private NAT |
 |---|---|---|
-| Rule types | Source-based or destination-based | Source-based only (Preview) |
-| Combinations | Only source or only destination addresses | Source addresses combined with the next hop |
+| Rule types | Source-based or destination-based | Source-based or destination-based (Preview), and next-hop-only |
+| Combinations | Only source or only destination addresses | Only source or only destination addresses, combined with the next hop |
 | IP version | IPv4 only | IPv4 only |
-| IP forwarding support | Yes (source-based) | Yes |
+| IP forwarding support | Yes, with a matching source-based rule | Yes, with a matching source-based rule and, for forwarded source IPs outside a custom subnet list, `--nat-all-subnet-ip-ranges` on the gateway |
 | Destinations | Internet | Private networks |
-| Unmatched traffic | Default rule or drop | Drop |
+| Unmatched traffic | Default rule or drop | Bypass NAT (forwarded with the original source IP) or drop |
 
 ### Specifications (both)
 
 | Item | Value |
 |---|---|
 | Priority | 0 (highest) to 65,000 (lowest); unique per rule |
-| Evaluation | Highest priority first; first match applies |
+| Evaluation | Highest priority first; first match applies. Exception: for Private NAT, destination-based rules always take precedence over a next-hop-only rule, regardless of priority |
 | Match range | `0.0.0.0/0` not allowed |
 | Overlap | NAT IPs or subnets must not overlap across rules |
+| Forwarded packets | Need a source-based rule that matches the forwarded source; if a higher-priority destination-based rule also matches, the destination-based rule applies |
 
 ### Public NAT specifications
 
@@ -60,15 +68,20 @@ gcloud compute routers nats rules create 1 --nat=my-nat \
 
 | Private NAT specifications (Preview) |
 |---|
-| Only source-based rules; all rules in a gateway must specify the same destination next hop type, including the NCC hub name; first rule matching source IP and next hop applies. |
-| Match ranges must not overlap or be identical; no match drops traffic. |
+| Source-based, destination-based and next-hop-only rules can be configured on the same gateway. Every rule must include the next hop; a single rule can add source addresses or destination addresses, but not both. |
+| All rules in a gateway must specify the same destination next hop, including the NCC hub name. |
+| A next-hop-only rule is evaluated as a destination-based rule with a `0.0.0.0/0` prefix. Destination-based rules use the longest prefix match, so any rule with a destination address takes precedence over it regardless of priority. |
+| If a packet matches both a source-based rule and a destination-based or next-hop-only rule, the higher-priority rule applies; give the next-hop-only rule a lower priority than the source-based rules. |
+| A packet whose source is served by the gateway but matches no rule bypasses NAT and keeps its original source IP. It is dropped if that source can't be routed without NAT, for example when it belongs to an excluded export range of an NCC spoke. |
+| Source ranges must not overlap or be identical across source-based rules; the same applies to destination ranges across destination-based rules. |
+| Source-based and destination-based rules aren't supported on Private NAT gateways configured for NAT64. |
 
 ### CEL attributes and operations
 
 | Attribute | NAT type | Description |
 |---|---|---|
 | `source.ip` | Public, Private | Source IP of the outgoing packet |
-| `destination.ip` | Public | Destination IP of the outgoing packet |
+| `destination.ip` | Public, Private | Destination IP of the outgoing packet |
 | `nexthop.hub` | Private | Destination NCC hub |
 | `nexthop.is_hybrid` | Private | Hybrid destinations through Cloud Interconnect or Cloud VPN |
 
@@ -79,23 +92,32 @@ gcloud compute routers nats rules create 1 --nat=my-nat \
 | `==` | True if `x` equals `y` |
 | `&&` (Private NAT only) | True if both are true |
 
-### Port allocation
+### Port allocation (Public NAT)
 
-| Port allocation |
+| Port allocation (Public NAT) |
 |---|
 | `minPortsPerVm` is applied independently per rule (including default); a VM exhausting a rule's ports drops new connections matching that rule. One NAT IP has 64,512 usable ports, so `minPortsPerVm` 1,024 supports 63 VMs per IP (64,512 / 1,024). |
 | Default rule: ports for each VM served by the gateway. Source-based: only if the VM's primary IP or alias range matches the rule source. Destination-based: each VM gets ports from the default rule and every destination rule. |
-| VMs with IP forwarding get `minPortsPerVm` from the default rule and every source-based rule at once; the default rule does not process their forwarded traffic, and packets matching no source-based rule are dropped. |
+| VMs with IP forwarding get `minPortsPerVm` from the default rule, every source-based rule and every destination-based rule at once; the default rule does not process their forwarded traffic, and packets matching no source-based rule are dropped. |
 | `minExtraIpsNeeded` (from `routers.getRouterStatus`) shows how many IPs a rule needs. |
+
+### Port allocation (Private NAT)
+
+| Rule type | VMs that receive ports |
+|---|---|
+| Destination-based and next-hop-only | Every VM in the configured source subnets, from each such rule |
+| Source-based | Only VMs whose primary IP or alias range matches the rule; VMs with IP forwarding receive ports from all source-based rules |
+
+For each rule from which a VM receives ports, Private NAT reserves twice `minPortsPerVm` (default 32 with dynamic port allocation, 64 with static). Size the `PRIVATE_NAT` subnets of each rule accordingly.
 
 ## Notes
 
-- Example expressions (Private NAT, from the source): `nexthop.hub` takes the form `//networkconnectivity.googleapis.com/projects/PROJECT_ID/locations/global/hubs/HUB`; for Hybrid NAT use `nexthop.is_hybrid`. Source examples for Public NAT: `source.ip == "10.0.0.25"`, `inIpRange(source.ip, "10.0.2.0/24")`, and `||` combinations; destination examples: `destination.ip == "198.51.100.20"`, `inIpRange(destination.ip, "198.51.100.10/30")`.
-- Private NAT rules are Preview ("Pre-GA Offerings Terms"; as is, limited support). Source-based Private NAT matching with the next hop is also Preview.
+- Example expressions (Private NAT, from the source): `nexthop.hub` takes the form `//networkconnectivity.googleapis.com/projects/PROJECT_ID/locations/global/hubs/HUB`; for Hybrid NAT use `nexthop.is_hybrid`; combine it with a source or destination condition by `&&`. Source examples for Public NAT: `source.ip == "10.0.0.25"`, `inIpRange(source.ip, "10.0.2.0/24")`, and `||` combinations; destination examples: `destination.ip == "198.51.100.20"`, `inIpRange(destination.ip, "198.51.100.8/30")`.
+- The source puts a Preview label ("Pre-GA Offerings Terms"; as is, limited support) on the "NAT rules for Private NAT" section and on matching the next hop with a source or destination IP address. Destination-based rules for Private NAT are Preview since 2026-12-14 (Cloud NAT release notes, https://docs.cloud.google.com/nat/docs/release-notes, retrieved 2026-12-24).
 - Rule limits: see quota.md (150 per gateway, 2,500 per Cloud Router).
 - Worked examples in the source: IP forwarding VM with two source rules (`192.168.1.0/24` to `203.0.113.10`, `192.168.2.0/24` to `203.0.113.20`, default `203.0.113.30`); destination rules needing two gateways when one subnet differs.
 - Second snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/compute/routers/nats/rules/create (gcloud 593.0.0 help). The full flag list is in the `gcp-compute` skill.
-- Source: https://docs.cloud.google.com/nat/docs/nat-rules-overview (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/nat/docs/nat-rules-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

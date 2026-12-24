@@ -39,6 +39,13 @@ gcloud network-connectivity spokes linked-vpc-network update \
 | A spoke created in the hub's project is added immediately. A spoke in a different project creates a spoke proposal that a hub administrator must approve before it becomes active. |
 | VPC Service Controls: for a spoke in a different project, after a perimeter is added you can't add new spokes that violate it; existing spokes keep working. |
 
+### Dynamic route exchange
+
+| Dynamic route exchange |
+|---|
+| VPC spokes import the IPv4 and IPv6 dynamic routes that hybrid spokes have exported to the hub. |
+| A hub supports multiple routing VPC networks. For propagated Private Service Connect connections to be available to on-premises networks through hybrid spokes, the routing VPC network that contains those hybrid spokes must also be a VPC spoke. |
+
 ### Limitations
 
 | Limitations |
@@ -48,7 +55,7 @@ gcloud network-connectivity spokes linked-vpc-network update \
 | IPv6-based internal passthrough Network Load Balancers aren't reachable among VPC spokes. |
 | Auto mode VPC networks aren't supported as VPC spokes. You can switch an auto mode network to custom mode; this can't be undone. |
 | If a VPC spoke is peered with another VPC network (non-producer): that network can't be a VPC spoke on the hub, and the spoke cannot export imported peering subnet routes to the hub. |
-| Routing VPC networks that are also VPC spokes: two or more routing VPC networks on the same hub are supported only if none is also a VPC spoke. A single routing VPC network may also be a VPC spoke, and must be if propagated Private Service Connect connections need to reach on-premises networks through hybrid spokes. |
+| Traffic that enters a VPC spoke through a VLAN attachment or Cloud VPN tunnel that isn't a hybrid spoke on the same hub can't use NCC hub routes (imported subnet routes, dynamic routes, propagated Private Service Connect endpoints); packets destined to other spokes are dropped. Configure those attachments or tunnels as hybrid spokes in a routing VPC network connected to the hub. |
 | After deleting a VPC spoke, wait a cool-down of at least 10 minutes before attaching the same VPC network as a spoke on a different hub. Not needed when re-adding to the same hub. |
 
 ### Quotas and billing
@@ -66,7 +73,7 @@ gcloud network-connectivity spokes linked-vpc-network update \
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/network-connectivity/spokes/linked-vpc-network/update (gcloud 593.0.0 help).
 - Creating spokes and proposals is in the official "Work with hubs and spokes" guide; the full `gcloud network-connectivity` reference is generated separately.
 - Clarified from the official docs: this page lists only mesh and star topologies for VPC spokes, while the connectivity topologies page (https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/connectivity-topologies, retrieved 2026-11-17) also allows VPC spokes in the `prod`, `non-prod` and `services` groups of the hybrid inspection topology.
-- Source: https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/vpc-spokes-overview (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/vpc-spokes-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
