@@ -150,7 +150,8 @@ df -h
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-sles and https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-rhel, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-sles and https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-rhel, retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0.
+- Source inconsistency: in `variables.tf` of the official `sap_hana` module (https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sap_hana/sap_hana_module.zip, checked 2026-12-24), the validation of `disk_type` does not accept `pd-balanced` although the guide lists it.
 - Merged SLES / RHEL page: the RHEL guide has the same arguments and example with `linux_image = "rhel-9-6-sap-ha"` and `linux_image_project = "rhel-sap-cloud"`.
 - The SBD-based fencing example in the source adds a third `google_compute_instance` resource named `iscsi_target_instance` (`n1-highmem-32`, zone `us-central1-c`) whose `metadata_startup_script` pipes a script from `storage.googleapis.com` to `bash`; that block is omitted here (curl-to-bash) and described in the body above, and the modules are the same as the example above. See the official page for it.
 - The firewall rules step comes from the source section "Create firewall rules that allow access to the host VMs"; the source says to create them before proceeding to the next section. Console click-paths are omitted.
