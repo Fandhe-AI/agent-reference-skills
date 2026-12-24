@@ -30,7 +30,7 @@ params:
         value: "false"
 ```
 
-Adapted (not in the official docs): the imports are added, the string value is compared, `runtime` is replaced by `getExtensions().runtime()`, and indentation is restored.
+Adapted (not in the official docs): the imports are added, the string value is compared, and `runtime` is replaced by `getExtensions().runtime()`.
 
 ```javascript
 import * as functions from "firebase-functions/v1";
@@ -130,8 +130,6 @@ import { getExtensions } from "firebase-admin/extensions";
 getExtensions().runtime().setProcessingState(processingState, message);
 ```
 
-Adapted (not in the official docs): the examples are moved out of table cells and split into lines.
-
 ```javascript
 getExtensions().runtime().setProcessingState(
   "PROCESSING_COMPLETE",
@@ -141,8 +139,8 @@ getExtensions().runtime().setProcessingState(
 getExtensions().runtime().setProcessingState(
   "PROCESSING_WARNING",
   `Backfill complete. ${numSuccess} documents processed successfully.`
-  + ` ${numFailed} documents failed to process. ${listOfErrors}.`
-  + ` ${instructionsToFixTheProblem}`
+    + ` ${numFailed} documents failed to process. ${listOfErrors}.`
+    + ` ${instructionsToFixTheProblem}`
 );
 
 getExtensions().runtime().setProcessingState(
@@ -161,8 +159,6 @@ getExtensions().runtime().setFatalError(`Post-installation setup failed. ${error
 
 ### Tune the task queue
 
-Adapted (not in the official docs): the flattened indentation under `taskQueueTrigger` is restored.
-
 ```yaml
 resources:
   - name: myTaskFunction
@@ -176,7 +172,7 @@ resources:
           maxConcurrentDispatches: 1000
           maxDispatchesPerSecond: 500
         retryConfig:
-          maxAttempts: 100 # Warning: setting this too low can prevent the function from running
+          maxAttempts: 100  # Warning: setting this too low can prevent the function from running
           minBackoffSeconds: 0.1
           maxBackoffSeconds: 3600
           maxDoublings: 16
@@ -210,11 +206,11 @@ Do not pass `retryConfig` or `rateLimits` to `taskQueue()` in an extension: they
 - `processingMessage` is set as the processing status in the console when the function is triggered; update or clear it with `setProcessingState()` when done. Users see the status on the extension details page.
 - Report status only once per lifecycle event; in particular, not once per invocation of a split task.
 - **Note:** do not enqueue all subtasks at once for parallel processing. Authorization happens at enqueue time, so tasks late in the queue fail if it has expired when they start. Run them serially.
-- Adapted: the official examples use `functions.tasks`, `getExtensions` and `DOCS_PER_BACKFILL` without importing or defining them. `200` is only a sample value. Call `initializeApp()` from `firebase-admin/app` once before the functions run.
+- Adapted: the official examples use `functions.tasks` and `DOCS_PER_BACKFILL` without importing or defining them. `200` is only a sample value. Call `initializeApp()` from `firebase-admin/app` once before the functions run.
 - Adapted: the parameters page defines option `value` as a string and says to quote it to prevent type conversions. Environment variables are strings, so `!process.env.DO_BACKFILL` is false for `"false"` and the early exit never runs. `firebase-functions` 7.4.1 reads Boolean parameters as `process.env[name] === "true"`.
 - In the long-task example, `processed.length` only shows whether the batch was full; `Promise.allSettled()` also returns the failed items. To report the result, count the items whose `status` is `"rejected"`, and use `PROCESSING_WARNING` or `PROCESSING_FAILED` if there are any.
 - Adapted: `startAt()` takes field values, not a number of documents to skip. Without `orderBy()`, `firebase-admin` 14.7.0 throws "Too many cursor values specified". Firestore still reads and bills the documents that `offset()` skips, so for large collections pass the last document ID and use `startAfter()`.
-- Adapted: the official snippets use an undefined `runtime`, mix `exports.` with `import` (the get-started tutorial uses ES modules), and print some YAML without nesting.
+- Adapted: the official snippets use an undefined `runtime` and mix `exports.` with `import` (the get-started tutorial uses ES modules).
 - Examples that backfill data: [`storage-resize-images`](https://github.com/Firebase/extensions/blob/master/storage-resize-images/functions/src/index.ts), [`firestore-bigquery-export`](https://github.com/Firebase/extensions/blob/master/firestore-bigquery-export/functions/src/index.ts), [`firestore-translate-text`](https://github.com/Firebase/extensions/blob/master/firestore-translate-text/functions/src/index.ts).
 - Queue parameter details: [Configure Cloud Tasks queues](https://cloud.google.com/tasks/docs/configuring-queues).
 
