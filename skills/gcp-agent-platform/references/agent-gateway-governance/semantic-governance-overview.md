@@ -1,5 +1,5 @@
 ---
-source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview
+source: https://docs.cloud.google.com/gemini/platform/govern/policies/semantic-governance-overview
 ---
 
 # Semantic governance policies overview
@@ -53,6 +53,8 @@ curl -q --fail-with-body -X PATCH \
 | Anthropic Claude Messages API and Claude models on the Gemini platform | `/v1/messages` or `:rawPredict` |
 | OpenAI Chat Completions API, Mistral AI API, the OpenAI-compatible endpoint on the Gemini platform (including Llama models in the model garden), self-hosted OpenAI-compatible servers such as vLLM, and the Gemini platform Model-as-a-Service Meta Llama and Mistral endpoints | `/chat/completions` or `:rawPredict` |
 | Ollama | `/api/chat` or `/api/generate` (agents must set `"stream": false`; Ollama streams by default) |
+
+The default authorization policy matches `:generateContent`, `:rawPredict`, `/v1/messages` and `/chat/completions`. If your agents call Ollama, add `request.path.contains('/api/chat')` or `request.path.contains('/api/generate')` to the `when` condition; otherwise the policy doesn't match those calls.
 
 ### Verdict inputs
 
@@ -113,7 +115,7 @@ curl -q --fail-with-body -X PATCH \
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the example reads it into `TOKEN` in a subshell without tracing or export and passes it as a header file (`-H @file`, curl 7.55.0 or later; `<(...)` needs bash or zsh). `-q` skips `.curlrc`. Adapted from the official docs: `--fail-with-body` (curl 7.76.0 or later) is added, so an HTTP error exits non-zero.
 - The source also links pages on governing Agent Skills and best practices. The configuration page (https://docs.cloud.google.com/gemini/platform/govern/policies/configure-semantic-governance) has the full engine, network and authorization setup; only the points above are taken from it.
 - Corrected from the official docs: the gcloud help example has no `--project` and uses the project of the current configuration (the help: "provide the argument --project on the command line; set the property core/project"); `--project` is a gcloud-wide flag listed in the command's GCLOUD WIDE FLAGS.
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/platform/govern/policies/semantic-governance-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/gemini/platform/govern/policies/configure-semantic-governance (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; dry run, conflict check, regions, user intent matching)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/beta/ai/semantic-governance-policies/create (gcloud 593.0.0 help)
 

@@ -92,7 +92,7 @@ gcloud alpha network-security token-budget-policies import \
 |---|---|
 | `target.resources` | Required. One Agent Gateway in the same project and location. The same gateway in both policies. |
 | `rules[].tokenGroup` | Required. Unique group name; the first matching rule applies. |
-| `rules[].match.from.source.agents` | Calling agent IAM principals (OR). Exact strings: `serviceAccount:EMAIL` or an Agent Identity `principal://agents.global....`; an unsupported format is accepted but never matches. |
+| `rules[].match.from.source.agents` | Calling agent IAM principals (OR). Exact strings: `serviceAccount:EMAIL` or an Agent Identity `principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/SERVICE/RESOURCE_PATH` (`proj-PROJECT_NUMBER` instead of `org-ORGANIZATION_ID` when the project isn't in an organization); an unsupported format is accepted but never matches. |
 | `rules[].match.to.destination.headers` | HTTP request headers (AND): case-insensitive name, exact value. |
 | `rules[].match.to.destination.modelEndpoints` | Model provider hosts (OR). Matching by model name isn't supported. |
 | `tokenPools[].tokenGroupMemberships` | Required. Groups that share the pool; each group belongs to at most one pool. |
@@ -107,7 +107,7 @@ gcloud alpha network-security token-budget-policies import \
 - Not a hard cap: output tokens are counted only after a response completes, so concurrent requests can exceed `maxTokens` before later ones get `429`. Set an `alertThreshold` such as 0.6 or 0.8 and test with `dryRun: true` before enforcing.
 - Don't rely on HTTP request headers for tenant isolation or enforcement unless a trusted proxy strips and overwrites them before traffic reaches the gateway.
 - Traffic that matches no rule is recorded under the `unmatched` group. If a group is in no pool, the gateway allows the request and records the pool name `undefined`. A last rule without `match` catches the rest.
-- You can't use token management policies with Model Armor on the same Secure Web Proxy resource; use separate ones.
+- You can't use token management policies with Model Armor on the same Secure Web Proxy resource; use separate ones (overview page). Source inconsistency: the configuration page says only "You can't use token management policies with Model Armor."
 - Limits: one `TokenAggregationPolicy` and one `TokenBudgetPolicy` for each project, up to 10 rules and 10 pools. Unavailable in Google Cloud Dedicated universes.
 - Metrics: `gen_ai.client.token.usage` and `ratelimiting.googleapis.com/gcp.token_management.token.estimated_cost`. The cost is an estimate from default list prices, not billing data.
 - Roles: Network Security Admin (`roles/networksecurity.admin`), plus Network Services Admin (`roles/networkservices.admin`) or a custom role with the binding permissions to bind the aggregation policy to a gateway. APIs: `networksecurity.googleapis.com`, `ratelimiting.googleapis.com`, `networkservices.googleapis.com`, `monitoring.googleapis.com` and `logging.googleapis.com`.

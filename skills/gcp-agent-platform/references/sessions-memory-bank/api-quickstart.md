@@ -1,5 +1,5 @@
 ---
-source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart
+source: https://docs.cloud.google.com/gemini/platform/scale/memory-bank/api-quickstart
 ---
 
 # Memory Bank API quickstart
@@ -239,7 +239,7 @@ Not in the official docs: both calls return the delete operation without waiting
 - Corrected from the official docs: the purge comment was `# Set to false (default) if you want to purge memories asynchronously.`; in google-cloud-agentplatform 2.10.0 `wait_for_completion` defaults to `True` (`types/common.py:13711`).
 - Not in the official docs: in google-cloud-agentplatform 2.10.0, when `wait_for_completion` has to poll, `purge()` returns the polled operation as `MemoryOperation`, whose `response` is a `Memory`; reading `purge_count` then raises `AttributeError` (measured with the 2.10.0 types; `memories.py`, `types/common.py`). Without waiting, `purge()` returns `PurgeMemoriesOperation`, whose `response` is `PurgeMemoriesResponse` (`purge_count`). Discovery has `operations.get` for both `memoryBanks/*/operations/*` and `memoryBanks/*/memories/*/operations/*`; which shape a purge operation name has is not documented.
 - Not in the official docs: in google-cloud-agentplatform 2.10.0 `memories.generate` raises `RuntimeError` on an operation `error` only if it had to poll (`memories.py`), so the examples check `error` (with `wait_for_completion: False`, poll until `done` first).
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart (retrieved 2026-11-21; required roles and the 2.12.0 note rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/platform/scale/memory-bank/api-quickstart (retrieved 2026-11-21; required roles and the 2.12.0 note rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the delete-by-name example passed `config={ "wait_for_completion": True }` (with the comment `# Set to false (default) if you want to delete the memory asynchronously.`), and the clean-up called `client.runtimes.delete(name=sessions.name, force=True)`, which force-deletes whatever instance `sessions` holds; here two blocks delete only `created_memory_bank_name` and `created_runtime_name`, as in manage-with-api.md, each only if its name is set.
 - Not in the official docs: the create example first sets `memory_bank`, `sessions`, `created_memory_bank_name` and `created_runtime_name` to `None`, and then each name only from that run's result. If `memory_banks.create()` raises, no name is kept and Clean up deletes nothing; if `runtimes.create()` raises, `created_memory_bank_name` is set and Clean up deletes that Memory Bank; if both succeed, it deletes both. Running the create example again drops these names, so run Clean up first.
 - Corrected from the official docs: the create-session comment says "The name can be fetched using `sessions.name`."; in google-cloud-agentplatform 2.10.0 `Runtime` has no `name` field (its fields are `api_client`, `api_async_client` and `api_resource`), so the resource name is `sessions.api_resource.name`.
