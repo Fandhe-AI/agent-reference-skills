@@ -210,6 +210,13 @@ if '--exclude-fences' in sys.argv:
         EXCLUDE_FENCES[(r['prefix'], r['url'], int(r['start']))] = r['sha256']
         EXCLUDE_REASON[(r['prefix'], r['url'], int(r['start']))] = r['reason'].strip()
     del sys.argv[i:i + 2]
+# --pinned <tsv>（2026-12-24）: 手で選び、SAR と照合した例。列 prefix url start end sha256 label lang strip（sha256 は twin の行範囲の
+# 本文）。書いた prefix は自動の選定をせず、この行範囲を使う。本文が変わっていれば止める。label / lang / strip は gen_iam.py が使う。
+PINNED = {}
+if '--pinned' in sys.argv:
+    i = sys.argv.index('--pinned')
+    PINNED = {r['prefix']: r for r in csv.DictReader(open(sys.argv[i + 1], encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE)}
+    del sys.argv[i:i + 2]
 ALIAS = {}
 if '--alias' in sys.argv:
     i = sys.argv.index('--alias')
@@ -309,6 +316,13 @@ else:
              and not u.endswith('/full.md')]
     picks, none, FLAGGED, NOEXT = [], [], {}, []
     for p in sorted({r['prefix'] for r in plan}):
+        if p in PINNED:
+            r = PINNED[p]; m = usable(man, r['url'])
+            body = open(os.path.join(d, m['file']), encoding='utf-8').read().split('\n')[int(r['start']) - 1:int(r['end'])] if m else []
+            if hashlib.sha256('\n'.join(body).encode('utf-8')).hexdigest() != r['sha256']:
+                raise SystemExit(f"--pinned: {p}: the pinned lines of {r['url']} are missing or changed")
+            picks.append((p, m['effective_url'], int(r['start']), int(r['end']), m['file'], m['sha256'], 'own', 'Action', m['retrieved']))
+            continue
         tws = [r['twin'] for r in plan if r['prefix'] == p and r['twin']]   # 空でも IAM User Guide は候補にする
         own = [x for tw in tws for x in [tw] + ALIAS.get(tw, [])] + [l['url'] for l in links if l['prefix'] == p]
         cands = [(u, 'own') for u in own] + [(u, 'iam-ug') for u in IAMUG if u not in own]
