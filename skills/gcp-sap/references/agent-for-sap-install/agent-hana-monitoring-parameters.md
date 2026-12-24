@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-conf
 
 # Agent for SAP configuration parameters: SAP HANA monitoring
 
-`hana_monitoring_configuration` parameters of version 3.16 (latest) of Google Cloud's Agent for SAP, which control SAP HANA monitoring metrics collection (Linux only; disabled by default). The same table appears in the Compute Engine instance, Bare Metal Solution and VM fleet guides.
+`hana_monitoring_configuration` parameters of version 3.17 (latest) of Google Cloud's Agent for SAP, which control SAP HANA monitoring metrics collection (Linux only; disabled by default). The same table appears in the Compute Engine instance, Bare Metal Solution and VM fleet guides.
 
 ## Signature / Usage
 
@@ -78,7 +78,7 @@ The default configuration file shows the SAP HANA monitoring section switched of
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-vm, https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-bms and https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-manage-on-vm-fleet (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-vm, https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-bms and https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-manage-on-vm-fleet (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - The default configuration block is the page's only fenced block in the source; the multi-tenant `queries_to_run` example in the source is shown inline in the table cell and contains unbalanced quotes (`"HANA_TENANT_1, `), so it is not reproduced. Example from the source: two queries run on `HANA_TENANT_1` and all queries on `HANA_TENANT_2`.
 - Authentication order of preference: `hdbuserstore_key`, then `password`, then `secret_name`; set only one option.
 - SAP HANA monitoring metrics are collected every 5 minutes by default and sent to Cloud Monitoring; see the SAP HANA monitoring configuration guide (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/configure-sap-hana-monitoring).

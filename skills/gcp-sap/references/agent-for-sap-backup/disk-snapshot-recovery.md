@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/perform-disk
 
 # Recover SAP HANA from disk snapshot based backups
 
-Recovery procedures using the `hanadiskrestore` command of Google Cloud's Agent for SAP (3.16 (latest) documentation) for scale-up, scale-up HA, scale-up DR and scale-out (without host auto-failover) systems. When you restore, you can give a target Cloud KMS key to encrypt the new disks (CMEK for single-disk and striped systems, from GMEK or between CMEK keys, including keys in other projects or organizations).
+Recovery procedures using the `hanadiskrestore` command of Google Cloud's Agent for SAP (3.17 (latest) documentation) for scale-up, scale-up HA, scale-up DR and scale-out (without host auto-failover) systems. When you restore, you can give a target Cloud KMS key to encrypt the new disks (CMEK for single-disk and striped systems, from GMEK or between CMEK keys, including keys in other projects or organizations).
 
 Availability: for scale-up systems that use striped disks to host `/hana/data`, and scale-out systems that don't use host auto-failover, the disk snapshot feature is a Preview offering; contact Customer Care (https://docs.cloud.google.com/sap/docs/getting-support).
 
@@ -221,7 +221,8 @@ mount -av
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/perform-disk-snapshot-backup-recovery (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/perform-disk-snapshot-backup-recovery (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Logging: `hanadiskrestore.log` is in `/var/log/google-cloud-sap-agent/` when run as `root`; from version 3.17, when run as `SIDadm` or another non-root user, the default is `~/.local/state/google-cloud-sap-agent/hanadiskrestore.log`.
 - The source repeats the same recovery blocks inside the scale-up, HA, DR and scale-out procedures; they are shown once above. Corrected from the official docs: the `hdbnsutil -sr_register` block has no line continuation backslashes in the source; they are added above.
 - These steps stop SAP HANA, put the cluster in maintenance mode, unregister and disable system replication, detach and recreate `/hana/data` disks and run commands as root. They change a production SAP system: test them in a non-production cluster first. Do not skip the order given by the source.
 - For HA and DR the source says to recover the disk on the primary node / instance; the standby is re-registered afterwards.

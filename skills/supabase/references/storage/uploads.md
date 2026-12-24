@@ -118,6 +118,7 @@ await s3Client.send(command)
 
 ## 注意点
 
+- 署名付き URL のトークンには数値の `exp` claim（秒単位の Unix 時刻）が必須（Storage v1.104.1 以降。2026-12-02 の変更）。Storage が生成した URL は対応済みで、影響するのは Storage の外でトークンを作る場合のみ。Source: https://supabase.com/changelog/storage-signed-url-expiration-required.md （取得日 2026-12-24）
 - Standard Upload は 6MB を超えるとエラーになる。大きなファイルには Resumable Upload を使う
 - `upsert: false`（デフォルト）の場合、同名ファイルが既に存在するとエラーになる
 - `cacheControl` はデフォルトで `3600`（1 時間）。CDN キャッシュに影響する

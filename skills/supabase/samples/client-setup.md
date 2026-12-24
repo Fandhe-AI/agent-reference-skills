@@ -33,10 +33,10 @@ const supabaseAdmin = createClient(
 
 ```bash
 # Generate TypeScript types from your project
-npx supabase gen types typescript --project-id your-project-id > database.types.ts
+npx supabase gen types typescript --remote=your-project-id > database.types.ts
 
 # Or from local dev environment
-npx supabase gen types typescript --local > database.types.ts
+npx supabase gen types typescript > database.types.ts
 ```
 
 ## Notes

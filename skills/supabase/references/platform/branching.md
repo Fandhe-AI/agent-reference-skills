@@ -51,12 +51,7 @@ supabase branches delete my-feature
 ### supabase/config.toml
 
 ```toml
-[project]
-id = "<project-ref>"
-
-# ブランチング設定
-[db.branching]
-enabled = true
+project_id = "<project-ref>"
 ```
 
 ### supabase/seed.sql
@@ -80,22 +75,38 @@ VALUES ('00000000-0000-0000-0000-000000000001', 'Test User');
 
 ### GitHub Actions との連携
 
+プレビューの migration は GitHub Integration が適用する。PR の workflow から本番プロジェクトへ `db push` はせず、Supabase の check の失敗を検知する。
+
+Adapted (not in the official docs): the third-party action is pinned to a commit SHA.
+
 ```yaml
-# .github/workflows/supabase-preview.yml
-name: Supabase Preview
+name: Branch Status
+
 on:
   pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+    branches:
+      - main
+      - develop
     paths:
       - 'supabase/**'
 
 jobs:
-  preview:
+  failed:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
-      - run: supabase link --project-ref ${{ secrets.SUPABASE_PROJECT_REF }}
-      - run: supabase db push
+      - uses: fountainhead/action-wait-for-check@5a908a24814494009c4bb27c242ea38c93c593be # v1.2.0
+        id: check
+        with:
+          checkName: Supabase Preview
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - if: ${{ steps.check.outputs.conclusion == 'failure' }}
+        run: exit 1
 ```
 
 ## ダッシュボード管理
@@ -158,6 +169,11 @@ supabase db reset
 
 - `supabase/seed.sql` がリポジトリに含まれているか確認
 - SQL の構文エラーがないか確認
+
+## Notes
+
+- Source: https://supabase.com/docs/guides/deployment/branching/github-integration.md （取得日 2026-12-24）
+- Adapted workflow (Branch Status): `fountainhead/action-wait-for-check` is pinned to the commit SHA of v1.2.0 instead of the mutable tag.
 
 ## 関連
 

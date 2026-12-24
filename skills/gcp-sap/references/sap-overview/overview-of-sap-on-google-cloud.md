@@ -125,6 +125,7 @@ module "sap_hana" {
 
 | Version | Versioning type | Status | Release date | End of support |
 | --- | --- | --- | --- | --- |
+| 1.16 | Minor | Supported | December 22, 2026 | N/A* |
 | 1.15 | Minor | Supported | October 29, 2026 | N/A* |
 | 1.14 | Minor | Supported | June 23, 2026 | N/A* |
 | 1.13 | Minor | Supported | March 31, 2026 | N/A* |
@@ -161,6 +162,7 @@ module "sap_hana" {
 
 | Version | Versioning type | Status | Release date | End of support |
 | --- | --- | --- | --- | --- |
+| 3.17 | Minor | Supported | December 15, 2026 | N/A* |
 | 3.16 | Minor | Supported | November 9, 2026 | N/A* |
 | 3.15 | Minor | Supported | June 04, 2026 | N/A* |
 | 3.14 | Minor | Supported | May 21, 2026 | N/A* |
@@ -181,12 +183,12 @@ module "sap_hana" {
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/overview-of-sap-on-google-cloud (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/rise-overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/rise-extensions (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/rise-connectivity (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/compliance-and-sovereign-controls (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/sap-on-gc-versions (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/overview-of-sap-on-google-cloud (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/rise-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/rise-extensions (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/rise-connectivity (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/compliance-and-sovereign-controls (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/sap-on-gc-versions (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sap/docs/tf-for-sap (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0). It is tagged `text` because the closing brace of the module block is inside a comment (`#...}`).
 - Deployment options table notes: (1) configures and deploys only the Compute Engine instances and storage, giving SAP certification-compliant infrastructure on which you install and configure SAP; (2) optionally installs SAP HANA when you provide the SAP HANA installation media; (3) configures and deploys certification-compliant infrastructure and the SAP S/4HANA system (Guided Deployment Automation).
 - Versions table footnote (`*`): support for the current version ends one year after the release of the next major version. Versioning scheme: a major version introduces new functionality and might introduce backward incompatible changes; a minor version generally includes bug fixes and might introduce new functionality. The source's version table also has "What's new" and install / update link columns (not copied).

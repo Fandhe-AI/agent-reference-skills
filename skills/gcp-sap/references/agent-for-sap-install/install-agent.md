@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-conf
 
 # Install and validate Google Cloud's Agent for SAP (Compute Engine instance and Bare Metal Solution server)
 
-Install version 3.16 (latest) of Google Cloud's Agent for SAP on a Compute Engine instance (including X4 or C3 series) or on a Bare Metal Solution server, and validate it. The agent is required for SAP support of SAP systems on Google Cloud (SAP NetWeaver, SAP HANA, SAP ASE, SAP MaxDB and others). On a Compute Engine instance it combines monitoring data from Cloud Monitoring and the Compute Engine APIs and provides it to the SAP Host Agent; on a Bare Metal Solution server it gathers data from Cloud Monitoring and the server. For a Compute Engine X4 instance use the Compute Engine instance guide, not the Bare Metal Solution one.
+Install version 3.17 (latest) of Google Cloud's Agent for SAP on a Compute Engine instance (including X4 or C3 series) or on a Bare Metal Solution server, and validate it. The agent is required for SAP support of SAP systems on Google Cloud (SAP NetWeaver, SAP HANA, SAP ASE, SAP MaxDB and others). On a Compute Engine instance it combines monitoring data from Cloud Monitoring and the Compute Engine APIs and provides it to the SAP Host Agent; on a Bare Metal Solution server it gathers data from Cloud Monitoring and the server. For a Compute Engine X4 instance use the Compute Engine instance guide, not the Bare Metal Solution one.
 
 ## Signature / Usage
 
@@ -123,7 +123,7 @@ Permissions required to collect metrics: `compute.instances.get`, `compute.insta
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-vm and https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-bms (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-vm and https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-bms (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 | Item | Compute Engine instance | Bare Metal Solution server |
 |------|-------------------------|----------------------------|

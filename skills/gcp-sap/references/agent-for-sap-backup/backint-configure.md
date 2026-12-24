@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/configure-ba
 
 # Configure Backint based backup and recovery for SAP HANA
 
-How to configure Backint in version 3.16 (latest) of Google Cloud's Agent for SAP: create the bucket, set IAM, enable the feature, configure SAP HANA `global.ini` and validate. Hosts can be Compute Engine instances, Bare Metal Solution servers or on-premises systems.
+How to configure Backint in version 3.17 (latest) of Google Cloud's Agent for SAP: create the bucket, set IAM, enable the feature, configure SAP HANA `global.ini` and validate. Hosts can be Compute Engine instances, Bare Metal Solution servers or on-premises systems.
 
 ## Signature / Usage
 
@@ -170,8 +170,8 @@ A Compute Engine instance without internet access needs Private Google Access.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/configure-backint-backup-recovery (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Prerequisites: version 3.16 (latest) of the agent installed; for Bare Metal Solution and on-premises SAP HANA a service account and key as described in the agent installation guide for Bare Metal Solution; SAP HANA installed. To enable the feature for an agent on a host that is neither a Compute Engine instance nor a Bare Metal Solution server, create an incident with SAP support in component `BC-OP-LNX-GOOGLE` so SAP and Google Cloud can evaluate your configuration.
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/configure-backint-backup-recovery (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Prerequisites: version 3.17 (latest) of the agent installed; for Bare Metal Solution and on-premises SAP HANA a service account and key as described in the agent installation guide for Bare Metal Solution; SAP HANA installed. To enable the feature for an agent on a host that is neither a Compute Engine instance nor a Bare Metal Solution server, create an incident with SAP support in component `BC-OP-LNX-GOOGLE` so SAP and Google Cloud can evaluate your configuration.
 - Source inconsistency: the `global.ini` parameter table of the source writes the data file as `PARAMETERS_DATA.json` (and the log / catalog files as `PARAMETERS_LOG.json` / `PARAMETERS_CATALOG.json`, placeholders for your file names), while its `[backup]` example uses `parameters-data.json`, `parameters-log.json` and `parameters-catalog.json`. Use the file names you actually created.
 - The source also shows Console steps for creating the bucket and for granting the IAM role; they are omitted here.
 - Bucket encryption options in the Console apply to objects at rest; the Backint encryption options (see the planning page) are independent of them.

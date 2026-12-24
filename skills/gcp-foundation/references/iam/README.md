@@ -10,14 +10,14 @@
 | Client Auth Config | permission index: 14 rows | [clientauthconfig.md](./clientauthconfig.md) |
 | Google Cloud | 3 roles, permission index: 2 rows | [cloud.md](./cloud.md) |
 | Cloud Asset Inventory part 1 | 2 roles | [cloudasset-1.md](./cloudasset-1.md) |
-| Cloud Asset Inventory part 2 | 4 roles, permission index: 5 rows | [cloudasset-2.md](./cloudasset-2.md) |
+| Cloud Asset Inventory part 2 | 4 roles, permission index: 6 rows | [cloudasset-2.md](./cloudasset-2.md) |
 | Cloud Asset Inventory part 3 | permission index: 81 rows | [cloudasset-3.md](./cloudasset-3.md) |
 | Cloud Asset Inventory part 4 | permission index: 83 rows | [cloudasset-4.md](./cloudasset-4.md) |
 | Cloud Asset Inventory part 5 | permission index: 83 rows | [cloudasset-5.md](./cloudasset-5.md) |
 | Cloud Asset Inventory part 6 | permission index: 85 rows | [cloudasset-6.md](./cloudasset-6.md) |
 | Cloud Asset Inventory part 7 | permission index: 85 rows | [cloudasset-7.md](./cloudasset-7.md) |
 | Cloud Asset Inventory part 8 | permission index: 86 rows | [cloudasset-8.md](./cloudasset-8.md) |
-| Cloud Asset Inventory part 9 | permission index: 69 rows | [cloudasset-9.md](./cloudasset-9.md) |
+| Cloud Asset Inventory part 9 | permission index: 60 rows | [cloudasset-9.md](./cloudasset-9.md) |
 | Cloud Hub | 1 role | [cloudhub.md](./cloudhub.md) |
 | Cloud Location Finder | 2 roles, permission index: 8 rows | [cloudlocationfinder.md](./cloudlocationfinder.md) |
 | Service Catalog | 8 roles, permission index: 37 rows | [cloudprivatecatalog.md](./cloudprivatecatalog.md) |
@@ -38,7 +38,7 @@
 | Identity and Access Management part 1 | 6 roles | [iam-1.md](./iam-1.md) |
 | Identity and Access Management part 2 | 1 role | [iam-2.md](./iam-2.md) |
 | Identity and Access Management part 3 | 1 role | [iam-3.md](./iam-3.md) |
-| Identity and Access Management part 4 | 29 roles, permission index: 156 rows | [iam-4.md](./iam-4.md) |
+| Identity and Access Management part 4 | 29 roles, permission index: 162 rows | [iam-4.md](./iam-4.md) |
 | Identity Platform | 2 roles | [identityplatform.md](./identityplatform.md) |
 | Identity Toolkit | 4 roles, permission index: 7 rows | [identitytoolkit.md](./identitytoolkit.md) |
 | Cloud License Manager | 2 roles, permission index: 17 rows | [licensemanager.md](./licensemanager.md) |

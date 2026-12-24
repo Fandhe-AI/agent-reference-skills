@@ -23,7 +23,7 @@ HSR decouples the database migration from OS and infrastructure dependencies. Wi
 
 1. Make sure a valid backup of the SAP HANA database is available.
 2. Deploy the bare metal instances and install SAP HANA with the required HA and DR configurations (you can automate this with the Terraform configurations from Google Cloud; see the deployment guide for your SAP HANA scenario).
-3. Install version 3.16 (latest) of Google Cloud's Agent for SAP on the bare metal instances (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-vm). It is installed automatically if you deployed with the Google Cloud Terraform configurations.
+3. Install version 3.17 (latest) of Google Cloud's Agent for SAP on the bare metal instances (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-vm). It is installed automatically if you deployed with the Google Cloud Terraform configurations.
 4. Configure the guest OS for optimal SAP operation with the agent (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/configure-bare-metal-instances).
 5. Configure the network connection between the source system and the bare metal instance with sufficient bandwidth for the expected transaction log volume.
 6. Load initial data from a backup into the SAP HANA database on the bare metal instances, or start a full synchronization as part of the next step.
@@ -36,7 +36,7 @@ HSR decouples the database migration from OS and infrastructure dependencies. Wi
 Deploy SAP HANA on the bare metal instances first (with the required HA and DR configurations) and then perform the recovery, to minimize cutover downtime. This method is commonly used for non-production environments and suits cases where downtime is not a significant concern.
 
 1. Deploy the bare metal instances and install SAP HANA (as in HSR step 2).
-2. Install version 3.16 (latest) of Google Cloud's Agent for SAP.
+2. Install version 3.17 (latest) of Google Cloud's Agent for SAP.
 3. Configure the guest OS with the agent.
 4. Perform at least one dry-run, including a performance or load test.
 5. Create an initial full backup with your preferred tooling and transfer it to the target environment.
@@ -98,7 +98,7 @@ If the OS version and disk type are not compatible with the bare metal machine t
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/migrate-hana-to-bare-metal-instance (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/migrate-hana-to-bare-metal-instance (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/compute/instances/set-machine-type (gcloud 593.0.0 help); the source page has no code block of its own.
 - Adapted from the official docs: the `$ ` prompt prefix of the help example is removed.
 - The page describes migration to X4 and C3 bare metal machine types.

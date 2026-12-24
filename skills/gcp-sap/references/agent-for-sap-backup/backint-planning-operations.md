@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/backint-back
 
 # Backint backup and recovery planning: access, proxy, diagnostics and deployment scenarios
 
-Second part of the Backint planning guide for Google Cloud's Agent for SAP (3.16 (latest) documentation): authentication, proxy servers, performance tuning, self diagnostics, metrics, logging, and use in HA, DR, scale-out and high isolation level SAP HANA deployments.
+Second part of the Backint planning guide for Google Cloud's Agent for SAP (3.17 (latest) documentation): authentication, proxy servers, performance tuning, self diagnostics, metrics, logging, and use in HA, DR, scale-out and high isolation level SAP HANA deployments.
 
 ## Signature / Usage
 
@@ -60,13 +60,13 @@ Metric strings are prefixed with `workload.googleapis.com/`. Collection is on by
 | Item | Value |
 |------|-------|
 | Backint log directory | `/usr/sap/SID/SYS/global/hdb/opt/backint/backint-gcs/logs` |
-| Agent main log | `/var/log/google-cloud-sap-agent/` |
+| Agent Backint log | `/var/log/google-cloud-sap-agent/` when run as `root`; from version 3.17, `~/.local/state/google-cloud-sap-agent/` when run as a non-root user |
 | Rotation | When a log file reaches 25 MB |
 | Cloud Logging | Sent by default; disable with `log_to_cloud` = `false` in `PARAMETERS.json` |
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/backint-backup-recovery (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/backint-backup-recovery (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Proxy warning from the source: routing backups through a proxy negatively impacts the performance and reliability of all proxy traffic while sending or retrieving backups from Cloud Storage; Google Cloud strongly advises against using HTTP proxies with the agent.
 - Service account keys are a security risk; the source recommends choosing a more secure alternative where possible and following the key management best practices. A key acquired from an external source must be validated before use.
 - Performance tuning (source list): enable multistreaming (`parallel_data_backup_backint_channels`, `data_backup_buffer_size`); enable parallel uploads (`parallel_streams`) especially for log backups; prefer SAP HANA built-in compression if compression is needed; optimize log backup configuration per the SAP HANA documentation; make sure SAP HANA on Compute Engine uses SAP-certified Persistent Disk or Hyperdisk volumes, because other disk types can hurt backup performance, especially for the data volume.

@@ -10,7 +10,7 @@ How to configure Google Cloud's Agent for SAP to collect Workload Manager evalua
 
 ### Update the agent first
 
-Google Cloud recommends the latest agent version because periodic releases can add or change the metrics used for evaluation. Both commands below update to version 3.16 (latest).
+Google Cloud recommends the latest agent version because periodic releases can add or change the metrics used for evaluation. Both commands below update to version 3.17 (latest).
 
 #### RHEL
 
@@ -171,7 +171,7 @@ Expected output when the setup is correct (your values might differ from the `de
         Configuration:
             collect_workload_validation_metrics:      true       (default)
             config_target_environment:                PRODUCTION (default)
-            fetch_latest_config:                      true       (default)
+            fetch_latest_config:                      false      (default)
             workload_validation_db_metrics_frequency: 3600       (default)
             workload_validation_metrics_frequency:    300        (default)
     ...
@@ -220,7 +220,6 @@ The general parameters (`provide_sap_host_agent_metrics`, `bare_metal`, `log_lev
 | --- | --- | --- |
 | `collection_configuration.collect_workload_validation_metrics` | Boolean | Enable Workload Manager evaluation metrics collection. Default `true` from version 3.2. Linux only. |
 | `collection_configuration.workload_validation_metrics_frequency` | Int | Collection frequency in seconds. Default `300`. The source recommends not modifying it because it might impact the entire feature; add the parameter under `collection_configuration` to change it. |
-| `collection_configuration.workload_validation_collection_definition.fetch_latest_config` | Boolean | Optional. Default `true`: the agent collects the latest set of evaluation metrics without you updating the agent. Set `false` to turn this off. |
 | `collection_configuration.workload_validation_db_metrics_config.hana_db_user` | String | User account used to query the SAP HANA instance; needs read permission to the SAP HANA database. |
 | `collection_configuration.workload_validation_db_metrics_config.hana_db_password` | String | Password of that user account. |
 | `collection_configuration.workload_validation_db_metrics_config.hana_db_password_secret_name` | String | Name of the Secret Manager secret that stores the password. Alternatively use `hdbuserstore_key`. |
@@ -232,7 +231,10 @@ The general parameters (`provide_sap_host_agent_metrics`, `bare_metal`, `log_lev
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/configure-workload-manager-evaluation (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/configure-workload-manager-evaluation (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Deprecated in version 3.17: the `fetch_latest_config` parameter (`collection_configuration.workload_validation_collection_definition.fetch_latest_config`) "is deprecated and should be removed from the agent configuration file if present" (What's new). The current parameter tables no longer list it; in 3.16 and earlier documentation it defaulted to `true`.
+- Version 3.17 also changes evaluation metrics collection. Among other enhancements and fixes, it collects the SAP HANA Autostart setting in Pacemaker HA clusters, reads `migration-threshold` and `resource-stickiness` from `SAPHana` and `SAPHanaController` resources as well as `rsc_defaults`, detects `cli-ban-` location constraints, skips backup recency collection on secondary and DR instances, and sets the row store fragmentation threshold to 60 (What's new).
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/whats-new (version 3.17 entry; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the Bare Metal Solution examples in the source have `"region": "us-central1"` followed directly by `"image": "rhel-8"` without a comma.
 - The source's plain-text-password examples and the Bare Metal Solution Secret Manager / plain-text examples are omitted; the source says to prefer a Secret Manager secret or an `hdbuserstore` key over a plain-text password. Authentication order: `hdbuserstore_key` over `hana_db_password` over `hana_db_password_secret_name`; set only one.
 - Adapted from the official docs: the source's update commands are `sudo yum --nogpgcheck update google-cloud-sap-agent` and `sudo zypper --no-gpg-checks update google-cloud-sap-agent`; the flags turn off package signature verification and are removed here. If the update fails on a signature or key error, fix the repository signing key setup instead of turning the check off.

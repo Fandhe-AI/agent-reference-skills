@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/perform-disk
 
 # Disk snapshot restore arguments, system copy and snapshot consistency checks
 
-Reference for `hanadiskrestore` arguments, the system copy / system refresh procedure that uses a disk snapshot based backup of one SAP HANA system to recover another, and the snapshot consistency check with `hdbpersdiag` (Google Cloud's Agent for SAP 3.16 (latest) documentation).
+Reference for `hanadiskrestore` arguments, the system copy / system refresh procedure that uses a disk snapshot based backup of one SAP HANA system to recover another, and the snapshot consistency check with `hdbpersdiag` (Google Cloud's Agent for SAP 3.17 (latest) documentation).
 
 ## Signature / Usage
 
@@ -189,10 +189,11 @@ gcloud compute disks delete DISK_NAME \
 | `-send-metrics-to-monitoring` | Optional. Send the restore duration to Cloud Monitoring; default `TRUE`; from version 3.4. |
 | `-disk-size-gb` | Optional. Size in GB of the new disk; defaults to the existing size and must not be smaller. |
 | `-loglevel` | Optional. `debug`, `info` (default), `warn`, `error`. |
+| `-log-path` | Optional. Log file of `hanadiskrestore`. As `root` the default is `/var/log/google-cloud-sap-agent/hanadiskrestore.log`; from version 3.17 the default for a non-root user (such as `SIDadm`) is `~/.local/state/google-cloud-sap-agent/hanadiskrestore.log`; from version 3.5. |
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/perform-disk-snapshot-backup-recovery (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/perform-disk-snapshot-backup-recovery (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the source block for the detach step reads `COMPUTE_INSTANCE_NAME \` / `--disk=DISK_NAME \` / `--zone=ZONE` with no command word, although the step links to the `gcloud compute instances detach-disk` command.
 - The source tags the system copy `RECOVER DATABASE ...` and `SELECT * FROM SYS.M_ENCRYPTION_OVERVIEW` statements as `bash`; they are SQL statements for `hdbsql`.
 - Block outputs from the source (`ls -ltr *.rkb`, `vgdisplay`, `lsblk`) are omitted. The sample key in the `-csek-key-file` table row is not reproduced.

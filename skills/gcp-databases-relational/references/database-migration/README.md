@@ -9,3 +9,4 @@
 | create-migration-job | Create a migration job with a new destination instance (console and gcloud) | [create-migration-job.md](./create-migration-job.md) |
 | promote-migration | Promote a continuous migration and cut over | [promote-migration.md](./promote-migration.md) |
 | known-limitations | PostgreSQL migration limitations, parallelism and quotas | [known-limitations.md](./known-limitations.md) |
+| quick-start-migrations | Quick-start (native replication) migrations: source setup, connectivity, gcloud flow, limitations | [quick-start-migrations.md](./quick-start-migrations.md) |
