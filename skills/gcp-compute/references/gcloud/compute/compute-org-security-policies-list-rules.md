@@ -50,7 +50,11 @@ EXAMPLES
 
 POSITIONAL ARGUMENTS
      SECURITY_POLICY
-        Short name or ID of the security policy to list rules for.
+        Short name or numeric ID of the organization security policy for which
+        to list rules. This argument accepts either the user-defined short name
+        of the policy (for example, my-org-policy, which requires
+        --organization) or the system-generated numeric identifier (for
+        example, 123456789).
 
      [NAME ...]
         (DEPRECATED) If provided, show details for the specified names and/or
@@ -158,7 +162,7 @@ SYNOPSIS
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
-| `gcloud compute org-security-policies list-rules` | `SECURITY_POLICY` | POSITIONAL ARGUMENTS | Short name or ID of the security policy to list rules for. |
+| `gcloud compute org-security-policies list-rules` | `SECURITY_POLICY` | POSITIONAL ARGUMENTS | Short name or numeric ID of the organization security policy for which to list rules. |
 | `gcloud compute org-security-policies list-rules` | `[NAME ...]` | POSITIONAL ARGUMENTS | (DEPRECATED) If provided, show details for the specified names and/or URIs of resources. |
 | `gcloud compute org-security-policies list-rules` | `--organization=ORGANIZATION` | FLAGS | Organization which the organization security policy belongs to. |
 | `gcloud compute org-security-policies list-rules` | `--regexp=REGEXP, -r REGEXP` | FLAGS | (DEPRECATED) Regular expression to filter the names of the results on. |
@@ -170,11 +174,11 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute org-security-policies list-rules NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute org-security-policies list-rules --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute org-security-policies list-rules NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute org-security-policies list-rules --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the second example repeats `list-rules`, so `list-rules` is taken as SECURITY_POLICY and `123456789` as NAME; the runnable form drops the repeated word.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/org-security-policies/list-rules (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

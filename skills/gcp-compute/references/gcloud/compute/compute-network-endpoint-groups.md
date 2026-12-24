@@ -711,7 +711,7 @@ NOTES
 
 ### gcloud compute network-endpoint-groups update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE`, `NAME_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_1`, `INSTANCE_2`, `NAME_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -734,16 +734,16 @@ EXAMPLES
 
         $ gcloud compute network-endpoint-groups update NAME_ID \
             --zone=us-central1-a \
-            --add-endpoint=instance=INSTANCE,ip=127.0.0.1,port=1234 \
-            --add-endpoint=instance=INSTANCE \
+            --add-endpoint=instance=INSTANCE_1,ip=127.0.0.1,port=1234 \
+            --add-endpoint=instance=INSTANCE_2 \
             --project=PROJECT_ID
 
     To remove two endpoints from a network endpoint group:
 
         $ gcloud compute network-endpoint-groups update NAME_ID \
             --zone=us-central1-a \
-            --remove-endpoint=instance=INSTANCE,ip=127.0.0.1,port=1234 \
-            --remove-endpoint=instance=INSTANCE \
+            --remove-endpoint=instance=INSTANCE_1,ip=127.0.0.1,port=1234 \
+            --remove-endpoint=instance=INSTANCE_2 \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -770,16 +770,19 @@ REQUIRED FLAGS
               is deleted, then any network endpoint group that has a reference
               to it is updated.
 
-              *ip* - Optional IP address of the network endpoint. The IP address
-              must belong to a VM in compute engine (either the primary IP or
-              as part of an aliased IP range). If the IP address is not
-              specified, then the primary IP address for the VM instance in
-              the network that the network endpoint group belongs to is
-              used.
+              *ip* - Optional IPv4 address of the network endpoint to attach.
+              Must belong to a VM in Compute Engine (either the primary internal
+              IPv4 address or part of an aliased IP range). Can be specified
+              alone or together with ipv6 for a dual-stack endpoint. If neither
+              ip nor ipv6 is specified, then the primary internal IPv4 address
+              is used for IPv4-only and dual-stack interfaces, and the first
+              IPv6 address is used for IPv6-only interfaces.
 
-              *ipv6* - Optional IPv6 address of the network endpoint. The IPv6
-              address must belong to a VM in compute engine (either the internal
-              or external IPv6 address).
+              *ipv6* - Optional IPv6 address of the network endpoint to attach.
+              Must be any address from the internal or external IPv6 range
+              assigned to the VM's network interface in the NEG's network or
+              subnetwork. Can be specified alone for an IPv6-only endpoint or
+              together with ip for a dual-stack endpoint.
 
               *port* - Required endpoint port unless NEG default port is set.
 
@@ -829,9 +832,18 @@ REQUIRED FLAGS
               is deleted, then any network endpoint group that has a reference
               to it is updated.
 
-              *ip* - Optional IP address of the network endpoint to attach. The
-              IP address must be the VM's network interface address. If not
-              specified, the primary NIC address is used.
+              *ip* - Optional IPv4 address of the network endpoint to attach.
+              Must be the primary internal IPv4 address of the VM's network
+              interface in the NEG's subnetwork. Cannot be specified together
+              with ipv6. If neither ip nor ipv6 is specified, then the primary
+              internal IPv4 address is used for IPv4-only and dual-stack
+              interfaces, and the first IPv6 address is used for IPv6-only
+              interfaces.
+
+              *ipv6* - Optional IPv6 address of the network endpoint to attach.
+              Must be the first IPv6 address from the internal or external /96
+              range assigned to the VM's network interface in the NEG's
+              subnetwork. Cannot be specified together with ip.
 
        --remove-endpoint=[client-destination-port=CLIENT-DESTINATION-PORT],[fqdn=FQDN],[instance=INSTANCE],[ip=IP],[ipv6=IPV6],[port=PORT]
           The network endpoint to detach from the network endpoint group. Keys
@@ -840,16 +852,22 @@ REQUIRED FLAGS
           gce-vm-ip-port
 
               *instance* - Required name of instance whose endpoint(s) to
-              detach. If the IP address is unset, all endpoints for the
+              detach. If neither ip nor ipv6 is specified, all endpoints for the
               instance in the NEG are detached.
 
               *ip* - Optional IPv4 address of the network endpoint to detach.
-              If specified port must be provided as well.
+              If specified, port must also be provided unless the NEG has a
+              default port set. To detach a specific dual-stack endpoint,
+              specify both ip and ipv6.
 
               *ipv6* - Optional IPv6 address of the network endpoint to detach.
-              If specified port must be provided as well.
+              If specified, port must also be provided unless the NEG has a
+              default port set. To detach a specific dual-stack endpoint,
+              specify both ip and ipv6.
 
               *port* - Optional port of the network endpoint to detach.
+              Required if ip or ipv6 is specified and the NEG does not have a
+              default port set.
 
               *client-destination-port* - Optional client destination port, only for port mapping NEGs.
 
@@ -878,12 +896,18 @@ REQUIRED FLAGS
           gce-vm-ip
 
               *instance* - Required name of instance with endpoints to
-              detach. If the IP address is unset, all endpoints for the
-              instance in the NEG are detached.
+              detach. If neither ip nor ipv6 is specified, then all endpoints
+              for the instance in the NEG are detached.
 
-              *ip* - Optional IP address of the network endpoint to attach. The
-              IP address must be the VM's network interface's primary IP
-              address. If not specified, the primary NIC address is used.
+              *ip* - Optional IPv4 address of the network endpoint to detach.
+              Must be the primary internal IPv4 address of the VM's network
+              interface in the NEG's subnetwork. Cannot be specified together
+              with ipv6.
+
+              *ipv6* - Optional IPv6 address of the network endpoint to detach.
+              Must be the first IPv6 address from the internal or external /96
+              range assigned to the VM's network interface in the NEG's
+              subnetwork. Cannot be specified together with ip.
 
 OPTIONAL FLAGS
      At most one of these can be specified:
@@ -1198,11 +1222,11 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; the name that a `create` example gives to the new resource is also written as a placeholder), including the values of keys such as `name` and `network` in `--add-endpoint=key=value,...` / `--remove-endpoint=key=value,...` are written as placeholders (`INSTANCE`, `NAME_ID`), also in their descriptions.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; the name that a `create` example gives to the new resource is also written as a placeholder), including the values of keys such as `name` and `network` in `--add-endpoint=key=value,...` / `--remove-endpoint=key=value,...` are written as placeholders (`INSTANCE_1`, `INSTANCE_2`, `NAME_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute network-endpoint-groups list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute network-endpoint-groups list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute network-endpoint-groups list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute network-endpoint-groups list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/network-endpoint-groups (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
