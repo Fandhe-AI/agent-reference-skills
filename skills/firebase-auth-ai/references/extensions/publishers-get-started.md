@@ -176,7 +176,7 @@ events:
 
 Publish it at the end of `makeuppercase`, using the `initializeApp` call from step 4.
 
-Adapted (not in the official docs): the repeated `initializeApp` import and `app` declaration are removed.
+Adapted (not in the official docs): the repeated `initializeApp` import and `app` declaration are removed, and `publish()` is awaited.
 
 ```javascript
 // Import the Eventarc library:
@@ -194,8 +194,8 @@ const eventChannel =
 
 // If events are enabled, publish a `complete` event to the configured
 // channel.
-eventChannel &&
-  eventChannel.publish({
+if (eventChannel) {
+  await eventChannel.publish({
     type: "test-publisher.rtdb-uppercase-messages.v1.complete",
     subject: upperRef.toString(),
     data: {
@@ -203,6 +203,7 @@ eventChannel &&
       "uppercase": uppercase,
     },
   });
+}
 ```
 
 `EVENTARC_CHANNEL` is defined only if the user enabled at least one event type. For the emulator, set both variables in the `.env` file:
@@ -408,7 +409,7 @@ The tutorial says not to publish this example. For a real extension:
 - The comments in the step 4 code say `uppercase`, and its `.ref()` path ends in `/uppercase`; the declaration watches `.../original` (which wins) and the code writes a child named `upper`. Step 6 replaces the path with `process.env.MESSAGE_PATH`.
 - The role declaration matters because installing creates a per-instance service account with exactly the declared roles.
 - Hooks can also be synchronous (they block the extension, for example for user preprocessing). If the user enables no events, no channel is provisioned.
-- `publish()` returns a promise, which the step 7 fragment does not wait for. Return or `await` it, so that the function does not end before the event is sent.
+- Adapted: `publish()` returns a promise, which the official step 7 fragment does not wait for. It is awaited here (`makeuppercase` is `async`), so that the function does not end before the event is sent.
 - Make non-critical lifecycle handlers user-configurable, and report status with the [extension runtime API](./publishers-lifecycle-events.md).
 - Adapted: step 4 calls `initializeApp()` without an import and step 7 declares `app` a second time, which fails in one file. The step 6 fragment omits the `params:` key.
 - Adapted: the official backfill always reads the first 20 records ordered by `upper` and stops when a batch has nothing to update. Records without `upper` sort first, so 20 or more records that also have no `original` fill every batch, and the backfill reports completion while other records are still unprocessed.
