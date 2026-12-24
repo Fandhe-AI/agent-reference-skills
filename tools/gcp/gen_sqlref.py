@@ -2756,9 +2756,24 @@ REPLACED_UNMATCHED_PAGES = {f[0] for f in STALE_TWIN_FIXES}  # 変換の Note �
 # 部分更新: --write <file>（"<group>/<file>.md" を 1 行ずつ）のページだけを書く（README は書かない）。
 # 入力は全ページを読んでリンク解決に使い、SQL_FIXES は書くページにだけ当てる。
 # --existing <references dir> があれば、書かないページへのリンクは実在する見出しだけをローカルに残す
-WRITE = (set(open(args[args.index('--write') + 1], encoding='utf-8').read().split())
-         if '--write' in args else None)
-EXISTING = args[args.index('--existing') + 1] if '--existing' in args else None
+def option_value(name):
+    """オプションの値。無ければ None、値が欠けていれば使い方を示して終了する。"""
+    if name not in args:
+        return None
+    i = args.index(name) + 1
+    if i >= len(args) or not args[i] or args[i].startswith('--'):
+        sys.exit(f'{name} の値がありません\n\n{__doc__}')
+    return args[i]
+
+
+def read_names(fp):
+    with open(fp, encoding='utf-8') as f:
+        return set(f.read().split())
+
+
+_write_list = option_value('--write')
+WRITE = read_names(_write_list) if _write_list else None
+EXISTING = option_value('--existing')
 
 
 def existing_text(group, fname):
@@ -3466,6 +3481,11 @@ def main():
             return '](' + BASE + pp + ')'
         return loc_re.sub(rep, text)
 
+    if WRITE is not None:
+        unknown = sorted(WRITE - {f'{bb["group"]}/{fn}' for bb in built.values() for fn, _ in bb['files']})
+        if unknown:
+            sys.exit('--write に、入力から生成されないページがあります: ' + ', '.join(unknown))
+
     for path, b in built.items():
         d = os.path.join(OUT, 'references', b['group'])
         os.makedirs(d, exist_ok=True)
@@ -3520,14 +3540,15 @@ def main():
                              f'page of the same reference ({BORROW[path][0]}).')
             notes += fixnotes
             if f'{b["group"]}/{fname}' in REPLACED_UNMATCHED_PAGES:  # 差し替えたブロックは「twin のまま」ではない
-                notes[1] = notes[1].replace('has no matching block on the rendered page and is kept as in the twin',
-                                            'is replaced as described in the Notes below')
+                kept = 'has no matching block on the rendered page and is kept as in the twin'
+                assert notes[1].count(kept) == 1, (fname, notes[1])  # 文言が変わったら誤った注記を残さず止める
+                notes[1] = notes[1].replace(kept, 'is replaced as described in the Notes below')
             if ld:
                 notes.append(f'- `{ld}` is disabled for this file because a verbatim string in the official text '
                              'is a false positive for that rule.')
             rel = ['- [Index of this directory](./README.md)']
             for j, (fn2, _) in enumerate(b['files'], 1):
-                if j != i and is_present(b['group'], fn2):
+                if j != i and is_linkable(b['group'], fn2, ''):
                     rel.append(f'- [{b["title"]} (part {j} of {n})](./{fn2})')
             out = (f'---\nsource: {BASE}{path}\n---\n\n{lint}# {h1}\n\n## Signature / Usage\n\n{text}\n\n'
                    f'## Notes\n\n' + '\n'.join(notes) + '\n\n## Related\n\n' + '\n'.join(rel) + '\n')
