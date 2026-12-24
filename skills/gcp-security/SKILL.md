@@ -7,7 +7,7 @@ user-invocable: false
 
 # gcp-security
 
-Google Cloud (GCP) のセキュリティ基盤スキル（鍵・秘密情報・証明書・アクセス境界・エッジ防御・ソフトウェアサプライチェーン）。Cloud KMS（鍵・key ring・保護レベル・Cloud HSM（Single-tenant / Bare Metal）・Cloud EKM・鍵のインポート・Autokey・CMEK）、Secret Manager（global / regional secrets・ローテーション）、Parameter Manager、Certificate Manager（Google マネージド証明書・trust config・Public CA・2nd gen）、Certificate Authority Service（CA プール・ルート CA・証明書リクエスト）、Public CA（`gcloud publicca`）を扱う。アクセス制御は Identity-Aware Proxy（IAP。有効化・署名付きヘッダー・TCP 転送・オンプレミス・外部 ID）、Chrome Enterprise Premium（旧 BeyondCorp Enterprise。証明書ベースのアクセス・Endpoint Verification）、Access Context Manager（アクセスレベル・アクセスポリシー）、VPC Service Controls（サービス境界・上り / 下りルール・ドライラン）、Cloud Armor（セキュリティポリシー・WAF・レート制限・Adaptive Protection・bot 管理・DDoS 対策）。サプライチェーンは Binary Authorization、Artifact Analysis（旧 Container Analysis。Container Scanning・On-Demand Scanning・SBOM・VEX）、Assured Open Source Software、Software Supply Chain Security。加えて Identity Platform（CIAM）と Web Risk のガイドと、gcloud 11 グループ・REST（Discovery）13 API・IAM ロール 16 サービスを収録する。
+Google Cloud (GCP) のセキュリティ基盤スキル（鍵・秘密情報・証明書・アクセス境界・エッジ防御・ソフトウェアサプライチェーン）。Cloud KMS（鍵・key ring・保護レベル・Cloud HSM（Single-tenant / Bare Metal）・Cloud EKM・鍵のインポート・Autokey・CMEK）、Secret Manager（global / regional secrets・ローテーション・バックアップと復元（Preview））、Parameter Manager、Certificate Manager（Google マネージド証明書・trust config・Public CA・2nd gen）、Certificate Authority Service（CA プール・ルート CA・証明書リクエスト）、Public CA（`gcloud publicca`）を扱う。アクセス制御は Identity-Aware Proxy（IAP。有効化・署名付きヘッダー・TCP 転送・オンプレミス・外部 ID）、Chrome Enterprise Premium（旧 BeyondCorp Enterprise。証明書ベースのアクセス・Endpoint Verification）、Access Context Manager（アクセスレベル・アクセスポリシー）、VPC Service Controls（サービス境界・上り / 下りルール・ドライラン）、Cloud Armor（セキュリティポリシー・WAF・レート制限・Adaptive Protection・bot 管理・DDoS 対策）。サプライチェーンは Binary Authorization、Artifact Analysis（旧 Container Analysis。Container Scanning・On-Demand Scanning・SBOM・VEX）、Assured Open Source Software、Software Supply Chain Security。加えて Identity Platform（CIAM）と Web Risk のガイドと、gcloud 11 グループ・REST（Discovery）13 API・IAM ロール 16 サービスを収録する。
 
 参照本文は英語（公式ドキュメント・`gcloud help` の原語）。`pam`（Privileged Access Manager）と `fault-testing`（Fault Injection Testing）の gcloud は本スキルの機械生成ページのみで、ガイドは持たない（PAM のガイドは `gcp-foundation`）。
 
@@ -120,7 +120,7 @@ skills/gcp-security/
 - 料金（取得していない）。各プロダクトの公式の料金ページで確認する
 - 単独で 2,570 行を超える大型ページ: `kms/docs/kms-regulatory-compliance`（コントロールパッケージ別の KMS 対応。Assured Workloads と重なる）・`vpc-service-controls/docs/supported-products`（対応プロダクトと制限の一覧）・`kms/docs/create-key`（言語別の鍵作成手順）・`secret-manager/parameter-manager/docs/cmek`
 - 予算で外した主なページ: Cloud HSM のクイックスタート（`kms/docs/hsm`）・事前構成 WAF ルールの一覧（`armor/docs/waf-rules`）・非対称鍵による署名の作成と検証（`kms/docs/create-validate-signatures`）・RSA 鍵による暗号化と復号（`kms/docs/encrypt-decrypt-rsa`）・パラメータからのシークレット参照（`parameter-manager/docs/reference-secrets-in-parameter`）
-- 収録しなかったガイド群: KMS の鍵バージョン管理・非対称鍵の操作・ラベル・監査ログ・組織ポリシー、Secret Manager の regional secrets の個別手順（global 版と同じ手順のため概要と比較のみ）、Parameter Manager のバージョン・CMEK・リージョンパラメータ、Binary Authorization のポリシー作成・attestor・GKE / Cloud Run / Distributed Cloud の個別手順、VPC Service Controls の個別サービスの制限、Certificate Manager の個別デプロイ手順と発行構成・2nd gen の個別手順、CA Service の従属 CA・証明書テンプレート・CRL、Identity Platform の各ログイン方法・SAML・MFA と Web / iOS / Android の手順、Cloud Armor の WAF ルール一覧・ログ・CDN 連携、Access Context Manager・IAP・Chrome Enterprise Premium の個別手順
+- 収録しなかったガイド群: KMS の鍵バージョン管理・非対称鍵の操作・ラベル・監査ログ・組織ポリシー、Secret Manager の regional secrets の個別手順（global 版と同じ手順のため概要と比較のみ。バックアップと復元は収録）、Parameter Manager のバージョン・CMEK・リージョンパラメータ、Binary Authorization のポリシー作成・attestor・GKE / Cloud Run / Distributed Cloud の個別手順、VPC Service Controls の個別サービスの制限、Certificate Manager の個別デプロイ手順と発行構成・2nd gen の個別手順、CA Service の従属 CA・証明書テンプレート・CRL、Identity Platform の各ログイン方法・SAML・MFA と Web / iOS / Android の手順、Cloud Armor の WAF ルール一覧・ログ・CDN 連携、Access Context Manager・IAP・Chrome Enterprise Premium の、各カテゴリの README に無い個別手順
 - EKM パートナー向けの資料（`kms/docs/ekm-partner/**`。取得不可）・Binary Authorization の `platform-policies/**`（取得不可）
 - Firebase Authentication（Identity Platform との比較は `identity-platform` に 1 ページあるが、Firebase 側は対象外）
 - Security Command Center・Assured Workloads 等（`gcp-security-compliance`）、Cloud NGFW・Secure Web Proxy・Cloud IDS（`gcp-networking`）、Cloud Logging・監査ログ（`gcp-observability`）、Sensitive Data Protection・reCAPTCHA（`gcp-sdp-fraud-defense`）
@@ -128,9 +128,11 @@ skills/gcp-security/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-18（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1
+- 取得日: 2026-11-18（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-12-24（ガイドの一部: Secret Manager のバックアップと復元（ロケーションのページはその節だけ）、Access Context Manager の拡張セッション（アクセスバインディングのページはセッション長の注記だけ）、VPC Service Controls の対応 ID・上り / 下りルール・割り当て。各ページの Source 行か Notes に記載）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM roles-permissions reference / `google-api-python-client` 同梱の Discovery document（`main` 時点、commit SHA は未記録））。他の 22 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM roles-permissions reference / `google-api-python-client` 同梱の Discovery document（v2.202.0、commit `ff24987` / v2.204.1、commit `e891d4c`））。他の 22 カテゴリは公式ガイド由来の手書き
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページを最後に生成・更新した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
+- Secret Manager のバックアップと復元は Preview。`secret-manager/backup-and-restore.md` は REST で扱う（公式ガイドにはコンソールと REST の手順があり、gcloud の手順は無い）
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）。`fault-testing` は README 上 alpha コマンドのみ
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に理由を残す
 - 取得後に公式ページの URL が移動したものがある。証明書ベースのアクセス（CBA）のページは内容が Chrome Enterprise Premium だが、現行の公式 URL は `access-context-manager/docs/` 配下（`chrome-enterprise-premium/` カテゴリに収録）。ページの `source:` と Notes は現行 URL を指す
