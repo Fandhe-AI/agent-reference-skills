@@ -28,7 +28,7 @@ skills/gcp-storage/
                                      # 大きいものは <group>-<sub>-<N>.md に分割（例: netapp/netapp-storage-pools-1.md）
     iam/                             # 機械生成: IAM roles-permissions reference、取得日は各ページの Notes
       README.md
-      <service>[-<N>].md             # 例: storage.md / storagetransfer.md / file.md / lustre.md / backupdr-1.md・backupdr-2.md
+      <service>[-<N>].md             # 例: storage.md / storagetransfer.md / file.md / lustre.md / backupdr-<N>.md
     rest/                            # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
@@ -125,7 +125,7 @@ skills/gcp-storage/
 2. gcloud コマンド・フラグ → `references/gcloud/README.md` でグループを選び、`references/gcloud/<group>/README.md` からページを引く。例: 署名付き URL は `gcloud/storage/storage-sign-url.md`、Anywhere Cache は `storage-buckets-anywhere-caches.md`、Storage Insights は `storage-insights-dataset-configs.md` / `storage-insights-inventory-reports.md`、batch operations は `storage-batch-operations.md`、転送ジョブは `gcloud/transfer/transfer-jobs-create.md`
 3. alpha / beta トラックのコマンドは NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）（GA は全文）。フラグの詳細は `gcloud alpha|beta <command> --help` か公式ページ（gcloud reference）を参照する。alpha のみのコマンド（`gcloud storage ftp` / `feature-configs` / `tail`、`gcloud transfer appliances`、`gcloud lustre instances mirrors` など）に注意する
 4. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`
-5. IAM ロール・権限 → `references/iam/README.md` でサービスを選ぶ（ロール ID の接頭辞で引く。例: `roles/storage.*` → `storage.md`、`roles/storagetransfer.*` → `storagetransfer.md`、`roles/backupdr.*` → `backupdr-1.md` / `backupdr-2.md`）
+5. IAM ロール・権限 → `references/iam/README.md` でサービスを選ぶ（ロール ID の接頭辞で引く。例: `roles/storage.*` → `storage.md`、`roles/storagetransfer.*` → `storagetransfer.md`、`roles/backupdr.*` → `backupdr-1.md` / `backupdr-2.md` / `backupdr-3.md`）
 6. 作業例 → `samples/README.md`、コマンド集 → `scripts/README.md`
 7. 既定値・制限は各カテゴリのページ（`quotas.md` / `limits.md` / `service-tiers.md` / `service-levels.md` など）を先に引く
 
