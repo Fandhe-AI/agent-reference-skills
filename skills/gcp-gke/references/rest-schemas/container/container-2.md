@@ -248,7 +248,12 @@ Message types referenced by the methods listed under `references/rest/container/
 ### `MonitoringComponentConfig`
 
 - MonitoringComponentConfig is cluster monitoring component configuration.
-- Version: v1 (same fields in v1beta1)
+- Version: v1
+
+### `MonitoringComponentConfig` (v1beta1)
+
+- MonitoringComponentConfig is cluster monitoring component configuration.
+- Version: v1beta1
 
 ### `MonitoringConfig`
 
@@ -1121,12 +1126,18 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `enableComponents` | `array<string enum>` | Select components to collect metrics. An empty set would disable all monitoring. Values: `COMPONENT_UNSPECIFIED`, `SYSTEM_COMPONENTS`, `APISERVER`, `SCHEDULER`, `CONTROLLER_MANAGER`, `STORAGE`, `HPA`, `POD`, `DAEMONSET`, `DEPLOYMENT`, `STATEFULSET`, `CADVISOR`, `KUBELET`, `DCGM`, `JOBSET`. |
 
+### `MonitoringComponentConfig` (v1beta1) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `enableComponents` | `array<string enum>` | Select components to collect metrics. An empty set would disable all monitoring. Values: `COMPONENT_UNSPECIFIED`, `SYSTEM_COMPONENTS`, `WORKLOADS` (deprecated, see Notes), `APISERVER`, `SCHEDULER`, `CONTROLLER_MANAGER`, `STORAGE`, `HPA`, `POD`, `DAEMONSET`, `DEPLOYMENT`, `STATEFULSET`, `CADVISOR`, `KUBELET`, `DCGM`, `JOBSET`. |
+
 ### `MonitoringConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `advancedDatapathObservabilityConfig` | AdvancedDatapathObservabilityConfig | Configuration of Advanced Datapath Observability features. |
-| `componentConfig` | MonitoringComponentConfig | Monitoring components configuration |
+| `componentConfig` | MonitoringComponentConfig (definitions by version: [`MonitoringComponentConfig` (v1)](#monitoringcomponentconfig), [`MonitoringComponentConfig` (v1beta1)](#monitoringcomponentconfig-v1beta1)) | Monitoring components configuration |
 | `managedPrometheusConfig` | ManagedPrometheusConfig | Enable Google Cloud Managed Service for Prometheus in the cluster. |
 
 ### `NetworkConfig` fields
@@ -1933,7 +1944,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `channels` | `array<ReleaseChannelConfig>` (definition for this version: [`ReleaseChannelConfig` (v1)](#releasechannelconfig)) | List of release channel configurations. |
+| `channels` | `array<ReleaseChannelConfig>` (definition for this version: [`ReleaseChannelConfig` (v1)](./container-2.md#releasechannelconfig)) | List of release channel configurations. |
 | `defaultClusterVersion` | string | Version of Kubernetes the service deploys by default. |
 | `defaultImageType` | string | Default image type. |
 | `validImageTypes` | `array<string>` | List of valid image types. |

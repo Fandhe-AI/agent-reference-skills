@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://cloudtasks.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://cloudtasks.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `cloudtasks.api.queue.update`
 
@@ -309,6 +309,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The resource name of the queue. For example: `projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/queues/{queuesId}`. |
+| `readMask` | query | string (google-fieldmask) | no | Optional. Read mask is used for a more granular control over what the API returns. If the mask is not present all fields will be returned except \[Queue.stats\]. \[Queue.stats\] will be returned only if it was explicitly specified in the mask. Only in v2beta3, v2beta2 (not in v2). |
 
 ### `cloudtasks.projects.locations.queues.getIamPolicy` parameters
 
@@ -324,6 +325,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | `filter` can be used to specify a subset of queues. Any Queue field can be used as a filter and several operators as supported. For example: `<=, <, >=, >, !=, =, :`. The filter syntax is the same as described in Stackdriver's Advanced Logs Filters (https://cloud.google.com/logging/docs/view/advanced_filters). Sample filter "state: PAUSED". Note that using filters might cause fewer queues than the requested page_size to be returned. |
 | `pageSize` | query | integer (int32) | no | Requested page size. The maximum page size is 9800. If unspecified, the page size will be the maximum. Fewer queues than requested might be returned, even if more queues exist; use the next_page_token in the response to determine if more queues exist. In the REST JSON response the field is `nextPageToken` (`ListQueuesResponse`). |
 | `pageToken` | query | string | no | A token identifying the page of results to return. To request the first page results, page_token must be empty. To request the next page of results, page_token must be the value of next_page_token returned from the previous call to ListQueues method. It is an error to switch the value of the filter while iterating through pages. In the REST JSON response the field is `nextPageToken` (`ListQueuesResponse`); pass its value as `pageToken`. |
+| `readMask` | query | string (google-fieldmask) | no | Optional. Read mask is used for a more granular control over what the API returns. If the mask is not present all fields will be returned except \[Queue.stats\]. \[Queue.stats\] will be returned only if it was explicitly specified in the mask. Only in v2beta3, v2beta2 (not in v2). |
 
 ### `cloudtasks.projects.locations.queues.patch` parameters
 

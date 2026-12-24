@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://dataform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the Discovery document of that version under Source in Notes.
+Base URL: `https://dataform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the Discovery document of that version under Source in Notes.
 
 ### `dataform.projects.locations.folders.create`
 
@@ -805,6 +805,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The location in which to create the Folder. Must be in the format `projects/*/locations/*`. |
+| `folderId` | query | string | no | Deprecated: This field is not used. The resource name is generated automatically. The ID to use for the Folder, which will become the final component of the Folder's resource name. Only in v1beta1 (not in v1). |
 
 ### `dataform.projects.locations.folders.delete` parameters
 
@@ -1399,6 +1400,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The location in which to create the TeamFolder. Must be in the format `projects/*/locations/*`. |
+| `teamFolderId` | query | string | no | Deprecated: This field is not used. The resource name is generated automatically. The ID to use for the TeamFolder, which will become the final component of the TeamFolder's resource name. Only in v1beta1 (not in v1). |
 
 ### `dataform.projects.locations.teamFolders.delete` parameters
 

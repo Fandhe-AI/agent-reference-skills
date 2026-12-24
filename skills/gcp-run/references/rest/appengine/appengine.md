@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://appengine.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://appengine.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `appengine.apps.authorizedCertificates.create`
 
@@ -17,7 +17,7 @@ Base URL: `https://appengine.googleapis.com`. Methods are listed by `id`; the `V
 - `POST https://appengine.googleapis.com/v1/apps/{appsId}/authorizedCertificates`
 - Uploads the specified SSL certificate.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `AuthorizedCertificate`; Response: `AuthorizedCertificate`
+- Request: [`AuthorizedCertificate`](../../rest-schemas/appengine/appengine.md#authorizedcertificate) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: [`AuthorizedCertificate`](../../rest-schemas/appengine/appengine.md#authorizedcertificate) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `appengine.apps.authorizedCertificates.delete`
 
@@ -33,7 +33,7 @@ Base URL: `https://appengine.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://appengine.googleapis.com/v1/apps/{appsId}/authorizedCertificates/{authorizedCertificatesId}`
 - Gets the specified SSL certificate.
 - Scopes: `https://www.googleapis.com/auth/appengine.admin`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
-- Request: —; Response: `AuthorizedCertificate`
+- Request: —; Response: [`AuthorizedCertificate`](../../rest-schemas/appengine/appengine.md#authorizedcertificate) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `appengine.apps.authorizedCertificates.list`
 
@@ -41,7 +41,7 @@ Base URL: `https://appengine.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://appengine.googleapis.com/v1/apps/{appsId}/authorizedCertificates`
 - Lists all SSL certificates the user is authorized to administer.
 - Scopes: `https://www.googleapis.com/auth/appengine.admin`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
-- Request: —; Response: `ListAuthorizedCertificatesResponse`
+- Request: —; Response: [`ListAuthorizedCertificatesResponse`](../../rest-schemas/appengine/appengine.md#listauthorizedcertificatesresponse) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `appengine.apps.authorizedCertificates.patch`
 
@@ -49,7 +49,7 @@ Base URL: `https://appengine.googleapis.com`. Methods are listed by `id`; the `V
 - `PATCH https://appengine.googleapis.com/v1/apps/{appsId}/authorizedCertificates/{authorizedCertificatesId}`
 - Updates the specified SSL certificate. To renew a certificate and maintain its existing domain mappings, update certificate_data with a new certificate. The new certificate must be applicable to the same domains as the original certificate. The certificate display_name may also be updated.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `AuthorizedCertificate`; Response: `AuthorizedCertificate`
+- Request: [`AuthorizedCertificate`](../../rest-schemas/appengine/appengine.md#authorizedcertificate) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: [`AuthorizedCertificate`](../../rest-schemas/appengine/appengine.md#authorizedcertificate) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `appengine.apps.authorizedDomains.list`
 
@@ -337,7 +337,7 @@ Base URL: `https://appengine.googleapis.com`. Methods are listed by `id`; the `V
 - `POST https://appengine.googleapis.com/v1/projects/{projectsId}/locations/{locationsId}/applications/{applicationsId}/authorizedCertificates`
 - Uploads the specified SSL certificate.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `AuthorizedCertificate`; Response: `AuthorizedCertificate`
+- Request: [`AuthorizedCertificate`](../../rest-schemas/appengine/appengine.md#authorizedcertificate) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: [`AuthorizedCertificate`](../../rest-schemas/appengine/appengine.md#authorizedcertificate) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `appengine.projects.locations.applications.authorizedCertificates.delete`
 
@@ -353,7 +353,7 @@ Base URL: `https://appengine.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://appengine.googleapis.com/v1/projects/{projectsId}/locations/{locationsId}/applications/{applicationsId}/authorizedCertificates/{authorizedCertificatesId}`
 - Gets the specified SSL certificate.
 - Scopes: `https://www.googleapis.com/auth/appengine.admin`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
-- Request: —; Response: `AuthorizedCertificate`
+- Request: —; Response: [`AuthorizedCertificate`](../../rest-schemas/appengine/appengine.md#authorizedcertificate) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `appengine.projects.locations.applications.authorizedCertificates.list`
 
@@ -361,7 +361,7 @@ Base URL: `https://appengine.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://appengine.googleapis.com/v1/projects/{projectsId}/locations/{locationsId}/applications/{applicationsId}/authorizedCertificates`
 - Lists all SSL certificates the user is authorized to administer.
 - Scopes: `https://www.googleapis.com/auth/appengine.admin`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
-- Request: —; Response: `ListAuthorizedCertificatesResponse`
+- Request: —; Response: [`ListAuthorizedCertificatesResponse`](../../rest-schemas/appengine/appengine.md#listauthorizedcertificatesresponse) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `appengine.projects.locations.applications.authorizedCertificates.patch`
 
@@ -369,7 +369,7 @@ Base URL: `https://appengine.googleapis.com`. Methods are listed by `id`; the `V
 - `PATCH https://appengine.googleapis.com/v1/projects/{projectsId}/locations/{locationsId}/applications/{applicationsId}/authorizedCertificates/{authorizedCertificatesId}`
 - Updates the specified SSL certificate. To renew a certificate and maintain its existing domain mappings, update certificate_data with a new certificate. The new certificate must be applicable to the same domains as the original certificate. The certificate display_name may also be updated.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `AuthorizedCertificate`; Response: `AuthorizedCertificate`
+- Request: [`AuthorizedCertificate`](../../rest-schemas/appengine/appengine.md#authorizedcertificate) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: [`AuthorizedCertificate`](../../rest-schemas/appengine/appengine.md#authorizedcertificate) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `appengine.projects.locations.applications.authorizedDomains.list`
 
@@ -579,6 +579,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `appsId` | path | string | yes | Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. |
 | `overrideStrategy` | query | string enum | no | Whether the domain creation should override any existing mappings for this domain. By default, overrides are rejected. Values: `UNSPECIFIED_DOMAIN_OVERRIDE_STRATEGY`, `STRICT`, `OVERRIDE`. `UNSPECIFIED_DOMAIN_OVERRIDE_STRATEGY` defaults to `STRICT`. |
+| `noManagedCertificate` | query | boolean | no | Whether a managed certificate should be provided by App Engine. If true, a certificate ID must be manaually set in the DomainMapping resource to configure SSL for this domain. If false, a managed certificate will be provisioned and a certificate ID will be automatically populated. Only in v1alpha (not in v1, v1beta). |
 
 ### `appengine.apps.domainMappings.delete` parameters
 
@@ -609,6 +610,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `appsId` | path | string | yes | Part of `name`. Required. Name of the resource to update. Example: apps/myapp/domainMappings/example.com. |
 | `domainMappingsId` | path | string | yes | Part of `name`. See documentation of `appsId`. |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. Standard field mask for the set of fields to be updated. |
+| `noManagedCertificate` | query | boolean | no | Whether a managed certificate should be provided by App Engine. If true, a certificate ID must be manually set in the DomainMapping resource to configure SSL for this domain. If false, a managed certificate will be provisioned and a certificate ID will be automatically populated. Only applicable if ssl_settings.certificate_id is specified in the update mask. Only in v1alpha (not in v1, v1beta). |
 
 ### `appengine.apps.firewall.ingressRules.batchUpdate` parameters
 
@@ -727,6 +729,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `appsId` | path | string | yes | Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default. |
 | `servicesId` | path | string | yes | Part of `name`. See documentation of `appsId`. |
+| `includeExtraData` | query | string enum | no | Optional. Options to include extra data Values: `INCLUDE_EXTRA_DATA_UNSPECIFIED`, `INCLUDE_EXTRA_DATA_NONE`, `INCLUDE_GOOGLE_GENERATED_METADATA`. Only in v1beta (not in v1). |
 
 ### `appengine.apps.services.list` parameters
 
@@ -776,6 +779,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `servicesId` | path | string | yes | Part of `name`. See documentation of `appsId`. |
 | `versionsId` | path | string | yes | Part of `name`. See documentation of `appsId`. |
 | `view` | query | string enum | no | Controls the set of fields returned in the Get response. Values: `BASIC`, `FULL`. |
+| `includeExtraData` | query | string enum | no | Optional. Options to include extra data Values: `INCLUDE_EXTRA_DATA_UNSPECIFIED`, `INCLUDE_EXTRA_DATA_NONE`, `INCLUDE_GOOGLE_GENERATED_METADATA`. Only in v1beta (not in v1). |
 
 ### `appengine.apps.services.versions.instances.debug` parameters
 
@@ -899,6 +903,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `locationsId` | path | string | yes | Part of `parent`. See documentation of `projectsId`. |
 | `applicationsId` | path | string | yes | Part of `parent`. See documentation of `projectsId`. |
 | `overrideStrategy` | query | string enum | no | Whether the domain creation should override any existing mappings for this domain. By default, overrides are rejected. Values: `UNSPECIFIED_DOMAIN_OVERRIDE_STRATEGY`, `STRICT`, `OVERRIDE`. `UNSPECIFIED_DOMAIN_OVERRIDE_STRATEGY` defaults to `STRICT`. |
+| `noManagedCertificate` | query | boolean | no | Whether a managed certificate should be provided by App Engine. If true, a certificate ID must be manaually set in the DomainMapping resource to configure SSL for this domain. If false, a managed certificate will be provisioned and a certificate ID will be automatically populated. Only in v1alpha (not in v1, v1beta). |
 
 ### `appengine.projects.locations.applications.domainMappings.delete` parameters
 
@@ -937,6 +942,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `applicationsId` | path | string | yes | Part of `name`. See documentation of `projectsId`. |
 | `domainMappingsId` | path | string | yes | Part of `name`. See documentation of `projectsId`. |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. Standard field mask for the set of fields to be updated. |
+| `noManagedCertificate` | query | boolean | no | Whether a managed certificate should be provided by App Engine. If true, a certificate ID must be manually set in the DomainMapping resource to configure SSL for this domain. If false, a managed certificate will be provisioned and a certificate ID will be automatically populated. Only applicable if ssl_settings.certificate_id is specified in the update mask. Only in v1alpha (not in v1, v1beta). |
 
 ### `appengine.projects.locations.applications.patch` parameters
 

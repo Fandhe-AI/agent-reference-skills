@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `aiplatform.featureGroups.features.operations.wait`
 
@@ -1403,6 +1403,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `name` | path | string | yes | Required. The name of the interaction to retrieve. Format: interactions/{interaction} |
 | `lastEventId` | query | string | no | If set, resumes the interaction stream from the chunk after the event marked by the event id. Can only be used if `stream` is true. |
 | `stream` | query | boolean | no | If true, streams the interaction events as Server-Sent Events. |
+| `includeInput` | query | boolean | no | If true, includes the input in the response. Only in v1beta1 (not in v1). |
 
 ### `aiplatform.interactions.getStream` parameters
 
@@ -1411,6 +1412,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `name` | path | string | yes | Required. The name of the interaction to retrieve. Format: interactions/{interaction} |
 | `lastEventId` | query | string | no | If set, resumes the interaction stream from the chunk after the event marked by the event id. Can only be used if `stream` is true. |
 | `stream` | query | boolean | no | If true, streams the interaction events as Server-Sent Events. |
+| `includeInput` | query | boolean | no | If true, includes the input in the response. Only in v1beta1 (not in v1). |
 
 ### `aiplatform.learningSets.operations.cancel` parameters
 

@@ -11,10 +11,10 @@ Cloudflare の公開 API と Workers プロジェクトを 1 つの CLI で扱�
 
 ## 対象バージョン
 
-- CLI: `cf` 1.3.0 (npm latest。tag `cf@1.3.0` = commit `f1b4d09e2f154cf4b8a9a407091a123bffd1a0e4`)
+- CLI: `cf` 1.4.0 (npm latest、2026-12-23 公開、2026-12-24 確認。tag `cf@1.4.0` = commit `5daa0116490ebd7fa6b929a4d2b8ed26b94bfafd`)
 - 公式ドキュメント: `cloudflare/cloudflare-docs` の commit `06018372b584cb7aa48e217e2fcbb09363563e0d` (2026-12-16)、取得日 2026-12-23
 - 設定の型: `@cloudflare/config` 1.3.1 (CLI とは別の版。configuration explorer の表示と npm の型定義)
-- ドキュメントの pin は CLI 1.3.0 のリリースより前の最終更新で、CLI の版とは別に管理する
+- ドキュメントの pin は CLI 1.4.0 のリリースより前の最終更新で、CLI の版とは別に管理する。1.4.0 で変わった `cf migrate --force`・Git の作業ツリーの確認・`--dry-run` の出力は、リリースノートを出典に該当ページへ記載
 - `cf` の実行による動作確認はしていない (公式ドキュメントに基づく記述)
 
 ## 出典・ライセンス

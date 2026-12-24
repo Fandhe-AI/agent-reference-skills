@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute ssl-policies create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute ssl-policies create - create a new Compute Engine SSL policy
@@ -32,17 +34,25 @@ DESCRIPTION
     policies are used by Application Load Balancers and proxy Network Load
     Balancers.
 
+EXAMPLES
+    To create an SSL policy named my-ssl-policy with a CUSTOM profile, a
+    minimum TLS version of 1.2, and specific custom cipher suites, run:
+
+        $ gcloud compute ssl-policies create my-ssl-policy \
+            --profile=CUSTOM --min-tls-version=1.2 \
+            --custom-features=TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 \
+            --project=PROJECT_ID
+
 POSITIONAL ARGUMENTS
      SSL_POLICY
         Name of the SSL policy to create.
 
 FLAGS
      --custom-features=[CUSTOM_FEATURES,...]
-        A comma-separated list of custom features, required when the profile
-        being used is CUSTOM.
-
-        Using CUSTOM profile allows customization of the features that are part
-        of the SSL policy. This flag allows specifying those custom features.
+        Comma-separated list of custom SSL/TLS cryptographic features to enable
+        for the policy (for example,
+        TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384),
+        required when the profile being used is CUSTOM.
 
         The list of all supported custom features can be obtained using:
 
@@ -126,12 +136,6 @@ NOTES
         $ gcloud beta compute ssl-policies create
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud compute ssl-policies create SSL_POLICY_ID
-```
-
 ### gcloud beta compute ssl-policies create
 
 ```text
@@ -170,7 +174,7 @@ SYNOPSIS
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
 | `gcloud compute ssl-policies create` | `SSL_POLICY` | POSITIONAL ARGUMENTS | Name of the SSL policy to create. |
-| `gcloud compute ssl-policies create` | `--custom-features=[CUSTOM_FEATURES,...]` | FLAGS | A comma-separated list of custom features, required when the profile being used is CUSTOM. |
+| `gcloud compute ssl-policies create` | `--custom-features=[CUSTOM_FEATURES,...]` | FLAGS | Comma-separated list of custom SSL/TLS cryptographic features to enable for the policy (for example, TLS\_ECDHE\_ECDSA\_WITH\_AES\_256\_GCM\_SHA384,TLS\_ECDHE\_RSA\_WITH\_AES\_256\_GCM\_SHA384), required when the profile being used is CUSTOM. |
 | `gcloud compute ssl-policies create` | `--description=DESCRIPTION` | FLAGS | An optional, textual description for the SSL policy. |
 | `gcloud compute ssl-policies create` | `--min-tls-version=MIN_TLS_VERSION` | FLAGS | Minimum TLS version. Default: "1.0". |
 | `gcloud compute ssl-policies create` | `--post-quantum-key-exchange=POST_QUANTUM_KEY_EXCHANGE` | FLAGS | Whether to use post-quantum key exchange. |
@@ -180,10 +184,11 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Adapted from the official docs: the help of `gcloud compute ssl-policies create` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute ssl-policies create`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/ssl-policies/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

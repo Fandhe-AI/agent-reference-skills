@@ -97,8 +97,9 @@ Fandhe-AI/actions の reusable workflow を `@latest` で呼び出す wrapper）
   公式にコード例が無いスキーマ型について、Discovery document のフィールド型から生成した JSON を fence にしてよい。
   範囲は `### Shape of <Type>`（フィールドの型を値に見立てた形）と `### Example <Type> value`（型から機械的に決めた
   ダミー値入りの例）の 2 節だけで、各 fence の直前に `Generated from the Discovery schema (not in the official docs): ...` または
-  `Generated from the field types (not in the official docs): ...` の行を置く。値は型から決める（空文字列・`0`・`false`・
-  空の配列とオブジェクト・enum の先頭値・必須の文字列にはフィールド名由来の大文字のプレースホルダー）もので、
+  `Generated from the field types (not in the official docs): ...` の行を置く。値は型から決める（空文字列・`0`（説明が正の値だけを
+  許すときは `1`）・`false`・空の配列とオブジェクト・enum の先頭値（既存データを上書きする `WRITE_TRUNCATE` は飛ばし、
+  fence の直前の行に明記する）・必須の文字列にはフィールド名由来の大文字のプレースホルダー）もので、
   実在する値・資格情報・秘密は入れない。JSON の形を示すだけで、そのまま送る要求ではない（行の文言にも書く）。
   表の型の定義に無いフィールド・値は作らない。
   続く (2)〜(4) も公式例が無い場合に限り fence にしてよく、公式例がある場合は公式例を優先し、生成例は足さない。
@@ -122,7 +123,9 @@ Fandhe-AI/actions の reusable workflow を `@latest` で呼び出す wrapper）
   - この検査（`check.py`・`versions.json`・`exceptions.tsv`・`ci.yml` のこの検査の部分）を変える PR では、その PR 自身の結果を
     指摘しない根拠にしない
 - **言語規約（P1）**: description・エージェント定義は日本語、リファレンス本文は
-  出典公式ドキュメントの言語（通常は英語。fandhe-frontend / fandhe-backend は日本語）
+  出典公式ドキュメントの言語（通常は英語。fandhe-frontend / fandhe-backend は日本語）。
+  `supabase` は例外で、公式は英語だが本文は日本語（一部に英語のページもある）。個別のページだけを翻訳し直さない
+  （根拠は `docs/skill-conventions/renames-and-language.md`）
 - **キーワード衝突の棲み分け（P1）**: 同名 API を持つスキル間（ark-ui / chakra-ui /
   fandhe-frontend、`android-*` / `apple-*` / `windows-*`、`openai-*` / `anthropic-*` 等）の
   棲み分け設計（description 先頭 disambiguator・`## Notes` の距離線・README レベル

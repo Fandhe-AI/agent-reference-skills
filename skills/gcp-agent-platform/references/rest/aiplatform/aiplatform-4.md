@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `aiplatform.projects.locations.dataLabelingJobs.operations.wait`
 
@@ -1686,7 +1686,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `parent` | path | string | yes | Required. The resource name of the Location from which to list the Endpoints. Format: `projects/{project}/locations/{location}` |
 | `filter` | query | string | no | Optional. An expression for filtering the results of the request. For field names both snake_case and camelCase are supported. \* `endpoint` supports `=` and `!=`. `endpoint` represents the Endpoint ID, i.e. the last segment of the Endpoint's resource name. \* `display_name` supports `=` and `!=`. \* `labels` supports general map functions that is: \* `labels.key=value` - key:value equality \* `labels.key:*` or `labels:key` - key existence \* A key including a space must be quoted. `labels."a key"`. \* `base_model_name` only supports `=`. Some examples: \* `endpoint=1` \* `displayName="myDisplayName"` \* `labels.myKey="myValue"` \* `baseModelName="text-bison"` |
 | `gdcZone` | query | string | no | Optional. Configures the Google Distributed Cloud (GDC) environment for online prediction. Only set this field when the Endpoint is to be deployed in a GDC environment. |
-| `orderBy` | query | string | no | A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: \* `display_name` \* `create_time` \* `update_time` Example: `display_name, create_time desc`. |
+| `orderBy` | query | string | no | A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: \* `display_name` \* `create_time` \* `update_time` Example: `display_name, create_time desc`. Only in v1 (not in v1beta1). |
 | `pageSize` | query | integer (int32) | no | Optional. The standard list page size. |
 | `pageToken` | query | string | no | Optional. The standard list page token. Typically obtained via ListEndpointsResponse.next_page_token of the previous EndpointService.ListEndpoints call. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1ListEndpointsResponse`); pass its value as `pageToken`. |
 | `readMask` | query | string (google-fieldmask) | no | Optional. Mask specifying which fields to read. |
@@ -1897,6 +1897,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The name of the EvaluationItem resource to be deleted. Format: `projects/{project}/locations/{location}/evaluationItems/{evaluation_item}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/evaluationItems/{evaluationItemsId}`. |
+| `force` | query | boolean | no | Optional. If set to true, all revisions of this EvaluationItem are deleted too. Otherwise the request fails with FAILED_PRECONDITION if the EvaluationItem has revisions. Even with force, fails with FAILED_PRECONDITION if any revision is referenced by an EvaluationSetRevision. Only in v1beta1 (not in v1). |
 
 ## Notes
 

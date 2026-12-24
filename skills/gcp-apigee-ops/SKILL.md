@@ -137,7 +137,7 @@ skills/gcp-apigee-ops/
 ## 鮮度・ライセンス・既知の制約
 
 - 取得日: 2026-12-23（hybrid 1.17.8 追従などで変更したページ。各ページの `Source:` 行が正）、他の手書きガイドは 2026-11-30（`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いページは取得日で pin。hybrid は v1.17 の URL）、2026-11-14（IAM roles-permissions の `apigeeconnect`）
-- gcloud 593.0.0 と Discovery document（`google-api-python-client` v2.202.0、commit `ff24987`）は `gcp-apigee` 側で使用。本スキルに gcloud・REST の生成ページは無い
+- gcloud・REST（Discovery document）の機械生成ページは `gcp-apigee` 側に収録し、本スキルには無い。gcloud の版はページごとに異なる。gcloud の版と Discovery document のタグは、`gcp-apigee` の各ページの Notes で確認する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/iam/` は機械生成。他の 16 カテゴリは公式ガイド由来の手書き
 - 公式ページ間の記述の食い違い（`apigeectl` の非推奨時期、Classic UI の終了日と取得日の前後関係）は本文を原文どおりに残し、各ページの `## Notes` に `Source inconsistency:` として記している

@@ -628,7 +628,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `blueGreenInfo` | BlueGreenInfo | Information of a blue-green upgrade. |
+| `blueGreenInfo` | BlueGreenInfo (definitions by version: [`BlueGreenInfo` (v1)](./container-1.md#bluegreeninfo), [`BlueGreenInfo` (v1beta1)](./container-1.md#bluegreeninfo-v1beta1)) | Information of a blue-green upgrade. |
 
 ### `UpdateMasterRequest` fields
 
