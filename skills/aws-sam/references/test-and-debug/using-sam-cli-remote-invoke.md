@@ -962,7 +962,7 @@ Sending message to SQS queue MySqsQueue
 
 First, we use `sam list resources` to obtain our physical ID:
 
-Adapted (not in the official docs): the account ID in the output is replaced with the placeholder `111122223333`; the source Markdown twin wraps 2 placeholder values in this code in double curly braces (`{{...}}`); the braces are removed and the values other than the account ID are kept.
+Adapted (not in the official docs): the account ID in the output is replaced with the placeholder `111122223333`; the source Markdown twin wraps 2 placeholder values in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
 
 ```
 $ sam list resources --stack-name state-machine-example --output json
