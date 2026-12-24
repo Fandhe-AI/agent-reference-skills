@@ -4406,7 +4406,7 @@ def _update_nofield_fix(body, full):
             if len(_pos) >= 2:
                 i = j + 1
                 continue
-            if flags and all(f in _UPD_LOCATORS or f in _NOT_UPDATE_FIELD or _is_fallback_flag(body, f) for f in flags):
+            if (flags or _names_org(full + cmd)) and all(f in _UPD_LOCATORS or f in _NOT_UPDATE_FIELD or _is_fallback_flag(body, f) for f in flags):
                 u, _uc = _update_pick(t, body)
                 if u:
                     lines[j] = lines[j].rstrip() + ' ' + u
@@ -4990,7 +4990,7 @@ def iam_note(path, check=False):
     pf = sorted({x[10:] for x in kinds if x.startswith('preflight:')})
     if pf:
         note += ('- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the '
-                 + ' / '.join(f'`{x}`' for x in pf) + (' examples here use `--project=PROJECT_ID` (' + ('except those that give an organization or a folder by its full name; ' if 'pforgname' in kinds else 'and ') + 'placeholders for resource IDs), for checking a resource before '
+                 + ' / '.join(f'`{x}`' for x in pf) + (' examples here use `--project=PROJECT_ID` (' + ('except those that give an organization or a folder by its full name; ' if 'pforgname' in kinds else '') + 'and placeholders for resource IDs), for checking a resource before '
                                                          if 'pfproj' in kinds else ' examples here use placeholders for resource IDs, for checking a resource before ')
                  + 'a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for '
                  'that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.'
