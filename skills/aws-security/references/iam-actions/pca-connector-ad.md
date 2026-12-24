@@ -8,6 +8,78 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `pca-connector-ad:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `pca-connector-ad` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/privateca/latest/userguide/connector-for-ad-getting-started-prerequisites.html (lines 69-135 of its Markdown twin https://docs.aws.amazon.com/privateca/latest/userguide/connector-for-ad-getting-started-prerequisites.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": "pca-connector-ad:*",
+            "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "acm-pca:DescribeCertificateAuthority",
+                "acm-pca:GetCertificate",
+                "acm-pca:GetCertificateAuthorityCertificate",
+                "acm-pca:ListCertificateAuthorities",
+                "acm-pca:ListTags",
+                "acm-pca:PutPolicy"                
+            ],
+            "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": "acm-pca:IssueCertificate",
+            "Resource": "*",
+            "Condition": {
+                "ArnLike": {
+                    "acm-pca:TemplateArn": "arn:aws:acm-pca:::template/BlankEndEntityCertificate_APIPassthrough/V*"
+                },
+                "ForAnyValue:StringEquals": {
+                    "aws:CalledVia": "pca-connector-ad.amazonaws.com"
+                }
+            }
+        },
+        {
+            "Effect": "Allow",
+            "Action": [ 
+                "ds:AuthorizeApplication",
+                "ds:DescribeDirectories",
+                "ds:ListTagsForResource",
+                "ds:UnauthorizeApplication",
+                "ds:UpdateAuthorizedApplication"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "ec2:CreateVpcEndpoint",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeVpcs",
+                "ec2:DeleteVpcEndpoints"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "ec2:DescribeTags",
+                "ec2:DeleteTags",
+                "ec2:CreateTags"
+            ],
+            "Resource": "arn:*:ec2:*:*:vpc-endpoint/*"
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -89,7 +161,8 @@ Use `pca-connector-ad:<Action>` in the `Action` element of an IAM policy. The ta
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_pca-connector-ad.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `pca-connector-ad:`.
+- Source: https://docs.aws.amazon.com/privateca/latest/userguide/connector-for-ad-getting-started-prerequisites.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/privateca/latest/userguide/connector-for-ad-getting-started-prerequisites.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
+- Caution about the policy example above (https://docs.aws.amazon.com/privateca/latest/userguide/connector-for-ad-getting-started-prerequisites.html): it allows `pca-connector-ad:*` on `*`, that is, every action of the service on every resource. List only the actions you need and, for actions that support resource types (see the actions table), narrow `Resource`. Its last statement limits `ec2:DescribeTags` to VPC endpoint ARNs, but the Service Authorization Reference lists no resource type for that action. Whether this statement allows `ec2:DescribeTags` has not been verified.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related
