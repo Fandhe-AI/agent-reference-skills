@@ -2755,10 +2755,32 @@ REPLACED_UNMATCHED_PAGES = {f[0] for f in STALE_TWIN_FIXES}  # 変換の Note �
 
 # 部分更新: --write <file>（"<group>/<file>.md" を 1 行ずつ）のページだけを書く（README は書かない）。
 # 入力は全ページを読んでリンク解決に使い、SQL_FIXES は書くページにだけ当てる。
-# --existing <references dir> があれば、書かないページへのリンクは実在する見出しだけをローカルに残す
-WRITE = (set(open(args[args.index('--write') + 1], encoding='utf-8').read().split())
-         if '--write' in args else None)
-EXISTING = args[args.index('--existing') + 1] if '--existing' in args else None
+# --existing <references dir>（--write では必須）: 書かないページへのリンクは実在する見出しだけをローカルに残し、
+# 既存ページのフェンス名に合わせる（全ページの生成でも有効）
+def option_value(name):
+    """オプションの値。無ければ None、値が欠けていれば使い方を示して終了する。"""
+    if name not in args:
+        return None
+    i = args.index(name) + 1
+    if i >= len(args) or not args[i] or args[i].startswith('--'):
+        sys.exit(f'{name} の値がありません\n\n{__doc__}')
+    return args[i]
+
+
+def read_names(fp):
+    if not os.path.isfile(fp):
+        sys.exit(f'--write のファイルがありません: {fp}')
+    with open(fp, encoding='utf-8') as f:
+        return set(f.read().split())
+
+
+_write_list = option_value('--write')
+WRITE = read_names(_write_list) if _write_list else None
+EXISTING = option_value('--existing')
+if WRITE is not None and EXISTING is None:
+    sys.exit('--write には --existing <references dir> が必要です（無いと、書かないページへのリンクがすべて公式 URL になる）')
+if EXISTING is not None and not os.path.isdir(EXISTING):
+    sys.exit(f'--existing のディレクトリがありません: {EXISTING}')
 
 
 def existing_text(group, fname):
@@ -3466,6 +3488,11 @@ def main():
             return '](' + BASE + pp + ')'
         return loc_re.sub(rep, text)
 
+    if WRITE is not None:
+        unknown = sorted(WRITE - {f'{bb["group"]}/{fn}' for bb in built.values() for fn, _ in bb['files']})
+        if unknown:
+            sys.exit('--write に、入力から生成されないページがあります: ' + ', '.join(unknown))
+
     for path, b in built.items():
         d = os.path.join(OUT, 'references', b['group'])
         os.makedirs(d, exist_ok=True)
@@ -3478,19 +3505,25 @@ def main():
             segs = re.split(r'(^\s*(?:`{3,}|~{3,})[^\n]*\n.*?^\s*(?:`{3,}|~{3,})\s*$)', text, flags=re.S | re.M)
             rev = {}
             text = ''.join(s if k % 2 else relink(s, path, fname, rev) for k, s in enumerate(segs))
-            if WRITE is not None:
-                old_page = existing_text(b['group'], fname)
-                # 既存ページの fence 名を保つ（SQL_FIXES の old も既存の名前で書かれている）
+            old_page = existing_text(b['group'], fname)
+
+            def normalize(s):
+                # 既存ページの fence 名を保つ
                 if old_page is not None and '```googlesql' not in old_page:
-                    text = re.sub(r'^([ \t]*`{3,})googlesql$', r'\1sql', text, flags=re.M)
+                    s = re.sub(r'^([ \t]*`{3,})googlesql$', r'\1sql', s, flags=re.M)
                 # twin はコード表記の中に <var> を残す
                 # 左から順にバッククォートを対にする（隣のコード表記との間の </var> は消さない）
-                text = re.sub(r'`[^`\n]*`', lambda m: re.sub(r'</?var>', '', m.group(0)), text)
+                return re.sub(r'`[^`\n]*`', lambda m: re.sub(r'</?var>', '', m.group(0)), s)
+            if EXISTING is not None:  # 全ページの生成でも、--existing を付ければ部分更新と同じ表記になる
+                text = normalize(text)
             fixnotes = []
             edited = f'{b["group"]}/{fname}' in STD_PREFIX_PAGES  # 公式の本文・コードを書き換えたページ
             for fp, old, new, note in SQL_FIXES:
                 if fp == f'{b["group"]}/{fname}':
                     if old is not None:  # None は Notes の追記のみ
+                        # 本文を正規化したときは、正規化の前の表記で書かれた項目も同じ正規化で照合する
+                        if EXISTING is not None and text.count(old) != 1:
+                            old, new = normalize(old), normalize(new)
                         assert text.count(old) == 1, (fp, old)
                         text = text.replace(old, new)
                         edited = True
@@ -3520,14 +3553,15 @@ def main():
                              f'page of the same reference ({BORROW[path][0]}).')
             notes += fixnotes
             if f'{b["group"]}/{fname}' in REPLACED_UNMATCHED_PAGES:  # 差し替えたブロックは「twin のまま」ではない
-                notes[1] = notes[1].replace('has no matching block on the rendered page and is kept as in the twin',
-                                            'is replaced as described in the Notes below')
+                kept = 'has no matching block on the rendered page and is kept as in the twin'
+                assert notes[1].count(kept) == 1, (fname, notes[1])  # 文言が変わったら誤った注記を残さず止める
+                notes[1] = notes[1].replace(kept, 'is replaced as described in the Notes below')
             if ld:
                 notes.append(f'- `{ld}` is disabled for this file because a verbatim string in the official text '
                              'is a false positive for that rule.')
             rel = ['- [Index of this directory](./README.md)']
             for j, (fn2, _) in enumerate(b['files'], 1):
-                if j != i and is_present(b['group'], fn2):
+                if j != i and is_linkable(b['group'], fn2, ''):
                     rel.append(f'- [{b["title"]} (part {j} of {n})](./{fn2})')
             out = (f'---\nsource: {BASE}{path}\n---\n\n{lint}# {h1}\n\n## Signature / Usage\n\n{text}\n\n'
                    f'## Notes\n\n' + '\n'.join(notes) + '\n\n## Related\n\n' + '\n'.join(rel) + '\n')

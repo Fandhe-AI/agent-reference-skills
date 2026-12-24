@@ -53,6 +53,7 @@ gcloud compute routers nats create nat1 --router=my-router \
 
 - Limits and specifications: NAT64 limitations: only IPv6-only Compute Engine VMs of all second-generation or earlier series and the M3 series; IPv4 Private Service Connect endpoints in the same VPC network as the gateway are not reachable through NAT64. NAT64 destinations must be in `64:ff9b::/96` (DNS64 can synthesize).
 - Each gateway belongs to one VPC network, region and Cloud Router (control plane only; no BGP dependence); outbound connections and their responses only, no unsolicited inbound requests.
+- For NAT44, forwarded packets from VMs with IP forwarding enabled are translated only when a source-based NAT rule (Preview) matches the forwarded source IP addresses. Source-based and destination-based rules aren't supported on gateways configured for NAT64; see nat-rules-overview.md.
 - NAT64 does not use IPv4 or IPv6 policy-based routes; it is performed even if the packet matches an IPv6 policy-based route. If the embedded IPv4 destination matches an internet route, NAT64 is not performed (use NAT64 in Public NAT).
 - Firewall: Cloud NGFW rules apply to VM NICs, not gateways; egress rules are evaluated before NAT, ingress after. No NAT-specific rules are needed.
 - Subnet range options: IPv4 primary and secondary ranges of all subnets in the region, or a custom subnet list; IPv6 internal and external ranges of all subnets in the region, or a custom subnet list.
@@ -61,7 +62,7 @@ gcloud compute routers nats create nat1 --router=my-router \
 - Neither the source page nor the gcloud help has a Private NAT-specific example; the snippet is the generic gateway create example from https://docs.cloud.google.com/sdk/gcloud/reference/compute/routers/nats/create (gcloud 593.0.0 help). Private NAT setup is at https://docs.cloud.google.com/nat/docs/set-up-private-nat. The full flag list is in the `gcp-compute` skill.
 - Changing a gateway or its rules can break existing connections; try it on a disposable gateway first.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/compute/routers/nats/create (gcloud 593.0.0 help EXAMPLES).
-- Source: https://docs.cloud.google.com/nat/docs/private-nat (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/nat/docs/private-nat (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -14,7 +14,7 @@ Your Cloud Run function runs on an OS with add-on packages, language support, an
 gcloud run deploy FUNCTION \
     --source . \
     --function FUNCTION_ENTRYPOINT \
-    --base-image nodejs24
+    --base-image nodejs26
 ```
 
 ### Custom build step
@@ -70,7 +70,7 @@ Declare `"type": "module"` in `package.json`, then use `import` / `export`. Frag
 
 | Runtime | Runtime ID | Stacks | Deprecation | Decommission |
 | --- | --- | --- | --- | --- |
-| Node.js 26 (Preview) | `nodejs26` | google-24 (default), google-24-full | | |
+| Node.js 26 | `nodejs26` | google-24 (default), google-24-full | 2029-04-30 | 2029-10-31 |
 | Node.js 24 | `nodejs24` | google-24 (default), google-24-full | 2028-04-30 | 2028-10-31 |
 | Node.js 22 | `nodejs22` | google-22 (default), google-22-full | 2027-04-30 | 2027-10-31 |
 | Node.js 20 | `nodejs20` | google-22 (default), google-22-full | 2026-04-30 | 2026-10-30 |
@@ -89,10 +89,10 @@ Declare `"type": "module"` in `package.json`, then use `import` / `export`. Frag
 - Failure to signal termination properly may make the function terminate early or run until its timeout.
 - Node.js HTTP functions get Express-compatible `request` / `response` objects. Cloud Run functions always reads the request body, so HTTP requests are fully read before your code runs; nested Express middleware that expects an unread body might not behave as expected.
 - ES modules need Node 14+; more in https://github.com/GoogleCloudPlatform/functions-framework-nodejs/tree/main/docs/esm.
-- Runtimes past their decommission date (before 2026-11-15, e.g. `nodejs20` and older) cannot be used to create or update workloads; use `nodejs24`.
+- Runtimes past their decommission date (as of 2026-12-24, `nodejs20` and older) cannot be used to create or update workloads; use a later GA runtime such as `nodejs26` (GA since November 23, 2026) or `nodejs24`.
 - Source inconsistency: the source's `nodejs12` base image link points to the `nodejs14` image.
 - The source also shows Console steps for selecting the runtime (Write a function > Runtime list).
-- Source: https://docs.cloud.google.com/run/docs/runtimes/nodejs (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/run/docs/runtimes/nodejs (retrieved 2026-11-15, runtime table and deploy command 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/run/docs/local-dev-functions (retrieved 2026-11-15; Functions Framework `--signature-type` default)
 
 ## Related

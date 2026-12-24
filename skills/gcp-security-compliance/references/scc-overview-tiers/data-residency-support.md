@@ -63,7 +63,10 @@ gcloud scc muteconfigs list --organization=123 --location=eu
 - Google SecOps: data residency is always enabled and can't be disabled; by default controls are enforced at rest only; contact your account representative for in-use and in-transit enforcement. Google SecOps data locations are at https://cloud.google.com/terms/secops/data-residency.
 - You can create or view data in only one location at a time (listing findings in `us` doesn't show findings in `eu`). Security Command Center chooses a location for findings it creates. The gcloud `--location` flag defaults to `global` and a mute-config call without it is routed to the V1 API (per the gcloud help).
 - Project-level activation doesn't support data residency. Related setup: https://docs.cloud.google.com/security-command-center/docs/regional-endpoints.
-- Source: https://docs.cloud.google.com/security-command-center/docs/data-residency-support (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- The Gemini platform (Gemini Enterprise Agent Platform) Security page is GA in the US jurisdictional console since December 17, 2026, and isn't available in the other jurisdictional consoles. Security Command Center must first be activated for the organization in the US jurisdictional console.
+- Source: https://docs.cloud.google.com/gemini/platform/govern/view-security-findings (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/security-command-center/docs/release-notes (December 17, 2026 entry; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/security-command-center/docs/data-residency-support (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/scc/muteconfigs/list (gcloud 593.0.0 help).
 
 ## Related

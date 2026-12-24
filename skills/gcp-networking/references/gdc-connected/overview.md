@@ -45,7 +45,7 @@ gcloud edge-cloud container zones list
 - When to use Distributed Cloud connected: Designed for scenarios in which conventional Google Cloud deployments might not be sufficient:
 - Distance: this page covers Distributed Cloud connected (`gcloud edge-cloud ...`) from the networking side. GKE itself (clusters, node pools, Fleet, Gateway / Ingress) is in the `gcp-gke` skill.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/edge-cloud/container/zones/list (gcloud 593.0.0 help); the source page has no code block.
-- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/overview (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

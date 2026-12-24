@@ -56,6 +56,7 @@ Requests generally take 2 to 3 weeks and need manual review and approval by Goog
 | Agent identities | 1,000 | Count of agent identities configured in ingress and egress rules. |
 | Deleted identities (Preview) | 500 | Deleted identities configured in the access policy. |
 | Workload Identity Federation for GKE (Preview) | 1,000 | Maximum principals across ingress and egress rules. |
+| Service agent principal sets | 1,000 | Maximum sets across ingress and egress rules. |
 | VPC networks | 500 | VPC networks referenced in enforced mode, dry-run mode, and ingress rules. |
 | Total character length of all rule titles | 240,000 | Combined length of all ingress and egress rule titles, whitespace included. Rules without a title do not count. |
 
@@ -74,7 +75,7 @@ Requests generally take 2 to 3 weeks and need manual review and approval by Goog
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/vpc-service-controls/quotas (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/vpc-service-controls/quotas (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/policies/create (gcloud 593.0.0 help).
 - Attribute counting: each entry in the listed fields counts. Two identities in `egressFrom.identities` count as two. A project mentioned in two rules counts as two. The enforced and dry-run configurations are counted separately (3,500 enforced and 3,000 dry-run attributes are within the limit).
 - The scoped-policy console quota page shows usage for service perimeters, protected resources, access levels, and total ingress and egress attributes.

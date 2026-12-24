@@ -97,7 +97,7 @@ The scores are also available on **Settings** > **Attack Path simulation** tab >
 
 ## Notes
 
-- Tier: Premium and Enterprise (Deprecated) service tiers, organization-level activation required. The Enterprise service tier shuts down on May 21, 2027; an organization using it moves automatically to Premium on or after May 21, 2027. Multicloud (AWS, Azure) risk assessments are Enterprise (Deprecated) only. External exposure findings are Preview.
+- Tier: Premium and Enterprise (Deprecated) service tiers, organization-level activation required. The Enterprise service tier shuts down on May 21, 2027; an organization using it moves automatically to Premium on or after May 21, 2027. Multicloud (AWS, Azure) risk assessments are Enterprise (Deprecated) only. External Exposure is generally available since December 10, 2026.
 - A high attack exposure score does not mean an attack is in progress; watch `THREAT` class findings from Event Threat Detection and Container Threat Detection for actual attacks. A score of `0` does not mean no risk (internal actors, zero-day vulnerabilities and third-party infrastructure are not modeled).
 - Simulations always start from the public internet and use a virtual external, persistent, skilled attacker. They are read-only (agentless, API read access) and do not touch the live environment.
 - Score calculation: priority value of the exposed high-value resources, number of possible paths, percentage of simulations in which the attacker reaches the resource, and (findings only) the number of high-value resources exposed. Resource score is roughly percentage of successful attacks multiplied by priority value; finding score uses the same calculation multiplied by the number of high-value resources the finding exposes.
@@ -109,6 +109,7 @@ The scores are also available on **Settings** > **Attack Path simulation** tab >
 - Sensitive Data Protection prioritization: `MEDIUM` / `HIGH` sensitivity maps by default to the same priority value; resources with only low-sensitivity data are not designated high value (use a duplicate configuration with `LOW` for that).
 - CVE data considered: attack vector, attack complexity, exploitation activity (Mandiant assessments); a vulnerability with no known exploitation activity is not considered.
 - Container nodes for ReplicaSet, Deployment, Job, CronJob and DaemonSet controllers can represent multiple instances. Lines show potential accessibility, not a relationship defined in Google Cloud; upstream nodes have `AND` or `OR` relationships.
+- Source: https://docs.cloud.google.com/security-command-center/docs/release-notes (December 10, 2026 entry; retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/security-command-center/docs/attack-exposure-learn (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

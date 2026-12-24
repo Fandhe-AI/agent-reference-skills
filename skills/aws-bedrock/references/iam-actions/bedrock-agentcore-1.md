@@ -8,6 +8,21 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `bedrock-agentcore` from the Service Authorization Reference. This prefix is split into 2 pages; each page continues the tables of the previous one.
 
+Snippet taken from https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-rules-propagation.html (lines 38-47 of its Markdown twin https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-rules-propagation.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": "bedrock-agentcore:GetConfigurationBundleVersion",
+            "Resource": "arn:aws:bedrock-agentcore:us-west-2:123456789012:configuration-bundle/*"
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -357,16 +372,11 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `bedrock-agentcore:InferenceTargetConfigurationType` | Filters access by the inference target configuration type of a gateway target | String |
 | `bedrock-agentcore:KmsKeyArn` | Filters access by KMS Key arn provided | String |
 | `bedrock-agentcore:McpTargetConfigurationType` | Filters access by the MCP target configuration type of a gateway target | String |
-| `bedrock-agentcore:PolicyEngineArn` | Filters access by the policyEngineConfiguration.arn attribute of a Gateway | String |
-| `bedrock-agentcore:PolicyEngineMode` | Filters access by the policyEngineConfiguration.mode attribute of a Gateway | String |
-| `bedrock-agentcore:PrivateEndpointType` | Filters access by the private endpoint type of a gateway target | String |
-| `bedrock-agentcore:ProtocolType` | Filters access by the protocolType attribute of a Gateway | String |
-| `bedrock-agentcore:ResourceConfigurationIdentifier` | Filters access by the resource configuration identifier of a gateway target private endpoint | String |
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: the IAM page of the service's own guide linked from the Service Authorization Reference could not be retrieved as a Markdown twin, and none of the 655 pages of the IAM User Guide searched (Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `bedrock-agentcore:`.
+- Source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-rules-propagation.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-rules-propagation.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - API operations without an entry: the "API operations defined by" section of the reference has 254 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 - Other parts of this prefix: [bedrock-agentcore-2.md](bedrock-agentcore-2.md).
