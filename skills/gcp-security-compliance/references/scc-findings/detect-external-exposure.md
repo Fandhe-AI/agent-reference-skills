@@ -37,7 +37,7 @@ curl --request PATCH \
   --compressed
 ```
 
-For a folder or an organization, replace `projects/PROJECT_ID` with `folders/FOLDER_ID` or `organizations/ORGANIZATION_ID` in both the request URL and the JSON data. In the console, use the **Service Enablement** page (Enable, Disable or Inherit).
+For a folder or an organization, replace `projects/PROJECT_ID` with `folders/FOLDER_ID` or `organizations/ORGANIZATION_ID` in both the request URL and the JSON data; this applies to all PATCH examples on this page. In the console, use the **Service Enablement** page (Enable, Disable or Inherit).
 
 ### Grant the service agent role (organization level)
 
@@ -159,7 +159,7 @@ All other External Exposure detections are enabled by default and don't appear o
 | Validated exploitability | A confirmed issue (remote code execution, weak credentials, arbitrary data reads, unauthenticated management interfaces) gives the finding the severity of that risk |
 | Exposed port or service | Otherwise severity follows the port, protocol and HTTP response; administrative, database or unencrypted ports are higher than standard HTTPS ports. Endpoints that return only HTTP redirects don't generate findings |
 | Resource type | Direct exposure of compute instances or databases has a higher baseline than traffic through managed proxy layers such as Cloud Load Balancing |
-| Google Cloud protections | An active Cloud Armor security policy lowers the severity; IAM or IAP authentication downgrades or suppresses unauthenticated exposure findings |
+| Google Cloud protections | An active Cloud Armor security policy lowers the severity; IAM or IAP authentication on serverless or load-balanced endpoints downgrades or suppresses unauthenticated exposure findings |
 
 ### Scan metrics
 
@@ -176,7 +176,7 @@ All other External Exposure detections are enabled by default and don't appear o
 | Item | Detail |
 | --- | --- |
 | Supported resources | Compute Engine instances (IPv4 and IPv6), GKE Services and Ingress controllers, external Cloud Load Balancing resources (backend services, Cloud Storage backend buckets, serverless network endpoint groups), databases including Cloud SQL and AlloyDB for PostgreSQL, Managed Service for Apache Spark clusters, Cloud Run services, Agent Platform Workbench instances, exposed AI and MCP endpoints |
-| Excluded projects | System projects that Google generates, such as projects under the `system-gsuite` folder |
+| Excluded projects | System projects that Google generates, such as projects under the `system-gsuite` folder. They aren't counted in Successful projects or Projects excluded, and don't generate `SCC_ERROR` findings |
 | Scan interval | Initial and recurring scans, and scans after a configuration change, can take up to 24 hours |
 | Administrative and shell ports | 22, 23, 3389 |
 | Web and HTTP(S) ports | 80, 443, 8000, 8080, 8081, 8082, 8443, 8800, 9000, 9080, 9180, 9443 |
@@ -188,10 +188,11 @@ All other External Exposure detections are enabled by default and don't appear o
 
 ## Notes
 
+- The reminder to use only scopes that you administer is added here; it isn't a sentence from the source, which asks you to get the roles above from your administrator.
 - Active vulnerability detectors, such as remote code execution checks, "send small, safe, and vetted payloads that are developed by Google"; the source recommends keeping them enabled.
 - Active HTTP requests from the service use the user agent `TsunamiSecurityScanner`. The service has no static source IP ranges, so don't use IP address allowlists to identify or filter its traffic, and keep authentication and access controls enforced.
 - HTTP 401 or 403 responses to the scanner are expected when IAM, IAP or Cloud Armor protects an endpoint.
-- With an organization-level activation, attack path simulations use supported External Exposure findings and assign attack exposure scores ([attack-exposure-supported-features.md](../scc-attack-exposure/attack-exposure-supported-features.md)).
+- With an organization-level activation, attack path simulations use supported External Exposure findings, and assign an attack exposure score when a confirmed exposure connects to a potential lateral movement path toward your high-value resources ([attack-exposure-supported-features.md](../scc-attack-exposure/attack-exposure-supported-features.md)).
 - The findings page has an **External Exposure** view, and the dashboard is at **Risk overview** > **External Exposure**. The dashboard shows active findings across all time, so set the findings page time range to **All time** when you compare counts.
 - `--data` in the PATCH examples changes the service settings of the scope in the URL. The source lists no command to read the settings first; `gcloud scc manage services describe` accepts `external-exposure` ([scc-manage-services-describe.md](../gcloud/scc/scc-manage-services-describe.md)).
 - The commands that grant the user roles, the console steps and the sample log entry are omitted here.
