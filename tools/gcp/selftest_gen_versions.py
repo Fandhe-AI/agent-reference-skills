@@ -1,5 +1,5 @@
 """gen_machine.py の自己テスト: 版ごとの差（enum の値だけの差・片方の版だけの引数）がページから落ちないか。
-v1 と v1beta1 の小さな Discovery を作って生成し、出力を確かめる。書き込みは一時ディレクトリだけ。
+v1・v1beta1・v1alpha1 の小さな Discovery を作って生成し、出力を確かめる。書き込みは一時ディレクトリだけ。
 使い方: python3 -I selftest_gen_versions.py <復元した data ディレクトリ> [--gen <gen_machine.py のあるディレクトリ>]
 data は README の手順で復元したもの（生成器が読み込み時に `data/discovery/notebooks.v1.json` や `data/cmds.txt` などの実物を参照するため。読むだけで変えない）。
 --gen に直す前の生成器を渡すと、失敗することを確かめられる。
@@ -28,7 +28,11 @@ def doc(ver, color, tags, params):
 
 
 def main():
-    tmp = tempfile.mkdtemp(prefix='gen-versions-')
+    with tempfile.TemporaryDirectory(prefix='gen-versions-') as tmp:
+        sys.exit(check(tmp))
+
+
+def check(tmp):
     g = os.path.join(tmp, 'gen'); os.makedirs(g)
     for f in os.listdir(GEN):
         if f.endswith(('.py', '.json')): shutil.copy(os.path.join(GEN, f), g)
@@ -39,8 +43,9 @@ def main():
         if f.endswith('.json') and f.rsplit('.', 2)[0] != API: os.symlink(os.path.join(disc, f), os.path.join(d, f))
     S = lambda **k: dict({'type': 'string', 'location': 'query', 'description': 'A query value.'}, **k)
     view = lambda e: S(enum=e, enumDescriptions=[''] * len(e))
-    json.dump(doc('v1', ['RED'], ['X'], {'onlyStable': S(), 'view': view(['BASIC'])}), open(os.path.join(d, f'{API}.v1.json'), 'w'))
-    json.dump(doc('v1beta1', ['RED', 'BLUE_BETA'], ['X', 'Y_BETA'], {'onlyBeta': S(), 'view': view(['BASIC', 'FULL_BETA'])}), open(os.path.join(d, f'{API}.v1beta1.json'), 'w'))
+    json.dump(doc('v1', ['RED'], ['X'], {'onlyStable': S(), 'view': view(['BASIC', 'OLD_STABLE'])}), open(os.path.join(d, f'{API}.v1.json'), 'w'))
+    json.dump(doc('v1beta1', ['RED', 'BLUE_BETA'], ['X', 'Y_BETA'], {'onlyBeta': S(), 'view': view(['BASIC', 'FULL_BETA']), 'mode': view(['M'])}), open(os.path.join(d, f'{API}.v1beta1.json'), 'w'))
+    json.dump(doc('v1alpha1', ['RED', 'BLUE_BETA'], ['X', 'Y_BETA'], {'onlyBeta': S(), 'view': view(['BASIC', 'FULL_BETA']), 'mode': view(['M', 'M_ALPHA'])}), open(os.path.join(d, f'{API}.v1alpha1.json'), 'w'))
     r = subprocess.run([sys.executable, '-I', os.path.join(g, 'gen_machine.py'), 'gcp-networking', os.path.join(tmp, 'out'), '--only', 'rest', '--apis', API],
                        capture_output=True, text=True, env=dict(os.environ, HELP=tmp))
     if r.returncode: sys.exit('生成に失敗: ' + r.stderr[-1500:])
@@ -52,14 +57,17 @@ def main():
         ('enum の値だけが違う型の、v1beta1 だけの値が出る', '`BLUE_BETA`' in sch and '`Y_BETA`' in sch),
         ('値だけが違う型は版ごとの定義に分かれる', '`Paint` (v1beta1)' in sch),
         ('値の並び順だけが違う型は分けない', '`Same` (v1beta1)' not in sch and '### `Same`' in sch),
-        ('v1beta1 だけにある引数が版つきで出る', 'Only in v1beta1 (not in v1).' in row('onlyBeta')),
-        ('v1 だけにある引数に版の印が付く', 'Only in v1 (not in v1beta1).' in row('onlyStable')),
-        ('引数の enum の、v1beta1 だけの値が版つきで出る', '`FULL_BETA` (v1beta1)' in row('view')),
-        ('両方の版にある引数に印を付けない', row('parent') != '' and 'Only in' not in row('parent'))]
+        ('v1beta1 だけにある引数が版つきで出る', 'Only in v1beta1, v1alpha1 (not in v1).' in row('onlyBeta')),
+        ('v1 だけにある引数に版の印が付く', 'Only in v1 (not in v1beta1, v1alpha1).' in row('onlyStable')),
+        ('引数の enum の、v1beta1 だけの値が版つきで出る', '`FULL_BETA` (v1beta1, v1alpha1)' in row('view')),
+        ('引数の enum の、v1 だけの値に版の印が付く', '`OLD_STABLE` (v1)' in row('view')),
+        ('全部の版にある値に印を付けない', '`BASIC` (' not in row('view')),
+        ('v1 に無い引数の enum の、v1alpha1 だけの値が版つきで出る', '`M_ALPHA` (v1alpha1)' in row('mode')),
+        ('全部の版にある引数に印を付けない', row('parent') != '' and 'Only in' not in row('parent'))]
     bad = [n for n, ok in checks if not ok]
     for n, ok in checks: print('ok  ' if ok else 'FAIL', n)
     print(f'{len(checks) - len(bad)}/{len(checks)} 件成功')
-    sys.exit(1 if bad else 0)
+    return 1 if bad else 0
 
 
 if __name__ == '__main__':

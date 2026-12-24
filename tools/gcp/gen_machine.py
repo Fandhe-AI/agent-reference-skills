@@ -3267,22 +3267,21 @@ def enum_values(p):
 
 def param_versions(mv, shown):
     """メソッドの引数の表に足す、版ごとの差。mv は {版: メソッド}、shown は表の元にした版。
-    戻り値は (表にある引数 → 説明の末尾に足す文, [(ほかの版だけにある引数, 定義を採った版, 末尾に足す文)])。"""
-    vs = list(mv); base = mv[shown].get('parameters') or {}; mark = {}; extra = []
-    q = lambda l: ', '.join(l)
-    for pn, p in base.items():
-        has = [v for v in vs if pn in (mv[v].get('parameters') or {})]; t = ''
-        if len(has) < len(vs): t += f' Only in {q(has)} (not in {q([v for v in vs if v not in has])}).'
-        own = enum_values(p); more = {}
-        for v in has:
-            for x in enum_values(mv[v]['parameters'][pn]) - own: more.setdefault(x, []).append(v)
-        if more: t += ' Values only in other versions: ' + ', '.join(f'`{x}` ({q(more[x])})' for x in sorted(more)) + '.'
-        if t: mark[pn] = t
-    names = dict.fromkeys(pn for v in vs for pn in (mv[v].get('parameters') or {}) if pn not in base)
-    for pn in names:
-        has = [v for v in vs if pn in (mv[v].get('parameters') or {})]
-        extra.append((pn, has[0], f' Only in {q(has)} (not in {q([v for v in vs if v not in has])}).'))
-    return mark, extra
+    戻り値は (表にある引数 → 説明の末尾に足す文, [(ほかの版だけにある引数, 定義を採った版, 末尾に足す文)])。
+    enum の値は、その引数を持つ版のうち一部にしか無いものすべて（表の元にした版だけの値も含む）に版を付ける。"""
+    ps = {v: m.get('parameters') or {} for v, m in mv.items()}; base = ps[shown]
+    def note(pn):
+        has = [v for v in ps if pn in ps[v]]; t = ''
+        if len(has) < len(ps): t += f' Only in {", ".join(has)} (not in {", ".join(v for v in ps if v not in has)}).'
+        vals = {v: enum_values(ps[v][pn]) for v in has}; en = [v for v in has if vals[v]]
+        part = {x: [v for v in en if x in vals[v]] for x in sorted(set().union(*vals.values()))}
+        part = {x: vs for x, vs in part.items() if len(vs) < len(en)}
+        if part: t += ' Values only in some versions: ' + ', '.join(f'`{x}` ({", ".join(vs)})' for x, vs in part.items()) + '.'
+        if en and len(en) < len(has): t += f' No enum values in {", ".join(v for v in has if v not in en)}.'
+        return t
+    mark = {pn: note(pn) for pn in base}
+    names = dict.fromkeys(pn for v in ps for pn in ps[v] if pn not in base)
+    return mark, [(pn, next(v for v in ps if pn in ps[v]), note(pn)) for pn in names]
 
 def gen_rest():
     apis = {}
@@ -3564,7 +3563,7 @@ def gen_rest():
             srcs = ', '.join(src_url(name, v) for v in used)
             res_names = sorted({k for k, _ in pb})
             L = [f'---\n{fm_source([src_url(name, v) for v in used])}\n---\n', f'# {info.get("title", name)} REST API ({name})' + (f' (part {i}/{len(pages)})' if len(pages) > 1 else ''), '',
-                 '## Signature / Usage', '', f'Base URL: `{base}`. {BASE_URL_NOTE.get(name, "")}Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: {vers[0]}). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in other versions"); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.', '']
+                 '## Signature / Usage', '', f'Base URL: `{base}`. {BASE_URL_NOTE.get(name, "")}Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: {vers[0]}). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.', '']
             # 例は分割後のこのページに載っているメソッドから選ぶ（同じリソース群でも別パートのメソッドを参照しない）
             onpage = [re.match(r'### `([^`]+)`', t).group(1) for _, t in pb]
             # 非推奨のメソッド（Notes で新規コードでの使用を避けるよう書くもの）は例に使わない
