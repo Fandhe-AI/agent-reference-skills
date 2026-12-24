@@ -21,12 +21,10 @@ phases:
       - sam deploy --no-confirm-changeset --no-fail-on-empty-changeset
 ```
 
-The following topics provide examples for configuring your CI/CD system to build serverless applications within an AWS SAM build container image:
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-deploying-modify-pipeline.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-deploying-modify-pipeline.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
-- Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists are omitted; non-breaking spaces are written as spaces; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; the **Topics** link list and the sentence that introduces it are omitted; non-breaking spaces are written as spaces; the wording is unchanged.
 - The source page has no code. The snippet above is copied from the page about AWS CodePipeline, which this page lists.
 
 ## Related

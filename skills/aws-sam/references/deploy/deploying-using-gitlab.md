@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/serverless-application-model/latest/develope
 
 ## Signature / Usage
 
-To configure your [GitLab](https://about.gitlab.com) pipeline to automate the build and deployment of your AWS SAM application, your `gitlab-ci.yml` file must contain lines that do the following:
+To configure your [GitLab](https://about.gitlab.com) pipeline to automate the build and deployment of your AWS SAM application, your `.gitlab-ci.yml` file must contain lines that do the following:
 
 1. Reference a build container image with the necessary runtime from the available images. The following example uses the `public.ecr.aws/sam/build-nodejs20.x` build container image.
 
@@ -27,7 +27,8 @@ For a list of available Amazon Elastic Container Registry (Amazon ECR) build con
 ## Notes
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/deploying-using-gitlab.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/deploying-using-gitlab.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
-- Mechanical change: heading levels are shifted under the template sections; links are written as absolute URLs of the official pages; non-breaking spaces are written as spaces; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; links are written as absolute URLs of the official pages; non-breaking spaces are written as spaces.
+- Corrected from the official docs: the source says "your `gitlab-ci.yml` file"; https://docs.aws.amazon.com/codebuild/latest/userguide/sample-gitlab-runners.html (retrieved 2026-12-24) shows `.gitlab-ci.yml`: "create a `.gitlab-ci.yml` file in your repository".
 - Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Node.js 20 |  nodejs20.x  | Amazon Linux 2023 |  Apr 30, 2026  |  Jul 29, 2027  |  Aug 31, 2027  |" in its "Deprecated runtimes" table; `nodejs20.x` is used in the examples on this page.
 
 ## Related

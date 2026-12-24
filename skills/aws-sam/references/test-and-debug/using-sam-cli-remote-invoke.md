@@ -962,7 +962,7 @@ Sending message to SQS queue MySqsQueue
 
 First, we use `sam list resources` to obtain our physical ID:
 
-Adapted (not in the official docs): the source Markdown twin wraps 2 placeholder values in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+Adapted (not in the official docs): the account ID in the output is replaced with the placeholder `111122223333`; the source Markdown twin wraps 2 placeholder values in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
 
 ```
 $ sam list resources --stack-name state-machine-example --output json
@@ -970,7 +970,7 @@ $ sam list resources --stack-name state-machine-example --output json
 [
   {
     "LogicalResourceId": "HelloWorldStateMachine",
-    "PhysicalResourceId": "arn:aws:states:us-west-2:513423067560:stateMachine:HelloWorldStateMachine-z69tFEUx0F66"
+    "PhysicalResourceId": "arn:aws:states:us-west-2:111122223333:stateMachine:HelloWorldStateMachine-z69tFEUx0F66"
   },
   {
     "LogicalResourceId": "HelloWorldStateMachineRole",
@@ -1013,6 +1013,7 @@ For documentation related to `sam remote invoke` and using the AWS SAM CLI, see 
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists are omitted; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; non-breaking spaces are written as spaces; a leading tab is removed from the lines after the first line of the code blocks where every such line has one; trailing spaces in the code are removed; the wording is unchanged.
 - Adapted from the official docs: the source Markdown twin wraps 96 placeholder values in the code on this page in double curly braces; only the braces were removed, leaving the values unchanged.
 - Adapted from the official docs: the Amazon SQS example uses `-event`; the steps after it on the same page name the option `--event`.
+- Adapted (not in the official docs): in the first Step Functions example, the real-looking account ID in the `sam list resources` output is replaced with the placeholder `111122223333`.
 - In the example interactions, `ENTER` stands for pressing the Enter key, and the other values after a prompt are typed answers; the source marks them with double curly braces.
 - Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Node.js 18 |  nodejs18.x  | Amazon Linux 2 |  Sep 1, 2025  |  Jul 29, 2027  |  Aug 31, 2027  |" in its "Deprecated runtimes" table; `nodejs18.x` is used in the response streaming examples on this page.
 - Deprecated: the runtime menu of `sam init` on this page also lists `provided.al2` and `nodejs16.x`, which are in the "Deprecated runtimes" table of https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24).

@@ -41,6 +41,7 @@ For a list of available Amazon Elastic Container Registry (Amazon ECR) build con
 - Mechanical change: heading levels are shifted under the template sections; links are written as absolute URLs of the official pages; non-breaking spaces are written as spaces; the wording is unchanged.
 - Adapted from the official docs: the source refers to the actions by the tags `v3`, `v3`, `v2`, and `v1`; each tag is replaced with the commit SHA that it pointed to on 2026-12-24.
 - https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/deploying-with-oidc.html (retrieved 2026-12-24) describes OpenID Connect (OIDC) authentication for GitHub Actions pipelines, an alternative to the access keys in this example.
+- The example has no `permissions` key. https://docs.github.com/en/actions/tutorials/authenticate-with-github_token (retrieved 2026-12-24) states "Use the `permissions` key in your workflow file to modify permissions for the `GITHUB_TOKEN` for an entire workflow or for individual jobs." and "As a good security practice, you should grant the `GITHUB_TOKEN` the least required access."
 
 ## Related
 

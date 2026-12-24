@@ -72,6 +72,7 @@ This is how the process works:
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-automated-tests.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-automated-tests.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Mechanical change: heading levels are shifted under the template sections; links are written as absolute URLs of the official pages; trailing spaces in the code are removed; the wording is unchanged.
 - Adapted from the official docs: the source compares `response` itself with `"Hello World"`; https://docs.aws.amazon.com/boto3/latest/reference/services/lambda/client/invoke.html (retrieved 2026-12-24) shows that `invoke` returns a dictionary whose `Payload` is a `StreamingBody`.
+- `use_ssl=False` and `verify=False` are used only in the `running_locally` branch, for the local endpoint `http://127.0.0.1:3001`; the client for AWS Lambda in the AWS Cloud does not set them.
 
 ## Related
 
