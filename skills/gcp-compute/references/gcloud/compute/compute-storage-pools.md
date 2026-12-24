@@ -68,7 +68,10 @@ POSITIONAL ARGUMENTS
 
 REQUIRED FLAGS
      --provisioned-capacity=PROVISIONED_CAPACITY
-        Provisioned capacity of the storage pool.
+        Total storage capacity provisioned for the storage pool, specified as
+        an integer followed by a binary size unit such as GB or TB (for
+        example, 10TB or 10240GB). Must fall within the supported capacity
+        limits for the selected storage pool type and zone.
 
      Storage pool type resource - Type of the storage pool. This represents a
      Cloud resource. (NOTE) Some attributes are not given arguments in this
@@ -112,7 +115,11 @@ OPTIONAL FLAGS
         one of: advanced, standard.
 
      --provisioned-iops=PROVISIONED_IOPS
-        IOPS with which to provision the pool.
+        Total number of provisioned Input/Output Operations Per Second (IOPS)
+        for the storage pool, specified as an integer (for example, 50000).
+        Allocates the aggregate disk I/O performance limit shared across all
+        disks created in the pool; valid ranges depend on the provisioned
+        capacity and storage pool type.
 
      --provisioned-throughput=PROVISIONED_THROUGHPUT
         Throughput in MB/s with which to provision the pool.
@@ -751,13 +758,23 @@ FLAGS
         specified for Exapool storage pools.
 
      --provisioned-capacity=PROVISIONED_CAPACITY
-        Provisioned capacity of the storage pool.
+        Total provisioned storage capacity for the storage pool, specified as
+        an integer followed by a binary size unit such as GB or TB (for
+        example, 20TB or 20480GB). Must remain large enough to accommodate all
+        existing disks in the pool and comply with the limits for the storage
+        pool type.
 
      --provisioned-iops=PROVISIONED_IOPS
-        IOPS to provision the pool with.
+        Total number of provisioned Input/Output Operations Per Second (IOPS)
+        to allocate to the storage pool, specified as a positive integer (for
+        example, 25000). Must fall within the allowed limits for the configured
+        storage pool type and location.
 
      --provisioned-throughput=PROVISIONED_THROUGHPUT
-        Throughput in MB/s provision the pool with.
+        Provisioned throughput for the storage pool, specified as an integer in
+        megabytes per second (MB/s) (for example, 2500). Defines the maximum
+        combined read and write data transfer rate allocated across all disks
+        in the pool, within the limits supported by the storage pool type.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -1037,13 +1054,13 @@ SYNOPSIS
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
 | `gcloud compute storage-pools create` | `STORAGE_POOL` | POSITIONAL ARGUMENTS | ID of the storage pool or fully qualified identifier for the storage pool. |
-| `gcloud compute storage-pools create` | `--provisioned-capacity=PROVISIONED_CAPACITY` | REQUIRED FLAGS | Provisioned capacity of the storage pool. |
+| `gcloud compute storage-pools create` | `--provisioned-capacity=PROVISIONED_CAPACITY` | REQUIRED FLAGS | Total storage capacity provisioned for the storage pool, specified as an integer followed by a binary size unit such as GB or TB (for example, 10TB or 10240GB). |
 | `gcloud compute storage-pools create` | `--storage-pool-type=STORAGE_POOL_TYPE` | REQUIRED FLAGS | ID of the storage pool type or fully qualified identifier for the storage pool type. |
 | `gcloud compute storage-pools create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
 | `gcloud compute storage-pools create` | `--capacity-provisioning-type=CAPACITY_PROVISIONING_TYPE` | OPTIONAL FLAGS | Capacity provisioning type. |
 | `gcloud compute storage-pools create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of the storage pool. |
 | `gcloud compute storage-pools create` | `--performance-provisioning-type=PERFORMANCE_PROVISIONING_TYPE` | OPTIONAL FLAGS | Performance provisioning type. |
-| `gcloud compute storage-pools create` | `--provisioned-iops=PROVISIONED_IOPS` | OPTIONAL FLAGS | IOPS with which to provision the pool. |
+| `gcloud compute storage-pools create` | `--provisioned-iops=PROVISIONED_IOPS` | OPTIONAL FLAGS | Total number of provisioned Input/Output Operations Per Second (IOPS) for the storage pool, specified as an integer (for example, 50000). |
 | `gcloud compute storage-pools create` | `--provisioned-throughput=PROVISIONED_THROUGHPUT` | OPTIONAL FLAGS | Throughput in MB/s with which to provision the pool. |
 | `gcloud compute storage-pools create` | `--resource-manager-tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | Resource manager tags to be bound to the storage pool. |
 | `gcloud compute storage-pools create` | `--zone=ZONE` | OPTIONAL FLAGS | For resources \[storage-pool-type, storage\_pool\], provides fallback value for resource zone attribute. |
@@ -1074,24 +1091,24 @@ SYNOPSIS
 | `gcloud compute storage-pools update` | `--exapool-capacity-optimized-capacity=EXAPOOL_CAPACITY_OPTIMIZED_CAPACITY` | FLAGS | Provisioned capacity-optimized capacity of the exapool. |
 | `gcloud compute storage-pools update` | `--exapool-read-optimized-capacity=EXAPOOL_READ_OPTIMIZED_CAPACITY` | FLAGS | Provisioned read-optimized capacity of the exapool. |
 | `gcloud compute storage-pools update` | `--exapool-write-optimized-capacity=EXAPOOL_WRITE_OPTIMIZED_CAPACITY` | FLAGS | Provisioned write-optimized capacity of the exapool. |
-| `gcloud compute storage-pools update` | `--provisioned-capacity=PROVISIONED_CAPACITY` | FLAGS | Provisioned capacity of the storage pool. |
-| `gcloud compute storage-pools update` | `--provisioned-iops=PROVISIONED_IOPS` | FLAGS | IOPS to provision the pool with. |
-| `gcloud compute storage-pools update` | `--provisioned-throughput=PROVISIONED_THROUGHPUT` | FLAGS | Throughput in MB/s provision the pool with. |
+| `gcloud compute storage-pools update` | `--provisioned-capacity=PROVISIONED_CAPACITY` | FLAGS | Total provisioned storage capacity for the storage pool, specified as an integer followed by a binary size unit such as GB or TB (for example, 20TB or 20480GB). |
+| `gcloud compute storage-pools update` | `--provisioned-iops=PROVISIONED_IOPS` | FLAGS | Total number of provisioned Input/Output Operations Per Second (IOPS) to allocate to the storage pool, specified as a positive integer (for example, 25000). |
+| `gcloud compute storage-pools update` | `--provisioned-throughput=PROVISIONED_THROUGHPUT` | FLAGS | Provisioned throughput for the storage pool, specified as an integer in megabytes per second (MB/s) (for example, 2500). |
 | `gcloud beta compute storage-pools test-iam-permissions` | `STORAGE_POOL` | POSITIONAL ARGUMENTS | ID of the storage pool or fully qualified identifier for the storage pool. |
 | `gcloud beta compute storage-pools test-iam-permissions` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine zone. |
 | `gcloud beta compute storage-pools test-iam-permissions` | `--permissions=[PERMISSIONS,...]` | REQUIRED FLAGS | Permissions to be tested. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`STORAGE_POOL_ID`), also in their descriptions. Examples that omit the `--zone` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--zone=ZONE`.
 - Corrected from the official docs (IAM policy examples): the `get-iam-policy` / `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--zone` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--zone=ZONE`.
 - Corrected from the official docs (read-only examples): read-only examples that name the resource by a short ID omit `--zone`, which the SYNOPSIS requires with it (gcloud 593.0.0 otherwise fails with "Error parsing [...]"); the examples here add `--zone=ZONE` and leave the project as the help gives it.
 - Corrected from the official docs (IAM policy examples): the `gcloud beta compute storage-pools test-iam-permissions` / `gcloud compute storage-pools get-iam-policy` examples name the resource by a short ID and omit `--zone`, which the SYNOPSIS requires with it (the "To set the ... attribute" list of the help gives only a fully specified name, the flag or a property, and no default); these examples here add `--zone=ZONE` (Adapted).
-- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected and Removed lines above).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23), except the examples marked Adapted (see the Corrected and Removed lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/storage-pools (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
