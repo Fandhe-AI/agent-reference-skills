@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://bigqueryconnection.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://bigqueryconnection.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `bigqueryconnection.projects.locations.connections.create`
 
@@ -126,8 +126,9 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. Parent resource name. Must be in the form: `projects/{project_id}/locations/{location_id}` |
-| `pageSize` | query | integer (int32) | yes | Required. Page size. |
+| `pageSize` | query | integer (int32) | yes | Required. Page size. Only in v1 (not in v1beta1). |
 | `pageToken` | query | string | no | Page token. In the REST JSON response the field is `nextPageToken` (`ListConnectionsResponse`); pass its value as `pageToken`. |
+| `maxResults` | query | integer (uint32) | yes | Required. Maximum number of results per page. Only in v1beta1 (not in v1). |
 
 ### `bigqueryconnection.projects.locations.connections.patch` parameters
 
