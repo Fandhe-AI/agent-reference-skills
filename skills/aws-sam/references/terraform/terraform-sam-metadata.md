@@ -14,6 +14,8 @@ This page contains reference information for the **sam metadata resource** resou
 
 #### sam metadata resource referencing a Lambda Event Function using the ZIP package type
 
+Adapted (not in the official docs): `resource_name` is `aws_lambda_function.tf_lambda_func`, the address of the function that the example defines.
+
 ```hcl
 # Lambda function resource
 resource "aws_lambda_function" "tf_lambda_func" {
@@ -30,7 +32,7 @@ resource "aws_lambda_function" "tf_lambda_func" {
 # sam metadata resource
 resource "null_resource" "sam_metadata_function_example" {
   triggers = {
-    resource_name = "aws_lambda_function.function_example"
+    resource_name = "aws_lambda_function.tf_lambda_func"
     resource_type = "ZIP_LAMBDA_FUNCTION"
     original_source_code = "${path.module}/python"
     built_output_path = "${path.module}/building/function_example"
@@ -94,6 +96,7 @@ resource "null_resource" "sam_metadata_layer1" {
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/terraform-sam-metadata.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/terraform-sam-metadata.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists are omitted; the "Arguments" section is moved under Options / Props; list markers `+` are written as `-` followed by one space; links are written as absolute URLs of the official pages; non-breaking spaces are written as spaces; the language label of the Terraform code blocks is `hcl` instead of `python.py`; the wording is unchanged.
 - Adapted from the official docs: the source leaves out the closing quotation mark of the resource name in the image example, and refers to `layer_build_path` without `local.` or `var.` in the layer example; https://developer.hashicorp.com/terraform/language/expressions/references (retrieved 2026-12-24) lists `local.<NAME>` for local values.
+- Adapted from the official docs: in the ZIP example, the source sets `resource_name` to `aws_lambda_function.function_example`, but the example names the resource `tf_lambda_func` (`function_example` is its `function_name`); the same Terraform page gives `<RESOURCE TYPE>.<NAME>` as the form of a resource reference.
 - Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Python 3.8 |  python3.8  | Amazon Linux 2 |  Oct 14, 2024  |  Jul 29, 2027  |  Aug 31, 2027  |" in its "Deprecated runtimes" table; `python3.8` is used in one example on this page.
 
 ## Related

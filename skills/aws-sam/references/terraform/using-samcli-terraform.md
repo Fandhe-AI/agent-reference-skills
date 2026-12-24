@@ -102,6 +102,7 @@ To avoid these limitations, you can run `terraform apply` when a new resource is
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists are omitted; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; non-breaking spaces are written as spaces; trailing spaces in the code are removed; the wording is unchanged.
 - Adapted from the official docs: the source Markdown twin wraps 5 placeholder values in the code on this page in double curly braces; only the braces were removed, leaving the values unchanged.
 - Adapted from the official docs: the source command ends with a separate `-`; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-local-invoke.html (retrieved 2026-12-24) lists one argument, the resource ID, which the command already has.
+- https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-local-start-lambda.html (retrieved 2026-12-24) shows only `<options>` in the usage of `sam local start-lambda`, but the command also accepts optional function logical IDs, as in the example on this page: https://github.com/aws/aws-sam-cli/blob/v1.176.0/samcli/commands/local/start_lambda/cli.py declares the argument `function_logical_ids`.
 
 ## Related
 

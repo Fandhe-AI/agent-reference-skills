@@ -124,15 +124,15 @@ The `sam metadata` resource is a `null_resource` Terraform resource type that pr
 
    The following is an example template:
 
-   Adapted (not in the official docs): the source Markdown twin wraps 6 placeholder values in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+   Adapted (not in the official docs): the source Markdown twin wraps 6 placeholder values in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept. The four values in `triggers` are written as quoted `<...>` placeholders, so that they are not read as Terraform expressions.
 
    ```hcl
    resource "null_resource" "sam_metadata_..." {
      triggers = {
-       resource_name = resource_name
-       resource_type = resource_type
-       original_source_code = original_source_code
-       built_output_path = built_output_path
+       resource_name = "<resource_name>"
+       resource_type = "<resource_type>"
+       original_source_code = "<original_source_code>"
+       built_output_path = "<built_output_path>"
      }
      depends_on = [
        null_resource.build_lambda_function # ref to your build logic
@@ -291,6 +291,7 @@ To start using the AWS SAM CLI with Terraform Cloud, see [Using the AWS SAM CLI 
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists are omitted; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; non-breaking spaces are written as spaces; trailing spaces in the code are removed; the language label of the Terraform code blocks is `hcl` instead of `json`; apart from the omissions below, the wording is unchanged.
 - Adapted from the official docs: the source Markdown twin wraps 13 placeholder values in the code on this page in double curly braces; only the braces were removed, leaving the values unchanged.
 - Adapted from the official docs: the source writes the plan to `custom_plan.json`, but the `sam local` commands on the same page read `custom-plan.json`.
+- Adapted from the official docs: in the example `sam metadata` template, the source writes the values in `triggers` as `{{resource_name}}` and so on; they are written as `"<resource_name>"` and so on.
 - Omitted: the example `Dockerfile` and the sentence that introduces it, because the example pipes a downloaded script to the Python interpreter as root without checking it.
 - Omitted: the figure (image) of the source page is not reproduced.
 
