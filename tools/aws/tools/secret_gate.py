@@ -64,7 +64,7 @@ FORMATS = {k: re.compile(v) for k, v in {
     'slack': r'\bxox[abprs]-[0-9A-Za-z-]{20,}',
     'pem': r'-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----',
     'jwt': r'\beyJ[0-9A-Za-z_-]{10,}\.eyJ[0-9A-Za-z_-]{10,}\.[0-9A-Za-z_-]{10,}',
-    'sk': r'\bsk-(?:[a-z]+-)*[A-Za-z0-9_]{32,}',
+    'sk': r'\bsk-[A-Za-z0-9_-]{32,}',
     'url-cred': r'\b[a-z][a-z0-9+.-]*://[^\s/:@<>"\'`]+:[^\s/@<>"\'`]{6,}@[A-Za-z0-9]',
 }.items()}
 S40 = re.compile(r'(?<![A-Za-z0-9/+=])[A-Za-z0-9/+]{40}(?![A-Za-z0-9/+=])')

@@ -72,6 +72,7 @@ cases.append(('6a EXAMPLE rule: values containing EXAMPLE', run(['--files', p6])
 p7 = w('example_lc.md', '```ini\n[default]\naws_access_key_id = ' + akid_lc + '\naws_secret_access_key = ' + sec_lc + '\n```\n')
 cases.append(('6b lowercase example is not EXAMPLE', run(['--files', p7]), 1))
 sys.path.insert(0, os.path.dirname(gate))
+sys.dont_write_bytecode = True             # tools/ に __pycache__ を作らない
 from secret_gate import allowlisted_only  # noqa: E402  自作のゲート（ダウンロード物ではない）
 for name, path, want in (('6c allowlisted_only EXAMPLE', p6, True), ('6d allowlisted_only no EXAMPLE', p1, False)):
     got = allowlisted_only(open(path).read().split('\n'))[0]
@@ -119,10 +120,11 @@ def rs(n):
 formats = {'github': 'gh' + 'p_' + rs(36), 'github-pat': 'github' + '_pat_' + rs(60), 'google-api': 'AI' + 'za' + rs(35),
            'google-oauth': 'ya' + '29.' + rs(40), 'google-secret': 'GOC' + 'SPX-' + rs(28), 'slack': 'xo' + 'xb-' + rs(30),
            'pem': '-----BEGIN RSA ' + 'PRIVATE KEY-----', 'jwt': 'ey' + 'J' + rs(20) + '.ey' + 'J' + rs(20) + '.' + rs(20),
-           'sk': 'sk' + '-' + rs(40), 'url-cred': 'postgres://user:' + rs(12) + '@db.internal'}
-assert {k.replace('github-pat', 'github') for k in formats} == set(__import__('secret_gate').FORMATS)   # 全形式に見本がある
+           'sk': 'sk' + '-' + rs(40), 'sk-prefixed': 'sk' + '-ab-c01-' + rs(16) + '-' + rs(16) + '_' + rs(8), 'url-cred': 'postgres://user:' + rs(12) + '@db.internal'}
+rule_of = {'github-pat': 'github', 'sk-prefixed': 'sk'}   # 見本の名前 -> 規則名（同じなら省く）
+assert {rule_of.get(k, k) for k in formats} == set(__import__('secret_gate').FORMATS)   # 全形式に見本がある
 for k, v in formats.items():
-    rule = k.replace('github-pat', 'github')
+    rule = rule_of.get(k, k)
     for tag, text in (('', f'text {v} text'), (' + EXAMPLE on the line', f'EXAMPLE {v} EXAMPLE')):
         r = run(['--files', w(f'fmt-{k}.md', text + '\n')])
         cases.append((f'9a format {k}{tag}', r if rule in r[1] else (9, r[1]), 1))
