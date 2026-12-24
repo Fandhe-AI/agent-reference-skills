@@ -131,3 +131,4 @@ For how to install the AWS SAM CLI, see [Install the AWS SAM CLI](https://docs.a
 - [README](./README.md)
 - [Installing Finch to use with the AWS SAM CLI](./install-finch.md)
 - [AWS SAM CLI troubleshooting](./sam-cli-troubleshooting.md)
+- [Install the AWS SAM CLI](../getting-started/install-sam-cli.md)

@@ -160,3 +160,4 @@ For example, consider an application published with the name `SampleApp` and a `
 
 - [README](./README.md)
 - [AWS SAM template Metadata section properties](./serverless-sam-template-publishing-applications-metadata-properties.md)
+- [Install the AWS SAM CLI](../getting-started/install-sam-cli.md)

@@ -445,3 +445,4 @@ For a description of all `sam sync` options, see [sam sync](https://docs.aws.ama
 - [How to use OIDC authentication with AWS SAM pipelines](./deploying-with-oidc.md)
 - [AWS SAM CLI configuration file](../reference/serverless-sam-cli-config.md)
 - [AWS SAM CLI troubleshooting](../reference/sam-cli-troubleshooting.md)
+- [Tutorial: Deploy a Hello World application with AWS SAM](../getting-started/serverless-getting-started-hello-world.md)

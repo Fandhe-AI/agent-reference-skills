@@ -266,3 +266,4 @@ When modifying your configuration file, the AWS SAM CLI handles global values as
 - [README](./README.md)
 - [AWS SAM CLI troubleshooting](./sam-cli-troubleshooting.md)
 - [AWS SAM reference](./serverless-sam-reference.md)
+- [Configuring the AWS SAM CLI](../sam-cli-usage/using-sam-cli-configure.md)

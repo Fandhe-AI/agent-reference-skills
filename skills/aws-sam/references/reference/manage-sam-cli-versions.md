@@ -415,3 +415,4 @@ If you come across errors when installing or using the AWS SAM CLI, see [AWS SAM
 - [README](./README.md)
 - [Important reference notes for AWS SAM](./important-notes.md)
 - [AWS SAM CLI troubleshooting](./sam-cli-troubleshooting.md)
+- [Install the AWS SAM CLI](../getting-started/install-sam-cli.md)

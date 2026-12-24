@@ -232,3 +232,4 @@ Starting September 2023, AWS will no longer maintain the Homebrew installer for 
 - [Managing AWS SAM CLI versions](./manage-sam-cli-versions.md)
 - [Setting up AWS credentials](./serverless-getting-started-set-up-credentials.md)
 - [Installing Docker to use with the AWS SAM CLI](./install-docker.md)
+- [Install the AWS SAM CLI](../getting-started/install-sam-cli.md)

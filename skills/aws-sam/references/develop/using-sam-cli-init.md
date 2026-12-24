@@ -338,3 +338,5 @@ Now that you have created your AWS SAM project, you are ready to start authoring
 - [README](./README.md)
 - [Define your infrastructure with AWS SAM](./serverless-authoring.md)
 - [Define application resources in your AWS SAM template](./authoring-define-resources.md)
+- [How to use AWS Serverless Application Model (AWS SAM)](../overview/chapter-using-sam.md)
+- [Tutorial: Deploy a Hello World application with AWS SAM](../getting-started/serverless-getting-started-hello-world.md)

@@ -49,3 +49,7 @@ To learn more about each subcommand, see the following:
 - [README](./README.md)
 - [Introduction to testing with sam local generate-event](./using-sam-cli-local-generate-event.md)
 - [Introduction to testing with sam local invoke](./using-sam-cli-local-invoke.md)
+- [How AWS SAM works](../overview/what-is-sam-overview.md)
+- [AWS SAM prerequisites](../getting-started/prerequisites.md)
+- [Install the AWS SAM CLI](../getting-started/install-sam-cli.md)
+- [Configuring the AWS SAM CLI](../sam-cli-usage/using-sam-cli-configure.md)

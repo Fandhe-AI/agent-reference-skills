@@ -128,3 +128,7 @@ For a list of all `sam local start-lambda` options, see [sam local start-lambda]
 - [README](./README.md)
 - [Locally invoke Lambda Event Functions with AWS SAM](./serverless-sam-cli-using-invoke.md)
 - [Locally run API Gateway with AWS SAM](./serverless-sam-cli-using-start-api.md)
+- [How AWS SAM works](../overview/what-is-sam-overview.md)
+- [AWS SAM prerequisites](../getting-started/prerequisites.md)
+- [Install the AWS SAM CLI](../getting-started/install-sam-cli.md)
+- [Configuring the AWS SAM CLI](../sam-cli-usage/using-sam-cli-configure.md)

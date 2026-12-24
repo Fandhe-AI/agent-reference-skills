@@ -301,3 +301,4 @@ To start using the AWS SAM CLI with Terraform Cloud, see [Using the AWS SAM CLI 
 - [Using the AWS SAM CLI with Terraform for local debugging and testing](./using-samcli-terraform.md)
 - [sam metadata resource](./terraform-sam-metadata.md)
 - [AWS SAM CLI Terraform support](./terraform-support.md)
+- [Install the AWS SAM CLI](../getting-started/install-sam-cli.md)

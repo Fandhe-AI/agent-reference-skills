@@ -310,3 +310,4 @@ Now, when you run **sam build**, AWS SAM will do the following:
 - [README](./README.md)
 - [Introduction to building with AWS SAM](./using-sam-cli-build.md)
 - [Build your application with AWS SAM](./serverless-building.md)
+- [Tutorial: Deploy a Hello World application with AWS SAM](../getting-started/serverless-getting-started-hello-world.md)
