@@ -36,7 +36,7 @@ ENDTRY.
 
 This applies to an SAP host system on Compute Engine, any cloud virtual machines, RISE with S/4HANA Cloud Private edition, or on-premise instances.
 
-When you install the latest version of the on-premises or any cloud edition of ABAP SDK for Google Cloud, the BigQuery AI and ML SDK for ABAP is installed for you. If you are using version 1.9 or earlier of the on-premises or any cloud edition, update your SDK to the latest version to get the BigQuery AI and ML SDK for ABAP.
+When you install the latest version of the on-premises or any cloud edition of ABAP SDK for Google Cloud, the BigQuery AI and ML SDK for ABAP is installed for you. If you are using version 1.9 or earlier of the on-premises or any cloud edition, update your SDK to the latest version to get the BigQuery AI and ML SDK for ABAP. Before you update to version 1.16 or later, remove any `cl_http_utility=>escape_url` calls on SDK path or query parameters (the SDK now encodes them, and double encoding causes HTTP 400 or 404 errors). If you use RFC destinations, also grant `S_RFC_ADM` with `ACTVT = 03` on each configured RFC destination to the dialog and background users who call Google Cloud APIs.
 
 ### Enable Google Cloud APIs
 
@@ -74,6 +74,7 @@ The SDK uses the same authentication method that you set up for accessing Google
 
 - Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/install-configure-bq-ai-ml-sdk-abap (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (update cautions, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/get-gemini-insights (the overview and installation twins have no code).
 - Edition: the SDK is available only with the on-premises or any cloud edition of ABAP SDK for Google Cloud. The corresponding SAP BTP edition URLs redirect to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available.
 - Installation, authentication and the ABAP SDK itself: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config and https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication (other categories of this skill).
