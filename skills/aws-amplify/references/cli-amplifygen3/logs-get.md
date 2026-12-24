@@ -133,7 +133,7 @@ environment. Check it with `aws amplifygen3 logs-config get`.
 | `--env` | string | — | Environment to read logs from. Defaults to preview. Shorthand: -e. |
 | `--app` | string | — | App name. If omitted, the name is read from amplify.jsonc in the current directory, then package.json, then the current directory name. Shorthand: -a. |
 | `--log-type` | string | — | Which logs to show: ‘runtime’ (the default) for what your app writes while it runs, ‘access’ for the requests the environment served, the backend’s included (sampled), ‘firewall’ for the requests checked by the firewall (AWS WAF), ‘deployment’ (alias ‘build’) for one deployment’s migration lines and build output, or `database` for the backend database’s Postgres logs.<br>• `runtime`<br>• `access`<br>• `deployment`<br>• `build`<br>• `firewall`<br>• `database` |
-| `--start-time` | string | — | Start of the time range, for example “3 hours ago”, “yesterday” (midnight UTC), or 2026-04-30T12:00:00Z. Defaults to 1 hour ago, or to the start of the build with `--log-type` deployment. Cannot be used with `--since`. |
+| `--start-time` | string | — | Start of the time range, for example "3 hours ago", "yesterday" (midnight UTC), or 2026-04-30T12:00:00Z. Defaults to 1 hour ago, or to the start of the build with `--log-type` deployment. Cannot be used with `--since`. |
 | `--since` | string | — | Start the time range this long ago, for example 30m, 3h, or 7d. Units are s, m, h, d, and w. Cannot be used with `--start-time`. |
 | `--end-time` | string | — | End of the time range, in the same formats as `--start-time`. Defaults to now. |
 | `--filter` | string | — | Only show lines that match this CloudWatch Logs filter pattern, for example ERROR. |
@@ -150,6 +150,7 @@ environment. Check it with `aws amplifygen3 logs-config get`.
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
 - The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
+- Curly double quotes that the source renders (U+201C and U+201D) are written as straight double quotes so that names and values can be copied.
 
 ## Related
 
