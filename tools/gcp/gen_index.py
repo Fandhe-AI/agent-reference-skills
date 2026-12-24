@@ -37,7 +37,7 @@ for svc, skill in P.items():
     if svc == 'generativelanguage':  # gcp-* が持つのは IAM ページだけ。API 本体は google-gemini-api スキル
         title = 'Gemini API (IAM roles only; for the API itself use the google-gemini-api skill)'
     if svc == 'jobfunctions':  # 製品のページではなく、見出しの文が他のページと違う
-        title = 'Predefined roles for job functions'
+        title = 'Predefined roles for job functions (role definitions not included)'
     roles = set(re.findall(r'#### [^|]*?\(`(roles/[A-Za-z0-9_.\-/]+)`\)', t))
     prefixes = sorted({r.split('/')[1].split('.')[0] for r in roles})
     nroles = len(roles)
@@ -81,10 +81,9 @@ OUT_REASON = {
  'roads': 'the docs are on the Google Maps Platform side (https://developers.google.com/maps/documentation/roads-management-insights/overview , checked 2026-12-24), and Google Maps Platform is outside the scope of the gcp-* skills',
  'navigationconnect': 'the docs are on the Google Maps Platform side (https://developers.google.com/maps/documentation/navigation/connect/overview , checked 2026-12-24), and Google Maps Platform is outside the scope of the gcp-* skills',
  'health': 'the Google Health API is the next generation of the Fitbit Web API, and its docs are on Google for Developers (https://developers.google.com/health , checked 2026-12-24), not in the Google Cloud docs; it is not the Cloud Healthcare API (`healthcare`)',
- 'flow': 'there are no Google Cloud docs (`https://docs.cloud.google.com/flow/docs` returns 404, checked 2026-12-24); the role descriptions on the IAM page refer to "Flow generated media"',
+ 'flow': 'there are no Google Cloud docs (`https://docs.cloud.google.com/flow/docs` returns 404, checked 2026-12-24); the description of `roles/flow.editor` on the IAM page refers to "Flow generated media"',
  'universalledger': 'an industry-specific API for financial institutions (under "Industry solutions" in the Google Cloud docs, https://docs.cloud.google.com/universal-ledger , checked 2026-12-24), and industry-specific APIs are outside the scope of the gcp-* skills',
  'automotivecustomdata': 'there are no docs (`https://docs.cloud.google.com/automotive-custom-data/docs` returns 404, checked 2026-12-24), and the IAM page has only the Automotive Custom Data Service Agent role',
- 'jobfunctions': 'not a product: the page lists predefined roles for job functions (`roles/iam.dataScientist`, `roles/iam.securityAuditor`, and so on), and no gcp-* skill includes the page; which role suits which job is described in https://docs.cloud.google.com/iam/docs/job-functions/roles-for-job-functions (checked 2026-12-24)',
 }
 # IAM のサービスページを持たない対象外の項目（gcloud グループ・docs のまとまり）。out-of-scope.md の Notes に出す（apimig の選定、2026-11-30）
 EXTRA_OUT = [
@@ -96,7 +95,9 @@ _ro = [k for k in OUT_REASON if P.get(k) != 'OUT']
 if _ro: raise SystemExit(f'OUT_REASON: not OUT in product_map: {_ro}')
 # Discovery の documentationLink が別製品のトップを指すもの（URL, Notes 行）
 DOCS_FIX = {'datalineage': ('https://docs.cloud.google.com/knowledge-catalog/docs/about-data-lineage',
-            'Docs (Data Lineage API): the Discovery document gives `https://cloud.google.com/data-catalog`, the top page of Data Catalog; the Docs column links the data lineage overview of Knowledge Catalog instead (retrieved 2026-11-21).')}
+            'Docs (Data Lineage API): the Discovery document gives `https://cloud.google.com/data-catalog`, the top page of Data Catalog; the Docs column links the data lineage overview of Knowledge Catalog instead (retrieved 2026-11-21).'),
+ 'jobfunctions': ('https://docs.cloud.google.com/iam/docs/job-functions/roles-for-job-functions',
+            'Predefined roles for job functions (`jobfunctions`) is not a product but a list of 9 `roles/iam.*` roles, such as `roles/iam.dataScientist` and `roles/iam.securityAuditor`. `gcp-foundation` covers how to choose roles, but not the definitions of these roles: see https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions . The Docs column links the page that describes which role suits which job (checked 2026-12-24).')}
 # 状態の表示。範囲の限定（scope）があれば括弧で添える（例: Data Catalog は検索・カタログ機能のみ停止）
 def life_label(x): return LABEL[x['status']] + (f' ({x["scope"]})' if x.get('scope') else '')
 def status(skill): return '対象外' if skill == 'OUT' else ('収録済み' if skill in PUBLISHED else STATUS)

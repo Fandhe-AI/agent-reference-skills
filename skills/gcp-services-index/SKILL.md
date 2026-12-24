@@ -45,7 +45,7 @@ Google Cloud (GCP) 全プロダクトの索引スキル。プロダクト名か�
 
 - Firebase
 - Maps Platform（Roads Management Insights・Navigation Connect を含む）
-- Google Health API（Fitbit Web API の後継。Cloud Healthcare API とは別）・Google Flow
+- Google Health API（Fitbit Web API の後継。Cloud Healthcare API とは別）・Flow（IAM サービス `flow`）
 - Workspace API
 - Looker / Data Studio
 - Google SecOps / Chronicle

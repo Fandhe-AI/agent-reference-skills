@@ -331,7 +331,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Policy Controller | `gcp-gke` | `anthospolicycontroller` |
 | Policy Remediator Manager | `gcp-foundation` | `policyremediatormanager` |
 | Policy Simulator | `gcp-foundation` | `policysimulator` |
-| Predefined roles for job functions | 対象外 | `jobfunctions` |
+| Predefined roles for job functions (role definitions not included) | `gcp-foundation` | `jobfunctions` |
 | Privileged Access Manager | `gcp-security` | `privilegedaccessmanager` |
 | Progressive Rollout | `gcp-devops` | `progressiverollout` |
 | Proximity Beacon | 対象外 | `proximitybeacon` |
