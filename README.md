@@ -211,7 +211,7 @@ xai-grok-api はモデル推論 API（api.x.ai）、xai-grok-build は grok コ�
 | -------- | ------ |
 | [xai-grok-api](skills/xai-grok-api/) | xAI Grok API — Responses API, grok-4.7, tools, files / collections, @grok/sdk, image / video / voice, REST リファレンス |
 | [xai-grok-build](skills/xai-grok-build/) | xAI Grok Build — grok CLI (TUI / headless / ACP), Agents Window, Cloud Agents API, self-hosted worker, Bugbot, Origin, Agent SDK (@grok/agent-sdk), Grok Build SDK |
-| [meta-muse-code](skills/meta-muse-code/) | Meta Muse Code — muse CLI, headless / CI, agents / subagents, workflows, MCP, permissions / sandbox, skills, changelog |
+| [meta-muse-code](skills/meta-muse-code/) | Meta Muse Code — muse CLI, headless / CI, agents / subagents, workflows, MCP, permissions / sandbox, skills, image / video generation, Azure / Google Cloud, changelog |
 | [meta-model-api](skills/meta-model-api/) | Meta Model API (api.meta.ai/v1) — OpenAI SDK の Chat Completions / Responses, Muse Spark / Image / Video / Voice, SAM 3.1, tool calling, 構造化出力, 文字起こし, リアルタイム音声 |
 
 ### Cloudflare プラットフォーム
