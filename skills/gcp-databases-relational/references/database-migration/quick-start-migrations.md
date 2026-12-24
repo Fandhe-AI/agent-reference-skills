@@ -183,8 +183,9 @@ start MIGRATION_JOB_ID \
 ### Cut over
 
 1. Stop all writes on the source (for example switch it to read-only).
-2. Promote the migration job ([promote-migration.md](./promote-migration.md)). Promotion only ends replication; the destination stays writable during the whole migration.
-3. Optionally verify the migrated data.
+2. Wait until the replication delay is at or close to zero, so that outstanding changes are processed.
+3. Promote the migration job ([promote-migration.md](./promote-migration.md)). Promotion only ends replication; the destination stays writable during the whole migration.
+4. Optionally verify the migrated data.
 
 ## Options / Props
 
@@ -243,6 +244,7 @@ On Cloud SQL sources, set `cloudsql.logical_decoding` to `on` and `wal_sender_ti
 - Source inconsistency: the overview table says standard migrations don't support tables without primary keys (https://docs.cloud.google.com/database-migration/docs/about-quick-start-migrations); the known limitations page says their initial snapshot and `INSERT` statements are migrated (https://docs.cloud.google.com/database-migration/docs/postgres/known-limitations).
 - The console can also start a quick-start migration from a Cloud SQL or AlloyDB instance. The source also shows Windows PowerShell and cmd.exe tabs, omitted here.
 - Source: https://docs.cloud.google.com/database-migration/docs/postgres/quick-start-migrations-guide (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/database-migration/docs/postgres/promote-migration (retrieved 2026-12-24; the replication delay step)
 - Source: https://docs.cloud.google.com/database-migration/docs/about-quick-start-migrations (retrieved 2026-12-24; CC BY 4.0)
 - Source: https://docs.cloud.google.com/database-migration/docs/release-notes (retrieved 2026-12-24; general availability date)
 

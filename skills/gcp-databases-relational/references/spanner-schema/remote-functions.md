@@ -102,8 +102,8 @@ Spanner sends HTTPS `POST` requests that batch several calls:
 
 | Option | Description |
 |--------|-------------|
-| `endpoint` / `endpoints` | Only one of the two. `endpoints` is a list tried in order, falling back when one fails; recommended for production |
-| `max_batching_rows` | Optional maximum rows per request, 1 to 5000 (see Notes for the default) |
+| `endpoint` / `endpoints` | Only one of the two. `endpoints` is a list; the GoogleSQL DDL reference says that it is tried in order, falling back when one fails, and recommends it for production |
+| `max_batching_rows` | Optional maximum rows per request; the GoogleSQL DDL reference gives a range of 1 to 5000 (see Notes for the default) |
 | `VOLATILE` / `NOT DETERMINISTIC` | GoogleSQL remote functions must specify one; PostgreSQL remote functions must specify `VOLATILE` |
 | Security clause | Must be omitted: remote functions always run with the authority of the Spanner service agent |
 

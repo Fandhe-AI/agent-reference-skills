@@ -96,12 +96,12 @@ When the application starts, the client library checks `SPANNER_EMULATOR_HOST` a
 
 Deploy the function to a local Functions Framework instance and point the emulator at it (only the `localhost` hostname is supported). Save the Functions Framework sample in [remote-functions.md](../spanner-schema/remote-functions.md) as `remote_add.py`.
 
-Adapted (not in the official docs): added `--source remote_add.py`; without it Functions Framework looks for `main.py`.
+Adapted (not in the official docs): added `--source remote_add.py`, because without it Functions Framework looks for `main.py`, and `--host 127.0.0.1`, because the default `0.0.0.0` listens on all interfaces and the local function has no authentication.
 
 ```bash
 # Run in the same directory as remote_add.py
 pip install functions-framework
-functions-framework --target remote_add --source remote_add.py
+functions-framework --target remote_add --source remote_add.py --host 127.0.0.1
 #  * Running on http://127.0.0.1:8080
 ```
 
@@ -144,6 +144,7 @@ gcloud emulators spanner start --remote-functions-host-port=localhost:8080
 
 - Source: https://docs.cloud.google.com/spanner/docs/emulator (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 - The emulator supports one connection to one Functions Framework instance, which serves one function; for several remote functions use a router function (shown on the official remote functions page, https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function).
+- Adapted from the official docs: added `--host 127.0.0.1` to the `functions-framework` command. The Functions Framework README gives `0.0.0.0` as the default of `--host` (https://github.com/GoogleCloudPlatform/functions-framework-python#configure-the-functions-framework, retrieved 2026-12-24), so the unauthenticated function would be reachable on every interface; the emulator connects to `localhost`. Not run.
 - Adapted from the official docs: added `--source remote_add.py` to the `functions-framework` command; the guide runs it beside `remote_add.py` without the flag, but the documented default source is `main.py` (https://github.com/GoogleCloudPlatform/functions-framework-python#configure-the-functions-framework). Not run.
 - Adapted from the official docs: the remote functions flag is written `--remote-functions-host-port`, as in the `gcloud emulators spanner start` help.
 - Source inconsistency: the guide writes `--remote_functions_host_port` (https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function); the gcloud help writes `--remote-functions-host-port` (https://docs.cloud.google.com/sdk/gcloud/reference/emulators/spanner/start).
