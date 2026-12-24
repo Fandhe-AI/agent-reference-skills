@@ -18,7 +18,14 @@ An Amplify backend adds a PostgreSQL database, sign-up and sign-in for your app�
 - **A PostgreSQL database with a generated data API** – The database runs PostgreSQL 17, and you connect to it with psql, Drizzle, Prisma, or another PostgreSQL client. Amplify generates a data API from your tables. The data API is PostgREST-compatible, so apps that use PostgREST today keep their query syntax.
 - **A client SDK for your app** – Your app signs users in and reads and writes rows with the Amplify client SDK, `@aws-amplifygen3/backend-client-js`. Each deployment gives your app the backend URL and the publishable key that the SDK connects with.
 - **One app for your website and backend** – The backend is part of the same app as your website. When your app deploys from a Git repository, each push deploys your backend changes and your website together. Each deployment applies your backend changes first, and then builds and deploys your website, so the website that goes live runs against the schema that it was built for.
-- **Backend branches for environments and development** – Every app starts with two environments, production and preview, and you can add others, such as staging or qa. Each environment runs on its own backend branches, and each backend branch has its own database, auth, and data API. Each Git branch that you push also gets its own backend branch, so you test a feature against its own database. Merging the feature doesn’t delete that branch. To delete it, run `aws amplifygen3 branch delete`. A new branch starts with your schema applied, no rows other than the ones your migrations insert, and no users, because deployments never copy data between branches.
+- **Backend branches for environments and development** – Every app starts with two environments, production and preview, and you can add others, such as staging or qa. Each environment runs on its own backend branches, and each backend branch has its own database, auth, and data API. Each Git branch that you push also gets its own backend branch, so you test a feature against its own database. Merging the feature doesn’t delete that branch.
+
+  Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/multi-environments.html
+
+  > **Deleting a branch is permanent**  
+  > `aws amplifygen3 branch delete` deletes the branch and its data for good. Check what a branch holds before you delete it.
+
+  To delete it, run `aws amplifygen3 branch delete`. A new branch starts with your schema applied, no rows other than the ones your migrations insert, and no users, because deployments never copy data between branches.
 - **Built for developers and their AI coding agents** – You and your agent use the same Amplify CLI. It prints text on a terminal, and JSON with `--output json`. The `local` commands also print JSON when their output isn’t a terminal. Its errors name what went wrong. Give your agent the CLI and the Amplify agent skill, and it can create tables, test access rules, and deploy. It can also read the backend’s logs and metrics to troubleshoot a failed request or deployment. For more information, see [Deploy with AI coding agents](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.html).
 - **Local development** – You run a database, auth, and a data API on your computer in Docker or Finch. You change your schema and test your access rules there before you deploy.
 
@@ -58,6 +65,7 @@ For more information about backend pricing, see [Pricing and spend limits](https
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/deploy-backend.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/deploy-backend.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
 - Snippet taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-add-remove.html (retrieved 2026-12-24): the source page has no code, so the `aws amplifygen3 local init --type fullstack` command is borrowed: this page says that you describe the backend as files in your repository, and the command writes those files.
+- Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/multi-environments.html (retrieved 2026-12-24): the warning that deleting a branch is permanent is added before the `branch delete` command.
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; the wording is unchanged.
 
 ## Related

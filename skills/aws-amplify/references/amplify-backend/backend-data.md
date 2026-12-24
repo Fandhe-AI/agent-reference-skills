@@ -133,7 +133,14 @@ The deployment stops with `MIGRATION_FAILED`, and your website keeps serving the
 To undo a change, write a new migration that reverses it. To keep a bad change out of `production`:
 - **Test in `preview` first** – Deploy each schema change to `preview` before you deploy it to `production`.
 - **Keep the schema compatible with the deployed code** – Add a column before your code reads it, and drop it once no deployed code uses it.
-- **Save a copy before a destructive migration** – Run `aws amplifygen3 db dump --env production --output-file before.sql`.
+- **Save a copy before a destructive migration** – Run:
+
+  Adapted (not in the official docs): the file is written to a folder outside your repository that only you can read, because it contains your data.
+
+  ```bash
+  mkdir -p -m 700 "$HOME/amplify-db-dump"
+  aws amplifygen3 db dump --env production --output-file "$HOME/amplify-db-dump/before.sql"
+  ```
 
 To restore `production` to an earlier time, see [Backups and restore](https://docs.aws.amazon.com/amplify/latest/userguide/backend-backups.html).
 
@@ -153,6 +160,7 @@ For more information about promoting and rolling back a deployment, see [Promote
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/backend-data.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/backend-data.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
+- Adapted (not in the official docs): the `db dump` output is written to `$HOME/amplify-db-dump/`, a folder outside your repository, instead of the current directory, because the file holds your data; the inline command is moved into a code block.
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; in-page links are written as absolute URLs of the source page; the wording is unchanged.
 
 ## Related

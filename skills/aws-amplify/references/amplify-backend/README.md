@@ -6,7 +6,7 @@
 | How the Amplify backend works | An Amplify backend has three parts: a database, auth, and a data API. | [backend-how-it-works.md](./backend-how-it-works.md) |
 | Add or remove a backend | You can add an AWS Amplify backend to a new app or to an app that you already deployed, and you can remove the backend later. | [backend-add-remove.md](./backend-add-remove.md) |
 | Database | Each Amplify backend includes a PostgreSQL database. | [backend-database.md](./backend-database.md) |
-| Connect to your database | You can connect to your Amplify backend database in two ways: | [backend-database-connect.md](./backend-database-connect.md) |
+| Connect to your database | You can connect to your Amplify backend database in two ways: through the data API over HTTPS, or over a PostgreSQL connection. | [backend-database-connect.md](./backend-database-connect.md) |
 | Tables and migrations | You create and change the tables in your Amplify backend database with migrations. | [backend-data.md](./backend-data.md) |
 | Seed your database | To try your app with sample rows, such as demo notes or test products, seed a backend branch. | [backend-seed.md](./backend-seed.md) |
 | Secure your data | Your website’s code contains the backend URL and the publishable key, so anyone who opens your site can call the Amplify backend data API with them. | [backend-rls.md](./backend-rls.md) |
