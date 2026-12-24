@@ -2755,7 +2755,8 @@ REPLACED_UNMATCHED_PAGES = {f[0] for f in STALE_TWIN_FIXES}  # 変換の Note �
 
 # 部分更新: --write <file>（"<group>/<file>.md" を 1 行ずつ）のページだけを書く（README は書かない）。
 # 入力は全ページを読んでリンク解決に使い、SQL_FIXES は書くページにだけ当てる。
-# --existing <references dir> があれば、書かないページへのリンクは実在する見出しだけをローカルに残す
+# --existing <references dir>（--write では必須）: 書かないページへのリンクは実在する見出しだけをローカルに残し、
+# 既存ページのフェンス名に合わせる（全ページの生成でも有効）
 def option_value(name):
     """オプションの値。無ければ None、値が欠けていれば使い方を示して終了する。"""
     if name not in args:
@@ -2774,6 +2775,10 @@ def read_names(fp):
 _write_list = option_value('--write')
 WRITE = read_names(_write_list) if _write_list else None
 EXISTING = option_value('--existing')
+if WRITE is not None and EXISTING is None:
+    sys.exit('--write には --existing <references dir> が必要です（無いと、書かないページへのリンクがすべて公式 URL になる）')
+if EXISTING is not None and not os.path.isdir(EXISTING):
+    sys.exit(f'--existing のディレクトリがありません: {EXISTING}')
 
 
 def existing_text(group, fname):
@@ -3498,7 +3503,7 @@ def main():
             segs = re.split(r'(^\s*(?:`{3,}|~{3,})[^\n]*\n.*?^\s*(?:`{3,}|~{3,})\s*$)', text, flags=re.S | re.M)
             rev = {}
             text = ''.join(s if k % 2 else relink(s, path, fname, rev) for k, s in enumerate(segs))
-            if WRITE is not None:
+            if EXISTING is not None:  # 全ページの生成でも、--existing を付ければ部分更新と同じ表記になる
                 old_page = existing_text(b['group'], fname)
                 # 既存ページの fence 名を保つ（SQL_FIXES の old も既存の名前で書かれている）
                 if old_page is not None and '```googlesql' not in old_page:
