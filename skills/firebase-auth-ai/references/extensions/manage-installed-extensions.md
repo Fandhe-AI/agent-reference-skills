@@ -6,7 +6,7 @@ source: https://firebase.google.com/docs/extensions/manage-installed-extensions
 
 List, inspect, monitor, update, reconfigure, and uninstall extension instances. Firebase Extensions is a **beta release**. Managing extensions requires the [Owner or Editor](https://firebase.google.com/docs/projects/iam/roles-basic) or [Firebase Admin](https://firebase.google.com/docs/projects/iam/roles-predefined-all-products) role.
 
-**Warning:** the Firebase Extensions service is deprecated and will shut down on **March 31, 2027**. Installed extensions keep running, but you can no longer update, reconfigure, or uninstall them with the console or the CLI, or download their configuration, after that date. Before then, uninstall the extensions you no longer use and [migrate](https://firebase.google.com/docs/extensions/users/migrate) the others to function kits, or export their configuration.
+**Warning:** the Firebase Extensions service is deprecated and will shut down on **March 31, 2027**. Installed extensions keep running, but you can no longer update, reconfigure, or uninstall them with the console or the CLI, or download their configuration, after that date. Before then, uninstall the extensions you no longer use and [migrate](./users-migrate.md) the others to function kits, or export their configuration.
 
 ## Signature / Usage
 

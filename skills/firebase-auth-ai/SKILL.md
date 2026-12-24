@@ -7,7 +7,7 @@ user-invocable: false
 
 # Firebase Authentication / App Check / AI Logic / Extensions（firebase-auth-ai）
 
-Firebase の認証・AI 系スキル。分割作成の途中で、現在の収録は Authentication（`references/auth/`）、App Check（`references/app-check/`）、AI Logic（`references/ai-logic/`）、Extensions の基本（`references/extensions/`）。Extensions は非推奨で 2027-03-31 に終了するので、新規には使わず Cloud Functions / function kit を選ぶ。Extensions の残り（拡張機能の開発・公開、公式拡張ごとの説明、移行、権限、FAQ）は未収録。
+Firebase の認証・AI 系スキル。収録は Authentication（`references/auth/`）、App Check（`references/app-check/`）、AI Logic（`references/ai-logic/`）、Extensions（`references/extensions/`。導入、管理、開発・公開、公式拡張、移行）。Extensions は非推奨で 2027-03-31 に終了するので、新規には使わず Cloud Functions / function kit を選ぶ。
 
 - 対象: Web（JavaScript / TypeScript、modular API）、Node.js（Admin SDK / Cloud Functions）、言語に依存しない内容
 - 版: `firebase` 13.5.1、`firebase-admin` 14.7.0、`firebase-functions` 7.4.1、`firebase-tools` 16.0.1
@@ -53,6 +53,12 @@ firebase-auth-ai/
     extensions/
       README.md
       overview.md / install-extensions.md / manage-installed-extensions.md / manifest.md
+      overview-use-extensions.md / permissions-granted-to-extension.md
+      faq-and-troubleshooting.md / migration-best-practices.md / users-migrate*.md / publishers-migrate.md   終了の告知と function kit への移行
+      official-*.md                  公式拡張（Delete User Data、Bundle Builder、Trigger Email）
+      publishers*.md                 拡張機能の開発・公開
+  samples/                           README.md と、ログイン・session cookie・AI Logic の実例
+  scripts/                           README.md と、導入・認証・Extensions の CLI コマンド
 ```
 
 ## 探索手順
@@ -126,13 +132,17 @@ firebase-auth-ai/
 | ハイブリッド推論・オンデバイス推論 | ai-logic | references/ai-logic/README.md（hybrid、hybrid-web-get-started、hybrid-web-generate-structured-output、hybrid-web-configuration-options） |
 | AI Logic のエラー対処 | ai-logic | references/ai-logic/README.md（error-codes） |
 | Imagen・旧 Google AI SDK・Vertex AI in Firebase からの移行 | ai-logic | references/ai-logic/README.md（imagen-models-migration、migrate-from-google-ai-client-sdks、migrate-to-latest-sdk、migrate-from-preview） |
-| Firebase Extensions の導入・管理・構成の共有（2027-03-31 終了） | extensions | references/extensions/README.md（overview、install-extensions、manage-installed-extensions、manifest） |
+| Firebase Extensions の導入・管理・構成の共有（2027-03-31 終了） | extensions | references/extensions/README.md（overview、install-extensions、manage-installed-extensions、manifest、overview-use-extensions、permissions-granted-to-extension） |
+| Extensions の終了への対応・function kit への移行 | extensions | references/extensions/README.md（faq-and-troubleshooting、migration-best-practices、users-migrate、users-migrate-self-created、publishers-migrate） |
+| 公式拡張（ユーザーデータ削除、メール送信、Firestore bundle） | extensions | references/extensions/README.md（official-delete-user-data、official-firestore-send-email、official-firestore-send-email-delivery-status、official-firestore-send-email-templates、official-firestore-bundle-builder） |
+| 既存の拡張機能の保守（`extension.yaml`、関数、パラメーター、公開） | extensions | references/extensions/README.md（publishers、publishers-get-started、publishers-functions、publishers-parameters、publishers-access、publishers-lifecycle-events、publishers-user-hooks、publishers-user-documentation、publishers-register、publishers-upload-and-publish） |
+| 典型的な使い方の実例 | samples | samples/README.md |
+| 導入・CLI コマンド | scripts | scripts/README.md |
 
 ## 対象外
 
 - iOS / Android / Flutter / Unity / C++ の専用ページと言語タブ
 - Java / Python / Go / C# / PHP / Ruby のサンプル
-- `samples/`・`scripts/`（今後追加予定）
 
 ## 他スキルとの使い分け
 
