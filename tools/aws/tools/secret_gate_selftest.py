@@ -120,8 +120,9 @@ def rs(n):
 formats = {'github': 'gh' + 'p_' + rs(36), 'github-pat': 'github' + '_pat_' + rs(60), 'google-api': 'AI' + 'za' + rs(35),
            'google-oauth': 'ya' + '29.' + rs(40), 'google-secret': 'GOC' + 'SPX-' + rs(28), 'slack': 'xo' + 'xb-' + rs(30),
            'pem': '-----BEGIN RSA ' + 'PRIVATE KEY-----', 'jwt': 'ey' + 'J' + rs(20) + '.ey' + 'J' + rs(20) + '.' + rs(20),
-           'sk': 'sk' + '-' + rs(40), 'sk-prefixed': 'sk' + '-ab-c01-' + rs(16) + '-' + rs(16) + '_' + rs(8), 'url-cred': 'postgres://user:' + rs(12) + '@db.internal'}
-rule_of = {'github-pat': 'github', 'sk-prefixed': 'sk'}   # 見本の名前 -> 規則名（同じなら省く）
+           'sk': 'sk' + '-' + rs(40), 'sk-prefixed': 'sk' + '-ab-c01-' + rs(16) + '-' + rs(16) + '_' + rs(8), 'url-cred': 'postgres://user:' + rs(12) + '@db.internal',
+           'url-cred-nouser': 'redis://:' + rs(12) + '@db.internal'}
+rule_of = {'github-pat': 'github', 'sk-prefixed': 'sk', 'url-cred-nouser': 'url-cred'}   # 見本の名前 -> 規則名（同じなら省く）
 assert {rule_of.get(k, k) for k in formats} == set(__import__('secret_gate').FORMATS)   # 全形式に見本がある
 for k, v in formats.items():
     rule = rule_of.get(k, k)
