@@ -20,7 +20,7 @@ const provider = new GoogleAuthProvider();
 
 Snippet taken from <https://firebase.google.com/docs/auth/web/google-signin>
 
-Adapted (not in the official docs): read `error.customData?.email`, so that an error without `customData` does not throw inside the handler.
+Adapted (not in the official docs): read `error.customData?.email`, so that an error without `customData` does not throw inside the handler, and pass the signed-in user to `sendIdToken`, which is defined in the next section.
 
 ```javascript
 import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
@@ -35,6 +35,7 @@ signInWithPopup(auth, provider)
     const user = result.user;
     // IdP data available using getAdditionalUserInfo(result)
     // ...
+    sendIdToken(user);
   }).catch((error) => {
     // Handle Errors here.
     const errorCode = error.code;
@@ -51,17 +52,17 @@ signInWithPopup(auth, provider)
 
 Snippet taken from <https://firebase.google.com/docs/auth/admin/verify-id-tokens>
 
-Adapted (not in the official docs): replaced the namespaced `firebase.auth().currentUser` with the modular `getAuth().currentUser`.
+Adapted (not in the official docs): the official example reads `firebase.auth().currentUser`. This function takes the user from the completed sign-in instead.
 
 ```javascript
-import { getAuth } from "firebase/auth";
-
-getAuth().currentUser.getIdToken(/* forceRefresh */ true).then(function(idToken) {
-  // Send token to your backend via HTTPS
-  // ...
-}).catch(function(error) {
-  // Handle error
-});
+function sendIdToken(user) {
+  return user.getIdToken(/* forceRefresh */ true).then(function(idToken) {
+    // Send token to your backend via HTTPS
+    // ...
+  }).catch(function(error) {
+    // Handle error
+  });
+}
 ```
 
 ## Verify the token on the server
@@ -95,6 +96,7 @@ getAuth()
 
 - Source: https://firebase.google.com/docs/auth/web/google-signin (retrieved 2026-12-23; sign-in)
 - Source: https://firebase.google.com/docs/auth/admin/verify-id-tokens (retrieved 2026-12-23; ID token)
+- Adapted: `currentUser` is `null` until the sign-in completes, or until the Auth object has finished initializing after a page load. Outside the sign-in handler, get the user from an `onAuthStateChanged` observer; see [Manage users](../references/auth/web-manage-users.md).
 - Enable Google as a sign-in provider first.
 - Send the ID token over HTTPS, and use only the `uid` from the verified token on the server.
 - `verifyIdToken` checks the signature and the claims, not revocation; see [Manage sessions](../references/auth/admin-manage-sessions.md).
