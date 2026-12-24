@@ -22,7 +22,7 @@ Google Cloud (GCP) の Gemini Enterprise Agent Platform（以下 Agent Platform�
 
 機械生成の層として、gcloud 3 グループ（`colab` / `workbench` / `notebooks`）、REST 2 API（`notebooks` / `colaboratory`）、メッセージスキーマ、IAM ロール・権限（`notebooks` / `visualinspection`）を収録する。
 
-製品名の変更（Agent Platform の改称表による）: Vertex AI Training → Managed Training、Vertex AI Serverless Training → Serverless Training、Vertex AI Training Clusters → Managed Training Clusters、Ray on Vertex AI → Ray on Agent Platform、Vertex AI Pipelines → Agent Platform Pipelines、Vertex AI Feature Store → Feature Store on Agent Platform、Vertex AI Workbench → Agent Platform Workbench、Vertex AI Colab Enterprise → Agent Platform Colab Enterprise、Vertex AI Model Registry / Experiments / Model Monitoring → 各 on Agent Platform。TensorBoard・Vizier・ML Metadata・Explainable AI は改称表に無く、ページでは原文の呼称（Vertex ML Metadata・Vertex Explainable AI 等）のまま。API 名（`aiplatform.googleapis.com` / `notebooks.googleapis.com`）・gcloud グループ・IAM ロール接頭辞（`roles/aiplatform.*` / `roles/notebooks.*`）・SDK モジュール（`google.cloud.aiplatform` / `vertexai`）は旧名のまま。
+製品名の変更（Agent Platform の改称表による）: Vertex AI Training → Managed Training、Vertex AI Serverless Training → Serverless Training、Vertex AI Training Clusters → Managed Training Clusters、Ray on Vertex AI → Ray on Agent Platform、Vertex AI Pipelines → Agent Platform Pipelines、Vertex AI Feature Store → Feature Store on Agent Platform、Vertex AI Workbench → Agent Platform Workbench、Vertex AI Colab Enterprise → Agent Platform Colab Enterprise、Vertex AI Model Registry / Experiments / Model Monitoring → 各 on Agent Platform。TensorBoard・Vizier・ML Metadata・Explainable AI は改称表に無く、ページでは原文の呼称（Vertex ML Metadata・Vertex Explainable AI 等）のまま。ただし現行の公式ページには TensorBoard を「TensorBoard in Gemini」と書くものがあり、旧称も混在する。公式の散文は Agent Platform を「Gemini platform」と略すこともある。API 名（`aiplatform.googleapis.com` / `notebooks.googleapis.com`）・gcloud グループ・IAM ロール接頭辞（`roles/aiplatform.*` / `roles/notebooks.*`）・SDK モジュール（`google.cloud.aiplatform` / `vertexai`）は旧名のまま。
 
 参照本文は英語（公式ドキュメント・`gcloud help` の原語）。
 
@@ -30,6 +30,7 @@ Google Cloud (GCP) の Gemini Enterprise Agent Platform（以下 Agent Platform�
 
 - **`aiplatform` の機械生成は `gcp-agent-platform` にある**。REST（`aiplatform` API。ML 運用側のメソッドを含む）、gcloud `ai` / `ai-platform`、IAM `aiplatform`（`roles/aiplatform.*`）は本スキルに置かない。本スキルの手書きガイドで CustomJob・endpoint・Feature Store 等の REST メソッドを調べるときは、`gcp-agent-platform` を引く
 - **`gcloud notebooks` は旧面**。managed notebooks / user-managed notebooks の時代のグループで、`runtimes` / `instances` / `environments` は gcloud 595.0.0 で削除され、596.0.1 に残るのは `locations list` だけ。移行先と現行の Workbench instances は `gcloud workbench instances`。Notebooks API の REST は、v1 の `instances.migrate` が user-managed notebooks から Workbench instances への移行で、v2 の `instances` が Workbench instances（各メソッドの Versions 行で確認する。他の v1 リソースの帰属は Discovery に記載なし）
+- **Workbench の Python 3.10 系イメージ**（`workbench-instances` / `workbench-container` / `workbench-container-slim`）は 2026-12-15 にサポート終了（新しい版・CVE 修正・バグ修正なし）。新規は `workbench-instances-2603` / `workbench-container-2606`（`workbench/image-versioning.md`）
 - Colab Enterprise のランタイムの REST は `aiplatform`（`notebookRuntimes` 等）で、`colaboratory`（Colab API）とは別
 
 ## 非推奨・終了（原文のまま、範囲を限る）
@@ -174,9 +175,9 @@ skills/gcp-agent-platform-ml/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-12-23（IAM roles-permissions の機械生成ページ）
+- 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-12-23（IAM roles-permissions の機械生成ページ）。2026-12-24 にガイドの原文を再取得して 2026-11-28 版と比較し、本文を直したページだけ取得日を更新したため、手書きページの日付は混在する。Markdown twin は表示用の HTML より古いことがあるため、本文を直したページは英語版の HTML（`?hl=en`）で照合した
 - gcloud は 593.0.0 の help（グループ `colab` / `notebooks` / `workbench`。版は各ページに記載し、596.0.1 の分は取得 2026-12-23）、REST は `google-api-python-client` v2.202.0 / v2.204.1 同梱の Discovery document（commit `ff24987` / `e891d4c`）
-- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版（版の無いものは再取得した内容）と差分が無かったページは元の表記のままにしているため、gcloud 593.0.0 と 596.0.1、google-api-python-client v2.202.0 と v2.204.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 15 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` として元の記述を残す。公式のプレースホルダー（`project_id = PROJECT_ID` 等）は原文のまま残している

@@ -83,14 +83,23 @@ resource.type="integrations.googleapis.com/IntegrationVersion"
 
 | Limit | Detail |
 |---|---|
-| Log entry size | Cloud Logging supports entries up to 256 KiB. Above that, request and response parameters are not shown in the logging details; keep variable values under the limit or view the logs in Application Integration. |
+| Log entry size | Cloud Logging supports entries up to 256 KiB. Above that, Application Integration truncates the entry in stages until it fits (see below). |
 | Local logging | If local logging is disabled, execution logs are not sent to Cloud Logging even if Cloud Logging is enabled. |
+
+Truncation stages for an entry over 256 KiB:
+
+1. Drop request, response and execution parameters.
+2. Drop task configurations and older execution snapshots (only the latest snapshot is retained).
+3. Drop all execution snapshots and replay information, truncate the cancellation reason and retain up to the last 10 truncated error messages.
+4. Drop error messages if the entry still exceeds the limit.
+
+A truncated entry carries a `REQUEST_PARAM` request parameter whose value starts with `Log size beyond 256KB` and indicates which fields were dropped or truncated. To keep request and response parameters in the entry, update the integration variables so that the value does not exceed the limit. For the full record, view the logs in Application Integration.
 
 ## Notes
 
 - The log payload format is the `log_entries` proto: https://github.com/googleapis/googleapis/blob/master/google/cloud/integrations/v1alpha/log_entries.proto (the source links the `v1alpha` file).
-- Cloud Logging pricing: https://docs.cloud.google.com/stackdriver/pricing#cloud-logging (prices are not copied). General Cloud Logging is covered by `gcp-observability`.
-- Source: https://docs.cloud.google.com/application-integration/docs/cloud-logging (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Cloud Logging pricing: https://docs.cloud.google.com/stackdriver/pricing#logging-costs (prices are not copied). General Cloud Logging is covered by `gcp-observability`.
+- Source: https://docs.cloud.google.com/application-integration/docs/cloud-logging (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -11,7 +11,9 @@ When you enable IAM Identity Center you choose an AWS IAM Identity Center instan
 The following list identifies the type of IAM Identity Center instances you can enable for each type of AWS account:
 - **Your AWS Organizations management account (recommended)** – Required to create an [organization instance](https://docs.aws.amazon.com/singlesignon/latest/userguide/organization-instances-identity-center.html) of IAM Identity Center. Use an organization instance for multi-account permissions and application assignments across the organization. You can replicate this instance type to additional Regions for enhanced resiliency of account access and flexibility in the choice of AWS application deployment Regions.
 - **Your AWS Organizations member account** – Use to create an [account instance](https://docs.aws.amazon.com/singlesignon/latest/userguide/account-instances-identity-center.html) of IAM Identity Center to enable application assignments within that member account. One or more accounts with a member level instance can exist in an organization.
-- **A standalone AWS account** – Use to create an [account instance](https://docs.aws.amazon.com/singlesignon/latest/userguide/account-instances-identity-center.html) of IAM Identity Center. The standalone AWS account isn't managed by AWS Organizations. You can associate only one instance of IAM Identity Center with a standalone AWS account and use that instance for application assignments within that standalone AWS account.
+- **A standalone AWS account** – The standalone AWS account isn't managed by AWS Organizations. You can associate only one instance of IAM Identity Center with a standalone AWS account. From a standalone account, you can create either of the following:
+  - An [account instance](https://docs.aws.amazon.com/singlesignon/latest/userguide/account-instances-identity-center.html) for application assignments within that standalone AWS account. If the account later joins an organization, the account instance is kept.
+  - An [organization instance](https://docs.aws.amazon.com/singlesignon/latest/userguide/organization-instances-identity-center.html). IAM Identity Center first creates a new organization with your account as the management account. If the account later needs to join a different organization, you must first delete its organization, which deletes the organization instance. For more information, see [Organization instance considerations](https://docs.aws.amazon.com/singlesignon/latest/userguide/organization-instances-identity-center.html#about-organization-instance).
 
 > [!IMPORTANT]
 > The organization management account can control whether [organization member accounts can create account instances of IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/control-account-instance.html) by using a Service Control Policy.
@@ -55,6 +57,9 @@ Choose the tab for the type of IAM Identity Center instance you want to enable, 
 1. Under **Enable IAM Identity Center**, choose **Enable**.
    - If you are signed in to the management account of an existing organization, IAM Identity Center begins enabling. Proceed to set up your environment.
    - If you have a standalone AWS account (not part of an organization), you see the **Enable IAM Identity Center with AWS Organizations** page. This option creates a new organization with your account as the management account. Review the information and choose **Enable** to complete the process.
+> [!IMPORTANT]
+> When you enable IAM Identity Center from a standalone AWS account, IAM Identity Center creates a new organization and your account becomes its management account. If this account later needs to join a different organization, you must first delete this organization. Deleting the organization deletes your organization instance of IAM Identity Center and all of its data. If this account might join a different organization, enable an account instance instead (see the **Account** tab). For more information, see [Organization instance considerations](https://docs.aws.amazon.com/singlesignon/latest/userguide/organization-instances-identity-center.html#about-organization-instance).
+
 > [!NOTE]
 > AWS Organizations can have IAM Identity Center enabled only in a single AWS Region. After enabling IAM Identity Center, if you need to change the Region that IAM Identity Center is enabled in, you must [delete](https://docs.aws.amazon.com/singlesignon/latest/userguide/delete-config.html) the current instance and create an instance in the other Region.
 >
@@ -78,7 +83,9 @@ After enabling your organization instance we recommend that you do the following
 
 1. If you are new to AWS or have a standalone AWS account, under **Enable IAM Identity Center**, choose **Enable**.
 
-   You see the **Enable IAM Identity Center with AWS Organizations** page. This creates an organization instance, which we recommend. However, if you prefer an account instance instead, select the link **enable an account instance of IAM Identity Center**.
+   You see the **Enable IAM Identity Center with AWS Organizations** page. By default, this page creates an organization instance and a new organization. To create an account instance, select the link **enable an account instance of IAM Identity Center**.
+
+   Choose an account instance if you need IAM Identity Center only for applications in this account, or if the account might later join an organization that you don't manage. An account instance is kept when the account joins an organization. The account instance is then subject to the policies of that organization.
 
 1. If you are an administrator of an AWS Organizations member account, under **Enable an account instance of IAM Identity Center**, select **Enable an account instance**.
 
@@ -192,7 +199,7 @@ In addition to the allowlist requirements for the AWS access portal, the other s
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-identity-center.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-identity-center.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-identity-center.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-identity-center.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13)
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-identity-center-portal-access.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-identity-center-portal-access.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Update firewalls and gateways to allow access to the AWS access portal" (decision 2026-12-02: no related code, merged).
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/control-account-instance.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page enables an instance of IAM Identity Center, and the borrowed SCP shows the sso:CreateInstance permission that governs creating an instance.
 - Caution: the SCP is a Deny guardrail on "Resource": "*" for sso:CreateInstance; scope the allowed account IDs for real use.

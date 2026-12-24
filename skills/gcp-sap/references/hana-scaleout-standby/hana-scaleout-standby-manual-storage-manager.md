@@ -125,8 +125,8 @@ partition_*_*__gcloudAccount = STORAGE_CLIENT_SERVICE_ACCOUNT
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-with-standby-nodes-manual-config-sles (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/release-notes (retrieved 2026-11-30): "[February 16, 2021] Version 1.*n* releases of the gceStorageClient for SAP HANA host auto-failover are deprecated."
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-with-standby-nodes-manual-config-sles (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/release-notes (retrieved 2026-12-24): "[February 16, 2021] Version 1.*n* releases of the gceStorageClient for SAP HANA host auto-failover are deprecated." The entry also says "Version 1.*n* releases of the gceStorageClient will be supported until December 31, 2021."
 - Adapted from the official docs: the source registers the repository with `zypper addrepo --gpgcheck-allow-unsigned-package` and installs with `zypper --no-gpg-checks install`, which turn off GPG signature checks for a package that runs as root; both flags are removed here. If zypper rejects the package or the repository key, resolve the key or signature problem instead of turning the checks off.
 - The `sudoers` line gives `SID_LCadm` passwordless root execution of `mount`, `umount`, `kill`, `systemctl`, `vgchange`, `xfs_repair`, `mkdir`, `dmsetup` and `gcloud` (and `multipath`, `multipathd`, `sg_persist`, `lsof`, `lvscan` and the other paths in the source's line). The entries restrict the commands but not their arguments, so `SID_LCadm` can run each listed command with any arguments as root (`mount`, `kill`, `systemctl` and `gcloud` in particular make this effectively full root access); treat `SID_LCadm` as privileged and do not widen the list.
 - Fencing is `partition_*_*__fencing = disabled` in this file at this point and is enabled later (see the HANA installation page).

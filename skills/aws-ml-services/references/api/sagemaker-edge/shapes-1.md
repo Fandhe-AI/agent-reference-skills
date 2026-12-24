@@ -47,7 +47,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### Definition
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -59,7 +58,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### DeploymentModel
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|

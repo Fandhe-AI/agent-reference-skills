@@ -99,6 +99,7 @@ Contribution areas:
 | Keybind | `KEYBINDS_AREA` | `data: { id, label, category, defaults: ['mod+shift+r'], run }` |
 | Theme | `THEMES_AREA` | `data` as `DesktopTheme` |
 | Composer | `COMPOSER_AREAS.*` (`top`, `bottom`, `underside`, `leading`, `actions`, `attachments`, `middleware`, `contextMenu`) | render slots, middleware, attachment providers; `contextMenu`: `data: { items(context) }` rows on a right-click in the composer |
+| Chat overlay | `CHAT_OVERLAY_AREA` (`'chat.overlay'`) | `render`: a clipped, click-through layer over each visible chat with a docked composer (below) |
 | Model menu rows | `MODEL_MENU_ROW_AREA` | `ModelMenuRowContribution` |
 | Kanban card badges | `KANBAN_CARD_AREAS.badges` | `data: KanbanCardBadgeContribution` — short text labels per card, painted by the board |
 | Tool media | `TOOL_MEDIA_RENDERER_AREA` (`'transcript.toolMedia'`) | `data: { tools, render }` — draw the `MEDIA:` files your package's own tools produced |
@@ -125,6 +126,8 @@ SDK export groups: host, plugin contract types, area constants, area payload typ
 - Security: a loaded plugin runs in the renderer with full app authority (error isolation only, not a sandbox). Catalog installs rely on admission review plus the `desktop surface` lint and the import allowlist; neither is a sandbox. Doors that touch user data outside the app are gated on top of that: `ctx.preview.executeJavaScript` needs a declared capability and the user's per-origin consent; file access should go through `ctx.files` (enforced in the main process, limited to the plugin's data folder and folders the user granted), not the raw `window.hermesDesktop` file bridge, which has no such limit (catalog review asks for `ctx.files`).
 - `host.requestProfile(...)`: a call that has to open a connection to another profile dials at background priority by default. After a failed dial to that profile, background calls fail fast while the reconnect backoff runs (`Backend for "<profile>" is reconnecting; retry after it settles.`). For a user action (a save, a button press, a dialog opening) pass `{ spawnPriority: 'foreground' }` so it dials at once; keep the background default for polling and roster warming.
 - Transcript directives: `render` receives `{ attrs, source, streaming, sessionId }`; `sessionId` names the chat whose transcript shows the card (stored id, else runtime id; `null` while the chat has no session yet; older hosts pass `undefined`). Pass it to the `host.composer` verbs (e.g. `host.composer.submit(sessionId ?? null, text)`) so a card action lands in that chat; addressed verbs fail closed (`submit` returns `false` when the chat has no visible composer).
+- The built-in `::preview{file="…"}` directive renders a workspace HTML file live inside the message; non-HTML targets and files outside the session's working directory fall back to the classic preview card, which opens the file only when the user clicks it.
+- Composer controls: a control registered in `COMPOSER_AREAS.leading` or `.actions` puts the composer card in its two-row layout while it is mounted (the input keeps a row of its own, `+` and the tool lane take the next one); the single-row pill returns when the last such control unregisters.
 - Embedded guest frames (`SandboxedFrame`): in the Webapp (browser tab) a `data:text/html` src is rendered through the gateway's guest shell (`/assets/webapp-guest.html`); post to `parent`, not `top`; changing `sandbox` after mount gives the Webapp a fresh frame (new `ref.current`, `onLoad` fires again).
 - `ctx.socket` authentication: a token-mode remote gets the `?token=` query credential; a local gateway authenticates with the native grant minted by Desktop's main process for the active profile (sent as a header, never in a URL your code sees; refused if the plugin is disabled for that profile). The socket keeps retrying (jittered backoff capped at 30 s) while the connection or grant is not yet available, stops after 5 refusals in a row that do not clear by themselves, and restarts on connection/profile change or remount.
 - A root `plugin.js` in a unified package is now also supported and wins over `desktop/plugin.js`; the whole package folder is copied as the desktop half (without `.git` and `__pycache__`); it must hold no symlinks and stay under 64 MB or nothing is copied.
@@ -136,11 +139,11 @@ SDK export groups: host, plugin contract types, area constants, area payload typ
 - v1.0.3: an installed unified package (catalog, Git URL, `file://`) is refreshed when any file of its desktop half differs from the copy or its `plugin.yaml` version changed (v1.0.2: when the source `plugin.js` was newer), and something asks (Rescan, install/update, restart). Only the live file watch stays linked-only.
 - v1.0.3: `<SandboxedFrame src="https://app.example.com" siteOrigin />` keeps an `https:` page's own origin (adds `allow-same-origin` to the frame's tokens) for hosted web apps that need their own `localStorage` / IndexedDB; ignored for `data:`, `http:` and an `src` on the app's own origin. Give it only to a site you trust as much as your plugin; older hosts ignore the prop (check `typeof sdk.frameSandboxFor === 'function'`).
 - v1.0.3: new Helpers exports `useActiveComposerClaim` (with the `ComposerFeature` / `ComposerInsertMode` types), `useSurfaceDictation`, `DictationStrip`, `OVERLAY_SURFACE_SELECTOR`, `isEditableTarget`, `isImeComposing`, and `useI18nConfigStatus`; `useI18n` also returns `isLoadingConfig` / `configLoadError`.
-- Source: https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ### Two shells: classic and the redesign
 
-The app renders one of two shells. The redesign is the default; Settings -> Appearance -> Redesigned interface switches a window back to classic. A plugin never branches on the shell: every contribution area renders in both, and core decides where it lands.
+The app renders one of two shells. The redesign is the default; Settings -> Appearance -> Redesigned interface switches a window back to classic. A plugin never branches on the shell: every contribution area renders in both (`chat.overlay` included), and core decides where it lands.
 
 - `panes` use the same pane tree and placement rules; `collapsible: true` panes leave the grid below 640px (classic, edge overlay) or 1024px (redesign, sheet that keeps the declared `width`).
 - `routes` are a full page in the workspace pane (classic) or a page painted over the kept chat (redesign). Size your page root with `h-full`; a `flex-1 min-h-0` root collapses to its content in both.
@@ -416,6 +419,47 @@ register(ctx) {
 - One call runs your handler in at most one window: a window that returns `request.decline()` (or has no handler for the name) passes it to the next; once every window declined, the Python side gets `reason="unanswered"` at once. A window that disconnects after receiving the request may still be running it, so the call is not passed on.
 - `windowServesProfile` is true when the chat belongs to the (connection, profile) your `ctx.rest` calls go to; `windowShowsSession` is true only when it does and this window shows the chat. Decline a request whose `windowServesProfile` is false.
 - `signal` aborts when the Python side stops waiting, or when this window switches to another profile or gateway; check `signal.aborted` before each `ctx.rest` write. The request is never replayed to a window that reconnects.
+
+### Chat overlays: `CHAT_OVERLAY_AREA` (new in v1.0.8)
+
+For a visual that follows a chat, rather than a row inside the composer. The layer unmounts when the tab hides, the composer floats, or the session changes; a tile gets its own instance.
+
+```javascript
+import { CHAT_OVERLAY_AREA, useChatOverlay } from '@hermes/plugin-sdk'
+import { jsx } from 'react/jsx-runtime'
+
+function Marker() {
+  const { composer, busy } = useChatOverlay(16)
+  return jsx('span', {
+    'aria-hidden': true,
+    style: {
+      position: 'absolute', top: composer.top - 12, left: composer.left + 20,
+      width: 8, height: 8, borderRadius: '50%', background: 'currentColor',
+      opacity: busy ? 1 : 0.4
+    }
+  })
+}
+
+export default {
+  id: 'chat-marker',
+  name: 'Chat marker',
+  register(ctx) {
+    ctx.register({ id: 'marker', area: CHAT_OVERLAY_AREA, render: Marker })
+  }
+}
+```
+
+- `useChatOverlay(clearance)` works only inside the contribution. `clearance` requests extra space after the last message in CSS pixels (default 0; the largest active request wins, capped at 120); pass zero when not drawing. Only opt individual controls into hit testing with `pointerEvents: 'auto'`.
+- It returns `width`, `height` and `composer: { left, top, width }` in CSS pixels from the layer's top left (the composer edge follows the visible status drawer and strips); `sessionId` (runtime ID, `null` for a fresh draft and while a chat is still resuming; it can change without a remount); and `busy`, `focused`, `landing`, `scrolledUp`, which describe this chat, not the whole window.
+- `onActivity(listener)` returns an unsubscribe function; the listener receives `{ type: 'pointer', x, y }`, `{ type: 'leave' }` or `{ type: 'input' }`, never a draft or a DOM event. `focusComposer()` returns focus to this input.
+- `playTextEffect({ x, y, mode, radius, durationMs })` targets nearby prose or the landing title and returns a cancel function, never text, ranges or a match count. Only `x` and `y` are required (same local CSS pixels as pointer activity); `radius` defaults to 160 (maximum 480). `mode: 'ripple'` (default) accents words for 900 ms (maximum 2000); `mode: 'scatter'` drops up to 360 visible characters to the composer edge and rewinds them, 5500 ms by default (maximum 6000), cancelled by scrolling the pane or typing.
+- A new call replaces this contribution's effect. Reduced motion gets a static accent; without CSS Custom Highlights the call is a no-op; earlier hosts with `playTextEffect` ignore `mode` and play the word ripple. Keep behavior independent of whether the effect paints anything.
+
+```js
+const cancel = chat.playTextEffect({ mode: 'scatter', x, y, radius: 260 })
+// On replay or early dismissal:
+cancel()
+```
 
 ## Related
 

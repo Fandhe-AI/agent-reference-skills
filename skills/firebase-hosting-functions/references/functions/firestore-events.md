@@ -167,7 +167,7 @@ The `WithAuthContext` variants add `event.authType` and `event.authId` to the ev
 
 ## Notes
 - Corrected: the text says the document reference has `remove()`; the Admin SDK `DocumentReference` method is `delete()`.
-- Omitted: the wildcard trigger samples, and the authentication-context sample, which uses an undefined `data.after.ref` and treats unauthenticated callers as verified admins. In `firebase-functions` 7.4.1, `authType` is one of `service_account`, `api_key`, `system`, `unauthenticated`, or `unknown`.
+- Omitted: the wildcard trigger samples, and the authentication-context sample, which uses an undefined `data.after.ref` and treats unknown or unauthenticated callers whose `authId` ends with `@example.com` as verified admins. In `firebase-functions` 7.4.1, `authType` is one of `service_account`, `api_key`, `system`, `unauthenticated`, or `unknown`.
 - The samples that import `Change` and `FirestoreEvent` with `require` use them as TypeScript types only.
 - Corrected: the official write-back sample does not return the `set()` promise, so the function can end before the write completes; `return` is added.
 - Server-side Firestore administration is covered by the `gcp-databases-nosql` skill.

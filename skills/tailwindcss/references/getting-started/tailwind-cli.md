@@ -52,6 +52,8 @@ npm install tailwindcss @tailwindcss/cli
 - Migration (v3 → v4): in v4 Tailwind CLI lives in a dedicated `@tailwindcss/cli` package. Update build commands from `npx tailwindcss -i input.css -o output.css` to `npx @tailwindcss/cli -i input.css -o output.css`.
 - Sharing Tailwind configuration across a monorepo with Turborepo is covered by the turborepo skill; this page covers only Tailwind setup.
 - Transcribed from `tailwindlabs/tailwindcss.com@7f92c22` `src/app/(docs)/docs/installation/(tabs)/tailwind-cli/page.tsx` (fetched 2026-10-16).
+- Since v4.3.4 the standalone macOS binaries have a valid code signature, so macOS 27 no longer kills them at launch (CHANGELOG 4.3.4).
+- Source: https://github.com/tailwindlabs/tailwindcss/blob/v4.3.5/CHANGELOG.md (fetched 2026-12-24)
 
 ## Related
 

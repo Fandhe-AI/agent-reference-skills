@@ -88,6 +88,20 @@ vercel env add API_URL --environment production --type config --yes
 vercel env add API_TOKEN --environment production --force
 ```
 
+## 複数の環境変数をまとめて設定
+
+Vercel CLI 69.0.0 以降。`--environment` は必須。
+
+```sh
+vercel env set API_URL=https://api.example.com LOG_LEVEL=info --environment preview,development --type config
+```
+
+シェル履歴に秘密値を残さないようファイルから読み込む（`--force` で既存の値を置換）。
+
+```sh
+vercel env set --file .env.preview --environment preview --git-branch feature-x
+```
+
 ## 環境変数の更新
 
 ```sh
@@ -138,10 +152,10 @@ vercel env update API_TOKEN --environment production --yes
 vercel env remove [name] --environment [environment]
 ```
 
-確認をスキップして削除。
+確認なしで削除（変数名を指定して承認。`remove` の `--yes` は非推奨で、エージェントは使用不可）。
 
 ```sh
-vercel env remove [name] --yes
+vercel env remove API_TOKEN --environment production --confirm-name API_TOKEN
 ```
 
 ## 環境変数をローカルファイルに書き出し
@@ -170,7 +184,11 @@ vercel env pull --environment=preview --git-branch=feature-branch
 vercel env pull --yes
 ```
 
-ローカルファイルにのみ定義された変数は保持される。値を読み出せない Secret 変数は、ローカルファイルの実値を保持する（実値が無いキーにはプレースホルダーが書かれる）。`VERCEL_OIDC_TOKEN` は常に Vercel から更新される。
+公式ページによると、pull は対象ファイルに team・project・environment・Git branch・deployment を記録する。記録が一致する場合、または過去の pull の記録が無いファイルでは、ローカルファイルにのみ定義された変数を保持し、値を読み出せない Secret 変数はローカルファイルの実値を保持する（実値が無いキーにはプレースホルダーが書かれる）。記録のいずれかが変わると、ローカルのみのキーを削除し、読み出せない Secret 変数のローカル値も再利用しない。
+
+69.5.0 のリリースノートは公式ページと異なり、別のプロジェクト・環境・ブランチ・デプロイメント向けの pull でも手で追加した変数は保持されるとする（それより前の版で作ったファイル内の変数は全て pull 由来として扱われ、別コンテキストの pull で削除される）。値を失わないよう、環境やブランチごとに別のファイルを使う。
+
+`VERCEL_OIDC_TOKEN` は常に Vercel から更新される。
 
 ## 環境変数を注入してコマンドを実行（ファイルに書き出さない）
 
@@ -197,3 +215,8 @@ vercel env run -e production -- next build
 ```sh
 vercel env run -e preview --git-branch feature-x -- next dev
 ```
+
+## Notes
+
+- Source: https://vercel.com/docs/cli/env (last verified 2026-12-24)
+- Source: https://vercel.com/docs/cli/release-notes (last verified 2026-12-24)

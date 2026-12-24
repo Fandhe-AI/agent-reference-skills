@@ -44,15 +44,27 @@ The following table shows the S3 Express One Zone supported Regions and Availabi
   - **Region code:** ap-east-1
   - **Availability Zone ID:** ape1-az1
 
+- **Asia Pacific (Hyderabad)**
+  - **Region code:** ap-south-2
+  - **Availability Zone ID:** aps2-az2
+
 - **Asia Pacific (Jakarta)**
   - **Region code:** ap-southeast-3
   - **Availability Zone ID:** apse3-az1
+
+- **Asia Pacific (Melbourne)**
+  - **Region code:** ap-southeast-4
+  - **Availability Zone ID:** apse4-az2
 
 - **Asia Pacific (Mumbai)**
   - **Region code:** ap-south-1
   - **Availability Zone ID:**
     - aps1-az1
     - aps1-az3
+
+- **Asia Pacific (Osaka)**
+  - **Region code:** ap-northeast-3
+  - **Availability Zone ID:** apne3-az3
 
 - **Asia Pacific (Seoul)**
   - **Region code:** ap-northeast-2
@@ -65,6 +77,10 @@ The following table shows the S3 Express One Zone supported Regions and Availabi
 - **Asia Pacific (Sydney)**
   - **Region code:** ap-southeast-2
   - **Availability Zone ID:** apse2-az1
+
+- **Asia Pacific (Thailand)**
+  - **Region code:** ap-southeast-7
+  - **Availability Zone ID:** apse7-az1
 
 - **Asia Pacific (Tokyo)**
   - **Region code:** ap-northeast-1
@@ -88,6 +104,10 @@ The following table shows the S3 Express One Zone supported Regions and Availabi
   - **Region code:** eu-west-2
   - **Availability Zone ID:** euw2-az1
 
+- **Europe (Milan)**
+  - **Region code:** eu-south-1
+  - **Availability Zone ID:** eus1-az3
+
 - **Europe (Paris)**
   - **Region code:** eu-west-3
   - **Availability Zone ID:** euw3-az1
@@ -98,6 +118,10 @@ The following table shows the S3 Express One Zone supported Regions and Availabi
     - eun1-az1
     - eun1-az2
     - eun1-az3
+
+- **Israel (Tel Aviv)**
+  - **Region code:** il-central-1
+  - **Availability Zone ID:** ilc1-az1
 
 - **Canada (Central)**
   - **Region code:** ca-central-1
@@ -119,8 +143,8 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/directo
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-Endpoints.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-Endpoints.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows a directory bucket name that contains an Availability Zone ID (`usw2-az1`) from the table on this page.
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-Endpoints.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-Endpoints.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html (retrieved 2026-12-24): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows a directory bucket name that contains an Availability Zone ID (`usw2-az1`) from the table on this page.
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "** Europe (Stockholm) **"; written as "**Europe (Stockholm)**" so that the emphasis markers enclose the text (MD037).
 <!-- markdownlint-enable MD037 -->

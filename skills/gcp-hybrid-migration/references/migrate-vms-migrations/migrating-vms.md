@@ -85,7 +85,7 @@ Migrate to Virtual Machines can convert a legacy BIOS VM instance to a UEFI-enab
 | Networking | Hostname | RFC 1035. Windows hostname can be changed via the TargetDetails API; update Active Directory afterwards so AD trust doesn't break. |
 | Networking | Add Network Interface | Additional NICs on the same VPC network are supported only if attached to the same VPC network as `nic0`; other configurations may save but instantiation fails. A NIC cannot be added or removed after the instance is created by `test-clone` or `cut-over`. |
 | Networking | Network tags | For firewall rules and routes. |
-| Additional configuration | Service account | None assigned by default. Your user account on the host project needs permissions to attach it. |
+| Additional configuration | Service account | None assigned by default. To attach one, both the calling principal and the Migrate to Virtual Machines service agent need `roles/iam.serviceAccountUser` on it; the calling principal's permission is verified when you configure target details and when you create a test-clone or cut-over job. |
 | Additional configuration | Disk type | Regional `pd-standard` disks smaller than 200 GB are increased to 200 GB. |
 | Additional configuration | Storage pools | Enabled only for Hyperdisk Balanced disks on a supported machine series; the storage pool must be in the same zone and project as the target VM. |
 | Additional configuration | Customer managed encryption key | Grant the Cloud KMS CryptoKey Encrypter/Decrypter role to the Compute Engine Service Agent. |
@@ -117,7 +117,7 @@ Migrate to Virtual Machines can convert a legacy BIOS VM instance to a UEFI-enab
 - Source inconsistency: the 128 MB boot-partition minimum above differs from the "up to 256 MiB in `/boot`" that the OS adaptation page lists; see [vm-adaptations.md](./vm-adaptations.md).
 - The Compute Engine instance configuration is owned by `gcp-compute`; the target project and service account setup is described in the same category's overview pages (https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/get-started/target-project).
 - Adapted from the official docs: the gcloud 593.0.0 help example is `$ gcloud migration vms target-projects list`; the `$ ` shell-prompt prefix is removed so the command can be pasted as it is.
-- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/migrating-vms (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/migrating-vms (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/migration/vms/target-projects/list (gcloud 593.0.0 help); it lists the target projects that the source's "Add a target project" step and the VM target details refer to.
 
 ### BIOS to UEFI conversion notes

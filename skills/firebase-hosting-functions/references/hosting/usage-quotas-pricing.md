@@ -11,7 +11,7 @@ Hosting pricing is based on storage and data transfer. Quotas are per project, n
 Monitor usage on the [Hosting Usage dashboard](https://console.firebase.google.com/project/_/hosting/usage) (all sites or each site) and the project [Usage and billing dashboard](https://console.firebase.google.com/project/_/usage).
 
 > [!CAUTION]
-> On the Blaze plan, [set up budget alerts](https://firebase.google.com/docs/projects/billing/budget-alerts) and use the [pricing calculator](https://firebase.google.com/pricing#blaze-calculator). Budget alerts do **not** cap usage or charges.
+> On the Blaze plan, [set up budget alerts](../projects/billing-budget-alerts.md) and use the [pricing calculator](https://firebase.google.com/pricing#blaze-calculator). Budget alerts do **not** cap usage or charges.
 
 ### Hosting storage
 

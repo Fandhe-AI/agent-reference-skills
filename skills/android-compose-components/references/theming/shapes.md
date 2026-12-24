@@ -43,7 +43,7 @@ Card(shape = MaterialTheme.shapes.medium) { /* content */ }
 ## Notes
 
 - Use `RectangleShape` for a "none" shape and `CircleShape` for a "full" round shape — neither is exposed as a named `Shapes` role.
-- `MaterialShapes` (35+ predefined `RoundedPolygon` shapes for expressive shape-morphing, e.g. Cookie, Heart, Clover) is a separate, fully `@ExperimentalMaterial3ExpressiveApi`-gated API in the same package; not documented here since it requires `@OptIn`.
+- `MaterialShapes` (35 predefined `RoundedPolygon` shapes for expressive shape-morphing, e.g. Cookie, Heart, Clover) is a separate, fully `@ExperimentalMaterial3ExpressiveApi`-gated API in the same package; not documented here since it requires `@OptIn`.
 - Package: `androidx.compose.material3`.
 
 ## Related

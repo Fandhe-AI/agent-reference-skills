@@ -93,7 +93,7 @@ import { Queue } from 'bullmq';
 
 const queue = new Queue('paint');
 
-await queue.trimEvents(10); // leaves 10 events
+await queue.trimEvents(10); // leaves at least 10 events
 ```
 
 ## Options / Props
@@ -114,6 +114,7 @@ Common events (see the Worker Listener, Queue Listener and QueueEvents Listener 
 - `QueueEvents` is implemented using Redis streams, which guarantees events are delivered and not lost during disconnections (unlike standard pub-sub).
 - The event stream is auto-trimmed so its size does not grow too much. By default it keeps ~10,000 events; configure with the `streams.events.maxLen` option.
 - For jobs processed with BullMQ Pro batches, worker-local `completed` / `failed` listeners see the wrapper batch job. Use `QueueEvents` / `QueueEventsPro` when you need per-job lifecycle events.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/events/README.md (tag v6.9.1, fetched 2026-12-23).
 
 ## Related
 

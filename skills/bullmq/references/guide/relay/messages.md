@@ -58,11 +58,11 @@ await subscription.unsubscribe();
 - Listeners are called in delivery order but are not awaited: an `async` listener runs while the next messages are delivered, and slow `async` listeners pile up in memory.
 - Publishers never wait for subscribers. The inbox limit is enforced on every heartbeat (and, on Redis, approximately on every publish), so the backlog may briefly exceed it. `'lag'` reports the post-trim backlog, not how many messages were lost.
 - `unsubscribe()` stops delivery to that listener at once and removes the subscription from the datastore; it is safe to call more than once. Closing the relay removes all its subscriptions.
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/relay/messages.md (tag v6.7.6, fetched 2026-11-14). Official page: https://docs.bullmq.io/guide/relay/messages
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/relay/messages.md (tag v6.9.1, fetched 2026-12-23). Official page: https://docs.bullmq.io/guide/relay/messages
 
 ## Related
 
 - [retained-messages.md](./retained-messages.md)
 - [nodes-and-failures.md](./nodes-and-failures.md)
 - [reference.md](./reference.md)
-- [Relay: messages (official, v6.7.6)](https://docs.bullmq.io/guide/relay/messages)
+- [Relay: messages (official, v6.9.1)](https://docs.bullmq.io/guide/relay/messages)

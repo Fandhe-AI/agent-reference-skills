@@ -75,7 +75,7 @@ npx wrangler deploy
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages).
 - The Pages project must be connected to a custom domain. For static assets the simpler option is the `_headers` file; a Worker is for more advanced customization and is the way to change headers on Pages Functions responses.
 - Responses are immutable; clone with `new Response(response.body, response)` before changing headers.
 - The page now links Pages Functions middleware and, for new projects, Workers Static Assets as alternatives, and deploys the Worker from a project created with `npm create cloudflare@latest -- custom-headers-worker` (the earlier `custom-headers-example` template clone was removed, so no repository needs verifying).

@@ -31,7 +31,7 @@ By default this deploys the latest revision. To deploy a specific revision, pass
 
 Composes three features and sets values for the parameters that `gemini-target` declares. Replace `PROJECT_ID` with the project in which you enabled the Agent Platform API.
 
-The source keeps the feature files in a `features` subdirectory and states that feature paths are relative to the template's directory, so a subdirectory works. The gcloud 593.0.0 help for `gcloud apigee apis import` says instead to keep the template and every feature file it references in the same directory. If the import cannot resolve `./features/...`, put the feature files next to `ai-gateway.yaml` and list them as `./spike-arrest.yaml`, `./verify-api-key.yaml` and `./gemini-target.yaml`.
+The source keeps the feature files in a `features` subdirectory. Feature paths are resolved relative to the directory that contains the template, so feature files can be in that directory or in a subdirectory (gcloud 596.0.1 help for `gcloud apigee apis import`).
 
 ```yaml
 gateway: apigee
@@ -123,7 +123,7 @@ gcloud apigee apis import ai-gateway \
 Deploy that revision with the service account to an Intermediate or Comprehensive environment:
 
 ```bash
-gcloud beta apigee apis deploy REVISION \
+gcloud apigee apis deploy REVISION \
     --api=ai-gateway \
     --environment=ENV \
     --organization=ORG \
@@ -174,14 +174,13 @@ curl -X POST https://HOSTNAME/v1/gemini \
 - Prerequisites: Google Cloud CLI installed and initialized; an Apigee organization with at least one environment; for Part 2 `gcloud services enable aiplatform.googleapis.com --project=PROJECT_ID` (it can take a short time to become active). `--organization` can be omitted if the active project is associated with an Apigee organization.
 - The template `name` is written into the bundle; the proxy name in Apigee comes from the command-line argument. Each import creates a new revision instead of overwriting.
 - The environment must be attached to an environment group with a routable hostname. `HTTP 503` with `no healthy upstream` means the environment's runtime routing (environment group hostname and load balancer) isn't serving that environment.
-- Part 2: deploying without a service account fails with `MISSING_SERVICE_ACCOUNT`; deploying to a Base environment fails with "Extensible proxy can not be deployed to a base environment". `--service-account` exists only in the beta track of `gcloud apigee apis deploy` (confirmed in gcloud 593.0.0 help), hence `gcloud beta`. Deployment is asynchronous (`PROGRESSING` until `READY`).
+- Part 2: deploying without a service account fails with `MISSING_SERVICE_ACCOUNT`; deploying to a Base environment fails with "Extensible proxy can not be deployed to a base environment". `--service-account` of `gcloud apigee apis deploy` is GA from gcloud 595.0.0 (https://docs.cloud.google.com/sdk/docs/release-notes, retrieved 2026-12-23; also in the 596.0.1 help), so no `beta` track is needed. Deployment is asynchronous (`PROGRESSING` until `READY`).
 - The URL uses the global endpoint (`aiplatform.googleapis.com`, `locations/global`), which serves `gemini-3.8-flash`. `gcloud ai model-garden models list --model-filter=gemini` lists models (set `MODEL` to the part between `google/` and `@`). Agent Platform errors: `403 PERMISSION_DENIED` with reason `SERVICE_DISABLED` (API not enabled in the model project) and `404 Not Found` (model not available at the location, or wrong name).
 - If the project's IAM policy already contains conditional role bindings, the source adds `--condition=None` to `add-iam-policy-binding`. If the model is in another project, use that project's ID for API enablement, `MODEL_PROJECT_ID` and the `roles/aiplatform.user` grant.
 - API key: the source describes the API product, developer and app steps in the Console (Publishing overview: https://docs.cloud.google.com/apigee/docs/api-platform/publish/publishing-overview); leave the product's API quota, LLM token quota, operation quota and LLM Operations empty, because the `spike-arrest` feature enforces the rate limit.
-- Source inconsistency: the walkthrough keeps features in a `features` subdirectory, while the gcloud 593.0.0 help for `gcloud apigee apis import` says feature files "must reside in the same directory as the template file".
 - Omitted blocks: `hello-proxy.yaml`, `spike-arrest.yaml`, `verify-api-key.yaml` (a `VerifyAPIKey` policy reading `request.header.x-api-key`; the YAML is in build-ai-gateway.md), `mkdir`, directory trees, environment listing, status check, the regional `url` line and the Part 1 `curl`.
 - Try this in a disposable project first: it creates service accounts, IAM bindings, and Apigee deployments.
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/configure-proxy-with-yaml-example (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/configure-proxy-with-yaml-example (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Distance line: IAM and service accounts in general are covered by `gcp-foundation`; Gemini / Agent Platform by `gcp-agent-platform`.
 - `roles/aiplatform.user` is titled "Agent Platform User" on https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform (retrieved 2026-11-14): "Grants access to use all resource in Agent Platform."
 - Corrected from the official docs: the source writes the API Admin role as `roles/apigee.apiAdmin` (as does the gcloud 593.0.0 help for `gcloud apigee apis import`); the IAM roles and permissions reference (https://docs.cloud.google.com/iam/docs/roles-permissions/apigee, retrieved 2026-11-14) lists Apigee API Admin as `roles/apigee.apiAdminV2` and has no `roles/apigee.apiAdmin`, so the table uses `roles/apigee.apiAdminV2`.

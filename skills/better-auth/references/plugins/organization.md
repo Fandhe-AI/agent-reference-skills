@@ -522,8 +522,8 @@ organizationHooks: {
 
 ### DB schema (session table additional fields)
 
-| Field | Type | Description |
-|---|---|---|
+| Field | Type | Key | Description |
+|---|---|---|---|
 | activeOrganizationId | string | ? | Currently active organization |
 | activeTeamId | string | ? | Currently active team |
 

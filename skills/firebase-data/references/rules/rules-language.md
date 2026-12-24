@@ -268,11 +268,15 @@ db.ref("baskets").orderByChild("owner")
 - The storage examples that use `match /example/...` or `match /users/...` directly under `service firebase.storage` illustrate matching only; deployable Storage rules nest paths under `match /b/{bucket}/o`.
 - `signedInOrPublic()` shows function syntax only. With `allow read, write`, it lets every signed-in user write, so it is not a recommended rule.
 - Corrected: the official method table describes `create` as "Write new documents or files". The Cloud Storage core syntax page says `create` applies to writes to file contents and `update` to updates to pre-existing file metadata, so in Storage an overwrite is a `create`. To block overwrites, add `resource == null` to the `create` condition.
-- A function body ends with a single `return`. In `v2`, up to 10 `let` bindings may precede it. Functions cannot loop, call external services or recurse; call depth is limited to 20.
+- A function body ends with a single `return`. In `v2`, up to 10 `let` bindings may precede it. Functions cannot loop, call external services or recurse.
+- The official pages give different limits for the call depth: 20 on this page and in the limits table for Cloud Firestore, 10 on the rules conditions pages for [Cloud Firestore](https://firebase.google.com/docs/firestore/security/rules-conditions) and [Cloud Storage](https://firebase.google.com/docs/storage/security/rules-conditions). The Cloud Storage page also allows any number of `let` bindings. Stay within a depth of 10 and 10 bindings to satisfy all of them.
 - Cloud Firestore and Cloud Storage rules for the CLI must be kept in separate files.
 - Very deep expressions can fail deployment (`HTTP 503`, or `HTTP 400` when the compiled ruleset exceeds 250 KB). Helpers at the root `service` scope are compiled into every child `match`.
 - Recursive wildcards propagate permissive rules to all nested paths.
 - The Realtime Database rules examples keep the `//` comments and the strings that span lines as the official page writes them. They are rules files, not strict JSON, so a JSON parser rejects them.
+- Version: the examples without a `rules_version` line run as version 1, the default. The two functions `isAdmin` and `isAuthorOrAdmin` are an excerpt: put them inside `match /databases/{database}/documents` of a `service cloud.firestore` block, because `isAdmin` uses `$(database)`, and start the file with `rules_version = '2';`, because `let` needs version 2.
+- `get` and `list` in Cloud Firestore: the official pages name no version for them. Rules for collection group queries need version 2.
+- `get` and `list` in Cloud Storage: `list` needs version 2. The official pages name no version for `get`.
 - Source: https://firebase.google.com/docs/reference/rules/rules.String (`matches`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/storage/security/core-syntax (`match /b/{bucket}/o`, `create` / `update`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/rules-language (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

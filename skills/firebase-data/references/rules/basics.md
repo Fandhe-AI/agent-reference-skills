@@ -176,7 +176,7 @@ Adapted (not in the official docs): the path variable `"${subpath}"` is changed 
 }
 ```
 
-Adapted (not in the official docs): the two `match` statements are nested in `match /b/{bucket}/o`.
+Adapted (not in the official docs): the `match` statement is nested in `match /b/{bucket}/o`.
 
 ```
 service firebase.storage {
@@ -230,6 +230,7 @@ Adapted (not in the official docs): the unterminated `.read` string is closed an
 - Multi-tenancy needs Identity Platform.
 - The Realtime Database rules examples keep the `//` comments as the official page writes them. They are rules files, not strict JSON, so a JSON parser rejects them.
 - Adapted: the official Realtime Database tenant example leaves the `.read` string unterminated; its comment limits reads and writes to the tenant, so `.read` checks the same tenant as `.write`.
+- Version: the rules examples without a `rules_version` line run as version 1, the default. They do not need a version 2 feature. In your own file, put `rules_version = '2';` on the first line. With version 2, a recursive wildcard also matches zero path items. In Cloud Storage, only version 2 lets `allow read` include `list`.
 - Source: https://firebase.google.com/docs/storage/security/rules-conditions (`firestore.get`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/storage/security/core-syntax (retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/basics (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

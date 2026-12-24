@@ -8,6 +8,87 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `lightsail:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `lightsail` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/lightsail/latest/userguide/security_iam_resource-based-policy-examples.html (lines 120-193 of its Markdown twin https://docs.aws.amazon.com/lightsail/latest/userguide/security_iam_resource-based-policy-examples.md, retrieved 2026-12-24, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 3 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "lightsail:GetActiveNames",
+                "lightsail:GetAlarms",
+                "lightsail:GetAutoSnapshots",
+                "lightsail:GetBlueprints",
+                "lightsail:GetBundles",
+                "lightsail:GetCertificates",
+                "lightsail:GetCloudFormationStackRecords",
+                "lightsail:GetContactMethods",
+                "lightsail:GetDisk",
+                "lightsail:GetDisks",
+                "lightsail:GetDiskSnapshot",
+                "lightsail:GetDiskSnapshots",
+                "lightsail:GetDistributionBundles",
+                "lightsail:GetDistributionLatestCacheReset",
+                "lightsail:GetDistributionMetricData",
+                "lightsail:GetDistributions",
+                "lightsail:GetDomain",
+                "lightsail:GetDomains",
+                "lightsail:GetExportSnapshotRecords",
+                "lightsail:GetInstance",
+                "lightsail:GetInstanceAccessDetails",
+                "lightsail:GetInstanceMetricData",
+                "lightsail:GetInstancePortStates",
+                "lightsail:GetInstances",
+                "lightsail:GetInstanceSnapshot",
+                "lightsail:GetInstanceSnapshots",
+                "lightsail:GetInstanceState",
+                "lightsail:GetKeyPair",
+                "lightsail:GetKeyPairs",
+                "lightsail:GetLoadBalancer",
+                "lightsail:GetLoadBalancerMetricData",
+                "lightsail:GetLoadBalancers",
+                "lightsail:GetLoadBalancerTlsCertificates",
+                "lightsail:GetOperation",
+                "lightsail:GetOperations",
+                "lightsail:GetOperationsForResource",
+                "lightsail:GetRegions",
+                "lightsail:GetRelationalDatabase",
+                "lightsail:GetRelationalDatabaseBlueprints",
+                "lightsail:GetRelationalDatabaseBundles",
+                "lightsail:GetRelationalDatabaseEvents",
+                "lightsail:GetRelationalDatabaseLogEvents",
+                "lightsail:GetRelationalDatabaseLogStreams",
+                "lightsail:GetRelationalDatabaseMetricData",
+                "lightsail:GetRelationalDatabaseParameters",
+                "lightsail:GetRelationalDatabases",
+                "lightsail:GetRelationalDatabaseSnapshot",
+                "lightsail:GetRelationalDatabaseSnapshots",
+                "lightsail:GetStaticIp",
+                "lightsail:GetStaticIps",
+                "lightsail:IsVpcPeered"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "VisualEditor2",
+            "Effect": "Allow",
+            "Action": [
+                "lightsail:RebootRelationalDatabase",
+                "lightsail:StartRelationalDatabase",
+                "lightsail:StopRelationalDatabase",
+                "lightsail:UpdateRelationalDatabase"
+            ],
+            "Resource": "arn:aws:lightsail:us-east-2:123456789012:RelationalDatabase/244ad76f-8aad-4741-809f-12345EXAMPLE"
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -195,7 +276,6 @@ Use `lightsail:<Action>` in the `Action` element of an IAM policy. The tables be
 | `InstanceSnapshot` | `arn:${Partition}:lightsail:${Region}:${Account}:InstanceSnapshot/${Id}` | `aws:ResourceTag/${TagKey}` |
 | `KeyPair` | `arn:${Partition}:lightsail:${Region}:${Account}:KeyPair/${Id}` | `aws:ResourceTag/${TagKey}` |
 | `LoadBalancer` | `arn:${Partition}:lightsail:${Region}:${Account}:LoadBalancer/${Id}` | `aws:ResourceTag/${TagKey}` |
-| `LoadBalancerTlsCertificate` | `arn:${Partition}:lightsail:${Region}:${Account}:LoadBalancerTlsCertificate/${Id}` | not listed |
 | `RelationalDatabase` | `arn:${Partition}:lightsail:${Region}:${Account}:RelationalDatabase/${Id}` | `aws:ResourceTag/${TagKey}` |
 | `RelationalDatabaseSnapshot` | `arn:${Partition}:lightsail:${Region}:${Account}:RelationalDatabaseSnapshot/${Id}` | `aws:ResourceTag/${TagKey}` |
 | `StaticIp` | `arn:${Partition}:lightsail:${Region}:${Account}:StaticIp/${Id}` | `aws:ResourceTag/${TagKey}` |
@@ -378,8 +458,9 @@ Use `lightsail:<Action>` in the `Action` element of an IAM policy. The tables be
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lightsail.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: the Service Authorization Reference links no IAM page of the service's own guide, and none of the 655 pages of the IAM User Guide searched (Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `lightsail:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lightsail.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/lightsail/latest/userguide/security_iam_resource-based-policy-examples.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/lightsail/latest/userguide/security_iam_resource-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 120-193 the Markdown twin wraps 3 placeholder values of the policy example in double curly braces (for example `{{us-east-2}}`); only the braces were removed, leaving the values unchanged.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

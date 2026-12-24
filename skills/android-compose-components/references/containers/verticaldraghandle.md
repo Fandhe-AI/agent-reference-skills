@@ -36,7 +36,7 @@ VerticalDragHandle(
 
 ## Notes
 
-- This is a standalone `androidx.compose.material3.DragHandle.kt` composable, distinct from `BottomSheetDefaults.DragHandle()` used inline as the default `dragHandle`/`sheetDragHandle` slot of ModalBottomSheet and BottomSheetScaffold — it is not a bottom-sheet handle but a general-purpose, draggable-pane divider handle.
+- This is the standalone `VerticalDragHandle` composable (declared in `DragHandle.kt`), distinct from `BottomSheetDefaults.DragHandle()` used inline as the default `dragHandle`/`sheetDragHandle` slot of ModalBottomSheet and BottomSheetScaffold — it is not a bottom-sheet handle but a general-purpose, draggable-pane divider handle.
 - Does not perform any layout resizing itself; wire actual drag behavior (e.g. `Modifier.draggable`) onto `modifier`.
 - Package: `androidx.compose.material3`.
 

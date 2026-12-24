@@ -4,12 +4,16 @@ The HIP runtime API groups functionality into modules covering initialization, d
 
 ## Signature / Usage
 
-```cpp
-#include <hip/hip_runtime.h>
+Snippet taken from https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/docs/tools/example_codes/host_code_feature_identification.hip
 
-int count;
-hipGetDeviceCount(&count);
-hipSetDevice(0);
+```cpp
+int deviceCount;
+HIP_CHECK(hipGetDeviceCount(&deviceCount));
+
+int device = 0; // Query first available GPU. Can be replaced with any
+                // integer up to, not including, deviceCount
+hipDeviceProp_t deviceProp;
+HIP_CHECK(hipGetDeviceProperties(&deviceProp, device));
 ```
 
 ## Options / Props
@@ -24,7 +28,7 @@ hipSetDevice(0);
 | Execution control | Kernel launch, occupancy, launch bounds |
 | Memory management | Host/device/unified/virtual memory, stream-ordered allocator |
 | Module and context management | Loading compiled code objects, context stack |
-| Execution context management | Green contexts (`hipGreenCtx*`); new reference module in the 10.1.0 docs (see `execution-context.md`) |
+| Execution context management | Green contexts (`hipGreenCtx*`) (see `execution-context.md`) |
 | Graph management | Recording and replaying operation DAGs |
 | Peer-to-peer / multi-device | Cross-GPU memory access |
 | Interop | External resource, OpenGL, graphics interoperability |
@@ -32,7 +36,7 @@ hipSetDevice(0);
 ## Notes
 
 - This is the AMD HIP API (`hip*` prefix), not the CUDA runtime API (`cuda*` prefix). HIP and CUDA are source-portable but not source-identical; see `porting-cuda-to-hip.md` and `hipify.md`. CUDA equivalents are covered by the separate `nvidia-cuda` skill.
-- Documented against HIP 7.16.0 (ROCm Core SDK 10.1.0), `rocm.docs.amd.com/projects/HIP/en/latest/` as of 2026-10.
+- Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/reference/hip_runtime_api_reference.html
 
 ## Related
 

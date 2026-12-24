@@ -82,6 +82,8 @@ BigQuery Omni processes queries in the same location as the dataset that contain
 - For automatic refreshes, the source recommends a reservation with a `BACKGROUND` assignment for the project that runs refresh jobs. Prices are on the BigQuery Omni pricing page.
 - Alternatives for moving data: Storage Transfer Service (see `gcp-storage`) and the BigQuery Data Transfer Service (no filtering).
 - Source: https://docs.cloud.google.com/bigquery/docs/omni-introduction (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Cross-cloud connections are an alternative to standard connections that use BigQuery Omni for AWS, Azure, and Salesforce Data 360 data (see cross-cloud-connections.md in the external tables category).
+- Source: https://docs.cloud.google.com/bigquery/docs/cross-cloud-connections (retrieved 2026-12-24)
 
 ## Related
 

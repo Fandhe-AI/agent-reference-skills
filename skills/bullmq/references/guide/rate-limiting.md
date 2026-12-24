@@ -110,14 +110,17 @@ const worker = new Worker('painter', async job => paintCar(job), {
 await queue.add('rate limited paint', { customerId: 'my-customer-id' });
 ```
 
-## 注意点
+## Notes
 
 - BullMQ 2.0 以降では `QueueScheduler` は不要です
 - BullMQ 3.0 以降ではグループキーによるレート制限は削除されました
 - 手動レート制限を使用する場合、`limiter` オプションの `max` は必須です（レート制限バリデーションの判定に使用されます）
 - `Worker.RateLimitError()` を throw し忘れると、ジョブが失敗として処理されます
+- Since 6.7.15 the global rate limit duration takes precedence over the worker `limiter.duration` (changelog: "use global duration over worker limiter", [#5330](https://github.com/taskforcesh/bullmq/issues/5330)).
+- In Elixir, the older `{:rate_limit, ms}` processor return only moves the current job to the delayed set (like `{:delay, ms}`) and does not rate limit the queue. Use `{:rate_limit_queue, ms}` or `BullMQ.Queue.rate_limit/3` + `:rate_limited` instead.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/rate-limiting.md (tag v6.9.1, fetched 2026-12-23).
 
-## 関連
+## Related
 
 - [./parallelism-and-concurrency.md](./parallelism-and-concurrency.md)
 - [./going-to-production.md](./going-to-production.md)

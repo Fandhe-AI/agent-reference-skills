@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lambda/service/2015-03-31/lambda-2015-03-31.json
 ---
 
 # AWS Lambda data types (lambda) (part 2/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `lambda`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json#L25762-L25771 (shape `StepStartedDetails`, lines 25762-25771 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lambda/service/2015-03-31/lambda-2015-03-31.json#L27253-L27262 (shape `StepStartedDetails`, lines 27253-27262 of the model file, verbatim):
 
 ```json
     "com.amazonaws.lambda#StepStartedDetails": {
@@ -24,6 +24,43 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ```
 
 ## Options / Props
+
+### DurableExecutionJob
+
+- Kind: structure
+- A summary of a job, including its ID, status, type, start and end times, function version, and whether it's a dry run. To get the job's details, call `GetDurableExecutionJob`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `JobId` | string | yes | length 1..64; pattern `^[a-zA-Z0-9-_]+$` | The ID of the job. |
+| `JobStatus` | [DurableExecutionJobStatus](shapes-2.md#durableexecutionjobstatus) | yes |  | The job has one of the following statuses:<br>- `IN_PROGRESS` – The job is running. A job is active while its status is `IN_PROGRESS` or `CANCELLING`.<br>- `CANCELLING` – A `CancelDurableExecutionJob` request is cancelling the job. The job then changes to `CANCELLED`, or to `COMPLETED`, `FAILED`, or `TIMED_OUT` if it finishes before Lambda processes the cancellation.<br>- `CANCELLED` – A `CancelDurableExecutionJob` request cancelled the job.<br>- `COMPLETED` – The job processed every matching execution that it found.<br>- `FAILED` – The job failed. For details, see `FailureReason` in the `GetDurableExecutionJob` response.<br>- `TIMED_OUT` – The job didn't finish within 12 hours. |
+| `JobType` | [DurableExecutionJobType](shapes-2.md#durableexecutionjobtype) | yes |  | The type of job. |
+| `StartTimestamp` | timestamp | yes |  | The date and time when the job started, in Unix timestamp format. |
+| `EndTimestamp` | timestamp | no |  | The date and time when the job finished, in Unix timestamp format. This field isn't present until the job reaches a final status. |
+| `Qualifier` | string | no | length 1..128; pattern `^\$(LATEST(\.PUBLISHED)?)\|[a-zA-Z0-9-_$]+$` | The function version that you started the job for. This field isn't present for a job that covers all versions. |
+| `DryRun` | boolean | no | model default `false` | Specifies whether the job is a dry run, which counts the matching executions without stopping them. |
+
+### DurableExecutionJobStatus
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `IN_PROGRESS` |  |
+| `CANCELLING` |  |
+| `CANCELLED` |  |
+| `COMPLETED` |  |
+| `FAILED` |  |
+| `TIMED_OUT` |  |
+
+### DurableExecutionJobType
+
+- Kind: enum
+- The type of job.
+
+| Value | Description |
+|---|---|
+| `StopDurableExecutionsByFunction` |  |
 
 ### InvocationType
 
@@ -251,6 +288,45 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `SigningProfileVersionArn` | string | no | length 0..10000; pattern `^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\-])+:((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1})?:(\d{12})?:(.*)$` | The Amazon Resource Name (ARN) for a signing profile version. |
 | `SigningJobArn` | string | no | length 0..10000; pattern `^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\-])+:((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1})?:(\d{12})?:(.*)$` | The Amazon Resource Name (ARN) of a signing job. |
 
+### LayerLastUpdateStatusReasonCode
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `InternalError` |  |
+
+### LayerState
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `Active` |  |
+| `Deleting` |  |
+| `Failed` |  |
+| `Pending` |  |
+
+### LayerStateFilter
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `None` |  |
+| `Active` |  |
+| `Deleting` |  |
+| `Failed` |  |
+| `Pending` |  |
+
+### LayerStateReasonCode
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `InternalError` |  |
+
 ### LayerVersionContentInput
 
 - Kind: structure
@@ -302,7 +378,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `LayerName` | string | no | length 1..140; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]+)\|[a-zA-Z0-9-_]+$` | The name of the layer. |
 | `LayerArn` | string | no | length 1..2048; pattern `^arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]+$` | The Amazon Resource Name (ARN) of the function layer. |
-| `LatestMatchingVersion` | [LayerVersionsListItem](shapes-2.md#layerversionslistitem) | no |  | The newest version of the layer. |
+| `Description` | string | no | length 0..256 | The description of the layer. Not returned for layer versions that have no parent layer. |
+| `State` | [LayerState](shapes-2.md#layerstate) | no |  | The current state of the layer. Possible values are `Pending`, `Active`, `Failed`, and `Deleting`. Not returned for layer versions that have no parent layer. |
+| `LatestMatchingVersion` | [LayerVersionsListItem](shapes-2.md#layerversionslistitem) | no |  | The newest version of the layer. Not returned when the layer has no versions or is in the `Deleting` state. |
 
 ### LogFormat
 
@@ -1105,6 +1183,31 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Result` | [EventResult](shapes-1.md#eventresult) | yes |  | The response payload from the successful operation. |
 | `RetryDetails` | [RetryDetails](shapes-2.md#retrydetails) | yes |  | Information about retry attempts for this step operation. |
 
+### StopDurableExecutionsByFunctionDetails
+
+- Kind: structure
+- The filters and progress of a job that `StopDurableExecutionsByFunction` started. For more information, see [Stop job progress](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-progress).
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Qualifier` | string | no | length 1..128; pattern `^\$(LATEST(\.PUBLISHED)?)\|[a-zA-Z0-9-_$]+$` | The function version whose executions the job stops. This field isn't present for a job that covers all versions. |
+| `ExecutionStatuses` | list<[StopDurableExecutionsByFunctionStatusFilter](shapes-2.md#stopdurableexecutionsbyfunctionstatusfilter)> | no | length 1..2 | The statuses of the executions that the job stops. |
+| `StartedBefore` | timestamp | no |  | The job stops only executions that started before this time. If you didn't specify `StartedBefore` in the request, this is the time when Lambda received the request. |
+| `DryRun` | boolean | no | model default `false` | Specifies whether the job is a dry run, which counts the matching executions without stopping them. |
+| `ApproximateExecutionsToStopCount` | long | no | model default `0` | The approximate number of executions that matched the filters when the job counted them, before it started stopping executions. While the job is counting, this value increases. Because executions can start, finish, or change status while the job runs, the number of executions that the job stops can differ from this count. |
+| `StoppedExecutionCount` | long | no | model default `0` | The number of executions that the job has stopped. This count also includes executions that had already finished when the job reached them, so it can be higher than the number of executions that the job changed to `STOPPED`. For a dry run, this value is 0. |
+| `StopReason` | string | no | length 0..1024 | The reason that you specified when you started the job. |
+
+### StopDurableExecutionsByFunctionStatusFilter
+
+- Kind: enum
+- An execution status that `StopDurableExecutionsByFunction` can stop.
+
+| Value | Description |
+|---|---|
+| `RUNNING` |  |
+| `PAUSED` |  |
+
 ### SubnetIPAddressLimitReachedException
 
 - Kind: structure (error, server, HTTP 502)
@@ -1142,7 +1245,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `PredefinedMetricType` | [CapacityProviderPredefinedMetricType](shapes-1.md#capacityproviderpredefinedmetrictype) | yes |  | The predefined metric type to track for scaling decisions. |
+| `PredefinedMetricType` | [CapacityProviderPredefinedMetricType](shapes-1.md#capacityproviderpredefinedmetrictype) | yes |  | The predefined metric type to track for scaling decisions. Use `LambdaCapacityProviderAverageCPUUtilization` to scale on the average CPU utilization of compute instances, or `LambdaCapacityProviderAverageGPUUtilization` to scale on the average GPU utilization of GPU instances. |
 | `TargetValue` | double | yes | range 0..100 | The target value for the metric that the scaling policy attempts to maintain through scaling actions. |
 
 ### TenancyConfig
@@ -1174,6 +1277,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ReservedFunctionInvocationRateLimitExceeded` |  |
 | `CallerRateLimitExceeded` |  |
 | `ConcurrentSnapshotCreateLimitExceeded` |  |
+| `ConcurrentJobLimitExceeded` |  |
 
 ### TooManyRequestsException
 
@@ -1314,7 +1418,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lambda/service/2015-03-31/lambda-2015-03-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Mentions deprecation: members of the data type `LayerVersionsListItem`: the model description of `CompatibleRuntimes` says "The following list includes deprecated runtimes. For more information, see Runtime use after deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related

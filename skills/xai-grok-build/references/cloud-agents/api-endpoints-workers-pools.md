@@ -197,6 +197,8 @@ List durable pools for the authenticated service account's team. Pools remain re
 
 A [restricted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#pool-access) appears only for callers on its list, team admins, and service account API keys with the `agent` scope.
 
+Pools are returned most recently seen first, in fixed pages of up to 1,000 team pools (plus up to 1,000 personal pools for a user API key).
+
 #### Query parameters
 
 `scope` string (optional) — Filter by pool list scope. One of all, team\_pool, or personal.
@@ -204,6 +206,8 @@ A [restricted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-h
 `include_stale` boolean (optional, default: false) — When true, include pools marked stale after long inactivity.
 
 `pool` string (optional, repeatable) — Return only the pools with this name. Repeat the parameter to name up to 100 pools. Names are exact and case-sensitive. A name that doesn't exist, or that belongs to a pool the caller can't see, is left out, so the answer can be 200 with an empty pools array. More than 100 names returns 400 with \{ "error": "One list names at most 100 pools" }. An empty name returns 400 with \{ "error": "pool must be a pool name" }.
+
+`page_token` string (optional) — Pagination cursor from nextPageToken on the previous response. Send it with the same scope and caller; invalid tokens or combining page\_token with pool return 400.
 
 #### Response fields
 
@@ -218,6 +222,10 @@ A [restricted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-h
 - `isStale` *boolean*: Whether the pool is marked stale after long inactivity.
 - `repoOwner`, `repoName`, `repoUrl` *string (optional)*—Repository metadata when the pool is tied to a repo. Omitted for [any-repo pools](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#any-repo-pools).
 - `workerReadyTimeoutSeconds` *integer*: Seconds a claimed request waits for this pool's offline worker to reconnect before the claim expires. `0` means follow-ups for an offline worker reacquire from the pool immediately.
+
+`nextPageToken` string (optional) — Pagination cursor for the next page. Omitted, not returned as null, when there are no more pages.
+
+A page can be empty or partial while `nextPageToken` is still set; keep paging until `nextPageToken` is absent. A pool can appear on more than one page, so deduplicate by `scope`, `ownerId`, `poolName`, `repoOwner`, and `repoName` and keep the last copy.
 
 ```bash
 curl --request GET \
@@ -791,7 +799,7 @@ HTTP `404` means the agent isn't a self-hosted agent on your team, or it holds n
 
 - Adapted from the official docs: the source writes the session token with `printf '%s' "$TOKEN" > /run/cursor/token`, which creates the file with the default umask (often `0644`, readable by other local users) or keeps the mode of an existing file; the example sets `umask 077` and creates the file with `install -m 600 /dev/null` first. It also creates `/run/cursor` with `install -d -m 700`, since the source does not create the directory and `/run` is cleared at boot.
 - These are Grok Build Self-Hosted Machines endpoints; they don't configure Claude Code or Codex runners (skills `anthropic-claude-code-deploy`, `openai-codex`). Source URLs keep the `api.cursor.com` host verbatim.
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints (retrieved 2026-12-23)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints (retrieved 2026-12-24)
 
 ## Related
 

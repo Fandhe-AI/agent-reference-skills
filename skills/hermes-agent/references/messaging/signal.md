@@ -29,6 +29,9 @@ SIGNAL_HOME_CHANNEL=+1234567890
 | `SIGNAL_GROUP_ALLOWED_USERS` | env | Group IDs to monitor, or `*` (default: groups ignored) |
 | `SIGNAL_ALLOW_ALL_USERS` | env (default `false`) | Skip the allowlist |
 | `SIGNAL_HOME_CHANNEL` | env | Default cron delivery target |
+| `SIGNAL_REQUIRE_MENTION` / `platforms.signal.extra.require_mention` | env / yaml (default `false`) | In allowed groups, answer only messages that @mention the bot (by default it answers every message there) |
+| `SIGNAL_REACTIONS` | env (default `true`) | React 👀 while processing and with the outcome when done; `false` disables it |
+| `SIGNAL_IGNORE_STORIES` | env (default `true`) | Skip Signal story messages; `false` also processes them |
 
 ## Notes
 
@@ -40,7 +43,7 @@ SIGNAL_HOME_CHANNEL=+1234567890
 - Note to Self works when `SIGNAL_ACCOUNT` is your own number (linked secondary device); echo-back is filtered.
 - SSE reconnect with exponential backoff 2s to 60s; pings after 120s of silence. Phone numbers redacted in logs.
 - Only one signal-cli instance may listen on a number (duplicate messages otherwise). Session data in `~/.local/share/signal-cli/` is credentials.
-- Source: https://hermesagent.com/docs/user-guide/messaging/signal (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/messaging/signal (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 - v1.0.3 (SSH loopback tunnel): if the HTTP endpoint is reached through an SSH tunnel and requests are rejected, use the same explicit port for the local forward, the remote loopback listener and `SIGNAL_HTTP_URL`, for example `ssh -L 18080:127.0.0.1:18080 ...`, `daemon --http 127.0.0.1:18080` and `SIGNAL_HTTP_URL=http://127.0.0.1:18080`. signal-cli 0.14.4 validates an explicit HTTP authority port against the daemon's listener port. If the port is occupied locally, choose another port on both ends rather than overriding the Host header or widening the listener's bind address.
 
 ## Related

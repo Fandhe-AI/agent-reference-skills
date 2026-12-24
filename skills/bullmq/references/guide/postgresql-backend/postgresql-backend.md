@@ -245,18 +245,20 @@ The figures below are a rough illustration measured on an Apple Silicon laptop (
 
 ## Notes
 
-- Figures in "Indicative numbers" come from the official BullMQ v6.7.6 docs ([docs/gitbook/guide/postgresql.md @ v6.7.6](https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/postgresql.md)).
-- The official v6.3.15 and v6.7.6 guides group `off` and `local` together as removing the per-commit fsync wait; per the PostgreSQL docs, only `off` skips the local WAL flush, while `local` skips only the synchronous-standby wait ([synchronous_commit](https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT)).
+- Figures in "Indicative numbers" come from the official BullMQ v6.9.1 docs ([docs/gitbook/guide/postgresql.md @ v6.9.1](https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/postgresql.md)).
+- The official v6.3.15 and v6.9.1 guides group `off` and `local` together as removing the per-commit fsync wait; per the PostgreSQL docs, only `off` skips the local WAL flush, while `local` skips only the synchronous-standby wait ([synchronous_commit](https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT)).
 - Migration (v6.0 → v6.1): automatic migrations on first connect were removed; call `runMigrations` explicitly from a deployment step (see Migrations)
 - The backend implements the full datastore-agnostic API (queues, workers, flows, job schedulers, rate limiting, prioritization, delayed jobs, deduplication, metrics and events), so application code is identical across backends. Redis-specific concerns (Redis Cluster, `maxmemory-policy`, etc.) don't apply; the relevant knob on PostgreSQL is `max_connections`.
 - `getBackend()` always returns the currently configured backend. Redis-only escape hatches (raw Redis `client`, `redisVersion`, and similar) exist only when the backend is Redis.
 - The `schema` option is only honored when BullMQ builds the pool for you. When you pass an already-constructed `pg.Pool`, configure your pool's `search_path` yourself so it includes BullMQ's schema (`bullmq` by default, or your custom schema); otherwise unqualified BullMQ queries will not resolve to BullMQ's tables.
 - Prefer the default schema and use a dedicated database for BullMQ when possible; custom schemas are supported but add operational complexity.
 - For breaking changes when implementing your own `IQueueBackend`, see [Migrate from v5 to v6](../migrations/migrate-from-v5-to-v6.md)
+- Schema migrations `0012_move_active_to_wait_lock_check` and `0013_get_range_ascending` were added between v6.7.6 and v6.9.1; apply them with the `runMigrations` procedure above when upgrading.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/src/postgres/migrations/index.ts (tag v6.9.1, fetched 2026-12-23).
 
 ## Related
 
 - [Connections](../connections.md)
 - [Migrate from v5 to v6](../migrations/migrate-from-v5-to-v6.md)
 - [Architecture](../architecture.md)
-- [PostgreSQL (official, v6.7.6)](https://docs.bullmq.io/guide/postgresql)
+- [PostgreSQL (official, v6.9.1)](https://docs.bullmq.io/guide/postgresql)

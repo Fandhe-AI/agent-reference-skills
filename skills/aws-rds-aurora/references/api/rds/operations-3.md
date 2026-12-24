@@ -1,8 +1,8 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
-# Amazon Relational Database Service operations (rds) (part 3/8)
+# Amazon Relational Database Service operations (rds) (part 3/9)
 
 ## Signature / Usage
 
@@ -33,7 +33,7 @@ Response (`DeleteDBInstanceAutomatedBackupResult`):
 
 Errors: [`DBInstanceAutomatedBackupNotFoundFault`](shapes-1.md#dbinstanceautomatedbackupnotfoundfault), [`InvalidDBInstanceAutomatedBackupStateFault`](shapes-2.md#invaliddbinstanceautomatedbackupstatefault)
 
-Example from the model (`smithy.api#examples` of `DeleteDBInstanceAutomatedBackup`, lines 14645-14676 of the model file, verbatim): To delete a replicated automated backup from a Region
+Example from the model (`smithy.api#examples` of `DeleteDBInstanceAutomatedBackup`, lines 17443-17474 of the model file, verbatim): To delete a replicated automated backup from a Region
 
 ```json
           {
@@ -88,7 +88,7 @@ Response: none
 
 Errors: [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault), [`InvalidDBParameterGroupStateFault`](shapes-2.md#invaliddbparametergroupstatefault)
 
-Example from the model (`smithy.api#examples` of `DeleteDBParameterGroup`, lines 14777-14783 of the model file, verbatim): To delete a DB parameter group
+Example from the model (`smithy.api#examples` of `DeleteDBParameterGroup`, lines 17575-17581 of the model file, verbatim): To delete a DB parameter group
 
 ```json
           {
@@ -162,7 +162,7 @@ Response: none
 
 Errors: [`DBSecurityGroupNotFoundFault`](shapes-1.md#dbsecuritygroupnotfoundfault), [`InvalidDBSecurityGroupStateFault`](shapes-2.md#invaliddbsecuritygroupstatefault)
 
-Example from the model (`smithy.api#examples` of `DeleteDBSecurityGroup`, lines 14923-14929 of the model file, verbatim): To delete a DB security group
+Example from the model (`smithy.api#examples` of `DeleteDBSecurityGroup`, lines 17721-17727 of the model file, verbatim): To delete a DB security group
 
 ```json
           {
@@ -228,7 +228,7 @@ Response (`DeleteDBSnapshotResult`):
 
 Errors: [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`InvalidDBSnapshotStateFault`](shapes-2.md#invaliddbsnapshotstatefault)
 
-Example from the model (`smithy.api#examples` of `DeleteDBSnapshot`, lines 15008-15042 of the model file, verbatim): To delete a DB snapshot
+Example from the model (`smithy.api#examples` of `DeleteDBSnapshot`, lines 17806-17840 of the model file, verbatim): To delete a DB snapshot
 
 ```json
           {
@@ -286,7 +286,7 @@ Response: none
 
 Errors: [`DBSubnetGroupNotFoundFault`](shapes-1.md#dbsubnetgroupnotfoundfault), [`InvalidDBSubnetGroupStateFault`](shapes-2.md#invaliddbsubnetgroupstatefault), [`InvalidDBSubnetStateFault`](shapes-2.md#invaliddbsubnetstatefault)
 
-Example from the model (`smithy.api#examples` of `DeleteDBSubnetGroup`, lines 15096-15102 of the model file, verbatim): To delete a DB subnet group
+Example from the model (`smithy.api#examples` of `DeleteDBSubnetGroup`, lines 17894-17900 of the model file, verbatim): To delete a DB subnet group
 
 ```json
           {
@@ -320,7 +320,7 @@ Response (`DeleteEventSubscriptionResult`):
 
 Errors: [`InvalidEventSubscriptionStateFault`](shapes-2.md#invalideventsubscriptionstatefault), [`SubscriptionNotFoundFault`](shapes-3.md#subscriptionnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DeleteEventSubscription`, lines 15142-15167 of the model file, verbatim): To delete an event subscription
+Example from the model (`smithy.api#examples` of `DeleteEventSubscription`, lines 18020-18045 of the model file, verbatim): To delete an event subscription
 
 ```json
           {
@@ -373,7 +373,7 @@ Response (`DeleteGlobalClusterResult`):
 
 Errors: [`GlobalClusterNotFoundFault`](shapes-2.md#globalclusternotfoundfault), [`InvalidGlobalClusterStateFault`](shapes-2.md#invalidglobalclusterstatefault)
 
-Example from the model (`smithy.api#examples` of `DeleteGlobalCluster`, lines 15218-15237 of the model file, verbatim): To delete a global DB cluster
+Example from the model (`smithy.api#examples` of `DeleteGlobalCluster`, lines 18096-18115 of the model file, verbatim): To delete a global DB cluster
 
 ```json
           {
@@ -424,14 +424,18 @@ Response (`Integration`):
 | `AdditionalEncryptionContext` | map<string, string> |  | The encryption context for the integration. For more information, see [Encryption context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context) in the Amazon Web Services Key Management Service Developer Guide. |
 | `Status` | [IntegrationStatus](shapes-2.md#integrationstatus) |  | The current status of the integration. |
 | `Tags` | list<[Tag](shapes-3.md#tag)> |  |  |
+| `ErrorMessage` | string |  | A message describing any error that occurred for the integration. |
+| `IntegrationCreateTime` | timestamp |  | The time when the integration was created, in Universal Coordinated Time (UTC). |
 | `DataFilter` | string | length 1..25600; pattern `^[a-zA-Z0-9_ "\\\-$,*.:?+\/]*$` | Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse. |
 | `Description` | string | length 0..1000; pattern `.*` | A description of the integration. |
+| `DataRules` | string | length 1..2097152 | Data rules for the integration, provided as a JSON string. |
 | `CreateTime` | timestamp |  | The time when the integration was created, in Universal Coordinated Time (UTC). |
 | `Errors` | list<[IntegrationError](shapes-2.md#integrationerror)> |  | Any errors associated with the integration. |
+| `Statistics` | [IntegrationStatistics](shapes-3.md#integrationstatistics) |  | Replication statistics for the integration. The service returns this field only for integrations with an Amazon S3 Tables target, and only when you describe a single integration. |
 
 Errors: [`IntegrationConflictOperationFault`](shapes-2.md#integrationconflictoperationfault), [`IntegrationNotFoundFault`](shapes-2.md#integrationnotfoundfault), [`InvalidIntegrationStateFault`](shapes-2.md#invalidintegrationstatefault)
 
-Example from the model (`smithy.api#examples` of `DeleteIntegration`, lines 15290-15306 of the model file, verbatim): To delete a zero-ETL integration
+Example from the model (`smithy.api#examples` of `DeleteIntegration`, lines 18168-18184 of the model file, verbatim): To delete a zero-ETL integration
 
 ```json
           {
@@ -471,7 +475,7 @@ Response: none
 
 Errors: [`InvalidOptionGroupStateFault`](shapes-2.md#invalidoptiongroupstatefault), [`OptionGroupNotFoundFault`](shapes-2.md#optiongroupnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DeleteOptionGroup`, lines 15345-15351 of the model file, verbatim): To delete an option group
+Example from the model (`smithy.api#examples` of `DeleteOptionGroup`, lines 18223-18229 of the model file, verbatim): To delete an option group
 
 ```json
           {
@@ -549,7 +553,7 @@ Response (`AccountAttributesMessage`):
 |---|---|---|---|
 | `AccountQuotas` | list<[AccountQuota](shapes-1.md#accountquota)> |  | A list of `AccountQuota` objects. Within this list, each quota has a name, a count of usage toward the quota maximum, and a maximum value for the quota. |
 
-Example from the model (`smithy.api#examples` of `DescribeAccountAttributes`, lines 15523-15605 of the model file, verbatim): To describe account attributes
+Example from the model (`smithy.api#examples` of `DescribeAccountAttributes`, lines 18401-18483 of the model file, verbatim): To describe account attributes
 
 ```json
           {
@@ -664,7 +668,7 @@ Response (`DescribeBlueGreenDeploymentsResponse`):
 
 Errors: [`BlueGreenDeploymentNotFoundFault`](shapes-1.md#bluegreendeploymentnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeBlueGreenDeployments`, lines 15633-15691 of the model file, verbatim): To describe a blue/green deployment of an RDS DB instance after creation completes
+Example from the model (`smithy.api#examples` of `DescribeBlueGreenDeployments`, lines 18511-18569 of the model file, verbatim): To describe a blue/green deployment of an RDS DB instance after creation completes
 
 ```json
           {
@@ -728,7 +732,7 @@ Example from the model (`smithy.api#examples` of `DescribeBlueGreenDeployments`,
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeBlueGreenDeployments`, lines 15692-15760 of the model file, verbatim): To describe a blue/green deployment for an Aurora MySQL DB cluster
+Example from the model (`smithy.api#examples` of `DescribeBlueGreenDeployments`, lines 18570-18638 of the model file, verbatim): To describe a blue/green deployment for an Aurora MySQL DB cluster
 
 ```json
           {
@@ -802,7 +806,7 @@ Example from the model (`smithy.api#examples` of `DescribeBlueGreenDeployments`,
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeBlueGreenDeployments`, lines 15761-15829 of the model file, verbatim): To describe a blue/green deployment for an Aurora MySQL cluster after switchover
+Example from the model (`smithy.api#examples` of `DescribeBlueGreenDeployments`, lines 18639-18707 of the model file, verbatim): To describe a blue/green deployment for an Aurora MySQL cluster after switchover
 
 ```json
           {
@@ -904,7 +908,7 @@ Response (`CertificateMessage`):
 
 Errors: [`CertificateNotFoundFault`](shapes-1.md#certificatenotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeCertificates`, lines 15907-15951 of the model file, verbatim): To describe certificates
+Example from the model (`smithy.api#examples` of `DescribeCertificates`, lines 18999-19043 of the model file, verbatim): To describe certificates
 
 ```json
           {
@@ -981,7 +985,7 @@ Response (`DescribeDBCapacityReservationsResponse`):
 
 Errors: [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBCapacityReservations`, lines 16010-16041 of the model file, verbatim): To describe a DB capacity reservation
+Example from the model (`smithy.api#examples` of `DescribeDBCapacityReservations`, lines 19102-19133 of the model file, verbatim): To describe a DB capacity reservation
 
 ```json
           {
@@ -1018,7 +1022,7 @@ Example from the model (`smithy.api#examples` of `DescribeDBCapacityReservations
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeDBCapacityReservations`, lines 16042-16083 of the model file, verbatim): To list DB capacity reservations one page at a time
+Example from the model (`smithy.api#examples` of `DescribeDBCapacityReservations`, lines 19134-19175 of the model file, verbatim): To list DB capacity reservations one page at a time
 
 ```json
           {
@@ -1121,7 +1125,7 @@ Response (`DBClusterBacktrackMessage`):
 
 Errors: [`DBClusterBacktrackNotFoundFault`](shapes-1.md#dbclusterbacktracknotfoundfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBClusterBacktracks`, lines 16225-16251 of the model file, verbatim): To describe backtracks for a DB cluster
+Example from the model (`smithy.api#examples` of `DescribeDBClusterBacktracks`, lines 19317-19343 of the model file, verbatim): To describe backtracks for a DB cluster
 
 ```json
           {
@@ -1181,7 +1185,7 @@ Response (`DBClusterEndpointMessage`):
 
 Errors: [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBClusterEndpoints`, lines 16318-16349 of the model file, verbatim): To describe DB cluster endpoints
+Example from the model (`smithy.api#examples` of `DescribeDBClusterEndpoints`, lines 19410-19441 of the model file, verbatim): To describe DB cluster endpoints
 
 ```json
           {
@@ -1218,7 +1222,7 @@ Example from the model (`smithy.api#examples` of `DescribeDBClusterEndpoints`, l
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeDBClusterEndpoints`, lines 16350-16366 of the model file, verbatim): To describe DB cluster endpoints of a single DB cluster
+Example from the model (`smithy.api#examples` of `DescribeDBClusterEndpoints`, lines 19442-19458 of the model file, verbatim): To describe DB cluster endpoints of a single DB cluster
 
 ```json
           {
@@ -1267,7 +1271,7 @@ Response (`DBClusterParameterGroupsMessage`):
 
 Errors: [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBClusterParameterGroups`, lines 16430-16467 of the model file, verbatim): To describe DB cluster parameter groups
+Example from the model (`smithy.api#examples` of `DescribeDBClusterParameterGroups`, lines 20020-20057 of the model file, verbatim): To describe DB cluster parameter groups
 
 ```json
           {
@@ -1338,7 +1342,7 @@ Response (`DBClusterParameterGroupDetails`):
 
 Errors: [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBClusterParameters`, lines 16526-16563 of the model file, verbatim): To describe the parameters in a DB cluster parameter group
+Example from the model (`smithy.api#examples` of `DescribeDBClusterParameters`, lines 20116-20153 of the model file, verbatim): To describe the parameters in a DB cluster parameter group
 
 ```json
           {
@@ -1403,7 +1407,7 @@ Response (`DescribeDBClusterSnapshotAttributesResult`):
 
 Errors: [`DBClusterSnapshotNotFoundFault`](shapes-1.md#dbclustersnapshotnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBClusterSnapshotAttributes`, lines 16630-16649 of the model file, verbatim): To describe the attribute names and values for a DB cluster snapshot
+Example from the model (`smithy.api#examples` of `DescribeDBClusterSnapshotAttributes`, lines 20220-20239 of the model file, verbatim): To describe the attribute names and values for a DB cluster snapshot
 
 ```json
           {
@@ -1430,11 +1434,11 @@ Example from the model (`smithy.api#examples` of `DescribeDBClusterSnapshotAttri
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/rds/2014-10-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/rds/2014-10-31/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

@@ -72,6 +72,8 @@ commandList4->DispatchRays(&dispatchDesc);
 - A resource used as an acceleration structure (BLAS/TLAS result buffer) must be created in `D3D12_RESOURCE_STATE_RAYTRACING_ACCELERATION_STRUCTURE` and only ever transitioned via UAV barriers, never a state-transition barrier.
 - The DirectX 12 Agility SDK is generally required to get DXR (and other recent D3D12 feature) support on older Windows 10 versions without waiting for an OS update.
 - Namespace: Win32 COM (`d3d12.h` and the `ID3D12Device5`/`ID3D12GraphicsCommandList4` interfaces it adds). Distinct from vendor-specific raytracing extensions in other APIs (Vulkan `VK_KHR_ray_tracing_pipeline`, Metal `MTLAccelerationStructure`).
+- HLSL `TraceRay` uses only the bottom 4 bits of `RayContributionToHitGroupIndex` and `MultiplierForGeometryContributionToHitGroupIndex`, and the bottom 16 bits of `MissShaderIndex`; all higher bits are ignored.
+- Source: https://learn.microsoft.com/en-us/windows/win32/direct3d12/traceray-function (fetched 2026-12-23)
 
 ## Related
 

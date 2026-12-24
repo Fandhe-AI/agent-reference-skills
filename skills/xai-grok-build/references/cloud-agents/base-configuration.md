@@ -8,13 +8,13 @@ Base configuration is a shared **Base install script** that a team or organizati
 
 ## Signature / Usage
 
-Snippet taken from https://docs.grok.com/build/agents-window/cloud-agent/configuration-in-code (an environment's `baseInstall` in `.cursor/environment.json`; the shared base configuration runs before it):
+Snippet taken from https://docs.grok.com/build/agents-window/cloud-agent/configuration-in-code (an environment's `.cursor/environment.json`; the shared base configuration runs before the environment's own scripts):
+
+Adapted (not in the official docs): the official example's `baseInstall` and `start` commands are omitted because they use `sudo`.
 
 ```json
 {
-  "baseInstall": "sudo apt-get update && sudo apt-get install -y build-essential",
-  "install": "npm ci",
-  "start": "sudo service docker start"
+  "install": "npm ci"
 }
 ```
 
@@ -29,7 +29,7 @@ Snippet taken from https://docs.grok.com/build/agents-window/cloud-agent/configu
 
 ## Notes
 
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/base-configuration (retrieved 2026-12-10)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/base-configuration (retrieved 2026-12-24)
 - Base configuration is rolling out. If **Environment defaults** is not shown under **Cloud Agents**, the team doesn't have it yet; request access from your Grok Build account representative or support@x.ai.
 - Order for an environment: the organization's `baseInstall` runs first, then the team's, before your repositories are cloned; then the environment's own scripts run. It applies only to environments on the same platform as the base configuration (Ubuntu by default) and runs on the default image.
 - Prerequisites: team admin (team layer) or organization admin (organization layer); a Privacy Mode setting that allows storage (base configuration isn't available with Privacy Mode (Legacy)).

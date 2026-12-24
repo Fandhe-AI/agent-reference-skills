@@ -28,6 +28,8 @@ brew trust --cask inngest/tap/inngest
 npm install -g inngest-cli
 ```
 
+npm 版の `inngest-cli` は 1.58.1 から Node 22 以上が必要（[v1.58.1 リリースノート](https://github.com/inngest/inngest/releases/tag/v1.58.1)）。
+
 ## OAuth ログイン
 
 ```sh
@@ -153,6 +155,22 @@ inngest api --prod --env production get-function-run 01ABC123 | jq .
 
 出力はデフォルトで compact JSON。jq 等へパイプして整形・抽出する。
 
+## Webhook の管理
+
+Inngest Cloud 専用（Dev Server 不可）で `--prod` が必要。作成には `webhooks:write:create`、更新には `webhooks:write:update` の権限を使う。
+
+作成は `inngest api create-webhook`（`--name <name> --transform '<js>'`）、一覧は `inngest api get-webhooks`、更新は `inngest api update-webhook <id>`。
+
+> **警告**: 次のコマンドは本番の transform を置き換える。
+
+```sh
+inngest api --prod --env production update-webhook <webhook_id> \
+  --transform 'function transform(evt) { return { name: `stripe/${evt.type}`, data: evt }; }'
+```
+
+`update-webhook` は CLI v1.54.0 以上。`--name` で改名、`--response` でカスタム応答を設定する（`--response ""` で削除。CLI v1.58.0 以上）。
+
 ## 出典
 
-- https://www.inngest.com/docs-markdown/cli （取得日 2026-10-16）
+- https://www.inngest.com/docs-markdown/cli （取得日 2026-12-24）
+- https://www.inngest.com/docs-markdown/durable-execution/guides-and-advanced/events-and-triggers/receive-webhook-events （取得日 2026-12-24）

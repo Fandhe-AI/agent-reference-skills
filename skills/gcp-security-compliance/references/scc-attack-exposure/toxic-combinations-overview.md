@@ -58,7 +58,9 @@ In the console, use the **Findings** page and filter **Finding class** by **Toxi
 - Cases (Enterprise (Deprecated) only): a case opens for each toxic combination finding; chokepoints do not generate cases. Case priority defaults to the finding severity (`Critical` or `High`); changing case or alert priority does not change the finding severity. Case detail shows description, score, attack path, affected resources, remediation steps, related findings, playbooks and tickets; filter with the **Toxic Combination** tag.
 - Closing: remediation is detected in the next simulation (approximately every 48 hours) and closes the case automatically. Muting the finding closes the case and omits the finding from default queries, but the finding remains active; it hides a real exposure, so mute only when the risk is accepted or unavoidable.
 - Snippet taken from https://docs.cloud.google.com/security-command-center/docs/attack-exposure-supported-features (supported finding classes). The source page has no code; screenshots omitted.
-- Source: https://docs.cloud.google.com/security-command-center/docs/toxic-combinations-overview (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Since December 10, 2026 (release notes), Risk Engine also detects toxic combinations for Gemini platform (Gemini Enterprise Agent Platform) that expose models to unauthorized inference attacks: compromised identities, leaked user-managed service account keys, API keys bound to service accounts, and public IAM bindings.
+- Source: https://docs.cloud.google.com/security-command-center/docs/release-notes (December 10, 2026 entry; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/security-command-center/docs/toxic-combinations-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

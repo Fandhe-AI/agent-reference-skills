@@ -38,8 +38,19 @@ CI/CD 環境では発行したトークンを `VERCEL_TOKEN` に設定して使�
 
 ## トークンの失効
 
-> **警告**: 失効させたトークンは即座に使用不能になり元に戻せない。事前に `vercel tokens list` で ID を確認する。
+> **警告**: 失効させたトークンは即座に使用不能になり元に戻せない。現行版では、エージェント以外のスクリプトが端末なし、または `--json` 付きで実行すると、`--confirm-name` が無くても確認されずに失効する（非推奨の警告だけが出る。次のメジャー版まで）。端末では確認され、エージェントの実行は承認なしでは止まる。事前に `vercel tokens list` で ID を確認する。
 
 ```sh
 vercel tokens revoke tok_abc123
 ```
+
+確認なしで失効（トークン ID を指定して承認。vercel@69.1.0。`--yes` は非推奨で、エージェントは使用不可。人の承認を得てから `--confirm-name` を渡す。エージェントでは `--json` は承認にならない）。
+
+```sh
+vercel tokens revoke tok_abc123 --confirm-name tok_abc123
+```
+
+## Notes
+
+- Source: https://vercel.com/docs/cli/tokens （`revoke` は last verified 2026-12-24）
+- Source: https://vercel.com/docs/cli/release-notes (last verified 2026-12-24)

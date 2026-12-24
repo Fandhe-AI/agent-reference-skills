@@ -104,6 +104,7 @@ gcloud compute backend-services add-backend YOUR_BACKEND_2 \
 | General template | No target | An API proxy with no API backend; you do not specify an existing API in the proxy details. |
 | General template | Upload proxy bundle | An existing API proxy bundle (for example one of the sample API proxies on GitHub). |
 | General template | Proxy with Server-Sent Events (SSE) | Includes an `EventFlow` for streaming server-sent events. |
+| LLM template | LLM | Fronts an LLM from a supported provider (Google, Anthropic, OpenAI); the wizard configures routing, authentication and model selection. |
 | AI template | Prompt Token Limit | Similar to a spike arrest; controls the rate of token usage from user prompts. |
 | AI template | LLM Token Quota | Manage and limit token consumption for LLM API calls. |
 | AI template | Proxy with Model Armor | Sanitizes user prompts and model responses. |
@@ -144,7 +145,7 @@ gcloud compute backend-services add-backend YOUR_BACKEND_2 \
 - The OpenAPI fragment ends with `...` in the source (the fragment is truncated).
 - Omitted from the source: Console steps, and these `gcloud compute` blocks: instance template, managed instance group, autoscaling, named port, managed SSL certificate (create and describe), first (HTTP/1) backend service and its add-backend, URL map validate and import, target HTTPS proxy, address and forwarding rule, firewall rule, and the existing-load-balancer variants. The source's URL map YAML (both copies) lost its indentation in the Markdown twin and is not valid YAML, so it was left out and not reconstructed.
 - Source inconsistencies left as written in the source: the target HTTPS proxy command references the URL map `apigee-envoy-proxy-map` while the URL map import creates `apigee-http1-http2`; the existing-load-balancer variants use `-project` with a single dash. Flags checked against the gcloud 593.0.0 help for `gcloud compute backend-services create` and `gcloud compute backend-services add-backend` (`--project` is a gcloud-wide flag; see `gcp-compute`).
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/build-simple-api-proxy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/build-simple-api-proxy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

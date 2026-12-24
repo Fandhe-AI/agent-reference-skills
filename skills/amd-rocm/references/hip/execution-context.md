@@ -6,8 +6,10 @@ An execution context is the scheduling domain for GPU work. It is either the dev
 
 Initialize the primary context, read resources, split the CU resource, bundle into a descriptor, create the context; then create a stream on it.
 
+Adapted (not in the official docs): condensed from the official guide to one context and one stream.
+
 ```cpp
-HIP_CHECK(hipSetDevice(0)); // initialize the primary context before hipGreenCtxCreate
+HIP_CHECK(hipSetDevice(0));
 hipDevResource cu_resources = {};
 HIP_CHECK(hipDeviceGetDevResource(0, &cu_resources, hipDevResourceTypeSm));
 
@@ -41,7 +43,7 @@ HIP_CHECK(hipGetLastError());
 | `hipDevSmResourceSplit` | `(hipDevResource* result, unsigned int nbGroups, const hipDevResource* input, hipDevResource* remainder, unsigned int flags, hipDevSmResourceGroupParams* groupParams)` | Different-sized partitions in one call; `smCount = 0` is discovery mode |
 | `hipDevResourceGenerateDesc` | `(hipDevResourceDesc_t* phDesc, hipDevResource* resources, unsigned int nbResources)` | Bundle adjacent resources into a descriptor |
 | `hipGreenCtxCreate` | `(hipExecutionCtx_t* ctx, hipDevResourceDesc_t desc, int device, unsigned int flags)` | Create a context; pass `0` for flags |
-| `hipExecutionCtxStreamCreate` | `(hipStream_t* stream, hipExecutionCtx_t ctx, unsigned int flags, int priority)` | Create a stream bound to the context; default flag behaves like `hipStreamNonBlocking` |
+| `hipExecutionCtxStreamCreate` | `(hipStream_t* stream, hipExecutionCtx_t ctx, unsigned int flags, int priority)` | Create a stream bound to the context; default flag behaves like `hipStreamNonBlocking`. Stream priority is disabled in HIP 7.17.0 (see `stream-management.md`) |
 | `hipExecutionCtxRecordEvent` / `hipExecutionCtxWaitEvent` | | Event sync across all outstanding work of a context |
 | `hipExecutionCtxSynchronize` | | Block host until the context finishes; on the primary context (from `hipDeviceGetExecutionCtx`) also waits on every execution context of that device |
 | `hipExecutionCtxGetDevice` / `hipExecutionCtxGetId` | | Device behind a context / its unique id |
@@ -76,7 +78,9 @@ Group params (`hipDevSmResourceGroupParams`): `smCount`, `coscheduledSmCount`, `
 - Execution contexts are within-process and finer-grained than hardware compute partitioning (SPX / CPX), which is configured at system level; they are not a multi-process service equivalent.
 - CUDA mapping: `CUgreenCtx` -> `hipExecutionCtx_t`, `cuGreenCtxCreate` -> `hipGreenCtxCreate`, `cuGreenCtxDestroy` -> `hipExecutionCtxDestroy`, `cuGreenCtxStreamCreate` -> `hipExecutionCtxStreamCreate`, `cuStreamGetGreenCtx` -> `hipStreamGetDevResource` (not a drop-in equivalent: `hipStreamGetDevResource(hStream, hipDevResource* resource, hipDevResourceType type)` returns the stream's CU partition (the execution context's partition for a context stream, the explicit mask for a `hipExtStreamCreateWithCUMask` stream, the full available resource otherwise; only `hipDevResourceTypeSm` is supported), not a `hipExecutionCtx_t` handle). CUDA aligns to SM granularity; HIP aligns to `smCoscheduledAlignment`, so do not port fixed SM counts directly.
 - Snippets show the calling sequence only; build and run on a ROCm system before reuse. Full example: HIP-Basic `execution_context` in ROCm/rocm-examples.
-- Source: `rocm.docs.amd.com/projects/HIP/en/latest/how-to/hip_runtime_api/execution_context.html` (rocm-systems `projects/hip/docs`, commit `d2fcac49fed8c335ba363c1a560fd29feb71039a`).
+- Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/how-to/hip_runtime_api/execution_context.html
+- The example condenses the uneven-split snippet and the full official program (`execution_context.hip`), which creates more than one context; the signatures match the pinned header.
+- Source: https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/docs/tools/example_codes/execution_context.hip
 
 ## Related
 

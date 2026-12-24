@@ -8,7 +8,7 @@ skills/gcp-security/
   layout.md                       # ディレクトリ構成の全一覧（SKILL.md から分離）
   task-map.md                     # タスク → カテゴリ マッピング（手書きガイド。SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14
+    gcloud/                       # 機械生成: gcloud 593.0.0 / 596.0.1、取得 2026-11-14 / 2026-12-01 / 2026-12-23
       README.md
       access-context-manager/
         README.md                 # gcloud access-context-manager（policies・levels・perimeters・authorized-orgs・cloud-bindings 等）
@@ -43,15 +43,15 @@ skills/gcp-security/
       secrets/
         README.md                 # gcloud secrets（create・versions・add-iam-policy-binding 等）
         secrets-<group>.md
-    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
+    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
       README.md
-      <service>.md                # accesscontextmanager / assuredoss / beyondcorp / binaryauthorization / certificatemanager / cloudkms / containeranalysis / containerscanning / iap / ondemandscanning / parametermanager / privateca / privilegedaccessmanager / publicca / secretmanager
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+      <service>.md                # accesscontextmanager / assuredoss / beyondcorp / binaryauthorization / certificatemanager / cloudkms / containeranalysis / containerscanning / iap / ondemandscanning / parametermanager / privateca / privilegedaccessmanager / publicca / secretmanager / faulttesting
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # accesscontextmanager / beyondcorp / binaryauthorization / certificatemanager / cloudkms / containeranalysis / iap / ondemandscanning / parametermanager / privateca / publicca / secretmanager / webrisk
         <api>.md
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # rest/ と同じ 13 API
@@ -68,7 +68,7 @@ skills/gcp-security/
     kms-cmek-autokey/             # CMEK・推奨事項・CMEK 対応サービス・Autokey
       README.md
       <page>.md
-    secret-manager/               # Secret Manager: 概要・ベストプラクティス・レプリケーション・ローテーション・regional secrets
+    secret-manager/               # Secret Manager: 概要・ベストプラクティス・レプリケーション・ローテーション・regional secrets・バックアップと復元（Preview）
       README.md
       <page>.md
     parameter-manager/            # Parameter Manager: 概要・環境準備・パラメータの作成・テンプレート
@@ -92,7 +92,7 @@ skills/gcp-security/
     chrome-enterprise-premium/    # Chrome Enterprise Premium・証明書ベースのアクセス（CBA）・Endpoint Verification
       README.md
       <page>.md
-    access-context-manager/       # アクセスレベル・アクセスポリシー・スコープ付きポリシー・アクセスバインディング
+    access-context-manager/       # アクセスレベル・アクセスポリシー・スコープ付きポリシー・アクセスバインディング・Workforce Identity Federation の拡張セッション
       README.md
       <page>.md
     vpc-service-controls-concepts/  # VPC-SC の概要・サービス境界・上り / 下りルール・restricted VIP・割り当て
@@ -124,8 +124,8 @@ skills/gcp-security/
       <page>.md
 ```
 
-`references/gcloud/` が担当する gcloud グループ（11）: `access-context-manager` / `beyondcorp` / `certificate-manager` / `fault-testing` / `iap` / `kms` / `pam` / `parametermanager` / `privateca` / `publicca` / `secrets`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS のみ（各ページ冒頭に明記）。`fault-testing` は README 上 alpha コマンドのみ。
+`references/gcloud/` が担当する gcloud グループ（11）: `access-context-manager` / `beyondcorp` / `certificate-manager` / `fault-testing` / `iap` / `kms` / `pam` / `parametermanager` / `privateca` / `publicca` / `secrets`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）（各ページ冒頭に明記）。`fault-testing` は README 上 alpha コマンドのみ。
 
 `references/rest/` `references/rest-schemas/` の API（13）: `accesscontextmanager` / `beyondcorp` / `binaryauthorization` / `certificatemanager` / `cloudkms` / `containeranalysis` / `iap` / `ondemandscanning` / `parametermanager` / `privateca` / `publicca` / `secretmanager` / `webrisk`。
 
-`references/iam/` のサービス（15）: `accesscontextmanager` / `assuredoss` / `beyondcorp`（Chrome Enterprise Premium）/ `binaryauthorization` / `certificatemanager` / `cloudkms` / `containeranalysis`（Artifact Analysis）/ `containerscanning` / `iap` / `ondemandscanning` / `parametermanager` / `privateca` / `privilegedaccessmanager` / `publicca` / `secretmanager`。
+`references/iam/` のサービス（16）: `accesscontextmanager` / `assuredoss` / `beyondcorp`（Chrome Enterprise Premium）/ `binaryauthorization` / `certificatemanager` / `cloudkms` / `containeranalysis`（Artifact Analysis）/ `containerscanning` / `iap` / `ondemandscanning` / `parametermanager` / `privateca` / `privilegedaccessmanager` / `publicca` / `secretmanager` / `faulttesting`。

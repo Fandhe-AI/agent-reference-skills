@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json
 ---
 
 # AWS SecurityHub data types (securityhub) (part 9/9)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `securityhub`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json#L50273-L50286 (shape `Workflow`, lines 50273-50286 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json#L53445-L53458 (shape `Workflow`, lines 53445-53458 of the model file, verbatim):
 
 ```json
     "com.amazonaws.securityhub#Workflow": {
@@ -28,6 +28,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ```
 
 ## Options / Props
+
+### AutoDeploymentMode
+
+- Kind: enum
+- Specifies whether a provider deployment starts automatically. Valid values are as follows:<br>- `ENABLED` – Security Hub starts the deployment after the provider completes the provisioning.<br>- `DISABLED` – You start the deployment with `StartProviderDeployment`.
+
+| Value | Description |
+|---|---|
+| `ENABLED` |  |
+| `DISABLED` |  |
 
 ### AutomationRulesAction
 
@@ -127,6 +137,120 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ProcessedAt` | string | no | pattern `\S` | A timestamp that indicates when Security Hub CSPM received a finding and begins to process it.<br>For more information about the validation and formatting of timestamp fields in Security Hub CSPM, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
 | `AwsAccountName` | string | no | pattern `\S` | The name of the Amazon Web Services account from which a finding was generated.<br>Length Constraints: Minimum length of 1. Maximum length of 50. |
 | `Detection` | [Detection](shapes-8.md#detection) | no |  | Provides details about an Amazon GuardDuty Extended Threat Detection attack sequence. GuardDuty generates an attack sequence finding when multiple events align to a potentially suspicious activity. To receive GuardDuty attack sequence findings in Security Hub CSPM, you must have GuardDuty enabled. For more information, see [GuardDuty Extended Threat Detection](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-extended-threat-detection.html) in the Amazon GuardDuty User Guide. |
+
+### DeploymentParameter
+
+- Kind: structure
+- A key-value pair for a parameter of a capability template.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Key` | string | yes | length 1..128 | The name of the parameter. The capability template declares the parameter names. For the parameters of each capability, see [Tenant data and deployment parameters](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys) in the Security Hub User Guide. |
+| `Value` | string | yes | length 1..256 | The value of the parameter. |
+
+### DeploymentStatus
+
+- Kind: enum
+- The status of a provider deployment. Valid values are as follows:<br>- `CAPABILITY_PROVISIONING_IN_PROGRESS` – The provider is provisioning the capability.<br>- `CAPABILITY_PROVISIONING_COMPLETED` – The provider completed the provisioning of the capability. Security Hub waits until the tenant is ready and the provider sends the required provider parameters. You can't start the deployment in this status.<br>- `CAPABILITY_PROVISIONING_FAILED` – The provisioning of the capability failed. `DeploymentStatusReason` describes the cause.<br>- `PENDING_DEPLOYMENT` – The tenant is ready and the provider sent the required provider parameters. You can start the deployment. If `AutoDeploymentMode` is `ENABLED`, Security Hub starts it for you.<br>- `DEPLOYING` – CloudFormation creates or updates the stack and the stack set.<br>- `DEPLOYED` – CloudFormation completed the stack, and no stack instance failed or was cancelled in the stack operations of the latest deployment attempt. A stack instance that a later operation repaired doesn't count as failed.<br>- `DEPLOY_FAILED` – The stack operation failed, or at least one stack instance failed or was cancelled. `DeploymentStatusReason` describes the cause, for example, `UPDATE_STACK SUCCEEDED, but 2 FAILED of 10 stack instances in StackSet` followed by the stack set name.<br>- `DELETING` – CloudFormation deletes the stack and the stack set.<br>- `DELETE_FAILED` – The deletion failed. You can delete the deployment again.<br>- `DELETED` – Security Hub deleted the deployment.
+
+| Value | Description |
+|---|---|
+| `CAPABILITY_PROVISIONING_IN_PROGRESS` |  |
+| `CAPABILITY_PROVISIONING_COMPLETED` |  |
+| `CAPABILITY_PROVISIONING_FAILED` |  |
+| `PENDING_DEPLOYMENT` |  |
+| `DEPLOYING` |  |
+| `DEPLOY_FAILED` |  |
+| `DEPLOYED` |  |
+| `DELETING` |  |
+| `DELETE_FAILED` |  |
+| `DELETED` |  |
+
+### DeploymentTargetType
+
+- Kind: enum
+- The type of target of a provider deployment. Valid values are as follows:<br>- `ALL_ACCOUNTS` – The deployment targets all accounts in the organization.<br>- `ORGANIZATIONAL_UNITS` – The deployment targets the accounts in the specified organizational units (OUs).
+
+| Value | Description |
+|---|---|
+| `ALL_ACCOUNTS` |  |
+| `ORGANIZATIONAL_UNITS` |  |
+
+### DeploymentTargets
+
+- Kind: structure
+- The organizational units (OUs) or the organization root that a provider deployment targets.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `TargetType` | [DeploymentTargetType](shapes-9.md#deploymenttargettype) | yes |  | The type of target. If the value is `ALL_ACCOUNTS`, the deployment targets all accounts in the organization. If the value is `ORGANIZATIONAL_UNITS`, the deployment targets the accounts in the OUs that you specify. |
+| `OrganizationalUnitIds` | list<string> | yes | length 1..50 | The IDs of the target OUs, or the ID of the organization root. If `TargetType` is `ALL_ACCOUNTS`, specify only the ID of the organization root (`r-*`). If `TargetType` is `ORGANIZATIONAL_UNITS`, specify 1–50 OU IDs. |
+
+### EncryptionKeyType
+
+- Kind: enum
+- The type of key that Security Hub uses to encrypt the tenant data. Valid values are as follows:<br>- `AWS_OWNED_KEY` – Security Hub uses an Amazon Web Services owned key. This is the default value.<br>- `CUSTOMER_MANAGED_KEY` – Security Hub uses the customer managed key in Key Management Service (KMS) that you specify in `KmsEncryptionKeyId`.
+
+| Value | Description |
+|---|---|
+| `CUSTOMER_MANAGED_KEY` |  |
+| `AWS_OWNED_KEY` |  |
+
+### ProviderDeploymentSummary
+
+- Kind: structure
+- A summary of a provider deployment, as returned by `ListProviderDeployments`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `DeploymentId` | string | yes | length 1..64; pattern `^[a-z0-9]{1,64}$` | The unique identifier of the provider deployment. |
+| `DeploymentArn` | string | yes | length 20..2048 | The Amazon Resource Name (ARN) of the provider deployment. |
+| `TenantId` | string | yes | length 1..64; pattern `^[a-z0-9]{1,64}$` | The identifier of the provider tenant that the deployment is for. |
+| `ProductId` | string | yes | length 1..255; pattern `^[\w\-]+$` | The identifier of the Extended plan product that the deployment is for. |
+| `CapabilityId` | string | yes | length 1..64; pattern `^[A-Z][A-Z0-9_]*$` | The identifier of the capability that the deployment deploys. |
+| `CapabilityVersion` | string | yes | length 1..64 | The version of the capability template that the deployment uses. |
+| `DeploymentStatus` | [DeploymentStatus](shapes-9.md#deploymentstatus) | yes |  | The status of the deployment. For the meaning of each status, see [Deployment statuses](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status) in the Security Hub User Guide. |
+| `AutoDeploymentMode` | [AutoDeploymentMode](shapes-9.md#autodeploymentmode) | yes |  | Shows whether Security Hub starts the deployment automatically after the provider completes the provisioning. |
+| `CreatedAt` | timestamp | yes |  | The date and time when the deployment was created.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+| `UpdatedAt` | timestamp | yes |  | The date and time when the deployment was last updated.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+| `StartedAt` | timestamp | no |  | The date and time when the most recent deployment started.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+
+### ProviderParameter
+
+- Kind: structure
+- A key-value pair for a provider parameter that the provider sends with `PutProviderParameters`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Key` | string | yes | length 1..128 | The name of the provider parameter. The capability template declares the parameter names. |
+| `Value` | string | yes | length 1..256; sensitive | The value of the provider parameter. |
+
+### ProviderTenantSummary
+
+- Kind: structure
+- A summary of a provider tenant, as returned by `ListProviderTenants`. The summary doesn't include the tenant data or the encryption settings.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `TenantId` | string | yes | length 1..64; pattern `^[a-z0-9]{1,64}$` | The unique identifier of the provider tenant. |
+| `TenantArn` | string | yes | length 20..2048 | The Amazon Resource Name (ARN) of the provider tenant. |
+| `ProductId` | string | yes | length 1..255; pattern `^[\w\-]+$` | The identifier of the Extended plan product that the tenant is for. |
+| `TenantStatus` | [TenantStatus](shapes-9.md#tenantstatus) | yes |  | The status of the tenant. For the meaning of each status, see [Tenant statuses](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-tenant-status) in the Security Hub User Guide. |
+| `TenantStatusReason` | string | no | length 0..1024 | Describes why the tenant is in a failed status. This parameter is present when `TenantStatus` is `PROVIDER_PROVISIONING_FAILED`. |
+| `CreatedAt` | timestamp | yes |  | The date and time when the tenant was created.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+| `UpdatedAt` | timestamp | yes |  | The date and time when the tenant was last updated.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+
+### ProvisioningStatus
+
+- Kind: enum
+- The provisioning status that a provider sends. Valid values are as follows:<br>- `ACKNOWLEDGED` – The provider received the provisioning request.<br>- `IN_PROGRESS` – The provider provisions the tenant or the capability. The provider can send this status more than one time to update the provider parameters.<br>- `COMPLETED` – The provider completed the provisioning.<br>- `FAILED` – The provisioning failed. `FailedReason` describes the cause.
+
+| Value | Description |
+|---|---|
+| `ACKNOWLEDGED` |  |
+| `IN_PROGRESS` |  |
+| `COMPLETED` |  |
+| `FAILED` |  |
 
 ### Resource
 
@@ -258,6 +382,38 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `AzureResource` | document | no |  | Details about an Azure resource that is related to a finding. |
 | `GcpResource` | document | no |  | Details about a GCP resource that is related to a finding. |
 
+### SecurityHubPlan
+
+- Kind: enum
+- The Security Hub plan for an account in an Amazon Web Services Region. Valid values are the following:<br>- `SECURITYHUB` - The standard Security Hub plan.<br>- `SECURITYHUB_ESSENTIALS` - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (`NETWORK_SCANNING`), that aren't available with the `SECURITYHUB` plan.
+
+| Value | Description |
+|---|---|
+| `SECURITYHUB` |  |
+| `SECURITYHUB_ESSENTIALS` |  |
+
+### TenantDataItem
+
+- Kind: structure
+- A key-value pair of tenant data.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Key` | string | yes | length 1..128 | The key of the tenant data item. The product sets the keys that it requires. For the keys that each product requires, see [Tenant data and deployment parameters](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys) in the Security Hub User Guide. |
+| `Value` | string | yes | length 1..256; sensitive | The value of the tenant data item. The product can set a format for the value. |
+
+### TenantStatus
+
+- Kind: enum
+- The status of a provider tenant. Valid values are as follows:<br>- `PROVIDER_PROVISIONING_IN_PROGRESS` – The provider is provisioning your tenant.<br>- `PROVIDER_PROVISIONING_COMPLETED` – The provider completed the provisioning of your tenant.<br>- `PROVIDER_PROVISIONING_FAILED` – The provisioning of your tenant failed. `TenantStatusReason` describes the cause.<br>- `DELETED` – You deleted the tenant.<br>For the meaning of each status, see [Tenant statuses](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-tenant-status) in the Security Hub User Guide.
+
+| Value | Description |
+|---|---|
+| `PROVIDER_PROVISIONING_IN_PROGRESS` |  |
+| `PROVIDER_PROVISIONING_COMPLETED` |  |
+| `PROVIDER_PROVISIONING_FAILED` |  |
+| `DELETED` |  |
+
 ### UpdateAutomationRulesRequestItem
 
 - Kind: structure
@@ -318,7 +474,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: the data type `WorkflowState` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This filter is deprecated. Instead, use SeverityLabel or FindingProviderFieldsSeverityLabel.").
 
 ## Related

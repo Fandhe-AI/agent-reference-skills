@@ -11,8 +11,8 @@ AWS (Amazon Web Services) の分析系スキル（Athena・Glue・EMR・Kinesis�
 
 - 収録済み（operation 全部とデータ型）: `athena`・`cleanrooms`・`cleanroomsml`・`cloudsearch`・`cloudsearch-domain`・`data-pipeline`・`databrew`・`dataexchange`・`datazone`・`elasticsearch-service`・`emr`・`emr-containers`・`emr-serverless`・`entityresolution`・`firehose`・`glue`・`kafka`・`kafkaconnect`・`kinesis`・`kinesis-analytics`・`kinesis-analytics-v2`・`lakeformation`・`mwaa`・`mwaa-serverless`・`opensearch`・`opensearchmemory`・`opensearchserverless`・`osis`・`quicksight`・`redshift`・`redshift-data`・`redshift-serverless`。operation は `operations-N.md`、データ型・enum・エラー型は `shapes-N.md`
 - 補足: `elasticsearch-service` はモデル ID のまま（CLI / boto3 は `es`）
-- 収録済み（IAM アクション）: `references/iam-actions/` の 33 プレフィックス・35 ページ（`glue` は `glue-1.md` / `glue-2.md`、`quicksight` は `quicksight-1.md` / `quicksight-2.md` の 2 分割。[iam-actions](references/iam-actions/README.md)。`dbqms` は Athena・Redshift のクエリエディタ用 Database Query Metadata Service）
-- 未収録: 上記 33 プレフィックス以外の IAM アクション、手書きガイド（範囲は後日決定）
+- 収録済み（IAM アクション）: `references/iam-actions/` の 34 プレフィックス・36 ページ（`glue` は `glue-1.md` / `glue-2.md`、`quicksight` は `quicksight-1.md` / `quicksight-2.md` の 2 分割。[iam-actions](references/iam-actions/README.md)。`dbqms` は Athena・Redshift のクエリエディタ用 Database Query Metadata Service）
+- 未収録: 上記 34 プレフィックス以外の IAM アクション、手書きガイド（範囲は後日決定）
 
 参照本文は英語（Smithy モデル等の生成物）。
 
@@ -27,7 +27,7 @@ skills/aws-analytics/
       README.md
       <model>/               # README.md / operations-N.md / shapes-N.md（operation 付き 32 モデル）
       quicksight/            # README.md / shapes-1.md〜shapes-13.md / operations-1.md〜operations-7.md
-    iam-actions/             # 機械生成: Service Authorization Reference（<prefix>.md、33 プレフィックス）
+    iam-actions/             # 機械生成: Service Authorization Reference（<prefix>.md、34 プレフィックス）
 ```
 
 `samples/`・`scripts/` は無い。
@@ -103,18 +103,18 @@ skills/aws-analytics/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。各ページの `source:` が `models/<model>/service/<版>/<model>-<版>.json` を指す
-- IAM アクションのページと operation の対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、各サービスの `list_*.html`。cloudsearch-domain は対応節が無い）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の各モデルの `service-2.json` から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各サービスのページに載るコマンドのみ
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。各ページの `source:` が `models/<model>/service/<版>/<model>-<版>.json` を指す
+- IAM アクションのページと operation の対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、各サービスの `list_*.html`。cloudsearch-domain は対応節が無い）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
+- boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の各モデルの `service-2.json` から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の各サービスのページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/api/` の「IAM actions」行と `references/iam-actions/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（MIT-0）は IAM アクションの `athena`・`aoss`・`cloudsearch`・`databrew`・`datapipeline`・`emr-serverless`・`es`・`firehose`・`glue`・`kinesis`・`osis`・`osm`・`redshift` の 13 プレフィックス（14 ページ）のポリシー例（`Snippet taken from`）のみ。他 21 ページはポリシー例なし
+- AWS ドキュメントのコード（MIT-0）は `references/iam-actions/` のポリシー例（`Snippet taken from`）のみ。`dbqms`・`sqlworkbench` を除く全プレフィックスのページにある（この 2 ページは `## Notes` に理由を記載）。`cleanrooms-ml` はリソースベースのポリシー、`entityresolution` は `Action` 要素だけの断片
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、再構成、`Snippet taken from` による転記、Markdown 表への変換（Smithy JSON AST の変換と `smithy.api#documentation` の HTML の Markdown 化を含む）。
+改変内容: 抜粋、再構成、`Snippet taken from` による転記、Markdown 表への変換（Smithy JSON AST の変換と `smithy.api#documentation` の HTML の Markdown 化を含む）。`references/iam-actions/` のポリシー例は、プレースホルダーを囲む `{{` `}}` を除去（対象のページには Adapted 行を記載）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。

@@ -3,12 +3,12 @@
 | Name | Description | Path |
 |---|---|---|
 | Advisory Notifications API (advisorynotifications) | 11 schemas | [advisorynotifications/README.md](./advisorynotifications/README.md) |
-| Agent Identity API (agentidentity) | 41 schemas | [agentidentity/README.md](./agentidentity/README.md) |
+| Agent Identity API (agentidentity) | 42 schemas | [agentidentity/README.md](./agentidentity/README.md) |
 | Agent Identity Credentials API (agentidentitycredentials) | 27 schemas | [agentidentitycredentials/README.md](./agentidentitycredentials/README.md) |
 | API Keys API (apikeys) | 14 schemas | [apikeys/README.md](./apikeys/README.md) |
 | Cloud Billing Budget API (billingbudgets) | 22 schemas | [billingbudgets/README.md](./billingbudgets/README.md) |
 | Cloud Asset API (cloudasset) | 159 schemas | [cloudasset/README.md](./cloudasset/README.md) |
-| Cloud Billing API (cloudbilling) | 139 schemas | [cloudbilling/README.md](./cloudbilling/README.md) |
+| Cloud Billing API (cloudbilling) | 79 schemas | [cloudbilling/README.md](./cloudbilling/README.md) |
 | Cloud Channel API (cloudchannel) | 141 schemas | [cloudchannel/README.md](./cloudchannel/README.md) |
 | Cloud Commerce Partner Procurement API (cloudcommerceprocurement) | 15 schemas | [cloudcommerceprocurement/README.md](./cloudcommerceprocurement/README.md) |
 | Cloud Identity API (cloudidentity) | 157 schemas | [cloudidentity/README.md](./cloudidentity/README.md) |
@@ -34,7 +34,7 @@
 | Recommender API (recommender) | 69 schemas | [recommender/README.md](./recommender/README.md) |
 | Service Consumer Management API (serviceconsumermanagement) | 132 schemas | [serviceconsumermanagement/README.md](./serviceconsumermanagement/README.md) |
 | Service Control API (servicecontrol) | 75 schemas | [servicecontrol/README.md](./servicecontrol/README.md) |
-| Service Management API (servicemanagement) | 110 schemas | [servicemanagement/README.md](./servicemanagement/README.md) |
+| Service Management API (servicemanagement) | 112 schemas | [servicemanagement/README.md](./servicemanagement/README.md) |
 | Service Networking API (servicenetworking) | 133 schemas | [servicenetworking/README.md](./servicenetworking/README.md) |
 | Service Usage API (serviceusage) | 159 schemas | [serviceusage/README.md](./serviceusage/README.md) |
 | Security Token Service API (sts) | 15 schemas | [sts/README.md](./sts/README.md) |

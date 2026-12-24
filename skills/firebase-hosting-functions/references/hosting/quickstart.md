@@ -8,7 +8,7 @@ Install the Firebase CLI, initialize Hosting in a local directory, and deploy to
 
 ## Signature / Usage
 
-You need a [Firebase project](https://firebase.google.com/docs/web/setup) and the [Firebase CLI](https://firebase.google.com/docs/cli#install_the_firebase_cli).
+You need a [Firebase project](../web-setup/setup.md) and the [Firebase CLI](https://firebase.google.com/docs/cli#install_the_firebase_cli).
 
 ### Initialize your project
 
@@ -39,7 +39,7 @@ To also [deploy other resources](https://firebase.google.com/docs/cli#partial_de
 - `PROJECT_ID.web.app`
 - `PROJECT_ID.firebaseapp.com`
 
-See [test and preview deploys](./test-preview-deploy.md). Before launch, set up [budget alerts](https://firebase.google.com/docs/projects/billing/budget-alerts), monitor usage, and review the [launch checklist](https://firebase.google.com/support/guides/launch-checklist).
+See [test and preview deploys](./test-preview-deploy.md). Before launch, set up [budget alerts](../projects/billing-budget-alerts.md), monitor usage, and review the [launch checklist](https://firebase.google.com/support/guides/launch-checklist).
 
 ## Notes
 

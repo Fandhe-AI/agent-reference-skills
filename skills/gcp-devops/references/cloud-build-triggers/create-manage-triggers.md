@@ -147,7 +147,7 @@ steps:
 
 - Adapted from the official docs: the source omits the region from `export`, `import` and `delete`. A trigger created with `--region=REGION` is a regional resource, so the commands pass the same `--region`, or set the `builds/region` property.
 - To use a tag instead of a branch, replace `--branch-pattern=BRANCH_PATTERN` with `--tag-pattern=TAG_PATTERN`.
-- When a trigger starts a build, only the service account on the trigger is used. With your own service account you must store logs in a Cloud Logging bucket, a user-created Cloud Storage bucket, or a Google Cloud-created user-owned Cloud Storage bucket; Google Cloud-owned log buckets are not allowed. If `--service-account` is omitted the default Cloud Build service account is used, which is not recommended; create a service account with only the roles the trigger needs.
+- When a trigger starts a build, only the service account on the trigger is used. With your own service account you must store logs in a Cloud Logging bucket, a user-created Cloud Storage bucket, or a Google Cloud-created user-owned Cloud Storage bucket; Google Cloud-owned log buckets are not allowed. `--service-account` can be omitted only in projects that use the legacy Cloud Build service account; in projects that use the Compute Engine default service account, or that restrict the default service account by organization policy, trigger creation fails with `INVALID_ARGUMENT` (https://docs.cloud.google.com/build/docs/securing-builds/configure-user-specified-service-accounts (retrieved 2026-12-24)). Create a service account with only the roles the trigger needs.
 - The help for `gcloud builds triggers create github` documents the service account format `projects/PROJECT_ID/serviceAccounts/ACCOUNT_ID_OR_EMAIL`.
 - `gcloud builds triggers export` exists only on the `beta` and `alpha` tracks in gcloud 593.0.0; `import`, `delete`, `run`, `describe` and `list` are GA. The source refers to the beta reference for `create` flags; the GA `create` commands above carry the same flags.
 - Cloud Source Repositories: effective June 17, 2024 it is not available to new customers; if your organization had not used it before that date you cannot enable the API or use it. Organizations that used it before June 17, 2024 are not affected, so the `cloud-source-repositories` trigger example above applies only to those organizations.
@@ -159,10 +159,10 @@ steps:
 - To remove `includeBuildLogs` (show or hide build logs) you must use gcloud; the console edits all other fields.
 - Deleting a trigger is irreversible: try the commands on a disposable project first.
 - Access to private Git repositories during `git fetch` needs credentials stored in Secret Manager (see "Accessing private GitHub repositories" in the Cloud Build docs).
-- Only organization policy `constraints/cloudbuild.allowedIntegrations` can block builds from specific sources; the policy overrides the trigger and the build does not run.
+- To allow builds only from specific sources, set the organization policy `constraints/cloudbuild.allowedIntegrations`; the policy overrides the trigger and the build does not run.
 - Security implications: the trigger's service account (the default Cloud Build service account or a user-specified one) can give elevated build-time permissions to anyone who uses the trigger. A user with no access to your Cloud project but with write access to the repository can change the code being built. With GitHub pull request triggers, any user with read access to the repository can submit a pull request that may run a build with the pull request's code; see the comment control setting when creating GitHub triggers. Use a dedicated service account with only the required roles.
 - The source also shows Console steps for every task. Cloud Build is Google Cloud's managed build service; GitHub Actions workflows are covered by the `github-docs` skill. IAM and service accounts are in `gcp-foundation`.
-- Source: https://docs.cloud.google.com/build/docs/automating-builds/create-manage-triggers (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/build/docs/automating-builds/create-manage-triggers (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

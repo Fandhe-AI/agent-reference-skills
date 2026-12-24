@@ -64,7 +64,8 @@ cpu_ms = 300_000
 - Exceeding the throughput limit makes `send()` / `sendBatch()` throw a `Too Many Requests` error; reaching the backlog limit gives `Storage Limit Exceeded`.
 - Messages that reach retention are deleted; other messages are not.
 - CPU time is active processing time, not time waiting on network or storage I/O.
-- Request a higher limit with the Limit Increase Request Form linked from https://developers.cloudflare.com/queues/platform/limits/.
+- Request a higher limit from Limits in the Cloudflare dashboard (https://dash.cloudflare.com/?to=/:account/limits-usage; **Settings** > **Limits** under **Manage account**): select **Request increase**, then the product and limit (select **Other** if the limit is missing).
+- Source: https://developers.cloudflare.com/queues/platform/limits/index.md (cloudflare-docs production 71961e3c3, fetched 2026-12-24)
 
 ## Related
 

@@ -8,13 +8,13 @@ An incremental Build starts from the snapshot of an earlier successful Build (th
 
 ## Signature / Usage
 
-Snippet taken from https://docs.grok.com/build/agents-window/cloud-agent/configuration-in-code (the fields that matter here are `baseInstall` and `install`; changing `baseInstall` forces a full Build):
+Snippet taken from https://docs.grok.com/build/agents-window/cloud-agent/configuration-in-code (it keeps only `install`; changing `baseInstall`, which is not shown here, forces a full Build):
+
+Adapted (not in the official docs): the official example's `baseInstall` and `start` commands are omitted because they use `sudo`.
 
 ```json
 {
-  "baseInstall": "sudo apt-get update && sudo apt-get install -y build-essential",
-  "install": "npm ci",
-  "start": "sudo service docker start"
+  "install": "npm ci"
 }
 ```
 
@@ -36,7 +36,7 @@ Snippet taken from https://docs.grok.com/build/agents-window/cloud-agent/configu
 
 ## Notes
 
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/builds/incremental (retrieved 2026-12-10)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/builds/incremental (retrieved 2026-12-24)
 - By default the source Build is the environment's active Build (newest successful non-draft Build). A failed Build never becomes the source.
 - Use incremental builds when `install` can safely run again on top of earlier packages (`npm install`, `pnpm install`, `pip install`). Until the next full Build, removed packages stay installed, untracked repository files carry over, and changes to files `baseInstall` reads don't take effect. If a clean install is needed every time, leave it off.
 - Turn on: Grok Dashboard, Cloud Agents, **Environments**, select an environment, **Build settings**, **Incremental builds** (off by default; saves right away; per environment, same permissions as other build settings).

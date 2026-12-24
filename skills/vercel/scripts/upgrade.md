@@ -60,6 +60,18 @@ vercel upgrade --autoupdate
 vercel upgrade --no-autoupdate
 ```
 
+## バージョンの確認・切り替え
+
+`use` は standalone installer が必要。`vercel version --json` は更新確認のキャッシュも返す。
+
+```sh
+vercel version --json
+vercel version list --json
+vercel version use latest
+```
+
+standalone 版は利用中に 30 分ごとに新版を確認し、通知は 1 日 1 回まで（69.5.0 以降）。自動インストールは `vercel upgrade --autoupdate` の明示が必要。
+
 ## ネイティブバイナリ
 
 `vercel upgrade --enable-binary` / `--disable-binary` は vercel@65.4.0 で削除された（リリースノート）。ネイティブバイナリは macOS / Linux x64・arm64 で既定の実行形態で、vercel@66.0.0 以降は JS CLI へのフォールバックがない。起動できない場合は理由と対処がエラーに表示される。解消しない場合は `vercel@65.16.0`（JS CLI にフォールバックする最後のリリース）の導入がエラーで案内される。
@@ -73,3 +85,9 @@ vercel upgrade --no-autoupdate
 ```sh
 vercel upgrade --json
 ```
+
+## Notes
+
+- Source: https://vercel.com/docs/cli/upgrade (last verified 2026-12-24)
+- Source: https://vercel.com/docs/cli/version (last verified 2026-12-24)
+- Source: https://vercel.com/docs/cli/release-notes (last verified 2026-12-24)

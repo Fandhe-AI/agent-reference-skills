@@ -114,10 +114,10 @@ skills/aws-app-integration/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行と `references/iam-actions/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコードは MIT-0（`references/iam-actions/` の `app-integrations.md`・`appflow.md`・`mq.md`・`scheduler.md`・`ses-1.md`・`ses-2.md`・`sns.md`・`sqs.md` のポリシー例 `Snippet taken from` が該当）。operations ページの要求行（`Generated example`、公式外の生成例）と shapes ページのモデル抜粋は Smithy モデル由来で Apache-2.0
+- AWS ドキュメントのコードは MIT-0（`references/iam-actions/` の `app-integrations.md`・`appflow.md`・`events.md`・`mq.md`・`scheduler.md`・`schemas.md`・`ses-1.md`・`ses-2.md`・`sns.md`・`sqs.md`・`states.md`・`swf.md` のポリシー例 `Snippet taken from` が該当。`schemas.md` はリソースベースのポリシー、`swf.md` は `Condition` 要素だけの断片。`b2bi.md` と `pipes.md` は公式の例が見つからず、`## Notes` に理由を記載）。operations ページの要求行（`Generated example`、公式外の生成例）と shapes ページのモデル抜粋は Smithy モデル由来で Apache-2.0
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋（`Snippet taken from` による転記を含む）、トピック単位のページへの再構成、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。
+改変内容: 抜粋（`Snippet taken from` による転記を含む）、トピック単位のページへの再構成、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。`references/iam-actions/` のポリシー例は、プレースホルダーを囲む `{{` `}}` を除去（対象のページには Adapted 行を記載）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。

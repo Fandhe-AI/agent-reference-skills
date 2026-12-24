@@ -44,7 +44,7 @@ gcloud bigtable clusters update my-cluster-id \
 
 | Storage tier | Reads | Writes | Scans |
 |--------------|-------|--------|-------|
-| In-memory tier (Preview) | up to 120,000 rows/s | up to 10,000 rows/s | N/A |
+| In-memory tier | up to 120,000 rows/s | up to 10,000 rows/s | N/A |
 | SSD | up to 17,000 rows/s | up to 14,000 rows/s | up to 220 MBps |
 | HDD | up to 500 rows/s | up to 10,000 rows/s | up to 180 MBps |
 | Infrequent access storage | up to 100 rows/s | up to 10,000 rows/s | up to 36 MBps |
@@ -66,7 +66,7 @@ Reads or writes (not both) per node. Enterprise Plus node includes 40,000 in-mem
 - Direct connectivity bypasses the Google frontend (enabled by default in Java 2.76.0+, HBase adapter 2.17.0+, Go 1.50.1+). It requires a standard app profile (not Data Boost), clients on Compute Engine or GKE, and a VPC network whose routes and firewall rules allow egress to `34.126.0.0/18` and `2001:4860:8040::/42`; it uses ALTS. Clients outside Google Cloud use a standard connection. IPv4 and IPv6 supported.
 - Plan storage with the expected compressed size, not uncompressed source size.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/clusters/update (the performance page has no code block).
-- Source: https://docs.cloud.google.com/bigtable/docs/performance (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/bigtable/docs/performance (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

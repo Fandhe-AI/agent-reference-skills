@@ -28,17 +28,17 @@ Supabase CLI の `supabase gen types` コマンドは、データベーススキ
 npm install -g supabase
 
 # === リモートデータベースから型を生成 ===
-supabase gen types typescript --project-id <PROJECT_REF> > src/types/database.types.ts
+supabase gen types typescript --remote=<PROJECT_REF> > src/types/database.types.ts
 
 # === ローカルデータベースから型を生成 ===
-supabase gen types typescript --local > src/types/database.types.ts
+supabase gen types typescript > src/types/database.types.ts
 
 # === リンクされたプロジェクトから生成 ===
 supabase link --project-ref <PROJECT_REF>
-supabase gen types typescript --linked > src/types/database.types.ts
+supabase gen types typescript --remote > src/types/database.types.ts
 
 # === 特定のスキーマのみ生成 ===
-supabase gen types typescript --local --schema public --schema api > src/types/database.types.ts
+supabase gen types typescript --schema public,api > src/types/database.types.ts
 ```
 
 ```typescript
@@ -183,14 +183,14 @@ const post: Tables<'posts'> = { ... };
 # === CI/CD での自動型生成（package.json scripts） ===
 # package.json に追加
 # "scripts": {
-#   "gen:types": "supabase gen types typescript --linked > src/types/database.types.ts",
-#   "gen:types:local": "supabase gen types typescript --local > src/types/database.types.ts"
+#   "gen:types": "supabase gen types typescript --remote > src/types/database.types.ts",
+#   "gen:types:local": "supabase gen types typescript > src/types/database.types.ts"
 # }
 ```
 
 ```python
 # === Python での型生成（実験的） ===
-# supabase gen types python --local > types/database_types.py
+# supabase gen types python > types/database_types.py
 
 # supabase-py での利用（型ヒントとして使用）
 from supabase import create_client

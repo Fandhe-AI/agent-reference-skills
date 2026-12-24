@@ -6,17 +6,22 @@
 
 ### Drain
 
-Removes jobs that are waiting or delayed, but not active, waiting-children, completed or failed.
+Removes all waiting and prioritized jobs, and the delayed ones when asked to (see below), but not active, waiting-children, completed or failed jobs.
 
 ```typescript
 import { Queue } from 'bullmq';
 
 const queue = new Queue('paint');
 
-// removes waiting jobs only
 await queue.drain();
+```
 
-// also removes delayed jobs
+```typescript
+import { Queue } from 'bullmq';
+
+const queue = new Queue('paint');
+
+// Also drain delayed jobs
 await queue.drain(true);
 ```
 
@@ -55,15 +60,16 @@ await queue.obliterate({ force: true });
 
 ## Notes
 
-- All three methods take parent/child relationships across different queues into account. If a child job lives in another queue, the parent stays in waiting-children.
+- All three methods take parent/child relationships across different queues into account. On Redis, parent jobs in queues different from the one being obliterated either stay in waiting-children if they have pending children in other queues, or are moved to wait. On PostgreSQL, obliterate does not release them yet, so they stay in waiting-children ([#5189](https://github.com/taskforcesh/bullmq/issues/5189)).
 - `drain` empties the queue but does not delete the queue itself; use `obliterate` to delete the queue as a whole.
 - `clean` uses the grace period to protect recent jobs while removing older ones.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/queues/removing-jobs.md (tag v6.9.1, fetched 2026-12-23).
 
 ## Related
 
 - [Queues](./queues.md)
 - [Removing jobs (single job)](../jobs/removing-jobs.md)
-- [Removing jobs (official, v6.7.6)](https://docs.bullmq.io/guide/queues/removing-jobs)
+- [Removing jobs (official, v6.9.1)](https://docs.bullmq.io/guide/queues/removing-jobs)
 - [Drain API Reference](https://docs.bullmq.io/api/classes/v6.Queue.html#drain)
 - [Clean API Reference](https://docs.bullmq.io/api/classes/v6.Queue.html#clean)
 - [Obliterate API Reference](https://docs.bullmq.io/api/classes/v6.Queue.html#obliterate)

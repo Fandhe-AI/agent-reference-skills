@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/security-ir/service/2018-05-10/security-ir-2018-05-10.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/security-ir/service/2018-05-10/security-ir-2018-05-10.json
 ---
 
 # Security Incident Response data types (security-ir)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `security-ir`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/security-ir/service/2018-05-10/security-ir-2018-05-10.json#L4163-L4173 (shape `OptInFeatureName`, lines 4163-4173 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/security-ir/service/2018-05-10/security-ir-2018-05-10.json#L4203-L4213 (shape `OptInFeatureName`, lines 4203-4213 of the model file, verbatim):
 
 ```json
     "com.amazonaws.securityir#OptInFeatureName": {
@@ -29,7 +29,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### AccessDeniedException
 
 - Kind: structure (error, client, HTTP 403)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -83,6 +82,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `me-south-1` |  |
 | `mx-central-1` |  |
 | `sa-east-1` |  |
+| `sa-west-1` |  |
 | `us-east-1` |  |
 | `us-east-2` |  |
 | `us-west-1` |  |
@@ -91,7 +91,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### CaseAttachmentAttributes
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -114,7 +113,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### CaseEditItem
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -184,7 +182,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ConflictException
 
 - Kind: structure (error, client, HTTP 409)
-- 
+- Returned when there is a conflict with the current state of the resource.<br>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -226,7 +224,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### GetMembershipAccountDetailError
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -237,7 +234,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### GetMembershipAccountDetailItem
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -248,7 +244,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ImpactedAwsRegion
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -257,7 +252,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### IncidentResponder
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -269,7 +263,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### InternalServerException
 
 - Kind: structure (error, server, HTTP 500)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -279,7 +272,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### InvalidTokenException
 
 - Kind: structure (error, client, HTTP 423)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -288,33 +280,32 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### InvestigationAction
 
 - Kind: structure
-- Represents an investigation action performed within a case. This structure captures the details of an automated or manual investigation, including its status, results, and user feedback.
+- Represents a specific action or recommendation generated during a security investigation. Investigation actions provide guidance on steps to take in response to security incidents.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `investigationId` | string | yes | pattern `^inv-[a-z0-9]{10,32}$` | The unique identifier for this investigation action. This ID is used to track and reference the specific investigation throughout its lifecycle. |
-| `actionType` | [ActionType](shapes-1.md#actiontype) | yes |  | The type of investigation action being performed. This categorizes the investigation method or approach used in the case. |
-| `title` | string | yes | length 1..200 | Human-readable summary of the investigation focus. This provides a brief description of what the investigation is examining or analyzing. |
-| `content` | string | yes | length 1..5000 | Detailed investigation results in rich markdown format. This field contains the comprehensive findings, analysis, and conclusions from the investigation. |
-| `status` | [ExecutionStatus](shapes-1.md#executionstatus) | yes |  | The current execution status of the investigation. This indicates whether the investigation is pending, in progress, completed, or failed. |
-| `lastUpdated` | timestamp | yes |  | ISO 8601 timestamp of the most recent status update. This indicates when the investigation was last modified or when its status last changed. |
-| `feedback` | [InvestigationFeedback](shapes-1.md#investigationfeedback) | no |  | User feedback for this investigation result. This contains the user's assessment and comments about the quality and usefulness of the investigation findings. |
+| `investigationId` | string | yes | pattern `^inv-[a-z0-9]{10,32}$` | The unique identifier of the investigation to which this action belongs. |
+| `actionType` | [ActionType](shapes-1.md#actiontype) | yes |  | The type or category of the investigation action, indicating the nature of the recommended step (e.g., containment, remediation, analysis). |
+| `title` | string | yes | length 1..200 | A brief, descriptive title summarizing the investigation action. |
+| `content` | string | yes | length 1..5000 | Detailed information about the investigation action, including specific steps, context, and guidance for implementation. |
+| `status` | [ExecutionStatus](shapes-1.md#executionstatus) | yes |  | The current status of the investigation action (e.g., pending, in progress, completed, dismissed). |
+| `lastUpdated` | timestamp | yes |  | The timestamp when the investigation action was last modified or updated. |
+| `feedback` | [InvestigationFeedback](shapes-1.md#investigationfeedback) | no |  | User feedback associated with this investigation action, including usefulness ratings and comments. |
 
 ### InvestigationFeedback
 
 - Kind: structure
-- Represents user feedback for an investigation result. This structure captures the user's evaluation of the investigation's quality, usefulness, and any additional comments.
+- Contains user feedback about an investigation action, including ratings and comments to help improve investigation quality.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `usefulness` | [UsefulnessRating](shapes-1.md#usefulnessrating) | no |  | User assessment of the investigation result's quality and helpfulness. This rating indicates how valuable the investigation findings were in addressing the case. |
-| `comment` | string | no | length 1..1000 | Optional user comments providing additional context about the investigation feedback. This allows users to explain their rating or provide suggestions for improvement. |
-| `submittedAt` | timestamp | no |  | ISO 8601 timestamp when the feedback was submitted. This records when the user provided their assessment of the investigation results. |
+| `usefulness` | [UsefulnessRating](shapes-1.md#usefulnessrating) | no |  | A rating indicating how useful the investigation action was to the user. |
+| `comment` | string | no | length 1..1000 | Optional text feedback providing additional details about the usefulness rating or suggestions for improvement. |
+| `submittedAt` | timestamp | no |  | The timestamp when the feedback was submitted. |
 
 ### ListCasesItem
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -332,7 +323,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ListCommentsItem
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -346,7 +336,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ListMembershipItem
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -409,7 +398,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### OptInFeature
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -445,7 +433,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ResourceNotFoundException
 
 - Kind: structure (error, client, HTTP 404)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -454,7 +441,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### SecurityIncidentResponseNotActiveException
 
 - Kind: structure (error, client, HTTP 400)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -474,7 +460,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ServiceQuotaExceededException
 
 - Kind: structure (error, client, HTTP 402)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -487,7 +472,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ThreatActorIp
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -497,7 +481,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ThrottlingException
 
 - Kind: structure (error, client, HTTP 429)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -518,7 +501,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ValidationException
 
 - Kind: structure (error, client, HTTP 400)
-- 
+- Returned when the request contains invalid parameters.<br>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -529,7 +512,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ValidationExceptionField
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -550,7 +532,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### Watcher
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -560,7 +541,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/security-ir/service/2018-05-10/security-ir-2018-05-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/security-ir/service/2018-05-10/security-ir-2018-05-10.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

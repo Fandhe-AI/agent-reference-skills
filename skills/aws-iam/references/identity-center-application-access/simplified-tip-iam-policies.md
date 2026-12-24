@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip
 
 ## Signature / Usage
 
-When you turn on the simplified experience for trusted identity propagation, the identity context, including the user's username, is available in audit logs and for IAM policy evaluation. Because the identity context is carried in the user's SigV4 credentials, IAM can evaluate these context keys on any request signed with those credentials. You can use the keys in all IAM policy types: identity policies, resource policies, role trust policies, service control policies (SCPs), and resource control policies (RCPs). This includes resource policies such as Amazon S3 bucket policies, DynamoDB resource policies, and AWS Key Management Service key policies. For more information about IAM policy types, see [Policies and permissions in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) in the *IAM User Guide*. For more information about AWS services that support these context keys, see [AWS services that support TIP](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_services.html) in the *IAM User Guide*.
+When you turn on the simplified experience for trusted identity propagation, the identity context, including the user's username, is available in audit logs and for IAM policy evaluation. Because the identity context is carried in the user's SigV4 credentials, IAM can evaluate these context keys on any request signed with those credentials. You can use the keys in all IAM policy types: identity policies, resource policies, role trust policies, service control policies (SCPs), and resource control policies (RCPs). This includes resource policies such as Amazon S3 bucket policies, DynamoDB resource policies, and AWS Key Management Service key policies. For more information about IAM policy types, see [Policies and permissions in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) in the *IAM User Guide*. For the AWS services that can use the identity context in IAM policies or record it in AWS CloudTrail, see [AWS services that support TIP](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_services.html) in the *IAM User Guide*.
 
 > [!IMPORTANT]
 > If you use session-specific context keys, such as `aws:OriginIdentity/Subject`, in AWS Key Management Service key policies, services that cache data keys, such as Amazon S3 with S3 Bucket Keys enabled, might not call AWS Key Management Service for every request. To control access reliably, add the conditions to the policy of the integrated service, such as an Amazon S3 bucket policy. For more information, see [Using session-specific context with AWS services that cache data keys](https://docs.aws.amazon.com/kms/latest/developerguide/conditions-aws.html#conditions-aws-session-data-key-caching) in the *AWS Key Management Service Developer Guide*.
@@ -178,7 +178,7 @@ The `Null` condition limits the Deny to requests that carry a username, so reque
 
 ### Example: allow only named users to read a table (resource-based policy)
 
-The `PayrollRecords` DynamoDB table should be readable only by two payroll administrators, `example-user-1` and `example-user-2`, even though everyone who uses the `FinanceAnalyst` permission set can read other tables. Attach the following resource-based policy to the table:
+Suppose everyone on your finance team signs in with the `FinanceAnalyst` permission set, which lets them read all DynamoDB tables in the account. The `PayrollRecords` table should be readable only by two payroll administrators, `example-user-1` and `example-user-2`. Attach the following resource-based policy to the table:
 
 Adapted (not in the official docs): `dynamodb:PartiQLSelect` is added to the Action list so that reads through PartiQL (`ExecuteStatement` with SELECT) are restricted as well, and the index ARN `table/PayrollRecords/index/*` is added to Resource so that `Query` / `Scan` on secondary indexes are denied too.
 
@@ -232,7 +232,29 @@ You can control access based on the identity context in two ways. We recommend g
 
 #### Group-based access control (recommended)
 
-Services that have their own grant engines, such as AWS Lake Formation and Amazon S3 Access Grants, can grant access directly to IAM Identity Center groups. When a user's group membership changes in your identity source, their access changes with it, and you don't need to update policies when someone joins or leaves. For setup guidance, see [Setting up AWS Lake Formation with IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-tutorial-lf.html) and [Setting up Amazon S3 Access Grants with IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-tutorial-s3.html). For the latest information about Lake Formation support, see the [AWS Lake Formation Developer Guide](https://docs.aws.amazon.com/lake-formation/latest/dg/connect-lf-identity-center.html).
+Services that have their own grant engines, such as AWS Lake Formation and Amazon S3 Access Grants, can grant access directly to IAM Identity Center groups. When a user's group membership changes in your identity source, their access changes with it, and you don't need to update policies when someone joins or leaves. For instructions, see [Using enhanced trusted identity propagation with IAM Identity Center](https://docs.aws.amazon.com/lake-formation/latest/dg/tip-enhanced-identity-center.html) in the *AWS Lake Formation Developer Guide* and [Use AWS IAM Identity Center](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-directory-ids.html#access-grants-directory-ids-idc) in the *Amazon S3 User Guide*.
+
+##### Examples: grant access with Lake Formation
+
+In Lake Formation, you identify an IAM Identity Center group by group name and an IAM Identity Center user by username. The following example grants the `DESCRIBE` permission on a table to an IAM Identity Center group:
+
+```bash
+aws lakeformation grant-permissions \
+    --principal "DataLakePrincipalIdentifier=group:finance-analysts" \
+    --permissions "DESCRIBE" \
+    --resource '{"Table": {"DatabaseName": "finance", "Name": "payroll"}}'
+```
+
+To grant the same permission to an individual user, specify the username instead:
+
+```bash
+aws lakeformation grant-permissions \
+    --principal "DataLakePrincipalIdentifier=user:example-user-1" \
+    --permissions "DESCRIBE" \
+    --resource '{"Table": {"DatabaseName": "finance", "Name": "payroll"}}'
+```
+
+For detailed instructions, see [Using enhanced trusted identity propagation with IAM Identity Center](https://docs.aws.amazon.com/lake-formation/latest/dg/tip-enhanced-identity-center.html) in the *AWS Lake Formation Developer Guide* or [Use AWS IAM Identity Center](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-directory-ids.html#access-grants-directory-ids-idc) in the *Amazon S3 User Guide*.
 
 #### IAM policy-based access control with the username
 
@@ -240,9 +262,9 @@ IAM can evaluate the propagated username and other IAM Identity Center context k
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-iam-policies.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-iam-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-iam-policies.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-iam-policies.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13)
 - Omitted: the two-item list of in-page links at the start of "Control access with the identity context" (its `#tip-access-group` / `#tip-access-iam` anchors do not match the headings of this page).
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-access-control.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-access-control.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Control access with the identity context" (decision 2026-12-02).
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-access-control.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-access-control.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13): merged as "Control access with the identity context" (decision 2026-12-02).
 - Caution: in the examples that combine `"Null": { "aws:OriginIdentity/Issuer": "false" }` (or the `Subject` key) with `StringNotEquals`, the `Deny` applies only to requests that carry that key. Requests without the key (for example from IAM roles that don't come through IAM Identity Center) are not denied by the statement, so it limits identities from other IAM Identity Center instances but does not by itself block other access paths; an existing `Allow` elsewhere still grants those requests access.
 - Adapted from the official docs: the `PayrollRecords` example also denies `dynamodb:PartiQLSelect`, because PartiQL SELECT statements are authorized by that action rather than by `GetItem` / `Query` / `Scan`, and would otherwise bypass the read restriction. It also adds the `table/PayrollRecords/index/*` ARN to Resource, because reads on a secondary index are authorized against the index ARN, not the table ARN.
 - Caution: the example is a `Deny` statement with `"Principal": "*"` (and a wildcard `Resource`/`Action` in some examples) whose scope is set only by its `Condition`; it restricts access instead of granting it, so check the identities it applies to (including requests without the username context key) before real use.

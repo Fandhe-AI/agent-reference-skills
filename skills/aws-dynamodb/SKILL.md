@@ -11,7 +11,7 @@ AWS (Amazon Web Services) の Amazon DynamoDB 系スキル。DynamoDB 本体（`
 
 - 収録済み（DynamoDB 本体）: `dynamodb` モデルの 62 operation（入力・出力・エラー・IAM アクション・boto3 / CLI 名。PartiQL の `ExecuteStatement` 等を含む）とデータ型
 - 収録済み（Streams・DAX）: Streams の operation 表とデータ型、`dax` の operation 21 件とデータ型
-- 収録済み（IAM）: `dynamodb:` の IAM アクション 85 件（アクセスレベル・リソース型・condition key・ARN 形式・operation 対応・ポリシー例）と、別の行に `dax:` の IAM アクション 30 件（リソース型・condition key）
+- 収録済み（IAM）: `dynamodb:` の IAM アクション 85 件（アクセスレベル・リソース型・condition key・ARN 形式・operation 対応・ポリシー例）と、別の行に `dax:` の IAM アクション 30 件（リソース型・condition key・ポリシー例）
 - 収録済み（ガイド第 1〜22 部）の各部の詳細（カテゴリごとのページ構成・収録範囲）は [coverage.md](coverage.md) を読む。ガイドの収録範囲を確かめたいとき・あるページがガイドに含まれるかを調べるときに引く
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）は別スキル
 
@@ -28,12 +28,12 @@ skills/aws-dynamodb/
   coverage.md                     # 収録範囲の詳細（手書きガイド第 1〜22 部。SKILL.md から分離）
   task-map.md                     # タスク → カテゴリ マッピング（手書きガイド。SKILL.md から分離）
   references/
-    overview/                     # 手書きガイド: 概要・移行・入門・容量・DAX・データモデリング・運用・クォータ（README + 12 ページ）
+    overview/                     # 手書きガイド: 概要・移行・入門・容量・DAX・データモデリング・運用・クォータ・Glue Data Catalog / AWS Context（README + 13 ページ）
     getting-started-with-dynamodb/ # 手書きガイド: アクセス・setup・ExtendDB・DynamoDB local・Step 1〜6・Console-to-Code（README + 18 ページ）
     how-it-works/                 # 手書きガイド: cheat sheet・core components・API・データ型・パーティション・SQL → NoSQL・学習リソース（README + 17 ページ）
     dynamodb-throughput-capacity/ # 手書きガイド: 読み取り整合性・容量モード・auto scaling・reserved capacity・warm throughput・burst / adaptive capacity（README + 15 ページ）
     working-with-tables/          # 手書きガイド: SDK インターフェース・テーブルの基本操作・テーブルクラス・タグ付け（README + 5 ページ）
-    working-with-global-tables/   # 手書きガイド: グローバルテーブルの概念・チュートリアル・セキュリティ・disassociate・課金・バージョン・ベストプラクティス（README + 12 ページ）
+    working-with-global-tables/   # 手書きガイド: グローバルテーブルの概念・MREC / MRSC の整合性モード・チュートリアル・セキュリティ・disassociate・課金・バージョン・ベストプラクティス（README + 14 ページ）
     working-with-items/           # 手書きガイド: item 操作・item サイズ・式・TTL・Query / Scan・PartiQL（トランザクション・バッチ・IAM・関数・演算子を含む）（README + 34 ページ）
     working-with-bulk-put-items/  # 手書きガイド: bulk put items・secondary indexes（GSI・multi-attribute keys・オンライン操作・LSI）（README + 14 ページ）
     working-with-vector-indexes/  # 手書きガイド: ベクトルインデックス（SearchVectors・SearchConditionExpression・容量監視）・トランザクション（README + 12 ページ）
@@ -75,7 +75,7 @@ skills/aws-dynamodb/
 - DAX の operation（CreateCluster・DescribeClusters・UpdateCluster・IncreaseReplicationFactor 等）→ `references/api/dax/README.md` から `operations-1.md` のアンカーへ。型は `dax/shapes-1.md`。CLI 名は `aws dax ...`、boto3 の client は `dax`。各 operation の `IAM actions` 行に `dax:` アクションが載る（CreateCluster には `iam:PassRole` も付く）。`dax:` のアクション・リソース型・condition key は `references/iam-actions/dax.md`
 - DynamoDB 本体のデータ型（`AttributeValue`・`KeySchemaElement`・`TableDescription`・`GlobalSecondaryIndex` 等）→ `references/api/dynamodb/README.md` から `shapes-1.md` / `shapes-2.md` へ。本体 operation の入力・出力・エラーは同 README から `operations-1.md` / `operations-2.md` のアンカーへ（CLI は `aws dynamodb ...`、boto3 client は `dynamodb`、HTTP は `awsJson1_0` の `X-Amz-Target`）。一部 operation の `IAM actions` 行には `dax:` アクションも併記される
 - IAM ポリシーに書くアクション名（`dynamodb:GetItem`・`dynamodb:GetRecords` 等）・リソース ARN（table / index / stream）・condition key → `references/iam-actions/dynamodb.md`
-- 手書きガイド（`overview/`・`getting-started-with-dynamodb/`・`how-it-works/`・`dynamodb-throughput-capacity/`・`working-with-tables/`・`working-with-global-tables/`・`working-with-items/`・`working-with-bulk-put-items/`・`working-with-vector-indexes/`・`working-with-streams/`・`in-memory-acceleration-with-dax/`・`data-modeling/`・`nosql-workbench/`・`backup-and-restore/`・`security/`・`monitoring-and-logging/`・`best-practices/`・`using-dynamodb-with-other-aws-services/`・`using-agentic-ai-with-dynamodb/`・`troubleshooting/`・`appendix/`・`legacy-features/`）のコードの無いページは、`Snippet taken from <URL>` の行の後に同スキルの関連ページの fence を借りている（verbatim）。DAX・クォータは入力の fence を verbatim で収録（クォータ・import validation・export output と `dax-creating-alarms` の account ID はプレースホルダーに置換、アラームの dimension 名は同ガイドの表に合わせて `ClusterId`）。`iam-actions/dynamodb.md` のポリシー例は IAM ユーザーガイドから（`dax.md` にポリシー例は無い）、`shapes-1.md` の JSON はモデルファイルの該当行から借りている
+- 手書きガイド（`overview/`・`getting-started-with-dynamodb/`・`how-it-works/`・`dynamodb-throughput-capacity/`・`working-with-tables/`・`working-with-global-tables/`・`working-with-items/`・`working-with-bulk-put-items/`・`working-with-vector-indexes/`・`working-with-streams/`・`in-memory-acceleration-with-dax/`・`data-modeling/`・`nosql-workbench/`・`backup-and-restore/`・`security/`・`monitoring-and-logging/`・`best-practices/`・`using-dynamodb-with-other-aws-services/`・`using-agentic-ai-with-dynamodb/`・`troubleshooting/`・`appendix/`・`legacy-features/`）のコードの無いページは、`Snippet taken from <URL>` の行の後に同スキルの関連ページの fence を借りている（verbatim）。DAX・クォータは入力の fence を verbatim で収録（クォータ・import validation・export output と `dax-creating-alarms` の account ID はプレースホルダーに置換、アラームの dimension 名は同ガイドの表に合わせて `ClusterId`）。`iam-actions/dynamodb.md` のポリシー例は IAM ユーザーガイドから、`dax.md` のポリシー例は DynamoDB 開発者ガイドから、`shapes-1.md` の JSON はモデルファイルの該当行から借りている
 - `Generated example (not in the official docs)` は、モデルから組み立てた要求行（値を含まない）の注記。`dax/operations-1.md` のみにある（本体 operation の JSON 例はモデルの `smithy.api#examples` を verbatim）
 - `not listed` は operation に対応する IAM アクションがドキュメントに無いことを示す
 
@@ -102,8 +102,8 @@ skills/aws-dynamodb/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0、2026-11-30）。DynamoDB Streams は `models/dynamodb-streams/service/2012-08-10/dynamodb-streams-2012-08-10.json`、DAX は `models/dax/service/2017-04-19/dax-2017-04-19.json`、DynamoDB 本体は `models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json`
-- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。DAX operation と DynamoDB 本体 operation の `IAM actions` 行は `list_dynamodb.html` と `list_dax.html`、`iam-actions/dax.md` は `list_dax.html`（いずれも取得 2026-12-01）。ポリシー例は IAM ユーザーガイドの該当ページ（取得 2026-12-01、コードは MIT-0）
-- 手書きガイド: Amazon DynamoDB Developer Guide（`https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
+- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）。DAX operation と DynamoDB 本体 operation の `IAM actions` 行は `list_dynamodb.html` と `list_dax.html`（取得 2026-12-01）、`iam-actions/dax.md` は `list_dax.html`（取得 2026-12-23）。ポリシー例は、`dynamodb.md` が IAM ユーザーガイドの該当ページ（取得 2026-12-01）、`dax.md` が DynamoDB 開発者ガイドの `DAX.cross-account-access`（取得 2026-12-24）（コードは MIT-0）
+- 手書きガイド: Amazon DynamoDB Developer Guide（`https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/`）の Markdown twin、取得 2026-12-02（一部のページは 2026-12-24、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`、Apache-2.0）の `dynamodb/2012-08-10/service-2.json`・`dynamodbstreams/2012-08-10/service-2.json`・`dax/2017-04-19/service-2.json` から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `dynamodb`・`dynamodbstreams`・`dax` ページに載るコマンドのみ
 
@@ -114,6 +114,6 @@ skills/aws-dynamodb/
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、トピック単位のページへの再構成、短縮、Topics リンク一覧・画像・動画リンクの省略、JavaScript / TypeScript・Python・Rust・AWS CLI 以外の言語タブの省略、callout の GitHub alert 化、`Snippet taken from` によるコードの転記、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
+改変内容: 抜粋、トピック単位のページへの再構成、短縮、Topics リンク一覧・画像・動画リンクの省略、JavaScript / TypeScript・Python・Rust・AWS CLI 以外の言語タブの省略、callout の GitHub alert 化、`Snippet taken from` によるコードの転記、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。`references/iam-actions/` のポリシー例は、プレースホルダーを囲む `{{` `}}` を除去（対象のページには Adapted 行を記載）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。

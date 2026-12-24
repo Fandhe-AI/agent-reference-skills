@@ -37,7 +37,7 @@ stop() // stop detection
 
 ## Notes
 
-- 15.0: `inView` pools `IntersectionObserver` instances, in line with `whileInView` (CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md).
+- 15.0: `inView` pools `IntersectionObserver` instances, in line with `whileInView` (CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.3/CHANGELOG.md).
 
 ## Related
 

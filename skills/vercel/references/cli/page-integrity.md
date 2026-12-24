@@ -42,6 +42,15 @@ vercel page-integrity headers inspect content-security-policy
 
 # Inspect a connection
 vercel page-integrity connections inspect https://api.example.com/v1/events
+
+# Approve a script for all environments
+vercel page-integrity scripts approve https://js.stripe.com/v3/ --message "Stripe Elements on checkout"
+
+# Approve a connection for non-production environments only
+vercel page-integrity connections approve https://api.example.com/v1/events --message "Testing checkout analytics" --no-production
+
+# Reject a script
+vercel page-integrity scripts reject https://cdn.example.com/tracker.js --message "Not used on checkout"
 ```
 
 ## Options / Props
@@ -51,9 +60,9 @@ vercel page-integrity connections inspect https://api.example.com/v1/events
 | `status` | None | Show monitoring, blocking, and what needs review. Default subcommand |
 | `enable` | None | Start monitoring paths in report-only mode |
 | `disable` | None | Stop monitoring and turn off blocking |
-| `scripts` | `script` | List and inspect the scripts your pages load |
-| `headers` | `header` | List and inspect the security headers your pages return |
-| `connections` | `connection` | List and inspect the outgoing connections your pages make |
+| `scripts` | `script` | List, inspect, approve, and reject the scripts your pages load |
+| `headers` | `header` | List, inspect, approve, and reject the security headers your pages return |
+| `connections` | `connection` | List, inspect, approve, and reject the outgoing connections your pages make |
 
 Every subcommand accepts `-p, --project` (project other than the linked one) and `--json`.
 
@@ -83,21 +92,33 @@ Every subcommand accepts `-p, --project` (project other than the linked one) and
 | `-n, --limit` | Results per page. Default 20, maximum 100 |
 | `--next <CURSOR>` | Next page, using the cursor from the previous output |
 | `-a, --all` | Include auto-approved entries (`scripts` and `connections` only) |
+| `--status <STATUS>` | `pending`, `approved`, `rejected`, or `auto-approved` (repeatable or comma-separated); cannot combine with `--all` |
 | `-p, --project` | Project name or ID. Defaults to the linked project |
 | `--json` | Print the result as JSON |
 
 `inspect` accepts `-p, --project` and `--json`.
 
+### approve / reject
+
+| Option | Description |
+|--------|-------------|
+| `--message <TEXT>` | Justification, up to 1,024 characters; required with `--json` or in a non-interactive terminal |
+| `--production` / `--no-production` | `approve` on scripts and connections: all environments, or Preview and custom environments only |
+| `--hash <HASH>` | Hash of the header value to approve or reject, as `headers inspect` prints it |
+
 ## Notes
 
 - `enable` starts in report-only mode: Vercel records and alerts on changes but blocks nothing. To block unapproved scripts, enable blocking from the dashboard (https://vercel.com/docs/vercel-firewall/page-integrity#enabling-blocking).
 - The first time you enable monitoring on a project, pass at least one path. Disabling keeps the paths, recorded entries, and approvals; `vercel page-integrity enable` without path options turns monitoring back on for the saved paths after a confirmation prompt. In a script or other non-interactive terminal, `--yes` is required to reuse saved paths.
-- `enable` does not change the paths of an already monitored project: if monitoring is on and you pass different paths, it fails without changing anything. On a project that is not a Priority project, it fails and suggests `vercel project priority enable`.
+- `enable` does not change the paths of an already monitored project: if monitoring is on and you pass different paths, it fails without changing anything. On a project that is not a Priority project, it fails and suggests `vercel project buy priority my-project`.
 - Disabling monitoring also turns off blocking.
 - `scripts list` and `connections list` hide auto-approved entries unless `--all` is passed. For `headers list`, `--limit` counts header groups; each value and status prints as a separate row.
-- Release notes (vercel@68.1.0): the `vercel project priority` group is deprecated (`enable` no longer buys anything and names the buy command); the new commands are `vercel project buy priority <name>` and `vercel project cancel priority <name>`. The docs page above still names `vercel project priority enable` for upgrading to Priority.
-- Source: https://vercel.com/docs/cli/page-integrity (fetched 2026-12-10)
-- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
+- Release notes (vercel@68.1.0): the `vercel project priority` group is deprecated (`enable` no longer buys anything and names the buy command); the new commands are `vercel project buy priority <name>` and `vercel project cancel priority <name>`.
+- `approve` covers all environments for a script or connection that is not approved yet. If you narrow an approval from all environments to non-production only while blocking is on for all environments, the script or connection is blocked in Production (the CLI warns). `reject` applies to every environment. Rejecting a script listed by its path does not stop it from loading (CSP allows scripts from your own domain)
+- Headers: you can omit `--hash` only when you also omit `--message` in a terminal and one value needs review; otherwise the command fails without changing anything and exits with status 2, so a script cannot approve a value nobody has looked at
+- Release notes (vercel@69.0.0): added `vercel page-integrity <scripts|headers|connections> approve` and `reject`.
+- Source: https://vercel.com/docs/cli/page-integrity (fetched 2026-12-10; `list`, `approve`, and `reject` sections re-checked 2026-12-24, Priority upgrade and environment narrowing re-checked 2026-12-24)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 

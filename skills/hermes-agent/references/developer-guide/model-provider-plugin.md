@@ -71,7 +71,7 @@ class AcmeProfile(ProviderProfile):
 | `default_max_tokens` | int \| None | Provider-level cap |
 | `unsupported_response_formats` | tuple | `response_format` types omitted from auxiliary requests |
 | `default_aux_model` | str | Cheap model for auxiliary tasks |
-| `process_command`, `process_args`, `process_command_env_vars`, `process_args_env_var` | — | External-process (ACP) launch description |
+| `process_command`, `process_args`, `process_command_env_vars`, `process_args_env_var`, `login_args`, `login_dir_env_var` | — | External-process (ACP) launch and sign-in description |
 | `native_reasoning_details_type` | str \| None | Namespaced `<provider>.native_assistant` carrier forwarded only to its declaring profile |
 
 Auth types:
@@ -105,13 +105,37 @@ Declarative PKCE: `OAuthPKCEConfig(client_id, authorize_url, token_url, scopes, 
 - Pip distribution: entry point group `hermes_agent.plugins`; opt-in via `plugins.enabled`; lowest precedence (bundled and `$HERMES_HOME` profiles of the same name win).
 - Testing: point `HERMES_HOME` at a scratch directory, then `hermes -z "hello" --provider my-provider -m some-model`; verify via `hermes doctor`.
 - Reference plugins: `openrouter`, `gemini`, `kimi-coding`, `qwen-oauth`, `nous`, `custom`, `bedrock`.
-- Source: https://hermesagent.com/docs/developer-guide/model-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/developer-guide/model-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ### Migration (v0.22 -> v0.23)
 
 - `auth_type="copilot"` is no longer a built-in value; GitHub Copilot moved out of tree to the `github-copilot` labs plugin (`copilot` plugin-defined auth type, `copilot-acp` provider). Any non-built-in `auth_type` is now plugin-defined and provider-owned.
 - `agent.copilot_acp_client.CopilotACPClient` is a deprecated alias of `agent.acp_client.ACPClient` with the old GitHub Copilot launch defaults. The module keeps its whole former surface for listed catalog plugins pinned to it (`ACP_MARKER_BASE_URL`, its former private helpers, `subprocess` for `Popen` patching); the first access of any of its names warns once per process. Subclass `ACPClient` instead (set `placeholder_model` to your own placeholder id). The alias stays for at least two minor releases.
 - `copilot` was removed from the list of built-in providers with bespoke credential resolution and registry mirroring exclusions (`kimi-coding`, `kimi-coding-cn`, `zai` remain).
+
+### Typed model declarations: `ModelProvider` (new in v1.0.8)
+
+For an OpenAI-compatible endpoint or a command-line provider. The declaration registers with the same discovery and alias rules as `register_provider`; existing `ProviderProfile` plugins do not need to change.
+
+```python
+from providers import ApiEndpoint, ExternalProcess, ModelProvider
+
+ModelProvider(
+    name="example-http",
+    transport=ApiEndpoint("https://api.example.com/v1", env_vars=("EXAMPLE_API_KEY",)),
+).register()
+
+cli = ModelProvider(
+    name="example-cli",
+    transport=ExternalProcess(command="example", args=("--stdio",), login_args=("login",)),
+)
+cli.register()
+```
+
+- Hermes resolves endpoint keys and command overrides. The default process transport uses `ACPClient` and its existing subprocess environment policy; for a different wire protocol, supply `client=` on `ExternalProcess`. Isolated discovery accepts the built-in ACP transport; a plugin-supplied client factory requires in-process loading.
+- `ModelProvider` fields: `name`, `transport`, `aliases`, `display_name`, `models` (the curated fallback list), `supports_streaming`. `ExternalProcess` fields: `command`, `args`, `command_env_vars`, `args_env_var`, `login_args`, `login_dir_env_var`, `auth_handler`, `client`.
+- The default ACP client uses the CLI's own login. Pooled accounts require a `client=` factory that applies the selected login reference; to sign in from Desktop, also declare `login_dir_env_var`, `login_args` and an `auth_handler` (`login_dir_env_var` without `client`, `login_args` or `auth_handler` raises `ValueError`).
+- In that handler, `cli.logins()` opens the current profile's account list: `add(reference, *, label, kind, login_dir="", priority=None)`; `logins()` and `find(login_id)` return account metadata without the reference; `sign_out(login_id, message)` takes a row out of rotation; `reinstate(login_id)` makes it eligible again. Reopen the handle after a profile change.
 
 ### Public ACP client: `agent.acp_client.ACPClient`
 
@@ -157,6 +181,12 @@ A provider on the native Gemini wire (`generateContent`) maps the reasoning conf
 
 An agent CLI keeps its login outside Hermes, so by default one agent means one login. To let a user put several logins in one agent, ship an `auth_handler` whose `add` step stores one credential-pool row per login (`agent.credential_pool.load_pool(name).add_entry(PooledCredential(...))`); the row's `access_token` names that login to your CLI. Core then calls `create_client(api_key=<row>, command=..., args=...)` with a pooled row (selection follows `credential_pool_strategies`); an error with `status_code = 429` benches the row and the next request rotates (`402` rotates at once); `status_code = 401` with `body = {"type": "invalid_token"}` takes the row out of rotation until `hermes auth reset <name> <row>`. Rows are per agent; rotation happens between requests, so a client keeps one login for its whole life. See the official page for the full table.
 
+### External-process sign-in from Desktop and prompt-cache spec (new in v1.0.8)
+
+- A profile that declares `login_args` gets a **Sign in** button on its Desktop card. The gateway runs `<binary> <login_args>` on its own machine with the profile's scrubbed environment plus its `login_env()` assignments, sets `BROWSER` to a recorder so the CLI opens no browser there, and relays to the app the URL the CLI prints and the one it hands `BROWSER`. The app opens the second when the gateway is the same computer, else the first, and types a code the user pastes into the CLI's stdin. The CLI's exit status completes the sign-in; Hermes never reads its tokens.
+- With `login_dir_env_var`, **Add another account** runs the same login against a fresh `<HERMES_HOME>/cli-logins/<provider>/account-N` directory, then calls `auth_handler("add", args)` with `args.api_key` set to that directory and `args.keep_profile_login = True` (a handler whose first pooled row would replace the profile's own login should add that login as a row first). Core stores the directory on the row as `login_dir` (a handler may set it itself for rows added from the terminal). A row with one can be signed in again from Desktop, and removing a row deletes a directory under `cli-logins/`.
+- A CLI that places its own `cache_control` markers (as Claude Code does) should declare `prompt_cache_spec` from its upstream's cache contract and report the reply's tier split in the usage it returns. Otherwise the prompt-cache clock cannot see the spec, gives the route no expiry estimate, and never offloads history for it on the clock. Declare it after construction (`profile.prompt_cache_spec = "anthropic_spec"`) when the plugin must also load on a Hermes that predates the field.
+
 ### Public helpers for a `model_setup_flow`
 
 | Helper | What it does |
@@ -165,9 +195,9 @@ An agent CLI keeps its login outside Hermes, so by default one agent means one l
 | `hermes_cli.model_setup.note_setup_failure(failure_class)` | Records why the flow ended without a pick (`"auth"`, `"no_models"`, ...) for the opt-in provider-setup metric; a no-op outside a tracked flow. |
 | `agent.secret_scope.secret_source_label(name)` | `" (from Bitwarden)"`-style suffix naming the secret-source plugin that supplied env var `name`; `""` for `.env` / shell values. |
 
-### ProviderProfile fields and hooks (complete list, v0.23.1)
+### ProviderProfile fields and hooks (official list, v1.0.8)
 
-Every field and hook `providers/base.py` declares, in declaration order. Names ending in `()` are methods to override in a subclass; the rest are dataclass fields (a few, such as `picker_catalog` and the device-login callables, take a callable). Endpoint-keyed hooks (`client_headers`, `request_headers`, `max_tokens_param`) receive the request's `base_url` and return `None` / `{}` for an endpoint that is not yours; the `responses_*` and `message_carrier_*` fields and the reasoning-replay hooks apply only on hosts the profile lists in `hostnames`. Hot-path hooks must be pure and cheap (no I/O) unless the meaning says otherwise.
+The fields and hooks that the official page lists, in declaration order. The page calls the list complete, but `providers/base.py` at v1.0.8 declares more, for example `secret_env_vars` (environment variable names that hold the provider's secrets, stripped from every spawned subprocess), `serves_cli_logins`, `disconnect_account` and `single_use_refresh_token`; read the source before you rely on a field being absent. Names ending in `()` are methods to override in a subclass; the rest are dataclass fields (a few, such as `picker_catalog` and the device-login callables, take a callable). Endpoint-keyed hooks (`client_headers`, `request_headers`, `max_tokens_param`) receive the request's `base_url` and return `None` / `{}` for an endpoint that is not yours; the `responses_*` and `message_carrier_*` fields and the reasoning-replay hooks apply only on hosts the profile lists in `hostnames`. Hot-path hooks must be pure and cheap (no I/O) unless the meaning says otherwise.
 
 | Name | Meaning | Default |
 |---|---|---|
@@ -191,6 +221,7 @@ Every field and hook `providers/base.py` declares, in declaration order. Names e
 | `supports_vision` | API accepts images inside tool-result messages | `False` |
 | `supports_vision_tool_messages` | API accepts list-type (multipart) tool message content | `True` |
 | `supports_prompt_cache_key` | Chat Completions endpoint documents `prompt_cache_key` | `False` |
+| `prompt_cache_spec` | Cache spec (`"anthropic_spec"`/`"openai_spec"`) of a route whose own runtime places the cache markers, so Hermes' payload carries none (Claude Code behind an external process). The cache clock applies it to the route's marker-less requests and gives the route that spec's expiry even when its base URL reads as local (`process://<name>`). On a marker-less Anthropic route only a reply's `usage.cache_creation` split proves a tier. `None`: markers mean Anthropic spec, none OpenAI spec, and a local URL never expires on the clock | `None` |
 | `native_reasoning_details_type` | Namespaced `<provider>.native_assistant` reasoning carrier only this profile receives | `None` |
 | `process_command` | External-process default binary | `""` |
 | `process_args` | External-process default argv tail | `()` |
@@ -251,6 +282,8 @@ Every field and hook `providers/base.py` declares, in declaration order. Names e
 | `request_rejection_hint()` | User-facing lines for an endpoint's hard rejection of any route | `()` |
 | `external_auth_evidence()` | Subprocess-free `(verified, source)` login evidence for an external CLI | `None` (binary resolves) |
 | `missing_credentials_hint()` | One sentence appended to every "No usable credentials found" message (runtime resolution, CLI and Desktop readiness), e.g. the provider's sign-in command | `None` |
+| `missing_command_hint()` | External-process providers: the next step when `process_command` resolves nowhere (chat replies, `hermes model`), e.g. the CLI's install command; pure | `None` ("Install it") |
+| `login_env()` | External-process providers: env assignments the CLI's own sign-in needs for this profile's login (e.g. its config directory); sign-in hints show them before the binary and `hermes model` runs the login with them; pure | `{}` |
 | `responses_replay_item_ids` | Replayed Responses `message` items keep their `id` | `True` |
 | `responses_prompt_cache_key` | The Responses body carries `prompt_cache_key` | `True` |
 | `responses_issuer_kind` | Persisted issuer stamp for encrypted reasoning minted here | `""` (URL-derived) |
@@ -266,6 +299,7 @@ Every field and hook `providers/base.py` declares, in declaration order. Names e
 | `picker_catalog` | `(force_refresh) -> list`: the provider's own model-picker catalog, tried before the generic fetch | `None` |
 | `prompt_cache_max_ttl` | Longest prompt-cache tier the route really keeps (`"5m"`/`"1h"`); Hermes never asks for, or believes, more (`None` leaves a `1h` ask on an Anthropic-wire gateway unproven, so it is never warmed or compacted on). Config `prompt_caching.route_ttl_ceilings` overrides it | `None` |
 | `login_args` | External-process CLI's own sign-in, as an argv tail after the resolved binary; sign-in hints show it | `()` |
+| `login_dir_env_var` | Env var naming a directory the CLI keeps one login in (e.g. `CLAUDE_CONFIG_DIR`); lets Desktop add more accounts | `""` |
 | `relay_aware_catalog` | `True`: the catalog source runs when `model.base_url` differs from `base_url` (a first-party plan or regional host) instead of core's relay probe; it lists what that endpoint serves, and for a host the provider does not run returns its curated list or `None` without sending the credential to its own host | `False` (core probes the configured URL and otherwise serves the curated list) |
 | `static_models` | Curated ids answered as this provider's row of the static catalog (looked up per profile home, never copied into the shared table) | `()` |
 | `catalog_credential_files` | Credential files whose mtime joins every cached catalog's fingerprint | `()` |

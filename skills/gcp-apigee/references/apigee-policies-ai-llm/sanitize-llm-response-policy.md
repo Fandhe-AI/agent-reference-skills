@@ -220,8 +220,9 @@ Model Armor can override the error code and message; they populate the `sanitiza
 - Source inconsistency: the `<ContinuousScan>` table names the fault "`steps.sanitize.modelarmor.ModelArmorAPIFailed`", while the runtime errors table lists "`steps.sanitize.model.response.ModelArmorAPIFailed`".
 - Source inconsistency: the example fault rule uses `(fault.name = "SetVariableFailed")` and `(sanitizemodelresponse.failed = true)`, and the example error code is `steps.sanitizemodelresponse.UnresolvedVariable`; the fault variables table gives `SanitizeModelResponse.POLICY_NAME.failed` (for example `SanitizeModelResponse.sanitize-response.failed = true`), and neither `SetVariableFailed` nor `UnresolvedVariable` is in the runtime errors table. The fault rule above is corrected (see the Corrected line); the error response example is kept verbatim.
 - Source inconsistency: this page describes `SanitizeModelResponse.POLICY_NAME.requestSentToModelArmor` as "the JSON request sent to Model Armor"; the SanitizeUserPrompt policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-user-prompt-policy, retrieved 2026-11-30) describes its `requestSentToModelArmor` variable as a "Boolean value indicating whether a request was sent to Model Armor." See [sanitize-user-prompt-policy.md](./sanitize-user-prompt-policy.md).
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-llm-response-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-llm-response-policy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the fault variables table's `fault.name` example is `fault.name Matches "UnresolvedVariable"`, but `UnresolvedVariable` is not in this page's runtime errors table; the example uses `FilterMatched`, which is.
+- `<FunctionCallSource>` is supported on Apigee, and on Apigee hybrid version 1.16.14 and later, and version 1.17.0 and later.
 
 ## Related
 

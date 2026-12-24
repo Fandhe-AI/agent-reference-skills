@@ -1,8 +1,8 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
-# Amazon Relational Database Service operations (rds) (part 7/8)
+# Amazon Relational Database Service operations (rds) (part 7/9)
 
 ## Signature / Usage
 
@@ -90,7 +90,7 @@ Response (`RemoveFromGlobalClusterResult`):
 
 Errors: [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`GlobalClusterNotFoundFault`](shapes-2.md#globalclusternotfoundfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidGlobalClusterStateFault`](shapes-2.md#invalidglobalclusterstatefault)
 
-Example from the model (`smithy.api#examples` of `RemoveFromGlobalCluster`, lines 29529-29563 of the model file, verbatim): To detach an Aurora secondary cluster from an Aurora global database cluster
+Example from the model (`smithy.api#examples` of `RemoveFromGlobalCluster`, lines 34325-34359 of the model file, verbatim): To detach an Aurora secondary cluster from an Aurora global database cluster
 
 ```json
           {
@@ -150,7 +150,7 @@ Response: none
 
 Errors: [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBClusterRoleNotFoundFault`](shapes-1.md#dbclusterrolenotfoundfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault)
 
-Example from the model (`smithy.api#examples` of `RemoveRoleFromDBCluster`, lines 29624-29631 of the model file, verbatim): To disassociate an Identity and Access Management (IAM) role from a DB cluster
+Example from the model (`smithy.api#examples` of `RemoveRoleFromDBCluster`, lines 34420-34427 of the model file, verbatim): To disassociate an Identity and Access Management (IAM) role from a DB cluster
 
 ```json
           {
@@ -206,7 +206,7 @@ Response (`RemoveSourceIdentifierFromSubscriptionResult`):
 
 Errors: [`SourceNotFoundFault`](shapes-2.md#sourcenotfoundfault), [`SubscriptionNotFoundFault`](shapes-3.md#subscriptionnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `RemoveSourceIdentifierFromSubscription`, lines 29739-29765 of the model file, verbatim): To remove a source identifier from a subscription
+Example from the model (`smithy.api#examples` of `RemoveSourceIdentifierFromSubscription`, lines 34535-34561 of the model file, verbatim): To remove a source identifier from a subscription
 
 ```json
           {
@@ -255,9 +255,9 @@ Request (`RemoveTagsFromResourceMessage`):
 
 Response: none
 
-Errors: [`BlueGreenDeploymentNotFoundFault`](shapes-1.md#bluegreendeploymentnotfoundfault), [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBProxyEndpointNotFoundFault`](shapes-1.md#dbproxyendpointnotfoundfault), [`DBProxyNotFoundFault`](shapes-1.md#dbproxynotfoundfault), [`DBProxyTargetGroupNotFoundFault`](shapes-1.md#dbproxytargetgroupnotfoundfault), [`DBShardGroupNotFoundFault`](shapes-1.md#dbshardgroupnotfoundfault), [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`DBSnapshotTenantDatabaseNotFoundFault`](shapes-1.md#dbsnapshottenantdatabasenotfoundfault), [`IntegrationNotFoundFault`](shapes-2.md#integrationnotfoundfault), [`InvalidDBClusterEndpointStateFault`](shapes-2.md#invaliddbclusterendpointstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`TenantDatabaseNotFoundFault`](shapes-3.md#tenantdatabasenotfoundfault)
+Errors: [`BlueGreenDeploymentNotFoundFault`](shapes-1.md#bluegreendeploymentnotfoundfault), [`BranchNotFoundFault`](shapes-3.md#branchnotfoundfault), [`DataGroupNotFoundFault`](shapes-3.md#datagroupnotfoundfault), [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`DBClusterGroupAutomatedBackupNotFoundFault`](shapes-3.md#dbclustergroupautomatedbackupnotfoundfault), [`DBClusterGroupNotFoundFault`](shapes-3.md#dbclustergroupnotfoundfault), [`DBClusterGroupSnapshotNotFoundFault`](shapes-3.md#dbclustergroupsnapshotnotfoundfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBProxyEndpointNotFoundFault`](shapes-1.md#dbproxyendpointnotfoundfault), [`DBProxyNotFoundFault`](shapes-1.md#dbproxynotfoundfault), [`DBProxyTargetGroupNotFoundFault`](shapes-1.md#dbproxytargetgroupnotfoundfault), [`DBShardGroupNotFoundFault`](shapes-1.md#dbshardgroupnotfoundfault), [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`DBSnapshotTenantDatabaseNotFoundFault`](shapes-1.md#dbsnapshottenantdatabasenotfoundfault), [`IntegrationNotFoundFault`](shapes-2.md#integrationnotfoundfault), [`InvalidDBClusterEndpointStateFault`](shapes-2.md#invaliddbclusterendpointstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`TenantDatabaseNotFoundFault`](shapes-3.md#tenantdatabasenotfoundfault)
 
-Example from the model (`smithy.api#examples` of `RemoveTagsFromResource`, lines 29863-29873 of the model file, verbatim): To remove tags from a resource
+Example from the model (`smithy.api#examples` of `RemoveTagsFromResource`, lines 34674-34684 of the model file, verbatim): To remove tags from a resource
 
 ```json
           {
@@ -297,7 +297,7 @@ Response (`DBClusterParameterGroupNameMessage`):
 
 Errors: [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault), [`InvalidDBParameterGroupStateFault`](shapes-2.md#invaliddbparametergroupstatefault)
 
-Example from the model (`smithy.api#examples` of `ResetDBClusterParameterGroup`, lines 30238-30248 of the model file, verbatim): To reset all parameters to their default values
+Example from the model (`smithy.api#examples` of `ResetDBClusterParameterGroup`, lines 35049-35059 of the model file, verbatim): To reset all parameters to their default values
 
 ```json
           {
@@ -337,7 +337,7 @@ Response (`DBParameterGroupNameMessage`):
 
 Errors: [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault), [`InvalidDBParameterGroupStateFault`](shapes-2.md#invaliddbparametergroupstatefault)
 
-Example from the model (`smithy.api#examples` of `ResetDBParameterGroup`, lines 30300-30310 of the model file, verbatim): To reset all parameters to their default values
+Example from the model (`smithy.api#examples` of `ResetDBParameterGroup`, lines 35111-35121 of the model file, verbatim): To reset all parameters to their default values
 
 ```json
           {
@@ -466,6 +466,7 @@ Request (`RestoreDBClusterFromSnapshotMessage`):
 | `EnableVPCNetworking` | boolean | no |  | Specifies whether to enable VPC networking for the restored DB cluster. Set this parameter to `false` to create a cluster without the VPC network interface (ENI).<br>This parameter must be used together with `EnableInternetAccessGateway`. When both parameters are specified, IAM database authentication is required. You must also specify `EnableIAMDatabaseAuthentication`.<br>Valid for Cluster Type: Aurora PostgreSQL clusters |
 | `EnableInternetAccessGateway` | boolean | no |  | Specifies that the restored DB cluster should use internet-based connectivity through an internet access gateway. This allows clients to connect to the cluster over the internet without requiring a VPC.<br>This parameter must be used together with `EnableVPCNetworking` set to `false`. When both parameters are specified, IAM database authentication is required. You must also specify `EnableIAMDatabaseAuthentication`.<br>Valid for Cluster Type: Aurora PostgreSQL clusters |
 | `AssociatedRoles` | list<[DBClusterAssociatedRole](shapes-1.md#dbclusterassociatedrole)> | no | length 0..15 | A list of Amazon Web Services Identity and Access Management (IAM) roles to associate with the DB cluster when it's restored from a snapshot. Each role grants the DB cluster permission to access other Amazon Web Services on your behalf. For each role, specify a role ARN and, optionally, the feature name (such as `s3Import`, `s3Export`, or `Lambda`).<br>Valid for Cluster Type: Aurora DB clusters only |
+| `DataGroupRestoreConfigurations` | list<[DataGroupRestoreConfiguration](shapes-3.md#datagrouprestoreconfiguration)> | no | length ..100 | A list of the data groups to restore, with optional encryption settings for each one.<br>If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers. |
 
 Response (`RestoreDBClusterFromSnapshotResult`):
 
@@ -475,7 +476,7 @@ Response (`RestoreDBClusterFromSnapshotResult`):
 
 Errors: [`DBClusterAlreadyExistsFault`](shapes-1.md#dbclusteralreadyexistsfault), [`DBClusterParameterGroupNotFoundFault`](shapes-1.md#dbclusterparametergroupnotfoundfault), [`DBClusterQuotaExceededFault`](shapes-1.md#dbclusterquotaexceededfault), [`DBClusterRoleQuotaExceededFault`](shapes-1.md#dbclusterrolequotaexceededfault), [`DBClusterSnapshotNotFoundFault`](shapes-1.md#dbclustersnapshotnotfoundfault), [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`DBSubnetGroupDoesNotCoverEnoughAZs`](shapes-1.md#dbsubnetgroupdoesnotcoverenoughazs), [`DBSubnetGroupNotFoundFault`](shapes-1.md#dbsubnetgroupnotfoundfault), [`DomainNotFoundFault`](shapes-1.md#domainnotfoundfault), [`InsufficientDBClusterCapacityFault`](shapes-2.md#insufficientdbclustercapacityfault), [`InsufficientDBInstanceCapacityFault`](shapes-2.md#insufficientdbinstancecapacityfault), [`InsufficientStorageClusterCapacityFault`](shapes-2.md#insufficientstorageclustercapacityfault), [`InvalidDBClusterSnapshotStateFault`](shapes-2.md#invaliddbclustersnapshotstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`InvalidDBSnapshotStateFault`](shapes-2.md#invaliddbsnapshotstatefault), [`InvalidRestoreFault`](shapes-2.md#invalidrestorefault), [`InvalidSubnet`](shapes-2.md#invalidsubnet), [`InvalidVPCNetworkStateFault`](shapes-2.md#invalidvpcnetworkstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`NetworkTypeNotSupported`](shapes-2.md#networktypenotsupported), [`OptionGroupNotFoundFault`](shapes-2.md#optiongroupnotfoundfault), [`StorageQuotaExceededFault`](shapes-3.md#storagequotaexceededfault), [`StorageTypeNotSupportedFault`](shapes-3.md#storagetypenotsupportedfault), [`VpcEncryptionControlViolationException`](shapes-3.md#vpcencryptioncontrolviolationexception)
 
-Example from the model (`smithy.api#examples` of `RestoreDBClusterFromSnapshot`, lines 30853-30909 of the model file, verbatim): To restore a DB cluster from a snapshot
+Example from the model (`smithy.api#examples` of `RestoreDBClusterFromSnapshot`, lines 35664-35720 of the model file, verbatim): To restore a DB cluster from a snapshot
 
 ```json
           {
@@ -537,7 +538,7 @@ Example from the model (`smithy.api#examples` of `RestoreDBClusterFromSnapshot`,
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RestoreDBClusterFromSnapshot`, lines 30910-30958 of the model file, verbatim): To restore a DB cluster from a snapshot without VPC networking
+Example from the model (`smithy.api#examples` of `RestoreDBClusterFromSnapshot`, lines 35721-35769 of the model file, verbatim): To restore a DB cluster from a snapshot without VPC networking
 
 ```json
           {
@@ -591,7 +592,7 @@ Example from the model (`smithy.api#examples` of `RestoreDBClusterFromSnapshot`,
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RestoreDBClusterFromSnapshot`, lines 30959-31009 of the model file, verbatim): To restore a DB cluster from a snapshot with an associated IAM role
+Example from the model (`smithy.api#examples` of `RestoreDBClusterFromSnapshot`, lines 35770-35820 of the model file, verbatim): To restore a DB cluster from a snapshot with an associated IAM role
 
 ```json
           {
@@ -700,6 +701,7 @@ Request (`RestoreDBClusterToPointInTimeMessage`):
 | `EnableVPCNetworking` | boolean | no |  | Specifies whether to enable VPC networking for the restored DB cluster. Set this parameter to `false` to create a cluster without the VPC network interface (ENI).<br>This parameter must be used together with `EnableInternetAccessGateway`. When both parameters are specified, IAM database authentication is required. You must also specify `EnableIAMDatabaseAuthentication`.<br>Valid for Cluster Type: Aurora PostgreSQL clusters |
 | `EnableInternetAccessGateway` | boolean | no |  | Specifies that the restored DB cluster should use internet-based connectivity through an internet access gateway. This allows clients to connect to the cluster over the internet without requiring a VPC.<br>This parameter must be used together with `EnableVPCNetworking` set to `false`. When both parameters are specified, IAM database authentication is required. You must also specify `EnableIAMDatabaseAuthentication`.<br>Valid for Cluster Type: Aurora PostgreSQL clusters |
 | `AssociatedRoles` | list<[DBClusterAssociatedRole](shapes-1.md#dbclusterassociatedrole)> | no | length 0..15 | A list of Amazon Web Services Identity and Access Management (IAM) roles to associate with the DB cluster when it's restored to a point in time. Each role grants the DB cluster permission to access other Amazon Web Services on your behalf. For each role, specify a role ARN and, optionally, the feature name (such as `s3Import`, `s3Export`, or `Lambda`).<br>Valid for Cluster Type: Aurora DB clusters only |
+| `DataGroupRestoreConfigurations` | list<[DataGroupRestoreConfiguration](shapes-3.md#datagrouprestoreconfiguration)> | no | length ..100 | A list of the data groups to restore, with optional encryption settings for each one.<br>If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers. |
 
 Response (`RestoreDBClusterToPointInTimeResult`):
 
@@ -709,7 +711,7 @@ Response (`RestoreDBClusterToPointInTimeResult`):
 
 Errors: [`DBClusterAlreadyExistsFault`](shapes-1.md#dbclusteralreadyexistsfault), [`DBClusterAutomatedBackupNotFoundFault`](shapes-1.md#dbclusterautomatedbackupnotfoundfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBClusterParameterGroupNotFoundFault`](shapes-1.md#dbclusterparametergroupnotfoundfault), [`DBClusterQuotaExceededFault`](shapes-1.md#dbclusterquotaexceededfault), [`DBClusterRoleQuotaExceededFault`](shapes-1.md#dbclusterrolequotaexceededfault), [`DBClusterSnapshotNotFoundFault`](shapes-1.md#dbclustersnapshotnotfoundfault), [`DBSubnetGroupNotFoundFault`](shapes-1.md#dbsubnetgroupnotfoundfault), [`DomainNotFoundFault`](shapes-1.md#domainnotfoundfault), [`InsufficientDBClusterCapacityFault`](shapes-2.md#insufficientdbclustercapacityfault), [`InsufficientDBInstanceCapacityFault`](shapes-2.md#insufficientdbinstancecapacityfault), [`InsufficientStorageClusterCapacityFault`](shapes-2.md#insufficientstorageclustercapacityfault), [`InvalidDBClusterSnapshotStateFault`](shapes-2.md#invaliddbclustersnapshotstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBSnapshotStateFault`](shapes-2.md#invaliddbsnapshotstatefault), [`InvalidRestoreFault`](shapes-2.md#invalidrestorefault), [`InvalidSubnet`](shapes-2.md#invalidsubnet), [`InvalidVPCNetworkStateFault`](shapes-2.md#invalidvpcnetworkstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`NetworkTypeNotSupported`](shapes-2.md#networktypenotsupported), [`OptionGroupNotFoundFault`](shapes-2.md#optiongroupnotfoundfault), [`StorageQuotaExceededFault`](shapes-3.md#storagequotaexceededfault), [`StorageTypeNotSupportedFault`](shapes-3.md#storagetypenotsupportedfault), [`VpcEncryptionControlViolationException`](shapes-3.md#vpcencryptioncontrolviolationexception)
 
-Example from the model (`smithy.api#examples` of `RestoreDBClusterToPointInTime`, lines 31367-31423 of the model file, verbatim): To restore a DB cluster to a specified time
+Example from the model (`smithy.api#examples` of `RestoreDBClusterToPointInTime`, lines 36575-36631 of the model file, verbatim): To restore a DB cluster to a specified time
 
 ```json
           {
@@ -771,7 +773,7 @@ Example from the model (`smithy.api#examples` of `RestoreDBClusterToPointInTime`
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RestoreDBClusterToPointInTime`, lines 31424-31472 of the model file, verbatim): To restore an Aurora DB cluster to a point in time without VPC networking
+Example from the model (`smithy.api#examples` of `RestoreDBClusterToPointInTime`, lines 36632-36680 of the model file, verbatim): To restore an Aurora DB cluster to a point in time without VPC networking
 
 ```json
           {
@@ -884,6 +886,7 @@ Request (`RestoreDBInstanceFromDBSnapshotMessage`):
 | `EngineLifecycleSupport` | string | no |  | The lifecycle type for this DB instance.<br>Note:<br>By default, this value is set to `open-source-rds-extended-support`, which enrolls your DB instance into Amazon RDS Extended Support. At the end of standard support, you can avoid charges for Extended Support by setting the value to `open-source-rds-extended-support-disabled`. In this case, RDS automatically upgrades your restored DB instance to a higher engine version, if the major engine version is past its end of standard support date.<br>You can use this setting to enroll your DB instance into Amazon RDS Extended Support. With RDS Extended Support, you can run the selected major engine version on your DB instance past the end of standard support for that engine version. For more information, see [Amazon RDS Extended Support with Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html) in the Amazon RDS User Guide.<br>This setting applies only to RDS for MySQL and RDS for PostgreSQL. For Amazon Aurora DB instances, the engine lifecycle support is managed by the DB cluster.<br>Valid Values: `open-source-rds-extended-support \| open-source-rds-extended-support-disabled`<br>Default: `open-source-rds-extended-support` |
 | `AdditionalStorageVolumes` | list<[AdditionalStorageVolume](shapes-1.md#additionalstoragevolume)> | no |  | A list of additional storage volumes to create for the DB instance. You can create up to three additional storage volumes using the names `rdsdbdata2`, `rdsdbdata3`, and `rdsdbdata4`. Additional storage volumes are supported for RDS for Oracle and RDS for SQL Server DB instances only. |
 | `TagSpecifications` | list<[TagSpecification](shapes-3.md#tagspecification)> | no |  | Tags to assign to resources associated with the DB instance.<br>Valid Values:<br>- `auto-backup` - The DB instance's automated backup. |
+| `KmsKeyId` | string | no |  | The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.<br>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN.<br>If you specify a value for the `KmsKeyId` parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:<br>- Encrypt a DB instance that you restore from an unencrypted DB snapshot.<br>- Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the DB snapshot.<br>If you don't specify a value for the `KmsKeyId` parameter, the following occurs:<br>- If the DB snapshot in `DBSnapshotIdentifier` is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the DB snapshot.<br>- If the DB snapshot in `DBSnapshotIdentifier` isn't encrypted, then the restored DB instance isn't encrypted.<br>Note:<br>If you restore from an encrypted DB snapshot that's shared from another Amazon Web Services account, then you must specify a value for this parameter. |
 | `ManageMasterUserPassword` | boolean | no |  | Specifies whether to manage the master user password with Amazon Web Services Secrets Manager in the restored DB instance.<br>For more information, see [Password management with Amazon Web Services Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html) in the Amazon RDS User Guide.<br>Constraints:<br>- Applies to RDS for Oracle only. |
 | `MasterUserSecretKmsKeyId` | string | no |  | The Amazon Web Services KMS key identifier to encrypt a secret that is automatically generated and managed in Amazon Web Services Secrets Manager.<br>This setting is valid only if the master user password is managed by RDS in Amazon Web Services Secrets Manager for the DB instance.<br>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN.<br>If you don't specify `MasterUserSecretKmsKeyId`, then the `aws/secretsmanager` KMS key is used to encrypt the secret. If the secret is in a different Amazon Web Services account, then you can't use the `aws/secretsmanager` KMS key to encrypt the secret, and you must use a customer managed KMS key.<br>There is a default KMS key for your Amazon Web Services account. Your Amazon Web Services account has a different default KMS key for each Amazon Web Services Region. |
 
@@ -895,7 +898,7 @@ Response (`RestoreDBInstanceFromDBSnapshotResult`):
 
 Errors: [`AuthorizationNotFoundFault`](shapes-1.md#authorizationnotfoundfault), [`BackupPolicyNotFoundFault`](shapes-1.md#backuppolicynotfoundfault), [`CertificateNotFoundFault`](shapes-1.md#certificatenotfoundfault), [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`DBClusterSnapshotNotFoundFault`](shapes-1.md#dbclustersnapshotnotfoundfault), [`DBInstanceAlreadyExistsFault`](shapes-1.md#dbinstancealreadyexistsfault), [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault), [`DBSecurityGroupNotFoundFault`](shapes-1.md#dbsecuritygroupnotfoundfault), [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`DBSubnetGroupDoesNotCoverEnoughAZs`](shapes-1.md#dbsubnetgroupdoesnotcoverenoughazs), [`DBSubnetGroupNotFoundFault`](shapes-1.md#dbsubnetgroupnotfoundfault), [`DomainNotFoundFault`](shapes-1.md#domainnotfoundfault), [`InstanceQuotaExceededFault`](shapes-2.md#instancequotaexceededfault), [`InsufficientDBInstanceCapacityFault`](shapes-2.md#insufficientdbinstancecapacityfault), [`InvalidDBCapacityReservationStateFault`](shapes-2.md#invaliddbcapacityreservationstatefault), [`InvalidDBSnapshotStateFault`](shapes-2.md#invaliddbsnapshotstatefault), [`InvalidRestoreFault`](shapes-2.md#invalidrestorefault), [`InvalidSubnet`](shapes-2.md#invalidsubnet), [`InvalidVPCNetworkStateFault`](shapes-2.md#invalidvpcnetworkstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`NetworkTypeNotSupported`](shapes-2.md#networktypenotsupported), [`OptionGroupNotFoundFault`](shapes-2.md#optiongroupnotfoundfault), [`ProvisionedIopsNotAvailableInAZFault`](shapes-2.md#provisionediopsnotavailableinazfault), [`StorageQuotaExceededFault`](shapes-3.md#storagequotaexceededfault), [`StorageTypeNotSupportedFault`](shapes-3.md#storagetypenotsupportedfault), [`TenantDatabaseQuotaExceededFault`](shapes-3.md#tenantdatabasequotaexceededfault), [`VpcEncryptionControlViolationException`](shapes-3.md#vpcencryptioncontrolviolationexception)
 
-Example from the model (`smithy.api#examples` of `RestoreDBInstanceFromDBSnapshot`, lines 31832-31860 of the model file, verbatim): To restore a DB instance from a DB snapshot
+Example from the model (`smithy.api#examples` of `RestoreDBInstanceFromDBSnapshot`, lines 37046-37074 of the model file, verbatim): To restore a DB instance from a DB snapshot
 
 ```json
           {
@@ -1068,6 +1071,7 @@ Request (`RestoreDBInstanceToPointInTimeMessage`):
 | `EngineLifecycleSupport` | string | no |  | The lifecycle type for this DB instance.<br>Note:<br>By default, this value is set to `open-source-rds-extended-support`, which enrolls your DB instance into Amazon RDS Extended Support. At the end of standard support, you can avoid charges for Extended Support by setting the value to `open-source-rds-extended-support-disabled`. In this case, RDS automatically upgrades your restored DB instance to a higher engine version, if the major engine version is past its end of standard support date.<br>You can use this setting to enroll your DB instance into Amazon RDS Extended Support. With RDS Extended Support, you can run the selected major engine version on your DB instance past the end of standard support for that engine version. For more information, see [Amazon RDS Extended Support with Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html) in the Amazon RDS User Guide.<br>This setting applies only to RDS for MySQL and RDS for PostgreSQL. For Amazon Aurora DB instances, the engine lifecycle support is managed by the DB cluster.<br>Valid Values: `open-source-rds-extended-support \| open-source-rds-extended-support-disabled`<br>Default: `open-source-rds-extended-support` |
 | `AdditionalStorageVolumes` | list<[AdditionalStorageVolume](shapes-1.md#additionalstoragevolume)> | no |  | A list of additional storage volumes to restore to the DB instance. You can restore up to three additional storage volumes using the names `rdsdbdata2`, `rdsdbdata3`, and `rdsdbdata4`. Additional storage volumes are supported for RDS for Oracle and RDS for SQL Server DB instances only. |
 | `TagSpecifications` | list<[TagSpecification](shapes-3.md#tagspecification)> | no |  | Tags to assign to resources associated with the DB instance.<br>Valid Values:<br>- `auto-backup` - The DB instance's automated backup. |
+| `KmsKeyId` | string | no |  | The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.<br>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key.<br>If you specify a value for the `KmsKeyId` parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:<br>- Encrypt a DB instance that you restore from an unencrypted source DB instance or automated backup.<br>- Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the source DB instance or automated backup.<br>If you don't specify a value for the `KmsKeyId` parameter, the following occurs:<br>- If the source DB instance in `SourceDBInstanceIdentifier` is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the source DB instance.<br>- If the source DB instance in `SourceDBInstanceIdentifier` isn't encrypted, then the restored DB instance isn't encrypted. |
 | `ManageMasterUserPassword` | boolean | no |  | Specifies whether to manage the master user password with Amazon Web Services Secrets Manager in the restored DB instance.<br>For more information, see [Password management with Amazon Web Services Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html) in the Amazon RDS User Guide.<br>Constraints:<br>- Applies to RDS for Oracle only. |
 | `MasterUserSecretKmsKeyId` | string | no |  | The Amazon Web Services KMS key identifier to encrypt a secret that is automatically generated and managed in Amazon Web Services Secrets Manager.<br>This setting is valid only if the master user password is managed by RDS in Amazon Web Services Secrets Manager for the DB instance.<br>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN.<br>If you don't specify `MasterUserSecretKmsKeyId`, then the `aws/secretsmanager` KMS key is used to encrypt the secret. If the secret is in a different Amazon Web Services account, then you can't use the `aws/secretsmanager` KMS key to encrypt the secret, and you must use a customer managed KMS key.<br>There is a default KMS key for your Amazon Web Services account. Your Amazon Web Services account has a different default KMS key for each Amazon Web Services Region. |
 
@@ -1079,7 +1083,7 @@ Response (`RestoreDBInstanceToPointInTimeResult`):
 
 Errors: [`AuthorizationNotFoundFault`](shapes-1.md#authorizationnotfoundfault), [`BackupPolicyNotFoundFault`](shapes-1.md#backuppolicynotfoundfault), [`CertificateNotFoundFault`](shapes-1.md#certificatenotfoundfault), [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`DBInstanceAlreadyExistsFault`](shapes-1.md#dbinstancealreadyexistsfault), [`DBInstanceAutomatedBackupNotFoundFault`](shapes-1.md#dbinstanceautomatedbackupnotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault), [`DBSecurityGroupNotFoundFault`](shapes-1.md#dbsecuritygroupnotfoundfault), [`DBSubnetGroupDoesNotCoverEnoughAZs`](shapes-1.md#dbsubnetgroupdoesnotcoverenoughazs), [`DBSubnetGroupNotFoundFault`](shapes-1.md#dbsubnetgroupnotfoundfault), [`DomainNotFoundFault`](shapes-1.md#domainnotfoundfault), [`InstanceQuotaExceededFault`](shapes-2.md#instancequotaexceededfault), [`InsufficientDBInstanceCapacityFault`](shapes-2.md#insufficientdbinstancecapacityfault), [`InvalidDBCapacityReservationStateFault`](shapes-2.md#invaliddbcapacityreservationstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`InvalidRestoreFault`](shapes-2.md#invalidrestorefault), [`InvalidSubnet`](shapes-2.md#invalidsubnet), [`InvalidVPCNetworkStateFault`](shapes-2.md#invalidvpcnetworkstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`NetworkTypeNotSupported`](shapes-2.md#networktypenotsupported), [`OptionGroupNotFoundFault`](shapes-2.md#optiongroupnotfoundfault), [`PointInTimeRestoreNotEnabledFault`](shapes-2.md#pointintimerestorenotenabledfault), [`ProvisionedIopsNotAvailableInAZFault`](shapes-2.md#provisionediopsnotavailableinazfault), [`StorageQuotaExceededFault`](shapes-3.md#storagequotaexceededfault), [`StorageTypeNotSupportedFault`](shapes-3.md#storagetypenotsupportedfault), [`TenantDatabaseQuotaExceededFault`](shapes-3.md#tenantdatabasequotaexceededfault), [`VpcEncryptionControlViolationException`](shapes-3.md#vpcencryptioncontrolviolationexception)
 
-Example from the model (`smithy.api#examples` of `RestoreDBInstanceToPointInTime`, lines 32717-32804 of the model file, verbatim): To restore a DB instance to a point in time
+Example from the model (`smithy.api#examples` of `RestoreDBInstanceToPointInTime`, lines 37937-38024 of the model file, verbatim): To restore a DB instance to a point in time
 
 ```json
           {
@@ -1198,7 +1202,7 @@ Response (`RevokeDBSecurityGroupIngressResult`):
 
 Errors: [`AuthorizationNotFoundFault`](shapes-1.md#authorizationnotfoundfault), [`DBSecurityGroupNotFoundFault`](shapes-1.md#dbsecuritygroupnotfoundfault), [`InvalidDBSecurityGroupStateFault`](shapes-2.md#invaliddbsecuritygroupstatefault)
 
-Example from the model (`smithy.api#examples` of `RevokeDBSecurityGroupIngress`, lines 33187-33197 of the model file, verbatim): To revoke ingress for a DB security group
+Example from the model (`smithy.api#examples` of `RevokeDBSecurityGroupIngress`, lines 38486-38496 of the model file, verbatim): To revoke ingress for a DB security group
 
 ```json
           {
@@ -1245,7 +1249,7 @@ Response (`StartActivityStreamResponse`):
 
 Errors: [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`ResourceNotFoundFault`](shapes-2.md#resourcenotfoundfault)
 
-Example from the model (`smithy.api#examples` of `StartActivityStream`, lines 33823-33839 of the model file, verbatim): To start a database activity stream
+Example from the model (`smithy.api#examples` of `StartActivityStream`, lines 39295-39311 of the model file, verbatim): To start a database activity stream
 
 ```json
           {
@@ -1289,7 +1293,7 @@ Response (`StartDBClusterResult`):
 
 Errors: [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`InvalidDBShardGroupStateFault`](shapes-2.md#invaliddbshardgroupstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`VpcEncryptionControlViolationException`](shapes-3.md#vpcencryptioncontrolviolationexception)
 
-Example from the model (`smithy.api#examples` of `StartDBCluster`, lines 33962-33981 of the model file, verbatim): To start a DB cluster
+Example from the model (`smithy.api#examples` of `StartDBCluster`, lines 39434-39453 of the model file, verbatim): To start a DB cluster
 
 ```json
           {
@@ -1337,7 +1341,7 @@ Response (`StartDBInstanceResult`):
 
 Errors: [`AuthorizationNotFoundFault`](shapes-1.md#authorizationnotfoundfault), [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBSubnetGroupDoesNotCoverEnoughAZs`](shapes-1.md#dbsubnetgroupdoesnotcoverenoughazs), [`DBSubnetGroupNotFoundFault`](shapes-1.md#dbsubnetgroupnotfoundfault), [`InsufficientDBInstanceCapacityFault`](shapes-2.md#insufficientdbinstancecapacityfault), [`InvalidDBCapacityReservationStateFault`](shapes-2.md#invaliddbcapacityreservationstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`InvalidSubnet`](shapes-2.md#invalidsubnet), [`InvalidVPCNetworkStateFault`](shapes-2.md#invalidvpcnetworkstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`VpcEncryptionControlViolationException`](shapes-3.md#vpcencryptioncontrolviolationexception)
 
-Example from the model (`smithy.api#examples` of `StartDBInstance`, lines 34067-34078 of the model file, verbatim): To start a DB instance
+Example from the model (`smithy.api#examples` of `StartDBInstance`, lines 39539-39550 of the model file, verbatim): To start a DB instance
 
 ```json
           {
@@ -1380,7 +1384,7 @@ Response (`StartDBInstanceAutomatedBackupsReplicationResult`):
 
 Errors: [`DBInstanceAutomatedBackupQuotaExceededFault`](shapes-1.md#dbinstanceautomatedbackupquotaexceededfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`InvalidDBInstanceAutomatedBackupStateFault`](shapes-2.md#invaliddbinstanceautomatedbackupstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`StorageTypeNotSupportedFault`](shapes-3.md#storagetypenotsupportedfault)
 
-Example from the model (`smithy.api#examples` of `StartDBInstanceAutomatedBackupsReplication`, lines 34113-34143 of the model file, verbatim): To enable cross-Region automated backups
+Example from the model (`smithy.api#examples` of `StartDBInstanceAutomatedBackupsReplication`, lines 39585-39615 of the model file, verbatim): To enable cross-Region automated backups
 
 ```json
           {
@@ -1418,12 +1422,12 @@ Example from the model (`smithy.api#examples` of `StartDBInstanceAutomatedBackup
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/rds/2014-10-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/rds/2014-10-31/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

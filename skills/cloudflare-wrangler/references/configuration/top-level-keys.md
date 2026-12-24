@@ -93,6 +93,8 @@ Configurable at the top-level, but cannot be inherited by environments and must 
 | `secrets` | `object` optional | Declares the secret names your Worker requires. Used for validation during local development and deploy, and as the source of truth for type generation. `required` (`string[]`, optional): secret names that must be set to deploy. See [secrets.md](./secrets.md). |
 | `secrets_store_secrets` | `object` optional | Secrets Store bindings. |
 | `flagship` | `object` optional | Flagship apps. See [bindings-misc.md](./bindings-misc.md). |
+| `federated_credentials` | `object` optional | Federated credential bindings that authenticate outbound requests to supported cloud and AI providers without exposing tokens to Worker code. See [bindings-identity.md](./bindings-identity.md). |
+| `oidc_tokens` | `object` optional | OIDC token bindings that issue short-lived OpenID Connect JWTs for your Worker identity. See [bindings-identity.md](./bindings-identity.md). |
 
 ## Notes
 
@@ -100,7 +102,7 @@ Configurable at the top-level, but cannot be inherited by environments and must 
 - Several keys are "Not applicable if you're using the Cloudflare Vite plugin"; the Vite plugin replaces them with Vite equivalents (`build.minify`, `define`, `resolve.alias`, server options).
 - Docs inconsistency: keys such as `dev`, `alias`, `containers`, `python_modules`, `upload_source_maps`, `browser`, `d1_databases`, `hyperdrive`, `images`, `ai`, `mtls_certificates`, `send_email`, `analytics_engine_datasets` and `dispatch_namespaces` are documented in other sections of the configuration page but do not appear in any of the three key lists above; their inheritance is not stated there.
 - The cloudflare-workers skill covers the runtime behavior of compatibility dates/flags, placement, routes and logpush.
-- Source: https://developers.cloudflare.com/workers/wrangler/configuration/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/wrangler/configuration/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

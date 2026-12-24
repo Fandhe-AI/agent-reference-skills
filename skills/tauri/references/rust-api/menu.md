@@ -135,6 +135,8 @@ Module items:
 - `SubmenuBuilder::submenu_icon` resets the native icon; `submenu_native_icon` resets the icon.
 - Menu events are delivered through `Builder::on_menu_event`, `App::on_menu_event` / `AppHandle::on_menu_event`, `TrayIconBuilder::on_menu_event` or `RunEvent::MenuEvent`.
 - Tauri native menus (Rust), not Electron's `Menu` / `MenuItem`; see the electron skill.
+- 2.13.1: `IsMenuItem` is sealed for each runtime. A crate with its own runtime that implemented `IsMenuItem<TheirRuntime>` for a built-in menu item (such as `MenuItem<Wry>`) no longer compiles.
+- Source: https://github.com/tauri-apps/tauri/blob/tauri-v2.13.1/crates/tauri/CHANGELOG.md (fetched 2026-12-23)
 
 ## Related
 

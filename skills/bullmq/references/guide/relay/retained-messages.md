@@ -35,11 +35,11 @@ Typical retention:
 - Subscriptions with wildcards do not receive retained messages (a pattern like `jobs.*.progress` would otherwise receive the state of every job at once).
 - When the value must outlive the retention, store it in your database and use the retained message as a cache in front of it.
 - Retained messages are not delivered again when a node recovers its subscriptions after being removed: refresh state built from them on the `'recovered'` event. Delete one with `relay.deleteRetained(topic)`.
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/relay/retained-messages.md (tag v6.7.6, fetched 2026-11-14). Official page: https://docs.bullmq.io/guide/relay/retained-messages
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/relay/retained-messages.md (tag v6.9.1, fetched 2026-12-23). Official page: https://docs.bullmq.io/guide/relay/retained-messages
 
 ## Related
 
 - [messages.md](./messages.md)
 - [nodes-and-failures.md](./nodes-and-failures.md)
 - [reference.md](./reference.md)
-- [Relay: retained messages (official, v6.7.6)](https://docs.bullmq.io/guide/relay/retained-messages)
+- [Relay: retained messages (official, v6.9.1)](https://docs.bullmq.io/guide/relay/retained-messages)

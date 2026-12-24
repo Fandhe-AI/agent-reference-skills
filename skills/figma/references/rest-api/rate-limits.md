@@ -19,7 +19,7 @@ X-Figma-Rate-Limit-Type: high
 | Tier | Endpoints Included |
 |------|--------------------|
 | Tier 1 | GET file, GET file nodes, GET image |
-| Tier 2 | Comments, dev resources, discovery, GET image fills, folders (GET team folders, GET folder subfolders, GET folder files), projects (GET team projects, GET project files), variables (GET local variables, GET published variables), version history, webhooks |
+| Tier 2 | Comments, dev resources, discovery, GET image fills, POST duplicate file, folders (GET team folders, GET folder subfolders, GET folder files, POST team folder), projects (GET team projects, GET project files), teams (GET team, POST team, POST team invites), variables (GET local variables, GET published variables), version history, webhooks |
 | Tier 3 | Activity logs, components and styles, developer logs, GET file metadata, GET folder metadata, library analytics, payments, GET project metadata, users, POST variables |
 
 ### Limits by seat type and plan
@@ -54,6 +54,7 @@ For View and Collab seats requests are limited "up to" the amount; depending on 
 - The official prose still contains example sentences saying "6 per month" / "6 requests monthly"; the table says 20/month and so does the MCP rate-limits-access page, so this page follows the table
 - `X-Figma-Rate-Limit-Type` is `low` for Collab/Viewer seats and `high` for Full/Dev seats; `X-Figma-Upgrade-Link` points to `/pricing` or `/settings`
 - Best practices: batch requests, cache results, implement retry logic using `Retry-After`
+- Source: https://developers.figma.com/docs/rest-api/rate-limits/ (fetched 2026-12-24)
 
 ## Related
 

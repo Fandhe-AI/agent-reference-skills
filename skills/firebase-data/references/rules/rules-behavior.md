@@ -161,7 +161,7 @@ Reads are atomic: reading `/records` fails even though `rec1` is readable:
 | Nested `match` depth | 10 |
 | Path length in nested `match` statements | 100 segments |
 | Path capture variables | 20 |
-| Function call depth | 20 |
+| Function call depth | 20; the rules conditions page says 10 |
 | Function arguments | 7 |
 | `let` bindings per function | 10 |
 | Recursive or cyclical calls | 0 |
@@ -188,6 +188,7 @@ Reads are atomic: reading `/records` fails even though `rec1` is readable:
 - `resource` describes the file that already exists at the request path, and `request.resource` the file to be written.
 - The official page indents the first Cloud Firestore example with non-breaking spaces; they are replaced with regular spaces here.
 - The Realtime Database rules examples keep the `//` comments as the official page writes them. They are rules files, not strict JSON, so a JSON parser rejects them.
+- Version: the rules examples without a `rules_version` line run as version 1, the default. They do not need a version 2 feature. In your own file, put `rules_version = '2';` on the first line. The two examples that need version 2 declare it. The Cloud Storage example is an excerpt and works with both versions. In Cloud Storage, only version 2 lets `allow read` include `list`.
 - Source: https://firebase.google.com/docs/rules/rules-behavior (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -530,6 +530,7 @@ function ResearchUI({ userId, token }: { userId: string; token: string }) {
 - Each `step.do()` is a checkpoint: after an LLM step its response is persisted and skipped on resume; after a tool step earlier tools do not re-run. This is not exactly-once: if a step fails after its side effect but before its result is persisted (crash, timeout, retry), the callback runs again. Side-effecting tools (such as sending email or charging) still need a stable idempotency key derived from the instance and step, or deduplication on the receiving side. Corrected from the official docs: the source says checkpoints make the pattern suitable for non-idempotent tools.
 - `this.reportProgress()` and `this.broadcastToClients()` are non-durable; `step.reportComplete()` is durable. `AgentWorkflow` is from the Agents SDK (`agents/workflows`), which is covered by the cloudflare-agents skill (agent-class, run-workflows; https://developers.cloudflare.com/agents/).
 - The Agent is a Durable Object (hence the `durable_objects` binding and SQLite migration); see [overview.md](../durable-objects/overview.md) for Durable Objects. Agent class names become kebab-case in URLs (`ResearchAgent` becomes `research-agent`).
+- Keyless authentication for production: to avoid storing a static Anthropic API key, configure an Anthropic federated credential binding (`federated_credentials`, https://developers.cloudflare.com/workers/configuration/federated-credentials/anthropic/) and pass `apiKey: "binding"` with `fetch: (url, init) => this.env.CLAUDE.fetch(url, init)` to `new Anthropic(...)`.
 - The LLM model ID in the example is the official value and may be retired; pick a current model from your provider. The same pattern works with any LLM SDK.
 - The quick-start template: `npm create cloudflare@latest -- --template cloudflare/docs-examples/workflows/durableAgent` (uses AI Gateway).
 - `tools.map(({ run, ...rest }) => rest)` leaves `run` unused, as in the official sample.
@@ -540,7 +541,7 @@ cf init durable-ai-agent
 cf deploy --secrets-file .env
 cf workflows instances get <INSTANCE_ID> --workflow-name research-workflow
 ```
-- Source: https://developers.cloudflare.com/workflows/get-started/durable-agents/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workflows/get-started/durable-agents/index.md (cloudflare-docs production 71961e3c3, fetched 2026-12-24)
 
 ## Related
 

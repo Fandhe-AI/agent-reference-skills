@@ -81,6 +81,7 @@ Set `CLOUDFLARE_API_HEADERS` to a JSON object of HTTP header names and string va
 
 ### Release-note-only variables (not yet in the official docs page)
 
+- `WRANGLER_HIDE_BANNER=true` (wrangler 4.173.0): hides the banner that recommends `cf`. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.173.0
 - `CLOUDFLARE_AUTH_PROFILE` (wrangler 4.159.0): selects a shared authentication profile; explicit profile arguments take precedence over the variable, followed by directory bindings and the default profile. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.159.0
 - `WRANGLER_CONTAINER_IMAGE_COMPRESSION=zstd` (wrangler 4.157.0): opt in to zstd compression for Wrangler-built container image layers; Docker must use the containerd image store (per the `@cloudflare/vite-plugin` 1.68.0 release note). Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.157.0
 

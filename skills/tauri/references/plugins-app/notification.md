@@ -122,6 +122,32 @@ await registerActionTypes([
 ]);
 ```
 
+Rust (an excerpt for a function body, such as the `setup` hook, where `app` is the `App` or an `AppHandle`):
+
+```rust
+use tauri_plugin_notification::{Action, ActionType, NotificationExt};
+
+#[cfg(mobile)]
+{
+    let action_type = ActionType::builder("messages")
+        .actions(vec![
+            Action::builder("reply", "Reply")
+                .input(true)
+                .input_button_title("Send")
+                .input_placeholder("Type your reply...")
+                .build(),
+            Action::builder("mark-read", "Mark as Read")
+                .foreground(false)
+                .build(),
+        ])
+        .build();
+
+    app.notification()
+        .register_action_types(vec![action_type])
+        .unwrap();
+}
+```
+
 | Property | Description |
 | --- | --- |
 | `id` | Unique identifier for the action |
@@ -133,13 +159,19 @@ await registerActionTypes([
 | `inputButtonTitle` | Text for input submit button |
 | `inputPlaceholder` | Placeholder text for input field |
 
-Listen to user interactions with notification actions:
+Listen to user interactions with notification actions. The `onAction` payload provides the selected `actionId` and any text entered in `inputValue`; when available, it also includes the original `notification` that triggered the action.
 
 ```javascript
 import { onAction } from '@tauri-apps/plugin-notification';
 
-await onAction((event) => {
-  console.log('Action performed:', event);
+await onAction((notification) => {
+  console.log('Action performed:', notification.actionId);
+  if (notification.inputValue) {
+    console.log('User entered:', notification.inputValue);
+  }
+  if (notification.notification) {
+    console.log('Source notification ID:', notification.notification.id);
+  }
 });
 ```
 
@@ -262,6 +294,8 @@ Each `allow-*` has a matching `deny-*` (e.g. `notification:deny-notify`).
 - notification-v2.8.0 added Android chronometer support: `when` (milliseconds since the epoch), `usesChronometer` and `chronometerCountDown` in the JavaScript `Options`, and `NotificationBuilder::when(i64)`, `uses_chronometer()` and `chronometer_count_down()` in Rust. They are Android only. notification-v2.8.1 fixed permission requests that never resolved on Android 13 and newer when the permission had already been granted.
 - Source: https://github.com/tauri-apps/plugins-workspace/blob/notification-v2.8.1/plugins/notification/CHANGELOG.md (fetched 2026-11-14)
 - Source: https://github.com/tauri-apps/plugins-workspace/blob/notification-v2.8.1/plugins/notification/src/lib.rs (fetched 2026-11-14)
+- The official page says that on Android, an action performed before `onAction` is registered (such as during a cold start) is queued and replayed on registration. No such queue is in the `notification-v2.8.1` Android source, and `Plugin.trigger` in tauri 2.13.1 sends an event only to already registered listeners, so do not rely on the replay.
+- Source: https://github.com/tauri-apps/tauri-docs/blob/6856fac941d56366b3f6dc72436674b9427b05fb/src/content/docs/plugin/notification.mdx — tauri-apps/tauri-docs@6856fac (fetched 2026-12-23); the Actions section only
 
 ## Related
 

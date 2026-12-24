@@ -926,7 +926,7 @@ distributedMap.itemProcessor(new sfn.Pass(this, 'Pass State'));
   });
   distributedMap.itemProcessor(new sfn.Pass(this, 'Pass'));
   ```
-  - If information about `bucket` is only known while starting execution of `StateMachine` (dynamically or at run-time) via state input:
+  - If the bucket name or object key is only known at execution time, use `JsonPath.stringAt()` to read it from the JSON state input in a JSONPath workflow:
   ```ts
   /**
    * JSON state input:
@@ -943,6 +943,20 @@ distributedMap.itemProcessor(new sfn.Pass(this, 'Pass State'));
   });
   distributedMap.itemProcessor(new sfn.Pass(this, 'Pass'));
   ```
+
+  The `key` property accepts both a literal object key, such as `'input.json'`, and an encoded JSONPath, such as `sfn.JsonPath.stringAt('$.key')`.
+  A plain string `'$.key'` is a literal S3 object key; it does not read the `key` field from the state input.
+  The same distinction applies to `bucketNamePath`: use `sfn.JsonPath.stringAt('$.bucketName')` for a dynamic bucket name.
+  These encoded paths produce `"Key.$": "$.key"` and `"Bucket.$": "$.bucketName"` in the ItemReader's `Parameters`.
+  For a known bucket and a dynamic key, set `bucket` to the bucket construct and `key` to `sfn.JsonPath.stringAt('$.key')`.
+  Specify either `bucket` or `bucketNamePath`, but not both.
+
+  When using `bucketNamePath`, grant the state machine's execution role read access to the S3 objects that the input can select; CDK cannot infer these permissions from a dynamic bucket name.
+  See [IAM policies for Distributed Map](https://docs.aws.amazon.com/step-functions/latest/dg/iam-policies-eg-dist-map.html) for how to scope permissions to the source data.
+
+  This key behavior also applies to `S3JsonLItemReader`, `S3CsvItemReader`, and `S3ManifestItemReader`.
+  In JSONata workflows, use an expression such as `'{% $states.input.key %}'` for `key` instead.
+
 - CSV file stored in S3
 - S3 inventory manifest stored in S3
 
@@ -1148,10 +1162,10 @@ const definition = sfn.Chain
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_stepfunctions-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
-- Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); this page covers lines 1-1249 of the source README; the wording is unchanged.
+- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_stepfunctions-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.279.0, tarball SHA-256 cf72720f30a837c4b0ab5ca59ca36ca7157dc6ecf9d8ad9c2d6c1538346559ca; https://github.com/aws/aws-cdk tag v2.279.0; retrieved 2026-12-24)
+- Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); this page covers lines 1-1263 of the source README; the wording is unchanged.
 - Corrected from the official docs: in the `Choice` example the source says `sfn.Condition.jsonata("{% $status = 'SUCCESS'")` (in a comment); https://docs.aws.amazon.com/step-functions/latest/dg/transforming-data.html (retrieved 2026-12-06) states that a JSONata string "must start with `{%` with no leading spaces, and must end with `%}` with no trailing spaces. Improperly opening or closing the expression will result in a validation error.", so the expression is closed with ` %}` like the next line of the same example.
-- Source inconsistency: the section "Manipulating state machine data using inputPath, resultSelector, resultPath and outputPath" lists `resultSelector` among properties whose "values should be a string indicating a JSON path", indexes the result with it in the pseudocode (`result[resultSelector]`) and says each of these paths can be `JsonPath.DISCARD`. In https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-stepfunctions/lib/states/state.ts (tag v2.278.0, checked 2026-12-06) `resultSelector` is typed `{ [key: string]: any }` and documented as "The JSON that will replace the state's raw result and become the effective result before ResultPath is applied.", and https://docs.aws.amazon.com/step-functions/latest/dg/input-output-inputpath-params.html (retrieved 2026-12-06) says "The ResultSelector field provides a way to manipulate the state’s result before ResultPath is applied."; so `resultSelector` takes an object of key-value pairs, not a JSON path string or `JsonPath.DISCARD`, while `inputPath`, `resultPath` and `outputPath` are path strings. The section text and the pseudocode are kept verbatim.
+- Source inconsistency: the section "Manipulating state machine data using inputPath, resultSelector, resultPath and outputPath" lists `resultSelector` among properties whose "values should be a string indicating a JSON path", indexes the result with it in the pseudocode (`result[resultSelector]`) and says each of these paths can be `JsonPath.DISCARD`. In https://github.com/aws/aws-cdk/blob/v2.279.0/packages/aws-cdk-lib/aws-stepfunctions/lib/states/state.ts (tag v2.279.0, checked 2026-12-24) `resultSelector` is typed `{ [key: string]: any }` and documented as "The JSON that will replace the state's raw result and become the effective result before ResultPath is applied.", and https://docs.aws.amazon.com/step-functions/latest/dg/input-output-inputpath-params.html (retrieved 2026-12-06) says "The ResultSelector field provides a way to manipulate the state’s result before ResultPath is applied."; so `resultSelector` takes an object of key-value pairs, not a JSON path string or `JsonPath.DISCARD`, while `inputPath`, `resultPath` and `outputPath` are path strings. The section text and the pseudocode are kept verbatim.
 - Omitted: the source has a "JSONata example" subsection that updates issue labels through a fictional API with `tasks.HttpInvoke.jsonata`. Its JSONata regular expressions (`/(feat)|(fix)|(chore)\(\w*\):.*/` and `/(\w*)\((.*)\)/`) are written in ordinary single-quoted TypeScript strings, where `\w`, `\(` and `\)` lose their backslashes (`'\w'` is the string `w`), so the expressions that reach Step Functions are not the ones shown; the alternation `(feat)|(fix)|(chore)\(...` also matches any title containing `feat` or `fix`; and the label endpoint `'issues/' & $states.input.issue.id & 'labels'` has no `/` before `labels`. Fixing it would need rewritten regular expressions and an endpoint path that the source does not give, so the heading, its introductory sentence and the example are omitted.
 - Omitted: the source has a "JSONPath (Legacy pattern) example" subsection with the Job Poller workflow ("Defining a workflow looks like this ..."). Its `LambdaInvoke` tasks use `outputPath: '$.guid'` and `outputPath: '$.status'`, but https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_stepfunctions_tasks-readme.html (retrieved 2026-12-06) states "The response from the Lambda function is in an attribute called `Payload`", so those paths do not select the function result; and because `outputPath` replaces the state with the selected value, the following `Wait` state cannot read `$.waitSeconds` and the `Choice` state and retry loop lose `guid`. Fixing it would need `resultSelector` / `resultPath` settings that the source does not have, so the heading, its introductory sentence and the example are omitted; `LambdaInvoke` output handling is described in the aws-stepfunctions-tasks README linked above. The same introductory sentence at the top of the source README is kept verbatim, although the source has no example after it either.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnActivity ↔ AWS::StepFunctions::Activity, CfnStateMachine ↔ AWS::StepFunctions::StateMachine, CfnStateMachineAlias ↔ AWS::StepFunctions::StateMachineAlias, CfnStateMachineVersion ↔ AWS::StepFunctions::StateMachineVersion

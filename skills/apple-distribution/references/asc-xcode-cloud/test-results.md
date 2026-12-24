@@ -16,14 +16,15 @@ GET https://api.appstoreconnect.apple.com/v1/ciTestResults/{id}
 | `className` | Test class name |
 | `name` | Test method/case name |
 | `status` | Pass/fail/skip status |
-| `duration` | Execution time |
+| `message` | (no description in the source) |
 | `fileSource` | Source file location of the test |
-| `destinationTestResults` | Simulated device name and OS version the test ran on |
+| `destinationTestResults` | Per destination: `uuid`, `deviceName`, `osVersion`, `status`, `duration` |
 
 ## Notes
 
 - This resource supports JSON web tokens with a lifetime of up to six months
 - List test results for a build action via `GET /v1/ciBuildActions/{id}/testResults`
+- Source: https://developer.apple.com/sample-code/app-store-connect/app-store-connect-openapi-specification.zip (version 4.6.1) (fetched 2026-12-24)
 
 ## Related
 

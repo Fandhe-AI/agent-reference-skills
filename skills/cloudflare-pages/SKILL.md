@@ -15,8 +15,9 @@ user-invocable: false
 
 ## 対象バージョン
 
-- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `9849621b82009740ec8458ee720b6e94f949b787`（9849621）と取得日 2026-12-10（コミット日 2026-12-09）で pin（旧 pin 34d908a / 2026-11-14 から Pages 配下 108 ページの差分を反映。公式は廃止した tutorials / migrations / 一部 framework guides を Workers 側ガイドへリダイレクトしたため収録から除外）
-- 参考: wrangler 4.172.1（`wrangler pages` と `wrangler types` を `--help` で実測。npm latest と一致）
+- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `41582ade5cbd2a4a21cfc90484f43de291fb7eae`（41582ade5）と取得日 2026-12-23 で pin（旧 pin は `9849621` / 2026-12-10、`34d908a` / 2026-11-14。公式は廃止した tutorials / migrations / 一部 framework guides を Workers 側ガイドへリダイレクトしたため収録から除外）
+- 反映範囲: `9849621` からの差分があるページだけを更新した。他のページは再取得しておらず、`Source:` の pin は `9849621` 以前のまま
+- 参考: wrangler 4.177.0（`wrangler pages` と `wrangler types` を `--help` で実測。npm latest と一致）
 
 ## 他スキルとの使い分け
 
@@ -160,7 +161,7 @@ skills/cloudflare-pages/
 | ビルド設定・ビルドキャッシュ・monorepo・watch paths を設定したい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | `_headers` / `_redirects`・Early Hints・配信挙動を設定したい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | preview / branch deployments・rollbacks・deploy hooks を扱いたい | configuration | [references/configuration/README.md](references/configuration/README.md) |
-| GitHub / GitLab の Git integration・カスタムドメイン・Pages API を使いたい | configuration | [references/configuration/README.md](references/configuration/README.md) |
+| GitHub / GitLab の Git integration・カスタムドメイン・Pages API（ページネーション・Direct Upload via API）を使いたい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | Pages プロジェクトを作成してデプロイしたい（C3 / Direct Upload / Git） | platform-howto | [references/platform-howto/README.md](references/platform-howto/README.md) |
 | Pages の制限・既知の問題・changelog を確認したい | platform-howto | [references/platform-howto/README.md](references/platform-howto/README.md) |
 | www リダイレクト・Web Analytics・Zaraz・CI からの Direct Upload を設定したい | platform-howto | [references/platform-howto/README.md](references/platform-howto/README.md) |

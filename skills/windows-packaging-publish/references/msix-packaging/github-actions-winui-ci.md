@@ -63,7 +63,7 @@ msbuild YourSolution.sln `
 | `UapAppxPackageBuildMode=SideloadOnly` | Sideloading packages |
 | `UapAppxPackageBuildMode=StoreUpload` | Creates the `.msixupload` file |
 | `AppxBundle=Never` / `Always` | Separate packages (matrix per platform) / bundle |
-| `AppxBundlePlatforms` | Architectures in the bundle, e.g. `x86|x64` |
+| `AppxBundlePlatforms` | Architectures in the bundle, e.g. `x86\|x64` |
 | `Platform=x86` | Selects the solution configuration that invokes the packaging target |
 | `AppxPackageSigningEnabled=false` | Store signs the package after submission, so signing is disabled |
 | `PackageCertificateKeyFile` | Path to the decoded `.pfx` |

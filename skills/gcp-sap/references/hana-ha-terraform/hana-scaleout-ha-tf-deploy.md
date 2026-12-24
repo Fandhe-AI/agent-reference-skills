@@ -39,7 +39,7 @@ secondary_instance_name = "example-ha-vm2"
 secondary_zone = "us-central1-b"
 
 majority_maker_instance_name = "example-ha-mj"
-majority_maker_instance_type = "n2-highmem-32"
+majority_maker_machine_type = "n2-highmem-32"
 majority_maker_zone = "us-central1-c"
 
 sap_hana_scaleout_nodes = 2
@@ -111,7 +111,7 @@ While Terraform has control, status messages go to Cloud Shell; after the script
 | Argument | Type | Description |
 |---|---|---|
 | `majority_maker_instance_name` | String | Name of the majority maker VM. Module version `202307270727` or later. |
-| `majority_maker_instance_type` | String | Machine type of the majority maker, for example `n1-highmem-32` (certified machine types; for a custom type use the predefined type with the closest larger vCPU count, then modify it after deployment). Module version `202307270727` or later. |
+| `majority_maker_machine_type` | String | Machine type of the majority maker, for example `n1-highmem-32` (certified machine types; for a custom type use the predefined type with the closest larger vCPU count, then modify it after deployment). Module version `202307270727` or later. |
 | `majority_maker_zone` | String | Zone of the majority maker, same region as the primary and secondary zones, for example `us-east1-d`. A zone different from the primary and secondary systems is recommended. Module version `202307270727` or later. |
 | `sap_hana_scaleout_nodes` | Integer | Number of worker hosts; at least one is required. Terraform creates them in addition to the primary SAP HANA instance: `3` deploys four SAP HANA instances in both the primary and the secondary zones. |
 | `primary_sap_hana_shared_nfs` / `secondary_sap_hana_shared_nfs` | String | Optional. NFS mount point that shares `/hana/shared` with the worker hosts of the primary / secondary node, for example `10.151.90.120:/hana_shared_nfs` / `10.151.90.110:/hana_shared_nfs`. Module version `1.3.730053050` or later. The mount point must be empty before you apply the configuration. |
@@ -171,6 +171,8 @@ While Terraform has control, status messages go to Cloud Shell; after the script
 - `terraform apply` creates many VMs, disks and a load balancer; run it first in a disposable project. Omitted: the Console steps (Cloud Shell, code editor, quotas).
 - Boundary: instance groups, load balancer, NFS file shares (Filestore) and Secret Manager secrets belong to gcp-compute, gcp-load-balancing, gcp-storage and gcp-security; Terraform on Google Cloud in general is covered by gcp-iac.
 - Corrected from the official docs: the source points to `/.terraform/modules/sap_hana_ha/variables.tf` (an absolute path); `terraform init` places modules in `.terraform/modules/<module name>` under the working directory.
+- Corrected from the official docs: the guide writes `majority_maker_instance_type` in the example and the argument table, but `variables.tf` of the official `sap_hana_ha` module (https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sap_hana_ha/sap_hana_ha_module.zip, checked 2026-12-24) names the variable `majority_maker_machine_type`; Terraform rejects an argument that the module does not declare.
+- Source inconsistency: the same `variables.tf` has no `sap_hana_double_volume_size` variable, although the guide lists it.
 
 ## Related
 

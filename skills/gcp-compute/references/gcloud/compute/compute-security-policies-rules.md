@@ -158,7 +158,7 @@ OPTIONAL FLAGS
         This flag can be repeated to specify multiple request URIs.
 
      --security-policy=SECURITY_POLICY
-        The security policy that this rule belongs to.
+        Name of the Cloud Armor security policy that this rule belongs to.
 
      --target-rule-ids=[RULE_ID,...]
         A comma-separated list of target rule IDs under the WAF rule set where
@@ -489,7 +489,7 @@ OPTIONAL FLAGS
         requests that match this rule.
 
      --security-policy=SECURITY_POLICY
-        The security policy that this rule belongs to.
+        Name of the Cloud Armor security policy that this rule belongs to.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -509,7 +509,7 @@ NOTES
 
 ### gcloud compute security-policies rules delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PRIORITY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -526,9 +526,9 @@ DESCRIPTION
     policy rules.
 
 EXAMPLES
-    To delete the rule at priority 1000, run:
+    To delete the rule at priority PRIORITY_ID, run:
 
-        $ gcloud compute security-policies rules delete 1000 \
+        $ gcloud compute security-policies rules delete PRIORITY_ID \
             --security-policy=my-policy \
             --project=PROJECT_ID
 
@@ -551,7 +551,7 @@ FLAGS
         invocation.
 
      --security-policy=SECURITY_POLICY
-        The security policy that this rule belongs to.
+        Name of the Cloud Armor security policy that this rule belongs to.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -571,7 +571,7 @@ NOTES
 
 ### gcloud compute security-policies rules describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PRIORITY_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PRIORITY_ID`), also in its description, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -612,7 +612,7 @@ FLAGS
         invocation.
 
      --security-policy=SECURITY_POLICY
-        The security policy that this rule belongs to.
+        Name of the Cloud Armor security policy that this rule belongs to.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -798,7 +798,7 @@ OPTIONAL FLAGS
         This flag can be repeated to specify multiple request URIs.
 
      --security-policy=SECURITY_POLICY
-        The security policy that this rule belongs to.
+        Name of the Cloud Armor security policy that this rule belongs to.
 
      --target-rule-ids=[RULE_ID,...]
         A comma-separated list of target rule IDs under the WAF rule set from
@@ -1081,7 +1081,7 @@ FLAGS
         requests that match this rule.
 
      --security-policy=SECURITY_POLICY
-        The security policy that this rule belongs to.
+        Name of the Cloud Armor security policy that this rule belongs to.
 
      Security policy rule matcher.
 
@@ -1458,7 +1458,7 @@ SYNOPSIS
 | `gcloud compute security-policies rules add-preconfig-waf-exclusion` | `--request-header-to-exclude=[op=OP],[val=VAL]` | OPTIONAL FLAGS | Adds a request header to the request field exclusions associated with the rule set and rule IDs (if given). |
 | `gcloud compute security-policies rules add-preconfig-waf-exclusion` | `--request-query-param-to-exclude=[op=OP],[val=VAL]` | OPTIONAL FLAGS | Adds a request query parameter to the request field exclusions associated with the rule set and rule IDs (if given). |
 | `gcloud compute security-policies rules add-preconfig-waf-exclusion` | `--request-uri-to-exclude=[op=OP],[val=VAL]` | OPTIONAL FLAGS | Adds a request URI to the request field exclusions associated with the rule set and rule IDs (if given). |
-| `gcloud compute security-policies rules add-preconfig-waf-exclusion` | `--security-policy=SECURITY_POLICY` | OPTIONAL FLAGS | The security policy that this rule belongs to. |
+| `gcloud compute security-policies rules add-preconfig-waf-exclusion` | `--security-policy=SECURITY_POLICY` | OPTIONAL FLAGS | Name of the Cloud Armor security policy that this rule belongs to. |
 | `gcloud compute security-policies rules add-preconfig-waf-exclusion` | `--target-rule-ids=[RULE_ID,...]` | OPTIONAL FLAGS | A comma-separated list of target rule IDs under the WAF rule set where the request field exclusions being added would apply. |
 | `gcloud compute security-policies rules create` | `PRIORITY` | POSITIONAL ARGUMENTS | The priority of the rule to add. |
 | `gcloud compute security-policies rules create` | `--action=ACTION` | REQUIRED FLAGS | The action to take if the request matches the match condition. |
@@ -1492,13 +1492,13 @@ SYNOPSIS
 | `gcloud compute security-policies rules create` | `--redirect-type=REDIRECT_TYPE` | OPTIONAL FLAGS | Type for the redirect action. |
 | `gcloud compute security-policies rules create` | `--region=REGION` | OPTIONAL FLAGS | Region of the security policy to add. |
 | `gcloud compute security-policies rules create` | `--request-headers-to-add=[REQUEST_HEADERS_TO_ADD,...]` | OPTIONAL FLAGS | A comma-separated list of header names and header values to add to requests that match this rule. |
-| `gcloud compute security-policies rules create` | `--security-policy=SECURITY_POLICY` | OPTIONAL FLAGS | The security policy that this rule belongs to. |
+| `gcloud compute security-policies rules create` | `--security-policy=SECURITY_POLICY` | OPTIONAL FLAGS | Name of the Cloud Armor security policy that this rule belongs to. |
 | `gcloud compute security-policies rules delete` | `[PRIORITY ...]` | POSITIONAL ARGUMENTS | The priority of the rules to delete. |
 | `gcloud compute security-policies rules delete` | `--region=REGION` | FLAGS | Region of the security policy to delete. |
-| `gcloud compute security-policies rules delete` | `--security-policy=SECURITY_POLICY` | FLAGS | The security policy that this rule belongs to. |
+| `gcloud compute security-policies rules delete` | `--security-policy=SECURITY_POLICY` | FLAGS | Name of the Cloud Armor security policy that this rule belongs to. |
 | `gcloud compute security-policies rules describe` | `PRIORITY` | POSITIONAL ARGUMENTS | The priority of the rule to describe. |
 | `gcloud compute security-policies rules describe` | `--region=REGION` | FLAGS | Region of the security policy to describe. |
-| `gcloud compute security-policies rules describe` | `--security-policy=SECURITY_POLICY` | FLAGS | The security policy that this rule belongs to. |
+| `gcloud compute security-policies rules describe` | `--security-policy=SECURITY_POLICY` | FLAGS | Name of the Cloud Armor security policy that this rule belongs to. |
 | `gcloud compute security-policies rules remove-preconfig-waf-exclusion` | `PRIORITY` | POSITIONAL ARGUMENTS | The priority of the rule to remove the exclusion configuration for preconfigured WAF evaluation. |
 | `gcloud compute security-policies rules remove-preconfig-waf-exclusion` | `--target-rule-set=TARGET_RULE_SET` | REQUIRED FLAGS | Target WAF rule set from where to remove the request field exclusions. |
 | `gcloud compute security-policies rules remove-preconfig-waf-exclusion` | `--region=REGION` | OPTIONAL FLAGS | Region of the security policy to remove the exclusion configuration for preconfigured WAF evaluation. |
@@ -1507,7 +1507,7 @@ SYNOPSIS
 | `gcloud compute security-policies rules remove-preconfig-waf-exclusion` | `--request-header-to-exclude=[op=OP],[val=VAL]` | OPTIONAL FLAGS | Removes a request header from the existing request field exclusions associated with the rule set and rule IDs (if given). |
 | `gcloud compute security-policies rules remove-preconfig-waf-exclusion` | `--request-query-param-to-exclude=[op=OP],[val=VAL]` | OPTIONAL FLAGS | Removes a request query parameter from the existing request field exclusions associated with the rule set and rule IDs (if given). |
 | `gcloud compute security-policies rules remove-preconfig-waf-exclusion` | `--request-uri-to-exclude=[op=OP],[val=VAL]` | OPTIONAL FLAGS | Removes a request URI from the existing request field exclusions associated with the rule set and rule IDs (if given). |
-| `gcloud compute security-policies rules remove-preconfig-waf-exclusion` | `--security-policy=SECURITY_POLICY` | OPTIONAL FLAGS | The security policy that this rule belongs to. |
+| `gcloud compute security-policies rules remove-preconfig-waf-exclusion` | `--security-policy=SECURITY_POLICY` | OPTIONAL FLAGS | Name of the Cloud Armor security policy that this rule belongs to. |
 | `gcloud compute security-policies rules remove-preconfig-waf-exclusion` | `--target-rule-ids=[RULE_ID,...]` | OPTIONAL FLAGS | A comma-separated list of target rule IDs under the WAF rule set from where to remove the request field exclusions. |
 | `gcloud compute security-policies rules update` | `PRIORITY` | POSITIONAL ARGUMENTS | The priority of the rule to update. |
 | `gcloud compute security-policies rules update` | `--action=ACTION` | FLAGS | The action to take if the request matches the match condition. |
@@ -1531,7 +1531,7 @@ SYNOPSIS
 | `gcloud compute security-policies rules update` | `--redirect-type=REDIRECT_TYPE` | FLAGS | Type for the redirect action. |
 | `gcloud compute security-policies rules update` | `--region=REGION` | FLAGS | Region of the security policy to update. |
 | `gcloud compute security-policies rules update` | `--request-headers-to-add=[REQUEST_HEADERS_TO_ADD,...]` | FLAGS | A comma-separated list of header names and header values to add to requests that match this rule. |
-| `gcloud compute security-policies rules update` | `--security-policy=SECURITY_POLICY` | FLAGS | The security policy that this rule belongs to. |
+| `gcloud compute security-policies rules update` | `--security-policy=SECURITY_POLICY` | FLAGS | Name of the Cloud Armor security policy that this rule belongs to. |
 | `gcloud compute security-policies rules update` | `--expression=EXPRESSION` | FLAGS | The Cloud Armor rules language expression to match for this rule. |
 | `gcloud compute security-policies rules update` | `--network-dest-ip-ranges=[DEST_IP_RANGE,...]` | FLAGS | The destination IPs/IP ranges to match for this rule. |
 | `gcloud compute security-policies rules update` | `--network-dest-ports=[DEST_PORT,...]` | FLAGS | The destination ports to match for this rule. |
@@ -1545,12 +1545,12 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add-preconfig-waf-exclusion` / `create` / `delete` / `remove-preconfig-waf-exclusion` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`PRIORITY_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute security-policies rules create --action redirect-to-recaptcha`: "(DEPRECATED) Redirects the request from HTTP(S) Load Balancing, for reCAPTCHA Enterprise assessment. This flag choice is deprecated. Use --action=redirect and --redirect-type=google-recaptcha instead."; `gcloud compute security-policies rules update --action redirect-to-recaptcha`: "(DEPRECATED) Redirects the request from HTTP(S) Load Balancing, for reCAPTCHA Enterprise assessment. This flag choice is deprecated. Use --action=redirect and --redirect-type=google-recaptcha instead.".
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute security-policies rules create --action redirect-to-recaptcha`: "(DEPRECATED) Redirects the request from HTTP(S) Load Balancing, for reCAPTCHA Enterprise assessment. This flag choice is deprecated. Use --action=redirect and --redirect-type=google-recaptcha instead."; `gcloud compute security-policies rules update --action redirect-to-recaptcha`: "(DEPRECATED) Redirects the request from HTTP(S) Load Balancing, for reCAPTCHA Enterprise assessment. This flag choice is deprecated. Use --action=redirect and --redirect-type=google-recaptcha instead.".
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/security-policies/rules (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

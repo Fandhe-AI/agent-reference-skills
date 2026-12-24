@@ -52,8 +52,8 @@ The budget is `min(threshold_pct% of context, listing_max_tokens)`, re-evaluated
 
 ## Notes
 
-- The upstream page's opening line calls the feature opt-in, but its configuration section defines `auto` (default) as an alias of `on`; `auto` is reserved for future mode changes, so set `on` / `off` explicitly to pin the behavior.
-- Core working-set tools (`terminal`, `read_file`, `write_file`, `patch`, `search_files`, `todo`, `memory`, `browser_*`, `web_search`, `web_extract`, `clarify`, `execute_code`, `delegate_task`, ...) stay eager by default; the curated `defer` list covers cold built-ins such as `computer_use` and `session_search`.
+- `auto` is reserved for future mode changes, so set `on` / `off` explicitly to fix the behavior.
+- Core working-set tools (`terminal`, `read_file`, `write_file`, `patch`, `search_files`, `memory`, `browser_exec`, `web_search`, `web_extract`, `clarify`, `execute_code`, `delegate_task`, ...) stay eager by default; the curated `defer` list covers cold built-ins such as `computer_use` and `session_search`.
 - `tool_call` unwraps the bridge: hooks, guardrails and approvals run against the real tool name. A batch holds up to 10 entries. Per the Connectors section, local deferred tools stay one entry per `tool_call`: a multi-entry batch that names a local tool is rejected with a correction restating the valid shape, while connector entries in a batch are dispatched as separate gateway requests in input order. The Bridge tools section separately describes the agent splitting a batch containing local tools into one call per entry; the v0.22.2 docs state both.
 - Retrieval is BM25 over tool name, source name, description and parameter names with English Snowball stemming. A tool matches only if it contains the query's rarest token and at least half of the query's answerable terms (floor engages from four answerable terms). Queries with no match return `available_sources`.
 - Connectors (remote tools served by the managed tool gateway) are named `connectors__<connector>__<tool>`, discovered by `tool_search` (30-second gateway bound), and need a Nous identity; a missing link returns `CONNECTION_REQUIRED`. The `manage_connections` tool lists connectors and starts authorization; the model cannot disconnect an account.
@@ -61,7 +61,8 @@ The budget is `min(threshold_pct% of context, listing_max_tokens)`, re-evaluated
 - Trade-offs: one extra round trip for cold tools, no system-prompt cache benefit for deferred schemas, local argument validation instead of provider-native validation, dependence on model query quality, and toolset edits invalidate the prompt cache.
 - The catalog is scoped to the session's granted toolsets, so subagents and restricted sessions cannot discover or call outside them.
 - Nous identity for connectors: with no Nous account, the first `manage_connections` action (or connecting an app from the desktop Connectors page) creates a free Nous identity on every surface. Merely opening the Connectors page creates none; until an identity exists it lists the hosted apps from the Nous Portal's public catalog, which needs no sign-in. It does not change your model provider. Until it exists, `tool_search` sends nothing to the gateway and its result says hosted connectors are not set up yet. Opt out with `nous.guest: false`.
-- Source: https://hermesagent.com/docs/user-guide/features/tool-search (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.0.8: the curated default defers `computer_use`, `session_search`, `image_generate`, `todo_list`, `process_manage`, `cronjob_manage`, `browser_vault`, `text_to_speech`, `manage_catalog` and the desktop-app helpers.
+- Source: https://hermesagent.com/docs/user-guide/features/tool-search (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)
 

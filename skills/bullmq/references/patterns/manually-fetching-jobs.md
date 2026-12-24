@@ -113,6 +113,7 @@ await job.moveToWait(token);
 
 - 手動処理ではロックの自動更新が行われない。`lockDuration` 内に処理を完了するか `extendLock` を使用すること
 - stalled ジョブチェッカーの起動を忘れないこと
+- ワーカーの一時停止中・close 中・レート制限中は `getNextJob` が待たずに `undefined` を返す。上の無限ループをそのまま使うと空回りするため、ジョブが無いときは短く待つ処理と終了条件を加えること（根拠: v6.9.1 の [`src/classes/worker.ts`](https://github.com/taskforcesh/bullmq/blob/v6.9.1/src/classes/worker.ts) の `_getNextJob`）
 - トークンはジョブごとにユニークにすることを推奨
 
 ## 関連

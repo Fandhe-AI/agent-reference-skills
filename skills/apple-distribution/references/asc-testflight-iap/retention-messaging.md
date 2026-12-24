@@ -179,13 +179,17 @@ Submit the version for App Review as a review submission item (`POST https://api
 | Retention messages | POST | `/v1/retentionMessages` | Create a retention message |
 | Retention messages | DELETE | `/v1/retentionMessages/{id}` | Delete a retention message |
 | Retention messages | GET | `/v1/retentionMessages/{id}`, `/v1/retentionMessages/{id}/versions`, `/v1/retentionMessages/{id}/subscriptions`, `/v1/apps/{id}/retentionMessages` | Read a message, its versions, its subscriptions, or an app's messages |
-| Retention messages | GET / PATCH | `/v1/subscriptions/{id}/retentionMessage`, `/v1/subscriptions/{id}/relationships/retentionMessage` | Read / replace the message assigned to a subscription |
+| Retention messages | GET | `/v1/subscriptions/{id}/retentionMessage`, `/v1/subscriptions/{id}/relationships/retentionMessage` | Read the message assigned to a subscription |
+| Retention messages | PATCH | `/v1/subscriptions/{id}/relationships/retentionMessage` | Replace the message assigned to a subscription |
 | Versions | POST | `/v1/retentionMessageVersions` | Create a version |
 | Versions | GET | `/v1/retentionMessageVersions/{id}`, `/v1/retentionMessageVersions/{id}/localizations`, `/v1/retentionMessageVersions/{id}/placement` | Read a version (including `state`), its localizations, its image placement |
-| Localizations | GET / POST / PATCH / DELETE | `/v1/retentionMessageLocalizations`, `/v1/retentionMessageLocalizations/{id}` | Read, create, update `header` / `body`, delete |
-| Offers | POST / PATCH / DELETE | `/v1/retentionOffers`, `/v1/retentionOffers/{id}` | Create, update eligibility rules, delete |
+| Localizations | POST | `/v1/retentionMessageLocalizations` | Create |
+| Localizations | GET / PATCH / DELETE | `/v1/retentionMessageLocalizations/{id}` | Read, update `header` / `body`, delete |
+| Offers | POST | `/v1/retentionOffers` | Create |
+| Offers | PATCH / DELETE | `/v1/retentionOffers/{id}` | Update eligibility rules, delete |
 | Offers | GET | `/v1/retentionOffers/{id}`, `/v1/retentionOffers/{id}/prices`, `/v1/subscriptions/{id}/retentionOffers` | Read an offer, its prices, a subscription's offers |
-| Message offers | GET / POST / DELETE | `/v1/subscriptions/{id}/retentionMessageOffers`, `/v1/subscriptions/{id}/relationships/retentionMessageOffers` | Read / add / remove the offers presented with a subscription's message |
+| Message offers | GET | `/v1/subscriptions/{id}/retentionMessageOffers`, `/v1/subscriptions/{id}/relationships/retentionMessageOffers` | Read the offers presented with a subscription's message |
+| Message offers | POST / DELETE | `/v1/subscriptions/{id}/relationships/retentionMessageOffers` | Add / remove those offers |
 
 ### Retention offer attributes
 
@@ -214,7 +218,8 @@ Submit the version for App Review as a review submission item (`POST https://api
 - All retention messages go through App Review before people can see them. Follow a version with `GET /v1/retentionMessageVersions/{id}` and its `state` attribute.
 - Placement images use the App Asset Library; the `RETENTION_MESSAGE_ASSET` placement type is listed in the Placements page.
 - Scope: this page covers the App Store Connect API resources (configuration). Choosing the message and offer in real time from your server is the separate Retention Messaging API (https://developer.apple.com/documentation/retentionmessaging), which is not mirrored here.
-- Source: https://developer.apple.com/documentation/appstoreconnectapi/setting-up-retention-messaging (fetched 2026-11-14; API 4.6), https://developer.apple.com/documentation/appstoreconnectapi/retention-messages , https://developer.apple.com/documentation/appstoreconnectapi/retention-message-versions , https://developer.apple.com/documentation/appstoreconnectapi/retention-message-localizations , https://developer.apple.com/documentation/appstoreconnectapi/retention-offers , https://developer.apple.com/documentation/appstoreconnectapi/app-store-connect-api-4-6-release-notes
+- The OpenAPI specification's `RetentionOfferPriceInlineCreate` does not list the `relationships` that the `included` price in the offer example carries
+- Source: https://developer.apple.com/documentation/appstoreconnectapi/setting-up-retention-messaging (fetched 2026-11-14; API 4.6), https://developer.apple.com/documentation/appstoreconnectapi/retention-messages , https://developer.apple.com/documentation/appstoreconnectapi/retention-message-versions , https://developer.apple.com/documentation/appstoreconnectapi/retention-message-localizations , https://developer.apple.com/documentation/appstoreconnectapi/retention-offers , https://developer.apple.com/documentation/appstoreconnectapi/app-store-connect-api-4-6-release-notes , https://developer.apple.com/sample-code/app-store-connect/app-store-connect-openapi-specification.zip (version 4.6.1) (fetched 2026-12-24)
 
 ## Related
 

@@ -36,8 +36,9 @@ val range = dateRangePickerState.selectedStartDateMillis to dateRangePickerState
 ## Notes
 
 - Returns a `DateRangePickerState` exposing `selectedStartDateMillis: Long?` and `selectedEndDateMillis: Long?`.
-- Stable in Material3 1.4.0 (no `@ExperimentalMaterial3Api` opt-in required; the guide snippets' `@OptIn` is not needed for these APIs).
+- Not experimental in material3 1.5.0: no `@ExperimentalMaterial3Api` opt-in is required.
 - Package: `androidx.compose.material3`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (DateRangePicker.kt, retrieved 2026-12-24)
 
 ## Related
 

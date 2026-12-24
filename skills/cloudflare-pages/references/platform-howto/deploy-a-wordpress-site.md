@@ -18,7 +18,7 @@ Dashboard flow from the page: WordPress **Plugins** > **Add New** > install and 
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages).
 - The page notes that new static sites can also be deployed directly to Workers Static Assets.
 - You need the Administrator account and permission to install plugins.
 - Every change requires generating and uploading a new ZIP; automatic updates are not available with the free version of Simply Static.

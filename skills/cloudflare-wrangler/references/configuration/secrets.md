@@ -61,7 +61,9 @@ interface AppEnv extends Env {
   OPTIONAL_API_TOKEN?: string;
 }
 ```
-- Source: https://developers.cloudflare.com/workers/configuration/secrets/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
+- To call AWS, Google Cloud, Anthropic, OpenAI or another OIDC workload identity provider, the official page recommends Federated credentials (`federated_credentials` or `oidc_tokens`) instead of storing static API keys as secrets; see [bindings-identity.md](./bindings-identity.md).
+- When uploading Worker code with the REST API, secret values need not be re-sent: set `keep_bindings: ["secret_text"]` in `metadata`, or add an `inherit` binding with `version_id: "latest"`.
+- Source: https://developers.cloudflare.com/workers/configuration/secrets/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

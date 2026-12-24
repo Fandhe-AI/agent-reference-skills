@@ -82,7 +82,8 @@ skills:
 - Usage telemetry in `.usage.json` (`use_count`, `view_count`, `patch_count`, timestamps, `state`, `pinned`, `locked`, `archived_at`); bundled and hub skills are excluded.
 - Per-run reports: `~/.hermes/logs/curator/<timestamp>/run.json` and `REPORT.md`. With no candidates the report shows `Model: (not resolved)`, which is not an error.
 - Legacy `curator.auxiliary.{provider,model}` still works but is deprecated in favor of `auxiliary.curator`.
-- Source: https://hermesagent.com/docs/user-guide/features/curator (pinned to v1.0.3, retrieved 2026-12-13)
+- `hermes curator usage` lists usage counts and provenance for every visible skill; `--provenance agent|bundled|hub|external|plugin`, `--sort activity|recent|name`, `--json`.
+- Source: https://hermesagent.com/docs/user-guide/features/curator (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)
 

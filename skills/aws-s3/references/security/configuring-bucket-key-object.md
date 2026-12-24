@@ -23,7 +23,11 @@ You can use the [S3 Batch Operations Copy operation](https://docs.aws.amazon.com
 
 When you use SSE-KMS, you can enable an S3 Bucket Key for an object by using the following API operations:
 - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html) – When you upload an object, you can specify the `x-amz-server-side-encryption-bucket-key-enabled` request header to enable or disable an S3 Bucket Key at the object level.
-- [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html) – When you copy an object and configure SSE-KMS, you can specify the `x-amz-server-side-encryption-bucket-key-enabled` request header to enable or disable an S3 Bucket Key for your object.
+- `CopyObject` – When both the source and destination are general purpose buckets, you can use the `x-amz-server-side-encryption-bucket-key-enabled` request header to override the destination bucket setting for a new SSE-KMS copy. Set the header to `true` to enable an S3 Bucket Key or `false` to disable it.
+
+  For objects larger than 5 GB, use [multipart copy](https://docs.aws.amazon.com/AmazonS3/latest/userguide/CopyingObjectsMPUapi.html) and set the request header when you initiate the multipart upload.
+
+  For more information, see the [Bucket Key request header](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html#AmazonS3-CopyObject-request-header-BucketKeyEnabled) in the *Amazon S3 API Reference*.
 - [POST Object](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectPOST.html) – When you use a `POST` operation to upload an object and configure SSE-KMS, you can use the `x-amz-server-side-encryption-bucket-key-enabled` form field to enable or disable an S3 Bucket Key for your object.
 - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html) – When you upload large objects by using the `CreateMultipartUpload` API operation and configure SSE-KMS, you can use the `x-amz-server-side-encryption-bucket-key-enabled` request header to enable or disable an S3 Bucket Key for your object.
 
@@ -39,7 +43,7 @@ aws s3api put-object --bucket {{amzn-s3-demo-bucket}} --key {{object key name}} 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key-object.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key-object.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key-object.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key-object.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
 ## Related

@@ -28,7 +28,7 @@ computer_use(action="key", keys="return", capture_after=True)
 
 | Platform | Prerequisites |
 |---|---|
-| macOS | Accessibility + Screen Recording for the identity named by `hermes computer-use doctor` (CuaDriver, `com.trycua.driver`) |
+| macOS | Accessibility + Screen & System Audio Recording (named Screen Recording on macOS 14 and earlier) for the identity named by `hermes computer-use doctor` (CuaDriver, `com.trycua.driver`) |
 | Windows | None at install; over SSH use the autostart pattern (Session 0 has no interactive desktop) |
 | Linux | `DISPLAY` for X11 or `XDG_SESSION_TYPE=wayland`; Wayland needs an XWayland bridge for capture; AT-SPI on |
 
@@ -36,9 +36,9 @@ computer_use(action="key", keys="return", capture_after=True)
 computer_use:
   permission_mode: standard        # standard (default) | bounded
   capability_manifest: ""          # path, required for bounded
-  native_wayland: true             # Linux opt-in; only passed when WAYLAND_DISPLAY is set
+  native_wayland: false            # default; true opts in on Linux, only passed when WAYLAND_DISPLAY is set
   autostart: false                 # Windows Scheduled Task cua-driver-serve; default on-demand
-  no_overlay: false                # force the overlay cursor on (false) or off (true)
+  no_overlay: null                 # default: automatic per platform; false forces the overlay cursor on, true off
   allow_unsigned_driver: false     # default; true only for a locally built, unsigned cua-driver (local driver development only)
   cua_telemetry: false             # Hermes sets CUA_DRIVER_RS_TELEMETRY_ENABLED=0 unless true
   backend: cua                     # active provider (cua default, or a provider plugin)
@@ -50,9 +50,9 @@ computer_use:
 | --- | --- | --- | --- |
 | `computer_use.permission_mode` | string | `standard` | `standard` or `bounded` |
 | `computer_use.capability_manifest` | string | `""` | Path, required for `bounded` |
-| `computer_use.native_wayland` | boolean | `true` | Linux opt-in; only passed when `WAYLAND_DISPLAY` is set |
+| `computer_use.native_wayland` | boolean | `false` | `true` opts in to native Wayland on Linux; only passed when `WAYLAND_DISPLAY` is set |
 | `computer_use.autostart` | boolean | `false` | Windows Scheduled Task `cua-driver-serve`; default on-demand |
-| `computer_use.no_overlay` | boolean | `false` | Force the overlay cursor on (`false`) or off (`true`) |
+| `computer_use.no_overlay` | boolean or null | `null` | `null` is automatic: off on macOS, headless Linux / WSL2 / containers and Linux X11 desktops, on elsewhere. `false` forces the overlay cursor on, `true` forces it off |
 | `computer_use.allow_unsigned_driver` | boolean | `false` | Opt-in (`true`) to launch an unsigned cua-driver built from source; macOS otherwise verifies the CuaDriver.app code signature (`com.trycua.driver` + official team). Local driver development only |
 | `computer_use.cua_telemetry` | boolean | `false` | Hermes sets `CUA_DRIVER_RS_TELEMETRY_ENABLED=0` unless `true` |
 | `computer_use.backend` | string | `cua` | Active provider (`cua` default, or a provider plugin) |
@@ -77,14 +77,15 @@ computer_use:
 - `smart` approval stays `standard`. YOLO/unrestricted mode does not protect against prompt injection; use only in a disposable VM.
 - Destructive actions (click, type, drag, scroll, key, focus_app) go through the approval gate; grants are keyed `cua:<action>:<background|foreground>`. Unattended runs (cron, single-query, headless) are refused rather than auto-approved. Hard-blocked key combos (empty trash, force delete, lock screen, log out) and type patterns (`curl | bash`, `sudo rm -rf /`, fork bombs).
 - SOM element indices are valid only until the next `capture`; wrapper `element_token`s detect stale indices.
-- Token efficiency: on every provider, screenshots ride each request until a per-request image limit would be crossed; then the oldest batch becomes `[screenshot removed to save context]` placeholders. The block limit is 100 images when every image is at most 2000 px per side (Hermes embeds its own screenshots at 1568 px or less) and 20 when any image is larger (above 20 images Anthropic holds every image to the stricter per-side cap); a 24 MB image-data budget applies either way. Below the limit nothing is rewritten, so the prompt-cache prefix survives. Images you attach count against the limit but are never removed; when they alone exceed it, screenshots are still retired in whole batches. A retired screenshot stays retired for the rest of the session. Context compression also strips image parts from old multimodal tool results, and each image is counted at ~1500 tokens.
+- Token efficiency: on every provider, screenshots ride each request until a per-request image limit would be crossed; then the oldest batch becomes `[screenshot removed to save context]` placeholders. The block limit is 100 images when every image is at most 2000 px per side (Hermes embeds its own screenshots at 1568 px or less) and 20 when any image is larger or its dimensions are unknown (above 20 images Anthropic holds every image to the stricter per-side cap); a 24 MB image-data budget applies either way. Below the limit nothing is rewritten, so the prompt-cache prefix survives. Images you attach count against the limit but are never removed; when they alone exceed it, screenshots are still retired in whole batches. A retired screenshot stays retired for the rest of the session. Context compression also strips image parts from old multimodal tool results. Each image is first estimated at 1,500 tokens, then calibrated from provider usage for each model and host (an estimate for context planning, not a billing rate). Enabling computer use does not automatically turn on Anthropic's server-side context editing.
 - Text-only models work degraded with `mode="ax"`.
 - Windows: elevated (admin) windows cannot be driven from a normal-integrity agent (UIPI); a cua-driver under `C:\Program Files\WindowsApps` may fail `doctor` with "Access is denied" (set `HERMES_CUA_DRIVER_CMD`).
+- macOS driver bundle: Hermes installs its pinned `CuaDriver.app` under `~/.hermes/tools/`. In the default (standard) mode it starts the shared driver daemon from that bundle (same signature check, at most 15 seconds) before a `computer_use` session, `hermes computer-use doctor`, the permissions status check and `hermes computer-use permissions grant`. No `/Applications` copy is needed, and a different-version one there is not used.
 - macOS stale grants: `tccutil reset Accessibility com.trycua.driver`, `tccutil reset ScreenCapture com.trycua.driver`, then `hermes computer-use permissions grant`.
 - The overlay cursor is cosmetic and disabled automatically on macOS, headless Linux / WSL2 / containers, and Linux X11; Wayland and Windows keep it.
 - `cua-driver skills install` installs Cua's skill pack (`SKILL.md`, `MACOS.md`, `WINDOWS.md`, `LINUX.md`, `RECORDING.md`, `WEB_APPS.md`, `TESTS.md`); Hermes autodetection is a planned follow-up.
 - On attachment-capable surfaces you can ask for a screenshot; the last 20 captures are kept and never sent automatically.
-- Source: https://hermesagent.com/docs/user-guide/features/computer-use (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/features/computer-use (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ### Migration (v0.22 -> v0.23)
 

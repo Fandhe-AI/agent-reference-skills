@@ -29,10 +29,10 @@ Columns "Apigee" and "Hybrid" show "Currently enforced?" for Apigee and Apigee h
 | API proxies | API proxy or shared flow zip file bundle size | 15 MB | Yes | Yes |
 | API proxies | API proxy revisions retained in history | 250 | Yes | Yes |
 | API proxies | API proxy shared flow revisions retained in history | 250 | Yes | Yes |
-| API proxies | API proxy resource files size (XSL, JavaScript, Python, JAR) | 15 MB | Yes | Yes |
+| API proxies | API proxy resource files size (XSL, JavaScript, Python, JAR) | 15 MB (YAML OpenAPI 3.1 specifications: 3 MiB / 3,145,728 code points) | Yes | Yes |
 | API proxies | Deployed API proxies and shared flows per organization | Apigee: 6000; Apigee hybrid: 4,250 (Subscription 2021), 6,000 (Subscription 2024); Pay-as-you-go: varies | Yes | Yes |
 | API proxies | Deployed proxies per environment | Apigee: 6,000; Apigee hybrid: 50 (Subscription 2021), 6,000 (Subscription 2024); Pay-as-you-go: varies | Yes | Yes |
-| API proxies | Deployed shared flows per environment | Apigee: 75; Apigee hybrid: 10 (Subscription 2021), 75 (Subscription 2024); Pay-as-you-go: varies | Yes | Yes |
+| API proxies | Deployed shared flows per environment | Apigee: 150; Apigee hybrid: 10 (Subscription 2021), 150 (Subscription 2024); Pay-as-you-go: varies | Yes | Yes |
 | API proxies | Deployments per instance | 6,000 | Yes | Yes |
 | API proxies | API proxy endpoints per API proxy (best practice: 1:1 ratio of proxy endpoints to proxy configuration) | 10 | Yes | Yes |
 | API proxies | Environment-scoped resource files per environment | 100 | Yes | Yes |
@@ -140,10 +140,17 @@ Columns "Apigee" and "Hybrid" show "Currently enforced?" for Apigee and Apigee h
 | Pay-as-you-go | Max per Base environment per region | 20 | Yes | N/A |
 | Pay-as-you-go | Max per Intermediate environment per region | 50 | Yes | N/A |
 | Pay-as-you-go | Max per Comprehensive environment per region | 100 included; ability to purchase up to 6000 | Yes | N/A |
-| Pay-as-you-go | Max shared flow deployments, subject to restrictions per environment type | 75 | Yes | N/A |
+| Pay-as-you-go | Max shared flow deployments, subject to restrictions per environment type | 150 | Yes | N/A |
 | Apigee Spaces | Max number of Apigee Spaces per organization | 20 | Yes | Yes |
 | Apigee Spaces | Max queries per second (QPS) for `list` operations for API proxy, API product and shared flow endpoints | 10 | Yes | Yes |
-| MCP in Apigee | Number of MCP tools per organization | Apigee: 1000; Apigee hybrid: bounded by size, not by a fixed count (see the source's "Estimate MCP tool capacity") | Yes | Yes |
+| MCP in Apigee | Number of MCP tools per organization | Apigee: bounded by size, not by a fixed count; Apigee hybrid: bounded by size, not by a fixed count (see the source's "Estimate MCP tool capacity") | Yes | Yes |
+| DecisionCallout policy (Preview) | Maximum `Question` elements per policy invocation | 100 (20 or fewer recommended) | Yes | N/A |
+| DecisionCallout policy (Preview) | Maximum `DecisionInputSource` elements per policy | 8 | Yes | N/A |
+| DecisionCallout policy (Preview) | Options per `choice` question or levels per `score` question rubric | 2 to 255 | Yes | N/A |
+| DecisionCallout policy (Preview) | Maximum total resolved input characters per invocation | 512,000 UTF-16 code units | Yes | N/A |
+| DecisionCallout policy (Preview) | Maximum total resolved instruction characters per invocation | 128,000 UTF-16 code units | Yes | N/A |
+| DecisionCallout policy (Preview) | Maximum response cache TTL (`ExpirySettings/TimeoutInSeconds`) | 2,592,000 seconds (30 days) | Yes | N/A |
+| DecisionCallout policy (Preview) | Gemini platform Decisions API call timeouts | 3 s connect, 5 s I/O (fixed, no retries) | Yes | N/A |
 
 ## Notes
 
@@ -152,9 +159,10 @@ Columns "Apigee" and "Hybrid" show "Currently enforced?" for Apigee and Apigee h
 - Enforced limits are fixed and cannot be increased for individual organizations or environments. Organization entitlement terms apply to all usage; exceeding entitlement limits can increase costs even within these technical limits (see Apigee pricing).
 - Apigee hybrid: the higher limits of Subscription 2024 require a newly provisioned organization using hybrid version 1.14 or later ("Enhanced per-environment proxy limits" in the hybrid v1.14 documentation).
 - Pay-as-you-go limits "vary" by environment type (see the Pay-as-you-go rows).
+- MCP tool capacity: on Apigee X, deployed MCP proxies keep their previous configuration until a new proxy revision is deployed (release notes of December 7, 2026: https://docs.cloud.google.com/apigee/docs/release-notes, retrieved 2026-12-23).
 - Snippet taken from https://docs.cloud.google.com/apigee/docs/api-platform/reference/api-proxy-configuration-reference
 - The source states: "The information above represents current product limits. Google reserves the right to change product features and functionality or the above limits upon posting or otherwise making them accessible."
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/limits (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/limits (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

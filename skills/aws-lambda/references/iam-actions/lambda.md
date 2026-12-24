@@ -8,14 +8,30 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `lambda` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-security.html (lines 29-38 of its Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-security.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "lambda:PassCapacityProvider",
+      "Resource": "arn:aws:lambda:*:*:capacity-provider:trusted-workloads-*"
+    }
+  ]
+}
+```
+
 ## Options / Props
 
 ### Actions
 
 | Action | Description | Access level | Resource types (*required) | Condition keys |
 |---|---|---|---|---|
-| `lambda:AddLayerVersionPermission` | Grants permission to add permissions to the resource-based policy of a version of an AWS Lambda layer | Permissions management, Write | layerVersion\* | not listed |
+| `lambda:AddLayerVersionPermission` | Grants permission to add permissions to the resource-based policy of a version of an AWS Lambda layer | Permissions management, Write | layerVersion\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:AddPermission` | Grants permission to give an AWS service or another account permission to use an AWS Lambda function | Permissions management, Write | function\* | `aws:ResourceTag/${TagKey}`, `lambda:FunctionUrlAuthType`, `lambda:Principal` |
+| `lambda:CancelDurableExecutionJob` | Grants permission to cancel an in-progress job for an AWS Lambda durable function | Write | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:CheckpointDurableExecution` | Grants permission to save the progress of an AWS Lambda durable execution | Write | durable execution\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:CreateAlias` | Grants permission to create an alias for a Lambda function version | Write | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:CreateCapacityProvider` | Grants permission to create an AWS Lambda capacity provider | Write | capacityProvider\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `lambda:SecurityGroupIds`, `lambda:SubnetIds` |
@@ -23,6 +39,7 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `lambda:CreateEventSourceMapping` | Grants permission to create a mapping between an event source and an AWS Lambda function | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys`, `lambda:FunctionArn` |
 | `lambda:CreateFunction` | Grants permission to create an AWS Lambda function | Write | function\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `lambda:CodeSigningConfigArn`, `lambda:Layer`, `lambda:SecurityGroupIds`, `lambda:SubnetIds`, `lambda:VpcIds` |
 | `lambda:CreateFunctionUrlConfig` | Grants permission to create a function url configuration for a Lambda function | Write | function\* | `aws:ResourceTag/${TagKey}`, `lambda:FunctionArn`, `lambda:FunctionUrlAuthType` |
+| `lambda:CreateLayer` | Grants permission to create an AWS Lambda layer | Write | layer\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `lambda:CreateMicrovmAuthToken` | Grants permission to create an auth token for an AWS Lambda MicroVM | Write | microvmImage\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:CreateMicrovmImage` | Grants permission to create an AWS Lambda MicroVM image | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys` |
 | `lambda:CreateMicrovmShellAuthToken` | Grants permission to create a shell auth token for an AWS Lambda MicroVM | Write | microvmImage\* | `aws:ResourceTag/${TagKey}` |
@@ -43,12 +60,13 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `lambda:DeleteFunctionConcurrency` | Grants permission to remove a concurrent execution limit from an AWS Lambda function | Write | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:DeleteFunctionEventInvokeConfig` | Grants permission to delete the configuration for asynchronous invocation for an AWS Lambda function, version, or alias | Write | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:DeleteFunctionUrlConfig` | Grants permission to delete function url configuration for a Lambda function | Write | function\* | `aws:ResourceTag/${TagKey}`, `lambda:FunctionArn`, `lambda:FunctionUrlAuthType` |
-| `lambda:DeleteLayerVersion` | Grants permission to delete a version of an AWS Lambda layer | Write | layerVersion\* | not listed |
+| `lambda:DeleteLayer` | Grants permission to delete an AWS Lambda layer and all of its versions | Write | layer\* | `aws:ResourceTag/${TagKey}` |
+| `lambda:DeleteLayerVersion` | Grants permission to delete a version of an AWS Lambda layer | Write | layerVersion\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:DeleteMicrovmImage` | Grants permission to delete an AWS Lambda MicroVM image | Write | microvmImage\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:DeleteMicrovmImageVersion` | Grants permission to delete a version of an AWS Lambda MicroVM image | Write | microvmImage\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:DeleteNetworkConnector` | Grants permission to delete an AWS Lambda network connector | Write | networkConnector\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:DeleteProvisionedConcurrencyConfig` | Grants permission to delete the provisioned concurrency configuration for an AWS Lambda function | Write | function alias, function version | `aws:ResourceTag/${TagKey}` |
-| `lambda:DeleteResourcePolicy` | Grants permission to detach a policy from an AWS Lambda resource, additionally requiring lambda:RemovePermission only for a function resource | Permissions management, Write | function, runtime, webFunction | `aws:ResourceTag/${TagKey}`, `lambda:Principal` |
+| `lambda:DeleteResourcePolicy` | Grants permission to detach a policy from an AWS Lambda resource, additionally requiring lambda:RemovePermission only for a function resource | Permissions management, Write | function, runtime, webFunction | `aws:ResourceTag/${TagKey}` |
 | `lambda:DeleteRuntime` | Grants permission to delete an AWS Lambda customer-managed runtime | Write | runtime\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:DeleteRuntimeAlias` | Grants permission to delete an AWS Lambda customer-managed runtime alias | Write | runtimeAlias\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:DeleteRuntimeVersion` | Grants permission to delete an AWS Lambda customer-managed runtime version | Write | runtimeVersion\* | `aws:ResourceTag/${TagKey}` |
@@ -61,6 +79,7 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `lambda:GetCodeSigningConfig` | Grants permission to view details about an AWS Lambda code signing config | Read | code signing config\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:GetDurableExecution` | Grants permission to view details of an AWS Lambda durable execution | Read | durable execution\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:GetDurableExecutionHistory` | Grants permission to view execution history of an AWS Lambda durable execution | Read | durable execution\* | `aws:ResourceTag/${TagKey}` |
+| `lambda:GetDurableExecutionJob` | Grants permission to get details of a job for an AWS Lambda durable function | Read | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:GetDurableExecutionState` | Grants permission to view current state of an AWS Lambda durable execution | Read | durable execution\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:GetEventSourceMapping` | Grants permission to view details about an AWS Lambda event source mapping | Read | eventSourceMapping\* | `aws:ResourceTag/${TagKey}`, `lambda:FunctionArn` |
 | `lambda:GetFunction` | Grants permission to view details about an AWS Lambda function | Read | function\* | `aws:ResourceTag/${TagKey}` |
@@ -71,8 +90,9 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `lambda:GetFunctionRecursionConfig` | Grants permission to view the recursion configuration of an AWS Lambda function | Read | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:GetFunctionScalingConfig` | Grants permission to view the scaling configuration of an AWS Lambda function running on a capacity provider | Read | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:GetFunctionUrlConfig` | Grants permission to read function url configuration for a Lambda function | Read | function\* | `aws:ResourceTag/${TagKey}`, `lambda:FunctionArn`, `lambda:FunctionUrlAuthType` |
-| `lambda:GetLayerVersion` | Grants permission to view details about a version of an AWS Lambda layer. Note this action also supports GetLayerVersionByArn API | Read | layerVersion\* | not listed |
-| `lambda:GetLayerVersionPolicy` | Grants permission to view the resource-based policy for a version of an AWS Lambda layer | Read | layerVersion\* | not listed |
+| `lambda:GetLayer` | Grants permission to view details about an AWS Lambda layer | Read | layer\* | `aws:ResourceTag/${TagKey}` |
+| `lambda:GetLayerVersion` | Grants permission to view details about a version of an AWS Lambda layer. Note this action also supports GetLayerVersionByArn API | Read | layerVersion\* | `aws:ResourceTag/${TagKey}` |
+| `lambda:GetLayerVersionPolicy` | Grants permission to view the resource-based policy for a version of an AWS Lambda layer | Read | layerVersion\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:GetMicrovm` | Grants permission to view information about an AWS Lambda MicroVM | Read | microvmImage\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:GetMicrovmImage` | Grants permission to view information about an AWS Lambda MicroVM image | Read | microvmImage\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:GetMicrovmImageBuild` | Grants permission to view information about a build of an AWS Lambda MicroVM image version | Read | microvmImage\* | `aws:ResourceTag/${TagKey}` |
@@ -94,14 +114,15 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `lambda:ListAliases` | Grants permission to retrieve a list of aliases for an AWS Lambda function | List | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:ListCapacityProviders` | Grants permission to retrieve a list of AWS Lambda capacity providers | List | not listed | not listed |
 | `lambda:ListCodeSigningConfigs` | Grants permission to retrieve a list of AWS Lambda code signing configs | List | not listed | not listed |
-| `lambda:ListDurableExecutionsByFunction` | Grants permission to retrieve a list of AWS Lambda durable executions of an AWS Lambda function | List | function\* | `aws:ResourceTag/${TagKey}` |
+| `lambda:ListDurableExecutionJobs` | Grants permission to list jobs for an AWS Lambda durable function | List | function\* | `aws:ResourceTag/${TagKey}` |
+| `lambda:ListDurableExecutionsByFunction` | Grants permission to retrieve a list of AWS Lambda durable executions of an AWS Lambda durable function | List | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:ListEventSourceMappings` | Grants permission to retrieve a list of AWS Lambda event source mappings | List | not listed | not listed |
 | `lambda:ListFunctionEventInvokeConfigs` | Grants permission to retrieve a list of configurations for asynchronous invocation for a function | List | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:ListFunctionUrlConfigs` | Grants permission to read function url configurations for a function | List | function\* | `aws:ResourceTag/${TagKey}`, `lambda:FunctionUrlAuthType` |
 | `lambda:ListFunctionVersionsByCapacityProvider` | Grants permission to retrieve a list of AWS Lambda function versions by the capacity provider assigned | List | capacityProvider\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:ListFunctions` | Grants permission to retrieve a list of AWS Lambda functions, with the version-specific configuration of each function | List | not listed | not listed |
 | `lambda:ListFunctionsByCodeSigningConfig` | Grants permission to retrieve a list of AWS Lambda functions by the code signing config assigned | List | code signing config\* | `aws:ResourceTag/${TagKey}` |
-| `lambda:ListLayerVersions` | Grants permission to retrieve a list of versions of an AWS Lambda layer | List | not listed | not listed |
+| `lambda:ListLayerVersions` | Grants permission to retrieve a list of versions of an AWS Lambda layer | List | layer\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:ListLayers` | Grants permission to retrieve a list of AWS Lambda layers, with details about the latest version of each layer | List | not listed | not listed |
 | `lambda:ListManagedMicrovmImageVersions` | Grants permission to retrieve a list of versions for a managed AWS Lambda MicroVM image | List | microvmImage\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:ListManagedMicrovmImages` | Grants permission to retrieve a list of managed AWS Lambda MicroVM images | List | not listed | not listed |
@@ -115,23 +136,23 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `lambda:ListRuntimeAliases` | Grants permission to retrieve a list of AWS Lambda customer-managed runtime aliases | List | runtime\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:ListRuntimeVersions` | Grants permission to retrieve a list of AWS Lambda customer-managed runtime versions | List | runtime\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:ListRuntimes` | Grants permission to retrieve a list of AWS Lambda customer-managed runtimes | List | not listed | not listed |
-| `lambda:ListTags` | Grants permission to retrieve a list of tags for an AWS Lambda function, event source mapping, capacity provider, code signing configuration, network connector, MicroVM image resource, a web function resource, or a runtime resource | Read | capacityProvider, code signing config, eventSourceMapping, function, microvmImage, networkConnector, runtime, webFunction | `aws:ResourceTag/${TagKey}` |
+| `lambda:ListTags` | Grants permission to retrieve a list of tags for an AWS Lambda function, event source mapping, capacity provider, code signing configuration, layer, network connector, MicroVM image resource, a web function resource, or a runtime resource | Read | capacityProvider, code signing config, eventSourceMapping, function, layer, microvmImage, networkConnector, runtime, webFunction | `aws:ResourceTag/${TagKey}` |
 | `lambda:ListVersionsByFunction` | Grants permission to retrieve a list of versions for an AWS Lambda function | List | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:ListWebFunctionEndpoints` | Grants permission to retrieve a list of endpoints for a Lambda web function | List | webFunction\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:ListWebFunctionRevisions` | Grants permission to retrieve a list of revisions for a Lambda web function | List | webFunction\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:ListWebFunctions` | Grants permission to retrieve a list of Lambda web functions | List | not listed | not listed |
 | `lambda:PauseDurableExecution` | Grants permission to pause an AWS Lambda durable execution | Write | durable execution\* | `aws:ResourceTag/${TagKey}` |
-| `lambda:PublishLayerVersion` | Grants permission to create an AWS Lambda layer | Write | layer\* | not listed |
+| `lambda:PublishLayerVersion` | Grants permission to create an AWS Lambda layer | Write | layer\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:PublishVersion` | Grants permission to create an AWS Lambda function version | Write | function\* | `aws:ResourceTag/${TagKey}` |
-| `lambda:PutFunctionCodeSigningConfig` | Grants permission to attach a code signing config to an AWS Lambda function | Write | code signing config\*, function\* | `aws:ResourceTag/${TagKey}`, `lambda:CodeSigningConfigArn` |
+| `lambda:PutFunctionCodeSigningConfig` | Grants permission to attach a code signing config to an AWS Lambda function | Write | function\* | `aws:ResourceTag/${TagKey}`, `lambda:CodeSigningConfigArn` |
 | `lambda:PutFunctionConcurrency` | Grants permission to configure reserved concurrency for an AWS Lambda function | Write | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:PutFunctionEventInvokeConfig` | Grants permission to configures options for asynchronous invocation on an AWS Lambda function, version, or alias | Write | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:PutFunctionRecursionConfig` | Grants permission to update the recursion configuration of an AWS Lambda function | Write | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:PutFunctionScalingConfig` | Grants permission to update the scaling configuration of an AWS Lambda function running on a capacity provider | Write | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:PutProvisionedConcurrencyConfig` | Grants permission to configure provisioned concurrency for an AWS Lambda function's alias or version | Write | function alias, function version | `aws:ResourceTag/${TagKey}` |
-| `lambda:PutResourcePolicy` | Grants permission to attach a policy to an AWS Lambda resource, additionally requiring lambda:AddPermission and lambda:RemovePermission only for a function resource | Permissions management, Write | function, runtime, webFunction | `aws:ResourceTag/${TagKey}`, `lambda:Principal` |
+| `lambda:PutResourcePolicy` | Grants permission to attach a policy to an AWS Lambda resource, additionally requiring lambda:AddPermission and lambda:RemovePermission only for a function resource | Permissions management, Write | function, runtime, webFunction | `aws:ResourceTag/${TagKey}` |
 | `lambda:PutRuntimeManagementConfig` | Grants permission to update the runtime management configuration of an AWS Lambda function | Write | function\* | `aws:ResourceTag/${TagKey}` |
-| `lambda:RemoveLayerVersionPermission` | Grants permission to remove a statement from the permissions policy for a version of an AWS Lambda layer | Permissions management, Write | layerVersion\* | not listed |
+| `lambda:RemoveLayerVersionPermission` | Grants permission to remove a statement from the permissions policy for a version of an AWS Lambda layer | Permissions management, Write | layerVersion\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:RemovePermission` | Grants permission to revoke function-use permission from an AWS service or another account | Permissions management, Write | function\* | `aws:ResourceTag/${TagKey}`, `lambda:FunctionUrlAuthType`, `lambda:Principal` |
 | `lambda:RestoreRuntime` | Grants permission to restore an AWS Lambda customer-managed runtime | Write | runtime\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:ResumeDurableExecution` | Grants permission to resume a paused AWS Lambda durable execution | Write | durable execution\* | `aws:ResourceTag/${TagKey}` |
@@ -141,10 +162,11 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `lambda:SendDurableExecutionCallbackHeartbeat` | Grants permission to send a heartbeat for a callback operation in an AWS Lambda durable execution | Write | durable execution\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:SendDurableExecutionCallbackSuccess` | Grants permission to send a successful response for a callback operation in an AWS Lambda durable execution | Write | durable execution\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:StopDurableExecution` | Grants permission to stop an AWS Lambda durable execution | Write | durable execution\* | `aws:ResourceTag/${TagKey}` |
+| `lambda:StopDurableExecutionsByFunction` | Grants permission to stop all durable executions of an AWS Lambda durable function matching the specified filters | Write | function\* | `aws:ResourceTag/${TagKey}`, `lambda:ExecutionStatuses` |
 | `lambda:SuspendMicrovm` | Grants permission to suspend an AWS Lambda MicroVM | Write | microvmImage\* | `aws:ResourceTag/${TagKey}` |
-| `lambda:TagResource` | Grants permission to add tags to an AWS Lambda function, event source mapping, capacity provider, code signing configuration, network connector, MicroVM image resource, a web function resource, or a runtime resource | Tagging, Write | capacityProvider, code signing config, eventSourceMapping, function, microvmImage, networkConnector, runtime, webFunction | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
+| `lambda:TagResource` | Grants permission to add tags to an AWS Lambda function, event source mapping, capacity provider, code signing configuration, layer, network connector, MicroVM image resource, a web function resource, or a runtime resource | Tagging, Write | capacityProvider, code signing config, eventSourceMapping, function, layer, microvmImage, networkConnector, runtime, webFunction | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `lambda:TerminateMicrovm` | Grants permission to terminate an AWS Lambda MicroVM | Write | microvmImage\* | `aws:ResourceTag/${TagKey}` |
-| `lambda:UntagResource` | Grants permission to remove tags from an AWS Lambda function, event source mapping, capacity provider, code signing configuration, network connector, MicroVM image resource, a web function resource, or a runtime resource | Tagging, Write | capacityProvider, code signing config, eventSourceMapping, function, microvmImage, networkConnector, runtime, webFunction | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
+| `lambda:UntagResource` | Grants permission to remove tags from an AWS Lambda function, event source mapping, capacity provider, code signing configuration, layer, network connector, MicroVM image resource, a web function resource, or a runtime resource | Tagging, Write | capacityProvider, code signing config, eventSourceMapping, function, layer, microvmImage, networkConnector, runtime, webFunction | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `lambda:UpdateAlias` | Grants permission to update the configuration of an AWS Lambda function's alias | Write | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:UpdateCapacityProvider` | Grants permission to update an AWS Lambda capacity provider | Write | capacityProvider\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:UpdateCodeSigningConfig` | Grants permission to update an AWS Lambda code signing config | Write | code signing config\* | `aws:ResourceTag/${TagKey}` |
@@ -154,6 +176,7 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `lambda:UpdateFunctionConfiguration` | Grants permission to modify the version-specific settings of an AWS Lambda function | Write | function\* | `aws:ResourceTag/${TagKey}`, `lambda:Layer`, `lambda:SecurityGroupIds`, `lambda:SubnetIds`, `lambda:VpcIds` |
 | `lambda:UpdateFunctionEventInvokeConfig` | Grants permission to modify the configuration for asynchronous invocation for an AWS Lambda function, version, or alias | Write | function\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:UpdateFunctionUrlConfig` | Grants permission to update a function url configuration for a Lambda function | Write | function\* | `aws:ResourceTag/${TagKey}`, `lambda:FunctionArn`, `lambda:FunctionUrlAuthType` |
+| `lambda:UpdateLayer` | Grants permission to update the configuration of an AWS Lambda layer | Write | layer\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:UpdateMicrovmImage` | Grants permission to update an AWS Lambda MicroVM image | Write | microvmImage\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:UpdateMicrovmImageVersion` | Grants permission to update a version of an AWS Lambda MicroVM image | Write | microvmImage\* | `aws:ResourceTag/${TagKey}` |
 | `lambda:UpdateNetworkConnector` | Grants permission to update an AWS Lambda network connector | Write | networkConnector\* | `aws:ResourceTag/${TagKey}` |
@@ -182,8 +205,8 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `function` | `arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}` | `aws:ResourceTag/${TagKey}` |
 | `function alias` | `arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}:${Alias}` | `aws:ResourceTag/${TagKey}` |
 | `function version` | `arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}:${Version}` | `aws:ResourceTag/${TagKey}` |
-| `layer` | `arn:${Partition}:lambda:${Region}:${Account}:layer:${LayerName}` | not listed |
-| `layerVersion` | `arn:${Partition}:lambda:${Region}:${Account}:layer:${LayerName}:${LayerVersion}` | not listed |
+| `layer` | `arn:${Partition}:lambda:${Region}:${Account}:layer:${LayerName}` | `aws:ResourceTag/${TagKey}` |
+| `layerVersion` | `arn:${Partition}:lambda:${Region}:${Account}:layer:${LayerName}:${LayerVersion}` | `aws:ResourceTag/${TagKey}` |
 | `microvmImage` | `arn:${Partition}:lambda:${Region}:${Account}:microvm-image:${MicrovmImageName}` | `aws:ResourceTag/${TagKey}` |
 | `networkConnector` | `arn:${Partition}:lambda:${Region}:${Account}:network-connector:${NetworkConnectorId}` | `aws:ResourceTag/${TagKey}` |
 | `runtime` | `arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}` | `aws:ResourceTag/${TagKey}` |
@@ -202,6 +225,7 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `aws:TagKeys` | Filters access by the tag keys that are passed in the request | ArrayOfString |
 | `lambda:CodeSigningConfigArn` | Filters access by the ARN of an AWS Lambda code signing config | ARN |
 | `lambda:EventSourceToken` | Filters access by the ID from a non-AWS event source configured for the AWS Lambda function | String |
+| `lambda:ExecutionStatuses` | Filters access by the statuses of the AWS Lambda durable executions specified in the request. Available during StopDurableExecutionsByFunction operation | ArrayOfString |
 | `lambda:FunctionArn` | Filters access by the ARN of an AWS Lambda function | ARN |
 | `lambda:FunctionUrlAuthType` | Filters access by authorization type specified in request. Available during CreateFunctionUrlConfig, UpdateFunctionUrlConfig, DeleteFunctionUrlConfig, GetFunctionUrlConfig, ListFunctionUrlConfig, AddPermission and RemovePermission operations | String |
 | `lambda:InvokedViaFunctionUrl` | Limits the scope of lambda:InvokeFunction action to Function URLs only. Available during AddPermission operation | Bool |
@@ -221,6 +245,7 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `AddEventSource` | `lambda` | `iam:PassRole` |
 | `AddLayerVersionPermission` | `lambda` | `lambda:AddLayerVersionPermission` |
 | `AddPermission` | `lambda` | `lambda:AddPermission` |
+| `CancelDurableExecutionJob` | `lambda` | `lambda:CancelDurableExecutionJob` |
 | `CheckpointDurableExecution` | `lambda` | `lambda:CheckpointDurableExecution` |
 | `CreateAlias` | `lambda` | `lambda:CreateAlias` |
 | `CreateCapacityProvider` | `lambda` | `lambda:CreateCapacityProvider`, `lambda:TagResource`, `iam:PassRole` |
@@ -228,15 +253,18 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `CreateEventSourceMapping` | `lambda` | `lambda:CreateEventSourceMapping`, `lambda:TagResource` |
 | `CreateFunction` | `lambda` | `lambda:AssociateRuntimeAlias`, `lambda:AssociateRuntimeVersion`, `lambda:CreateFunction`, `lambda:GetLayerVersion`, `lambda:PassCapacityProvider`, `lambda:TagResource`, `iam:PassRole` |
 | `CreateFunctionUrlConfig` | `lambda` | `lambda:CreateFunctionUrlConfig` |
+| `CreateLayer` | `lambda` | `lambda:CreateLayer`, `lambda:TagResource` |
 | `DeleteAlias` | `lambda` | `lambda:DeleteAlias` |
 | `DeleteCapacityProvider` | `lambda` | `lambda:DeleteCapacityProvider` |
 | `DeleteCodeSigningConfig` | `lambda` | `lambda:DeleteCodeSigningConfig` |
+| `DeleteDurableExecution` | `lambda` | `lambda:DeleteDurableExecution` |
 | `DeleteEventSourceMapping` | `lambda` | `lambda:DeleteEventSourceMapping` |
 | `DeleteFunction` | `lambda` | `lambda:DeleteFunction` |
 | `DeleteFunctionCodeSigningConfig` | `lambda` | `lambda:DeleteFunctionCodeSigningConfig` |
 | `DeleteFunctionConcurrency` | `lambda` | `lambda:DeleteFunctionConcurrency` |
 | `DeleteFunctionEventInvokeConfig` | `lambda` | `lambda:DeleteFunctionEventInvokeConfig` |
 | `DeleteFunctionUrlConfig` | `lambda` | `lambda:DeleteFunctionUrlConfig` |
+| `DeleteLayer` | `lambda` | `lambda:DeleteLayer` |
 | `DeleteLayerVersion` | `lambda` | `lambda:DeleteLayerVersion` |
 | `DeleteProvisionedConcurrencyConfig` | `lambda` | `lambda:DeleteProvisionedConcurrencyConfig` |
 | `DeleteResourcePolicy` | `lambda` | `lambda:DeleteResourcePolicy`, `lambda:RemovePermission` |
@@ -246,6 +274,7 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `GetCodeSigningConfig` | `lambda` | `lambda:GetCodeSigningConfig` |
 | `GetDurableExecution` | `lambda` | `lambda:GetDurableExecution` |
 | `GetDurableExecutionHistory` | `lambda` | `lambda:GetDurableExecutionHistory` |
+| `GetDurableExecutionJob` | `lambda` | `lambda:GetDurableExecutionJob` |
 | `GetDurableExecutionState` | `lambda` | `lambda:GetDurableExecutionState` |
 | `GetEventSourceMapping` | `lambda` | `lambda:GetEventSourceMapping` |
 | `GetFunction` | `lambda` | `lambda:GetFunction`, `lambda:ListTags` |
@@ -256,6 +285,7 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `GetFunctionRecursionConfig` | `lambda` | `lambda:GetFunctionRecursionConfig` |
 | `GetFunctionScalingConfig` | `lambda` | `lambda:GetFunctionScalingConfig` |
 | `GetFunctionUrlConfig` | `lambda` | `lambda:GetFunctionUrlConfig` |
+| `GetLayer` | `lambda` | `lambda:GetLayer` |
 | `GetLayerVersion` | `lambda` | `lambda:GetLayerVersion` |
 | `GetLayerVersionByArn` | `lambda` | `lambda:GetLayerVersion` |
 | `GetLayerVersionPolicy` | `lambda` | `lambda:GetLayerVersionPolicy` |
@@ -269,6 +299,7 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `ListAliases` | `lambda` | `lambda:ListAliases` |
 | `ListCapacityProviders` | `lambda` | `lambda:ListCapacityProviders` |
 | `ListCodeSigningConfigs` | `lambda` | `lambda:ListCodeSigningConfigs` |
+| `ListDurableExecutionJobs` | `lambda` | `lambda:ListDurableExecutionJobs` |
 | `ListDurableExecutionsByFunction` | `lambda` | `lambda:ListDurableExecutionsByFunction` |
 | `ListEventSourceMappings` | `lambda` | `lambda:ListEventSourceMappings` |
 | `ListFunctionEventInvokeConfigs` | `lambda` | `lambda:ListFunctionEventInvokeConfigs` |
@@ -281,6 +312,7 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `ListProvisionedConcurrencyConfigs` | `lambda` | `lambda:ListProvisionedConcurrencyConfigs` |
 | `ListTags` | `lambda` | `lambda:ListTags` |
 | `ListVersionsByFunction` | `lambda` | `lambda:ListVersionsByFunction` |
+| `PauseDurableExecution` | `lambda` | `lambda:PauseDurableExecution` |
 | `PublishLayerVersion` | `lambda` | `lambda:PublishLayerVersion` |
 | `PublishVersion` | `lambda` | `lambda:PublishVersion` |
 | `PutFunctionCodeSigningConfig` | `lambda` | `lambda:PutFunctionCodeSigningConfig` |
@@ -290,13 +322,15 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `PutFunctionScalingConfig` | `lambda` | `lambda:PutFunctionScalingConfig` |
 | `PutProvisionedConcurrencyConfig` | `lambda` | `lambda:PutProvisionedConcurrencyConfig` |
 | `PutResourcePolicy` | `lambda` | `lambda:AddPermission`, `lambda:PutResourcePolicy`, `lambda:RemovePermission` |
-| `PutRuntimeManagementConfig` | `lambda` | `lambda:PutRuntimeManagementConfig` |
+| `PutRuntimeManagementConfig` | `lambda` | `lambda:AssociateRuntimeVersion`, `lambda:PutRuntimeManagementConfig` |
 | `RemoveLayerVersionPermission` | `lambda` | `lambda:RemoveLayerVersionPermission` |
 | `RemovePermission` | `lambda` | `lambda:RemovePermission` |
+| `ResumeDurableExecution` | `lambda` | `lambda:ResumeDurableExecution` |
 | `SendDurableExecutionCallbackFailure` | `lambda` | `lambda:SendDurableExecutionCallbackFailure` |
 | `SendDurableExecutionCallbackHeartbeat` | `lambda` | `lambda:SendDurableExecutionCallbackHeartbeat` |
 | `SendDurableExecutionCallbackSuccess` | `lambda` | `lambda:SendDurableExecutionCallbackSuccess` |
 | `StopDurableExecution` | `lambda` | `lambda:StopDurableExecution` |
+| `StopDurableExecutionsByFunction` | `lambda` | `lambda:StopDurableExecutionsByFunction` |
 | `TagResource` | `lambda` | `lambda:TagResource` |
 | `UntagResource` | `lambda` | `lambda:UntagResource` |
 | `UpdateAlias` | `lambda` | `lambda:UpdateAlias` |
@@ -307,6 +341,7 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `UpdateFunctionConfiguration` | `lambda` | `lambda:AssociateRuntimeAlias`, `lambda:AssociateRuntimeVersion`, `lambda:GetLayerVersion`, `lambda:PassCapacityProvider`, `lambda:UpdateFunctionConfiguration`, `iam:PassRole` |
 | `UpdateFunctionEventInvokeConfig` | `lambda` | `lambda:UpdateFunctionEventInvokeConfig` |
 | `UpdateFunctionUrlConfig` | `lambda` | `lambda:UpdateFunctionUrlConfig` |
+| `UpdateLayer` | `lambda` | `lambda:UpdateLayer` |
 | `CreateNetworkConnector` | `lambda-core` | `lambda:CreateNetworkConnector`, `lambda:TagResource`, `iam:PassRole` |
 | `CreateRuntime` | `lambda-core` | `lambda:CreateRuntime`, `lambda:TagResource` |
 | `CreateRuntimeAlias` | `lambda-core` | `lambda:CreateRuntimeAlias` |
@@ -376,11 +411,10 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" below. "not listed" means the documentation has no value.
-- No policy example: the only examples found in the AWS documentation (https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html) illustrate policies that are flagged as problematic (the page says: "Using unsupported tag condition keys in the `Condition` element of a policy with `"Effect": "Deny"` can be overly permissive, because the condition is ignored for that service."), so none is shown.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" below. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-security.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-security.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - Checked against the actions table: the "API operations defined by" entry of the reference lists same-named operations of several APIs under one item. For the rows of `DeleteResourcePolicy` (SDK client `lambda-web`), `GetResourcePolicy` (SDK client `lambda-web`), `ListTags` (SDK client `lambda-microvms`), `ListTags` (SDK client `lambda-web`), `PutResourcePolicy` (SDK client `lambda-web`), `TagResource` (SDK client `lambda-microvms`), `TagResource` (SDK client `lambda-web`), `UntagResource` (SDK client `lambda-microvms`), `UntagResource` (SDK client `lambda-web`), the entry lists actions whose own entries in the actions table link to an operation of another API. Those actions are left out of these rows, the other actions of the entry are kept, and actions whose entries in the actions table link to this API's operation are added (the same mapping as the API reference pages generated from the service models). "not listed" in these rows means that no action remains.
-- API operations without an entry: the "API operations defined by" section of the reference has 155 entries for this prefix (the rows of "API operations and the actions they authorize"). For 3 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
 ## Related
 

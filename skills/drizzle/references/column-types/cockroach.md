@@ -1,5 +1,5 @@
 ---
-source: https://orm.drizzle.team/docs/column-types/cockroach
+source: https://orm.drizzle.team/docs/cockroach/column-types
 ---
 
 # CockroachDB column types
@@ -22,6 +22,28 @@ export const table = cockroachTable('table', {
 });
 ```
 
+Adapted (not in the official docs): the two inferred-type comments are moved into the table definition, because the separate column lines are not valid TypeScript.
+
+```typescript
+import { geometry, cockroachTable } from "drizzle-orm/cockroach-core";
+
+export const table = cockroachTable('table', {
+  // will be inferred as [number, number]
+  geo1: geometry({ type: 'point' }),
+  // will be inferred as { x: number, y: number }
+  geo2: geometry({ type: 'point', mode: 'xy' }),
+  geo3: geometry({ type: 'point', srid: 4326 }),
+});
+```
+
+```typescript
+import { vector, cockroachTable } from "drizzle-orm/cockroach-core";
+
+export const table = cockroachTable('table', {
+	embedding: vector({ dimensions: 3 }),
+});
+```
+
 ## Options / Props
 
 | Type | Aliases | Description |
@@ -29,7 +51,7 @@ export const table = cockroachTable('table', {
 | `bigint` | `int`, `int8`, `int64`, `integer` | Signed 8-byte integer; `mode: 'number' \| 'bigint'` |
 | `smallint` | `int2` | Small-range signed 2-byte integer |
 | `int4` | — | Signed 4-byte integer |
-| `int8` | — | Alias of `bigint` |
+| `int8` | — | Alias of `bigint`; `mode: 'number' \| 'bigint'` |
 | `int2` | — | Alias of `smallint` |
 | `bool` | — | Standard SQL boolean |
 | `string` | `text`, `varchar`, `char` | Unicode character string; supports `enum`, `length` |
@@ -50,6 +72,9 @@ export const table = cockroachTable('table', {
 | `date` | — | Calendar date; `mode: 'date' \| 'string'` |
 | `interval` | — | Time span; `fields`, `precision` |
 | `cockroachEnum` | — | Enumerated type, declared separately then used as a column |
+| `geometry` | — | 2D spatial data; `type`, `mode: 'xy'` (inferred as `{ x, y }` instead of `[number, number]`), `srid` |
+| `inet` | — | IPv4 or IPv6 address |
+| `vector` | — | Fixed-length array of floating-point numbers; `dimensions` (required) |
 
 ## Notes
 
@@ -57,7 +82,9 @@ export const table = cockroachTable('table', {
 - `.generatedAlwaysAsIdentity()` / `.generatedByDefaultAsIdentity()` define identity columns backed by sequences, shared with the PostgreSQL dialect
 - `.$type<T>()` customizes the inferred TypeScript type for branded/unknown values without runtime checks
 - `.$defaultFn()` / `.$onUpdateFn()` generate values at runtime; they do not affect `drizzle-kit` migrations
-- Source: `column-types/cockroach.mdx`
+- The old route `/docs/column-types/cockroach` redirects (301) to this page and `column-types/cockroach.mdx` was removed from the docs repo
+- The "Aliases" column lists SQL type names; not all of them are exported as builders (for example `int`, `int64` and `integer`)
+- Source: https://orm.drizzle.team/docs/cockroach/column-types (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `cockroach/column-types.mdx`)
 
 ## Related
 

@@ -46,6 +46,9 @@ Setup: create the app (from the generated manifest, or from scratch), add bot to
 | `slack.mention_patterns` | list | Extra triggers (v1.0: the `reply_prefix` outgoing-prefix key is no longer in the official example) |
 | `slack.reaction_triggers` / `reaction_trigger_target` | bool or list / string | Route reactions to the agent (needs `reactions:read`, `reaction_added` / `reaction_removed`) |
 | `slack.allowed_channels` / `SLACK_ALLOWED_CHANNELS` | list | Channel allowlist (1:1 DMs exempt, group DMs not) |
+| `slack.ignored_channels` / `SLACK_IGNORED_CHANNELS` | list (env: comma-separated) | Channel IDs the bot never responds in |
+| `slack.disable_dms` / `SLACK_DISABLE_DMS` | bool | `true` ignores 1:1 direct messages to the bot |
+| `slack.reactions` / `SLACK_REACTIONS` | bool (default `true`) | `false` turns off the `:eyes:` / outcome reactions |
 | `slack.unauthorized_dm_behavior` | `pair` (default) / `ignore` | Unauthorized DM handling |
 | `slack.channel_prompts` | mapping | Ephemeral per-channel system prompts |
 | `slack.channel_skill_bindings` | list | `id` + `skills` (or `skill`) loaded at session start |
@@ -63,7 +66,8 @@ Setup: create the app (from the generated manifest, or from scratch), add bot to
 - For Codex-backed peer-agent channels prefer `agent.reasoning_effort: high` or lower; `xhigh` can spend the whole turn in hidden reasoning.
 - Always set `SLACK_ALLOWED_USERS`; without it the gateway denies all messages.
 - `slack.channel_prompts` (v0.23): the ephemeral prompt also applies to slash-command turns (`/hermes <question>` and native `/<command>`). `slack.channel_skill_bindings`: a session started by a slash command (`/hermes <question>`) loads the binding too.
-- Source: https://hermesagent.com/docs/user-guide/messaging/slack (pinned to v1.0.3, retrieved 2026-12-13)
+- Mention gating keys also have env forms (`SLACK_STRICT_MENTION`, `SLACK_THREAD_REQUIRE_MENTION`, `SLACK_IGNORE_OTHER_USER_MENTIONS`, `SLACK_REQUIRE_MENTION_CHANNELS`) for the agent's `.env`; `mention_patterns` has `SLACK_MENTION_PATTERNS` (JSON list, or newline/comma-separated regexes).
+- Source: https://hermesagent.com/docs/user-guide/messaging/slack (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 - v1.0.3 (slash replies): live text replies to a native slash command are ephemeral ("Only visible to you"). Slack allows 5 posts per command's response URL; a reply that does not fit is closed with a truncation notice, replies after those posts go through `chat.postEphemeral`, and if the response URL fails Hermes uses `chat.postEphemeral`; a slash reply is never posted publicly as a fallback. In a channel this covers replies delivered while the command runs (such as `/plan`'s acknowledgement and answer), and queued commands use their own private lane while the gateway runs. Not covered, and they may post in the channel: a command still waiting in the session queue when the gateway restarted, a reply the session queue replays after a restart, a command Hermes runs again after the conversation ran out of room and could not be compressed, and files, streamed replies and interactive prompts the command sends. A channel slash command interrupted by a gateway restart is not resumed or redelivered; run it again. In a DM, only a first reply within two minutes replaces the placeholder. Commands typed as regular messages (`!cmd` in threads, `@Hermes /cmd`) reply as normal visible messages.
 
 ## Related

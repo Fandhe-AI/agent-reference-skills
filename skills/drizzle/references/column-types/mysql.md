@@ -1,5 +1,5 @@
 ---
-source: https://orm.drizzle.team/docs/column-types/mysql
+source: https://orm.drizzle.team/docs/mysql/column-types
 ---
 
 # MySQL column types
@@ -57,7 +57,7 @@ export const table = mysqlTable('table', {
 - `.$type<T>()` customizes the inferred TypeScript type for branded/unknown values without runtime checks
 - `.autoincrement()` marks a column `AUTO_INCREMENT`
 - `.$defaultFn()` / `.$onUpdateFn()` generate values at runtime; they do not affect `drizzle-kit` migrations
-- Source: `mysql/column-types.mdx`
+- Source: https://orm.drizzle.team/docs/mysql/column-types (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `mysql/column-types.mdx`)
 
 ## Related
 

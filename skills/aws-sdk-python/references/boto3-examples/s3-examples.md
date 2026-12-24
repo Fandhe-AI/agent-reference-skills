@@ -31,8 +31,8 @@ s3_client = boto3.client(
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/s3-examples.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/s3-examples.rst, tag 1.44.15; retrieved 2026-12-02)
-- Snippet taken from https://docs.aws.amazon.com/boto3/latest/guide/s3-example-privatelink.html (retrieved 2026-12-02): creating an S3 client with a custom `endpoint_url`, the parameter the note on this page describes.
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/s3-examples.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/s3-examples.rst, tag 1.45.7; retrieved 2026-12-24)
+- Snippet taken from https://docs.aws.amazon.com/boto3/latest/guide/s3-example-privatelink.html (retrieved 2026-12-24): creating an S3 client with a custom `endpoint_url`, the parameter the note on this page describes.
 - S3 here is Amazon S3; Cloudflare R2 is covered by cloudflare-storage, Google Cloud Storage by gcp-storage, Supabase Storage by supabase.
 
 <!-- markdownlint-disable-file MD037 -->

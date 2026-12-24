@@ -5,9 +5,9 @@ Functions for explicit HIP runtime initialization and querying driver/runtime ve
 ## Signature / Usage
 
 ```cpp
-hipInit(0);
-int driverVersion;
-hipDriverGetVersion(&driverVersion);
+hipError_t hipInit(unsigned int flags);
+hipError_t hipDriverGetVersion(int* driverVersion);
+hipError_t hipRuntimeGetVersion(int* runtimeVersion);
 ```
 
 ## Options / Props
@@ -29,6 +29,9 @@ hipDriverGetVersion(&driverVersion);
 ## Notes
 
 - All functions return `hipError_t`; check return codes rather than assuming success.
+- Most HIP APIs implicitly initialize the runtime, so calling `hipInit` is optional.
+- Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/reference/hip_runtime_api/modules/initialization_and_version.html
+- Source: https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/include/hip/hip_runtime_api.h
 
 ## Related
 

@@ -110,6 +110,11 @@ Message types referenced by the methods listed under `references/rest/contactcen
 - The response message for Operations.ListOperations.
 - Version: v1alpha1
 
+### `ListPhoneNumbersResponse`
+
+- Response message for ListPhoneNumbers.
+- Version: v1alpha1
+
 ### `Location`
 
 - A resource that represents a Google Cloud location.
@@ -129,6 +134,11 @@ Message types referenced by the methods listed under `references/rest/contactcen
 ### `OperationMetadata`
 
 - Represents the metadata of the long-running operation.
+- Version: v1alpha1
+
+### `PhoneNumber`
+
+- Message describing a phone number allocated to a ContactCenter tenant.
 - Version: v1alpha1
 
 ### `PlanningHorizon`
@@ -390,6 +400,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `operations` | `array<Operation>` | A list of operations that matches the specified filter in the request. |
 | `unreachable` | `array<string>` | Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. The REST query parameter is `returnPartialSuccess` on `operations.list`; per its description, it is not supported by default and returns `UNIMPLEMENTED` unless the service documents support for it. For example, when attempting to list all resources across all supported locations. This example is common `google.longrunning` text; whether this API accepts `-` in place of a location is not confirmed. |
 
+### `ListPhoneNumbersResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `nextPageToken` | string | Token identifying the next page of results. |
+| `phoneNumbers` | `array<PhoneNumber>` | The list of phone numbers allocated to the ContactCenter. |
+
 ### `Location` fields
 
 | Field | Type | Description |
@@ -422,6 +439,22 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `statusMessage` | string | Output only. Human-readable status of the operation, if any. |
 | `target` | string | Output only. Server-defined resource path for the target of the operation. |
 | `verb` | string | Output only. Name of the verb executed by the operation. |
+
+### `PhoneNumber` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `assignmentState` | string enum | Output only. Current assignment and lifecycle state. Values: `ASSIGNMENT_STATE_UNSPECIFIED`, `ASSIGNMENT_STATE_UNASSIGNED`, `ASSIGNMENT_STATE_ASSIGNED`, `ASSIGNMENT_STATE_COOLING_OFF`, `ASSIGNMENT_STATE_PORTING_IN`, `ASSIGNMENT_STATE_RELEASED`. |
+| `carrier` | string enum | Output only. Underlying carrier hosting the number. Values: `CARRIER_UNSPECIFIED`, `CARRIER_TWILIO`, `CARRIER_VONAGE`, `CARRIER_TELNYX`, `CARRIER_GTP`. |
+| `complianceState` | string enum | Output only. Regulatory compliance state. Values: `COMPLIANCE_STATE_UNSPECIFIED`, `COMPLIANCE_STATE_VERIFIED`, `COMPLIANCE_STATE_LEGACY_VERIFIED`, `COMPLIANCE_STATE_PENDING`, `COMPLIANCE_STATE_REJECTED`. |
+| `countryCode` | string | Output only. ISO 3166-1 alpha-2 country code (e.g., "US", "GB", "IT"). |
+| `createTime` | string (google-datetime) | Output only. Timestamp when the phone number was added to the tenant. |
+| `numberType` | string enum | Output only. Tariff and routing classification. Values: `NUMBER_TYPE_UNSPECIFIED`, `NUMBER_TYPE_LOCAL`, `NUMBER_TYPE_TOLL_FREE`, `NUMBER_TYPE_MOBILE`, `NUMBER_TYPE_NATIONAL`. |
+| `phoneNumber` | string | Output only. E.164 formatted phone number (e.g., "+16502530000"). |
+| `regulatoryBundleId` | string | Output only. Reference ID for the country-specific regulatory bundle, or "LEGACY_VERIFIED". |
+| `smsState` | string enum | Output only. SMS capability state. Values: `SMS_STATE_UNSPECIFIED`, `SMS_STATE_DISABLED`, `SMS_STATE_ENABLED`, `SMS_STATE_PENDING_REGISTRATION`. |
+| `updateTime` | string (google-datetime) | Output only. Timestamp when the phone number record was last modified. |
+| `voiceEnabled` | boolean | Output only. Whether voice capabilities are enabled for this phone number. |
 
 ### `PlanningHorizon` fields
 
@@ -553,7 +586,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1alpha1 of `contactcenteraiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/contactcenteraiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1alpha1 (revision 20260423) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/contactcenteraiplatform.v1alpha1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1alpha1 of `contactcenteraiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/contactcenteraiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1alpha1 (revision 20261104) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/contactcenteraiplatform.v1alpha1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Corrected from the Discovery document: the upstream tooling marker `LINT.IfChange` is removed from the start of the `Early` description; it is not part of the API contract.
 - Corrected from the Discovery document: the `ContactCenter.privateComponents` description reads "Output only. TODO((internal link)) Deprecate this field.", an internal tracking note whose link is replaced with the `(internal link)` placeholder. The field has no `deprecated` flag in the Discovery document, so a published deprecation is not confirmed.
 - Added to the Discovery description of `ListOperationsResponse.unreachable`: the REST name and conditions of `returnPartialSuccess`, from the `operations.list` parameter description.

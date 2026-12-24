@@ -61,6 +61,7 @@ To use the equivalent allow statement, allow the same actions with the condition
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls-proceed.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls-proceed.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The `"Resource": "*"` statement in the example is a Deny of `DisableValidation`, not a broad grant.
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
+- As of 2026-12-24, https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls-proceed.md returns 404 and https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls-proceed.html redirects (302) to the start page of the Hooks User Guide; the page is not listed in that guide's llms.txt, sitemap.xml or table of contents. No removal notice was found in those files or in the guide's doc-history.md. The content above is as retrieved on the date in the Source line.
 
 ## Related
 
@@ -71,12 +72,11 @@ To use the equivalent allow statement, allow the same actions with the condition
 - [Create Hooks using CloudFormation templates](./creating-hooks-with-cloudformation.md)
 - [Creating and managing CloudFormation Hooks](./creating-and-managing-hooks.md)
 - [CloudFormation Hooks concepts](./hooks-concepts.md)
-- [AWS-managed proactive controls](./proactive-controls-hooks.md)
+- [AWS Control Tower proactive controls as Hooks](./proactive-controls-hooks.md)
 - [Data protection and business continuity controls](./aws-managed-proactive-controls.md)
 - [View findings from controls](./aws-managed-proactive-controls-findings.md)
 - [Use controls with AI agents](./aws-managed-proactive-controls-ai-agents.md)
 - [Enable controls across an organization](./aws-managed-proactive-controls-organization.md)
-- [Security and compliance controls from the Control Catalog](./proactive-controls-control-catalog.md)
 - [Activate a proactive control-based Hook in your account](./proactive-controls-hooks-activate-hooks.md)
 - [Delete proactive control-based Hooks in your account](./proactive-controls-hooks-delete-hooks.md)
 - [Guard Hooks](./guard-hooks.md)

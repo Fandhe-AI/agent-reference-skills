@@ -8,6 +8,57 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `application-signals:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `application-signals` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Service-Application-Observability-for-AWS-GitHub-Action.html (lines 238-283 of its Markdown twin https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Service-Application-Observability-for-AWS-GitHub-Action.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "application-signals:ListServices",
+                "application-signals:GetService",
+                "application-signals:ListServiceOperations",
+                "application-signals:ListServiceLevelObjectives",
+                "application-signals:GetServiceLevelObjective",
+                "application-signals:ListAuditFindings",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:DescribeAlarmHistory",
+                "cloudwatch:ListMetrics",
+                "cloudwatch:GetMetricData",
+                "cloudwatch:GetMetricStatistics",
+                "logs:DescribeLogGroups",
+                "logs:DescribeQueryDefinitions",
+                "logs:ListLogAnomalyDetectors",
+                "logs:ListAnomalies",
+                "logs:StartQuery",
+                "logs:StopQuery",
+                "logs:GetQueryResults",
+                "logs:FilterLogEvents",
+                "xray:GetTraceSummaries",
+                "xray:GetTraceSegmentDestination",
+                "xray:BatchGetTraces",
+                "xray:ListRetrievedTraces",
+                "xray:StartTraceRetrieval",
+                "servicequotas:GetServiceQuota",
+                "synthetics:GetCanary",
+                "synthetics:GetCanaryRuns",
+                "s3:GetObject",
+                "s3:ListBucket",
+                "iam:GetRole",
+                "iam:ListAttachedRolePolicies",
+                "iam:GetPolicy",
+                "iam:GetPolicyVersion",
+                "bedrock:InvokeModel",
+                "bedrock:InvokeModelWithResponseStream"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -99,8 +150,8 @@ Use `application-signals:<Action>` in the `Action` element of an IAM policy. The
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-signals.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (3 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `application-signals:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-signals.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Service-Application-Observability-for-AWS-GitHub-Action.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Service-Application-Observability-for-AWS-GitHub-Action.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

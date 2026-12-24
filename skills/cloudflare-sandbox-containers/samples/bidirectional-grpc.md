@@ -529,7 +529,7 @@ goodbye from the container gRPC server
 
    A Worker tag is the immutable 32-character identifier that Cloudflare assigns to a Worker. It is different from the Worker name. Copy the Worker ID returned by the command. The Spectrum API uses this value as `origin_worker_id`.
 
-4. [Create a Spectrum application with the Worker as its origin](https://developers.cloudflare.com/spectrum/how-to/route-tcp-traffic-to-a-worker/) and use:
+4. [Create a Spectrum application with the Worker as its origin](https://developers.cloudflare.com/spectrum/how-to/route-traffic-to-a-worker/) and use:
    - Your public hostname, such as `grpc.example.com`, for `dns.name`.
    - The deployed Worker's tag for `origin_worker_id`.
    - `tcp/50051` for `protocol`.
@@ -551,9 +551,9 @@ The gRPC client establishes TLS directly with the container, which negotiates HT
 
 - Inbound TCP connections to Workers are in public beta. This example needs a domain on Cloudflare on a Pro or Business plan (or Spectrum Enterprise) and a Secrets Store in the same account; it creates remote secrets and a Spectrum application in your account.
 - The example's commands run on your machine against your Cloudflare account; the container server and client run in the container image or locally. Replace placeholders such as `<SECRETS_STORE_ID>` and `grpc.example.com`, keep `certs/` out of the image and the repository, and use a CA-issued certificate for production (the short-lived self-signed certificate is for testing only).
-- Adapted from the official docs: the page uploads the certificate and key with `cf secrets-store secrets create ... --body "$(cat ...)"`, which places the TLS private key in the process arguments. `cf` 1.0.0 only accepts `--body` as an inline JSON string (no stdin or file form, checked with `--help` and `--dry-run`), so the upload uses `wrangler secrets-store secret create ... --remote` with the value on standard input instead.
+- Adapted from the official docs: the page uploads the certificate and key with `cf secrets-store secrets create ... --body "$(cat ...)"`, which places the TLS private key in the process arguments. `cf` 1.4.0 only accepts `--body` as an inline JSON string (no stdin or file form, checked with `--help` and `--dry-run`), so the upload uses `wrangler secrets-store secret create ... --remote` with the value on standard input instead.
 - A running container retains its startup environment: after rotating the Secrets Store secrets, restart existing containers so the Durable Object reads the new values.
-- Source: https://developers.cloudflare.com/containers/examples/bidirectional-grpc/ (cloudflare-docs production `9849621`, fetched 2026-12-10).
+- Source: https://developers.cloudflare.com/containers/examples/bidirectional-grpc/ (cloudflare-docs production `71961e3c3`, fetched 2026-12-24).
 
 ## Related
 

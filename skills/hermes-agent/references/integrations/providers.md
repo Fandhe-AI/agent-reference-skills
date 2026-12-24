@@ -44,8 +44,8 @@ Inside a chat session, `/model` only switches among already-configured providers
 | MiniMax (`minimax`, `minimax-cn`, `minimax-oauth`) | `MINIMAX_API_KEY` / `MINIMAX_CN_API_KEY` / browser OAuth |
 | xAI (`xai`, `xai-oauth`) | `XAI_API_KEY` / browser OAuth (SuperGrok / Premium+) |
 | Qwen Cloud (`alibaba`, `alibaba-cn`) | `DASHSCOPE_API_KEY` |
-| Alibaba Coding Plan (`alibaba-coding-plan`, `alibaba-coding-plan-cn`) | `ALIBABA_CODING_PLAN_API_KEY` (falls back to `DASHSCOPE_API_KEY`) |
-| Alibaba Token Plan (`alibaba-token-plan`, `alibaba-token-plan-cn`) | `ALIBABA_TOKEN_PLAN_API_KEY` |
+| Alibaba Coding Plan (`alibaba-coding-plan`, `alibaba-coding-plan-cn`) | `ALIBABA_CODING_PLAN_API_KEY` (falls back to `DASHSCOPE_API_KEY`); the `-cn` provider uses `ALIBABA_CODING_PLAN_CN_API_KEY` first, then the shared keys |
+| Alibaba Token Plan (`alibaba-token-plan`, `alibaba-token-plan-cn`) | `ALIBABA_TOKEN_PLAN_API_KEY`; the `-cn` provider uses `ALIBABA_TOKEN_PLAN_CN_API_KEY` first, then the shared key |
 | Kilo Code (`kilocode`) | `KILOCODE_API_KEY` |
 | Xiaomi MiMo (`xiaomi`) | `XIAOMI_API_KEY` |
 | Tencent (`tencent-tokenhub`, `tencent-tokenplan`) | `TOKENHUB_API_KEY` / `TOKENPLAN_API_KEY` |
@@ -53,7 +53,7 @@ Inside a chat session, `/model` only switches among already-configured providers
 | CommandCode (`commandcode`, `commandcode-anthropic`) | `COMMANDCODE_API_KEY` |
 | DeepSeek (`deepseek`) | `DEEPSEEK_API_KEY` |
 | Hugging Face (`huggingface`, alias `hf`) | `HF_TOKEN` |
-| Google (Google AI Ultra plan or Gemini API key) (`gemini`) | `hermes model` -> `Sign in with Google (AI Ultra)` for a Google AI Ultra plan, or `GOOGLE_API_KEY` / `GEMINI_API_KEY` in `~/.hermes/.env` for a Gemini API key |
+| Google (Google AI Ultra plan or Gemini API key) (`gemini`, `google-ai-ultra`) | `hermes model` -> `Sign in with Google (AI Ultra)` for a Google AI Ultra plan, or `GOOGLE_API_KEY` / `GEMINI_API_KEY` in `~/.hermes/.env` for a Gemini API key |
 | Google Vertex AI (`vertex`) | `hermes model`; OAuth2 via service-account JSON (`VERTEX_CREDENTIALS_PATH`) or ADC |
 | OpenAI API direct (`openai-api`) | `OPENAI_API_KEY`, optional `OPENAI_BASE_URL` |
 | Azure AI Foundry (`azure-foundry`) | `hermes model` |
@@ -61,7 +61,7 @@ Inside a chat session, `/model` only switches among already-configured providers
 | NVIDIA Build (`nvidia`) | `NVIDIA_API_KEY` |
 | Ollama Cloud (`ollama-cloud`) | `OLLAMA_API_KEY` |
 | Qwen OAuth (`qwen-oauth`) | Discontinued: Qwen ended the free tier on 2026-04-15; use Alibaba Cloud (Token Plan), Alibaba Cloud (Coding Plan) or Qwen Cloud instead |
-| StepFun (`stepfun`) | `STEPFUN_API_KEY` |
+| StepFun (`stepfun`) | `STEPFUN_API_KEY`; uses the StepFun Step Plan API by default (`https://api.stepfun.ai/step_plan/v1`), set `STEPFUN_BASE_URL` only for a different StepFun endpoint |
 | LM Studio (`lmstudio`) | `hermes model`, optional `LM_API_KEY` |
 | Custom endpoint (`custom`) | `hermes model`, "Custom endpoint"; saved in `config.yaml` |
 
@@ -187,7 +187,7 @@ Hermes requires at least 64,000 tokens of context for agent use; smaller windows
 - Codex: device code by default; `hermes auth add openai-codex --browser` or `auth.codex_login_flow: browser` uses PKCE on fixed `localhost:1455` (needs `ssh -N -L 1455:127.0.0.1:1455 user@host` over SSH). `auth.adopt_external_logins` controls automatic adoption of Codex CLI / Claude Code logins.
 - Nous Portal requests carry a `client=hermes-client-v<version>` tag and prefer scoped `inference:invoke` JWTs.
 - Auxiliary tasks (vision, compression, MoA) default to the main chat model (`auxiliary.*.provider: "auto"`).
-- xAI: Responses API (`codex_responses` transport); `x-grok-conv-id` header enables prompt caching automatically for `x.ai` base URLs. xAI retired `grok-4-0709`, `grok-4-fast-reasoning`, `grok-4-fast-non-reasoning`, `grok-4-1-fast-reasoning`, `grok-4-1-fast-non-reasoning`, `grok-code-fast-1`, `grok-3` (replaced by `grok-4.3`) and `grok-imagine-image-pro` (replaced by `grok-imagine-image-quality`) on 2026-05-15; `grok-4.6` and `grok-4.3` are not affected; `hermes migrate xai` (dry run) and `hermes migrate xai --apply` rewrite config.
+- xAI: Responses API (`codex_responses` transport); `x-grok-conv-id` header enables prompt caching automatically for `x.ai` base URLs. xAI retired `grok-4-0709`, `grok-4-fast-reasoning`, `grok-4-fast-non-reasoning`, `grok-4-1-fast-reasoning`, `grok-4-1-fast-non-reasoning`, `grok-code-fast-1`, `grok-3` (all replaced by `grok-4.3`) and `grok-imagine-image-pro` (replaced by `grok-imagine-image-quality`) on 2026-05-15; `grok-4.6` and `grok-4.3` are not affected; `hermes migrate xai` (dry run) and `hermes migrate xai --apply` rewrite config.
 - `LLM_MODEL` in `.env` is removed; `config.yaml` is the single source of truth. `OPENAI_BASE_URL` is honored only for `openai-api`.
 - Legacy `custom_providers:` list still works and auto-migrates to `providers:` (config v12; `model` becomes `default_model`, `api_mode` becomes `transport`).
 - Output-token caps (`model.max_tokens`, `HERMES_MAX_TOKENS`, `max_output_tokens` overrides) are no longer read; Hermes stops repetition loops after about 130,000 characters.
@@ -203,7 +203,7 @@ Hermes requires at least 64,000 tokens of context for agent use; smaller windows
 - Google AI Ultra plan: Ultra subscribers sign in through `hermes model` -> Google (Google AI Ultra plan or Gemini API key) -> Sign in with Google (AI Ultra); this uses a separate monthly bonus allowance pooled across the supported Gemini release models (cached input tokens discounted, rolling monthly reset), runs under the Gemini API Unpaid Services Terms (no Zero Data Retention), sign-in grants expire every 7 days, non-Ultra plans such as Google AI Pro are not eligible, and reaching the monthly allowance pauses all supported Gemini models together (wait for reset or switch to a Gemini API key). Use a Gemini API key on a billing-enabled project for Paid Services data governance. See the Hermes Agent with Gemini guide.
 - Qwen OAuth is discontinued: `qwen-oauth` reads the token file the old Qwen CLI login wrote (`~/.qwen/oauth_creds.json`) and keeps working only while an existing token is still accepted (Hermes refreshes it in place but cannot create a new login). Qwen Plus subscription logins (`~/.qwen/subscription_credentials.json`) are not supported yet. Use `alibaba-token-plan`, `alibaba-coding-plan` or `alibaba` (Qwen Cloud, `DASHSCOPE_API_KEY`).
 - NVIDIA NIM: if a local NIM model is not in the models.dev catalog and supports vision, set `model.supports_vision: true`; Nemotron model issues go to the NVIDIA Nemotron developer forum.
-- Source: https://hermesagent.com/docs/integrations/providers (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+- Source: https://hermesagent.com/docs/integrations/providers (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ### Migration (v0.22 -> v0.23)
 
@@ -216,6 +216,10 @@ Hermes requires at least 64,000 tokens of context for agent use; smaller windows
 - Built-in keys and same-named entries: earlier releases sent the built-in's env key (for example `DEEPSEEK_API_KEY`) to a key-less `providers.deepseek` entry on any address; now that key stays on the built-in's own host. If such an entry now gets `401`, add `key_env: DEEPSEEK_API_KEY` (your provider's variable) to the entry; Hermes logs one warning per entry naming the remedy. Pooled keys added before addresses were recorded belong to the built-in's own address; to use one on the entry's host, re-add it with `hermes auth add custom:<name>` while the entry is configured (a bare `hermes auth add <name>` targets the built-in provider's pool; see credential-pools.md).
 - Google: consumer Gemini plans had no sign-in path in v0.23; Google AI Ultra sign-in is new.
 - Qwen OAuth free tier discontinued (see above).
+
+### v1.0.8 additions
+
+- Google Gemini (`gemini`, aliases `google`, `google-gemini`, `google-ai-studio`; and `google-ai-ultra`) is provided by the official `google` plugin. New installs get it by default and existing Gemini users are migrated automatically; if it is missing, run `hermes plugins install google`.
 
 ## Related
 

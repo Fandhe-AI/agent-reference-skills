@@ -63,6 +63,7 @@ SYNOPSIS
         [--maintenance-window-day=MAINTENANCE_WINDOW_DAY]
         [--maintenance-window-hour=MAINTENANCE_WINDOW_HOUR]
         [--master-instance-name=MASTER_INSTANCE_NAME] [--memory=MEMORY]
+        [--[no-]msdtc-enabled] [--msdtc-rpc-auth-mode=MSDTC_RPC_AUTH_MODE]
         [--network=NETWORK] [--node-count=NODE_COUNT]
         [--password-policy-complexity=PASSWORD_POLICY_COMPLEXITY]
         [--[no-]password-policy-disallow-username-substring]
@@ -498,6 +499,31 @@ FLAGS
         Enterprise Plus edition. These flags should not be used when creating
         an Enterprise Plus edition, as the machine configuration is determined
         by the --tier flag instead.
+
+     --[no-]msdtc-enabled
+        Enable/Disable Microsoft Distributed Transaction Coordinator (MSDTC)
+        for SQL Server instances. MSDTC is only supported on Private Services
+        Access (PSA) instances and opens TCP ports 135 and 51999 in the VPC.
+        Enabling or disabling MSDTC restarts SQL Server. Use --msdtc-enabled to
+        enable and --no-msdtc-enabled to disable.
+
+     --msdtc-rpc-auth-mode=MSDTC_RPC_AUTH_MODE
+        RPC authentication mode for Microsoft Distributed Transaction
+        Coordinator (MSDTC) for SQL Server instances. MSDTC_RPC_AUTH_MODE must
+        be one of:
+
+         allow-only-secure-rpc-calls
+            Allow only secure RPC calls. Both the caller and the receiver
+            authenticate each other. Requires Active Directory.
+         fallback-to-unsecure-rpc-if-necessary
+            Allow unsecure RPC calls if mutual authentication fails. Requires
+            Active Directory.
+         turn-off-rpc-security
+            Turn off RPC authentication. MSDTC accepts RPC calls without
+            verifying the identity of the caller, so any client that can reach
+            the instance can send MSDTC RPC calls to it. Use this mode only on
+            a trusted network, and use VPC firewall rules to limit which
+            clients can reach TCP ports 135 and 51999 on the instance.
 
      --network=NETWORK
         Network in the current project that the instance will be part of. To
@@ -1166,6 +1192,8 @@ SYNOPSIS
 | `gcloud sql instances create` | `--maintenance-window-hour=MAINTENANCE_WINDOW_HOUR` | FLAGS | Hour of day for maintenance window, in UTC time zone. |
 | `gcloud sql instances create` | `--master-instance-name=MASTER_INSTANCE_NAME` | FLAGS | Name of the instance which will act as master in the replication setup. |
 | `gcloud sql instances create` | `--memory=MEMORY` | FLAGS | Whole number value indicating how much memory is desired in the machine. |
+| `gcloud sql instances create` | `--[no-]msdtc-enabled` | FLAGS | Enable/Disable Microsoft Distributed Transaction Coordinator (MSDTC) for SQL Server instances. |
+| `gcloud sql instances create` | `--msdtc-rpc-auth-mode=MSDTC_RPC_AUTH_MODE` | FLAGS | RPC authentication mode for Microsoft Distributed Transaction Coordinator (MSDTC) for SQL Server instances. |
 | `gcloud sql instances create` | `--network=NETWORK` | FLAGS | Network in the current project that the instance will be part of. |
 | `gcloud sql instances create` | `--node-count=NODE_COUNT` | FLAGS | The number of nodes in the pool. |
 | `gcloud sql instances create` | `--password-policy-complexity=PASSWORD_POLICY_COMPLEXITY` | FLAGS | The complexity of the password. |
@@ -1220,11 +1248,11 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs: the value examples in the `--network` flag descriptions name a fixed project (such as `fake-project`) and fixed numeric IDs in full resource names; this page writes the placeholders `PROJECT_ID` there (Adapted). Replace them with your values.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud sql instances create --gce-zone`: "Flag --gce-zone is deprecated and will be removed by release 255.0.0. Use --zone instead."; the removal release named in the help is older than 593.0.0, but it is still in the 593.0.0 help.
-- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud sql instances create --gce-zone`: "Flag --gce-zone is deprecated and will be removed by release 255.0.0. Use --zone instead."; the removal release named in the help is older than 593.0.0, but it is still in the 596.0.1 help.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/sql/instances/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

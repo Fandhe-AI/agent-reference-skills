@@ -5,11 +5,11 @@
 | AI Gateway Overview | Features and endpoint pattern of AI Gateway | [overview.md](./overview.md) |
 | Getting started | First request, account ID and token, provider auth options | [get-started.md](./get-started.md) |
 | Header Glossary | All `cf-aig-*` request and response headers | [header-glossary.md](./header-glossary.md) |
-| Authenticated Gateway | Require a Cloudflare token per request; `cf-aig-authorization` | [configuration-authentication.md](./configuration-authentication.md) |
+| Authenticated Gateway | Require a Cloudflare token per request; `cf-aig-authorization`; gateway-scoped tokens | [configuration-authentication.md](./configuration-authentication.md) |
 | BYOK (Store Keys) | Store provider keys in Secrets Store; key aliases | [configuration-bring-your-own-keys.md](./configuration-bring-your-own-keys.md) |
 | Cloudflare Access | Identity-aware access to a gateway on a custom domain | [configuration-cloudflare-access.md](./configuration-cloudflare-access.md) |
 | Custom costs | Override model costs per request | [configuration-custom-costs.md](./configuration-custom-costs.md) |
-| Custom domains | Use your own hostname for the gateway | [configuration-custom-domains.md](./configuration-custom-domains.md) |
+| Custom domains | Use your own hostname for REST API, provider-native, and compat requests | [configuration-custom-domains.md](./configuration-custom-domains.md) |
 | Custom Providers | Register unsupported HTTPS providers | [configuration-custom-providers.md](./configuration-custom-providers.md) |
 | Fallbacks | Fallback sequence on the Universal endpoint | [configuration-fallbacks.md](./configuration-fallbacks.md) |
 | Manage gateways | Create, edit, delete gateways; default gateway; retries | [configuration-manage-gateway.md](./configuration-manage-gateway.md) |
@@ -23,7 +23,7 @@
 | Model aliases | `custom/<name>` model pools with default-order or smart routing | [features-model-aliases.md](./features-model-aliases.md) |
 | Guardrails | Harmful-content checks with Llama Guard | [features-guardrails.md](./features-guardrails.md) |
 | Multi-provider routing | Route a model to any provider that serves it; provider order headers | [features-multi-provider-routing.md](./features-multi-provider-routing.md) |
-| Policies | Identity-based spend caps and model access (Beta, replaces spend limits) | [features-policies.md](./features-policies.md) |
+| Policies | Identity-based spend caps, spend alerts, and model access (Beta, replaces spend limits) | [features-policies.md](./features-policies.md) |
 | Prompt caching | Provider prompt-prefix caching, `prompt_cache_options` | [features-prompt-caching.md](./features-prompt-caching.md) |
 | Machine Payments (x402) | Pay for inference from a stablecoin wallet | [features-machine-payments.md](./features-machine-payments.md) |
 | Rate limiting | Fixed or sliding request limits | [features-rate-limiting.md](./features-rate-limiting.md) |
@@ -40,7 +40,7 @@
 | User Insights | Per-identity spend and anomaly detection | [observability-user-insights.md](./observability-user-insights.md) |
 | Audit logs | Gateway configuration change records | [reference-audit-logs.md](./reference-audit-logs.md) |
 | Limits | Gateway, log, Logpush, and DLP limits | [reference-limits.md](./reference-limits.md) |
-| Pricing | Pricing for logs, DLP, Guardrails, Unified Billing | [reference-pricing.md](./reference-pricing.md) |
+| Pricing | Pricing for logs, DLP, Guardrails, Unified Billing, and Enterprise plans | [reference-pricing.md](./reference-pricing.md) |
 | Troubleshooting | Auth, credential, caching, and failure issues | [reference-troubleshooting.md](./reference-troubleshooting.md) |
 | Unified API (OpenAI compat) | `/compat/chat/completions` endpoint | [usage-chat-completion.md](./usage-chat-completion.md) |
 | REST API | `/ai/run`, `/ai/v1/chat/completions`, `/responses`, `/messages` | [usage-rest-api.md](./usage-rest-api.md) |

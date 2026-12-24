@@ -1,28 +1,28 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
-# Amazon Relational Database Service data types (rds) (part 3/3)
+# Amazon Relational Database Service data types (rds) (part 3/4)
 
 ## Signature / Usage
 
 Structures, unions, enums and errors referenced by the operations of `rds`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json#L35803-L35816 (shape `Timezone`, lines 35803-35816 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json#L11290-L11303 (shape `DBClusterGroupMember`, lines 11290-11303 of the model file, verbatim):
 
 ```json
-    "com.amazonaws.rds#Timezone": {
+    "com.amazonaws.rds#DBClusterGroupMember": {
       "type": "structure",
       "members": {
-        "TimezoneName": {
+        "DBClusterArn": {
           "target": "com.amazonaws.rds#String",
           "traits": {
-            "smithy.api#documentation": "<p>The name of the time zone.</p>"
+            "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) for the DB cluster.</p>"
           }
         }
       },
       "traits": {
-        "smithy.api#documentation": "<p>A time zone associated with a <code>DBInstance</code> or a <code>DBSnapshot</code>. This data type is an element in the response to the <code>DescribeDBInstances</code>, the <code>DescribeDBSnapshots</code>, and the <code>DescribeDBEngineVersions</code> actions.</p>"
+        "smithy.api#documentation": "<p>Contains the details of a DB cluster that is a member of a DB cluster group.</p>"
       }
     },
 ```
@@ -47,6 +47,56 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `CreateTime` | timestamp | no |  | The time when the blue/green deployment was created, in Universal Coordinated Time (UTC). |
 | `DeleteTime` | timestamp | no |  | The time when the blue/green deployment was deleted, in Universal Coordinated Time (UTC). |
 | `TagList` | list<[Tag](shapes-3.md#tag)> | no |  |  |
+
+### BranchAlreadyExistsFault
+
+- Kind: structure (error, client, HTTP 400)
+- The DB cluster already has a branch with the specified name.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### BranchNotFoundFault
+
+- Kind: structure (error, client, HTTP 404)
+- The specified branch doesn't exist.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### BranchQuotaExceededFault
+
+- Kind: structure (error, client, HTTP 400)
+- You can't create the branch because the quota for branches of the DB cluster, or for branches of the account, has been reached.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### BranchScalingConfiguration
+
+- Kind: structure
+- Specifies the capacity settings of a branch: its maximum capacity in Aurora capacity units (ACUs), and how long it can be idle before it pauses. The minimum capacity of a branch is always 0 ACUs.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `MaxCapacity` | double | no |  | The maximum capacity of the branch, in Aurora capacity units (ACUs).<br>Default: 16<br>The following constraints apply to this parameter:<br>- Must be a value from 1 to 64, in steps of 0.5.<br>- For a free plan account, must be a value from 1 to 4. The default is 4. |
+| `SecondsUntilAutoPause` | integer | no |  | The number of seconds the branch can be idle before it pauses.<br>Default: 300 (5 minutes)<br>Constraints: Must be a value from 300 (5 minutes) to 86400 (24 hours). |
+
+### BranchStatus
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `creating` |  |
+| `available` |  |
+| `deleting` |  |
+| `failed` |  |
+| `insufficient-capacity` |  |
+| `incompatible-network` |  |
 
 ### DBCapacityReservation
 
@@ -108,7 +158,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `VpcSecurityGroups` | list<[VpcSecurityGroupMembership](shapes-3.md#vpcsecuritygroupmembership)> | no |  | The list of VPC security groups that the DB cluster belongs to. |
 | `HostedZoneId` | string | no |  | The ID that Amazon Route 53 assigns when you create a hosted zone. |
 | `StorageEncrypted` | boolean | no |  | Specifies whether the DB cluster is encrypted with an Amazon Web Services managed key or a customer managed key.<br>If the DB cluster is encrypted with an Amazon Web Services owned key, this value is `false` and `StorageEncryptionType` is `sse-rds`. In that case, the data at rest is still encrypted. To determine how the data at rest is protected, use `StorageEncryptionType`. |
-| `StorageEncryptionType` | [StorageEncryptionType](shapes-2.md#storageencryptiontype) | no |  | The type of encryption used to protect data at rest in the DB cluster. Possible values:<br>- `none` - The DB cluster is not encrypted.<br>- `sse-rds` - The DB cluster is encrypted using an Amazon Web Services owned KMS key.<br>- `sse-kms` - The DB cluster is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key. |
+| `StorageEncryptionType` | [StorageEncryptionType](shapes-3.md#storageencryptiontype) | no |  | The type of encryption used to protect data at rest in the DB cluster. Possible values:<br>- `none` - The DB cluster is not encrypted.<br>- `sse-rds` - The DB cluster is encrypted using an Amazon Web Services owned KMS key.<br>- `sse-kms` - The DB cluster is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key. |
 | `KmsKeyId` | string | no |  | If `StorageEncrypted` is enabled, the Amazon Web Services KMS key identifier for the encrypted DB cluster.<br>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. |
 | `DbClusterResourceId` | string | no |  | The Amazon Web Services Region-unique, immutable identifier for the DB cluster. This identifier is found in Amazon Web Services CloudTrail log entries whenever the KMS key for the DB cluster is accessed. |
 | `DBClusterArn` | string | no |  | The Amazon Resource Name (ARN) for the DB cluster. |
@@ -165,6 +215,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `EngineLifecycleSupport` | string | no |  | The lifecycle type for the DB cluster.<br>For more information, see CreateDBCluster. |
 | `VPCNetworkingEnabled` | boolean | no |  | Indicates whether the DB cluster uses VPC-based networking. The value is `false` only for an Aurora PostgreSQL DB cluster without VPC networking.<br>Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters |
 | `InternetAccessGatewayEnabled` | boolean | no |  | Indicates whether the DB cluster has internet-based connectivity enabled through an internet access gateway.<br>Valid for Cluster Type: Aurora PostgreSQL DB clusters only |
+| `DBClusterGroupIdentifier` | string | no | length 1..63; pattern `^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$` | The identifier of the DB cluster group that the DB cluster belongs to.<br>This value is returned only for a DB cluster that belongs to a DB cluster group. |
+| `DBClusterGroupUpgradeWave` | integer | no |  | The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.<br>This value is returned only for a DB cluster that belongs to a DB cluster group. |
+| `CustomDataGroupPresent` | boolean | no |  | Specifies whether the DB cluster contains data groups that you created. |
+| `DataGroupDomainIdentifier` | string | no | length 26..26; pattern `^dg-domain-[a-f0-9]{16}$` | The identifier of the data group domain of the DB cluster. You can move data groups only between DB clusters in the same data group domain. |
 
 ### DBClusterAutomatedBackup
 
@@ -186,7 +240,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `IAMDatabaseAuthenticationEnabled` | boolean | no |  | Indicates whether mapping of Amazon Web Services Identity and Access Management (IAM) accounts to database accounts is enabled. |
 | `ClusterCreateTime` | timestamp | no |  | The time when the DB cluster was created, in Universal Coordinated Time (UTC). |
 | `StorageEncrypted` | boolean | no |  | Indicates whether the source DB cluster is encrypted. |
-| `StorageEncryptionType` | [StorageEncryptionType](shapes-2.md#storageencryptiontype) | no |  | The type of encryption used to protect data at rest in the automated backup. Possible values:<br>- `none` - The automated backup is not encrypted.<br>- `sse-rds` - The automated backup is encrypted using an Amazon Web Services owned KMS key.<br>- `sse-kms` - The automated backup is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key. |
+| `StorageEncryptionType` | [StorageEncryptionType](shapes-3.md#storageencryptiontype) | no |  | The type of encryption used to protect data at rest in the automated backup. Possible values:<br>- `none` - The automated backup is not encrypted.<br>- `sse-rds` - The automated backup is encrypted using an Amazon Web Services owned KMS key.<br>- `sse-kms` - The automated backup is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key. |
 | `AllocatedStorage` | integer | no |  | For all database engines except Amazon Aurora, `AllocatedStorage` specifies the allocated storage size in gibibytes (GiB). For Aurora, `AllocatedStorage` always returns 1, because Aurora DB cluster storage size isn't fixed, but instead automatically adjusts as needed. |
 | `EngineVersion` | string | no |  | The version of the database engine for the automated backup. |
 | `DBClusterArn` | string | no |  | The Amazon Resource Name (ARN) for the source DB cluster. |
@@ -201,6 +255,151 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `StorageThroughput` | integer | no |  | The storage throughput for the automated backup. The throughput is automatically set based on the IOPS that you provision, and is not configurable.<br>This setting is only for non-Aurora Multi-AZ DB clusters. |
 | `AwsBackupRecoveryPointArn` | string | no |  | The Amazon Resource Name (ARN) of the recovery point in Amazon Web Services Backup. |
 | `TagList` | list<[Tag](shapes-3.md#tag)> | no |  |  |
+| `CustomDataGroupPresent` | boolean | no |  | Specifies whether the automated backup contains data groups that you created. |
+
+### DBClusterGroupAlreadyExistsFault
+
+- Kind: structure (error, client, HTTP 400)
+- The specified DB cluster group identifier is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different identifier.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### DBClusterGroupAutomatedBackupNotFoundFault
+
+- Kind: structure (error, client, HTTP 404)
+- The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### DBClusterGroupAutomatedBackupStatus
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `active` |  |
+| `retained` |  |
+| `deleting` |  |
+| `creating` |  |
+
+### DBClusterGroupEngine
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `aurora-postgresql` |  |
+| `aurora-mysql` |  |
+
+### DBClusterGroupMember
+
+- Kind: structure
+- Contains the details of a DB cluster that is a member of a DB cluster group.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `DBClusterArn` | string | no |  | The Amazon Resource Name (ARN) for the DB cluster. |
+
+### DBClusterGroupMemberQuotaExceededFault
+
+- Kind: structure (error, client, HTTP 400)
+- The DB cluster group already has the maximum number of member DB clusters.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### DBClusterGroupNotFoundFault
+
+- Kind: structure (error, client, HTTP 404)
+- The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### DBClusterGroupPendingModifiedValues
+
+- Kind: structure
+- Contains changes to a DB cluster group that are pending.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `EngineVersion` | string | no |  | The engine version that the member DB clusters of the DB cluster group will be upgraded to. |
+
+### DBClusterGroupQuotaExceededFault
+
+- Kind: structure (error, client, HTTP 400)
+- The request would result in you exceeding the allowed number of DB cluster groups. Delete DB cluster groups that you no longer need, or request a quota increase.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### DBClusterGroupSnapshotAlreadyExistsFault
+
+- Kind: structure (error, client, HTTP 400)
+- A DB cluster group snapshot with the specified identifier already exists.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### DBClusterGroupSnapshotNotFoundFault
+
+- Kind: structure (error, client, HTTP 404)
+- The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### DBClusterGroupSnapshotQuotaExceededFault
+
+- Kind: structure (error, client, HTTP 400)
+- The request would result in you exceeding the allowed number of DB cluster group snapshots. Delete DB cluster group snapshots that you no longer need, or request a quota increase.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### DBClusterGroupSnapshotStatus
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `available` |  |
+| `creating` |  |
+| `deleting` |  |
+| `failed` |  |
+
+### DBClusterGroupSnapshotType
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `manual` |  |
+| `automated` |  |
+| `awsbackup` |  |
+
+### DBClusterGroupStatus
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `creating` |  |
+| `available` |  |
+| `deleting` |  |
+| `modifying` |  |
+| `incompatible-restore` |  |
+| `upgrading` |  |
 
 ### DBClusterSnapshot
 
@@ -216,7 +415,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Engine` | string | no |  | The name of the database engine for this DB cluster snapshot. |
 | `EngineMode` | string | no |  | The engine mode of the database engine for this DB cluster snapshot. |
 | `AllocatedStorage` | integer | no |  | The allocated storage size of the DB cluster snapshot in gibibytes (GiB). |
-| `Status` | string | no |  | The status of this DB cluster snapshot. Valid statuses are the following:<br>- `available`<br>- `copying`<br>- `creating` |
+| `Status` | string | no |  | The status of this DB cluster snapshot. Valid statuses are the following:<br>- `available`<br>- `copying`<br>- `creating`<br>- `deleted`<br>- `failed` |
 | `Port` | integer | no |  | The port that the DB cluster was listening on at the time of the snapshot. |
 | `VpcId` | string | no |  | The VPC ID associated with the DB cluster snapshot. |
 | `ClusterCreateTime` | timestamp | no |  | The time when the DB cluster was created, in Universal Coordinated Time (UTC). |
@@ -226,7 +425,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `SnapshotType` | string | no |  | The type of the DB cluster snapshot. |
 | `PercentProgress` | integer | no |  | The percentage of the estimated data that has been transferred. |
 | `StorageEncrypted` | boolean | no |  | Specifies whether the DB cluster snapshot is encrypted with an Amazon Web Services managed key or a customer managed key.<br>If the DB cluster snapshot is encrypted with an Amazon Web Services owned key, this value is `false` and `StorageEncryptionType` is `sse-rds`. In that case, the data at rest is still encrypted. To determine how the data at rest is protected, use `StorageEncryptionType`. |
-| `StorageEncryptionType` | [StorageEncryptionType](shapes-2.md#storageencryptiontype) | no |  | The type of encryption used to protect data at rest in the DB cluster snapshot. Possible values:<br>- `none` - The DB cluster snapshot is not encrypted.<br>- `sse-rds` - The DB cluster snapshot is encrypted using an Amazon Web Services owned KMS key.<br>- `sse-kms` - The DB cluster snapshot is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key. |
+| `StorageEncryptionType` | [StorageEncryptionType](shapes-3.md#storageencryptiontype) | no |  | The type of encryption used to protect data at rest in the DB cluster snapshot. Possible values:<br>- `none` - The DB cluster snapshot is not encrypted.<br>- `sse-rds` - The DB cluster snapshot is encrypted using an Amazon Web Services owned KMS key.<br>- `sse-kms` - The DB cluster snapshot is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key. |
 | `BackupRetentionPeriod` | integer | no |  | The number of days for which automatic DB snapshots are retained. |
 | `PreferredBackupWindow` | string | no |  | The daily time range during which automated backups are created if automated backups are enabled, as determined by the `BackupRetentionPeriod`. |
 | `KmsKeyId` | string | no |  | If `StorageEncrypted` is true, the Amazon Web Services KMS key identifier for the encrypted DB cluster snapshot.<br>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. |
@@ -238,6 +437,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `StorageThroughput` | integer | no |  | The storage throughput for the DB cluster snapshot. The throughput is automatically set based on the IOPS that you provision, and is not configurable.<br>This setting is only for non-Aurora Multi-AZ DB clusters. |
 | `DbClusterResourceId` | string | no |  | The resource ID of the DB cluster that this DB cluster snapshot was created from. |
 | `DBSystemId` | string | no |  | Reserved for future use. |
+| `CustomDataGroupPresent` | boolean | no |  | Specifies whether the DB cluster snapshot contains data groups that you created. |
+
+### DBClusterSnapshotDataGroupNotFoundFault
+
+- Kind: structure (error, client, HTTP 404)
+- Amazon RDS couldn't find the specified data group in the DB cluster snapshot.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
 
 ### DBEngineVersion
 
@@ -282,7 +491,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `SupportedCACertificateIdentifiers` | list<string> | no |  | A list of the supported CA certificate identifiers.<br>For more information, see [Using SSL/TLS to encrypt a connection to a DB instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html) in the Amazon RDS User Guide and [Using SSL/TLS to encrypt a connection to a DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html) in the Amazon Aurora User Guide. |
 | `SupportsLocalWriteForwarding` | boolean | no |  | Indicates whether the DB engine version supports forwarding write operations from reader DB instances to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.<br>Valid for: Aurora DB clusters only |
 | `SupportsIntegrations` | boolean | no |  | Indicates whether the DB engine version supports zero-ETL integrations with Amazon Redshift. |
+| `SupportsDataGroups` | boolean | no |  | Specifies whether the DB engine version supports data groups. |
 | `ServerlessV2FeaturesSupport` | [ServerlessV2FeaturesSupport](shapes-2.md#serverlessv2featuressupport) | no |  | Specifies any Aurora Serverless v2 properties or limits that differ between Aurora engine versions. You can test the values of this attribute when deciding which Aurora version to use in a new or upgraded DB cluster. You can also retrieve the version of an existing DB cluster and check whether that version supports certain Aurora Serverless v2 features before you attempt to use those features. |
+| `SupportsDBClusterGroup` | boolean | no |  | Indicates whether you can add DB clusters that run this DB engine version to a DB cluster group. |
 
 ### DBInstance
 
@@ -329,7 +540,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `PubliclyAccessible` | boolean | no |  | Indicates whether the DB instance is publicly accessible.<br>When the DB instance is publicly accessible and you connect from outside of the DB instance's virtual private cloud (VPC), its Domain Name System (DNS) endpoint resolves to the public IP address. When you connect from within the same VPC as the DB instance, the endpoint resolves to the private IP address. Access to the DB cluster is ultimately controlled by the security group it uses. That public access isn't permitted if the security group assigned to the DB cluster doesn't permit it.<br>When the DB instance isn't publicly accessible, it is an internal DB instance with a DNS name that resolves to a private IP address.<br>For more information, see CreateDBInstance. |
 | `StatusInfos` | list<[DBInstanceStatusInfo](shapes-1.md#dbinstancestatusinfo)> | no |  | The status of a read replica. If the DB instance isn't a read replica, the value is blank. |
 | `StorageType` | string | no |  | The storage type associated with the DB instance. |
-| `StorageEncryptionType` | [StorageEncryptionType](shapes-2.md#storageencryptiontype) | no |  | The type of encryption used to protect data at rest in the DB instance. Possible values:<br>- `none` - The DB instance is not encrypted.<br>- `sse-rds` - The DB instance is encrypted using an Amazon Web Services owned KMS key.<br>- `sse-kms` - The DB instance is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key. |
+| `StorageEncryptionType` | [StorageEncryptionType](shapes-3.md#storageencryptiontype) | no |  | The type of encryption used to protect data at rest in the DB instance. Possible values:<br>- `none` - The DB instance is not encrypted.<br>- `sse-rds` - The DB instance is encrypted using an Amazon Web Services owned KMS key.<br>- `sse-kms` - The DB instance is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key. |
 | `TdeCredentialArn` | string | no |  | The ARN from the key store with which the instance is associated for TDE encryption. |
 | `DbInstancePort` | integer | no |  | The port that the DB instance listens on. If the DB instance is part of a DB cluster, this can be a different port than the DB cluster port. |
 | `DBClusterIdentifier` | string | no |  | If the DB instance is a member of a DB cluster, indicates the name of the DB cluster that the DB instance is a member of. |
@@ -415,7 +626,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `OptionGroupName` | string | no |  | The option group the automated backup is associated with. If omitted, the default option group for the engine specified is used. |
 | `TdeCredentialArn` | string | no |  | The ARN from the key store with which the automated backup is associated for TDE encryption. |
 | `Encrypted` | boolean | no |  | Indicates whether the automated backup is encrypted. |
-| `StorageEncryptionType` | [StorageEncryptionType](shapes-2.md#storageencryptiontype) | no |  | The type of encryption used to protect data at rest in the automated backup. Possible values:<br>- `none` - The automated backup is not encrypted.<br>- `sse-rds` - The automated backup is encrypted using an Amazon Web Services owned KMS key.<br>- `sse-kms` - The automated backup is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key. |
+| `StorageEncryptionType` | [StorageEncryptionType](shapes-3.md#storageencryptiontype) | no |  | The type of encryption used to protect data at rest in the automated backup. Possible values:<br>- `none` - The automated backup is not encrypted.<br>- `sse-rds` - The automated backup is encrypted using an Amazon Web Services owned KMS key.<br>- `sse-kms` - The automated backup is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key. |
 | `StorageType` | string | no |  | The storage type associated with the automated backup. |
 | `KmsKeyId` | string | no |  | The Amazon Web Services KMS key ID for an automated backup.<br>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. |
 | `Timezone` | string | no |  | The time zone of the automated backup. In most cases, the `Timezone` element is empty. `Timezone` content appears only for Microsoft SQL Server DB instances that were created with a time zone specified. |
@@ -515,7 +726,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `SnapshotCreateTime` | timestamp | no |  | Specifies when the snapshot was taken in Coordinated Universal Time (UTC). Changes for the copy when the snapshot is copied. |
 | `Engine` | string | no |  | Specifies the name of the database engine. |
 | `AllocatedStorage` | integer | no |  | Specifies the allocated storage size in gibibytes (GiB). |
-| `Status` | string | no |  | Specifies the status of this DB snapshot. |
+| `Status` | string | no |  | The status of this DB snapshot. Valid statuses are the following:<br>- `available` - The DB snapshot is complete. You can restore from it, copy it, or share it.<br>- `creating` - Amazon RDS is creating the DB snapshot or copying data into it.<br>- `pending` - A cross-Region copy of the DB snapshot is scheduled but hasn't started yet.<br>- `upgrading` - Amazon RDS is upgrading the engine version of the DB snapshot.<br>- `sharing` - Amazon RDS is modifying the accounts that the RDS Custom DB snapshot is shared with.<br>- `deleted` - Amazon RDS is deleting the DB snapshot. The `DeleteDBSnapshot` operation returns this status.<br>- `failed` - The DB snapshot couldn't be created, copied, or upgraded. You can delete the DB snapshot.<br>- `unavailable` - The DB snapshot can't be used, for example because the snapshot is corrupted. You can't recover the DB snapshot from this state. |
 | `Port` | integer | no |  | Specifies the port that the database engine was listening on at the time of the snapshot. |
 | `AvailabilityZone` | string | no |  | Specifies the name of the Availability Zone the DB instance was located in at the time of the DB snapshot. |
 | `VpcId` | string | no |  | Provides the VPC ID associated with the DB snapshot. |
@@ -533,7 +744,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `StorageType` | string | no |  | Specifies the storage type associated with DB snapshot. |
 | `TdeCredentialArn` | string | no |  | The ARN from the key store with which to associate the instance for TDE encryption. |
 | `Encrypted` | boolean | no |  | Indicates whether the DB snapshot is encrypted. |
-| `StorageEncryptionType` | [StorageEncryptionType](shapes-2.md#storageencryptiontype) | no |  | The type of encryption used to protect data at rest in the DB snapshot. Possible values:<br>- `none` - The DB snapshot is not encrypted.<br>- `sse-rds` - The DB snapshot is encrypted using an Amazon Web Services owned KMS key.<br>- `sse-kms` - The DB snapshot is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key. |
+| `StorageEncryptionType` | [StorageEncryptionType](shapes-3.md#storageencryptiontype) | no |  | The type of encryption used to protect data at rest in the DB snapshot. Possible values:<br>- `none` - The DB snapshot is not encrypted.<br>- `sse-rds` - The DB snapshot is encrypted using an Amazon Web Services owned KMS key.<br>- `sse-kms` - The DB snapshot is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key. |
 | `BackupRetentionPeriod` | integer | no |  | The number of days for which automatic DB snapshots are retained. |
 | `PreferredBackupWindow` | string | no |  | The daily time range during which automated backups are created if automated backups are enabled, as determined by the `BackupRetentionPeriod`. |
 | `KmsKeyId` | string | no |  | If `Encrypted` is true, the Amazon Web Services KMS key identifier for the encrypted DB snapshot.<br>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. |
@@ -589,6 +800,98 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `DBSubnetGroupArn` | string | no |  | The Amazon Resource Name (ARN) for the DB subnet group. |
 | `SupportedNetworkTypes` | list<string> | no |  | The network type of the DB subnet group.<br>Valid values:<br>- `IPV4`<br>- `DUAL`<br>A `DBSubnetGroup` can support only the IPv4 protocol or the IPv4 and the IPv6 protocols (`DUAL`).<br>For more information, see [Working with a DB instance in a VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html) in the Amazon RDS User Guide. |
 
+### DataGroupEndpointAlreadyExistsFault
+
+- Kind: structure (error, client, HTTP 400)
+- The specified data group endpoint name is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different name.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### DataGroupEndpointNameRequiredFault
+
+- Kind: structure (error, client, HTTP 400)
+- You must specify `DataGroupEndpointName` when you enable the data group endpoint.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### DataGroupEndpointQuotaExceededFault
+
+- Kind: structure (error, client, HTTP 400)
+- The request would result in you exceeding the allowed number of data group endpoints.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### DataGroupNameInUseFault
+
+- Kind: structure (error, client, HTTP 400)
+- The specified data group name is already in use on the DB cluster. For a move, the name is in use on the target DB cluster.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### DataGroupNotFoundFault
+
+- Kind: structure (error, client, HTTP 404)
+- Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### DataGroupQuotaExceededFault
+
+- Kind: structure (error, client, HTTP 400)
+- The DB cluster already has the maximum number of data groups. For a move, the target DB cluster already has the maximum number of data groups.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### DataGroupRestoreConfiguration
+
+- Kind: structure
+- Specifies a data group to restore with a DB cluster, and its encryption settings.<br>This data type is used as a request parameter in the `RestoreDBClusterFromSnapshot` and `RestoreDBClusterToPointInTime` actions.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `DataGroupIdentifier` | string | yes | length 1..255; pattern `^(arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$` | The identifier of the data group in the source DB cluster snapshot or automated backup. |
+| `AdditionalEncryptionContext` | map<string, string> | no |  | An optional set of non-secret key-value pairs that contains additional contextual information about the data. For more information, see [Encryption context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context) in the Amazon Web Services Key Management Service Developer Guide. |
+| `KmsKeyId` | string | no | length 1..2048; pattern `^[a-zA-Z0-9_:\-\/]+$` | The Amazon Web Services KMS key identifier for the key to use to encrypt the restored data group. The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key.<br>If you don't specify a KMS key, a data group that has its own KMS key keeps that key, and a data group that uses the KMS key of the DB cluster uses the KMS key of the restored DB cluster. |
+
+### DataGroupRestoreWindowNotFoundFault
+
+- Kind: structure (error, client, HTTP 404)
+- Amazon RDS didn't find a restore window for the specified data group or automated backup. If you specified `RestoreToTime`, no restore window contains that time.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### DataGroupStatus
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `creating` |  |
+| `create-failed` |  |
+| `active` |  |
+| `inaccessible-encryption-credentials` |  |
+| `preparing-for-move` |  |
+| `cancelling-move` |  |
+| `ready-to-move` |  |
+| `move-in-progress` |  |
+| `deleting` |  |
+| `restoring` |  |
+| `modifying` |  |
+
 ### GlobalCluster
 
 - Kind: structure
@@ -605,7 +908,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `EngineLifecycleSupport` | string | no |  | The lifecycle type for the global cluster.<br>For more information, see CreateGlobalCluster. |
 | `DatabaseName` | string | no |  | The default database name within the new global database cluster. |
 | `StorageEncrypted` | boolean | no |  | The storage encryption setting for the global database cluster. |
-| `StorageEncryptionType` | [StorageEncryptionType](shapes-2.md#storageencryptiontype) | no |  | The type of encryption used to protect data at rest in the global database cluster. Possible values:<br>- `none` - The global database cluster is not encrypted.<br>- `sse-rds` - The global database cluster is encrypted using an Amazon Web Services owned KMS key.<br>- `sse-kms` - The global database cluster is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key. |
+| `StorageEncryptionType` | [StorageEncryptionType](shapes-3.md#storageencryptiontype) | no |  | The type of encryption used to protect data at rest in the global database cluster. Possible values:<br>- `none` - The global database cluster is not encrypted.<br>- `sse-rds` - The global database cluster is encrypted using an Amazon Web Services owned KMS key.<br>- `sse-kms` - The global database cluster is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key. |
 | `DeletionProtection` | boolean | no |  | The deletion protection setting for the new global database cluster. |
 | `GlobalClusterMembers` | list<[GlobalClusterMember](shapes-3.md#globalclustermember)> | no |  | The list of primary and secondary clusters within the global database cluster. |
 | `Endpoint` | string | no |  | The writer endpoint for the new global database cluster. This endpoint always points to the writer DB instance in the current primary cluster. |
@@ -625,6 +928,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `GlobalWriteForwardingStatus` | [WriteForwardingStatus](shapes-3.md#writeforwardingstatus) | no |  | The status of write forwarding for a secondary cluster in the global cluster. |
 | `SynchronizationStatus` | [GlobalClusterMemberSynchronizationStatus](shapes-2.md#globalclustermembersynchronizationstatus) | no |  | The status of synchronization of each Aurora DB cluster in the global cluster. |
 
+### InsufficientCapacityFault
+
+- Kind: structure (error, client, HTTP 400)
+- There isn't enough capacity to create the branch. Try again later.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
 ### Integration
 
 - Kind: structure
@@ -640,10 +952,62 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `AdditionalEncryptionContext` | map<string, string> | no |  | The encryption context for the integration. For more information, see [Encryption context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context) in the Amazon Web Services Key Management Service Developer Guide. |
 | `Status` | [IntegrationStatus](shapes-2.md#integrationstatus) | no |  | The current status of the integration. |
 | `Tags` | list<[Tag](shapes-3.md#tag)> | no |  |  |
+| `ErrorMessage` | string | no |  | A message describing any error that occurred for the integration. |
+| `IntegrationCreateTime` | timestamp | no |  | The time when the integration was created, in Universal Coordinated Time (UTC). |
 | `DataFilter` | string | no | length 1..25600; pattern `^[a-zA-Z0-9_ "\\\-$,*.:?+\/]*$` | Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse. |
 | `Description` | string | no | length 0..1000; pattern `.*` | A description of the integration. |
+| `DataRules` | string | no | length 1..2097152 | Data rules for the integration, provided as a JSON string. |
 | `CreateTime` | timestamp | no |  | The time when the integration was created, in Universal Coordinated Time (UTC). |
 | `Errors` | list<[IntegrationError](shapes-2.md#integrationerror)> | no |  | Any errors associated with the integration. |
+| `Statistics` | [IntegrationStatistics](shapes-3.md#integrationstatistics) | no |  | Replication statistics for the integration. The service returns this field only for integrations with an Amazon S3 Tables target, and only when you describe a single integration. |
+
+### IntegrationStatistics
+
+- Kind: structure
+- Statistics for an integration with an Amazon S3 Tables target, such as replication lag and table counts. The service returns them only when you describe a single integration.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ReplicationLagMilliseconds` | long | no |  | The replication lag, in milliseconds, between the source and the Amazon S3 Tables target. |
+| `TablesReplicating` | long | no |  | The number of tables that the integration is currently replicating. |
+| `TablesErrored` | long | no |  | The number of tables that are in an error state. |
+| `TablesDropped` | long | no |  | The number of tables that the integration has dropped from replication. |
+
+### InvalidBranchSourceFault
+
+- Kind: structure (error, client, HTTP 400)
+- You can't create a branch from the specified source because its configuration doesn't support branches.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### InvalidBranchStateFault
+
+- Kind: structure (error, client, HTTP 400)
+- The branch isn't in a valid state for the operation.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### InvalidDBClusterGroupAutomatedBackupStateFault
+
+- Kind: structure (error, client, HTTP 400)
+- The automated backup of the DB cluster group isn't in a valid state.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### InvalidDBClusterGroupSnapshotStateFault
+
+- Kind: structure (error, client, HTTP 400)
+- The DB cluster group snapshot isn't in a valid state.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
 
 ### Option
 
@@ -665,7 +1029,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### OptionGroup
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -681,6 +1044,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `SourceAccountId` | string | no |  | Specifies the Amazon Web Services account ID for the option group from which this option group is copied. |
 | `CopyTimestamp` | timestamp | no |  | Indicates when the option group was copied. |
 | `SourceRegion` | string | no |  | Specifies the Amazon Web Services Region for the option group from which this option group is copied. |
+
+### StorageEncryptionType
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `none` |  |
+| `sse-kms` |  |
+| `sse-rds` |  |
 
 ### StorageQuotaExceededFault
 
@@ -979,6 +1352,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `SupportsLimitlessDatabase` | boolean | no |  | Indicates whether the DB engine version supports Aurora Limitless Database. |
 | `SupportsLocalWriteForwarding` | boolean | no |  | Indicates whether the target engine version supports forwarding write operations from reader DB instances to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.<br>Valid for: Aurora DB clusters only |
 | `SupportsIntegrations` | boolean | no |  | Indicates whether the DB engine version supports zero-ETL integrations with Amazon Redshift. |
+| `SupportsDataGroups` | boolean | no |  | Specifies whether the target engine version supports data groups. |
 
 ### UserAuthConfig
 
@@ -1088,7 +1462,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Mentions deprecation: members of the data type `DBEngineVersion`: the model description of `Status` says "The status of the DB engine version, either available or deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related

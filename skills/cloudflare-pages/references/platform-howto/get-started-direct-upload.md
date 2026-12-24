@@ -57,7 +57,7 @@ Upload limits:
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages and static-assets/direct-upload). The Direct Upload page now opens with a pointer to Workers Static Assets (`wrangler deploy`) and Direct Upload for Workers for new static sites and CLI deployments.
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages and static-assets/direct-upload). The Direct Upload page now opens with a pointer to Workers Static Assets (`wrangler deploy`) and Direct Upload for Workers for new static sites and CLI deployments.
 - A Direct Upload project cannot be switched to Git integration later; create a new Git project instead.
 - Run your framework's build first. Wrangler accepts a single folder (no zip files); drag and drop accepts a zip or a folder.
 - `wrangler pages project create` prompts for project name and production branch; both are saved in `node_modules/.cache/wrangler` and reused. `wrangler pages deploy` can also create the project. If the cache exists and you want a new project, run `create` explicitly.
@@ -75,3 +75,4 @@ Upload limits:
 - [Direct Upload with continuous integration](./use-direct-upload-with-continuous-integration.md)
 - [Get started with Git integration](./get-started-git-integration.md)
 - [Limits](./limits.md)
+- [Pages REST API](../configuration/api.md) (automating Direct Upload through the API)

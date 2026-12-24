@@ -78,7 +78,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### S3AccessControlList
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -88,7 +87,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### S3AccessControlPolicy
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -217,7 +215,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### S3Grant
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -227,7 +224,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### S3Grantee
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -367,7 +363,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### S3ObjectMetadata
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -386,7 +381,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### S3ObjectOwner
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -531,7 +525,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### SSEKMS
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -559,7 +552,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### SSES3
 
 - Kind: structure
-- 
 
 (no members)
 
@@ -605,7 +597,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### SelectionCriteria
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -814,7 +805,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### StorageLensTag
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -834,7 +824,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### Tagging
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -843,7 +832,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### TooManyRequestsException
 
 - Kind: structure (error, client)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|

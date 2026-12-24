@@ -49,9 +49,10 @@ Text(text = "Hello M3 theming", style = MaterialTheme.typography.titleLarge)
 
 ## Notes
 
-- Unlike Material 2, M3 `Typography` has no `defaultFontFamily` parameter — set `fontFamily` per `TextStyle` instead.
+- M3 `Typography` has no parameter named `defaultFontFamily`. To apply one font to the type scale, use the constructor `Typography(fontFamily: FontFamily, displayLarge: TextStyle? = null, …, labelSmallEmphasized: TextStyle? = null)`; to vary fonts by role, set `fontFamily` per `TextStyle`.
 - Access via `MaterialTheme.typography.<role>`; apply with `Text(style = MaterialTheme.typography.bodyMedium)`.
 - Package: `androidx.compose.material3`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (Typography.kt, retrieved 2026-12-24)
 
 ## Related
 

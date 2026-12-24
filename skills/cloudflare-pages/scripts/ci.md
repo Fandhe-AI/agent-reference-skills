@@ -93,7 +93,7 @@ Add the result as an `NPM_TOKEN` environment variable in the Pages project setti
 - Store `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` only as CI secrets, never in the repository.
 - Adapted from the official docs: the GitHub Actions are pinned to the commit SHAs of their tags as of 2026-11-03.
 
-- Source: https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/ (fetched 2026-12-10, cloudflare-docs 9849621)
+- Source: https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/ (fetched 2026-12-23, cloudflare-docs 41582ade5)
 
 ## Related
 

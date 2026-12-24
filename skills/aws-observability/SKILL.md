@@ -88,19 +88,19 @@ skills/aws-observability/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`aiops` 2018-05-10・`amp` 2020-08-01・`application-insights` 2018-11-25・`application-signals` 2024-04-15・`cloudtrail` 2013-11-01・`cloudtrail-data` 2021-08-11・`cloudwatch` 2010-08-01・`cloudwatch-logs` 2014-03-28・`cloudwatchomni` 2025-01-01・`devops-guru` 2020-12-01・`grafana` 2020-08-18・`oam` 2022-06-10・`observabilityadmin` 2018-05-10・`rum` 2018-05-10・`synthetics` 2017-10-11・`xray` 2016-04-12）
-- IAM アクション・リソース型・condition key（`references/iam-actions/`）と operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各サービスのページに載るコマンドのみ（operation ページの `CLI:` 行）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`aiops` 2018-05-10・`amp` 2020-08-01・`application-insights` 2018-11-25・`application-signals` 2024-04-15・`cloudtrail` 2013-11-01・`cloudtrail-data` 2021-08-11・`cloudwatch` 2010-08-01・`cloudwatch-logs` 2014-03-28・`cloudwatchomni` 2025-01-01・`devops-guru` 2020-12-01・`grafana` 2020-08-18・`oam` 2022-06-10・`observabilityadmin` 2018-05-10・`rum` 2018-05-10・`synthetics` 2017-10-11・`xray` 2016-04-12）
+- IAM アクション・リソース型・condition key（`references/iam-actions/`）と operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
+- boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の各サービスのページに載るコマンドのみ（operation ページの `CLI:` 行）
 - 手書きガイド: 未収録
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/`、各 operations ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例）は MIT-0（`iam-actions/` の `cloudtrail.md`・`cloudtrail-data.md`・`cloudwatch.md`・`devops-guru.md`・`logs.md`・`xray.md`）。operations ページの要求行（`Generated example`）と shapes ページの model 抜粋（`Snippet taken from`、Apache-2.0）は Smithy モデル由来
+- AWS ドキュメントのコード（ポリシー例）は MIT-0（`iam-actions/` の `application-signals-mcp.md` 以外の全ページ。`application-signals-mcp.md` は公式の例が見つからず、`## Notes` に理由を記載。`workload-telemetry.md` は Statement 1 つだけの抜粋）。operations ページの要求行（`Generated example`）と shapes ページの model 抜粋（`Snippet taken from`、Apache-2.0）は Smithy モデル由来
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、ページへの再構成、Markdown 表への変換（Smithy モデルの変換を含む）。
+改変内容: 抜粋、ページへの再構成、Markdown 表への変換（Smithy モデルの変換を含む）。`references/iam-actions/` のポリシー例は、プレースホルダーを囲む `{{` `}}` を除去（対象のページには Adapted 行を記載）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。

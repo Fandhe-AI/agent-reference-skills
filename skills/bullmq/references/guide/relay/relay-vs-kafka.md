@@ -42,11 +42,11 @@ await relay.publish('jobs.exports.cancel', { jobId: '1', reason: 'cancelled by u
 - Use Kafka for event sourcing, analytics and ETL, change data capture, many independent consumers that each process the full history, very high volumes. Use the Relay for small, targeted signals that are only useful now (cancel this job, show this progress, invalidate this cache entry, apply this configuration, notify this user). They work well together.
 - Adapted (not in the official docs): the snippet under Signature / Usage is an illustrative sketch of the queue-vs-Relay division of roles (the official page has no code); it only uses `Queue.add`, `Relay#publish` and the topic naming shown elsewhere in the Relay pages.
 - Kafka here is a comparison only; this skill does not cover Kafka.
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/relay/relay-vs-kafka.md (tag v6.7.6, fetched 2026-11-14). Official page: https://docs.bullmq.io/guide/relay/relay-vs-kafka
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/relay/relay-vs-kafka.md (tag v6.9.1, fetched 2026-12-23). Official page: https://docs.bullmq.io/guide/relay/relay-vs-kafka
 
 ## Related
 
 - [overview.md](./overview.md)
 - [retained-messages.md](./retained-messages.md)
 - [messages.md](./messages.md)
-- [Relay: relay vs kafka (official, v6.7.6)](https://docs.bullmq.io/guide/relay/relay-vs-kafka)
+- [Relay: relay vs kafka (official, v6.9.1)](https://docs.bullmq.io/guide/relay/relay-vs-kafka)

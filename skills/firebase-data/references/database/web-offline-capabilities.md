@@ -125,7 +125,7 @@ onValue(connectedRef, async (snap) => {
 ## Notes
 
 - `onDisconnect` operations live on the server and run after a clean disconnect, a crash or a timeout. Security Rules are checked when the operation is registered and again when it runs.
-- Adapted: the official text asks to queue the disconnect operations before marking the user online, but its example sets the connection first, registers `lastOnline` afterwards and does not wait for the results. If a registration failed, the user would stay online after disconnecting.
+- Adapted: the official text asks to queue the disconnect operations before marking the user online, but its example sets the connection first, registers `lastOnline` afterwards and does not wait for the results. If the registration of `remove()` failed, the user would stay online after disconnecting; if the one for `lastOnline` failed, the timestamp would stay old.
 - `serverTimeOffset` is affected by network latency. Use it to detect clock differences above 1 second.
 - `users/joe` is a fixed sample path. Build it from the signed-in user's ID and allow only that user to write it.
 - Source: https://firebase.google.com/docs/database/web/offline-capabilities (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

@@ -214,7 +214,7 @@ const chain = await flowProducer.add(
 | ルール | 説明 |
 |--------|------|
 | 親ジョブの削除 | すべての子ジョブも削除される |
-| 子ジョブの削除 | 親の依存関係から削除され、最後の子だった場合は親が completed になる |
+| 子ジョブの削除 | 親の依存関係から削除され、最後の子だった場合は親が wait リストへ移り、Worker が処理する |
 | 親兼子ジョブの削除 | 上記の両方のルールが適用される |
 | ロック中のジョブ | いずれかのジョブがロック中の場合、どのジョブも削除されず例外がスローされる |
 
@@ -229,8 +229,8 @@ await queue.remove(job.id);
 - Flows must be added with the `FlowProducer` class.
 - The parent and child queues do not need to be the same queue.
 - Do not include a colon `:` in the `jobId` option (it is treated as a separator).
-- Do not use deduplication options on flow nodes. When a child is deduplicated against an existing job, it may not be attached to its parent, so the parent can become eligible before that requested child work completes. A future breaking release will reject deduplication on every flow node; each child addition must have a known job ID so its dependency can be attached reliably (official warning, v6.7.6).
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/flows/README.md (tag v6.7.6, fetched 2026-11-14).
+- Do not use deduplication options on flow nodes. When a child is deduplicated against an existing job, it may not be attached to its parent, so the parent can become eligible before that requested child work completes. A future breaking release will reject deduplication on every flow node; each child addition must have a known job ID so its dependency can be attached reliably (official warning, v6.9.1).
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/flows/README.md (tag v6.9.1, fetched 2026-12-23).
 - Provide queue options in the second parameter (they are defined in the context of their instances).
 
 ## Related

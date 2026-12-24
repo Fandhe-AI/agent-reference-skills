@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/glue/service/2017-03-31/glue-2017-03-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/glue/service/2017-03-31/glue-2017-03-31.json
 ---
 
 # AWS Glue data types (glue) (part 2/7)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `glue`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/glue/service/2017-03-31/glue-2017-03-31.json#L33052-L33062 (shape `HyperTargetCompressionType`, lines 33052-33062 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/glue/service/2017-03-31/glue-2017-03-31.json#L33064-L33074 (shape `HyperTargetCompressionType`, lines 33064-33074 of the model file, verbatim):
 
 ```json
     "com.amazonaws.glue#HyperTargetCompressionType": {
@@ -479,7 +479,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### DataQualityTelemetry
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -624,6 +623,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `BinEdges` | list<string> | no |  | The bin edge values for the distribution. |
 | `Count` | list<integer> | no |  | The frequency count for each bin in the distribution. |
 | `DataType` | string | no | length 1..255; pattern `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*$` | The data type of the column for the distribution. |
+| `NullCount` | integer | no |  | The number of rows with a null value in the column. Null values are not included in any bin. |
+| `TailCount` | integer | no |  | The number of rows in values that are not included in the bins because they are less frequent than the values returned. Applies only to value distributions. |
 
 ### DistributionResultsOptions
 
@@ -1461,7 +1462,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/glue/service/2017-03-31/glue-2017-03-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/glue/service/2017-03-31/glue-2017-03-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

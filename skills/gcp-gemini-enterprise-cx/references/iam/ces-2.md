@@ -2,7 +2,7 @@
 source: https://docs.cloud.google.com/iam/docs/roles-permissions/ces
 ---
 
-# Gemini Enterprise for Customer Experience IAM roles and permissions (part 2/2)
+# Gemini for customer experience IAM roles and permissions (part 2/2)
 
 ## Signature / Usage
 
@@ -22,12 +22,22 @@ gcloud iam roles describe roles/ces.admin
 
 | Permission | Roles |
 |---|---|
+| `ces.appVersions.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/ces.admin`, `roles/ces.viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/ces.agentEditor`, `roles/ces.appEditor`, `roles/ces.deploymentEditor`, `roles/ces.evalsEditor`, `roles/ces.guardrailsEditor`, `roles/ces.securitySettingsEditor`, `roles/ces.toolsEditor`, `roles/iam.securityAuditor`, `roles/iam.supportUser` (+2 service agent roles) |
+| `ces.appVersions.restore` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/ces.admin`, `roles/ces.appEditor` (+1 service agent role) |
+| `ces.apps.create` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/ces.admin`, `roles/ces.appEditor` (+1 service agent role) |
+| `ces.apps.createTagBinding` | `roles/admin`, `roles/owner`, `roles/ces.admin`, `roles/resourcemanager.tagUser`, `roles/ces.appEditor`, `roles/dlp.orgdriver`, `roles/dlp.projectdriver` |
+| `ces.apps.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/ces.admin`, `roles/ces.appEditor` (+1 service agent role) |
+| `ces.apps.deleteTagBinding` | `roles/admin`, `roles/owner`, `roles/ces.admin`, `roles/resourcemanager.tagUser`, `roles/ces.appEditor`, `roles/dlp.orgdriver`, `roles/dlp.projectdriver` |
+| `ces.apps.export` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/ces.admin`, `roles/ces.appEditor`, `roles/iam.supportUser` (+1 service agent role) |
 | `ces.apps.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/ces.admin`, `roles/ces.viewer`, `roles/ces.agentEditor`, `roles/ces.appEditor`, `roles/ces.deploymentEditor`, `roles/ces.evalsEditor`, `roles/ces.guardrailsEditor`, `roles/ces.securitySettingsEditor`, `roles/ces.toolsEditor`, `roles/iam.supportUser` (+3 service agent roles) |
 | `ces.apps.import` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/ces.admin`, `roles/ces.appEditor` (+1 service agent role) |
 | `ces.apps.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/ces.admin`, `roles/ces.viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/ces.agentEditor`, `roles/ces.appEditor`, `roles/ces.deploymentEditor`, `roles/ces.evalsEditor`, `roles/ces.guardrailsEditor`, `roles/ces.securitySettingsEditor`, `roles/ces.toolsEditor`, `roles/iam.securityAuditor`, `roles/iam.supportUser` (+2 service agent roles) |
+| `ces.apps.listEffectiveTags` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/ces.admin`, `roles/ces.viewer`, `roles/resourcemanager.tagUser`, `roles/resourcemanager.tagViewer`, `roles/ces.agentEditor`, `roles/ces.appEditor`, `roles/ces.deploymentEditor`, `roles/ces.evalsEditor`, `roles/ces.guardrailsEditor`, `roles/ces.securitySettingsEditor`, `roles/ces.toolsEditor`, `roles/dlp.orgdriver`, `roles/dlp.projectdriver`, `roles/iam.securityAuditor`, `roles/iam.supportUser` (+1 service agent role) |
+| `ces.apps.listTagBindings` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/ces.admin`, `roles/ces.viewer`, `roles/resourcemanager.tagUser`, `roles/resourcemanager.tagViewer`, `roles/ces.agentEditor`, `roles/ces.appEditor`, `roles/ces.deploymentEditor`, `roles/ces.evalsEditor`, `roles/ces.guardrailsEditor`, `roles/ces.securitySettingsEditor`, `roles/ces.toolsEditor`, `roles/dlp.orgdriver`, `roles/dlp.projectdriver`, `roles/iam.securityAuditor`, `roles/iam.supportUser` (+1 service agent role) |
 | `ces.apps.runEvaluation` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/ces.admin`, `roles/ces.appEditor`, `roles/ces.evalsEditor` (+1 service agent role) |
 | `ces.apps.update` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/ces.admin`, `roles/ces.appEditor` (+1 service agent role) |
 | `ces.arcSessions.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/ces.admin`, `roles/ces.viewer`, `roles/ces.agentEditor`, `roles/ces.appEditor`, `roles/ces.deploymentEditor`, `roles/ces.evalsEditor`, `roles/ces.guardrailsEditor`, `roles/ces.securitySettingsEditor`, `roles/ces.toolsEditor`, `roles/iam.supportUser` |
+| `ces.arcSessions.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/ces.admin`, `roles/ces.viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/ces.agentEditor`, `roles/ces.appEditor`, `roles/ces.deploymentEditor`, `roles/ces.evalsEditor`, `roles/ces.guardrailsEditor`, `roles/ces.securitySettingsEditor`, `roles/ces.toolsEditor`, `roles/iam.securityAuditor`, `roles/iam.supportUser` |
 | `ces.assistantSessions.create` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/ces.admin` |
 | `ces.assistantSessions.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/ces.admin`, `roles/ces.viewer`, `roles/ces.agentEditor`, `roles/ces.appEditor`, `roles/ces.deploymentEditor`, `roles/ces.evalsEditor`, `roles/ces.guardrailsEditor`, `roles/ces.securitySettingsEditor`, `roles/ces.toolsEditor`, `roles/iam.supportUser` |
 | `ces.assistantSessions.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/ces.admin`, `roles/ces.viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/ces.agentEditor`, `roles/ces.appEditor`, `roles/ces.deploymentEditor`, `roles/ces.evalsEditor`, `roles/ces.guardrailsEditor`, `roles/ces.securitySettingsEditor`, `roles/ces.toolsEditor`, `roles/iam.securityAuditor`, `roles/iam.supportUser` |
@@ -97,7 +107,7 @@ gcloud iam roles describe roles/ces.admin
 
 ## Notes
 
-- Roles and permissions of the `ces` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
+- Roles and permissions of the `ces` service from the IAM roles and permissions reference (retrieved 2026-12-23); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
 - The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/ces (CC BY 4.0; https://developers.google.com/site-policies)
 

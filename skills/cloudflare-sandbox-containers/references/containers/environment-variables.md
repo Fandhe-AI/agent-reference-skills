@@ -40,13 +40,15 @@ export class MyContainer extends DurableObject {
 
 ## Notes
 
-- User-defined variables are passed in the `env` option of [`ctx.container.start()`](https://developers.cloudflare.com/containers/api/durable-object-container/#start). Processes started with `exec()` do not receive them, except `PATH`; pass them in the `env` option of `exec()` instead.
+- User-defined variables are passed in the `env` option of [`ctx.container.start()`](https://developers.cloudflare.com/containers/api/durable-object-container/#start). In production, processes started with `exec()` do not receive them, except `PATH`. Local Docker development can inherit them. To make your code work in both environments, pass the variables in the `env` option of `exec()`.
+- Outbound HTTPS interception: if you use `NODE_EXTRA_CA_CERTS` to trust the interception CA (see outbound-traffic.md), set it before Node.js starts. For the main container process, set it in your Dockerfile with `ENV`, in the entrypoint, or in the `env` option of `start()`. For a process that you launch with `exec()`, pass it in the `env` option of that call.
 - Migration: the deprecated `Container` class from `@cloudflare/containers` set these through `envVars`; the migration guide maps `envVars` to the `env` option of `start()`. See api-comparison.md.
 - Adapted from the official docs: the `start()` fragment is wrapped in a Durable Object method.
-- Source: https://developers.cloudflare.com/containers/configuration/environment-variables/ (cloudflare-docs production 34d908a, fetched 2026-11-14).
+- Source: https://developers.cloudflare.com/containers/configuration/environment-variables/ (cloudflare-docs production `71961e3c3`, fetched 2026-12-24).
 - Keep secrets in Worker secrets and pass only required values at start; avoid putting real secrets in source-controlled configuration.
 
 ## Related
 
 - [API comparison](./api-comparison.md)
+- [Handle outbound traffic](./outbound-traffic.md)
 - [Durable Object Container API](./durable-object-container.md)

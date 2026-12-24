@@ -150,8 +150,8 @@ const worker = new Worker(
 - The optional seconds field of cron expressions allows more precise scheduling than standard cron.
 - The `repeatStrategy` setting must be provided to **both** the Queue and the Worker (the queue computes the first next timing and the worker takes over afterwards).
 - Only one `repeatStrategy` can be defined per queue.
-- The strategy receives the scheduler's repeat options (`JobSchedulerRepeatOptions`), which also include a read-only `count` with the number of iterations already produced. It is managed internally, is only defined when the worker picks up a job to schedule the next iteration (before that job's processor runs), and cannot be set through `upsertJobScheduler` (official note, v6.7.6).
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/job-schedulers/repeat-strategies.md (tag v6.7.6, fetched 2026-11-14).
+- The strategy receives the scheduler's repeat options (`JobSchedulerRepeatOptions`), which also include a read-only `count` with the number of iterations already produced. It is managed internally, is only defined when the worker picks up a job to schedule the next iteration (before that job's processor runs), and cannot be set through `upsertJobScheduler` (official note, v6.9.1).
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/job-schedulers/repeat-strategies.md (tag v6.9.1, fetched 2026-12-23).
 
 ## Related
 

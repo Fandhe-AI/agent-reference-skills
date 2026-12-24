@@ -62,7 +62,7 @@ TPU7x (Ironwood), v6e, v5p, v5e, v4, v3, v2 each have their own page. You can ru
 
 - TPU VM architecture: you SSH directly to the Linux VM (also called a worker) physically connected to the TPU device, with root access, compiler and runtime debug logs and error messages.
 - Distance line: Cloud TPU VMs on Compute Engine; GPUs and TPUs on GKE nodes are in `gcp-gke`; CUDA programming is in `nvidia-cuda`.
-- This page lists v5e, v4, v3 and v2, but Compute Engine supports only v5p, v6e and TPU7x (see [tpus-in-compute-engine.md](./tpus-in-compute-engine.md)).
+- This page lists v4, v3 and v2, but Compute Engine supports only v5e, v5p, v6e and TPU7x (see [tpus-in-compute-engine.md](./tpus-in-compute-engine.md)).
 - A TPU topology visualizer tool shows the physical layout of TPUs and networking in the data center.
 - The source has no code block; the snippet above is borrowed.
 - Source inconsistency: this page says "An MXU is composed of either 256 x 256 (TPU v6e and TPU7x) or 128 x 128 (TPU versions prior to v6e) multiply-accumulators", while intro-to-tpu.md describes the MXU only as "a 128x128 systolic array" and says one of the batch size or feature dimension "must be a multiple of 128".

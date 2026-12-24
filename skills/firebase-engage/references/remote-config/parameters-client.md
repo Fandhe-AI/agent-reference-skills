@@ -90,7 +90,7 @@ Custom signal limits:
 ## Notes
 
 - All rules of a condition must be `true`. A rule without a value, for example because no signal was sent, is `false`.
-- Experiments, rollouts, and personalizations are evaluated in the same top-to-bottom condition order as other conditional values. If the instance is not exposed, or is in a control group, evaluation continues with lower-priority conditions.
+- Experiments, rollouts, and personalizations are evaluated in the same top-to-bottom condition order as other conditional values. If the instance is not exposed, is in a rollout's control group, or is in an experiment variant with no change, evaluation continues with lower-priority conditions.
 - Console: Remote Config, Conditions page to add, edit, reorder, or delete conditions, then Publish changes. Deleting a condition also removes the conditional values that use it.
 - Data types (`String`, `Boolean`, `Number`, `JSON`) are validated before a template update but do not change what the SDK returns; use the matching getter. The page calls the REST field `value_type`; the REST definition (revision 20261215) names it `valueType`.
 - String comparisons are case-sensitive. Regular expressions use RE2 and match all or part of the value; use `^` and `$` to anchor them.

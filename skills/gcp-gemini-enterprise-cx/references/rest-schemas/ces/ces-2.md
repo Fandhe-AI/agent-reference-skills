@@ -55,6 +55,11 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 - The outcome of a scenario evaluation.
 - Version: v1beta
 
+### `EvaluationResultScenarioResultMilestoneResult`
+
+- Represents the result of a milestone execution.
+- Version: v1beta
+
 ### `EvaluationResultScenarioRubricOutcome`
 
 - The outcome of the evaluation against the rubric.
@@ -118,6 +123,11 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `EvaluationScenarioExpectationToolExpectation`
 
 - The tool call and response pair to be evaluated.
+- Version: v1beta
+
+### `EvaluationScenarioMilestone`
+
+- Represents a single milestone in the scenario. Used to guide the behaviour of the user simulator to follow a protocol. The user simulator executes the milestone sequentially and only proceeds to the next one if the success_criteria of that milestone is achieved.
 - Version: v1beta
 
 ### `EvaluationScenarioUserFact`
@@ -825,6 +835,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `evaluationExpectationResults` | `array<EvaluationResultEvaluationExpectationResult>` | Output only. The results of the evaluation expectations. |
 | `expectationOutcomes` | `array<EvaluationResultScenarioExpectationOutcome>` | Output only. The outcome of each expectation. |
 | `hallucinationResult` | `array<EvaluationResultHallucinationResult>` | Output only. The result of the hallucination check. There will be one hallucination result for each turn in the conversation. |
+| `milestoneResults` | `array<EvaluationResultScenarioResultMilestoneResult>` | Output only. The results of each milestone in the scenario. |
 | `rubricOutcomes` | `array<EvaluationResultScenarioRubricOutcome>` | Output only. The outcome of the rubric. |
 | `spanLatencies` | `array<EvaluationResultSpanLatency>` | Output only. The latency of spans in the conversation. |
 | `task` | string | Output only. The task that was used when running the scenario for this result. |
@@ -833,6 +844,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `toolCallLatencies` | `array<EvaluationResultToolCallLatency>` | Output only. The latency of each tool call execution in the conversation. |
 | `userFacts` | `array<EvaluationScenarioUserFact>` | Output only. The user facts that were used by the scenario for this result. |
 | `userGoalSatisfactionResult` | EvaluationResultUserGoalSatisfactionResult | Output only. The result of the user goal satisfaction check. |
+
+### `EvaluationResultScenarioResultMilestoneResult` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `justification` | string | Output only. The justification for the current status. |
+| `milestone` | EvaluationScenarioMilestone | Output only. The milestone being tracked. |
+| `status` | string enum | Output only. The current status of the milestone. Values: `MILESTONE_STATUS_UNSPECIFIED`, `NOT_STARTED`, `IN_PROGRESS`, `COMPLETED`. |
 
 ### `EvaluationResultScenarioRubricOutcome` fields
 
@@ -952,6 +971,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `evaluationExpectations` | `array<string>` | Optional. The evaluation expectations to evaluate the conversation produced by the simulation against. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationExpectations/{evaluationExpectation}` |
 | `maxTurns` | integer (int32) | Optional. The maximum number of turns to simulate. The maximum allowed value is 100. The default value is 100. |
+| `milestones` | `array<EvaluationScenarioMilestone>` | Optional. The milestones for this scenario. |
 | `rubrics` | `array<string>` | Required. The rubrics to score the scenario against. |
 | `scenarioExecutionMode` | string enum | Optional. The execution mode for scenario evaluations. Values: `SCENARIO_EXECUTION_MODE_UNSPECIFIED`, `QUALITY_OPTIMIZED`, `SPEED_OPTIMIZED`. `SCENARIO_EXECUTION_MODE_UNSPECIFIED` defaults to `QUALITY_OPTIMIZED`. |
 | `scenarioExpectations` | `array<EvaluationScenarioExpectation>` | Required. The ScenarioExpectations to evaluate the conversation produced by the user simulation. |
@@ -974,6 +994,17 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `expectedToolCall` | ToolCall | Required. The expected tool call, with the parameters of interest specified. Any parameters not specified will be hallucinated by the LLM. |
 | `mockToolResponse` | ToolResponse | Required. The tool response to mock, with the parameters of interest specified. Any parameters not specified will be hallucinated by the LLM. |
+
+### `EvaluationScenarioMilestone` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `event` | Event | Optional. An event input to send instead of dynamic generation. |
+| `goal` | string | Required. The goal of the milestone. |
+| `maxTurnCount` | integer (int32) | Optional. The maximum number of turns for this milestone. |
+| `protocol` | string | Optional. The guidelines the agent should follow during the conversation. |
+| `staticUtterance` | string | Optional. A static utterance that the simulator will send exactly, instead of dynamically generating user input. |
+| `successCriteria` | string | Optional. The success criteria of the milestone. |
 
 ### `EvaluationScenarioUserFact` fields
 
@@ -1056,7 +1087,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `state` | string enum | Optional. State of the version release. Values: `STATE_UNSPECIFIED`, `PENDING` (deprecated, see Notes), `RUNNING`, `DONE` (deprecated, see Notes), `EXPIRED` (deprecated, see Notes). |
-| `trafficAllocations` | `array<ExperimentConfigVersionReleaseTrafficAllocation>` | Optional. Traffic allocations for the version release. |
+| `trafficAllocations` | `array<ExperimentConfigVersionReleaseTrafficAllocation>` | Optional. Traffic allocations for the version release. When non-empty, the `traffic_percentage` values across all allocations must sum to `100`, representing the split of remaining non-study traffic. |
 
 ### `ExperimentConfigVersionReleaseTrafficAllocation` fields
 
@@ -1064,7 +1095,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `appVersion` | string | Optional. App version of the traffic allocation. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}` |
 | `id` | string | Optional. Id of the traffic allocation. Free format string, up to 128 characters. |
-| `trafficPercentage` | integer (int32) | Optional. Traffic percentage of the traffic allocation. Must be between 0 and 100. |
+| `trafficPercentage` | integer (int32) | Optional. Traffic percentage of the traffic allocation, relative to the remaining non-study traffic. Must be between `0` and `100`. |
 
 ### `ExportAppRequest` fields
 
@@ -1072,7 +1103,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `appVersion` | string | Optional. The resource name of the app version to export. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}`. |
 | `exportFormat` | string enum | Required. The format to export the app in. Values: `EXPORT_FORMAT_UNSPECIFIED`, `JSON`, `YAML`. |
-| `gcsUri` | string | Optional. The Google Cloud Storage (https://cloud.google.com/storage/docs/) URI to which to export the app. The format of this URI must be `gs://<bucket-name>/<object-name>`. The exported app archive will be written directly to the specified GCS object. |
+| `gcsUri` | string | Optional. The Google Cloud Storage (https://cloud.google.com/storage/docs/) URI to which to export the app. The format of this URI must be `gs://<bucket-name>/<object-name>`. The exported app archive will be written directly to the specified Cloud Storage object. |
 
 ### `ExportAppResponse` fields
 
@@ -1428,7 +1459,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `detectionMode` | string enum | Optional. The detection mode of the supervisor. Values: `DETECTION_MODE_UNSPECIFIED`, `NON_BLOCKING`, `BLOCKING`. `DETECTION_MODE_UNSPECIFIED` defaults to `NON_BLOCKING`. |
-| `type` | string enum | Optional. The type of the supervisor. Values: `TYPE_UNSPECIFIED`, `INVALID_TEXT`, `LANGUAGE_SHIFT`, `SPEAKER_SHIFT`, `AUDIO_MISMATCH`, `MISSING_TOOL_CALL`, `CUSTOM`, `CHOPPY_AUDIO`, `PROFANITY`. |
+| `type` | string enum | Optional. The type of the supervisor. Values: `TYPE_UNSPECIFIED`, `INVALID_TEXT`, `LANGUAGE_SHIFT`, `SPEAKER_SHIFT`, `AUDIO_MISMATCH`, `MISSING_TOOL_CALL`, `CUSTOM`, `CHOPPY_AUDIO`, `PROFANITY`, `THOUGHT_LEAKAGE`, `AUTOMATED_BOT`. |
 
 ### `Image` fields
 
@@ -1951,7 +1982,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta of `ces` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/ces.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1.json, v1beta (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta of `ces` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/ces.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261114) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/ces.v1.json, v1beta (revision 20261114) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/ces.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Corrected from the Discovery document: the `<bucket-name>` and `<object-name>` placeholders of the Cloud Storage URI format, which the Discovery text drops, are restored from the [ces protos at commit `2ebce05`](https://github.com/googleapis/googleapis/tree/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces).
 - Corrected from the Discovery document: the `<evaluation-dataset-display-name>` and `<timestamp>` placeholders of the default `EvaluationRun.displayName`, which the Discovery text drops, are restored from the [ces protos at commit `2ebce05`](https://github.com/googleapis/googleapis/tree/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces).

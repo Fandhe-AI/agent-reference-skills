@@ -1,10 +1,10 @@
 # Kanban Multi-Gateway Deployment
 
-Hermes supports several gateway processes running concurrently, one per agent (default, writer, admin, coder, researcher). Only one gateway owns the kanban dispatcher; notification delivery is agent-owned.
+By default one gateway serves all agents on a machine; the steps below apply only if you already run independent gateways against the same board (e.g. a legacy standalone agent). Only one gateway owns the kanban dispatcher; notification delivery is agent-owned.
 
 ## Signature / Usage
 
-On every non-owning agent gateway, add to `~/.hermes/config.yaml`:
+For each other independent gateway, add to its own `config.yaml` (do not disable dispatch for agents on a shared gateway):
 
 ```yaml
 kanban:
@@ -22,7 +22,7 @@ Or set the env var: `HERMES_KANBAN_DISPATCH_IN_GATEWAY=false`
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/user-guide/features/kanban-multi-gateway (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/features/kanban-multi-gateway (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 - The dispatching owner (typically `default`) needs no change. Dispatch is single-owner so gateways do not race to spawn the same work.
 - Each gateway polls only subscriptions for agents whose platform adapters it hosts; an atomic event claim prevents duplicate delivery across watcher processes. Non-dispatch gateways still deliver for their own adapters and skip boards with no subscriptions owned by their agents.
 - A `changes_requested` review event is delivered as an actionable review-BLOCK notification. Subscriptions using `notify+wake` also wake the exact originating chat/thread/session; `notify` is passive-only and `wake` wake-only. Review feedback never creates, unblocks, requeues or otherwise mutates a task.

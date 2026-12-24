@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Cluster Director API (hypercomputecluster) | 69 schemas | [hypercomputecluster.md](./hypercomputecluster.md) |
+| Cluster Director API (hypercomputecluster) | 70 schemas | [hypercomputecluster.md](./hypercomputecluster.md) |

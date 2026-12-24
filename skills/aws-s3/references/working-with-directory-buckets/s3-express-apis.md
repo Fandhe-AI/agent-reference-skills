@@ -110,7 +110,7 @@ if __name__ == '__main__':
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-APIs.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-APIs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the source says "CompleteMultiPartUpload"; the S3 API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json, commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30; `references/api/s3/operations-1.md`) names the operation `CompleteMultipartUpload`, the operation of the linked API page.
+- Corrected from the official docs: the source says "CompleteMultiPartUpload"; the S3 API model (https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/s3/service/2006-03-01/s3-2006-03-01.json, commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22; `references/api/s3/operations-1.md`) names the operation `CompleteMultipartUpload`, the operation of the linked API page.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-create.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it calls `CreateBucket`, one of the Regional endpoint API operations that this page lists.
 
 ## Related

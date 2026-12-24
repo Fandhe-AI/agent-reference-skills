@@ -94,10 +94,10 @@ Supabase CLI で型定義を生成し、型安全なクエリを実現する。
 
 ```bash
 # 型定義ファイルの生成
-npx supabase gen types typescript --project-id your-project-id > database.types.ts
+npx supabase gen types typescript --remote=your-project-id > database.types.ts
 
 # ローカル DB から生成
-npx supabase gen types typescript --local > database.types.ts
+npx supabase gen types typescript > database.types.ts
 ```
 
 ```typescript

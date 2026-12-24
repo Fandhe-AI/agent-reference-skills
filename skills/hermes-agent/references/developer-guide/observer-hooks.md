@@ -48,7 +48,7 @@ Event families:
 
 | Family | Hooks |
 |--------|-------|
-| Session lifecycle | `on_session_start`, `on_session_end` (turn/run scoped), `on_session_finalize`, `on_session_reset`, `on_session_delete` (a session delete or deliberate archive committed; `reason` says which) |
+| Session lifecycle | `on_session_start`, `on_session_end` (turn/run scoped; failure fields below), `on_session_finalize`, `on_session_reset`, `on_session_delete` (a session delete or deliberate archive committed; `reason` says which) |
 | Turn-scoped LLM | `pre_llm_call`, `post_llm_call` |
 | Request-scoped API | `pre_api_request`, `post_api_request`, `api_request_error`, `pre_auxiliary_call`, `post_auxiliary_call` |
 | Tool lifecycle | `pre_tool_call`, `post_tool_call`, `transform_tool_result` |
@@ -57,7 +57,16 @@ Event families:
 | Approval | `pre_approval_request`, `post_approval_response` (`choice`: `once`, `session`, `always`, `deny`, `timeout`, `cancelled`) |
 | Subagent | `subagent_start`, `subagent_stop` |
 
-`post_tool_call` `status` values: `ok`, `error`, `blocked`, `cancelled`; it also carries `result`, `duration_ms`, `error_type`, `error_message`.
+Failure fields on every `on_session_end` (all `None` unless the turn failed on a provider error; they never carry provider response text):
+
+| Field | Value on a turn that failed on a provider error |
+|-------|--------------------------------------------------|
+| `failure_class` | The error classifier's reason, a closed set (`rate_limit`, `billing`, `auth_permanent`, `server_error`, `overloaded`, `timeout`, `context_overflow`, ...) |
+| `failure_retryable` | The classifier's own retry verdict (`True` / `False`) |
+| `failure_resets_at` | Unix epoch seconds when the provider named a limit reset, else `None` |
+| `failure_attempts` | Failed requests sent on the route that failed last this turn, including retries after a repair, a client rebuild or an auto-recovery wait. A fallback switch starts a new count; reconnects inside one request count as that one request |
+
+`post_tool_call` common `status` values: `ok`, `error`, `blocked`, `cancelled`, and `timeout` for a tool that ran past its deadline; it also carries `result`, `duration_ms`, `error_type`, `error_message`.
 
 `pre_api_request` fields: identity (`session_id`, `task_id`, `turn_id`, `api_request_id`), runtime (`platform`, `model`, `provider`, `base_url`, `api_mode`), attempt metadata (`api_call_count`, `message_count`, `tool_count`, `approx_input_tokens`, `request_char_count`, `max_tokens`), `started_at`, sanitized `request`. `post_api_request` adds `api_duration`, `ended_at`, `finish_reason`, `response_model`, `usage`, `assistant_content_chars`, `assistant_tool_call_count`, sanitized `response`, compat `assistant_message`. `api_request_error` adds `status_code`, `retry_count`, `max_retries`, `retryable`, `reason`, `error = {"type", "message"}`.
 
@@ -65,6 +74,9 @@ Event families:
 
 - Callbacks are fail-open: exceptions are logged and the agent loop continues.
 - `on_session_end` is not necessarily the final lifetime boundary; use `on_session_finalize` / `on_session_reset` for once-per-identity cleanup.
+- Once `pre_llm_call` has been dispatched, `on_session_end` is delivered once even if an early return (including the native Codex runtime) or an exception bypasses normal finalization; these fallback notifications keep the start event's `session_id`, `task_id` and `turn_id`. An exit before `pre_llm_call`, or a persistence-disabled internal fork, produces no synthetic turn-end event, and process termination cannot guarantee delivery.
+- A turn that ends because the provider kept failing (retries and fallbacks exhausted) reports `failed: true` with the classified cause as `turn_exit_reason` (for example `server_error`, `rate_limit`, `billing`). `turn_exit_reason` is `early_return`, `exception` or `interrupted` when no more specific reason exists.
+- The four failure fields stay `None` on a turn that recovers after retries, on one interrupted while waiting between retries (`interrupted: true`), and on one that failed for a local reason (process shutdown, persistence; read `turn_exit_reason` there).
 - `post_tool_call` is emitted for blocked and cancelled paths so spans can close.
 - Approval hooks are observer-only; to prevent a tool reaching approval use `pre_tool_call` blocking. Smart (aux-LLM) approvals do not fire the human-input hooks.
 - `subagent_stop` carries a metadata-only `tool_call_history` (tool name, argument names, bounded side-effect targets, byte counts, outcome; query strings and fragments removed).
@@ -73,7 +85,7 @@ Event families:
 - Behavior-changing request/execution wrappers are middleware, not observers. A first-party NeMo Relay shared-metrics path exists that does not need an observability plugin; the official Langfuse catalog plugin is an example consumer.
 - `pre_tool_call` full return contract: https://hermesagent.com/docs/user-guide/features/hooks#pre_tool_call.
 - Session Prompt Lifecycle: `on_session_prompt` / `on_session_prompt_settled` fire in the gateway when the session owner opens a prompt that a person answers for a session's viewers (CLI, Ink TUI, Desktop or a phone app), and again when it stops being open. Unlike `on_human_input_request`, each call carries the answering id. `kind` / `prompt_id` answers through: `approval` (`approval.request` event / `approval.respond`), `clarify` (`clarify.request` / `clarify.respond`), and `sudo`, `secret`, `clarify` (batch panel), `vault.unlock_prompt`, `vault.code`, `vault.save_login` (server-to-client request frame / a response frame with that `srq-` id, or `clarify.lock`). Window requests a client app answers on its own (`theme.*`, `tour`, `preview.*`, `window.read`, `terminal.read`, `setup_beat`), requests never replayed to a reconnecting viewer, and prompts with no viewer attached do not fire. Fields: `session_id`, `kind`, `prompt_id`, `execution_generation` (turn generation for `approval` / `clarify`, `None` for request frames), and on the opened hook `params` (deep copy of what the viewers received, every string force-redacted even with `security.redact_secrets: false`); the settled hook adds `reason` (`resolved`, `timeout`, `interrupted` for a frame, or `settled` for an `approval.settled` / `clarify.settled` event). What the person typed is never included. Each prompt id gets exactly one opened and one settled call, in that order. Calls are queued and run in order on one worker thread, never under the session's locks, on the agent thread or on the event loop, in the scope of the agent that owns the session. Use them to answer or track a specific gateway-session prompt; use `on_human_input_request` for a surface-neutral "waiting on you" signal (also covers messaging platforms and CLI prompts, no answerable id, once per `clarify` call). Source: `gateway/session_prompt_hooks.py`.
-- Source: https://hermesagent.com/docs/developer-guide/observer-hooks (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/developer-guide/observer-hooks (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ## Related
 

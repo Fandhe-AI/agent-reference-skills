@@ -124,7 +124,7 @@ Client capabilities covered by the page:
 | `complete({ ref, argument, context? })` | Autocompletion for prompt arguments / resource template variables; throws `MCPClientError` if the server lacks `capabilities.completions`. |
 | `listPrompts()` / `getPrompt({ name, arguments })` | MCP prompts. |
 | `onElicitationRequest(ElicitationRequestSchema, handler)` | Elicitation; advertise with `capabilities: { elicitation: {} }`. Handler returns `{ action: 'accept' \| 'decline' \| 'cancel', content? }` (`content` required for `accept`). |
-| `maxRetries` (client option) | Opt-in retries (default disabled) for transient HTTP/network failures of `tools/call`; not applied to initialization. |
+| `maxRetries` (client option) | Opt-in retries (default disabled) for transient HTTP/network failures of `tools/call`; not applied to initialization. Transient failures are retried only for tools annotated `readOnlyHint` / `idempotentHint`; others only when the request never reached the server. |
 
 Typed outputs:
 
@@ -186,11 +186,14 @@ if (drift.changed.length || drift.added.length) {
 ## Notes
 
 - Distinct from other skills: this is the AI SDK MCP **client** (consuming side, converting MCP tools to AI SDK tools). MCP connector in the Claude API is covered by anthropic-api-tools-mcp, MCP in Claude Code by anthropic-claude-code-extend, MCP consumption from the Agents SDK by openai-agents, and publishing an MCP server as a ChatGPT app by openai-apps-sdk.
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/mcp-tools (ai@7.1.4, retrieved 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/mcp-tools (ai@7.1.19, retrieved 2026-12-24)
 - Use HTTP transport in production; stdio is for local servers only. The built-in stdio transport probes with `server/discover` and falls back to the legacy `initialize` handshake; the client supports both legacy initialization-based versions and stateless MCP `2026-07-28` (custom transports opt in with `supportsProtocolVersionDiscovery: true`). Session reattach options (`initialSessionId`, `initialProtocolVersion`, `terminateSessionOnClose`, `onSessionIdChange`, `onSessionExpired`, `initialInitializeResult`) apply to legacy sessions only.
 - The client is lightweight, intended for tool conversion: no automatic session persistence, resumable streams, or receiving notifications. OAuth is supported on HTTP / SSE via `authProvider`.
+- Source inconsistency: the official MCP tools page still says the client does not support receiving notifications (the sentence above), while the official `createMCPClient` reference documents `onNotification` and `subscribe` (`subscriptions/listen`, MCP `2026-07-28`). See [createMCPClient](./create-mcp-client.md).
 - OAuth hardening: optional `OAuthClientProvider.invalidateCredentials(scope, context?)` (delete tokens only if they still match `context.tokens`, atomically), `validateAuthorizationServerURL` (allowlist authorization server origins), `auth(provider, { serverUrl, authorizationCode, callbackState, callbackIssuer })` (an `iss` that mismatches the discovered issuer aborts the code exchange), and `isClientInformationDynamicallyRegistered` for recovery of dynamically registered clients.
-- Only enable `maxRetries` for idempotent tools. JSON-RPC application errors and `isError: true` results are not retried. Use `MCPClientError.isInstance(error)`; a missing `statusCode` does not prove a failure is transient.
+- A failed request may already have run on the server (e.g. a gateway timeout after a tool issued a refund). Transient failures are therefore retried only if the tool's MCP annotations include `readOnlyHint: true` or `idempotentHint: true`. Other tools are retried only when the error shows that the request never reached the server, such as a refused connection with a top-level `code` of `ECONNREFUSED`, `ConnectionRefused`, or `FailedToOpenSocket` (a code only on `error.cause` does not trigger retries, even for read-only or idempotent tools).
+- Annotations are read from the definitions used by `tools()` and `toolsFromDefinitions()`; direct `callTool()` calls are retried only when the request never reached the server. Annotations are hints reported by the server, so rely on them only for servers you trust: a wrong annotation can duplicate side effects such as emails or created records.
+- Only enable `maxRetries` where resending is safe. JSON-RPC application errors and `isError: true` results are not retried. Use `MCPClientError.isInstance(error)`; a missing `statusCode` does not prove a failure is transient.
 - Annotations are untrusted server hints; the client does not turn them into an approval policy automatically.
 - MCP prompts: `listPrompts` / `getPrompt` replace `experimental_listPrompts` / `experimental_getPrompt` and are no longer marked experimental. Elicitation handling is the application's responsibility.
 - Drift detection covers description / input schema / title mutation only; it cannot detect a behavior or endpoint swap. Baseline storage and the response are the app's job.

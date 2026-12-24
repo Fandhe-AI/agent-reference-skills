@@ -10,16 +10,7 @@ To mount S3 file systems on an EC2 instance, you must use the S3 Files mount hel
 
 ### Prerequisites to mount on EC2 instances
 
-- Your EC2 instance runs one of the following supported Linux distributions. Windows and macOS are not supported.
-  - Amazon Linux 2
-  - Amazon Linux 2023
-  - Red Hat Enterprise Linux (RHEL) 8
-  - Red Hat Enterprise Linux (RHEL) 9
-  - Ubuntu 20.04
-  - Ubuntu 22.04
-  - Ubuntu 24.04
-  - openSUSE Leap
-  - SUSE Linux Enterprise Server (SLES) 15
+- Your EC2 instance runs a Linux distribution that amazon-efs-utils supports for S3 file systems. For the list of supported distributions, see the amazon-efs-utils [README](https://github.com/aws/efs-utils/blob/master/README.md) on the GitHub website. Windows and macOS are not supported.
 - You have an S3 file system with at least one mount target available.
 - Your EC2 instance is in the same Availability Zone as the mount target that you will use to mount your file system.
 - An IAM instance profile is attached to the EC2 instance with the required permissions for S3 Files. For details, see [IAM role for attaching your file system to AWS compute resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-prereq-policies.html#s3-files-prereq-iam-compute-role).
@@ -231,7 +222,7 @@ We recommend that you do not specify any other `umount` options. Avoid setting a
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mounting.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mounting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mounting.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mounting.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Adapted (not in the official docs): the mount command quotes `$FS:/` as `"${FS}:/"` so that the shell does not word-split or glob-expand the file system ID.
 - Caution: the source's example security group rule `Source: Anywhere 0.0.0.0/0` for SSH opens port 22 to every address; narrow the source to your own address range for real use.
 

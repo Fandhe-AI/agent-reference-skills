@@ -87,7 +87,6 @@ Snippet taken from https://docs.cloud.google.com/sql/docs/postgres/create-instan
 ## Notes
 
 - Availability depends on edition, region and database version; see the region availability overview in the official docs.
-- Source inconsistency: N4 maximum memory is 640 GB here and 624 GB in https://docs.cloud.google.com/sql/docs/postgres/editions-intro.
 - Source: https://docs.cloud.google.com/sql/docs/postgres/machine-series-overview (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/sql/docs/postgres/create-instance (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 

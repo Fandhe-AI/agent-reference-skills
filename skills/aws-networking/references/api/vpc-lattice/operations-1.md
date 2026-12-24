@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/vpc-lattice/service/2022-11-30/vpc-lattice-2022-11-30.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/vpc-lattice/service/2022-11-30/vpc-lattice-2022-11-30.json
 ---
 
 # Amazon VPC Lattice operations (vpc-lattice) (part 1/2)
@@ -256,6 +256,7 @@ Request (`CreateServiceRequest`):
 | `certificateArn` | string | body | no | length ..2048; pattern `^(arn(:[a-z0-9]+([.-][a-z0-9]+)*){2}(:([a-z0-9]+([.-][a-z0-9]+)*)?){2}:certificate/[0-9a-z-]+)?$` | The Amazon Resource Name (ARN) of the certificate. |
 | `authType` | string | body | no |  | The type of IAM policy.<br>- `NONE`: The resource does not use an IAM policy. This is the default.<br>- `AWS_IAM`: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required. |
 | `idleTimeoutSeconds` | integer | body | no | range 60..600 | The amount of time, in seconds, that a connection can remain idle (no data sent) before VPC Lattice closes it. The valid range is 60 to 600 seconds. If you don't specify a value, the default is 60 seconds. This setting does not change the maximum connection duration of 10 minutes; connections are still closed when they reach that limit. |
+| `maxRequestDurationSeconds` | integer | body | no | range 60..1800 | The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners. |
 
 Response (`CreateServiceResponse`):
 
@@ -269,6 +270,7 @@ Response (`CreateServiceResponse`):
 | `status` | string | body |  | The status. If the status is `CREATE_FAILED`, you must delete and recreate the service. |
 | `authType` | string | body |  | The type of IAM policy. |
 | `idleTimeoutSeconds` | integer | body | range 60..600 | The amount of time, in seconds, that a connection can remain idle before VPC Lattice closes it. |
+| `maxRequestDurationSeconds` | integer | body | range 60..1800 | The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it. |
 | `dnsEntry` | [DnsEntry](shapes-1.md#dnsentry) | body |  | The public DNS name of the service. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`ValidationException`](shapes-1.md#validationexception)
@@ -1091,6 +1093,7 @@ Response (`GetServiceResponse`):
 | `status` | string | body |  | The status of the service. |
 | `authType` | string | body |  | The type of IAM policy. |
 | `idleTimeoutSeconds` | integer | body | range 60..600 | The amount of time, in seconds, that a connection can remain idle before VPC Lattice closes it. |
+| `maxRequestDurationSeconds` | integer | body | range 60..1800 | The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it. |
 | `failureCode` | string | body |  | The failure code. |
 | `failureMessage` | string | body |  | The failure message. |
 
@@ -1470,11 +1473,11 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/vpc-lattice/service/2022-11-30/vpc-lattice-2022-11-30.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_vpc-lattice.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/vpc-lattice/2022-11-30/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/vpc-lattice/service/2022-11-30/vpc-lattice-2022-11-30.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_vpc-lattice.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/vpc-lattice/2022-11-30/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/vpc-lattice/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/vpc-lattice/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

@@ -24,7 +24,7 @@ sequence.pause()
 
 ### `sequence.play(opts?)`
 
-Returns `Promise<void>` that resolves when playback ends (or is paused).
+Returns `Promise<boolean>`: resolves `true` when playback completes, `false` if it is interrupted (for example by `pause()`).
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -32,6 +32,7 @@ Returns `Promise<void>` that resolves when playback ends (or is paused).
 | `opts.rate` | `number` | `1` | Playback rate multiplier |
 | `opts.iterationCount` | `number` | `1` | Number of times to repeat; `Infinity` for looping |
 | `opts.direction` | `'normal' \| 'reverse' \| 'alternate' \| 'alternateReverse'` | `'normal'` | Playback direction |
+| `opts.rafDriver` | `IRafDriver` | core driver | Custom driver that advances playback (v0.6.0+) |
 
 ### `sequence` properties
 
@@ -39,8 +40,8 @@ Returns `Promise<void>` that resolves when playback ends (or is paused).
 | --- | --- | --- |
 | `sequence.pause()` | `() => void` | Stops playback at current position |
 | `sequence.position` | `number` | Current playhead position in seconds (readable and writable) |
-| `sequence.pointer` | `Pointer<SequenceState>` | Reactive pointer to sequence state (position, playing, length, subUnitsPerUnit) |
-| `sequence.attachAudio(opts)` | `(AttachAudioOpts) => Promise<AudioGraph>` | Attaches an audio source synced to the sequence |
+| `sequence.pointer` | `Pointer<{ playing, length, position, subUnitsPerUnit }>` | Reactive pointer to sequence state (position, playing, length, subUnitsPerUnit) |
+| `sequence.attachAudio(opts)` | `(args: IAttachAudioArgs) => Promise<{ decodedBuffer, audioContext, destinationNode, gainNode }>` | Attaches an audio source synced to the sequence |
 
 ### `sequence.attachAudio(opts)` options
 
@@ -50,14 +51,7 @@ Returns `Promise<void>` that resolves when playback ends (or is paused).
 | `opts.audioContext` | `AudioContext` | Optional custom Web Audio `AudioContext` |
 | `opts.destinationNode` | `AudioNode` | Optional destination node for audio routing |
 
-`attachAudio()` returns `Promise<{ audioContext, gainNode, destinationNode }>`.
-
-## Notes
-
-- Setting `sequence.position` directly seeks the playhead without triggering playback
-- `attachAudio()` automatically handles browser autoplay restrictions by waiting for a user gesture
-- `sequence.__experimental_getKeyframes(pointer)` returns the keyframe array for a given prop pointer (v0.6.1+, unstable API)
-- `sequence.pointer` also exposes `subUnitsPerUnit` (the sequence's sub-unit grid resolution) as of `@theatre/core` 0.7.2
+`attachAudio()` returns `Promise<{ decodedBuffer, audioContext, destinationNode, gainNode }>`.
 
 ### `sequence.pointer` type (0.7.2)
 
@@ -70,7 +64,16 @@ pointer: Pointer<{
 }>;
 ```
 
-- Source: https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts (fetched 2026-11-14); `subUnitsPerUnit` is absent from the 0.7.1 declaration
+- Source: https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts (fetched 2026-12-24); `subUnitsPerUnit` is absent from the 0.7.1 declaration
+
+## Notes
+
+- Setting `sequence.position` directly seeks the playhead without triggering playback
+- If `audioContext` is not passed and the context Theatre.js creates is suspended by the browser's autoplay policy, `attachAudio()` waits for a user gesture to resume it
+- `sequence.__experimental_getKeyframes(pointer)` returns the keyframe array for a given prop pointer (unstable API)
+- `sequence.pointer` also exposes `subUnitsPerUnit` (the sequence's sub-unit grid resolution) as of `@theatre/core` 0.7.2
+- `__experimental_getKeyframes` version: the API reference says since 0.6.1, the release notes list it under v0.6.2; the npm type declarations of 0.6.1 do not contain it, 0.6.2 does.
+- Source: https://www.theatrejs.com/docs/latest/api/core (fetched 2026-12-24), https://www.theatrejs.com/docs/latest/releases, https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts and https://github.com/theatre-js/theatre/blob/0.7.1/theatre/core/src/sequences/TheatreSequence.ts
 
 ## Related
 

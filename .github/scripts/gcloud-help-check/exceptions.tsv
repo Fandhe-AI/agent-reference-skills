@@ -1,0 +1,2 @@
+# 版	コマンド	原文	置き換え後	理由(完全一致。空白の違いは無視)
+596.0.1	compute global-vm-extension-policies delete	my-extension-policy --rollout-custom-plan=canary-rollout-plan	my-extension-policy --extensions=EXTENSION_NAME --rollout-custom-plan=canary-rollout-plan	delete の help にある create の例に、create の SYNOPSIS が必須とする --extensions を足す

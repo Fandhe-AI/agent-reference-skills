@@ -27,6 +27,7 @@ fun CircularWavyProgressIndicator(
     stroke: Stroke = WavyProgressIndicatorDefaults.circularIndicatorStroke,
     trackStroke: Stroke = WavyProgressIndicatorDefaults.circularTrackStroke,
     gapSize: Dp = WavyProgressIndicatorDefaults.CircularIndicatorTrackGapSize,
+    @FloatRange(from = 0.0, to = 1.0)
     amplitude: Float = 1f,
     wavelength: Dp = WavyProgressIndicatorDefaults.CircularWavelength,
     waveSpeed: Dp = wavelength,
@@ -61,6 +62,7 @@ CircularWavyProgressIndicator(
 - The default `indicatorAmplitude` flattens the wave to `0f` at `progress <= 0.1f` or `progress >= 0.95f`.
 - Use `WavyProgressIndicatorDefaults.ProgressAnimationSpec` when animating `progress` between values.
 - Package: `androidx.compose.material3`. Stable (non-experimental) since `1.5.0-alpha18`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (WavyProgressIndicator.kt, retrieved 2026-12-24)
 
 ## Related
 

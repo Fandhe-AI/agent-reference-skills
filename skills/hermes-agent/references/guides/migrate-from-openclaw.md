@@ -48,9 +48,11 @@ Key mappings (OpenClaw to Hermes):
 | Custom providers | `models.providers.*` | `custom_providers` (auto-migrated to `providers:`) |
 | Max turns | `agents.defaults.timeoutSeconds` | `agent.max_turns` (`/10`, cap 200) |
 | Reasoning effort | `agents.defaults.thinkingDefault` | `agent.reasoning_effort` |
-| Compression | `agents.defaults.compaction.mode` / `.model` | `compression.enabled` / `compression.summary_model` |
+| Compression | `agents.defaults.compaction.mode` / `.model` | `compression.enabled` / `auxiliary.compression.model` |
 | Exec timeout | `tools.exec.timeoutSec` | `terminal.timeout` |
 | MCP servers | `mcp.servers.*` | `mcp_servers.*` (command / args / env / cwd / url / tools.include / tools.exclude) |
+| Gateway auth token | `gateway.auth.token` | `HERMES_GATEWAY_TOKEN` (requires `--migrate-secrets`; kept for reference only, Hermes does not read it; the full gateway section is also archived to `archive/gateway-config.json`) |
+| Working directory | `agents.defaults.workspace` | `terminal.cwd` (skipped when the workspace is inside the OpenClaw directory; an existing `terminal.cwd` is kept unless you pass `--overwrite`) |
 | Approval mode | `approvals.exec.mode` | `approvals.mode` (auto to off, always to manual, smart to smart) |
 | Telegram | `channels.telegram.botToken` | `TELEGRAM_BOT_TOKEN` (plus `TELEGRAM_ALLOWED_USERS`) |
 | Discord / Slack / Signal / Matrix / Mattermost | `channels.<platform>.*` | `DISCORD_BOT_TOKEN`, `SLACK_BOT_TOKEN`, `SLACK_APP_TOKEN`, `SIGNAL_ACCOUNT`, `MATRIX_ACCESS_TOKEN`, `MATTERMOST_BOT_TOKEN`, etc. |
@@ -72,19 +74,19 @@ Secret formats the migration resolves:
 - API key sources in priority order: config values, `~/.openclaw/.env`, `openclaw.json` `env` sub-object, `~/.openclaw/agents/main/agent/auth-profiles.json`. Keys outside the allowlist are never copied. SecretRefs with `source: "file"` or `"exec"` cannot be resolved; add them with `hermes config set`.
 - Session idle/daily reset timers are not imported (Hermes conversations persist until `/new` or `/reset`).
 - TTS settings are read from `messages.tts.providers.{provider}.*`, then `talk.providers.{provider}.*`, then legacy flat keys; assets copied to `~/.hermes/tts/`.
-- Archived for manual review under `~/.hermes/migration/openclaw/<timestamp>/archive/`: `IDENTITY.md` (merge into `SOUL.md`), `TOOLS.md`, `HEARTBEAT.md` (use cron), `BOOTSTRAP.md`, cron jobs (`hermes cron create`), plugins, hooks (`hermes webhook`), memory backend (`hermes honcho`), skills registry, UI identity (`/skin`), logging, multi-agent list (use profiles), channel bindings.
+- Archived for manual review under `~/.hermes/migration/openclaw/<timestamp>/archive/`: `IDENTITY.md` (merge into `SOUL.md`), `TOOLS.md`, `HEARTBEAT.md` (use cron), `BOOTSTRAP.md`, cron jobs (`hermes cron create`), plugins, hooks (`hermes webhook`), memory backend (`hermes honcho`), skills registry, UI identity (`/skin`), logging, multi-agent list (use Hermes agents), channel bindings.
 - After migration: review the report, start a new session, `hermes status`, restart the gateway (`systemctl --user restart hermes-gateway`), re-pair WhatsApp (`hermes whatsapp`, QR pairing), then `hermes claw cleanup`.
 - "OpenClaw directory not found": checks `~/.openclaw/`, `~/.clawdbot/`, `~/.moltbot/`; else use `--source`.
 - If TTS voice not migrated: `hermes config set tts.elevenlabs.voice_id YOUR_VOICE_ID`.
 - `hermes setup --portal` collapses a multi-provider setup into one OAuth.
 - Deciding between the two first? Hermes Agent vs OpenClaw (https://hermesagent.com/compare/openclaw) compares licensing, models and hosting with sources. The archived multi-agent list (`archive/agents-list.json`) maps to Hermes agents.
-- Source: https://hermesagent.com/docs/guides/migrate-from-openclaw (v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/guides/migrate-from-openclaw (v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ### Migration (v0.22 -> v0.23): `hermes claw` moved into the `agent-importers` plugin
 
 - OpenClaw migration used to ship in Hermes core as `hermes claw migrate` plus the optional `openclaw-migration` skill. Both moved into the `agent-importers` plugin with the same flags and the same secrets rule (keys come over only with `--migrate-secrets`). The older spelling `hermes claw migrate` still works once the plugin is installed and runs the same import; `hermes claw` without the plugin prints the install command.
 - The guided skill now ships with the plugin as `agent-importers:openclaw-migration`; the old `official/migration/openclaw-migration` optional skill is gone. Nothing changes for an OpenClaw setup already migrated.
-- Command examples in the sections above that still say `hermes claw migrate` map one-to-one to `hermes import-agent openclaw`.
+- Older examples that say `hermes claw migrate` map one-to-one to `hermes import-agent openclaw`.
 
 ## Related
 

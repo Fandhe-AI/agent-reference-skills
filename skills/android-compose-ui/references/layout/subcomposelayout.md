@@ -12,10 +12,9 @@ public fun SubcomposeLayout(
     measurePolicy: SubcomposeMeasureScope.(Constraints) -> MeasureResult,
 )
 
-public fun SubcomposeMeasureScope.subcompose(
-    slotId: Any?,
-    content: @Composable () -> Unit,
-): List<Measurable>
+public interface SubcomposeMeasureScope : MeasureScope {
+    public fun subcompose(slotId: Any?, content: @Composable () -> Unit): List<Measurable>
+}
 ```
 
 ```kotlin
@@ -48,6 +47,7 @@ fun MatchParentDivider() {
 - Typical uses: sizing one child based on another's measured size, lazily composing children only when needed (basis for `LazyColumn`/`LazyRow`), or using constraint info during composition (basis for `BoxWithConstraints`).
 - Inside a `LookaheadScope`, subcomposition happens only during the lookahead pass; the main pass reuses the lookahead-subcomposed `Measurable`s.
 - Package: `androidx.compose.ui.layout`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/ui/ui-android/1.13.1/ui-android-1.13.1-sources.jar (retrieved 2026-12-24)
 
 ## Related
 

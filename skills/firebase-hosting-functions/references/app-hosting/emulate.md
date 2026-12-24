@@ -47,15 +47,16 @@ or groups who should have access to secrets for local development:
 ✔  Successfully set IAM bindings on secret test-api-key.
 ```
 
-The flow asks for the app root directory (for [monorepos](./monorepos.md)), values to override, and who can read the secrets. The settings go into `firebase.json`:
+The flow asks for the app root directory (for [monorepos](./monorepos.md)), values to override, and who can read the secrets. The settings go into `firebase.json`; both keys are optional:
+
+Adapted (not in the official docs): the `<command> [optional]` and `<path> [optional]` placeholders are replaced with example values so that the file is valid JSON.
 
 ```json
 {
-  ...
   "emulators": {
     "apphosting": {
-      "startCommand": <command> [optional],
-      "rootDirectory": <path> [optional]
+      "startCommand": "npm run dev",
+      "rootDirectory": "./"
     }
   }
 }

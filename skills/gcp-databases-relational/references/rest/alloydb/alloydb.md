@@ -18,7 +18,7 @@ Base URL: `https://alloydb.googleapis.com`. Methods are listed by `id`; the `Ver
 - Creates a new Backup in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Backup` (v1)](../../rest-schemas/alloydb/alloydb-1.md#backup), [`Backup` (v1beta)](../../rest-schemas/alloydb/alloydb-1.md#backup-v1beta), [`Backup` (v1alpha)](../../rest-schemas/alloydb/alloydb-1.md#backup-v1alpha); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `satisfiesPzi` (v1alpha only); `clusterDeleted`, `edition`, `expressConfig` (v1beta, v1alpha only). Send only the fields of the version you call.
+- Output-only response fields that not every version has (Discovery documents): `satisfiesPzi` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send it in a request body); `clusterDeleted`, `edition`, `expressConfig` (v1beta, v1alpha only; defined as `Output only` in the v1beta, v1alpha schema, so do not send them in a request body).
 
 ### `alloydb.projects.locations.backups.delete`
 
@@ -51,7 +51,7 @@ Base URL: `https://alloydb.googleapis.com`. Methods are listed by `id`; the `Ver
 - Updates the parameters of a single Backup.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Backup` (v1)](../../rest-schemas/alloydb/alloydb-1.md#backup), [`Backup` (v1beta)](../../rest-schemas/alloydb/alloydb-1.md#backup-v1beta), [`Backup` (v1alpha)](../../rest-schemas/alloydb/alloydb-1.md#backup-v1alpha); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `satisfiesPzi` (v1alpha only); `clusterDeleted`, `edition`, `expressConfig` (v1beta, v1alpha only). Send only the fields of the version you call.
+- Output-only response fields that not every version has (Discovery documents): `satisfiesPzi` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send it in a request body); `clusterDeleted`, `edition`, `expressConfig` (v1beta, v1alpha only; defined as `Output only` in the v1beta, v1alpha schema, so do not send them in a request body).
 
 ### `alloydb.projects.locations.clusters.create`
 
@@ -60,7 +60,7 @@ Base URL: `https://alloydb.googleapis.com`. Methods are listed by `id`; the `Ver
 - Creates a new Cluster in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Cluster` (v1)](../../rest-schemas/alloydb/alloydb-1.md#cluster), [`Cluster` (v1beta)](../../rest-schemas/alloydb/alloydb-1.md#cluster-v1beta), [`Cluster` (v1alpha)](../../rest-schemas/alloydb/alloydb-1.md#cluster-v1alpha); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `satisfiesPzi` (v1alpha only); `certificateAuthorityInfo`, `edition`, `expressConfig`, `geminiConfig`, `serviceAccountEmail` (v1beta, v1alpha only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `edition`, `expressConfig`, `geminiConfig` (v1beta, v1alpha only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `satisfiesPzi` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send it in a request body); `certificateAuthorityInfo`, `serviceAccountEmail` (v1beta, v1alpha only; defined as `Output only` in the v1beta, v1alpha schema, so do not send them in a request body).
 
 ### `alloydb.projects.locations.clusters.createsecondary`
 
@@ -69,7 +69,7 @@ Base URL: `https://alloydb.googleapis.com`. Methods are listed by `id`; the `Ver
 - Creates a cluster of type SECONDARY in the given location using the primary cluster as the source.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Cluster` (v1)](../../rest-schemas/alloydb/alloydb-1.md#cluster), [`Cluster` (v1beta)](../../rest-schemas/alloydb/alloydb-1.md#cluster-v1beta), [`Cluster` (v1alpha)](../../rest-schemas/alloydb/alloydb-1.md#cluster-v1alpha); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `satisfiesPzi` (v1alpha only); `certificateAuthorityInfo`, `edition`, `expressConfig`, `geminiConfig`, `serviceAccountEmail` (v1beta, v1alpha only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `edition`, `expressConfig`, `geminiConfig` (v1beta, v1alpha only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `satisfiesPzi` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send it in a request body); `certificateAuthorityInfo`, `serviceAccountEmail` (v1beta, v1alpha only; defined as `Output only` in the v1beta, v1alpha schema, so do not send them in a request body).
 
 ### `alloydb.projects.locations.clusters.delete`
 
@@ -110,7 +110,7 @@ Base URL: `https://alloydb.googleapis.com`. Methods are listed by `id`; the `Ver
 - Creates a new Instance in the parent `projects/{projectsId}/locations/{locationsId}/clusters/{clustersId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Instance` (v1)](../../rest-schemas/alloydb/alloydb-1.md#instance), [`Instance` (v1beta)](../../rest-schemas/alloydb/alloydb-1.md#instance-v1beta), [`Instance` (v1alpha)](../../rest-schemas/alloydb/alloydb-1.md#instance-v1alpha); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `satisfiesPzi` (v1alpha only); `gcaConfig`, `geminiConfig`, `networkInfo`, `updatePolicy` (v1beta, v1alpha only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `geminiConfig`, `updatePolicy` (v1beta, v1alpha only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `satisfiesPzi` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send it in a request body); `gcaConfig`, `networkInfo` (v1beta, v1alpha only; defined as `Output only` in the v1beta, v1alpha schema, so do not send them in a request body).
 
 ### `alloydb.projects.locations.clusters.instances.createsecondary`
 
@@ -119,7 +119,7 @@ Base URL: `https://alloydb.googleapis.com`. Methods are listed by `id`; the `Ver
 - Creates a new SECONDARY Instance in the parent `projects/{projectsId}/locations/{locationsId}/clusters/{clustersId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Instance` (v1)](../../rest-schemas/alloydb/alloydb-1.md#instance), [`Instance` (v1beta)](../../rest-schemas/alloydb/alloydb-1.md#instance-v1beta), [`Instance` (v1alpha)](../../rest-schemas/alloydb/alloydb-1.md#instance-v1alpha); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `satisfiesPzi` (v1alpha only); `gcaConfig`, `geminiConfig`, `networkInfo`, `updatePolicy` (v1beta, v1alpha only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `geminiConfig`, `updatePolicy` (v1beta, v1alpha only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `satisfiesPzi` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send it in a request body); `gcaConfig`, `networkInfo` (v1beta, v1alpha only; defined as `Output only` in the v1beta, v1alpha schema, so do not send them in a request body).
 
 ### `alloydb.projects.locations.clusters.instances.delete`
 
@@ -176,7 +176,7 @@ Base URL: `https://alloydb.googleapis.com`. Methods are listed by `id`; the `Ver
 - Updates the parameters of a single Instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Instance` (v1)](../../rest-schemas/alloydb/alloydb-1.md#instance), [`Instance` (v1beta)](../../rest-schemas/alloydb/alloydb-1.md#instance-v1beta), [`Instance` (v1alpha)](../../rest-schemas/alloydb/alloydb-1.md#instance-v1alpha); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `satisfiesPzi` (v1alpha only); `gcaConfig`, `geminiConfig`, `networkInfo`, `updatePolicy` (v1beta, v1alpha only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `geminiConfig`, `updatePolicy` (v1beta, v1alpha only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `satisfiesPzi` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send it in a request body); `gcaConfig`, `networkInfo` (v1beta, v1alpha only; defined as `Output only` in the v1beta, v1alpha schema, so do not send them in a request body).
 
 ### `alloydb.projects.locations.clusters.instances.restart`
 
@@ -201,7 +201,7 @@ Base URL: `https://alloydb.googleapis.com`. Methods are listed by `id`; the `Ver
 - Updates the parameters of a single Cluster.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Cluster` (v1)](../../rest-schemas/alloydb/alloydb-1.md#cluster), [`Cluster` (v1beta)](../../rest-schemas/alloydb/alloydb-1.md#cluster-v1beta), [`Cluster` (v1alpha)](../../rest-schemas/alloydb/alloydb-1.md#cluster-v1alpha); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `satisfiesPzi` (v1alpha only); `certificateAuthorityInfo`, `edition`, `expressConfig`, `geminiConfig`, `serviceAccountEmail` (v1beta, v1alpha only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `edition`, `expressConfig`, `geminiConfig` (v1beta, v1alpha only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `satisfiesPzi` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send it in a request body); `certificateAuthorityInfo`, `serviceAccountEmail` (v1beta, v1alpha only; defined as `Output only` in the v1beta, v1alpha schema, so do not send them in a request body).
 
 ### `alloydb.projects.locations.clusters.promote`
 

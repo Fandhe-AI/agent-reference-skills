@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/pcs/service/2023-02-10/pcs-2023-02-10.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/pcs/service/2023-02-10/pcs-2023-02-10.json
 ---
 
 # AWS Parallel Computing Service data types (pcs)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `pcs`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/pcs/service/2023-02-10/pcs-2023-02-10.json#L4558-L4568 (shape `SchedulerType`, lines 4558-4568 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/pcs/service/2023-02-10/pcs-2023-02-10.json#L4558-L4568 (shape `SchedulerType`, lines 4558-4568 of the model file, verbatim):
 
 ```json
     "com.amazonaws.pcs#SchedulerType": {
@@ -435,7 +435,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `name` | string | yes | length 1..64; pattern `^[A-Za-z0-9][A-Za-z0-9_-]*$` | A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, spaces, underscores (`_`), and hyphens (`-`). The first character must be a letter or a number. |
+| `name` | string | yes | length 1..64; pattern `^[A-Za-z0-9][A-Za-z0-9_-]*$` | A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, underscores (`_`), and hyphens (`-`). The first character must be a letter or a number. |
 | `type` | [JobSubmitPluginType](shapes-1.md#jobsubmitplugintype) | yes |  | The runtime language used to execute the custom script. Valid values:<br>- `STARLARK` – The script uses Starlark syntax. |
 | `scriptSource` | [JobSubmitScriptSource](shapes-1.md#jobsubmitscriptsource) | yes |  | The source location and integrity information for the script. |
 
@@ -957,7 +957,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/pcs/service/2023-02-10/pcs-2023-02-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/pcs/service/2023-02-10/pcs-2023-02-10.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

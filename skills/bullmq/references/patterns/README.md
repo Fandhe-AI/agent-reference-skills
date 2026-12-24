@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 |------|-------------|------|
-| Adding Jobs in Bulk across Different Queues | 異なるキューへのジョブをアトミックに一括追加。全件追加か全件不追加かを保証し、Redis ラウンドトリップも削減 | [adding-bulks.md](./adding-bulks.md) |
+| Adding Jobs in Bulk across Different Queues | 異なるキューへのジョブを一括追加し、Redis ラウンドトリップを削減 | [adding-bulks.md](./adding-bulks.md) |
 | Deduplication | ジョブの重複排除。アクティブになるまで、または Job Scheduler と組み合わせて重複を防止 | [deduplication.md](./deduplication.md) |
 | Failing Fast when Redis is Down | Redis ダウン時に即座にエラーを返す。`enableOfflineQueue: false` で再接続待ちを回避 | [failing-fast-when-redis-is-down.md](./failing-fast-when-redis-is-down.md) |
 | Flows | 複数アクションを順次実行。失敗したアクションだけを再実行し、残りは継続 | [flows.md](./flows.md) |

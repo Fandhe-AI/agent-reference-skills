@@ -22,7 +22,7 @@ fun TooltipBox(
 
 ```kotlin
 TooltipBox(
-    positionProvider = TooltipDefaults.rememberTooltipPositionProvider(),
+    positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
     tooltip = { PlainTooltip { Text("Add to favorites") } },
     state = rememberTooltipState()
 ) {
@@ -36,7 +36,7 @@ TooltipBox(
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `positionProvider` | `PopupPositionProvider` | — | Places the tooltip relative to the anchor; use `TooltipDefaults.rememberTooltipPositionProvider()`. |
+| `positionProvider` | `PopupPositionProvider` | — | Places the tooltip relative to the anchor; use `TooltipDefaults.rememberTooltipPositionProvider(positioning: TooltipAnchorPosition)`. |
 | `tooltip` | `@Composable TooltipScope.() -> Unit` | — | Tooltip content, typically `PlainTooltip` or `RichTooltip`. |
 | `state` | `TooltipState` | — | Manages visibility; create with `rememberTooltipState()`. |
 | `modifier` | `Modifier` | `Modifier` | Applied to the wrapper. |
@@ -52,8 +52,9 @@ TooltipBox(
 - `PlainTooltip(modifier, caretShape, maxWidth = TooltipDefaults.plainTooltipMaxWidth, shape, contentColor, containerColor, tonalElevation, shadowElevation, content)` renders a single-line message; used inside `TooltipBox`'s `tooltip` slot.
 - `RichTooltip(modifier, title, action, caretShape, maxWidth = TooltipDefaults.richTooltipMaxWidth, shape, colors, tonalElevation, shadowElevation, text)` renders a multi-line tooltip with optional title and action button.
 - `rememberTooltipState(initialIsVisible = false, isPersistent = false, mutatorMutex = ...): TooltipState` creates the state; when `isPersistent` is `true` the tooltip dismisses only on outside click or explicit `dismiss()`, otherwise it auto-dismisses after a short duration. Exposes suspend `show()` / `dismiss()`.
-- `TooltipDefaults.rememberPlainTooltipPositionProvider()` / `rememberRichTooltipPositionProvider()` are deprecated in favor of the unified `rememberTooltipPositionProvider()`.
+- `TooltipDefaults.rememberPlainTooltipPositionProvider()` / `rememberRichTooltipPositionProvider()` are deprecated in favor of `rememberTooltipPositionProvider`. Use the overload that takes `positioning: TooltipAnchorPosition`; the overload without it is also `@Deprecated`.
 - Package: `androidx.compose.material3`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (Tooltip.kt, retrieved 2026-12-24)
 
 ## Related
 

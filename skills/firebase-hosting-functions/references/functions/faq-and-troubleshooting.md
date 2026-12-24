@@ -24,7 +24,7 @@ Adapted (not in the official docs): version `20` is changed to `22`.
 2. Select a function, and then check the function's language under **Additional details**.
 ### Pricing
 > [!CAUTION]
-> Since Cloud Functions for Firebase requires that your project be on the Blaze pricing plan, we strongly recommend that you set up [**budget alerts**](https://firebase.google.com/docs/projects/billing/budget-alerts) and [**spend caps on *Cloud Run functions***](https://firebase.google.com/docs/projects/billing/spend-caps). Cloud Functions for Firebase (both 1st and 2nd gen) relies on Cloud Run functions, so a spend cap on Cloud Run functions is essentially a spend cap on Cloud Functions for Firebase, too.
+> Since Cloud Functions for Firebase requires that your project be on the Blaze pricing plan, we strongly recommend that you set up [**budget alerts**](../projects/billing-budget-alerts.md) and [**spend caps on *Cloud Run functions***](../projects/billing-spend-caps.md). Cloud Functions for Firebase (both 1st and 2nd gen) relies on Cloud Run functions, so a spend cap on Cloud Run functions is essentially a spend cap on Cloud Functions for Firebase, too.
 #### Why do I need a billing account to use Cloud Functions for Firebase?
 Cloud Functions for Firebase relies on some paid Google services. New function deployments with Firebase CLI 11.2.0 and higher rely on [Cloud Build](https://cloud.google.com/cloud-build) and [Artifact Registry](https://cloud.google.com/artifact-registry/). Deployments to earlier versions use Cloud Build in the same way, but rely on [Container Registry](https://cloud.google.com/container-registry/) and [Cloud Storage](https://cloud.google.com/storage) for storage instead of Artifact Registry. Usage of these services will be billed in addition to existing pricing.
 
@@ -46,7 +46,7 @@ Note that if you do this, you have to then [set up](https://console.firebase.goo
 #### I want to follow a codelab to learn about Firebase. Can you give me a temporary billing account?
 No, sorry. You can use the [Firebase Local Emulator Suite](../emulator-suite/overview.md) for development without having a Cloud Billing account. Alternatively, try applying for a [Google Cloud free trial](https://cloud.google.com/free/docs/gcp-free-tier#free-trial). If you're still having trouble paying your bill because of this change, contact Firebase Support.
 #### I'm worried I'm going to rack up a huge bill.
-You can [set up alerts-only budgets](https://firebase.google.com/docs/projects/billing/budget-alerts) in the Google Cloud console to help control costs. Also, you can [set limits](./manage-functions.md) on the number of billed instances created for each of your functions. To get an idea of costing for typical scenarios, see the [Cloud Functions Pricing](https://cloud.google.com/functions/pricing#pricing_examples) examples.
+You can [set up alerts-only budgets](../projects/billing-budget-alerts.md) in the Google Cloud console to help control costs. Also, you can [set limits](./manage-functions.md) on the number of billed instances created for each of your functions. To get an idea of costing for typical scenarios, see the [Cloud Functions Pricing](https://cloud.google.com/functions/pricing#pricing_examples) examples.
 #### How can I check my current billing charges?
 In the Firebase console, go to the **Settings** \> [**Usage and billing** dashboard](https://console.firebase.google.com/project/_/usage).
 

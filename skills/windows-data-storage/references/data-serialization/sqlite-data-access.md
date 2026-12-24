@@ -56,6 +56,7 @@ public static class DataAccess
 ## Notes
 
 - Call `DataAccess.InitializeDatabase()` once at app startup (the tutorial does so in the `App` constructor). Because it is `async void`, the caller cannot await it, so a query can run before the table exists; return `Task` and await completion before querying (see `samples/sqlite-local-database.md`).
+- `Microsoft.Data.Sqlite` 11.0 targets `net10.0` only. For .NET 9 or earlier, or .NET Framework, install the latest 10.0.x version (see `scripts/install.md`). Source: https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-11.0/breaking-changes (retrieved 2026-12-24)
 - Always use parameterized queries (`Parameters.AddWithValue`) instead of string concatenation to prevent SQL injection. The tutorial states: "Never concatenate user input into a SQL query string. Always use parameters."
 - Prerequisite in the tutorial: Visual Studio 2026 or later with the WinUI application development workload.
 - "In a production application, connection information such as the database filename should be stored in app configuration rather than hard-coded."

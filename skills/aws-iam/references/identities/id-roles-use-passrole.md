@@ -134,7 +134,7 @@ You can combine this statement with statements in another policy or put it in it
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Corrected from the official docs: the source says "`Resources` element"; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_resource.html (retrieved 2026-12-03) shows that the policy element is `Resource`.
 - Adapted (not in the official docs): the source says "A* trust"; changed only the spacing next to the emphasis or list marker (markdownlint MD037 / list syntax); the wording is unchanged.
-- `"Resource": "*"` is used for `iam:ListRoles` because list actions do not support resource-level permissions (see `references/iam-actions/iam.md`); do not replace it with an ARN. Keep `iam:PassRole` limited to the specific role ARN, as the examples do.
+- `"Resource": "*"` is used for `iam:ListRoles` because list actions do not support resource-level permissions (see `references/iam-actions/iam-1.md`); do not replace it with an ARN. Keep `iam:PassRole` limited to the specific role ARN, as the examples do.
 
 ## Related
 

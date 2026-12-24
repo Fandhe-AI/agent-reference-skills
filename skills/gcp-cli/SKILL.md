@@ -21,7 +21,7 @@ skills/gcp-cli/
   references/
     install-setup/                # 公式ガイド由来（手書き）: インストール・初期化・components・proxy・Docker・アンインストール
       README.md
-      <page>.md                   # 例: install-sdk.md / initializing.md / components.md / proxy-settings.md
+      <page>.md                   # 例: install-sdk.md / initializing.md / gcloud-go-based.md / components.md / proxy-settings.md
     config-auth/                  # 公式ガイド由来: configurations・properties・認証・スクリプト化・cheat sheet
       README.md
       <page>.md                   # 例: configurations.md / properties.md / authorizing-service-accounts.md / scripting-gcloud.md
@@ -135,7 +135,8 @@ skills/gcp-cli/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-14 / 2026-12-01（gcloud 593.0.0）、2026-12-23（gcloud 596.0.1。版は各ページの Notes）
+- 取得日: 2026-11-14 / 2026-12-01（gcloud 593.0.0）、2026-12-23（gcloud 596.0.1。版は各ページの Notes）、2026-12-24（手書きページのうち公式原文と再照合して直したもの）
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版（版の無いものは再取得した内容）と差分が無かったページは元の表記のままにしているため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/commands/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help は取得 2026-11-14 / 2026-12-01、596.0.1 の help は取得 2026-12-23。Discovery の版は各ページの Notes）。`install-setup` `config-auth` `cloud-shell` `shell-tutorials` は公式ガイド由来の手書き
 - alpha / beta トラックのコマンドは NAME + SYNOPSIS のみ（フラグ全文は GA のみ）

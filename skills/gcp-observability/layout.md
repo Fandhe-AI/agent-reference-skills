@@ -11,7 +11,7 @@ skills/gcp-observability/
   coverage.md                     # 収録範囲・対象外（SKILL.md から分離）
   freshness.md                    # 取得日・版・ライセンス・非推奨・既知の制約（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14
+    gcloud/                       # 機械生成: gcloud 593.0.0 / 596.0.1、取得 2026-11-14 / 2026-12-01 / 2026-12-23
       README.md
       app-topology/               # domains・locations・resources-graph
         README.md
@@ -34,20 +34,20 @@ skills/gcp-observability/
       trace/                      # alpha のみ（gcloud alpha trace sinks）
         README.md
         trace-sinks.md
-    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
+    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
       README.md
-      <service>.md                # clouddebugger / cloudprofiler / cloudtrace / errorreporting / logging / monitoring-1 / monitoring-2 / observability / servicehealth / telemetry
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+      <service>.md                # clouddebugger / cloudprofiler / cloudtrace / errorreporting / logging / monitoring-1 / monitoring-2 / observability / servicehealth / telemetry / apptopology / firebasetelemetry / firebasetelemetryadmin / telemetrymanagement
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # clouderrorreporting / cloudprofiler / cloudtrace / logging / monitoring / observability
         <api>.md
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # rest/ と同じ 6 API
         <api>.md
-    observability-overview/       # Google Cloud Observability の概要・scopes・非推奨一覧・Application Monitoring・App Topology
+    observability-overview/       # Google Cloud Observability の概要・集約（centralized observability）・scopes・非推奨一覧・Application Monitoring・App Topology
       README.md
       <page>.md                   # 例: deprecations.md
     logging-concepts/             # Cloud Logging の概要・LogEntry・構造化ログ・保存・リージョン・IAM・トレース相関
@@ -71,7 +71,7 @@ skills/gcp-observability/
     observability-storage-analytics/  # observability bucket・CMEK・Observability Analytics の SQL・analytics views
       README.md
       <page>.md
-    monitoring-concepts-metrics/  # Cloud Monitoring の概要・metric model・kind と type・metrics scope・IAM・user-defined metrics
+    monitoring-concepts-metrics/  # Cloud Monitoring の概要・metric model・kind と type・metrics scope（management project との自動同期は Preview）・IAM・user-defined metrics
       README.md
       <page>.md
     monitoring-alerting-policies/ # alerting policies の概念・Console / API での作成・ドキュメントと変数
@@ -110,12 +110,12 @@ skills/gcp-observability/
     profiler-error-reporting/     # Cloud Profiler（Go / Node.js / Python）と Error Reporting（グルーピング・収集・Node.js / Python）
       README.md
       <page>.md
-    service-health/               # Personalized Service Health: イベント・影響・組織ビュー・アラート・ログ・インシデントレポート
+    service-health/               # Personalized Service Health: イベント・影響・組織ビュー・アラート・ログ・インシデントレポート・agent skill と MCP server
       README.md
       <page>.md
 ```
 
-`references/gcloud/` が担当する gcloud グループ（7）: `app-topology` / `error-reporting` / `logging` / `monitoring` / `observability` / `service-health` / `trace`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS のみ（各ページ冒頭に明記）。
+`references/gcloud/` が担当する gcloud グループ（7）: `app-topology` / `error-reporting` / `logging` / `monitoring` / `observability` / `service-health` / `trace`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）（各ページ冒頭に明記）。
 
 - `trace` は gcloud 593.0.0 では alpha 専用（`gcloud alpha trace sinks` の 5 コマンド）。Trace の GA の gcloud コマンドは無い
 - `error-reporting` は beta 専用（`gcloud beta error-reporting events` の `delete` / `report` の 2 コマンド）
@@ -124,4 +124,4 @@ skills/gcp-observability/
 
 `references/rest/` `references/rest-schemas/` の API（6）: `logging`（v2）/ `monitoring`（v3・v1）/ `cloudtrace`（v2・v1・v2beta1）/ `cloudprofiler`（v2）/ `clouderrorreporting`（v1beta1）/ `observability`（v1）。各 `<api>.md` 冒頭の Versions 行で版を確認する。
 
-`references/iam/` のファイル（10）: `clouddebugger`（廃止済みの Cloud Debugger）/ `cloudprofiler` / `cloudtrace` / `errorreporting` / `logging` / `monitoring-1` / `monitoring-2`（`monitoring` を 2 分割）/ `observability` / `servicehealth`（Personalized Service Health）/ `telemetry`（Telemetry API）。
+`references/iam/` のファイル（14）: `clouddebugger`（廃止済みの Cloud Debugger）/ `cloudprofiler` / `cloudtrace` / `errorreporting` / `logging` / `monitoring-1` / `monitoring-2`（`monitoring` を 2 分割）/ `observability` / `servicehealth`（Personalized Service Health）/ `telemetry`（Telemetry API）/ `apptopology` / `firebasetelemetry` / `firebasetelemetryadmin` / `telemetrymanagement`。

@@ -152,13 +152,13 @@ BullMQ for Elixir leverages OTP patterns for reliability:
 - Erlang/OTP 26 or later
 - Redis 6.0 or later (6.2+ recommended), or PostgreSQL 13 or later when using the PostgreSQL backend
 
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/elixir/introduction.md (tag v6.7.6, fetched 2026-11-14). Official page: https://docs.bullmq.io/elixir/introduction
-- Rewritten from the official page: the previous version of this page (`{:bullmq, "~> 1.0"}`, `BullMQ.Queue.new/2`, `use BullMQ.Worker`) did not match the official v6.3.15 introduction; the examples above are verbatim from v6.7.6 (package `~> 2.3`).
-- The Hex package has its own version line (changelog `vex2.x`, 2.4.0 on 2026-11-04 adds the deduplication `schedule` option); API reference: https://hexdocs.pm/bullmq. In the v6.7.6 docs the shared guide pages carry Elixir tabs (for example cancelling jobs, getters, flows); this skill's guide pages summarize the TypeScript API only.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/elixir/introduction.md (tag v6.9.1, fetched 2026-12-23). Official page: https://docs.bullmq.io/elixir/introduction
+- Rewritten from the official page: the previous version of this page (`{:bullmq, "~> 1.0"}`, `BullMQ.Queue.new/2`, `use BullMQ.Worker`) did not match the official v6.3.15 introduction; the examples above are verbatim from v6.9.1 (package `~> 2.3`).
+- The Hex package has its own version line (changelog `vex2.x`, 2.4.0 on 2026-11-04 adds the deduplication `schedule` option; 2.5.0 adds `get_flow`, manual rate limiting and global limit setters); API reference: https://hexdocs.pm/bullmq. In the v6.9.1 docs the shared guide pages carry Elixir tabs (for example cancelling jobs, getters, flows); this skill's guide pages summarize the TypeScript API only.
 
 ## Related
 
 - [Introduction](../guide/introduction.md)
 - [Guide](../guide/README.md)
 - [PostgreSQL backend](../guide/postgresql-backend/postgresql-backend.md)
-- [Elixir introduction (official, v6.7.6)](https://docs.bullmq.io/elixir/introduction)
+- [Elixir introduction (official, v6.9.1)](https://docs.bullmq.io/elixir/introduction)

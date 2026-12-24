@@ -109,6 +109,8 @@ Enable TTL and keep the default indexing:
 - A field object can carry only one of `order`, `arrayConfig` and `vectorConfig`.
 - Some properties are edition specific (this is the Standard edition schema).
 - If you edit indexes in the console, update the local file too.
+- `firebase deploy --only firestore:indexes` compares the project with the file. It asks whether to delete indexes and field overrides that are not in the file, keeps them with `--non-interactive`, and deletes them without a question with `--force`. Export the current ones with `firebase firestore:indexes` first.
+- Source: https://github.com/firebase/firebase-tools/blob/v16.0.1/src/firestore/api.ts (deletion of indexes, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/firestore/query-data/configure-indexes-json (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

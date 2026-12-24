@@ -115,7 +115,7 @@ Total attribute mappings are limited to 16 KB, otherwise sign-in fails. Custom C
 - Providers follow OAuth 2.0 Token Exchange (RFC 8693): the Security Token Service verifies the IdP credential and returns a short-lived Google Cloud access token.
 - Warning: for multi-tenant IdPs with a single issuer URI (such as GitHub or Terraform Cloud), you must use attribute conditions to restrict access to the correct tenant. Attribute conditions also prevent confused-deputy problems.
 - If every user mapped to `google.groups` is granted access, ensure only authorized users can modify membership of those groups. Prefer multiple pools over deeply nested security groups.
-- Detailed audit logging (enabled at provider creation) logs IdP attributes to Cloud Audit Logs to debug attribute mapping errors. Upload JWKs manually when the OIDC issuer is not publicly accessible. SCIM provisioning applies only to Gemini Enterprise.
+- Detailed audit logging (enabled at provider creation) logs IdP attributes to Cloud Audit Logs to debug attribute mapping errors. Upload JWKs manually when the OIDC issuer is not publicly accessible. SCIM provisioning applies only to Gemini Enterprise and Looker.
 - Workforce pool principals cannot directly access resources outside their organization, but service account impersonation can bypass this constraint.
 - The workforce pools user project (specified in the configuration file) is the default quota project for client-based APIs unless gcloud is used; it requires `serviceusage.services.use` (`roles/serviceusage.serviceUsageConsumer`).
 - Workforce pool configuration APIs do not support VPC Service Controls; products that support both operate normally. Workforce pool users and workload identities can be used in ingress/egress rules.
@@ -123,9 +123,12 @@ Total attribute mappings are limited to 16 KB, otherwise sign-in fails. Custom C
 - Console (federated) gives workforce users UI access to supported products.
 - The login configuration file is not validated and contains no secrets, but a malicious actor with write access can change endpoints and intercept credentials; make it read-only and restrict with an ACL.
 - Corrected from the official docs: the individual-subject delegation example uses `principal://` (not `principalSet://`), and the workforce `principalSet` example omits `projects/PROJECT_NUMBER/` (workforce pools are organization-scoped).
+- Source inconsistency: the overview page still says that SCIM "applies only to Gemini Enterprise", while the SCIM page and the November 16, 2026 release note also cover Looker.
 - Source: https://docs.cloud.google.com/iam/docs/workforce-identity-federation
 - Source: https://docs.cloud.google.com/iam/docs/workforce-log-in-gcloud
-- Retrieved 2026-11-14. Content CC BY 4.0; code samples Apache 2.0.
+- Source: https://docs.cloud.google.com/iam/docs/workforce-identity-federation-scim (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/iam/docs/release-notes (November 16, 2026)
+- Retrieved 2026-11-14 unless noted. Content CC BY 4.0; code samples Apache 2.0.
 
 ## Related
 

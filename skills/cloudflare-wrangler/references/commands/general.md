@@ -105,7 +105,7 @@ npx wrangler login --device
 Attempting to login via OAuth Device Authorization Grant...
 To authorize Wrangler, please visit:
 
-  https://dash.cloudflare.com/oauth2/device
+  https://dash.cloudflare.com/oauth2/device/verify
 
 and enter the code:
 
@@ -113,7 +113,7 @@ and enter the code:
 
 You have 5 minutes to approve this request.
 
-Opening a link in your default browser: https://dash.cloudflare.com/oauth2/device?user_code=jPqK6Qvs
+Opening a link in your default browser: https://dash.cloudflare.com/oauth2/device/verify?user_code=jPqK6Qvs
 Successfully logged in.
 ```
 
@@ -420,6 +420,7 @@ wrangler kv <TAB>        # shows subcommands: namespace, key, bulk
 - `auth create` / `activate` / `deactivate` / `list` / `delete` are marked Experimental on the official page; the other `auth` and global flags apply (see the global flags page). `--profile` selects an auth profile.
 - The "(not supported by Pages)" text on `--config` is verbatim from the official page, which does not scope it further; `wrangler pages` commands list `--config` on their own page.
 - Commands without a reduced-set list above (`docs`, `auth create|activate|deactivate|list|delete`, `whoami`) accept the full global flags block.
+- Source: https://developers.cloudflare.com/workers/wrangler/commands/general/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

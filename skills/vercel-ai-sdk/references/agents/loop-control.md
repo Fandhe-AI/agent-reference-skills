@@ -567,6 +567,7 @@ while (step < maxSteps) {
 - An experimental sandbox returned from `prepareStep` only applies to tool execution in that step. Later steps use the `experimental_sandbox` passed at call time unless they return their own override. Unlike `runtimeContext` and `toolsContext`, it is not persisted.
 - The official loop-control guide passes `experimental_sandbox` to the `ToolLoopAgent` constructor, but `ToolLoopAgentSettings` at ai@7.1.4 has no `experimental_sandbox`; it is accepted only by `generate()` / `stream()` and in the `prepareStep` return value. See [tool-loop-agent-settings.ts](https://github.com/vercel/ai/blob/ai@7.1.4/packages/ai/src/agent/tool-loop-agent-settings.ts) and the [ToolLoopAgent reference](https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent).
 - The `messages` pruning pattern works with `generateText` and `streamText` too. The token estimator shown is intentionally simple.
+- Source inconsistency: the sentence that `HarnessAgent` does not report `stoppedBy` yet is from this page; the harness pages (overview, HarnessAgent, tools, V1 to V2 migration) and the `@ai-sdk/harness` 2.0.13 source show that V2 reports it.
 
 ## Related
 

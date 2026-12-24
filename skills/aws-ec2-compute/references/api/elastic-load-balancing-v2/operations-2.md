@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json
 ---
 
 # Elastic Load Balancing operations (elastic-load-balancing-v2) (part 2/2)
@@ -38,7 +38,7 @@ Response (`DescribeTargetGroupsOutput`):
 
 Errors: [`LoadBalancerNotFoundException`](shapes-1.md#loadbalancernotfoundexception), [`TargetGroupNotFoundException`](shapes-1.md#targetgroupnotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DescribeTargetGroups`, lines 3712-3744 of the model file, verbatim): To describe a target group
+Example from the model (`smithy.api#examples` of `DescribeTargetGroups`, lines 3718-3750 of the model file, verbatim): To describe a target group
 
 ```json
           {
@@ -100,7 +100,7 @@ Response (`DescribeTargetHealthOutput`):
 
 Errors: [`HealthUnavailableException`](shapes-1.md#healthunavailableexception), [`InvalidTargetException`](shapes-1.md#invalidtargetexception), [`TargetGroupNotFoundException`](shapes-1.md#targetgroupnotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DescribeTargetHealth`, lines 3833-3864 of the model file, verbatim): To describe the health of the targets for a target group
+Example from the model (`smithy.api#examples` of `DescribeTargetHealth`, lines 3839-3870 of the model file, verbatim): To describe the health of the targets for a target group
 
 ```json
           {
@@ -137,7 +137,7 @@ Example from the model (`smithy.api#examples` of `DescribeTargetHealth`, lines 3
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeTargetHealth`, lines 3865-3891 of the model file, verbatim): To describe the health of a target
+Example from the model (`smithy.api#examples` of `DescribeTargetHealth`, lines 3871-3897 of the model file, verbatim): To describe the health of a target
 
 ```json
           {
@@ -271,7 +271,7 @@ Response (`GetResourcePolicyOutput`):
 
 Errors: [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `GetResourcePolicy`, lines 5844-5850 of the model file, verbatim): Retrieve a resource policy
+Example from the model (`smithy.api#examples` of `GetResourcePolicy`, lines 5850-5856 of the model file, verbatim): Retrieve a resource policy
 
 ```json
           {
@@ -394,7 +394,7 @@ Request (`ModifyListenerInput`):
 | `ListenerArn` | string | yes |  | The Amazon Resource Name (ARN) of the listener. |
 | `Port` | integer | no | range 1..65535 | The port for connections from clients to the load balancer. You can't specify a port for a Gateway Load Balancer. |
 | `Protocol` | [ProtocolEnum](shapes-1.md#protocolenum) | no |  | The protocol for connections from clients to the load balancer. Application Load Balancers support the HTTP and HTTPS protocols. Network Load Balancers support the TCP, TLS, UDP, TCP_UDP, QUIC, and TCP_QUIC protocols. You can’t change the protocol to UDP, TCP_UDP, QUIC, or TCP_QUIC if dual-stack mode is enabled. You can't specify a protocol for a Gateway Load Balancer. |
-| `SslPolicy` | string | no |  | [HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported.<br>For more information, see [Security policies](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html) in the Application Load Balancers Guide or [Security policies](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html) in the Network Load Balancers Guide. |
+| `SslPolicy` | string | no |  | [HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported.<br>We recommend `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`, which supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key exchange. For more information about post-quantum cryptography, see [Migrating to quantum-resistant cryptography](http://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/) on the Amazon Web Services website.<br>- If you need a FIPS security policy, we recommend `ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09`.<br>- [Application Load Balancers] If you need a CNSA 2.0 security policy, we recommend `ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07`.<br>For more information, see [Security policies](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html) in the Application Load Balancers Guide or [Security policies](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html) in the Network Load Balancers Guide. |
 | `Certificates` | list<[Certificate](shapes-1.md#certificate)> | no |  | [HTTPS and TLS listeners] The default certificate for the listener. You must provide exactly one certificate. Set `CertificateArn` to the certificate ARN but do not set `IsDefault`. |
 | `DefaultActions` | list<[Action](shapes-1.md#action)> | no |  | The actions for the default rule. |
 | `AlpnPolicy` | list<string> | no |  | [TLS listeners] The name of the Application-Layer Protocol Negotiation (ALPN) policy. You can specify one policy name. The following are the possible values:<br>- `HTTP1Only`<br>- `HTTP2Only`<br>- `HTTP2Optional`<br>- `HTTP2Preferred`<br>- `None`<br>For more information, see [ALPN policies](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html#alpn-policies) in the Network Load Balancers Guide. |
@@ -408,7 +408,7 @@ Response (`ModifyListenerOutput`):
 
 Errors: [`ALPNPolicyNotSupportedException`](shapes-1.md#alpnpolicynotsupportedexception), [`CertificateNotFoundException`](shapes-1.md#certificatenotfoundexception), [`DuplicateListenerException`](shapes-1.md#duplicatelistenerexception), [`IncompatibleProtocolsException`](shapes-1.md#incompatibleprotocolsexception), [`InvalidConfigurationRequestException`](shapes-1.md#invalidconfigurationrequestexception), [`InvalidLoadBalancerActionException`](shapes-1.md#invalidloadbalanceractionexception), [`ListenerNotFoundException`](shapes-1.md#listenernotfoundexception), [`SSLPolicyNotFoundException`](shapes-1.md#sslpolicynotfoundexception), [`TargetGroupAssociationLimitException`](shapes-1.md#targetgroupassociationlimitexception), [`TargetGroupNotFoundException`](shapes-1.md#targetgroupnotfoundexception), [`TooManyActionsException`](shapes-1.md#toomanyactionsexception), [`TooManyCertificatesException`](shapes-1.md#toomanycertificatesexception), [`TooManyListenersException`](shapes-1.md#toomanylistenersexception), [`TooManyRegistrationsForTargetIdException`](shapes-1.md#toomanyregistrationsfortargetidexception), [`TooManyTargetsException`](shapes-1.md#toomanytargetsexception), [`TooManyUniqueTargetGroupsPerLoadBalancerException`](shapes-1.md#toomanyuniquetargetgroupsperloadbalancerexception), [`TrustStoreNotFoundException`](shapes-1.md#truststorenotfoundexception), [`TrustStoreNotReadyException`](shapes-1.md#truststorenotreadyexception), [`UnsupportedProtocolException`](shapes-2.md#unsupportedprotocolexception)
 
-Example from the model (`smithy.api#examples` of `ModifyListener`, lines 7247-7275 of the model file, verbatim): To change the default action for a listener
+Example from the model (`smithy.api#examples` of `ModifyListener`, lines 7253-7281 of the model file, verbatim): To change the default action for a listener
 
 ```json
           {
@@ -442,7 +442,7 @@ Example from the model (`smithy.api#examples` of `ModifyListener`, lines 7247-72
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ModifyListener`, lines 7276-7309 of the model file, verbatim): To change the server certificate
+Example from the model (`smithy.api#examples` of `ModifyListener`, lines 7282-7315 of the model file, verbatim): To change the server certificate
 
 ```json
           {
@@ -527,7 +527,7 @@ Response (`ModifyLoadBalancerAttributesOutput`):
 
 Errors: [`InvalidConfigurationRequestException`](shapes-1.md#invalidconfigurationrequestexception), [`LoadBalancerNotFoundException`](shapes-1.md#loadbalancernotfoundexception)
 
-Example from the model (`smithy.api#examples` of `ModifyLoadBalancerAttributes`, lines 7462-7498 of the model file, verbatim): To enable deletion protection
+Example from the model (`smithy.api#examples` of `ModifyLoadBalancerAttributes`, lines 7468-7504 of the model file, verbatim): To enable deletion protection
 
 ```json
           {
@@ -569,7 +569,7 @@ Example from the model (`smithy.api#examples` of `ModifyLoadBalancerAttributes`,
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ModifyLoadBalancerAttributes`, lines 7499-7535 of the model file, verbatim): To change the idle timeout
+Example from the model (`smithy.api#examples` of `ModifyLoadBalancerAttributes`, lines 7505-7541 of the model file, verbatim): To change the idle timeout
 
 ```json
           {
@@ -611,7 +611,7 @@ Example from the model (`smithy.api#examples` of `ModifyLoadBalancerAttributes`,
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ModifyLoadBalancerAttributes`, lines 7536-7580 of the model file, verbatim): To enable access logs
+Example from the model (`smithy.api#examples` of `ModifyLoadBalancerAttributes`, lines 7542-7586 of the model file, verbatim): To enable access logs
 
 ```json
           {
@@ -687,7 +687,7 @@ Response (`ModifyRuleOutput`):
 
 Errors: [`IncompatibleProtocolsException`](shapes-1.md#incompatibleprotocolsexception), [`InvalidLoadBalancerActionException`](shapes-1.md#invalidloadbalanceractionexception), [`OperationNotPermittedException`](shapes-1.md#operationnotpermittedexception), [`RuleNotFoundException`](shapes-1.md#rulenotfoundexception), [`TargetGroupAssociationLimitException`](shapes-1.md#targetgroupassociationlimitexception), [`TargetGroupNotFoundException`](shapes-1.md#targetgroupnotfoundexception), [`TooManyActionsException`](shapes-1.md#toomanyactionsexception), [`TooManyRegistrationsForTargetIdException`](shapes-1.md#toomanyregistrationsfortargetidexception), [`TooManyTargetsException`](shapes-1.md#toomanytargetsexception), [`TooManyUniqueTargetGroupsPerLoadBalancerException`](shapes-1.md#toomanyuniquetargetgroupsperloadbalancerexception), [`UnsupportedProtocolException`](shapes-2.md#unsupportedprotocolexception)
 
-Example from the model (`smithy.api#examples` of `ModifyRule`, lines 7668-7705 of the model file, verbatim): To modify a rule
+Example from the model (`smithy.api#examples` of `ModifyRule`, lines 7674-7711 of the model file, verbatim): To modify a rule
 
 ```json
           {
@@ -730,7 +730,7 @@ Example from the model (`smithy.api#examples` of `ModifyRule`, lines 7668-7705 o
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ModifyRule`, lines 7706-7741 of the model file, verbatim): To modify a Network Load Balancer listener rule
+Example from the model (`smithy.api#examples` of `ModifyRule`, lines 7712-7747 of the model file, verbatim): To modify a Network Load Balancer listener rule
 
 ```json
           {
@@ -802,7 +802,7 @@ Response (`ModifyTargetGroupOutput`):
 
 Errors: [`InvalidConfigurationRequestException`](shapes-1.md#invalidconfigurationrequestexception), [`TargetGroupNotFoundException`](shapes-1.md#targetgroupnotfoundexception)
 
-Example from the model (`smithy.api#examples` of `ModifyTargetGroup`, lines 7818-7849 of the model file, verbatim): To modify the health check configuration for a target group
+Example from the model (`smithy.api#examples` of `ModifyTargetGroup`, lines 7824-7855 of the model file, verbatim): To modify the health check configuration for a target group
 
 ```json
           {
@@ -862,7 +862,7 @@ Response (`ModifyTargetGroupAttributesOutput`):
 
 Errors: [`InvalidConfigurationRequestException`](shapes-1.md#invalidconfigurationrequestexception), [`TargetGroupNotFoundException`](shapes-1.md#targetgroupnotfoundexception)
 
-Example from the model (`smithy.api#examples` of `ModifyTargetGroupAttributes`, lines 7872-7904 of the model file, verbatim): To modify the deregistration delay timeout
+Example from the model (`smithy.api#examples` of `ModifyTargetGroupAttributes`, lines 7878-7910 of the model file, verbatim): To modify the deregistration delay timeout
 
 ```json
           {
@@ -946,7 +946,7 @@ Response (`RegisterTargetsOutput`):
 
 Errors: [`InvalidTargetException`](shapes-1.md#invalidtargetexception), [`TargetGroupNotFoundException`](shapes-1.md#targetgroupnotfoundexception), [`TooManyRegistrationsForTargetIdException`](shapes-1.md#toomanyregistrationsfortargetidexception), [`TooManyTargetsException`](shapes-1.md#toomanytargetsexception)
 
-Example from the model (`smithy.api#examples` of `RegisterTargets`, lines 8505-8519 of the model file, verbatim): To register targets with a target group
+Example from the model (`smithy.api#examples` of `RegisterTargets`, lines 8583-8597 of the model file, verbatim): To register targets with a target group
 
 ```json
           {
@@ -966,7 +966,7 @@ Example from the model (`smithy.api#examples` of `RegisterTargets`, lines 8505-8
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RegisterTargets`, lines 8520-8536 of the model file, verbatim): To register targets with a target group using port overrides
+Example from the model (`smithy.api#examples` of `RegisterTargets`, lines 8598-8614 of the model file, verbatim): To register targets with a target group using port overrides
 
 ```json
           {
@@ -1030,7 +1030,7 @@ Response (`RemoveTagsOutput`):
 
 Errors: [`ListenerNotFoundException`](shapes-1.md#listenernotfoundexception), [`LoadBalancerNotFoundException`](shapes-1.md#loadbalancernotfoundexception), [`RuleNotFoundException`](shapes-1.md#rulenotfoundexception), [`TargetGroupNotFoundException`](shapes-1.md#targetgroupnotfoundexception), [`TooManyTagsException`](shapes-1.md#toomanytagsexception), [`TrustStoreNotFoundException`](shapes-1.md#truststorenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `RemoveTags`, lines 8670-8682 of the model file, verbatim): To remove tags from a load balancer
+Example from the model (`smithy.api#examples` of `RemoveTags`, lines 8748-8760 of the model file, verbatim): To remove tags from a load balancer
 
 ```json
           {
@@ -1114,7 +1114,7 @@ Response (`SetRulePrioritiesOutput`):
 
 Errors: [`OperationNotPermittedException`](shapes-1.md#operationnotpermittedexception), [`PriorityInUseException`](shapes-1.md#priorityinuseexception), [`RuleNotFoundException`](shapes-1.md#rulenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `SetRulePriorities`, lines 9270-9304 of the model file, verbatim): To set the rule priority
+Example from the model (`smithy.api#examples` of `SetRulePriorities`, lines 9348-9382 of the model file, verbatim): To set the rule priority
 
 ```json
           {
@@ -1179,7 +1179,7 @@ Response (`SetSecurityGroupsOutput`):
 
 Errors: [`InvalidConfigurationRequestException`](shapes-1.md#invalidconfigurationrequestexception), [`InvalidSecurityGroupException`](shapes-1.md#invalidsecuritygroupexception), [`LoadBalancerNotFoundException`](shapes-1.md#loadbalancernotfoundexception)
 
-Example from the model (`smithy.api#examples` of `SetSecurityGroups`, lines 9360-9374 of the model file, verbatim): To associate a security group with a load balancer
+Example from the model (`smithy.api#examples` of `SetSecurityGroups`, lines 9438-9452 of the model file, verbatim): To associate a security group with a load balancer
 
 ```json
           {
@@ -1227,7 +1227,7 @@ Response (`SetSubnetsOutput`):
 
 Errors: [`AllocationIdNotFoundException`](shapes-1.md#allocationidnotfoundexception), [`AvailabilityZoneNotSupportedException`](shapes-1.md#availabilityzonenotsupportedexception), [`CapacityReservationPendingException`](shapes-1.md#capacityreservationpendingexception), [`InvalidConfigurationRequestException`](shapes-1.md#invalidconfigurationrequestexception), [`InvalidSubnetException`](shapes-1.md#invalidsubnetexception), [`LoadBalancerNotFoundException`](shapes-1.md#loadbalancernotfoundexception), [`SubnetNotFoundException`](shapes-1.md#subnetnotfoundexception)
 
-Example from the model (`smithy.api#examples` of `SetSubnets`, lines 9462-9484 of the model file, verbatim): To enable Availability Zones for a load balancer
+Example from the model (`smithy.api#examples` of `SetSubnets`, lines 9540-9562 of the model file, verbatim): To enable Availability Zones for a load balancer
 
 ```json
           {
@@ -1257,11 +1257,11 @@ Example from the model (`smithy.api#examples` of `SetSubnets`, lines 9462-9484 o
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_elb.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_elb-v2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/elbv2/2015-12-01/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_elb.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_elb-v2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/elbv2/2015-12-01/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/elbv2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/elbv2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

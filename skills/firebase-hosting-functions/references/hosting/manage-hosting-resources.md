@@ -28,7 +28,6 @@ The expiration can be up to 30 days from the deploy (`h`, `d`, `w`). Deploying t
 
 Cloning also *deploys* to the target channel, across channels, sites, or projects (for example, from a QA preview channel to live):
 
-Adapted (not in the official docs): the stray `*` markers around the colon are removed.
 ```bash
 firebase hosting:clone SOURCE_SITE_ID:SOURCE_CHANNEL_ID TARGET_SITE_ID:TARGET_CHANNEL_ID
 ```
@@ -72,7 +71,6 @@ Channel commands accept [deploy targets](./multisites.md).
 - With `pinTag` rewrites, each channel can point to different functions.
 - For default sites, the official page says to use the project ID as the site ID; see [FAQ and troubleshooting](./faq-and-troubleshooting.md) for exceptions.
 - Corrected: the official table says that `hosting:channel:deploy` creates a missing channel in the default site. Without `--only`, `firebase-tools` 16.0.1 (`lib/commands/hosting-channel-deploy.js`) creates the channel on, and deploys to, every site configured in `firebase.json`.
-- Corrected: the official page shows stray `*` characters in `SITE_ID--CHANNEL_ID-RANDOM_HASH` and in the `hosting:clone` arguments, and has lost the icon names in console steps.
 - Source: https://firebase.google.com/docs/hosting/manage-hosting-resources (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -6,7 +6,7 @@ Azure の guide_inventory.py（TOC 方式）に倣い、AWS は各ガイドの l
 入力:
   $A/guides.tsv（Phase 0 のガイド一覧）、$A/assign.tsv / services.tsv（モデル → スキル。product == model title の結合で
   ガイドの持ち主を機械的に決める。gen_index.py と同じ結合）、$A/data/guides/llms/*.txt、
-  $A/data/guides/boto3/listing-1.44.15.tsv（boto3 は llms.txt が無い。GitHub の rst の一覧）、
+  $A/data/guides/boto3/listing-1.45.7.tsv（boto3 は llms.txt が無い。GitHub の rst の一覧）、
   $A/data/guides/boto3/titles.tsv（任意。rst の 1 行目の見出し。guide_fetch.py の後に作る）。
 処理:
   1. GUIDES の各行（結合で決まるもの + 計画が名指すもの + ユーザー判断が要る候補）について llms.txt の
@@ -246,9 +246,9 @@ def main():
         titles = {r["name"]: r["title"] for r in tsv(tp)}
     W1SVC = ("s3", "dynamodb", "iam")
     bc = collections.Counter()
-    for i, r in enumerate(tsv(os.path.join(G, "boto3", "listing-1.44.15.tsv")) if False else
+    for i, r in enumerate(tsv(os.path.join(G, "boto3", "listing-1.45.7.tsv")) if False else
                           [dict(zip(("name", "size", "sha"), l.rstrip("\n").split("\t")))
-                           for l in open(os.path.join(G, "boto3", "listing-1.44.15.tsv"), encoding="utf-8")]):
+                           for l in open(os.path.join(G, "boto3", "listing-1.45.7.tsv"), encoding="utf-8")]):
         name = r["name"]
         if not name.endswith(".rst"):
             continue
@@ -261,18 +261,18 @@ def main():
         elif stem == "cloud9":
             st, rs = "option", "option: AWS Cloud9 tool page (Cloud9 model is a legacy candidate)"
         else:
-            st, rs = "include", "plan: aws-sdk-python (boto3 1.44.15 developer guide, rst source)"
+            st, rs = "include", "plan: aws-sdk-python (boto3 1.45.7 developer guide, rst source)"
         bc[st] += 1
         rec = dict(skill="aws-sdk-python", status=st, reason=rs, guide="boto3",
                    guide_base="https://docs.aws.amazon.com/boto3/latest/guide/",
-                   url=f"https://raw.githubusercontent.com/boto/boto3/1.44.15/docs/source/guide/{name}",
+                   url=f"https://raw.githubusercontent.com/boto/boto3/1.45.7/docs/source/guide/{name}",
                    html_url=f"https://docs.aws.amazon.com/boto3/latest/guide/{stem}.html",
                    title=titles.get(stem, stem), desc="", h2=("Examples" if svc or stem.endswith("examples") else "Developer guide"),
                    h3=(svc.group(1) if svc else ""), order=i)
         per_skill["aws-sdk-python"].append(rec)
         if st == "exclude":
             excl.append(rec)
-    guide_rows.append(dict(guide_base="https://docs.aws.amazon.com/boto3/latest/guide/ (rst: boto/boto3 tag 1.44.15)",
+    guide_rows.append(dict(guide_base="https://docs.aws.amazon.com/boto3/latest/guide/ (rst: boto/boto3 tag 1.45.7)",
                            skill="aws-sdk-python", guide_status="include", reason="plan: aws-sdk-python (boto3)", short="boto3",
                            pages_in_llms_now=sum(bc.values()), pages_listed_phase0="(no llms.txt)",
                            include=bc["include"], option=bc["option"], exclude=bc["exclude"]))

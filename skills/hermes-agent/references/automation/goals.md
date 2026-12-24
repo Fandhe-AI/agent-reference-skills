@@ -20,7 +20,7 @@ Flow: `Goal set (250-turn budget)` -> turn runs -> judge returns `done` / `conti
 | `/goal show` | Print the active completion contract. |
 | `/goal` / `/goal status` | Show goal, status, turns used. |
 | `/goal pause` | Stop auto-continuation without clearing. |
-| `/goal resume` | Resume (resets turn counter to zero). |
+| `/goal resume` | Resume; keeps the turn count (an exhausted budget renews), `/goal resume N` starts a fresh round of N turns (v1.0.8). |
 | `/goal clear` | Drop the goal. |
 | `/goal wait <pid> [reason]` | Park the loop until a live host PID exits. |
 | `/goal unwait` | Drop the wait barrier and resume. |
@@ -60,8 +60,8 @@ auxiliary:
 ## Notes
 
 - Source: https://hermesagent.com/docs/user-guide/features/goals (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
-- Judge sees the goal text, the agent's last final response (last ~4 KB) and live background processes; replies with one-line JSON `{"verdict": "done" | "blocked" | "needs_user" | "needs_external" | "continue" | "wait", "reason": "..."}` (wait verdicts add `wait_on_session` / `wait_on_pid` / `wait_for_seconds`; legacy `{"done": <bool>, "reason": "..."}` still accepted). `blocked` (unachievable as stated) pauses the goal with `🚫 Goal judged unachievable — paused` until `/goal resume` or a replacement `/goal <text>`; replying never restarts it. Judge errors are treated as `continue` (fail-open); the turn budget (`goals.max_turns`, default `250`) is the backstop.
-- `needs_user` (v1.0.8): a decision, permission or input is missing. The goal pauses with `⏸ Goal waiting on you`; only a reply submitted after the request is evaluated as an answer (background notifications, earlier messages and the assistant saying you approved something do not count). If your answer resolves the blocker the goal resumes with its remaining budget; `/goal resume` also works.
+- Judge sees the goal text, the latest final response (its beginning and end for reports over 4,000 characters) with earlier results for checklist items, and live background processes; replies with one-line JSON `{"verdict": "done" | "blocked" | "needs_user" | "needs_external" | "continue" | "wait", "reason": "..."}` (wait verdicts add `wait_on_session` / `wait_on_pid` / `wait_for_seconds`; legacy `{"done": <bool>, "reason": "..."}` still accepted). `blocked` (unachievable as stated) pauses the goal with `🚫 Goal judged unachievable — paused` until `/goal resume` or a replacement `/goal <text>`; replying never restarts it. Judge errors are treated as `continue` (fail-open); the turn budget (`goals.max_turns`, default `250`) is the backstop.
+- `needs_user` (v1.0.8): a decision, permission or input is missing. The goal pauses; only a reply submitted after the request is evaluated as an answer (background notifications, earlier messages and the assistant saying you approved something do not count). If your answer resolves the blocker the goal resumes with its remaining budget; `/goal resume` also works.
 - `needs_external` (v1.0.8): the only blocker is independently observable, such as whether a file is available. The classic CLI can run read-only checks after roughly 2, 5 and 10 minutes; they consume turns and verify the external condition, they do not give permission. Desktop, TUI and messaging check your replies instead. After three unsuccessful counted checks the goal holds until `/goal resume`. `/goal pause` (or Ctrl+C) also holds until `/goal resume`. All-gates-pass judging now decides done/blocked/needs_user/needs_external/continue/wait.
 - Wait barriers: pid/session waits capped at 30 minutes; persisted with the goal; cleared by pause / resume / clear.
 - Quality gates run before the judge; a failing gate skips the judge and its exit code plus output tail (~3 KB) become the continuation prompt. Defaults: 3 retries and 5-minute timeout per gate; exhausted gate auto-pauses the goal. On messaging platforms `/goal gate add` requires an explicitly configured gateway admin.
@@ -85,6 +85,12 @@ A gate proves the goal is done only if the agent can't change the check itself. 
 - Only the cache directories a check regenerates on each run (`__pycache__`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`) are left out of the snapshot; a stray `.pyc` is included. A frozen gate runs with a fresh private Python bytecode cache (`PYTHONPYCACHEPREFIX`).
 - The frozen paths are checked again after the command finishes, and a pass is discarded if one is still changed. A process that swaps a file in and restores it before the command exits is not caught: the freeze is not a sandbox against an agent racing the gate on purpose.
 - Freeze every input the check reads that must not change (a root `conftest.py`, `pytest.ini` or a runner script counts too). Freezing is opt-in per gate. To change a frozen file on purpose, `/goal gate remove` the gate and add it again (this takes a new snapshot). `/goal gate list` shows each gate's frozen paths; freezes persist across `/resume` and context compression.
+
+### v1.0.8 additions
+
+- `/goal continue [N]` is an alias of `/goal resume [N]`.
+- Desktop: copy and edit the goal text on the card; **✕ Dismiss goal** on finished goals or ones idle for 6 hours (same as `/goal clear`, without confirmation).
+- At most one automatic continuation waits at a time; running subagents of the session are waited for, background terminal processes are not; in Desktop, steering, Stop, Escape and `/stop` pause continuation.
 
 ## Related
 

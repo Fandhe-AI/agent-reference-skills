@@ -1,8 +1,8 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/iam/service/2010-05-08/iam-2010-05-08.json
 ---
 
-# AWS Identity and Access Management operations (iam) (part 2/4)
+# AWS Identity and Access Management operations (iam) (part 2/5)
 
 ## Signature / Usage
 
@@ -88,7 +88,7 @@ Response (`DisableOrganizationsRootCredentialsManagementResponse`):
 
 Errors: [`AccountNotManagementOrDelegatedAdministratorException`](shapes-1.md#accountnotmanagementordelegatedadministratorexception), [`OrganizationNotFoundException`](shapes-1.md#organizationnotfoundexception), [`OrganizationNotInAllFeaturesModeException`](shapes-1.md#organizationnotinallfeaturesmodeexception), [`ServiceAccessNotEnabledException`](shapes-1.md#serviceaccessnotenabledexception)
 
-Example from the model (`smithy.api#examples` of `DisableOrganizationsRootCredentialsManagement`, lines 7971-7980 of the model file, verbatim): To disable the RootCredentialsManagement feature in your organization
+Example from the model (`smithy.api#examples` of `DisableOrganizationsRootCredentialsManagement`, lines 8807-8816 of the model file, verbatim): To disable the RootCredentialsManagement feature in your organization
 
 ```json
           {
@@ -124,7 +124,7 @@ Response (`DisableOrganizationsRootSessionsResponse`):
 
 Errors: [`AccountNotManagementOrDelegatedAdministratorException`](shapes-1.md#accountnotmanagementordelegatedadministratorexception), [`OrganizationNotFoundException`](shapes-1.md#organizationnotfoundexception), [`OrganizationNotInAllFeaturesModeException`](shapes-1.md#organizationnotinallfeaturesmodeexception), [`ServiceAccessNotEnabledException`](shapes-1.md#serviceaccessnotenabledexception)
 
-Example from the model (`smithy.api#examples` of `DisableOrganizationsRootSessions`, lines 8036-8045 of the model file, verbatim): To disable the RootSessions feature in your organization
+Example from the model (`smithy.api#examples` of `DisableOrganizationsRootSessions`, lines 8872-8881 of the model file, verbatim): To disable the RootSessions feature in your organization
 
 ```json
           {
@@ -195,7 +195,7 @@ Response (`EnableOrganizationsRootCredentialsManagementResponse`):
 
 Errors: [`AccountNotManagementOrDelegatedAdministratorException`](shapes-1.md#accountnotmanagementordelegatedadministratorexception), [`CallerIsNotManagementAccountException`](shapes-1.md#callerisnotmanagementaccountexception), [`OrganizationNotFoundException`](shapes-1.md#organizationnotfoundexception), [`OrganizationNotInAllFeaturesModeException`](shapes-1.md#organizationnotinallfeaturesmodeexception), [`ServiceAccessNotEnabledException`](shapes-1.md#serviceaccessnotenabledexception)
 
-Example from the model (`smithy.api#examples` of `EnableOrganizationsRootCredentialsManagement`, lines 8226-8235 of the model file, verbatim): To enable the RootCredentialsManagement feature in your organization
+Example from the model (`smithy.api#examples` of `EnableOrganizationsRootCredentialsManagement`, lines 9173-9182 of the model file, verbatim): To enable the RootCredentialsManagement feature in your organization
 
 ```json
           {
@@ -231,7 +231,7 @@ Response (`EnableOrganizationsRootSessionsResponse`):
 
 Errors: [`AccountNotManagementOrDelegatedAdministratorException`](shapes-1.md#accountnotmanagementordelegatedadministratorexception), [`CallerIsNotManagementAccountException`](shapes-1.md#callerisnotmanagementaccountexception), [`OrganizationNotFoundException`](shapes-1.md#organizationnotfoundexception), [`OrganizationNotInAllFeaturesModeException`](shapes-1.md#organizationnotinallfeaturesmodeexception), [`ServiceAccessNotEnabledException`](shapes-1.md#serviceaccessnotenabledexception)
 
-Example from the model (`smithy.api#examples` of `EnableOrganizationsRootSessions`, lines 8294-8304 of the model file, verbatim): To enable the RootSessions feature in your organization
+Example from the model (`smithy.api#examples` of `EnableOrganizationsRootSessions`, lines 9241-9251 of the model file, verbatim): To enable the RootSessions feature in your organization
 
 ```json
           {
@@ -307,7 +307,7 @@ Response (`GenerateOrganizationsAccessReportResponse`):
 
 Errors: [`ReportGenerationLimitExceededException`](shapes-1.md#reportgenerationlimitexceededexception)
 
-Example from the model (`smithy.api#examples` of `GenerateOrganizationsAccessReport`, lines 8730-8739 of the model file, verbatim): To generate a service last accessed data report for an organizational unit
+Example from the model (`smithy.api#examples` of `GenerateOrganizationsAccessReport`, lines 9744-9753 of the model file, verbatim): To generate a service last accessed data report for an organizational unit
 
 ```json
           {
@@ -345,7 +345,7 @@ Response (`GenerateServiceLastAccessedDetailsResponse`):
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception)
 
-Example from the model (`smithy.api#examples` of `GenerateServiceLastAccessedDetails`, lines 8797-8806 of the model file, verbatim): To generate a service last accessed data report for a policy
+Example from the model (`smithy.api#examples` of `GenerateServiceLastAccessedDetails`, lines 9811-9820 of the model file, verbatim): To generate a service last accessed data report for a policy
 
 ```json
           {
@@ -429,7 +429,7 @@ Response (`GetAccountPasswordPolicyResponse`):
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `GetAccountPasswordPolicy`, lines 9006-9023 of the model file, verbatim): To see the current account password policy
+Example from the model (`smithy.api#examples` of `GetAccountPasswordPolicy`, lines 10020-10037 of the model file, verbatim): To see the current account password policy
 
 ```json
           {
@@ -490,7 +490,7 @@ Response (`GetAccountSummaryResponse`):
 
 Errors: [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `GetAccountSummary`, lines 9100-9133 of the model file, verbatim): To get information about IAM entity quotas and usage in the current account
+Example from the model (`smithy.api#examples` of `GetAccountSummary`, lines 10114-10147 of the model file, verbatim): To get information about IAM entity quotas and usage in the current account
 
 ```json
           {
@@ -615,7 +615,7 @@ Response (`GetDelegationRequestResponse`):
 |---|---|---|---|
 | `DelegationRequest` | [DelegationRequest](shapes-1.md#delegationrequest) |  | The delegation request object containing all details about the request. |
 | `PermissionCheckStatus` | [permissionCheckStatusType](shapes-2.md#permissioncheckstatustype) |  | The status of the permission check for the delegation request.<br>This value indicates the status of the process to check whether the caller has sufficient permissions to cover the requested actions in the delegation request. Since this is an asynchronous process, there are three potential values:<br>- `IN_PROGRESS` : The permission check process has started.<br>- `COMPLETED` : The permission check process has completed. The `PermissionCheckResult` will include the result.<br>- `FAILED` : The permission check process has failed. |
-| `PermissionCheckResult` | [permissionCheckResultType](shapes-1.md#permissioncheckresulttype) |  | The result of the permission check, indicating whether the caller has sufficient permissions to cover the requested permissions. This is an approximate result.<br>- `ALLOWED` : The caller has sufficient permissions cover all the requested permissions.<br>- `DENIED` : The caller does not have sufficient permissions to cover all the requested permissions.<br>- `UNSURE` : It is not possible to determine whether the caller has all the permissions needed. This output is most likely for cases when the caller has permissions with conditions. |
+| `PermissionCheckResult` | [permissionCheckResultType](shapes-2.md#permissioncheckresulttype) |  | The result of the permission check, indicating whether the caller has sufficient permissions to cover the requested permissions. This is an approximate result.<br>- `ALLOWED` : The caller has sufficient permissions cover all the requested permissions.<br>- `DENIED` : The caller does not have sufficient permissions to cover all the requested permissions.<br>- `UNSURE` : It is not possible to determine whether the caller has all the permissions needed. This output is most likely for cases when the caller has permissions with conditions. |
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
@@ -719,7 +719,7 @@ Response (`GetInstanceProfileResponse`):
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `GetInstanceProfile`, lines 9610-9635 of the model file, verbatim): To get information about an instance profile
+Example from the model (`smithy.api#examples` of `GetInstanceProfile`, lines 10624-10649 of the model file, verbatim): To get information about an instance profile
 
 ```json
           {
@@ -772,7 +772,7 @@ Response (`GetLoginProfileResponse`):
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `GetLoginProfile`, lines 9708-9720 of the model file, verbatim): To get password information for an IAM user
+Example from the model (`smithy.api#examples` of `GetLoginProfile`, lines 10722-10734 of the model file, verbatim): To get password information for an IAM user
 
 ```json
           {
@@ -840,12 +840,12 @@ Response (`GetOpenIDConnectProviderResponse`):
 | `CreateDate` | timestamp |  | The date and time when the IAM OIDC provider resource object was created in the Amazon Web Services account. |
 | `Tags` | list<[Tag](shapes-1.md#tag)> | length 0..50 | A list of tags that are attached to the specified IAM OIDC provider. The returned list of tags is sorted by tag key. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the IAM User Guide. |
 | `ContextProvider` | [ContextProvider](shapes-1.md#contextprovider) |  | The trusted identity propagation context provider configuration associated with the IAM OIDC provider resource object. For more information, see [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html).<br>This element is returned only when a trusted identity propagation context provider is configured for the OIDC provider. |
-| `IdentityCenterInstanceArn` | string | length 1..1224 | The Amazon Resource Name (ARN) of the IAM Identity Center instance associated with the IAM OIDC provider resource object.<br>For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the IAM Identity Center API Reference.<br>This element is returned only when an IAM Identity Center instance is associated with the OIDC provider. |
-| `IdentityStoreArn` | string | length 20..2048 | The Amazon Resource Name (ARN) of the identity store that is resolved from the associated IAM Identity Center instance.<br>For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the IAM Identity Center API Reference.<br>This element is returned only when an IAM Identity Center instance is associated with the OIDC provider. |
+| `IdentityCenterInstanceArn` | string | length 10..1224 | The Amazon Resource Name (ARN) of the IAM Identity Center instance associated with the IAM OIDC provider resource object.<br>For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the IAM Identity Center API Reference.<br>This element is returned only when an IAM Identity Center instance is associated with the OIDC provider. |
+| `IdentityStoreArn` | string | length 62..93 | The Amazon Resource Name (ARN) of the identity store that is resolved from the associated IAM Identity Center instance.<br>For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the IAM Identity Center API Reference.<br>This element is returned only when an IAM Identity Center instance is associated with the OIDC provider. |
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `GetOpenIDConnectProvider`, lines 9850-9879 of the model file, verbatim): To get information about an OIDC provider
+Example from the model (`smithy.api#examples` of `GetOpenIDConnectProvider`, lines 10864-10893 of the model file, verbatim): To get information about an OIDC provider
 
 ```json
           {
@@ -913,7 +913,7 @@ Response (`GetOrganizationsAccessReportResponse`):
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception)
 
-Example from the model (`smithy.api#examples` of `GetOrganizationsAccessReport`, lines 9971-10008 of the model file, verbatim): To get details from a previously generated organizational unit report
+Example from the model (`smithy.api#examples` of `GetOrganizationsAccessReport`, lines 10985-11022 of the model file, verbatim): To get details from a previously generated organizational unit report
 
 ```json
           {
@@ -1042,7 +1042,7 @@ Response (`GetRoleResponse`):
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `GetRole`, lines 10299-10320 of the model file, verbatim): To get information about an IAM role
+Example from the model (`smithy.api#examples` of `GetRole`, lines 11313-11334 of the model file, verbatim): To get information about an IAM role
 
 ```json
           {
@@ -1144,12 +1144,12 @@ Response (`GetSAMLProviderResponse`):
 | `Tags` | list<[Tag](shapes-1.md#tag)> | length 0..50 | A list of tags that are attached to the specified IAM SAML provider. The returned list of tags is sorted by tag key. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the IAM User Guide. |
 | `AssertionEncryptionMode` | [assertionEncryptionModeType](shapes-1.md#assertionencryptionmodetype) |  | Specifies the encryption setting for the SAML provider. |
 | `PrivateKeyList` | list<[SAMLPrivateKey](shapes-1.md#samlprivatekey)> | length 0..2 | The private key metadata for the SAML provider. |
-| `IdentityCenterInstanceArn` | string | length 1..1224 | The Amazon Resource Name (ARN) of the IAM Identity Center instance associated with the SAML provider.<br>For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the IAM Identity Center API Reference.<br>This element is returned only when an IAM Identity Center instance is associated with the SAML provider. |
-| `IdentityStoreArn` | string | length 20..2048 | The Amazon Resource Name (ARN) of the identity store that is resolved from the associated IAM Identity Center instance.<br>For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the IAM Identity Center API Reference.<br>This element is returned only when an IAM Identity Center instance is associated with the SAML provider. |
+| `IdentityCenterInstanceArn` | string | length 10..1224 | The Amazon Resource Name (ARN) of the IAM Identity Center instance associated with the SAML provider.<br>For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the IAM Identity Center API Reference.<br>This element is returned only when an IAM Identity Center instance is associated with the SAML provider. |
+| `IdentityStoreArn` | string | length 62..93 | The Amazon Resource Name (ARN) of the identity store that is resolved from the associated IAM Identity Center instance.<br>For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the IAM Identity Center API Reference.<br>This element is returned only when an IAM Identity Center instance is associated with the SAML provider. |
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `GetSAMLProvider`, lines 10530-10563 of the model file, verbatim): To get information about a SAML provider
+Example from the model (`smithy.api#examples` of `GetSAMLProvider`, lines 11544-11577 of the model file, verbatim): To get information about a SAML provider
 
 ```json
           {
@@ -1265,7 +1265,7 @@ Response (`GetServiceLastAccessedDetailsResponse`):
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception)
 
-Example from the model (`smithy.api#examples` of `GetServiceLastAccessedDetails`, lines 10791-10817 of the model file, verbatim): To get details from a previously-generated report
+Example from the model (`smithy.api#examples` of `GetServiceLastAccessedDetails`, lines 11805-11831 of the model file, verbatim): To get details from a previously-generated report
 
 ```json
           {
@@ -1328,7 +1328,7 @@ Response (`GetServiceLastAccessedDetailsWithEntitiesResponse`):
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception)
 
-Example from the model (`smithy.api#examples` of `GetServiceLastAccessedDetailsWithEntities`, lines 10928-10962 of the model file, verbatim): To get sntity details from a previously-generated report
+Example from the model (`smithy.api#examples` of `GetServiceLastAccessedDetailsWithEntities`, lines 11942-11976 of the model file, verbatim): To get sntity details from a previously-generated report
 
 ```json
           {
@@ -1413,7 +1413,7 @@ Response (`GetUserResponse`):
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `GetUser`, lines 11133-11148 of the model file, verbatim): To get information about an IAM user
+Example from the model (`smithy.api#examples` of `GetUser`, lines 12147-12162 of the model file, verbatim): To get information about an IAM user
 
 ```json
           {
@@ -1461,17 +1461,17 @@ Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceF
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/iam/service/2010-05-08/iam-2010-05-08.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `DisableOrganizationsRootCredentialsManagement`: `iam:DisableOrganizationsRootCredentialsManagement` (linked to https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableOrganizationsRootCredentialsManagement.html) | `DisableOrganizationsRootSessions`: `iam:DisableOrganizationsRootSessions` (linked to https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableOrganizationsRootSessions.html) | `EnableOrganizationsRootCredentialsManagement`: `iam:EnableOrganizationsRootCredentialsManagement` (linked to https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableOrganizationsRootCredentialsManagement.html) | `EnableOrganizationsRootSessions`: `iam:EnableOrganizationsRootSessions` (linked to https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableOrganizationsRootSessions.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/iam/2010-05-08/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/iam/2010-05-08/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Corrected from the official docs: the model documentation of `GenerateServiceLastAccessedDetails` says "returned by GenerateServiceLastAccessedDetail must be used"; the operations are `GenerateServiceLastAccessedDetails` and `GetServiceLastAccessedDetails` (plural); the model has no operations `GenerateServiceLastAccessedDetail` or `GetServiceLastAccessedDetail`, and the API Reference page of `GenerateServiceLastAccessedDetails` repeats the model text. The IAM API Reference (GenerateServiceLastAccessedDetails) (https://docs.aws.amazon.com/IAM/latest/APIReference/API_GenerateServiceLastAccessedDetails.html, retrieved 2026-12-02) states "Generates a report that includes details about when an IAM resource (user, group, role, or policy) was last used in an attempt to access AWS services.". The table keeps the model text.
 - Corrected from the official docs: the model documentation of `GenerateServiceLastAccessedDetailsResponse.JobId` says "GenerateServiceLastAccessedDetail must be used"; the operations are `GenerateServiceLastAccessedDetails` and `GetServiceLastAccessedDetails` (plural); the model has no operations `GenerateServiceLastAccessedDetail` or `GetServiceLastAccessedDetail`, and the API Reference page of `GenerateServiceLastAccessedDetails` repeats the model text. The IAM API Reference (GenerateServiceLastAccessedDetails) (https://docs.aws.amazon.com/IAM/latest/APIReference/API_GenerateServiceLastAccessedDetails.html, retrieved 2026-12-02) states "Generates a report that includes details about when an IAM resource (user, group, role, or policy) was last used in an attempt to access AWS services.". The table keeps the model text.
 - Corrected from the official docs: the model documentation of `GetAccessKeyLastUsedResponse` says "returned as a member of the AccessKeyMetaData structure"; the structure is `AccessKeyMetadata`; the model has no shape `AccessKeyMetaData`, and the linked page https://docs.aws.amazon.com/IAM/latest/APIReference/API_AccessKeyMetaData.html has no Markdown twin (https://docs.aws.amazon.com/IAM/latest/APIReference/API_AccessKeyMetaData.md returned 404, checked 2026-12-02). The IAM API Reference (ListAccessKeys) (https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListAccessKeys.html, retrieved 2026-12-02) states "Type: Array of AccessKeyMetadata objects". The table keeps the model text.
 - Source inconsistency: the model documentation of `GetDelegationRequestResponse.PermissionCheckStatus` says "COMPLETED : The permission check process has completed."; the IAM API Reference (GetDelegationRequest, `PermissionCheckStatus`) (https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetDelegationRequest.html, retrieved 2026-12-02) states "Valid Values: `COMPLETE | IN_PROGRESS | FAILED`"; the enum `permissionCheckStatusType` has `COMPLETE`, not `COMPLETED`; the same page also lists `COMPLETED` in the description. The table keeps the model text.
 - Corrected from the official docs: the model documentation of `GetServiceLastAccessedDetailsRequest.JobId` says "GenerateServiceLastAccessedDetail must be used"; the operations are `GenerateServiceLastAccessedDetails` and `GetServiceLastAccessedDetails` (plural); the model has no operations `GenerateServiceLastAccessedDetail` or `GetServiceLastAccessedDetail`, and the API Reference page of `GenerateServiceLastAccessedDetails` repeats the model text. The IAM API Reference (GenerateServiceLastAccessedDetails) (https://docs.aws.amazon.com/IAM/latest/APIReference/API_GenerateServiceLastAccessedDetails.html, retrieved 2026-12-02) states "Generates a report that includes details about when an IAM resource (user, group, role, or policy) was last used in an attempt to access AWS services.". The table keeps the model text.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/iam/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/iam/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

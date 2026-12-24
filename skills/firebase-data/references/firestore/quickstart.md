@@ -120,6 +120,7 @@ service cloud.firestore {
 - Replace `FIREBASE_CONFIGURATION` with your app's `firebaseConfig`.
 - The namespaced (compat) variants on the official page mix `firebase/compat/app` with `firebase/firestore` imports and are not included.
 - A lightweight REST-only alternative is [Firestore Lite](./solutions-firestore-lite.md).
+- Version: the rules examples without a `rules_version` line run as version 1, the default. They do not need a version 2 feature. In your own file, put `rules_version = '2';` on the first line. With version 2, a recursive wildcard also matches zero path items.
 - Source: https://firebase.google.com/docs/firestore/quickstart (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

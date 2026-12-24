@@ -66,7 +66,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
 }
 ```
 
-- Source inconsistency: wrangler <= 4.156 documented `--path='./functions/types.d.ts'`; the official page now passes the path positionally, and `wrangler types --help` (wrangler 4.172.1) shows `wrangler types [path]` with no `--path` option.
+- Source inconsistency: wrangler <= 4.156 documented `--path='./functions/types.d.ts'`; the official page now passes the path positionally, and `wrangler types --help` (wrangler 4.177.0) shows `wrangler types [path]` with no `--path` option.
 - Migrating from `@cloudflare/workers-types`: https://developers.cloudflare.com/workers/languages/typescript/#migrating
 
 ## Related

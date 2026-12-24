@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/account/service/2021-02-01/account-2021-02-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/account/service/2021-02-01/account-2021-02-01.json
 ---
 
 # AWS Account data types (account)
@@ -8,27 +8,27 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `account`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/account/service/2021-02-01/account-2021-02-01.json#L2758-L2777 (shape `Region`, lines 2758-2777 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/account/service/2021-02-01/account-2021-02-01.json#L2817-L2836 (shape `PrimaryEmailMpaStatus`, lines 2817-2836 of the model file, verbatim):
 
 ```json
-    "com.amazonaws.account#Region": {
+    "com.amazonaws.account#PrimaryEmailMpaStatus": {
       "type": "structure",
       "members": {
-        "RegionName": {
-          "target": "com.amazonaws.account#RegionName",
+        "SessionArn": {
+          "target": "com.amazonaws.account#MpaSessionArn",
           "traits": {
-            "smithy.api#documentation": "<p>The Region code of a given Region (for example, <code>us-east-1</code>).</p>"
+            "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the approval session.</p>"
           }
         },
-        "RegionOptStatus": {
-          "target": "com.amazonaws.account#RegionOptStatus",
+        "Status": {
+          "target": "com.amazonaws.account#PrimaryEmailMpaSessionStatus",
           "traits": {
-            "smithy.api#documentation": "<p>One of potential statuses a Region can undergo (Enabled, Enabling, Disabled, Disabling, Enabled_By_Default).</p>"
+            "smithy.api#documentation": "<p>The status of the approval session. Valid values:</p> <ul> <li> <p> <code>PENDING_APPROVAL</code>: The approval session is waiting for a decision from the account's multi-party approval team.</p> </li> <li> <p> <code>APPROVED</code>: The approval session ended with the team's approval.</p> </li> <li> <p> <code>CANCELLED</code>: The approval session was canceled.</p> </li> <li> <p> <code>FAILED</code>: The approval session failed.</p> </li> </ul>"
           }
         }
       },
       "traits": {
-        "smithy.api#documentation": "<p>This is a structure that expresses the Region for a given account, consisting of a name and opt-in status.</p>"
+        "smithy.api#documentation": "<p>Describes the multi-party approval status of a primary email update. This structure is present only when the update required multi-party approval.</p>"
       }
     },
 ```
@@ -58,10 +58,26 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `PhoneNumber` | string | no | length 1..25; pattern `^[\s0-9()+-]+$`; sensitive | The phone number associated with this alternate contact. |
 | `AlternateContactType` | string | no |  | The type of alternate contact. |
 
+### ConfigurationRequestDetails
+
+- Kind: structure
+- Describes a request to change the multi-party approval configuration of an account.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `CurrentTeamSessionArn` | string | no | length 20..2048; pattern `^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:session/[a-zA-Z0-9._-]+/[a-zA-Z0-9_-]+$` | The Amazon Resource Name (ARN) of the approval session for the team that was associated with the account when the request started. This member is omitted when the request enables multi-party approval. |
+| `NewTeamSessionArn` | string | no | length 20..2048; pattern `^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:session/[a-zA-Z0-9._-]+/[a-zA-Z0-9_-]+$` | The Amazon Resource Name (ARN) of the approval session for the requested team. This member is omitted for `DeleteMpaConfiguration`. |
+| `Operation` | string | no |  | The operation that created the request, either `PutMpaConfiguration` or `DeleteMpaConfiguration`. |
+| `Status` | string | no |  | The status of the configuration request. Valid values:<br>- `PENDING`: The request is waiting for one or more approvals.<br>- `APPROVED`: The request received every required approval, and the change took effect.<br>- `FAILED` or `CANCELLED`: The request ended without the change taking effect. |
+| `RequestedTeamArn` | string | no | length 20..2048; pattern `^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:approval-team/[a-zA-Z0-9._-]+$` | For `PutMpaConfiguration`, the Amazon Resource Name (ARN) of the team that the request associates with the account. This member is omitted for `DeleteMpaConfiguration`. |
+| `RequestedProtectedActionsVersion` | string | no |  | For `PutMpaConfiguration`, the version of protected actions that the request applies. |
+| `StartedAt` | timestamp | no |  | The date and time when the request started, in ISO 8601 format. |
+| `CompletedAt` | timestamp | no |  | The date and time when the request ended, in ISO 8601 format. This member is omitted while the request is pending. |
+
 ### ConflictException
 
 - Kind: structure (error, client, HTTP 409)
-- The request could not be processed because of a conflict in the current status of the resource. For example, this happens if you try to enable a Region that is currently being disabled (in a status of DISABLING) or if you try to change an account’s root user email to an email address which is already in use.
+- The request could not be processed because of a conflict in the current status of the resource. This happens in cases such as the following:<br>- You try to enable a Region that is currently being disabled (in a status of DISABLING).<br>- You try to change an account’s root user email to an email address that is already in use.<br>- The primary contact phone number changes after you call `SendPhoneNumberVerification` and before you call `VerifyPhoneNumber`.<br>- You call `PutMpaConfiguration` or `DeleteMpaConfiguration` while the account has a pending multi-party approval configuration request.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -97,6 +113,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `message` | string | yes |  |  |
 | `errorType` | string | no |  | The value populated to the `x-amzn-ErrorType` response header by API Gateway. |
+
+### PrimaryEmailMpaStatus
+
+- Kind: structure
+- Describes the multi-party approval status of a primary email update. This structure is present only when the update required multi-party approval.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `SessionArn` | string | no | length 20..2048; pattern `^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:session/[a-zA-Z0-9._-]+/[a-zA-Z0-9_-]+$` | The Amazon Resource Name (ARN) of the approval session. |
+| `Status` | string | no |  | The status of the approval session. Valid values:<br>- `PENDING_APPROVAL`: The approval session is waiting for a decision from the account's multi-party approval team.<br>- `APPROVED`: The approval session ended with the team's approval.<br>- `CANCELLED`: The approval session was canceled.<br>- `FAILED`: The approval session failed. |
 
 ### Region
 
@@ -161,7 +187,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/account/service/2021-02-01/account-2021-02-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/account/service/2021-02-01/account-2021-02-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

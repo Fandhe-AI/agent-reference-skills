@@ -126,14 +126,15 @@ Slack permissions requested:
 - Management via the context menu (three dots): Add follow-up, Switch repository, Delete, View request ID, Give feedback.
 - Repository selection order: message content, recent agent activity, routing rules, channel default, default repository. Routing rules map keywords to repositories or environments.
 - Channel settings (`@Build settings`) apply to public channels, are per team, and override personal defaults but can be overridden by naming a repository in the message.
-- Team for Slack agents, Reply mode (Follow threads or Mentions only), link previews, and agent summaries (including external channels) are configured as described in the source. Pools require an Enterprise plan and Enable self-hosted machines to be on.
-- Where a mention runs: options in the message win, then your default My Machines worker, then the channel default pool, then the team default pool. Repo-bound pools reject mentions with no resolved repository.
+- Reply mode (team admins, **Preferences** in the Slack section of Integrations): **Follow threads** (default) lets Grok Build follow its threads and respond when a reply is useful; **Mentions only** ignores plain replies in an agent thread (answers to the agent's questions, `@Build` mentions, and DMs still reach it). **Switch repository** starts a new agent from the target's default branch; the first agent's changes do not carry over.
+- Team for Slack agents, link previews, and agent summaries (including external channels) are configured as described in the source. Pools require an Enterprise plan and Enable self-hosted machines to be on.
+- Where a mention runs: options in the message win, then your default My Machines worker, then the channel default pool, then the team default pool. Repo-bound pools reject mentions with no resolved repository. A mention that targets a restricted pool (from the message or a default) by someone not on its list is rejected with an ephemeral reply, with no fallback to another pool.
 - Thread context: Cloud Agents read the entire thread when invoked and implement based on the team's discussion. Status: before changing code Grok Build may post a short plan, shows status under the thread, offers Open in Grok Build when running, and notifies with an option to view the created PR on completion.
 - Default pool and repositories: with any-repo pools and no resolved repository the agent starts without a repository; repo-bound pools with no resolved repository, or whose workers serve other repositories, reject the mention with an ephemeral reply; if the pool serves the resolved repository Slack launches with `repo=` and `pool=` set; `@Build pool set` accepts any name, and a mention with a repository waits until a worker joins.
 - Unlink: Grok Dashboard > Cloud Agents > Unlink Slack, or Manage > Unlink in Integrations.
 - Privacy Mode is supported; Privacy Mode (Legacy) is not supported.
 - Cursor names appear verbatim; the relationship to Grok Build is not stated.
-- Source: https://docs.grok.com/build/agents-window/integrations/slack (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
+- Source: https://docs.grok.com/build/agents-window/integrations/slack (retrieved 2026-12-24; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

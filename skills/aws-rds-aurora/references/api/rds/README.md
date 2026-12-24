@@ -2,6 +2,7 @@
 
 | Name | Description | Path |
 |---|---|---|
+| `AddDBClusterToDBClusterGroup` | Adds an Aurora DB cluster to a DB cluster group. | [operations-8.md](operations-8.md#adddbclustertodbclustergroup) |
 | `AddRoleToDBCluster` | Associates an Identity and Access Management (IAM) role with a DB cluster. | [operations-1.md](operations-1.md#addroletodbcluster) |
 | `AddRoleToDBInstance` | Associates an Amazon Web Services Identity and Access Management (IAM) role with a DB instance. | [operations-1.md](operations-1.md#addroletodbinstance) |
 | `AddSourceIdentifierToSubscription` | Adds a source identifier to an existing RDS event notification subscription. | [operations-1.md](operations-1.md#addsourceidentifiertosubscription) |
@@ -17,10 +18,13 @@
 | `CopyDBSnapshot` | Copies the specified DB snapshot. | [operations-1.md](operations-1.md#copydbsnapshot) |
 | `CopyOptionGroup` | Copies the specified option group. | [operations-1.md](operations-1.md#copyoptiongroup) |
 | `CreateBlueGreenDeployment` | Creates a blue/green deployment. | [operations-1.md](operations-1.md#createbluegreendeployment) |
+| `CreateBranch` | Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the root DB cluster of the branch. | [operations-8.md](operations-8.md#createbranch) |
 | `CreateCustomDBEngineVersion` | Creates a custom DB engine version (CEV). | [operations-1.md](operations-1.md#createcustomdbengineversion) |
 | `CreateDBCapacityReservation` | Creates a DB capacity reservation. | [operations-1.md](operations-1.md#createdbcapacityreservation) |
 | `CreateDBCluster` | Creates a new Amazon Aurora DB cluster or Multi-AZ DB cluster. | [operations-1.md](operations-1.md#createdbcluster) |
 | `CreateDBClusterEndpoint` | Creates a new custom endpoint and associates it with an Amazon Aurora DB cluster. | [operations-1.md](operations-1.md#createdbclusterendpoint) |
+| `CreateDBClusterGroup` | Creates a DB cluster group. | [operations-8.md](operations-8.md#createdbclustergroup) |
+| `CreateDBClusterGroupSnapshot` | Creates a snapshot of a DB cluster group. | [operations-8.md](operations-8.md#createdbclustergroupsnapshot) |
 | `CreateDBClusterParameterGroup` | Creates a new DB cluster parameter group. | [operations-2.md](operations-2.md#createdbclusterparametergroup) |
 | `CreateDBClusterSnapshot` | Creates a snapshot of a DB cluster. | [operations-2.md](operations-2.md#createdbclustersnapshot) |
 | `CreateDBInstance` | Creates a new DB instance. | [operations-2.md](operations-2.md#createdbinstance) |
@@ -32,16 +36,21 @@
 | `CreateDBShardGroup` | Creates a new DB shard group for Aurora Limitless Database. | [operations-2.md](operations-2.md#createdbshardgroup) |
 | `CreateDBSnapshot` | Creates a snapshot of a DB instance. | [operations-2.md](operations-2.md#createdbsnapshot) |
 | `CreateDBSubnetGroup` | Creates a new DB subnet group. | [operations-2.md](operations-2.md#createdbsubnetgroup) |
+| `CreateDataGroup` | Creates a data group in an Aurora DB cluster. | [operations-8.md](operations-8.md#createdatagroup) |
 | `CreateEventSubscription` | Creates an RDS event notification subscription. | [operations-2.md](operations-2.md#createeventsubscription) |
 | `CreateGlobalCluster` | Creates an Aurora global database spread across multiple Amazon Web Services Regions. | [operations-2.md](operations-2.md#createglobalcluster) |
 | `CreateIntegration` | Creates a zero-ETL integration with Amazon Redshift. | [operations-2.md](operations-2.md#createintegration) |
 | `CreateOptionGroup` | Creates a new option group. | [operations-2.md](operations-2.md#createoptiongroup) |
 | `CreateTenantDatabase` | Creates a tenant database in a DB instance that uses the multi-tenant configuration. | [operations-2.md](operations-2.md#createtenantdatabase) |
 | `DeleteBlueGreenDeployment` | Deletes a blue/green deployment. | [operations-2.md](operations-2.md#deletebluegreendeployment) |
+| `DeleteBranch` | Deletes a branch. | [operations-8.md](operations-8.md#deletebranch) |
 | `DeleteCustomDBEngineVersion` | Deletes a custom engine version. | [operations-2.md](operations-2.md#deletecustomdbengineversion) |
 | `DeleteDBCluster` | The DeleteDBCluster action deletes a previously provisioned DB cluster. | [operations-2.md](operations-2.md#deletedbcluster) |
 | `DeleteDBClusterAutomatedBackup` | Deletes automated backups using the `DbClusterResourceId` value of the source DB cluster or the Amazon Resource Name ... | [operations-2.md](operations-2.md#deletedbclusterautomatedbackup) |
 | `DeleteDBClusterEndpoint` | Deletes a custom endpoint and removes it from an Amazon Aurora DB cluster. | [operations-2.md](operations-2.md#deletedbclusterendpoint) |
+| `DeleteDBClusterGroup` | Deletes a DB cluster group. | [operations-8.md](operations-8.md#deletedbclustergroup) |
+| `DeleteDBClusterGroupAutomatedBackup` | Deletes the automated backups of a DB cluster group. | [operations-8.md](operations-8.md#deletedbclustergroupautomatedbackup) |
+| `DeleteDBClusterGroupSnapshot` | Deletes a DB cluster group snapshot. | [operations-8.md](operations-8.md#deletedbclustergroupsnapshot) |
 | `DeleteDBClusterParameterGroup` | Deletes a specified DB cluster parameter group. | [operations-2.md](operations-2.md#deletedbclusterparametergroup) |
 | `DeleteDBClusterSnapshot` | Deletes a DB cluster snapshot. | [operations-2.md](operations-2.md#deletedbclustersnapshot) |
 | `DeleteDBInstance` | Deletes a previously provisioned DB instance. | [operations-2.md](operations-2.md#deletedbinstance) |
@@ -53,6 +62,7 @@
 | `DeleteDBShardGroup` | Deletes an Aurora Limitless Database DB shard group. | [operations-3.md](operations-3.md#deletedbshardgroup) |
 | `DeleteDBSnapshot` | Deletes a DB snapshot. | [operations-3.md](operations-3.md#deletedbsnapshot) |
 | `DeleteDBSubnetGroup` | Deletes a DB subnet group. | [operations-3.md](operations-3.md#deletedbsubnetgroup) |
+| `DeleteDataGroup` | Deletes a data group. | [operations-8.md](operations-8.md#deletedatagroup) |
 | `DeleteEventSubscription` | Deletes an RDS event notification subscription. | [operations-3.md](operations-3.md#deleteeventsubscription) |
 | `DeleteGlobalCluster` | Deletes a global database cluster. | [operations-3.md](operations-3.md#deleteglobalcluster) |
 | `DeleteIntegration` | Deletes a zero-ETL integration with Amazon Redshift. | [operations-3.md](operations-3.md#deleteintegration) |
@@ -61,14 +71,20 @@
 | `DeregisterDBProxyTargets` | Remove the association between one or more `DBProxyTarget` data structures and a `DBProxyTargetGroup`. | [operations-3.md](operations-3.md#deregisterdbproxytargets) |
 | `DescribeAccountAttributes` | Lists all of the attributes for a customer account. | [operations-3.md](operations-3.md#describeaccountattributes) |
 | `DescribeBlueGreenDeployments` | Describes one or more blue/green deployments. | [operations-3.md](operations-3.md#describebluegreendeployments) |
+| `DescribeBranches` | Describes branches. | [operations-8.md](operations-8.md#describebranches) |
 | `DescribeCertificates` | Lists the set of certificate authority (CA) certificates provided by Amazon RDS for this Amazon Web Services account. | [operations-3.md](operations-3.md#describecertificates) |
 | `DescribeDBCapacityReservations` | Describes one or more DB capacity reservations. | [operations-3.md](operations-3.md#describedbcapacityreservations) |
 | `DescribeDBClusterAutomatedBackups` | Displays backups for both current and deleted DB clusters. | [operations-3.md](operations-3.md#describedbclusterautomatedbackups) |
 | `DescribeDBClusterBacktracks` | Returns information about backtracks for a DB cluster. | [operations-3.md](operations-3.md#describedbclusterbacktracks) |
 | `DescribeDBClusterEndpoints` | Returns information about endpoints for an Amazon Aurora DB cluster. | [operations-3.md](operations-3.md#describedbclusterendpoints) |
+| `DescribeDBClusterGroupAutomatedBackupMembers` | Returns the DB clusters that were members of a DB cluster group at a specified point in time, from the automated ... | [operations-8.md](operations-8.md#describedbclustergroupautomatedbackupmembers) |
+| `DescribeDBClusterGroupAutomatedBackups` | Returns the automated backups of DB cluster groups, including retained automated backups of deleted DB cluster groups. | [operations-8.md](operations-8.md#describedbclustergroupautomatedbackups) |
+| `DescribeDBClusterGroupSnapshots` | Returns information about DB cluster group snapshots. | [operations-8.md](operations-8.md#describedbclustergroupsnapshots) |
+| `DescribeDBClusterGroups` | Returns information about DB cluster groups. | [operations-8.md](operations-8.md#describedbclustergroups) |
 | `DescribeDBClusterParameterGroups` | Returns a list of `DBClusterParameterGroup` descriptions. | [operations-3.md](operations-3.md#describedbclusterparametergroups) |
 | `DescribeDBClusterParameters` | Returns the detailed parameter list for a particular DB cluster parameter group. | [operations-3.md](operations-3.md#describedbclusterparameters) |
 | `DescribeDBClusterSnapshotAttributes` | Returns a list of DB cluster snapshot attribute names and values for a manual DB cluster snapshot. | [operations-3.md](operations-3.md#describedbclustersnapshotattributes) |
+| `DescribeDBClusterSnapshotDataGroups` | Returns information about the data groups in DB cluster snapshots. | [operations-9.md](operations-9.md#describedbclustersnapshotdatagroups) |
 | `DescribeDBClusterSnapshots` | Returns information about DB cluster snapshots. | [operations-4.md](operations-4.md#describedbclustersnapshots) |
 | `DescribeDBClusters` | Describes existing Amazon Aurora DB clusters and Multi-AZ DB clusters. | [operations-4.md](operations-4.md#describedbclusters) |
 | `DescribeDBEngineVersions` | Describes the properties of specific versions of DB engines. | [operations-4.md](operations-4.md#describedbengineversions) |
@@ -89,6 +105,8 @@
 | `DescribeDBSnapshotTenantDatabases` | Describes the tenant databases that exist in a DB snapshot. | [operations-4.md](operations-4.md#describedbsnapshottenantdatabases) |
 | `DescribeDBSnapshots` | Returns information about DB snapshots. | [operations-4.md](operations-4.md#describedbsnapshots) |
 | `DescribeDBSubnetGroups` | Returns a list of DBSubnetGroup descriptions. | [operations-4.md](operations-4.md#describedbsubnetgroups) |
+| `DescribeDataGroupRestoreWindows` | Returns the times to which you can restore a data group. | [operations-9.md](operations-9.md#describedatagrouprestorewindows) |
+| `DescribeDataGroups` | Returns information about data groups. | [operations-9.md](operations-9.md#describedatagroups) |
 | `DescribeEngineDefaultClusterParameters` | Returns the default engine and system parameter information for the cluster database engine. | [operations-4.md](operations-4.md#describeenginedefaultclusterparameters) |
 | `DescribeEngineDefaultParameters` | Returns the default engine and system parameter information for the specified database engine. | [operations-4.md](operations-4.md#describeenginedefaultparameters) |
 | `DescribeEventCategories` | Displays a list of categories for all event source types, or, if specified, for a specified source type. | [operations-4.md](operations-4.md#describeeventcategories) |
@@ -120,6 +138,7 @@
 | `ModifyDBCapacityReservation` | Modifies a DB capacity reservation. | [operations-5.md](operations-5.md#modifydbcapacityreservation) |
 | `ModifyDBCluster` | Modifies the settings of an Amazon Aurora DB cluster or a Multi-AZ DB cluster. | [operations-6.md](operations-6.md#modifydbcluster) |
 | `ModifyDBClusterEndpoint` | Modifies the properties of an endpoint in an Amazon Aurora DB cluster. | [operations-6.md](operations-6.md#modifydbclusterendpoint) |
+| `ModifyDBClusterGroup` | Modifies the settings of a DB cluster group. | [operations-9.md](operations-9.md#modifydbclustergroup) |
 | `ModifyDBClusterParameterGroup` | Modifies the parameters of a DB cluster parameter group. | [operations-6.md](operations-6.md#modifydbclusterparametergroup) |
 | `ModifyDBClusterSnapshotAttribute` | Adds an attribute and values to, or removes an attribute and values from, a manual DB cluster snapshot. | [operations-6.md](operations-6.md#modifydbclustersnapshotattribute) |
 | `ModifyDBInstance` | Modifies settings for a DB instance. | [operations-6.md](operations-6.md#modifydbinstance) |
@@ -132,11 +151,13 @@
 | `ModifyDBSnapshot` | Updates a manual DB snapshot with a new engine version. | [operations-6.md](operations-6.md#modifydbsnapshot) |
 | `ModifyDBSnapshotAttribute` | Adds an attribute and values to, or removes an attribute and values from, a manual DB snapshot. | [operations-6.md](operations-6.md#modifydbsnapshotattribute) |
 | `ModifyDBSubnetGroup` | Modifies an existing DB subnet group. | [operations-6.md](operations-6.md#modifydbsubnetgroup) |
+| `ModifyDataGroup` | Modifies the settings of a data group. | [operations-9.md](operations-9.md#modifydatagroup) |
 | `ModifyEventSubscription` | Modifies an existing RDS event notification subscription. | [operations-6.md](operations-6.md#modifyeventsubscription) |
 | `ModifyGlobalCluster` | Modifies a setting for an Amazon Aurora global database cluster. | [operations-6.md](operations-6.md#modifyglobalcluster) |
 | `ModifyIntegration` | Modifies a zero-ETL integration with Amazon Redshift. | [operations-6.md](operations-6.md#modifyintegration) |
 | `ModifyOptionGroup` | Modifies an existing option group. | [operations-6.md](operations-6.md#modifyoptiongroup) |
 | `ModifyTenantDatabase` | Modifies an existing tenant database in a DB instance. | [operations-6.md](operations-6.md#modifytenantdatabase) |
+| `MoveDataGroup` | Runs one step of moving a data group from its DB cluster to another Aurora DB cluster in the same Amazon Web Services ... | [operations-9.md](operations-9.md#movedatagroup) |
 | `PromoteReadReplica` | Promotes a read replica DB instance to a standalone DB instance. | [operations-6.md](operations-6.md#promotereadreplica) |
 | `PromoteReadReplicaDBCluster` | Promotes a read replica DB cluster to a standalone DB cluster. | [operations-6.md](operations-6.md#promotereadreplicadbcluster) |
 | `PurchaseReservedDBInstancesOffering` | Purchases a reserved DB instance offering. | [operations-6.md](operations-6.md#purchasereserveddbinstancesoffering) |
@@ -144,6 +165,7 @@
 | `RebootDBInstance` | You might need to reboot your DB instance, usually for maintenance reasons. | [operations-6.md](operations-6.md#rebootdbinstance) |
 | `RebootDBShardGroup` | You might need to reboot your DB shard group, usually for maintenance reasons. | [operations-7.md](operations-7.md#rebootdbshardgroup) |
 | `RegisterDBProxyTargets` | Associate one or more `DBProxyTarget` data structures with a `DBProxyTargetGroup`. | [operations-7.md](operations-7.md#registerdbproxytargets) |
+| `RemoveDBClusterFromDBClusterGroup` | Removes a DB cluster from a DB cluster group. | [operations-9.md](operations-9.md#removedbclusterfromdbclustergroup) |
 | `RemoveFromGlobalCluster` | Detaches an Aurora secondary cluster from an Aurora global database cluster. | [operations-7.md](operations-7.md#removefromglobalcluster) |
 | `RemoveRoleFromDBCluster` | Removes the asssociation of an Amazon Web Services Identity and Access Management (IAM) role from a DB cluster. | [operations-7.md](operations-7.md#removerolefromdbcluster) |
 | `RemoveRoleFromDBInstance` | Disassociates an Amazon Web Services Identity and Access Management (IAM) role from a DB instance. | [operations-7.md](operations-7.md#removerolefromdbinstance) |
@@ -153,10 +175,13 @@
 | `ResetDBParameterGroup` | Modifies the parameters of a DB parameter group to the engine/system default value. | [operations-7.md](operations-7.md#resetdbparametergroup) |
 | `RestoreDBClusterFromS3` | Creates an Amazon Aurora DB cluster from MySQL data stored in an Amazon S3 bucket. | [operations-7.md](operations-7.md#restoredbclusterfroms3) |
 | `RestoreDBClusterFromSnapshot` | Creates a new DB cluster from a DB snapshot or DB cluster snapshot. | [operations-7.md](operations-7.md#restoredbclusterfromsnapshot) |
+| `RestoreDBClusterGroupFromSnapshot` | Creates a new DB cluster group from a DB cluster group snapshot. | [operations-9.md](operations-9.md#restoredbclustergroupfromsnapshot) |
+| `RestoreDBClusterGroupToPointInTime` | Restores a DB cluster group to a specified point in time. | [operations-9.md](operations-9.md#restoredbclustergrouptopointintime) |
 | `RestoreDBClusterToPointInTime` | Restores a DB cluster to an arbitrary point in time. | [operations-7.md](operations-7.md#restoredbclustertopointintime) |
 | `RestoreDBInstanceFromDBSnapshot` | Creates a new DB instance from a DB snapshot. | [operations-7.md](operations-7.md#restoredbinstancefromdbsnapshot) |
 | `RestoreDBInstanceFromS3` | Amazon Relational Database Service (Amazon RDS) supports importing MySQL databases by using backup files. | [operations-7.md](operations-7.md#restoredbinstancefroms3) |
 | `RestoreDBInstanceToPointInTime` | Restores a DB instance to an arbitrary point in time. | [operations-7.md](operations-7.md#restoredbinstancetopointintime) |
+| `ResyncIntegration` | Resynchronizes the data in an integration with an Amazon S3 Tables target. | [operations-9.md](operations-9.md#resyncintegration) |
 | `RevokeDBSecurityGroupIngress` | Revokes ingress from a DBSecurityGroup for previously authorized IP ranges or EC2 or VPC security groups. | [operations-7.md](operations-7.md#revokedbsecuritygroupingress) |
 | `StartActivityStream` | Starts a database activity stream to monitor activity on the database. | [operations-7.md](operations-7.md#startactivitystream) |
 | `StartDBCluster` | Starts an Amazon Aurora DB cluster that was stopped using the Amazon Web Services console, the stop-db-cluster CLI ... | [operations-7.md](operations-7.md#startdbcluster) |
@@ -173,3 +198,4 @@
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-3.md](shapes-3.md) |
+| Data types (shapes-4) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-4.md](shapes-4.md) |

@@ -8,7 +8,7 @@ Compare text generation models by sending the same questions to each over the RE
 
 ## Signature / Usage
 
-Adapted (not in the official docs): notebook display calls replaced with `print`, error handler prints `response.text`; see Notes.
+Adapted (not in the official docs): notebook cells are combined into one script, the `IPython.display` import is dropped, and `display(Markdown(...))` calls are replaced with `print`; see Notes. None of the `@hf/thebloke/*` IDs below is in the model catalog (see Notes).
 
 ```python
 import os
@@ -27,14 +27,14 @@ if "CLOUDFLARE_ACCOUNT_ID" in os.environ:
 else:
     account_id = getpass("Enter your account id")
 
-# Given a set of models and questions, print each response to the question, from each model
+# Given a set of models and questions, display in the cell each response to the question, from each model
 # Include full completion timing
 def speed_date(models, questions):
     for model in models:
         print(f"---\n #### {model}")
         for question in questions:
-            print("> " + question)
-            response = None
+            quoted_question = "\n".join(f"> {line}" for line in question.split("\n"))
+            print(quoted_question + "\n")
             try:
                 official_model_name = model.split("/")[-1]
                 start = timer()
@@ -47,14 +47,14 @@ def speed_date(models, questions):
                     ]}
                 )
                 elapsed = timer() - start
+                response.raise_for_status()
                 inference = response.json()
                 print(inference["result"]["response"])
                 print(f"_Generated in *{elapsed:.2f}* seconds_")
-            except Exception as ex:
-                print("uh oh")
-                print(ex)
-                if response is not None:
-                    print(response.text)
+            except (requests.RequestException, ValueError, KeyError, TypeError) as ex:
+                print(f"Request to {model} failed: {ex}")
+
+        print("\n\n---")
 
 models = [
     "@hf/thebloke/zephyr-7b-beta-awq",
@@ -81,10 +81,11 @@ speed_date(models, questions)
 
 ## Notes
 
-- Adapted from the official docs: notebook `display(Markdown(...))` was replaced by `print`, and the exception handler prints `response.text` instead of the possibly undefined `inference` variable. `response` is reset to `None` on each iteration and printed only when a response exists, so a connection error does not raise `UnboundLocalError` or show a previous iteration's body.
+- Adapted from the official docs: notebook cells are combined into one script, the `IPython.display` import is dropped, and `display(Markdown(...))` was replaced by `print`. The request loop is otherwise as published: `response.raise_for_status()` runs before the JSON is read, and only request, decode, and missing-field errors are caught.
 - The Text Generation interface is the same regardless of the model chosen; all text generation models on Workers AI support streaming (per the source).
-- The notebook's per-model outputs and timings are example runs, not reference data, and are omitted. The model IDs are from a past catalog; check the catalog for current IDs.
+- The notebook's per-model outputs and timings are example runs, not reference data, and are omitted. The five `@hf/thebloke/*` IDs are kept as published, but none of them is in the model catalog (pin 41582ade), so replace the list before running the script, for example with `@cf/zai-org/glm-4.7-flash`, `@cf/google/gemma-4-26b-a4b-it` and `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. The first two return an OpenAI-style `choices` array instead of a `response` field (response shapes: model schemas in the [catalog](https://developers.cloudflare.com/workers-ai/models/), pin 41582ade).
 - Notebook download: https://developers.cloudflare.com/workers-ai/static/documentation/notebooks/text-generation-model-exploration.ipynb
+- Source: https://developers.cloudflare.com/workers-ai/guides/tutorials/how-to-choose-the-right-text-generation-model/ (pin 41582ade / fetched 2026-12-23).
 
 ## Related
 

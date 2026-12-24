@@ -10,6 +10,7 @@ fun Text(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified,
+    autoSize: TextAutoSize? = null,
     fontSize: TextUnit = TextUnit.Unspecified,
     fontStyle: FontStyle? = null,
     fontWeight: FontWeight? = null,
@@ -38,6 +39,7 @@ Text("Filled")
 | `text` | `String` / `AnnotatedString` | — | Text to display; overloads exist for both types. |
 | `modifier` | `Modifier` | `Modifier` | Applied to this text. |
 | `color` | `Color` / `ColorProducer` | `Color.Unspecified` | Text color; overrides `style`'s color if specified. |
+| `autoSize` | `TextAutoSize?` | `null` | Enables automatic sizing of the text. |
 | `fontSize` | `TextUnit` | `TextUnit.Unspecified` | Size of glyphs. |
 | `fontStyle` | `FontStyle?` | `null` | E.g. italic. |
 | `fontWeight` | `FontWeight?` | `null` | Boldness of the font. |
@@ -51,13 +53,14 @@ Text("Filled")
 | `maxLines` | `Int` | `Int.MAX_VALUE` | Maximum number of lines. |
 | `minLines` | `Int` | `1` | Minimum number of lines. |
 | `onTextLayout` | `((TextLayoutResult) -> Unit)?` | `null` | Callback executed when a new text layout is calculated. |
-| `style` | `TextStyle` | `Local­TextStyle.current` | Style configuration such as color, font, line height, and typography. |
+| `style` | `TextStyle` | `LocalTextStyle.current` | Style configuration such as color, font, line height, and typography. |
 
 ## Notes
 
 - The `AnnotatedString` overloads additionally accept `inlineContent: Map<String, InlineTextContent>` for embedding composables inline.
 - Default text style comes from `LocalTextStyle`, typically set via `MaterialTheme.typography`.
 - Package: `androidx.compose.material3`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (Text.kt, retrieved 2026-12-24)
 
 ## Related
 

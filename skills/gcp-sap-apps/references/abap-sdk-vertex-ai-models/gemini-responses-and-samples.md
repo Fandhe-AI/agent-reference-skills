@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Invoke Gemini models: receive the response and code samples
 
-Responses are captured by the class `/GOOG/CL_MODEL_RESPONSE`. The SDK chains it to the requests made through the methods of `/GOOG/CL_GENERATIVE_MODEL`, so you can read the response in a single statement without variables for intermediate results. Applies to the on-premises or any cloud edition v1.15; the SAP BTP edition v1.1 has the same getters except `GET_MODEL_THOUGHTS`.
+Responses are captured by the class `/GOOG/CL_MODEL_RESPONSE`. The SDK chains it to the requests made through the methods of `/GOOG/CL_GENERATIVE_MODEL`, so you can read the response in a single statement without variables for intermediate results. Applies to the on-premises or any cloud edition v1.16; the SAP BTP edition v1.1 has the same getters except `GET_MODEL_THOUGHTS`.
 
 ## Signature / Usage
 
@@ -15,7 +15,7 @@ DATA(lv_response_text) = lo_model->generate_content( 'PROMPT'
                                 )->get_text( ).
 ```
 
-### Get model thoughts (on-premises or any cloud edition v1.15)
+### Get model thoughts (on-premises or any cloud edition v1.16)
 
 Returns the model's internal thoughts or reasoning behind the final response.
 
@@ -59,7 +59,7 @@ DATA(lv_block_reason_message) = lo_model->generate_content( 'PROMPT'
 
 ### Code sample: multimodal input with safety settings
 
-Combines Cloud Storage URI and raw file data of an image, video, or document with a text prompt, and adds safety settings. On-premises or any cloud edition v1.15.
+Combines Cloud Storage URI and raw file data of an image, video, or document with a text prompt, and adds safety settings. On-premises or any cloud edition v1.16.
 
 ```abap
 DATA:
@@ -97,7 +97,7 @@ ENDTRY.
 | Method | Returns |
 | --- | --- |
 | `GET_TEXT` | Text response from the model |
-| `GET_MODEL_THOUGHTS` | The model's internal thoughts or reasoning (on-premises or any cloud edition v1.15 twin only) |
+| `GET_MODEL_THOUGHTS` | The model's internal thoughts or reasoning (on-premises or any cloud edition v1.16 twin only) |
 | `GET_SAFETY_RATING` | List of ratings for the safety of the model's response |
 | `GET_PROMPT_TOKEN_COUNT` | Number of tokens in the input prompt |
 | `GET_CANDIDATES_TOKEN_COUNT` | Number of tokens in the response from the model |
@@ -106,8 +106,8 @@ ENDTRY.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/invoke-gemini-models (on-premises or any cloud edition v1.15; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/invoke-gemini-models (SAP BTP edition v1.1; retrieved 2026-11-30)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/invoke-gemini-models (on-premises or any cloud edition v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/invoke-gemini-models (SAP BTP edition v1.1; retrieved 2026-12-24)
 - Placeholders (`PROMPT`, `MODEL_KEY`, `SYSTEM_INSTRUCTIONS`, `MIME_TYPE`, `FILE_URI`, `INLINE_DATA`, `HARM_*`) are explained on the other Gemini pages of this category.
 - SAP BTP edition samples: the BTP twin has four samples, but as rendered the BTP blocks are syntactically incomplete (for example `)out->write( lv_response ).` in place of `)->get_text( ).`). They are left out. The BTP twin writes output with `out->write( ... )` where the on-premises samples use `cl_demo_output=>display( ... )`.
 - Omitted blocks: the on-premises "Text-based generation" sample (the same code without `set_file_data`, `set_inline_data` and `add_safety_settings`), the "Multimodal generation" sample (the same code without `add_safety_settings`) and the "Find number of tokens and billable characters" sample (`count_tokens( lv_prompt )->get_total_tokens( )` and `->get_total_billable_characters( )`).

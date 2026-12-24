@@ -33,7 +33,7 @@ Base URL: `https://workflowexecutions.googleapis.com`. Methods are listed by `id
 - Creates a new execution using the latest revision of the given workflow. For more information, see Execute a workflow.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Execution` (v1)](../../rest-schemas/workflowexecutions/workflowexecutions.md#execution), [`Execution` (v1beta)](../../rest-schemas/workflowexecutions/workflowexecutions.md#execution-v1beta); Response: [`Execution` (v1)](../../rest-schemas/workflowexecutions/workflowexecutions.md#execution), [`Execution` (v1beta)](../../rest-schemas/workflowexecutions/workflowexecutions.md#execution-v1beta)
-- Request body fields that not every version has (Discovery documents): `createTime`, `disableConcurrencyQuotaOverflowBuffering`, `duration`, `executionHistoryLevel`, `labels`, `stateError` (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `disableConcurrencyQuotaOverflowBuffering`, `executionHistoryLevel`, `labels` (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `createTime`, `duration`, `stateError` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `workflowexecutions.projects.locations.workflows.executions.deleteExecutionHistory`
 

@@ -21,6 +21,8 @@ Owner skill: `gcp-security-compliance` (status: 収録済み). gcloud groups: `a
 | Compliance Scanning | — | — | — | `compliancescanning.` | 1 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/compliancescanning | 収録済み |
 | Cyber Insurance Hub | — | — | — | `riskmanager.` | 5 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/riskmanager | 収録済み |
 | Data Security Posture Management | — | — | — | `dspm.` | 3 | — | Deprecated | https://docs.cloud.google.com/iam/docs/roles-permissions/dspm | 収録済み |
+| External Exposure | — | — | — | `externalexposure.` | 3 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/externalexposure | 収録済み |
+| Google Threat Intelligence | `threatintelligence.googleapis.com` (v1beta) | threatintelligence.googleapis.com API. | — | `threatintelligence.` | 6 | — | — | https://docs.cloud.google.com/threatintelligence/ | 収録済み |
 | Mandiant | — | — | — | `mandiant.` | 12 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/mandiant | 収録済み |
 | Model Armor | — | — | — | `modelarmor.` | 8 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/modelarmor | 収録済み |
 | RISC Configuration Service | — | — | — | `riscconfigs.` | 2 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/riscconfigurationservice | 収録済み |
@@ -30,6 +32,8 @@ Owner skill: `gcp-security-compliance` (status: 収録済み). gcloud groups: `a
 | Security Posture API | `securityposture.googleapis.com` (v1) | Defines, assesses, and monitors the overall status of your security in Google Cloud. You can use security postures to evaluate your current cloud security against defined benchmarks and help maintain the level of security that your organization requires. | — | `securityposture.` | 7 | — | — | https://cloud.google.com/security-command-center | 収録済み |
 | Service Security Insights | — | — | — | `servicesecurityinsights.` | 1 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/servicesecurityinsights | 収録済み |
 | Web Security Scanner | — | — | — | `cloudsecurityscanner.`, `websecurityscanner.` | 5 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/cloudsecurityscanner | 収録済み |
+| Wiz | — | — | — | `wiz.` | 5 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/wiz | 収録済み |
+| Workspace Key Access | — | — | — | `workspacekeyaccess.` | 3 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/workspacekeyaccess | 収録済み |
 
 ```bash
 gcloud --help
@@ -40,12 +44,12 @@ The first command shows the top-level help, which lists the GA command groups; t
 
 ## Notes
 
-- Product list: IAM roles-permissions service pages (329 services) as of 2026-11-14.
+- Product list: IAM roles-permissions service pages (364 services) as of 2026-12-23.
 - REST service, version list, Overview and Docs come from Discovery documents (googleapis/google-api-python-client@ff2498706a01); products without a Discovery document show "—".
 - gcloud groups from `gcloud meta list-commands` (593.0.0); the column is filled only where the group name equals the IAM service name. The full group assignment is in `references/gcloud-groups/assignment.md`.
 - Lifecycle (Data Security Posture Management): Deprecated. Dates: deprecated September 14, 2026; shutdown on or after February 1, 2027. Source: https://docs.cloud.google.com/security-command-center/docs/deprecations.md.txt (retrieved 2026-11-14).
 - Lifecycle information covers only products confirmed against official pages as of 2026-11-14 (see `../lifecycle/shutdown-and-deprecated.md`); a product without a Lifecycle entry is not confirmed to be available. Check the official product page before use.
-- Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved 2026-11-14; content licensed under CC BY 4.0, code samples under Apache 2.0, https://developers.google.com/site-policies).
+- Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved 2026-12-23; content licensed under CC BY 4.0, code samples under Apache 2.0, https://developers.google.com/site-policies).
 
 ## Related
 

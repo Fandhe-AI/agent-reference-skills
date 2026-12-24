@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lambda/service/2015-03-31/lambda-2015-03-31.json
 ---
 
 # AWS Lambda data types (lambda) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `lambda`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json#L4447-L4456 (shape `ContextStartedDetails`, lines 4447-4456 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lambda/service/2015-03-31/lambda-2015-03-31.json#L4594-L4603 (shape `ContextStartedDetails`, lines 4594-4603 of the model file, verbatim):
 
 ```json
     "com.amazonaws.lambda#ContextStartedDetails": {
@@ -28,11 +28,11 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### AcceleratorConfig
 
 - Kind: structure
-- The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate.
+- The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `AcceleratorMemorySize` | [AcceleratorMemoryGB](shapes-1.md#acceleratormemorygb) | yes |  | The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available. |
+| `AcceleratorMemorySize` | [AcceleratorMemoryGB](shapes-1.md#acceleratormemorygb) | yes |  | The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available. Valid values: 3, 6, 12, 16, 24, 48. |
 
 ### AcceleratorMemoryGB
 
@@ -356,6 +356,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `FunctionName` | string | yes | length 1..256; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_\.]+)(:(\$LATEST(\.PUBLISHED)?\|[a-zA-Z0-9-_]+))?$` | The name or ARN of the Lambda function to invoke. |
 | `TenantId` | string | no | length 1..256; pattern `^[a-zA-Z0-9\._:\/=+\-@ ]+$` | The tenant identifier for the chained invocation. |
+| `ClientContext` | string | no | length 0..3583 | Up to 3,583 bytes of base64-encoded data about the invoking durable function to pass to the invoked function in the context object. |
 | `XAmznTraceId` | string | no | length 0..8192 | The X-Ray trace header to use when starting the chained invocation. This parameter is optional. If you omit this value, the child invocation inherits the parent durable execution's trace header.<br>Specify this value on the `START` update for the chained invocation operation. For more information about the header format, see [Tracing header](https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html#xray-concepts-tracingheader) in the X-Ray Developer Guide. |
 
 ### ChainedInvokeStartedDetails
@@ -879,7 +880,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `StartingPosition` | [EventSourcePosition](shapes-1.md#eventsourceposition) | no |  | The position in a stream from which to start reading. Required for Amazon Kinesis and Amazon DynamoDB Stream event sources. `AT_TIMESTAMP` is supported only for Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed Apache Kafka. |
 | `StartingPositionTimestamp` | timestamp | no |  | With `StartingPosition` set to `AT_TIMESTAMP`, the time from which to start reading. `StartingPositionTimestamp` cannot be in the future. |
 | `BatchSize` | integer | no | range 1..10000 | The maximum number of records in each batch that Lambda pulls from your stream or queue and sends to your function. Lambda passes all of the records in the batch to the function in a single call, up to the payload limit for synchronous invocation (6 MB).<br>Default value: Varies by service. For Amazon SQS, the default is 10. For all other services, the default is 100.<br>Related setting: When you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1. |
-| `MaximumBatchingWindowInSeconds` | integer | no | range 0..300 | The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure `MaximumBatchingWindowInSeconds` to any value from 0 seconds to 300 seconds in increments of seconds.<br>For streams and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change `MaximumBatchingWindowInSeconds` in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.<br>Related setting: For streams and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1. |
+| `MaximumBatchingWindowInSeconds` | integer | no | range 0..300 | The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure `MaximumBatchingWindowInSeconds` to any value from 0 seconds to 300 seconds in increments of seconds.<br>For streams and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change `MaximumBatchingWindowInSeconds` in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.<br>Related setting: For streams and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1.<br>For Amazon SQS FIFO queues, you can set a batching window greater than 0 seconds only if the event source mapping uses provisioned mode. |
 | `ParallelizationFactor` | integer | no | range 1..10 | (Kinesis and DynamoDB Streams only) The number of batches to process concurrently from each shard. The default value is 1. |
 | `EventSourceArn` | string | no | length 0..10000; pattern `^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\-])+:((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1})?:(\d{12})?:(.*)$` | The Amazon Resource Name (ARN) of the event source. |
 | `FilterCriteria` | [FilterCriteria](shapes-1.md#filtercriteria) | no |  | An object that defines the filter criteria that determine whether Lambda should process an event. For more information, see [Lambda event filtering](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html).<br>If filter criteria is encrypted, this field shows up as `null` in the response of ListEventSourceMapping API calls. You can view this field in plaintext in the response of GetEventSourceMapping and DeleteEventSourceMapping calls if you have `kms:Decrypt` permissions for the correct KMS key. |
@@ -1232,7 +1233,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ConfigSha256` | string | no |  | The SHA256 hash of the function configuration. |
 | `DurableConfig` | [DurableConfig](shapes-1.md#durableconfig) | no |  | The function's durable execution configuration settings, if the function is configured for durability. |
 | `RuntimeConfig` | [FunctionRuntimeConfig](shapes-1.md#functionruntimeconfig) | no |  | The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses. |
-| `AcceleratorConfig` | [AcceleratorConfig](shapes-1.md#acceleratorconfig) | no |  | The accelerator resource settings for a Lambda execution environment. |
+| `AcceleratorConfig` | [AcceleratorConfig](shapes-1.md#acceleratorconfig) | no |  | The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (`CapacityProviderConfig`) for Lambda Managed Instances. |
 
 ### FunctionEventInvokeConfig
 
@@ -1373,8 +1374,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Architectures` | list<[Architecture](shapes-1.md#architecture)> | no | length 1..1 | A list of supported CPU architectures for compute instances. Valid values include `x86_64` and `arm64`. |
-| `AllowedInstanceTypes` | list<string> | no | length 0..400 | A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed. |
-| `ExcludedInstanceTypes` | list<string> | no | length 0..400 | A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. |
+| `AllowedInstanceTypes` | list<string> | no | length 0..400 | A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example `g6.*`. If not specified, all compatible instance types are allowed. |
+| `ExcludedInstanceTypes` | list<string> | no | length 0..400 | A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example `g6.*`. |
 
 ### InvalidCodeSignatureException
 
@@ -1460,7 +1461,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lambda/service/2015-03-31/lambda-2015-03-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Mentions deprecation: members of the data type `FunctionConfiguration`: the model description of `Runtime` says "The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see Runtime use after deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Corrected from the official docs: the model documentation of `EventSourceMappingConfiguration.FilterCriteria` says "response of ListEventSourceMapping API calls"; the operation is `ListEventSourceMappings`; the model has no operation `ListEventSourceMapping`. The AWS Lambda API Reference (ListEventSourceMappings) (https://docs.aws.amazon.com/lambda/latest/dg/API_ListEventSourceMappings.html, retrieved 2026-12-02) states "Lists event source mappings.". The table keeps the model text.
 

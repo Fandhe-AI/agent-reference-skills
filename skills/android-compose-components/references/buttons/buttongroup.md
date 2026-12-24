@@ -9,7 +9,7 @@ Layout composable that arranges buttons horizontally, animating the pressed butt
 fun ButtonGroup(
     overflowIndicator: @Composable (ButtonGroupMenuState) -> Unit,
     modifier: Modifier = Modifier,
-    expandedRatio: Float = ButtonGroupDefaults.ExpandedRatio,
+    @FloatRange(0.0) expandedRatio: Float = ButtonGroupDefaults.ExpandedRatio,
     horizontalArrangement: Arrangement.Horizontal = ButtonGroupDefaults.HorizontalArrangement,
     verticalAlignment: Alignment.Vertical = Alignment.Top,
     content: ButtonGroupScope.() -> Unit,
@@ -40,6 +40,7 @@ ButtonGroup(
 
 - Not experimental at the top level — no `@ExperimentalMaterial3Api` / `@ExperimentalMaterial3ExpressiveApi` annotation on the public `ButtonGroup` composable itself (some internal defaults, e.g. `OverflowIndicator`, are `@OptIn(ExperimentalMaterial3Api::class)`).
 - Package: `androidx.compose.material3`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (ButtonGroup.kt, retrieved 2026-12-24)
 
 ## Related
 

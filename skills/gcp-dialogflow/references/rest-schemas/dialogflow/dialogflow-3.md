@@ -919,7 +919,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `currentPage` | GoogleCloudDialogflowCxV3beta1Page | — |
 | `diagnosticInfo` | `map<string, any>` | — |
-| `differences` | `array<GoogleCloudDialogflowCxV3beta1TestRunDifference>` | — |
+| `differences` | `array<GoogleCloudDialogflowCxV3beta1TestRunDifference>` | Output only. |
 | `sessionParameters` | `map<string, any>` | — |
 | `status` | GoogleRpcStatus | — |
 | `textResponses` | `array<GoogleCloudDialogflowCxV3beta1ResponseMessageText>` | — |
@@ -1106,7 +1106,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | — |
 | `name` | string | — |
 | `testCasesConfig` | GoogleCloudDialogflowCxV3beta1EnvironmentTestCasesConfig | — |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 | `versionConfigs` | `array<GoogleCloudDialogflowCxV3beta1EnvironmentVersionConfig>` | — |
 | `webhookConfig` | GoogleCloudDialogflowCxV3beta1EnvironmentWebhookConfig | — |
 
@@ -1142,7 +1142,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `event` | string | — |
-| `name` | string | — |
+| `name` | string | Output only. |
 | `targetFlow` | string | — |
 | `targetPage` | string | — |
 | `targetPlaybook` | string | — |
@@ -1160,15 +1160,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `actions` | `array<GoogleCloudDialogflowCxV3beta1Action>` | — |
 | `conversationState` | string enum | — Values: `OUTPUT_STATE_UNSPECIFIED`, `OUTPUT_STATE_OK`, `OUTPUT_STATE_CANCELLED`, `OUTPUT_STATE_FAILED`, `OUTPUT_STATE_ESCALATED`, `OUTPUT_STATE_PENDING`. |
-| `createTime` | string (google-datetime) | — |
+| `createTime` | string (google-datetime) | Output only. |
 | `description` | string | — |
 | `displayName` | string | — |
 | `languageCode` | string | — |
 | `name` | string | — |
 | `playbookInput` | GoogleCloudDialogflowCxV3beta1PlaybookInput | — |
 | `playbookOutput` | GoogleCloudDialogflowCxV3beta1PlaybookOutput | — |
-| `tokenCount` | string (int64) | — |
-| `updateTime` | string (google-datetime) | — |
+| `tokenCount` | string (int64) | Output only. |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `GoogleCloudDialogflowCxV3beta1ExceptionDetail` fields
 
@@ -1375,7 +1375,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `displayName` | string | — |
+| `displayName` | string | Output only. |
 | `flow` | string | — |
 | `flowState` | string enum | — Values: `OUTPUT_STATE_UNSPECIFIED`, `OUTPUT_STATE_OK`, `OUTPUT_STATE_CANCELLED`, `OUTPUT_STATE_FAILED`, `OUTPUT_STATE_ESCALATED`, `OUTPUT_STATE_PENDING`. |
 | `inputActionParameters` | `map<string, any>` | — |
@@ -1392,14 +1392,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `displayName` | string | — |
+| `displayName` | string | Output only. |
 | `flow` | string | — |
 
 ### `GoogleCloudDialogflowCxV3beta1FlowTransition` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `displayName` | string | — |
+| `displayName` | string | Output only. |
 | `flow` | string | — |
 | `inputActionParameters` | `map<string, any>` | — Deprecated (`deprecated: true` in the Discovery document; see Notes). |
 
@@ -1695,7 +1695,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `content` | string (byte) | — |
+| `content` | string (byte) | Output only. |
 
 ### `GoogleCloudDialogflowCxV3beta1InlineSchema` fields
 
@@ -1771,7 +1771,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string | — |
+| `id` | string | Output only. |
 | `parts` | `array<GoogleCloudDialogflowCxV3beta1IntentTrainingPhrasePart>` | — |
 | `repeatCount` | integer (int32) | — |
 
@@ -2020,6 +2020,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 ## Notes
 
 - Generated from the Discovery document(s) v3, v2, v3beta1, v2beta1 of `dialogflow` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/dialogflow.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v3 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v3.json, v2 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v2.json, v3beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v3beta1.json, v2beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v2beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- `Output only.` marks a field that has `readOnly: true` in the pinned Discovery documents linked on the `Generated from` line (they give no description for these fields). The Discovery API defines `readOnly` (`JsonSchema.readOnly` in discovery.v1.json, same commit, https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discovery.v1.json) as: "The value is read-only, generated by the service. The value cannot be modified by the client. If the value is included in a POST, PUT, or PATCH request, it is ignored by the service." This is the general definition; how the Dialogflow API handles such a field in a request was not tested.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GoogleCloudDialogflowCxV3beta1FlowTransition.inputActionParameters` (v3beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.

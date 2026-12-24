@@ -24,9 +24,9 @@ Details of each `module` value. Historically `module` only controlled the output
 | `preserve` | (added in 5.4) Preserves each import/export form; `import x = require()` / `export =` emit as `require` / `module.exports` |
 | `es2015`, `es2020`, `es2022`, `esnext` | ES module output; use `esnext` with `moduleResolution: bundler` for bundlers, Bun, tsx; not for Node.js |
 | `commonjs` | CommonJS output; "You probably shouldn't use this." Use `node16` / `node18` / `nodenext` for Node.js |
-| `system` | Designed for the SystemJS module loader |
-| `amd` | AMD loaders like RequireJS; supports `outFile`; use a bundler instead |
-| `umd` | AMD or CommonJS loaders; no global variable exposed; use a bundler instead |
+| `system` | TypeScript 6.0 and below. Designed for the SystemJS module loader |
+| `amd` | TypeScript 6.0 and below. AMD loaders like RequireJS; supports `outFile`; use a bundler instead |
+| `umd` | TypeScript 6.0 and below. AMD or CommonJS loaders; no global variable exposed; use a bundler instead |
 
 Differences between the Node.js modes:
 
@@ -57,7 +57,7 @@ const __require = _createRequire(import.meta.url);
 const x = __require("mod");
 ```
 
-- Implied and enforced: `nodenext` implies and enforces `moduleResolution nodenext`; `node18` / `node16` imply and enforce `moduleResolution node16`; `nodenext` implies `target esnext`; `node18` / `node16` imply `target es2022`; all three imply `esModuleInterop`.
+- Implied and enforced: `nodenext` implies and enforces `moduleResolution nodenext`; `node18` / `node16` imply and enforce `moduleResolution node16`; `nodenext` implies `target esnext`; `node18` / `node16` imply `target es2022`; all three imply `esModuleInterop`. The implied `target` values are what the official pages state; in the 7.1.2 source an unset `target` is `es2026` regardless of `module` (https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/core/compileroptions.go).
 
 ### `preserve`
 
@@ -89,7 +89,7 @@ export default "default export";
 
 ### `commonjs`
 
-- Dynamic `import()` is transformed to a Promise of a `require()` call; `esModuleInterop` affects output for default and namespace imports. Emit shown with `esModuleInterop: false`:
+- Dynamic `import()` is transformed to a Promise of a `require()` call; `esModuleInterop` affects output for default and namespace imports. Emit shown with `esModuleInterop: false` (not available in 7.0 and later):
 
 ```js
 "use strict";
@@ -109,6 +109,7 @@ exports.default = "default export";
 - Deprecated (6.0) / Removed (7.0): `--module amd`, `umd`, `systemjs` (and `none`) are deprecated in 6.0 (usable only with `ignoreDeprecations: "6.0"`, https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/); in 7.0 they are hard errors with no-op behavior, recommending `esnext` or `preserve` with bundlers or browser-based module resolution. The `amd-module` directive no longer has any effect (6.0 release notes https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html, TypeScript 7.0 announcement https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/).
 - `amd` emit example: `define(["require", "exports", "mod", "mod"], function (require, exports, mod_1, mod) { ... });`. `umd` emit wraps a factory that checks `module.exports` then `define.amd`. `system` emit uses `System.register(["mod"], function (exports_1, context_1) { ... })`.
 - Changed (6.0): `moduleResolution: bundler` can now combine with `module: commonjs` (previously only `esnext` / `preserve`), as an upgrade path from deprecated `node10`; planning a migration to `preserve` + `bundler` or `nodenext` is suggested.
+- Source: https://www.typescriptlang.org/docs/handbook/modules/reference.html (retrieved 2026-12-24, TypeScript-Website `0f42ac7`)
 
 ## Related
 

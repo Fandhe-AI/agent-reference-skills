@@ -51,8 +51,9 @@ await env.NAMESPACE.put(key, value, {
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/kv/platform/limits/ (cloudflare-docs production `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`, retrieved 2026-12-24).
 - Workers KV Instant is in private beta; enrollment is through your Cloudflare account team or the Workers KV Instant beta sign-up form.
-- To request a higher limit, use the Cloudflare Limit Increase Request Form.
+- Request a limit increase: open [Limits in the Cloudflare dashboard](https://dash.cloudflare.com/?to=/:account/limits-usage) (**Manage account** > **Settings** > **Limits**), select **Request increase**, then choose the product and limit. If the product is listed but the limit is missing, select **Other** and describe the limit. If Cloudflare can increase the limit, they will contact you with next steps.
 - REST API access is subject to the rate limits that apply to all operations of the Cloudflare REST API.
 
 ## Related

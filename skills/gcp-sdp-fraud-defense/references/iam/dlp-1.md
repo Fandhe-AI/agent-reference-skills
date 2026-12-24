@@ -12,12 +12,12 @@ Predefined roles of `dlp` (role ID, description, included permissions). The inde
 
 #### DLP Administrator (`roles/dlp.admin`)
 
-- Administer DLP including jobs and templates.
+- Administers Sensitive Data Protection resources, including jobs and templates. Jobs read data using the Cloud Data Loss Prevention Service Agent. Principals with this role can read Cloud Storage, BigQuery, and Datastore resources accessible to the service agent without direct permissions.
 - Permissions (72): `dlp.analyzeRiskTemplates.create`, `dlp.analyzeRiskTemplates.delete`, `dlp.analyzeRiskTemplates.get`, `dlp.analyzeRiskTemplates.list`, `dlp.analyzeRiskTemplates.update`, `dlp.charts.get`, `dlp.columnDataProfiles.get`, `dlp.columnDataProfiles.list`, `dlp.connections.create`, `dlp.connections.delete`, `dlp.connections.get`, `dlp.connections.list`, `dlp.connections.search`, `dlp.connections.update`, `dlp.contentPolicies.apply`, `dlp.contentPolicies.create`, `dlp.contentPolicies.delete`, `dlp.contentPolicies.get`, `dlp.contentPolicies.list`, `dlp.contentPolicies.update`, `dlp.deidentifyTemplates.create`, `dlp.deidentifyTemplates.delete`, `dlp.deidentifyTemplates.get`, `dlp.deidentifyTemplates.list`, `dlp.deidentifyTemplates.update`, `dlp.estimates.cancel`, `dlp.estimates.create`, `dlp.estimates.delete`, `dlp.estimates.get`, `dlp.estimates.list`, `dlp.fileStoreProfiles.delete`, `dlp.fileStoreProfiles.get`, `dlp.fileStoreProfiles.list`, `dlp.inspectFindings.list`, `dlp.inspectTemplates.create`, `dlp.inspectTemplates.delete`, `dlp.inspectTemplates.get`, `dlp.inspectTemplates.list`, `dlp.inspectTemplates.update`, `dlp.jobTriggers.create`, `dlp.jobTriggers.delete`, `dlp.jobTriggers.get`, `dlp.jobTriggers.hybridInspect`, `dlp.jobTriggers.list`, `dlp.jobTriggers.update`, `dlp.jobs.cancel`, `dlp.jobs.create`, `dlp.jobs.delete`, `dlp.jobs.get`, `dlp.jobs.hybridInspect`, `dlp.jobs.list`, `dlp.kms.encrypt`, `dlp.locations.get`, `dlp.locations.list`, `dlp.projectDataProfiles.get`, `dlp.projectDataProfiles.list`, `dlp.storedInfoTypes.create`, `dlp.storedInfoTypes.delete`, `dlp.storedInfoTypes.get`, `dlp.storedInfoTypes.list`, `dlp.storedInfoTypes.update`, `dlp.subscriptions.cancel`, `dlp.subscriptions.create`, `dlp.subscriptions.get`, `dlp.subscriptions.list`, `dlp.subscriptions.update`, `dlp.tableDataProfiles.delete`, `dlp.tableDataProfiles.get`, `dlp.tableDataProfiles.list`, `resourcemanager.projects.get`, `resourcemanager.projects.list`, `serviceusage.services.use`
 
 #### DLP Editor (`roles/dlp.editor`)
 
-- Editor role for DLP
+- Edits Sensitive Data Protection resources, including jobs and triggers. Jobs read data using the Cloud Data Loss Prevention Service Agent. Principals with this role can read Cloud Storage, BigQuery, and Datastore resources accessible to the service agent without direct permissions.
 - Permissions (70): `dlp.analyzeRiskTemplates.create`, `dlp.analyzeRiskTemplates.delete`, `dlp.analyzeRiskTemplates.get`, `dlp.analyzeRiskTemplates.list`, `dlp.analyzeRiskTemplates.update`, `dlp.charts.get`, `dlp.columnDataProfiles.get`, `dlp.columnDataProfiles.list`, `dlp.connections.create`, `dlp.connections.delete`, `dlp.connections.get`, `dlp.connections.list`, `dlp.connections.search`, `dlp.connections.update`, `dlp.contentPolicies.apply`, `dlp.contentPolicies.create`, `dlp.contentPolicies.delete`, `dlp.contentPolicies.get`, `dlp.contentPolicies.list`, `dlp.contentPolicies.update`, `dlp.deidentifyTemplates.create`, `dlp.deidentifyTemplates.delete`, `dlp.deidentifyTemplates.get`, `dlp.deidentifyTemplates.list`, `dlp.deidentifyTemplates.update`, `dlp.estimates.cancel`, `dlp.estimates.create`, `dlp.estimates.delete`, `dlp.estimates.get`, `dlp.estimates.list`, `dlp.fileStoreProfiles.delete`, `dlp.fileStoreProfiles.get`, `dlp.fileStoreProfiles.list`, `dlp.inspectFindings.list`, `dlp.inspectTemplates.create`, `dlp.inspectTemplates.delete`, `dlp.inspectTemplates.get`, `dlp.inspectTemplates.list`, `dlp.inspectTemplates.update`, `dlp.jobTriggers.create`, `dlp.jobTriggers.delete`, `dlp.jobTriggers.get`, `dlp.jobTriggers.hybridInspect`, `dlp.jobTriggers.list`, `dlp.jobTriggers.update`, `dlp.jobs.cancel`, `dlp.jobs.create`, `dlp.jobs.delete`, `dlp.jobs.get`, `dlp.jobs.hybridInspect`, `dlp.jobs.list`, `dlp.locations.get`, `dlp.locations.list`, `dlp.projectDataProfiles.get`, `dlp.projectDataProfiles.list`, `dlp.storedInfoTypes.create`, `dlp.storedInfoTypes.delete`, `dlp.storedInfoTypes.get`, `dlp.storedInfoTypes.list`, `dlp.storedInfoTypes.update`, `dlp.subscriptions.cancel`, `dlp.subscriptions.create`, `dlp.subscriptions.get`, `dlp.subscriptions.list`, `dlp.subscriptions.update`, `dlp.tableDataProfiles.delete`, `dlp.tableDataProfiles.get`, `dlp.tableDataProfiles.list`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
 
 #### DLP User (`roles/dlp.user`)
@@ -122,7 +122,7 @@ Predefined roles of `dlp` (role ID, description, included permissions). The inde
 
 #### DLP Job Triggers Editor (`roles/dlp.jobTriggersEditor`)
 
-- Edit job triggers configurations.
+- Creates and edits Sensitive Data Protection job triggers. Triggered jobs read data using the Cloud Data Loss Prevention Service Agent. Principals with this role can read Cloud Storage, BigQuery, and Datastore resources accessible to the service agent without direct permissions.
 - Permissions (6): `dlp.jobTriggers.create`, `dlp.jobTriggers.delete`, `dlp.jobTriggers.get`, `dlp.jobTriggers.hybridInspect`, `dlp.jobTriggers.list`, `dlp.jobTriggers.update`
 
 #### DLP Job Triggers Reader (`roles/dlp.jobTriggersReader`)
@@ -132,7 +132,7 @@ Predefined roles of `dlp` (role ID, description, included permissions). The inde
 
 #### DLP Jobs Editor (`roles/dlp.jobsEditor`)
 
-- Edit and create jobs
+- Creates and edits Sensitive Data Protection jobs. Jobs read data using the Cloud Data Loss Prevention Service Agent. Principals with this role can read Cloud Storage, BigQuery, and Datastore resources accessible to the service agent without direct permissions.
 - Permissions (7): `dlp.jobs.cancel`, `dlp.jobs.create`, `dlp.jobs.delete`, `dlp.jobs.get`, `dlp.jobs.hybridInspect`, `dlp.jobs.list`, `dlp.kms.encrypt`
 
 #### DLP Jobs Reader (`roles/dlp.jobsReader`)
@@ -152,7 +152,7 @@ This page gives no grant command: choose the least-privileged role that covers t
 
 ## Notes
 
-- Roles and permissions of the `dlp` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
+- Roles and permissions of the `dlp` service from the IAM roles and permissions reference (retrieved 2026-12-23); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
 - The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/dlp (CC BY 4.0; https://developers.google.com/site-policies)
 

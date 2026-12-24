@@ -42,11 +42,11 @@ grok --no-auto-update -p "..."
 ## Notes
 
 - `plain` is human-readable text, `json` is one JSON object at the end, and `streaming-json` is newline-delimited JSON events emitted incrementally.
-- `--always-approve` (aliased `--yolo`) auto-approves every tool execution; use it only in a disposable CI environment with a scoped key.
+- `--always-approve` (aliased `--yolo`) auto-approves tool executions (`deny` rules and hooks still apply); use it only in a disposable CI environment with a scoped key.
 - Headless runs are saved as sessions.
 - `--no-auto-update` can be replaced by setting `auto_update = false` under the `[cli]` section in `~/.grok/config.toml`.
 - This is the Grok Build `grok` command, a separate product from Claude Code (`claude -p`), OpenAI Codex, and OpenCode; flags are not interchangeable.
-- Source: https://docs.grok.com/build/cli/headless-scripting (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/cli/headless-scripting (retrieved 2026-12-24)
 
 ## Related
 

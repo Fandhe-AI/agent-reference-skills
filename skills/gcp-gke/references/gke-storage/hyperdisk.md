@@ -89,12 +89,25 @@ GKE applies only the parameters that correspond to the disk type it creates. Bes
 | Hyperdisk ML | Throughput minimum: greater of (0.12 MBps \* disk size in GiB) or 400 MBps. Maximum: (1,600 MBps \* disk size in GiB), not more than 1.2 TBps. If attached to more than 20 instances in `READ-ONLY-MANY` mode, at least 100 MBps \* number of instances. |
 | Hyperdisk Balanced HA | Same model as Balanced (separate capacity, throughput and IOPS); limited by per-VM limits. |
 
+### Node boot disks from Hyperdisk Storage Pools
+
+| Item | Detail |
+| --- | --- |
+| Disk type | Only Hyperdisk Balanced; use a third generation or later machine series that supports it. Third generation series (such as C3) default to Persistent Disk, so set the `hyperdisk-balanced` boot disk type explicitly |
+| Manual node pools | `--storage-pools` with `--disk-type=hyperdisk-balanced` when you create a cluster or node pool; `gcloud container node-pools update --storage-pools` adds or replaces pools but can't remove them, and GKE immediately recreates the nodes, regardless of maintenance policies |
+| Custom ComputeClass | `storage.bootDiskStoragePools` in a priority rule; GKE 1.37.2-gke.1803000 or later. One pool per zone; `name` and `zone` are required, `project` is optional |
+| Not supported | Secondary boot disks; standard node pool auto-creation without a custom ComputeClass; Autopilot Pod-based billing |
+
+Storage Pools must already exist, and the node locations must exactly match the zones of the pools. In a ComputeClass, set `whenUnsatisfiable: DoNotScaleUp`: with `ScaleUpAnyway`, GKE can silently fall back to standard `pd-balanced` boot disks if provisioning in the pool fails.
+
 ## Notes
 
 - Support depends on the disks and machine type of the node; see the Compute Engine Hyperdisk documentation for current limits.
 - Billing: provisioned capacity per GiB per month; Balanced additionally charges provisioned IOPS and throughput above the baseline of 3,000 IOPS and 140 MiB/s; Extreme charges provisioned IOPS; Throughput charges provisioned throughput.
 - Limitations: after creation, only throughput (Throughput and Balanced) and IOPS (Extreme and Balanced) can be modified, through the Compute Engine API; Hyperdisk attaches only to specific instance types. The source also says "Read-Only attachments are not supported", but Hyperdisk ML supports `READ-ONLY-MANY` attachments (see the throughput table above and storage-overview.md), so do not apply that restriction to Hyperdisk ML. Hyperdisk ML cannot be a boot disk, cannot be used in multi-writer mode and does not support Storage Pools. Hyperdisk Balanced HA cannot use `ReadOnlyMany`, supports `ReadWriteMany` only with `volumeMode: Block` (application must manage consistency) and does not support snapshots in `ReadWriteMany` mode.
 - Newer machine series (C4, C4D, N4) support only Hyperdisk, older ones (N2, N2D) Persistent Disk; automated selection avoids stateful Pods failing to fail over across generations during a zonal shortage.
+- Source: https://docs.cloud.google.com/kubernetes-engine/docs/how-to/persistent-volumes/hyperdisk-storage-pools (Storage Pool boot disks only; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/kubernetes-engine/docs/reference/crds/computeclass (`bootDiskStoragePools` only; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/hyperdisk (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

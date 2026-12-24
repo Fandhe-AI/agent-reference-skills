@@ -314,10 +314,18 @@ export class WebSocketServer extends DurableObject {
 - Before `wrangler@3.13.2` and Miniflare `v3.20231016.0`, WebSockets did not hibernate in local development (handlers still ran). Local development tooling is covered by the cloudflare-wrangler skill.
 - Validate upgrade requests in the Worker: Workers and Durable Objects are both billed per request, so rejecting invalid requests in the Worker avoids billing them against an object.
 - Connections accepted with the Hibernation API stay connected when the object adopts new code after hibernating. A forced code update (a `deferred` update hitting `max_delay` before hibernation, or the `immediate` strategy) disconnects attached sockets; the Web Standard API prevents hibernation, so its sockets are disconnected on any update.
-- Adapted from the official docs: the official TypeScript attachment example has broken indentation and the Python examples are garbled markdown; only the JavaScript attachment example is reproduced. The close handlers follow the updated official examples (2026-12-10): they preserve sendable peer close codes and reasons and otherwise call `close()` without a status code.
+- Adapted from the official docs: the official TypeScript attachment example has inconsistent indentation; only the JavaScript attachment example is reproduced, and the Python examples are not reproduced. The close handlers follow the updated official examples (2026-12-10): they preserve sendable peer close codes and reasons and otherwise call `close()` without a status code.
 - When a hibernatable WebSocket receives a Close frame, reply with `close()` in `webSocketClose()` unless you have already closed the outgoing side. An abnormal disconnection reported as `1006` has no Close frame to acknowledge. The examples assume the `pedantic_wpt` compatibility flag is disabled; see the `close()` argument restrictions in the Workers WebSockets reference (cloudflare-workers skill).
-- Source: https://developers.cloudflare.com/durable-objects/best-practices/websockets/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/durable-objects/best-practices/websockets/index.md (cloudflare-docs production 71961e3c3, fetched 2026-12-24)
 - Agents SDK (built on Durable Objects) is the cloudflare-agents skill (https://developers.cloudflare.com/agents/).
+
+### Handle disconnects
+
+- WebSocket connections can end when a client disconnects or loses network connectivity. A disconnect does not necessarily mean the server shut down.
+- A client reports close code `1006` when the connection ends without receiving a Close frame. The client reports this code itself; the server does not send it ([RFC 6455, section 7.4.1](https://www.rfc-editor.org/rfc/rfc6455#section-7.4.1)). The code alone does not identify the cause of the disconnection.
+- After an unexpected disconnect, [reconnect with backoff and jitter](https://www.rfc-editor.org/rfc/rfc6455#section-7.2.3). Restore the application session when the new connection is established.
+- Restore session state from [Durable Object storage](./sqlite-storage-api.md) after reconnecting. WebSocket attachments are lost when the connection closes.
+- If your application tracks online users, use heartbeats to refresh a presence deadline and mark users offline when that deadline expires. Close callbacks can remove presence immediately when a disconnect is detected.
 
 ## Related
 

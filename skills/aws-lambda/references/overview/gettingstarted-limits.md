@@ -78,17 +78,27 @@ The following quotas apply to [durable functions](https://docs.aws.amazon.com/la
 | Maximum running durable executions | 5,000,000 per Region.<br />10,000,000 in US East (N. Virginia), US West (Oregon), and Europe (Ireland).<br />Executions in the `RUNNING`, `PAUSING`, and `PAUSED` states count toward this quota.<br />This is a soft limit that can be increased. | 
 | Maximum number of durable operations per durable execution | 30,000<br />Cannot be increased. For more information, see [Available durable operations](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-sdk.html#durable-sdk-operations). | 
 | Durable execution storage written in megabytes | 100 MB<br />Cannot be increased. Cumulative payload size persisted by durable functions per execution. For more information, see [persisted data per durable operation](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-sdk.html#durable-operations-checkpoint-consumption). | 
+| Maximum active `StopDurableExecutionsByFunction` jobs | 5 per account per Region.<br />Jobs in the `IN_PROGRESS` and `CANCELLING` states, including dry runs, count toward this quota. For more information, see [Stop job limits](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-limits).<br />Cannot be increased. | 
+| Maximum duration of a `StopDurableExecutionsByFunction` job | 12 hours<br />Cannot be increased. | 
+| Maximum number of pause and resume requests per durable execution | 1,000<br />Cannot be increased. Every pause and resume request counts toward this quota, including requests that don't change the execution's status. After an execution reaches the quota, you can't pause it again, but you can still resume it if it's paused. For more information, see [Pausing and resuming durable executions](https://docs.aws.amazon.com/lambda/latest/dg/durable-pause-resume.html). | 
 | Maximum payload size per durable operation | 1 MB<br />Cannot be increased. Applies to checkpoint and callback payloads. | 
 | Function invocation rate to initiate durable executions | 3,000 requests per second.<br />6,000 requests per second in US East (N. Virginia), US West (Oregon), and Europe (Ireland). | 
+| [CancelDurableExecutionJob](https://docs.aws.amazon.com/lambda/latest/api/API_CancelDurableExecutionJob.html) API requests | 1 request per second.<br />Cannot be increased. | 
 | [CheckpointDurableExecution](https://docs.aws.amazon.com/lambda/latest/api/API_CheckpointDurableExecution.html) API requests | 10,000 requests per second.<br />20,000 requests per second in US East (N. Virginia), US West (Oregon), and Europe (Ireland). | 
+| [DeleteDurableExecution](https://docs.aws.amazon.com/lambda/latest/api/API_DeleteDurableExecution.html) API requests | 300 requests per second.<br />600 requests per second in US East (N. Virginia), US West (Oregon), and Europe (Ireland). | 
 | [GetDurableExecution](https://docs.aws.amazon.com/lambda/latest/api/API_GetDurableExecution.html) API requests | 300 requests per second.<br />600 requests per second in US East (N. Virginia), US West (Oregon), and Europe (Ireland). | 
 | [GetDurableExecutionHistory](https://docs.aws.amazon.com/lambda/latest/api/API_GetDurableExecutionHistory.html) API requests | 150 requests per second.<br />300 requests per second in US East (N. Virginia), US West (Oregon), and Europe (Ireland). | 
+| [GetDurableExecutionJob](https://docs.aws.amazon.com/lambda/latest/api/API_GetDurableExecutionJob.html) API requests | 20 requests per second.<br />Cannot be increased. | 
 | [GetDurableExecutionState](https://docs.aws.amazon.com/lambda/latest/api/API_GetDurableExecutionState.html) API requests | 10,000 requests per second.<br />20,000 requests per second in US East (N. Virginia), US West (Oregon), and Europe (Ireland). | 
+| [ListDurableExecutionJobs](https://docs.aws.amazon.com/lambda/latest/api/API_ListDurableExecutionJobs.html) API requests | 20 requests per second.<br />Cannot be increased. | 
 | [ListDurableExecutionsByFunction](https://docs.aws.amazon.com/lambda/latest/api/API_ListDurableExecutionsByFunction.html) API requests | 150 requests per second.<br />300 requests per second in US East (N. Virginia), US West (Oregon), and Europe (Ireland). | 
+| [PauseDurableExecution](https://docs.aws.amazon.com/lambda/latest/api/API_PauseDurableExecution.html) API requests | 300 requests per second.<br />600 requests per second in US East (N. Virginia), US West (Oregon), and Europe (Ireland). | 
+| [ResumeDurableExecution](https://docs.aws.amazon.com/lambda/latest/api/API_ResumeDurableExecution.html) API requests | 300 requests per second.<br />600 requests per second in US East (N. Virginia), US West (Oregon), and Europe (Ireland). | 
 | [SendDurableExecutionCallbackFailure](https://docs.aws.amazon.com/lambda/latest/api/API_SendDurableExecutionCallbackFailure.html) API requests | 3,000 requests per second.<br />6,000 requests per second in US East (N. Virginia), US West (Oregon), and Europe (Ireland). | 
 | [SendDurableExecutionCallbackHeartbeat](https://docs.aws.amazon.com/lambda/latest/api/API_SendDurableExecutionCallbackHeartbeat.html) API requests | 3,000 requests per second.<br />6,000 requests per second in US East (N. Virginia), US West (Oregon), and Europe (Ireland). | 
 | [SendDurableExecutionCallbackSuccess](https://docs.aws.amazon.com/lambda/latest/api/API_SendDurableExecutionCallbackSuccess.html) API requests | 3,000 requests per second.<br />6,000 requests per second in US East (N. Virginia), US West (Oregon), and Europe (Ireland). | 
 | [StopDurableExecution](https://docs.aws.amazon.com/lambda/latest/api/API_StopDurableExecution.html) API requests | 300 requests per second.<br />600 requests per second in US East (N. Virginia), US West (Oregon), and Europe (Ireland). | 
+| [StopDurableExecutionsByFunction](https://docs.aws.amazon.com/lambda/latest/api/API_StopDurableExecutionsByFunction.html) API requests | 1 request per second.<br />Cannot be increased. | 
 
 ### Lambda MicroVMs
 
@@ -239,7 +249,7 @@ aws lambda put-function-concurrency --function-name my-function \
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page lists the concurrency quotas, and the borrowed AWS CLI command sets reserved concurrency for a function.
 - Omitted: 1 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
 - Omitted: the Topics link list (page navigation).

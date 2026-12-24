@@ -133,7 +133,7 @@ REST: `PATCH https://privilegedaccessmanager.googleapis.com/v1beta/SCOPE/locatio
 | `roleBindings` | list | Up to 30 roles, each with optional `conditionExpression`; access-level attributes are not supported in conditions |
 | `maxRequestDuration` | duration | `1800s` (30 min) to `604800s` (168 h / 7 days) |
 | `eligibleUsers.principals` | list | Up to 20 requesters; all principal types except `allUsers` / `allAuthenticatedUsers`; use a group for more |
-| `approvalWorkflow.manualApprovals.steps` | list | Up to 2 levels (Security Command Center Premium/Enterprise); up to 20 approver principals per step |
+| `approvalWorkflow.manualApprovals.steps` | list | Up to 2 sequential levels, and up to 5 required approvals per level (Preview); up to 20 approver principals per step |
 | `approvalsNeeded` | int | Must be <= number of principals in an approver group, otherwise grants stay in `approval awaited` |
 | approver principal types | | Users, groups, domains, workforce pool identifiers; workload pool identifiers and service accounts / agent identities only when enabled in settings |
 | `requireApproverJustification` | bool | Approvers must justify |
@@ -150,10 +150,12 @@ REST: `PATCH https://privilegedaccessmanager.googleapis.com/v1beta/SCOPE/locatio
 - New entitlements may take a few minutes to propagate.
 - Required roles for creation: PAM Admin plus the matching IAM admin role (see overview page). Creation uses `resourcemanager.{organizations,folders,projects}.setIamPolicy` and `privilegedaccessmanager.entitlements.create`.
 - Roles with `setIamPolicy` permissions or `iam.roles.update` (for example `roles/iam.roleAdmin`) in an entitlement let requesters grant themselves lasting access.
+- Multi-level and multi-party approvals no longer require the Security Command Center Premium or Enterprise tier, as of December 8, 2026.
 - Source: https://docs.cloud.google.com/iam/docs/pam-create-entitlements
 - Source: https://docs.cloud.google.com/iam/docs/pam-configure-settings
 - Source: https://docs.cloud.google.com/iam/docs/pam-view-export-settings
-- Retrieved 2026-11-14. Content CC BY 4.0; code samples Apache 2.0.
+- Source: https://docs.cloud.google.com/iam/docs/release-notes (December 8, 2026)
+- Retrieved 2026-11-14; the approval limits were checked on 2026-12-24. Content CC BY 4.0; code samples Apache 2.0.
 
 ## Related
 

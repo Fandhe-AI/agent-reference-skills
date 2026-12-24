@@ -1,8 +1,8 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lambda/service/2015-03-31/lambda-2015-03-31.json
 ---
 
-# AWS Lambda operations (lambda) (part 2/3)
+# AWS Lambda operations (lambda) (part 2/4)
 
 ## Signature / Usage
 
@@ -71,11 +71,11 @@ Response (`FunctionConfiguration`):
 | `ConfigSha256` | string | body |  | The SHA256 hash of the function configuration. |
 | `DurableConfig` | [DurableConfig](shapes-1.md#durableconfig) | body |  | The function's durable execution configuration settings, if the function is configured for durability. |
 | `RuntimeConfig` | [FunctionRuntimeConfig](shapes-1.md#functionruntimeconfig) | body |  | The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses. |
-| `AcceleratorConfig` | [AcceleratorConfig](shapes-1.md#acceleratorconfig) | body |  | The accelerator resource settings for a Lambda execution environment. |
+| `AcceleratorConfig` | [AcceleratorConfig](shapes-1.md#acceleratorconfig) | body |  | The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (`CapacityProviderConfig`) for Lambda Managed Instances. |
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `GetFunctionConfiguration`, lines 12639-12677 of the model file, verbatim): To get a Lambda function's event source mapping
+Example from the model (`smithy.api#examples` of `GetFunctionConfiguration`, lines 13497-13535 of the model file, verbatim): To get a Lambda function's event source mapping
 
 ```json
           {
@@ -147,7 +147,7 @@ Response (`FunctionEventInvokeConfig`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `GetFunctionEventInvokeConfig`, lines 12869-12888 of the model file, verbatim): To get an asynchronous invocation configuration
+Example from the model (`smithy.api#examples` of `GetFunctionEventInvokeConfig`, lines 13727-13746 of the model file, verbatim): To get an asynchronous invocation configuration
 
 ```json
           {
@@ -264,7 +264,7 @@ Request (`GetLayerVersionRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `LayerName` | string | uri | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. |
+| `LayerName` | string | uri | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length. |
 | `VersionNumber` | long | uri | yes |  | The version number. |
 
 Response (`GetLayerVersionResponse`):
@@ -283,7 +283,7 @@ Response (`GetLayerVersionResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `GetLayerVersion`, lines 13415-13439 of the model file, verbatim): To get information about a Lambda layer version
+Example from the model (`smithy.api#examples` of `GetLayerVersion`, lines 14516-14540 of the model file, verbatim): To get information about a Lambda layer version
 
 ```json
           {
@@ -344,7 +344,7 @@ Response (`GetLayerVersionResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `GetLayerVersionByArn`, lines 13487-13508 of the model file, verbatim): To get information about a Lambda layer version
+Example from the model (`smithy.api#examples` of `GetLayerVersionByArn`, lines 14588-14609 of the model file, verbatim): To get information about a Lambda layer version
 
 ```json
           {
@@ -384,7 +384,7 @@ Request (`GetLayerVersionPolicyRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `LayerName` | string | uri | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. |
+| `LayerName` | string | uri | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length. |
 | `VersionNumber` | long | uri | yes |  | The version number. |
 
 Response (`GetLayerVersionPolicyResponse`):
@@ -421,7 +421,7 @@ Response (`GetPolicyResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `GetPolicy`, lines 13810-13821 of the model file, verbatim): To retrieve a Lambda function policy
+Example from the model (`smithy.api#examples` of `GetPolicy`, lines 14911-14922 of the model file, verbatim): To retrieve a Lambda function policy
 
 ```json
           {
@@ -467,27 +467,7 @@ Response (`GetProvisionedConcurrencyConfigResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ProvisionedConcurrencyConfigNotFoundException`](shapes-2.md#provisionedconcurrencyconfignotfoundexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `GetProvisionedConcurrencyConfig`, lines 13933-13947 of the model file, verbatim): To get a provisioned concurrency configuration
-
-```json
-          {
-            "documentation": "The following example returns details for the provisioned concurrency configuration for the BLUE alias of the specified function.",
-            "input": {
-              "FunctionName": "my-function",
-              "Qualifier": "BLUE"
-            },
-            "output": {
-              "AllocatedProvisionedConcurrentExecutions": 100,
-              "AvailableProvisionedConcurrentExecutions": 100,
-              "LastModified": "2019-12-31T20:28:49+0000",
-              "RequestedProvisionedConcurrentExecutions": 100,
-              "Status": "READY"
-            },
-            "title": "To get a provisioned concurrency configuration"
-          },
-```
-
-Example from the model (`smithy.api#examples` of `GetProvisionedConcurrencyConfig`, lines 13948-13962 of the model file, verbatim): To view a provisioned concurrency configuration
+Example from the model (`smithy.api#examples` of `GetProvisionedConcurrencyConfig`, lines 15034-15048 of the model file, verbatim): To view a provisioned concurrency configuration
 
 ```json
           {
@@ -504,6 +484,26 @@ Example from the model (`smithy.api#examples` of `GetProvisionedConcurrencyConfi
               "Status": "READY"
             },
             "title": "To view a provisioned concurrency configuration"
+          },
+```
+
+Example from the model (`smithy.api#examples` of `GetProvisionedConcurrencyConfig`, lines 15049-15063 of the model file, verbatim): To get a provisioned concurrency configuration
+
+```json
+          {
+            "documentation": "The following example returns details for the provisioned concurrency configuration for the BLUE alias of the specified function.",
+            "input": {
+              "FunctionName": "my-function",
+              "Qualifier": "BLUE"
+            },
+            "output": {
+              "AllocatedProvisionedConcurrentExecutions": 100,
+              "AvailableProvisionedConcurrentExecutions": 100,
+              "LastModified": "2019-12-31T20:28:49+0000",
+              "RequestedProvisionedConcurrentExecutions": 100,
+              "Status": "READY"
+            },
+            "title": "To get a provisioned concurrency configuration"
           }
 ```
 
@@ -591,7 +591,7 @@ Response (`InvocationResponse`):
 
 Errors: [`CodeArtifactUserDeletedException`](shapes-1.md#codeartifactuserdeletedexception), [`CodeArtifactUserFailedException`](shapes-1.md#codeartifactuserfailedexception), [`CodeArtifactUserPendingException`](shapes-1.md#codeartifactuserpendingexception), [`DurableExecutionAlreadyStartedException`](shapes-1.md#durableexecutionalreadystartedexception), [`EC2AccessDeniedException`](shapes-1.md#ec2accessdeniedexception), [`EC2ThrottledException`](shapes-1.md#ec2throttledexception), [`EC2UnexpectedException`](shapes-1.md#ec2unexpectedexception), [`EFSIOException`](shapes-1.md#efsioexception), [`EFSMountConnectivityException`](shapes-1.md#efsmountconnectivityexception), [`EFSMountFailureException`](shapes-1.md#efsmountfailureexception), [`EFSMountTimeoutException`](shapes-1.md#efsmounttimeoutexception), [`ENILimitReachedException`](shapes-1.md#enilimitreachedexception), [`ENINotReadyException`](shapes-1.md#eninotreadyexception), [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`InvalidRequestContentException`](shapes-1.md#invalidrequestcontentexception), [`InvalidRuntimeException`](shapes-1.md#invalidruntimeexception), [`InvalidSecurityGroupIDException`](shapes-1.md#invalidsecuritygroupidexception), [`InvalidSubnetIDException`](shapes-1.md#invalidsubnetidexception), [`InvalidZipFileException`](shapes-1.md#invalidzipfileexception), [`KMSAccessDeniedException`](shapes-2.md#kmsaccessdeniedexception), [`KMSDisabledException`](shapes-2.md#kmsdisabledexception), [`KMSInvalidStateException`](shapes-2.md#kmsinvalidstateexception), [`KMSNotFoundException`](shapes-2.md#kmsnotfoundexception), [`ModeNotSupportedException`](shapes-2.md#modenotsupportedexception), [`NoPublishedVersionException`](shapes-2.md#nopublishedversionexception), [`RecursiveInvocationException`](shapes-2.md#recursiveinvocationexception), [`RequestTooLargeException`](shapes-2.md#requesttoolargeexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ResourceNotReadyException`](shapes-2.md#resourcenotreadyexception), [`RuntimeAliasDeletedException`](shapes-2.md#runtimealiasdeletedexception), [`RuntimeVersionDeletedException`](shapes-2.md#runtimeversiondeletedexception), [`S3FilesMountConnectivityException`](shapes-2.md#s3filesmountconnectivityexception), [`S3FilesMountFailureException`](shapes-2.md#s3filesmountfailureexception), [`S3FilesMountTimeoutException`](shapes-2.md#s3filesmounttimeoutexception), [`SerializedRequestEntityTooLargeException`](shapes-2.md#serializedrequestentitytoolargeexception), [`ServiceException`](shapes-2.md#serviceexception), [`ServiceQuotaExceededException`](shapes-2.md#servicequotaexceededexception), [`SnapStartException`](shapes-2.md#snapstartexception), [`SnapStartNotReadyException`](shapes-2.md#snapstartnotreadyexception), [`SnapStartRegenerationFailureException`](shapes-2.md#snapstartregenerationfailureexception), [`SnapStartTimeoutException`](shapes-2.md#snapstarttimeoutexception), [`SubnetIPAddressLimitReachedException`](shapes-2.md#subnetipaddresslimitreachedexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception), [`UnsupportedMediaTypeException`](shapes-2.md#unsupportedmediatypeexception)
 
-Example from the model (`smithy.api#examples` of `Invoke`, lines 15157-15171 of the model file, verbatim): To invoke a Lambda function
+Example from the model (`smithy.api#examples` of `Invoke`, lines 16258-16272 of the model file, verbatim): To invoke a Lambda function
 
 ```json
           {
@@ -611,7 +611,7 @@ Example from the model (`smithy.api#examples` of `Invoke`, lines 15157-15171 of 
           },
 ```
 
-Example from the model (`smithy.api#examples` of `Invoke`, lines 15172-15185 of the model file, verbatim): To invoke a Lambda function asynchronously
+Example from the model (`smithy.api#examples` of `Invoke`, lines 16273-16286 of the model file, verbatim): To invoke a Lambda function asynchronously
 
 ```json
           {
@@ -635,7 +635,7 @@ Example from the model (`smithy.api#examples` of `Invoke`, lines 15172-15185 of 
 - Deprecated
 - Note:<br>For asynchronous function invocation, use Invoke.<br>Invokes a function asynchronously.<br>Note:<br>The payload limit is 256KB. For larger payloads, for up to 1MB, use Invoke.<br>Note:<br>If you do use the InvokeAsync action, note that it doesn't support the use of X-Ray active tracing. Trace ID is not propagated to the function, even if X-Ray active tracing is turned on.
 - HTTP: `POST /2014-11-13/functions/{FunctionName}/invoke-async` (success 202)
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `invoke_async` (client `lambda`)
 - IAM actions: `lambda:InvokeAsync`
 
@@ -654,7 +654,7 @@ Response (`InvokeAsyncResponse`):
 
 Errors: [`EC2AccessDeniedException`](shapes-1.md#ec2accessdeniedexception), [`EC2ThrottledException`](shapes-1.md#ec2throttledexception), [`EC2UnexpectedException`](shapes-1.md#ec2unexpectedexception), [`EFSIOException`](shapes-1.md#efsioexception), [`EFSMountConnectivityException`](shapes-1.md#efsmountconnectivityexception), [`EFSMountFailureException`](shapes-1.md#efsmountfailureexception), [`EFSMountTimeoutException`](shapes-1.md#efsmounttimeoutexception), [`ENILimitReachedException`](shapes-1.md#enilimitreachedexception), [`InvalidRequestContentException`](shapes-1.md#invalidrequestcontentexception), [`InvalidRuntimeException`](shapes-1.md#invalidruntimeexception), [`InvalidSecurityGroupIDException`](shapes-1.md#invalidsecuritygroupidexception), [`InvalidSubnetIDException`](shapes-1.md#invalidsubnetidexception), [`KMSAccessDeniedException`](shapes-2.md#kmsaccessdeniedexception), [`KMSDisabledException`](shapes-2.md#kmsdisabledexception), [`KMSInvalidStateException`](shapes-2.md#kmsinvalidstateexception), [`KMSNotFoundException`](shapes-2.md#kmsnotfoundexception), [`ModeNotSupportedException`](shapes-2.md#modenotsupportedexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`S3FilesMountConnectivityException`](shapes-2.md#s3filesmountconnectivityexception), [`S3FilesMountFailureException`](shapes-2.md#s3filesmountfailureexception), [`S3FilesMountTimeoutException`](shapes-2.md#s3filesmounttimeoutexception), [`ServiceException`](shapes-2.md#serviceexception), [`ServiceQuotaExceededException`](shapes-2.md#servicequotaexceededexception), [`SnapStartException`](shapes-2.md#snapstartexception), [`SnapStartNotReadyException`](shapes-2.md#snapstartnotreadyexception), [`SnapStartRegenerationFailureException`](shapes-2.md#snapstartregenerationfailureexception), [`SnapStartTimeoutException`](shapes-2.md#snapstarttimeoutexception), [`SubnetIPAddressLimitReachedException`](shapes-2.md#subnetipaddresslimitreachedexception)
 
-Example from the model (`smithy.api#examples` of `InvokeAsync`, lines 15322-15332 of the model file, verbatim): To invoke a Lambda function asynchronously
+Example from the model (`smithy.api#examples` of `InvokeAsync`, lines 16423-16433 of the model file, verbatim): To invoke a Lambda function asynchronously
 
 ```json
           {
@@ -674,7 +674,7 @@ Example from the model (`smithy.api#examples` of `InvokeAsync`, lines 15322-1533
 
 - Configure your Lambda Event Functions to stream response payloads back to clients. For more information, see [Configuring a Lambda function to stream responses](https://docs.aws.amazon.com/lambda/latest/dg/configuration-response-streaming.html).<br>This operation requires permission for the [lambda:InvokeFunction](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_awslambda.html) action. For details on how to set up permissions for cross-account invocations, see [Granting function access to other accounts](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html#permissions-resource-xaccountinvoke).
 - HTTP: `POST /2021-11-15/functions/{FunctionName}/response-streaming-invocations` (success 200)
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `invoke_with_response_stream` (client `lambda`)
 - IAM actions: `lambda:InvokeFunction`
 
@@ -729,7 +729,7 @@ Response (`ListAliasesResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `ListAliases`, lines 17220-17249 of the model file, verbatim): To list a function's aliases
+Example from the model (`smithy.api#examples` of `ListAliases`, lines 18531-18560 of the model file, verbatim): To list a function's aliases
 
 ```json
           {
@@ -878,7 +878,7 @@ Response (`ListEventSourceMappingsResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `ListEventSourceMappings`, lines 17767-17786 of the model file, verbatim): To list the event source mappings for a function
+Example from the model (`smithy.api#examples` of `ListEventSourceMappings`, lines 19242-19261 of the model file, verbatim): To list the event source mappings for a function
 
 ```json
           {
@@ -930,7 +930,7 @@ Response (`ListFunctionEventInvokeConfigsResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `ListFunctionEventInvokeConfigs`, lines 17916-17938 of the model file, verbatim): To view a list of asynchronous invocation configurations
+Example from the model (`smithy.api#examples` of `ListFunctionEventInvokeConfigs`, lines 19391-19413 of the model file, verbatim): To view a list of asynchronous invocation configurations
 
 ```json
           {
@@ -1041,7 +1041,7 @@ Response (`ListFunctionsResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `ListFunctions`, lines 18305-18358 of the model file, verbatim): To get a list of Lambda functions
+Example from the model (`smithy.api#examples` of `ListFunctions`, lines 19780-19833 of the model file, verbatim): To get a list of Lambda functions
 
 ```json
           {
@@ -1143,7 +1143,7 @@ Request (`ListLayerVersionsRequest`):
 |---|---|---|---|---|---|
 | `CompatibleArchitecture` | [Architecture](shapes-1.md#architecture) | query `CompatibleArchitecture` | no |  | The compatible [instruction set architecture](https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html). |
 | `CompatibleRuntime` | [Runtime](shapes-2.md#runtime) | query `CompatibleRuntime` | no |  | A runtime identifier.<br>The following list includes deprecated runtimes. For more information, see [Runtime use after deprecation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels).<br>For a list of all currently supported runtimes, see [Supported runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported). |
-| `LayerName` | string | uri | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. |
+| `LayerName` | string | uri | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length. |
 | `Marker` | string | query `Marker` | no |  | A pagination token returned by a previous call. |
 | `MaxItems` | integer | query `MaxItems` | no | range 1..50 | The maximum number of versions to return. |
 
@@ -1156,7 +1156,7 @@ Response (`ListLayerVersionsResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `ListLayerVersions`, lines 18615-18643 of the model file, verbatim): To list versions of a layer
+Example from the model (`smithy.api#examples` of `ListLayerVersions`, lines 20090-20118 of the model file, verbatim): To list versions of a layer
 
 ```json
           {
@@ -1208,6 +1208,7 @@ Request (`ListLayersRequest`):
 | `CompatibleRuntime` | [Runtime](shapes-2.md#runtime) | query `CompatibleRuntime` | no |  | A runtime identifier.<br>The following list includes deprecated runtimes. For more information, see [Runtime use after deprecation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels).<br>For a list of all currently supported runtimes, see [Supported runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported). |
 | `Marker` | string | query `Marker` | no |  | A pagination token returned by a previous call. |
 | `MaxItems` | integer | query `MaxItems` | no | range 1..50 | The maximum number of layers to return. |
+| `States` | list<[LayerStateFilter](shapes-2.md#layerstatefilter)> | query `States` | no | length 1..5 | Filters the list by layer state. Use `None` to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource. |
 
 Response (`ListLayersResponse`):
 
@@ -1218,7 +1219,7 @@ Response (`ListLayersResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `ListLayers`, lines 18776-18800 of the model file, verbatim): To list the layers that are compatible with your function's runtime
+Example from the model (`smithy.api#examples` of `ListLayers`, lines 20251-20275 of the model file, verbatim): To list the layers that are compatible with your function's runtime
 
 ```json
           {
@@ -1275,7 +1276,7 @@ Response (`ListProvisionedConcurrencyConfigsResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `ListProvisionedConcurrencyConfigs`, lines 18930-18956 of the model file, verbatim): To get a list of provisioned concurrency configurations
+Example from the model (`smithy.api#examples` of `ListProvisionedConcurrencyConfigs`, lines 20415-20441 of the model file, verbatim): To get a list of provisioned concurrency configurations
 
 ```json
           {
@@ -1309,7 +1310,7 @@ Example from the model (`smithy.api#examples` of `ListProvisionedConcurrencyConf
 
 ### `ListTags`
 
-- Returns a function, event source mapping, or code signing configuration's [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html). You can also view function tags with GetFunction.
+- Returns the [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) of a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer. You can also view function tags with GetFunction.
 - HTTP: `GET /2017-03-31/tags/{Resource}` (success 200)
 - CLI: `aws lambda list-tags`
 - boto3: `list_tags` (client `lambda`)
@@ -1320,17 +1321,17 @@ Request (`ListTagsRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `Resource` | string | uri | yes | length 1..10000; pattern `^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:(function:[a-zA-Z0-9-_]+(:(\$LATEST\|[a-zA-Z0-9-_]+))?\|code-signing-config:csc-[a-z0-9]{17}\|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\|(capacity-provider\|network-connector):[a-zA-Z0-9-_]{1,64})$` | The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to function aliases or versions. |
+| `Resource` | string | uri | yes | length 1..10000; pattern `^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:(function:[a-zA-Z0-9-_]+(:(\$LATEST\|[a-zA-Z0-9-_]+))?\|layer:([a-zA-Z0-9-_]+)\|code-signing-config:csc-[a-z0-9]{17}\|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\|(capacity-provider\|network-connector):[a-zA-Z0-9-_]{1,64})$` | The resource's Amazon Resource Name (ARN). Note: Lambda does not support tags on versions or aliases, for example function versions or function aliases. |
 
 Response (`ListTagsResponse`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
-| `Tags` | map<string, string> | body |  | The function's tags. |
+| `Tags` | map<string, string> | body |  | The resource's tags. |
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `ListTags`, lines 19082-19094 of the model file, verbatim): To retrieve the list of tags for a Lambda function
+Example from the model (`smithy.api#examples` of `ListTags`, lines 20567-20579 of the model file, verbatim): To retrieve the list of tags for a Lambda function
 
 ```json
           {
@@ -1375,7 +1376,7 @@ Response (`ListVersionsByFunctionResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `ListVersionsByFunction`, lines 19183-19251 of the model file, verbatim): To list versions of a function
+Example from the model (`smithy.api#examples` of `ListVersionsByFunction`, lines 20668-20736 of the model file, verbatim): To list versions of a function
 
 ```json
           {
@@ -1451,17 +1452,17 @@ Example from the model (`smithy.api#examples` of `ListVersionsByFunction`, lines
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lambda/service/2015-03-31/lambda-2015-03-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the operation `InvokeAsync` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message).
 - Mentions deprecation: output members of the operation `GetFunctionConfiguration`: the model description of `Runtime` says "The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see Runtime use after deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: output members of the operation `GetLayerVersion`: the model description of `CompatibleRuntimes` says "The following list includes deprecated runtimes. For more information, see Runtime use after deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: output members of the operation `GetLayerVersionByArn`: the model description of `CompatibleRuntimes` says "The following list includes deprecated runtimes. For more information, see Runtime use after deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: input members of the operation `ListLayerVersions`: the model description of `CompatibleRuntime` says "The following list includes deprecated runtimes. For more information, see Runtime use after deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: input members of the operation `ListLayers`: the model description of `CompatibleRuntime` says "The following list includes deprecated runtimes. For more information, see Runtime use after deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/lambda/2015-03-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/lambda/2015-03-31/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/lambda/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/lambda/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

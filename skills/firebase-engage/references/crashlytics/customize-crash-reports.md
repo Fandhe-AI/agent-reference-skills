@@ -54,7 +54,7 @@ async function submitPaymentForm() {
 - `@firebase/crashlytics` 0.2.1 also exports `log()` and an experimental `breadcrumbs()` feature, although this page does not list them for web.
 - `api.processTransaction()` and `showFallbackBanner()` are your own functions, as in the official example.
 - Do not put personally identifiable information into keys, logs, or messages.
-- Web details, including sampling and disabling collection: [official guide](https://firebase.google.com/docs/crashlytics/web/customize-crash-reports).
+- Web details, including sampling and disabling collection: [Customize crash reports for web](./web-customize-crash-reports.md).
 - Source: https://firebase.google.com/docs/crashlytics/customize-crash-reports (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

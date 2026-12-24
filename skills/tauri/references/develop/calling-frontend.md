@@ -220,6 +220,17 @@ app.once("ready", |event| {
 });
 ```
 
+Events emitted from Rust with the [`Emitter`](https://docs.rs/tauri/2/tauri/trait.Emitter.html) functions are delivered to Rust listeners as well, so you can also use events to communicate between different parts of your Rust code (`tauri::Emitter` and `tauri::Listener` must be in scope):
+
+```rust
+app.listen("job-finished", |event| {
+  println!("job finished with {}", event.payload());
+});
+
+// somewhere else in your Rust code, e.g. a background task
+app.emit("job-finished", 42).unwrap();
+```
+
 ### Channels
 
 Channels are fast and deliver ordered data; used internally for download progress, child process output and WebSocket messages. The event system evaluates JavaScript under the hood, so it is not suitable for large data.
@@ -309,6 +320,7 @@ tauri::Builder::default()
 - Upstream snippet accesses `event.data` / `event.id` fields; `tauri::Event` exposes `payload()` / `id()` methods (docs.rs tauri 2.12.4).
 - Upstream decodes the `Serialize`-only `DownloadStarted` with `serde_json::from_str`; a separate `Deserialize` type (`DownloadStartedPayload`) is used here.
 - Source: https://github.com/tauri-apps/tauri-docs/blob/e79774ee328580b1e273b61879334de6f15c101c/src/content/docs/develop/_sections/frontend-listen.mdx — tauri-apps/tauri-docs@e79774e (fetched 2026-12-10)
+- Source: https://github.com/tauri-apps/tauri-docs/blob/6856fac941d56366b3f6dc72436674b9427b05fb/src/content/docs/develop/_sections/frontend-listen.mdx — tauri-apps/tauri-docs@6856fac (fetched 2026-12-23); the Rust-to-Rust event example only
 
 ## Related
 

@@ -97,7 +97,7 @@ Restarting immediately after installing is not required; you can wait for a manu
 
 To notify the frontend of download progress, the official page suggests a command with a channel (`tauri::ipc::Channel<DownloadEvent>`; `fetch_update` stores the `Update` in managed state `PendingUpdate(Mutex<Option<Update>>)` and `install_update` calls `download_and_install`, sending `Started { content_length }`, `Progress { chunk_length }`, `Finished` events). See the official page for the full command listing.
 
-Custom timeout, proxy and request headers:
+When checking for updates it is possible to define a custom request timeout, a proxy and request headers. The proxy and headers are also used to download the update, but the timeout only applies to the update check:
 
 ```js
 import { check } from '@tauri-apps/plugin-updater';
@@ -122,6 +122,8 @@ let update = app
   .check()
   .await?;
 ```
+
+The download has no timeout by default. To set one, pass `timeout` to `download` or `downloadAndInstall` in JavaScript, or set the `timeout` field of the `Update` in Rust. It covers the whole download, so allow enough time for large updates on slow connections.
 
 ### Setup
 
@@ -426,6 +428,9 @@ Windows `installMode` (optional):
 - updater-v2.14.1: dependency updates only (`base64` 0.23, `zip` 9). On Windows the `Error::Extract` variant now wraps `zip` 9's `ZipError`.
 - Source: https://github.com/tauri-apps/plugins-workspace/blob/updater-v2.14.1/plugins/updater/CHANGELOG.md (fetched 2026-11-14)
 - Note (tauri-docs@e79774e): for `tauri build`, `TAURI_SIGNING_PRIVATE_KEY` accepts either the private key content as a string or a file path to the key; when using `tauri signer sign` directly you can also specify the path via `TAURI_SIGNING_PRIVATE_KEY_PATH`. Source: https://v2.tauri.app/plugin/updater/ (fetched 2026-12-10)
+- In updater-v2.14.1 the rustdoc of `UpdaterBuilder::timeout` says it applies to the "update check and download requests", but the `Update` returned by `check()` is created with `timeout: None` (`src/updater.rs`), so the builder timeout does not carry over to the download.
+- Source: https://github.com/tauri-apps/plugins-workspace/blob/updater-v2.14.1/plugins/updater/src/updater.rs (fetched 2026-12-23)
+- Source: https://github.com/tauri-apps/tauri-docs/blob/6856fac941d56366b3f6dc72436674b9427b05fb/src/content/docs/plugin/updater.mdx — tauri-apps/tauri-docs@6856fac (fetched 2026-12-23); the timeout description only
 
 ## Related
 

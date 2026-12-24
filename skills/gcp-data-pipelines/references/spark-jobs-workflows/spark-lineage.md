@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/managed-spark/docs/guides/spark-lineage
 
 # Spark data lineage
 
-Enable data lineage (a Knowledge Catalog feature) for Managed Service for Apache Spark jobs at the project or cluster level. Jobs capture lineage events and publish them to the Data Lineage API through OpenLineage and the OpenLineage Spark plugin. Lineage is available for all jobs except SparkR and Spark streaming jobs, supports BigQuery and Cloud Storage data sources, and is included with image versions `2.0.74`+, `2.1.22`+, `2.2.50`+, `2.3.1`+ and `3.0`.
+Enable data lineage (a Knowledge Catalog feature) for Managed Service for Apache Spark jobs at the project or cluster level. Jobs capture lineage events and publish them to the Data Lineage API through OpenLineage and the OpenLineage Spark plugin. Lineage is available for all jobs except SparkR and Spark streaming jobs, supports BigQuery, Cloud Storage and Lakehouse runtime catalog Apache Iceberg REST catalog tables, and is included with image versions `2.0.74`+, `2.1.22`+, `2.2.50`+, `2.3.1`+ and `3.0`.
 
 ## Signature / Usage
 
@@ -101,7 +101,13 @@ word_count.write.format('bigquery') \
 - Corrected from the official docs: the PySpark example has `` bucket = 'gs://BUCKET` `` (the string is opened with `'` and closed with a backtick).
 - Browsing lineage graphs and the Data Lineage API are covered by the `gcp-knowledge-catalog` skill; enabling lineage from Spark stays here.
 - Formerly called Dataproc; the gcloud group stays `dataproc`, the property prefix stays `dataproc:`.
-- Source: https://docs.cloud.google.com/managed-spark/docs/guides/spark-lineage (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/managed-spark/docs/guides/spark-lineage (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+
+### OpenLineage versions
+
+- Cluster images `2.2.93` and `2.3.42` update OpenLineage from `1.49.1` to `1.49.2`.
+- Serverless runtimes `1.2.93` and `2.2.93` move from OpenLineage `1.10.3` to `1.49.2` with breaking transport changes; see [serverless-overview.md](../spark-serverless/serverless-overview.md#runtime-versions).
+- Source: https://docs.cloud.google.com/managed-spark/docs/release-notes (retrieved 2026-12-24; December 10 and 16, 2026 entries)
 
 ## Related
 

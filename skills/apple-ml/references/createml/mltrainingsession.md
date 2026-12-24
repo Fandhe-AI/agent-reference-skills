@@ -8,7 +8,6 @@ A generic final class representing the current state of an asynchronous model tr
 // Create a session
 let session = try MLImageClassifier.makeTrainingSession(
     trainingData: .labeledDirectories(at: url),
-    parameters: .init(),
     sessionParameters: MLTrainingSessionParameters(
         sessionDirectory: sessDir,
         reportInterval: 5,
@@ -45,6 +44,7 @@ let restored = try MLImageClassifier.restoreTrainingSession(
 - macOS 11.0+, iOS 15.0+, iPadOS 15.0+, Mac Catalyst 15.0+, tvOS 16.0+, visionOS 1.0+
 - `removeCheckpoints(_:)` takes a closure predicate to selectively prune saved checkpoints
 - `reuseExtractedFeatures(from:)` avoids redundant feature extraction when retraining with same data
+- Source: https://developer.apple.com/documentation/createml/mltrainingsession (retrieved 2026-12-24)
 
 ## Related
 

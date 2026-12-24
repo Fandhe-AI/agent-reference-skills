@@ -73,6 +73,7 @@ storage = "sqlite"
 | `images.<name>.build_context` | `string` optional | Build context relative to the Wrangler config file. Defaults to the directory of `dockerfile`. Only valid with `dockerfile`. Equivalent to `image_build_context` in the `default` policy. |
 | `images.<name>.build_vars` | `Record<string, string>` optional | Build-time variables; equivalent to `image_vars`. Only valid with `dockerfile`. |
 | `images.<name>.image` | `string` conditional | A digest-pinned image reference in the Cloudflare Registry. |
+| `images.<name>.jurisdictions` | `string[]` optional | Experimental, wrangler 4.176.0 or later: one or more of `"eu"`, `"fedramp"`, `"retail"`, `"us"` (release note only; see Notes). |
 | `class_name` | `string` conditional | Durable Object class name. Omit when linked by `name` from `exports.<Class>.container`. |
 | `name` | `string` conditional | Container application name. Defaults to Worker name plus class name. Required when `class_name` is omitted. |
 | `observability` | `object` optional | Set `observability.enabled` or `observability.logs.enabled` to enable/disable application-wide logs. `target_instance_count` / `target_instance_percentage` are not supported. If omitted, Wrangler preserves the existing setting instead of inheriting the root Worker setting. |
@@ -84,6 +85,7 @@ storage = "sqlite"
 
 - Wrangler rejects every other Container application field for this policy, including `image`, `instance_type`, `max_instances`, rollout settings, and placement constraints.
 - Configure the startup image or snapshot and instance size in `ctx.container.start()`; see the Containers scheduling-policy docs for a code example.
+- wrangler 4.176.0 (release note only): each jurisdiction has its own managed registry (`eu`: `eu.registry.cloudflare.com`; `fedramp`: `frm.registry.cloudflare.com`; `retail`: `registry.cloudflare.com`; `us`: `us.registry.cloudflare.com`). Dockerfile images are pushed to, and prepared in, each listed registry. A prebuilt `image` with `jurisdictions` must be digest-pinned, either in one of their registries or without a registry host (`<account-id>/<repository>@sha256:<digest>`), and must already be in every jurisdiction's registry. Listing a jurisdiction twice is an error; the FedRAMP High compliance region does not support `jurisdictions`. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.176.0
 
 ## Related
 

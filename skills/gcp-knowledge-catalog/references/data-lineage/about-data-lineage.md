@@ -109,14 +109,20 @@ Cloud Data Fusion (lineage tracking can't be restricted to only Data Fusion once
 - Disabling the Dataplex API doesn't disable the Data Lineage API or stop its charges.
 - For historical reasons the client libraries and API packages use the `datacatalog` name in identifiers (for example `google-cloud-datacatalog-lineage` in Python), but data lineage is independent of the Data Catalog service.
 - Custom sources: lineage graphs are created only if the `fullyQualifiedName` matches existing Knowledge Catalog entries, so create a custom entry first.
+- `searchLineageStreaming` for multi-region lineage search is generally available (release note of December 11, 2026). It is called with `POST .../projects/PROJECT_ID/locations/LOCATION_ID:searchLineageStreaming` (the `parent` is used for billing quota and rate limits; list the regions to scan in `locations`, `limits.maxDepth` 1 to 100) and needs `roles/datalineage.viewer` on the projects where the links and processes are stored. Check the response's `unreachable` field before treating a graph as complete.
+- The data lineage remote MCP server is generally available (see [lineage-mcp-server.md](./lineage-mcp-server.md)).
 - The BigQuery tables themselves are in `gcp-bigquery`; Knowledge Catalog records their lineage.
 - The source also shows Console-only steps and links to per-service integration guides, which are omitted.
 - Source: https://docs.cloud.google.com/knowledge-catalog/docs/about-data-lineage (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Checked on 2026-12-24: the streaming API note only (from the next `Source:` URL).
+- Source: https://docs.cloud.google.com/knowledge-catalog/docs/search-lineage-streaming-api (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/feeds/dataplex-release-notes.xml (December 11 and 17, 2026 entry; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
 - [track-lineage-quickstart.md](./track-lineage-quickstart.md)
 - [use-lineage.md](./use-lineage.md)
+- [lineage-mcp-server.md](./lineage-mcp-server.md)
 - [lineage-views.md](./lineage-views.md)
 - [open-lineage.md](./open-lineage.md)
 - [control-lineage-ingestion.md](./control-lineage-ingestion.md)

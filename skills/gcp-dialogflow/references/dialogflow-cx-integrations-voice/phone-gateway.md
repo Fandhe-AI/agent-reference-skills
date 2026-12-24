@@ -29,14 +29,14 @@ If you have configured a webhook, the integration populates `WebhookRequest.payl
 
 ## Notes
 
-- Limitations: works only with agents created in the `global` region (for a local telephone number hosted in a specific region, contact your Google account team); support is limited to US phone numbers; quotas and limits apply, and a busy signal or dropped call might mean you exceeded your quota; partial response is supported for all routes except the Default welcome intent route on the Default start flow's start page; the integration uses the `phone_call` speech model even if other speech models are specified in the console or in the conversation profile, unless you enable the **Override request-level speech model** setting.
+- Limitations: works only with agents created in the `global` region or in US regions (`us`, `us-central1`, `us-east1` or `us-west1`) (for a local telephone number hosted in a specific region, contact your Google account team); support is limited to US phone numbers; quotas and limits apply, and a busy signal or dropped call might mean you exceeded your quota; partial response is supported for all routes except the Default welcome intent route on the Default start flow's start page; for `en-US` and `es-US` calls the integration uses the `phone_call` speech model by default when the conversation profile doesn't specify `stt_config.model`; to use another model, update `ConversationProfile.stt_config.model` or select a model in the console with **Override request-level speech model** enabled (precedence: [speech-models.md](./speech-models.md)).
 - Supported languages: all languages that provide both STT and TTS.
 - Prerecorded audio (fulfillment option): single channel (mono), μ-law encoded, 8kHz, hosted on Cloud Storage.
 - Play prerecorded audio and transfer a call by using the corresponding fulfillment options.
 - Delete a number with the **Delete** icon of the phone number. You can delete agents by deleting your Google Cloud project; to keep the project, delete all phone numbers associated with your phone gateway agent before deleting the agent. Try deletions in a disposable project first.
 - The source links the call companion page for more information.
 - Deprecated: the Dialogflow CX console "will be deprecated on **October 31, 2025** . After that date all users will be automatically routed to the [Conversational Agents console](https://conversational-agents.cloud.google.com/projects)." (https://docs.cloud.google.com/dialogflow/docs/release-notes, retrieved 2026-11-28)
-- Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/integration/phone-gateway (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/integration/phone-gateway (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

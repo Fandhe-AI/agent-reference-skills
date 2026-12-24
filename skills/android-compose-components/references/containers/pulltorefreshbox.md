@@ -27,7 +27,7 @@ PullToRefreshBox(
     onRefresh = onRefresh
 ) {
     LazyColumn(Modifier.fillMaxSize()) {
-        items(items) { ListItem(headlineContent = { Text(it) }) }
+        items(items) { ListItem { Text(it) } }
     }
 }
 ```
@@ -50,6 +50,7 @@ PullToRefreshBox(
 
 - Custom indicators can read `state.distanceFraction` and combine it with `Crossfade` or other animations for feedback during the pull.
 - Package: `androidx.compose.material3.pulltorefresh`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (ListItem.kt, retrieved 2026-12-24)
 
 ## Related
 

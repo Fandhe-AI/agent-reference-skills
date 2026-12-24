@@ -40,7 +40,7 @@ curl -X GET https://api.cursor.com/settings/repo-blocklists/repos \
 
 ### Upsert repository blocklists
 
-> **Warning**: this changes which files Grok Build can read for the listed repositories across your team. The patterns below are examples only.
+> **Warning**: this changes which files Grok Build can read for the listed repositories across your team. It replaces the whole pattern list of each listed repository, so an existing pattern you leave out is no longer blocked. Other repositories are unaffected. The patterns below are examples only.
 
 ```bash
 curl -X POST https://api.cursor.com/settings/repo-blocklists/repos/upsert \

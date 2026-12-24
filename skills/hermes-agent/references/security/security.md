@@ -1,18 +1,19 @@
 # Security
 
-Hermes Agent implements a defense-in-depth architecture across five distinct security boundaries, covering everything from user authorization through container isolation to prompt injection prevention.
+Hermes Agent implements a defense-in-depth architecture in eight layers, from user authorization through container isolation to prompt injection prevention.
 
-## 7-Layer Defense Model
+## 8-Layer Defense Model
 
 | Layer | Boundary | Purpose |
 |-------|----------|---------|
 | 1 | **User Authorization** | Controls who can interact via allowlists and DM pairing |
 | 2 | **Dangerous Command Approval** | Human-in-the-loop gate for destructive operations |
-| 3 | **Container Isolation** | Docker/Modal (and the Singularity plugin) sandboxing with hardened settings |
-| 4 | **MCP Credential Filtering** | Environment variable isolation for MCP subprocesses |
-| 5 | **Context File Scanning** | Prompt injection detection in project files |
-| 6 | **Cross-Session Isolation** | Session data separation and path traversal hardening |
-| 7 | **Input Sanitization** | Terminal tool working directory validation |
+| 3 | **File Write Safety** | Denylist and optional write sandbox for `write_file` / `patch` |
+| 4 | **Container Isolation** | Docker/Modal (and the Singularity plugin) sandboxing with hardened settings |
+| 5 | **MCP Credential Filtering** | Environment variable isolation for MCP subprocesses |
+| 6 | **Context File Scanning** | Prompt injection detection in project files |
+| 7 | **Cross-Session Isolation** | Session data separation and path traversal hardening |
+| 8 | **Input Sanitization** | Terminal tool working directory validation |
 
 ---
 
@@ -24,18 +25,22 @@ Configured via `approvals.mode` in `~/.hermes/config.yaml`:
 
 | Mode | Behavior |
 |------|----------|
-| `manual` (default) | Always prompts the user for approval on dangerous commands |
-| `smart` | Uses auxiliary LLM to assess risk; auto-approves low-risk, auto-denies dangerous, escalates uncertain |
+| `smart` (default) | Uses an auxiliary LLM to assess risk: low-risk commands are auto-approved for that command only, genuinely dangerous ones are auto-denied, uncertain cases escalate to a manual prompt |
+| `manual` | Always prompts the user for approval on dangerous commands |
 | `off` | Disables all approval checks; equivalent to `--yolo` flag. Also lets write calls on `trust: untrusted` MCP servers run without the trust prompt; an MCP server's declared spend limit still asks |
 
 ```yaml
 approvals:
-  mode: manual    # manual | smart | off
-  timeout: 300    # seconds to wait for user response (default: 300 in v0.22.2 docs, fail-closed on timeout)
-  deny: []        # glob patterns blocked unconditionally, before --yolo / mode: off
-  discord_prompt_timeout: 300   # seconds Discord interactive buttons stay clickable; minimum 30
-  approvers: ["*"]              # who may answer a pending approval from a messaging chat
+  mode: smart                     # smart | manual | off
+  timeout: 300                    # seconds to wait for user response (default: 300)
+  cron_mode: deny                 # deny | approve — what cron jobs do when they hit a dangerous command
+  single_query_mode: deny         # deny | approve — what single-query (-q) sessions do on a dangerous command
+  unattended_mode: deny           # deny | approve — what webhook/API sessions and turns Hermes starts itself do on a dangerous command
+  mcp_reload_confirm: true        # /reload mcp asks before invalidating the MCP tool cache
+  destructive_slash_confirm: true # /clear, /new, /reset, /undo prompt before discarding state
 ```
+
+Other keys: `discord_prompt_timeout` (default `300`, minimum 30: seconds Discord's interactive buttons stay clickable), `approvers` (default `["*"]`), `approvers_only` (default `false`) and `deny`, described below.
 
 An expired prompt cannot be reopened and a timeout is not counted as a denial; send a new message to make the agent raise a fresh approval card.
 
@@ -86,7 +91,7 @@ The following patterns trigger the approval flow:
 | `DELETE FROM` (without WHERE) | SQL DELETE without WHERE clause |
 | `TRUNCATE TABLE` | SQL TRUNCATE |
 | `> /etc/` | Overwrite system config |
-| `systemctl stop/disable/mask` | Stop/disable system services |
+| `systemctl stop/restart/disable/mask` | Stop/restart/disable system services |
 | `kill -9 -1` | Kill all processes |
 | `pkill -9` | Force kill processes |
 | Fork bomb patterns | Fork bombs |
@@ -102,12 +107,23 @@ The following patterns trigger the approval flow:
 | `sed -i` / `sed --in-place` on `/etc/` | In-place edit of system config |
 | `pkill`/`killall` hermes/gateway | Self-termination prevention |
 | `gateway run` with `&`/`disown`/`nohup`/`setsid` | Starting gateway outside service manager |
+| `docker stop/kill/restart`, `docker compose down/stop/kill/restart` | Container lifecycle (also catches global flags and `docker-compose`) |
+| `docker -H`/`--host`/`--context`, `DOCKER_HOST=`/`DOCKER_CONTEXT=` | Docker daemon redirect: the command targets a different (often remote) daemon |
+| `docker context use` | Switches the default daemon for all future docker commands |
+| `podman --remote`/`-r`/`--url`/`--connection`/`--identity`, `CONTAINER_HOST=` | Podman remote daemon redirect |
 
 **Note:** When running in `docker`, `modal`, `daytona`, or `vercel_sandbox` backends (or a container plugin backend such as `singularity` or `sprites`), dangerous command checks are skipped — the container itself provides the security boundary. On Docker Desktop and OrbStack a networked container can still reach services on the host's loopback address; set `terminal.docker_network: false` to cut it off.
 
 #### `execute_code` scripts
 
 A script run by `execute_code` can call `subprocess`, `os` or `shutil` directly, bypassing the patterns above. Messaging, API and other gateway sessions therefore ask once for the whole script before it starts; a denied or unanswered script never runs. `cron_mode`, `single_query_mode` and `unattended_mode` decide the script at once; YOLO and `mode: off` skip the prompt. Local sessions (classic CLI, TUI, Desktop, ACP editor) under `manual` / `smart` get no whole-script approval for a turn the session's viewer typed while a viewer who can answer approvals is attached: only the script's `terminal()` calls ask. Whole-script approval is kept for turns nobody typed (plugin `inject_message`, delegation completions, background-process and watch-pattern notices, `/loop` ticks, heartbeats, hosted-room tasks), `delegate_task` children and `/bg` / `/btw` side tasks, and a viewer's turn with no approving viewer attached.
+
+`browser_exec` gets the same whole-script prompt: its Python runs in a Browser Harness process on the Hermes host, whichever browser it drives and whatever `terminal.backend` is set to.
+
+- The prompt also shows the workspace `agent_helpers.py` and `.env` the harness loads (secret-looking values masked). A call that would prompt but whose workspace files cannot be shown in full (too large, not a regular file, or a `.env` that sets a variable inside a multi-line value) is refused before anyone is asked.
+- Only the approved bytes of both files are loaded: a file rewritten or removed after the prompt stops the run (retry to be asked again). The harness daemon a call starts does not start on a rewritten `.env`; one removed before it starts is not read again. This covers the workspace files only, not what the approved code itself reads or runs.
+- Decisions that show nobody the script (`cron_mode`, `single_query_mode`, `unattended_mode`, YOLO, `mode: off`, an earlier "session" / "always" answer) decide `browser_exec` as they decide `execute_code`: no workspace file is read, so an unshowable one refuses nothing, and no bytes are pinned.
+- Approvals are stored under their own key: approving `execute_code` for a session does not approve `browser_exec`, and the reverse.
 
 ### Approval Flow (CLI)
 
@@ -197,12 +213,16 @@ Code-based authorization for unknown users without requiring user IDs upfront.
 **Configuration** (`~/.hermes/config.yaml`):
 
 ```yaml
-unauthorized_dm_behavior: pair  # pair | ignore
+unauthorized_dm_behavior: pair
 
-# Override per platform
 whatsapp:
   unauthorized_dm_behavior: ignore
 ```
+
+- `pair` (default for chat-style DM platforms): unauthorized DMs get a pairing code.
+- `ignore`: silently drops unauthorized DMs. Email defaults to `ignore` unless `platforms.email.unauthorized_dm_behavior: pair` is set.
+- `decline`: sends one short, polite decline instead of a pairing code, then stays silent toward that sender for 24 hours; override the text with `unauthorized_dm_decline_message`.
+- Platform sections override the global value.
 
 **Security Properties:**
 
@@ -237,18 +257,27 @@ hermes pairing clear-pending                 # Clear all pending requests
 
 ### Docker Security Hardening
 
-Every container is launched with the following security arguments (from `terminal_backends/docker.py`):
+Every container is launched with the following security arguments (defined in `terminal_backends/docker.py`):
+
+Adapted (not in the official docs): the pids limit is changed from the official `256` to the v1.0.8 source value `2048` (see Notes).
 
 ```python
-_SECURITY_ARGS = [
-    "--cap-drop", "ALL",                               # Drop ALL Linux capabilities
-    "--security-opt", "no-new-privileges",             # Block privilege escalation
-    "--pids-limit", "256",                             # Limit process count
-    "--tmpfs", "/tmp:rw,nosuid,size=512m",             # Size-limited /tmp
+_BASE_SECURITY_ARGS = [
+    "--cap-drop", "ALL",                          # Drop ALL Linux capabilities
+    "--cap-add", "DAC_OVERRIDE",                  # Root can write to bind-mounted dirs
+    "--cap-add", "CHOWN",                         # Package managers need file ownership
+    "--cap-add", "FOWNER",                        # Package managers need file ownership
+    "--security-opt", "no-new-privileges",         # Block privilege escalation
+    "--pids-limit", "2048",                        # Limit process count
+    # no-tmp: ok — configures the sandbox's own tmpfs
+    "--tmpfs", "/tmp:rw,nosuid,size=512m",         # Size-limited /tmp
     "--tmpfs", "/var/tmp:rw,noexec,nosuid,size=256m",  # No-exec /var/tmp
-    "--tmpfs", "/run:rw,noexec,nosuid,size=64m",       # No-exec /run
 ]
 ```
+
+- `SETUID` / `SETGID` are not in the base list. They are added only when the container starts as root and an init or entrypoint must drop privileges, and skipped when it already runs as a non-root `--user`.
+- The `/run` tmpfs is mounted per image: hardened `noexec` by default, `exec` only for s6-overlay images that exec from `/run`.
+- In the source, two of the listed flags are applied separately: `--pids-limit` only when the pids cgroup controller is available, and `no-new-privileges` always except with `terminal.docker_snap_compat: true` (default `false`).
 
 ### Resource Configuration
 
@@ -285,7 +314,7 @@ terminal:
 | `daytona` | Cloud sandbox | Skipped | Persistent cloud workspaces |
 | `vercel_sandbox` | Cloud microVM | Skipped | Cloud execution with snapshot persistence |
 
-For production deployments, prefer `docker`, `modal`, or `daytona` to isolate agent commands from the host.
+For production deployments, prefer `docker`, `modal`, `daytona`, or `vercel_sandbox` to isolate agent commands from the host.
 
 ---
 
@@ -343,8 +372,9 @@ Paths are relative to `~/.hermes/`; they are mounted at `/root/.hermes/` inside 
 | Sandbox | Default Filter | Passthrough Override |
 |---------|----------------|----------------------|
 | `execute_code` | Blocks vars containing `KEY`, `TOKEN`, `SECRET`, `PASSWORD`, `CREDENTIAL`, `PASSWD`, `AUTH`; allows safe-prefix vars | Passthrough bypasses both checks |
-| `terminal` (local) | Blocks Hermes infrastructure vars (provider keys, gateway tokens) | Passthrough bypasses blocklist |
+| `terminal` (local) | Blocks Hermes infrastructure vars (provider keys, gateway tokens, tool API keys) and the secrets installed plugins declare (`type: secret` settings, `requires_env` entries marked `secret` / `password`) | Passthrough bypasses blocklist |
 | `terminal` (Docker) | No host env vars by default | Passthrough + `docker_forward_env` via `-e` |
+| `terminal` (SSH) | No host env vars by default | Passthrough vars forwarded via `SendEnv`; the remote `sshd_config` needs a matching `AcceptEnv` |
 | `terminal` (Modal) | No host env/files by default | Credential files mounted; env passthrough via sync |
 | MCP | Blocks everything except safe system vars + explicitly configured `env` | Not affected — use MCP `env` config |
 
@@ -369,7 +399,17 @@ Only the following are passed from host to MCP stdio subprocesses:
 PATH, HOME, USER, LANG, LC_ALL, TERM, SHELL, TMPDIR, XDG_*
 ```
 
-All other variables (API keys, tokens, secrets) are stripped. Variables declared in the MCP server's `env` config are passed explicitly:
+All other variables (API keys, tokens, secrets) are stripped, with one addition: variables supplied by an [external secret source](./secrets.md) (Bitwarden, 1Password, a command helper) are also passed, except Hermes-managed credentials.
+
+Hermes-managed credentials are model-provider keys, tool keys Hermes uses itself, and bot, gateway and relay tokens, under every name Hermes reads such a credential by:
+
+- the numbered rotation keys (`DEEPSEEK_API_KEY_2`)
+- any variable a credential pool entry points at (`source: env:MY_KEY`)
+- any variable the agent's `config.yaml` names as a provider key: `key_env` / `api_key_env` on `model`, `custom_providers`, `providers`, `auxiliary` or fallback entries, or a credential field such as `api_key` written as `${VAR}` / `${env:VAR}`
+- any variable a remote MCP server's `headers` reference as `${VAR}` or `${env:VAR}`
+- the agent-suffixed form the active agent uses (`TELEGRAM_BOT_TOKEN_<PROFILE>`)
+
+Those are stripped wherever they are stored. If a server needs one, declare it in that server's `env` (for example `OPENAI_API_KEY: "${OPENAI_API_KEY}"`). Variables declared in the MCP server's `env` config are passed explicitly:
 
 ```yaml
 mcp_servers:
@@ -377,7 +417,7 @@ mcp_servers:
     command: "npx"
     args: ["-y", "@modelcontextprotocol/server-github"]
     env:
-      GITHUB_PERSONAL_ACCESS_TOKEN: "ghp_..."   # Only this variable is passed
+      GITHUB_PERSONAL_ACCESS_TOKEN: "ghp_..."  # Only this is passed
 ```
 
 ### Credential Redaction
@@ -425,7 +465,9 @@ All URL-capable tools validate URLs before fetching to prevent Server-Side Reque
 
 SSRF protection is always active and cannot be disabled by default. DNS failures are treated as blocked (fail-closed). Redirect chains are re-validated at each hop to prevent redirect-based bypasses.
 
-To intentionally allow internal network access (e.g., self-hosted services), set `allow_private_urls: true` in configuration. Use only in controlled environments. With it on, web tools, the browser, vision URL fetches and gateway media downloads no longer reject RFC 1918 / loopback / link-local / CGNAT destinations, but cloud-metadata endpoints (`169.254.169.254`, `metadata.google.internal`, and the like) stay blocked. The host-substring guard (lookalike Unicode domains) stays on regardless.
+To intentionally allow internal network access (e.g., self-hosted services), set `security.allow_private_urls: true` in `config.yaml` (default `false`). This is a deliberate trust boundary: use it only in controlled environments, and leave it off on public-facing gateways. With it on, web tools, the browser, vision URL fetches and gateway media downloads no longer reject RFC 1918 / loopback / link-local / CGNAT destinations, but cloud-metadata endpoints (`169.254.169.254`, `metadata.google.internal`, and the like) stay blocked. The host-substring guard (lookalike Unicode domains) stays on regardless.
+
+For a local TUN proxy in fake-ip mode (Mihomo/Clash `fake-ip`, Surge enhanced mode), which answers DNS from its own block, use the narrower `security.fake_ip_ranges` (default empty), a list of CIDR blocks the proxy owns such as `198.18.0.0/15`. Only the declared blocks are exempt; an entry that overlaps loopback, RFC 1918, link-local, CGNAT or cloud-metadata destinations (including `0.0.0.0/0` or `::/0`) is ignored with a warning.
 
 What `allow_private_urls` covers when `false`: `web_extract` is refused before any backend is called (with it `true`, hosted extract backends still fetch from their own servers and cannot reach your LAN); `vision_analyze` URL fetches, image/video downloads and gateway media downloads are refused; `browser_exec` is refused (`Blocked: URL targets a private or internal address`) on a cloud provider with `browser.auto_local_for_private_urls: false`, on a `/browser connect` (CDP) endpoint, or with a Docker/SSH/Modal terminal backend; `browser_cdp` raw CDP calls on those same backends are refused while a private page is open or when an absolute `http(s)://` URL the call fetches is private (a scheme-relative `//host` URL is checked for cloud metadata only). It opens, by design: `browser_exec` on a cloud provider with `browser.auto_local_for_private_urls: true` (the default; opens in a local Chromium sidecar on the Hermes host), `browser_exec` on local Chromium with a local terminal backend, and `terminal` (no URL guard). Cloud-metadata endpoints are refused on every row except `terminal`, sidecar and local Chromium included; the check reads URL literals the agent writes, not URLs assembled at run time, and does not watch redirects, so also block the metadata service at the network (IMDSv2 hop limit 1, a firewall rule). To keep the agent's browser off private hosts while a cloud provider is configured, set `browser.auto_local_for_private_urls: false` (matters most on hosted installs).
 
@@ -453,7 +495,7 @@ hermes security audit [options]
 | Flag | Description |
 |------|-------------|
 | `--json` | Machine-readable output |
-| `--fail-on <severity>` | Exit non-zero at or above this severity |
+| `--fail-on <level>` | Exit non-zero when any finding meets this severity: `low`, `moderate`, `high`, `critical` (default `critical`) |
 | `--skip-venv` | Skip venv scanning |
 | `--skip-plugins` | Skip plugin scanning |
 | `--skip-mcp` | Skip MCP server scanning |
@@ -471,11 +513,14 @@ Context files (`AGENTS.md`, `.cursorrules`, `SOUL.md`) are scanned for prompt in
 - Credential exfiltration via `curl`
 - Invisible Unicode characters (zero-width spaces, bidirectional overrides)
 
-Blocked files display a warning instead of their content:
+Blocked project files display a warning instead of their content:
 
 ```
 [BLOCKED: AGENTS.md contained potential prompt injection (prompt_injection). Content not loaded.]
 ```
+
+- Your own `SOUL.md` in `HERMES_HOME` is not blocked by a scanner hit: Hermes logs a warning naming the matched pattern, loads the file, and `/context` lists it as `⚠ SOUL.md … loaded — matched prompt-injection pattern(s); review the file`. If you did not write the flagged text, treat the warning as a sign that something else edited the file.
+- A `SOUL.md` owned by an agent distribution (`distribution.yaml`; copied in by `hermes profile install <git-url>` / `hermes profile update` without a scan or approval prompt) is still blocked on a scanner hit.
 
 ---
 
@@ -483,18 +528,18 @@ Blocked files display a warning instead of their content:
 
 Before `write_file` or `patch` touches disk, Hermes checks the target against a denylist and an optional sandbox. Blocked writes return an error immediately; there is no approval prompt and no override from the chat UI.
 
-- Always blocked (v1.0.0 also denies `/dev/`, `/proc/`, `/sys/` and the google-workspace skill's `google_token.json`, `google_client_secret.json`, `google_oauth_pending.json`; see Changes in v1.0.0): OS credential stores (`~/.ssh/`, `~/.aws/`, `~/.kube/`, `/etc/sudoers`, `~/.netrc`), Hermes secret stores under `HERMES_HOME` (`.env`, `.anthropic_oauth.json`, `vault/`, `browser-profile/`, `mcp-tokens/`, `pairing/`, Bitwarden and 1Password caches (`bws_cache.json`, `bws_cache.enc.json`, `op_cache.json`), the Photon sidecar token `photon-sidecar.json`), and Windows NT/device-namespace paths (`\??\...`, `\\.\...`; rejected for reads and writes). `auth.json`, `config.yaml`, `webhook_subscriptions.json` are read-denied but writable. Project-local `.env`, `.env.local`, `.env.production`, `.envrc` are read-denied anywhere but writable.
+- Always blocked (v1.0.0 also denies `/dev/`, `/proc/`, `/sys/` and the google-workspace skill's `google_token.json`, `google_client_secret.json`, `google_oauth_pending.json`; see Changes in v1.0.0): OS credential stores (`~/.ssh/`, `~/.aws/`, `~/.kube/`, `/etc/sudoers`, `~/.netrc`), Hermes secret stores under `HERMES_HOME` (`.env`, `.anthropic_oauth.json`, `auth/google_oauth.json`, `vault/`, `browser-profile/`, `mcp-tokens/`, `pairing/`, Bitwarden and 1Password caches (`bws_cache.json`, `bws_cache.enc.json`, `op_cache.json`), the Photon sidecar token `photon-sidecar.json`), and Windows NT/device-namespace paths (`\??\...`, `\\.\...`, `\\?\UNC\...`, `\\?\GLOBALROOT...`; rejected for reads and writes). `auth.json`, `config.yaml`, `webhook_subscriptions.json` are read-denied but writable. Project-local `.env`, `.env.local`, `.env.production`, `.envrc` are read-denied anywhere but writable.
 - `~/.ssh/config` is approval-gated (once/session/always), not hard-blocked; private keys and `authorized_keys` stay blocked. Non-interactive callers fail closed.
 - `HERMES_WRITE_SAFE_ROOT` (optional; set to `/opt/data` in the official Docker image; multiple roots separated by `:` on Unix, `;` on Windows) restricts writes to listed prefixes. Do not set it casually: it blocks `~/.hermes/cron/jobs.json` and other Hermes state. Use `cronjob_manage`, `hermes cron`, or `/cron` instead of patching `jobs.json`.
 - Defense-in-depth only: the `terminal` tool runs as the same OS user and can still overwrite denied paths. `display.file_mutation_verifier` (default on) appends a verifier footer; trust it over the assistant's summary.
 
 ## Environment Variable Passthrough
 
-Skills declaring `required_environment_variables` are passed through automatically when set; other variables go in `terminal.env_passthrough`. Credential files go in `required_credential_files` or `terminal.credential_files` (relative to `~/.hermes/`, mounted read-only at `/root/.hermes/` in containers). Borrowed CLI logins (Codex CLI, Claude Code) can be disabled with `auth.adopt_external_logins: false`.
+Skills declaring `required_environment_variables` are passed through automatically when set; other variables go in `terminal.env_passthrough`. Credential files go in `required_credential_files` or `terminal.credential_files` (relative to `~/.hermes/`, mounted read-only at `/root/.hermes/` in containers). Borrowed CLI logins (Codex CLI, Claude Code) can be disabled with `auth.adopt_external_logins: false`. A provider plugin that drives Claude Code itself takes over Claude Code's login while it is enabled: the built-in `anthropic` provider stops borrowing it (no longer shown as signed in through that login, no requests billed to it) and `hermes auth list` says which plugin uses it. To keep the built-in provider as well, run `hermes auth add anthropic`; disabling the plugin brings the borrowing back.
 
 ## MCP Credential Handling
 
-Stdio MCP subprocesses receive only `PATH, HOME, USER, LANG, LC_ALL, TERM, SHELL, TMPDIR` plus `XDG_*` and variables in the server's `env`. Error messages returned to the LLM are redacted (`ghp_...`, `sk-...`, Bearer tokens, `token=` / `key=` / `API_KEY=` / `password=` / `secret=` parameters).
+Stdio MCP subprocesses receive only `PATH, HOME, USER, LANG, LC_ALL, TERM, SHELL, TMPDIR` plus `XDG_*`, variables in the server's `env`, and variables from an external secret source that are not Hermes-managed credentials (see MCP Security above). Error messages returned to the LLM are redacted (`ghp_...`, `sk-...`, Bearer tokens, `token=` / `key=` / `API_KEY=` / `password=` / `secret=` parameters).
 
 ## TLS certificate trust
 
@@ -518,7 +563,7 @@ A built-in advisory scanner flags Python packages in the active venv matching a 
 4. **Store secrets securely** — keep API keys in `~/.hermes/.env` with proper permissions (`chmod 600`)
 5. **Enable DM pairing** — use pairing codes instead of hardcoding user IDs
 6. **Review the command allowlist** — periodically audit `command_allowlist`
-7. **Set `MESSAGING_CWD`** — prevent the agent from operating from sensitive directories
+7. **Set `terminal.cwd`** — prevent the agent from operating from sensitive directories
 8. **Run as non-root** — never run the gateway as root
 9. **Monitor logs** — check `~/.hermes/logs/` for unauthorized access attempts
 10. **Keep updated** — run `hermes update` regularly for security patches
@@ -533,21 +578,27 @@ chmod 600 ~/.hermes/.env
 
 ### Network Isolation
 
-Run the gateway on a separate machine or VM, using the SSH backend:
+Run the gateway on a separate machine or VM. Set `terminal.backend: ssh` in `config.yaml` and give the host details in `~/.hermes/.env`:
 
 ```yaml
+# ~/.hermes/config.yaml
 terminal:
   backend: ssh
-  ssh_host: "agent-worker.local"
-  ssh_user: "hermes"
-  ssh_key: "~/.ssh/hermes_agent_key"
 ```
 
-This keeps messaging connections separate from command execution.
+```bash
+# ~/.hermes/.env
+TERMINAL_SSH_HOST=agent-worker.local
+TERMINAL_SSH_USER=hermes
+TERMINAL_SSH_KEY=~/.ssh/hermes_agent_key
+```
+
+The SSH connection details live in `.env`, not `config.yaml`, so they aren't checked in or shared along with agent exports. This keeps messaging connections separate from command execution.
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/user-guide/security (pinned to v1.0.3, retrieved 2026-12-13)
+- Corrected: the official page gives `--pids-limit 256`; v1.0.8 passes `2048` (`_DEFAULT_PIDS_LIMIT` in `terminal_backends/docker.py`).
+- Source: https://hermesagent.com/docs/user-guide/security (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ### Changes in v1.0.0
 

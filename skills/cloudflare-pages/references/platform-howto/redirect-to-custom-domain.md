@@ -33,7 +33,7 @@ curl -I https://www.example.com/
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages).
 - Steps: Pages project > **Custom domains** (add the custom domain if missing by selecting **Set up a custom domain**); then, in the dashboard, the **Bulk Redirects** page; create the Bulk Redirect List and the Bulk Redirect Rule. Test by visiting your `<project>.pages.dev` domain; it should end on the custom domain once propagated.
 - The Parameters column is a bullet list in the source; the row above is condensed to one line.
 - Purpose: serve content only on the custom domain, not on the generated `pages.dev` site.

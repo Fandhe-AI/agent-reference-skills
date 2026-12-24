@@ -34,7 +34,8 @@ winrt::check_hresult(CoCreateInstance(
 ## Notes
 
 - `ComPtr::As<U>()` and `winrt::com_ptr::as<U>()` both wrap `QueryInterface` and throw/return `HRESULT` depending on the overload used.
-- These are C++-only smart pointers, distinct from the `windows-rs` `ComInterface` bindings used in Rust; do not mix vocabulary across languages.
+- These are C++-only smart pointers, distinct from the `windows-rs` bindings used in Rust, which build on the `windows::core::Interface` trait; do not mix vocabulary across languages.
+- Source (`Interface` trait): https://github.com/microsoft/windows-rs/blob/101/crates/libs/core/src/interface.rs (fetched 2026-12-23)
 
 ## Related
 

@@ -106,7 +106,7 @@ curl -X PATCH -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 - Changing the egress mode causes downtime and can allocate a new set of static IP addresses (see Considerations), which must then be allowlisted again; try it on a disposable project first.
 - Omitted: the sample response of the GET call (the same `networkConfig` excerpt as the operation response shown above) and Console steps.
 - Corrected from the official docs: the source sent `"egressMode": "static_ip"` / `"auto_ip"` and an unquoted `?updateMask="networkConfig"` URL; the Discovery enum values are `STATIC_IP` and `AUTO_IP`.
-- Source: https://docs.cloud.google.com/integration-connectors/docs/network-connectivity-public (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/network-connectivity-public (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

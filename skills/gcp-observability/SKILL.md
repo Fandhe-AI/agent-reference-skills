@@ -7,7 +7,7 @@ user-invocable: false
 
 # gcp-observability
 
-Google Cloud (GCP) のオブザーバビリティ系スキル（Google Cloud Observability。旧 Stackdriver 系で、公式 URL の `stackdriver/docs/` パスと `roles/stackdriver.*` に名称が残る）。Cloud Logging（Log Router・sink・log bucket / log view・Logging query language・Logs Explorer・log-based metrics・log-based alerting policies）、Cloud Audit Logs（Admin Activity / Data Access / System Event / Policy Denied・`auditConfigs`）、Observability Analytics（SQL・linked dataset・observability bucket・observability scope）、Cloud Monitoring（metrics scope・metric model・alerting policies・notification channels・alerts・snoozes・dashboards・Metrics Explorer・uptime check・synthetic monitors・SLO）、PromQL（MQL は非推奨）、Google Cloud Managed Service for Prometheus（managed collection・PodMonitoring・managed rules・Alertmanager）、Ops Agent（インストール・設定・agent policies・トラブルシューティング）、OpenTelemetry（Google-Built OpenTelemetry Collector・Telemetry (OTLP) API・Node.js / Python の計装）、Cloud Trace・Cloud Profiler・Error Reporting、Personalized Service Health、Application Monitoring / App Topology を扱う。加えて gcloud 7 グループ・REST（Discovery）6 API・IAM 10 ファイルを収録する。
+Google Cloud (GCP) のオブザーバビリティ系スキル（Google Cloud Observability。旧 Stackdriver 系で、公式 URL の `stackdriver/docs/` パスと `roles/stackdriver.*` に名称が残る）。Cloud Logging（Log Router・sink・log bucket / log view・Logging query language・Logs Explorer・log-based metrics・log-based alerting policies）、Cloud Audit Logs（Admin Activity / Data Access / System Event / Policy Denied・`auditConfigs`）、Observability Analytics（SQL・linked dataset・observability bucket・observability scope）、Cloud Monitoring（metrics scope・metric model・alerting policies・notification channels・alerts・snoozes・dashboards・Metrics Explorer・uptime check・synthetic monitors・SLO）、PromQL（MQL は非推奨）、Google Cloud Managed Service for Prometheus（managed collection・PodMonitoring・managed rules・Alertmanager）、Ops Agent（インストール・設定・agent policies・トラブルシューティング）、OpenTelemetry（Google-Built OpenTelemetry Collector・Telemetry (OTLP) API・Node.js / Python の計装）、Cloud Trace・Cloud Profiler・Error Reporting、Personalized Service Health、Application Monitoring / App Topology を扱う。加えて gcloud 7 グループ・REST（Discovery）6 API・IAM 14 ファイルを収録する。
 
 参照本文は英語（公式ドキュメント・`gcloud help` の原語）。Service Health の Discovery document は無いため REST ページは無い（`gcloud service-health` と IAM の機械生成ページ、およびガイドのみ）。
 
@@ -34,10 +34,10 @@ skills/gcp-observability/
   coverage.md                     # 収録範囲・対象外（SKILL.md から分離）
   freshness.md                    # 取得日・版・ライセンス・非推奨・既知の制約（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14
-    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    gcloud/                       # 機械生成: gcloud 593.0.0 / 596.0.1、取得 2026-11-14 / 2026-12-01 / 2026-12-23
+    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
     observability-overview/
     logging-concepts/
     logging-routing-sinks/
@@ -93,7 +93,7 @@ skills/gcp-observability/
 | 各 API のメソッド | rest/logging、rest/monitoring、rest/cloudtrace、rest/cloudprofiler、rest/clouderrorreporting、rest/observability | [references/rest/logging/README.md](references/rest/logging/README.md)、[references/rest/monitoring/README.md](references/rest/monitoring/README.md)、[references/rest/cloudtrace/README.md](references/rest/cloudtrace/README.md)、[references/rest/cloudprofiler/README.md](references/rest/cloudprofiler/README.md)、[references/rest/clouderrorreporting/README.md](references/rest/clouderrorreporting/README.md)、[references/rest/observability/README.md](references/rest/observability/README.md) |
 | REST のリクエスト・レスポンスのメッセージ型（LogEntry・AlertPolicy・Dashboard・Span 等）を調べたい | rest-schemas | [references/rest-schemas/README.md](references/rest-schemas/README.md) |
 | 各 API のメッセージ型 | rest-schemas/`<api>`（rest/ と同じ 6 API） | [references/rest-schemas/logging/README.md](references/rest-schemas/logging/README.md)、[references/rest-schemas/monitoring/README.md](references/rest-schemas/monitoring/README.md)、[references/rest-schemas/cloudtrace/README.md](references/rest-schemas/cloudtrace/README.md)、[references/rest-schemas/cloudprofiler/README.md](references/rest-schemas/cloudprofiler/README.md)、[references/rest-schemas/clouderrorreporting/README.md](references/rest-schemas/clouderrorreporting/README.md)、[references/rest-schemas/observability/README.md](references/rest-schemas/observability/README.md) |
-| Google Cloud Observability の全体像・observability scope / log scope / metrics scope / trace scope・非推奨と停止の一覧（MQL・レガシーエージェント・Cloud Debugger）・Application Monitoring・App Topology | observability-overview | [references/observability-overview/README.md](references/observability-overview/README.md) |
+| Google Cloud Observability の全体像・ログ / 指標 / トレースの集約（centralized observability）・observability scope / log scope / metrics scope / trace scope・非推奨と停止の一覧（MQL・レガシーエージェント・Cloud Debugger）・Application Monitoring・App Topology | observability-overview | [references/observability-overview/README.md](references/observability-overview/README.md) |
 | Cloud Logging の概要・LogEntry のデータモデル・構造化ログ（`jsonPayload`・特殊フィールド）・エージェントかクライアントライブラリかの選択・リージョン・IAM・トレース相関 | logging-concepts | [references/logging-concepts/README.md](references/logging-concepts/README.md) |
 | Log Router・sink の作成 / 認可 / 無効化・フィルタ（除外）・aggregated sink（intercepting / non-intercepting）・組織の集中ログ保管 | logging-routing-sinks | [references/logging-routing-sinks/README.md](references/logging-routing-sinks/README.md) |
 | log bucket の作成・保持期間・ロック・削除（7 日の保留）と復元・Observability Analytics へのアップグレード・linked BigQuery dataset・log view とアクセス付与 | logging-buckets-views | [references/logging-buckets-views/README.md](references/logging-buckets-views/README.md) |
@@ -101,7 +101,7 @@ skills/gcp-observability/
 | log-based metrics（counter / distribution）・ラベルの抽出・bucket スコープ・log-based alerting policies（LogMatch）・トラブルシューティング | logging-metrics-alerts | [references/logging-metrics-alerts/README.md](references/logging-metrics-alerts/README.md) |
 | Cloud Audit Logs の種類・ログ名・Data Access 監査ログの有効化（`auditConfigs`）・ベストプラクティス・監査ログの SQL 分析 | audit-logs | [references/audit-logs/README.md](references/audit-logs/README.md) |
 | observability bucket（`_Trace`）の作成・observability bucket の CMEK・Observability Analytics の SQL クエリ・analytics views | observability-storage-analytics | [references/observability-storage-analytics/README.md](references/observability-storage-analytics/README.md) |
-| Cloud Monitoring の概要・metric model（monitored resource・metric type・ラベル）・kind と value type・保持期間・命名規則・集計・metrics scope・IAM・user-defined metrics | monitoring-concepts-metrics | [references/monitoring-concepts-metrics/README.md](references/monitoring-concepts-metrics/README.md) |
+| Cloud Monitoring の概要・metric model（monitored resource・metric type・ラベル）・kind と value type・保持期間・命名規則・集計・metrics scope（management project との自動同期は Preview）・IAM・user-defined metrics | monitoring-concepts-metrics | [references/monitoring-concepts-metrics/README.md](references/monitoring-concepts-metrics/README.md) |
 | alerting policy の概念・条件（metric-threshold / absence 等）・`AlertPolicy` の API・gcloud での作成・通知のドキュメントと変数 | monitoring-alerting-policies | [references/monitoring-alerting-policies/README.md](references/monitoring-alerting-policies/README.md) |
 | notification channels（Email・SMS・Slack・PagerDuty・webhook・Pub/Sub）・通知ペイロードのスキーマ・alerts の表示 / 調査 / 確認応答 / snooze / クローズ | monitoring-notifications-incidents | [references/monitoring-notifications-incidents/README.md](references/monitoring-notifications-incidents/README.md) |
 | カスタムダッシュボード・Metrics Explorer・Dashboards API（作成・更新・削除）・レイアウトとウィジェットの JSON・ダッシュボード変数 | monitoring-dashboards-charts | [references/monitoring-dashboards-charts/README.md](references/monitoring-dashboards-charts/README.md) |
@@ -114,7 +114,7 @@ skills/gcp-observability/
 | 計装方式の選択・Google-Built OpenTelemetry Collector・Telemetry (OTLP) API・OTLP exporter への移行・Node.js / Python の OpenTelemetry 計装・gRPC のオブザーバビリティ | opentelemetry-telemetry-api | [references/opentelemetry-telemetry-api/README.md](references/opentelemetry-telemetry-api/README.md) |
 | Cloud Trace の trace / span・`traceparent` / `X-Cloud-Trace-Context`・サンプリング・Trace Explorer・フィルタ・ログとの連携・プロジェクト横断・trace sink の廃止と Observability Analytics への移行 | cloud-trace | [references/cloud-trace/README.md](references/cloud-trace/README.md) |
 | Cloud Profiler（Go / Node.js / Python のプロファイリング）・Error Reporting（エラーのグルーピング・ログ形式・収集・Node.js / Python のセットアップ・管理） | profiler-error-reporting | [references/profiler-error-reporting/README.md](references/profiler-error-reporting/README.md) |
-| Personalized Service Health のイベント・影響を受けるリソース・組織ビュー・Cloud Logging でのアラート・ログ・アクセス管理・インシデントレポート | service-health | [references/service-health/README.md](references/service-health/README.md) |
+| Personalized Service Health のイベント・影響を受けるリソース・組織ビュー・Cloud Logging でのアラート・ログ・アクセス管理・インシデントレポート・agent skill と MCP server | service-health | [references/service-health/README.md](references/service-health/README.md) |
 
 ## 他スキルとの使い分け
 

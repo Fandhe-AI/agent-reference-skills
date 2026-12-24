@@ -18,7 +18,7 @@ Zaraz needs a custom domain on the project; set up Zaraz (https://developers.clo
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages).
 - Zaraz offloads third-party tools (analytics, advertising pixels, chatbots, marketing automation) to Cloudflare's edge. The page gives no further Pages-specific steps.
 
 ## Related

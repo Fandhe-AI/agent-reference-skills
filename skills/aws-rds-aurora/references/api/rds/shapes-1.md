@@ -1,14 +1,14 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
-# Amazon Relational Database Service data types (rds) (part 1/3)
+# Amazon Relational Database Service data types (rds) (part 1/4)
 
 ## Signature / Usage
 
 Structures, unions, enums and errors referenced by the operations of `rds`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json#L2444-L2454 (shape `AuthScheme`, lines 2444-2454 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json#L2609-L2619 (shape `AuthScheme`, lines 2609-2619 of the model file, verbatim):
 
 ```json
     "com.amazonaws.rds#AuthScheme": {
@@ -215,7 +215,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 - Kind: structure (error, client, HTTP 404)
 - Deprecated: Please avoid using this fault
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1458,7 +1457,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: the data type `BackupPolicyNotFoundFault` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Please avoid using this fault").
 
 ## Related

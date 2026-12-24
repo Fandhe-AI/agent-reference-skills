@@ -238,7 +238,7 @@ npx wrangler pages deploy dist
 - Adapted from the official docs: the client components check `resp.ok` before calling `resp.json()`; `post.jsx` shows a not-found state on 404 (the API returns plain-text `Not found`, which `resp.json()` would reject on) and an error state otherwise.
 - `Response.json(posts)` serializes the `Date` values as ISO strings, so `new Date(post.published_at)` works in the client.
 - In Git-integration builds set the build command to `npm run build` and the build output directory to `dist`.
-- Source: https://developers.cloudflare.com/pages/tutorials/build-an-api-with-pages-functions/ (fetched 2026-12-10, cloudflare-docs 9849621)
+- Source: https://developers.cloudflare.com/pages/tutorials/build-an-api-with-pages-functions/ (fetched 2026-12-23, cloudflare-docs 41582ade5)
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dlm/service/2018-01-12/dlm-2018-01-12.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/dlm/service/2018-01-12/dlm-2018-01-12.json
 ---
 
 # Amazon Data Lifecycle Manager data types (dlm)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `dlm`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dlm/service/2018-01-12/dlm-2018-01-12.json#L763-L773 (shape `EventSourceValues`, lines 763-773 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/dlm/service/2018-01-12/dlm-2018-01-12.json#L848-L858 (shape `EventSourceValues`, lines 848-858 of the model file, verbatim):
 
 ```json
     "com.amazonaws.dlm#EventSourceValues": {
@@ -54,6 +54,25 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `RetainRule` | [ArchiveRetainRule](shapes-1.md#archiveretainrule) | yes |  | Information about the retention period for the snapshot archiving rule. |
 
+### CopyInterval
+
+- Kind: structure
+- [MultiAvailabilityZone policies only] Specifies the interval at which the policy copies snapshots to the destination Regions.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Interval` | integer | yes | range 1.. | The interval between copies, in the unit that you specify for `IntervalUnit`. |
+| `IntervalUnit` | [CopyIntervalUnitValues](shapes-1.md#copyintervalunitvalues) | yes |  | The unit of time for the copy interval.<br>- `HOURS`; The interval is specified in hours.<br>- `DAYS`; The interval is specified in days. |
+
+### CopyIntervalUnitValues
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `HOURS` |  |
+| `DAYS` |  |
+
 ### CreateRule
 
 - Kind: structure
@@ -65,7 +84,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Interval` | integer | no | range 1.. | The interval between snapshots. The supported values are 1, 2, 3, 4, 6, 8, 12, and 24. |
 | `IntervalUnit` | [IntervalUnitValues](shapes-1.md#intervalunitvalues) | no |  | The interval unit. |
 | `Times` | list<string> | no | length 0..1 | The time, in UTC, to start the operation. The supported format is hh:mm.<br>The operation occurs within a one-hour window following the specified time. If you do not specify a time, Amazon Data Lifecycle Manager selects a time within the next 24 hours. |
-| `CronExpression` | string | no | length 17..106; pattern `^cron\([^\n]{11,100}\)$` | The schedule, as a Cron expression. The schedule interval must be between 1 hour and 1 year. For more information, see the [Cron expressions reference](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cron-expressions.html) in the Amazon EventBridge User Guide. |
+| `CronExpression` | string | no | length 17..106; pattern `^cron\([^\n]{11,100}\)$` | The schedule, as a Cron expression. The schedule interval must be between 1 hour and 1 year. For more information, see the [Cron and rate expressions](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-scheduled-rule-pattern.html) in the Amazon EventBridge User Guide. |
 | `Scripts` | list<[Script](shapes-1.md#script)> | no | length 0..1 | [Custom snapshot policies that target instances only] Specifies pre and/or post scripts for a snapshot lifecycle policy that targets instances. This is useful for creating application-consistent snapshots, or for performing specific administrative tasks before or after Amazon Data Lifecycle Manager initiates snapshot creation.<br>For more information, see [Automating application-consistent snapshots with pre and post scripts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/automate-app-consistent-backups.html). |
 
 ### CrossRegionCopyAction
@@ -78,6 +97,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Target` | string | yes | length 0..2048; pattern `^[\w:\-\/\*]+$` | The target Region. |
 | `EncryptionConfiguration` | [EncryptionConfiguration](shapes-1.md#encryptionconfiguration) | yes |  | The encryption settings for the copied snapshot. |
 | `RetainRule` | [CrossRegionCopyRetainRule](shapes-1.md#crossregioncopyretainrule) | no |  |  |
+
+### CrossRegionCopyConfiguration
+
+- Kind: structure
+- [MultiAvailabilityZone policies only] Specifies the cross-Region copy settings for a MultiAvailabilityZone policy, including the copy interval and destination Regions.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `CopyInterval` | [CopyInterval](shapes-1.md#copyinterval) | no |  | Specifies how often the policy copies snapshots to the destination Regions. The first cross-Region copy is created after the first snapshot of the volume completes in-region. After that, the policy copies cross-Region at the specified interval, each time copying the most recent completed snapshot of the volume. |
+| `Destinations` | list<[CrossRegionCopyTarget](shapes-1.md#crossregioncopytarget)> | no | length 1..3 | The destination Regions for the snapshot copies, specified as a list of `CrossRegionCopyTarget`. You can specify up to 3 destinations. You can specify each Region only once, and you can't specify the Region in which the policy is created. |
 
 ### CrossRegionCopyDeprecateRule
 
@@ -109,7 +138,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `TargetRegion` | string | no | length 0..16; pattern `^([a-z]+-){2,3}\d$` | Note:<br>Use this parameter for AMI policies only. For snapshot policies, use Target instead. For snapshot policies created before the Target parameter was introduced, this parameter indicates the target Region for snapshot copies.<br>[Custom AMI policies only] The target Region or the Amazon Resource Name (ARN) of the target Outpost for the snapshot copies. |
 | `Target` | string | no | length 0..2048; pattern `^[\w:\-\/\*]+$` | Note:<br>Use this parameter for snapshot policies only. For AMI policies, use TargetRegion instead.<br>[Custom snapshot policies only] The target Region or the Amazon Resource Name (ARN) of the target Outpost for the snapshot copies. |
 | `Encrypted` | boolean | yes |  | To encrypt a copy of an unencrypted snapshot if encryption by default is not enabled, enable encryption using this parameter. Copies of encrypted snapshots are encrypted, even if this parameter is false or if encryption by default is not enabled. |
-| `CmkArn` | string | no | length 0..2048; pattern `^arn:aws(-[a-z]{1,3}){0,2}:kms:([a-z]+-){2,3}\d:\d+:key/` | The Amazon Resource Name (ARN) of the KMS key to use for EBS encryption. If this parameter is not specified, the default KMS key for the account is used. |
+| `CmkArn` | string | no | length 0..2048; pattern `^arn:aws(-[a-z]{1,4}){0,2}:kms:([a-z]+-){2,3}\d:\d+:key/` | The Amazon Resource Name (ARN) of the KMS key to use for EBS encryption. If this parameter is not specified, the default KMS key for the account is used. |
 | `CopyTags` | boolean | no |  | Indicates whether to copy all user-defined tags from the source snapshot or AMI to the cross-Region copy. |
 | `RetainRule` | [CrossRegionCopyRetainRule](shapes-1.md#crossregioncopyretainrule) | no |  | The retention rule that indicates how long the cross-Region snapshot or AMI copies are to be retained in the destination Region. |
 | `DeprecateRule` | [CrossRegionCopyDeprecateRule](shapes-1.md#crossregioncopydeprecaterule) | no |  | [Custom AMI policies only] The AMI deprecation rule for cross-Region AMI copies created by the rule. |
@@ -117,7 +146,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### CrossRegionCopyTarget
 
 - Kind: structure
-- [Default policies only] Specifies a destination Region for cross-Region copy actions.
+- [Default and MultiAvailabilityZone policies only] Specifies a destination Region for cross-Region copy actions.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -161,7 +190,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Encrypted` | boolean | yes |  | To encrypt a copy of an unencrypted snapshot when encryption by default is not enabled, enable encryption using this parameter. Copies of encrypted snapshots are encrypted, even if this parameter is false or when encryption by default is not enabled. |
-| `CmkArn` | string | no | length 0..2048; pattern `^arn:aws(-[a-z]{1,3}){0,2}:kms:([a-z]+-){2,3}\d:\d+:key/` | The Amazon Resource Name (ARN) of the KMS key to use for EBS encryption. If this parameter is not specified, the default KMS key for the account is used. |
+| `CmkArn` | string | no | length 0..2048; pattern `^arn:aws(-[a-z]{1,4}){0,2}:kms:([a-z]+-){2,3}\d:\d+:key/` | The Amazon Resource Name (ARN) of the KMS key to use for EBS encryption. If this parameter is not specified, the default KMS key for the account is used. |
 
 ### EventParameters
 
@@ -181,7 +210,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Type` | [EventSourceValues](shapes-1.md#eventsourcevalues) | yes |  | The source of the event. Currently only managed CloudWatch Events rules are supported. |
+| `Type` | [EventSourceValues](shapes-1.md#eventsourcevalues) | yes |  | The source of the event. Currently only managed Amazon EventBridge (formerly known as Amazon CloudWatch) events are supported. |
 | `Parameters` | [EventParameters](shapes-1.md#eventparameters) | no |  | Information about the event. |
 
 ### EventSourceValues
@@ -203,13 +232,13 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### Exclusions
 
 - Kind: structure
-- [Default policies only] Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
+- [Default and MultiAvailabilityZone policies only] Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `ExcludeBootVolumes` | boolean | no |  | [Default policies for EBS snapshots only] Indicates whether to exclude volumes that are attached to instances as the boot volume. If you exclude boot volumes, only volumes attached as data (non-boot) volumes will be backed up by the policy. To exclude boot volumes, specify `true`. |
-| `ExcludeVolumeTypes` | list<string> | no | length 0..6 | [Default policies for EBS snapshots only] Specifies the volume types to exclude. Volumes of the specified types will not be targeted by the policy. |
-| `ExcludeTags` | list<[Tag](shapes-1.md#tag)> | no | length 0..50 | [Default policies for EBS-backed AMIs only] Specifies whether to exclude volumes that have specific tags. |
+| `ExcludeBootVolumes` | boolean | no |  | [Default and MultiAvailabilityZone policies for EBS snapshots only] Indicates whether to exclude volumes that are attached to instances as the boot volume. If you exclude boot volumes, only volumes attached as data (non-boot) volumes will be backed up by the policy. To exclude boot volumes, specify `true`. |
+| `ExcludeVolumeTypes` | list<string> | no | length 0..6 | [Default and MultiAvailabilityZone policies for EBS snapshots only] Specifies the volume types to exclude. Volumes of the specified types will not be targeted by the policy. |
+| `ExcludeTags` | list<[Tag](shapes-1.md#tag)> | no | length 0..50 | [Default and MultiAvailabilityZone policies only] Specifies the tags of the volumes or instances to exclude. Resources that have any of the specified tags are not targeted by the policy. |
 
 ### ExecutionHandlerServiceValues
 
@@ -283,13 +312,14 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Description` | string | no | length 0..500; pattern `^[0-9A-Za-z _-]+$` | The description of the lifecycle policy. |
 | `State` | [GettablePolicyStateValues](shapes-1.md#gettablepolicystatevalues) | no |  | The activation state of the lifecycle policy. |
 | `StatusMessage` | string | no | length 0..500; pattern `^[\p{all}]*$` | The description of the status. |
-| `ExecutionRoleArn` | string | no | length 0..2048; pattern `^arn:aws(-[a-z]{1,3}){0,2}:iam::\d+:role/` | The Amazon Resource Name (ARN) of the IAM role used to run the operations specified by the lifecycle policy. |
+| `ExecutionRoleArn` | string | no | length 0..2048; pattern `^arn:aws(-[a-z]{1,4}){0,2}:iam::\d+:role/` | The Amazon Resource Name (ARN) of the IAM role used to run the operations specified by the lifecycle policy. |
 | `DateCreated` | timestamp | no |  | The local date and time when the lifecycle policy was created. |
 | `DateModified` | timestamp | no |  | The local date and time when the lifecycle policy was last modified. |
 | `PolicyDetails` | [PolicyDetails](shapes-1.md#policydetails) | no |  | The configuration of the lifecycle policy |
 | `Tags` | map<string, string> | no | length 1..200 | The tags. |
-| `PolicyArn` | string | no | length 0..2048; pattern `^arn:aws(-[a-z]{1,3}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\d+:policy/[0-9A-Za-z_-]{1,128}$` | The Amazon Resource Name (ARN) of the policy. |
-| `DefaultPolicy` | boolean | no |  | Indicates whether the policy is a default lifecycle policy or a custom lifecycle policy.<br>- `true` - the policy is a default policy.<br>- `false` - the policy is a custom policy. |
+| `PolicyArn` | string | no | length 0..2048; pattern `^arn:aws(-[a-z]{1,4}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\d+:policy/[0-9A-Za-z_-]{1,128}$` | The Amazon Resource Name (ARN) of the policy. |
+| `DefaultPolicy` | boolean | no |  | Indicates whether the policy is a default lifecycle policy or a custom lifecycle policy.<br>- `true` - the policy is a default policy.<br>- `false` - the policy is a custom policy or a MultiAvailabilityZone policy. |
+| `PolicyClass` | [PolicyClassValues](shapes-1.md#policyclassvalues) | no |  | The class of the lifecycle policy. Returned only for policies that have a class. Currently, the only value returned is `MULTI_AVAILABILITY_ZONE_POLICY`. |
 
 ### LifecyclePolicySummary
 
@@ -304,6 +334,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Tags` | map<string, string> | no | length 1..200 | The tags. |
 | `PolicyType` | [PolicyTypeValues](shapes-1.md#policytypevalues) | no |  | The type of policy. `EBS_SNAPSHOT_MANAGEMENT` indicates that the policy manages the lifecycle of Amazon EBS snapshots. `IMAGE_MANAGEMENT` indicates that the policy manages the lifecycle of EBS-backed AMIs. `EVENT_BASED_POLICY` indicates that the policy automates cross-account snapshot copies for snapshots that are shared with your account. |
 | `DefaultPolicy` | boolean | no |  | [Default policies only] The type of default policy. Values include:<br>- `VOLUME` - Default policy for EBS snapshots<br>- `INSTANCE` - Default policy for EBS-backed AMIs |
+| `PolicyClass` | [PolicyClassValues](shapes-1.md#policyclassvalues) | no |  | The class of the lifecycle policy. Returned only for policies that have a class. Currently, the only value returned is `MULTI_AVAILABILITY_ZONE_POLICY`. |
 
 ### LimitExceededException
 
@@ -337,6 +368,14 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `NoReboot` | boolean | no |  | [Custom AMI policies only] Indicates whether targeted instances are rebooted when the lifecycle policy runs. `true` indicates that targeted instances are not rebooted when the policy runs. `false` indicates that target instances are rebooted when the policy runs. The default is `true` (instances are not rebooted). |
 | `ExcludeDataVolumeTags` | list<[Tag](shapes-1.md#tag)> | no | length 0..50 | [Custom snapshot policies that target instances only] The tags used to identify data (non-root) volumes to exclude from multi-volume snapshot sets.<br>If you create a snapshot lifecycle policy that targets instances and you specify tags for this parameter, then data volumes with the specified tags that are attached to targeted instances will be excluded from the multi-volume snapshot sets created by the policy. |
 
+### PolicyClassValues
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `MULTI_AVAILABILITY_ZONE_POLICY` |  |
+
 ### PolicyDetails
 
 - Kind: structure
@@ -352,14 +391,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Parameters` | [Parameters](shapes-1.md#parameters) | no |  | [Custom snapshot and AMI policies only] A set of optional parameters for snapshot and AMI lifecycle policies.<br>Note:<br>If you are modifying a policy that was created or previously modified using the Amazon Data Lifecycle Manager console, then you must include this parameter and specify either the default values or the new values that you require. You can't omit this parameter or set its values to null. |
 | `EventSource` | [EventSource](shapes-1.md#eventsource) | no |  | [Event-based policies only] The event that activates the event-based policy. |
 | `Actions` | list<[Action](shapes-1.md#action)> | no | length 1..1 | [Event-based policies only] The actions to be performed when the event-based policy is activated. You can specify only one action per policy. |
-| `PolicyLanguage` | [PolicyLanguageValues](shapes-1.md#policylanguagevalues) | no |  | The type of policy to create. Specify one of the following:<br>- `SIMPLIFIED` To create a default policy.<br>- `STANDARD` To create a custom policy. |
-| `ResourceType` | [ResourceTypeValues](shapes-1.md#resourcetypevalues) | no |  | [Default policies only] Specify the type of default policy to create.<br>- To create a default policy for EBS snapshots, that creates snapshots of all volumes in the Region that do not have recent backups, specify `VOLUME`.<br>- To create a default policy for EBS-backed AMIs, that creates EBS-backed AMIs from all instances in the Region that do not have recent backups, specify `INSTANCE`. |
+| `PolicyLanguage` | [PolicyLanguageValues](shapes-1.md#policylanguagevalues) | no |  | The type of policy to create. Specify one of the following:<br>- `SIMPLIFIED` To create a default or MultiAvailabilityZone policy.<br>- `STANDARD` To create a custom policy. |
+| `ResourceType` | [ResourceTypeValues](shapes-1.md#resourcetypevalues) | no |  | [Default policies only] Specify the type of default policy to create.<br>- To create a default policy for EBS snapshots, that creates snapshots of all volumes in the Region that do not have recent backups, specify `VOLUME`.<br>- To create a default policy for EBS-backed AMIs, that creates EBS-backed AMIs from all instances in the Region that do not have recent backups, specify `INSTANCE`.<br>[MultiAvailabilityZone policies only] For MultiAvailabilityZone policies, this value is always `VOLUME`. |
 | `CreateInterval` | integer | no | range 1.. | [Default policies only] Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days. If you do not specify a value, the default is 1.<br>Default: 1 |
 | `RetainInterval` | integer | no | range 1.. | [Default policies only] Specifies how long the policy should retain snapshots or AMIs before deleting them. The retention period can range from 2 to 14 days, but it must be greater than the creation frequency to ensure that the policy retains at least 1 snapshot or AMI at any given time. If you do not specify a value, the default is 7.<br>Default: 7 |
-| `CopyTags` | boolean | no |  | [Default policies only] Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is `false`.<br>Default: false |
-| `CrossRegionCopyTargets` | list<[CrossRegionCopyTarget](shapes-1.md#crossregioncopytarget)> | no | length 0..3 | [Default policies only] Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter. |
+| `CopyTags` | boolean | no |  | [Default and MultiAvailabilityZone policies only] Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is `false`.<br>Default: false |
+| `CrossRegionCopyTargets` | list<[CrossRegionCopyTarget](shapes-1.md#crossregioncopytarget)> | no | length 0..3 | [Default policies only] Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.<br>[MultiAvailabilityZone policies only] Use `CrossRegionCopyConfiguration` instead. |
+| `CrossRegionCopyConfiguration` | [CrossRegionCopyConfiguration](shapes-1.md#crossregioncopyconfiguration) | no |  | [MultiAvailabilityZone policies only] Specifies the cross-Region copy settings for the policy, including the copy interval and destination Regions. |
 | `ExtendDeletion` | boolean | no |  | [Default policies only] Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.<br>By default (ExtendDeletion=false):<br>- If a source resource is deleted, Amazon Data Lifecycle Manager will continue to delete previously created snapshots or AMIs, up to but not including the last one, based on the specified retention period. If you want Amazon Data Lifecycle Manager to delete all snapshots or AMIs, including the last one, specify `true`.<br>- If a policy enters the error, disabled, or deleted state, Amazon Data Lifecycle Manager stops deleting snapshots and AMIs. If you want Amazon Data Lifecycle Manager to continue deleting snapshots or AMIs, including the last one, if the policy enters one of these states, specify `true`.<br>If you enable extended deletion (ExtendDeletion=true), you override both default behaviors simultaneously.<br>If you do not specify a value, the default is `false`.<br>Default: false |
-| `Exclusions` | [Exclusions](shapes-1.md#exclusions) | no |  | [Default policies only] Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters. |
+| `Exclusions` | [Exclusions](shapes-1.md#exclusions) | no |  | [Default and MultiAvailabilityZone policies only] Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters. |
 
 ### PolicyLanguageValues
 
@@ -474,7 +514,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ExecutionHandlerService` | [ExecutionHandlerServiceValues](shapes-1.md#executionhandlerservicevalues) | no |  | Indicates the service used to execute the pre and/or post scripts.<br>- If you are using custom SSM documents or automating application-consistent snapshots of SAP HANA workloads, specify `AWS_SYSTEMS_MANAGER`.<br>- If you are automating VSS Backups, omit this parameter.<br>Default: AWS_SYSTEMS_MANAGER |
 | `ExecutionHandler` | string | yes | length 0..200; pattern `^([a-zA-Z0-9_\-.]{3,128}\|[a-zA-Z0-9_\-.:/]{3,200}\|[A-Z0-9_]+)$` | The SSM document that includes the pre and/or post scripts to run.<br>- If you are automating VSS backups, specify `AWS_VSS_BACKUP`. In this case, Amazon Data Lifecycle Manager automatically uses the `AWSEC2-CreateVssSnapshot` SSM document.<br>- If you are automating application-consistent snapshots for SAP HANA workloads, specify `AWSSystemsManagerSAP-CreateDLMSnapshotForSAPHANA`.<br>- If you are using a custom SSM document that you own, specify either the name or ARN of the SSM document. If you are using a custom SSM document that is shared with you, specify the ARN of the SSM document. |
 | `ExecuteOperationOnScriptFailure` | boolean | no |  | Indicates whether Amazon Data Lifecycle Manager should default to crash-consistent snapshots if the pre script fails.<br>- To default to crash consistent snapshot if the pre script fails, specify `true`.<br>- To skip the instance for snapshot creation if the pre script fails, specify `false`.<br>This parameter is supported only if you run a pre script. If you run a post script only, omit this parameter.<br>Default: true |
-| `ExecutionTimeout` | integer | no | range 10..120 | Specifies a timeout period, in seconds, after which Amazon Data Lifecycle Manager fails the script run attempt if it has not completed. If a script does not complete within its timeout period, Amazon Data Lifecycle Manager fails the attempt. The timeout period applies to the pre and post scripts individually.<br>If you are automating VSS Backups, omit this parameter.<br>Default: 10 |
+| `ExecutionTimeout` | integer | no | range 10..300 | Specifies a timeout period, in seconds, after which Amazon Data Lifecycle Manager fails the script run attempt if it has not completed. If a script does not complete within its timeout period, Amazon Data Lifecycle Manager fails the attempt. The timeout period applies to the pre and post scripts individually.<br>If you are automating VSS Backups, omit this parameter.<br>Default: 10 |
 | `MaximumRetryCount` | integer | no | range 0..3 | Specifies the number of times Amazon Data Lifecycle Manager should retry scripts that fail.<br>- If the pre script fails, Amazon Data Lifecycle Manager retries the entire snapshot creation process, including running the pre and post scripts.<br>- If the post script fails, Amazon Data Lifecycle Manager retries the post script only; in this case, the pre script will have completed and the snapshot might have been created.<br>If you do not want Amazon Data Lifecycle Manager to retry failed scripts, specify `0`.<br>Default: 0 |
 
 ### SettablePolicyStateValues
@@ -518,7 +558,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dlm/service/2018-01-12/dlm-2018-01-12.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/dlm/service/2018-01-12/dlm-2018-01-12.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

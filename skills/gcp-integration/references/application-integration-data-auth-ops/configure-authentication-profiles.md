@@ -110,15 +110,15 @@ depends_on = [google_service_account.service_account, google_integrations_client
 - Source inconsistency: the Terraform section of the source says "Use the `google_integrations_client` resource.", but every Terraform example on the same page creates the profile with a `google_integrations_auth_config` resource that depends on `google_integrations_client.client`; the page follows the examples.
 - Authentication rules: if an integration has both an OAuth 2.0 profile and a user-managed service account, the OAuth 2.0 profile is used by default. If neither is configured, the default service account (`service-PROJECT_NUMBER@gcp-sa-integrations.iam.gserviceaccount.com`) is used; if the task does not use the default service account, the execution fails.
 - Run-as authorization change: the authentication rules above are as the source states them. Per https://docs.cloud.google.com/application-integration/docs/prepare-for-authorization-changes, every run must now have an explicit identity (the triggering user or a run-as service account); this already applies to integrations created on or after October 15, 2026 and applies to all existing integrations starting January 15, 2027 (UTC). Do not rely on the default-service-account fallback for new integrations.
-- Source: https://docs.cloud.google.com/application-integration/docs/prepare-for-authorization-changes (retrieved 2026-11-18; CC BY 4.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/prepare-for-authorization-changes (retrieved 2026-12-24; CC BY 4.0)
 - For the Google OIDC ID Token and Service account types, the source says to assign the Service Account Token Creator IAM role to the `service-PROJECT_NUMBER@gcp-sa-integrations.iam.gserviceaccount.com` service account (the Application Integration default service account). Best practices: https://docs.cloud.google.com/iam/docs/best-practices-service-accounts.
 - Publishing: after associating a new or updated profile with a task in a draft integration, publish the integration for the change to take effect; testing a draft without publishing still uses the previously published profile. Publish again after editing a profile used by a task with a retry mechanism.
 - Deleting an authentication profile is a destructive action (the source gives no undo step); try it on a disposable project first.
 - Omitted: the source's other Terraform examples (Auth token, SSL/TLS client certificate, JWT, OAuth 2.0 authorization code, OAuth 2.0 client credentials, OIDC ID token), because they embed sample client secrets, tokens, a certificate and a private key; keep such values out of Terraform source (the source does not say how). Console steps are summarized.
 - Adapted from the official docs: the Service account example's `scope` is reduced to `https://www.googleapis.com/auth/cloud-platform`; request only the scopes the tasks that use the profile need.
 - Authentication profile credentials are among the data encrypted with CMEK when CMEK is enabled for the region (see the CMEK page).
-- Source: https://docs.cloud.google.com/application-integration/docs/cmek (retrieved 2026-11-18; CC BY 4.0)
-- Source: https://docs.cloud.google.com/application-integration/docs/configure-authentication-profiles (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/cmek (retrieved 2026-12-24; CC BY 4.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/configure-authentication-profiles (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

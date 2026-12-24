@@ -178,22 +178,6 @@ Base URL: `https://cloudbilling.googleapis.com`. Methods are listed by `id`; the
 - Scopes: `https://www.googleapis.com/auth/cloud-billing`, `https://www.googleapis.com/auth/cloud-billing.readonly`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: `TestIamPermissionsRequest`; Response: `TestIamPermissionsResponse`
 
-### `cloudbilling.message.send`
-
-- Versions: v1
-- `POST https://cloudbilling.googleapis.com/v1/message:send`
-- Send a message to the agent. This is a blocking call that will return the task once it is completed, or a LRO if requested.
-- Scopes: `https://www.googleapis.com/auth/cloud-billing`, `https://www.googleapis.com/auth/cloud-billing.readonly`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: `SendMessageRequest`; Response: `SendMessageResponse`
-
-### `cloudbilling.message.stream`
-
-- Versions: v1
-- `POST https://cloudbilling.googleapis.com/v1/message:stream`
-- SendStreamingMessage is a streaming call that will return a stream of task update events until the Task is in an interrupted or terminal state.
-- Scopes: `https://www.googleapis.com/auth/cloud-billing`, `https://www.googleapis.com/auth/cloud-billing.readonly`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: `SendMessageRequest`; Response: `StreamResponse`
-
 ### `cloudbilling.organizations.billingAccounts.create`
 
 - Versions: v1
@@ -298,78 +282,6 @@ Base URL: `https://cloudbilling.googleapis.com`. Methods are listed by `id`; the
 - Scopes: `https://www.googleapis.com/auth/cloud-billing`, `https://www.googleapis.com/auth/cloud-billing.readonly`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `GoogleCloudBillingPricesV1betaListPricesResponse`
 
-### `cloudbilling.tasks.cancel`
-
-- Versions: v1
-- `POST https://cloudbilling.googleapis.com/v1/{+name}:cancel`
-- Cancel a task from the agent. If supported one should expect no more task updates for the task.
-- Scopes: `https://www.googleapis.com/auth/cloud-billing`, `https://www.googleapis.com/auth/cloud-billing.readonly`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: `CancelTaskRequest`; Response: `Task`
-
-### `cloudbilling.tasks.get`
-
-- Versions: v1
-- `GET https://cloudbilling.googleapis.com/v1/{+name}`
-- Get the current state of a task from the agent.
-- Scopes: `https://www.googleapis.com/auth/cloud-billing`, `https://www.googleapis.com/auth/cloud-billing.readonly`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `Task`
-
-### `cloudbilling.tasks.pushNotificationConfigs.create`
-
-- Versions: v1
-- `POST https://cloudbilling.googleapis.com/v1/{+parent}`
-- Set a push notification config for a task.
-- Scopes: `https://www.googleapis.com/auth/cloud-billing`, `https://www.googleapis.com/auth/cloud-billing.readonly`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: `TaskPushNotificationConfig`; Response: `TaskPushNotificationConfig`
-
-### `cloudbilling.tasks.pushNotificationConfigs.delete`
-
-- Versions: v1
-- `DELETE https://cloudbilling.googleapis.com/v1/{+name}`
-- Delete a push notification config for a task.
-- Scopes: `https://www.googleapis.com/auth/cloud-billing`, `https://www.googleapis.com/auth/cloud-billing.readonly`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `Empty`
-
-### `cloudbilling.tasks.pushNotificationConfigs.get`
-
-- Versions: v1
-- `GET https://cloudbilling.googleapis.com/v1/{+name}`
-- Get a push notification config for a task.
-- Scopes: `https://www.googleapis.com/auth/cloud-billing`, `https://www.googleapis.com/auth/cloud-billing.readonly`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `TaskPushNotificationConfig`
-
-### `cloudbilling.tasks.pushNotificationConfigs.list`
-
-- Versions: v1
-- `GET https://cloudbilling.googleapis.com/v1/{+parent}/pushNotificationConfigs`
-- Get a list of push notifications configured for a task.
-- Scopes: `https://www.googleapis.com/auth/cloud-billing`, `https://www.googleapis.com/auth/cloud-billing.readonly`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListTaskPushNotificationConfigResponse`
-
-### `cloudbilling.tasks.subscribe`
-
-- Versions: v1
-- `GET https://cloudbilling.googleapis.com/v1/{+name}:subscribe`
-- TaskSubscription is a streaming call that will return a stream of task update events. This attaches the stream to an existing in process task. If the task is complete the stream will return the completed task (like GetTask) and close the stream.
-- Scopes: `https://www.googleapis.com/auth/cloud-billing`, `https://www.googleapis.com/auth/cloud-billing.readonly`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `StreamResponse`
-
-### `cloudbilling.getCard`
-
-- Versions: v1
-- `GET https://cloudbilling.googleapis.com/v1/card`
-- GetAgentCard returns the agent card for the agent.
-- Scopes: `https://www.googleapis.com/auth/cloud-billing`, `https://www.googleapis.com/auth/cloud-billing.readonly`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `AgentCard`
-
-### `cloudbilling.generateInsights`
-
-- Versions: v1beta
-- `POST https://cloudbilling.googleapis.com/v1beta:generateInsights`
-- Analyzes cost data for a billing account and/or specific projects. Returns a natural language summary and supporting datasets.
-- Scopes: `https://www.googleapis.com/auth/cloud-billing`, `https://www.googleapis.com/auth/cloud-billing.readonly`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GenerateInsightsRequest`; Response: `GenerateInsightsResponse`
-
 ### Example request
 
 Generated from the Discovery entry of `cloudbilling.billingAccounts.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
@@ -392,7 +304,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the billing account to retrieve. For example, `billingAccounts/012345-567890-ABCDEF`. Format for this method (from its `flatPath`): `billingAccounts/{billingAccountsId}`. |
+| `name` | path | string | yes | Required. The resource name of the billing account to retrieve. For example, `billingAccounts/012345-567890-ABCDEF`. |
 
 ### `cloudbilling.billingAccounts.getIamPolicy` parameters
 
@@ -626,71 +538,13 @@ Authorization: Bearer ACCESS_TOKEN
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of prices to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. |
 | `pageToken` | query | string | no | Optional. Page token received from a previous ListPrices call to retrieve the next page of results. If this field is empty, the first page is returned. In the REST JSON response the field is `nextPageToken` (`GoogleCloudBillingPricesV1betaListPricesResponse`); pass its value as `pageToken`. |
 
-### `cloudbilling.tasks.cancel` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the task to cancel. Format: tasks/{task_id} |
-
-### `cloudbilling.tasks.get` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the task. Format: tasks/{task_id}. Format for this method (from its `flatPath`): `tasks/{tasksId}`. |
-| `historyLength` | query | integer (int32) | no | The number of most recent messages from the task's history to retrieve. |
-| `tenant` | query | string | no | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
-
-### `cloudbilling.tasks.pushNotificationConfigs.create` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent task resource for this config. Format: tasks/{task_id}. Format for this method (from its `flatPath`): `tasks/{tasksId}/pushNotificationConfigs`. |
-| `configId` | query | string | yes | Required. The ID for the new config. |
-| `tenant` | query | string | no | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
-
-### `cloudbilling.tasks.pushNotificationConfigs.delete` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the config to delete. Format: tasks/{task_id}/pushNotificationConfigs/{config_id} |
-| `tenant` | query | string | no | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
-
-### `cloudbilling.tasks.pushNotificationConfigs.get` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the config to retrieve. Format: tasks/{task_id}/pushNotificationConfigs/{config_id}. Format for this method (from its `flatPath`): `tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`. |
-| `tenant` | query | string | no | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
-
-### `cloudbilling.tasks.pushNotificationConfigs.list` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | The parent task resource. Format: tasks/{task_id} |
-| `pageSize` | query | integer (int32) | no | For AIP-158 these fields are present. Usually not used/needed. The maximum number of configurations to return. If unspecified, all configs will be returned. |
-| `pageToken` | query | string | no | A page token received from a previous ListTaskPushNotificationConfigRequest call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTaskPushNotificationConfigRequest` must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`ListTaskPushNotificationConfigResponse`); pass its value as `pageToken`. |
-| `tenant` | query | string | no | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
-
-### `cloudbilling.tasks.subscribe` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the task to subscribe to. Format: tasks/{task_id} |
-| `tenant` | query | string | no | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
-
-### `cloudbilling.getCard` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `tenant` | query | string | no | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta of `cloudbilling` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/cloudbilling.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260901) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/cloudbilling.v1.json, v1beta (revision 20260320) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/cloudbilling.v1beta.json). Resources on this page: billingAccounts, message, organizations, projects, services, skuGroups, skus, tasks, v1, v1beta.
+- Generated from the Discovery document(s) v1, v1beta of `cloudbilling` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/cloudbilling.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/cloudbilling.v1.json, v1beta (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/cloudbilling.v1beta.json). Resources on this page: billingAccounts, organizations, projects, services, skuGroups, skus.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/cloudbilling/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Path variables described as "Optional" in the Discovery document are still required by the route shown, so they are `yes` in the Required column: `parent` in `cloudbilling.billingAccounts.subAccounts.create`, `parent` in `cloudbilling.billingAccounts.subAccounts.list`, `parent` in `cloudbilling.organizations.billingAccounts.create`, `parent` in `cloudbilling.organizations.billingAccounts.list`. Their "Optional" disagrees with the URL template, and the Discovery document defines no URL without that segment; their descriptions in the table are corrected to say that they are required. Where a sibling method covers an alternative parent (another resource's method listed separately), call that method's route instead.
-- Added to the Discovery description: the `pageToken` rows of 15 methods (`cloudbilling.billingAccounts.list` … `cloudbilling.tasks.pushNotificationConfigs.list`) end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
+- Added to the Discovery description: the `pageToken` rows of 14 methods (`cloudbilling.billingAccounts.list` … `cloudbilling.skus.prices.list`) end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
 - Field masks in a REST URL: the descriptions list proto field names in snake_case. In a REST URL the field mask is the JSON form, and the protobuf `field_mask.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto) says under "JSON Encoding of Field Masks": "In JSON, a field mask is encoded as a single string where paths are separated by a comma. Fields name in each path are converted to/from lower-camel naming conventions.".
 - Source: https://cloudbilling.googleapis.com/$discovery/rest?version=v1, https://cloudbilling.googleapis.com/$discovery/rest?version=v1beta (https://developers.google.com/discovery)
 

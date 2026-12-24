@@ -1,5 +1,5 @@
 ---
-source: https://docs.cloud.google.com/sdk/docs/initializing
+source: https://docs.cloud.google.com/sdk/docs/initialize
 ---
 
 # Initializing the gcloud CLI
@@ -14,25 +14,17 @@ After installing the gcloud CLI, run `gcloud init` to perform initial setup. You
 gcloud init
 ```
 
-In a remote terminal session, prevent the browser-based authorization flow:
+In a remote terminal session, add `--console-only`, which provides the URL to the authentication and authorization flow instead of attempting to open it in your default browser:
 
 ```bash
-gcloud init --no-launch-browser
+gcloud init --console-only
 ```
 
 Steps:
 
 1. Create or select a configuration if prompted. A new installation gets a configuration named `default` set as active. With existing configurations you choose between re-initializing the active one, switching to another one and re-initializing it, or creating a new one.
-2. Complete authorization when prompted (browser login and grant, or select an existing account). With `--no-launch-browser`, copy the authorization URL into another browser window. `gcloud init` sets the `account` property.
-3. Choose a current project if prompted. With one accessible project it is selected for you; otherwise choose from projects where you have **Owner**, **Editor**, or **Viewer**. `gcloud init` sets the `project` property. With more than 200 projects you are prompted:
-
-   ```
-   This account has a lot of projects! Listing them all can take a while.
-    [1] Enter a project ID
-    [2] Create a new project
-    [3] List projects
-   Please enter your numeric choice:
-   ```
+2. Complete authorization when prompted (you might be asked to sign in again and grant access in a web browser, or to select an existing account). If you used `--console-only` and sign-in is required, copy the authorization URL into another browser window and follow the prompts. `gcloud init` sets the `account` property.
+3. Choose a Google Cloud project if prompted. With access to only one project (including the default project for your user account) it is selected for you; otherwise choose from projects where you have **Owner**, **Editor**, or **Viewer**. With access to more than 200 projects you are prompted to enter a project ID, create a new project, or list projects. `gcloud init` sets the `project` property.
 
 4. Choose a default Compute Engine zone if prompted (not shown if the Compute Engine API is not enabled or a default zone already exists in project-level metadata). `gcloud init` sets the `region` and `zone` properties.
 
@@ -50,19 +42,17 @@ project = example-project
 
 ## Options / Props
 
-Alternatives to `gcloud init`:
+| Name | Type | Description |
+|---|---|---|
+| `--console-only` | flag (`gcloud init`) | Provide the authorization URL instead of opening the default browser. `--no-launch-browser` is another name for the same flag (see [init.md](../commands/init/init.md)). |
 
-| Command | Description |
-|---|---|
-| `gcloud auth login` | Authorize with a user account without setting up a configuration. |
-| `gcloud auth activate-service-account` | Authorize with a service account instead of a user account. Useful for authorizing non-interactively and without a web browser. |
-| `gcloud config [COMMAND]` / `gcloud config configurations [COMMAND]` | Create and manage gcloud CLI configurations and properties. |
+To authorize separately from initialization, use [`gcloud auth login`](../config-auth/authorizing-user-account.md).
 
 ## Notes
 
 - If you choose to create a project, enable billing on it to use Google Cloud services.
 - Authorizing Application Default Credentials (ADC) for Cloud Client Libraries is a separate step (`gcloud auth application-default login`); ADC concepts belong to the `gcp-foundation` skill.
-- Source: https://docs.cloud.google.com/sdk/docs/initializing (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sdk/docs/initialize (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

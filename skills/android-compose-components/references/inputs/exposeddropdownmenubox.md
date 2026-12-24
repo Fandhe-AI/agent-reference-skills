@@ -27,7 +27,7 @@ ExposedDropdownMenuBox(
         onValueChange = {},
         readOnly = true,
         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-        modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable)
+        modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
     )
     ExposedDropdownMenu(
         expanded = expanded,
@@ -55,8 +55,8 @@ ExposedDropdownMenuBox(
 ## Notes
 
 - Not experimental in material3 1.5.0: `ExposedDropdownMenuBox` carries no `@ExperimentalMaterial3Api` annotation in the 1.5.0 sources (`ExposedDropdownMenu.kt`); it was `@ExperimentalMaterial3Api` in 1.4.0.
-- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (retrieved 2026-12-10)
-- Anchor the text field with `Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable)` (read-only field) or `MenuAnchorType.PrimaryEditable` (editable, autocomplete-style field).
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (ExposedDropdownMenu.kt, retrieved 2026-12-24)
+- Anchor the text field with `Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)` (read-only field) or `ExposedDropdownMenuAnchorType.PrimaryEditable` (editable, autocomplete-style field). `ExposedDropdownMenuAnchorType.SecondaryEditable` is for a secondary anchor (e.g. a trailing icon) of an editable field.
 - `ExposedDropdownMenuDefaults.TrailingIcon(expanded, modifier)` renders the standard rotating chevron; `ExposedDropdownMenuDefaults.textFieldColors(...)` / `outlinedTextFieldColors(...)` provide matching `TextFieldColors`.
 - Package: `androidx.compose.material3`.
 

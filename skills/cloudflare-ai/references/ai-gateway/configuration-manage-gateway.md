@@ -12,6 +12,8 @@ Requests that omit the gateway ID use `default`, which is created on the first a
 
 Snippet taken from https://developers.cloudflare.com/ai-gateway/get-started/
 
+Adapted (not in the official docs): the official example uses `@cf/moonshotai/kimi-k2.6`, retired on 2026-11-20 (requests fail with HTTP `410` / error `5028`); replaced with `@cf/zai-org/glm-5.3`.
+
 ```bash
 # Run `wrangler auth token` to get an auth token to replace $CLOUDFLARE_API_TOKEN,
 # and `wrangler whoami` to replace $CLOUDFLARE_ACCOUNT_ID.
@@ -20,7 +22,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
   --header "cf-aig-gateway-id: default" \
   --header "Content-Type: application/json" \
   --data '{
-    "model": "@cf/moonshotai/kimi-k2.6",
+    "model": "@cf/zai-org/glm-5.3",
     "messages": [{"role": "user", "content": "What is Cloudflare?"}]
   }'
 ```
@@ -61,6 +63,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
 - To switch Workers AI to prepaid credits: load credits, then Settings > Workers AI Billing > Unified billing > Save. To prevent Unified Billing fallback for BYOK third-party providers, turn on **Require provider credentials**.
 - Gateway-level retries suit cases where you control neither the client nor its backoff; per-request `cf-aig-*` headers override them. For cross-provider failover use dynamic routes.
 - Deleting a gateway is permanent.
+- Adapted from the official docs: the retired `@cf/moonshotai/kimi-k2.6` was replaced with `@cf/zai-org/glm-5.3`, a recommended replacement in https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ (fetched 2026-12-23). `@cf/zai-org/glm-5.3` requires the Workers Paid plan or prepaid AI Gateway credits.
 
 ## Related
 

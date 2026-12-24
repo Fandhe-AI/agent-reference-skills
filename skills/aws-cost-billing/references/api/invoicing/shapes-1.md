@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/invoicing/service/2024-12-01/invoicing-2024-12-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/invoicing/service/2024-12-01/invoicing-2024-12-01.json
 ---
 
 # AWS Invoicing data types (invoicing)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `invoicing`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/invoicing/service/2024-12-01/invoicing-2024-12-01.json#L254-L264 (shape `BuyerDomain`, lines 254-264 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/invoicing/service/2024-12-01/invoicing-2024-12-01.json#L254-L264 (shape `BuyerDomain`, lines 254-264 of the model file, verbatim):
 
 ```json
     "com.amazonaws.invoicing#BuyerDomain": {
@@ -113,7 +113,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Name` | string | no | length 0..1024; pattern `^[\s\S]*$` | The name of the contact person or role. |
-| `Email` | string | no | length 1..1024; pattern `^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$` | The email address of the contact person or role. |
+| `Email` | string | no | length 1..1024; pattern `^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$`; sensitive | The email address of the contact person or role. |
 
 ### CurrencyExchangeDetails
 
@@ -157,6 +157,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Amount` | string | no | length 0..1024; pattern `^[\s\S]*$` | The discounted amount. |
 | `Rate` | string | no | length 0..1024; pattern `^[\s\S]*$` | The details for the discount rate.. |
 
+### DocumentFormat
+
+- Kind: enum
+- The standard format of an e-invoice document.
+
+| Value | Description |
+|---|---|
+| `UBL_2_1` | OASIS Universal Business Language (UBL) 2.1. |
+| `CXML_1_2` | Commerce eXtensible Markup Language (cXML) 1.2. |
+
 ### EinvoiceDeliveryAttachmentType
 
 - Kind: enum
@@ -185,11 +195,11 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `EinvoiceDeliveryDocumentTypes` | list<[EinvoiceDeliveryDocumentType](shapes-1.md#einvoicedeliverydocumenttype)> | yes | length 0..10 | The types of e-invoice documents to be delivered. |
-| `EinvoiceDeliveryAttachmentTypes` | list<[EinvoiceDeliveryAttachmentType](shapes-1.md#einvoicedeliveryattachmenttype)> | no |  | The types of attachments to include with the e-invoice delivery. |
-| `Protocol` | [Protocol](shapes-1.md#protocol) | yes |  | The communication protocol to use for e-invoice delivery. |
-| `PurchaseOrderDataSources` | list<[PurchaseOrderDataSource](shapes-1.md#purchaseorderdatasource)> | yes |  | The sources of purchase order data to use for e-invoice generation and delivery. |
-| `ConnectionTestingMethod` | [ConnectionTestingMethod](shapes-1.md#connectiontestingmethod) | yes |  | The method to use for testing the connection to the procurement portal. |
+| `EinvoiceDeliveryDocumentTypes` | list<[EinvoiceDeliveryDocumentType](shapes-1.md#einvoicedeliverydocumenttype)> | yes | length 0..10 | The types of e-invoice documents to be delivered. A `CUSTOM` preference doesn't support `AWS_REQUEST_FOR_PAYMENT`. |
+| `EinvoiceDeliveryAttachmentTypes` | list<[EinvoiceDeliveryAttachmentType](shapes-1.md#einvoicedeliveryattachmenttype)> | no |  | The types of attachments to include with the e-invoice delivery. Not supported for a `CUSTOM` preference. |
+| `Protocol` | [Protocol](shapes-1.md#protocol) | yes |  | The communication protocol to use for e-invoice delivery. The value depends on the portal:<br>- For Zip, use Universal Business Language (`UBL`).<br>- For `CUSTOM`, this is a placeholder. Set it to `CXML`.<br>- For all other procurement portals, use commerce eXtensible Markup Language (cXML). |
+| `PurchaseOrderDataSources` | list<[PurchaseOrderDataSource](shapes-1.md#purchaseorderdatasource)> | yes |  | The sources of purchase order data to use for e-invoice generation and delivery. A `CUSTOM` preference doesn't support an entry for `AWS_REQUEST_FOR_PAYMENT`. |
+| `ConnectionTestingMethod` | [ConnectionTestingMethod](shapes-1.md#connectiontestingmethod) | yes |  | The method to use for testing the connection to the procurement portal. For a `CUSTOM` preference, this is a placeholder. Set it to `PROD_ENV_DOLLAR_TEST`; `TEST_ENV_REPLAY_TEST` isn't supported. Amazon Web Services sends one test event with the e-invoice ID `TEST-EINVOICE` instead. |
 | `EinvoiceDeliveryActivationDate` | timestamp | yes |  | The date when e-invoice delivery should be activated for this preference. |
 
 ### EinvoiceDeliveryStatus
@@ -380,6 +390,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `INVOICE` |  |
 | `CREDIT_MEMO` |  |
 | `PAYMENT_RECEIPT` |  |
+| `SETTLEMENT_STATEMENT` |  |
+| `SETTLEMENT_STATEMENT_CREDIT` |  |
 
 ### InvoiceUnit
 
@@ -418,7 +430,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### MarketplacePunchOutPreference
 
 - Kind: structure
-- Represents the Marketplace PunchOut configuration for a procurement portal preference.
+- Represents the Amazon Web Services Marketplace PunchOut configuration for a procurement portal preference.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -454,6 +466,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|
 | `SAP_BUSINESS_NETWORK` |  |
 | `COUPA` |  |
+| `JAGGAER` |  |
+| `ZIP` |  |
+| `CUSTOM` |  |
 
 ### ProcurementPortalPreference
 
@@ -467,8 +482,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ProcurementPortalName` | [ProcurementPortalName](shapes-1.md#procurementportalname) | yes |  | The name of the procurement portal. |
 | `BuyerDomain` | [BuyerDomain](shapes-1.md#buyerdomain) | yes |  | The domain identifier for the buyer in the procurement portal. |
 | `BuyerIdentifier` | string | yes | length 0..1024; pattern `^\S+$` | The unique identifier for the buyer in the procurement portal. |
+| `EinvoiceDeliveryEmail` | string | no | length 1..1024; pattern `^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$`; sensitive | The production email address that receives customer invoices for Zip. |
 | `SupplierDomain` | [SupplierDomain](shapes-1.md#supplierdomain) | yes |  | The domain identifier for the supplier in the procurement portal. |
-| `SupplierIdentifier` | string | yes | length 0..1024; pattern `^\S+$` | The unique identifier for the supplier in the procurement portal. |
+| `SupplierIdentifier` | string | yes | length 0..1024; pattern `^\S+$` | The supplier identifier in the procurement portal. |
 | `Selector` | [ProcurementPortalPreferenceSelector](shapes-1.md#procurementportalpreferenceselector) | no |  |  |
 | `ProcurementPortalSharedSecret` | string | no | length 0..1024; pattern `^\S+$` | The shared secret or authentication credential used for secure communication with the procurement portal. |
 | `ProcurementPortalInstanceEndpoint` | string | no | length 0..1024; pattern `^\S+$` | The endpoint URL where e-invoices are delivered to the procurement portal. |
@@ -477,9 +493,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `EinvoiceDeliveryEnabled` | boolean | yes |  | Indicates whether e-invoice delivery is enabled for this procurement portal preference. |
 | `EinvoiceDeliveryPreference` | [EinvoiceDeliveryPreference](shapes-1.md#einvoicedeliverypreference) | no |  | The e-invoice delivery configuration including document types, attachment types, and customization settings. |
 | `PurchaseOrderRetrievalEnabled` | boolean | yes |  | Indicates whether purchase order retrieval is enabled for this procurement portal preference. |
-| `MarketplacePunchOutEnabled` | boolean | no |  | Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to `false`. |
-| `MarketplacePunchOutPreference` | [MarketplacePunchOutPreference](shapes-1.md#marketplacepunchoutpreference) | no |  | The Marketplace PunchOut configuration for this procurement portal preference. This is present when `MarketplacePunchOutEnabled` is `true`. |
-| `Contacts` | list<[Contact](shapes-1.md#contact)> | no | length 1..1 | List of contact information for portal administrators and technical contacts. |
+| `MarketplacePunchOutEnabled` | boolean | no |  | Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to `false`. |
+| `MarketplacePunchOutPreference` | [MarketplacePunchOutPreference](shapes-1.md#marketplacepunchoutpreference) | no |  | The Amazon Web Services Marketplace PunchOut configuration for this procurement portal preference. This is present when `MarketplacePunchOutEnabled` is `true`. |
+| `Contacts` | list<[Contact](shapes-1.md#contact)> | no | length 0..1 | List of contact information for portal administrators and technical contacts. This list is empty for a `CUSTOM` preference. |
 | `EinvoiceDeliveryPreferenceStatus` | [ProcurementPortalPreferenceStatus](shapes-1.md#procurementportalpreferencestatus) | no |  | The current status of the e-invoice delivery preference. |
 | `EinvoiceDeliveryPreferenceStatusReason` | string | no | length 0..1024; pattern `^[\s\S]*$` | The reason for the current e-invoice delivery preference status. |
 | `PurchaseOrderRetrievalPreferenceStatus` | [ProcurementPortalPreferenceStatus](shapes-1.md#procurementportalpreferencestatus) | no |  | The current status of the purchase order retrieval preference. |
@@ -525,11 +541,11 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `BuyerDomain` | [BuyerDomain](shapes-1.md#buyerdomain) | yes |  | The domain identifier for the buyer in the procurement portal. |
 | `BuyerIdentifier` | string | yes | length 0..1024; pattern `^\S+$` | The unique identifier for the buyer in the procurement portal. |
 | `SupplierDomain` | [SupplierDomain](shapes-1.md#supplierdomain) | yes |  | The domain identifier for the supplier in the procurement portal. |
-| `SupplierIdentifier` | string | yes | length 0..1024; pattern `^\S+$` | The unique identifier for the supplier in the procurement portal. |
+| `SupplierIdentifier` | string | yes | length 0..1024; pattern `^\S+$` | The supplier identifier in the procurement portal. |
 | `Selector` | [ProcurementPortalPreferenceSelector](shapes-1.md#procurementportalpreferenceselector) | no |  |  |
 | `EinvoiceDeliveryEnabled` | boolean | yes |  | Indicates whether e-invoice delivery is enabled for this procurement portal preference. |
 | `PurchaseOrderRetrievalEnabled` | boolean | yes |  | Indicates whether purchase order retrieval is enabled for this procurement portal preference. |
-| `MarketplacePunchOutEnabled` | boolean | no |  | Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to `false`. |
+| `MarketplacePunchOutEnabled` | boolean | no |  | Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to `false`. |
 | `EinvoiceDeliveryPreferenceStatus` | [ProcurementPortalPreferenceStatus](shapes-1.md#procurementportalpreferencestatus) | no |  | The current status of the e-invoice delivery preference in this summary. |
 | `EinvoiceDeliveryPreferenceStatusReason` | string | no | length 0..1024; pattern `^[\s\S]*$` | The reason for the current e-invoice delivery preference status in this summary. |
 | `PurchaseOrderRetrievalPreferenceStatus` | [ProcurementPortalPreferenceStatus](shapes-1.md#procurementportalpreferencestatus) | no |  | The current status of the purchase order retrieval preference in this summary. |
@@ -545,7 +561,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `SupplierIdentifier` | string | yes | length 1.. | The unique identifier of the supplier within the procurement portal. |
+| `SupplierIdentifier` | string | yes | length 1.. | The allowlisted supplier identifier in the procurement portal. Use this exact value as the `SupplierIdentifier` when you create the procurement portal preference. |
 | `SellerOfRecord` | string | no | length 0..1024; pattern `^\S+$` | The Amazon Web Services seller of record associated with the supplier—the Amazon Web Services legal entity that issues invoices for the account (for example, `AWS_INC` or `AWS_EUROPE`). |
 | `CountryCode` | string | no | length 2..2; pattern `^[A-Z]{2}$` | The two-letter ISO 3166-1 alpha-2 country code associated with the supplier. |
 | `Environment` | [ProcurementPortalEnv](shapes-1.md#procurementportalenv) | no |  | The environment identifier for the supplier in the procurement portal. PROD for production env, or TEST for sandbox/test env. |
@@ -556,7 +572,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Value | Description |
 |---|---|
-| `CXML` |  |
+| `CXML` | The cXML protocol. Use this protocol for every procurement portal other than Zip. |
+| `UBL` | The Universal Business Language (UBL) protocol. Use this protocol only for Zip. |
 
 ### PurchaseOrderDataSource
 
@@ -704,10 +721,11 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `BuyerDomain` | [BuyerDomain](shapes-1.md#buyerdomain) | yes |  | The domain identifier for the buyer in the test environment of the procurement portal. |
 | `BuyerIdentifier` | string | yes | length 0..1024; pattern `^\S+$` | The unique identifier for the buyer in the test environment of the procurement portal. |
 | `SupplierDomain` | [SupplierDomain](shapes-1.md#supplierdomain) | yes |  | The domain identifier for the supplier in the test environment of the procurement portal. |
-| `SupplierIdentifier` | string | yes | length 0..1024; pattern `^\S+$` | The unique identifier for the supplier in the test environment of the procurement portal. |
+| `SupplierIdentifier` | string | yes | length 0..1024; pattern `^\S+$` | Specifies the supplier identifier in the test environment of the procurement portal. |
 | `ProcurementPortalSharedSecret` | string | no | length 0..1024; pattern `^\S+$` | The shared secret or authentication credential used for secure communication with the test environment. |
 | `ProcurementPortalInstanceEndpoint` | string | no | length 0..1024; pattern `^\S+$` | The endpoint URL where e-invoices are delivered in the test environment. |
 | `PurchaseOrderRetrievalEndpoint` | string | no | length 0..1024; pattern `^\S+$` | The endpoint URL used for retrieving purchase orders in the test environment. |
+| `EinvoiceDeliveryEmail` | string | no | length 1..1024; pattern `^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$`; sensitive | The test environment email address that receives customer invoices for Zip. |
 
 ### TestEnvPreferenceInput
 
@@ -719,9 +737,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `BuyerDomain` | [BuyerDomain](shapes-1.md#buyerdomain) | yes |  | The domain identifier to use for the buyer in the test environment. |
 | `BuyerIdentifier` | string | yes | length 0..1024; pattern `^\S+$` | The unique identifier to use for the buyer in the test environment. |
 | `SupplierDomain` | [SupplierDomain](shapes-1.md#supplierdomain) | yes |  | The domain identifier to use for the supplier in the test environment. |
-| `SupplierIdentifier` | string | yes | length 0..1024; pattern `^\S+$` | The unique identifier to use for the supplier in the test environment. |
+| `SupplierIdentifier` | string | yes | length 0..1024; pattern `^\S+$` | Specifies the supplier identifier in the test environment. The value depends on the portal:<br>- For Coupa, specify a free-form value.<br>- For all other portals, use the exact `SupplierIdentifier` that `ListProcurementPortalSuppliers` returns for the test environment. |
 | `ProcurementPortalSharedSecret` | string | no | length 0..1024; pattern `^\S+$` | The shared secret or authentication credential to use for secure communication in the test environment. |
 | `ProcurementPortalInstanceEndpoint` | string | no | length 0..1024; pattern `^\S+$` | The endpoint URL where e-invoices will be delivered in the test environment. |
+| `EinvoiceDeliveryEmail` | string | no | length 1..1024; pattern `^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$`; sensitive | The test environment email address that receives customer invoices for Zip. |
 
 ### ThrottlingException
 
@@ -777,7 +796,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/invoicing/service/2024-12-01/invoicing-2024-12-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/invoicing/service/2024-12-01/invoicing-2024-12-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

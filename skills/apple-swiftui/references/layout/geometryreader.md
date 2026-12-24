@@ -23,7 +23,7 @@ GeometryReader { proxy in
 |--------|------|-------------|
 | `size` | `CGSize` | The size of the container |
 | `safeAreaInsets` | `EdgeInsets` | Safe area insets of the container |
-| `frame(in:)` | `(CoordinateSpace) -> CGRect` | Frame of the container in the given coordinate space |
+| `frame(in:)` | `(some CoordinateSpaceProtocol) -> CGRect` | iOS 17.0+ / macOS 14.0+. Frame of the container in the given coordinate space. The older overload taking `CoordinateSpace` is marked deprecated in the SDK. |
 | `reservedRegions(kind:options:layoutDirectionBehavior:)` | `(ReservedRegion.Kind, ReservedRegion.QueryOptions = [], LayoutDirectionBehavior = .mirrors) -> [ReservedRegion]` | iOS 27.1+. Returns the reserved regions (areas reserved by an entity such as device hardware) that intersect the view, whether or not currently active. Kinds include `.occlusion` and `.division`. See [reservedregion](../adaptive-layout/reservedregion.md). |
 | `concentricCornerRadii` | `RectangleCornerRadii?` | 27.0+. Corner radii of the view's bounds concentric with the container shape; `nil` if no container shape is set or it provides insufficient corner info. |
 | `concentricCornerRadii(in:)` | `(CGRect) -> RectangleCornerRadii?` | 27.0+. Same, for a frame in the view's local coordinate space. |
@@ -33,6 +33,8 @@ GeometryReader { proxy in
 - Available: iOS 13.0+, macOS 10.15+, tvOS 13.0+, watchOS 6.0+, visionOS 1.0+
 - Returns a flexible preferred size to its parent; it expands to fill all offered space
 - Use sparingly — prefer layout primitives and `ViewThatFits` when possible, as `GeometryReader` can cause layout cycles if misused
+- The `frame(in:)` overload taking `CoordinateSpace` is soft deprecated (`deprecated: 100000.0`); this comes from the SDK availability annotation (`message: "use overload that accepts a CoordinateSpaceProtocol instead"`).
+- Source: https://developer.apple.com/documentation/swiftui/geometryproxy/frame(in:) (DocC JSON fetched 2026-12-24)
 
 ### concentricCornerRadii (27.0+)
 

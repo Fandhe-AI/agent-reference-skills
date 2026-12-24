@@ -82,6 +82,7 @@ loss_clusters = client.evals.generate_loss_clusters(eval_result=eval_result)
 | **Rapid Evaluation** | Testing new agent logic or model changes. | Frequent (Development) |
 | **Test Case Evaluation** | Regression testing against a specific dataset. | Scheduled (CI/CD) |
 | **Online Monitoring** | Tracking quality of a production agent deployment. | Continuous (Production) |
+| **Environment-based (Harbor) evaluation** (Preview) | Evaluating agents on multi-step stateful tasks (such as shell, file, skill, and coding tasks) in isolated Harbor sandboxes with deterministic verifier scripts and optional trajectory autoraters ([evaluate-harbor.md](./evaluate-harbor.md)). | On demand (Benchmarking) |
 
 ## Notes
 
@@ -90,11 +91,12 @@ loss_clusters = client.evals.generate_loss_clusters(eval_result=eval_result)
 - Corrected from the official docs: step 3 calls `client.evals.evaluate(traces=traces, ...)`; the SDK parameter is `dataset` (google-cloud-aiplatform 2.10.0 `vertexai/_genai/evals.py`, and the same in google-cloud-agentplatform 2.10.0).
 - Left out: step 5 of the source ("use the Optimizer service to programmatically refine your agent's system instructions or tool descriptions based on the failure data") calls `client.optimizer.optimize(targets=["system_prompt"], benchmark=eval_result, tests=eval_dataset)`. Neither `vertexai.Client` (google-cloud-aiplatform 2.10.0) nor `agentplatform.Client` (google-cloud-agentplatform 2.10.0) has an `optimizer` attribute (the clients expose `prompt_optimizer`, whose `optimize(method, config)` takes different parameters), so the block is not reproduced.
 - Checked in google-cloud-aiplatform 2.10.0: `generate_conversation_scenarios(*, agent_info, config, ...)` (config fields include `count` and `generation_instruction`), `run_inference(*, src, model=None, agent=None, location=None, config=None)` (config field `user_simulator_config` with `max_turn`) and `generate_loss_clusters(*, eval_result, ...)` exist; metric names given as strings such as `"MULTI_TURN_TASK_SUCCESS"` are resolved to `RubricMetric` members.
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-agents (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-agents (retrieved 2026-11-21; Evaluation types table rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source writes `pip install google-cloud-aiplatform[adk,evaluation]` unquoted.
 
 ## Related
 
+- [evaluate-harbor.md](./evaluate-harbor.md)
 - [agent-evaluation.md](./agent-evaluation.md)
 - [evaluate-online.md](./evaluate-online.md)
 - [view-results.md](./view-results.md)

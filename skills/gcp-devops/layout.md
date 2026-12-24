@@ -10,7 +10,7 @@ skills/gcp-devops/
   task-map.md                     # タスク → カテゴリ マッピングの詳細表（SKILL.md から分離）
   layout.md                       # このディレクトリツリー（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14（device-run は 2026-11-30）
+    gcloud/                       # 機械生成: gcloud 593.0.0（取得 2026-11-14 / 2026-11-30 / 2026-12-01）/ 596.0.1（取得 2026-12-23）（device-run は sessions 以外が 2026-11-30 のまま）
       README.md
       artifacts/                  # Artifact Registry: repositories・packages・docker・files・tags・versions・attachments・sbom・vulnerabilities 等
         README.md
@@ -45,21 +45,21 @@ skills/gcp-devops/
       device-run/                 # Developer Device Platform（Device Run）: devices・sessions・software-versions・operations・locations（alpha / beta のみ）
         README.md
         device-run-<group>.md
-      workload-manager/           # Workload Manager: evaluations・rules（alpha のみ）
+      workload-manager/           # Workload Manager: evaluations・rules（alpha / beta）
         README.md
         workload-manager-<group>.md
       software-delivery-trust/    # attestations・authorities・policies・policy-bindings・settings・operations（alpha のみ。ガイドなし）
         README.md
         software-delivery-trust-<group>.md
-    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
+    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
       README.md
-      <service>.md                # artifactregistry-1/2・cloudbuild・clouddeploy・containerregistry・securesourcemanager・source・developerconnect・apphub-1/2・designcenter・saasservicemgmt・workloadmanager・progressiverollout・remotebuildexecution
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+      <service>.md                # artifactregistry-1/2・cloudbuild・clouddeploy・containerregistry・securesourcemanager・source・developerconnect・apphub-1/2・designcenter-1/2・saasservicemgmt・workloadmanager・progressiverollout・remotebuildexecution・apphubendpoint・appoptimize・devicerun・saasconfig
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # artifactregistry / cloudbuild / clouddeploy / securesourcemanager / developerconnect / apphub / saasservicemgmt / workloadmanager / devicerun
         <api>.md
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # rest/ と同じ 9 API
@@ -132,9 +132,9 @@ skills/gcp-devops/
       <page>.md
 ```
 
-`references/gcloud/` が担当する gcloud グループ（13）: `artifacts` / `builds` / `deploy` / `source-manager` / `source` / `developer-connect` / `apphub` / `design-center` / `app-lifecycle-manager` / `app-optimize` / `workload-manager` / `software-delivery-trust` / `device-run`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS のみ（`device-run` の GA の無いコマンドは EXAMPLES も載せる。各ページ冒頭に明記）。
+`references/gcloud/` が担当する gcloud グループ（13）: `artifacts` / `builds` / `deploy` / `source-manager` / `source` / `developer-connect` / `apphub` / `design-center` / `app-lifecycle-manager` / `app-optimize` / `workload-manager` / `software-delivery-trust` / `device-run`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）（各ページ冒頭に明記）。
 
-- alpha のみのグループは `workload-manager` と `software-delivery-trust`、beta のみのグループは `app-optimize`。`device-run` は alpha と beta のみ（devices・sessions・software-versions は alpha / beta、operations・locations は alpha のみ）。`design-center` は GA と alpha、`app-lifecycle-manager` は GA・alpha・beta のコマンドを持つ（gcloud 593.0.0 の生成ページで確認）
+- alpha のみのグループは `software-delivery-trust`、beta のみのグループは `app-optimize`。`workload-manager` は alpha / beta のみ。`device-run` は alpha と beta のみ（devices・sessions・software-versions は alpha / beta、operations・locations は alpha のみ）。`design-center` は GA と alpha、`app-lifecycle-manager` は GA と beta のコマンドを持つ（gcloud 593.0.0 / 596.0.1 の生成ページで確認）
 - `source` グループは Cloud Source Repositories（新規顧客は利用不可）。Secure Source Manager は `source-manager` グループ
 - `deploy` グループの `releases create` の `--skaffold-file` 等は Skaffold に依存する。Skaffold の gcloud 同梱終了は上記の告知と `cloud-deploy-skaffold-targets/` を参照する
 - `gcloud container images`（Container Registry 向けの旧コマンド）は `container` グループで `gcp-gke` の担当
@@ -146,8 +146,8 @@ skills/gcp-devops/
 - `devicerun` は Developer Device Platform（Device Run）の REST API。gcloud は `device-run` グループ（`references/gcloud/device-run/`）。ガイドは `app-optimize-device-platform/` に App Optimize と同居
 - Cloud Source Repositories・Design Center・App Optimize・Software Delivery Trust・Progressive Rollout・Remote Build Execution の REST ページは無い（Discovery document を取得できた API のみ）
 
-`references/iam/` のファイル（15）: `artifactregistry-1` / `artifactregistry-2` / `containerregistry`（停止済み）/ `cloudbuild` / `clouddeploy` / `securesourcemanager` / `source`（新規顧客は利用不可）/ `developerconnect` / `apphub-1` / `apphub-2` / `designcenter` / `saasservicemgmt` / `workloadmanager` / `progressiverollout` / `remotebuildexecution`。
+`references/iam/` のファイル（20）: `artifactregistry-1` / `artifactregistry-2` / `containerregistry`（停止済み）/ `cloudbuild` / `clouddeploy` / `securesourcemanager` / `source`（新規顧客は利用不可）/ `developerconnect` / `apphub-1` / `apphub-2` / `designcenter-1` / `designcenter-2` / `saasservicemgmt` / `workloadmanager` / `progressiverollout` / `remotebuildexecution` / `apphubendpoint` / `appoptimize` / `devicerun` / `saasconfig`。
 
-- 権限の数が多いサービスは `-1` `-2` に分割されている（Artifact Registry・App Hub）。`-2` は権限の続き
+- 権限の数が多いサービスは `-1` `-2` に分割されている（Artifact Registry・App Hub・Design Center）。`-2` は権限の続き
 - `progressiverollout` と `remotebuildexecution` は機械生成ページ（gcloud / REST / IAM のうち IAM のみ）だけで、製品のガイドは収録していない
 - `software-delivery-trust` は gcloud（alpha）の機械生成ページだけで、ガイド・REST・IAM は無い

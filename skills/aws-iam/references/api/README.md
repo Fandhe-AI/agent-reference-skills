@@ -10,7 +10,7 @@
 | AWS IAM CredentialBroker (`credentialbroker`) | AWS IAM CredentialBroker manages credentials that your workloads use to call non-AWS parties. | [credentialbroker/README.md](credentialbroker/README.md) |
 | AWS IAM CredentialBroker Control (`credentialbroker-control`) | AWS IAM CredentialBroker obtains, refreshes, authorizes and vaults credentials issued by external identity providers ... | [credentialbroker-control/README.md](credentialbroker-control/README.md) |
 | AWS Identity and Access Management (`iam`) | Identity and Access Management (IAM) is a web service for securely controlling access to Amazon Web Services services. | [iam/README.md](iam/README.md) |
-| IAM Toolbox (Preview) (`iam-toolbox`) | Contains APIs to work with AWS Identity and Access Management (IAM). | [iam-toolbox/README.md](iam-toolbox/README.md) |
+| IAM Toolbox (`iam-toolbox`) | Contains APIs to work with AWS Identity and Access Management (IAM). | [iam-toolbox/README.md](iam-toolbox/README.md) |
 | AWS SSO Identity Store (`identitystore`) | The Identity Store service used by IAM Identity Center provides a single place to retrieve all of your identities ... | [identitystore/README.md](identitystore/README.md) |
 | IAM Roles Anywhere (`rolesanywhere`) | Identity and Access Management Roles Anywhere provides a secure way for your workloads such as servers, containers, and ... | [rolesanywhere/README.md](rolesanywhere/README.md) |
 | AWS Sign-In Service (`signin`) | AWS Sign-In manages authentication for AWS services. | [signin/README.md](signin/README.md) |

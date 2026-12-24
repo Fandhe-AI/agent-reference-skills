@@ -171,7 +171,8 @@ skills/gcp-iac/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-19（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（機械生成分。gcloud 593.0.0 の help、Discovery document、roles-permissions ページ。各ページ Notes に記載）
+- 取得日: ガイドは 2026-11-19、更新したページは 2026-12-24（`docs.cloud.google.com/<path>.md.txt` の Markdown twin。twin に無い節・例は HTML。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分。gcloud 593.0.0 の help、Discovery document、roles-permissions ページ。各ページ Notes に記載）
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版（版の無いものは再取得した内容）と差分が無かったページは元の表記のままにしているため、Discovery のタグ（v2.202.0 と v2.204.1）と取得日が混在する（gcloud は全ページ 593.0.0）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 9 カテゴリは公式ガイド由来の手書き
 - 変更・終了（references で確認したもの）:

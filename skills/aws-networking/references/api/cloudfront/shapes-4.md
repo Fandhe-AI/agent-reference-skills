@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json
 ---
 
 # Amazon CloudFront data types (cloudfront) (part 4/4)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `cloudfront`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json#L27168-L27188 (shape `WebAclCustomization`, lines 27168-27188 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json#L27391-L27411 (shape `WebAclCustomization`, lines 27391-27411 of the model file, verbatim):
 
 ```json
     "com.amazonaws.cloudfront#WebAclCustomization": {
@@ -88,6 +88,20 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Enabled` | boolean | no |  | Indicates whether the distribution tenants are in an enabled state. If disabled, the distribution tenant won't service traffic. |
 | `Status` | string | no |  | The status of the distribution tenant. |
 
+### StatusReasonCode
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `domain-control-not-established` |  |
+| `http-only-no-covering-certificate` |  |
+| `http-only-expired-tenant-certificate` |  |
+| `http-only-expired-distribution-certificate` |  |
+| `https-distribution-certificate` |  |
+| `https-tenant-certificate` |  |
+| `not-evaluated` |  |
+
 ### VpcOriginList
 
 - Kind: structure
@@ -114,7 +128,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

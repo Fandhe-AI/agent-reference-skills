@@ -28,7 +28,7 @@ The output (sample from the current page, `cloudflared` 2025.2.0) is a banner su
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages).
 - A Quick Tunnel exposes your local server to anyone with the URL; stop it when finished and do not expose sensitive services.
 - Install `cloudflared` on Windows, Linux or macOS from the Cloudflare Tunnel downloads page (https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/).
 - Pages provides separate preview URLs for branches and commits; the tunnel is for sharing an in-development app. The source's sample output was refreshed (it now shows a Quick Tunnel banner and notes account-less Tunnels have no uptime guarantee); the log lines are omitted here.

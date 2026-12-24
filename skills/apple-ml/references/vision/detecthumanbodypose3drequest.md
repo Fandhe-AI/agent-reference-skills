@@ -10,8 +10,9 @@ let handler = ImageRequestHandler(cgImage, orientation: nil)
 let observations = try await handler.perform(request)
 
 for observation in observations {
-    let rightWrist = try? observation.pointInCameraSpace(.rightWrist)
-    print(rightWrist?.position ?? .zero)
+    if let rightWrist = observation.joint(for: .rightWrist) {
+        print(rightWrist.position)
+    }
 }
 ```
 
@@ -30,6 +31,7 @@ for observation in observations {
 - `final class` (reference type), unlike most other modern Vision requests which are `struct`.
 - `init(_:frameAnalysisSpacing:)` accepts an optional `CMTime` to control how often frames are analyzed in a sequence.
 - If the system allows it, the request uses `AVDepthData` to improve accuracy, distinct from the 2D `DetectHumanBodyPoseRequest`.
+- Source: https://developer.apple.com/documentation/vision/detecthumanbodypose3drequest (retrieved 2026-12-24)
 
 ## Related
 

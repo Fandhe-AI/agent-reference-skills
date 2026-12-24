@@ -1,6 +1,6 @@
 # Continue Parent
 
-`continueParentOnFailure` オプションにより、子ジョブが失敗した場合に親ジョブを即座に処理開始できます。`removeUnprocessedChildren` メソッドで未処理の子ジョブを動的にクリーンアップし、`getFailedChildrenValues()` で失敗原因を判別できます。(v5.58.0 以降)
+`continueParentOnFailure` オプションにより、子ジョブが失敗した場合に親ジョブを即座に処理開始できます。`removeUnprocessedChildren` メソッドで未処理の子ジョブを動的にクリーンアップし、`getIgnoredChildrenFailures()` で失敗原因を判別できます。(v5.58.0 以降)
 
 ## continueParentOnFailure
 
@@ -33,7 +33,7 @@ const originalTree = await flow.add({
 });
 ```
 
-子ジョブに `continueParentOnFailure: true` を設定すると、その子が失敗した時点で親ジョブが即座に active 状態に移行します（他の子ジョブがまだ処理中でも）。
+子ジョブに `continueParentOnFailure: true` を設定すると、その子が失敗した時点で親ジョブは wait リストへ移り、処理されます（他の子ジョブがまだ処理中でも）。
 
 ## removeUnprocessedChildren
 
@@ -48,45 +48,58 @@ await job.removeUnprocessedChildren();
 | 削除される | waiting, delayed 状態の子ジョブ |
 | 削除されない | active, completed, failed 状態の子ジョブ |
 
-## getFailedChildrenValues
+## getIgnoredChildrenFailures
 
-失敗した子ジョブの ID とエラーメッセージのマッピングを取得します:
+失敗した子ジョブの job key（Redis では `<prefix>:<queueName>:<jobId>`）とエラーメッセージのマッピングを取得します。deprecated の `getFailedChildrenValues()` を置き換えるメソッドです:
 
 ```typescript
-const failedChildren = await job.getFailedChildrenValues();
-// { "job-id-1": "Upload failed" }
+const failedChildren = await job.getIgnoredChildrenFailures();
 ```
 
 失敗した子がない場合は空オブジェクトを返します。
 
 ## 親 Worker での分岐処理
 
+フロー定義は上の `continueParentOnFailure` の節と同じ。
+
 ```typescript
-const processor = async (job) => {
-  const failedChildren = await job.getFailedChildrenValues();
+// Processor for the parent job
+const processor = async job => {
+  // Check if any children failed
+  const failedChildren = await job.getIgnoredChildrenFailures();
   const hasFailedChildren = Object.keys(failedChildren).length > 0;
 
   if (hasFailedChildren) {
-    // パス1: 子ジョブの失敗により continueParentOnFailure がトリガー
-    console.log(`Parent job ${job.name} triggered by child failure(s):`, failedChildren);
+    // Path 1: A child failed, triggering continueParentOnFailure
+    console.log(
+      `Parent job ${job.name} triggered by child failure(s):`,
+      failedChildren,
+    );
 
-    // 未処理の子ジョブを削除
+    // Remove unprocessed children
     await job.removeUnprocessedChildren();
     console.log('Unprocessed child jobs have been removed.');
+
+    // Additional cleanup or error handling can go here
   } else {
-    // パス2: すべての子ジョブが正常完了
-    console.log(`Parent job ${job.name} processing after all children completed successfully.`);
+    // Path 2: All children completed successfully
+    console.log(
+      `Parent job ${job.name} processing after all children completed successfully.`,
+    );
+
+    // Proceed with normal parent logic (e.g., aggregating results)
   }
 };
 ```
 
-## 注意点
+## Notes
 
-- `continueParentOnFailure` は子ジョブの失敗時に親を即座に active 状態にします（デフォルトでは全子ジョブの完了を待つ）
+- `continueParentOnFailure` moves the parent to the wait list, to be processed, as soon as a child with this option fails (by default the parent waits for all children).
 - `removeUnprocessedChildren` は active, completed, failed 状態のジョブには影響しません
 - ファイルアップロードなど、1つの失敗で残りを中止すべきワークフローに適しています
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/flows/continue-parent.md (tag v6.9.1, fetched 2026-12-23).
 
-## 関連
+## Related
 
 - [./flows.md](./flows.md) — FlowProducer の基本
 - [./fail-parent.md](./fail-parent.md) — 子失敗時の親の失敗

@@ -228,7 +228,7 @@ Deno.serve(async (req) => {
 - `invoke()` はデフォルトで現在のセッションの JWT を `Authorization` ヘッダに自動付与する
 - `body` にオブジェクトを渡すと自動で `Content-Type: application/json` が設定される
 - `FormData` を渡す場合は `Content-Type` を手動設定しない（ブラウザが自動で `multipart/form-data` を設定）
-- Edge Function のタイムアウトはプランにより異なる（Free: 150秒、Pro: 400秒）
+- Edge Function が 150 秒以内に応答を返さないと、プランに関係なく 504 になる（request idle timeout）。worker の稼働時間の上限（Free 150 秒、有料プラン 400 秒）とは別。Source: https://supabase.com/docs/guides/functions/limits.md （取得日 2026-12-24）
 - ストリーミングレスポンスを受け取るには、Edge Function 側で `ReadableStream` を返す必要がある
 - `region` を指定すると、特定リージョンの Edge Function を呼び出せる
 - CORS エラーが発生する場合は、Edge Function 側で適切なヘッダを設定する

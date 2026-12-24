@@ -72,6 +72,7 @@ Gemini API key models:
 | Model | ID |
 |-------|----|
 | Gemini 4 Neon (paid tier only) | `gemini-4-neon` |
+| Gemini Helium (1M context window; temporary alias `gemini-4-helium`) | `gemini-helium` |
 | Gemini 4 Hydrogen (free and paid tiers) | `gemini-4-hydrogen` |
 | Gemini 4 Carbon (paid tier only) | `gemini-4-carbon` |
 | Gemini 4 Argon (flagship reasoning) | `gemini-4-argon` |
@@ -93,6 +94,8 @@ Gemini 4 Argon and Carbon reasoning effort mapping (API key):
 | `max`, `ultra` | `high` | 1,048,576 tokens minus the input (long decode) |
 
 Gemini 4 Hydrogen and Neon have a fourth level: Hermes sends `xhigh` for the `xhigh`, `max` and `ultra` efforts, with the same output budgets; Google's default level for them is `high`.
+
+Gemini Helium supports five levels: `minimal`, `low`, `medium`, `high` (Google's default) and `xhigh`. Unlike Argon, Carbon, Hydrogen and Neon (which reject `minimal` and stay at `low`), Hermes maps `none` and `minimal` to `minimal` (thoughts hidden for `none`) and sends `xhigh` for `xhigh`, `max` and `ultra`.
 
 Sign out vs. disconnect:
 
@@ -126,7 +129,11 @@ Sign out vs. disconnect:
 - Use native IDs (`gemini-3.8-flash`), not OpenRouter-style `google/gemini-3.8-flash`. The `*-latest` aliases advance automatically and may change API-key charges; use explicit IDs for reproducibility. Gemma is free-tier-only with low caps and hidden from the default picker; set it directly in config. Model availability changes; rerun `hermes model`.
 - `/model` switches among configured models only; it does not start sign-in or collect keys. `hermes doctor` checks Google sign-in credentials or `GOOGLE_API_KEY` / `GEMINI_API_KEY`. Works with all gateway platforms.
 - Troubleshooting: "Gemini native client requires an API key" (set a key, rerun `hermes model`); "This Google API key is on the free tier" (enable billing or use plan sign-in); "404 model not found" (pick another model); `400` region not supported (check Google's available regions); "429 quota exceeded" on Gemma (move to a paid model); copied credentials rejected (remove them and sign in on the remote host); schema errors (upgrade Hermes).
-- Source: https://hermesagent.com/docs/guides/google-gemini (v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/guides/google-gemini (v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+
+### v1.0.8 additions
+
+- The `gemini` and `google-ai-ultra` providers (including the aliases `google`, `google-gemini` and `google-ai-studio`) ship as the official `google` plugin and are updated with plugin releases. New installs get it by default and existing Gemini users are migrated automatically; if `hermes model` does not offer Google, run `hermes plugins install google`. The native provider needs no extra Python package.
 
 ## Related
 

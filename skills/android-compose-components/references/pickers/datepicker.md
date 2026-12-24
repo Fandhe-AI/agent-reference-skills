@@ -62,11 +62,12 @@ DatePickerDialog(
 
 ## Notes
 
-- Stable in Material3 1.4.0 (no `@ExperimentalMaterial3Api` opt-in required; the guide snippets' `@OptIn` is not needed for these APIs).
+- Not experimental in material3 1.5.0: no `@ExperimentalMaterial3Api` opt-in is required.
 - Set `initialDisplayMode = DisplayMode.Input` (via `rememberDatePickerState`) to start in keyboard-entry mode.
 - Can also be shown "docked" inline (e.g. inside a `Popup`) instead of a modal dialog.
 - Package: `androidx.compose.material3`.
 - This is the Jetpack Compose (Kotlin) API — distinct from the same-named SwiftUI / Ark UI / Chakra UI / fandhe-frontend components.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (DatePicker.kt, retrieved 2026-12-24)
 
 ## Related
 

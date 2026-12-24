@@ -41,19 +41,16 @@ docker run -d \
   --name hermes \
   --restart unless-stopped \
   -v ~/.hermes:/opt/data \
-  -p 9120:9120 \
-  -e HERMES_DASHBOARD_BASIC_AUTH_USERNAME=admin \
-  -e HERMES_DASHBOARD_BASIC_AUTH_PASSWORD="$(openssl rand -hex 16)" \
-  -e HERMES_DASHBOARD_BASIC_AUTH_SECRET="$(openssl rand -base64 32)" \
+  -p 127.0.0.1:9120:9120 \
   nousresearch/hermes-agent gateway run
 ```
 
-Interactive sign-in inside the running container (then restart the gateway):
+A non-loopback `webapp.host` or `public_url` requires a Webapp sign-in provider. Until one is configured the gateway keeps running and serves local native clients, but keeps the Webapp off (the container does not exit). So configure a provider inside the running container, then restart the gateway:
 
 ```sh
 # Nous Portal OAuth (recommended for tunnels and public hosts)
 docker exec hermes hermes webapp register --public-url https://hermes.example.com
-# Username and password (trusted LAN / VPN only)
+# Username and password (discouraged; offline or isolated LAN only, never public internet)
 docker exec -i hermes hermes webapp password --username admin --password-stdin < /run/secrets/webapp_password
 ```
 
@@ -169,6 +166,11 @@ model:
 ### Migration (v0.22 -> v0.23)
 
 - Migration (v0.22 -> v0.23): per-profile s6 gateway slots moved from `/run/service/gateway-<name>/` to `/run/hermes-service/gateway-<name>/` (including `/command/s6-svstat /run/hermes-service/gateway-<name>` and the `02-reconcile-profiles` reconciler); the image's browser path file moved from `/etc/hermes/agent-browser-executable-path` to `/etc/hermes/chromium-executable-path`.
+
+### v1.0.8 additions
+
+- Remote clients use the gateway Webapp (port `9120`): configure Nous Portal OAuth (recommended) and never port-forward it to the internet without TLS in front; username/password is for offline or isolated LANs only.
+- On a host without a container, `hermes gateway run --listen HOST:PORT` (or `HERMES_GATEWAY_LISTEN`) sets the listener; the image's supervised gateway reads `webapp.host` / `webapp.port` from `config.yaml`.
 
 ## Related
 

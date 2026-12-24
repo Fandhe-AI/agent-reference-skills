@@ -21,7 +21,7 @@ processors:
   batch:
 
 exporters:
-  # Swap for your sink (datadog, clickhouse, logging, etc.)
+  # Swap for your sink's exporter
   logging:
     verbosity: basic
 
@@ -37,27 +37,13 @@ service:
       exporters: [logging]
 ```
 
-Datadog Agent OTLP ingest:
-
-```yaml
-logs_enabled: true
-
-otlp_config:
-  receiver:
-    protocols:
-      http:
-        endpoint: 0.0.0.0:4318
-  logs:
-    enabled: true
-```
-
 Enable (in **Team Settings > OpenTelemetry Export**): (1) **Create destination** with the base URL (no `/v1/...`; Grok Build appends `/v1/metrics` and `/v1/logs`) and auth headers; (2) **Test connection**; (3) **Enable** (exporting starts within about a minute).
 
 ## Options / Props
 
 ### Prerequisites
 
-- An HTTPS endpoint that accepts OTLP/HTTP protobuf on `/v1/metrics` and `/v1/logs` (Datadog Agent OTLP ingest, the OpenTelemetry Collector, and ClickHouse/ClickStack work).
+- An HTTPS endpoint that accepts OTLP/HTTP protobuf on `/v1/metrics` and `/v1/logs` (for example an OpenTelemetry Collector).
 - A bearer token or API key Grok Build can send as a request header.
 - The endpoint must be reachable from the public internet from the source IPs below.
 
@@ -111,10 +97,10 @@ Grok Bot conversations arrive as `cursor.surface=grok_bot`.
 - Delivery: metrics are at-most-once; logs are at-least-once (dedupe on `cursor.event.id`). No backfill. Editing the endpoint or credentials keeps the destination; disabling or deleting drops in-flight data. Headers are stored encrypted; credential edits take effect in about 30 seconds. Sum metric deltas per series; a strict delta-to-cumulative processor may drop end-time-inverted points.
 - Limitations: cost is a best-effort estimate (for BYOK only the Grok Build Token Rate); no trace context (`trace_id` / `span_id`) and no traces; metric datapoints carry no correlation ids (use log attributes); new families default on unless `auto_enable_new_families` is off.
 - Joining: `cursor.conversation.id` is the session key (composer chat UUID in IDE and CLI, `bc-...` agent id for cloud agents, the Bot's identifier for Grok Bot); `cursor.usage_event.id` is the request-grain key on api logs; `cursor.event.id` is dedupe only. Join `cursor.user.account_id` to `id` in `GET /teams/members` to name a person. Cloud Project runs carry `cursor.project.id`. Within a Grok Bot turn, order by `cursor.grok_bot.event.sequence`; subagents use `cursor.grok_bot.root_turn.id`. Billing correction: join `cursor.api.correction` to `api.request` / `api.error` on `cursor.usage_event.id` and treat the group as not billed.
-- A Datadog Agent needs OTLP HTTP ingest and logs enabled (env equivalents: `DD_OTLP_CONFIG_RECEIVER_PROTOCOLS_HTTP_ENDPOINT=0.0.0.0:4318`, `DD_LOGS_ENABLED=true`, `DD_OTLP_CONFIG_LOGS_ENABLED=true`). For Databricks or ClickHouse sinks run a collector with an OTLP HTTP receiver and the vendor exporter, summing metric deltas and deduping logs on `cursor.event.id`. Terminate TLS in front of the collector and enter `https://otel.example.com`, not `https://otel.example.com:4318/v1`.
+- For warehouse or columnar destinations run a collector with an OTLP HTTP receiver and an exporter for your sink, summing metric deltas and deduping logs on `cursor.event.id`. Terminate TLS in front of the collector and enter `https://otel.example.com`, not `https://otel.example.com:4318/v1`.
 - Grok Build adds new metrics and events as coverage expands and gives explicit notice before it renames or removes anything. Every metric, log event, and attribute is on the wire reference page.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/enterprise/opentelemetry-export (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/enterprise/opentelemetry-export (retrieved 2026-12-24)
 - Security note: the `0.0.0.0:4318` OTLP receiver in the examples accepts unauthenticated plaintext HTTP on every interface; use it only on a private network or behind a TLS-terminating, authenticated proxy, since Grok Build requires an HTTPS endpoint.
 
 ## Related

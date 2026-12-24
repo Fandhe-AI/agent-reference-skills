@@ -170,10 +170,9 @@ Use `proton:<Action>` in the `Action` element of an IAM policy. The tables below
 | `CreateEnvironmentAccountConnection` | not listed | `proton:CreateEnvironmentAccountConnection`, `proton:TagResource`, `iam:PassRole` |
 | `CreateEnvironmentTemplate` | not listed | `proton:CreateEnvironmentTemplate`, `proton:TagResource` |
 | `CreateEnvironmentTemplateVersion` | not listed | `proton:CreateEnvironmentTemplateVersion`, `proton:TagResource` |
-| `CreateRepository` | not listed | `proton:CreateRepository`, `proton:TagResource`, `codestar-connections:PassConnection` |
+| `CreateRepository` | not listed | `proton:CreateRepository`, `codestar-connections:PassConnection` |
 | `CreateService` | not listed | `proton:CreateService`, `proton:TagResource`, `codestar-connections:PassConnection` |
 | `CreateServiceInstance` | not listed | `proton:CreateServiceInstance`, `proton:TagResource` |
-| `CreateServiceSyncConfig` | not listed | `proton:CreateServiceSyncConfig` |
 | `CreateServiceTemplate` | not listed | `proton:CreateServiceTemplate`, `proton:TagResource` |
 | `CreateServiceTemplateVersion` | not listed | `proton:CreateServiceTemplateVersion`, `proton:TagResource` |
 | `CreateTemplateSyncConfig` | not listed | `proton:CreateTemplateSyncConfig` |
@@ -245,14 +244,13 @@ Use `proton:<Action>` in the `Action` element of an IAM policy. The tables below
 | `UpdateServiceSyncBlocker` | not listed | `proton:UpdateServiceSyncBlocker` |
 | `UpdateServiceTemplate` | not listed | `proton:UpdateServiceTemplate` |
 | `UpdateServiceTemplateVersion` | not listed | `proton:UpdateServiceTemplateVersion` |
-| `UpdateTemplateSyncConfig` | not listed | `proton:UpdateTemplateSyncConfig` |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_proton.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (3 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `proton:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_proton.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- No policy example: the service's own guides (`https://docs.aws.amazon.com/proton/latest/adminguide/`, `https://docs.aws.amazon.com/proton/latest/userguide/`, `https://docs.aws.amazon.com/proton/latest/APIReference/`) could not be searched: their tables of contents and full-text Markdown return HTTP 404 (checked 2026-12-24); none of the 655 searched pages of the IAM User Guide (retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `proton:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
-- API operations without an entry: the "API operations defined by" section of the reference has 86 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
+- API operations without an entry: the "API operations defined by" section of the reference has 84 entries for this prefix (the rows of "API operations and the actions they authorize"). For 3 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
 ## Related
 

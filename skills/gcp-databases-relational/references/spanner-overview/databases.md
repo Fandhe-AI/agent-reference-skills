@@ -38,6 +38,7 @@ gcloud spanner databases create example-db --database-dialect=POSTGRESQL
 ## Notes
 
 - Before creating a database read the schema design best practices and the schema and data model document, particularly the section on designing for multi-tenancy.
+- `ALTER DATABASE` can also set the database's default isolation level and read lock mode (see [isolation-levels.md](../spanner-dml-queries/isolation-levels.md); https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-database, retrieved 2026-12-24).
 - Database limits (databases per instance, tables per database) are on the Quotas and limits page.
 - The borrowed commands assume the default instance was set with `gcloud config set spanner/instance test-instance` (see gcloud.md); otherwise pass `--instance=INSTANCE`.
 - Dropping or deleting a database deletes all of its data and schema; PITR can't bring it back (https://docs.cloud.google.com/spanner/docs/pitr). Its backups continue to exist and can be restored into a new database (https://docs.cloud.google.com/spanner/docs/backup). Enable deletion protection on databases you keep, and try deletions on a disposable resource first.

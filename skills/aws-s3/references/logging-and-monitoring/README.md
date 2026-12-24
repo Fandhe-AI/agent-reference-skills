@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | Logging with AWS CloudTrail for S3 Tables | Amazon S3 is integrated with AWS CloudTrail, a service that provides a record of actions taken by a user, role, or an AWS service. | [s3-tables-logging.md](./s3-tables-logging.md) |
 | AWS CloudTrail data event log file examples for S3 Tables | View AWS CloudTrail data event log file examples for S3 Tables. | [s3-tables-log-files.md](./s3-tables-log-files.md) |
+| Monitoring S3 Tables with Amazon EventBridge | Use Amazon EventBridge rules to react to S3 Tables API activity, such as table creation and table commits. | [s3-tables-eventbridge.md](./s3-tables-eventbridge.md) |
 | Logging requests for S3 Tables using server access logging | Enable server access logging on a table bucket to track requests that are made to the table bucket, and have Amazon S3 deliver detailed log records to a general purpose bucket that you specify. | [s3-tables-server-logs.md](./s3-tables-server-logs.md) |
 | Monitoring metrics with Amazon CloudWatch | You can use Amazon CloudWatch metrics to track performance, detect anomalies, and monitor the operational health of tables. | [s3-tables-cloudwatch-metrics.md](./s3-tables-cloudwatch-metrics.md) |
 | Metrics and dimensions | Discover the metrics and dimensions available for tables and table buckets in CloudWatch | [s3-tables-metrics-dimensions.md](./s3-tables-metrics-dimensions.md) |

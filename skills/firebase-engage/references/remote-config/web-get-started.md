@@ -168,7 +168,7 @@ const unsubscribe = onConfigUpdate(remoteConfig, {
 - Real-time updates also need the Firebase Remote Config Realtime API, which should already be enabled; verify it in the Google Cloud console.
 - Throttling: too many fetches in a short time fail with the error code `remoteconfig/fetch-throttle` (the official page calls it `FETCH_THROTTLE`), and `remoteConfig.lastFetchStatus` becomes `throttle`. Retry with exponential backoff.
 - A very low minimum fetch interval is for development only; thousands of users with it would probably hit the service-side quota.
-- Official example corrections: `getValue()` is called with the misspelled key `welcome_messsage`, which returns an empty static value; `setCustomSignals(config, ...)` uses an undefined `config`; the comment next to `3600000` says 12 hours although the value is one hour.
+- Official example corrections: `getValue()` is called with the misspelled key `welcome_messsage`, which returns an empty static value; `setCustomSignals(config, ...)` uses an undefined `config`.
 - `setCustomSignals()` does not reject when a limit is exceeded. In `@firebase/remote-config` 0.10.1 it logs an error and sets none of the signals. See the limits in [Client parameters](./parameters-client.md).
 - The `complete` callback is required by the observer type but is never called, according to the SDK type definitions.
 - `showWelcomeMessage()` is your own function, as in the official example.

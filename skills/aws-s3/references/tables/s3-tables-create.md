@@ -20,7 +20,7 @@ Tables have the following Amazon Resource Name (ARN) format:
 arn:aws:s3tables:{{region}}:{{owner-account-id}}:bucket/{{bucket-name}}/table/{{table-id}}
 ```
 
-By default, you can create up to 10,000 tables in a table bucket. To request a quota increase for table buckets or tables, contact [Support](https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase).
+By default, you can create up to 100,000 tables in a table bucket. To request a quota increase for table buckets or tables, contact [Support](https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase).
 
 You can create a table by using the Amazon S3 console, Amazon S3 REST API, AWS SDKs, AWS Command Line Interface (AWS CLI), or query engines connected to your table buckets.
 
@@ -143,7 +143,7 @@ PARTITIONED BY (days(registration_date)) """
 - Adapted from the official docs: the multi-line SQL string of the `CREATE` example uses triple quotes; a regular double-quoted string literal cannot span lines.
 - Omitted: the `INSERT` example, because it writes integer values to the third column while the `CREATE` example above defines `registration_date TIMESTAMP`, and the sentence that introduces it says to load data into the table just created; making them match would need values that the source does not show. With it, the sentence "After you create the table, you can load data into the table. Choose from the following methods:" is omitted.
 - Omitted: the "Load an existing data file" method (reading a file with `spark.read.parquet` and writing it with `writeTo(...).createOrReplace()`), because `createOrReplace()` replaces the table that the method says to load data into, and changing it would alter the source example.
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-create.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-create.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-create.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-create.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 
 ## Related
 

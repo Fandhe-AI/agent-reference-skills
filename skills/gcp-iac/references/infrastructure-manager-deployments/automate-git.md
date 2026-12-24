@@ -10,6 +10,17 @@ Connect Cloud Build triggers to Infra Manager so that a pull request creates a d
 
 Caution from the source: Infra Manager does not perform data migration or ensure service continuity. If a revision deletes or replaces a database, managing data migration is your responsibility. Creating a revision can cause unrecoverable data loss, and re-applying the previous revision will not restore the data.
 
+### Enable the required APIs
+
+```bash
+gcloud services enable \
+    config.googleapis.com \
+    cloudbuild.googleapis.com \
+    secretmanager.googleapis.com \
+    iam.googleapis.com \
+    storage.googleapis.com
+```
+
 ### Add the module to `main.tf` in your Git repository
 
 ```hcl
@@ -29,14 +40,18 @@ module "im-workspace" {
 
 ### Create or update the deployment that contains the module
 
-Adapted (not in the official docs): a space after the first trailing `\` is removed so the line continuation works.
+Run it from a source the deployment can read:
+
+- Public Git repository with the configuration: `gcloud infra-manager deployments apply --git-source-repo`.
+- Private Git repository: a Cloud Build connection to it must exist before `--git-source-repo` can be used. Either connect the GitHub host and repository to Cloud Build first, or deploy the `im_cloudbuild_workspace` configuration from a local directory (`--local-source`) or a Cloud Storage bucket (`--gcs-source`) to create the connection (see [deploy-resources.md](./deploy-resources.md)).
 
 ```bash
-gcloud infra-manager deployments apply projects/PROJECT_ID/locations/LOCATION/deployments/DEPLOYMENT_ID \
-   --service-account projects/SERVICE_ACCOUNT_PROJECT_ID/serviceAccounts/SERVICE_ACCOUNT \
-   --git-source-repo=GIT_REPO \
-   --git-source-directory=DIRECTORY \
-   --git-source-ref=REF
+gcloud infra-manager deployments apply \
+    projects/PROJECT_ID/locations/LOCATION/deployments/DEPLOYMENT_ID \
+    --service-account projects/SERVICE_ACCOUNT_PROJECT_ID/serviceAccounts/SERVICE_ACCOUNT \
+    --git-source-repo=GIT_REPO \
+    --git-source-directory=DIRECTORY \
+    --git-source-ref=REF
 ```
 
 ## Options / Props
@@ -60,16 +75,27 @@ gcloud infra-manager deployments apply projects/PROJECT_ID/locations/LOCATION/de
 | A trigger invoked when a pull request is created: Infra Manager creates a preview deployment |
 | A trigger invoked when a pull request is merged: Infra Manager creates or updates the deployment |
 
+### IAM roles
+
+| Principal | Roles |
+|---|---|
+| Your user account | `roles/config.admin` on the project; `roles/iam.serviceAccountUser` on the service account used to deploy the module |
+| Service account in `--service-account` (on the project) | `roles/config.agent`, `roles/cloudbuild.connectionAdmin`, `roles/cloudbuild.builds.editor`, `roles/secretmanager.admin` |
+| Same service account, when you don't specify existing `cloudbuild_sa` and `infra_manager_sa` values | `roles/iam.serviceAccountAdmin` (to create the service accounts), `roles/resourcemanager.projectIamAdmin` (to grant them project-level roles) |
+| Cloud Build service agent `service-PROJECT_NUMBER@gcp-sa-cloudbuild.iam.gserviceaccount.com` | `roles/secretmanager.secretAccessor` on the secret that stores the GitHub token |
+
+The module grants `roles/secretmanager.secretAccessor` on the secret when the deploying service account has `roles/secretmanager.admin`; for an existing secret whose allow policy you manage separately, grant it to the Cloud Build service agent yourself.
+
 ## Notes
 
-- Prerequisites: Infra Manager enabled, `roles/config.admin`, a service account with the needed permissions, an existing Git repository with the Terraform configuration. Recommended: branch protection on the repository.
-- Steps before the module: install the Cloud Build GitHub App on your account or organization, then create a GitHub personal access token with no expiration date and the permissions `repo` and `read:user` (add `read:org` if the app is installed in an organization). An existing token stored in a secret from a previous connection can be reused.
+- Prerequisites: the Infra Manager, Cloud Build, Secret Manager, IAM and Cloud Storage APIs enabled, the roles above, an existing Git repository with the Terraform configuration. Recommended: branch protection on the repository.
+- Steps before the module: install the Cloud Build GitHub App on your account or organization, then create a classic GitHub personal access token (fine-grained tokens are not supported) with no expiration date and the permissions `repo` and `read:user` (add `read:org` if the app is installed in an organization). An existing token stored in a secret from a previous connection can be reused.
 - The personal access token is a long-lived credential; the source does not give a narrower alternative. `"TOKEN"` is a placeholder: never commit a real token to HCL or version control. Module behavior is documented in the module README (https://github.com/terraform-google-modules/terraform-google-bootstrap/tree/v7.2.0/modules/im_cloudbuild_workspace; the source links the `master` branch, and v7.2.0 is the latest release matching the example's `version = "~> 7.0"`).
 - To verify the connection, open a pull request and view the validation results in GitHub.
 - Revisions might delete or replace provisioned resources; try the flow on a disposable project first.
-- Adapted from the official docs: the first `gcloud` line ended with `\ ` (backslash plus trailing space), which breaks the continuation; the space was removed. The source tags the module block as `terraform`; it is shown as `hcl`.
+- The source tags the module block as `terraform`; it is shown as `hcl`.
 - Cloud Build triggers are in `gcp-devops`; Secret Manager is in `gcp-security`.
-- Source: https://docs.cloud.google.com/infrastructure-manager/docs/automate-git (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/infrastructure-manager/docs/automate-git (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

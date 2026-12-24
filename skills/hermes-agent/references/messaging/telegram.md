@@ -25,7 +25,7 @@ Setup flow: create a bot with @BotFather (`/newbot`), find your numeric user ID 
 | `TELEGRAM_ALLOWED_USERS` | env | Allowed numeric user IDs (all chat types) |
 | `TELEGRAM_GROUP_ALLOWED_USERS` | env | Sender IDs allowed in groups/forums only (no DM access) |
 | `TELEGRAM_GROUP_ALLOWED_CHATS` | env | Chat IDs whose every member is authorized (`*` allows any) |
-| `TELEGRAM_ALLOWED_CHATS` / `TELEGRAM_OBSERVE_UNMENTIONED_GROUP_MESSAGES` | env | Observe group chatter without auto-replying (with `require_mention: true`) |
+| `TELEGRAM_ALLOWED_CHATS` / `TELEGRAM_OBSERVE_UNMENTIONED_GROUP_MESSAGES` | env | Observe group chatter without auto-replying (with `require_mention: true`); the second variable controls whether unaddressed messages are kept as context (default `false`; allowlisted chats/topics only). It also needs the same chat IDs in `TELEGRAM_GROUP_ALLOWED_CHATS`, which authorizes the shared observed session; without it nothing is observed |
 | `TELEGRAM_GUEST_MODE` | env (default `false`) | Non-allowlisted groups: respond only on explicit @mention |
 | `TELEGRAM_HOME_CHANNEL` / `TELEGRAM_HOME_CHANNEL_NAME` | env | Home channel for cron delivery (`/sethome` sets it) |
 | `TELEGRAM_CRON_THREAD_ID` | env | Topic thread for cron deliveries; overrides `TELEGRAM_HOME_CHANNEL_THREAD_ID` for cron only |
@@ -35,10 +35,10 @@ Setup flow: create a bot with @BotFather (`/newbot`), find your numeric user ID 
 | `TELEGRAM_PROXY` / `telegram.proxy_url` | env / yaml | Telegram-specific proxy (`http://`, `https://`, `socks5://`); takes priority over `HTTPS_PROXY` etc. |
 | `TELEGRAM_FALLBACK_IPS` / `extra.fallback_ips` | env / yaml | Explicit fallback IPs for `api.telegram.org` (DoH auto-discovery otherwise) |
 | `TELEGRAM_REACTIONS` / `telegram.reactions` | env / yaml (default off) | Reactions: 👀 start, 👍 success, 👎 error |
-| `telegram.require_mention` | bool | In groups respond only to replies, `@botusername`, `/command@botusername`, or `mention_patterns` regex matches |
-| `telegram.mention_patterns` | list | Python regexes, case-insensitive, checked against text and captions |
+| `telegram.require_mention` / `TELEGRAM_REQUIRE_MENTION` | bool | In groups respond only to replies, `@botusername`, `/command@botusername`, or `mention_patterns` regex matches |
+| `telegram.mention_patterns` / `TELEGRAM_MENTION_PATTERNS` | list (env: JSON array or newline-separated) | Python regexes, case-insensitive, checked against text and captions. The official environment-variable list also allows commas, but the v1.0.8 adapter reads `a,b` as one pattern |
 | `telegram.ignored_threads` | list | Forum topic IDs where Hermes stays silent |
-| `telegram.exclusive_bot_mentions` | bool (default `true`) | When explicit bot mentions exist, only mentioned bot profiles process the message |
+| `telegram.exclusive_bot_mentions` / `TELEGRAM_EXCLUSIVE_BOT_MENTIONS` | bool (default `true`) | When explicit bot mentions exist, only mentioned bot profiles process the message |
 | `telegram.bots_require_mention` / `TELEGRAM_BOTS_REQUIRE_MENTION` | bool | Messages from other bots trigger only on explicit @mention |
 | `TELEGRAM_ALLOW_BOTS` | env | Admit bot-authored messages (`mentions` or `all`) |
 | `gateway.bot_loop_guard` | mapping | `enabled`, `max_events: 20`, `window_seconds: 300`, `cooldown_seconds: 600`; v0.23 adds `max_hops` (default 4) and `bot_replies_expect_reply` (default `false`) |
@@ -47,7 +47,7 @@ Setup flow: create a bot with @BotFather (`/newbot`), find your numeric user ID 
 | `platforms.telegram.extra.drop_pending_on_cold_boot` | bool (default `false` in v0.23; `true` in v0.22.2) | Default now answers the offline backlog on boot (Telegram queues up to 24 h; already-handled updates are skipped via persisted receipts); `true` discards it. Conflict recovery (409) also preserves the queue |
 | `platforms.telegram.extra.media_group_wait_seconds` | float (default 1.5, max 10) | New in v0.23. Album debounce after the last item; Hermes waits at most 8 s for a slow download and sends the whole album as one message |
 | `platforms.telegram.extra.dm_topic_auto_transfer` | bool (default `false`) | New in v0.23. With `/topic` mode on, a plain root-DM message opens a new topic ("Hermes Chat" until auto-titled) instead of continuing in the most recently active topic; falls back to the old behavior if topic creation fails. Also accepted as top-level `telegram.extra.dm_topic_auto_transfer` |
-| `telegram.allowed_topics` / `telegram.free_response_chats` / `telegram.free_response_topics` | list | Forum-topic whitelist (evaluated before `ignored_threads`; General or a message without `message_thread_id` is topic `1`; DMs never filtered) / bypass `require_mention` for a whole chat or one topic |
+| `telegram.allowed_topics` / `telegram.free_response_chats` / `telegram.free_response_topics` (env `TELEGRAM_ALLOWED_TOPICS`, `TELEGRAM_FREE_RESPONSE_CHATS`, `TELEGRAM_FREE_RESPONSE_TOPICS`) | list | Forum-topic whitelist (evaluated before `ignored_threads`; General or a message without `message_thread_id` is topic `1`; DMs never filtered) / bypass `require_mention` for a whole chat or one topic (env topics as `<chat_id>:<thread_id>`); topics exempt from the mention requirement are not exempt from access checks |
 | `platforms.telegram.extra.status_indicator` | bool (default off) | Sets bot short description to Online/Offline (`status_online` / `status_offline` customizable) |
 | `platforms.telegram.extra.command_menu` | mapping | `max_commands` (default 60, clamped 1..100), `priority_mode` (`prepend` / `append` / `replace`), `priority` list |
 | `platforms.telegram.extra.dm_topics` | list | Operator-curated DM topics; fields `name`, `icon_color`, `icon_custom_emoji_id`, `skill`, `thread_id` (auto-filled) |
@@ -71,9 +71,11 @@ Setup flow: create a bot with @BotFather (`/newbot`), find your numeric user ID 
 - Multi-session DM mode (`/topic`, `/topic off`, `/topic <session-id>`) needs BotFather Threaded Mode enabled (Bot Settings -> Threads Settings). It is user-driven and persisted in `state.db`; `extra.dm_topics` is operator-driven. Bot API 9.4 (Feb 2026) introduced private chat topics; Bot API 9.5 (Mar 2026) native streaming via `sendMessageDraft`.
 - `TELEGRAM_GROUP_ALLOWED_USERS` previously took chat IDs; chat-ID-shaped values still work with a deprecation warning. Migrate to `TELEGRAM_GROUP_ALLOWED_CHATS`.
 - Slash command split: `allow_admin_from` + `user_allowed_commands` (plus `group_allow_admin_from` / `group_user_allowed_commands`); `/help` and `/whoami` always allowed; unset admin list disables gating for that scope.
-- Do not reuse one bot token across running gateways (Telegram rejects concurrent polling).
+- To operate several agents, give each agent its own bot token and run one gateway from the default agent; it serves every agent on the host. Do not reuse one bot token across running gateways (Telegram rejects concurrent polling).
 - Always set `TELEGRAM_ALLOWED_USERS`; without it the gateway denies all users.
-- Source: https://hermesagent.com/docs/user-guide/messaging/telegram (pinned to v1.0.3, retrieved 2026-12-13)
+- Per-agent lifecycle commands act on that agent only: `hermes -p research gateway stop` takes it offline while the others keep running; `hermes -p research gateway start` brings it back.
+- `reload-mcp` and `reload-skills` in an allow list still admit `/reload mcp` and `/reload skills` (one each); `reload` admits both.
+- Source: https://hermesagent.com/docs/user-guide/messaging/telegram (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ### Changes in v0.23 (from v0.22.2)
 
@@ -116,7 +118,7 @@ Setup flow: create a bot with @BotFather (`/newbot`), find your numeric user ID 
 - TLS handshake failures with OpenSSL 3.5 (repeated empty `httpx.ConnectError` or `SSL: UNEXPECTED_EOF_WHILE_READING` while curl works through the same proxy): opt in with `platforms.telegram.extra.tls_classic_key_exchange: true` (default `false`) and restart the gateway; it forces classic X25519 for Telegram only (Bot API, long polling, proxy and fallback-IP connections, DoH discovery, one-shot sends), keeping TLS 1.3 and certificate verification. Compare the default handshake with X25519 before enabling.
 - `platforms.telegram.extra.typing_indicator: false` (`gateway.platforms.telegram.extra`, default `true`) stops all `sendChatAction` calls (some clients jump the view while the indicator is on).
 - `Telegram polling conflict` (409): usually the gateway's own previous long poll; the adapter retries for about 200 s, then reconnects about 2, 5 and 10 minutes later; if the token is still in use `hermes status` shows `fatal` with `token_in_use_elsewhere` and the gateway stops retrying. Stop the other poller, then `hermes gateway restart`.
-- Terminology: the docs now say "agent" where v0.23.1 said "profile" (several agents in one group need one bot token and one gateway each; the DM topic-mode namespace is per agent).
+- Terminology: the docs now say "agent" where v0.23.1 said "profile" (several agents in one group need one bot token each; one gateway run from the default agent serves every agent on the host; the DM topic-mode namespace is per agent).
 
 ## Related
 

@@ -25,6 +25,12 @@ vision:
 | `agent.image_input_mode` | `auto` | Native pixels when the model reports vision support, `vision_analyze` description otherwise; an explicit `auxiliary.vision` backend also selects the description path |
 | | `native` | Always attach pixels |
 | | `text` | Always route through the `vision_analyze` describer |
+| `agent.audio_input_mode` | `auto` (default) | Attached audio files go to the model as real audio when it reports audio input (`supports_audio` override, the Nous Portal catalog, or models.dev) |
+| | `native` | Always attach the audio |
+| | `text` | Leave a file-path note for a transcription or media tool |
+| `agent.video_input_mode` | `auto` (default) | Attach a video as frames when the model takes images natively (the image decision above) |
+| | `native` | Always attach frames |
+| | `text` | Leave a file-path note for `video_analyze` |
 | `vision.embed_target_bytes` | int | Larger images (or wider than 1568 px) are downscaled to a JPEG that fits; default 256 KB |
 | `vision.max_calls_per_image` | int | How often the same image (region crops included) may be embedded per session |
 | `vision.replay_recent_images` | int | Default `3`; how many recent images are re-sent natively when a turn's history is rebuilt from the session database. `0` = never re-send; a value that is not a non-negative integer logs a warning and disables replay |
@@ -50,7 +56,8 @@ vision:
 - Images in follow-up turns (`vision.replay_recent_images`, new in v0.23): the session database stores user messages as text with one `[screenshot]` line per image, so a turn rebuilt from it (API server requests continuing a session with `X-Hermes-Session-Id`, `hermes chat --resume`, a gateway restart) used to show only the placeholder. With a native-vision model, Hermes now re-sends the most recent images in their original message. Bytes come from the copy kept under `cache/documents/native-inputs/` in the profile; nothing new is stored and the database / session messages API stay text only.
 - Replay is byte-identical to the original request, so the provider prompt cache stays valid. Older images leave the window in batches: with the default 3, the newest 3 to 5 images are re-sent, and every third new image drops the oldest batch at once; an image that left the window does not come back.
 - Replay reaches only images whose kept copy still exists. On the gateway, the kept copy of an image attached in chat is removed once older than the media-cache age (24 hours), so a follow-up more than a day later sees `[screenshot]` again (this can also happen mid-session, changing the request once). Images sent to the API server stay with the API request record and are not removed by that cleanup. Images outside the window, remote-URL images (they can expire) and missing or changed files keep the `[screenshot]` text. With `agent.image_input_mode: text` or a model without native vision, nothing is re-sent.
-- Source: https://hermesagent.com/docs/user-guide/features/vision (pinned to v1.0.3, retrieved 2026-12-13)
+- Audio and video attachments: a video reaches a vision-capable model as up to 32 evenly spaced, timestamped frames, with its soundtrack as audio when the model also takes audio. Voice notes keep going through speech-to-text. A clip is converted to MP3 unless it is already WAV or MP3; a recording longer than 20 minutes is not attached, and the user is told why. To mark a custom model as audio-capable, set `supports_audio: true` next to `supports_vision` in its `models:` entry.
+- Source: https://hermesagent.com/docs/user-guide/features/vision (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ## Related
 

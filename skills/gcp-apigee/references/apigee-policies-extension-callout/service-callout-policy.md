@@ -251,8 +251,9 @@ Adapted (not in the official docs): `<Audience>` is the Cloud Run service URL wi
 - The source also shows the Learn Apigee custom error handling sample (GitHub link) and Console / UI details; these are not reproduced.
 - Distance line: `gcp-security` holds Secret Manager and `gcp-run` holds Cloud Run; this page covers only the Apigee policy.
 - Corrected from the official docs: the source says "The deployer does have **iam.serviceAccounts.actAs** permission on the service account." as a cause of `PERMISSION_DENIED`; the deployment errors table above states it as the deployer lacking that permission.
-- Deprecated: the Apigee hybrid supported-platforms page (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms, retrieved 2026-11-30) says "The official EOL dates for Apigee hybrid versions 1.13 and older have been reached." The hybrid v1.6.x and 1.8 minimum versions on this page are kept as in the source.
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/service-callout-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Deprecated: the Apigee hybrid supported-platforms page (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms, retrieved 2026-12-23) says "The official EOL dates for Apigee hybrid versions 1.14 and older have been reached." The hybrid v1.6.x and 1.8 minimum versions on this page are kept as in the source.
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/service-callout-policy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- In a `PostClientFlow`, a ServiceCallout error cannot change the client response, trigger `FaultRules` or stop later steps, even with `continueOnError="false"`, because the response is already sent. With `<Response>`, `servicecallout.{policy-name}.failed` is still set to `true`; without `<Response>` the callout is sent asynchronously, errors are ignored and the variable is not set.
 
 ## Related
 

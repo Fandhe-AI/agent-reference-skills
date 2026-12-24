@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/bigtable/docs/scaling
 
 # Scaling
 
-Scaling adds or removes nodes in response to workload or storage changes. Horizontal scaling is either autoscaling (recommended in most cases) or manual node allocation; the in-memory tier (Preview) adds vertical scaling of throughput, and clusters can be created with a 2x node scaling factor.
+Scaling adds or removes nodes in response to workload or storage changes. Horizontal scaling is either autoscaling (recommended in most cases) or manual node allocation; the in-memory tier adds vertical scaling of throughput, and clusters can be created with a 2x node scaling factor.
 
 ## Signature / Usage
 
@@ -43,7 +43,7 @@ gcloud bigtable clusters update my-cluster-id \
 - If the schema concentrates reads or writes on a single row, adding nodes does not improve performance.
 - The in-memory tier handles short traffic spikes with almost instant vertical scaling and manages in-memory sharding automatically when autoscaling adds nodes.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/clusters/update (the scaling page has no code block). The same command takes `--autoscaling-min-nodes`, `--autoscaling-max-nodes`, `--autoscaling-cpu-target` and `--autoscaling-storage-target` for autoscaling clusters, or `--num-nodes` with `--disable-autoscaling` to switch to manual allocation.
-- Source: https://docs.cloud.google.com/bigtable/docs/scaling (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/bigtable/docs/scaling (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

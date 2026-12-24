@@ -127,6 +127,8 @@ The following topics describe how to use the controls.
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
 - The example policy is intentionally broad (`"Resource": "*"`); narrow it for real use.
+- As of 2026-12-24, https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls.md returns 404 and https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls.html redirects (302) to the start page of the Hooks User Guide; the page is not listed in that guide's llms.txt, sitemap.xml or table of contents. No removal notice was found in those files or in the guide's doc-history.md. The content above is as retrieved on the date in the Source line.
+- Two links in the text above are out of date (checked 2026-12-24): https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/proactive-controls-control-catalog.html redirects (302) to the start page of the guide, and https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/proactive-controls-hooks.html no longer contains a comparison of the two groups. For the Control Catalog controls, see [AWS Control Tower proactive controls as Hooks](./proactive-controls-hooks.md).
 
 ## Related
 
@@ -137,12 +139,11 @@ The following topics describe how to use the controls.
 - [Create Hooks using CloudFormation templates](./creating-hooks-with-cloudformation.md)
 - [Creating and managing CloudFormation Hooks](./creating-and-managing-hooks.md)
 - [CloudFormation Hooks concepts](./hooks-concepts.md)
-- [AWS-managed proactive controls](./proactive-controls-hooks.md)
+- [AWS Control Tower proactive controls as Hooks](./proactive-controls-hooks.md)
 - [View findings from controls](./aws-managed-proactive-controls-findings.md)
 - [Override controls for an operation](./aws-managed-proactive-controls-proceed.md)
 - [Use controls with AI agents](./aws-managed-proactive-controls-ai-agents.md)
 - [Enable controls across an organization](./aws-managed-proactive-controls-organization.md)
-- [Security and compliance controls from the Control Catalog](./proactive-controls-control-catalog.md)
 - [Activate a proactive control-based Hook in your account](./proactive-controls-hooks-activate-hooks.md)
 - [Delete proactive control-based Hooks in your account](./proactive-controls-hooks-delete-hooks.md)
 - [Guard Hooks](./guard-hooks.md)

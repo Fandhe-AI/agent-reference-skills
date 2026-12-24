@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/operations
 
 # Operating Google Cloud's Agent for SAP: status, versions, metrics, restart, logs
 
-Operational procedures for version 3.16 (latest) of Google Cloud's Agent for SAP on Compute Engine instances and Bare Metal Solution servers: verify that the agent runs, check and list versions, verify and view metrics, restart, disable or enable, and view logs. Updating, upgrading from other agents, and uninstalling are in operations-update-upgrade.md.
+Operational procedures for version 3.17 (latest) of Google Cloud's Agent for SAP on Compute Engine instances and Bare Metal Solution servers: verify that the agent runs, check and list versions, verify and view metrics, restart, disable or enable, and view logs. Updating, upgrading from other agents, and uninstalling are in operations-update-upgrade.md.
 
 ## Signature / Usage
 
@@ -142,7 +142,7 @@ To disable the redirection of the Backint-related logs, set the `log_to_cloud` p
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/operations (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/operations (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Restarting, disabling, or stopping the agent on a production SAP host interrupts monitoring (and, if the Backint feature is in use, its backup operations); try these on a non-production system first.
 - The log filter, Metrics explorer, and `log_to_cloud` apply to Cloud Logging and Cloud Monitoring, which are covered by the gcp-observability skill.
 - The source's Console click-paths are summarized in one sentence each.

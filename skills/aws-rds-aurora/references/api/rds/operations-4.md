@@ -1,8 +1,8 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
-# Amazon Relational Database Service operations (rds) (part 4/8)
+# Amazon Relational Database Service operations (rds) (part 4/9)
 
 ## Signature / Usage
 
@@ -42,7 +42,7 @@ Response (`DBClusterSnapshotMessage`):
 
 Errors: [`DBClusterSnapshotNotFoundFault`](shapes-1.md#dbclustersnapshotnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBClusterSnapshots`, lines 16697-16757 of the model file, verbatim): To describe a DB cluster snapshot for a DB cluster
+Example from the model (`smithy.api#examples` of `DescribeDBClusterSnapshots`, lines 20391-20451 of the model file, verbatim): To describe a DB cluster snapshot for a DB cluster
 
 ```json
           {
@@ -136,7 +136,7 @@ Response (`DBClusterMessage`):
 
 Errors: [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBClusters`, lines 16976-17067 of the model file, verbatim): To describe a DB cluster
+Example from the model (`smithy.api#examples` of `DescribeDBClusters`, lines 20670-20761 of the model file, verbatim): To describe a DB cluster
 
 ```json
           {
@@ -233,7 +233,7 @@ Example from the model (`smithy.api#examples` of `DescribeDBClusters`, lines 169
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeDBClusters`, lines 17068-17129 of the model file, verbatim): To describe an Aurora DB cluster without VPC networking
+Example from the model (`smithy.api#examples` of `DescribeDBClusters`, lines 20762-20823 of the model file, verbatim): To describe an Aurora DB cluster without VPC networking
 
 ```json
           {
@@ -331,7 +331,7 @@ Response (`DBEngineVersionMessage`):
 | `Marker` | string |  | An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords`. |
 | `DBEngineVersions` | list<[DBEngineVersion](shapes-3.md#dbengineversion)> |  | A list of `DBEngineVersion` elements. |
 
-Example from the model (`smithy.api#examples` of `DescribeDBEngineVersions`, lines 17319-17352 of the model file, verbatim): To describe the DB engine versions for the MySQL DB engine
+Example from the model (`smithy.api#examples` of `DescribeDBEngineVersions`, lines 21013-21046 of the model file, verbatim): To describe the DB engine versions for the MySQL DB engine
 
 ```json
           {
@@ -399,7 +399,7 @@ Response (`DBInstanceAutomatedBackupMessage`):
 
 Errors: [`DBInstanceAutomatedBackupNotFoundFault`](shapes-1.md#dbinstanceautomatedbackupnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBInstanceAutomatedBackups`, lines 17460-17494 of the model file, verbatim): To describe the automated backups for a DB instance
+Example from the model (`smithy.api#examples` of `DescribeDBInstanceAutomatedBackups`, lines 21154-21188 of the model file, verbatim): To describe the automated backups for a DB instance
 
 ```json
           {
@@ -466,7 +466,7 @@ Response (`DBInstanceMessage`):
 
 Errors: [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBInstances`, lines 17565-17587 of the model file, verbatim): To describe a DB instance
+Example from the model (`smithy.api#examples` of `DescribeDBInstances`, lines 21259-21281 of the model file, verbatim): To describe a DB instance
 
 ```json
           {
@@ -524,7 +524,7 @@ Response (`DescribeDBLogFilesResponse`):
 
 Errors: [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBInstanceNotReadyFault`](shapes-1.md#dbinstancenotreadyfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBLogFiles`, lines 17797-17837 of the model file, verbatim): To describe the log files for a DB instance
+Example from the model (`smithy.api#examples` of `DescribeDBLogFiles`, lines 21491-21531 of the model file, verbatim): To describe the log files for a DB instance
 
 ```json
           {
@@ -622,7 +622,7 @@ Response (`DBParameterGroupsMessage`):
 
 Errors: [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBParameterGroups`, lines 18042-18073 of the model file, verbatim): To describe your DB parameter groups
+Example from the model (`smithy.api#examples` of `DescribeDBParameterGroups`, lines 21736-21767 of the model file, verbatim): To describe your DB parameter groups
 
 ```json
           {
@@ -687,7 +687,7 @@ Response (`DBParameterGroupDetails`):
 
 Errors: [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBParameters`, lines 18132-18162 of the model file, verbatim): To describe the parameters in a DB parameter group
+Example from the model (`smithy.api#examples` of `DescribeDBParameters`, lines 21826-21856 of the model file, verbatim): To describe the parameters in a DB parameter group
 
 ```json
           {
@@ -888,7 +888,7 @@ Response (`DBSecurityGroupMessage`):
 
 Errors: [`DBSecurityGroupNotFoundFault`](shapes-1.md#dbsecuritygroupnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBSecurityGroups`, lines 18631-18638 of the model file, verbatim): To list DB security group settings
+Example from the model (`smithy.api#examples` of `DescribeDBSecurityGroups`, lines 22325-22332 of the model file, verbatim): To list DB security group settings
 
 ```json
           {
@@ -949,7 +949,7 @@ Response (`DescribeDBSnapshotAttributesResult`):
 
 Errors: [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBSnapshotAttributes`, lines 18769-18789 of the model file, verbatim): To describe the attribute names and values for a DB snapshot
+Example from the model (`smithy.api#examples` of `DescribeDBSnapshotAttributes`, lines 22463-22483 of the model file, verbatim): To describe the attribute names and values for a DB snapshot
 
 ```json
           {
@@ -1037,7 +1037,7 @@ Response (`DBSnapshotMessage`):
 
 Errors: [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBSnapshots`, lines 18910-18944 of the model file, verbatim): To describe a DB snapshot for a DB instance
+Example from the model (`smithy.api#examples` of `DescribeDBSnapshots`, lines 22604-22638 of the model file, verbatim): To describe a DB snapshot for a DB instance
 
 ```json
           {
@@ -1104,7 +1104,7 @@ Response (`DBSubnetGroupMessage`):
 
 Errors: [`DBSubnetGroupNotFoundFault`](shapes-1.md#dbsubnetgroupnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeDBSubnetGroups`, lines 19166-19210 of the model file, verbatim): To describe a DB subnet group
+Example from the model (`smithy.api#examples` of `DescribeDBSubnetGroups`, lines 22860-22904 of the model file, verbatim): To describe a DB subnet group
 
 ```json
           {
@@ -1178,7 +1178,7 @@ Response (`DescribeEngineDefaultClusterParametersResult`):
 |---|---|---|---|
 | `EngineDefaults` | [EngineDefaults](shapes-2.md#enginedefaults) |  |  |
 
-Example from the model (`smithy.api#examples` of `DescribeEngineDefaultClusterParameters`, lines 19264-19287 of the model file, verbatim): To describe the default engine and system parameter information for the Aurora database engine
+Example from the model (`smithy.api#examples` of `DescribeEngineDefaultClusterParameters`, lines 23259-23282 of the model file, verbatim): To describe the default engine and system parameter information for the Aurora database engine
 
 ```json
           {
@@ -1231,7 +1231,7 @@ Response (`DescribeEngineDefaultParametersResult`):
 |---|---|---|---|
 | `EngineDefaults` | [EngineDefaults](shapes-2.md#enginedefaults) |  |  |
 
-Example from the model (`smithy.api#examples` of `DescribeEngineDefaultParameters`, lines 19354-19375 of the model file, verbatim): To describe the default engine and system parameter information for the database engine
+Example from the model (`smithy.api#examples` of `DescribeEngineDefaultParameters`, lines 23349-23370 of the model file, verbatim): To describe the default engine and system parameter information for the database engine
 
 ```json
           {
@@ -1279,7 +1279,7 @@ Response (`EventCategoriesMessage`):
 |---|---|---|---|
 | `EventCategoriesMapList` | list<[EventCategoriesMap](shapes-1.md#eventcategoriesmap)> |  | A list of `EventCategoriesMap` data types. |
 
-Example from the model (`smithy.api#examples` of `DescribeEventCategories`, lines 19442-19508 of the model file, verbatim): To describe event categories
+Example from the model (`smithy.api#examples` of `DescribeEventCategories`, lines 23437-23503 of the model file, verbatim): To describe event categories
 
 ```json
           {
@@ -1378,7 +1378,7 @@ Response (`EventSubscriptionsMessage`):
 
 Errors: [`SubscriptionNotFoundFault`](shapes-3.md#subscriptionnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeEventSubscriptions`, lines 19549-19570 of the model file, verbatim): To describe event subscriptions
+Example from the model (`smithy.api#examples` of `DescribeEventSubscriptions`, lines 23544-23565 of the model file, verbatim): To describe event subscriptions
 
 ```json
           {
@@ -1407,12 +1407,12 @@ Example from the model (`smithy.api#examples` of `DescribeEventSubscriptions`, l
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Mentions deprecation: input members of the operation `DescribeDBEngineVersions`: the model description of `Filters` says "deprecated" (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/rds/2014-10-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/rds/2014-10-31/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

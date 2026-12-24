@@ -68,7 +68,7 @@ Practical guidance for getting the most out of Hermes Agent across prompting, CL
 - **Messaging bot allowlists**: Never enable `GATEWAY_ALLOW_ALL_USERS=true` for bots with terminal access. Use `TELEGRAM_ALLOWED_USERS`, `DISCORD_ALLOWED_USERS`, or DM pairing instead.
 - **Windows UTF-8**: Explicitly open files with UTF-8 encoding to avoid `UnicodeEncodeError` on Windows systems using default encodings.
 - **Supply-chain scanning**: Run `hermes security audit` periodically to detect vulnerable packages in venv, plugins, and MCP server dependencies.
-- **Secret manager**: Use `hermes secrets setup` to pull API keys from Bitwarden at startup instead of storing them in `.env` files.
+- **Secret manager**: Use `hermes secrets bitwarden setup` to pull API keys from Bitwarden at startup instead of storing them in `.env` files.
 
 ## Notes
 

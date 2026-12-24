@@ -40,11 +40,12 @@ LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 180.dp)) {
 ## Notes
 
 - Choosing between list-detail and supporting pane hinges on whether the secondary pane's content stands on its own: if a user could understand it without the primary content, it is list-detail; if it only makes sense alongside the primary content, it is supporting pane.
-- All canonical layouts key off `WindowSizeClass` (via `currentWindowAdaptiveInfo()`), not raw pixel/dp checks — don't hand-roll breakpoints.
-- Do: keep `resizeableActivity` at its default `true`, drop manifest `screenOrientation` / `minAspectRatio` / `maxAspectRatio` restrictions, and use `WindowMetrics`/`currentWindowAdaptiveInfo()` instead of the deprecated `Display.getSize()` / `getMetrics()` / `getRealSize()` / `getRealMetrics()`.
+- All canonical layouts key off `WindowSizeClass` (via `currentWindowAdaptiveInfoV2()`), not raw pixel/dp checks — don't hand-roll breakpoints.
+- Do: keep `resizeableActivity` at its default `true`, drop manifest `screenOrientation` / `minAspectRatio` / `maxAspectRatio` restrictions, and use `WindowMetrics`/`currentWindowAdaptiveInfoV2()` instead of the deprecated `Display.getSize()` / `getMetrics()` / `getRealSize()` / `getRealMetrics()`.
 - Don't: just stretch a compact layout with `Modifier.fillMaxWidth` to fill an expanded window — swap components instead (bottom navigation bar → `NavigationSuiteScaffold` rail, single pane → multi-pane scaffold), reposition dialogs so they stay reachable, and avoid unbounded line lengths in stretched text.
 - Configuration changes from resizing, fold-posture changes, or density/font changes recreate the activity by default; persist UI state via `ViewModel` / `onSaveInstanceState` so panes don't reset.
 - These patterns originate from Material Design's canonical layout guidance (m3.material.io) and are implemented for Compose by the `androidx.compose.material3.adaptive` library.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/adaptive/adaptive-android/1.3.0/adaptive-android-1.3.0-sources.jar (retrieved 2026-12-24)
 
 ## Related
 

@@ -124,17 +124,18 @@ curl -X POST -d '{
 
 | REST method | Purpose |
 | --- | --- |
-| `projects.rulesets.create` / `get` / `list` / `delete` | Manage rulesets; `source.files[]` holds `content`, `name`, `fingerprint`, and `attachmentPoint` names the database (`firestore.googleapis.com/databases/<id>`) |
+| `projects.rulesets.create` / `get` / `list` / `delete` | Manage rulesets; `source.files[]` holds `content`, `name`, `fingerprint`, and `attachment_point` names the database, or is empty for the default release (format: see Notes) |
 | `projects.releases.create` / `get` / `list` / `delete` | Deploy a ruleset under a release name |
 | `projects.test` | Run a `testSuite` of `testCases` (`expectation`, `request`, `functionMocks`) against a source |
 
 ## Notes
 
-- `firebase deploy` overwrites rules edited in the console; keep the local files up to date.
+- `firebase deploy` overwrites rules edited in the console; keep the local files up to date. `releaseFirestoreRulesetFromSource()`, `releaseStorageRulesetFromSource()` and `setRules()` of the Admin SDK also apply the given source as the complete rules. Save the current rules first with `getFirestoreRuleset()`, `getStorageRuleset()` or `getRules()`.
 - Releases take several minutes to propagate.
 - Limits: rules under 256 KiB of UTF-8 text; at most 2500 deployed rulesets per project. Delete old rulesets before creating new ones; a ruleset referenced by a release cannot be deleted.
 - The console and Admin SDK deploy only to the default database; use the CLI for additional databases.
 - The `curl` call omits authentication headers, as the official page does. It creates a release; update an existing one with `PATCH` (`projects.releases.patch`). The release name `projects/<project>/releases/cloud.firestore/(default)` equals `.../cloud.firestore`.
+- `attachment_point`: the REST reference gives the format `firestore.googleapis.com/projects/<project number>/databases/<uuid>`, and `firebase-tools` 16.0.1 sends the project number too. The example of the deployment guide (`firestore.googleapis.com/databases/east_store`) leaves the project out. The discovery document names the field `attachmentPoint`.
 - REST tests run against production databases and buckets and can incur charges; prefer the emulator.
 - The official REST payloads for creating and testing a ruleset are not valid JSON (they read `storage.rules`, put `attachment_point` inside `files`, and embed raw line breaks) and are not shown.
 - Cross-service Storage rules that read Cloud Firestore need an IAM permission prompted by the console or CLI. Remove those rule statements before disabling the "Firebase Rules Firestore Service Agent" role.
@@ -142,6 +143,10 @@ curl -X POST -d '{
 - Adapted: `admin.securityRules()` and `admin.database()` are not exported by the root of `firebase-admin` 14.7.0. For Storage rules use `releaseStorageRulesetFromSource()`; the official text names the Firestore method.
 - Adapted: the official Admin SDK snippets have no module setup; the `import` lines are added here and the examples are ES modules, so top-level `await` works.
 - Before these calls, run `initializeApp()` from `firebase-admin/app` once; for Realtime Database, pass `databaseURL` in its options.
+- Version: the rules examples without a `rules_version` line run as version 1, the default. They do not need a version 2 feature. In your own file, put `rules_version = '2';` on the first line.
+- Source: https://www.npmjs.com/package/firebase-admin/v/14.7.0 (type definitions of the rules methods, retrieved 2026-12-23)
+- Source: https://firebase.google.com/docs/reference/rules/rest/v1/projects.rulesets (`attachment_point`, retrieved 2026-12-23)
+- Source: https://github.com/firebase/firebase-tools/blob/v16.0.1/src/rulesDeploy.ts (`attachment_point` of the CLI, retrieved 2026-12-24)
 - Source: https://firebaserules.googleapis.com/$discovery/rest?version=v1 (`Ruleset.attachmentPoint`, `releases.patch`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/manage-deploy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

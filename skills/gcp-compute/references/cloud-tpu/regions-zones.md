@@ -59,7 +59,7 @@ gcloud compute tpus locations list
 
 - TPU types with higher numbers of chips or cores are available only in limited quantities; lower counts are more likely to be available.
 - The Cloud TPU pricing page might show pricing for regions where public TPU zones aren't generally available; use the tables on this page to verify which regions and zones currently support each version.
-- Condition: this page lists v5e, v4, v3 and v2, but Compute Engine supports only v5p, v6e and TPU7x (see [tpus-in-compute-engine.md](./tpus-in-compute-engine.md)).
+- Condition: this page lists v4, v3 and v2, but Compute Engine supports only v5e, v5p, v6e and TPU7x (see [tpus-in-compute-engine.md](./tpus-in-compute-engine.md)).
 - Legacy CLI: `gcloud compute tpus ...` commands belong to the Cloud TPU API, which is no longer under active development (bug fixes and security updates only) and does not cover new hardware generations starting with TPU7x; for Compute Engine use the zones from the tables above with `gcloud compute instances create` (see [create-tpu-vm-instance.md](./create-tpu-vm-instance.md)). The help text lists the zones where the legacy API offers TPUs.
 - Distance line: Compute Engine TPU VMs; GPUs and TPUs on GKE nodes are in `gcp-gke`.
 - The source has no code block; the snippet above is borrowed.

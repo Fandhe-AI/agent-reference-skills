@@ -40,7 +40,7 @@ Pro and Enterprise teams can run individual functions for up to 1800s (30 minute
 | Pro | 300s | 800s | 1800s (Beta) |
 | Enterprise | 300s | 800s | 1800s (Beta) |
 
-Supported runtime versions during the beta: `nodejs22.x`, `nodejs24.x`, `nodejs26.x`, Bun `1.x` and `1.4.x`, `python3.12`, `python3.13`, `python3.14`. The Bun runtime is included (changelog "Bun runtime now supports large functions and extended max duration"). Secure Compute and Static IPs are supported; BYOC does not support durations above 800s during the beta.
+Supported runtime versions during the beta: `nodejs22.x`, `nodejs24.x`, `nodejs26.x`, Bun `1.x` and `1.4.x`, `python3.12`, `python3.13`, `python3.14`, `python3.15`. The Bun runtime is included (changelog "Bun runtime now supports large functions and extended max duration"). Secure Compute and Static IPs are supported; BYOC does not support durations above 800s during the beta.
 
 ```json
 {
@@ -88,7 +88,8 @@ Via `vercel.json`:
 
 ## Notes
 
-- Source: https://vercel.com/docs/functions/configuring-functions/duration (fetched 2026-11-14)
+- Source: https://vercel.com/docs/functions/configuring-functions/duration (fetched 2026-11-14; supported runtime versions re-checked 2026-12-24)
+- Release notes (vercel@69.7.0): the CLI no longer enforces a client-side upper bound for `maxDuration` (`VERCEL_CLI_SKIP_MAX_DURATION_LIMIT` has no effect); the server validates the limit at deploy time, and the plan limits above are unchanged. The CLI still checks that the value is a positive integer or `"max"`. Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 - Duration is "wall-clock time" — includes all time from start to finish, including I/O waits
 - Glob pattern order in `vercel.json` matters; more specific patterns should come first
 - For unlimited execution time, use Vercel Workflows instead

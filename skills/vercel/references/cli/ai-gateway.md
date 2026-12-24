@@ -64,7 +64,7 @@ vercel ai-gateway setup --apply prompt --yes
 | `--next <CURSOR>` | Next page, using `pagination.next` from the previous result |
 | `--json` | Full key payload as JSON |
 
-Other `api-keys`: `inspect <id>` (`--json`; shows a `zdr exempt` row for exempt keys), `revoke <id>` (`--yes` / `-y` to skip the confirmation prompt, `--json`).
+Other `api-keys`: `inspect <id>` (`--json`; shows a `zdr exempt` row for exempt keys), `revoke <id>` (`--confirm-name <id>` to approve without a prompt, `--json`).
 
 `budgets` (metered spend limits scoped to `team`, `project`, `api-key`, or `user`):
 
@@ -73,7 +73,7 @@ Other `api-keys`: `inspect <id>` (`--json`; shows a `zdr exempt` row for exempt 
 | `set <scope> [identifier] --amount / --refresh-period / --message / --default / --json` | Create or update a budget; `--amount` in dollars (min 1); `--refresh-period` default `monthly`; `--message <TEXT>` is the optional reason for the change (up to 500 characters), recorded in the team's activity log and shown as `Reason`; identifier is project name or ID, key name or ID (a shared name errors, use the ID), or member email / username / user ID (none for `team` or a default) |
 | `list --scope-type <team\|project\|user\|api-key> / --defaults / --json` | List budgets or the team's default budgets |
 | `inspect <scope> [identifier] --default / --json` | Show a budget |
-| `remove <scope> [identifier] --yes / --message / --default / --json` | Remove a budget (`--message` is the optional reason, up to 500 characters, recorded in the team's activity log); a project, key, or member covered by a default falls back to it |
+| `remove <scope> [identifier] --confirm-name <NAME> / --message / --default / --json` | Remove a budget (`--message` is the optional reason, up to 500 characters, recorded in the team's activity log); a project, key, or member covered by a default falls back to it |
 
 `rules`:
 
@@ -82,7 +82,7 @@ Other `api-keys`: `inspect <id>` (`--json`; shows a `zdr exempt` row for exempt 
 | `add --type <rewrite\|deny> --source --destination --reason --description --json` | Add a routing rule; `--type` and `--source` required; `rewrite` requires `--destination`, `deny` does not |
 | `list --include-disabled` | List rules (also shows disabled rules) |
 | `update <id>` | Change destination, reason, or description; `--no-enable` turns a rule off, `--enable` turns it back on |
-| `remove <id> --yes` | Remove a rule by its ID; `--yes` skips the confirmation prompt |
+| `remove <id> --confirm-name <id>` | Remove a rule by its ID; `--confirm-name` approves without a prompt |
 
 `virtual-models` (called as `vmc/<slug>`; every subcommand accepts `--json`):
 
@@ -175,7 +175,7 @@ Other `api-keys`: `inspect <id>` (`--json`; shows a `zdr exempt` row for exempt 
 - Routing rules are in beta and may change before general availability (stated on the 2026-10 docs page)
 - Private Inference deletes: the official page uses `--confirm-name`; `--yes` is deprecated there
 - `setup` follows the CLI exit-code contract: `0` success/no-op/help, `1` operational failure, `2` usage error (an invalid option value in human-readable output exits `1`)
-- Source: https://vercel.com/docs/cli/ai-gateway (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/ai-gateway (fetched 2026-12-10; approval examples re-checked 2026-12-24)
 
 ### Setup details (from the official page)
 

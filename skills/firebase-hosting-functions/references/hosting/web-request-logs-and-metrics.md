@@ -52,7 +52,7 @@ Besides per-request logs, Hosting has the per-site metrics `log_bytes` (data usa
 - Cloud Logging has a no-cost allowance per project; usage above it needs the Blaze plan. Limit volume by exporting only selected sites or with [exclusion filters](https://docs.cloud.google.com/logging/docs/routing/overview#exclusions), and set up alerts.
 - Logs are deleted after 30 days unless you set [custom retention](https://docs.cloud.google.com/logging/docs/buckets#custom-retention).
 - Log entries can be delayed or, rarely, dropped, so they may not match the usage shown in billing.
-- To stop exporting, [unlink Firebase Hosting](https://firebase.google.com/docs/projects/cloud-logging-export#unlink) from Cloud Logging.
+- To stop exporting, [unlink Firebase Hosting](../projects/cloud-logging-export.md) from Cloud Logging.
 - Source: https://firebase.google.com/docs/hosting/web-request-logs-and-metrics (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

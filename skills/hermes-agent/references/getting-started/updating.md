@@ -4,6 +4,8 @@ Update Hermes Agent with the method matching the installation type, and uninstal
 
 ## Signature / Usage
 
+Adapted (not in the official docs): commands collected from the page into one list, with short comments.
+
 ```bash
 hermes update                          # managed source checkout
 hermes update --check                  # preview only
@@ -17,6 +19,8 @@ hermes update --no-backup              # skip pre-update backup
 hermes update --keep-stash             # never re-apply stashed local edits
 hermes update --no-gateway-restart     # skip gateway restart/fleet verification
 hermes update --switch-branch          # override update_in_place for one run
+hermes update --yes                    # no prompts (scripts, cron)
+hermes update --list-venv-holders      # list processes holding the Python environment; changes nothing
 
 hermes --version
 hermes uninstall
@@ -72,6 +76,8 @@ For an admitted source checkout, `hermes update` runs:
 - Every update writes a receipt to `~/.hermes/logs/update_receipts/` (last 20 kept; `latest-update.json` points at the most recent update, `latest.json` names the newest receipt of any kind, a PM sync included). `--plan` and the fleet check query running gateways over their local control socket.
 - Manually launched `hermes serve` / `hermes dashboard` backends are not restarted by the updater; reminders are kept in `serve_restart_pending/` and the owner must relaunch them.
 - Interactive updates stash local source edits and ask whether to restore them. Desktop updates run `hermes update --keep-stash` and never auto-restore; the log prints the `git stash apply <ref>` command.
+- `hermes update --yes` (`-y`) runs without stopping at any prompt: it applies the config migration but skips API-key entry (run `hermes config migrate` afterwards), skips the fork-upstream prompt without adding a remote, and handles local source changes like a non-interactive update (`updates.non_interactive_local_changes`).
+- `hermes update --list-venv-holders` prints the processes the update would refuse on as a JSON list of `{pid, exe, argv, kind}` (`kind`: `gateway`, `backend`, `hermes:<subcommand>` or `python`) and exits `0` when the environment is free or `3` when holders are present, so a scheduled update can stop exactly those and retry. On Linux and macOS the list is always empty.
 - Local commits on `main` are reset to `origin/main` after saving the old HEAD as `refs/hermes-update-backups/diverged-main-<stamp>-<sha>`. Keep patches on a custom branch with `updates.parked_branch_strategy: update_in_place`.
 - `hermes update` ignores `SIGHUP`, mirrors output to `~/.hermes/logs/update.log`, and honors Ctrl-C (exit 130) and SIGTERM. No `screen` / `tmux` wrapper is needed.
 - Hermes runs only on Python 3.14. `pip install .` or Homebrew/PyPI builds on Python 3.11-3.13 install no dependencies and are unsupported. A launcher pointing at a pre-migration venv is repaired by `hermes update` (or `python -m pm.cli install` from the checkout).
@@ -85,7 +91,7 @@ For an admitted source checkout, `hermes update` runs:
 - The installers (`install.sh`, `install.ps1`, Hermes-Setup) put a new install on the latest stable release. Re-running one over an install that never chose a channel moves it onto that release only when the release descends from its checkout; any other checkout stays put and `hermes update` decides (it refuses a release that predates the session stores the checkout already uses). Over an install that chose a channel other than `main`, a rerun keeps the checkout. To install the tip of `main`, pass `--channel main` (`-Channel main` for `install.ps1`, or `HERMES_INSTALL_CHANNEL=main` before the PowerShell one-liner); the choice is saved like `hermes update --set-channel main`. An explicit `--commit` pin still applies.
 - `hermes update` stops with "This Hermes checkout's git data is damaged" (`not a git repository`) when `.git` exists but git rejects it (lost or empty `HEAD`, `.git` file pointing at a missing folder). Gateways the update paused restart on the unchanged code. Re-run the installer (the error prints the exact command; a checkout in a non-default location needs `--dir <path>` / `-InstallDir <path>` again): it moves the damaged checkout aside as `hermes-agent.broken-<timestamp>` (nothing deleted) and clones fresh; config and sessions live outside the checkout and are kept. Delete the `.broken-*` folder once Hermes works.
 - Hermes keeps the git commit-graph current itself: each `hermes update` (after the new code is in place) and each `hermes -w` launch refreshes a missing or day-old graph in the background at most once every 6 hours (`git commit-graph write --reachable --split --no-changed-paths`, never downloads trees); a write still running after 10 minutes is stopped. A repo with `core.commitGraph=false` is left without one. Stale `commit-graph.lock` / `multi-pack-index.lock` files older than 10 minutes are swept like `index.lock` when no git process is running.
-- Source: https://hermesagent.com/docs/getting-started/updating (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+- Source: https://hermesagent.com/docs/getting-started/updating (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ### Bundled desktop updates
 
@@ -103,7 +109,7 @@ v1.0.0 wording: the docs now say "agent chat" where v0.23.1 said "Bot Chat" in t
 - One gateway per host now owns every local session (CLI, TUI, Desktop, API, ACP, cron, agent chat). `cron.bot_chat_delivery_timeout_seconds` is retired; config migration v51 removes the key with a one-time note. In v0.23, without a running gateway an agent chat delivery is recorded `delivery_failed` and not redelivered automatically; v1.0.0 changed this: with the gateway not running, the output is parked in `cron/bot_chat_pending/` and a later scheduler tick hands it over once (see the Cron page).
 - Legacy agent chat pending records (`cron/bot_chat_pending/*.json`) are handed to the target's live owner on later scheduler ticks; a `claimed` record is never resent.
 - Work interrupted by the cutover restart is never replayed: a mid-turn (`started`) input and any running managed worker become `unknown`, and queued inputs wait. Inspect the session, then acknowledge with `/discard <admission_id>` in `hermes chat` (or the Desktop/TUI equivalent), or `hermes sessions discard <session> --yes` from a script.
-- Rolling back is unsupported once the new gateway has written `state.db`: `hermes update` refuses a target that predates the gateway runtime while any agent's `state.db` holds gateway runtime history; an older release run on the upgraded store cannot delete or prune such sessions (`Refused to delete a session that has gateway runtime history`); a running gateway moved back to such a release stops itself within about 30 seconds. To go back: `hermes gateway stop`, check out the older release, then restore the newest pre-update snapshot (`/backup snapshot restore <id>`) or a full backup taken with `hermes update --backup` (`hermes import <backup.zip>`). Quick snapshots skip a `state.db` larger than 1 GiB. Sessions created after the update are not in that snapshot.
+- Rolling back is unsupported once the new gateway has written `state.db`: `hermes update` refuses a target that predates the gateway runtime while any agent's `state.db` holds gateway runtime history; an older release run on the upgraded store cannot delete or prune such sessions (`Refused to delete a session that has gateway runtime history`); a running gateway moved back to such a release stops itself within about 30 seconds. A gateway starting on a store that a newer release marked as holding work it cannot read refuses to take the store over before it recovers, replays or runs any of that work: for the launch profile the boot fails with `incompatible_saved_state` and names the blocking features; a served secondary profile is parked and the others are served. Go back to the newer release to finish or cancel that work, or restore the pre-update state. To go back: `hermes gateway stop`, check out the older release, then restore the newest pre-update snapshot (`/backup snapshot restore <id>`) or a full backup taken with `hermes update --backup` (`hermes import <backup.zip>`). Quick snapshots skip a `state.db` larger than 1 GiB. Sessions created after the update are not in that snapshot.
 
 ## Related
 

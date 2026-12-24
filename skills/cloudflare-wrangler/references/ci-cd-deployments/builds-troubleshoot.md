@@ -56,9 +56,9 @@ A preview build can succeed while the pull request or merge request comment show
 | `npx wrangler preview` | Wrangler 4.135.0 |
 | `npx cf previews deploy` | `cf` 1.0 |
 
-Earlier versions of `cf previews deploy` print the Preview URLs in the build log but do not report them to Workers Builds; update the version in your `package.json`. To confirm the Preview was created, find its URLs in the build log or in the **Previews** section of your Worker.
+Older prereleases can print Preview URLs in the build log without reporting them to Workers Builds; update the version in your `package.json`. To confirm the Preview was created, find its URLs in the build log or in the **Previews** section of your Worker.
 
-- Source: https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/ (cloudflare-docs production `34d908a`, fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

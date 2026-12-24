@@ -10,6 +10,8 @@ Amazon S3 Vectors is integrated with AWS CloudTrail, a service that provides a r
 
 To learn more about CloudTrail, see the [CloudTrail User Guide](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/).
 
+You can also use server access logging to record the requests that are made to your vector buckets and deliver the log records to an Amazon S3 general purpose bucket. For more information, see [Logging requests with server access logging for S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html).
+
 ### S3 Vectors information in CloudTrail
 
 CloudTrail is enabled on your AWS account when you create the account. When activity occurs in S3 Vectors, that activity is recorded in a CloudTrail event along with other AWS service events in Event history. You can view, search, and download recent events in your AWS account. For more information, see [Viewing Events with CloudTrail Event History](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html).
@@ -37,6 +39,8 @@ For S3 Vectors, CloudTrail logs the following management events:
 - [PutVectorBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_PutVectorBucketPolicy.html)
 - [GetVectorBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetVectorBucketPolicy.html)
 - [DeleteVectorBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_DeleteVectorBucketPolicy.html)
+- [PutVectorBucketLogging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_PutVectorBucketLogging.html)
+- [GetVectorBucketLogging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetVectorBucketLogging.html)
 - [CreateIndex](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_CreateIndex.html)
 - [DeleteIndex](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_DeleteIndex.html)
 - [GetIndex](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetIndex.html)
@@ -132,9 +136,9 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vect
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-logging.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-logging.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-logging.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-cloudtrail-log-example.html (retrieved 2026-12-02): a log entry of the events this page describes.
-- Omitted: the source's steps to enable data event logging for all S3 Vectors resources, because their Resource ARN is rendered as `arn:aws:s3vectors:_:_:bucket/*` in both the HTML page and the Markdown twin (retrieved 2026-12-08), and no official page confirms the intended value.
+- Omitted: the source's steps to enable data event logging for all S3 Vectors resources, because their Resource ARN is rendered as `arn:aws:s3vectors:_:_:bucket/*` in both the HTML page and the Markdown twin (retrieved 2026-12-24), and no official page confirms the intended value.
 
 ## Related
 
@@ -183,3 +187,4 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vect
 - [Viewing encryption configuration in S3 Vectors](./s3-vectors-viewing-encryption.md)
 - [VPC endpoints for S3 Vectors](./s3-vectors-privatelink.md)
 - [CloudTrail log file example for S3 Vectors](./s3-vectors-cloudtrail-log-example.md)
+- [Server access logging](./s3-vectors-server-logs.md)

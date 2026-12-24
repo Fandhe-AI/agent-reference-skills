@@ -100,6 +100,7 @@ service cloud.firestore {
 - Server client libraries bypass rules; protect them with IAM. For REST the authorization depends on the credentials.
 - Several roles writing the same document with different limits gets hard to manage; consider splitting documents, or a separate collection for large groups.
 - The intermediate steps of the official page are not shown; the final rules contain them.
+- Version: the rules examples without a `rules_version` line run as version 1, the default. They do not need a version 2 feature. In your own file, put `rules_version = '2';` on the first line.
 - Source: https://firebase.google.com/docs/firestore/use-rest-api (REST authorization, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/firestore/solutions/role-based-access (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

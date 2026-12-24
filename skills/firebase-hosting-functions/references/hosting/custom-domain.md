@@ -66,7 +66,7 @@ Check propagation with the Google Admin Toolbox [Dig service](https://toolbox.go
 
 - The DNS step assumes that the project already has a Hosting site.
 - Remove DNS records that point to services you no longer control, and remove the records for domains that you disconnect.
-- Corrected: the official page ends with a truncated footnote about "Exclusive" record types whose column content is lost in the source; it is omitted.
+- The official record type table has an **Exclusive** column: `A`, `AAAA`, and `CNAME` are "Yes", and `TXT` and `CAA` are "No". For an exclusive type, only Hosting records of that type may be on the domain, so delete any others.
 - Source: https://firebase.google.com/docs/hosting/custom-domain (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

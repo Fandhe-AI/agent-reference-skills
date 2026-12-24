@@ -19,22 +19,22 @@ Google Cloud (GCP) の基盤スキル。IAM・リソース階層・Organization 
 skills/gcp-foundation/
   SKILL.md
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14
+    gcloud/                       # 機械生成: gcloud 593.0.0（取得 2026-11-14 / 2026-12-01）/ 596.0.1（取得 2026-12-23）
       README.md
       <group>/
         README.md
         <group>-<sub>.md          # GA は gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md
         <api>[-<N>].md            # 大きい API は分割（例: rest/iam/iam-1.md・iam-2.md）
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md
         <api>[-<N>].md            # 大きい API は分割（例: rest/iam/iam-1.md・iam-2.md）
-    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
+    iam/                          # 機械生成: IAM roles-permissions reference、取得日は各ページの Notes
       README.md
       <service>[-<N>].md          # 大きいサービスは分割: 例 orgpolicy.md / billing.md / iam-1.md〜iam-4.md / resourcemanager-1.md〜
     iam-guides/
@@ -184,14 +184,15 @@ skills/gcp-foundation/
 - `google-gemini-api` — Gemini API キー。Google Cloud の API キー全般は本スキル
 - `anthropic-claude-code-deploy` — Claude Code の Vertex 設定のみ。GCP 側の IAM・認証は本スキル
 - `gws` — Google Workspace CLI。Workspace API は対象外
-- Firebase は別計画（`firebase-*`）。本スキルでは扱わない
+- Firebase は別計画（`firebase-*`）。本スキルでは扱わない。例外は Firebase Phone Number Verification の IAM ロールページ（`references/iam/fpnv.md`）のみ
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-14、gcloud 593.0.0
+- 取得日: ガイドは 2026-11-14（その後に取得・確認したページの日付は各ページの本文と Notes に記載）、gcloud は 2026-11-14 / 2026-12-01 / 2026-12-23、REST・スキーマの Discovery document と IAM ページは 2026-11-14 / 2026-12-23（各ページの Notes に記載）
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページを最後に生成・更新した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1、google-api-python-client v2.202.0 と v2.204.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成（gcloud 593.0.0 / Discovery / IAM reference、取得 2026-11-14）
-- gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS のみ
+- `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成（gcloud 593.0.0 / 596.0.1 / Discovery / IAM reference、取得 2026-11-14 / 2026-12-01 / 2026-12-23）
+- gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）
 - ガイドは主要ページの要約で、公式の全ページではない
 - 変更ログ（release notes）と言語別サンプルは未収録（言語別コードは `gcp-client-libraries`）
 - 権限の一括対応表（deny-permissions-support）は収録せず公式 URL を参照する

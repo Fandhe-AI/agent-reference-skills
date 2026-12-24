@@ -166,6 +166,7 @@ The dinosaur just shorter than Stegosaurus:
 
 ## Notes
 
+- Run `initializeApp()` with `databaseURL` once before these examples. See [Get started (Admin)](./admin-start.md).
 - Event guarantees: local changes always trigger events; events eventually reflect the correct state; writes of one client are broadcast in order; `value` events fire last and include every earlier event.
 - A callback added several times runs several times and must be detached as many times. A context passed to `on()` must also be passed to `off()`.
 - `\uf8ff` is a very high code point, so the range matches every key that starts with `b`.

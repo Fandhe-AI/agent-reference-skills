@@ -10,7 +10,7 @@ Manage Pages projects, deployments and builds programmatically with the Cloudfla
 
 Create a custom API token with the **Cloudflare Pages** permission (Edit, or Read for read-only requests), then send it in the `Authorization` header.
 
-List projects (`page` must be at least `1`, `per_page` accepts `1` to `10`; a larger `per_page` returns HTTP `400` error `8000024`). Adapted (not in the official docs): the official page renders this request with an `APIRequest` component (`GET /accounts/{account_id}/pages/projects`, `page: "2"`, `per_page: "10"`); the curl form below is equivalent.
+List projects (`per_page` accepts `1` to `10`, default `10`; see Pagination limits below). For example, to fetch the second page of up to 10 projects:
 
 ```bash
 curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/pages/projects?page=2&per_page=10" \
@@ -18,7 +18,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/pages/projects?p
 	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 
-List deployments in a project:
+List deployments in a project (`per_page` accepts `1` to `25`, default `25`):
 
 ```bash
 curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/pages/projects/$PROJECT_NAME/deployments" \
@@ -104,6 +104,16 @@ export default {
 | `$ACCOUNT_ID` | string | — | Account ID used in the URL path (see https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/). |
 | `$PROJECT_NAME` | string | — | Pages project name used in the URL path. |
 
+### Pagination limits
+
+For paginated Pages endpoints, `page` starts at `1`. Out-of-range `page` or `per_page` values return HTTP `400` (`8000024`). Maximum and default `per_page` values vary by endpoint:
+
+| Endpoint | `per_page` range | Default `per_page` |
+| --- | --- | --- |
+| `GET /accounts/{account_id}/pages/projects` | `1` to `10` | `10` |
+| `GET /accounts/{account_id}/pages/projects/{project_name}/deployments` | `1` to `25` | `25` |
+| `GET /accounts/{account_id}/pages/projects/{project_name}/domains` | `1` to `25` | `20` |
+
 ## Notes
 
 - Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages).
@@ -113,11 +123,38 @@ export default {
 - The delete example does not check `response.ok` and does not handle pagination; it processes only the deployments returned by a single list call.
 - For build and deployment automation on Cloudflare Workers, see the Workers Builds API (cloudflare-wrangler / cloudflare-workers skills; https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/).
 - The third official example (a Worker that renders project status and preview links as HTML) is not reproduced here; it serves preview URLs to anyone who can reach the Worker, so protect such a Worker (for example with Cloudflare Access) before using it.
-- Source: https://developers.cloudflare.com/pages/configuration/api/ (fetched 2026-12-10, cloudflare-docs 9849621)
+- Source: https://developers.cloudflare.com/pages/configuration/api/ (fetched 2026-12-23, cloudflare-docs 41582ade5)
 - `wrangler pages deployment delete` deletes individual deployments from the command line (see the cloudflare-wrangler skill, commands/pages).
+
+### Direct Upload via API
+
+If you automate [Direct Upload](../platform-howto/get-started-direct-upload.md) deployments with the REST API instead of Wrangler, follow these formatting rules.
+
+- Authentication: authenticate `/pages/assets/*` requests (`check-missing`, `upload` and `upsert-hashes`) with the short-lived JWT returned by `GET /accounts/{account_id}/pages/projects/{project_name}/upload-token`. Authenticate deployment creation (`POST /accounts/{account_id}/pages/projects/{project_name}/deployments`) with your API token.
+- Manifest keys: the `manifest` JSON object maps each URL path to the content hash of its uploaded asset. Start every key with `/` (for example `"/index.html"`). The API accepts keys without a leading `/` with HTTP `200`, but routes whose keys omit `/` return HTTP `404` when served.
+- Hash format: every hash in `manifest` must be 32 lowercase hexadecimal characters (`^[0-9a-f]{32}$`). Invalid formats fail deployment with HTTP `400` (`8000144`).
+- Upload every referenced hash with `POST /pages/assets/upload` before creating the deployment. If a manifest references a hash that you did not upload, requests to that path return HTTP `500` with an empty body.
+- Recommended hash formula: to deduplicate assets with Wrangler (`POST /pages/assets/check-missing`), compute the lowercase hexadecimal BLAKE3 digest of `base64(bytes) + extension` and take the first 32 characters (`slice(0, 32)`). Pass `extension` without a leading dot (for example `"html"`, or `""` when the filename has no extension). Including the extension prevents hash collisions between identical files with different extensions.
+- Multipart encoding: in the `multipart/form-data` deployment request, send `manifest` as a plain text string field. Attaching it as a file part or named `Blob` fails on Direct Upload projects with HTTP `400` (`8000096`).
+- Send `_headers`, `_redirects` and `_routes.json` as file parts with filenames. Pages silently ignores these files if you send them as plain text fields.
+
+`POST /pages/assets/upload` returns a `result` object with upload counts and any unsuccessful keys:
+
+```json
+{
+	"success": true,
+	"result": {
+		"successful_key_count": 2,
+		"unsuccessful_keys": []
+	}
+}
+```
+
+By contrast, `POST /pages/assets/upsert-hashes` returns `{ "success": true }` without a `result` field.
 
 ## Related
 
 - [Deploy Hooks](./deploy-hooks.md)
+- [Get started with Direct Upload](../platform-howto/get-started-direct-upload.md)
 - [Preview deployments](./preview-deployments.md)
 - [Branch deployment controls](./branch-build-controls.md)

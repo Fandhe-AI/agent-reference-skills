@@ -289,11 +289,13 @@ All child elements are optional. `<AssignMessage>` is required, type Complex obj
 | `<AssignTo>` | Other | Specifies which message the policy operates on: the standard request or response, or a new custom message. |
 | `<AssignVariable>` | Other | Assigns a value to a flow variable; creates the variable if it does not exist. |
 | `<IgnoreUnresolvedVariables>` | Other | Determines whether processing stops when an unresolved variable is encountered. |
+| `<LLMResponse>` | Other | Shapes an Apigee-generated response into the LLM provider's native format; only on proxies with `<ProxyOperationMode>LLM</ProxyOperationMode>` (Apigee runtime `1-18-0-apigee-11` or later). Children: `<Message>` (required), `<StatusCode>`, `<FinishReason>`, `<Reason>`. Example: [create-llm-proxy.md](../apigee-policies-ai-llm/create-llm-proxy.md). |
 | `<DisplayName>` | Other | Natural-language label for the policy in the proxy editor. |
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/assign-message-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/assign-message-policy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- `<LLMResponse>` runtime version: from the release notes of December 3, 2026 ("LLM API proxies", announced for Apigee X; https://docs.cloud.google.com/apigee/docs/release-notes, retrieved 2026-12-23).
 - Corrected from the official docs: the source syntax block writes `<Audience ref='FLOW_VARIABLE_NAME>TARGET_URL</Scope>`, closes `<GoogleIDToken>` with `</GoogleAccessToken>`, and writes `<Version>[1.0|1.1|{variable}]</Verb>`. The block uses `<Audience ref='FLOW_VARIABLE_NAME'>TARGET_URL</Audience>`, `</GoogleIDToken>` and `</Version>`; the source's `<Authentication>` section also writes the reference form as `<Audience ref='FLOW_VARIABLE_NAME'/>`.
 - The default policy template in the UI contains stubs for all operations (`<Properties/>`, `<Copy>`, `<Remove>`, `<Add>`, `<Set>`, `<AssignVariable>`, `<IgnoreUnresolvedVariables>`, `<AssignTo>`).
 - `<Remove>`d form parameters, headers and query parameters cannot be read after the policy flow completes unless their values were stored in variables (see the store-and-remove example).

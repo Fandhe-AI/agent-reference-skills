@@ -28,7 +28,7 @@ When you import a template, the Google Cloud CLI performs these steps locally, t
 
 ### A minimal template
 
-The template defines one endpoint and one backend target, and adds a rate limit by composing one feature, `spike-arrest.yaml`. Each entry in `features` is a path to a local feature file, relative to the directory that contains the template. The source places the feature in a `features` subdirectory, while the gcloud 593.0.0 help for `gcloud apigee apis import` says to keep the template and every feature file it references in the same directory; if the import cannot resolve `./features/spike-arrest.yaml`, put `spike-arrest.yaml` next to the template and list it as `./spike-arrest.yaml`.
+The template defines one endpoint and one backend target, and adds a rate limit by composing one feature, `spike-arrest.yaml`. Each entry in `features` is a path to a local feature file, relative to the directory that contains the template. The source places the feature in a `features` subdirectory; feature files can be in the template's directory or in a subdirectory (gcloud 596.0.1 help for `gcloud apigee apis import`).
 
 ```yaml
 gateway: apigee
@@ -78,9 +78,8 @@ targets:
   - JSONPath parameters are not supported: a parameter that uses a `paths` (JSONPath) expression causes compilation to fail.
   - Tests are not supported: a `tests` section is accepted by the schema but is ignored and not included in the generated bundle.
   - The schema is strict: unknown fields cause an error.
-- Source inconsistency: this page and the walkthrough place feature files in a `features` subdirectory (`./features/spike-arrest.yaml`), while the gcloud 593.0.0 help for `gcloud apigee apis import` states "Any feature files referenced by the template must reside in the same directory as the template file." Both are kept as written; if import cannot read a feature file, keep the template and its feature files in one directory.
 - The gcloud commands used here are `gcloud apigee apis import` (GA flag `--from-template`) and `gcloud apigee apis deploy`; the full command reference is at https://docs.cloud.google.com/sdk/gcloud/reference/apigee/apis/import.
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/configure-proxy-with-yaml (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/configure-proxy-with-yaml (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - The source also links the API proxy YAML configuration reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/api-proxy-yaml-configuration-reference) and Understanding APIs and API proxies (https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/understanding-apis-and-api-proxies).
 
 ## Related

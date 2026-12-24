@@ -292,7 +292,7 @@ agent = short.agents.create(model="composer-2.5", local=LocalAgentOptions(cwd=".
 | `model` | Current typed model selection. Updates after a successful send with a model override. |
 | `send` | Start a new run with the given prompt. Returns a `Run` handle. |
 | `reload` | Re-read filesystem config (hooks, project MCP, subagents) without disposing. |
-| `close` | Close the agent and release resources. |
+| `close` | Close the agent and release resources. On a local agent, also stops the [background commands](./background-commands.md) its runs started, which otherwise keep running after each run ends. |
 | `list_messages` | List message history for the agent. |
 | `list_artifacts` | List files produced by the agent (cloud only; local returns empty). |
 | `download_artifact` | Download a file by path (cloud only; local raises). |
@@ -321,7 +321,7 @@ agent = short.agents.create(model="composer-2.5", local=LocalAgentOptions(cwd=".
 - Without `client=`, the sync `Agent.*` / `Cursor.*` helpers start or reuse a module-level default client, closed automatically at process exit.
 - If your platform already runs `cursor-sdk-bridge`, attach with `CursorClient.connect(base_url, auth_token)`; `client.ping()` and `client.get_version()` report health and version. `AsyncClient.connect(...)` mirrors the sync form. `DefaultHttpxClient` and `DefaultAsyncHttpxClient` keep the SDK's default timeout and redirect behavior; plain `httpx` clients use httpx defaults. `with_options(...)` returns a shallow copy: use `timeout` for all requests, or `unary_timeout` and `stream_timeout` separately; `max_retries` controls client retries.
 - Top-level methods such as `client.create_agent(...)` and `client.list_agents(...)` remain available, but resource namespaces are preferred.
-- Source: https://docs.grok.com/build/agents-window/sdk/python (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/sdk/python (retrieved 2026-12-24)
 
 ## Related
 

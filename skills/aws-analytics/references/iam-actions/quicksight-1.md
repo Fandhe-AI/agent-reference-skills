@@ -8,6 +8,20 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `quicksight:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `quicksight` from the Service Authorization Reference. This prefix is split into 2 pages; each page continues the tables of the previous one.
 
+Snippet taken from https://docs.aws.amazon.com/quick/latest/userguide/monitoring-with-cloudwatch-logs.html (lines 65-73 of its Markdown twin https://docs.aws.amazon.com/quick/latest/userguide/monitoring-with-cloudwatch-logs.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [{
+        "Sid": "QuicksightLogDeliveryPermissions",
+        "Effect": "Allow",
+        "Action": "quicksight:AllowVendedLogDeliveryForResource",
+        "Resource": "*"
+    }]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -376,15 +390,11 @@ Use `quicksight:<Action>` in the `Action` element of an IAM policy. The tables b
 | `quicksight:UnpublishFlow` | Grants permission to unpublish a flow | Write | flow\* | `aws:ResourceTag/${TagKey}` |
 | `quicksight:Unsubscribe` | Grants permission to unsubscribe from Amazon QuickSight, which permanently deletes all users and their resources from Amazon QuickSight | Write | not listed | not listed |
 | `quicksight:UpdateAccessControlApplication` | Grants permission to update an access control application | Write | accessControlApplication\* | `aws:ResourceTag/${TagKey}` |
-| `quicksight:UpdateAccessControlApplicationSecret` | Grants permission to update a client secret for an access control application | Write | accessControlApplication\* | `aws:ResourceTag/${TagKey}` |
-| `quicksight:UpdateChatConfiguration` | Grants permission to update chat configuration | Write | not listed | not listed |
-| `quicksight:UpdateEmailCustomizationTemplate` | Grants permission to update a QuickSight email customization template | Write | emailCustomizationTemplate\* | `aws:ResourceTag/${TagKey}` |
-| `quicksight:UpdateExtension` | Grants permission to update an extension | Write | extension\* | not listed |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_quicksight.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `quicksight:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_quicksight.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/quick/latest/userguide/monitoring-with-cloudwatch-logs.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/quick/latest/userguide/monitoring-with-cloudwatch-logs.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - API operations without an entry: the "API operations defined by" section of the reference has 326 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 - Other parts of this prefix: [quicksight-2.md](quicksight-2.md).

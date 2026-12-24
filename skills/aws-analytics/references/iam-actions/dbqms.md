@@ -30,8 +30,8 @@ Use `dbqms:<Action>` in the `Action` element of an IAM policy. The tables below 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_dbqms.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: the service's own guide is not published at the address that the Service Authorization Reference links: that IAM page (https://docs.aws.amazon.com/qldb/latest/developerguide/dbqms-api.html), its Markdown twin, the guide's index and its table of contents all return HTTP 404 (checked 2026-12-17), so no page of the service's own guide could be searched; none of the 655 pages of the IAM User Guide searched (Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `dbqms:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_dbqms.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- No policy example: the service's own guide (`https://docs.aws.amazon.com/qldb/latest/developerguide/`) could not be searched: its table of contents and full-text Markdown return HTTP 404 (checked 2026-12-24). The Amazon Aurora User Guide, the guide of another service, has an example that names `dbqms:`: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/query-editor.html (not copied here).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

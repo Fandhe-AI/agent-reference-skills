@@ -116,7 +116,8 @@ struct App
 
 - The sample is intended for illustration: it omits cancellation and error propagation.
 - The docs note that a production-ready task completion source implementation is available in the `cpp-async` GitHub repo (`https://github.com/Microsoft/cpp-async`).
-- The listing uses `std::experimental::coroutine_handle` as in the official sample.
+- The listing uses `std::experimental::coroutine_handle` as in the official sample. C++/WinRT 3.x no longer supports `<experimental/coroutine>`, so replace it with `std::coroutine_handle`; that replacement has not been compile-verified here.
+- Source (C++/WinRT 3.x coroutine change): https://github.com/microsoft/cppwinrt/releases/tag/3.0.260520.1 (fetched 2026-12-23)
 - The examples are meant to be run in a Visual Studio project based on the Windows Console Application (C++/WinRT) template, with `completion_source` pasted into `main.cpp`.
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/cpp-winrt/concurrency-3 (en-us, fetched 2026-10-16)
 

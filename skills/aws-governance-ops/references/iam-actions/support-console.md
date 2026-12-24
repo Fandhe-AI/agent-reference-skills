@@ -8,6 +8,56 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `support-console:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `support-console` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/awssupport/latest/user/support-interaction-perm-custom-policy.html (lines 8-52 of its Markdown twin https://docs.aws.amazon.com/awssupport/latest/user/support-interaction-perm-custom-policy.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+                
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "support:AddAttachmentsToSet",
+        "support:AddCommunicationToCase",
+        "support:CreateCase",
+        "support:DescribeAttachment",
+        "support:DescribeCaseAttributes",
+        "support:DescribeCases",
+        "support:DescribeCommunication",
+        "support:DescribeCommunications",
+        "support:DescribeCreateCaseOptions",
+        "support:DescribeIssueTypes",
+        "support:DescribeServices",
+        "support:DescribeSeverityLevels",
+        "support:DescribeSupportedLanguages",
+        "support:DescribeSupportLevel",
+        "support:GetInteraction",
+        "support:InitiateCallForCase",
+        "support:ListInteractionEntries",
+        "support:ListInteractions",
+        "support:InitiateChatForCase",
+        "support:PutCaseAttributes",
+        "support:ResolveCase",
+        "support:ResolveInteraction",
+        "support:SearchForCases",
+        "support:StartInteraction",
+        "support:UpdateInteraction",
+        "support-console:GetAccountState",
+        "support-console:GetAccountGovCloudEnabled",
+        "support-console:GetCaseDraft",
+        "support-console:CreateCaseDraft",
+        "support-console:DeleteCaseDraft",
+        "support-console:GetBanner",
+        "support-console:DescribeDynamicHelp",
+        "support-console:CreateContact"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -30,8 +80,8 @@ Use `support-console:<Action>` in the `Action` element of an IAM policy. The tab
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_support-console.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `support-console:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_support-console.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/awssupport/latest/user/support-interaction-perm-custom-policy.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/awssupport/latest/user/support-interaction-perm-custom-policy.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

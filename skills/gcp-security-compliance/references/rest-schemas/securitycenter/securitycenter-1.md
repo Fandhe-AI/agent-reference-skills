@@ -25,15 +25,27 @@ Message types referenced by the methods listed under `references/rest/securityce
 
 ### `AdcApplication`
 
-- Version: v1 (same fields in v1beta2, v1beta1)
+- Version: v1
+
+### `AdcApplication` (v1beta2)
+
+- Version: v1beta2 (same fields in v1beta1)
 
 ### `AdcApplicationTemplateRevision`
 
-- Version: v1 (same fields in v1beta2, v1beta1)
+- Version: v1
+
+### `AdcApplicationTemplateRevision` (v1beta2)
+
+- Version: v1beta2 (same fields in v1beta1)
 
 ### `AdcSharedTemplateRevision`
 
-- Version: v1 (same fields in v1beta2, v1beta1)
+- Version: v1
+
+### `AdcSharedTemplateRevision` (v1beta2)
+
+- Version: v1beta2 (same fields in v1beta1)
 
 ### `AffectedResources`
 
@@ -292,6 +304,10 @@ Message types referenced by the methods listed under `references/rest/securityce
 
 - Version: v1 (same fields in v1beta2, v1beta1)
 
+### `Dataproc`
+
+- Version: v1beta2 (same fields in v1beta1)
+
 ### `Dataset`
 
 - Version: v1 (same fields in v1beta2, v1beta1)
@@ -372,7 +388,11 @@ Message types referenced by the methods listed under `references/rest/securityce
 
 ### `ExternalExposure`
 
-- Version: v1 (same fields in v1beta2, v1beta1)
+- Version: v1
+
+### `ExternalExposure` (v1beta2)
+
+- Version: v1beta2 (same fields in v1beta1)
 
 ### `File`
 
@@ -384,7 +404,11 @@ Message types referenced by the methods listed under `references/rest/securityce
 
 ### `Finding`
 
-- Version: v1 (same fields in v1beta2, v1beta1)
+- Version: v1
+
+### `Finding` (v1beta2)
+
+- Version: v1beta2 (same fields in v1beta1)
 
 ### `Folder`
 
@@ -431,6 +455,10 @@ Message types referenced by the methods listed under `references/rest/securityce
 
 - Version: v1 (same fields in v1beta2, v1beta1)
 
+### `GoogleCloudSecuritycenterV1DataprocCluster`
+
+- Version: v1beta2 (same fields in v1beta1)
+
 ### `GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule`
 
 - Version: v1 (same fields in v1beta2, v1beta1)
@@ -446,6 +474,10 @@ Message types referenced by the methods listed under `references/rest/securityce
 ### `GoogleCloudSecuritycenterV1IamRolePermission`
 
 - Version: v1 (same fields in v1beta2, v1beta1)
+
+### `GoogleCloudSecuritycenterV1KubernetesCluster`
+
+- Version: v1beta2 (same fields in v1beta1)
 
 ### `GoogleCloudSecuritycenterV1MuteConfig`
 
@@ -553,15 +585,27 @@ Message types referenced by the methods listed under `references/rest/securityce
 
 ### `GoogleCloudSecuritycenterV2AdcApplication`
 
-- Version: v1 (same fields in v1beta2, v1beta1)
+- Version: v1
+
+### `GoogleCloudSecuritycenterV2AdcApplication` (v1beta2)
+
+- Version: v1beta2 (same fields in v1beta1)
 
 ### `GoogleCloudSecuritycenterV2AdcApplicationTemplateRevision`
 
-- Version: v1 (same fields in v1beta2, v1beta1)
+- Version: v1
+
+### `GoogleCloudSecuritycenterV2AdcApplicationTemplateRevision` (v1beta2)
+
+- Version: v1beta2 (same fields in v1beta1)
 
 ### `GoogleCloudSecuritycenterV2AdcSharedTemplateRevision`
 
-- Version: v1 (same fields in v1beta2, v1beta1)
+- Version: v1
+
+### `GoogleCloudSecuritycenterV2AdcSharedTemplateRevision` (v1beta2)
+
+- Version: v1beta2 (same fields in v1beta1)
 
 ### `GoogleCloudSecuritycenterV2AffectedResources`
 
@@ -686,17 +730,39 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `attributes` | GoogleCloudSecuritycenterV1ResourceApplicationAttributes | — |
 | `name` | string | — |
 
+### `AdcApplication` (v1beta2) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `attributes` | GoogleCloudSecuritycenterV1ResourceApplicationAttributes | — |
+| `name` | string | — |
+| `targetResource` | string | — |
+
 ### `AdcApplicationTemplateRevision` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `name` | string | — |
 
+### `AdcApplicationTemplateRevision` (v1beta2) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `name` | string | — |
+| `targetResource` | string | — |
+
 ### `AdcSharedTemplateRevision` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `name` | string | — |
+
+### `AdcSharedTemplateRevision` (v1beta2) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `name` | string | — |
+| `targetResource` | string | — |
 
 ### `AffectedResources` fields
 
@@ -1119,9 +1185,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `modules` | `map<string, Config>` | — |
 | `name` | string | — |
-| `serviceAccount` | string | — |
+| `serviceAccount` | string | Output only. |
 | `serviceEnablementState` | string enum | — Values: `ENABLEMENT_STATE_UNSPECIFIED`, `INHERITED`, `ENABLED`, `DISABLED`. |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `Control` fields
 
@@ -1228,6 +1294,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `userName` | string | — |
 | `version` | string | — |
 
+### `Dataproc` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `clusters` | `array<GoogleCloudSecuritycenterV1DataprocCluster>` | — |
+
 ### `Dataset` fields
 
 | Field | Type | Description |
@@ -1302,12 +1374,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `cloudProvider` | string enum | — Values: `CLOUD_PROVIDER_UNSPECIFIED`, `GOOGLE_CLOUD_PLATFORM`, `AMAZON_WEB_SERVICES`, `MICROSOFT_AZURE`. |
-| `config` | `map<string, any>` | — |
-| `description` | string | — |
-| `displayName` | string | — |
-| `enablementState` | string enum | — Values: `ENABLEMENT_STATE_UNSPECIFIED`, `ENABLED`, `DISABLED`. |
-| `name` | string | — |
-| `type` | string | — |
+| `config` | `map<string, any>` | Output only. |
+| `description` | string | Output only. |
+| `displayName` | string | Output only. |
+| `enablementState` | string enum | Output only. Values: `ENABLEMENT_STATE_UNSPECIFIED`, `ENABLED`, `DISABLED`. |
+| `name` | string | Output only. |
+| `type` | string | Output only. |
 
 ### `EnvironmentVariable` fields
 
@@ -1320,16 +1392,16 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `ancestorModule` | string | — |
+| `ancestorModule` | string | Output only. |
 | `cloudProvider` | string enum | — Values: `CLOUD_PROVIDER_UNSPECIFIED`, `GOOGLE_CLOUD_PLATFORM`, `AMAZON_WEB_SERVICES`, `MICROSOFT_AZURE`. |
 | `config` | `map<string, any>` | — |
 | `description` | string | — |
 | `displayName` | string | — |
 | `enablementState` | string enum | — Values: `ENABLEMENT_STATE_UNSPECIFIED`, `ENABLED`, `DISABLED`, `INHERITED`. |
-| `lastEditor` | string | — |
+| `lastEditor` | string | Output only. |
 | `name` | string | — |
 | `type` | string | — |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `EventThreatDetectionSettings` fields
 
@@ -1338,7 +1410,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `modules` | `map<string, Config>` | — |
 | `name` | string | — |
 | `serviceEnablementState` | string enum | — Values: `ENABLEMENT_STATE_UNSPECIFIED`, `INHERITED`, `ENABLED`, `DISABLED`. |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `ExfilResource` fields
 
@@ -1397,6 +1469,45 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `publicPort` | string | — |
 | `serviceFirewallPolicy` | string | — |
 
+### `ExternalExposure` (v1beta2) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `backendBucket` | string | — |
+| `backendService` | string | — |
+| `detector` | string | — |
+| `exposedApplication` | string | — |
+| `exposedEndpoint` | string | — |
+| `exposedService` | string | — |
+| `firewallDirection` | string enum | — Values: `FIREWALL_DIRECTION_UNSPECIFIED`, `FIREWALL_DIRECTION_INGRESS`, `FIREWALL_DIRECTION_EGRESS`. |
+| `firewallPolicyPriority` | integer (int32) | — |
+| `firewallPriority` | integer (int32) | — |
+| `firewallRuleType` | string | — |
+| `firewallSecureTargetTags` | `array<string>` | — |
+| `firewallServiceAccount` | string | — |
+| `firewallSourceRanges` | `array<string>` | — |
+| `firewallTargetTags` | `array<string>` | — |
+| `firewallTargetType` | string | — |
+| `forwardingRule` | string | — |
+| `hostnameUri` | string | — |
+| `httpResponse` | `array<HttpResponse>` | — |
+| `iapEnabled` | boolean | — |
+| `instanceGroup` | string | — |
+| `internalBackendService` | string | — |
+| `loadBalancerFirewallPolicy` | string | — |
+| `loadBalancerType` | string | — |
+| `networkEndpointGroup` | string | — |
+| `networkEndpointGroupType` | string | — |
+| `networkIngressFirewallPolicy` | string | — |
+| `networkPathInsightsGenerationTime` | string (google-datetime) | — |
+| `privateIpAddress` | string | — |
+| `privatePort` | string | — |
+| `pscNetworkAttachment` | string | — |
+| `pscServiceAttachment` | string | — |
+| `publicIpAddress` | string | — |
+| `publicPort` | string | — |
+| `serviceFirewallPolicy` | string | — |
+
 ### `File` fields
 
 | Field | Type | Description |
@@ -1442,7 +1553,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `complianceDetails` | ComplianceDetails | — |
 | `compliances` | `array<Compliance>` | — |
 | `connections` | `array<Connection>` | — |
-| `contacts` | `map<string, ContactDetails>` | — |
+| `contacts` | `map<string, ContactDetails>` | Output only. |
 | `containers` | `array<Container>` | — |
 | `createTime` | string (google-datetime) | — |
 | `dataAccessEvents` | `array<DataAccessEvent>` | — |
@@ -1454,8 +1565,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `disk` | Disk | — |
 | `eventTime` | string (google-datetime) | — |
 | `exfiltration` | Exfiltration | — |
-| `externalExposure` | ExternalExposure | — |
-| `externalSystems` | `map<string, GoogleCloudSecuritycenterV1ExternalSystem>` | — |
+| `externalExposure` | ExternalExposure (definition for this version: [`ExternalExposure` (v1)](#externalexposure)) | — |
+| `externalSystems` | `map<string, GoogleCloudSecuritycenterV1ExternalSystem>` | Output only. |
 | `externalUri` | string | — |
 | `files` | `array<File>` | — |
 | `findingClass` | string enum | — Values: `FINDING_CLASS_UNSPECIFIED`, `THREAT`, `VULNERABILITY`, `MISCONFIGURATION`, `OBSERVATION`, `SCC_ERROR`, `POSTURE_VIOLATION`, `TOXIC_COMBINATION`, `SENSITIVE_DATA_RISK`, `CHOKEPOINT`, `EXTERNAL_EXPOSURE`, `SECRET`. |
@@ -1466,27 +1577,106 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `ipRules` | IpRules | — |
 | `job` | Job | — |
 | `kernelRootkit` | KernelRootkit | — |
-| `kubernetes` | Kubernetes | — |
+| `kubernetes` | Kubernetes (definition for this version: [`Kubernetes` (v1)](./securitycenter-3.md#kubernetes)) | — |
 | `loadBalancers` | `array<LoadBalancer>` | — |
 | `logEntries` | `array<LogEntry>` | — |
 | `mitreAttack` | MitreAttack | — |
 | `moduleName` | string | — |
 | `mute` | string enum | — Values: `MUTE_UNSPECIFIED`, `MUTED`, `UNMUTED`, `UNDEFINED`. |
-| `muteInfo` | MuteInfo | — |
+| `muteInfo` | MuteInfo | Output only. |
 | `muteInitiator` | string | — |
-| `muteUpdateTime` | string (google-datetime) | — |
+| `muteUpdateTime` | string (google-datetime) | Output only. |
 | `name` | string | — |
 | `networks` | `array<Network>` | — |
 | `nextSteps` | string | — |
 | `notebook` | Notebook | — |
 | `orgPolicies` | `array<OrgPolicy>` | — |
 | `parent` | string | — |
-| `parentDisplayName` | string | — |
+| `parentDisplayName` | string | Output only. |
 | `policyViolationSummary` | PolicyViolationSummary | — |
 | `processes` | `array<Process>` | — |
 | `resourceName` | string | — |
 | `secret` | Secret | — |
-| `securityMarks` | SecurityMarks | — |
+| `securityMarks` | SecurityMarks | Output only. |
+| `securityPosture` | SecurityPosture | — |
+| `severity` | string enum | — Values: `SEVERITY_UNSPECIFIED`, `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`. |
+| `sourceProperties` | `map<string, any>` | — |
+| `state` | string enum | — Values: `STATE_UNSPECIFIED`, `ACTIVE`, `INACTIVE`. |
+| `toxicCombination` | ToxicCombination | — |
+| `vertexAi` | VertexAi | — |
+| `vulnerability` | Vulnerability | — |
+
+### `Finding` (v1beta2) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `access` | Access | — |
+| `affectedResources` | AffectedResources | — |
+| `agent` | Agent | — |
+| `agentAnomaly` | AgentAnomaly | — |
+| `agentDataAccessEvents` | `array<AgentDataAccessEvent>` | — |
+| `agentSessions` | `array<AgentSession>` | — |
+| `aiModel` | AiModel | — |
+| `application` | Application | — |
+| `artifactGuardPolicies` | ArtifactGuardPolicies | — |
+| `attackExposure` | AttackExposure | — |
+| `backupDisasterRecovery` | BackupDisasterRecovery | — |
+| `canonicalName` | string | — |
+| `category` | string | — |
+| `chokepoint` | Chokepoint | — |
+| `cloudArmor` | CloudArmor | — |
+| `cloudDlpDataProfile` | CloudDlpDataProfile | — |
+| `cloudDlpInspection` | CloudDlpInspection | — |
+| `cloudRun` | CloudRun | — |
+| `complianceDetails` | ComplianceDetails | — |
+| `compliances` | `array<Compliance>` | — |
+| `connections` | `array<Connection>` | — |
+| `contacts` | `map<string, ContactDetails>` | Output only. |
+| `containers` | `array<Container>` | — |
+| `createTime` | string (google-datetime) | — |
+| `dataAccessEvents` | `array<DataAccessEvent>` | — |
+| `dataFlowEvents` | `array<DataFlowEvent>` | — |
+| `dataRetentionDeletionEvents` | `array<DataRetentionDeletionEvent>` | — |
+| `database` | Database | — |
+| `dataproc` | Dataproc | — |
+| `description` | string | — |
+| `discoveredWorkload` | DiscoveredWorkload | — |
+| `disk` | Disk | — |
+| `eventTime` | string (google-datetime) | — |
+| `exfiltration` | Exfiltration | — |
+| `externalExposure` | ExternalExposure (definition for this version: [`ExternalExposure` (v1beta2, v1beta1)](#externalexposure-v1beta2)) | — |
+| `externalSystems` | `map<string, GoogleCloudSecuritycenterV1ExternalSystem>` | Output only. |
+| `externalUri` | string | — |
+| `files` | `array<File>` | — |
+| `findingClass` | string enum | — Values: `FINDING_CLASS_UNSPECIFIED`, `THREAT`, `VULNERABILITY`, `MISCONFIGURATION`, `OBSERVATION`, `SCC_ERROR`, `POSTURE_VIOLATION`, `TOXIC_COMBINATION`, `SENSITIVE_DATA_RISK`, `CHOKEPOINT`, `EXTERNAL_EXPOSURE`, `SECRET`. |
+| `groupMemberships` | `array<GroupMembership>` | — |
+| `iamBindings` | `array<IamBinding>` | — |
+| `iamDetails` | GoogleCloudSecuritycenterV1IamDetails | — |
+| `indicator` | Indicator | — |
+| `ipRules` | IpRules | — |
+| `job` | Job | — |
+| `kernelRootkit` | KernelRootkit | — |
+| `kubernetes` | Kubernetes (definition for this version: [`Kubernetes` (v1beta2, v1beta1)](./securitycenter-3.md#kubernetes-v1beta2)) | — |
+| `loadBalancers` | `array<LoadBalancer>` | — |
+| `logEntries` | `array<LogEntry>` | — |
+| `mitreAttack` | MitreAttack | — |
+| `moduleName` | string | — |
+| `mute` | string enum | — Values: `MUTE_UNSPECIFIED`, `MUTED`, `UNMUTED`, `UNDEFINED`. |
+| `muteInfo` | MuteInfo | Output only. |
+| `muteInitiator` | string | — |
+| `muteUpdateTime` | string (google-datetime) | Output only. |
+| `name` | string | — |
+| `networks` | `array<Network>` | — |
+| `nextSteps` | string | — |
+| `notebook` | Notebook | — |
+| `orgPolicies` | `array<OrgPolicy>` | — |
+| `parent` | string | — |
+| `parentDisplayName` | string | Output only. |
+| `policyViolationSummary` | PolicyViolationSummary | — |
+| `processes` | `array<Process>` | — |
+| `resourceName` | string | — |
+| `secret` | Secret | — |
+| `securityMarks` | SecurityMarks | Output only. |
 | `securityPosture` | SecurityPosture | — |
 | `severity` | string enum | — Values: `SEVERITY_UNSPECIFIED`, `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`. |
 | `sourceProperties` | `map<string, any>` | — |
@@ -1516,7 +1706,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `folders` | `array<GoogleCloudSecuritycenterV2Folder>` | — |
+| `folders` | `array<GoogleCloudSecuritycenterV2Folder>` | Output only. |
 | `organization` | string | — |
 | `parent` | string | — |
 | `parentDisplayName` | string | — |
@@ -1545,15 +1735,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `createTime` | string (google-datetime) | — |
+| `createTime` | string (google-datetime) | Output only. |
 | `dataset` | string | — |
 | `deletionNotificationsEnabled` | boolean | — |
 | `description` | string | — |
 | `filter` | string | — |
-| `mostRecentEditor` | string | — |
+| `mostRecentEditor` | string | Output only. |
 | `name` | string | — |
-| `principal` | string | — |
-| `updateTime` | string (google-datetime) | — |
+| `principal` | string | Output only. |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `GoogleCloudSecuritycenterV1Binding` fields
 
@@ -1581,15 +1771,21 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `properties` | `array<GoogleCloudSecuritycenterV1Property>` | — |
 
+### `GoogleCloudSecuritycenterV1DataprocCluster` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `name` | string | — |
+
 ### `GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `cloudProvider` | string enum | — Values: `CLOUD_PROVIDER_UNSPECIFIED`, `GOOGLE_CLOUD_PLATFORM`, `AMAZON_WEB_SERVICES`, `MICROSOFT_AZURE`. |
-| `customConfig` | GoogleCloudSecuritycenterV1CustomConfig | — |
-| `displayName` | string | — |
-| `enablementState` | string enum | — Values: `ENABLEMENT_STATE_UNSPECIFIED`, `ENABLED`, `DISABLED`. |
-| `name` | string | — |
+| `customConfig` | GoogleCloudSecuritycenterV1CustomConfig | Output only. |
+| `displayName` | string | Output only. |
+| `enablementState` | string enum | Output only. Values: `ENABLEMENT_STATE_UNSPECIFIED`, `ENABLED`, `DISABLED`. |
+| `name` | string | Output only. |
 
 ### `GoogleCloudSecuritycenterV1ExternalSystem` fields
 
@@ -1620,26 +1816,32 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `name` | string | — |
 | `role` | string | — |
 
+### `GoogleCloudSecuritycenterV1KubernetesCluster` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `name` | string | — |
+
 ### `GoogleCloudSecuritycenterV1MuteConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `createTime` | string (google-datetime) | — |
+| `createTime` | string (google-datetime) | Output only. |
 | `description` | string | — |
 | `displayName` | string | — Deprecated (`deprecated: true` in the Discovery document; see Notes). |
 | `expiryTime` | string (google-datetime) | — |
 | `filter` | string | — |
-| `mostRecentEditor` | string | — |
+| `mostRecentEditor` | string | Output only. |
 | `name` | string | — |
 | `type` | string enum | — Values: `MUTE_CONFIG_TYPE_UNSPECIFIED`, `STATIC`, `DYNAMIC`. |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `GoogleCloudSecuritycenterV1NotificationMessage` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `deletedFinding` | boolean | — |
-| `finding` | Finding | — |
+| `finding` | Finding (definitions by version: [`Finding` (v1)](#finding), [`Finding` (v1beta2, v1beta1)](#finding-v1beta2)) | — |
 | `notificationConfigName` | string | — |
 | `resource` | GoogleCloudSecuritycenterV1Resource | — |
 
@@ -1654,15 +1856,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `adcApplication` | AdcApplication | — |
-| `adcApplicationTemplate` | AdcApplicationTemplateRevision | — |
-| `adcSharedTemplate` | AdcSharedTemplateRevision | — |
+| `adcApplication` | AdcApplication (definitions by version: [`AdcApplication` (v1)](#adcapplication), [`AdcApplication` (v1beta2, v1beta1)](#adcapplication-v1beta2)) | — |
+| `adcApplicationTemplate` | AdcApplicationTemplateRevision (definitions by version: [`AdcApplicationTemplateRevision` (v1)](#adcapplicationtemplaterevision), [`AdcApplicationTemplateRevision` (v1beta2, v1beta1)](#adcapplicationtemplaterevision-v1beta2)) | — |
+| `adcSharedTemplate` | AdcSharedTemplateRevision (definitions by version: [`AdcSharedTemplateRevision` (v1)](#adcsharedtemplaterevision), [`AdcSharedTemplateRevision` (v1beta2, v1beta1)](#adcsharedtemplaterevision-v1beta2)) | — |
 | `application` | GoogleCloudSecuritycenterV1ResourceApplication | — |
 | `awsMetadata` | AwsMetadata | — |
 | `azureMetadata` | AzureMetadata | — |
 | `cloudProvider` | string enum | — Values: `CLOUD_PROVIDER_UNSPECIFIED`, `GOOGLE_CLOUD_PLATFORM`, `AMAZON_WEB_SERVICES`, `MICROSOFT_AZURE`. |
 | `displayName` | string | — |
-| `folders` | `array<Folder>` | — |
+| `folders` | `array<Folder>` | Output only. |
 | `location` | string | — |
 | `name` | string | — |
 | `organization` | string | — |
@@ -1721,7 +1923,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `cloudProvider` | string enum | — Values: `CLOUD_PROVIDER_UNSPECIFIED`, `GOOGLE_CLOUD_PLATFORM`, `AMAZON_WEB_SERVICES`, `MICROSOFT_AZURE`. |
-| `createTime` | string (google-datetime) | — |
+| `createTime` | string (google-datetime) | Output only. |
 | `description` | string | — |
 | `name` | string | — |
 | `resourceLabelsSelector` | `map<string, string>` | — |
@@ -1730,7 +1932,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `scope` | string | — |
 | `sensitiveDataProtectionMapping` | GoogleCloudSecuritycenterV1SensitiveDataProtectionMapping | — |
 | `tagValues` | `array<string>` | — |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `GoogleCloudSecuritycenterV1RunAssetDiscoveryResponse` fields
 
@@ -1743,14 +1945,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `ancestorModule` | string | — |
+| `ancestorModule` | string | Output only. |
 | `cloudProvider` | string enum | — Values: `CLOUD_PROVIDER_UNSPECIFIED`, `GOOGLE_CLOUD_PLATFORM`, `AMAZON_WEB_SERVICES`, `MICROSOFT_AZURE`. |
 | `customConfig` | GoogleCloudSecuritycenterV1CustomConfig | — |
 | `displayName` | string | — |
 | `enablementState` | string enum | — Values: `ENABLEMENT_STATE_UNSPECIFIED`, `ENABLED`, `DISABLED`, `INHERITED`. |
-| `lastEditor` | string | — |
+| `lastEditor` | string | Output only. |
 | `name` | string | — |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `GoogleCloudSecuritycenterV1SensitiveDataProtectionMapping` fields
 
@@ -1770,7 +1972,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `name` | string | — |
 | `parent` | string | — |
 | `resourceName` | string | — |
-| `securityMarks` | GoogleCloudSecuritycenterV1beta1SecurityMarks | — |
+| `securityMarks` | GoogleCloudSecuritycenterV1beta1SecurityMarks | Output only. |
 | `sourceProperties` | `map<string, any>` | — |
 | `state` | string enum | — Values: `STATE_UNSPECIFIED`, `ACTIVE`, `INACTIVE`. |
 
@@ -1800,7 +2002,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `name` | string | — |
 | `parent` | string | — |
 | `resourceName` | string | — |
-| `securityMarks` | GoogleCloudSecuritycenterV1p1beta1SecurityMarks | — |
+| `securityMarks` | GoogleCloudSecuritycenterV1p1beta1SecurityMarks | Output only. |
 | `severity` | string enum | — Values: `SEVERITY_UNSPECIFIED`, `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`. |
 | `sourceProperties` | `map<string, any>` | — |
 | `state` | string enum | — Values: `STATE_UNSPECIFIED`, `ACTIVE`, `INACTIVE`. |
@@ -1824,7 +2026,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `folders` | `array<GoogleCloudSecuritycenterV1p1beta1Folder>` | — |
+| `folders` | `array<GoogleCloudSecuritycenterV1p1beta1Folder>` | Output only. |
 | `name` | string | — |
 | `parent` | string | — |
 | `parentDisplayName` | string | — |
@@ -1887,17 +2089,39 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `attributes` | GoogleCloudSecuritycenterV2ResourceApplicationAttributes | — |
 | `name` | string | — |
 
+### `GoogleCloudSecuritycenterV2AdcApplication` (v1beta2) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `attributes` | GoogleCloudSecuritycenterV2ResourceApplicationAttributes | — |
+| `name` | string | — |
+| `targetResource` | string | — |
+
 ### `GoogleCloudSecuritycenterV2AdcApplicationTemplateRevision` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `name` | string | — |
 
+### `GoogleCloudSecuritycenterV2AdcApplicationTemplateRevision` (v1beta2) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `name` | string | — |
+| `targetResource` | string | — |
+
 ### `GoogleCloudSecuritycenterV2AdcSharedTemplateRevision` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `name` | string | — |
+
+### `GoogleCloudSecuritycenterV2AdcSharedTemplateRevision` (v1beta2) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `name` | string | — |
+| `targetResource` | string | — |
 
 ### `GoogleCloudSecuritycenterV2AffectedResources` fields
 
@@ -1978,7 +2202,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta2, v1beta1 of `securitycenter` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/securitycenter.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261023) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/securitycenter.v1.json, v1beta2 (revision 20261023) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/securitycenter.v1beta2.json, v1beta1 (revision 20261023) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/securitycenter.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta2, v1beta1 of `securitycenter` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/securitycenter.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261110) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/securitycenter.v1.json, v1beta2 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/securitycenter.v1beta2.json, v1beta1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/securitycenter.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; search this category's pages for that exact type name (README.md lists only the first and last type of each page), if it is not there, search the `schemas` of the pinned Discovery document that the referencing type came from (its `Version` line and the `Generated from` line) for the full `$ref` name, and do not assume that a type of another version applies to the method.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Deprecated: `Attack.volumeBps` (v1, v1beta2, v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.

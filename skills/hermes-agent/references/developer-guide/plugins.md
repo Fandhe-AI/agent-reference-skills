@@ -101,7 +101,7 @@ Manifest v2 fields (all optional; no `manifest_version` = v1, supported forever;
 | `license` / `homepage` / `tags` | str / str / list | Metadata |
 | `provides_locales` | list | Language pack ids or `{id, endonym, rtl}`; loads `locales/<id>[.tui\|.desktop].yaml` |
 | `config_keys` | list | Dotted paths in Hermes' own config sections your code reads (e.g. `memory.mem0`); each path covers itself and everything below it, so `hermes config get/set` recognizes those keys (only while the plugin is active). At least two segments deep; paths Hermes already defines are ignored. Settings for your plugin alone belong in `config_schema`. Portable `plugin.json` packages put it under `extensions."com.nousresearch.hermes".config_keys` |
-| `requires_auth` | list of str | Providers whose sign-in is used through Hermes (today: `openai-codex`) |
+| `requires_auth` | list of str | Providers whose sign-in is used through Hermes (`openai-codex`, `nous`); required by `credentialed_provider_request`, shown at install and in `hermes plugins show` |
 | `oauth` | list of mappings | OAuth clients the plugin uses through Hermes: `id`, `authorize_url`, `token_url`, `scopes`, `client_id_env`, optional `client_secret_env`, `hosts`, optional `authorize_params`. Signed in with `hermes auth add <plugin>:<id>`, used through `credentialed_provider_request` |
 | `requires_env` | list | Env var names or `{name, description, url, secret}`; plugin disabled if missing; prompted at install |
 | `capabilities` | list | Privileged surfaces requested: `tools.override`, `llm.provider_override`, `llm.model_override`, `llm.agent_id_override`, `llm.profile_override`, `llm.task_override`, `llm.side_question` (ask the session's own agent after a turn, see Plugin LLM Access), `gateway.platform_actions` |
@@ -124,6 +124,7 @@ Hooks (all callbacks should accept `**kwargs`):
 | `on_session_delete` | A session delete or deliberate archive commits (every surface, sweeps, prune) | `session_id: str, reason: str, profile: str \| None`, optional `deleted_ids: list[str]`, `sessions_dir: str` | ignored |
 | `post_compaction` | A compaction committed (any path: auto, `/compress`, gateway, Codex, micro, prune) | `session_id: str, old_session_id: str, kind: str, reason: str, before_tokens: int \| None, after_tokens: int \| None, messages_removed: int \| None` | ignored |
 | `post_curator_run` | A curator pass wrote its report directory | `run_dir: str, run_json_path: str, report_md_path: str, dry_run: bool` | ignored |
+| `pre_background_review` | An automatic memory/skill review fork is built, before its first request (never `/refine`) | `model: str, provider: str, routed: bool, parent_model: str, parent_provider: str, review_memory: bool, session_id: str, platform: str` | `{"action": "skip_skills"}` drops skill work |
 | `gateway_platform_event` | Platform-native event normalized at gateway (Telegram reactions and message edits; Discord message edits and deletes, thread create and rename) | `platform, event_type, payload` | ignored |
 | `kanban_task_claimed` / `kanban_task_completed` / `kanban_task_blocked` | Kanban transitions (after DB commit) | `task_id, board, assignee, run_id, profile_name` (+ `summary` / `reason`) | ignored |
 
@@ -148,17 +149,26 @@ Middleware kinds (`ctx.register_middleware(kind, fn)`, canonical list `VALID_MID
 | `register_session_env(names, resolver)` | Per-session env vars for local terminal commands; `resolver(session_id)` returns `{name: str \| None}` for the declared names on each spawn |
 | `register_rpc(name, handler)` / `emit_to_session(session_id, event, payload=None)` | Serve `plugin.<plugin_id>.<name>` JSON-RPC methods to your own frontend and push `plugin.<plugin_id>.<event>` frames to one session's viewers |
 | `register_cli_command(name, help, setup_fn, handler_fn)` | `hermes <name>` subcommand tree (argparse) |
-| `dispatch_tool(name, args, *, parent_agent=None) -> str` | Call any tool with parent-agent context (approvals, credentials) wired up |
+| `dispatch_tool(tool_name, args, **kwargs) -> str` | Call any registered tool (e.g. `"delegate_task"`, `"patch"`) with parent-agent context (approvals, credentials, task_id) wired up. Optional `parent_agent=` overrides the resolved CLI agent; other keywords (e.g. `task_id`) go to the tool's handler, and one the handler does not accept is dropped |
+| `inventory()` / `register_subagent_observer(callback)` / `media` | Tool and plugin listing, delegated-work events, speech and media (below) |
+| `on_unload(callback)` / `spawn_task(coro, *, name=None)` / `register_context_reference(provider)` | Cleanup, supervised background tasks, `@<prefix>:` references (below) |
 | `register_skill(name, path)` | Bundle a read-only skill; loaded as `skill_view("plugin:skill")` |
 | `get_config(key, default=)` / `set_config(key, value)` | Plugin-relative settings under `plugins.entries.<id>.settings` |
 | `state.get(key, default=)` / `state.set(key, value)` | Profile-scoped plugin runtime state (10 MiB limit) |
 | `has_capability(id)` / `has_plugin(id)` | Probe consent / dependencies |
 | `profile_name` | Active profile name |
-| `current_cron_execution()` | `CronExecution` (`job_id, job_name, execution_id, source, scheduled_instant, started_at, profile`) or `None` |
+| `current_cron_execution()` | `CronExecution` (`job_id, job_name, execution_id, source, scheduled_instant, started_at, profile`), the same in both isolation modes; `None` outside the firing profile, after the run, or in delegated work |
 | `register_locale(...)` / `register_locale_dir(path)` | Language packs |
 | `register_automation_blueprint(key, *, title, description, schedule_template, prompt_template, category="general", slots=(), deliver_default="origin", skills=(), tags=())` | Add a blueprint (key namespaced `<plugin>:<key>`) |
-| `register_slack_action_handler(action_id, callback)` | Slack Block Kit actions (`(ack, body, action)`) |
+| `register_slack_action_handler(action_id, callback)` | Slack Block Kit actions (`(ack, body, action)`). A click from a user the gateway's allowlist does not admit is acked and never reaches your handler; if the handler raises, the gateway logs the error and best-effort-acks the click |
 | `register_platform_handler(platform, factory)` | Factory `(native, adapter)` invoked at platform connect; `register_telegram_handler` is an alias for telegram |
+| `register_system_prompt_section(id, content, *, position="after_memory", max_chars=...)` | Bounded text (or a callable rendering it) in each new session's system prompt, frozen for the session; see [Hooks](../automation/hooks.md) |
+| `register_approval_transport(name, present_fn)` | Human approval channel that `security.approval.transport` can select; see [Plugins](../features/plugins.md) |
+| `post_message(text)` / `await apost_message(text)` | Live, editable message in the calling session; see [Plugins](../features/plugins.md) |
+| `post_card(card, *, session_key=None, origin=None)` / `await apost_card(...)` | Card in a conversation without a model turn (needs the `conversation.cards` capability); see [Plugins](../features/plugins.md) |
+| `call_mcp(server, tool, arguments=None, timeout=30)` | Tool on a configured MCP server listed in the plugin's `mcp_allowlist`; see [Plugins](../features/plugins.md) |
+| `session_cwd()` / `session_surface()` | The calling session's working directory and client or messaging platform |
+| `register_tts_provider(provider)` / `register_transcription_provider(provider)` | Python text-to-speech / speech-to-text engine; see [TTS](../features/tts.md) |
 | `register_platform(...)` / `register_memory_provider(...)` / `register_context_engine(...)` / `register_image_gen_provider(...)` / `register_computer_use_provider(...)` | Specialized plugin types |
 
 ## Notes
@@ -174,8 +184,11 @@ Middleware kinds (`ctx.register_middleware(kind, fn)`, canonical list `VALID_MID
 - Portable Agent Plugins v1 packages (`plugin.json`, `skills/*/SKILL.md`, root `mcp.json`) install via `hermes plugins install owner/repository --no-enable`; they are disabled until enabled, run with full trust, and Hermes supports an explicit subset (stdio and Streamable HTTP MCP; legacy `sse` skipped). A `extensions."com.nousresearch.hermes".servers.<name>.trust: "untrusted"` entry gates MCP calls: every call to that server asks first (v1.0.0; see the untrusted MCP servers note below).
 - Compatibility contract: documented `PluginContext` methods are not removed or renamed; hook payloads grow as keyword fields (use `**kwargs`); unknown manifest fields are ignored. Deprecations need a replacement, a once-per-process warning, and at least two minor releases of support. Replacing/wrapping core internals (`AIAgent.<method> = ...`, `setattr` on Hermes modules, `sys.modules`) is unsupported and rejected by catalog validation (`no core override`).
 - Sep 2026 module decomposition: old internal import paths were removed after 2026-09-14; a plugin importing them fails with `ImportError`. Use `ctx` and documented ABCs instead of internals.
-- Codex sign-in: do not read or refresh `~/.codex/auth.json`. Declare `requires_auth: [openai-codex]` and call `credentialed_provider_request(provider, method, url, *, json=None, headers=None, timeout=30.0)` from `hermes_cli.plugin_provider_requests`; token goes only to `https://chatgpt.com` and `https://api.openai.com`, redirects are never followed, undeclared callers get `PermissionError`, no sign-in raises `ProviderNotSignedIn`.
-- Secrets: read declared `requires_env` / `config_schema` secrets with `agent.secret_scope.get_secret(NAME)`; never read `.env` or `auth.json` directly. `secret` config fields never touch `config.yaml`.
+- Codex or Nous sign-in: do not read or refresh `~/.codex/auth.json` or Hermes's `auth.json`. Declare `requires_auth: [openai-codex]` (or `[nous]`) and call `credentialed_provider_request(provider, method, url, *, json=None, headers=None, timeout=30.0)` from `hermes_cli.plugin_provider_requests`, which returns a `ProviderResponse` (`status`, `headers`, `body`, `.text`, `.json()`). Redirects are never followed, undeclared callers get `PermissionError`, no sign-in raises `ProviderNotSignedIn`.
+- Where the token goes: for `openai-codex` only `https://chatgpt.com` and `https://api.openai.com` (an agent whose Codex credential routes to a custom gateway is refused); for `nous` only the origin of the Portal that issued it: `https://portal.nousresearch.com`, or the Portal named by `HERMES_PORTAL_BASE_URL` or by the stored sign-in. Any other URL, a plaintext `http://` URL to anything but localhost, and a URL with `user:password@` userinfo raise `PermissionError` before a request is made. A plaintext localhost request ignores `HTTP_PROXY` / `ALL_PROXY` (as does the Nous token refresh or free-tier token mint Hermes may run first, for `localhost` or any loopback IP address); HTTPS requests keep your proxy settings.
+- Nous sign-in is the one `hermes portal` creates. `ProviderNotSignedIn` is also raised if changing or removing the `HERMES_PORTAL_BASE_URL` override would route the stored sign-in to a different Portal: restore the original override or sign in to the new Portal.
+- Token redaction: Hermes never hands your code its auth objects and replaces the exact token it attached with `[REDACTED]` wherever the response headers, body or a request error's message echo it; encoded or derived forms (base64, for example) are not detected. For a failed Nous refresh or guest mint, Hermes reports the error type or a known code and its own instructions, not the server's message.
+- Secrets: read declared `requires_env` / `config_schema` secrets with `agent.secret_scope.get_secret(NAME)`; never read `.env` or `auth.json` directly. `secret` config fields never touch `config.yaml`. Local terminal commands do not see a `secret` value: a skill that needs it in a shell lists the name in `required_environment_variables`, or the user adds it to `terminal.env_passthrough`.
 - Durable state: never write into the plugin directory (`hermes plugins update` / `remove` delete it). Use `plugins.plugin_storage.plugin_data_dir(name)` / `plugin_db(name)` (`<hermes home>/plugin-data/<name>/`).
 - `pre_llm_call` injection appends to the current turn's user message (not the system prompt, to preserve prompt cache); per-hook context is capped at 10,000 characters by default and spilled to `$HERMES_HOME/hook_outputs/<session_id>/`. Multiple plugins' contexts are joined with blank lines in alphabetical plugin order.
 - Middleware: `next_call` is single-use; a raising callback is logged and skipped; payloads carry `middleware_schema_version` (`hermes.middleware.v1`).
@@ -193,7 +206,7 @@ Middleware kinds (`ctx.register_middleware(kind, fn)`, canonical list `VALID_MID
 - Slash command handlers run in the gateway process that owns the session, also for the classic `hermes chat` CLI: return the text to show (`print()` goes to the gateway's stdout), take the working directory from `agent.runtime_cwd.resolve_agent_cwd()` not `os.getcwd()`, read session identity with `from gateway.session_context import get_session_env` (`HERMES_SESSION_PLATFORM`, `HERMES_SESSION_CHAT_ID`, ...) not `os.environ`, and for "who asked this turn" read `HERMES_SESSION_ACTOR_ID` / `HERMES_SESSION_ACTOR_NAME` (empty when the turn has no single actor; `HERMES_SESSION_USER_ID` is the session route and is empty in a shared chat such as Telegram observe mode). `source` is transport identity, not an authorization grant: authorize from stable ids and fail closed on `source=None`. Handler exceptions propagate; Hermes never retries with fewer arguments.
 - Plugin RPC (`ctx.register_rpc`, `ctx.emit_to_session`): names are forced into `plugin.<plugin_id>.<name>` (a plugin id not matching `[a-z0-9_-]{1,64}`, such as a category plugin `image_gen/x`, raises `ValueError`); the handler runs off the gateway loop in the owning profile's scope (may be `async def`), must return JSON-encodable data, and an exception answers error `4001` reason `plugin_rpc_failed`; the call holds its client's request lane, so start long work in a thread and report through `emit_to_session`. Session events go only to that session's viewers (a reconnecting client replays them); returns `True` when a live viewer took the frame. `hermes_cli.plugin_events.emit_plugin_session_event(plugin_id, session_id, event, payload)` is the same call for code without `ctx`. Under `plugins.isolation: host` the emit calls are forwarded to the gateway process and the helper returns `False` when `plugin_id` is not that plugin's own. Works on a gateway that owns sessions (the shared `hermes gateway run` gateway); elsewhere `-32601` / `False`. Detect via `plugin-rpc-v1` in `runtime.describe`'s `capabilities`. A plugin method has the same gate as a plugin slash command (`session:control` capability and per-session authorization) and nothing per method: validate params and expose no more than the plugin's own data.
 - Portable `plugin.json` `config_schema` is declared under `extensions."com.nousresearch.hermes".config_schema`; a secret whose `env` names a variable the package's `mcp.json` passes through reaches the MCP server right away (Hermes reconnects the plugin's servers whose resolved launch inputs changed after a save). Every save broadcasts `plugin.<id>.settings.changed` (payload `{ written: [...keys] }`; a secret-only save sends an empty list); read values from `plugin_api.py` with `load_config_readonly()` from `hermes_cli.config`.
-- Source: https://hermesagent.com/docs/developer-guide/plugins (pinned to v1.0.3, retrieved 2026-12-13; served from `developer-guide/plugins/index.md`)
+- Source: https://hermesagent.com/docs/developer-guide/plugins (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; served from `developer-guide/plugins/index.md`; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ### Asking your desktop half: `ctx.request_client` (new in v1.0.3)
 
@@ -476,6 +489,113 @@ def open_skill(name):
 ```
 
 Plugin-registered skills (`ctx.register_skill`) are not on disk under these roots; `find_all_skills()` returns the on-disk catalog only.
+
+### Inventory and delegated work: `ctx.inventory`, `ctx.register_subagent_observer` (new in v1.0.8)
+
+```python
+from hermes_cli.plugin_events import SubagentEvent
+
+
+def register(ctx):
+    def observe(event: SubagentEvent) -> None:
+        if event.phase == "stop":
+            ctx.state.set("last_status", event.status)
+
+    ctx.register_subagent_observer(observe)
+```
+
+- `ctx.inventory()` returns a frozen `PluginInventory` with two tuples: `plugins` (discovered plugins by registry key, disabled ones included: `key`, `name`, `version`, `kind`, `enabled`) and `tools` (registered tools by name: `name`, `toolset`, `description`; global tools and this profile's registrations, not a session's temporary tools). It runs no availability checks and grants no permission to call a tool; use `ctx.dispatch_tool()` for a call.
+- `SubagentEvent` fields: `phase` (`"start"` / `"stop"`), `parent_session_id`, `parent_turn_id`, `child_session_id`, `child_role`, and on a stop `status` and `duration_ms`. It never carries the goal, summary or tool arguments. The callback is synchronous, its return value is ignored, and Hermes removes both subscriptions on unload.
+
+### Speech and media: `ctx.media` (new in v1.0.8)
+
+`ctx.media` runs in the profile that owns the plugin, even under `plugins.isolation: host`. Hermes selects the provider and resolves credentials; calls from a different profile fail rather than borrowing its credentials. The returned records are immutable.
+
+```python
+def repeat_recording(ctx, path: str) -> tuple[str, ...]:
+    if not ctx.media.settings().transcription_enabled:
+        return ()
+    transcript = ctx.media.transcribe(path)
+    return ctx.media.synthesize(transcript.text).paths
+```
+
+| Method | What it does |
+|---|---|
+| `settings()` | Transcription provider and language, synthesis provider and voice, wake phrase and eligible surfaces; never opens a microphone |
+| `transcribe(path, model=...)` | Uses the configured speech recognizer. `transcribe_local(path)` only tries installed local recognizers. Neither overrides disabled transcription |
+| `synthesize(text)` | Returns the provider, all output paths and whether the files can be sent as voice messages (`provider`, `paths`, `voice_compatible`) |
+| `stream_pcm(text, receive)` | Calls the synchronous `receive(chunk, sample_rate)` with mono signed 16-bit little-endian audio. `receive` must return `True` to continue: the docs say "return `False` to stop", and the v1.0.8 code stops on any value other than `True`. The method returns `False` when no audio was delivered; the plugin then decides whether to request file synthesis |
+| `cache("image", url)` / `cache("video", url)` | Stores generated media under the profile cache with the native providers' URL, redirect and size checks |
+| `accepts_images()` | Checks the current model route |
+| `await native_image(source, question)` | Returns text, an image data URL and a summary for that route; a refused route never triggers an auxiliary model call |
+
+### Unload cleanup and supervised tasks: `ctx.on_unload`, `ctx.spawn_task` (new in v1.0.8)
+
+```python
+def register(ctx):
+    client = AcmeClient()
+    ctx.on_unload(client.close)
+
+    async def _watch():
+        async for event in client.events():
+            ...
+
+    task = None
+
+    async def start_watch(args):
+        nonlocal task
+        if task is not None and not task.done():
+            return "Already watching"
+        task = ctx.spawn_task(_watch(), name="acme:watch")
+        return "Watching"
+
+    ctx.register_command("acme-watch", handler=start_watch, description="Watch Acme events")
+```
+
+- `ctx.on_unload(callback)`: a no-argument callable that runs when the plugin is unloaded or reloaded, in reverse order of registration, interleaved with the teardown of the plugin's other registrations; an exception is logged and does not stop the rest.
+- `ctx.spawn_task(coro, *, name=None)` starts `coro` as an asyncio task that Hermes cancels on unload or forced reload, and returns the task. It needs a running event loop (a gateway hook or an async slash-command handler); without one it raises `RuntimeError`.
+
+### Add an `@` context reference: `ctx.register_context_reference` (new in v1.0.8)
+
+```python
+from agent.context_references import ContextCompletionItem, ContextReferenceProvider
+
+
+class IssueReferences(ContextReferenceProvider):
+    prefix = "issue"                 # users type @issue:<id>
+    description = "Acme tracker issue"
+
+    async def autocomplete(self, query: str, *, limit: int = 10) -> list[ContextCompletionItem]:
+        return [ContextCompletionItem(text=str(i.id), display=i.title)
+                for i in await search_issues(query, limit)]
+
+    async def expand(self, target: str) -> str | None:
+        issue = await fetch_issue(target)
+        return issue.body if issue else None  # None skips the reference
+
+
+def register(ctx):
+    ctx.register_context_reference(IssueReferences())
+```
+
+The built-in prefixes (`diff`, `staged`, `file`, `folder`, `git`, `url`) and a prefix another plugin already holds are refused with a logged warning.
+
+### Hold new work while Hermes is paused: `check_paused` (new in v1.0.8)
+
+`hermes pause` (or `/pause`) holds new work until `hermes resume`; work already running is left alone. A plugin that starts agent work on its own (a webhook, a poller, a platform event outside the normal message path) checks `agent.estop.check_paused(component, logger)` before it starts. It returns `True` while the pause is on, for the agent's own home or the root home, and logs one line the first time `component` sees the pause (again only after a call with that `component` has seen Hermes unpaused). Nothing is cached: call it per event, not once at startup.
+
+```python
+import logging
+
+from agent.estop import check_paused
+
+logger = logging.getLogger(__name__)
+
+def on_comment_event(event):
+    if check_paused("myplugin-comments", logger):
+        return  # paused: drop it, or keep it and retry after `hermes resume`
+    start_agent_turn(event)
+```
 
 ## Related
 

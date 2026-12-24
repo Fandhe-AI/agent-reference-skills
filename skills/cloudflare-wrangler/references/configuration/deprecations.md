@@ -67,6 +67,7 @@ New or relaxed fields in v2: `main` (entry point, replaces `build.upload.main`),
 
 ## Notes
 
+- create-cloudflare 3.0.0: the `create-cloudflare` executable (`npm create cloudflare@latest`) now only prints a migration notice and exits without creating a project. Use `cf init my-worker` to create a standalone Worker, or follow the Workers framework guides (https://developers.cloudflare.com/workers/framework-guides/). Source: https://github.com/cloudflare/workers-sdk/releases/tag/create-cloudflare%403.0.0
 - Features also new in v2: TypeScript (via esbuild) and local mode (`wrangler dev --local`, powered by Miniflare).
 - Other deprecated behavior: dashboard-defined routes are not added alongside Wrangler-defined routes (`route`/`routes` in config win; for dashboard-only routing remove them and set `workers_dev = false`). Wrangler no longer uses `index.js` in the cwd as an entry point (use `main` or `wrangler dev index.js`). Bare specifiers are no longer assumed to be file names; v2 still resolves with a warning, a future version will error.
 - Wrangler v4 removed all v2 and v3 deprecated features (see [migration-v3-to-v4.md](./migration-v3-to-v4.md)).

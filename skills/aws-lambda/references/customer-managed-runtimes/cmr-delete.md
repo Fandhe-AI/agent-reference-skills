@@ -85,7 +85,7 @@ When the waiting period ends, Lambda permanently deletes the resource. An alias,
 After Lambda permanently deletes a runtime, runtime version, or runtime alias, you can create a new one with the same name. A re-created runtime version has the same version ARN as the deleted version.
 
 > [!IMPORTANT]
-> If you re-create a runtime version with the same name, functions that are pinned to that version's ARN start using the new version at their next cold start. These are functions in **Manual** mode. Before you reuse a version name, review the functions that are pinned to the version.
+> If you re-create a runtime version with the same name, functions that are set to that version's ARN start using the new version at their next cold start. These are functions in **Manual** mode. Before you reuse a version name, review the functions that are set to the version.
 
 ### How deletion affects functions
 
@@ -103,9 +103,9 @@ The effect on a function depends on the function's runtime update mode. For more
 
 Deletion also affects function create and update operations:
 - In all runtime update modes, function create and update operations fail if the function's runtime alias is scheduled for deletion or deleted. Any update to the function's configuration fails, even an update that doesn't change its runtime settings.
-- You can't use the **Manual** runtime update mode to pin a function to a runtime version that's scheduled for deletion or deleted. If a function in **Manual** mode is already pinned to a runtime version that's scheduled for deletion, updates to the function's code and configuration fail, even an update that doesn't change its runtime settings.
+- You can't use the **Manual** runtime update mode to set a function to a runtime version that's scheduled for deletion or deleted. If a function in **Manual** mode is already set to a runtime version that's scheduled for deletion, updates to the function's code and configuration fail, even an update that doesn't change its runtime settings.
 
-A runtime version that no alias references can still be in use. Functions in **Function update** mode keep the version that the alias pointed to when you last updated them. Functions in **Manual** mode stay pinned to a specific version. If you delete that version, invocations of these functions that require a cold start fail.
+A runtime version that no alias references can still be in use. Functions in **Function update** mode keep the version that the alias pointed to when you last updated them. Functions in **Manual** mode keep using a specific version. If you delete that version, invocations of these functions that require a cold start fail.
 
 Affected functions enter the `Inactive` state, with the state reason code `InvalidRuntime`. Lambda can't create new execution environments for these functions, so only invocations that require a cold start fail. For more information, see [Runtime lifecycle and function states](https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html#cmr-using-lifecycle). When you restore the runtime version or runtime alias, functions return to the `Active` state automatically. You don't need to update or redeploy them.
 
@@ -602,7 +602,7 @@ Functions that reference the original alias name use the new alias. You don't ne
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-delete.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-delete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-delete.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-delete.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Mechanical change (MD051): the in-page fragment links (`#cmr-delete-alias`, `#cmr-delete-before`, `#cmr-delete-change-period`, `#cmr-delete-check-usage`, `#cmr-delete-function-impact`, `#cmr-delete-pending`, `#cmr-delete-permanent`, `#cmr-delete-restore`, `#cmr-delete-restore-concepts`, `#cmr-delete-rules`, `#cmr-delete-runtime-howto`, `#cmr-delete-version`, `#cmr-delete-view`, `#cmr-delete-waiting-period`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/cmr-delete.html#<fragment>); the wording is unchanged.
 - Caution: `aws lambda-core delete-runtime-alias`, `delete-runtime-version` and `delete-runtime` schedule the named resource for deletion; after the waiting period (7 to 30 days) Lambda deletes it permanently and it can't be restored. Check the runtime, version and alias names before you run them.

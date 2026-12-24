@@ -61,7 +61,7 @@ Create API products, register app developers, register apps and API keys, and ad
 
 ## Notes
 
-- The product includes GeoLite Data created by MaxMind. API insights in Apigee API hub give a unified, cross-gateway view; time-series plots may be time-shifted compared with API analytics.
+- The product includes GeoLite Data created by MaxMind. Insights in Apigee API hub gives a unified, cross-gateway view; time-series plots may be time-shifted compared with API analytics.
 - Custom analytics data is collected with the DataCapture policy. Collected data includes response time, request latency, request size, target errors, API product name, developer email or AppGroup Id, app name and transaction revenue.
 - Retention limits have not been enforced on certain Apigee versions, but Apigee reserves the right to enforce them. Export data before the 14 months pass; see [export-data.md](./export-data.md).
 - Apigee hybrid: configure the `apigee-udca` service account and keep all Synchronizer node clocks in sync and in UTC.
@@ -69,9 +69,9 @@ Create API products, register app developers, register apps and API keys, and ad
 - The prose of the source describes the example call as covering a 24-hour period, but the `timeRange` in the example runs from 6/24/2022 00:00 to 6/25/2022 23:59. Source inconsistency; the code is kept verbatim.
 - The source also shows the Console steps and the Drupal developer portal App Performance page.
 - Distance: API products, developer apps and policies are covered elsewhere in `gcp-apigee`; Cloud Monitoring is `gcp-observability`.
-- Deprecated: the Apigee hybrid supported-platforms page (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms, retrieved 2026-11-30) says "The official EOL dates for Apigee hybrid versions 1.13 and older have been reached." This covers the hybrid v1.13.1 row above.
+- Deprecated: the Apigee hybrid supported-platforms page (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms, retrieved 2026-12-23) says "The official EOL dates for Apigee hybrid versions 1.14 and older have been reached." This covers the hybrid v1.13.1 row above.
 - Deprecated: the Apigee release notes (https://docs.cloud.google.com/apigee/docs/release-notes, retrieved 2026-11-30) say "The Apigee Classic UI shutdown is complete. The shutdown was finalized on November 2, 2025, completing the migration of Apigee to the Google Cloud console." This covers the "classic Apigee UI" named in the table above.
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/analytics/analytics-services-overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/analytics/analytics-services-overview (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/analytics/using-analytics-dashboards (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

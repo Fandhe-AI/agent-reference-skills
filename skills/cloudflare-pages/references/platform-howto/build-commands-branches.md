@@ -42,7 +42,7 @@ Then set **Settings** > **Build** > **Build configuration** > **Build command** 
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages).
 - Corrected from the official docs: the page's script runs `npm run production`, `npm run staging` and `npm run dev` and says "run the dev script" otherwise. A dev server does not exit, so a Pages build would not complete; use build scripts that write to the build output directory. Replace the branch names and script names with your own. The current page already has the `#!/bin/bash` shebang and POSIX `=` comparisons, and still ends with `npm run dev`.
 - Name the file `build.sh` (recommended) in the project directory.
 - Source: https://developers.cloudflare.com/pages/how-to/build-commands-branches/ (fetched 2026-12-10, cloudflare-docs 9849621)

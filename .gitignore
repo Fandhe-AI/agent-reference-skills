@@ -11,3 +11,6 @@ _/
 
 # Codex CLI local config (contains local MCP settings)
 .codex/
+
+# Python bytecode cache
+__pycache__/

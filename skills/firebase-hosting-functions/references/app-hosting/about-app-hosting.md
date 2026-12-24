@@ -38,7 +38,7 @@ At build and run time, the Admin SDK can be initialized with Application Default
 ## Notes
 
 - Uncached content is served from the primary region, so place it close to users and data.
-- The default service account `firebase-app-hosting-compute@PROJECT_ID.iam.gserviceaccount.com` applies to all backends and has minimal permissions for building, running, monitoring, and Admin SDK access. Add only the roles that the app needs (for example, `roles/aiplatform.user` for Vertex AI). See [App Hosting roles](https://firebase.google.com/docs/projects/iam/roles-predefined-product#app-hosting).
+- The default service account `firebase-app-hosting-compute@PROJECT_ID.iam.gserviceaccount.com` applies to all backends and has minimal permissions for building, running, monitoring, and Admin SDK access. Add only the roles that the app needs (for example, `roles/aiplatform.user` for Vertex AI). See [App Hosting roles](../projects/iam-roles-predefined-product.md).
 - Source: https://firebase.google.com/docs/app-hosting/about-app-hosting (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

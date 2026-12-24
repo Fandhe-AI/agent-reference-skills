@@ -8,7 +8,7 @@ Hermes connects to Yuanbao, Tencent's enterprise messaging platform, over a WebS
 hermes plugins install yuanbao
 ```
 
-Plugins are installed per agent; use `hermes -p <profile> plugins install yuanbao` for another agent. Restart the gateway afterwards so it serves the platform. The plugin source is `NousResearch/hermes-labs-plugins` (`yuanbao` directory), which carries the full setup guide.
+Plugins are installed per agent; use `hermes -p <profile> plugins install yuanbao` for another agent (answer yes when asked to enable it, or add `--enable`). Restart the gateway afterwards so it serves the platform. The plugin source is `NousResearch/hermes-labs-plugins` (`yuanbao` directory), which carries the full setup guide.
 
 The names are unchanged from the v0.22.2 core adapter. Environment (v0.22.2 page, same names in the plugin):
 
@@ -57,7 +57,7 @@ Tools from the plugin: `yb_query_group_info`, `yb_query_group_members`, `yb_send
 - Auto-sethome: the first user to message the bot becomes the home channel owner (a first DM upgrades a group home channel to direct). `/sethome` sets it manually.
 - Sends a waiting message on slow responses; message dedup; typing indicator. `hermes gateway run -vv` enables verbose logging.
 - Adapted: the v0.22.2 Hermes page lists YUANBAO_WS_URL / YUANBAO_API_DOMAIN with example.com placeholders, but the same page states both have built-in defaults; they are shown here as commented optional overrides.
-- Source: https://hermesagent.com/docs/user-guide/messaging/yuanbao (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/messaging/yuanbao (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ### Migration (v0.22 -> v0.23): Yuanbao moved out of core
 

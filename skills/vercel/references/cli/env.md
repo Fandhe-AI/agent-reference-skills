@@ -13,6 +13,9 @@ vercel env add [name] --environment preview --git-branch [gitbranch]
 vercel env update [name] --environment [environment]
 vercel env update [name] --environment preview --git-branch [gitbranch]
 vercel env remove [name] --environment [environment]
+vercel env remove API_TOKEN --environment production --confirm-name API_TOKEN
+vercel env set API_URL=https://api.example.com LOG_LEVEL=info --environment preview,development --type config
+vercel env set --file .env.preview --environment preview --git-branch feature-x
 vercel env pull [file]
 vercel env pull --environment=preview --git-branch=feature-branch
 vercel env run -- next dev
@@ -33,7 +36,8 @@ vercel env run -e preview --git-branch feature-x -- next dev
 | `--visibility` | Deprecated alias of `--type` |
 | `--value` | Value to store (used in the official `add` examples) |
 | `--force` | `add`: overwrite existing env var of the same target without prompting |
-| `--yes` | Skip confirmation for `pull` overwrite, `remove`, and `update` |
+| `--yes` | Skip confirmation when `pull` overwrites a file, accept default choices with `add`, or update with `update`. Deprecated for `remove` |
+| `--confirm-name <NAME>` | `remove`: approve the removal by naming the variable; agents must pass it after a person approves |
 
 ## Notes
 
@@ -55,10 +59,17 @@ vercel env run -e preview --git-branch feature-x -- next dev
 - `vercel env pull` exports to a file (default: `.env.local`, Development variables unless `--environment`); `vercel env run` injects without writing to disk
 - For `vercel build` / `vercel dev`, use `vercel pull` instead
 - The team policy "Enforce Sensitive Environment Variables" is deprecated and the CLI no longer enforces it locally; the replacement policy is "Separate Production Secret Values"
-- When the pull target file exists, `vercel env pull` merges into it: local-only variables are kept (CLI logs `Kept <KEYS> ...`), `VERCEL_OIDC_TOKEN` and the Vercel-managed analytics variables (`VERCEL_ANALYTICS_ID`, `VERCEL_SPEED_INSIGHTS_ID`, `VERCEL_WEB_ANALYTICS_ID`) are never preserved from the local file, and for Secrets whose values cannot be read the CLI keeps the real local value or writes a placeholder
+- `vercel env pull` records the team, project, environment, Git branch, and deployment in the target file. When the pull target file exists and these settings match, or the file has no record of a previous pull, the CLI merges into it: local-only variables are kept (CLI logs `Kept <KEYS> ...`), `VERCEL_OIDC_TOKEN` and the Vercel-managed analytics variables (`VERCEL_ANALYTICS_ID`, `VERCEL_SPEED_INSIGHTS_ID`, `VERCEL_WEB_ANALYTICS_ID`) are never preserved from the local file, and for Secrets whose values cannot be read the CLI keeps the real local value or writes a placeholder. According to the official page, if any of these settings change on the next pull, the CLI removes local-only keys and doesn't reuse local values for Secret variables that Vercel can't return (the 69.5.0 release note below differs for variables added by hand); use separate files for different environments or branches to keep those values
 - The `--` separator is required for `vercel env run -- <command>`; flags after `--` are passed to your command
 - Not confirmed in the current official page: the earlier positional forms (`env ls [environment] [gitbranch]`, `env add [name] [environment] [gitbranch]`, `env rm [name] [environment]`) and the `ls` / `rm` aliases; the official examples use `list` / `remove` with `--environment` and `--git-branch`
-- Source: https://vercel.com/docs/cli/env (fetched 2026-11-14)
+- `vercel env set` (Vercel CLI 69.0.0 or later) sets one or more variables in a single request. It takes `NAME=VALUE` arguments or `--file <PATH>` (`-` for stdin), requires `-e, --environment` (repeat or comma-separate), and accepts `--force`, `--git-branch` (only when Preview is the sole environment), `--type`, `-p, --project`, `--json`. Without `--type`, names with a public prefix or a Development-only target are stored as `config`, others as `secret`. Read secrets from a file to keep them out of shell history
+- Release notes (vercel@69.0.0): `env ls`, `rm`, `pull`, and `update` now stop when `--scope` selects a team that does not own the project of the linked directory or of `VERCEL_ORG_ID` / `VERCEL_PROJECT_ID`, as `env add` and `env run` already did (before, they ignored `--scope` and read or changed the linked project's variables). `--scope` wins over the directory: the commands report `missing_project` and ask for `--project`. A `--scope` that disagrees with the two variables, or a `scope` in `vercel.json` that disagrees with the link, reports `target_conflict`.
+- Release notes (vercel@69.5.0): `env pull` keeps variables added by hand to an env file such as `.env.local` when the pull is for a different project, environment, Git branch, or deployment. A file written by an earlier CLI version has no list of pulled names, so every variable already in it counts as pulled and a pull for a different context removes it; only variables added after the first pull with this version are kept. `.vercel/.env.<environment>.local` of `vercel pull` keeps the earlier behavior. This differs from the official `vercel env` page, which says a change of context removes local-only keys.
+- Release notes (vercel@69.8.0): when `vercel env add` reports a duplicate, the CLI guides you to check the existing Environment Variable scopes before updating a value.
+- Release notes (vercel@69.9.0): `env add` and `env update` read piped stdin to the end, so multiline values such as PEM keys are no longer cut off after the first chunk. Input stops at 1 MiB, and the read fails if stdin stays open with no new input for 5 seconds, so a partial value is never saved. `env update --value` now ignores piped stdin, as `env add` does (before, piped stdin won over `--value`).
+- Release notes (vercel@69.9.0): `env pull` warns when a project pull writes a `VERCEL_OIDC_TOKEN` for an environment other than Development. That token is always a Development token, so it can't reach that environment's resources.
+- Source: https://vercel.com/docs/cli/env (fetched 2026-11-14; `env set`, `remove`, `--yes`, and `env pull` merge sections re-checked 2026-12-24)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 

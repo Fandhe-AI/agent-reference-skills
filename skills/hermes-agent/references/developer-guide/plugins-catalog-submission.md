@@ -57,7 +57,8 @@ Admission rules (summary of the 18 mirrored rules):
 - `hermes plugins validate --install-deps` is what CI runs, on the PR's own Hermes; for an entry whose `requires_hermes` excludes that Hermes (such as a cap below it), only the capability probe that imports the plugin may fail there, and every other check still has to pass.
 - Additional rules (19, 20; full wording on the official page): 19. no plugins built to reach infringing content (piracy aggregators, unofficial mirrors, cracked-release indexes; general-purpose browsers, downloaders and media players are fine unless they ship those sources built in or point users at them); 20. no coin or token promotion (a plugin built around one coin, token or NFT collection that is not a broadly adopted asset, or used to promote its maker's own token; stablecoins, payments such as x402, multi-coin wallets, exchanges, price tickers, safety checks and broadly adopted assets such as Bitcoin, Ethereum and Solana are fine).
 - Dead entries are delisted automatically: if the repository is deleted or the pinned commit disappears (e.g. a force-push), a weekly check opens a PR deleting the entry. Keep the pinned commit reachable; to return, resubmit with a live repository and pin.
-- Source: https://hermesagent.com/docs/developer-guide/plugins/catalog-submission (pinned to v1.0.3, retrieved 2026-12-13; rule 18 added since v0.22.2). The rule text above is abbreviated; the full wording is in the source page.
+- `credentialed_provider_request` with `requires_auth` also covers Nous Portal sign-in (v1.0.8): Hermes attaches the token itself and redacts it from echoed responses.
+- Source: https://hermesagent.com/docs/developer-guide/plugins/catalog-submission (pinned to v1.0.3, retrieved 2026-12-13; rule 18 added since v0.22.2). The rule text above is abbreviated; the full wording is in the source page. (updated to v1.0.8, 2026-12-23)
 
 ## Related
 

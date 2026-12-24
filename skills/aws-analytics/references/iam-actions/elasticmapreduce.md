@@ -8,6 +8,26 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `elasticmapreduce:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `elasticmapreduce` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-auto-termination-policy.html (lines 82-94 of its Markdown twin https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-auto-termination-policy.md, retrieved 2026-12-24, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 2 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": {
+      "Sid": "AllowAutoTerminationPolicyActions",
+      "Effect": "Allow",
+      "Action": [
+        "elasticmapreduce:PutAutoTerminationPolicy",
+        "elasticmapreduce:GetAutoTerminationPolicy",
+        "elasticmapreduce:RemoveAutoTerminationPolicy"
+      ],
+      "Resource": "arn:aws:elasticmapreduce:us-east-1:111122223333:cluster/*"
+    }
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -45,6 +65,7 @@ Use `elasticmapreduce:<Action>` in the `Action` element of an IAM policy. The ta
 | `elasticmapreduce:GetSession` | Grants permission to get details of a Spark Connect session | Read | session\* | `aws:ResourceTag/${TagKey}`, `elasticmapreduce:ResourceTag/${TagKey}` |
 | `elasticmapreduce:GetSessionEndpoint` | Grants permission to get the endpoint and credentials for a Spark Connect session | Write | session\* | `aws:ResourceTag/${TagKey}`, `elasticmapreduce:ResourceTag/${TagKey}` |
 | `elasticmapreduce:GetStudioSessionMapping` | Grants permission to view information about an EMR Studio session mapping | Read | studio\* | `aws:ResourceTag/${TagKey}`, `elasticmapreduce:ResourceTag/${TagKey}` |
+| `elasticmapreduce:GetSystemTablesConfiguration` | Grants permission to retrieve the Amazon EMR system tables configuration for the AWS account in the Region | Read | not listed | not listed |
 | `elasticmapreduce:ListBootstrapActions` | Grants permission to get details about the bootstrap actions associated with a cluster | Read | cluster\* | `aws:ResourceTag/${TagKey}`, `elasticmapreduce:ResourceTag/${TagKey}` |
 | `elasticmapreduce:ListClusters` | Grants permission to get the status of accessible clusters | List | not listed | not listed |
 | `elasticmapreduce:ListInstanceFleets` | Grants permission to get details of instance fleets in a cluster | Read | cluster\* | `aws:ResourceTag/${TagKey}`, `elasticmapreduce:ResourceTag/${TagKey}` |
@@ -65,6 +86,7 @@ Use `elasticmapreduce:<Action>` in the `Action` element of an IAM policy. The ta
 | `elasticmapreduce:PutAutoTerminationPolicy` | Grants permission to create or update the auto-termination policy associated with a cluster | Write | cluster\* | `aws:ResourceTag/${TagKey}`, `elasticmapreduce:ResourceTag/${TagKey}` |
 | `elasticmapreduce:PutBlockPublicAccessConfiguration` | Grants permission to create or update the EMR block public access configuration for the AWS account in the Region | Permissions management, Write | not listed | not listed |
 | `elasticmapreduce:PutManagedScalingPolicy` | Grants permission to create or update the managed scaling policy associated with a cluster | Write | cluster\* | `aws:ResourceTag/${TagKey}`, `elasticmapreduce:ResourceTag/${TagKey}` |
+| `elasticmapreduce:PutSystemTablesConfiguration` | Grants permission to enable or disable Amazon EMR system tables for the AWS account in the Region | Write | not listed | not listed |
 | `elasticmapreduce:RemoveAutoScalingPolicy` | Grants permission to remove an automatic scaling policy from an instance group | Write | cluster\* | `aws:ResourceTag/${TagKey}`, `elasticmapreduce:ResourceTag/${TagKey}` |
 | `elasticmapreduce:RemoveAutoTerminationPolicy` | Grants permission to remove the auto-termination policy associated with a cluster | Write | cluster\* | `aws:ResourceTag/${TagKey}`, `elasticmapreduce:ResourceTag/${TagKey}` |
 | `elasticmapreduce:RemoveManagedScalingPolicy` | Grants permission to remove the managed scaling policy associated with a cluster | Write | cluster\* | `aws:ResourceTag/${TagKey}`, `elasticmapreduce:ResourceTag/${TagKey}` |
@@ -157,6 +179,7 @@ Use `elasticmapreduce:<Action>` in the `Action` element of an IAM policy. The ta
 | `GetSession` | not listed | `elasticmapreduce:GetSession` |
 | `GetSessionEndpoint` | not listed | `elasticmapreduce:GetSessionEndpoint` |
 | `GetStudioSessionMapping` | not listed | `elasticmapreduce:GetStudioSessionMapping` |
+| `GetSystemTablesConfiguration` | not listed | `elasticmapreduce:GetSystemTablesConfiguration` |
 | `ListBootstrapActions` | not listed | `elasticmapreduce:ListBootstrapActions` |
 | `ListClusters` | not listed | `elasticmapreduce:ListClusters` |
 | `ListInstanceFleets` | not listed | `elasticmapreduce:ListInstanceFleets` |
@@ -177,6 +200,7 @@ Use `elasticmapreduce:<Action>` in the `Action` element of an IAM policy. The ta
 | `PutAutoTerminationPolicy` | not listed | `elasticmapreduce:PutAutoTerminationPolicy` |
 | `PutBlockPublicAccessConfiguration` | not listed | `elasticmapreduce:PutBlockPublicAccessConfiguration` |
 | `PutManagedScalingPolicy` | not listed | `elasticmapreduce:PutManagedScalingPolicy` |
+| `PutSystemTablesConfiguration` | not listed | `elasticmapreduce:PutSystemTablesConfiguration` |
 | `RemoveAutoScalingPolicy` | not listed | `elasticmapreduce:RemoveAutoScalingPolicy` |
 | `RemoveAutoTerminationPolicy` | not listed | `elasticmapreduce:RemoveAutoTerminationPolicy` |
 | `RemoveManagedScalingPolicy` | not listed | `elasticmapreduce:RemoveManagedScalingPolicy` |
@@ -196,9 +220,10 @@ Use `elasticmapreduce:<Action>` in the `Action` element of an IAM policy. The ta
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `elasticmapreduce:`.
-- Not published: the Service Authorization Reference JSON lists 2 actions for this prefix that the documentation page does not list. They are not on this page: the JSON states no license, so it is used only for a local cross-check (counts only).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-auto-termination-policy.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-auto-termination-policy.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 82-94 the Markdown twin wraps 2 placeholder values of the policy example in double curly braces (for example `{{us-east-1}}`); only the braces were removed, leaving the values unchanged.
+- Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related
 

@@ -150,7 +150,7 @@ class ProgressPercentage(object):
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/s3-uploading-files.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/s3-uploading-files.rst, tag 1.44.15; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/s3-uploading-files.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/s3-uploading-files.rst, tag 1.45.7; retrieved 2026-12-24)
 - Corrected from the official docs: the source says the `Callback` receives "the number of bytes transferred up to that point"; each call actually receives only the bytes transferred since the previous call, which is why `ProgressPercentage` accumulates `_seen_so_far += bytes_amount`.
 - Adapted from the official docs: `upload_file` wraps client errors in `boto3.exceptions.S3UploadFailedError` rather than raising `ClientError`, so the official `except ClientError` would not return `False` for failures such as AccessDenied; the example also catches `S3UploadFailedError`.
 - The `public-read` ACL and the AllUsers `GrantRead` examples make an object publicly readable on purpose; restrict the ACL in real use.

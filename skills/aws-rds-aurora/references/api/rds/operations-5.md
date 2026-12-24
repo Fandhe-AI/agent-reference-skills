@@ -1,8 +1,8 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
-# Amazon Relational Database Service operations (rds) (part 5/8)
+# Amazon Relational Database Service operations (rds) (part 5/9)
 
 ## Signature / Usage
 
@@ -40,7 +40,7 @@ Response (`EventsMessage`):
 | `Marker` | string |  | An optional pagination token provided by a previous Events request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords`. |
 | `Events` | list<[Event](shapes-2.md#event)> |  | A list of `Event` instances. |
 
-Example from the model (`smithy.api#examples` of `DescribeEvents`, lines 19624-19655 of the model file, verbatim): To describe events
+Example from the model (`smithy.api#examples` of `DescribeEvents`, lines 23619-23650 of the model file, verbatim): To describe events
 
 ```json
           {
@@ -106,7 +106,7 @@ Response (`ExportTasksMessage`):
 
 Errors: [`ExportTaskNotFoundFault`](shapes-1.md#exporttasknotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeExportTasks`, lines 19744-19777 of the model file, verbatim): To describe snapshot export tasks
+Example from the model (`smithy.api#examples` of `DescribeExportTasks`, lines 23739-23772 of the model file, verbatim): To describe snapshot export tasks
 
 ```json
           {
@@ -172,7 +172,7 @@ Response (`GlobalClustersMessage`):
 
 Errors: [`GlobalClusterNotFoundFault`](shapes-2.md#globalclusternotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeGlobalClusters`, lines 19847-19865 of the model file, verbatim): To describe global DB clusters
+Example from the model (`smithy.api#examples` of `DescribeGlobalClusters`, lines 23842-23860 of the model file, verbatim): To describe global DB clusters
 
 ```json
           {
@@ -223,7 +223,7 @@ Response (`DescribeIntegrationsResponse`):
 
 Errors: [`IntegrationNotFoundFault`](shapes-2.md#integrationnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeIntegrations`, lines 19923-19943 of the model file, verbatim): To describe a zero-ETL integration
+Example from the model (`smithy.api#examples` of `DescribeIntegrations`, lines 23918-23938 of the model file, verbatim): To describe a zero-ETL integration
 
 ```json
           {
@@ -275,7 +275,7 @@ Response (`OptionGroupOptionsMessage`):
 | `OptionGroupOptions` | list<[OptionGroupOption](shapes-2.md#optiongroupoption)> |  |  |
 | `Marker` | string |  | An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords`. |
 
-Example from the model (`smithy.api#examples` of `DescribeOptionGroupOptions`, lines 20016-20059 of the model file, verbatim): To describe all available options
+Example from the model (`smithy.api#examples` of `DescribeOptionGroupOptions`, lines 24011-24054 of the model file, verbatim): To describe all available options
 
 ```json
           {
@@ -353,7 +353,7 @@ Response (`OptionGroups`):
 
 Errors: [`OptionGroupNotFoundFault`](shapes-2.md#optiongroupnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeOptionGroups`, lines 20126-20146 of the model file, verbatim): To describe the available option groups
+Example from the model (`smithy.api#examples` of `DescribeOptionGroups`, lines 24121-24141 of the model file, verbatim): To describe the available option groups
 
 ```json
           {
@@ -409,7 +409,7 @@ Response (`OrderableDBInstanceOptionsMessage`):
 | `OrderableDBInstanceOptions` | list<[OrderableDBInstanceOption](shapes-2.md#orderabledbinstanceoption)> |  | An `OrderableDBInstanceOption` structure containing information about orderable options for the DB instance. |
 | `Marker` | string |  | An optional pagination token provided by a previous OrderableDBInstanceOptions request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords`. |
 
-Example from the model (`smithy.api#examples` of `DescribeOrderableDBInstanceOptions`, lines 20212-20253 of the model file, verbatim): To describe orderable DB instance options
+Example from the model (`smithy.api#examples` of `DescribeOrderableDBInstanceOptions`, lines 24207-24248 of the model file, verbatim): To describe orderable DB instance options
 
 ```json
           {
@@ -483,7 +483,7 @@ Response (`PendingMaintenanceActionsMessage`):
 
 Errors: [`ResourceNotFoundFault`](shapes-2.md#resourcenotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribePendingMaintenanceActions`, lines 20344-20360 of the model file, verbatim): To list resources with at least one pending maintenance action
+Example from the model (`smithy.api#examples` of `DescribePendingMaintenanceActions`, lines 24339-24355 of the model file, verbatim): To list resources with at least one pending maintenance action
 
 ```json
           {
@@ -539,7 +539,7 @@ Response (`ReservedDBInstanceMessage`):
 
 Errors: [`ReservedDBInstanceNotFoundFault`](shapes-2.md#reserveddbinstancenotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeReservedDBInstances`, lines 20419-20449 of the model file, verbatim): To describe reserved DB instances
+Example from the model (`smithy.api#examples` of `DescribeReservedDBInstances`, lines 24414-24444 of the model file, verbatim): To describe reserved DB instances
 
 ```json
           {
@@ -607,7 +607,7 @@ Response (`ReservedDBInstancesOfferingMessage`):
 
 Errors: [`ReservedDBInstancesOfferingNotFoundFault`](shapes-2.md#reserveddbinstancesofferingnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DescribeReservedDBInstancesOfferings`, lines 20550-20577 of the model file, verbatim): To describe reserved DB instance offerings
+Example from the model (`smithy.api#examples` of `DescribeReservedDBInstancesOfferings`, lines 24545-24572 of the model file, verbatim): To describe reserved DB instance offerings
 
 ```json
           {
@@ -668,7 +668,7 @@ Response (`ServerlessV2PlatformVersionsMessage`):
 | `Marker` | string |  | An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords`. |
 | `ServerlessV2PlatformVersions` | list<[ServerlessV2PlatformVersionInfo](shapes-2.md#serverlessv2platformversioninfo)> |  | A list of `ServerlessV2PlatformVersionInfo` elements. |
 
-Example from the model (`smithy.api#examples` of `DescribeServerlessV2PlatformVersions`, lines 20661-20715 of the model file, verbatim): To describe the serverless platform versions for the Aurora MySQL DB engine
+Example from the model (`smithy.api#examples` of `DescribeServerlessV2PlatformVersions`, lines 24656-24710 of the model file, verbatim): To describe the serverless platform versions for the Aurora MySQL DB engine
 
 ```json
           {
@@ -753,7 +753,7 @@ Response (`SourceRegionMessage`):
 | `Marker` | string |  | An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords`. |
 | `SourceRegions` | list<[SourceRegion](shapes-2.md#sourceregion)> |  | A list of `SourceRegion` instances that contains each source Amazon Web Services Region that the current Amazon Web Services Region can get a read replica or a DB snapshot from. |
 
-Example from the model (`smithy.api#examples` of `DescribeSourceRegions`, lines 20787-20923 of the model file, verbatim): To describe source Regions
+Example from the model (`smithy.api#examples` of `DescribeSourceRegions`, lines 24782-24918 of the model file, verbatim): To describe source Regions
 
 ```json
           {
@@ -945,7 +945,7 @@ Response (`DescribeValidDBInstanceModificationsResult`):
 
 Errors: [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault)
 
-Example from the model (`smithy.api#examples` of `DescribeValidDBInstanceModifications`, lines 21116-21143 of the model file, verbatim): To describe valid modifications for a DB instance
+Example from the model (`smithy.api#examples` of `DescribeValidDBInstanceModifications`, lines 25111-25138 of the model file, verbatim): To describe valid modifications for a DB instance
 
 ```json
           {
@@ -1029,7 +1029,7 @@ Response (`DownloadDBLogFilePortionDetails`):
 
 Errors: [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBInstanceNotReadyFault`](shapes-1.md#dbinstancenotreadyfault), [`DBLogFileNotFoundFault`](shapes-1.md#dblogfilenotfoundfault)
 
-Example from the model (`smithy.api#examples` of `DownloadDBLogFilePortion`, lines 21400-21408 of the model file, verbatim): To download a DB log file
+Example from the model (`smithy.api#examples` of `DownloadDBLogFilePortion`, lines 25395-25403 of the model file, verbatim): To download a DB log file
 
 ```json
           {
@@ -1089,7 +1089,7 @@ Response (`FailoverDBClusterResult`):
 
 Errors: [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault)
 
-Example from the model (`smithy.api#examples` of `FailoverDBCluster`, lines 22184-22194 of the model file, verbatim): To perform a failover for a DB cluster
+Example from the model (`smithy.api#examples` of `FailoverDBCluster`, lines 26189-26199 of the model file, verbatim): To perform a failover for a DB cluster
 
 ```json
           {
@@ -1151,9 +1151,9 @@ Response (`TagListMessage`):
 |---|---|---|---|
 | `TagList` | list<[Tag](shapes-3.md#tag)> |  | List of tags returned by the `ListTagsForResource` operation. |
 
-Errors: [`BlueGreenDeploymentNotFoundFault`](shapes-1.md#bluegreendeploymentnotfoundfault), [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBProxyEndpointNotFoundFault`](shapes-1.md#dbproxyendpointnotfoundfault), [`DBProxyNotFoundFault`](shapes-1.md#dbproxynotfoundfault), [`DBProxyTargetGroupNotFoundFault`](shapes-1.md#dbproxytargetgroupnotfoundfault), [`DBShardGroupNotFoundFault`](shapes-1.md#dbshardgroupnotfoundfault), [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`DBSnapshotTenantDatabaseNotFoundFault`](shapes-1.md#dbsnapshottenantdatabasenotfoundfault), [`IntegrationNotFoundFault`](shapes-2.md#integrationnotfoundfault), [`TenantDatabaseNotFoundFault`](shapes-3.md#tenantdatabasenotfoundfault)
+Errors: [`BlueGreenDeploymentNotFoundFault`](shapes-1.md#bluegreendeploymentnotfoundfault), [`BranchNotFoundFault`](shapes-3.md#branchnotfoundfault), [`DataGroupNotFoundFault`](shapes-3.md#datagroupnotfoundfault), [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`DBClusterGroupAutomatedBackupNotFoundFault`](shapes-3.md#dbclustergroupautomatedbackupnotfoundfault), [`DBClusterGroupNotFoundFault`](shapes-3.md#dbclustergroupnotfoundfault), [`DBClusterGroupSnapshotNotFoundFault`](shapes-3.md#dbclustergroupsnapshotnotfoundfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBProxyEndpointNotFoundFault`](shapes-1.md#dbproxyendpointnotfoundfault), [`DBProxyNotFoundFault`](shapes-1.md#dbproxynotfoundfault), [`DBProxyTargetGroupNotFoundFault`](shapes-1.md#dbproxytargetgroupnotfoundfault), [`DBShardGroupNotFoundFault`](shapes-1.md#dbshardgroupnotfoundfault), [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`DBSnapshotTenantDatabaseNotFoundFault`](shapes-1.md#dbsnapshottenantdatabasenotfoundfault), [`IntegrationNotFoundFault`](shapes-2.md#integrationnotfoundfault), [`TenantDatabaseNotFoundFault`](shapes-3.md#tenantdatabasenotfoundfault)
 
-Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 23829-23847 of the model file, verbatim): To list tags on an Amazon RDS resource
+Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 28034-28052 of the model file, verbatim): To list tags on an Amazon RDS resource
 
 ```json
           {
@@ -1228,7 +1228,7 @@ Response (`ModifyCertificatesResult`):
 
 Errors: [`CertificateNotFoundFault`](shapes-1.md#certificatenotfoundfault)
 
-Example from the model (`smithy.api#examples` of `ModifyCertificates`, lines 24276-24294 of the model file, verbatim): To temporarily override the system-default SSL/TLS certificate for new DB instances
+Example from the model (`smithy.api#examples` of `ModifyCertificates`, lines 28597-28615 of the model file, verbatim): To temporarily override the system-default SSL/TLS certificate for new DB instances
 
 ```json
           {
@@ -1281,7 +1281,7 @@ Response (`DBClusterCapacityInfo`):
 
 Errors: [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`InvalidDBClusterCapacityFault`](shapes-2.md#invaliddbclustercapacityfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault)
 
-Example from the model (`smithy.api#examples` of `ModifyCurrentDBClusterCapacity`, lines 24351-24365 of the model file, verbatim): To scale the capacity of an Aurora Serverless DB cluster
+Example from the model (`smithy.api#examples` of `ModifyCurrentDBClusterCapacity`, lines 28672-28686 of the model file, verbatim): To scale the capacity of an Aurora Serverless DB cluster
 
 ```json
           {
@@ -1358,7 +1358,9 @@ Response (`DBEngineVersion`):
 | `SupportedCACertificateIdentifiers` | list<string> |  | A list of the supported CA certificate identifiers.<br>For more information, see [Using SSL/TLS to encrypt a connection to a DB instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html) in the Amazon RDS User Guide and [Using SSL/TLS to encrypt a connection to a DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html) in the Amazon Aurora User Guide. |
 | `SupportsLocalWriteForwarding` | boolean |  | Indicates whether the DB engine version supports forwarding write operations from reader DB instances to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.<br>Valid for: Aurora DB clusters only |
 | `SupportsIntegrations` | boolean |  | Indicates whether the DB engine version supports zero-ETL integrations with Amazon Redshift. |
+| `SupportsDataGroups` | boolean |  | Specifies whether the DB engine version supports data groups. |
 | `ServerlessV2FeaturesSupport` | [ServerlessV2FeaturesSupport](shapes-2.md#serverlessv2featuressupport) |  | Specifies any Aurora Serverless v2 properties or limits that differ between Aurora engine versions. You can test the values of this attribute when deciding which Aurora version to use in a new or upgraded DB cluster. You can also retrieve the version of an existing DB cluster and check whether that version supports certain Aurora Serverless v2 features before you attempt to use those features. |
+| `SupportsDBClusterGroup` | boolean |  | Indicates whether you can add DB clusters that run this DB engine version to a DB cluster group. |
 
 Errors: [`CustomDBEngineVersionNotFoundFault`](shapes-1.md#customdbengineversionnotfoundfault), [`InvalidCustomDBEngineVersionStateFault`](shapes-2.md#invalidcustomdbengineversionstatefault)
 
@@ -1387,7 +1389,7 @@ Response (`ModifyDBCapacityReservationResponse`):
 
 Errors: [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`InstanceQuotaExceededFault`](shapes-2.md#instancequotaexceededfault), [`InsufficientDBInstanceCapacityFault`](shapes-2.md#insufficientdbinstancecapacityfault), [`InvalidDBCapacityReservationStateFault`](shapes-2.md#invaliddbcapacityreservationstatefault)
 
-Example from the model (`smithy.api#examples` of `ModifyDBCapacityReservation`, lines 24484-24493 of the model file, verbatim): To change the capacity and the end date of a DB capacity reservation
+Example from the model (`smithy.api#examples` of `ModifyDBCapacityReservation`, lines 28805-28814 of the model file, verbatim): To change the capacity and the end date of a DB capacity reservation
 
 ```json
           {
@@ -1404,13 +1406,13 @@ Example from the model (`smithy.api#examples` of `ModifyDBCapacityReservation`, 
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Mentions deprecation: input members of the operation `ModifyCustomDBEngineVersion`: the model description of `Status` says "You can change any status to any status. A typical reason to change status is to prevent the accidental use of a CEV, or to make a deprecated CEV eligible for use again. For example, you might change the status of your CEV from available to inactive, and from inactive back to available. To change the availability status of the CEV, it must not currently be in use by an RDS Custom instance, snapshot, or automated backup." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: output members of the operation `ModifyCustomDBEngineVersion`: the model description of `Status` says "The status of the DB engine version, either available or deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/rds/2014-10-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/rds/2014-10-31/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

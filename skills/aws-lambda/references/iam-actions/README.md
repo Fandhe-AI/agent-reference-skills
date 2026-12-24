@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| `lambda` | IAM actions of AWS Lambda (156 actions, 17 resource types, 16 condition keys) | [lambda.md](lambda.md) |
+| `lambda` | IAM actions of AWS Lambda (164 actions, 17 resource types, 17 condition keys) | [lambda.md](lambda.md) |

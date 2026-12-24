@@ -28,13 +28,13 @@ The first command shows the top-level help, which lists the GA command groups; t
 
 ## Notes
 
-- Product list: IAM roles-permissions service pages (329 services) as of 2026-11-14.
+- Product list: IAM roles-permissions service pages (364 services) as of 2026-12-23.
 - REST service, version list, Overview and Docs come from Discovery documents (googleapis/google-api-python-client@ff2498706a01); products without a Discovery document show "—".
 - gcloud groups from `gcloud meta list-commands` (593.0.0); the column is filled only where the group name equals the IAM service name. The full group assignment is in `references/gcloud-groups/assignment.md`.
 - Lifecycle (Translation Hub): Deprecated. Dates: deprecated June 30, 2025; shutdown September 20, 2026 (that date is already past as of 2026-11-15, but the page still says "will be shut down"). Successor: Cloud Translation (translate/docs/deprecations/translation-hub). Source: https://docs.cloud.google.com/translation-hub/docs/deprecations.md.txt (retrieved 2026-11-28).
 - Lifecycle (Document AI): Deprecated (some features only: legacy processors (v1 and v1beta3), Human in the Loop (HITL) and listed processor versions; Document AI continues. Document AI Warehouse is the separate `contentwarehouse` entry). Dates: Document AI legacy processors "will be discontinued on **June 30, 2026**" (release notes, February 17, 2026); Human in the Loop (HITL) deprecated January 16, 2024; processor version `pretrained-foundation-model-v1.4-2025-05-16` deprecated March 31, 2026 (deprecation table). Successor: "more stable, higher-quality processors" (release notes). Source: https://docs.cloud.google.com/document-ai/docs/release-notes.md.txt (retrieved 2026-11-28).
 - Lifecycle information covers only products confirmed against official pages as of 2026-11-14 (Document AI: 2026-11-28) (Translation Hub: 2026-11-28) (see `../lifecycle/shutdown-and-deprecated.md`); a product without a Lifecycle entry is not confirmed to be available. Check the official product page before use.
-- Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved 2026-11-14; content licensed under CC BY 4.0, code samples under Apache 2.0, https://developers.google.com/site-policies).
+- Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved 2026-12-23; content licensed under CC BY 4.0, code samples under Apache 2.0, https://developers.google.com/site-policies).
 
 ## Related
 

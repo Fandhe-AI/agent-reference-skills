@@ -25,7 +25,7 @@ Framework presets (build command, build directory):
 | React (Vite) | preset | — | `npm run build`, `dist` |
 | Gatsby | preset | — | `npx gatsby build`, `public` |
 | Next.js (Static HTML Export) | preset | — | `npx next build`, `out` |
-| Nuxt.js | preset | — | `npm run build`, `dist` |
+| Nuxt | preset | — | `npm run build`, `dist` |
 | Qwik | preset | — | `npm run build`, `dist` |
 | Remix | preset | — | `npm run build`, `build/client` |
 | Svelte | preset | — | `npm run build`, `public` |
@@ -67,8 +67,8 @@ System environment variables injected by default (can be overridden):
 - The root directory defaults to the repository root; set it for monorepos.
 - Custom environment variables: Pages project > **Settings** > **Variables and Secrets**. They are available at build time and at runtime for Pages Functions; changes take effect on the next deployment.
 - For build configuration on Cloudflare Workers, see Workers Builds configuration (https://developers.cloudflare.com/workers/ci-cd/builds/configuration/).
-- The presets table is generated from the docs site's framework preset data (unchanged between the previous and current pin).
-- Source: https://developers.cloudflare.com/pages/configuration/build-configuration/ (fetched 2026-12-10, cloudflare-docs 9849621)
+- The presets table is generated from the docs site's framework preset data (between the previous and current pin, only the display name `Nuxt.js` was renamed to `Nuxt`; build commands and output directories are unchanged).
+- Source: https://developers.cloudflare.com/pages/configuration/build-configuration/ (fetched 2026-12-23, cloudflare-docs 41582ade5)
 
 ## Related
 

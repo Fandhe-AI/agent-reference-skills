@@ -19,23 +19,33 @@ gcloud workbench instances create example-instance \
 
 ## Options / Props
 
-### Active VM images
+### VM images: Active
 
 VM images are published in the `cloud-notebooks-managed` image project at `projects/cloud-notebooks-managed/global/images/family/IMAGE_FAMILY`.
 
 | Image family | OS | Python | Kernels | CUDA | Release date | End of support |
 |---|---|---|---|---|---|---|
 | `workbench-instances-2603` (26.03) | Debian 12 | 3.12 | Single Kernel: Python 3.12, TensorFlow 2.21.0, PyTorch 2.12.1 | 13.0 | March 2026 | March 2028 |
-| `workbench-instances` (Legacy) | Debian 11 | 3.10 | Multiple Kernels: Python 3.10, TensorFlow 2.11.0, PyTorch 1.13.1 | 11.8 | July 2023 | March 2027 |
 
-### Custom container base images
+### VM images: End of support
+
+| Image family | OS | Python | Kernels | CUDA | Release date | End of support |
+|---|---|---|---|---|---|---|
+| `workbench-instances` (Legacy) | Debian 11 | 3.10 | Multiple Kernels: Python 3.10, TensorFlow 2.11.0, PyTorch 1.13.1 | 11.8 | July 2023 | December 2026 |
+
+### Custom container base images: Active
 
 | Image family | Variant | OS | Python | Kernels | CUDA | Release date | End of support |
 |---|---|---|---|---|---|---|---|
 | `workbench-container-2606` | Standard | Ubuntu 24.04 | 3.12 | Single Kernel: Python 3.12, TensorFlow 2.21.0, PyTorch 2.12.1 | 12.8.1 | June 2026 | June 2028 |
 | `workbench-container-slim-2606` | Slim | Ubuntu 24.04 | 3.12 | Single Kernel: Python 3.12, TensorFlow 2.21.0, PyTorch 2.12.1 | N/A | June 2026 | June 2028 |
-| `workbench-container` | Standard | Ubuntu 24.04 | 3.10 | Multiple Kernels: Python 3.10, TensorFlow 2.11.0, PyTorch 1.13.1 | 12.8.1 | August 2024 | March 2027 |
-| `workbench-container-slim` | Slim | Ubuntu 24.04 | 3.10 | Single Kernel: Python 3.10, TensorFlow 2.11.0, PyTorch 1.13.1 | N/A | August 2024 | March 2027 |
+
+### Custom container base images: End of support
+
+| Image family | Variant | OS | Python | Kernels | CUDA | Release date | End of support |
+|---|---|---|---|---|---|---|---|
+| `workbench-container` | Standard | Ubuntu 24.04 | 3.10 | Multiple Kernels: Python 3.10, TensorFlow 2.11.0, PyTorch 1.13.1 | 12.8.1 | August 2024 | December 2026 |
+| `workbench-container-slim` | Slim | Ubuntu 24.04 | 3.10 | Single Kernel: Python 3.10, TensorFlow 2.11.0, PyTorch 1.13.1 | N/A | August 2024 | December 2026 |
 
 ## Notes
 
@@ -47,7 +57,10 @@ VM images are published in the `cloud-notebooks-managed` image project at `proje
 - Each image family has a release date (when the major version became available) and a deprecation date (after which it no longer receives new versions or fixes).
 - Custom container base images use the same family / name versioning: for example `workbench-container-2606` and `workbench-container-2606:20260629-1557-rc0`.
 - Container host image: a single family `workbench-container-host` in the `cloud-notebooks-managed` project that closely tracks the latest production-ready Container-Optimized OS (COS) version, each version a date version such as `20260701-2130-rc0`. You can't pin the host version when you create an instance; new instances use the latest host image.
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/image-versioning (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Python 3.10 (legacy) images: `workbench-instances`, `workbench-container` and `workbench-container-slim` reached end of support on December 15, 2026 (release notes). These families receive no new versions, security updates (CVEs) or bug fixes. For the VM image family, existing instances keep running and you can still create an instance from a specific image name, but this isn't recommended. For the base container families, previously published image tags remain available in Artifact Registry; to keep receiving fixes, update your derivative container's `FROM` statement to an active base image family and rebuild your custom container. Upgrade to an actively supported family, such as `workbench-instances-2603` (VM images; needs `--image-family`, see [upgrade.md](./upgrade.md)) or `workbench-container-2606` (custom containers).
+- The `gcloud` example above uses `workbench-instances`, one of those end-of-support families; for new instances, use `workbench-instances-2603`.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/release-notes (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/image-versioning (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/workbench/instances/create (gcloud 593.0.0 help)
 
 ## Related

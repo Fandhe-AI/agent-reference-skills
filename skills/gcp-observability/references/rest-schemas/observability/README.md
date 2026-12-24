@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Observability API (observability) | 22 schemas | [observability.md](./observability.md) |
+| Observability API (observability) | 26 schemas | [observability.md](./observability.md) |

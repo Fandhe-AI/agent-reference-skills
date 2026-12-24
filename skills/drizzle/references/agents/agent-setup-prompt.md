@@ -10,6 +10,8 @@ The canonical copy-paste prompt that sets up a coding agent with the Drizzle ski
 
 Paste this prompt into your coding agent, opened in your project (see [agents.md](./agents.md)). The prompt is reproduced verbatim below.
 
+Not in the official docs: if you are the agent that carries out this prompt, ask the user before you run `pnpm approve`, create an agent skills directory, or run the `skills` installer (see Notes).
+
 ~~~~markdown
 # Set up your coding agent for Drizzle
 
@@ -77,12 +79,21 @@ Run the project's installed Drizzle Kit from the package identified above:
 | Yarn            | `yarn drizzle-kit skills`             |
 | Bun             | `bun run drizzle-kit skills`          |
 
-This command runs the external `skills` installer, which needs network access,
-but the Drizzle skill comes from the installed Kit package. Select the current
-agent and project scope if prompted. The installer may detect your agent and
-install without prompting. Keep a matching existing installation when possible.
-If the installer needs terminal interaction you cannot provide, give the user
-the exact command and selections, then report this step as pending.
+With pnpm 12.11 or later, if no `drizzle` skill is installed yet, run
+`pnpm approve drizzle-kit` instead. pnpm then links the skill into the agent
+directories of the workspace root and records the approval in
+`pnpm-workspace.yaml`. If no link appears, create the skills directory of the
+current agent in the workspace root and run `pnpm install`. If the project
+already has a `drizzle` skill, do not approve it in pnpm as well, because the
+agent would then get two copies.
+
+The `drizzle-kit skills` command runs the external `skills` installer, which
+needs network access, but the Drizzle skill comes from the installed Kit
+package. Select the current agent and project scope if prompted. The installer
+may detect your agent and install without prompting. Keep a matching existing
+installation when possible. If the installer needs terminal interaction you
+cannot provide, give the user the exact command and selections, then report this
+step as pending.
 
 Before installing, inspect existing Drizzle skills for custom edits. Kit removes
 the older project skills named `drizzle-generate`, `drizzle-push`, `drizzle-pull`,
@@ -273,7 +284,8 @@ Canonical prompt: https://orm.drizzle.team/agent-setup/prompt.md
 
 ## Notes
 
-- Source: https://orm.drizzle.team/agent-setup/prompt.md (docs repo commit 55f7f9e, retrieved 2026-11-14)
+- Review before installing: a skill is instructions that your agent follows in every session, and it may include scripts (https://pnpm.io/agent-skills). Read `node_modules/drizzle-kit/skills/drizzle/` first. `drizzle-kit skills` also downloads and runs the third-party `skills@latest` CLI without a pinned version, and a pnpm approval recorded as `skills: true` also covers later versions of the package.
+- Source: https://orm.drizzle.team/agent-setup/prompt.md (docs repo commit db7f140, retrieved 2026-12-23)
 - The prompt text is the verbatim contents of `public/agent-setup/prompt.md` in the docs repo; the outer `~~~~markdown` fence is added only because the prompt contains inner fenced blocks.
 - This prompt targets Drizzle Kit's own bundled skill and MCP server (`drizzle-orm@rc` / `drizzle-kit@rc`). It is distinct from Claude Code Agent Skills and repository skills installed with `npx skills`, and from the generic Model Context Protocol specification (see the skills `mcp-spec` and `anthropic-claude-code-extend`).
 - The prompt installs and configures tooling only; it does not change the application's schema, config, migrations or database.

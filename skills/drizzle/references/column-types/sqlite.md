@@ -1,5 +1,5 @@
 ---
-source: https://orm.drizzle.team/docs/column-types/sqlite
+source: https://orm.drizzle.team/docs/sqlite/column-types
 ---
 
 # SQLite column types
@@ -37,7 +37,7 @@ export const table = sqliteTable('table', {
 - Prefer `text('', { mode: 'json' })` over `blob('', { mode: 'json' })` — SQLite JSON functions throw on BLOB arguments
 - `.$type<T>()` customizes the inferred TypeScript type for branded/unknown values without runtime checks
 - `.$defaultFn()` / `.$onUpdateFn()` generate values at runtime; they do not affect `drizzle-kit` migrations
-- Source: `sqlite/column-types.mdx`
+- Source: https://orm.drizzle.team/docs/sqlite/column-types (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `sqlite/column-types.mdx`)
 
 ## Related
 

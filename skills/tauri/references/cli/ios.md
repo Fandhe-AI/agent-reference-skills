@@ -288,6 +288,8 @@ Options:
 - The `ios run` help text for `[ARGS]...` says `tauri android build -- [runnerArgs]` (verbatim from the generated output).
 - 2.13.0 (`tauri-cli` changelog): `tauri ios build` and `tauri ios dev` no longer require an iOS simulator runtime when the target is a device (the CLI checks the iPhoneOS SDK for device targets and still checks the simulator runtime for simulator targets); iOS builds no longer fail when the app version contains both a prerelease tag and build metadata; with App Store Connect API key authentication the entitlements of embedded app extensions (and other nested bundles such as watch apps and app clips) are preserved. Source: https://github.com/tauri-apps/tauri/blob/tauri-cli-v2.13.0/crates/tauri-cli/CHANGELOG.md (fetched 2026-12-10).
 - Tauri CLI only (Rust core + system WebView). Not the Electron toolchain; see the electron skill for Electron. Xcode / App Store specifics belong to apple-distribution.
+- 2.13.1: fixes the iOS build failing with `Arch specified by Xcode was invalid. 1 isn't a known arch` when `FORCE_COLOR` is set while generating or building the Xcode project; the generated build script no longer passes `${FORCE_COLOR}` to `tauri ios xcode-script`.
+- Source: https://github.com/tauri-apps/tauri/blob/tauri-cli-v2.13.1/crates/tauri-cli/CHANGELOG.md (fetched 2026-12-23)
 
 ## Related
 

@@ -2,9 +2,9 @@
 source: https://docs.grok.com/build/agents-window/cloud-agent/mobile
 ---
 
-# Grok Build for iOS
+# Grok Build for iOS and Android
 
-Native mobile app for controlling agents running in the cloud and on your local computer: start agents, follow their work, and review and merge their pull requests from iPhone or iPad. Runs on the same backend as cursor.com/agents and the desktop Agents Window.
+Native mobile app for controlling agents running in the cloud and on your local computer: start agents, follow their work, and review and merge their pull requests from iPhone, iPad, or an Android phone or tablet. Runs on the same backend as cursor.com/agents and the desktop Agents Window.
 
 ## Signature / Usage
 
@@ -16,10 +16,10 @@ Hand a local Agents Window session to the cloud and direct it from your phone: i
 
 ## Notes
 
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/mobile (retrieved 2026-12-07)
-- Search the App Store for **Grok Build**; versions before 1.21.0 were listed as **Cursor**, and the app keeps your sign-in and agents when it updates. Requires iPhone with iOS 26.0 or later or iPad with iPadOS 26.0 or later, in English. Android is planned (use the PWA from cursor.com/agents in the meantime). Available on Premium, Super, Ultra, Teams, and Enterprise, and on the legacy Start, Pro, Pro+, and Ultra plans. Sign in with your Grok Build account (or SSO).
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/mobile (retrieved 2026-12-24)
+- Search the App Store or Google Play for **Grok Build**; updating keeps your sign-in and agents. iOS: iPhone with iOS 26.0 or later or iPad with iPadOS 26.0 or later. Android: phones, tablets, and foldables with Android 9 or later and Google Play. The app is in English. Available on Premium, Super, Ultra, Teams, and Enterprise, and on the legacy Start, Pro, Pro+, and Ultra plans. Sign in with your Grok Build account (or SSO).
 - Distinct from Claude Code mobile (skill `anthropic-claude-code-surfaces`) and ChatGPT / Codex mobile (`openai-codex`).
-- What you can do: run agents on a Cloud machine, a pool, or My Machines; use any model available for cloud agents (maximum context window); long-running agents; follow work live and read subagent transcripts; review and merge PRs (squash, mark ready, update branch, auto-merge, publish, close); slash commands, skills, and automations work as elsewhere; Design Mode; dictation; voice chat (including Siri); choose MCP servers per run; push notifications and Live Activities for up to eight agents. Agents started on mobile are tagged `source: iosApp`. The app is cache-first.
+- What you can do: run agents on a Cloud machine, a pool, or My Machines; use any model available for cloud agents (maximum context window); long-running agents; follow work live and read subagent transcripts; review and merge PRs (squash, mark ready, update branch, auto-merge, publish, close); slash commands, skills, and automations work as elsewhere; Design Mode; dictation; voice chat (iOS only, including Siri); choose MCP servers per run; push notifications when an agent finishes a turn (iOS and Android); Live Activities for up to eight agents (iPhone only). Agents started on mobile are tagged `source: iosApp`. The app is cache-first.
 - iPad layout: chats in the sidebar, review next to a chat, full-width file diffs, Apple Pencil on screenshots.
 - Stays on the web: editor, terminal, file browser; secrets and environments; MCP server management; source control setup; automations, rules, and skills config; admin, billing, and usage.
 - Moving between devices: agents started anywhere appear in the mobile inbox; mobile agents show up in the desktop Cloud Agents panel. From a local IDE session, push work to a cloud agent first with Move to Cloud, or keep it local and direct it from your phone with Remote Control.

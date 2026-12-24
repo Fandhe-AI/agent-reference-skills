@@ -10,12 +10,12 @@ skills/gcp-bigquery/
   task-map.md                     # タスク → カテゴリ マッピングの詳細表（SKILL.md から分離）
   layout.md                       # このディレクトリツリー（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0 の help（3 グループ）
+    gcloud/                       # 機械生成: gcloud 593.0.0 / 596.0.1 の help（3 グループ）
       README.md
       biglake/                    # Lakehouse（旧 BigLake。グループ名は biglake のまま）
         README.md
-        biglake-<sub>.md          # 8 ファイル（data-product-sharing / delta-sharing / hive catalogs・databases・tables /
-                                  # iceberg catalogs・namespaces・tables）
+        biglake-<sub>.md          # ファイル: data-product-sharing / delta-sharing / hive catalogs・databases・tables /
+                                  # iceberg catalogs・namespaces・tables・views
       bq/                         # bq グループ（alpha 中心）
         README.md
         bq-<sub>.md               # 6 ファイル（datasets / jobs / migration / migration-workflows / query / tables）
@@ -86,10 +86,10 @@ skills/gcp-bigquery/
     data-transfer-scheduled-queries/  # Data Transfer Service・スケジュールされたクエリ
       README.md
       <page>.md
-    export-continuous-queries/    # エクスポート・Pub/Sub へのエクスポート・continuous queries
+    export-continuous-queries/    # エクスポート・Pub/Sub へのエクスポート・continuous queries・stream-to-table join
       README.md
       <page>.md
-    external-tables-federated-queries/  # 外部テーブル・連携クエリ・Connections API
+    external-tables-federated-queries/  # 外部テーブル・連携クエリ・Connections API・cross-cloud connections
       README.md
       <page>.md
     lakehouse-iceberg-omni/       # Lakehouse（旧 BigLake）・Iceberg managed tables・カタログ・BigQuery Omni
@@ -104,13 +104,13 @@ skills/gcp-bigquery/
     access-control-iam/           # IAM・データセットのアクセス制御・承認済みビュー / データセット・IAM Conditions
       README.md
       <page>.md
-    row-column-security-masking/  # 行レベル・列レベルのセキュリティ・policy tag・データマスキング
+    row-column-security-masking/  # 行レベル・列レベルのセキュリティ・policy tag・データマスキング・FPE
       README.md
       <page>.md
     encryption-vpc-sc-audit-monitoring/  # 暗号化・CMEK・VPC Service Controls・監査ログ・モニタリング
       README.md
       <page>.md
-    workload-cost-management/     # エディション・スロット・予約・費用のベストプラクティス・カスタム quota
+    workload-cost-management/     # エディション・スロット・予約・条件付き割り当て・費用のベストプラクティス・カスタム quota
       README.md
       <page>.md
     migration-sql-translation/    # 移行の概要・SQL 変換（バッチ・インタラクティブ）
@@ -119,18 +119,18 @@ skills/gcp-bigquery/
     bigquery-ml/                  # BigQuery ML の概要・CREATE MODEL・リモートモデル・推論・ハイパーパラメータ調整
       README.md
       <page>.md
-    generative-ai-vector-search/  # 生成 AI・テキスト生成・ベクトル検索・ベクトルインデックス
+    generative-ai-vector-search/  # 生成 AI・テキスト生成・ベクトル検索・ベクトルインデックス・AI index
       README.md
       <page>.md
     gemini-data-agents-notebooks/ # Gemini in BigQuery・data canvas・data agents・Conversational Analytics API・DataFrames
       README.md
       <page>.md
-    dataform/                     # Dataform の概要・SQLX・テーブル作成・依存関係
+    dataform/                     # Dataform の概要・SQLX・テーブル作成・依存関係・パイプラインの property graph
       README.md
       <page>.md
 ```
 
-`references/gcloud/` のグループ（3）: `biglake` / `bq` / `data-catalog`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS のみ（各ページ冒頭に明記）。`bq` グループは `migration-workflows` を除いて alpha のみ、`data-catalog` の `crawlers` と `crawler-runs` は alpha のみ、`biglake` の `data-product-sharing` と `delta-sharing` は alpha と GA（beta なし）、`hive` と `iceberg` は alpha・beta・GA（gcloud 593.0.0 の生成ページで確認）。
+`references/gcloud/` のグループ（3）: `biglake` / `bq` / `data-catalog`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）（各ページ冒頭に明記）。`bq` グループは `migration-workflows` を除いて alpha のみ、`data-catalog` の `crawlers` と `crawler-runs` は alpha のみ、`biglake` の `data-product-sharing` と `delta-sharing` は alpha と GA（beta なし）、`hive` と `iceberg` は alpha・beta・GA（ただし `iceberg views` は alpha・beta のみ）（gcloud 593.0.0 / 596.0.1 の生成ページで確認）。
 
 `references/rest/` `references/rest-schemas/` の API（9）: `analyticshub` / `biglake` / `bigquery` / `bigqueryconnection` / `bigquerydatapolicy` / `bigquerydatatransfer` / `bigqueryreservation` / `datacatalog` / `dataform`。
 

@@ -22,6 +22,10 @@ gcloud iam roles describe roles/apphub.admin
 
 | Permission | Roles |
 |---|---|
+| `apphub.discoveredWorkloads.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/apphub.admin`, `roles/apphub.editor`, `roles/apphub.viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/apphub.appManagementViewer`, `roles/cloudhub.operator`, `roles/iam.securityAuditor`, `roles/iam.supportUser` (+2 service agent roles) |
+| `apphub.discoveredWorkloads.register` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/apphub.admin`, `roles/apphub.editor` (+2 service agent roles) |
+| `apphub.extendedMetadataSchemas.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/apphub.admin`, `roles/apphub.editor`, `roles/apphub.viewer`, `roles/apphub.appManagementViewer`, `roles/cloudhub.operator`, `roles/iam.supportUser` |
+| `apphub.extendedMetadataSchemas.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/apphub.admin`, `roles/apphub.editor`, `roles/apphub.viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/apphub.appManagementViewer`, `roles/cloudhub.operator`, `roles/iam.securityAuditor`, `roles/iam.supportUser` |
 | `apphub.locations.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/apphub.admin`, `roles/apphub.editor`, `roles/apphub.viewer`, `roles/designcenter.admin`, `roles/geminicloudassist.admin`, `roles/geminicloudassist.editor`, `roles/geminicloudassist.user`, `roles/geminicloudassist.viewer`, `roles/apphub.appManagementViewer`, `roles/cloudhub.operator`, `roles/designcenter.applicationAdmin`, `roles/designcenter.applicationEditor`, `roles/designcenter.applicationViewer`, `roles/iam.supportUser` |
 | `apphub.locations.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/apphub.admin`, `roles/apphub.editor`, `roles/apphub.viewer`, `roles/designcenter.admin`, `roles/geminicloudassist.admin`, `roles/geminicloudassist.editor`, `roles/geminicloudassist.user`, `roles/geminicloudassist.viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/apphub.appManagementViewer`, `roles/cloudhub.operator`, `roles/designcenter.applicationAdmin`, `roles/designcenter.applicationEditor`, `roles/designcenter.applicationViewer`, `roles/iam.securityAuditor`, `roles/iam.supportUser`, `roles/wiz.cloudInventoryViewer` |
 | `apphub.operations.cancel` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/apphub.admin`, `roles/apphub.editor` |
@@ -48,7 +52,7 @@ gcloud iam roles describe roles/apphub.admin
 
 ## Notes
 
-- Roles and permissions of the `apphub` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
+- Roles and permissions of the `apphub` service from the IAM roles and permissions reference (retrieved 2026-12-23); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
 - The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/apphub (CC BY 4.0; https://developers.google.com/site-policies)
 

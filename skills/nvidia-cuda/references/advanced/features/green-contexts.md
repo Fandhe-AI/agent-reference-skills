@@ -49,6 +49,8 @@ cudaExecutionCtxStreamCreate(&strm1, my_green_ctx1, cudaStreamDefault, 0);
 - Work is launched onto a green context the same way as any other context: create a stream bound to it via `cudaExecutionCtxStreamCreate`, then launch kernels on that stream.
 - Green contexts are a spatial-partitioning tool for latency isolation; they do not change a kernel's own parallelism, only which SMs it is allowed to run on.
 - Source: https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/green-contexts.html (CUDA Programming Guide v13.5, retrieved 2026-11-14)
+- The example above follows the CUDA Programming Guide, which declares `cudaDevSmResource result[2]`, while the Runtime API declares the `result` parameter of `cudaDevSmResourceSplit` as `cudaDevResource *`. The two official sources differ; the example is kept as published.
+- Source: https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__EXECUTION__CONTEXT.html (CUDA Runtime API, retrieved 2026-12-24)
 
 ## Related
 

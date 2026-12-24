@@ -230,7 +230,7 @@ remote = true
 
 #### Unsupported remote bindings
 
-These always use local simulations or local values. Wrangler ignores `remote: true` on these bindings and usually warns about an unexpected field; Version Metadata ignores it without a warning, and Queues does not warn either and continues routing to the local queue. See `bindings-per-env.md`.
+Certain bindings are not supported for remote connections (with `remote: true`) during local development. Most of these use local simulations or local values. Wrangler ignores `remote: true` on most of these bindings and usually warns about an unexpected field. Version Metadata ignores it without a warning, and Queues continues routing to the local queue without a warning. See `bindings-per-env.md`.
 
 - **Durable Objects**: always run locally for now (may be supported in the future).
 - **Workflows**: only run locally for now.
@@ -241,6 +241,7 @@ These always use local simulations or local values. Wrangler ignores `remote: tr
 - **Containers**: container instances run locally through your local Docker-compatible engine and do not support remote binding connections.
 - **Queues**: producer bindings send messages to the local queue, even if you set `remote: true`.
 - **Rate Limiting**: local sessions should not share or affect deployed rate limits.
+- **Federated credentials** and **OIDC tokens**: neither binding has a local signer. Wrangler 4.173.1 rejects `remote: true` for both; 4.174.0 added support (see Notes). Remote development (`wrangler dev --remote`) is a separate mode and lacks a deployed Worker identity. Inject a fake binding for offline tests or configure a Preview to test a real trust policy.
 
 For use-cases needing these remotely, open a feature request in the `workers-sdk` repository.
 
@@ -339,6 +340,7 @@ All Worker code is uploaded to a temporary preview environment on Cloudflare, an
 
 ## Notes
 
+- From wrangler 4.174.0, `remote: true` is supported on `federated_credentials` and `oidc_tokens` bindings in local development; the official page text still describes the 4.173.1 behavior. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.174.0
 - Corrected from the official docs: the official `remoteProxySessionDetails` example imports the type-only `MiniflareOptions` alongside `Miniflare` in a JS module; only `Miniflare` is imported here.
 - Browser Run conflict inside the official docs: this page (https://developers.cloudflare.com/workers/local-development/) says "There is no current local simulation for Browser Run" and recommends `remote: true`, while the bindings matrix (https://developers.cloudflare.com/workers/local-development/bindings-per-env/, see [bindings-per-env.md](./bindings-per-env.md)) marks Browser Run with both a local simulation and a remote binding connection. The twins carry no dates, so which is newer cannot be determined. Practical rule: set `remote: true` on the `browser` binding for real headless-browser behavior (works under both readings); without it Wrangler issues a warning.
 - Miniflare is not a hardened sandbox. Do not run untrusted or potentially malicious Worker code directly on your machine; run the whole development process inside a secure sandbox such as a virtual machine. This applies to `wrangler dev`, `vite dev`, `vite preview`, direct Miniflare use, and Miniflare-based testing tools.
@@ -370,7 +372,7 @@ All Worker code is uploaded to a temporary preview environment on Cloudflare, an
 - Remote-binding defaults: Workers AI and Media Transformations use remote resources by default; if you omit `remote`, Wrangler warns, and `remote: true` suppresses the warning. Vectorize and mTLS require `remote: true` to connect (omitting it warns and does not connect). Wrangler rejects `remote: false` for Workers AI, Media Transformations, Vectorize, and mTLS because none have a local simulation (Images does have one). Browser Run, Vectorize, mTLS, and Images: `remote: true` is recommended.
 - Hyperdrive: set `remote: true` to use your deployed Hyperdrive configuration while your Worker runs locally; to connect directly to a database instead, configure `localConnectionString` without `remote: true`.
 - For automated tests that must run completely offline without Cloudflare credentials or remote usage charges, see "Offline and local binding support" in `../vitest-integration/vitest-overview.md`.
-- Source: https://developers.cloudflare.com/workers/local-development/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/local-development/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

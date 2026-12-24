@@ -34,7 +34,7 @@ The `Package.appxmanifest` of a new WinUI project declares the restricted capabi
 - Packaged apps have access to all the WinRT storage APIs available to UWP apps, whether migrating a UWP app or creating a new app.
 - Packaged desktop apps can also use `System.IO`; the `runFullTrust` restricted capability above provides full access to the file system, registry and other restricted capabilities.
 - The official overview also lists topics on best practices for writing to files (`FileIO` / `PathIO`), accessing HomeGroup content (HomeGroup is not supported starting in Windows 10 and is excluded from the new `PickerLocationId`), determining availability of OneDrive files (`StorageFile.IsAvailable`), and libraries (Music, Pictures, Videos). Only the topics covered by pages in this skill are summarized in the table above.
-- Source: https://learn.microsoft.com/en-us/windows/apps/develop/files/ (ms.date 2025-09-10, updated 2026-04-04, retrieved 2026-11-14)
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/files/ (ms.date 2026-11-23, retrieved 2026-12-23)
 
 ## Related
 

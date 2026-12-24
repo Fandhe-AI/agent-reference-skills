@@ -35,7 +35,7 @@ Error domain:
 | Name | Type | Description |
 |------|------|-------------|
 | `MLModelErrorDomain` | `String` (global) | The domain for Core ML errors |
-| `MLModelError.errorDomain` | `static var String` | Error domain accessor on the struct |
+| `MLModelError.errorDomain` | `static var errorDomain: String { get }` | Error domain accessor on the struct |
 | `MLModelError.Code.init(rawValue:)` | `init?(rawValue: Int)` | Creates a code from a raw integer value |
 
 ## Notes
@@ -45,7 +45,7 @@ Error domain:
 - `MLModelError.Code` conforms to `RawRepresentable` (raw type `Int`), `Equatable`, `Hashable`, `BitwiseCopyable`, `Sendable`, `SendableMetatype`
 - In Objective-C the code enum is `MLModelError : NSInteger` with constants named `MLModelErrorFeatureType`, `MLModelErrorParameters`, `MLModelErrorModelCollection`, `MLModelErrorModelDecryptionKeyFetch`, `MLModelErrorModelDecryption`, `MLModelErrorUpdate`, `MLModelErrorCustomLayer`, `MLModelErrorCustomModel`, `MLModelErrorIO`, `MLModelErrorPredictionCancelled`, `MLModelErrorGeneric`; the domain is `extern NSString * const MLModelErrorDomain`
 - Numeric raw values are not stated on the source pages
-- Source: https://developer.apple.com/documentation/coreml/mlmodelerror-swift.struct
+- Source: https://developer.apple.com/documentation/coreml/mlmodelerror-swift.struct (retrieved 2026-12-24)
 
 ## Related
 

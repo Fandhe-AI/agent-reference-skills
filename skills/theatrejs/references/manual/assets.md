@@ -32,13 +32,13 @@ obj.onValuesChange(({ texture }) => {
 
 | Name | Type | Description |
 |------|------|-------------|
-| `assets.baseUrl` | `string` | Base URL where exported assets are hosted (default `'/'`) |
+| `assets.baseUrl` | `string` | Base URL where exported assets are hosted (default `'/'` per the manual; see Notes) |
 
 `types.image(default, opts?)`:
 
 | Name | Type | Description |
 |------|------|-------------|
-| `default` | `string` | Initial asset handle; use `''` for none |
+| `default` | `string \| undefined` | Id of the default asset; use `''` or `undefined` for none |
 | `opts.label` | `string` | UI label shown in Studio |
 
 ## Notes
@@ -46,8 +46,10 @@ obj.onValuesChange(({ texture }) => {
 - Assign files to asset props in Studio; they are initially stored in the browser's IndexedDB
 - When exporting project state, Studio generates a ZIP containing all assets — extract to `baseUrl`
 - Once assets are served from `baseUrl`, Studio removes them from IndexedDB to save space
-- An empty string or `undefined` value means no asset is assigned
+- The prop value you read back is an asset handle, `{ type: 'image', id }`, not a string; pass it to `project.getAssetUrl()`. An `id` that is an empty string or `undefined` means no asset is assigned
 - Custom asset types require forking the Theatre.js repo and adding a new prop editor
+- `assets.baseUrl` default: the Assets manual says `'/'`, while the 0.7.2 core build concatenates `config.assets?.baseUrl` with no fallback of its own. Set it explicitly. Give a value without a trailing slash (e.g. `'/theatrejs-assets'`), because the core build appends `/<assetId>` itself.
+- Source: https://www.theatrejs.com/docs/latest/manual/assets (fetched 2026-12-24), https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts and https://unpkg.com/@theatre/core@0.7.2/dist/index.js
 
 ## Related
 

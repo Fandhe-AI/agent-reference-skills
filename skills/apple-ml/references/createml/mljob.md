@@ -7,7 +7,6 @@ A generic class representing an asynchronous model training session. Provides Co
 ```swift
 let job = try MLImageClassifier.train(
     trainingData: .labeledDirectories(at: url),
-    parameters: .init(),
     sessionParameters: .init()
 )
 
@@ -34,7 +33,7 @@ job.cancel()
 
 | Name | Type | Description |
 |------|------|-------------|
-| `result` | `AnyPublisher<Result, any Error>` | Publishes the trained model on completion |
+| `result` | `AnyPublisher<Result, any Error>` | Publishes the trained model on completion; `Result` is the generic parameter of `MLJob<Result>` (`MLImageClassifier` for `MLImageClassifier.train`) |
 | `progress` | `Progress` | Current training progress (for UI binding) |
 | `checkpoints` | `AnyPublisher<MLCheckpoint, Never>` | Publishes a checkpoint at each checkpoint interval |
 | `phase` | `AnyPublisher<MLPhase, Never>` | Publishes training phase transitions |
@@ -45,7 +44,10 @@ job.cancel()
 
 - macOS 11.0+, iOS 15.0+, iPadOS 15.0+, Mac Catalyst 15.0+, tvOS 16.0+, visionOS 1.0+
 - Conforms to `Cancellable`; calling `cancel()` stops training immediately
-- Use `job.result.async()` (via `async/await` bridge) to await the result in an async context
+- `result` is a Combine publisher (`AnyPublisher<Result, any Error>`); in an async context, iterate `job.result.values`, or subscribe with `sink`
+- `job.result.values` requires macOS 12.0+ / iOS 15.0+ (checked against the Xcode 27.3 SDK); on earlier versions, subscribe with `sink`
+- The examples omit `parameters:` because it has a default value in the SDK declarations (checked against the Xcode 27.3 SDK)
+- Source: https://developer.apple.com/documentation/createml/mljob (retrieved 2026-12-24)
 
 ## Related
 

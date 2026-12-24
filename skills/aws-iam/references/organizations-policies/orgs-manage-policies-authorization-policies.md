@@ -30,16 +30,20 @@ RCPs provide an ability to control which identities can access your resources. F
 
 The following table details general use cases for using an SCP and RCPs
 
-|  | **Impacts** |
-| --- |--- |
-| **Use case** | **Policy type** | **Your identities** | **External identities** | **Your Resources** | **External resources (target of the request)** |
-| --- |--- |--- |--- |--- |--- |
-| Restrict which services or actions your identities can use | SCP | Yes | No | Yes | Yes |
-| Restrict which resources your identities can access | SCP | Yes | No | Yes | Yes |
-| Enforce requirements on how your identities can access resources | SCP | Yes | No | Yes | Yes |
-| Restrict which identities can access your resources | RCP | Yes | Yes | Yes | No |
-| Protect sensitive resources in your organization | RCP | Yes | Yes | Yes | No |
-| Enforce requirements on how your resources can be accessed | RCP | Yes | Yes | Yes | No |
+<table>
+<thead>
+  <tr><th colspan="2"></th><th colspan="4"><b>Impacts</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Use case</b></th><th><b>Policy type</b></th><th><b>Your identities</b></th><th><b>External identities</b></th><th><b>Your Resources</b></th><th><b>External resources (target of the request)</b></th></tr>
+  <tr><td>Restrict which services or actions your identities can use</td><td>SCP</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Restrict which resources your identities can access</td><td>SCP</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Enforce requirements on how your identities can access resources</td><td>SCP</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Restrict which identities can access your resources</td><td>RCP</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Protect sensitive resources in your organization</td><td>RCP</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Enforce requirements on how your resources can be accessed</td><td>RCP</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+</tbody>
+</table>
 
 Snippet taken from https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html
 
@@ -62,8 +66,8 @@ Snippet taken from https://docs.aws.amazon.com/organizations/latest/userguide/or
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_authorization_policies.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_authorization_policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-09-25)
-- Snippet taken from https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html (retrieved 2026-12-02): borrowed because the page introduces SCPs and RCPs, and this snippet is an SCP; the source page has no code.
+- Source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_authorization_policies.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_authorization_policies.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-22)
+- Snippet taken from https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html (retrieved 2026-12-24): borrowed because the page introduces SCPs and RCPs, and this snippet is an SCP; the source page has no code.
 - Safety: the borrowed snippet is an SCP that allows `ec2:*`, `cloudwatch:*` and `organizations:*` on `"Resource": "*"`; it is an intentionally broad illustration that must be adapted and tested before it is attached to an organization, an OU or an account.
 
 ## Related

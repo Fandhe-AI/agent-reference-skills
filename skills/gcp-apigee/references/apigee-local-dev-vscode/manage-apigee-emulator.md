@@ -129,6 +129,8 @@ Emulator versions 1.11.0 and later can reach targets through an HTTP forward pro
 - The source also shows the Console / UI click-paths and screenshots.
 - Distance line: service accounts and keys are covered by `gcp-foundation`; Artifact Registry by `gcp-devops`.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/local-development/vscode/manage-apigee-emulator (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Emulator 2.0.4 (December 8, 2026) upgrades the embedded Apache Cassandra from 4.0.19 to 5.0.7; Cassandra inside the emulator runs on Java 17 instead of Java 8, while the emulator process still runs on Java 21. The container needs at least 3.5 GB of memory (unchanged).
+- Emulator 2.0.3 and earlier cannot read data written by 2.0.4 and fail to start on a volume that 2.0.4 used. To go back, remove the Cassandra data volume (mounted at `/opt/apigee/apigee-cassandra`; this deletes the emulator data) or start the earlier version on a fresh volume. Source: https://docs.cloud.google.com/apigee/docs/release-notes (retrieved 2026-12-23).
 
 ## Related
 

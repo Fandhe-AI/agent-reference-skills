@@ -1,8 +1,8 @@
 ---
 name: typescript
 description: >
-  TypeScript (tsc, 6.0 / 7.0 Go 製ネイティブ版) リファレンス。
-  tsconfig.json compilerOptions, strict, moduleResolution, project references (tsc -b),
+  TypeScript (tsc, 6.0 / 7.0 / 7.1 Go 製ネイティブ版) リファレンス。
+  content mappers, typescript/sync API, tsconfig.json compilerOptions, strict, moduleResolution, project references (tsc -b),
   generics, conditional / mapped / template literal types, utility types, narrowing,
   .d.ts, checkJs, ESM / CJS interop, --checkers / --builders。
 user-invocable: false
@@ -12,10 +12,10 @@ user-invocable: false
 
 ## 対象バージョン
 
-- tsc 本体: TypeScript 7.0.2（npm latest、2026-07-08、Go 製ネイティブ移植）。原本は microsoft/typescript-go のタグ `typescript/v7.0.2` の [README.md](https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/README.md) / [CHANGES.md](https://github.com/microsoft/typescript-go/blob/typescript/v7.0.2/CHANGES.md) と公式ブログ [Announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
-- 言語・handbook・TSConfig リファレンス: TypeScript 6.0 記述（サイトは typescript@6.0.2 でビルド）。microsoft/TypeScript-Website の commit [`04569788cf46f97e2f16356639bc9635c88c0a61`](https://github.com/microsoft/TypeScript-Website/tree/04569788cf46f97e2f16356639bc9635c88c0a61)（v2 ブランチ、docs 用タグ無しのため SHA pin、取得日 2026-10-16）
-- 型・エラーの挙動は 6.0 = 7.0（typescript-go README）
-- 7.1（next、新 API）は未収録
+- tsc 本体: TypeScript 7.1.2（npm latest、Go 製ネイティブ版）。原本は microsoft/TypeScript のタグ `v7.1.2` の [README.md](https://github.com/microsoft/TypeScript/blob/v7.1.2/README.md) / [tsc/CHANGES.md](https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/CHANGES.md) と公式ブログ [Announcing TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/)（取得日 2026-12-23）
+- 公式ドキュメント（`versions` 以外）: microsoft/TypeScript-Website の commit [`0f42ac73308b35e5d595f1a6d8c593e59be05054`](https://github.com/microsoft/TypeScript-Website/tree/0f42ac73308b35e5d595f1a6d8c593e59be05054)（取得日 2026-12-23 / 2026-12-24。ページに取得日の記載が無いものは、旧 pin の commit `0456978`（2026-10-16 取得）との差分に、反映の必要な変更が無いことを確認したページ）
+- `tsconfig` の既定値・許可値: 公式の [TSConfig Reference](https://www.typescriptlang.org/tsconfig/)（TypeScript 7.1 時点の表示。取得日 2026-12-24）。`watchOptions` は 7.0 で削除されたため 6.0 時点の記述
+- 7.0 の型・エラーの挙動は、おおむね 6.0 と同じ（typescript-go `typescript/v7.0.2` の README）。ただし意図的な差がある: テンプレートリテラル型の推論、JS / JSDoc の型検査、`"strict": false` での引数の省略、競合する宣言のエラー報告など。一覧は [references/versions/typescript-7-0.md](references/versions/typescript-7-0.md) と上記の `tsc/CHANGES.md`。7.1 の差は [references/versions/typescript-7-1.md](references/versions/typescript-7-1.md)
 
 ## ディレクトリ構成
 
@@ -112,6 +112,10 @@ skills/typescript/
       completeness.md
       watch-options.md
       type-acquisition.md
+    content-mappers/
+      README.md
+      introduction.md
+      implementation.md
     project-config/
       README.md
       tsconfig-json.md
@@ -135,6 +139,8 @@ skills/typescript/
       typescript-6-0.md
       typescript-6-0-deprecations.md
       typescript-7-0.md
+      typescript-7-1.md
+      typescript-7-1-api.md
   samples/
     README.md
     babel-with-typescript.md
@@ -174,6 +180,7 @@ skills/typescript/
 | JS ファイルの型検査・JSDoc 注釈・.d.ts 生成をしたい | javascript | [references/javascript/README.md](references/javascript/README.md) |
 | compilerOptions（strict・target・outDir・paths 等）を引きたい | tsconfig | [references/tsconfig/README.md](references/tsconfig/README.md) |
 | tsconfig.json の構成・project references・watch・ビルドツール連携を設定したい | project-config | [references/project-config/README.md](references/project-config/README.md) |
-| 各バージョンの新機能・6.0 の非推奨・7.0 ネイティブ版の変更点を知りたい | versions | [references/versions/README.md](references/versions/README.md) |
-| 典型的な使い方・JS からの移行・6.0 と 7.0 の併用を知りたい | samples | [samples/README.md](samples/README.md) |
+| 各バージョンの新機能・6.0 の非推奨・7.0 ネイティブ版と 7.1（新 API）の変更点を知りたい | versions | [references/versions/README.md](references/versions/README.md) |
+| `.vue` 等を型検査する content mappers の設定・実装 | content-mappers | [references/content-mappers/README.md](references/content-mappers/README.md) |
+| 典型的な使い方・JS からの移行・6.0 と TypeScript 7 の併用を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・tsc CLI・tsc -b・並列化フラグ・nightly を知りたい | scripts | [scripts/README.md](scripts/README.md) |

@@ -53,9 +53,10 @@ DatePickerDialog(
 
 ## Notes
 
-- Stable in Material3 1.4.0 (no `@ExperimentalMaterial3Api` opt-in required; the guide snippets' `@OptIn` is not needed for these APIs). Declared as `expect fun` (platform-specific `actual` implementations).
+- Not experimental in material3 1.5.0: no `@ExperimentalMaterial3Api` opt-in is required. Declared as `expect fun` (platform-specific `actual` implementations).
 - The caller must supply and wire up `confirmButton`/`dismissButton` events; the dialog itself does not read/commit the picker state.
 - Package: `androidx.compose.material3`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (DatePickerDialog.kt, DatePickerDialog.android.kt, retrieved 2026-12-24)
 
 ## Related
 

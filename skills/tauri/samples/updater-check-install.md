@@ -123,3 +123,4 @@ let update = app
 - `relaunch()` comes from the process plugin (`@tauri-apps/plugin-process`), which must be installed separately.
 - `UpdaterBuilder::header` returns `Result<Self>`, so a `?` is added after `.header(...)` (missing in the official snippet).
 - The official page also shows a command-with-channel variant (`fetch_update` / `install_update`) that reports download progress to the frontend; not reproduced here.
+- The `timeout` passed to `check` / `updater_builder` applies to the update check only; the download has no timeout unless one is passed to `download` / `downloadAndInstall` (Rust: the `timeout` field of the `Update`).

@@ -8,7 +8,7 @@ Backups save a copy of a table's schema and data on one cluster, to be restored 
 
 ## Signature / Usage
 
-The backups overview has no code block. Step-by-step backup, copy and restore procedures are in "Manage backups", which is not part of this page; the commands below come from the gcloud reference and the access control page.
+The backups overview has no code block. Step-by-step backup, copy and restore procedures are in "Manage backups", which is not part of this page; the commands below come from the gcloud reference and the access control page, except the restore with deletion protection, which comes from "Manage backups".
 
 ### Create a standard or hot backup
 
@@ -37,6 +37,21 @@ gcloud bigtable instances tables restore \
     --source-instance=instance1 --source-cluster=cluster1 \
     --source=backup1 --destination-instance=instance1 \
     --destination=table2
+```
+
+### Restore with deletion protection and automated backup
+
+A restored table doesn't inherit deletion protection or the automated backup policy from the source table. Set them during the restore (for example, deletion protection and a 15-day automated backup retention period) or enable them afterwards:
+
+```bash
+gcloud bigtable instances tables restore \
+    --source=projects/PROJECT_ID_SOURCE/instances/INSTANCE_ID_SOURCE/clusters/CLUSTER_ID/backups/BACKUP_ID \
+    --async \
+    --destination=TABLE_ID_NEW \
+    --destination-instance=INSTANCE_ID_DESTINATION \
+    --project=PROJECT_ID_DESTINATION \
+    --deletion-protection \
+    --automated-backup-retention-period=15d
 ```
 
 ### List backups in an instance
@@ -74,6 +89,17 @@ The destination project, instance and cluster must already exist.
 | Backup frequency per table | Not more than once every five minutes |
 | Backup creation time | Usually under a minute, up to one hour |
 
+### Restore flags for protection and automated backup
+
+| Flag | Description |
+|---|---|
+| `--deletion-protection` | Enables deletion protection on the restored table; disabled if omitted |
+| `--enable-automated-backup` | Default automated backup policy (retention 7d, frequency 1d, all clusters). Don't combine with the two flags below |
+| `--automated-backup-retention-period` | Automated backup with a custom retention period from 3d to 90 days |
+| `--automated-backup-locations` | Enterprise Plus: comma-separated cluster locations (zones); retention defaults to 7d if not specified |
+
+The Google Cloud console can't configure deletion protection or an automated backup policy on restore (or restore to a different project); use the gcloud CLI or the `RestoreTable` API. If custom organization policies require new tables to have deletion protection or automated backup, you must configure them during the restore.
+
 ### Required IAM permissions
 
 | Action | Permission |
@@ -98,6 +124,7 @@ The destination project, instance and cluster must already exist.
 ## Notes
 
 - Deleting a cluster that holds backups, a cluster listed in a table's automated backup policy, or an instance with backups in any cluster is blocked. Deleting backups is destructive; try deletions on a disposable resource first.
+- A restored table has no deletion protection unless you set `--deletion-protection` or enable it afterwards.
 - Backups are incremental (share physical storage with the table and other backups), not charged for create/copy/restore operations; standard network costs apply. Hot backups are charged the hot backup storage rate for the whole logical table copy; copying across regions incurs network charges.
 - Writes shortly before or during a backup, or not yet replicated to the backup's cluster, might not be included; use a consistency token on writes if that is unacceptable.
 - Restore: a new table does not inherit garbage collection policies; configure them before writing new data. Wait at least an hour after creation before restoring from a standard backup (use a hot backup for faster restore). Wait for one restore to complete before starting another for the same source table in the same zone. SSD tables may show higher read latency while being optimized.
@@ -105,8 +132,11 @@ The destination project, instance and cluster must already exist.
 - Wide-column NoSQL database; not a relational database.
 - The source also shows disaster recovery scenario tables and cost discussion beyond what is summarized here.
 - Source: https://docs.cloud.google.com/bigtable/docs/backups (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/bigtable/docs/managing-backups (retrieved 2026-12-24; restore section and snippet; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/bigtable/docs/custom-constraints (retrieved 2026-12-24; restore limitations; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/backups/create (standard and hot backup examples).
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/instances/tables/restore
+- Snippet taken from https://docs.cloud.google.com/bigtable/docs/managing-backups (restore with deletion protection and automated backup).
 - Corrected from the official docs: the access control page lists backups with `gcloud bigtable backups list --instances=INSTANCE_ID`; the flag is `--instance` (https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/backups/list).
 - Snippet taken from https://docs.cloud.google.com/bigtable/docs/access-control (`backups list`, backup-level IAM section).
 - Source: https://docs.cloud.google.com/bigtable/docs/access-control (snippet only; retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)

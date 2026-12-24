@@ -16,7 +16,10 @@ Cloudflare 開発者プラットフォームの AI 4 製品 — Workers AI（サ
 
 ## 対象バージョン
 
-- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `e254aca919db605088bd70e31ec03d57115a13cc` と取得日 2026-12-10 で pin（旧 pin: `34d908a` / 2026-11-14、`d0995b9` / 2026-11-03）。更新した頁の Notes に `e254aca` を記載し、未更新の頁は旧 pin のまま
+- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `41582ade5cbd2a4a21cfc90484f43de291fb7eae` と取得日 2026-12-23 で pin（旧 pin: `e254aca` / 2026-12-10、`34d908a` / 2026-11-14、`d0995b9` / 2026-11-03）。更新した頁の Notes には `41582ade` または取得日 2026-12-23 を記載（退役注記・モデル ID 置換などの小さな更新は取得日のみの場合あり。2 つの廃止告知（2026-05-08 / 2026-11-05）は 2026-12-24 に再取得し、その際に加えた注記の取得日は 2026-12-24、それ以前からある注記は 2026-12-23。README 索引は記載なし）。未更新の頁は旧 pin のまま
+- 退役モデル: 2026-11-20 に退役した 24 モデルは、公式モデルページが無いためモデル一覧の表から除き、Notes に過去形で ID を残す。公式が今も掲載する表（料金、AI Search の対応モデル）と、入出力形の違う画像系の公式例は残して注記する。入出力形が同じ chat 例は `@cf/zai-org/glm-5.3` に置換し Adapted 行を付ける
+- 一覧に無い古いモデル ID: スキル内の `@cf/` / `@hf/` ID は `41582ade` のモデル一覧（55 件）と全件照合済み。公式例が今も使う古い ID（2026-05-30 に廃止された `@cf/meta/llama-3.1-8b-instruct` など）は、コードを公式のまま残し、直前の行と Notes に廃止の事実と一覧にある後継を記す。実行前に必ず後継へ置き換える
+- 未追従: 旧 pin のままの頁、npm の下記 2 パッケージの版
 - 参考: npm `workers-ai-provider` 4.0.1（docs では `createAI` への移行を推奨と注記）/ `ai-gateway-provider` 4.0.2
 
 ## 他スキルとの使い分け
@@ -257,11 +260,11 @@ skills/cloudflare-ai/
 | JSON mode・function calling・streaming・batch API を使いたい | workers-ai | [references/workers-ai/README.md](references/workers-ai/README.md) |
 | LoRA ファインチューン・toMarkdown による Markdown 変換を扱いたい | workers-ai | [references/workers-ai/README.md](references/workers-ai/README.md) |
 | Workers AI の料金・制限・エラーコードを確認したい | workers-ai | [references/workers-ai/README.md](references/workers-ai/README.md) |
-| text generation のパラメーターやモデル選定基準を知りたい | workers-ai-models | [references/workers-ai-models/README.md](references/workers-ai-models/README.md) |
+| text generation のパラメーターやモデル選定基準、decision models（Clef / Clef 2 / Clairic）を知りたい | workers-ai-models | [references/workers-ai-models/README.md](references/workers-ai-models/README.md) |
 | embeddings・text-to-image・ASR・TTS・翻訳・分類モデルの入出力を調べたい | workers-ai-models | [references/workers-ai-models/README.md](references/workers-ai-models/README.md) |
 | AI Gateway を作成して最初のリクエストを中継したい | ai-gateway | [references/ai-gateway/README.md](references/ai-gateway/README.md) |
 | caching・prompt caching・rate limiting・policies（spend limits は非推奨）・multi-provider routing・fallbacks・dynamic routing・model aliases（`custom/<alias>`）を設定したい | ai-gateway | [references/ai-gateway/README.md](references/ai-gateway/README.md) |
-| BYOK・認証・カスタムプロバイダー・カスタムドメインを設定したい | ai-gateway | [references/ai-gateway/README.md](references/ai-gateway/README.md) |
+| BYOK・認証（gateway 単位トークン）・カスタムプロバイダー・カスタムドメインを設定したい | ai-gateway | [references/ai-gateway/README.md](references/ai-gateway/README.md) |
 | logs・analytics・costs・Logpush・OpenTelemetry で観測したい | ai-gateway | [references/ai-gateway/README.md](references/ai-gateway/README.md) |
 | 各プロバイダー（OpenAI 互換 / Anthropic / Bedrock / Vertex / Gemini ほか）への接続方法を知りたい | ai-gateway | [references/ai-gateway/README.md](references/ai-gateway/README.md) |
 | Vectorize インデックスを作成して vector を insert / upsert したい | vectorize | [references/vectorize/README.md](references/vectorize/README.md) |

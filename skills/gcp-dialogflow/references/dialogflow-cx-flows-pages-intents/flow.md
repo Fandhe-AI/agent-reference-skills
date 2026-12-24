@@ -74,8 +74,10 @@ Importing a flow also imports its referenced global resources (intents, entities
 
 - The Default Start Flow cannot be deleted.
 - Deleting a flow is destructive; try it in a disposable project first. Replacing existing resources on import overwrites the target agent's resources.
+- Import validation (release notes, December 7, 2026): `Flows.ImportFlow` runs the same full webhook validation as `Webhooks.CreateWebhook` / `UpdateWebhook` on every webhook written by `IMPORT_STRATEGY_CREATE_NEW`, `IMPORT_STRATEGY_THROW_ERROR`, `IMPORT_STRATEGY_REPLACE` and non-conflicting `IMPORT_STRATEGY_KEEP`. The import fails if a written webhook uses a non-HTTPS webhook or OAuth `token_endpoint` URL, a malformed Secret Manager secret version path, a cross-region Service Directory configuration, or a configuration exceeding agent system limits. Conflicting webhooks skipped under `IMPORT_STRATEGY_KEEP` are not re-validated.
 - The source also shows Console steps for each task and a table of client library links (C++, C#, Go, Java, Node.js, Python; PHP and Ruby are "Not available"; v3beta1 clients exist only for Java, Node.js and Python).
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/flow (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dialogflow/docs/release-notes (release notes, December 7, 2026; retrieved 2026-12-24)
 
 ## Related
 

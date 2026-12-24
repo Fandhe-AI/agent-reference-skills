@@ -39,7 +39,6 @@ Snippet taken from https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/acc
 | `route53:CreateHealthCheck` | Grants permission to create a new health check, which monitors the health and performance of your web applications, web servers, and other resources | Write | not listed | not listed |
 | `route53:CreateHealthCheckSource` | Grants permission to create a health check source, which Route 53 uses to run health checks against private endpoints in a VPC | Write | healthchecksource\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `route53:CreateHostedZone` | Grants permission to create a public hosted zone, which you use to specify how the Domain Name System (DNS) routes traffic on the Internet for a domain, such as example.com, and its subdomains | Write | not listed | `route53:VPCs` |
-| `route53:CreateIpGuardrailPolicy` | Grants permission to create an IP guardrail policy | Write | not listed | not listed |
 | `route53:CreateKeySigningKey` | Grants permission to create a new key-signing key associated with a hosted zone | Write | hostedzone\* | not listed |
 | `route53:CreateQueryLoggingConfig` | Grants permission to create a configuration for DNS query logging | Write | hostedzone\* | not listed |
 | `route53:CreateResourceRecordSetProtections` | Grants permission to create protections that block changes to specified records in a hosted zone | Write | hostedzone\* | not listed |
@@ -53,7 +52,6 @@ Snippet taken from https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/acc
 | `route53:DeleteHealthCheck` | Grants permission to delete a health check | Write | healthcheck\* | not listed |
 | `route53:DeleteHealthCheckSource` | Grants permission to delete a health check source | Write | healthchecksource\* | `aws:ResourceTag/${TagKey}` |
 | `route53:DeleteHostedZone` | Grants permission to delete a hosted zone | Write | hostedzone\* | not listed |
-| `route53:DeleteIpGuardrailPolicy` | Grants permission to delete an IP guardrail policy | Write | not listed | not listed |
 | `route53:DeleteKeySigningKey` | Grants permission to delete a key-signing key | Write | hostedzone\* | not listed |
 | `route53:DeleteQueryLoggingConfig` | Grants permission to delete a configuration for DNS query logging | Write | queryloggingconfig\* | not listed |
 | `route53:DeleteResourceRecordSetProtections` | Grants permission to delete protections from specified records in a hosted zone | Write | hostedzone\* | not listed |
@@ -78,7 +76,6 @@ Snippet taken from https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/acc
 | `route53:GetHostedZoneChangeBatch` | Grants permission to get the records that a specified change batch created, updated, or deleted in a hosted zone, and to list the changes to a specified record in a hosted zone's change history | List | hostedzone\* | not listed |
 | `route53:GetHostedZoneCount` | Grants permission to get the number of hosted zones that are associated with the current AWS account | List | not listed | not listed |
 | `route53:GetHostedZoneLimit` | Grants permission to get the specified limit for a specified hosted zone | Read | hostedzone\* | not listed |
-| `route53:GetIpGuardrailPolicy` | Grants permission to get information about an IP guardrail policy | Read | not listed | not listed |
 | `route53:GetQueryLoggingConfig` | Grants permission to get information about a specified configuration for DNS query logging | Read | queryloggingconfig\* | not listed |
 | `route53:GetReusableDelegationSet` | Grants permission to get information about a specified reusable delegation set, including the four name servers that are assigned to the delegation set | List | delegationset\* | not listed |
 | `route53:GetReusableDelegationSetLimit` | Grants permission to get the maximum number of hosted zones that you can associate with the specified reusable delegation set | Read | delegationset\* | not listed |
@@ -96,7 +93,6 @@ Snippet taken from https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/acc
 | `route53:ListHostedZones` | Grants permission to get a list of the public and private hosted zones that are associated with the current AWS account | List | not listed | not listed |
 | `route53:ListHostedZonesByName` | Grants permission to get a list of your hosted zones in lexicographic order. Hosted zones are sorted by name with the labels reversed, for example, com.example.www | List | not listed | not listed |
 | `route53:ListHostedZonesByVPC` | Grants permission to get a list of all the private hosted zones that a specified VPC is associated with | List | not listed | `route53:VPCs` |
-| `route53:ListIpGuardrailPolicies` | Grants permission to list the IP guardrail policies in an organization | List | not listed | not listed |
 | `route53:ListQueryLoggingConfigs` | Grants permission to list the configurations for DNS query logging that are associated with the current AWS account or the configuration that is associated with a specified hosted zone | List | hostedzone | not listed |
 | `route53:ListResourceRecordSetProtections` | Grants permission to list the record protections in a specified hosted zone | List | hostedzone\* | not listed |
 | `route53:ListResourceRecordSets` | Grants permission to list the records in a specified hosted zone | List | hostedzone\* | not listed |
@@ -114,9 +110,13 @@ Snippet taken from https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/acc
 | `route53:UpdateHostedZoneComment` | Grants permission to update the comment for a specified hosted zone | Write | hostedzone\* | not listed |
 | `route53:UpdateHostedZoneFeatures` | Grants permission to update features for a specified hosted zone | Write | hostedzone\* | not listed |
 | `route53:UpdateHostedZoneTier` | Grants permission to update the tier for a specified hosted zone | Write | hostedzone\* | not listed |
-| `route53:UpdateIpGuardrailPolicy` | Grants permission to update the rules of an IP guardrail policy | Write | not listed | not listed |
 | `route53:UpdateTrafficPolicyComment` | Grants permission to update the comment for a specified traffic policy version | Write | trafficpolicy\* | not listed |
 | `route53:UpdateTrafficPolicyInstance` | Grants permission to update the records in a specified hosted zone that were created based on the settings in a specified traffic policy version | Write | trafficpolicyinstance\* | not listed |
+| `route53:CreateIpGuardrailPolicy` | Grants permission to create an IP guardrail policy | Write | not listed | not listed |
+| `route53:DeleteIpGuardrailPolicy` | Grants permission to delete an IP guardrail policy | Write | not listed | not listed |
+| `route53:GetIpGuardrailPolicy` | Grants permission to get information about an IP guardrail policy | Read | not listed | not listed |
+| `route53:ListIpGuardrailPolicies` | Grants permission to list the IP guardrail policies in an organization | List | not listed | not listed |
+| `route53:UpdateIpGuardrailPolicy` | Grants permission to update the rules of an IP guardrail policy | Write | not listed | not listed |
 
 ### Resource types
 
@@ -131,7 +131,6 @@ Snippet taken from https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/acc
 | `queryloggingconfig` | `arn:${Partition}:route53:::queryloggingconfig/${Id}` | not listed |
 | `trafficpolicy` | `arn:${Partition}:route53:::trafficpolicy/${Id}` | not listed |
 | `trafficpolicyinstance` | `arn:${Partition}:route53:::trafficpolicyinstance/${Id}` | not listed |
-| `vpc` | `arn:${Partition}:ec2:${Region}:${Account}:vpc/${VpcId}` | not listed |
 
 ### Condition keys
 
@@ -235,7 +234,7 @@ Snippet taken from https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/acc
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/access-control-managing-permissions.html (retrieved 2026-12-15 as the Markdown twin https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/access-control-managing-permissions.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 

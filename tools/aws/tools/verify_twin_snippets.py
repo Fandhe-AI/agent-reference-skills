@@ -40,6 +40,17 @@ def brace_line(n):
             'policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.')
 
 
+# 2026-12-24: twin が各行の先頭に行番号（" 1. "）を付ける例は、行番号だけを除いて写し、前置きと Adapted 行に書く。正規表現と文は
+# ここに別に書く。全行の番号が 1 からの連番で、Adapted 行の行数と本文が一致することを求める
+NUMBERED = re.compile(r', retrieved \d{4}-\d\d-\d\d, verbatim except for the line numbers removed as noted below: ')
+LINENO = re.compile(r'^\s?(\d+)\.\s', re.M)
+
+
+def number_line(n):
+    return (f'Adapted (not in the official docs): the Markdown twin numbers the {n} lines of this policy; only the line '
+            'numbers are removed.')
+
+
 n = bad = 0
 pages = set()
 for p in sorted(glob.glob(os.path.join(root, '**', 'references', 'iam-actions', '*.md'), recursive=True)):
@@ -55,8 +66,10 @@ for p in sorted(glob.glob(os.path.join(root, '**', 'references', 'iam-actions', 
             bad += 1; print('NG page and twin URLs differ', p, i + 1); continue
         linked = bool(LINKED.search(l))
         braced = bool(BRACED.search(l))
-        k = i + 4 if (linked or braced) else i + 2   # fence の開始行
-        if k >= len(L) or L[i + 1] != '' or not L[k].startswith('```') or ((linked or braced) and L[i + 3] != ''):
+        numbered = bool(NUMBERED.search(l))
+        adapted = linked or braced or numbered
+        k = i + 4 if adapted else i + 2   # fence の開始行
+        if k >= len(L) or L[i + 1] != '' or not L[k].startswith('```') or (adapted and L[i + 3] != ''):
             bad += 1; print('NG fence not after preface', p, i + 1); continue
         j = k + 1
         while j < len(L) and L[j] != '```':
@@ -84,6 +97,12 @@ for p in sorted(glob.glob(os.path.join(root, '**', 'references', 'iam-actions', 
                 bad += 1; print('NG brace-removal Adapted line missing or not matching the twin', p, i + 1); continue
             if BRACE.sub(r'\1', TWIN_WS.sub(r'\1', src)).encode() != body.encode():
                 bad += 1; print('NG body differs from twin lines with the placeholder braces removed', p, i + 1); continue
+        elif numbered:
+            nos = [int(x) for x in LINENO.findall(src)]
+            if nos != list(range(1, src.count('\n') + 2)) or L[i + 2] != number_line(len(nos)):
+                bad += 1; print('NG line-number Adapted line missing or not matching the twin', p, i + 1); continue
+            if TWIN_WS.sub(r'\1', LINENO.sub('', src)).encode() != body.encode():
+                bad += 1; print('NG body differs from twin lines with the line numbers removed', p, i + 1); continue
         elif src.encode() != body.encode() and TWIN_WS.sub(r'\1', src).encode() != body.encode():
             bad += 1; print('NG body differs from twin lines', p, i + 1); continue
         if dump:

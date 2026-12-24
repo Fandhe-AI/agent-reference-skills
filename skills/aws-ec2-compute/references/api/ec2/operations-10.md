@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 10/19)
@@ -33,7 +33,7 @@ Response (`DescribeRegionsResult`):
 |---|---|---|---|
 | `Regions` | list<[Region](shapes-9.md#region)> |  | Information about the Regions. |
 
-Example from the model (`smithy.api#examples` of `DescribeRegions`, lines 52265-52316 of the model file, verbatim): To describe your regions
+Example from the model (`smithy.api#examples` of `DescribeRegions`, lines 52430-52481 of the model file, verbatim): To describe your regions
 
 ```json
           {
@@ -327,7 +327,7 @@ Response (`DescribeRouteTablesResult`):
 | `RouteTables` | list<[RouteTable](shapes-11.md#routetable)> |  | Information about the route tables. |
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeRouteTables`, lines 53101-53133 of the model file, verbatim): To describe a route table
+Example from the model (`smithy.api#examples` of `DescribeRouteTables`, lines 53266-53298 of the model file, verbatim): To describe a route table
 
 ```json
           {
@@ -447,7 +447,7 @@ Response (`DescribeSecondaryInterfacesResult`):
 | `SecondaryInterfaces` | list<[SecondaryInterface](shapes-11.md#secondaryinterface)> |  | Information about the secondary interfaces. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeSecondaryInterfaces`, lines 53434-53476 of the model file, verbatim): To describe all secondary interfaces
+Example from the model (`smithy.api#examples` of `DescribeSecondaryInterfaces`, lines 53599-53641 of the model file, verbatim): To describe all secondary interfaces
 
 ```json
           {
@@ -521,7 +521,7 @@ Response (`DescribeSecondaryNetworkAclAssociationsResult`):
 | `SecondaryNetworkAclAssociations` | list<[SecondaryNetworkAclAssociation](shapes-11.md#secondarynetworkaclassociation)> |  | Information about the secondary network ACL associations. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeSecondaryNetworkAclAssociations`, lines 53625-53670 of the model file, verbatim): To describe specified secondary network ACL associations
+Example from the model (`smithy.api#examples` of `DescribeSecondaryNetworkAclAssociations`, lines 53790-53835 of the model file, verbatim): To describe specified secondary network ACL associations
 
 ```json
           {
@@ -597,7 +597,7 @@ Response (`DescribeSecondaryNetworkAclEntriesResult`):
 | `SecondaryNetworkAclEntries` | list<[SecondaryNetworkAclEntry](shapes-10.md#secondarynetworkaclentry)> |  | Information about the secondary network ACL entries. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeSecondaryNetworkAclEntries`, lines 53825-53868 of the model file, verbatim): To describe the entries in a secondary network ACL
+Example from the model (`smithy.api#examples` of `DescribeSecondaryNetworkAclEntries`, lines 53990-54033 of the model file, verbatim): To describe the entries in a secondary network ACL
 
 ```json
           {
@@ -672,7 +672,7 @@ Response (`DescribeSecondaryNetworkAclsResult`):
 | `SecondaryNetworkAcls` | list<[SecondaryNetworkAcl](shapes-11.md#secondarynetworkacl)> |  | Information about the secondary network ACLs. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeSecondaryNetworkAcls`, lines 53955-54000 of the model file, verbatim): To describe specified secondary network ACLs
+Example from the model (`smithy.api#examples` of `DescribeSecondaryNetworkAcls`, lines 54120-54165 of the model file, verbatim): To describe specified secondary network ACLs
 
 ```json
           {
@@ -749,7 +749,7 @@ Response (`DescribeSecondaryNetworksResult`):
 | `SecondaryNetworks` | list<[SecondaryNetwork](shapes-11.md#secondarynetwork)> |  | Information about the secondary networks. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeSecondaryNetworks`, lines 54155-54208 of the model file, verbatim): To describe specified secondary networks
+Example from the model (`smithy.api#examples` of `DescribeSecondaryNetworks`, lines 54320-54373 of the model file, verbatim): To describe specified secondary networks
 
 ```json
           {
@@ -834,7 +834,7 @@ Response (`DescribeSecondarySubnetsResult`):
 | `SecondarySubnets` | list<[SecondarySubnet](shapes-11.md#secondarysubnet)> |  | Information about the secondary subnets. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeSecondarySubnets`, lines 54409-54468 of the model file, verbatim): To describe specified secondary subnets
+Example from the model (`smithy.api#examples` of `DescribeSecondarySubnets`, lines 54574-54633 of the model file, verbatim): To describe specified secondary subnets
 
 ```json
           {
@@ -920,7 +920,7 @@ Response (`DescribeSecurityGroupReferencesResult`):
 |---|---|---|---|
 | `SecurityGroupReferenceSet` | list<[SecurityGroupReference](shapes-10.md#securitygroupreference)> |  | Information about the VPCs with the referencing security groups. |
 
-Example from the model (`smithy.api#examples` of `DescribeSecurityGroupReferences`, lines 54633-54650 of the model file, verbatim): To describe security group references
+Example from the model (`smithy.api#examples` of `DescribeSecurityGroupReferences`, lines 54798-54815 of the model file, verbatim): To describe security group references
 
 ```json
           {
@@ -1021,7 +1021,7 @@ Response (`DescribeSecurityGroupsResult`):
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 | `SecurityGroups` | list<[SecurityGroup](shapes-13.md#securitygroup)> |  | Information about the security groups. |
 
-Example from the model (`smithy.api#examples` of `DescribeSecurityGroups`, lines 54960-54969 of the model file, verbatim): To describe a security group
+Example from the model (`smithy.api#examples` of `DescribeSecurityGroups`, lines 55125-55134 of the model file, verbatim): To describe a security group
 
 ```json
           {
@@ -1036,7 +1036,7 @@ Example from the model (`smithy.api#examples` of `DescribeSecurityGroups`, lines
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeSecurityGroups`, lines 54970-54984 of the model file, verbatim): To describe a tagged security group
+Example from the model (`smithy.api#examples` of `DescribeSecurityGroups`, lines 55135-55149 of the model file, verbatim): To describe a tagged security group
 
 ```json
           {
@@ -1105,7 +1105,7 @@ Response (`DescribeSnapshotAttributeResult`):
 | `SnapshotId` | string |  | The ID of the EBS snapshot. |
 | `CreateVolumePermissions` | list<[CreateVolumePermission](shapes-8.md#createvolumepermission)> |  | The users and groups that have the permissions for creating volumes from the snapshot. |
 
-Example from the model (`smithy.api#examples` of `DescribeSnapshotAttribute`, lines 55189-55200 of the model file, verbatim): To describe snapshot attributes
+Example from the model (`smithy.api#examples` of `DescribeSnapshotAttribute`, lines 55354-55365 of the model file, verbatim): To describe snapshot attributes
 
 ```json
           {
@@ -1175,7 +1175,7 @@ Response (`DescribeSnapshotsResult`):
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 | `Snapshots` | list<[Snapshot](shapes-12.md#snapshot)> |  | Information about the snapshots. |
 
-Example from the model (`smithy.api#examples` of `DescribeSnapshots`, lines 55357-55380 of the model file, verbatim): To describe a snapshot
+Example from the model (`smithy.api#examples` of `DescribeSnapshots`, lines 55522-55545 of the model file, verbatim): To describe a snapshot
 
 ```json
           {
@@ -1204,7 +1204,7 @@ Example from the model (`smithy.api#examples` of `DescribeSnapshots`, lines 5535
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeSnapshots`, lines 55381-55412 of the model file, verbatim): To describe snapshots using filters
+Example from the model (`smithy.api#examples` of `DescribeSnapshots`, lines 55546-55577 of the model file, verbatim): To describe snapshots using filters
 
 ```json
           {
@@ -1261,7 +1261,7 @@ Response (`DescribeSpotDatafeedSubscriptionResult`):
 |---|---|---|---|
 | `SpotDatafeedSubscription` | [SpotDatafeedSubscription](shapes-10.md#spotdatafeedsubscription) |  | The Spot Instance data feed subscription. |
 
-Example from the model (`smithy.api#examples` of `DescribeSpotDatafeedSubscription`, lines 55540-55551 of the model file, verbatim): To describe the datafeed for your AWS account
+Example from the model (`smithy.api#examples` of `DescribeSpotDatafeedSubscription`, lines 55705-55716 of the model file, verbatim): To describe the datafeed for your AWS account
 
 ```json
           {
@@ -1303,7 +1303,7 @@ Response (`DescribeSpotFleetInstancesResponse`):
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 | `SpotFleetRequestId` | string |  | The ID of the Spot Fleet request. |
 
-Example from the model (`smithy.api#examples` of `DescribeSpotFleetInstances`, lines 55600-55616 of the model file, verbatim): To describe the Spot Instances associated with a Spot fleet
+Example from the model (`smithy.api#examples` of `DescribeSpotFleetInstances`, lines 55765-55781 of the model file, verbatim): To describe the Spot Instances associated with a Spot fleet
 
 ```json
           {
@@ -1354,7 +1354,7 @@ Response (`DescribeSpotFleetRequestHistoryResponse`):
 | `SpotFleetRequestId` | string |  | The ID of the Spot Fleet request. |
 | `StartTime` | timestamp |  | The starting date and time for the events, in UTC format (for example, YYYY-MM-DDTHH:MM:SSZ). |
 
-Example from the model (`smithy.api#examples` of `DescribeSpotFleetRequestHistory`, lines 55716-55760 of the model file, verbatim): To describe Spot fleet history
+Example from the model (`smithy.api#examples` of `DescribeSpotFleetRequestHistory`, lines 55881-55925 of the model file, verbatim): To describe Spot fleet history
 
 ```json
           {
@@ -1406,12 +1406,12 @@ Example from the model (`smithy.api#examples` of `DescribeSpotFleetRequestHistor
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 5 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 2 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

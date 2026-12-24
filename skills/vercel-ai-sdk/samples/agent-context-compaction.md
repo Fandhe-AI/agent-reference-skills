@@ -84,3 +84,7 @@ prepareStep: ({ initialMessages, responseMessages, stepNumber }) => {
 - The official page's example is `responseMessages.slice(-10)` only, which can split a tool-call from its tool-result and leave a history starting with a `tool` message (providers may reject it); the leading orphaned `tool` messages are dropped here. Trimming per step is safer.
 - The same `prepareStep` works with `generateText` and `streamText`. Compare `track-agent-token-usage.md` for feeding usage into the trigger.
 - `ToolLoopAgent` is the AI SDK abstraction, separate from openai-agents / anthropic-agent-sdk runtimes.
+
+## Related
+
+- [Compact Agent Context with Summaries](./agent-context-compaction-with-summaries.md)

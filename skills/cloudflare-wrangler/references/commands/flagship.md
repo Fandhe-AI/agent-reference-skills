@@ -147,9 +147,9 @@ wrangler flagship flags disable <APP_ID> new-checkout dark-mode premium-banner
 wrangler flagship flags delete <APP_ID> coming-soon old-banner --force
 ```
 
-Delete commands require `--force` when used with `--json` so prompts cannot corrupt JSON output. `rollout` and `split` require the same when they would replace existing targeting rules that have conditions.
+Delete commands require `--force` when used with `--json` so prompts cannot corrupt JSON output. `rollout` and `split` have no `--force` option from wrangler 4.173.0 (see Notes).
 
-Refer to the Flagship Wrangler commands reference (https://developers.cloudflare.com/flagship/reference/wrangler-commands/) for a complete workflow guide covering targeting rules, rollouts, traffic splits, changelogs, and scripting with `--json`.
+Refer to the Flagship CLI commands reference (https://developers.cloudflare.com/flagship/reference/cli-commands/) for a complete workflow guide covering targeting rules, rollouts, traffic splits, changelogs, and scripting with JSON output.
 
 ## Options / Props
 
@@ -331,7 +331,6 @@ Flags `--local` / `--remote` / `--persist-to` (local flag store) apply to all `f
 | `--weight` (alias `--w`) | string | — | A variation weight, in the form "variation=weight" (repeatable) |
 | `--by` | string | — | Context attribute used for sticky bucketing |
 | `--default-variation` (alias `--default`) | string | — | Fallback variation when bucketing cannot run |
-| `--force` (alias `--y`) | boolean | false | Skip the confirmation prompt when this split replaces existing targeting rules |
 | `--json` | boolean | false | Return output as JSON |
 | `--local` / `--remote` / `--persist-to` | — | — | As above |
 
@@ -342,10 +341,9 @@ Flags `--local` / `--remote` / `--persist-to` (local flag store) apply to all `f
 | `<APP-ID>` | string (required) | — | The ID of the app |
 | `<KEY>` | string (required) | — | The key of the flag |
 | `--to` | string (required) | — | Variation to roll out |
-| `--percentage` | number (required) | — | Percentage of traffic to serve the rollout variation (0-100) |
-| `--by` | string | — | Context attribute used for sticky bucketing |
+| `--percentage` | number (required) | — | Percentage of traffic to serve the rollout variation (0-100). A new rollout runs after existing targeting rules; 0 removes the rollout |
+| `--by` | string | — | Context attribute used for sticky bucketing. When updating an existing rollout, omitting this keeps its current attribute; pass targetingKey to reset it |
 | `--from-variation` (alias `--from`) | string | — | Fallback variation for the remaining traffic |
-| `--force` (alias `--y`) | boolean | false | Skip the confirmation prompt when this rollout replaces existing targeting rules |
 | `--json` | boolean | false | Return output as JSON |
 | `--local` / `--remote` / `--persist-to` | — | — | As above |
 
@@ -396,6 +394,10 @@ Flags `--local` / `--remote` / `--persist-to` (local flag store) apply to all `f
 - Docs inconsistency: the official page links `wrangler dev` to the "general" commands page anchor `#dev`, but `dev` is documented on the Workers commands page.
 - Flagship binding runtime usage belongs to the cloudflare-workers skill.
 - Each command also accepts the global flags; see the global flags page.
+- wrangler 4.173.0: `flags rollout` and `flags split` only change the percentage rules they own and never modify, remove, or re-prioritise rules that have conditions. `rollout` updates the flag's single percentage rule in place (or appends one after all existing rules); `split` replaces all existing percentage rules, placing the new split after all kept targeting rules. The confirmation prompt is gone, so `--json` no longer requires `--force`, and `--force` / `-y` were removed from both commands. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.173.0
+- Docs vs release notes: the official page's prose still says `rollout` and `split` require `--force` with `--json` when replacing targeting rules; its flag tables no longer list `--force` for them.
+- wrangler 4.174.0: `--rule`, `--add-rule`, `--rule-json` and `--add-rule-json` accept the `has` and `not_has` operators, which check whether an array-valued context attribute does or does not contain a single value (one string, number or boolean). Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.174.0
+- Source: https://developers.cloudflare.com/workers/wrangler/commands/flagship/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

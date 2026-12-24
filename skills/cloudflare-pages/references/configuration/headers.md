@@ -30,7 +30,7 @@ https://myproject.pages.dev/*
 	X-Robots-Tag: noindex
 ```
 
-Detach a header with `! `:
+Detach a default header or one added by an earlier rule with `!` followed by a single space (`! Header-Name`, not `!Header-Name`):
 
 ```txt
 /*
@@ -110,7 +110,7 @@ Security headers for an application:
 | Splat `*` | pattern | — | Greedily matches all characters; only one per URL; referenced as `:splat`. |
 | Placeholder `:name` | pattern | — | `:[A-Za-z]\w*`; each referenced once; matches all characters except the delimiter (`.` or `/` in a host, `/` in a path). |
 | Absolute URL | pattern | — | Must begin with `https`; no port; request port and protocol are ignored when matching. |
-| `! Name` | syntax | — | Prepend `!` and a space to remove a header. |
+| `! Name` | syntax | — | Prepend `!` followed by a single space (not `!Name`) to remove a header. |
 
 ## Notes
 
@@ -121,7 +121,7 @@ Security headers for an application:
 - Corrected from the official docs: the CORS example value `https://staging.:project.pages.dev/` had a trailing slash, which is not a valid origin. Placeholders can be used in header values (`:placeholder_name`), as the page states.
 - Rules are applied in the order they appear in the file. Joining works as intended for list-valued headers such as `X-Robots-Tag`; for headers where repeated directives conflict, such as `Cache-Control`, joining produces conflicting directives. Per RFC 9111 section 4.2.1, when a directive such as `max-age` appears more than once, caches should use the first value or treat the response as stale; nothing errors and the asset still serves.
 - Because rules are applied in file order, `! ` removes only what earlier rules have already added. A detach placed above the rule it is meant to override has no effect. In the `/assets/model.bin` example above, reversing the two blocks causes both values to be joined, because the detach runs before the broader rule adds its value.
-- Source: https://developers.cloudflare.com/pages/configuration/headers/ (fetched 2026-12-10, cloudflare-docs 9849621)
+- Source: https://developers.cloudflare.com/pages/configuration/headers/ (fetched 2026-12-23, cloudflare-docs 41582ade5)
 - The source heading for the `X-Robots-Tag` example is now "Prevent your `pages.dev` URLs showing in search results" (it previously said `workers.dev`).
 
 ## Related

@@ -82,42 +82,6 @@ The following API actions are logged by default as events in CloudTrail files:
 - [UpdateParameterGroup](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_dax_UpdateParameterGroup.html)
 - [UpdateSubnetGroup](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_dax_UpdateSubnetGroup.html)
 
-#### DynamoDB data plane events in CloudTrail
-
-To enable logging of the following API actions in CloudTrail files, you must enable logging of data plane API activity in CloudTrail. See [Logging data events for trails](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html) for more information.
-
-Data plane events can be filtered by resource type, for granular control over which DynamoDB API calls you want to selectively log and pay for in CloudTrail. For example, by specifying `AWS::DynamoDB::Stream` as a resource type, you can log only calls to the DynamoDB streams APIs. For tables with streams enabled, the resource field in the data plane event contains both `AWS::DynamoDB::Stream` and `AWS::DynamoDB::Table`. If you specify `AWS::DynamoDB::Table` as a resource type, it will log both DynamoDB table and DynamoDB streams events by default. You can add an additional [filter](https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_AdvancedFieldSelector.html) to exclude the streams events, if you don't want the streams events to be logged. For more information, see [DataResource](https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_DataResource.html) in the *AWS CloudTrail API Reference*.
-
-**Amazon DynamoDB**
-- [BatchExecuteStatement](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchExecuteStatement.html)
-- [BatchGetItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html)
-- [BatchWriteItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html)
-- [DeleteItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteItem.html)
-- [ExecuteStatement](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_ExecuteStatement.html)
-- [ExecuteTransaction](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_ExecuteTransaction.html)
-- [GetItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html)
-- [PutItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html)
-- [Query](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html)
-- [Scan](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html)
-- [SearchVectors](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_SearchVectors.html)
-- [TransactGetItems](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactGetItems.html)
-- [TransactWriteItems](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactWriteItems.html)
-- [UpdateItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html)
-
-  > [!NOTE]
-  > DynamoDB Time to Live data plane actions are not logged by CloudTrail
-
-**DynamoDB Streams**
-- [GetRecords](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_streams_GetRecords.html)
-- [GetShardIterator](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_streams_GetShardIterator.html)
-
-  > [!IMPORTANT]
-  > When you log `GetRecords` data events, you might see `GetRecords` calls from DynamoDB internal operations, such as global tables replication. Although you are not charged by DynamoDB for these `GetRecords` calls, you are charged by CloudTrail for the data event logs. This might result in unexpected CloudTrail charges.  
-  > To avoid unexpected CloudTrail charges, do one of the following:  
-  > - Use the **Exclude AWS service-initiated events** log selector template.
-  >
-  > For more information, see [Logging data events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html) in the AWS CloudTrail User Guide.
-
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/understanding-ddb-log-entries.html
 
 ```json
@@ -177,12 +141,207 @@ Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developergu
 }
 ```
 
+#### DynamoDB data plane events in CloudTrail
+
+To enable logging of the following API actions in CloudTrail files, you must enable logging of data plane API activity in CloudTrail. See [Logging data events for trails](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html) for more information.
+
+Data plane events can be filtered by resource type, for granular control over which DynamoDB API calls you want to selectively log and pay for in CloudTrail. For example, by specifying `AWS::DynamoDB::Stream` as a resource type, you can log only calls to the DynamoDB streams APIs. For tables with streams enabled, the resource field in the data plane event contains both `AWS::DynamoDB::Stream` and `AWS::DynamoDB::Table`. If you specify `AWS::DynamoDB::Table` as a resource type, it will log both DynamoDB table and DynamoDB streams events by default. You can add an additional [filter](https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_AdvancedFieldSelector.html) to exclude the streams events, if you don't want the streams events to be logged. For more information, see [DataResource](https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_DataResource.html) in the *AWS CloudTrail API Reference*.
+
+**Log events for a table's indexes**
+
+A data event for an operation on a secondary index, such as a `Query` on an index, can list the index ARN in its resources instead of the table ARN. The resource type is still `AWS::DynamoDB::Table`. The index ARN has the format `arn:{{partition}}:dynamodb:{{region}}:{{account-id}}:table/{{table-name}}/index/{{index-name}}`. If you filter on `resources.ARN` with the `Equals` operator and only the table ARN, CloudTrail can miss events for the table's indexes. To log events for a table and its indexes, use `Equals` with the table ARN and `StartsWith` with the table ARN followed by `/index/`. For an example, see [Advanced event selector examples for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/logging-using-cloudtrail.html#ddb-cloudtrail-event-selector-examples).
+
+**Amazon DynamoDB**
+- [BatchExecuteStatement](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchExecuteStatement.html)
+- [BatchGetItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html)
+- [BatchWriteItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html)
+- [DeleteItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteItem.html)
+- [ExecuteStatement](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_ExecuteStatement.html)
+- [ExecuteTransaction](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_ExecuteTransaction.html)
+- [GetItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html)
+- [PutItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html)
+- [Query](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html)
+- [Scan](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html)
+- [SearchVectors](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_SearchVectors.html)
+- [TransactGetItems](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactGetItems.html)
+- [TransactWriteItems](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactWriteItems.html)
+- [UpdateItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html)
+
+  > [!NOTE]
+  > DynamoDB Time to Live data plane actions are not logged by CloudTrail
+
+**DynamoDB Streams**
+- [GetRecords](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_streams_GetRecords.html)
+- [GetShardIterator](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_streams_GetShardIterator.html)
+
+  > [!IMPORTANT]
+  > When you log `GetRecords` data events, you might see `GetRecords` calls from DynamoDB internal operations, such as global tables replication. Although you are not charged by DynamoDB for these `GetRecords` calls, you are charged by CloudTrail for the data event logs. This might result in unexpected CloudTrail charges. For global tables with replicas in other AWS accounts, replication reads appear as AWS service events named `ReadDataForReplication` instead of `GetRecords`.
+  > To avoid unexpected CloudTrail charges, do one of the following:  
+  > - Use the **Exclude AWS service initiated events** log selector template.
+  > - Add advanced event selector filters with `userIdentity.arn` set to `NotStartsWith` `arn:{{partition}}:sts::{{account-id}}:assumed-role/AWSServiceRoleFor` and `eventType` set to `NotEquals` `AwsServiceEvent`. For an example, see [Advanced event selector examples for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/logging-using-cloudtrail.html#ddb-cloudtrail-event-selector-examples).
+  >
+  > For more information, see [Logging data events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html) in the AWS CloudTrail User Guide.
+
+##### Advanced event selector examples for DynamoDB
+
+The following examples show common advanced event selector configurations for logging DynamoDB data events in CloudTrail. Use these configurations to control which DynamoDB API calls CloudTrail logs and to avoid unexpected charges. For the fields and operators that you can use, see [Filtering data events by using advanced event selectors](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/filtering-data-events.html) in the AWS CloudTrail User Guide.
+
+Each example is one advanced event selector. Before you apply one, keep the following in mind:
+
+- The `put-event-selectors` command replaces all of a trail's event selectors. Run `aws cloudtrail get-event-selectors --trail-name {{trail-name}}` first, and pass the example in the `--advanced-event-selectors` array together with every selector that you want to keep, such as your management events selector.
+- CloudTrail logs an event if it matches any selector in the array. A condition that excludes events applies only to the selector that contains it. Put exclusion conditions in the same selector that includes the events, or another selector might still log them.
+- To log only write operations, add a `readOnly` condition with `Equals` set to `false`.
+- The examples use the `aws` partition. For Regions in other partitions, such as AWS GovCloud (US) Regions, replace `aws` in each ARN with your partition.
+
+**Log all data events for all DynamoDB tables**
+
+This selector logs DynamoDB table data events in the Regions that your trail covers. For tables with streams enabled, it also logs DynamoDB Streams events and events that AWS services initiate, such as global tables replication.
+
+```json
+{
+    "Name": "Log all DynamoDB table data events",
+    "FieldSelectors": [
+        {
+            "Field": "eventCategory",
+            "Equals": ["Data"]
+        },
+        {
+            "Field": "resources.type",
+            "Equals": ["AWS::DynamoDB::Table"]
+        }
+    ]
+}
+```
+
+**Log data events for a specific table and its indexes**
+
+To log events for a table and all of its global and local secondary indexes, filter on `resources.ARN` with two conditions. The `Equals` condition matches the table, and the `StartsWith` condition matches its indexes. CloudTrail logs an event that meets either condition. For more information, see [How CloudTrail evaluates multiple conditions for a field](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/filtering-data-events.html#filtering-data-events-conditions) in the AWS CloudTrail User Guide.
+
+End the `StartsWith` value with `/index/`. If you use only the table ARN as the prefix, the filter also matches other tables whose names start with the same characters, such as `my-table-archive`. This selector also logs DynamoDB Streams events for the table. To exclude them, add the `eventName` condition from the next example to this selector.
+
+For a global table, each replica has its own ARN in its own Region. To log every replica, add each replica's table ARN to `Equals` and each replica's `/index/` prefix to `StartsWith`.
+
+In the following example, replace the table ARN with your table's ARN in both conditions.
+
+```json
+{
+    "Name": "Log data events for a table and its indexes",
+    "FieldSelectors": [
+        {
+            "Field": "eventCategory",
+            "Equals": ["Data"]
+        },
+        {
+            "Field": "resources.type",
+            "Equals": ["AWS::DynamoDB::Table"]
+        },
+        {
+            "Field": "resources.ARN",
+            "Equals": ["arn:aws:dynamodb:us-east-1:111122223333:table/my-table"],
+            "StartsWith": ["arn:aws:dynamodb:us-east-1:111122223333:table/my-table/index/"]
+        }
+    ]
+}
+```
+
+**Log table events and exclude DynamoDB Streams events**
+
+If you specify `AWS::DynamoDB::Table` as the resource type for tables with streams enabled, CloudTrail logs both table and streams events by default. To exclude streams events, add an `eventName` condition that uses `NotEquals` to exclude the streams API calls (`GetRecords` and `GetShardIterator`). This condition doesn't exclude replication reads for global tables with replicas in other AWS accounts, which appear as `ReadDataForReplication` events. To exclude those, use the conditions in the next example.
+
+```json
+{
+    "Name": "Log table events excluding streams",
+    "FieldSelectors": [
+        {
+            "Field": "eventCategory",
+            "Equals": ["Data"]
+        },
+        {
+            "Field": "resources.type",
+            "Equals": ["AWS::DynamoDB::Table"]
+        },
+        {
+            "Field": "eventName",
+            "NotEquals": ["GetRecords", "GetShardIterator"]
+        }
+    ]
+}
+```
+
+**Exclude AWS service events and service-linked role sessions**
+
+DynamoDB internal operations, such as global tables replication, can generate data events (for example, `GetRecords` calls). DynamoDB doesn't charge you for these internal `GetRecords` calls, but CloudTrail charges you to log them as data events. To exclude these events, add a `userIdentity.arn` condition for sessions of AWS service-linked roles and an `eventType` condition for AWS service events. You need both conditions. Replication within one account calls `GetRecords` as the `AWSServiceRoleForDynamoDBReplication` service-linked role, which the `userIdentity.arn` condition excludes. Replication for replicas in other accounts appears as `ReadDataForReplication` AWS service events, which the `eventType` condition excludes. These are the same conditions that the **Exclude AWS service initiated events** log selector template in the CloudTrail console uses.
+
+The `userIdentity.arn` condition excludes data events from every AWS service-linked role in the account, not only DynamoDB roles. For an organization trail, add one value for each member account, with that account's ID. To exclude only DynamoDB replication and keep events from other services' service-linked roles, use `arn:aws:sts::{{account-id}}:assumed-role/AWSServiceRoleForDynamoDBReplication` as each value instead.
+
+In the following example, replace {{111122223333}} with your account ID.
+
+```json
+{
+    "Name": "Log DynamoDB data events excluding service-initiated events",
+    "FieldSelectors": [
+        {
+            "Field": "eventCategory",
+            "Equals": ["Data"]
+        },
+        {
+            "Field": "resources.type",
+            "Equals": ["AWS::DynamoDB::Table"]
+        },
+        {
+            "Field": "userIdentity.arn",
+            "NotStartsWith": ["arn:aws:sts::111122223333:assumed-role/AWSServiceRoleFor"]
+        },
+        {
+            "Field": "eventType",
+            "NotEquals": ["AwsServiceEvent"]
+        }
+    ]
+}
+```
+
+**Combine the conditions for one table**
+
+The following selector logs data events for one table and its indexes, and excludes DynamoDB Streams events and events that AWS services initiate. In the example, replace the table ARN with your table's ARN in both `resources.ARN` conditions, and replace {{111122223333}} with your account ID.
+
+```json
+{
+    "Name": "Log one table and its indexes, excluding streams and service-initiated events",
+    "FieldSelectors": [
+        {
+            "Field": "eventCategory",
+            "Equals": ["Data"]
+        },
+        {
+            "Field": "resources.type",
+            "Equals": ["AWS::DynamoDB::Table"]
+        },
+        {
+            "Field": "resources.ARN",
+            "Equals": ["arn:aws:dynamodb:us-east-1:111122223333:table/my-table"],
+            "StartsWith": ["arn:aws:dynamodb:us-east-1:111122223333:table/my-table/index/"]
+        },
+        {
+            "Field": "eventName",
+            "NotEquals": ["GetRecords", "GetShardIterator"]
+        },
+        {
+            "Field": "userIdentity.arn",
+            "NotStartsWith": ["arn:aws:sts::111122223333:assumed-role/AWSServiceRoleFor"]
+        },
+        {
+            "Field": "eventType",
+            "NotEquals": ["AwsServiceEvent"]
+        }
+    ]
+}
+```
+
 ## Notes
 
-- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/logging-using-cloudtrail.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/logging-using-cloudtrail.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/logging-using-cloudtrail.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/logging-using-cloudtrail.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/understanding-ddb-log-entries.html (retrieved 2026-12-02; guide Document history latest entry 2026-11-20): a CloudTrail log entry of a DynamoDB `DeleteTable` operation (a control plane event).
 - The `Topics` list is not reproduced.
-- Omitted: the second option of the Important note (an advanced event selector filter with `userIdentity.arn` set to `NotStartsWith` `AWSServiceRoleFor`), because a review found that the condition as written cannot exclude service-initiated events and the source gives no working value.
 
 ## Related
 

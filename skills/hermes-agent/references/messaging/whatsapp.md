@@ -22,19 +22,28 @@ hermes gateway
 | Name | Type | Description |
 |------|------|-------------|
 | `WHATSAPP_ENABLED` | env | Enable the adapter |
-| `WHATSAPP_MODE` | `bot` (recommended, dedicated number) / `self-chat` | Operating mode |
+| `WHATSAPP_MODE` | `bot` (recommended, dedicated number) / `self-chat` (default) | Operating mode |
 | `WHATSAPP_ALLOWED_USERS` | env | Phone numbers (country code, no `+`) or `*` |
-| `WHATSAPP_ALLOW_ALL_USERS` | env | Allow all senders |
+| `WHATSAPP_ALLOW_ALL_USERS` | env (default `false`) | Allow all senders |
+| `WHATSAPP_DM_POLICY` | env (default `pairing`) | DM admission policy |
 | `WHATSAPP_GROUP_POLICY` / `whatsapp.group_policy` | `pairing` (default, forwards nothing) / `allowlist` / `open` | Group gating |
-| `WHATSAPP_GROUP_ALLOWED_USERS` / `whatsapp.group_allow_from` | group JIDs | e.g. `120363001234567890@g.us` |
-| `WHATSAPP_REQUIRE_MENTION` / `require_mention` | bool | Answer only @mentions, replies to the bot, or `/commands` (`free_response_chats` exempt) |
+| `WHATSAPP_GROUP_ALLOWED_USERS` / `whatsapp.group_allow_from` | group JIDs | Groups admitted by `allowlist`, e.g. `120363001234567890@g.us` (`WHATSAPP_GROUP_ALLOW_FROM` is accepted too) |
+| `WHATSAPP_REQUIRE_MENTION` / `whatsapp.require_mention` | bool (default `false`) | In groups, answer only @mentions, replies to the bot, or slash commands such as `/help` |
+| `WHATSAPP_FREE_RESPONSE_CHATS` / `free_response_chats` | group JIDs | Groups exempt from the mention requirement |
+| `WHATSAPP_MENTION_PATTERNS` / `mention_patterns` | list (env: JSON array) | Regex wake words for groups |
 | `whatsapp.unauthorized_dm_behavior` | `pair` / `ignore` | `ignore` keeps a private number silent |
-| `whatsapp.reply_prefix` | string | Header on replies (default `☤ **Hermes Agent**`; empty disables) |
-| `whatsapp.send_read_receipts` | bool (default `false`) | Mark accepted inbound messages read |
+| `WHATSAPP_REPLY_PREFIX` / `whatsapp.reply_prefix` | string | Header on replies (default `☤ **Hermes Agent**`; empty disables) |
+| `WHATSAPP_SEND_READ_RECEIPTS` / `whatsapp.send_read_receipts` | bool (default `false`) | Mark accepted inbound messages read |
+| `WHATSAPP_WEB_VERSION` / `whatsapp.web_version` | string (default automatic) | Pin the WhatsApp Web build |
+| `WHATSAPP_FORWARD_OWNER_MESSAGES` | env (default `false`) | Bot mode: forward messages you type from the linked phone in allowlisted chats to Hermes as owner messages, instead of dropping them |
+| `WHATSAPP_MAX_MESSAGE_LENGTH` | env (default `4096`) | Characters per outgoing chunk |
+| `WHATSAPP_CHUNK_DELAY_MS` | env (default `300`) | Delay between chunks of a long reply |
+| `WHATSAPP_SEND_TIMEOUT_MS` | env (default `60000`) | Per-message send timeout in the bridge |
+| `WHATSAPP_NPM_INSTALL_TIMEOUT` | env (default `300`) | Seconds allowed for the bridge's first `npm install` |
 | `platforms.whatsapp.extra.bridge_port` | int | Bridge port (launch agent 3000; secondaries pick 3001-3999) |
 | `gateway.platforms.whatsapp.extra.text_batch_delay_seconds` | float (default 0.3, max 2.0) | Debounce quiet period; `0` disables batching. Messages are buffered per sender within the same chat |
 | `gateway.platforms.whatsapp.extra.text_batch_split_delay_seconds` | float (default 1.0, max 4.0) | Extended delay near split threshold |
-| `WHATSAPP_DEBUG` | env | `true` logs raw message events to `bridge.log` |
+| `WHATSAPP_DEBUG` | env (default `false`) | `true` logs raw message events to `bridge.log` |
 
 ## Notes
 
@@ -47,7 +56,9 @@ hermes gateway
 - Responses split at 4,096 characters; Markdown converted (`**bold**` -> `*bold*`, `# Heading` -> `*Heading*`, links -> `text (url)`).
 - Voice in: `.ogg` opus transcribed by STT; voice out: MP3 attachments. Native polls (clarify-as-poll; never for approvals) and location pins supported in bot mode.
 - For a stable business bot see the Cloud API page (official Meta path, needs a public webhook URL).
-- Source: https://hermesagent.com/docs/user-guide/messaging/whatsapp (pinned to v1.0.3, retrieved 2026-12-13)
+- Group senders are checked like any other gateway principal: with `WHATSAPP_ALLOWED_USERS` set, a participant must be on it (or paired); with no sender allowlist, `allowlist` admits every participant of a listed group, while `open` still needs the participant paired or `WHATSAPP_ALLOW_ALL_USERS=true`.
+- `hermes send --to whatsapp:<group>@g.us --mention <number> "@<number> ..."` mentions group participants natively: repeat `--mention` for each person (a phone number or participant JID) and include the matching `@<number>` near the start of the text. `--mention` works only for WhatsApp targets.
+- Source: https://hermesagent.com/docs/user-guide/messaging/whatsapp (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ### Changes in v1.0.0 (from v0.23.1)
 

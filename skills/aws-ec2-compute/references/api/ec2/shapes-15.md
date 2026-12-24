@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud data types (ec2) (part 15/15)
@@ -8,16 +8,16 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `ec2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L157782-L157792 (shape `VpcTenancy`, lines 157782-157792 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L12058-L12068 (shape `AwsOrganizationsFeature`, lines 12058-12068 of the model file, verbatim):
 
 ```json
-    "com.amazonaws.ec2#VpcTenancy": {
+    "com.amazonaws.ec2#AwsOrganizationsFeature": {
       "type": "enum",
       "members": {
-        "default": {
+        "IMAGE_ORGANIZATION_PATH_STAMPING": {
           "target": "smithy.api#Unit",
           "traits": {
-            "smithy.api#enumValue": "default"
+            "smithy.api#enumValue": "image-organization-path-stamping"
           }
         }
       }
@@ -75,6 +75,23 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ProvisioningStatusReason` | string | no |  | The reason for the current provisioning status. |
 | `Phase1AdditionalKeyExchanges` | list<[ActiveVpnTunnelAdditionalKeyExchange](shapes-1.md#activevpntunneladditionalkeyexchange)> | no |  | The additional key exchanges negotiated in Phase 1 IKE negotiations. |
 | `Phase2AdditionalKeyExchanges` | list<[ActiveVpnTunnelAdditionalKeyExchange](shapes-1.md#activevpntunneladditionalkeyexchange)> | no |  | The additional key exchanges negotiated in Phase 2 IKE negotiations. |
+
+### AwsOrganizationsFeature
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `image-organization-path-stamping` |  |
+
+### AwsOrganizationsFeatureStateValue
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `enabled` |  |
+| `disabled` |  |
 
 ### CapacityReservation
 
@@ -157,6 +174,36 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `TransitGatewayConfiguration` | [TransitGatewayConfigurationDescribeEndpointStructure](shapes-12.md#transitgatewayconfigurationdescribeendpointstructure) | no |  | The Transit Gateway configuration for the Client VPN endpoint. |
 | `DevicePostureOptions` | [DevicePostureResponseOptions](shapes-2.md#devicepostureresponseoptions) | no |  | The device trust providers configured for the Client VPN endpoint, if applicable. |
 
+### FailoverAvailabilityZone
+
+- Kind: structure
+- Describes an Availability Zone by both its name and ID.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `AvailabilityZone` | string | no |  | The name of the Availability Zone. |
+| `AvailabilityZoneId` | string | no |  | The ID of the Availability Zone. |
+
+### FailoverReadiness
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `ready` |  |
+| `not-ready` |  |
+| `insufficient-data` |  |
+
+### InstanceBlockDeviceMapping
+
+- Kind: structure
+- Describes a block device mapping.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `DeviceName` | string | no |  | The device name. |
+| `Ebs` | [EbsInstanceBlockDevice](shapes-8.md#ebsinstanceblockdevice) | no |  | Parameters used to automatically set up EBS volumes when the instance is launched. |
+
 ### InstanceEventWindow
 
 - Kind: structure
@@ -210,6 +257,27 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `InterruptionType` | [InterruptionType](shapes-6.md#interruptiontype) | no |  | The type of interruption policy applied to the interruptible reservation. |
 | `ZeroSizePreference` | [ZeroSizePreference](shapes-15.md#zerosizepreference) | no |  | Specifies how Amazon EC2 handles the interruptible Capacity Reservation when you reduce its allocation to zero instances. A value of `retain` keeps the interruptible Capacity Reservation active at zero capacity so that you can allocate instances to it again later. A value of `default` cancels the interruptible Capacity Reservation and returns the capacity to your source Capacity Reservation. |
 
+### MaxRulesUpdate
+
+- Kind: structure
+- Describes the status and requested value of an update to the maximum number of inbound or outbound rules (`MaxRules`) for a security group.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Value` | integer | no |  | The requested `MaxRules` value. This value isn't present if the update removes `MaxRules` from the security group, or if you set `MaxRules` when you created the security group. |
+| `Status` | [MaxRulesUpdateStatusCode](shapes-15.md#maxrulesupdatestatuscode) | no |  | The status of the update can be one of the following:<br>- `modify-in-progress`: The update is in progress.<br>- `modify-complete`: The update succeeded.<br>- `modify-failed`: The update failed. For the reason, see `message`. |
+| `Message` | string | no |  | The reason that the update failed. This value is present only if the status is `modify-failed`. |
+
+### MaxRulesUpdateStatusCode
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `modify-in-progress` |  |
+| `modify-complete` |  |
+| `modify-failed` |  |
+
 ### ModifyTransitGatewayOptions
 
 - Kind: structure
@@ -259,6 +327,77 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `EnableTunnelLifecycleControl` | boolean | no |  | Turn on or off tunnel endpoint lifecycle control feature. |
 | `Phase1AdditionalKeyExchanges` | list<[VpnAdditionalKeyExchangeRequest](shapes-15.md#vpnadditionalkeyexchangerequest)> | no |  | One or more additional key exchange rounds that are permitted for the VPN tunnel for phase 1 IKE negotiations. Additional key exchanges occur after the initial Diffie-Hellman exchange. Each round must have a unique round number.<br>Additional key exchanges are supported only with IKEv2. You can't specify a `required` round if `IKEVersions` contains only `ikev1`. |
 | `Phase2AdditionalKeyExchanges` | list<[VpnAdditionalKeyExchangeRequest](shapes-15.md#vpnadditionalkeyexchangerequest)> | no |  | One or more additional key exchange rounds that are permitted for the VPN tunnel for phase 2 IKE negotiations. Additional key exchanges occur after the initial Diffie-Hellman exchange. Each round must have a unique round number.<br>Additional key exchanges are supported only with IKEv2. You can't specify a `required` round if `IKEVersions` contains only `ikev1`. |
+
+### MultiAvailabilityZoneStatusDetails
+
+- Kind: structure
+- The status information related to a Multi-Availability Zone volume.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ReplicationDataState` | [ReplicationDataState](shapes-15.md#replicationdatastate) | no |  | The state of data replication between the active and standby replicas of the volume.<br>Valid values:<br>- `in-sync`: The standby replica maintains the same data as the active replica.<br>- `catching-up`: Replication has resumed and is catching up on data that was written to the active replica while the volume was out-of-sync.<br>- `out-of-sync`: Replication has stopped and the volume was out-of-sync.<br>- `insufficient-data`: There is not enough data to determine the replication data state. |
+| `FailoverReadiness` | [FailoverReadiness](shapes-15.md#failoverreadiness) | no |  | The readiness of the volume to fail over to its standby Availability Zone. Failover readiness reflects both the health of the standby Availability Zone infrastructure and the data replication state. This value is based on the most recent metric view and might not reflect the real-time state. If you need to fail over, call `FailoverVolumes`, which performs a real-time readiness check.<br>Valid values:<br>- `ready`: The volume can fail over to its standby Availability Zone.<br>- `not-ready`: The volume cannot fail over at this time.<br>- `insufficient-data`: There is not enough data to determine failover readiness. |
+| `CatchupProgress` | integer | no | range 0..100 | When `replicationDataState` is `catching-up`, the data that was written to the active replica while the volume was out-of-sync is being replicated to the standby replica. This value is the percentage of that data that has been replicated, from 0 to 100. |
+| `CatchupTotalBytes` | long | no |  | When `replicationDataState` is `catching-up`, the total number of bytes that were written to the active replica while the volume was out-of-sync and must be replicated to the standby replica. This value does not change during the catch-up. Use `catchupProgress` to monitor how much has been replicated. |
+
+### MultiAvailabilityZoneVolumeConfiguration
+
+- Kind: structure
+- The Multi-Availability Zone configuration of a volume.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ConfigurationType` | [MultiAzConfigurationType](shapes-15.md#multiazconfigurationtype) | no |  | The type of Multi-Availability Zone configuration for the volume.<br>Valid values: `multi-az-1`. For this configuration, the volume is synchronously replicated to a standby replica in a second Availability Zone. |
+| `StandbyAvailabilityZones` | list<[StandbyVolumeAvailabilityZone](shapes-15.md#standbyvolumeavailabilityzone)> | no |  | The standby Availability Zone of the Multi-Availability Zone volume. |
+
+### MultiAvailabilityZoneVolumeConfigurationModifyRequest
+
+- Kind: structure
+- The Multi-Availability Zone configuration to apply when modifying a volume.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ConfigurationType` | [MultiAzConfigurationType](shapes-15.md#multiazconfigurationtype) | no |  | The type of Multi-Availability Zone configuration for the volume. To change the standby Availability Zone, you do not need to specify this parameter, only `StandbyAvailabilityZones`.<br>Valid values: `multi-az-1` |
+| `ForceDetachStandby` | boolean | no |  | Specifies whether to force-detach the volume from any instance in the current standby Availability Zone as part of relocating the standby replica. Before EBS can relocate the standby replica, the volume must be detached from the current standby Availability Zone. Set this parameter to `true` to have EBS detach it for you instead of detaching it yourself first. If the volume is attached and you do not set this parameter, the request fails. Setting it to `true` is highly recommended when the standby Availability Zone is unavailable, because a normal detach might not complete. |
+| `StandbyAvailabilityZones` | list<[StandbyVolumeAvailabilityZoneRequest](shapes-15.md#standbyvolumeavailabilityzonerequest)> | no |  | The Availability Zone to move the standby replica to. You must specify exactly one. |
+
+### MultiAvailabilityZoneVolumeConfigurationRequest
+
+- Kind: structure
+- The Multi-Availability Zone configuration to apply to a volume.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ConfigurationType` | [MultiAzConfigurationType](shapes-15.md#multiazconfigurationtype) | no |  | The type of Multi-Availability Zone configuration for the volume.<br>Valid values: `multi-az-1`. For this configuration, the volume is synchronously replicated to a standby replica in a second Availability Zone. |
+| `StandbyAvailabilityZones` | list<[StandbyVolumeAvailabilityZoneRequest](shapes-15.md#standbyvolumeavailabilityzonerequest)> | no |  | The standby Availability Zone for the Multi-Availability Zone volume. You must specify exactly one. |
+
+### MultiAzConfigurationType
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `multi-az-1` |  |
+
+### OwnerOrganizationPath
+
+- Kind: structure
+- The organization path of the account that owns an AMI, as it was when the AMI was created.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Path` | string | no |  | The organization path, in the format of the `aws:PrincipalOrgPaths` condition key. The path starts with the organization ID and the root ID, followed by the organizational units (OUs) from the root down to the account's parent, for example `o-123/r-xxx/ou-def/ou-abc/`. |
+
+### ReplicationDataState
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `in-sync` |  |
+| `out-of-sync` |  |
+| `catching-up` |  |
+| `insufficient-data` |  |
 
 ### ReservedInstances
 
@@ -352,6 +491,34 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `FixedPrice` | float | no |  | The purchase price of the Reserved Instance. |
 | `ProductDescription` | [RIProductDescription](shapes-8.md#riproductdescription) | no |  | The Reserved Instance product platform description. |
 
+### SecurityGroupAttributeName
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `maxRules` |  |
+
+### StandbyVolumeAvailabilityZone
+
+- Kind: structure
+- A standby Availability Zone of a Multi-Availability Zone volume.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `AvailabilityZone` | string | no |  | The name of the standby Availability Zone. |
+| `AvailabilityZoneId` | string | no |  | The ID of the standby Availability Zone. |
+
+### StandbyVolumeAvailabilityZoneRequest
+
+- Kind: structure
+- A standby Availability Zone for a Multi-Availability Zone volume.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `AvailabilityZone` | string | no |  | The name of the standby Availability Zone. For example, `us-east-1a`.<br>Either `AvailabilityZone` or `AvailabilityZoneId` must be specified, but not both. |
+| `AvailabilityZoneId` | string | no |  | The ID of the standby Availability Zone. For example, `use1-az1`.<br>Either `AvailabilityZone` or `AvailabilityZoneId` must be specified, but not both. |
+
 ### TransitGateway
 
 - Kind: structure
@@ -405,6 +572,24 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `MulticastSupport` | [MulticastSupportValue](shapes-7.md#multicastsupportvalue) | no |  | Indicates whether multicast is enabled on the transit gateway |
 | `TransitGatewayCidrBlocks` | list<string> | no |  | One or more IPv4 or IPv6 CIDR blocks for the transit gateway. Must be a size /24 CIDR block or larger for IPv4, or a size /64 CIDR block or larger for IPv6. |
 
+### TrimOnAttach
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `enabled` |  |
+| `disabled` |  |
+
+### TrimState
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `enabled` |  |
+| `disabled` |  |
+
 ### TunnelOption
 
 - Kind: structure
@@ -436,6 +621,21 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Phase1AdditionalKeyExchanges` | list<[VpnAdditionalKeyExchange](shapes-15.md#vpnadditionalkeyexchange)> | no |  | The permitted additional key exchange rounds for the VPN tunnel for phase 1 IKE negotiations. |
 | `Phase2AdditionalKeyExchanges` | list<[VpnAdditionalKeyExchange](shapes-15.md#vpnadditionalkeyexchange)> | no |  | The permitted additional key exchange rounds for the VPN tunnel for phase 2 IKE negotiations. |
 
+### VolumeFailoverInfo
+
+- Kind: structure
+- Describes a single volume that was failed over, including its active and standby Availability Zones before and after the failover.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `VolumeId` | string | no |  | The ID of the volume. |
+| `SourceActiveAvailabilityZone` | string | no |  | The name of the Availability Zone that was active before the failover. |
+| `SourceActiveAvailabilityZoneId` | string | no |  | The ID of the Availability Zone that was active before the failover. |
+| `SourceStandbyAvailabilityZones` | list<[FailoverAvailabilityZone](shapes-15.md#failoveravailabilityzone)> | no |  | The Availability Zone that was standby before the failover. Each entry includes the Availability Zone name and ID. |
+| `TargetActiveAvailabilityZone` | string | no |  | The name of the Availability Zone that will become active after the failover. |
+| `TargetActiveAvailabilityZoneId` | string | no |  | The ID of the Availability Zone that will become active after the failover. |
+| `TargetStandbyAvailabilityZones` | list<[FailoverAvailabilityZone](shapes-15.md#failoveravailabilityzone)> | no |  | The Availability Zone that will become standby after the failover. Each entry includes the Availability Zone name and ID. |
+
 ### VolumeModification
 
 - Kind: structure
@@ -460,6 +660,30 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `StartTime` | timestamp | no |  | The modification start time. |
 | `EndTime` | timestamp | no |  | The modification completion or failure time. |
 | `Operator` | [OperatorResponse](shapes-8.md#operatorresponse) | no |  | The service provider that manages the resource. |
+| `OriginalMultiAvailabilityZoneConfiguration` | [MultiAvailabilityZoneVolumeConfiguration](shapes-15.md#multiavailabilityzonevolumeconfiguration) | no |  | The Multi-Availability Zone configuration of the volume before the modification. |
+| `TargetMultiAvailabilityZoneConfiguration` | [MultiAvailabilityZoneVolumeConfiguration](shapes-15.md#multiavailabilityzonevolumeconfiguration) | no |  | The Multi-Availability Zone configuration that the volume is being modified to. |
+| `TargetTrimOnAttach` | [TrimOnAttach](shapes-15.md#trimonattach) | no |  | The `TrimOnAttach` setting that the volume is being modified to. |
+| `OriginalTrimOnAttach` | [TrimOnAttach](shapes-15.md#trimonattach) | no |  | The `TrimOnAttach` setting of the volume before the modification. |
+
+### VolumePlacement
+
+- Kind: structure
+- Reserved for future use.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `GroupId` | string | no |  | Reserved for future use. |
+| `PartitionNumber` | integer | no |  | Reserved for future use. |
+
+### VolumePlacementResponse
+
+- Kind: structure
+- Reserved for future use.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `GroupId` | string | no |  | Reserved for future use. |
+| `PartitionNumber` | integer | no |  | Reserved for future use. |
 
 ### VolumeRecycleBinInfo
 
@@ -483,6 +707,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `CreateTime` | timestamp | no |  | The time stamp when volume creation was initiated. |
 | `RecycleBinEnterTime` | timestamp | no |  | The date and time when the volume entered the Recycle Bin. |
 | `RecycleBinExitTime` | timestamp | no |  | The date and time when the volume is to be permanently deleted from the Recycle Bin. |
+| `MultiAvailabilityZoneConfiguration` | [MultiAvailabilityZoneVolumeConfiguration](shapes-15.md#multiavailabilityzonevolumeconfiguration) | no |  | The Multi-Availability Zone configuration of the volume when it was sent to the Recycle Bin. Returned only for Multi-Availability Zone volumes. |
 
 ### Vpc
 
@@ -1173,7 +1398,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `RekeyMarginTimeSeconds` | integer | no |  | The margin time, in seconds, before the phase 2 lifetime expires, during which the Amazon Web Services side of the VPN connection performs an IKE rekey. The exact time of the rekey is randomly selected based on the value for `RekeyFuzzPercentage`.<br>Constraints: A value between 60 and half of `Phase2LifetimeSeconds`.<br>Default: `270` |
 | `RekeyFuzzPercentage` | integer | no |  | The percentage of the rekey window (determined by `RekeyMarginTimeSeconds`) during which the rekey time is randomly selected.<br>Constraints: A value between 0 and 100.<br>Default: `100` |
 | `ReplayWindowSize` | integer | no |  | The number of packets in an IKE replay window.<br>Constraints: A value between 64 and 2048.<br>Default: `1024` |
-| `DPDTimeoutSeconds` | integer | no |  | The number of seconds after which a DPD timeout occurs.<br>Constraints: A value greater than or equal to 30.<br>Default: `30` |
+| `DPDTimeoutSeconds` | integer | no |  | The number of seconds after which a DPD timeout occurs.<br>Constraints: A value greater than or equal to 30.<br>Default: `40` |
 | `DPDTimeoutAction` | string | no |  | The action to take after DPD timeout occurs. Specify `restart` to restart the IKE initiation. Specify `clear` to end the IKE session.<br>Valid Values: `clear` \| `none` \| `restart`<br>Default: `clear` |
 | `Phase1EncryptionAlgorithms` | list<[Phase1EncryptionAlgorithmsRequestListValue](shapes-8.md#phase1encryptionalgorithmsrequestlistvalue)> | no |  | One or more encryption algorithms that are permitted for the VPN tunnel for phase 1 IKE negotiations.<br>Valid values: `AES128` \| `AES256` \| `AES128-GCM-16` \| `AES256-GCM-16` |
 | `Phase2EncryptionAlgorithms` | list<[Phase2EncryptionAlgorithmsRequestListValue](shapes-8.md#phase2encryptionalgorithmsrequestlistvalue)> | no |  | One or more encryption algorithms that are permitted for the VPN tunnel for phase 2 IKE negotiations.<br>Valid values: `AES128` \| `AES256` \| `AES128-GCM-16` \| `AES256-GCM-16` |
@@ -1232,7 +1457,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `CapacityReservation`: the model description of `EphemeralStorage` says "Deprecated.".
 - Deprecated: members of the data type `ClientVpnEndpoint`: `AssociatedTargetNetworks` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This property is deprecated. To view the target networks associated with a Client VPN endpoint, call DescribeClientVpnTargetNetworks and inspect the clientVpnTargetNetworks response element.").
 - Deprecated: the model description of the data type `VpcClassicLink` says "Deprecated.".

@@ -28,9 +28,9 @@ hermes skills install skills-sh/anthropics/skills/pdf --force
 hermes skills install https://example.com/SKILL.md --name my-skill
 ```
 
-`--force` は非 dangerous なポリシーブロックのみ上書きでき、`dangerous` 判定は上書きできない。
+`--force` は非 dangerous なポリシーブロックを上書きでき、`dangerous` 判定は上書きできない。インストール先に Hub 管理外のスキルがある場合は `--yes` を付けても失敗する。先にそのディレクトリを移動するか、`--force` で全ファイルごと置き換える。
 
-> **警告**: サードパーティ・コミュニティのスキルは `--force` 指定前に内容を確認する。
+> **警告**: サードパーティ・コミュニティのスキルは `--force` 指定前に内容を確認する。`--force` はインストール先にある Hub 管理外のスキルも全ファイルごと置き換える。
 
 ## インストール前にスキル内容を確認（インストールしない）
 
@@ -71,14 +71,25 @@ hermes skills uninstall <name>
 ## 同梱スキルの user_modified 解除
 
 ```bash
+hermes skills diff himalaya               # Show how your copy of a bundled skill differs from stock
 hermes skills reset <name>
 hermes skills reset <name> --restore
 hermes skills reset <name> --restore --yes
 ```
 
-`reset` は同梱スキルの manifest エントリを消去する。`--restore` は加えてユーザー側のコピーを同梱版に置き換える。
+`reset` は同梱スキルの manifest エントリを消去する。`--restore` は加えてユーザー側のコピーを同梱版に置き換える。編集済みの同梱スキル（`hermes update` が保持するもの）は `hermes skills list-modified` で一覧し、リセットで失われる差分は `hermes skills diff <name>` で事前に確認する。
 
 > **警告**: `--restore` はユーザーによる編集を同梱版で上書きする。
+
+### 公式 optional スキルの修復
+
+```bash
+hermes skills repair-official 1password
+hermes skills repair-official all
+hermes skills repair-official 1password --restore
+```
+
+`--restore` なしは、公式ソースと完全に一致するコピーに Hub の由来情報を記録するだけで、スキルのファイルは変更しない。`--restore` は欠落・変更されたコピーを公式ソースで置き換える（既存のコピーは先に `~/.hermes/skills/.restore-backups/` へ移動。`--yes` が無ければ確認する）。
 
 ## 同梱スキルの配布を止める（opt-out）
 
@@ -104,14 +115,16 @@ hermes skills opt-in --sync
 ## スキルの公開
 
 ```bash
-hermes skills publish
+hermes skills publish skills/my-skill --to github --repo owner/repo
 ```
 
 ## 設定のエクスポート・インポート
 
 ```bash
-hermes skills snapshot
+hermes skills snapshot export setup.json          # Export skill config
 ```
+
+取り込みは `hermes skills snapshot import <file>`（`--force` 可）。
 
 ## スキルのプラットフォーム別有効化設定
 
@@ -119,10 +132,14 @@ hermes skills snapshot
 hermes skills config
 ```
 
+プロジェクト内のスキル（`./.hermes/skills`・`./.agents/skills`）は、`hermes skills trust`（現在のリポジトリ。`hermes skills trust ~/myproject` のようにパス指定も可）でプロジェクトを信頼すると読み込まれ、`hermes skills untrust` で取り消す。
+
 ## カスタムソース（tap）の管理
 
 ```bash
-hermes skills tap
+hermes skills tap list                                # show all configured taps
+hermes skills tap add myorg/skills-repo               # add (default path: skills/)
+hermes skills tap remove myorg/skills-repo            # remove
 ```
 
 ## 注記
@@ -133,5 +150,5 @@ v1.0.0 の変更: スキルカードの Install in Hermes ボタンは Hermes Ma
 
 v0.23 の変更: インストール例を `official/migration/openclaw-migration`（optional skills カタログから削除済み。OpenClaw 移行は `hermes import-agent openclaw`）から `official/mcp/fastmcp` に変更した。信頼できる（`trusted`）レジストリに `wandb/skills`・`qdrant/skills`・`pinecone-io/skills`・`makenotion/skills`・`Airtable/skills`・`Shopify/Shopify-AI-Toolkit` が追加された。`hermes skills` のサブコマンド自体は変更なし。
 
-- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13)
-- Source: https://hermesagent.com/docs/user-guide/features/skills (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- Source: https://hermesagent.com/docs/user-guide/features/skills (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)

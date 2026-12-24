@@ -4,11 +4,11 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/planning
 
 # Google Cloud's Agent for SAP planning: features, pricing and resource use
 
-Planning guide for version 3.16 (latest) of Google Cloud's Agent for SAP, which provides support and monitoring for SAP workloads on Compute Engine instances and Bare Metal Solution servers. The agent is the successor of Google Cloud's monitoring agent for SAP NetWeaver version 2, the monitoring agent for SAP HANA version 2 and the Cloud Storage Backint agent for SAP HANA, so it also includes the optional Backint based backup and recovery for SAP HANA feature.
+Planning guide for version 3.17 (latest) of Google Cloud's Agent for SAP, which provides support and monitoring for SAP workloads on Compute Engine instances and Bare Metal Solution servers. The agent is the successor of Google Cloud's monitoring agent for SAP NetWeaver version 2, the monitoring agent for SAP HANA version 2 and the Cloud Storage Backint agent for SAP HANA, so it also includes the optional Backint based backup and recovery for SAP HANA feature.
 
 ## Signature / Usage
 
-Default configuration of version 3.16 (latest) on a Compute Engine instance; SAP Host Agent metrics collection and Workload Manager evaluation metrics collection are enabled by default.
+Default configuration of version 3.17 (latest) on a Compute Engine instance; SAP Host Agent metrics collection and Workload Manager evaluation metrics collection are enabled by default.
 
 ```json
 {
@@ -41,7 +41,7 @@ Default configuration of version 3.16 (latest) on a Compute Engine instance; SAP
 | Configuration | Process monitoring; Agent health metrics; Workload Manager evaluation; SAP HANA monitoring; Backint backup and recovery |
 | Operations | Operations guide; Perform disk snapshot backup and recovery; Configure guest OS on bare metal instances; Troubleshooting guide |
 
-### Supported features (version 3.16 (latest))
+### Supported features (version 3.17 (latest))
 
 | Feature | Notes |
 |---------|-------|
@@ -90,7 +90,7 @@ Basis of the examples: about 43,800 minutes per month; 5 API read calls per minu
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/planning and https://docs.cloud.google.com/sap/docs/agent-for-sap/latest (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/planning and https://docs.cloud.google.com/sap/docs/agent-for-sap/latest (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-vm (the planning page has no code of its own).
 - Requirement: as mandated by SAP, install the agent on all Compute Engine instances and Bare Metal Solution servers that run any SAP system (SAP Note [2456406 - SAP on Google Cloud Platform: Support Prerequisites](https://launchpad.support.sap.com/#/notes/2456406)). SAP Host Agent with the `saposcol` program is required on any host that runs an SAP system; it is installed automatically with new SAP system instances on SAP kernel 7.20 or higher. The sample table in the source disables SAP Host Agent metrics only to test resource use; do not disable it, because SAP mandates it.
 - On Bare Metal Solution the agent is required for SAP NetWeaver connected to SAP ASE, SAP MaxDB or IBM Db2. Oracle databases are not supported with the agent on Bare Metal Solution servers.

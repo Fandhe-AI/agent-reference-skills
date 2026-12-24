@@ -57,6 +57,8 @@ Frequent fix for `make` with an `= delete` default constructor: edit the impleme
 - When porting, you can make temporary progress by commenting or stubbing out non-essential code and paying the debt later.
 - Many remedies defer to the UWP C++/WinRT FAQ, which is not reproduced here.
 - For the VSIX / NuGet package support, see "Visual Studio support for C++/WinRT, and the VSIX".
+- C++/WinRT 3.x stops with `#error` when `/await` is in effect without standard coroutine support: "C++/WinRT no longer supports pre-standardization coroutines. If you use co_await, switch to /await:strict or upgrade to C++20. If you do not, remove /await from the compiler flags."
+- Source: https://github.com/microsoft/cppwinrt/blob/3.1.261204.4/strings/base_includes.h (fetched 2026-12-23)
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/cpp-winrt/troubleshooting (en-us, fetched 2026-10-16)
 
 ## Related

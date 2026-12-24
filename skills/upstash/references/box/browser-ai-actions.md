@@ -53,6 +53,7 @@ result = tab.run(
 
 ## Notes
 
+- TypeScript: import Zod from `zod/v3`; the SDK's types do not accept Zod 4 schemas yet (Source: https://upstash.com/docs/box/overall/sdks, fetched 2026-12-24 from upstash/docs `1edb649b`). The official example on this page still imports from `zod`, so with Zod 4 installed change the import
 - Source: https://upstash.com/docs/box/overall/browser/ai-actions (fetched 2026-11-14; re-fetched 2026-12-10 from upstash/docs `cf874bcd` for the Gemini wording; no version pin on the site).
 - All AI action methods use an LLM and are metered; need a provider API key (Anthropic, OpenAI, OpenRouter, Vercel, OpenCode, Bedrock, or Neon) on the box or account; Cursor and Gemini (`google/`) models are not supported. Every method accepts a provider-prefixed `model` override (e.g. `"openai/gpt-4o"`); without one it uses the box's configured model, falling back to `anthropic/claude-sonnet-4-5`
 - LLM-free replay is the exception to metering: resolve once with `observe()` (metered), then pass the element to `act(el)` as many times as needed

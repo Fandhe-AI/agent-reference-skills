@@ -146,7 +146,7 @@ oracleasm createdisk LABEL /dev/$ASMDISKID
 
 ### Install Google Cloud's Agent for SAP (Oracle Linux)
 
-To install version 3.16 (latest at retrieval) of the agent, run:
+To install version 3.17 (latest at retrieval) of the agent, run:
 
 ```bash
 sudo tee /etc/yum.repos.d/google-cloud-sap-agent.repo << EOM
@@ -219,7 +219,7 @@ Install a supported Oracle Database on the instance. If you set up Oracle ASM, s
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/oracle-deployment-single-node (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/oracle-deployment-single-node (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Instances typically need internet access to download the agent and, with SAP-certified Linux images, to register the license and reach OS vendor repositories. A NAT gateway with VM network tags supports this without external IPs. When you configure Cloud NAT, specify at least 160 as the minimum number of ports per compute instance (**Minimum ports per VM** under **Advanced configurations**); certain OS updates run concurrent processes that can exceed the default and cause activation or download errors.
 - If instances have no external IP, enable Private Google Access on the subnet so the agent can reach Google APIs. Compute Engine recommends allowing all access scopes to all Cloud APIs and controlling access only with the instance service account's IAM permissions.
 - Instance name: limit to 13 characters, the maximum supported by SAP (SAP note [611361 - Hostnames of SAP ABAP platform servers](https://me.sap.com/notes/611361)).

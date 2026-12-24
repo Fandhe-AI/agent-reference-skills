@@ -44,7 +44,7 @@ vault:
 | Authenticator key saved with the login (setup key or `otpauth://`) | Hermes generates the TOTP code automatically (item shows a *2FA auto* badge) |
 | Code sent to phone or email | Prompt for the code; it never enters the conversation |
 | Passkeys, hardware keys, app approvals | Agent asks you to complete it on your device |
-| 1Password (`op`) / Bitwarden (`bw`) installed and signed in | Auto-detected; unlock with master password once per session (30 minutes idle) |
+| 1Password (`op`) / Bitwarden (`bw`) installed and signed in | Auto-detected; a chat unlock with the master password ends with that chat session (1Password itself expires interactive sessions after 30 minutes idle) |
 | Card fills | Every fill asks for approval; headless sessions are refused |
 | Address fills | No confirmation; card and address values are written straight into their fields like the password, only a login's identifier is typed as browser input |
 
@@ -64,9 +64,13 @@ The tool result the agent sees is `{filled_fields: 2, identifier_filled: true, o
 - Real-profile logins: with `browser.use_real_profile: true` the passwords saved in your Chrome / Brave / Edge appear as a read-only login source (**Browser profile**) in the Browser bar key-button picker; the browser itself decrypts and fills, Hermes reads only site and username, and the value is scrubbed from tool results and logs. No separate switch; it disappears when real-profile browsing is turned off.
 - Key storage: the default key file is `~/.hermes/vault/vault.key` (`0600`). `hermes vault key migrate --to keychain` writes the key to the OS keychain (macOS Keychain, Windows Credential Manager, Secret Service / KWallet), verifies it decrypts the vault, then deletes `vault.key` (re-run to finish an interrupted move); `--to file` moves it back. With `keychain` and no reachable keychain, a new vault falls back to `vault.key` with a log warning. Each profile has its own entry named in `~/.hermes/vault/vault.keyref` (no secret); `hermes profile create --clone-all` creates its own entry (refused if the keychain is unreachable), a renamed profile switches to its own entry on first open.
 - Keychain mode caveats: backups / synced copies of `~/.hermes` hold the vault without its key (run `hermes vault key migrate --to file` before moving a profile to another machine); the OS may prompt, and cron jobs while logged out cannot read the key (local logins fail with a clear error); a deleted keychain entry means lost items (restore the entry or delete `vault.json.enc` to start over). Opt-in, not default.
-- Fill channels: with the Camofox browser plugin (no CDP endpoint) the same origin checks run and the fill goes through its REST evaluate endpoint only when `CAMOFOX_URL` is loopback or HTTPS; in the Desktop in-app Browser the fill goes to that exact tab via the Desktop's authenticated preview request channel. Password-manager session tokens stay in Hermes' memory only (dropped after 30 idle minutes or on Lock) and go only to the single `op` / `bw` command that needs them.
+- Fill channels: with the Camofox browser plugin (no CDP endpoint) the same origin checks run and the fill goes through its REST evaluate endpoint only when `CAMOFOX_URL` is loopback or HTTPS; in the Desktop in-app Browser the fill goes to that exact tab via the Desktop's authenticated preview request channel. Password-manager session tokens stay in Hermes' memory only (dropped on Lock, when the chat session that unlocked ends, or on process exit; v1.0.8) and go only to the single `op` / `bw` command that needs them.
 - Plugin boundary: a third-party plugin running inside the Hermes process can do anything Hermes can, including filling a saved login; if you save logins and install unreviewed plugins, use `plugins.isolation: host` (and `plugins.host.launcher` for a sandbox). Another user on the machine is blocked by `0600`; anyone with a backup or sync copy of `~/.hermes` can decrypt in file mode but gets only ciphertext in keychain mode; an administrator / root or malware with your privileges can decrypt in either mode.
-- Source: https://hermesagent.com/docs/user-guide/features/credential-vault (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/features/credential-vault (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+
+### v1.0.8 additions
+
+- **Settings → Passwords & Logins** manages saved items and unlocks password managers; a Settings unlock stays in memory until **Lock** or the gateway stops (closing the window does not lock it), a chat unlock ends with the chat session.
 
 ## Related
 

@@ -28,8 +28,9 @@ tracker.InteractionSources.Add(interactionSource);
 
 ## Notes
 
-- Namespace: `Windows.UI.Composition.Interactions` (UWP-origin WinRT API, also usable from Windows App SDK / WinUI 3 desktop apps). Inherits from `CompositionObject`.
+- Namespace: `Microsoft.UI.Composition.Interactions` (Windows App SDK / WinUI 3). The UWP equivalent is `Windows.UI.Composition.Interactions.VisualInteractionSource`. Inherits from `CompositionObject`.
 - A single `InteractionTracker` commonly uses exactly one `VisualInteractionSource`; multiple sources are used only when there are multiple independent hit-test regions.
+- Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.composition.interactions.visualinteractionsource (fetched 2026-12-23)
 
 ## Related
 

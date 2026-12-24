@@ -131,7 +131,7 @@ else
 - The official page declares `uint32_t result;` without initializing or assigning it before `co_return result`, which reads an uninitialized value (undefined behavior); this page value-initializes it (`uint32_t result{};`) — assign the computed value inside the loop in real code.
 - The official page writes `winrt::resume_foreground(textblock.DispatcherQueue())` in the UI-thread example; for WinUI 3 this page replaces it with `wil::resume_foreground(...)` (see the correction above). The example omits try/catch; see the shutdown behavior note above.
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/cpp-winrt/concurrency-2 (en-us, fetched 2026-10-16)
-- Source (Notes correction): https://github.com/microsoft/wil/blob/v1.0.260126.7/include/wil/cppwinrt_helpers.h and https://github.com/microsoft/cppwinrt/blob/3.0.260818.1/strings/base_coroutine_system.h
+- Source (Notes correction): https://github.com/microsoft/wil/blob/v1.0.260126.7/include/wil/cppwinrt_helpers.h and https://github.com/microsoft/cppwinrt/blob/3.1.261204.4/strings/base_coroutine_system.h
 
 ## Related
 

@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/cluster-director/docs/create/process-overv
 
 # Cluster creation process overview
 
-Before creating a cluster you choose an orchestrator (Slurm or managed compute) and a creation method (pre-configured template for common GPU/TPU workloads, or custom step-by-step). You then define reusable compute, network and storage resource configurations and group them in the orchestrator.
+Before creating a cluster you choose an orchestrator (Slurm or managed compute) and a creation method (pre-configured template for common GPU/TPU workloads, or custom step-by-step). You can also create a read-only cluster by importing existing compute instances, networks, and shared storage; skip the steps below in that case. You then define reusable compute, network and storage resource configurations and group them in the orchestrator.
 
 ## Signature / Usage
 
@@ -12,22 +12,22 @@ Steps: 1) compute resources, 2) networking resources, 3) storage resources, 4) o
 
 ### Interactive planning prompt (Compute Advisor)
 
-The source offers this prompt for Compute Advisor (reproduced verbatim, including its numbering).
+The source offers this prompt for Compute Advisor (reproduced verbatim).
 
 ```text
 Act as a cloud architect. Help me design a cluster in Cluster Director based on my project quotas, existing reservations, and available regions.
 
-Start by asking me about my workload type (such as foundation model training, fine-tuning, or inference), my target scale, and whether I want to use the built-in Slurm scheduler or my own orchestrator on Compute Engine managed instance groups (MIGs). After I provide my workload details, walk me through the five setup steps in this guide:
+Start by asking me about my workload type (such as foundation model training, fine-tuning, inference, or HPC simulations), my target scale, and whether I want to use the built-in Slurm scheduler or my own orchestrator on Compute Engine managed instance groups (MIGs). After I provide my workload details, walk me through the five setup steps in this guide:
 
-1. Configure compute resources: Recommend machine series for compute nodes (A4X Max, A4X, A4, A3 Ultra, A3 Mega, TPU7x, TPU v6e, TPU v5p, or N2) and, for Slurm clusters, controller nodes (N2) and login nodes (C4A or N2), a deployment region and zone, and a consumption option (reservations, Flex-start, Spot, or on-demand).
+1. Configure compute resources: Recommend machine series for compute nodes (A4X Max, A4X, A4, A3 Ultra, A3 Mega, G4, H4D, C4, N4, N4D, N2, TPU7x, TPU v6e, or TPU v5p) and, for Slurm clusters, login nodes (N4, N4D, C4, N2D, E2, N2, or C4A for Arm clusters), a deployment region and zone, and a consumption option (future reservations for capacity blocks, future reservations in calendar mode, future reservations, on-demand reservations, Flex-start, Spot, or On-demand).
 
 2. Configure networking resources: Recommend whether to let Cluster Director create a new VPC network or to use an existing VPC or Shared VPC network with the required subnet, Private Google Access, health check (TCP port 8319), and IAP (TCP port 22) firewall rules.
 
 3. Configure storage resources: Recommend new or existing Filestore instances, Google Cloud Managed Lustre instances, or Cloud Storage buckets (noting that Slurm clusters require a Filestore or Managed Lustre instance for the shared /home directory).
 
-4. Configure the orchestrator:
+4. Configure the orchestrator: For a Slurm cluster, recommend compatible boot disks for login nodes (Hyperdisk Balanced for N4, N4D, C4, and C4A; Persistent Disk for N2D, E2, and N2), and define the partitions and nodesets with static and dynamic node counts (using multiples of 18 VMs for A4X nodesets and a static or dynamic TPU slice topology for TPU nodesets). For a managed compute cluster, define the MIGs, target sizes, accelerator topology (ensuring targetSize * 4 equals the slice topology chip count for TPU MIGs), boot disks, and additional disks.
 
-7. Configure data protection (optional): Identify whether I need a VPC Service Controls service perimeter and list the required restricted APIs.
+5. Configure data protection (optional): Identify whether I need a VPC Service Controls service perimeter and list the required restricted APIs.
 
 Format the recommendations as a Markdown summary table for each step, followed by recommended Google Cloud console settings and next steps.
 ```
@@ -42,11 +42,12 @@ Format the recommendations as a Markdown summary table for each step, followed b
 | Compute nodes: foundational model training and inference | A4X Max or A4X |
 | Compute nodes: large model training, fine-tuning, inference | A4, A3 Ultra, TPU7x, TPU v6e, or TPU v5p |
 | Compute nodes: mainstream inference and fine-tuning | A3 Mega |
-| Compute nodes: general-purpose HPC | N2 |
-| Controller nodes (Slurm only) | N2 |
-| Login nodes (Slurm only) | C4A or N2 |
+| Compute nodes: single-host inference, model tuning, graphics-intensive workloads | G4 |
+| Compute nodes: general-purpose HPC | C4, H4D, N2, N4, or N4D |
+| Controller node (Slurm only) | Provisioned and managed by Cluster Director; you can't select or modify its machine type or boot disk. |
+| Login nodes (Slurm only) | Predefined standard, highmem, or highcpu types of N4, N4D, C4, N2D, E2, or N2; also C4A if all compute nodes are A4X Max or A4X |
 | Location | All compute, storage and subnetwork resources must be in the same zone. AI zones (zone names containing `-ai` after the region name) are not supported. |
-| Consumption option | Reservation, Flex-start VMs, Spot VMs or on-demand; see [choose-consumption-option.md](./choose-consumption-option.md). |
+| Consumption option | Reservations, Flex-start VMs, Spot VMs or on-demand; see [choose-consumption-option.md](./choose-consumption-option.md). |
 
 ### Existing VPC or Shared VPC requirements
 
@@ -83,7 +84,7 @@ Configure private services access, enable the Cloud DNS API in the host project,
 | Setting | Rule |
 |---|---|
 | Slurm controller version | Settable only with gcloud CLI or REST API at creation; cannot be changed afterwards. Compute nodes cannot run a newer Slurm than the controller (for example, controller 25.05 cannot use an image requiring Slurm 26.05). |
-| Boot disks | Controller: standalone boot disks only. Login and compute nodes: standalone disks or Hyperdisk pools if the machine series supports Hyperdisk; pools must be existing storage pools or Hyperdisk Exapools using Hyperdisk Balanced, in the same project and zone as the nodes. |
+| Boot disks | Login nodes: N4, N4D, C4 and C4A need a Hyperdisk Balanced (`hyperdisk-balanced`) boot disk; N2D, E2 and N2 need a standalone Persistent Disk (`pd-balanced`, `pd-ssd`, or `pd-standard`). Size: at least 50 GB in the console, or 40 GB with the gcloud CLI or REST API (100 GB or more recommended). Compute and login nodes with Hyperdisk Balanced boot disks can use standalone disks or Hyperdisk pools; pools must be existing storage pools or Hyperdisk Exapools using Hyperdisk Balanced, in the same project and zone as the nodes. |
 | Nodeset | One compute resource configuration per nodeset; set `staticNodeCount`, `maxDynamicNodeCount` and boot disk settings. |
 | A4X | Total A4X VMs in a nodeset (static + dynamic) must be a multiple of 18 (capacity is provisioned in indivisible sub-blocks of 18 VMs). |
 | TPU nodesets | Either static or dynamic node count, not both; a static TPU nodeset needs an accelerator topology and a static count that is a multiple of the VMs per slice. |
@@ -101,9 +102,8 @@ Perimeter resources (`perimeterResources`): the cluster's project, plus the Shar
 ## Notes
 
 - Perimeter changes can take up to 30 minutes to take effect and then apply to any cluster created in the project.
-- The source's Compute Advisor prompt contains an empty step 4 and a step numbered 7; it is reproduced verbatim.
 - VPC networks, firewall rules and Shared VPC themselves are in `gcp-networking`; IAM in general is in `gcp-foundation`.
-- Source: https://docs.cloud.google.com/cluster-director/docs/create/process-overview (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/cluster-director/docs/create/process-overview (retrieved 2026-11-17, planning prompt, compute resources and boot disks 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

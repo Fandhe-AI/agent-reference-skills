@@ -20,11 +20,11 @@ xAI の AI コーディングエージェント Grok Build のリファレンス
 - `grok` CLI の版数は `references/terminal-ui/whats-new.md` に記載が無い。版数は推測せず、各ページの原文に従う
 - Grok Build SDK（`@cursor/sdk` / `cursor-sdk`）は `references/sdk-api/sdk-changelog.md` に 1.0.20 から 1.5.4（Dec 3, 2026）の記載がある
 - Agent SDK（`@grok/agent-sdk`）の変更履歴は `references/agent-sdk/changelog.md`（0.8.7 まで。2026-12-23 追補）
-- **追従の状況**（2026-12-23）: Agent SDK の各ページ（0.8.x の変更を含む）、Origin API の操作索引、Cloud Agents API の 8 ページ、キー割り当て、OTel wire、未収録だった 24 ページ、hosted results・egress IPs・Origin・Linear の 4 ページは公式の 2026-12-23 時点。quickstart・evals など意図的に改変・省略した内容を持つページと、上記以外のページは、各ページの `Source:` の取得日時点の要約。Origin API のエンドポイント別の本文は収録せず、変更は `references/origin/api-changelog.md` を確認する
+- **追従の状況**（2026-12-24）: Agent SDK の各ページ（0.8.x の変更を含む）、Origin API の操作索引、Cloud Agents API の 8 ページ、キー割り当て、OTel wire、未収録だった 24 ページ、hosted results・egress IPs・Origin・Linear の 4 ページは公式の 2026-12-23 時点。quickstart・evals など意図的に改変・省略した内容を持つページと、上記以外のページは、各ページの `Source:` の取得日時点の要約。2026-12-24 に全ページを取得し直して照合し、公式と食い違う記述（security review の threat model、Remote Control、router、OpenTelemetry の Datadog 設定など）を直し、個別ページが公式から消えた 3 モデルを削除した。その後、機械照合で差が残った 180 ページは公式の原文と読み比べて反映し、`cloud-agents/configuration-in-code.md` を追加した（要約で意図的に省いた細部は残る。大きなリファレンスは該当節のみ、一部は機械的な行差分で照合）。それ以外のページは機械照合のみ。Origin API のエンドポイント別の本文は収録せず、変更は `references/origin/api-changelog.md` を確認する
 
 ## 収録範囲と対象外
 
-- Grok Build Help（`/build/agents-window/help/**`、75 ページのサポート FAQ）は対象外
+- Grok Build Help（`/build/agents-window/help/**`、76 ページのサポート FAQ）は対象外
 - Origin API はエンドポイント別の本文と webhook ペイロードを収録しない。`references/origin/api-endpoints.md` に一覧のみを置く
 - `references/sdk-api/` は Grok Build SDK（`@cursor/sdk` / `cursor-sdk`、`Agent.create` で動かすコーディングエージェントの SDK）、`references/agent-sdk/` は Agent SDK（`@grok/agent-sdk`、`defineAgent`・channels・deploy・evals）で、別物
 - パッケージ名・環境変数・設定パス（`@cursor/sdk`、`CURSOR_API_KEY`、`cursor-agent`、`.cursor/` 等）は公式どおり Cursor の名前のまま収録している。Grok Build と Cursor の関係は本スキルでは扱わない
@@ -50,9 +50,9 @@ skills/xai-grok-build/
       README.md
     agent-sdk/            # 53 ページ: Agent SDK (@grok/agent-sdk) の quickstart・deployment・evals・channels・各種 reference と連携ガイド
       README.md
-    agents-window/        # 41 ページ: Agents Window のモード・projects・worktrees・hooks・MCP・skills・plugins・モデル
+    agents-window/        # 38 ページ: Agents Window のモード・projects・worktrees・hooks・MCP・skills・plugins・モデル
       README.md
-    cloud-agents/         # 51 ページ: Cloud Agents の setup・API endpoints・webhooks・automations・self-hosted worker・network
+    cloud-agents/         # 52 ページ: Cloud Agents の setup・API endpoints・webhooks・automations・self-hosted worker・network
       README.md
     code-review/          # 20 ページ: Bugbot・security review・vulnerability remediation・rollouts・evals
       README.md

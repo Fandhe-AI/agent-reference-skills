@@ -114,7 +114,7 @@ const result = streamText({
 });
 ```
 
-`onChunk` receives all stream part types from `stream`: `start`, `steering-message`, `start-step`, `text-start`, `text-delta`, `text-end`, `reasoning-start`, `reasoning-delta`, `reasoning-end`, `custom`, `source`, `file`, `reasoning-file`, `tool-call`, `tool-input-start`, `tool-input-delta`, `tool-input-end`, `tool-result`, `tool-error`, `tool-output-denied`, `tool-approval-request`, `tool-approval-response`, `finish-step`, `finish`, `abort`, `error`, `raw`.
+`onChunk` receives all stream part types from `stream`: `start`, `steering-message`, `start-step`, `reset-step`, `text-start`, `text-delta`, `text-end`, `reasoning-start`, `reasoning-delta`, `reasoning-end`, `custom`, `source`, `file`, `reasoning-file`, `tool-call`, `tool-input-start`, `tool-input-delta`, `tool-input-end`, `tool-result`, `tool-error`, `tool-output-denied`, `tool-approval-request`, `tool-approval-response`, `finish-step`, `finish`, `abort`, `error`, `raw`.
 
 #### Lifecycle callbacks (experimental)
 
@@ -198,6 +198,8 @@ const upperCaseTransform =
 
 When invoking `stopStream`, simulate the `finish-step` and `finish` events to guarantee a well-formed stream is returned and all callbacks are invoked.
 
+On `reset-step`, discard the parts from the current step before the replacement output arrives (handle it as a `case 'reset-step'` when consuming `stream`).
+
 ### Sources and citations
 
 Some providers (e.g. Perplexity, Google) include sources in the response; sources reference URLs or documents. Each `url` source has `id`, `url`, optional `title`, and `providerMetadata`. For OpenAI Responses and Anthropic web search, sources contain the retrieved references, which can include more references than the model cites. OpenAI file-search results are also exposed as document sources when the API returns them.
@@ -230,7 +232,9 @@ For `streamText`, citations are available on `text-end` events (associated with 
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/generating-text (ai@7.0.173); `steering-message` was added to the stream part types listed for `onChunk`.
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/generating-text (ai@7.1.19, retrieved 2026-12-24)
+- ai@7.0.173: `steering-message` was added to the stream part types listed for `onChunk`.
+- ai@7.1.19: `reset-step` was added to the stream part types listed for `onChunk`.
 - `streamText` immediately starts streaming and suppresses errors to prevent server crashes. Use the `onError` callback to log errors.
 - `result.textStream` is both a `ReadableStream` and an `AsyncIterable`.
 - `streamText` uses backpressure and only generates tokens as they are requested. You need to consume the stream in order for it to finish.

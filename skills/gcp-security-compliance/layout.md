@@ -11,7 +11,7 @@ skills/gcp-security-compliance/
   coverage.md                     # 収録範囲・対象外（SKILL.md から分離）
   freshness.md                    # 取得日・版・ライセンス・非推奨・既知の制約（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14
+    gcloud/                       # 機械生成: gcloud 593.0.0（取得 2026-11-14 / 2026-12-01）/ 596.0.1（取得 2026-12-23）
       README.md
       access-approval/
         README.md                 # gcloud access-approval（requests・service-account・settings）
@@ -37,15 +37,15 @@ skills/gcp-security-compliance/
       workspace-key-access/
         README.md                 # gcloud workspace-key-access（configs・endpoints・operations。beta のみ）
         workspace-key-access-<group>.md
-    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
+    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
       README.md
       <service>.md                # accessapproval / assuredworkloads / auditmanager / axt（Access Transparency）/ ciem / cloudcontrolspartner / cloudsecuritycompliance-1・2 / cloudsecurityscanner（Web Security Scanner）/ dspm / modelarmor / riskmanager / securitycenter-1〜4 / securitycentermanagement / securityposture ほか
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # accessapproval / assuredworkloads / auditmanager / cloudcontrolspartner / securitycenter / securityposture / websecurityscanner
         <api>.md
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # rest/ と同じ 7 API
@@ -53,7 +53,7 @@ skills/gcp-security-compliance/
     scc-overview-tiers/           # 公式ガイド由来（手書き）: SCC の概要・サービスティア・アクティベーション・アクセス制御・データ所在地・廃止告知
       README.md
       <page>.md                   # 例: service-tiers.md / deprecations.md
-    scc-findings/                 # 検出結果のクラス・重大度・状態・ライフサイクル・確認と管理・ミュート・クエリ・セキュリティマーク・issues
+    scc-findings/                 # 検出結果のクラス・重大度・状態・ライフサイクル・確認と管理・ミュート・クエリ・セキュリティマーク・issues・外部公開の検出（External Exposure）
       README.md
       <page>.md
     scc-api-notifications-export/ # API による検出結果の一覧・通知（Pub/Sub）・エクスポート
@@ -103,8 +103,8 @@ skills/gcp-security-compliance/
       <page>.md
 ```
 
-`references/gcloud/` が担当する gcloud グループ（8）: `access-approval` / `assured` / `audit-manager` / `compliance-manager` / `model-armor` / `scc` / `web-security-scanner` / `workspace-key-access`。`web-security-scanner` は README 上 alpha コマンドのみ、`workspace-key-access` は README 上 beta コマンドのみ（configs / endpoints / operations の 3 グループ。本文は README の記載のみで、用途の説明は公式 reference で確認する）。`scc` は 221 コマンドで、`scc manage services` / `scc manage custom-modules`（検出サービスの有効化とカスタムモジュール）と `scc postures` 系（Security posture）を含む。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS のみ（各ページ冒頭に明記）。
+`references/gcloud/` が担当する gcloud グループ（8）: `access-approval` / `assured` / `audit-manager` / `compliance-manager` / `model-armor` / `scc` / `web-security-scanner` / `workspace-key-access`。`web-security-scanner` は README 上 alpha コマンドのみ、`workspace-key-access` は README 上 beta コマンドのみ（configs / endpoints / operations の 3 グループ。本文は README の記載のみで、用途の説明は公式 reference で確認する）。`scc` は 221 コマンドで、`scc manage services` / `scc manage custom-modules`（検出サービスの有効化とカスタムモジュール）と `scc postures` 系（Security posture）を含む。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）（各ページ冒頭に明記）。
 
 `references/rest/` `references/rest-schemas/` の API（7）: `accessapproval` / `assuredworkloads` / `auditmanager` / `cloudcontrolspartner`（Sovereign Controls by Partners 向けの Cloud Controls Partner API）/ `securitycenter` / `securityposture` / `websecurityscanner`（Discovery のみで gcloud は alpha）。Compliance Manager と Model Armor の API は同梱の Discovery document（`google-api-python-client`）に含まれないため REST ページを持たない（gcloud と IAM を引く）。
 
-`references/iam/` のサービス: `accessapproval` / `assuredworkloads` / `auditmanager` / `axt`（Access Transparency）/ `ciem` / `cloudcontrolspartner` / `cloudnotifications` / `cloudsecuritycompliance`（Compliance Manager、2 分割）/ `cloudsecurityscanner`（Web Security Scanner）/ `compliancescanning` / `dspm` / `mandiant` / `modelarmor` / `riscconfigurationservice` / `riskmanager`（Cyber Insurance Hub）/ `securedlandingzone` / `securitycenter`（4 分割）/ `securitycentermanagement` / `securityposture` / `servicesecurityinsights`。
+`references/iam/` のサービス: `accessapproval` / `assuredworkloads` / `auditmanager` / `axt`（Access Transparency）/ `ciem` / `cloudcontrolspartner` / `cloudnotifications` / `cloudsecuritycompliance`（Compliance Manager、2 分割）/ `cloudsecurityscanner`（Web Security Scanner）/ `compliancescanning` / `dspm` / `mandiant` / `modelarmor` / `riscconfigurationservice` / `riskmanager`（Cyber Insurance Hub）/ `securedlandingzone` / `securitycenter`（4 分割）/ `securitycentermanagement` / `securityposture` / `servicesecurityinsights` / `externalexposure` / `threatintelligence` / `wiz` / `workspacekeyaccess`。

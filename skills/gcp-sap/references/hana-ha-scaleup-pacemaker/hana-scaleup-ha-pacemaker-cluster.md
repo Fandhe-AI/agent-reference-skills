@@ -181,11 +181,11 @@ On either instance as root confirm that the cluster shows both nodes (expected o
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-sles, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0. The RHEL column of the table is from https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-rhel.
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-sles, retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0. The RHEL column of the table is from https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-rhel.
 - The SLES `corosync.conf` is the same on both hosts except for the static IP of the HDB on the `Bindnetaddr` property (SLES 15 only) and the order of hostnames in `nodelist`.
 - The source gives no `hacluster` password value; you set it at the `passwd hacluster` prompt.
 - Package installation, `passwd`, `crm cluster init` / `join` and Pacemaker start run as root and change a production cluster; test in a non-production cluster first.
-- Adapted from the official docs: the source's `corosync.conf` `totem` block includes `secauth: off`; the line is left out of the block here so that cluster message authentication is not turned off.
+- Adapted from the official docs: the source's `corosync.conf` `totem` block includes `secauth: off`; the line is left out of the block here, and authentication and encryption are set by the explicit `crypto_hash` / `crypto_cipher` lines; the `secauth` default depends on the Corosync version (corosync.conf(5): on in 2.4.5, https://raw.githubusercontent.com/corosync/corosync/v2.4.5/man/corosync.conf.5; off in 3.1.0 to 3.1.9, https://raw.githubusercontent.com/corosync/corosync/v3.1.9/man/corosync.conf.5).
 
 ## Related
 

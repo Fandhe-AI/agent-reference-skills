@@ -1,6 +1,6 @@
 # Location Button
 
-A first-party, system-rendered button widget (`androidx.core:core-locationbutton`) that grants session-scoped precise location access with a single tap, without a runtime permission dialog or the app ever seeing the raw permission state — a privacy-preserving alternative to requesting `ACCESS_FINE_LOCATION` outright for one-off, in-the-moment location needs.
+A first-party, system-rendered button widget (`androidx.core.locationbutton:locationbutton`, Compose: `androidx.core.locationbutton:locationbutton-compose`) that grants session-scoped precise location access with a single tap, without a runtime permission dialog or the app ever seeing the raw permission state — a privacy-preserving alternative to requesting `ACCESS_FINE_LOCATION` outright for one-off, in-the-moment location needs.
 
 ## Signature / Usage
 
@@ -41,7 +41,8 @@ fun NearMeButton(onGranted: () -> Unit, onDenied: () -> Unit) {
 - Apps can additionally declare `android:usesPermissionFlags="onlyForLocationButton"` on `ACCESS_FINE_LOCATION` to restrict that permission to only ever being grantable through this button.
 - Starting with target API 37 (Android 17), Google Play policy requires apps that only need session-based location access to use this button instead of the standard runtime permission flow.
 - On Android 16 (API 36) and lower, the library falls back to a locally-rendered component that preserves the same visual layout but reverts to the standard runtime location permission prompt.
-- The library was in alpha at the time of writing; API surface may change.
+- The library is experimental: the only release is 1.0.0-alpha01 (June 17, 2026), so the API surface may change.
+- Source: https://developer.android.com/jetpack/androidx/releases/core-locationbutton (artifact coordinates and version; fetched 2026-12-23).
 
 ## Related
 

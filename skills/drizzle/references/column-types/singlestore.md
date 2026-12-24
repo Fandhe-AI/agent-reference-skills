@@ -1,5 +1,5 @@
 ---
-source: https://orm.drizzle.team/docs/column-types/singlestore
+source: https://orm.drizzle.team/docs/singlestore/column-types
 ---
 
 # SingleStore column types
@@ -48,7 +48,7 @@ export const table = singlestoreTable('table', {
 - `.$type<T>()` customizes the inferred TypeScript type for branded/unknown values without runtime checks
 - `.autoincrement()` marks a column `AUTO_INCREMENT`
 - `.$defaultFn()` / `.$onUpdateFn()` generate values at runtime; they do not affect `drizzle-kit` migrations
-- Source: `singlestore/column-types.mdx`
+- Source: https://orm.drizzle.team/docs/singlestore/column-types (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `singlestore/column-types.mdx`)
 
 ## Related
 

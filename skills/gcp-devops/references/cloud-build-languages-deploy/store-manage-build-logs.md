@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/build/docs/securing-builds/store-manage-bu
 
 # Store and manage build logs
 
-Store Cloud Build logs in user-created Cloud Logging or Cloud Storage buckets, or in a region-specific user-owned Cloud Storage bucket, to control retention and analysis. If build log storage is left undefined, Cloud Build stores logs in a Google Cloud-owned bucket with fewer analysis options. Storing logs in your own buckets incurs Cloud Storage and Cloud Logging costs (see the pricing pages).
+Store Cloud Build logs in user-created Cloud Logging or Cloud Storage buckets, or in a region-specific user-owned Cloud Storage bucket, to control retention and analysis. If build log storage is left undefined, Cloud Build creates and uses a user-owned regional bucket; it uses a Google Cloud-owned bucket, which has fewer analysis options, only if creating that bucket fails. Storing logs in your own buckets incurs Cloud Storage and Cloud Logging costs (see the pricing pages).
 
 ## Signature / Usage
 
@@ -68,6 +68,7 @@ The build ID is shown at the end of `gcloud builds submit` and in the ID column 
 
 ## Notes
 
+- Source inconsistency: the introduction of this source page still says undefined log storage uses a Google Cloud-owned bucket, while the 2026-11-11 release note (https://docs.cloud.google.com/build/docs/release-notes) and the build config file schema (https://docs.cloud.google.com/build/docs/build-config-file-schema) say a Cloud Build-created, user-owned regional bucket is the default (Google Cloud-owned only if creating it fails).
 - Corrected from the official docs: the user-created bucket example builds `us-east1-docker.pkg.dev/myproject/myimage`, which has no repository; the path is `us-east1-docker.pkg.dev/myproject/myrepo/myimage`.
 - If the Cloud Storage bucket and Cloud Build are in the same project and you use the legacy Cloud Build service account, that account already has the needed permissions and no additional grant is required. Prefer a user-specified build service account with a scoped bucket-level role over the legacy account.
 - Roles apply to the service account used for the build, as the source phrases it. `roles/storage.admin` is broad.
@@ -76,7 +77,7 @@ The build ID is shown at the end of `gcloud builds submit` and in the ID column 
 - A `serviceAccount` build config needs `logsBucket` or a logging option such as `CLOUD_LOGGING_ONLY`.
 - Alternatively use a user-created bucket in the same region as the build to align regions.
 - The source also shows JSON forms and Console steps for viewing logs.
-- Source: https://docs.cloud.google.com/build/docs/securing-builds/store-manage-build-logs (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/build/docs/securing-builds/store-manage-build-logs (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

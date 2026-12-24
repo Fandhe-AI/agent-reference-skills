@@ -198,7 +198,7 @@ cors.delete()
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/migrations3.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/migrations3.rst, tag 1.44.15; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/migrations3.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/migrations3.rst, tag 1.45.7; retrieved 2026-12-24)
 - `bucket.delete()`, `key.delete()`, `delete_cors()` and `cors.delete()` in the examples delete the bucket, object or CORS configuration; run them only against resources you intend to remove.
 - The `public-read` ACL examples make an object publicly readable on purpose; restrict the ACL in real use.
 - S3 here is Amazon S3; Cloudflare R2 is covered by cloudflare-storage, Google Cloud Storage by gcp-storage, Supabase Storage by supabase.

@@ -150,7 +150,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `actionType` | string enum | Allow or deny type. Values: `ACTION_TYPE_UNSPECIFIED`, `ALLOW`, `DENY`. |
-| `condition` | string | Org policy condition/expression. For example: `resource.instanceName.matches("(production\|test)_(.+_)?[\d]+")` or, `resource.management.auto_upgrade == true` The max length of the condition is 1000 characters. |
+| `condition` | string | Org policy condition/expression. For example: `resource.instanceName.matches("(production\|test)_(.+_)?[\d]+")` or, `resource.management.auto_upgrade == true` The max length of the condition is 1,500 characters. |
 | `methodTypes` | `array<string enum>` | All the operations being applied for this constraint. Values: `METHOD_TYPE_UNSPECIFIED`, `CREATE`, `UPDATE`, `DELETE`, `REMOVE_GRANT`, `GOVERN_TAGS`. |
 | `parameters` | `map<string, GoogleCloudOrgpolicyV2ConstraintCustomConstraintDefinitionParameter>` | Stores the structure of `Parameters` used by the constraint condition. The key of `map` represents the name of the parameter. |
 | `resourceTypes` | `array<string>` | The resource instance type that this policy applies to, in the format `/`. Example: \* `compute.googleapis.com/Instance`. |
@@ -183,7 +183,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `actionType` | string enum | Allow or deny type. Values: `ACTION_TYPE_UNSPECIFIED`, `ALLOW`, `DENY`. |
-| `condition` | string | A Common Expression Language (CEL) condition which is used in the evaluation of the constraint. For example: `resource.instanceName.matches("(production\|test)_(.+_)?[\d]+")` or, `resource.management.auto_upgrade == true` The max length of the condition is 1000 characters. |
+| `condition` | string | A Common Expression Language (CEL) condition which is used in the evaluation of the constraint. For example: `resource.instanceName.matches("(production\|test)_(.+_)?[\d]+")` or, `resource.management.auto_upgrade == true` The max length of the condition is 1,500 characters. |
 | `description` | string | Detailed information about this custom policy constraint. The max length of the description is 2000 characters. |
 | `displayName` | string | One line display name for the UI. The max length of the display_name is 200 characters. |
 | `methodTypes` | `array<string enum>` | All the operations being applied for this constraint. Values: `METHOD_TYPE_UNSPECIFIED`, `CREATE`, `UPDATE`, `DELETE`, `REMOVE_GRANT`, `GOVERN_TAGS`. |
@@ -261,7 +261,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v2 of `orgpolicy` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/orgpolicy.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v2 (revision 20260723) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/orgpolicy.v2.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v2 of `orgpolicy` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/orgpolicy.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v2 (revision 20261119) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/orgpolicy.v2.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Deprecated: `GoogleCloudOrgpolicyV2Policy.alternate` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
 - Source: https://orgpolicy.googleapis.com/$discovery/rest?version=v2 (https://developers.google.com/discovery)
 

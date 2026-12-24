@@ -4,7 +4,7 @@ source: https://firebase.google.com/docs/hosting/reserved-urls
 
 # Reserved URLs
 
-Hosting reserves URLs that begin with `/__`, available when deployed and on a local server. Loading the Firebase SDKs from them is a legacy workflow (namespaced or compat CDN SDK) that is not recommended for new apps; use the [modular SDK](https://firebase.google.com/docs/web/setup).
+Hosting reserves URLs that begin with `/__`, available when deployed and on a local server. Loading the Firebase SDKs from them is a legacy workflow (namespaced or compat CDN SDK) that is not recommended for new apps; use the [modular SDK](../web-setup/setup.md).
 
 ## Signature / Usage
 

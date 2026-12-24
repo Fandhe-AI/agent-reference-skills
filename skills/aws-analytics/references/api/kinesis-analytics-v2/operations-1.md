@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/kinesis-analytics-v2/service/2018-05-23/kinesis-analytics-v2-2018-05-23.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/kinesis-analytics-v2/service/2018-05-23/kinesis-analytics-v2-2018-05-23.json
 ---
 
 # Amazon Kinesis Analytics operations (kinesis-analytics-v2)
@@ -131,7 +131,7 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 - HTTP: `POST /` with `X-Amz-Target: KinesisAnalytics_20180523.AddApplicationReferenceDataSource`
 - CLI: `aws kinesisanalyticsv2 add-application-reference-data-source`
 - boto3: `add_application_reference_data_source` (client `kinesisanalyticsv2`)
-- IAM actions: `kinesisanalytics:AddApplicationReferenceDataSource`, `iam:PassRole`
+- IAM actions: `kinesisanalytics:AddApplicationReferenceDataSource`
 
 Request (`AddApplicationReferenceDataSourceRequest`):
 
@@ -419,7 +419,7 @@ Request (`DeleteApplicationSnapshotRequest`):
 |---|---|---|---|---|
 | `ApplicationName` | string | yes | length 1..128; pattern `^[a-zA-Z0-9_.-]+$` | The name of an existing application. |
 | `SnapshotName` | string | yes | length 1..256; pattern `^[a-zA-Z0-9_.-]+$` | The identifier for the snapshot delete. |
-| `SnapshotCreationTimestamp` | timestamp | yes |  | The creation timestamp of the application snapshot to delete. You can retrieve this value using or . |
+| `SnapshotCreationTimestamp` | timestamp | yes |  | The creation timestamp of the application snapshot to delete. You can retrieve this value using DescribeApplicationSnapshot or ListApplicationSnapshots. |
 
 Response (`DeleteApplicationSnapshotResponse`):
 
@@ -539,7 +539,7 @@ Request (`DescribeApplicationSnapshotRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `ApplicationName` | string | yes | length 1..128; pattern `^[a-zA-Z0-9_.-]+$` | The name of an existing application. |
-| `SnapshotName` | string | yes | length 1..256; pattern `^[a-zA-Z0-9_.-]+$` | The identifier of an application snapshot. You can retrieve this value using . |
+| `SnapshotName` | string | yes | length 1..256; pattern `^[a-zA-Z0-9_.-]+$` | The identifier of an application snapshot. You can retrieve this value using ListApplicationSnapshots. |
 
 Response (`DescribeApplicationSnapshotResponse`):
 
@@ -1052,12 +1052,12 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/kinesis-analytics-v2/service/2018-05-23/kinesis-analytics-v2-2018-05-23.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesisanalytics.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesisanalyticsv2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `AddApplicationInputProcessingConfiguration`: `kinesisanalytics:AddApplicationInputProcessingConfiguration` (linked to https://docs.aws.amazon.com/managed-flink/latest/apiv2/API_AddApplicationInputProcessingConfiguration.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/kinesisanalyticsv2/2018-05-23/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/kinesis-analytics-v2/service/2018-05-23/kinesis-analytics-v2-2018-05-23.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesisanalytics.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesisanalyticsv2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `AddApplicationInputProcessingConfiguration`: `kinesisanalytics:AddApplicationInputProcessingConfiguration` (linked to https://docs.aws.amazon.com/managed-flink/latest/apiv2/API_AddApplicationInputProcessingConfiguration.html) | `AddApplicationReferenceDataSource`: `kinesisanalytics:AddApplicationReferenceDataSource` (linked to https://docs.aws.amazon.com/managed-flink/latest/apiv2/API_AddApplicationReferenceDataSource.html).
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/kinesisanalyticsv2/2018-05-23/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/kinesisanalyticsv2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/kinesisanalyticsv2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

@@ -202,6 +202,7 @@ service firebase.storage {
 - Cloud Storage buckets shared with App Engine make uploaded files public under open rules.
 - `get()` / `exists()` in Cloud Firestore rules are billed reads.
 - The Realtime Database rules examples keep the `//` comments as the official page writes them. They are rules files, not strict JSON, so a JSON parser rejects them.
+- Version: the rules examples without a `rules_version` line run as version 1, the default. They do not need a version 2 feature. In your own file, put `rules_version = '2';` on the first line. With version 2, a recursive wildcard also matches zero path items. In Cloud Storage, only version 2 lets `allow read` include `list`.
 - Source: https://firebase.google.com/docs/storage/security/core-syntax (`match /b/{bucket}/o`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/insecure-rules (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

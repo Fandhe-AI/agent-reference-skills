@@ -1,8 +1,8 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lambda/service/2015-03-31/lambda-2015-03-31.json
 ---
 
-# AWS Lambda operations (lambda) (part 1/3)
+# AWS Lambda operations (lambda) (part 1/4)
 
 ## Signature / Usage
 
@@ -22,7 +22,7 @@ Request (`AddLayerVersionPermissionRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `LayerName` | string | uri | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. |
+| `LayerName` | string | uri | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length. |
 | `VersionNumber` | long | uri | yes |  | The version number. |
 | `StatementId` | string | body | yes | length 1..100; pattern `^([a-zA-Z0-9-_]+)$` | An identifier that distinguishes the policy from others on the same layer version. |
 | `Action` | string | body | yes | length 0..22; pattern `^lambda:GetLayerVersion$` | The API action that grants access to the layer. For example, `lambda:GetLayerVersion`. |
@@ -39,7 +39,7 @@ Response (`AddLayerVersionPermissionResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`PolicyLengthExceededException`](shapes-2.md#policylengthexceededexception), [`PreconditionFailedException`](shapes-2.md#preconditionfailedexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `AddLayerVersionPermission`, lines 1869-1883 of the model file, verbatim): To add permissions to a layer version
+Example from the model (`smithy.api#examples` of `AddLayerVersionPermission`, lines 1875-1889 of the model file, verbatim): To add permissions to a layer version
 
 ```json
           {
@@ -92,7 +92,7 @@ Response (`AddPermissionResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`PolicyLengthExceededException`](shapes-2.md#policylengthexceededexception), [`PreconditionFailedException`](shapes-2.md#preconditionfailedexception), [`PublicPolicyException`](shapes-2.md#publicpolicyexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `AddPermission`, lines 2058-2072 of the model file, verbatim): To grant Amazon S3 permission to invoke a function
+Example from the model (`smithy.api#examples` of `AddPermission`, lines 2064-2078 of the model file, verbatim): To grant Amazon S3 permission to invoke a function
 
 ```json
           {
@@ -112,7 +112,7 @@ Example from the model (`smithy.api#examples` of `AddPermission`, lines 2058-207
           },
 ```
 
-Example from the model (`smithy.api#examples` of `AddPermission`, lines 2073-2085 of the model file, verbatim): To grant another account permission to invoke a function
+Example from the model (`smithy.api#examples` of `AddPermission`, lines 2079-2091 of the model file, verbatim): To grant another account permission to invoke a function
 
 ```json
           {
@@ -189,7 +189,7 @@ Response (`AliasConfiguration`):
 
 Errors: [`AliasLimitExceededException`](shapes-1.md#aliaslimitexceededexception), [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `CreateAlias`, lines 4583-4599 of the model file, verbatim): To create an alias for a Lambda function
+Example from the model (`smithy.api#examples` of `CreateAlias`, lines 4730-4746 of the model file, verbatim): To create an alias for a Lambda function
 
 ```json
           {
@@ -282,13 +282,13 @@ Request (`CreateEventSourceMappingRequest`):
 | `EventSourceArn` | string | body | no | length 0..10000; pattern `^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\-])+:((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1})?:(\d{12})?:(.*)$` | The Amazon Resource Name (ARN) of the event source.<br>- Amazon Kinesis – The ARN of the data stream or a stream consumer.<br>- Amazon DynamoDB Streams – The ARN of the stream.<br>- Amazon Simple Queue Service – The ARN of the queue.<br>- Amazon Managed Streaming for Apache Kafka – The ARN of the cluster or the ARN of the VPC connection (for [cross-account event source mappings](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#msk-multi-vpc)).<br>- Amazon MQ – The ARN of the broker.<br>- Amazon DocumentDB – The ARN of the DocumentDB change stream. |
 | `FunctionName` | string | body | yes | length 1..256; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_\.]+)(:(\$LATEST(\.PUBLISHED)?\|[a-zA-Z0-9-_]+))?$` | The name or ARN of the Lambda function.<br>Name formats<br>- Function name – `MyFunction`.<br>- Function ARN – `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.<br>- Version or Alias ARN – `arn:aws:lambda:us-west-2:123456789012:function:MyFunction:PROD`.<br>- Partial ARN – `123456789012:function:MyFunction`.<br>The length constraint applies only to the full ARN. If you specify only the function name, it's limited to 64 characters in length. |
 | `Enabled` | boolean | body | no |  | When true, the event source mapping is active. When false, Lambda pauses polling and invocation.<br>Default: True |
-| `BatchSize` | integer | body | no | range 1..10000 | The maximum number of records in each batch that Lambda pulls from your stream or queue and sends to your function. Lambda passes all of the records in the batch to the function in a single call, up to the payload limit for synchronous invocation (6 MB).<br>- Amazon Kinesis – Default 100. Max 10,000.<br>- Amazon DynamoDB Streams – Default 100. Max 10,000.<br>- Amazon Simple Queue Service – Default 10. For standard queues the max is 10,000. For FIFO queues the max is 10.<br>- Amazon Managed Streaming for Apache Kafka – Default 100. Max 10,000.<br>- Self-managed Apache Kafka – Default 100. Max 10,000.<br>- Amazon MQ (ActiveMQ and RabbitMQ) – Default 100. Max 10,000.<br>- DocumentDB – Default 100. Max 10,000. |
+| `BatchSize` | integer | body | no | range 1..10000 | The maximum number of records in each batch that Lambda pulls from your stream or queue and sends to your function. Lambda passes all of the records in the batch to the function in a single call, up to the payload limit for synchronous invocation (6 MB).<br>- Amazon Kinesis – Default 100. Max 10,000.<br>- Amazon DynamoDB Streams – Default 100. Max 10,000.<br>- Amazon Simple Queue Service – Default 10. For standard queues the max is 10,000. For FIFO queues, the max is 10,000 if the event source mapping uses provisioned mode. Otherwise, the max is 10.<br>- Amazon Managed Streaming for Apache Kafka – Default 100. Max 10,000.<br>- Self-managed Apache Kafka – Default 100. Max 10,000.<br>- Amazon MQ (ActiveMQ and RabbitMQ) – Default 100. Max 10,000.<br>- DocumentDB – Default 100. Max 10,000. |
 | `FilterCriteria` | [FilterCriteria](shapes-1.md#filtercriteria) | body | no |  | An object that defines the filter criteria that determine whether Lambda should process an event. For more information, see [Lambda event filtering](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html). |
 | `KMSKeyArn` | string | body | no | length 0..10000; pattern `^(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)\|()$` | The ARN of the Key Management Service (KMS) customer managed key that Lambda uses to encrypt your function's [filter criteria](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html#filtering-basics). By default, Lambda does not encrypt your filter criteria object. Specify this property to encrypt data using your own customer managed key. |
 | `MetricsConfig` | [EventSourceMappingMetricsConfig](shapes-1.md#eventsourcemappingmetricsconfig) | body | no |  | The metrics configuration for your event source. For more information, see [Event source mapping metrics](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html#event-source-mapping-metrics). |
 | `LoggingConfig` | [EventSourceMappingLoggingConfig](shapes-1.md#eventsourcemappingloggingconfig) | body | no |  | (Amazon MSK, and self-managed Apache Kafka only) The logging configuration for your event source. For more information, see [Event source mapping logging](https://docs.aws.amazon.com/lambda/latest/dg/esm-logging.html). |
 | `ScalingConfig` | [ScalingConfig](shapes-2.md#scalingconfig) | body | no |  | (Amazon SQS only) The scaling configuration for the event source. For more information, see [Configuring maximum concurrency for Amazon SQS event sources](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#events-sqs-max-concurrency). |
-| `MaximumBatchingWindowInSeconds` | integer | body | no | range 0..300 | The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure `MaximumBatchingWindowInSeconds` to any value from 0 seconds to 300 seconds in increments of seconds.<br>For Kinesis, DynamoDB, and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change `MaximumBatchingWindowInSeconds` in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.<br>Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1.<br>Not supported for Kafka event source mappings when `ConsumptionMode` is `Queue`. |
+| `MaximumBatchingWindowInSeconds` | integer | body | no | range 0..300 | The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure `MaximumBatchingWindowInSeconds` to any value from 0 seconds to 300 seconds in increments of seconds.<br>For Kinesis, DynamoDB, and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change `MaximumBatchingWindowInSeconds` in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.<br>Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1.<br>For Amazon SQS FIFO queues, you can set a batching window greater than 0 seconds only if the event source mapping uses provisioned mode.<br>Not supported for Kafka event source mappings when `ConsumptionMode` is `Queue`. |
 | `ParallelizationFactor` | integer | body | no | range 1..10 | (Kinesis and DynamoDB Streams only) The number of batches to process from each shard concurrently. |
 | `StartingPosition` | [EventSourcePosition](shapes-1.md#eventsourceposition) | body | no |  | The position in a stream from which to start reading. Required for Amazon Kinesis and Amazon DynamoDB Stream event sources. `AT_TIMESTAMP` is supported only for Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed Apache Kafka.<br>Not supported for Kafka event source mappings when `ConsumptionMode` is `Queue`. |
 | `StartingPositionTimestamp` | timestamp | body | no |  | With `StartingPosition` set to `AT_TIMESTAMP`, the time from which to start reading. `StartingPositionTimestamp` cannot be in the future.<br>Not supported for Kafka event source mappings when `ConsumptionMode` is `Queue`. |
@@ -316,7 +316,7 @@ Response (`EventSourceMappingConfiguration`):
 | `StartingPosition` | [EventSourcePosition](shapes-1.md#eventsourceposition) | body |  | The position in a stream from which to start reading. Required for Amazon Kinesis and Amazon DynamoDB Stream event sources. `AT_TIMESTAMP` is supported only for Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed Apache Kafka. |
 | `StartingPositionTimestamp` | timestamp | body |  | With `StartingPosition` set to `AT_TIMESTAMP`, the time from which to start reading. `StartingPositionTimestamp` cannot be in the future. |
 | `BatchSize` | integer | body | range 1..10000 | The maximum number of records in each batch that Lambda pulls from your stream or queue and sends to your function. Lambda passes all of the records in the batch to the function in a single call, up to the payload limit for synchronous invocation (6 MB).<br>Default value: Varies by service. For Amazon SQS, the default is 10. For all other services, the default is 100.<br>Related setting: When you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1. |
-| `MaximumBatchingWindowInSeconds` | integer | body | range 0..300 | The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure `MaximumBatchingWindowInSeconds` to any value from 0 seconds to 300 seconds in increments of seconds.<br>For streams and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change `MaximumBatchingWindowInSeconds` in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.<br>Related setting: For streams and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1. |
+| `MaximumBatchingWindowInSeconds` | integer | body | range 0..300 | The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure `MaximumBatchingWindowInSeconds` to any value from 0 seconds to 300 seconds in increments of seconds.<br>For streams and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change `MaximumBatchingWindowInSeconds` in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.<br>Related setting: For streams and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1.<br>For Amazon SQS FIFO queues, you can set a batching window greater than 0 seconds only if the event source mapping uses provisioned mode. |
 | `ParallelizationFactor` | integer | body | range 1..10 | (Kinesis and DynamoDB Streams only) The number of batches to process concurrently from each shard. The default value is 1. |
 | `EventSourceArn` | string | body | length 0..10000; pattern `^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\-])+:((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1})?:(\d{12})?:(.*)$` | The Amazon Resource Name (ARN) of the event source. |
 | `FilterCriteria` | [FilterCriteria](shapes-1.md#filtercriteria) | body |  | An object that defines the filter criteria that determine whether Lambda should process an event. For more information, see [Lambda event filtering](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html).<br>If filter criteria is encrypted, this field shows up as `null` in the response of ListEventSourceMapping API calls. You can view this field in plaintext in the response of GetEventSourceMapping and DeleteEventSourceMapping calls if you have `kms:Decrypt` permissions for the correct KMS key. |
@@ -348,7 +348,7 @@ Response (`EventSourceMappingConfiguration`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `CreateEventSourceMapping`, lines 4998-5015 of the model file, verbatim): To create a mapping between an event source and an AWS Lambda function
+Example from the model (`smithy.api#examples` of `CreateEventSourceMapping`, lines 5145-5162 of the model file, verbatim): To create a mapping between an event source and an AWS Lambda function
 
 ```json
           {
@@ -413,7 +413,7 @@ Request (`CreateFunctionRequest`):
 | `CapacityProviderConfig` | [CapacityProviderConfig](shapes-1.md#capacityproviderconfig) | body | no |  | Configuration for the capacity provider that manages compute resources for Lambda functions. |
 | `DurableConfig` | [DurableConfig](shapes-1.md#durableconfig) | body | no |  | Configuration settings for durable functions. Enables creating functions with durability that can remember their state and continue execution even after interruptions. |
 | `RuntimeConfig` | [FunctionRuntimeConfig](shapes-1.md#functionruntimeconfig) | body | no |  | The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses. |
-| `AcceleratorConfig` | [AcceleratorConfig](shapes-1.md#acceleratorconfig) | body | no |  | The accelerator resource settings for a Lambda execution environment. |
+| `AcceleratorConfig` | [AcceleratorConfig](shapes-1.md#acceleratorconfig) | body | no |  | The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (`CapacityProviderConfig`) for Lambda Managed Instances. |
 
 Response (`FunctionConfiguration`):
 
@@ -460,11 +460,11 @@ Response (`FunctionConfiguration`):
 | `ConfigSha256` | string | body |  | The SHA256 hash of the function configuration. |
 | `DurableConfig` | [DurableConfig](shapes-1.md#durableconfig) | body |  | The function's durable execution configuration settings, if the function is configured for durability. |
 | `RuntimeConfig` | [FunctionRuntimeConfig](shapes-1.md#functionruntimeconfig) | body |  | The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses. |
-| `AcceleratorConfig` | [AcceleratorConfig](shapes-1.md#acceleratorconfig) | body |  | The accelerator resource settings for a Lambda execution environment. |
+| `AcceleratorConfig` | [AcceleratorConfig](shapes-1.md#acceleratorconfig) | body |  | The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (`CapacityProviderConfig`) for Lambda Managed Instances. |
 
 Errors: [`CodeSigningConfigNotFoundException`](shapes-1.md#codesigningconfignotfoundexception), [`CodeStorageExceededException`](shapes-1.md#codestorageexceededexception), [`CodeVerificationFailedException`](shapes-1.md#codeverificationfailedexception), [`FunctionVersionsPerCapacityProviderLimitExceededException`](shapes-1.md#functionversionspercapacityproviderlimitexceededexception), [`InvalidCodeSignatureException`](shapes-1.md#invalidcodesignatureexception), [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `CreateFunction`, lines 5360-5425 of the model file, verbatim): To create a function
+Example from the model (`smithy.api#examples` of `CreateFunction`, lines 5507-5572 of the model file, verbatim): To create a function
 
 ```json
           {
@@ -586,7 +586,7 @@ Response: none
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `DeleteAlias`, lines 5983-5990 of the model file, verbatim): To delete a Lambda function alias
+Example from the model (`smithy.api#examples` of `DeleteAlias`, lines 6321-6328 of the model file, verbatim): To delete a Lambda function alias
 
 ```json
           {
@@ -689,7 +689,7 @@ Response (`EventSourceMappingConfiguration`):
 | `StartingPosition` | [EventSourcePosition](shapes-1.md#eventsourceposition) | body |  | The position in a stream from which to start reading. Required for Amazon Kinesis and Amazon DynamoDB Stream event sources. `AT_TIMESTAMP` is supported only for Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed Apache Kafka. |
 | `StartingPositionTimestamp` | timestamp | body |  | With `StartingPosition` set to `AT_TIMESTAMP`, the time from which to start reading. `StartingPositionTimestamp` cannot be in the future. |
 | `BatchSize` | integer | body | range 1..10000 | The maximum number of records in each batch that Lambda pulls from your stream or queue and sends to your function. Lambda passes all of the records in the batch to the function in a single call, up to the payload limit for synchronous invocation (6 MB).<br>Default value: Varies by service. For Amazon SQS, the default is 10. For all other services, the default is 100.<br>Related setting: When you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1. |
-| `MaximumBatchingWindowInSeconds` | integer | body | range 0..300 | The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure `MaximumBatchingWindowInSeconds` to any value from 0 seconds to 300 seconds in increments of seconds.<br>For streams and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change `MaximumBatchingWindowInSeconds` in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.<br>Related setting: For streams and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1. |
+| `MaximumBatchingWindowInSeconds` | integer | body | range 0..300 | The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure `MaximumBatchingWindowInSeconds` to any value from 0 seconds to 300 seconds in increments of seconds.<br>For streams and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change `MaximumBatchingWindowInSeconds` in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.<br>Related setting: For streams and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1.<br>For Amazon SQS FIFO queues, you can set a batching window greater than 0 seconds only if the event source mapping uses provisioned mode. |
 | `ParallelizationFactor` | integer | body | range 1..10 | (Kinesis and DynamoDB Streams only) The number of batches to process concurrently from each shard. The default value is 1. |
 | `EventSourceArn` | string | body | length 0..10000; pattern `^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\-])+:((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1})?:(\d{12})?:(.*)$` | The Amazon Resource Name (ARN) of the event source. |
 | `FilterCriteria` | [FilterCriteria](shapes-1.md#filtercriteria) | body |  | An object that defines the filter criteria that determine whether Lambda should process an event. For more information, see [Lambda event filtering](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html).<br>If filter criteria is encrypted, this field shows up as `null` in the response of ListEventSourceMapping API calls. You can view this field in plaintext in the response of GetEventSourceMapping and DeleteEventSourceMapping calls if you have `kms:Decrypt` permissions for the correct KMS key. |
@@ -721,7 +721,7 @@ Response (`EventSourceMappingConfiguration`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceInUseException`](shapes-2.md#resourceinuseexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `DeleteEventSourceMapping`, lines 6336-6351 of the model file, verbatim): To delete a Lambda function event source mapping
+Example from the model (`smithy.api#examples` of `DeleteEventSourceMapping`, lines 6674-6689 of the model file, verbatim): To delete a Lambda function event source mapping
 
 ```json
           {
@@ -766,7 +766,7 @@ Response (`DeleteFunctionResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `DeleteFunction`, lines 6423-6430 of the model file, verbatim): To delete a version of a Lambda function
+Example from the model (`smithy.api#examples` of `DeleteFunction`, lines 6761-6768 of the model file, verbatim): To delete a version of a Lambda function
 
 ```json
           {
@@ -815,7 +815,7 @@ Response: none
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `DeleteFunctionConcurrency`, lines 6550-6556 of the model file, verbatim): To remove the reserved concurrent execution limit from a function
+Example from the model (`smithy.api#examples` of `DeleteFunctionConcurrency`, lines 6888-6894 of the model file, verbatim): To remove the reserved concurrent execution limit from a function
 
 ```json
           {
@@ -846,7 +846,7 @@ Response: none
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `DeleteFunctionEventInvokeConfig`, lines 6627-6634 of the model file, verbatim): To delete an asynchronous invocation configuration
+Example from the model (`smithy.api#examples` of `DeleteFunctionEventInvokeConfig`, lines 6965-6972 of the model file, verbatim): To delete an asynchronous invocation configuration
 
 ```json
           {
@@ -891,14 +891,14 @@ Request (`DeleteLayerVersionRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `LayerName` | string | uri | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. |
+| `LayerName` | string | uri | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length. |
 | `VersionNumber` | long | uri | yes |  | The version number. |
 
 Response: none
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `DeleteLayerVersion`, lines 6848-6855 of the model file, verbatim): To delete a version of a Lambda layer
+Example from the model (`smithy.api#examples` of `DeleteLayerVersion`, lines 7311-7318 of the model file, verbatim): To delete a version of a Lambda layer
 
 ```json
           {
@@ -931,7 +931,7 @@ Response: none
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `DeleteProvisionedConcurrencyConfig`, lines 6940-6947 of the model file, verbatim): To delete a provisioned concurrency configuration
+Example from the model (`smithy.api#examples` of `DeleteProvisionedConcurrencyConfig`, lines 7403-7410 of the model file, verbatim): To delete a provisioned concurrency configuration
 
 ```json
           {
@@ -984,9 +984,9 @@ Response (`GetAccountSettingsResponse`):
 | `AccountLimit` | [AccountLimit](shapes-1.md#accountlimit) | body |  | Limits that are related to concurrency and code storage. |
 | `AccountUsage` | [AccountUsage](shapes-1.md#accountusage) | body |  | The number of functions and amount of storage in use. |
 
-Errors: [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
+Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `GetAccountSettings`, lines 11252-11268 of the model file, verbatim): To get account settings
+Example from the model (`smithy.api#examples` of `GetAccountSettings`, lines 11955-11971 of the model file, verbatim): To get account settings
 
 ```json
           {
@@ -1037,7 +1037,7 @@ Response (`AliasConfiguration`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `GetAlias`, lines 11354-11368 of the model file, verbatim): To get a Lambda function alias
+Example from the model (`smithy.api#examples` of `GetAlias`, lines 12057-12071 of the model file, verbatim): To get a Lambda function alias
 
 ```json
           {
@@ -1221,7 +1221,7 @@ Response (`EventSourceMappingConfiguration`):
 | `StartingPosition` | [EventSourcePosition](shapes-1.md#eventsourceposition) | body |  | The position in a stream from which to start reading. Required for Amazon Kinesis and Amazon DynamoDB Stream event sources. `AT_TIMESTAMP` is supported only for Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed Apache Kafka. |
 | `StartingPositionTimestamp` | timestamp | body |  | With `StartingPosition` set to `AT_TIMESTAMP`, the time from which to start reading. `StartingPositionTimestamp` cannot be in the future. |
 | `BatchSize` | integer | body | range 1..10000 | The maximum number of records in each batch that Lambda pulls from your stream or queue and sends to your function. Lambda passes all of the records in the batch to the function in a single call, up to the payload limit for synchronous invocation (6 MB).<br>Default value: Varies by service. For Amazon SQS, the default is 10. For all other services, the default is 100.<br>Related setting: When you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1. |
-| `MaximumBatchingWindowInSeconds` | integer | body | range 0..300 | The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure `MaximumBatchingWindowInSeconds` to any value from 0 seconds to 300 seconds in increments of seconds.<br>For streams and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change `MaximumBatchingWindowInSeconds` in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.<br>Related setting: For streams and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1. |
+| `MaximumBatchingWindowInSeconds` | integer | body | range 0..300 | The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure `MaximumBatchingWindowInSeconds` to any value from 0 seconds to 300 seconds in increments of seconds.<br>For streams and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change `MaximumBatchingWindowInSeconds` in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.<br>Related setting: For streams and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1.<br>For Amazon SQS FIFO queues, you can set a batching window greater than 0 seconds only if the event source mapping uses provisioned mode. |
 | `ParallelizationFactor` | integer | body | range 1..10 | (Kinesis and DynamoDB Streams only) The number of batches to process concurrently from each shard. The default value is 1. |
 | `EventSourceArn` | string | body | length 0..10000; pattern `^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\-])+:((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1})?:(\d{12})?:(.*)$` | The Amazon Resource Name (ARN) of the event source. |
 | `FilterCriteria` | [FilterCriteria](shapes-1.md#filtercriteria) | body |  | An object that defines the filter criteria that determine whether Lambda should process an event. For more information, see [Lambda event filtering](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html).<br>If filter criteria is encrypted, this field shows up as `null` in the response of ListEventSourceMapping API calls. You can view this field in plaintext in the response of GetEventSourceMapping and DeleteEventSourceMapping calls if you have `kms:Decrypt` permissions for the correct KMS key. |
@@ -1253,7 +1253,7 @@ Response (`EventSourceMappingConfiguration`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `GetEventSourceMapping`, lines 12164-12184 of the model file, verbatim): To get a Lambda function's event source mapping
+Example from the model (`smithy.api#examples` of `GetEventSourceMapping`, lines 13022-13042 of the model file, verbatim): To get a Lambda function's event source mapping
 
 ```json
           {
@@ -1307,7 +1307,7 @@ Response (`GetFunctionResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `GetFunction`, lines 12253-12300 of the model file, verbatim): To get a Lambda function
+Example from the model (`smithy.api#examples` of `GetFunction`, lines 13111-13158 of the model file, verbatim): To get a Lambda function
 
 ```json
           {
@@ -1407,7 +1407,7 @@ Response (`GetFunctionConcurrencyResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `GetFunctionConcurrency`, lines 12541-12550 of the model file, verbatim): To get the reserved concurrency setting for a function
+Example from the model (`smithy.api#examples` of `GetFunctionConcurrency`, lines 13399-13408 of the model file, verbatim): To get the reserved concurrency setting for a function
 
 ```json
           {
@@ -1424,15 +1424,14 @@ Example from the model (`smithy.api#examples` of `GetFunctionConcurrency`, lines
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lambda/service/2015-03-31/lambda-2015-03-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Mentions deprecation: input members of the operation `CreateFunction`: the model description of `Runtime` says "The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see Runtime use after deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: output members of the operation `CreateFunction`: the model description of `Runtime` says "The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see Runtime use after deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `DeleteDurableExecution`: `lambda:DeleteDurableExecution` (linked to https://docs.aws.amazon.com/lambda/latest/dg/API_DeleteDurableExecution.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/lambda/2015-03-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/lambda/2015-03-31/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Corrected from the official docs: the model documentation of `EventSourceMappingConfiguration.FilterCriteria` says "response of ListEventSourceMapping API calls"; the operation is `ListEventSourceMappings`; the model has no operation `ListEventSourceMapping`. The AWS Lambda API Reference (ListEventSourceMappings) (https://docs.aws.amazon.com/lambda/latest/dg/API_ListEventSourceMappings.html, retrieved 2026-12-02) states "Lists event source mappings.". The table keeps the model text.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/lambda/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/lambda/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

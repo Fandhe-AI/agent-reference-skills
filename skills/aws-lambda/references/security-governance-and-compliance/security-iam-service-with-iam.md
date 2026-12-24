@@ -152,15 +152,14 @@ In Lambda, a service role is known as an [execution role](https://docs.aws.amazo
 
  A service-linked role is a type of service role that is linked to an AWS service. The service can assume the role to perform an action on your behalf. Service-linked roles appear in your AWS account and are owned by the service. An IAM administrator can view, but not edit the permissions for service-linked roles.
 
-Lambda doesn't have service-linked roles, but Lambda@Edge does. For more information, see [Service-Linked Roles for Lambda@Edge](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-permissions.html#using-service-linked-roles) in the *Amazon CloudFront Developer Guide*.
+Lambda uses the `AWSServiceRoleForLambda` service-linked role for Lambda capacity providers. For more information about this role, see [Using service-linked roles for Lambda](https://docs.aws.amazon.com/lambda/latest/dg/using-service-linked-roles.html). Lambda@Edge also has service-linked roles. For more information about those roles, see [Service-Linked Roles for Lambda@Edge](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-permissions.html#using-service-linked-roles) in the *Amazon CloudFront Developer Guide*.
 
 For details about creating or managing service-linked roles, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html). Find a service in the table that includes a `Yes` in the **Service-linked role** column. Choose the **Yes** link to view the service-linked role documentation for that service.
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/security_iam_service-with-iam.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/security_iam_service-with-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/security_iam_service-with-iam.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/security_iam_service-with-iam.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The `"Resource": "*"` in the `"Resource": "*"` fence is the wildcard the source prescribes for actions that do not support resource-level permissions; restrict the resource only for actions that support it.
-- Source inconsistency: the source says "Lambda doesn't have service-linked roles, but Lambda@Edge does."; https://docs.aws.amazon.com/lambda/latest/dg/using-service-linked-roles.html (retrieved 2026-12-02) states that "Lambda uses the service-linked role named **AWSServiceRoleForLambda**."
 - Mechanical change (MD051): the in-page fragment links (`#security_iam_service-with-iam-id-based-policies`, `#security_iam_service-with-iam-resource-based-policies`, `#security_iam_service-with-iam-id-based-policies-actions`, `#security_iam_service-with-iam-id-based-policies-resources`, `#security_iam_service-with-iam-id-based-policies-conditionkeys`, `#security_iam_service-with-iam-acls`, `#security_iam_service-with-iam-tags`, `#security_iam_service-with-iam-roles-tempcreds`, `#security_iam_service-with-iam-principal-permissions`, `#security_iam_service-with-iam-roles-service`, `#security_iam_service-with-iam-roles-service-linked`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/security_iam_service-with-iam.html#<fragment>); the wording is unchanged.
 
 ## Related

@@ -39,7 +39,7 @@ Message types referenced by the methods listed under `references/rest/file/`.
 ### `CreateFromSourceRequest`
 
 - Request for creating a volume from an existing data source (such as a backup).
-- Version: v1beta1
+- Version: v1 (same fields in v1beta1)
 
 ### `DailyCycle`
 
@@ -185,12 +185,12 @@ Message types referenced by the methods listed under `references/rest/file/`.
 ### `ListVolumePoolsResponse`
 
 - ListVolumePoolsResponse is the result of ListVolumePoolsRequest.
-- Version: v1beta1
+- Version: v1 (same fields in v1beta1)
 
 ### `ListVolumesResponse`
 
 - ListVolumesResponse is the result of ListVolumesRequest.
-- Version: v1beta1
+- Version: v1 (same fields in v1beta1)
 
 ### `Location`
 
@@ -215,7 +215,7 @@ Message types referenced by the methods listed under `references/rest/file/`.
 ### `MountPoint`
 
 - Mount details for a volume.
-- Version: v1beta1
+- Version: v1 (same fields in v1beta1)
 
 ### `NetworkConfig`
 
@@ -343,7 +343,7 @@ Message types referenced by the methods listed under `references/rest/file/`.
 ### `UnfreezeVolumeRequest`
 
 - Request for unfreezing a volume.
-- Version: v1beta1
+- Version: v1 (same fields in v1beta1)
 
 ### `UpdatePolicy`
 
@@ -353,12 +353,12 @@ Message types referenced by the methods listed under `references/rest/file/`.
 ### `Volume`
 
 - Volume representation of a Cloud Filestore volume.
-- Version: v1beta1
+- Version: v1 (same fields in v1beta1)
 
 ### `VolumePool`
 
 - VolumePool representation of a Cloud Filestore volume pool.
-- Version: v1beta1
+- Version: v1 (same fields in v1beta1)
 
 ### `WeeklyCycle`
 
@@ -451,7 +451,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `backup` | string | The resource name of the backup to create from. Format: projects/{project}/locations/{location}/backups/{backup} |
-| `ipAcls` | `array<NfsExportOptions>` (definition for this version: [`NfsExportOptions` (v1beta1)](#nfsexportoptions-v1beta1)) | Optional. IP ACLs defining permissions/ACLs to apply to the newly created volume. |
+| `ipAcls` | `array<NfsExportOptions>` (definitions by version: [`NfsExportOptions` (v1)](#nfsexportoptions), [`NfsExportOptions` (v1beta1)](#nfsexportoptions-v1beta1)) | Optional. IP ACLs defining permissions/ACLs to apply to the newly created volume. |
 | `quota` | string (int64) | Optional. The limit for how much data can be written to this volume, in MiB. |
 | `requestId` | string | Optional. A unique ID used to identify the request, so retries are idempotent. Must be a valid UUID4; the zero UUID (`00000000-0000-0000-0000-000000000000`) is not supported. |
 | `volumeId` | string | Required. Unique identifier for the volume which also appears in the volumes resource name. |
@@ -982,7 +982,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `ipAcls` | `array<NfsExportOptions>` (definition for this version: [`NfsExportOptions` (v1beta1)](#nfsexportoptions-v1beta1)) | Optional. IP ACLs defining permissions/ACLs to apply to the unfrozen volume |
+| `ipAcls` | `array<NfsExportOptions>` (definitions by version: [`NfsExportOptions` (v1)](#nfsexportoptions), [`NfsExportOptions` (v1beta1)](#nfsexportoptions-v1beta1)) | Optional. IP ACLs defining permissions/ACLs to apply to the unfrozen volume |
 | `quota` | string (int64) | Optional. The limit for how much data can be written to this volume, in MiB. |
 | `requestId` | string | Optional. A unique ID used to identify the request, so retries are idempotent. Must be a valid UUID4; the zero UUID (`00000000-0000-0000-0000-000000000000`) is not supported. |
 
@@ -1000,7 +1000,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `createTime` | string (google-datetime) | Output only. The time when the volume was created. |
 | `description` | string | Optional. A description of the volume with 2048 characters or less. Requests with longer descriptions will be rejected. |
-| `ipAcls` | `array<NfsExportOptions>` (definition for this version: [`NfsExportOptions` (v1beta1)](#nfsexportoptions-v1beta1)) | Optional. User-defined permissions protecting mount points. |
+| `ipAcls` | `array<NfsExportOptions>` (definitions by version: [`NfsExportOptions` (v1)](#nfsexportoptions), [`NfsExportOptions` (v1beta1)](#nfsexportoptions-v1beta1)) | Optional. User-defined permissions protecting mount points. |
 | `labels` | `map<string, string>` | Optional. Resource labels to represent user provided metadata. |
 | `mountPoint` | MountPoint | Output only. The mount point of the volume. |
 | `name` | string | Identifier. The resource name of the volume, in the format `projects/{project}/locations/{location}/volumePools/{volume_pool}/volumes/{volume}`. |
@@ -1031,7 +1031,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `file` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/file.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260819) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/file.v1.json, v1beta1 (revision 20261029) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/file.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `file` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/file.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261109) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/file.v1.json, v1beta1 (revision 20261029) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/file.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Incomplete in the official docs (the Discovery text above is verbatim): the `computer` description of `ManagedActiveDirectoryConfig` shows the mount command `$mount -o vers=4.1,sec=krb5 my-computer.filestore.: `, whose angle-bracket parts after `my-computer.filestore.` (the rest of the server name and the exported path) were dropped by Discovery; it is not a complete command, so take the mount target from the Filestore documentation for Managed Microsoft AD (Kerberos) instances.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - Google-internal links in the Discovery descriptions (short links `go/`, `b/`, `cs/`, `google3/` and `yaqs/`, their `http://` forms such as `http://go/...`, and links to Google-internal hosts such as `*.corp.google.com` and `*.googleplex.com`, with or without a scheme) are replaced with `(internal link)`; they are not reachable outside Google.

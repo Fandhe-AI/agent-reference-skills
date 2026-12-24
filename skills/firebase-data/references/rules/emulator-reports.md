@@ -71,6 +71,7 @@ service cloud.firestore {
 - With `allow write` alone, the report shows undefined and null-value errors: the document does not exist yet, so `resource.data` cannot be read, and it cannot be created because it does not exist.
 - Adapted: in the Cloud Firestore emulator URL the path segment after `projects/` is the project ID.
 - Sample projects: <https://github.com/firebase/quickstart-testing>.
+- Version: the rules examples without a `rules_version` line run as version 1, the default. They do not need a version 2 feature. In your own file, put `rules_version = '2';` on the first line.
 - Source: https://firebase.google.com/docs/firestore/security/test-rules-emulator (coverage URL, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/emulator-reports (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

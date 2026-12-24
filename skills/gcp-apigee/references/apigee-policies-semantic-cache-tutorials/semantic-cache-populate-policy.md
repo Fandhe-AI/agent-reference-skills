@@ -25,6 +25,24 @@ Adapted (not in the official docs): added the missing space between `continueOnE
 </SemanticCachePopulate>
 ```
 
+The source also gives the URL with plain placeholders (`LOCATION` is the region, `PROJECT_ID` the project that hosts the index, `INDEX_ID` the numeric index ID):
+
+```xml
+<URL>https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/indexes/INDEX_ID:upsertDatapoints</URL>
+```
+
+The index must use streaming updates (`"indexUpdateMethod": "STREAM_UPDATE"`); SemanticCachePopulate cannot upsert to a `BATCH_UPDATE` index. Find the index ID (the number at the end of `name`):
+
+```bash
+gcloud ai indexes list --project=PROJECT_ID --region=LOCATION
+```
+
+| Identifier | Format | Policy element |
+|---|---|---|
+| Index ID | Numeric, assigned by Vector Search (`gcloud ai indexes list`) | SemanticCachePopulate `<URL>` `.../indexes/INDEX_ID:upsertDatapoints` |
+| Index endpoint ID | Numeric (`gcloud ai index-endpoints list`) | SemanticCacheLookup `<SimilaritySearch>` `<URL>` `.../indexEndpoints/INDEX_ENDPOINT_ID:findNeighbors` (public endpoints; private ones use `<PrivateServiceConnect>`) |
+| Deployed index ID | String you choose, starting with a letter (letters, digits, underscores; up to 128) | SemanticCacheLookup `<DeployedIndexID>` |
+
 ### URL templating
 
 ```xml
@@ -91,7 +109,7 @@ Adapted (not in the official docs): the fault rule is renamed for this policy an
 | Fault code | HTTP status | Cause |
 |---|---|---|
 | `steps.semanticcachepopulate.VectorSearchUpsertServiceUnavailable` | `400` | The Vector Search Upsert Datapoints API is unavailable. |
-| `steps.semanticcache.populate.VectorSearchUpsertAPIFailed` | `500` | The Vector Search Upsert Datapoints API service fails. |
+| `steps.semanticcache.populate.VectorSearchUpsertAPIFailed` | `500` | The Vector Search Upsert Datapoints API call fails. `INVALID_ARGUMENT`: `INDEX_ID` is a deployed index ID or display name, or embedding dimensions differ. `FAILED_PRECONDITION`: `INDEX_ID` is the index endpoint ID, or the index uses `BATCH_UPDATE`. See `SemanticCachePopulate.POLICY_NAME.upsert_index_response` in Debug. |
 | `steps.semanticcache.populate.AuthenticationFailure` | `500` | The service account does not have the required permissions. |
 | `steps.semanticcache.populate.CalloutError` | `500` | The Vertex AI service call failed. |
 | `steps.semanticcache.populate.InternalError` | `500` | Unexpected error within the `<SemanticCachePopulate>` policy. |
@@ -116,7 +134,7 @@ Adapted (not in the official docs): the fault rule is renamed for this policy an
 ## Notes
 
 - Corrected from the official docs: the source's fault rule on this page is `<FaultRule name="SemanticCacheLookup Faults">` with a step `SCL-CustomSetVariableErrorResponse`, `<Condition>(fault.name = "SetVariableFailed")</Condition>` and `<Condition>(semanticcachelookup.failed = true)</Condition>`. These do not match this page's error contract (fault variable `semanticcachepopulate.POLICY_NAME.failed`; `FAULT_NAME` is the last part of a runtime fault code such as `steps.semanticcache.populate.VectorSearchUpsertAPIFailed`), so the rule uses `semanticcachepopulate.SCP-populate.failed` (`SCP-populate` is the policy name in the source's syntax samples on this page; the fault variables table uses `SC-populate`) and `VectorSearchUpsertAPIFailed`. Replace the name with that of your own SemanticCachePopulate policy.
-- Prerequisites: a Vertex AI project, a Vector Search index, a Vertex AI endpoint for the index, and a SemanticCachePopulate policy. Role: AI Platform User (`roles/aiplatform.user`) on the service account used to deploy Apigee proxies. Enable the Compute Engine, Vertex AI and Cloud Storage APIs.
+- Prerequisites: a Vertex AI project, a Vector Search index configured for streaming updates (`STREAM_UPDATE`), a Vector Search index endpoint with the index deployed to it, and a SemanticCachePopulate policy. Role: AI Platform User (`roles/aiplatform.user`) on the service account used to deploy Apigee proxies. Enable the Compute Engine, Vertex AI and Cloud Storage APIs.
 - Extensible policy: use might have cost or utilization implications depending on your Apigee license.
 - Forward proxy: outbound calls to Vertex AI are routed through a configured forward proxy with no policy-level configuration (Apigee and Apigee hybrid 1.16.10 and later, and 1.17.0 and later).
 - Corrected from the official docs: the source writes `continueOnError="false"enabled="true"`; a space was added between the attributes.
@@ -126,8 +144,9 @@ Adapted (not in the official docs): the fault rule is renamed for this policy an
 - The Default Policy block (TTL 60) and the Example block are omitted: both repeat the syntax block with the same missing-space defect. The `<DisplayName>` blocks contain `...`.
 - For error handling, trap the `errorcode` part of the error response, not the `faultstring`.
 - The Vertex AI side (Vector Search, embeddings) belongs to `gcp-agent-platform`.
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/semantic-cache-populate-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/semantic-cache-populate-policy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the fault variables table's `fault.name` example is `fault.name Matches "UnresolvedVariable"`, but `UnresolvedVariable` is not in this page's runtime errors table; the example uses `VectorSearchUpsertAPIFailed`, which is.
+- Composite cache key: release notes say both semantic cache policies support a configurable composite `<CacheKey>` that isolates cache partitions across tenants, users and models (Apigee `1-18-0-apigee-11`; Apigee hybrid 1.16.16 and 1.17.7). The policy reference pages do not document its syntax (checked 2026-12-23), so none is shown here. Source: https://docs.cloud.google.com/apigee/docs/release-notes (retrieved 2026-12-23).
 
 ## Related
 

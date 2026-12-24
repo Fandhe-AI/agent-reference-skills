@@ -34,13 +34,15 @@ The last two lines also fix clipboard and notification passthrough; reload with 
 - Terminals in VS Code, the Grok Build editor, Windsurf, and Zed cannot distinguish `Shift+Enter` from `Enter`; use `Alt+Enter` for newlines. The same applies to VS Code over SSH.
 - Zellij intercepts many Ctrl chords. On Zellij 0.41+, switch to the "Unlock-First (non-colliding)" preset (`Ctrl+O` → `c` → Change Mode Behavior), then `Ctrl+G` temporarily unlocks Zellij when you need it.
 - Apple Terminal lacks the Kitty keyboard protocol, so it cannot send `Ctrl+Enter` or `Ctrl+I` as distinct keys. For its send-now chord, see the Terminal differences section of the keyboard shortcuts page.
+- tmux holds each `Esc` for its `escape-time`; above 50 ms, `Esc` arrives late, a key pressed in that time merges with it into an `Alt` chord, and a quick `Esc Esc` counts as one press. Add `set -sg escape-time 10` to the tmux config and reload (`/doctor`, the same check as `/terminal-setup`, reports it).
+- Keys set in `keybindings.toml` do nothing: run `/doctor`, which names problems in a refused file. Otherwise restart if the file changed, or the build may be older than 2.0.15, custom keys may be off, the action may not exist in this session, vim mode may be off for a letter bound without `Ctrl`/`Alt`/`Super` in `scrollback_focused` or `dashboard_focused`, or a key in `always` may give way to the same key in another table.
 
 ### No fullscreen, or mouse scrolling stops
 
 - Grok intentionally runs inline under Zellij and tmux control mode (`tmux -CC`); force fullscreen with `alt_screen = "always"` under `[terminal]` in `~/.grok/pager.toml`, or disable it anywhere with `--no-alt-screen`.
 - If your terminal's native scrollbar takes over, mouse reporting is off: Apple Terminal re-enables it under View → Allow Mouse Reporting (`Cmd+R`); iTerm2 under Settings → Profiles → Terminal → "Enable mouse reporting".
 - Still stuck? Run `/feedback`.
-- Source: https://docs.grok.com/build/cli/terminal-support (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
+- Source: https://docs.grok.com/build/cli/terminal-support (retrieved 2026-12-24)
 
 ## Related
 

@@ -11,7 +11,7 @@ source: https://firebase.google.com/docs/functions/local-shell
 ### Set up admin credentials (optional)
 
 If you want your functions tests to interact with Google APIs or other Firebase
-APIs via the [Firebase Admin SDK](https://firebase.google.com/docs/admin/setup), you may need to set up
+APIs via the [Firebase Admin SDK](../admin-setup/setup.md), you may need to set up
 admin credentials.
 
 - Cloud Firestore and Realtime Database triggers already have sufficient credentials and do not require additional setup.

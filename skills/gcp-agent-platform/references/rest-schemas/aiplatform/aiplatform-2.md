@@ -1155,7 +1155,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `contentLayers` | `array<string enum>` | Optional. Content layers to extract from a paginated document. Values: `CONTENT_LAYER_UNSPECIFIED`, `PAGE_IMAGE`, `PAGE_TEXT`. `CONTENT_LAYER_UNSPECIFIED` defaults to `PAGE_IMAGE`. |
+| `contentLayers` | `array<string enum>` | Optional. Content layers to extract from a paginated document. Values: `CONTENT_LAYER_UNSPECIFIED`, `PAGE_IMAGE`, `PAGE_TEXT`. `CONTENT_LAYER_UNSPECIFIED` defaults to `PAGE_IMAGE` when page options are configured. |
 | `endPage` | integer (int32) | Optional. 1-indexed end page, inclusive. Must be >= `start_page` if `start_page` is set. |
 | `startPage` | integer (int32) | Optional. 1-indexed start page, inclusive. |
 
@@ -2174,6 +2174,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `GenaiVertexV1TranscriptionConfig.diarizationMode` (v1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GenaiVertexV1TranscriptionConfig.timestampGranularities` (v1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1, https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
+- Enum default in the table: the sentence about `CONTENT_LAYER_UNSPECIFIED` in the `GenaiVertexV1DocumentContentPageProcessingOptions.contentLayers` row comes from the `enumDescriptions` entry of that value in the Discovery document ("Default to PAGE_IMAGE when page options are configured."), not from the field description.
 
 ## Related
 

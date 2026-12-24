@@ -16,7 +16,7 @@ public fun Font(
     loadingStrategy: FontLoadingStrategy = FontLoadingStrategy.Blocking,
 ): Font
 
-// Zero-config Google Font overload (ui-text-google-fonts 1.12.1)
+// Zero-config Google Font overload (ui-text-google-fonts 1.13.1)
 fun Font(
     googleFont: GoogleFont,
     weight: FontWeight = FontWeight.Normal,
@@ -51,8 +51,9 @@ Text(text = "Styled", fontFamily = firaSansFamily, fontWeight = FontWeight.Bold)
 - Package: `androidx.compose.ui.text.font`.
 - Built-in generic families: `FontFamily.Default`, `FontFamily.SansSerif`, `FontFamily.Serif`, `FontFamily.Monospace`, `FontFamily.Cursive`.
 - Downloadable Google Fonts (Compose 1.2.0+) require the `androidx.compose.ui:ui-text-google-fonts` artifact; construct with `Font(googleFont = GoogleFont("Name"), fontProvider = GoogleFont.Provider(...))` instead of `resId`. The fonts guide still documents this provider + certificates setup.
-- Zero-config overload (Compose UI 1.12.0, `ui-text-google-fonts` 1.12.1; package `androidx.compose.ui.text.googlefonts`): no `fontProvider` or manual certificate array is needed. It uses the default `GoogleFont.Provider` (authority `com.google.android.gms.fonts`, package `com.google.android.gms`, default GMS certificates). If the font is available as a variable font and a non-empty `variationSettings` is passed, the returned `Font` is a variable font; variable font settings are only applied on API 26+. The `fontProvider` + `variationSettings` overload also exists.
+- Zero-config overload (added in Compose UI 1.12.0; checked against `ui-text-google-fonts` 1.13.1; package `androidx.compose.ui.text.googlefonts`): no `fontProvider` or manual certificate array is needed. It uses the default `GoogleFont.Provider` (authority `com.google.android.gms.fonts`, package `com.google.android.gms`, default GMS certificates). If the font is available as a variable font and a non-empty `variationSettings` is passed, the returned `Font` is a variable font; variable font settings are only applied on API 26+. The `fontProvider` + `variationSettings` overload also exists.
 - Variable fonts (Android O+) use a single font file with `FontVariation.Settings(...)` to configure weight/width/slant/custom axes instead of listing multiple static `Font`s.
+- Source: https://dl.google.com/android/maven2/androidx/compose/ui/ui-text-google-fonts/1.13.1/ui-text-google-fonts-1.13.1-sources.jar (retrieved 2026-12-24)
 
 ## Related
 

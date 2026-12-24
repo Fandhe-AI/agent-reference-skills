@@ -104,7 +104,7 @@ curl "https://apigee.googleapis.com/v1/organizations/ORG:setAddons" \
 - Try actions in a disposable environment first: a Deny action blocks live traffic, and deleting an action is permanent.
 - Action details: the Overview tab shows action type, total environment traffic, total detected event traffic, traffic affected by the action, and graphs (environment traffic trends, top rules, top countries, action details) for 12 hours, 1 day, 1 week or 2 weeks. The Attributes tab groups the data by dimensions. Effects are only visible once the action was applied to some API traffic.
 - Distance line: API products, API key verification and OAuth policies are covered elsewhere in `gcp-apigee`; Cloud Armor IP and geo access control is in `gcp-security`.
-- Deprecated: the Apigee hybrid supported-platforms page (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms, retrieved 2026-11-30) says "The official EOL dates for Apigee hybrid versions 1.13 and older have been reached." This covers the hybrid versions 1.11, 1.12 and 1.13 named on this page as minimum versions.
+- Deprecated: the Apigee hybrid supported-platforms page (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms, retrieved 2026-12-23) says "The official EOL dates for Apigee hybrid versions 1.14 and older have been reached." This covers the hybrid versions 1.11, 1.12 and 1.13 named on this page as minimum versions.
 - Source: https://docs.cloud.google.com/apigee/docs/api-security/security-actions (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/apigee/docs/api-security/enable-security (retrieved 2026-11-30)
 

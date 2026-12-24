@@ -13,7 +13,8 @@ import { mockIPC } from '@tauri-apps/api/mocks';
 
 mockIPC((cmd, args) => {
   if (cmd === 'add') {
-    return (args.a as number) + (args.b as number);
+    const { a, b } = args as { a: number; b: number };
+    return a + b;
   }
 });
 ```
@@ -27,6 +28,8 @@ mockIPC((cmd, args) => {
 ## Notes
 
 - Tauri is driven through `tauri-driver` / WebdriverIO; this is not Playwright (see the playwright skill for Playwright).
+- Snippet taken from https://v2.tauri.app/develop/tests/mocking/ (the official Tests page has no `mockIPC` example).
+- Source: https://github.com/tauri-apps/tauri-docs/blob/6856fac941d56366b3f6dc72436674b9427b05fb/src/content/docs/develop/Tests/mocking.mdx — tauri-apps/tauri-docs@6856fac (fetched 2026-12-23); the snippet only
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/emr/service/2009-03-31/emr-2009-03-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/emr/service/2009-03-31/emr-2009-03-31.json
 ---
 
 # Amazon EMR operations (emr) (part 1/2)
@@ -71,7 +71,7 @@ Errors: [`InternalServerError`](shapes-1.md#internalservererror)
 
 - AddJobFlowSteps adds new steps to a running cluster. A maximum of 256 steps are allowed in each job flow.<br>If your cluster is long-running (such as a Hive data warehouse) or complex, you may require more than 256 steps to process your data. You can bypass the 256-step limitation in various ways, including using SSH to connect to the master node and submitting queries directly to the software running on the master node, such as Hive and Hadoop.<br>A step specifies the location of a JAR file stored either on the master node of the cluster or in Amazon S3. Each step is performed by the main function of the main class of the JAR file. The main class can be specified either in the manifest of the JAR or by using the MainFunction parameter of the step.<br>Amazon EMR executes each step in the order listed. For a step to be considered complete, the main function must exit with a zero exit code and all Hadoop jobs started while the step was running must have completed and run successfully.<br>You can only add steps to a cluster that is in one of the following states: STARTING, BOOTSTRAPPING, RUNNING, or WAITING.<br>Note:<br>The string values passed into `HadoopJarStep` object cannot exceed a total of 10240 characters.
 - HTTP: `POST /` with `X-Amz-Target: ElasticMapReduce.AddJobFlowSteps`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `add_job_flow_steps` (client `emr`)
 - IAM actions: `elasticmapreduce:AddJobFlowSteps`
 
@@ -335,7 +335,7 @@ Errors: [`InternalServerException`](shapes-1.md#internalserverexception), [`Inva
 - Deprecated
 - This API is no longer supported and will eventually be removed. We recommend you use ListClusters, DescribeCluster, ListSteps, ListInstanceGroups and ListBootstrapActions instead.<br>DescribeJobFlows returns a list of job flows that match all of the supplied parameters. The parameters can include a list of job flow IDs, job flow states, and restrictions on job flow creation date and time.<br>Regardless of supplied parameters, only job flows created within the last two months are returned.<br>If no parameters are supplied, then job flows matching either of the following criteria are returned:<br>- Job flows created and completed in the last two weeks<br>- Job flows created within the last two months that are in one of the following states: `RUNNING`, `WAITING`, `SHUTTING_DOWN`, `STARTING`<br>Amazon EMR can return a maximum of 512 job flow descriptions.
 - HTTP: `POST /` with `X-Amz-Target: ElasticMapReduce.DescribeJobFlows`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `describe_job_flows` (client `emr`)
 - IAM actions: `elasticmapreduce:DescribeJobFlows`
 
@@ -715,7 +715,7 @@ Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidReque
 - HTTP: `POST /` with `X-Amz-Target: ElasticMapReduce.GetSystemTablesConfiguration`
 - CLI: `aws emr get-system-tables-configuration`
 - boto3: `get_system_tables_configuration` (client `emr`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `elasticmapreduce:GetSystemTablesConfiguration`
 
 Request (`GetSystemTablesConfigurationInput`):
 
@@ -735,7 +735,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 - Provides information about the bootstrap actions associated with a cluster.
 - HTTP: `POST /` with `X-Amz-Target: ElasticMapReduce.ListBootstrapActions`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_bootstrap_actions` (client `emr`)
 - IAM actions: `elasticmapreduce:ListBootstrapActions`
 - Paginated: inputToken `Marker`, outputToken `Marker`, items `BootstrapActions`
@@ -812,7 +812,7 @@ Errors: [`InternalServerException`](shapes-1.md#internalserverexception), [`Inva
 
 - Provides all available details about the instance groups in a cluster.
 - HTTP: `POST /` with `X-Amz-Target: ElasticMapReduce.ListInstanceGroups`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_instance_groups` (client `emr`)
 - IAM actions: `elasticmapreduce:ListInstanceGroups`
 - Paginated: inputToken `Marker`, outputToken `Marker`, items `InstanceGroups`
@@ -1223,7 +1223,7 @@ Response (`PutManagedScalingPolicyOutput`):
 - HTTP: `POST /` with `X-Amz-Target: ElasticMapReduce.PutSystemTablesConfiguration`
 - CLI: `aws emr put-system-tables-configuration`
 - boto3: `put_system_tables_configuration` (client `emr`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `elasticmapreduce:PutSystemTablesConfiguration`
 
 Request (`PutSystemTablesConfigurationInput`):
 
@@ -1320,7 +1320,7 @@ Errors: [`InternalServerException`](shapes-1.md#internalserverexception), [`Inva
 
 - RunJobFlow creates and starts running a new cluster (job flow). The cluster runs the steps specified. After the steps complete, the cluster stops and the HDFS partition is lost. To prevent loss of data, configure the last step of the job flow to store results in Amazon S3. If the JobFlowInstancesConfig `KeepJobFlowAliveWhenNoSteps` parameter is set to `TRUE`, the cluster transitions to the WAITING state rather than shutting down after the steps have completed.<br>For additional protection, you can set the JobFlowInstancesConfig `TerminationProtected` parameter to `TRUE` to lock the cluster and prevent it from being terminated by API call, user intervention, or in the event of a job flow error.<br>A maximum of 256 steps are allowed in each job flow.<br>If your cluster is long-running (such as a Hive data warehouse) or complex, you may require more than 256 steps to process your data. You can bypass the 256-step limitation in various ways, including using the SSH shell to connect to the master node and submitting queries directly to the software running on the master node, such as Hive and Hadoop.<br>For long-running clusters, we recommend that you periodically store your results.<br>Note:<br>The instance fleets configuration is available only in Amazon EMR releases 4.8.0 and later, excluding 5.0.x versions. The RunJobFlow request can contain InstanceFleets parameters or InstanceGroups parameters, but not both.
 - HTTP: `POST /` with `X-Amz-Target: ElasticMapReduce.RunJobFlow`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `run_job_flow` (client `emr`)
 - IAM actions: `elasticmapreduce:AddTags`, `elasticmapreduce:RunJobFlow`, `iam:PassRole`
 
@@ -1377,7 +1377,7 @@ Errors: [`InternalServerError`](shapes-1.md#internalservererror)
 
 - You can use the `SetKeepJobFlowAliveWhenNoSteps` to configure a cluster (job flow) to terminate after the step execution, i.e., all your steps are executed. If you want a transient cluster that shuts down after the last of the current executing steps are completed, you can configure `SetKeepJobFlowAliveWhenNoSteps` to false. If you want a long running cluster, configure `SetKeepJobFlowAliveWhenNoSteps` to true.<br>For more information, see [Managing Cluster Termination](https://docs.aws.amazon.com/emr/latest/ManagementGuide/UsingEMR_TerminationProtection.html) in the Amazon EMR Management Guide.
 - HTTP: `POST /` with `X-Amz-Target: ElasticMapReduce.SetKeepJobFlowAliveWhenNoSteps`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `set_keep_job_flow_alive_when_no_steps` (client `emr`)
 - IAM actions: `elasticmapreduce:SetKeepJobFlowAliveWhenNoSteps`
 
@@ -1396,7 +1396,7 @@ Errors: [`InternalServerError`](shapes-1.md#internalservererror)
 
 - SetTerminationProtection locks a cluster (job flow) so the Amazon EC2 instances in the cluster cannot be terminated by user intervention, an API call, or in the event of a job-flow error. The cluster still terminates upon successful completion of the job flow. Calling `SetTerminationProtection` on a cluster is similar to calling the Amazon EC2 `DisableAPITermination` API on all Amazon EC2 instances in a cluster.<br>`SetTerminationProtection` is used to prevent accidental termination of a cluster and to ensure that in the event of an error, the instances persist so that you can recover any data stored in their ephemeral instance storage.<br>To terminate a cluster that has been locked by setting `SetTerminationProtection` to `true`, you must first unlock the job flow by a subsequent call to `SetTerminationProtection` in which you set the value to `false`.<br>For more information, see [Managing Cluster Termination](https://docs.aws.amazon.com/emr/latest/ManagementGuide/UsingEMR_TerminationProtection.html) in the Amazon EMR Management Guide.
 - HTTP: `POST /` with `X-Amz-Target: ElasticMapReduce.SetTerminationProtection`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `set_termination_protection` (client `emr`)
 - IAM actions: `elasticmapreduce:SetTerminationProtection`
 
@@ -1415,7 +1415,7 @@ Errors: [`InternalServerError`](shapes-1.md#internalservererror)
 
 - Specify whether to enable unhealthy node replacement, which lets Amazon EMR gracefully replace core nodes on a cluster if any nodes become unhealthy. For example, a node becomes unhealthy if disk usage is above 90%. If unhealthy node replacement is on and `TerminationProtected` are off, Amazon EMR immediately terminates the unhealthy core nodes. To use unhealthy node replacement and retain unhealthy core nodes, use to turn on termination protection. In such cases, Amazon EMR adds the unhealthy nodes to a denylist, reducing job interruptions and failures.<br>If unhealthy node replacement is on, Amazon EMR notifies YARN and other applications on the cluster to stop scheduling tasks with these nodes, moves the data, and then terminates the nodes.<br>For more information, see [graceful node replacement](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-node-replacement.html) in the Amazon EMR Management Guide.
 - HTTP: `POST /` with `X-Amz-Target: ElasticMapReduce.SetUnhealthyNodeReplacement`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `set_unhealthy_node_replacement` (client `emr`)
 - IAM actions: `elasticmapreduce:SetUnhealthyNodeReplacement`
 
@@ -1434,7 +1434,7 @@ Errors: [`InternalServerError`](shapes-1.md#internalservererror)
 
 - Important:<br>The SetVisibleToAllUsers parameter is no longer supported. Your cluster may be visible to all users in your account. To restrict cluster access using an IAM policy, see [Identity and Access Management for Amazon EMR](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-access-IAM.html).<br>Sets the Cluster$VisibleToAllUsers value for an Amazon EMR cluster. When `true`, IAM principals in the Amazon Web Services account can perform Amazon EMR cluster actions that their IAM policies allow. When `false`, only the IAM principal that created the cluster and the Amazon Web Services account root user can perform Amazon EMR actions on the cluster, regardless of IAM permissions policies attached to other IAM principals.<br>This action works on running clusters. When you create a cluster, use the RunJobFlowInput$VisibleToAllUsers parameter.<br>For more information, see [Understanding the Amazon EMR Cluster VisibleToAllUsers Setting](https://docs.aws.amazon.com/emr/latest/ManagementGuide/security_IAM_emr-with-IAM.html#security_set_visible_to_all_users) in the Amazon EMR Management Guide.
 - HTTP: `POST /` with `X-Amz-Target: ElasticMapReduce.SetVisibleToAllUsers`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `set_visible_to_all_users` (client `emr`)
 - IAM actions: `elasticmapreduce:SetVisibleToAllUsers`
 
@@ -1451,14 +1451,14 @@ Errors: [`InternalServerError`](shapes-1.md#internalservererror)
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/emr/service/2009-03-31/emr-2009-03-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/emr/service/2009-03-31/emr-2009-03-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the operation `DescribeJobFlows` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message).
 - Deprecated: input members of the operation `RunJobFlow`: the model description of `VisibleToAllUsers` says "The VisibleToAllUsers parameter is no longer supported. By default, the value is set to true. Setting it to false now has no effect.".
 - Deprecated: the model description of the operation `SetVisibleToAllUsers` says "The SetVisibleToAllUsers parameter is no longer supported. Your cluster may be visible to all users in your account. To restrict cluster access using an IAM policy, see Identity and Access Management for Amazon EMR.".
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/emr/2009-03-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 2 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/emr/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/emr/2009-03-31/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/emr/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

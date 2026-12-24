@@ -3,7 +3,7 @@
 | Name | Description | Path |
 |---|---|---|
 | `AcceptDelegationRequest` | Accepts a delegation request, granting the requested temporary access. | [operations-1.md](operations-1.md#acceptdelegationrequest) |
-| `AcquireRole` | Creates an IAM role from the specified role template. | [operations-1.md](operations-1.md#acquirerole) |
+| `AcquireRole` | Acquires an IAM role from the specified role template, creating the role if it does not already exist in the account. | [operations-1.md](operations-1.md#acquirerole) |
 | `AddClientIDToOpenIDConnectProvider` | Adds a new client ID (also known as audience) to the list of client IDs already registered for the specified IAM OpenID ... | [operations-1.md](operations-1.md#addclientidtoopenidconnectprovider) |
 | `AddRoleToInstanceProfile` | Adds the specified IAM role to the specified instance profile. | [operations-1.md](operations-1.md#addroletoinstanceprofile) |
 | `AddUserToGroup` | Adds the specified user to the specified group. | [operations-1.md](operations-1.md#addusertogroup) |
@@ -27,6 +27,9 @@
 | `CreateServiceSpecificCredential` | Generates a set of credentials consisting of a user name and password that can be used to access the service specified ... | [operations-1.md](operations-1.md#createservicespecificcredential) |
 | `CreateUser` | Creates a new IAM user for your Amazon Web Services account. | [operations-1.md](operations-1.md#createuser) |
 | `CreateVirtualMFADevice` | Creates a new virtual MFA device for the Amazon Web Services account. | [operations-1.md](operations-1.md#createvirtualmfadevice) |
+| `CreateWorkloadIdentityProvider` | Creates a workload identity provider in your account or in your organization, according to `ResourceScope`. | [operations-4.md](operations-4.md#createworkloadidentityprovider) |
+| `CreateWorkloadIdentityProviderOutboundSigner` | Attaches an Amazon Web Services Private CA certificate authority to a workload identity provider as an X.509 outbound ... | [operations-4.md](operations-4.md#createworkloadidentityprovideroutboundsigner) |
+| `CreateWorkloadIdentityTemplate` | Creates a workload identity template under a workload identity provider. | [operations-4.md](operations-4.md#createworkloadidentitytemplate) |
 | `DeactivateMFADevice` | Deactivates the specified MFA device and removes it from association with the user name for which it was originally ... | [operations-1.md](operations-1.md#deactivatemfadevice) |
 | `DeleteAccessKey` | Deletes the access key pair associated with the specified IAM user. | [operations-1.md](operations-1.md#deleteaccesskey) |
 | `DeleteAccountAlias` | Deletes the specified Amazon Web Services account alias. | [operations-1.md](operations-1.md#deleteaccountalias) |
@@ -51,16 +54,25 @@
 | `DeleteUserPermissionsBoundary` | Deletes the permissions boundary for the specified IAM user. | [operations-1.md](operations-1.md#deleteuserpermissionsboundary) |
 | `DeleteUserPolicy` | Deletes the specified inline policy that is embedded in the specified IAM user. | [operations-1.md](operations-1.md#deleteuserpolicy) |
 | `DeleteVirtualMFADevice` | Deletes a virtual MFA device. | [operations-1.md](operations-1.md#deletevirtualmfadevice) |
+| `DeleteWorkloadIdentityProvider` | Deletes a workload identity provider. | [operations-4.md](operations-4.md#deleteworkloadidentityprovider) |
+| `DeleteWorkloadIdentityProviderOutboundSigner` | Permanently removes one X.509 outbound signer entry from a workload identity provider. | [operations-4.md](operations-4.md#deleteworkloadidentityprovideroutboundsigner) |
+| `DeleteWorkloadIdentityProviderResourcePolicy` | Removes the resource policy from a workload identity provider and leaves the provider in place. | [operations-5.md](operations-5.md#deleteworkloadidentityproviderresourcepolicy) |
+| `DeleteWorkloadIdentityTemplate` | Deletes a workload identity template, addressed by its own ARN. | [operations-5.md](operations-5.md#deleteworkloadidentitytemplate) |
+| `DeleteWorkloadIdentityTemplateAttestationPolicy` | Removes a workload identity template's attestation policy and leaves the template itself in place. | [operations-5.md](operations-5.md#deleteworkloadidentitytemplateattestationpolicy) |
 | `DetachGroupPolicy` | Removes the specified managed policy from the specified IAM group. | [operations-2.md](operations-2.md#detachgrouppolicy) |
 | `DetachRolePolicy` | Removes the specified managed policy from the specified role. | [operations-2.md](operations-2.md#detachrolepolicy) |
 | `DetachUserPolicy` | Removes the specified managed policy from the specified user. | [operations-2.md](operations-2.md#detachuserpolicy) |
+| `DisableOrganizationLevelResources` | Disables your organization's ability to create organization-level resources. | [operations-5.md](operations-5.md#disableorganizationlevelresources) |
 | `DisableOrganizationsRootCredentialsManagement` | Disables the management of privileged root user credentials across member accounts in your organization. | [operations-2.md](operations-2.md#disableorganizationsrootcredentialsmanagement) |
 | `DisableOrganizationsRootSessions` | Disables root user sessions for privileged tasks across member accounts in your organization. | [operations-2.md](operations-2.md#disableorganizationsrootsessions) |
 | `DisableOutboundWebIdentityFederation` | Disables the outbound identity federation feature for your Amazon Web Services account. | [operations-2.md](operations-2.md#disableoutboundwebidentityfederation) |
+| `DisableWorkloadIdentityProviderOutboundSigner` | Immediately stops a workload identity provider from issuing X.509 credentials. | [operations-5.md](operations-5.md#disableworkloadidentityprovideroutboundsigner) |
 | `EnableMFADevice` | Enables the specified MFA device and associates it with the specified IAM user. | [operations-2.md](operations-2.md#enablemfadevice) |
+| `EnableOrganizationLevelResources` | Enables your organization to create organization-level resources. | [operations-5.md](operations-5.md#enableorganizationlevelresources) |
 | `EnableOrganizationsRootCredentialsManagement` | Enables the management of privileged root user credentials across member accounts in your organization. | [operations-2.md](operations-2.md#enableorganizationsrootcredentialsmanagement) |
 | `EnableOrganizationsRootSessions` | Allows the management account or delegated administrator to perform privileged tasks on member accounts in your ... | [operations-2.md](operations-2.md#enableorganizationsrootsessions) |
 | `EnableOutboundWebIdentityFederation` | Enables the outbound identity federation feature for your Amazon Web Services account. | [operations-2.md](operations-2.md#enableoutboundwebidentityfederation) |
+| `EnableWorkloadIdentityProviderOutboundSigner` | Resumes X.509 signing that was stopped with DisableWorkloadIdentityProviderOutboundSigner. | [operations-5.md](operations-5.md#enableworkloadidentityprovideroutboundsigner) |
 | `GenerateCredentialReport` | Generates a credential report for the Amazon Web Services account. | [operations-2.md](operations-2.md#generatecredentialreport) |
 | `GenerateOrganizationsAccessReport` | Generates a report for service last accessed data for Organizations. | [operations-2.md](operations-2.md#generateorganizationsaccessreport) |
 | `GenerateServiceLastAccessedDetails` | Generates a report that includes details about when an IAM resource (user, group, role, or policy) was last used in an ... | [operations-2.md](operations-2.md#generateservicelastaccesseddetails) |
@@ -95,6 +107,11 @@
 | `GetServiceLinkedRoleDeletionStatus` | Retrieves the status of your service-linked role deletion. | [operations-2.md](operations-2.md#getservicelinkedroledeletionstatus) |
 | `GetUser` | Retrieves information about the specified IAM user, including the user's creation date, path, unique ID, and ARN. | [operations-2.md](operations-2.md#getuser) |
 | `GetUserPolicy` | Retrieves the specified inline policy document that is embedded in the specified IAM user. | [operations-2.md](operations-2.md#getuserpolicy) |
+| `GetWorkloadIdentityProvider` | Retrieves a workload identity provider by ARN, including its tags and its outbound signers. | [operations-5.md](operations-5.md#getworkloadidentityprovider) |
+| `GetWorkloadIdentityProviderDeletionStatus` | Reads the status of the deletion whose identifier DeleteWorkloadIdentityProvider returned. | [operations-5.md](operations-5.md#getworkloadidentityproviderdeletionstatus) |
+| `GetWorkloadIdentityProviderResourcePolicy` | Reads the resource policy on a workload identity provider. | [operations-5.md](operations-5.md#getworkloadidentityproviderresourcepolicy) |
+| `GetWorkloadIdentityTemplate` | Retrieves a workload identity template, including its tags, addressed by its own ARN rather than by any name. | [operations-5.md](operations-5.md#getworkloadidentitytemplate) |
+| `GetWorkloadIdentityTemplateAttestationPolicy` | Retrieves a workload identity template's attestation policy. | [operations-5.md](operations-5.md#getworkloadidentitytemplateattestationpolicy) |
 | `ListAccessKeys` | Returns information about the access key IDs associated with the specified IAM user. | [operations-3.md](operations-3.md#listaccesskeys) |
 | `ListAccountAliases` | Lists the account alias associated with the Amazon Web Services account (Note: you can have only one). | [operations-3.md](operations-3.md#listaccountaliases) |
 | `ListAttachedGroupPolicies` | Lists all managed policies that are attached to the specified IAM group. | [operations-3.md](operations-3.md#listattachedgrouppolicies) |
@@ -131,12 +148,19 @@
 | `ListUserTags` | Lists the tags that are attached to the specified IAM user. | [operations-3.md](operations-3.md#listusertags) |
 | `ListUsers` | Lists the IAM users that have the specified path prefix. | [operations-3.md](operations-3.md#listusers) |
 | `ListVirtualMFADevices` | Lists the virtual MFA devices defined in the Amazon Web Services account by assignment status. | [operations-3.md](operations-3.md#listvirtualmfadevices) |
+| `ListWorkloadIdentityProviderOutboundSigners` | Lists every outbound signer of a workload identity provider: X.509 and JWT, in every status, including retired ... | [operations-5.md](operations-5.md#listworkloadidentityprovideroutboundsigners) |
+| `ListWorkloadIdentityProviderTags` | Lists the tags that are attached to the specified workload identity provider. | [operations-5.md](operations-5.md#listworkloadidentityprovidertags) |
+| `ListWorkloadIdentityProviders` | Lists the workload identity providers in one collection. | [operations-5.md](operations-5.md#listworkloadidentityproviders) |
+| `ListWorkloadIdentityTemplateTags` | Lists the tags that are attached to the specified workload identity template. | [operations-5.md](operations-5.md#listworkloadidentitytemplatetags) |
+| `ListWorkloadIdentityTemplates` | Lists the workload identity templates under a workload identity provider. | [operations-5.md](operations-5.md#listworkloadidentitytemplates) |
 | `PutAccountProperties` | Sets account-level properties for the caller's Amazon Web Services account. | [operations-3.md](operations-3.md#putaccountproperties) |
 | `PutGroupPolicy` | Adds or updates an inline policy document that is embedded in the specified IAM group. | [operations-3.md](operations-3.md#putgrouppolicy) |
 | `PutRolePermissionsBoundary` | Adds or updates the policy that is specified as the IAM role's permissions boundary. | [operations-3.md](operations-3.md#putrolepermissionsboundary) |
 | `PutRolePolicy` | Adds or updates an inline policy document that is embedded in the specified IAM role. | [operations-3.md](operations-3.md#putrolepolicy) |
 | `PutUserPermissionsBoundary` | Adds or updates the policy that is specified as the IAM user's permissions boundary. | [operations-3.md](operations-3.md#putuserpermissionsboundary) |
 | `PutUserPolicy` | Adds or updates an inline policy document that is embedded in the specified IAM user. | [operations-4.md](operations-4.md#putuserpolicy) |
+| `PutWorkloadIdentityProviderResourcePolicy` | Attaches a resource policy to a workload identity provider, or replaces the one attached. | [operations-5.md](operations-5.md#putworkloadidentityproviderresourcepolicy) |
+| `PutWorkloadIdentityTemplateAttestationPolicy` | Sets a workload identity template's attestation policy. | [operations-5.md](operations-5.md#putworkloadidentitytemplateattestationpolicy) |
 | `RejectDelegationRequest` | Rejects a delegation request, denying the requested temporary access. | [operations-4.md](operations-4.md#rejectdelegationrequest) |
 | `RemoveClientIDFromOpenIDConnectProvider` | Removes the specified client ID (also known as audience) from the list of client IDs registered for the specified IAM ... | [operations-4.md](operations-4.md#removeclientidfromopenidconnectprovider) |
 | `RemoveRoleFromInstanceProfile` | Removes the specified IAM role from the specified Amazon EC2 instance profile. | [operations-4.md](operations-4.md#removerolefrominstanceprofile) |
@@ -156,6 +180,8 @@
 | `TagSAMLProvider` | Adds one or more tags to a Security Assertion Markup Language (SAML) identity provider. | [operations-4.md](operations-4.md#tagsamlprovider) |
 | `TagServerCertificate` | Adds one or more tags to an IAM server certificate. | [operations-4.md](operations-4.md#tagservercertificate) |
 | `TagUser` | Adds one or more tags to an IAM user. | [operations-4.md](operations-4.md#taguser) |
+| `TagWorkloadIdentityProvider` | Adds tags to the specified workload identity provider. | [operations-5.md](operations-5.md#tagworkloadidentityprovider) |
+| `TagWorkloadIdentityTemplate` | Adds tags to the specified workload identity template. | [operations-5.md](operations-5.md#tagworkloadidentitytemplate) |
 | `UntagInstanceProfile` | Removes the specified tags from the IAM instance profile. | [operations-4.md](operations-4.md#untaginstanceprofile) |
 | `UntagMFADevice` | Removes the specified tags from the IAM virtual multi-factor authentication (MFA) device. | [operations-4.md](operations-4.md#untagmfadevice) |
 | `UntagOpenIDConnectProvider` | Removes the specified tags from the specified OpenID Connect (OIDC)-compatible identity provider in IAM. | [operations-4.md](operations-4.md#untagopenidconnectprovider) |
@@ -164,6 +190,8 @@
 | `UntagSAMLProvider` | Removes the specified tags from the specified Security Assertion Markup Language (SAML) identity provider in IAM. | [operations-4.md](operations-4.md#untagsamlprovider) |
 | `UntagServerCertificate` | Removes the specified tags from the IAM server certificate. | [operations-4.md](operations-4.md#untagservercertificate) |
 | `UntagUser` | Removes the specified tags from the user. | [operations-4.md](operations-4.md#untaguser) |
+| `UntagWorkloadIdentityProvider` | Removes the specified tag keys from the workload identity provider. | [operations-5.md](operations-5.md#untagworkloadidentityprovider) |
+| `UntagWorkloadIdentityTemplate` | Removes the specified tag keys from the workload identity template. | [operations-5.md](operations-5.md#untagworkloadidentitytemplate) |
 | `UpdateAccessKey` | Changes the status of the specified access key from Active to Inactive, or vice versa. | [operations-4.md](operations-4.md#updateaccesskey) |
 | `UpdateAccountPasswordPolicy` | Updates the password policy settings for the Amazon Web Services account. | [operations-4.md](operations-4.md#updateaccountpasswordpolicy) |
 | `UpdateAssumeRolePolicy` | Updates the policy that grants an IAM entity permission to assume a role. | [operations-4.md](operations-4.md#updateassumerolepolicy) |
@@ -180,6 +208,7 @@
 | `UpdateServiceSpecificCredential` | Sets the status of a service-specific credential to `Active` or `Inactive`. | [operations-4.md](operations-4.md#updateservicespecificcredential) |
 | `UpdateSigningCertificate` | Changes the status of the specified user signing certificate from active to disabled, or vice versa. | [operations-4.md](operations-4.md#updatesigningcertificate) |
 | `UpdateUser` | Updates the name and/or the path of the specified IAM user. | [operations-4.md](operations-4.md#updateuser) |
+| `UpdateWorkloadIdentityProviderOutboundSigner` | Rotates the X.509 outbound signer in a slot to a different Amazon Web Services Private CA certificate authority with ... | [operations-5.md](operations-5.md#updateworkloadidentityprovideroutboundsigner) |
 | `UploadSSHPublicKey` | Uploads an SSH public key and associates it with the specified IAM user. | [operations-4.md](operations-4.md#uploadsshpublickey) |
 | `UploadServerCertificate` | Uploads a server certificate entity for the Amazon Web Services account. | [operations-4.md](operations-4.md#uploadservercertificate) |
 | `UploadSigningCertificate` | Uploads an X.509 signing certificate and associates it with the specified IAM user. | [operations-4.md](operations-4.md#uploadsigningcertificate) |

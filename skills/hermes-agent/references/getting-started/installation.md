@@ -99,12 +99,13 @@ cd ~/.hermes/hermes-agent && python -c "import pm; pm.sync_venv(['voice'], expli
 - Desktop bundle OS floors: macOS 13 Ventura or later on Apple Silicon (Intel Macs and macOS 12 or earlier use `install.sh`); Windows 11 22H2 or later (Windows 10 and earlier Windows 11 use `install.ps1` or WSL2); older-glibc Linux, musl distros and headless servers use `install.sh` (see Platform Support).
 - Nix is no longer an explicitly supported install path (best-effort only); see the Nix & NixOS setup guide.
 - Manual / developer installation: the former 10-step manual procedure is no longer in the docs; a source checkout follows the PM developer workflow (reference/package-management). Extras are no longer installed with `uv pip install -e ".[...]"`; use `pm.sync_venv([...], explicit=True)`.
-- Non-sudo / service user installs: run the source installer as the service user, add `$HOME/.local/bin` to PATH, run `hermes doctor`, and for a Linux user service surviving logout run `sudo loginctl enable-linger SERVICE_USER` as an administrator. The installer does not run Playwright's `--with-deps`; the administrator supplies the Linux libraries Chromium needs (only if the service will browse locally).
+- Non-sudo / service user installs: run the source installer as the service user, add `$HOME/.local/bin` to PATH, run `hermes doctor`, and for a Linux user service surviving logout, `hermes gateway install` tries non-root `loginctl enable-linger` first; if the system denies it, run `sudo loginctl enable-linger SERVICE_USER` once as an administrator. The installer does not run Playwright's `--with-deps`; the administrator supplies the Linux libraries Chromium needs (only if the service will browse locally).
 - Symlinked `HERMES_HOME` and subdirectories (`hooks`, `skills`, `sessions`, `logs`) are supported and preserved. If a link target is missing or not a directory, initialization stops with a storage error rather than recreating it; `hermes doctor` reports it as a storage problem.
 - Install method auto-detection: source checkouts use the managed Git update path; Desktop bundles, Docker, Nix, and Termux packages retain their package owner's update mechanism.
 - If `hermes` is not found after install, reload your shell (`source ~/.bashrc` or `source ~/.zshrc`).
 - Adapted from the official docs: the install one-liners were split into download, inspect and run steps instead of piping the remote script into the shell.
-- Source: https://hermesagent.com/docs/getting-started/installation (pinned to v1.0.3, retrieved 2026-12-13)
+- `--install-gateway-service` / `-InstallGatewayService` sets the gateway service to start at next login without starting it; `--no-gateway-service` / `-NoGatewayService` records that you do not want it. Both work with `--non-interactive`.
+- Source: https://hermesagent.com/docs/getting-started/installation (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ## Related
 

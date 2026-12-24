@@ -42,7 +42,7 @@ Mode resolution order:
 run_conversation()
   1. Generate task_id if not provided
   2. Append user message to conversation history
-  3. Build or reuse cached system prompt (prompt_builder.py)
+  3. Build or reuse cached system prompt (system_prompt.py + prompt_builder.py)
   4. Check if preflight compression is needed (>50% context)
   5. Build API messages from conversation history
      - chat_completions: OpenAI format as-is
@@ -93,13 +93,17 @@ Agent-level tools intercepted by `agent/tool_executor.py` before `handle_functio
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/developer-guide/agent-loop (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/developer-guide/agent-loop (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 - v1.0.2: the default for `delegation.max_iterations` is unlimited (earlier docs said 50 or 250).
 - Interruptible calls: `_interruptible_api_call()` runs the HTTP call in a background thread while the main thread waits on response / interrupt event / timeout. On interrupt the API thread is abandoned and no partial response enters history.
 - Iteration budget: default 500 (`agent.max_turns`); subagents get independent budgets from `delegation.max_iterations`, parsed by the same `resolve_turn_limit` as `agent.max_turns` (default unlimited; a positive integer caps). At 100% the agent stops and returns a summary.
 - Fallback: on 429 / 5xx / 401 / 403 the agent tries `fallback_providers` in order (401/403 attempt credential refresh first). A Codex Responses turn stalled on reasoning-only output (three consecutive continuations) fails over with reason `incomplete_response`. Auxiliary tasks (vision, compression, title generation) have independent chains under `auxiliary.*`.
 - Compression triggers: preflight at >50% of context; gateway auto-compression at 85%. Memory is flushed first, `compression.protect_last_n` (default 20) recent messages are kept, tool call/result pairs are never split.
 - After each turn messages are saved to SQLite through the storage interface in `persistence/` and memory changes flushed to `MEMORY.md` / `USER.md`.
+
+### v1.0.8 additions
+
+- Five API execution modes, including `bedrock_converse` and `codex_app_server`; each tool result is written to the session DB as soon as it finishes.
 
 ## Related
 

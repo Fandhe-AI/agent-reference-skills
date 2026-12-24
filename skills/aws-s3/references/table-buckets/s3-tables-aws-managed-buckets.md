@@ -114,7 +114,7 @@ If you want the AWS managed table bucket and the tables stored in it to use the 
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-aws-managed-buckets.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-aws-managed-buckets.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the source writes `.show(10, true)`, which raises a `NameError` in PySpark; the example uses `True`.
-- Omitted: the source's first policy example and its introductory sentence ("The following example policy allows you to create an AWS managed table bucket through an S3 Metadata configuration"). The policy does not include `s3tables:PutTableBucketPolicy`, which the `CreateBucketMetadataConfiguration` operation of the Amazon S3 API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json, as recorded in `references/api/s3/operations-1.md`) lists among the permissions that the operation requires, so the example is omitted.
+- Omitted: the source's first policy example and its introductory sentence ("The following example policy allows you to create an AWS managed table bucket through an S3 Metadata configuration"). The policy does not include `s3tables:PutTableBucketPolicy`, which the `CreateBucketMetadataConfiguration` operation of the Amazon S3 API model (https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/s3/service/2006-03-01/s3-2006-03-01.json, as recorded in `references/api/s3/operations-1.md`) lists among the permissions that the operation requires, so the example is omitted.
 
 ## Related
 

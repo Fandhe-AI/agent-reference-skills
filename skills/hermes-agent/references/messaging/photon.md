@@ -21,6 +21,7 @@ hermes pairing approve photon <CODE>
 | `PHOTON_SIDECAR_PORT` | `8789` | Loopback sidecar port |
 | `PHOTON_SIDECAR_AUTOSTART` | `true` | Whether the adapter spawns the sidecar |
 | `PHOTON_SIDECAR_DIR` | — | Pin an explicit sidecar location |
+| `PHOTON_NODE_BIN` | — | Override the Node executable for the sidecar; must point to Node 24 or later |
 | `PHOTON_HOME_CHANNEL` / `PHOTON_HOME_CHANNEL_NAME` | unset | Default space id for cron / notifications |
 | `PHOTON_ALLOWED_USERS` | unset | Comma-separated E.164 allowlist (unknown senders then silently ignored) |
 | `PHOTON_ALLOW_ALL_USERS` | `false` | Dev only |
@@ -32,11 +33,12 @@ hermes pairing approve photon <CODE>
 ## Notes
 
 - Free tier uses a shared iMessage line pool (5,000 messages per server per day, 50 new-conversation initiations per shared line per day); a shared line cannot message a number that has not texted it first.
-- Requires a Photon account, Node.js 18.17+ (`hermes pm install node`) and a phone number that can receive iMessage. Credentials go to `~/.hermes/.env`; management metadata to `~/.hermes/auth.json`.
+- Requires a Photon account, Node.js 24 or later (Hermes uses its managed Node when available, `hermes pm install node` provisions it, and the adapter can fall back to PATH) and a phone number that can receive iMessage. Credentials go to `~/.hermes/.env`; management metadata to `~/.hermes/auth.json`.
 - Inbound attachments are metadata-only; outbound images, voice, video, documents, native polls and message effects are supported.
 - Cron / `hermes send` reuse the gateway's sidecar via `<hermes-home>/photon-sidecar.json`, so the gateway must be running.
+- Sidecar won't start: check `PHOTON_NODE_BIN`, if set, and that `hermes photon install-sidecar` completed without errors.
 - Same mention-gating model as BlueBubbles; the iMessage alternative that needs your own Mac is the BlueBubbles page.
-- Source: https://hermesagent.com/docs/user-guide/messaging/photon (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/messaging/photon (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ### Migration (v0.22 -> v0.23): sidecar file path
 

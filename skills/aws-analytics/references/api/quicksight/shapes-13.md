@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json
 ---
 
 # Amazon QuickSight data types (quicksight) (part 13/13)
@@ -8,26 +8,59 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `quicksight`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json#L74374-L74387 (shape `SingleAxisOptions`, lines 74374-74387 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json#L1027-L1040 (shape `AdHocFilteringOption`, lines 1027-1040 of the model file, verbatim):
 
 ```json
-    "com.amazonaws.quicksight#SingleAxisOptions": {
+    "com.amazonaws.quicksight#AdHocFilteringOption": {
       "type": "structure",
       "members": {
-        "YAxisOptions": {
-          "target": "com.amazonaws.quicksight#YAxisOptions",
+        "AvailabilityStatus": {
+          "target": "com.amazonaws.quicksight#DashboardBehavior",
           "traits": {
-            "smithy.api#documentation": "<p>The Y axis options of a single axis configuration.</p>"
+            "smithy.api#documentation": "<p>Availability status.</p>"
           }
         }
       },
       "traits": {
-        "smithy.api#documentation": "<p>The settings of a chart's single axis configuration.</p>"
+        "smithy.api#documentation": "<p>An ad hoc (one-time) filtering option.</p>"
       }
     },
 ```
 
 ## Options / Props
+
+### AdHocFilteringOption
+
+- Kind: structure
+- An ad hoc (one-time) filtering option.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `AvailabilityStatus` | [DashboardBehavior](shapes-13.md#dashboardbehavior) | no |  | Availability status. |
+
+### Agent
+
+- Kind: structure
+- An agent resource in Amazon QuickSight that provides AI-powered conversational experiences.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Spaces` | list<string> | no | length 0..10 | The Amazon Resource Names (ARNs) of the spaces attached to the agent. |
+| `ActionConnectors` | list<string> | no | length 0..10 | The Amazon Resource Names (ARNs) of the action connectors attached to the agent. |
+| `Description` | string | no | length 0..1000; pattern `^\P{C}*$` | A description of the agent. |
+| `IconId` | string | no | length 1..200 | The icon identifier for the agent. |
+| `Name` | string | yes | length 1..50; pattern `^(?!\s*$).+$` | The name of the agent. |
+| `StarterPrompts` | list<string> | no | length 0..3; sensitive | A list of starter prompts that are displayed to users when they begin interacting with the agent. |
+| `WelcomeMessage` | string | no | length 0..300; sensitive | The welcome message that is displayed when a user starts a conversation with the agent. |
+| `Arn` | string | yes | length 0..1284; pattern `^arn:[a-z0-9-\.]{1,63}:[a-z0-9-\.]{0,63}:[a-z0-9-\.]{0,63}:[a-z0-9-\.]{0,63}:[^/].{0,1023}$` | The Amazon Resource Name (ARN) of the agent. |
+| `AgentId` | string | yes | length 1..256; pattern `^[0-9a-zA-Z-_.+]+$` | The unique identifier for the agent. |
+| `AgentLifecycle` | [AgentLifecycle](shapes-1.md#agentlifecycle) | yes |  | The lifecycle state of the agent. Valid values are `PREVIEW` and `PUBLISHED`. |
+| `AgentStatus` | [AgentStatus](shapes-1.md#agentstatus) | yes |  | The status of the agent. |
+| `CreatedAt` | timestamp | yes |  | The date and time that the agent was created. |
+| `Creator` | string | yes |  | The identity of the user who created the agent. |
+| `CustomPromptInterface` | [CustomPromptInterface](shapes-2.md#custompromptinterface) | no |  | The custom prompt interface configuration for the agent. |
+| `ErrorMessage` | string | no |  | An error message associated with the agent, if applicable. |
+| `UpdatedAt` | timestamp | yes |  | The date and time that the agent was last updated. |
 
 ### Analysis
 
@@ -141,6 +174,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ColumnHierarchies` | list<[ColumnHierarchy](shapes-9.md#columnhierarchy)> | no | length 0..2 | The column hierarchy that is used during drill-downs and drill-ups. |
 | `VisualContentAltText` | string | no | length 1..1024 | The alt text for the visual. |
 
+### ContextMenuOption
+
+- Kind: structure
+- The context menu options for a visual's interactions.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `AvailabilityStatus` | [DashboardBehavior](shapes-13.md#dashboardbehavior) | no |  | The availability status of the context menu options. If the value of this property is set to `ENABLED`, dashboard readers can interact with the context menu. |
+
 ### CustomContentVisual
 
 - Kind: structure
@@ -157,6 +199,47 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `TopicIdentifier` | string | no | length 1..2048 | The topic that is used in the custom content visual. You can't create a visual without a dataset or a topic. |
 | `VisualContentAltText` | string | no | length 1..1024 | The alt text for the visual. |
 
+### CustomPromptInput
+
+- Kind: union
+- The custom prompt input for an agent. This is a union type that can be either an existing prompt profile or new prompt parameters.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ExistingPrompt` | [CustomPromptProfile](shapes-13.md#custompromptprofile) | no |  | An existing custom prompt profile to use for the agent. |
+| `NewPrompt` | [CustomPromptInputParameters](shapes-2.md#custompromptinputparameters) | no |  | New custom prompt parameters to configure for the agent. |
+
+### CustomPromptProfile
+
+- Kind: structure
+- A reference to an existing custom prompt profile.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ModelProfileId` | string | yes | length 36..36; pattern `^[a-zA-Z0-9][a-zA-Z0-9-]{35}$` | The identifier of the model profile. |
+| `SubscriptionId` | string | yes | length 32..32; pattern `^[a-z0-9]+$` | The subscription identifier. |
+| `QbsAwsAccountId` | string | yes | length 15..15; pattern `^QBS[0-9]{12}$` | The Amazon Web Services account ID for the Q Business service. |
+
+### CustomValuesConfiguration
+
+- Kind: structure
+- The configuration of custom values for the destination parameter in `DestinationParameterValueConfiguration`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `IncludeNullValue` | boolean | no |  | Includes the null value in custom action parameter values. |
+| `CustomValues` | [CustomParameterValues](shapes-2.md#customparametervalues) | yes |  |  |
+
+### CustomerManagedKeyUnavailableException
+
+- Kind: structure (error, client, HTTP 400)
+- The customer managed key that is registered to your Amazon Quick Sight account is unavailable.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Message` | string | no |  |  |
+| `RequestId` | string | no |  | The Amazon Web Services request ID for this operation. |
+
 ### Dashboard
 
 - Kind: structure
@@ -172,6 +255,24 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `LastPublishedTime` | timestamp | no |  | The last time that this dashboard was published. |
 | `LastUpdatedTime` | timestamp | no |  | The last time that this dashboard was updated. |
 | `LinkEntities` | list<string> | no | length 0..5 | A list of analysis Amazon Resource Names (ARNs) to be linked to the dashboard. |
+
+### DashboardBehavior
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `ENABLED` |  |
+| `DISABLED` |  |
+
+### DashboardCustomizationStatus
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `ENABLED` |  |
+| `DISABLED` |  |
 
 ### DashboardVersion
 
@@ -900,7 +1001,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

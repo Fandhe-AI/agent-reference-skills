@@ -1,6 +1,6 @@
 # Adding Platform Adapters
 
-How to add a messaging platform to the Hermes gateway, either as a plugin (recommended, no core changes) or built in (20+ files). Every adapter extends `BasePlatformAdapter` from `gateway/platforms/base.py`.
+How to add a messaging platform to the Hermes gateway, either as a plugin (recommended, no core changes) or built in (20+ files). An adapter extends `BasePlatformAdapter` from `gateway/platforms/base.py`, or implements the transport protocol without inheriting it (see [v1.0.8 additions](#v108-additions)).
 
 ## Signature / Usage
 
@@ -93,7 +93,7 @@ await self.handle_message(event)
 | `disconnect()` | abstract | Clean shutdown |
 | `send()` | abstract | Send a text message to a chat |
 | `send_typing()` | optional | Typing indicator |
-| `get_chat_info()` | optional | Chat metadata |
+| `get_chat_info()` | abstract | Chat metadata |
 
 `ctx.register_platform(...)` fields shown in the guide:
 
@@ -143,11 +143,11 @@ Reference implementations:
 - Feature-detect newer `PlatformEntry` fields with `dataclasses.fields(PlatformEntry)` so the plugin loads on older cores.
 - Slow-LLM UX (e.g. LINE reply-token expiry, WhatsApp 24h session): override `_keep_typing` while always awaiting `super()._keep_typing(...)`, tear down side tasks in `finally`; route `send` through a cache only for pending postbacks and let system busy-ack prefixes pass through visibly.
 - Deduplicate inbound redelivery with `gateway.platforms.helpers.MessageDeduplicator(ttl_seconds=600)`; the reconnect watcher copies its live IDs to the replacement adapter.
-- Use `acquire_scoped_lock(platform, token)` / `release_scoped_lock` from `gateway.status` to prevent two profiles from sharing a credential.
+- When the adapter holds a persistent connection with a unique credential, call `self._acquire_platform_lock(scope, identity, resource_desc)` in `connect()`. It returns `False` when another gateway already holds the credential, and records a retryable fatal error naming the conflict; `connect()` then only has to return `False`. Call `self._release_platform_lock()` in `disconnect()`. Both come from `BasePlatformAdapter`.
 - For platforms with tight callback deadlines, acknowledge immediately and deliver the reply proactively via API.
 - Run a parity audit against an established platform (search for files mentioning the reference platform vs the new one) before completing a new platform PR.
 - Optional keywords added to the standalone sender later are forwarded only to a sender that declares them (by name or through `**kwargs`), so a sender written to the older signature keeps working: `notify=True` (cron's `cron.delivery.notify`: this delivery should ring even under a quiet notification mode) is one; Telegram's sender takes it. The bundled platforms use this same hook: Telegram's out-of-process sender is `plugins/platforms/telegram/standalone.py::standalone_send` and Signal's is `plugins/platforms/signal/standalone.py`; core reaches them only through the platform registry.
-- Source: https://hermesagent.com/docs/developer-guide/adding-platform-adapters (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/developer-guide/adding-platform-adapters (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ### Authorization fields for chat platforms
 
@@ -185,11 +185,13 @@ These names are public: `hermes plugins validate` raises no private-import warni
 ```python
 from gateway.platforms.helpers import platform_http_client
 
-async def connect(self) -> bool:
+async def connect(self, *, is_reconnect: bool = False) -> bool:
     # timeout=30.0 and follow_redirects=True by default; any other httpx.AsyncClient kwarg passes through.
     self._http = platform_http_client(headers={"User-Agent": "my-chat-bot/1.0"})
     ...
 ```
+
+The gateway always calls `connect(is_reconnect=...)` with the keyword, so every adapter must accept it: `False` on a cold first boot, `True` when the reconnect watcher re-establishes a dropped adapter. An adapter that buffers a server-side update queue should keep that queue on reconnect; others can ignore the flag.
 
 `get_pending()` returns `None` once the clarify was answered, timed out or cleared, so compare the result by identity with the entry your card was rendered for before acting on a click.
 
@@ -246,6 +248,11 @@ PLATFORM_HINT = (
     "but has a 4000-character message limit."
 )
 ```
+
+### v1.0.8 additions
+
+- `connect(is_reconnect=...)` is always called with the keyword, so every adapter must accept it.
+- An adapter may implement the transport protocol instead of `BasePlatformAdapter`: register `adapter_factory=AdapterFactory(name, Transport, cards=...)` (from `gateway.platform_registry`) with `connect(dispatch, *, report_failure, is_reconnect)`, `disconnect()`, `get_chat_info()`, `send(message)`. If the listener stops unexpectedly, await `report_failure(reason, retryable=True)` to request a reconnect (`retryable=False` when the operator must intervene; no credentials in the reason). `send()` takes an `Outbound` and returns a `Receipt`; `get_chat_info(chat_id)` returns `ChatInfo(name, kind)`. Leave `cards` off for the built-in text prompts. Report success only for complete delivery; rendering an approval card does not authorize a response.
 
 ## Related
 

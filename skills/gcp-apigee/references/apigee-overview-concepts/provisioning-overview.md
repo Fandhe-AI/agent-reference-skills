@@ -17,7 +17,7 @@ gcloud alpha apigee organizations provision \
 
 ### Before you begin
 
-1. Meet the prerequisites: a Google Cloud account with active billing, a new Google Cloud project, the Google Cloud SDK installed (for command line provisioning), curl installed (recommended), and IAM permissions sufficient to provision.
+1. Meet the prerequisites: a Google Cloud account with active billing, a new Google Cloud project (one project can host only one Apigee organization; when reusing a project that hosted a deleted paid or expired evaluation organization, follow the [recover or recreate steps](https://docs.cloud.google.com/apigee/docs/api-platform/get-started/troubleshooting-install#recover-org)), the Google Cloud SDK installed (for command line provisioning), curl installed (recommended), and IAM permissions sufficient to provision.
 2. Decide between a paid org and an eval org.
 3. Decide whether to specify data residency for the organization.
 4. Review any Google Cloud organization policy resource location constraints on the project.
@@ -64,7 +64,7 @@ Private Service Connect routes northbound traffic to Apigee and southbound traff
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/get-started/provisioning-intro (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/get-started/provisioning-intro (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/get-started/networking-options (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/architecture/overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/alpha/apigee/organizations/provision (gcloud 593.0.0 help); none of the three source pages has code. The help marks the command ALPHA, says only trial organizations are supported, and that it can take 10 minutes to 1 hour; the network must be a VPC network peered through Service Networking. Try it in a disposable project, because it creates an organization and runtime instance.

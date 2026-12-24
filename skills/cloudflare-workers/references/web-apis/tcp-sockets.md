@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/
 
 # TCP sockets
 
-The Workers runtime provides the `connect()` API for creating outbound TCP connections from Workers. It returns a socket with readable and writable streams, imported from `cloudflare:sockets`.
+The Workers runtime provides the `connect()` API for creating outbound TCP connections from Workers. It returns a socket with readable and writable streams, imported from `cloudflare:sockets`. The same `Socket` type carries inbound TCP connections and UDP flows into the `connect()` handler.
 
 ## Signature / Usage
 
@@ -35,6 +35,8 @@ export default {
 
 `connect(address: SocketAddress | string, options?: optional SocketOptions)` : `Socket`
 
+`connect()` accepts either a `"hostname:port"` string (for example `"db.example.com:5432"`) or a `SocketAddress` object. Do not pass a URL string with a scheme (such as `https://db.example.com`): `connect()` requires a hostname and an explicit port without a scheme and throws a `TypeError` otherwise. Configure TLS with `secureTransport`, not a URL scheme.
+
 ## Options / Props
 
 ### `SocketAddress`
@@ -48,7 +50,7 @@ export default {
 
 | Name | Type | Description |
 |------|------|-------------|
-| `secureTransport` | "off" \| "on" \| "starttls" (default `off`) | Whether to use TLS. `off`: no TLS. `on`: TLS. `starttls`: no TLS initially, upgradable by calling `startTls()`. |
+| `secureTransport` | "off" \| "on" \| "starttls" (default `off`) | Whether to use TLS. `off`: no TLS. `on`: TLS from the start of the connection. `starttls`: no TLS initially, upgradable by calling `startTls()`. `on` and `startTls()` require TLS 1.2 or higher (TLS 1.0 / 1.1 rejected) and verify the server certificate hostname, expiration, and chain against trusted public CA roots. Custom CA certificates, turning off certificate verification, and `startTls({ expectedServerHostname })` are not supported. |
 | `allowHalfOpen` | boolean (default `false`) | When `false`, the writable side automatically closes on EOF; when `true`, it remains open on EOF. Similar to the Node.js `net` module option. |
 
 ### `SocketInfo`
@@ -62,11 +64,12 @@ export default {
 
 | Name | Type | Description |
 |------|------|-------------|
-| `readable` | ReadableStream | Readable side of the TCP socket. |
-| `writable` | WritableStream | Writable side; only accepts chunks of `Uint8Array` or its views. |
+| `protocol` | "tcp" \| "udp" | Read-only; available when UDP ingress is enabled. Distinguishes TCP connections from UDP flows in a `connect()` handler. |
+| `readable` | ReadableStream | Readable side of the socket. TCP chunks are byte streams; for inbound UDP flows each chunk is one datagram (`Uint8Array`). |
+| `writable` | WritableStream | Writable side; accepts `ArrayBuffer` or `ArrayBufferView` values (such as `Uint8Array`). For inbound UDP flows each write sends one datagram. |
 | `opened` | `Promise<SocketInfo>` | Resolved when the connection is established; rejected on error. |
 | `closed` | `Promise<void>` | Resolved when the socket is closed; rejected on error. |
-| `close()` | `Promise<void>` | Closes the TCP socket. Both streams are forcibly closed. |
+| `close()` | `Promise<void>` | Closes a TCP socket, forcibly closing both streams. For inbound UDP flows, return from `connect()` to end the flow. |
 | `startTls()` | Socket | Upgrades an insecure socket to TLS, returning a new `Socket`. Requires `secureTransport: "starttls"` on the initial `connect()`. |
 
 StartTLS example:
@@ -129,11 +132,12 @@ export default {
 - Each open socket counts towards the maximum simultaneous open connections limit.
 - In a Durable Object, an open socket keeps the object in memory and incurs duration charges for up to 15 minutes per connection; after that the socket keeps operating but standard eviction rules resume.
 - Outbound connections on port `25` (SMTP) are blocked by default; use Cloudflare Email Workers.
-- To handle inbound TCP connections, export a `connect()` handler. Another Worker can forward a connection over a service binding, or you can create a Spectrum application with the Worker as its origin (https://developers.cloudflare.com/spectrum/how-to/route-tcp-traffic-to-a-worker/) to accept public TCP traffic. Inbound TCP is in public beta.
+- To handle inbound TCP connections or UDP flows, export a `connect()` handler. Another Worker can forward a TCP connection over a service binding, or you can create a Spectrum application with the Worker as its origin (https://developers.cloudflare.com/spectrum/how-to/route-traffic-to-a-worker/) to accept public TCP or UDP traffic. Inbound TCP and UDP traffic is in public beta.
+- Workers VPC: `connect()` over VPC Networks and TCP VPC Services can open TLS connections with `secureTransport: "on"`; no compatibility flag is needed, and `starttls` is not supported there. VPC Services use their own TLS settings (custom CA and client certificates); VPC Networks verify against publicly trusted CAs using the hostname passed to `connect()`. The public-CA-only restriction above is therefore for direct sockets, not VPC Services. Source: https://developers.cloudflare.com/changelog/post/2026-12-22-tls-connect/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 - `startTls()` is not supported on inbound sockets delivered by Spectrum to a Worker's `connect()` handler; see ../handlers-context/connect.md for supported TLS options.
-- Type definitions (`@cloudflare/workers-types` 5.20261208.1): `SocketInfo.remoteAddress` and `SocketInfo.localAddress` are `string | undefined`.
+- Type definitions (`@cloudflare/workers-types` 5.20261217.1): `Socket.protocol` is `"tcp" | "udp"`; `SocketInfo.remoteAddress` and `SocketInfo.localAddress` are `string | undefined`.
 - Troubleshooting: `proxy request failed, cannot connect to the specified address` (disallowed address such as Cloudflare IPs, `localhost`, private network IPs; use `fetch` for HTTP on port 80/443); `TCP Loop detected` (Worker connecting back to itself; unsupported); `Connections to port 25 are prohibited`.
-- Source: https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/ (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 
 ## Related
 

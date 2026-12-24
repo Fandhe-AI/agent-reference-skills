@@ -3,9 +3,9 @@
 | Name | Description | Path |
 |---|---|---|
 | BigQuery sharing | 8 roles, permission index: 29 rows | [analyticshub.md](./analyticshub.md) |
-| BigLake | 4 roles, permission index: 38 rows | [biglake.md](./biglake.md) |
-| BigQuery part 1 | 23 roles | [bigquery-1.md](./bigquery-1.md) |
-| BigQuery part 2 | 1 role, permission index: 133 rows | [bigquery-2.md](./bigquery-2.md) |
+| BigLake | 4 roles, permission index: 53 rows | [biglake.md](./biglake.md) |
+| BigQuery part 1 | 22 roles | [bigquery-1.md](./bigquery-1.md) |
+| BigQuery part 2 | 2 roles, permission index: 133 rows | [bigquery-2.md](./bigquery-2.md) |
 | BigQuery Connection API | 1 role | [bigqueryconnection.md](./bigqueryconnection.md) |
 | BigQuery Continuous Query | 1 role | [bigquerycontinuousquery.md](./bigquerycontinuousquery.md) |
 | BigQuery Data Policy | 5 roles | [bigquerydatapolicy.md](./bigquerydatapolicy.md) |
@@ -17,4 +17,4 @@
 | Dataform part 1 | 15 roles, permission index: 61 rows | [dataform-1.md](./dataform-1.md) |
 | Dataform part 2 | permission index: 37 rows | [dataform-2.md](./dataform-2.md) |
 | Dataprep by Trifacta | 3 roles, permission index: 1 row | [dataprep.md](./dataprep.md) |
-| Gemini Data Analytics | 9 roles, permission index: 16 rows | [geminidataanalytics.md](./geminidataanalytics.md) |
+| Gemini Data Analytics | 9 roles, permission index: 18 rows | [geminidataanalytics.md](./geminidataanalytics.md) |

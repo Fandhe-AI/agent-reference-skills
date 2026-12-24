@@ -233,7 +233,7 @@ When a user signs in with Google, the following credentials will be passed:
 - The official samples use `includes`-based domain checks, which are bypassable; the samples here use `endsWith`.
 - `isSuspiciousIpAddress` is a placeholder that you implement.
 - To act on an IP change, compare the `signInIpAddress` claim with the request IP after verifying the ID token on your server.
-- Omitted: the client-side error handling sample (missing arguments and an inverted condition), the Google Calendar sample (syntax errors and redeclared names), the server-side IP check and photo screening samples (broken in the source), the Microsoft client sample, the reCAPTCHA override sample, and the namespaced-API OIDC sample.
+- Omitted: the client-side error handling sample (missing arguments and an inverted condition), the Google Calendar sample (a local `event` is read before its declaration, and `oauth2client` is undefined), the server-side IP check and photo screening samples (broken in the source), the Microsoft client sample, the reCAPTCHA override sample, and the namespaced-API OIDC sample.
 - Source: https://firebase.google.com/docs/functions/auth-blocking-events (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

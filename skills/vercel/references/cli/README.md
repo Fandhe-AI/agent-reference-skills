@@ -62,6 +62,7 @@
 | vercel monitors | Manage monitors (the rules that decide when Vercel alerts your team) from the terminal. Replaces the deprecated `vercel alerts rules` command tree. | [monitors.md](./monitors.md) |
 | vercel networking | Manage AWS PrivateLink endpoints for a project or a Secure Compute network (`vercel networking privatelink`). | [networking.md](./networking.md) |
 | vercel oauth-apps | Register Vercel Apps (OAuth) and manage team installations: register new apps, review installation requests, install with permissions, uninstall. | [oauth-apps.md](./oauth-apps.md) |
+| Vercel CLI OIDC for CI/CD | Exchange a CI/CD provider's OIDC token for a short-lived Vercel CLI access token instead of a stored token. | [oidc.md](./oidc.md) |
 | vercel oidc-policies | Hidden command: list, inspect, create, update, and delete a team's OIDC policies for Vercel CLI, Turborepo CLI, and Vercel Container Registry. | [oidc-policies.md](./oidc-policies.md) |
 | vercel open | Open the current linked project in the Vercel Dashboard in the default browser. | [open.md](./open.md) |
 | vercel organizations | Create and manage organizations (several Vercel teams under one billing team) and their child teams. | [organizations.md](./organizations.md) |
@@ -73,7 +74,7 @@
 | vercel pull | Sync environment variables and project settings to a local cache under `.vercel/` for use by `vercel build` and `vercel dev`. | [pull.md](./pull.md) |
 | vercel redeploy | Rebuild and redeploy an existing deployment. | [redeploy.md](./redeploy.md) |
 | vercel redirects | Manage project-level redirects that apply to all deployments and environments without requiring a new deployment. | [redirects.md](./redirects.md) |
-| vercel remove | Remove deployments by URL/ID or remove all deployments for a project. Alias: `vercel rm`. | [remove.md](./remove.md) |
+| vercel remove | Remove deployments by URL/ID, or remove a Vercel Project and all of its deployments (unless `--safe`). Alias: `vercel rm`. | [remove.md](./remove.md) |
 | vercel rollback | Roll back production deployments to a previous deployment. | [rollback.md](./rollback.md) |
 | vercel rolling-release | Manage rolling releases to gradually roll out new deployments to a fraction of users. Alias: `vercel rr`. | [rolling-release.md](./rolling-release.md) |
 | vercel routes | Manage project-level routing rules (rewrites, redirects, header transforms) that apply to all deployments. Changes are staged until published. | [routes.md](./routes.md) |
@@ -95,5 +96,6 @@
 | vercel upgrade | Upgrade the Vercel CLI to the latest version and manage automatic updates. | [upgrade.md](./upgrade.md) |
 | vercel billing usage | View billing usage and costs for the current billing period or a custom date range. | [usage.md](./usage.md) |
 | vercel vcr | Entry point for managing Vercel Container Registry (VCR) from the CLI: list, inspect, create, and delete repositories, browse tags, and manage images. | [vcr.md](./vcr.md) |
+| vercel version | See the active CLI version, list and switch releases, manage automatic updates, and set the bare-`vercel` deploy preference. | [version.md](./version.md) |
 | vercel webhooks | Manage webhooks for your Vercel account: list, inspect, create, and remove. Beta command. | [webhooks.md](./webhooks.md) |
 | vercel whoami | Display the username of the currently logged-in Vercel user. | [whoami.md](./whoami.md) |

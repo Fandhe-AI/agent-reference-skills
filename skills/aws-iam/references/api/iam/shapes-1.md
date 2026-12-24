@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/iam/service/2010-05-08/iam-2010-05-08.json
 ---
 
 # AWS Identity and Access Management data types (iam) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `iam`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json#L15314-L15324 (shape `PermissionsBoundaryAttachmentType`, lines 15314-15324 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/iam/service/2010-05-08/iam-2010-05-08.json#L17186-L17196 (shape `PermissionsBoundaryAttachmentType`, lines 17186-17196 of the model file, verbatim):
 
 ```json
     "com.amazonaws.iam#PermissionsBoundaryAttachmentType": {
@@ -413,6 +413,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|
 | `RootCredentialsManagement` |  |
 | `RootSessions` |  |
+| `OrganizationIamResources` |  |
 
 ### Group
 
@@ -561,7 +562,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `UserName` | string | yes | length 1..64; pattern `^[\w+=,.@-]+$` | The name of the user, which can be used for signing in to the Amazon Web Services Management Console. |
 | `CreateDate` | timestamp | yes |  | The date when the password for the user was created. |
 | `PasswordResetRequired` | boolean | no | model default `false` | Specifies whether the user is required to set a new password on next sign-in. |
-| `MaxSigninSessionDuration` | integer | no | range 3600..7776000 | The maximum duration (in seconds) of an Amazon Web Services Sign-In session for the user.<br>This member is omitted when the setting is unset. In that case, no default value is returned and the existing sign-in session behavior applies. |
+| `MaxSigninSessionDuration` | integer | no | range 3600..7776000 | The maximum duration (in seconds) of an Amazon Web Services Sign-In session that uses this login profile (the user name and password).<br>This setting applies only to sessions created through OAuth-based flows (`signin:CreateOAuth2Token`). It does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions.<br>If no value is configured, the existing sign-in session behavior applies. |
 
 ### MFADevice
 
@@ -1000,7 +1001,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `AssumeRolePolicyDocument` | string | no | length 1..131072; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]+$` | The policy that grants an entity permission to assume the role. |
 | `Description` | string | no | length 0..1000; pattern `^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$` | A description of the role that you provide. |
 | `MaxSessionDuration` | integer | no | range 3600..43200 | The maximum session duration (in seconds) for the specified role. Anyone who uses the CLI, or API to assume the role can specify the duration using the optional `DurationSeconds` API parameter or `duration-seconds` CLI parameter. |
-| `MaxSigninSessionDuration` | integer | no | range 3600..7776000 | The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role. This value is independent of `MaxSessionDuration`.<br>This member is omitted when the setting is unset. In that case, no default value is returned and the existing sign-in session behavior applies. |
+| `MaxSigninSessionDuration` | integer | no | range 3600..7776000 | The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (`signin:CreateOAuth2Token`), such as the AWS CLI (`aws login`), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting is independent of `MaxSessionDuration`. If this setting is not set, the existing session duration behavior applies. |
 | `PermissionsBoundary` | [AttachedPermissionsBoundary](shapes-1.md#attachedpermissionsboundary) | no |  | The ARN of the policy used to set the permissions boundary for the role.<br>For more information about permissions boundaries, see [Permissions boundaries for IAM identities](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html) in the IAM User Guide. |
 | `Tags` | list<[Tag](shapes-1.md#tag)> | no | length 0..50 | A list of tags that are attached to the role. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the IAM User Guide. |
 | `RoleLastUsed` | [RoleLastUsed](shapes-1.md#rolelastused) | no |  | Contains information about the last time that an IAM role was used. This includes the date and time and the Region in which the role was last used. Activity is only reported for the trailing 400 days. This period can be shorter if your Region began supporting these features within the last year. The role might have been used more than 400 days ago. For more information, see [Regions where data is tracked](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_access-advisor.html#access-advisor_tracking-period) in the IAM user Guide. |
@@ -1456,19 +1457,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Arn` |  |
 | `ArnList` |  |
 
-### permissionCheckResultType
-
-- Kind: enum
-
-| Value | Description |
-|---|---|
-| `ALLOWED` |  |
-| `DENIED` |  |
-| `UNSURE` |  |
-
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/iam/service/2010-05-08/iam-2010-05-08.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

@@ -141,6 +141,8 @@ tauri::Builder::default()
 - `generate_context!` should not be called if you use `tauri-build` to generate the context from your build script (excess computation that is discarded); use either the `tauri-build` method or this macro, not both.
 - Stability: the output of `command` and `generate_handler` is managed internally by Tauri and should not be accessed directly; it may have breaking changes. `Context` is the output of `generate_context` and is not part of the stable API; do not create it yourself unless prepared for breaking changes.
 - Tauri commands are invoked from the WebView with `invoke()`; this is not Electron's `ipcMain.handle`, see the electron skill.
+- 2.13.1 (tauri-macros 2.8.1): command wrapper closures are no longer inlined into `generate_handler!`, fixing release-build stack overflows on Windows when registering many commands.
+- Source: https://github.com/tauri-apps/tauri/blob/tauri-macros-v2.8.1/crates/tauri-macros/CHANGELOG.md (fetched 2026-12-23)
 
 ## Related
 

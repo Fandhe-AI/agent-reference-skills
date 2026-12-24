@@ -1,7 +1,7 @@
 ---
 name: gcp-apigee
 description: >
-  Google Cloud (GCP) の Apigee (Apigee / Apigee hybrid) API プロキシ開発。flows・shared flows・ポリシー (Quota・SpikeArrest・OAuthv2・VerifyAPIKey・JWT・AssignMessage・SemanticCache・LLMTokenQuota)・YAML プロキシ・AI gateway・MCP・Advanced API Security・API products・monetization・Apigee in VS Code、gcloud apigee、REST apigee。Edge・hybrid 運用・API Gateway・API hub は別
+  Google Cloud (GCP) の Apigee (Apigee / Apigee hybrid) API プロキシ開発。flows・shared flows・ポリシー (DecisionCallout・Quota・SpikeArrest・OAuthv2・VerifyAPIKey・JWT・AssignMessage・SemanticCache・LLMTokenQuota)・YAML プロキシ・AI gateway・MCP・Advanced API Security・API products・monetization・Apigee in VS Code、gcloud apigee、REST apigee。Edge・hybrid 運用・API Gateway・API hub は別
 user-invocable: false
 ---
 
@@ -12,6 +12,7 @@ Google Cloud (GCP) の Apigee（Apigee と Apigee hybrid）の開発側のスキ
 - 概念・プロビジョニングの概要（organization・environment・environment group・評価組織・Application Integration 連携）
 - API プロキシ開発（flows・route・flow hooks・shared flows・プロキシ間接続・ポリシーのアタッチ・resource files）
 - フロー変数・条件・フォールトハンドリング
+- LLM API proxy、1 hostname に複数の MCP server
 - ポリシー（Quota / SpikeArrest、キャッシュ / KVM、メディエーション、OAuthv2 / VerifyAPIKey / BasicAuthentication、JWT / JSON threat protection、Extension / Callout、AssignMessage、AI / LLM 系、semantic cache）
 - YAML プロキシ（Feature Templates）と AI gateway、streaming、GraphQL
 - MCP（Apigee 上の MCP）と Apigee Extension Processor
@@ -29,14 +30,14 @@ Google Cloud (GCP) の Apigee（Apigee と Apigee hybrid）の開発側のスキ
 
 ## 重要な注意
 
-- **対象は Apigee と Apigee hybrid**。各ページは Apigee と Apigee hybrid の両方に適用される旨を書いている。Apigee Edge は別サイト（docs.apigee.com）の別ドキュメントで、本スキルには無い
+- **対象は Apigee と Apigee hybrid**。多くのページは両方に適用される旨を書いている。DecisionCallout と 1 hostname の複数 MCP server は Apigee のみ。Apigee Edge は別サイト（docs.apigee.com）の別ドキュメントで、本スキルには無い
 - **hybrid のインストール・運用・トラブルシュート・IAM・ネットワークは `gcp-apigee-ops`**。本スキルは API プロキシ・ポリシー・セキュリティ機能・公開（API products / ポータル）の開発側
 - **Apigee のポリシー名と同名の別製品に注意**: Model Armor（`gcp-security-compliance`）や Vector Search（`gcp-agent-platform`）はポリシーから呼び出す対象で、製品本体の設定は各スキルが担当する
 - Apigee API（`apigee.googleapis.com`）の REST は `references/rest/apigee/`、IAM ロールは `references/iam/` で引く
 
 ## 非推奨・終了（原文のまま、範囲を限る）
 
-出典は `data/lifecycle.json` の `apigee` エントリ（取得 2026-11-30。https://docs.cloud.google.com/apigee/docs/deprecations.md.txt ほか）。**機能単位の告知であり、Apigee・Apigee hybrid は継続**する。
+出典は `data/lifecycle.json` の `apigee` エントリ（取得 2026-11-30。https://docs.cloud.google.com/apigee/docs/deprecations.md.txt ほか）。hybrid の旧版の行だけは supported-platforms ページ（https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms、取得 2026-12-23）が出典（`data/lifecycle.json` の該当記述は 1.13 以前のまま）。**機能単位の告知であり、Apigee・Apigee hybrid は継続**する。
 
 - **Apigee Classic UI**: 廃止告知 2025-05-29、終了日 2025-08-29。release notes（2025-11-02）は「The Apigee Classic UI shutdown is complete. The shutdown was finalized on November 2, 2025」。deprecations ページの現行の表は 2025-08-29 のままで、両方を原文のまま残す。移行先は Google Cloud コンソールの Apigee
 - **`apigeectl`**: deprecated 2024-04-17、終了日 2025-04-17。移行先は Helm（運用は `gcp-apigee-ops`）
@@ -44,7 +45,7 @@ Google Cloud (GCP) の Apigee（Apigee と Apigee hybrid）の開発側のスキ
 - **Configurable API proxies (Preview)**: 2023-08-17 / 2023-11-10
 - **Gemini Code Assist `@Apigee` ツール**: 2025-10-09 / 2025-10-14
 - **GenAI Incident Summary (Preview)**: deprecated and shut down as of July 10, 2026（release notes は July 9, 2026 と書き、両方を原文のまま残す）
-- **Apigee hybrid の旧版**: 「The official EOL dates for Apigee hybrid versions 1.13 and older have been reached.」（supported-platforms ページ）
+- **Apigee hybrid の旧版**: 「The official EOL dates for Apigee hybrid versions 1.14 and older have been reached.」（supported-platforms ページ）
 - **API hub 側の告知**（Vertex AI Extensions、Apigee プラグインの pull-based ingestion、Apigee proxy deployment attributes）は `gcp-api-management` の担当
 
 ## ディレクトリ構成
@@ -85,7 +86,7 @@ skills/gcp-apigee/
     apigee-policies-oauth-api-keys/               # 3 ページ
     apigee-policies-jwt-threat-protection/        # 6 ページ
     apigee-policies-extension-callout/            # 5 ページ
-    apigee-policies-ai-llm/                       # 3 ページ
+    apigee-policies-ai-llm/                       # 6 ページ
     apigee-policies-semantic-cache-tutorials/     # 6 ページ
     apigee-policies-assign-message/               # 6 ページ
     apigee-reference-proxy-config/                # 7 ページ
@@ -94,10 +95,10 @@ skills/gcp-apigee/
     apigee-advanced-api-security/                 # 6 ページ
     apigee-api-monitoring-analytics/              # 7 ページ
     apigee-publish-products-portal/               # 13 ページ
-    apigee-mcp-service-extensions/                # 5 ページ
+    apigee-mcp-service-extensions/                # 6 ページ
 ```
 
-手書きの 22 カテゴリが合計 151 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
+手書きの 22 カテゴリが合計 155 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/apigee/` のコマンド数（リリーストラック合算）: 9 グループ 75 コマンド（`apis` 18 / `applications` 6 / `archives` 10 / `deployments` 6 / `developers` 6 / `environments` 5 / `operations` 4 / `organizations` 5 / `products` 15）。`archives` と `operations` は beta / alpha のみ
 - `references/rest/apigee/` は `apigee` API の 3 分割（`hybrid`・`organizations`・`projects` リソース）、`references/rest-schemas/apigee/` は 133 + 151 + 65 のスキーマ
@@ -136,7 +137,7 @@ skills/gcp-apigee/
 | OAuthV2・VerifyAPIKey・BasicAuthentication ポリシー | apigee-policies-oauth-api-keys | [references/apigee-policies-oauth-api-keys/README.md](references/apigee-policies-oauth-api-keys/README.md) |
 | JWT の検証・デコード・JSON threat protection・VerifyIAM・AssertCondition | apigee-policies-jwt-threat-protection | [references/apigee-policies-jwt-threat-protection/README.md](references/apigee-policies-jwt-threat-protection/README.md) |
 | JavaScript・Java callout・Python script・ServiceCallout・FlowCallout ポリシー | apigee-policies-extension-callout | [references/apigee-policies-extension-callout/README.md](references/apigee-policies-extension-callout/README.md) |
-| LLMTokenQuota・SanitizeUserPrompt・SanitizeLLMResponse（Model Armor 連携）ポリシー | apigee-policies-ai-llm | [references/apigee-policies-ai-llm/README.md](references/apigee-policies-ai-llm/README.md) |
+| LLM API proxy・LLMTokenQuota・DecisionCallout（Preview）・SanitizeUserPrompt・SanitizeLLMResponse（Model Armor 連携）ポリシー | apigee-policies-ai-llm | [references/apigee-policies-ai-llm/README.md](references/apigee-policies-ai-llm/README.md) |
 | SemanticCacheLookup / Populate・PromptTokenLimit・LLM トークンポリシーと Model Armor ポリシーのチュートリアル | apigee-policies-semantic-cache-tutorials | [references/apigee-policies-semantic-cache-tutorials/README.md](references/apigee-policies-semantic-cache-tutorials/README.md) |
 | AssignMessage ポリシー（Set / Add / Copy / Remove / AssignVariable / AssignTo・エラー） | apigee-policies-assign-message | [references/apigee-policies-assign-message/README.md](references/apigee-policies-assign-message/README.md) |
 | プロキシバンドル設定・endpoint プロパティ・条件・変数・limits・命名規則のリファレンス | apigee-reference-proxy-config | [references/apigee-reference-proxy-config/README.md](references/apigee-reference-proxy-config/README.md) |
@@ -145,7 +146,7 @@ skills/gcp-apigee/
 | Advanced API Security の有効化・security scores・abuse detection・security actions・ベストプラクティス | apigee-advanced-api-security | [references/apigee-advanced-api-security/README.md](references/apigee-advanced-api-security/README.md) |
 | API モニタリング・analytics・カスタムレポート・アラート・fault codes・データのエクスポート・shadow API discovery | apigee-api-monitoring-analytics | [references/apigee-api-monitoring-analytics/README.md](references/apigee-api-monitoring-analytics/README.md) |
 | API products の作成・開発者とアプリの管理・API の公開・統合ポータル・monetization | apigee-publish-products-portal | [references/apigee-publish-products-portal/README.md](references/apigee-publish-products-portal/README.md) |
-| MCP（Model Context Protocol）の Apigee 経由での公開・ツールアクセス管理・Extension Processor（Application Load Balancer との連携） | apigee-mcp-service-extensions | [references/apigee-mcp-service-extensions/README.md](references/apigee-mcp-service-extensions/README.md) |
+| MCP（Model Context Protocol）の Apigee 経由での公開・1 hostname の複数 MCP server・ツールアクセス管理・Extension Processor（Application Load Balancer との連携） | apigee-mcp-service-extensions | [references/apigee-mcp-service-extensions/README.md](references/apigee-mcp-service-extensions/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -183,8 +184,9 @@ skills/gcp-apigee/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-30（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin。個別ページの Notes の retrieved 日付で確認する）、2026-11-14（IAM roles-permissions）
+- 取得日: 2026-12-23（更新したページ。各ページの `Source:` 行が正）、他の手書きガイドは 2026-11-30（`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin。個別ページの Notes の retrieved 日付で確認する）、2026-11-14（IAM roles-permissions）
 - gcloud は 593.0.0 の help（2026-11-30 生成）と 596.0.1 の help（2026-12-23 生成）、REST は `google-api-python-client` v2.204.1 同梱の Discovery document（commit `e891d4c`）
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版（版の無いものは再取得した内容）と差分が無かったページは元の表記のままにしているため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 22 カテゴリは公式ガイド由来の手書き
 - `gcloud apigee` は `archives` と `operations` が beta / alpha のみ

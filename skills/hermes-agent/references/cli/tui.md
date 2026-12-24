@@ -59,6 +59,7 @@ The status line also shows the working directory with git branch, per-prompt ela
 
 | Key | Action |
 |-----|--------|
+| `Tab` / `→` on an empty composer | Fill in the suggested next prompt (a dim guess at your next message, shown after a turn with `⇥ Tab`) as an editable draft, never sent for you. Typing hides it; `Esc` hides it until the next turn (`Esc`, `Esc` still opens backtrack). Off with `display.prompt_suggestions: false`; cost and limits are in [CLI Interface](./interface.md) |
 | `Ctrl+T` | Expand the live-work dock into the full-height `/agents` roster (Enter or `t` transcript, `d` details, `e` steer, `x` stop) |
 | `Ctrl+R` / `F7` | Toggle the live dock between preview and one summary line |
 | `Ctrl+P` | Expand a collapsed paste (`[[ … [60 lines] … ]]`) back into editable text; press again (or send) to fold it back into a chip. On an empty composer it opens/closes every sent paste |
@@ -101,6 +102,7 @@ Per-section defaults: `thinking` expanded, `tools` expanded, `subagents` follows
 
 - Requires Node.js >= 20 (the TUI runs as a subprocess; `hermes doctor` verifies) and a TTY; non-interactive environments fall back to single-query mode. On first launch Node dependencies install into `ui-tui/node_modules`.
 - The classic CLI remains the shipped default. Sessions are shared with the classic CLI via `~/.hermes/state.db`. No TUI-specific config file exists.
+- Native scrollback mode: `hermes --tui --native` (alias `--tui-native`), or `display.tui_native: true` to make it the default, keeps the conversation in the terminal's normal scrollback instead of the alternate screen; mouse tracking is turned off in this mode.
 - Banner sections (Tools open; Skills, System Prompt, MCP Servers collapsed) toggle by clicking the header; state resets on next launch.
 - LaTeX math (`$E = mc^2$`, `$$\frac{a}{b}$$`) renders as Unicode math, always on; unsupported syntax falls back to a code span. Classic CLI keeps raw TeX.
 - Light-terminal detection order: `HERMES_TUI_THEME`, then `COLORFGBG`, then an OSC 11 background probe.
@@ -110,7 +112,7 @@ Per-section defaults: `thinking` expanded, `tools` expanded, `subagents` follows
 - Typing while the agent is busy (`display.busy_input_mode: queue`, the TUI default) submits the message to the gateway immediately; the gateway's durable session queue orders it behind the running turn, survives a gateway crash or restart, and shows as `[queued] …` in the `queued (N)` panel of every client attached to the session (Desktop included).
 - Approval prompts offer "No, and tell Hermes what to do instead" after Deny: the typed instruction is steered into the running turn and the command is denied; if the turn already ended it is queued as the next prompt.
 - A standing `/goal` row shows e.g. `⊙ goal · 3/250 turns · 2 subgoals · …` and repaints as soon as anything changes the goal.
-- Source: https://hermesagent.com/docs/user-guide/tui (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+- Source: https://hermesagent.com/docs/user-guide/tui (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ### Migration (v0.22 -> v0.23)
 

@@ -62,6 +62,8 @@ export default {
 
 AI binding:
 
+`@cf/mistral/mistral-7b-instruct-v0.1` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
+
 ```javascript
 export default {
 	async fetch(request, env, ctx) {
@@ -96,6 +98,7 @@ export default {
 - Keys starting with `cf.` are reserved; AI Gateway removes customer-supplied `cf.*` keys. `cf.user_id` is saved whenever a valid Access user ID exists, on top of your custom entries and without replacing any. Service-token requests get no `cf.user_id`.
 - Treat metadata sent from clients as untrusted when using it for authorization or budgets; set identifiers server-side.
 - Metadata shows in logs, can drive policies (see features-policies.md), spend limits, dynamic route conditions, and OpenTelemetry span attributes.
+- `@cf/mistral/mistral-7b-instruct-v0.1` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Those two return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also in the catalog, returns a `response` field like the retired model (response shapes: model schemas in the [catalog](https://developers.cloudflare.com/workers-ai/models/), pin 41582ade). Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 

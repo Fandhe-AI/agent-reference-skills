@@ -12,7 +12,9 @@ description: >
 user-invocable: false
 ---
 
-Docs retrieved 2026-11-14 (Markdown twins), with the pages listed below re-fetched on 2026-12-10 from `upstash/docs` commit `cf874bcd` (2026-12-10; the 2026-11-14 baseline corresponds to commit `7693d55` of 2026-11-12); pages not re-fetched keep their earlier 2026-10-17 / 2026-11-14 date in Notes. Covers @upstash/workflow 1.6.0 (1.0.0 breaking changes reflected; 1.5.0 step-level flow control / retries; legacy 0.2.24), @upstash/qstash 2.13.0, @upstash/redis 1.41.1 (1.40.0 `responseEncoding` default `false`; 1.41.0 hybrid search), @upstash/vector 1.2.6, @upstash/search 0.1.9, @upstash/ratelimit 2.2.4, @upstash/box 0.8.3 (box-cli 0.4.3; 0.8.3 renames the Gemini harness to Antigravity), upstash CLI 1.8.0 (versions from npm `latest`, checked 2026-12-10). Updated in 2026-12: Box Antigravity harness / Console Terminal / GitHub connection / storage billing / rewritten T3 Code guide / new TRL GRPO guide; QStash and Workflow async DLQ bulk actions and multiple-ID endpoints (REST; the SDKs still call the deprecated sync endpoints), URL Group default headers, zero-downtime token reset (new `workflow/reset-token.md`); Redis Lua strict key locking, ACL / VPC Peering / PrivateLink plan wording, `DOT` vector indexes accept only unit vectors; Search now points new projects to Redis Search. CLI 1.8.0 removed `start-redis`, which the docs still describe (see `scripts/cli.md` Notes). Not caught up: the Python SDK command pages were not re-diffed against upstash/docs `cf874bcd` (their commit history shows only example fixes); the `qstash/changelog.md` / `vector/changelog.md` docs-page tables have no new entries. The `workflow-webhook` / `workflow-human-in-the-loop` samples cite example projects at `@upstash/workflow` v1.4.0 (unchanged up to v1.6.0).
+Docs retrieved 2026-11-14 (Markdown twins), with the pages listed below re-fetched on 2026-12-10 from `upstash/docs` commit `cf874bcd` (2026-12-10; the 2026-11-14 baseline corresponds to commit `7693d55` of 2026-11-12); pages not re-fetched keep their earlier 2026-10-17 / 2026-11-14 date in Notes. Covers @upstash/workflow 1.6.0 (1.0.0 breaking changes reflected; 1.5.0 step-level flow control / retries; legacy 0.2.24), @upstash/qstash 2.13.0, @upstash/redis 1.41.1 (1.40.0 `responseEncoding` default `false`; 1.41.0 hybrid search), @upstash/vector 1.2.6, @upstash/search 0.1.9, @upstash/ratelimit 2.2.4, @upstash/box 0.8.3 (box-cli 0.4.3; 0.8.3 renames the Gemini harness to Antigravity), upstash CLI 1.9.0 (versions from npm `latest`, checked 2026-12-24). Updated in 2026-12: Box Antigravity harness / Console Terminal / GitHub connection / storage billing / rewritten T3 Code guide / new TRL GRPO guide; QStash and Workflow async DLQ bulk actions and multiple-ID endpoints (REST; the SDKs still call the deprecated sync endpoints), URL Group default headers, zero-downtime token reset (new `workflow/reset-token.md`); Redis Lua strict key locking, ACL / VPC Peering / PrivateLink plan wording, `DOT` vector indexes accept only unit vectors; Search now points new projects to Redis Search. CLI 1.8.0 lacked `start-redis`; 1.9.0 restored it. Not caught up: the Python SDK command pages were not re-diffed against upstash/docs `cf874bcd` (their commit history shows only example fixes); the `qstash/changelog.md` / `vector/changelog.md` docs-page tables have no new entries. The `workflow-webhook` / `workflow-human-in-the-loop` samples cite example projects at `@upstash/workflow` v1.4.0 (unchanged up to v1.6.0).
+
+Further update on 2026-12-24 from `upstash/docs` commit `1edb649b`: Redis replication is primary + candidate (all databases, free or paid) and Global Database is now "Read Regions"; HIPAA wording (Enterprise + BAA + per-database enablement); TCP client guide, Go / Rust / Vite quickstarts, ratelimit Vite guide, QStash Go quickstart, Box SDKs / OpenEnv / Paperclip pages; T3 Code guide rewritten for T3 Connect; Freehand custom harness; CLI 1.9.0 installs product skills after create commands. Not collected: `blob/**`, `realtime/**`, `agent-resources/app-builders/**`, the `box/guides/overview` link list, and changes to pages this skill does not mirror (e.g. Redis compare / use cases / billing, Datadog, Prometheus).
 
 ## ディレクトリ構成
 
@@ -37,6 +39,7 @@ skills/upstash/
       commands-vector.md        # Redis VECTOR.* コマンド（Upstash Vector とは別製品）
       commands-zset.md
       compatibility.md
+      connect-client.md
       connection-auth.md
       deployment.md
       durability.md
@@ -46,6 +49,10 @@ skills/upstash/
       pipelining-transactions.md
       py-pipelining.md
       py-sdk-overview.md
+      quickstart-go.md
+      quickstart-rust-cloudflare-workers.md
+      quickstart-rust.md
+      quickstart-vite.md
       replication.md
       rest-api.md
       search-adapters.md
@@ -77,6 +84,7 @@ skills/upstash/
       overview.md
       python-sdk.md
       traffic-protection.md
+      vite.md
     qstash/
       README.md
       api-bulk-actions.md
@@ -109,6 +117,7 @@ skills/upstash/
       publish.md
       python-sdk.md
       queues.md
+      quickstart-go.md
       receiver.md
       redact-fields.md
       retry.md
@@ -272,7 +281,9 @@ skills/upstash/
       guides-nextjs-setup.md
       guides-openai-agents-api.md
       guides-openclaw-setup.md
+      guides-openenv.md
       guides-orca-setup.md
+      guides-paperclip-setup.md
       guides-pi-setup.md
       guides-remote-development.md
       guides-t3-code-setup.md
@@ -287,6 +298,7 @@ skills/upstash/
       pricing.md
       quickstart.md
       schedules.md
+      sdks.md
       security.md
       shell.md
       snapshots.md
@@ -324,6 +336,10 @@ skills/upstash/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | Redis クライアントの初期化・接続設定を知りたい | redis | [references/redis/README.md](references/redis/README.md) |
+| Go / Rust などから TCP（`rediss://`）で接続したい・Go / Rust のクイックスタートを知りたい | redis | [references/redis/README.md](references/redis/README.md)（connect-client.md / quickstart-go.md / quickstart-rust.md / quickstart-rust-cloudflare-workers.md） |
+| Vite アプリで Redis・レートリミットを使いたい | redis / ratelimit | [references/redis/README.md](references/redis/README.md)（quickstart-vite.md）/ [references/ratelimit/README.md](references/ratelimit/README.md)（vite.md） |
+| QStash を Go（qstash-go）で使いたい | qstash | [references/qstash/README.md](references/qstash/README.md)（quickstart-go.md） |
+| Box SDK の基本操作・OpenEnv・Paperclip のホスティングを知りたい | box | [references/box/README.md](references/box/README.md)（sdks.md / guides-openenv.md / guides-paperclip-setup.md） |
 | Redis コマンド（GET/SET/HSET/ZADD 等）を知りたい | redis | [references/redis/README.md](references/redis/README.md) |
 | Redis Search（全文検索・集計）を使いたい | redis | [references/redis/README.md](references/redis/README.md) |
 | グローバルレプリケーション・耐久性・セキュリティを知りたい | redis | [references/redis/README.md](references/redis/README.md) |

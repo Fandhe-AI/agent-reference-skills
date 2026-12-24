@@ -53,9 +53,10 @@ ModalNavigationDrawer(
 
 - `DismissibleNavigationDrawer` is a variant sharing `drawerContent` / `modifier` / `drawerState` / `gesturesEnabled` / `content` (no `scrimColor`): the drawer shares space with content instead of overlaying it with a scrim; use for layouts prioritizing content or infrequent destination switching.
 - `PermanentNavigationDrawer` is a variant with only `drawerContent`, `modifier`, `content` (no state/gestures — always visible); use for frequently switching destinations.
-- Each variant pairs with its own sheet composable: `ModalDrawerSheet`, `DismissibleDrawerSheet`, `PermanentDrawerSheet`, all accepting `modifier`, `shape` (modal only), `containerColor`, `contentColor`, `tonalElevation`, `windowInsets`, and a `content: ColumnScope.() -> Unit` slot.
+- Each variant pairs with its own sheet composable: `ModalDrawerSheet`, `DismissibleDrawerSheet`, `PermanentDrawerSheet`, all accepting `modifier`, `drawerShape`, `drawerContainerColor`, `drawerContentColor`, `drawerTonalElevation`, `windowInsets`, and a `content: ColumnScope.() -> Unit` slot.
 - `NavigationDrawerItem(label, selected, onClick, modifier, icon, badge, shape, ...)` renders an individual row inside a drawer sheet.
 - Package: `androidx.compose.material3`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (NavigationDrawer.kt, retrieved 2026-12-24)
 
 ## Related
 

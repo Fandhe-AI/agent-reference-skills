@@ -17,7 +17,7 @@ Base URL: `https://vpcaccess.googleapis.com`. Methods are listed by `id`; the `V
 - Creates a Serverless VPC Access connector, returns an operation.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Connector` (v1)](../../rest-schemas/vpcaccess/vpcaccess.md#connector), [`Connector` (v1beta1)](../../rest-schemas/vpcaccess/vpcaccess.md#connector-v1beta1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `createTime`, `lastRestartTime` (v1beta1 only). Send only the fields of the version you call.
+- Output-only response fields that not every version has (Discovery documents): `createTime`, `lastRestartTime` (v1beta1 only; defined as `Output only` in the v1beta1 schema, so do not send them in a request body).
 
 ### `vpcaccess.projects.locations.connectors.delete`
 
@@ -50,7 +50,7 @@ Base URL: `https://vpcaccess.googleapis.com`. Methods are listed by `id`; the `V
 - Updates a Serverless VPC Access connector, returns an operation.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Connector` (v1)](../../rest-schemas/vpcaccess/vpcaccess.md#connector), [`Connector` (v1beta1)](../../rest-schemas/vpcaccess/vpcaccess.md#connector-v1beta1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `createTime`, `lastRestartTime` (v1beta1 only). Send only the fields of the version you call.
+- Output-only response fields that not every version has (Discovery documents): `createTime`, `lastRestartTime` (v1beta1 only; defined as `Output only` in the v1beta1 schema, so do not send them in a request body).
 
 ### `vpcaccess.projects.locations.list`
 

@@ -11,10 +11,11 @@ Security Review checks pull requests for security bugs, risky patterns, and vuln
 Check in a threat model file (see the threat-models page):
 
 ```text
-.grok_build/SECURITY_REVIEW.md          # Always included
+.grok/SECURITY_REVIEW.md                # Always included
+.grok/security_review/auth.md           # Always included
 services/
   payments/
-    .grok_build/SECURITY_REVIEW.md      # Included when reviewing payments files
+    .grok/SECURITY_REVIEW.md            # Included when reviewing payments files
 ```
 
 ## Options / Props
@@ -51,7 +52,7 @@ services/
 - Viewing runs: the Security Review page lists **Recent Runs** (when an agent ran, which tools it used, final status, duration). Open a run to inspect the underlying Cloud Agent. A review that ran on Grok Build-managed hosting has no Cloud Agent; opening it shows a read-only view of the review session.
 - To scan code that's already merged and patch what you find, use Vulnerability Remediation.
 - Grok Build Security Review is a different product from Codex Security (openai-codex) and from Claude Code's security review features (anthropic-claude-code*).
-- Source: https://docs.grok.com/build/agents-window/security-review (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/security-review (retrieved 2026-12-24)
 
 ## Related
 

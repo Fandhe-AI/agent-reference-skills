@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cleanrooms/service/2022-02-17/cleanrooms-2022-02-17.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cleanrooms/service/2022-02-17/cleanrooms-2022-02-17.json
 ---
 
 # AWS Clean Rooms Service data types (cleanrooms) (part 3/3)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `cleanrooms`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cleanrooms/service/2022-02-17/cleanrooms-2022-02-17.json#L19476-L19486 (shape `SchemaConfiguration`, lines 19476-19486 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cleanrooms/service/2022-02-17/cleanrooms-2022-02-17.json#L19482-L19492 (shape `SchemaConfiguration`, lines 19482-19492 of the model file, verbatim):
 
 ```json
     "com.amazonaws.cleanrooms#SchemaConfiguration": {
@@ -718,7 +718,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `message` | string | no |  |  |
-| `reason` | string | no |  | A reason code for the exception. |
+| `reason` | [ValidationExceptionReason](shapes-3.md#validationexceptionreason) | no |  | A reason code for the exception. |
 | `fieldList` | list<[ValidationExceptionField](shapes-3.md#validationexceptionfield)> | no |  | Validation errors for specific input parameters. |
 
 ### ValidationExceptionField
@@ -730,6 +730,17 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `name` | string | yes |  | The name of the input parameter. |
 | `message` | string | yes |  | A message for the input validation error. |
+
+### ValidationExceptionReason
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `FIELD_VALIDATION_FAILED` |  |
+| `INVALID_CONFIGURATION` |  |
+| `INVALID_QUERY` |  |
+| `IAM_SYNCHRONIZATION_DELAY` |  |
 
 ### WorkerComputeConfiguration
 
@@ -763,7 +774,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cleanrooms/service/2022-02-17/cleanrooms-2022-02-17.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cleanrooms/service/2022-02-17/cleanrooms-2022-02-17.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

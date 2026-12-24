@@ -8,6 +8,22 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `events:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `events` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-use-conditions.html (lines 135-145 of its Markdown twin https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-use-conditions.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowPutRuleForAllEvents",
+            "Effect": "Allow",
+            "Action": "events:PutRule",
+            "Resource": "*"
+        }
+    ]
+    }
+```
+
 ## Options / Props
 
 ### Actions
@@ -175,7 +191,7 @@ Use `events:<Action>` in the `Action` element of an IAM policy. The tables below
 | `CreateApiDestination` | `events` | `events:CreateApiDestination` |
 | `CreateArchive` | `events` | `events:CreateArchive`, `events:TagResource` |
 | `CreateConnection` | `events` | `events:CreateConnection` |
-| `CreateEndpoint` | `events` | `events:CreateEndpoint`, `iam:PassRole` |
+| `CreateEndpoint` | `events` | `events:CreateEndpoint`, `events:TagResource`, `iam:PassRole` |
 | `CreateEventBus` | `events` | `events:CreateEventBus`, `events:TagResource` |
 | `CreatePartnerEventSource` | `events` | `events:CreatePartnerEventSource` |
 | `DeactivateEventSource` | `events` | `events:DeactivateEventSource` |
@@ -230,8 +246,8 @@ Use `events:<Action>` in the `Action` element of an IAM policy. The tables below
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_eventbridge.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `events:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_eventbridge.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-use-conditions.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-use-conditions.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

@@ -67,6 +67,8 @@ Set for each hook command (`beforeDevCommand`, `beforeBuildCommand`, ...), usefu
 
 - `TAURI_DEV_HOST` (used for mobile development with a dev server) is described on the Develop overview page.
 - Source: https://github.com/tauri-apps/tauri-docs/blob/e79774ee328580b1e273b61879334de6f15c101c/src/content/docs/reference/environment-variables.mdx — tauri-apps/tauri-docs@e79774e (fetched 2026-12-10)
+- 2.13.1: on Android, the build script reruns when `WRY_ANDROID_PACKAGE`, `WRY_ANDROID_LIBRARY`, `WRY_ANDROID_KOTLIN_FILES_OUT_DIR`, `TAURI_ANDROID_PROJECT_PATH` or `TAURI_ANDROID_PACKAGE_UNESCAPED` changes, so a project sharing a target directory with another still gets its `TauriActivity.kt`. With tauri-utils 2.11.1, a plugin build script that uses `build::update_android_manifest` also reruns for each Android project sharing a target directory (`TAURI_ANDROID_PROJECT_PATH`) and updates that project's `AndroidManifest.xml`.
+- Source: https://github.com/tauri-apps/tauri/blob/tauri-v2.13.1/crates/tauri/CHANGELOG.md and https://github.com/tauri-apps/tauri/blob/tauri-v2.13.1/crates/tauri-utils/CHANGELOG.md (fetched 2026-12-23)
 
 ## Related
 

@@ -29,7 +29,8 @@ Fix in three steps: (1) quit every Hermes process on that profile (Desktop app, 
 - `optimize-storage` keeps watching while it runs: whenever another process holds the database (under `--force`, or one that opens it mid-run) it pauses between chunks so that process's writes get through, which makes it much slower. The same check runs for `sessions optimize` typed in the Desktop console.
 - `hermes sessions prune` is the exception while the gateway is running: the gateway owns `state.db`, so prune shows its preview from a read-only view and the gateway itself deletes the selected sessions (skipping any with a turn still running). It refuses as above only when no gateway is running and some other process holds the database.
 - If every process is stopped, doctor lists no holder, and Hermes still refuses, the file may be damaged: `--inspect-only` never modifies the file; follow the command it prints or restore the newest snapshot from `state-snapshots/`.
-- Source: https://hermesagent.com/docs/user-guide/session-storage-recovery (v1.0.3, retrieved 2026-12-13)
+- An old log handle is not evidence of corruption: try the three steps first. For a damaged database, stop writers, keep the original with its sidecars and work offline on a preserved copy: `hermes sessions recover --source saved/state.db --inspect-only`, then `hermes sessions recover --source saved/state.db --output recovered.db`; if that fails add `--allow-partial` with a new output path and check `<output>.recovery.json` for skipped ranges (a verified output can still be missing data). Recovery does not replace the active database; `--allow-partial` cannot be combined with `--inspect-only`.
+- Source: https://hermesagent.com/docs/user-guide/session-storage-recovery (v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ## Related
 

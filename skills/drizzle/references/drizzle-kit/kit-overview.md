@@ -4,7 +4,7 @@ source: https://orm.drizzle.team/docs/kit-overview
 
 # Migrations with Drizzle Kit
 
-**Drizzle Kit** is a CLI tool for managing SQL database migrations with Drizzle. Install with `npm i -D drizzle-kit`.
+**Drizzle Kit** is a CLI tool for managing SQL database migrations with Drizzle. Install with `npm i -D drizzle-kit@rc`.
 
 ## Signature / Usage
 
@@ -52,6 +52,7 @@ drizzle-kit push --config=drizzle-prod.drizzle.config
 
 ## Notes
 
+- `push` applies changes directly, without migration files, and can drop columns or tables. The production config above only shows how to select a config file; use `generate` + `migrate` for production.
 - Migration (v0 → v1): drizzle-kit received a full architectural rewrite — migrated from database snapshots to DDL snapshots, reworked diff detection/application, schema introspection reduced from ~10s to <1s, added query hints and explain support for push. `meta/_journal.json` is removed; SQL files and snapshots are now grouped into separate per-migration folders. `drizzle-kit drop` command has been removed.
 
 ### rc.4 / rc.5 additions
@@ -66,6 +67,10 @@ drizzle-kit push --config=drizzle-prod.drizzle.config
 - Migration (rc.5 → rc.6): the `postgres` snapshot format is bumped to 10 after `.concurrently()` was removed from `pg` indexes; `drizzle-kit up` drops `concurrently` from format 9 index entries.
 - Faster `pull` / `push` introspection on large schemas (PostgreSQL, CockroachDB, MySQL, SQLite, MSSQL) and faster PostgreSQL schema diffing; `pull` errors carry their underlying cause (printed after the message in text output, `error.cause` in JSON output); many generate / pull / push fixes are listed in the rc.6 release notes.
 - Source: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc6 (docs repo commit 5b71f3f, retrieved 2026-12-10; `engines.node` checked with `npm view drizzle-kit@1.0.0-rc.6 engines`)
+
+### Source
+
+- Source: https://orm.drizzle.team/docs/kit-overview (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `pg/kit-overview.mdx`)
 
 ## Related
 

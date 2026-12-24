@@ -53,7 +53,7 @@ a('gcp-hybrid-migration','vmmigration migrationcenter cloudmigration gdchardware
 a('gcp-vmware-engine','vmwareengine')
 # 対象外: endpointsportal（Cloud Endpoints Portal は 2023-03-21 に終了）、rapidmigrationassessment（Rapid Migration Assessment は 2025-06-30 に終了）
 a('OUT','endpointsportal rapidmigrationassessment')
-a('OUT','datastudio cloudtestservice cloudtoolresults devicestreaming firebase firebaseabt firebaseanalytics firebaseappcheck firebaseappdistro firebaseapphosting firebaseauth firebasecloudmessaging firebasecrash firebasedatabase firebasedataconnect firebasedynamiclinks firebaseextensions firebaseextensionspublisher firebasehosting firebaseinappmessaging firebasemessagingcampaigns firebaseml firebasemods firebaseperformance firebaserules firebasestorage firebasevertexai fcmdata chat gsuiteaddons workspacemarketplace looker chronicle chroniclesm healthcare carestudio lifesciences financialservices issuerswitch androidmanagement mapsadmin mapsanalytics mapsplatformdatasets earth earthengine nestconsole proximitybeacon gameservices enterpriseknowledgegraph marketplacesolutions paymentsresellersubscription readerrevenuesubscriptionlinking subscribewithgoogledeveloper spectrumsas blockchainnodeengine blockchainvalidatormanager  actions browser aiedgeportal remotingcloud cloudconfig  ')
+a('OUT','datastudio cloudtestservice cloudtoolresults devicestreaming firebase firebaseabt firebaseanalytics firebaseappcheck firebaseappdistro firebaseapphosting firebaseauth firebasecloudmessaging firebasecrash firebasedatabase firebasedataconnect firebasedynamiclinks firebaseextensions firebaseextensionspublisher firebasehosting firebaseinappmessaging firebasemessagingcampaigns firebaseml firebasemods firebaseperformance firebaserules firebasestorage firebasevertexai fcmdata chat gsuiteaddons workspacemarketplace looker chronicle chroniclesm healthcare carestudio lifesciences financialservices issuerswitch androidmanagement mapsadmin mapsanalytics mapsplatformdatasets earth earthengine nestconsole proximitybeacon gameservices enterpriseknowledgegraph marketplacesolutions paymentsresellersubscription readerrevenuesubscriptionlinking subscribewithgoogledeveloper spectrumsas blockchainnodeengine blockchainvalidatormanager  actions aiedgeportal remotingcloud cloudconfig  ')
 
 # Discovery API 名 → 担当スキル（IAM サービス名と一致しないもの）
 D = {}
@@ -83,4 +83,24 @@ d('gcp-networking','trafficdirector')
 d('gcp-devops','devicerun')
 d('OUT','tasks toolresults testing datastudio abusiveexperiencereport acceleratedmobilepageurl addressvalidation adexchangebuyer2 adexperiencereport admin admob adsense adsenseplatform agenciesandbrands airquality alertcenter analyticsadmin analyticsdata androiddeveloperidstatus androiddeviceprovisioning androidenterprise androidpublisher appsmarket areainsights authorizedbuyersmarketplace blogger books businessprofileperformance calendar checks chromemanagement chromepolicy chromeuxreport chromewebstore civicinfo classroom cloudsearch css curationpartners customsearch datamanager dataportability dfareporting digitalassetlinks discovery displayvideo docs doubleclickbidmanager doubleclicksearch drive driveactivity drivelabels factchecktools fcm firebaseappdistribution firebasecrashlytics fitness forms ftp games gamesConfiguration gamesManagement gmail gmailpostmastertools groupsmigration groupssettings health homegraph indexing keep kgsearch libraryagent licensing localservices manufacturers marketingplatformadmin meet merchantapi mybusinessaccountmanagement mybusinessbusinessinformation mybusinesslodging mybusinessnotifications mybusinessplaceactions mybusinessqanda mybusinessverifications oauth2 pagespeedonline people places playcustomapp playdeveloperreporting playgrouping playintegrity pollen poly prod_tt_sasportal realtimebidding reseller safebrowsing sasportal script searchads360 searchconsole sheets siteVerification slides smartdevicemanagement solar streetviewpublish tagmanager threatintelligence travelimpactmodel vault verifiedaccess versionhistory walletobjects webcontentpublisher webfonts workspaceevents youtube youtubeAnalytics youtubereporting')
 def skill_for_api(api):
-    return P.get(api) or D.get(api)
+    # IAM の担当（P）と Discovery の担当（D）が違うサービスは、REST の生成先を D に従う（IAM ページは P を直接引く）
+    return D.get(api) or P.get(api)
+
+# 2026-12-23 追加分。製品ページで所属を確認できないサービスは、生成ページの Notes に推定と記す
+a('gcp-foundation','workloadidentity fpnv browser')
+a('gcp-security','faulttesting')
+a('gcp-security-compliance','externalexposure threatintelligence wiz workspacekeyaccess')
+a('gcp-storage','ftp storagebatchoperations')
+a('gcp-agent-platform','agentgateway agentidentity iamconnectors agentregistry mcp generativelanguage businessaicode')
+
+# 2026-12-23 追加分。製品ページで所属を確認できないサービスは、生成ページの Notes に推定と記す
+a('gcp-api-management','cloudapiregistry')
+a('gcp-databases-relational','mcptoolbox')
+a('gcp-networking','cloudnumberregistry serviceextensions')
+a('gcp-devops','appoptimize apphubendpoint devicerun saasconfig')
+a('gcp-observability','apptopology telemetrymanagement firebasetelemetry firebasetelemetryadmin')
+
+# 対象外（2026-12-24、理由は gen_index.py の OUT_REASON）: Maps Platform・Google Health API・Google Flow・業界別 API・docs の無いサービス
+a('OUT','roads navigationconnect health flow universalledger automotivecustomdata')
+# 職務別の定義済みロール（`roles/iam.*`）の一覧。製品ではないが iam と同じ担当に置く（ロール定義のページは未収録）
+a('gcp-foundation','jobfunctions')

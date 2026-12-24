@@ -63,7 +63,13 @@ In the console, the source changes an existing instance on its **Software and se
 - How it works: the instance shuts down when there is no kernel activity for the specified period. Running a cell or new output printing to a notebook resets the timer; CPU usage doesn't. Leaving JupyterLab open without interacting still lets the instance shut down.
 - By default idle shutdown looks for activity in kernels at `127.0.0.1:8080/api/sessions`, `127.0.0.1:8080/api/terminals` and `127.0.0.1:8080/api/kernels`. Warning from the source: "By default Jupyter runs on port 8080. If this port is changed, idle shutdown won't detect any kernel activity."
 - A scheduled execution of a notebook file in a shut-down instance still runs on schedule.
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/idle-shutdown (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- A change to the idle shutdown timeout takes effect on a running instance without a restart from `workbench-instances` M155 and `workbench-instances-2603` `20261101-2130-rc0`.
+- From `workbench-instances-2603` `20261130-2130-rc0`, idle shutdown doesn't stop an instance while an Antigravity Hub agent task runs, for up to 24 hours.
+- The `workbench-instances` family used in the example reached end of support on December 15, 2026; create new instances with `workbench-instances-2603` (see [image-versioning.md](./image-versioning.md)).
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/release-notes (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/release-notes-image/workbench-instances (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/release-notes-image/workbench-instances-2603 (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/idle-shutdown (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/workbench/instances/update (gcloud 593.0.0 help, location attribute)
 
 ## Related

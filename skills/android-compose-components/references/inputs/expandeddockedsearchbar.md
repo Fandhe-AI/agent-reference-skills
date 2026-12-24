@@ -31,7 +31,7 @@ ExpandedDockedSearchBar(
     }
 ) {
     LazyColumn {
-        items(searchResults) { result -> ListItem(headlineContent = { Text(result) }) }
+        items(searchResults) { result -> ListItem { Text(result) } }
     }
 }
 ```
@@ -53,7 +53,7 @@ ExpandedDockedSearchBar(
 ## Notes
 
 - Not experimental in material3 1.5.0: `ExpandedDockedSearchBar` carries no `@ExperimentalMaterial3Api` annotation in the 1.5.0 sources (`SearchBar.kt`); it was `@ExperimentalMaterial3Api` in 1.4.0.
-- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (retrieved 2026-12-10)
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (SearchBar.kt, ListItem.kt, retrieved 2026-12-24)
 - Package: `androidx.compose.material3`.
 
 ## Related

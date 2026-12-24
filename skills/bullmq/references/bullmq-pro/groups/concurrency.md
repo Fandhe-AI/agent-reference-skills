@@ -32,7 +32,7 @@ const worker = new WorkerPro('myQueue', processFn, {
 - When raising the value, a group that has already reached the old limit picks up the new value as soon as one of its active jobs finishes. When lowering it, jobs that are already running are not affected; the new limit applies to jobs started afterwards.
 - `groupConcurrency` is a property of the worker instance and is not stored in Redis: you need to update every running worker, and workers started later use the value passed in their constructor options. Pub/Sub messages are not stored, so a process that is disconnected or starts later can miss an update; keep the latest value in your application configuration or in a Redis key and apply it when workers start or reconnect. Use a dedicated Redis connection for the subscriber.
 - API reference: https://api.bullmq.pro/classes/v7.WorkerPro.html#groupconcurrency
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/bullmq-pro/groups/concurrency.md (tag v6.7.6, fetched 2026-11-14).
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/bullmq-pro/groups/concurrency.md (tag v6.9.1, fetched 2026-12-23).
 - Group concurrency works independently of rate limiting.
 - Setting a rate limit without a group concurrency still allows unlimited parallel processing within a group.
 - The worker-level `concurrency` and the group `concurrency` are different concepts.

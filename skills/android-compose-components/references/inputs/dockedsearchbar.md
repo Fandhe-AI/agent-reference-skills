@@ -54,8 +54,9 @@ DockedSearchBar(
 
 ## Notes
 
-- Experimental API (`@ExperimentalMaterial3Api`) and `@Deprecated` in the latest androidx-main source in favor of `SearchBar` (state-based) + `ExpandedDockedSearchBar`; kept for compatibility, and the official guide still documents this `expanded`/`onExpandedChange` pattern as current.
+- Experimental API (`@ExperimentalMaterial3Api`) and `@Deprecated` in material3 1.5.0 in favor of `SearchBar` (state-based) + `ExpandedDockedSearchBar`; kept for compatibility, and the official guide still documents this `expanded`/`onExpandedChange` pattern as current.
 - Package: `androidx.compose.material3`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (SearchBar.kt, retrieved 2026-12-24)
 
 ## Related
 

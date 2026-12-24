@@ -8,6 +8,37 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `storagegateway:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `storagegateway` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/storagegateway/latest/vgw/DeletingASnapshot.html (lines 174-199 of its Markdown twin https://docs.aws.amazon.com/storagegateway/latest/vgw/DeletingASnapshot.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+      "Version":"2012-10-17",
+      "Statement": [
+          {
+              "Sid": "StmtEC2Snapshots",
+              "Effect": "Allow",
+              "Action": [
+                  "ec2:DeleteSnapshot",
+                  "ec2:DescribeSnapshots"
+              ],
+              "Resource": [
+                  "*"
+              ]
+          },
+          {
+              "Sid": "StmtSgwListVolumes",
+              "Effect": "Allow",
+              "Action": [
+                  "storagegateway:ListVolumes"
+              ],
+              "Resource": [
+                  "*"
+              ]
+          }
+      ]
+  }
+```
+
 ## Options / Props
 
 ### Actions
@@ -107,6 +138,7 @@ Use `storagegateway:<Action>` in the `Action` element of an IAM policy. The tabl
 | `storagegateway:UpdateNFSFileShare` | Grants permission to update a NFS file share | Write | share\* | `aws:ResourceTag/${TagKey}` |
 | `storagegateway:UpdateSMBFileShare` | Grants permission to update a SMB file share | Write | share\* | `aws:ResourceTag/${TagKey}` |
 | `storagegateway:UpdateSMBFileShareVisibility` | Grants permission to update whether the shares on a gateway are visible in a net view or browse list | Write | gateway\* | `aws:ResourceTag/${TagKey}` |
+| `storagegateway:UpdateSMBLdapsSettings` | Grants permission to update the LDAP settings for Active Directory on a file gateway | Write | gateway\* | `aws:ResourceTag/${TagKey}` |
 | `storagegateway:UpdateSMBLocalGroups` | Grants permission to update the list of Active Directory users and groups that have special permissions for SMB file shares on the gateway | Write | gateway\* | `aws:ResourceTag/${TagKey}` |
 | `storagegateway:UpdateSMBSecurityStrategy` | Grants permission to update the SMB security strategy on a file gateway | Write | gateway\* | `aws:ResourceTag/${TagKey}` |
 | `storagegateway:UpdateSnapshotSchedule` | Grants permission to update a snapshot schedule configured for a gateway volume | Write | volume\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
@@ -230,6 +262,7 @@ Use `storagegateway:<Action>` in the `Action` element of an IAM policy. The tabl
 | `UpdateNFSFileShare` | not listed | `storagegateway:UpdateNFSFileShare` |
 | `UpdateSMBFileShare` | not listed | `storagegateway:UpdateSMBFileShare` |
 | `UpdateSMBFileShareVisibility` | not listed | `storagegateway:UpdateSMBFileShareVisibility` |
+| `UpdateSMBLdapsSettings` | not listed | `storagegateway:UpdateSMBLdapsSettings` |
 | `UpdateSMBLocalGroups` | not listed | `storagegateway:UpdateSMBLocalGroups` |
 | `UpdateSMBSecurityStrategy` | not listed | `storagegateway:UpdateSMBSecurityStrategy` |
 | `UpdateSnapshotSchedule` | not listed | `storagegateway:UpdateSnapshotSchedule` |
@@ -237,8 +270,9 @@ Use `storagegateway:<Action>` in the `Action` element of an IAM policy. The tabl
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_storagegateway.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `storagegateway:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_storagegateway.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/storagegateway/latest/vgw/DeletingASnapshot.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/storagegateway/latest/vgw/DeletingASnapshot.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
+- Caution about the policy example above (https://docs.aws.amazon.com/storagegateway/latest/vgw/DeletingASnapshot.html): it allows `ec2:DeleteSnapshot` with `Resource` `"*"`, so it permits deleting any EBS snapshot that the other policies do not protect, not only snapshots of Storage Gateway volumes.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

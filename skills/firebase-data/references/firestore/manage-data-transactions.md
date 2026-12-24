@@ -167,7 +167,7 @@ service cloud.firestore {
 
 ## Notes
 
-- The Security Rules example is a simplified illustration of `getAfter()`: both `match` blocks only check `request.auth != null` for writes, so any signed-in user can overwrite those documents. Add owner or role conditions in production (see [Fix insecure Security Rules](./security-insecure-rules.md)).
+- The Security Rules example is a simplified illustration of `getAfter()`: neither `match` block checks who the user is beyond `request.auth != null`. Any signed-in user can overwrite the countries, and also the cities when the same operation updates `last_updated` of the country. Add owner or role conditions in production (see [Fix insecure Security Rules](./security-insecure-rules.md)).
 - Reads must come before writes. A transaction function can run more than once on concurrent edits (finite retries), so it must not modify application state.
 - Transactions fail when the client is offline; batched writes execute even offline.
 - A failed transaction returns an error and writes nothing; no rollback is needed.
@@ -176,6 +176,7 @@ service cloud.firestore {
 - Batches of hundreds of documents may hit the transaction size limit; use fewer per batch. For bulk loads use a server client library with parallelized individual writes, not a mobile / web SDK.
 - Documents larger than 1 MiB (up to 16 MiB in Enterprise edition): use parallel individual writes with bounded concurrency and exponential backoff, or `WriteBatch` where supported. Do not use `BulkWriter` for them, because server SDKs batch by document count, not bytes.
 - For server-side contention and operations, see the `gcp-databases-nosql` skill.
+- Version: the rules examples without a `rules_version` line run as version 1, the default. They do not need a version 2 feature. In your own file, put `rules_version = '2';` on the first line.
 - Source: https://firebase.google.com/docs/firestore/manage-data/transactions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -19,7 +19,7 @@ Exclude paths: (leave empty)
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| Projects per repository | limit | max 5 | Raise through your account team or the Limit Increase Request Form. |
+| Projects per repository | limit | max 5 | To raise it, contact your Cloudflare account team or request a limit increase (see [Limits](../platform-howto/limits.md)) for **Pages** and select **Other**. |
 | Build system | requirement | V2 or V3 | Monorepo support requires it. |
 | Root directory | project setting | repository root | Where the build command runs. |
 
@@ -31,7 +31,7 @@ Exclude paths: (leave empty)
 - GitHub shows separate comments and check runs per project when a pull request exists; GitLab shows separate commit statuses. A skipped build shows no check run.
 - Pages ships no monorepo dependency tooling; npm, pnpm and Yarn workspaces, Turborepo, Nx or Lerna can be added.
 - For monorepos on Cloudflare Workers, see Workers Builds monorepos (https://developers.cloudflare.com/workers/ci-cd/builds/advanced-setups/#monorepos).
-- Source: https://developers.cloudflare.com/pages/configuration/monorepos/ (fetched 2026-12-10, cloudflare-docs 9849621)
+- Source: https://developers.cloudflare.com/pages/configuration/monorepos/ (fetched 2026-12-23, cloudflare-docs 41582ade5)
 
 ## Related
 

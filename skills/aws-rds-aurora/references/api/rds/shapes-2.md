@@ -1,14 +1,14 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
-# Amazon Relational Database Service data types (rds) (part 2/3)
+# Amazon Relational Database Service data types (rds) (part 2/4)
 
 ## Signature / Usage
 
 Structures, unions, enums and errors referenced by the operations of `rds`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json#L23643-L23656 (shape `IssueDetails`, lines 23643-23656 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json#L27823-L27836 (shape `IssueDetails`, lines 27823-27836 of the model file, verbatim):
 
 ```json
     "com.amazonaws.rds#IssueDetails": {
@@ -922,6 +922,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `SupportsAdditionalStorageVolumes` | boolean | no |  | Indicates whether the DB instance class supports additional storage volumes. |
 | `SupportsHttpEndpoint` | boolean | no |  | Indicates whether a DB instance supports HTTP endpoints. |
 | `AvailableAdditionalStorageVolumesOptions` | list<[AvailableAdditionalStorageVolumesOption](shapes-1.md#availableadditionalstoragevolumesoption)> | no |  | The available options for additional storage volumes for the DB instance class. |
+| `SupportsDBClusterGroup` | boolean | no |  | Indicates whether you can use this DB instance class with this DB engine version in a DB cluster that belongs to a DB cluster group. |
 
 ### Outpost
 
@@ -1456,20 +1457,14 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `blue-green-deployment` |  |
 | `db-shard-group` |  |
 | `zero-etl` |  |
-
-### StorageEncryptionType
-
-- Kind: enum
-
-| Value | Description |
-|---|---|
-| `none` |  |
-| `sse-kms` |  |
-| `sse-rds` |  |
+| `db-cluster-group` |  |
+| `integration-s3tables` |  |
+| `db-cluster-group-snapshot` |  |
+| `data-group` |  |
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

@@ -58,7 +58,7 @@ Key constructor parameters:
 | `disabled_toolsets` | `List[str]` (None) | Blacklist toolsets |
 | `save_trajectories` | `bool` (False) | Save conversations to JSONL (ShareGPT format, `trajectory_samples.jsonl`) |
 | `ephemeral_system_prompt` | `str` (None) | Custom system prompt, not saved to trajectories |
-| `max_iterations` | `int` (500) | Max tool-calling iterations per conversation |
+| `max_iterations` | `int` (`sys.maxsize`) | Max tool-calling iterations per conversation |
 | `skip_context_files` | `bool` (False) | Skip loading AGENTS.md files |
 | `skip_memory` | `bool` (False) | Disable persistent memory read/write |
 | `api_key` | `str` (None) | API key; falls back to env vars |
@@ -73,9 +73,9 @@ Key constructor parameters:
 - `run_conversation()` returns `final_response` and `messages`; `task_id` is stored on the agent for VM isolation but not echoed back.
 - `run_conversation()` accepts `system_message` to override the ephemeral system prompt for that call; `conversation_history` is copied, never mutated.
 - Not thread-safe: create one `AIAgent` per thread or task.
-- Consider lowering `max_iterations` (e.g. 10) for simple Q&A.
+- Pass a positive `max_iterations` (e.g. 10 for a short Q&A task) to bound tool-calling iterations; it is not a dollar limit.
 - Use `skip_memory=True` for stateless API endpoints.
-- Source: https://hermesagent.com/docs/guides/python-library (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/guides/python-library (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ## Related
 

@@ -49,14 +49,14 @@ moa:
 ## Notes
 
 - The aggregator is billed for the whole tool loop; `hermes moa configure` / `list` print a notice when the aggregator provider differs from `model.provider`.
-- Selectable on every surface: `/model <preset> --provider moa`, `hermes model`, Dashboard model picker, Desktop `MoA presets` dropdown. `/moa <prompt>` temporarily switches for one turn then restores your model; bare `/moa` prints usage.
+- Selectable on every surface: `/model <preset> --provider moa`, `hermes model`, Dashboard model picker, Desktop model dropdown (presets listed under a `Mixture of Agents` provider). `/moa <prompt>` temporarily switches for one turn then restores your model; bare `/moa` prints usage.
 - Loop: reference models see only conversation user/assistant text (no system prompt or tool transcript); outputs are appended as a trailing private-guidance user message; the aggregator is called with the normal tool schema; the process repeats each iteration per `fanout`.
 - Per-slot output-token caps are no longer supported (provider-owned output limits). Prior to July 2026 the default cadence was `per_iteration`; it is now `user_turn`.
 - Prompt cache of the main conversation is never broken. On OpenAI-compatible wires that reject adjacent user messages (`Conversation roles must alternate`), Hermes retries merged and remembers that destination for the session.
 - MoA is not listed under `hermes tools`; there is no `moa` toolset. A reference credential failure does not abort the turn. A preset can be a fallback entry: `fallback_providers: [{provider: moa, model: <preset>}]`.
 - The Codex advisor was `gpt-5.5` until Codex with ChatGPT sign-in retired it; a saved preset still naming `openai-codex:gpt-5.5` moves to `gpt-6.1-sol` (`gpt-6-luna` on ChatGPT Free/Go plans) on the next config migration (`hermes update` or `hermes config migrate`); other slots are left as they are.
 - Benchmark on HermesBench: opus-4.8 aggregating a gpt-5.5 reference 0.8202 vs `anthropic/claude-opus-4.8` 0.7607 vs `openai/gpt-5.5` 0.7412.
-- Source: https://hermesagent.com/docs/user-guide/features/mixture-of-agents (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/features/mixture-of-agents (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ## Related
 

@@ -89,7 +89,7 @@ Runtime for the Web Function. Specify a runtime identifier, such as `nodejs24.x`
 Entry point of the application, relative to `--code`. For a Node.js runtime, specify the path to the entry file, which must start the HTTP server. If you omit this option, the command checks the `main` and `exports` fields in `package.json`, then checks common files such as `index.js` and `server.js`. If the entry file is not `index.js`, the command adds an `index.js` wrapper that imports it. To have the runtime load a file directly, set `AWS_LAMBDA_NODEJS_ENTRYPOINT` with `--env` instead. For a Python runtime, specify the application object as `module:object`, as you would for uvicorn or gunicorn (for example, `app.main:app`), optionally prefixed with `asgi:` or `wsgi:`, or specify the path to a `.py` file. If you omit this option, the command checks common modules such as `main.py` and `app.py` and Django projects. The default is `main:app`. For another entry point, the command sets `AWS_LAMBDA_PYTHON_ENTRYPOINT` on the revision. Do not use `--entry-point` together with `AWS_LAMBDA_NODEJS_ENTRYPOINT` or `AWS_LAMBDA_PYTHON_ENTRYPOINT`.
 
 `--execution-role-arn` (string)
-Amazon Resource Name (ARN) of an AWS Identity and Access Management (AWS IAM) execution role. When you create a Web Function and omit this option, the command creates a role named `awscli-lambdaweb-<name>`. When you update a Web Function and omit this option, the command reuses its current role.
+Amazon Resource Name (ARN) of an AWS Identity and Access Management (AWS IAM) execution role. When you create a Web Function and omit this option, the command creates a role named `awscli-lambdaweb-<name>` that can write logs only to the Web Function’s own log groups. When you update a Web Function and omit this option, the command reuses its current role.
 
 `--bucket-name` (string)
 Name of an existing Amazon Simple Storage Service (Amazon S3) bucket for the deployment package. If you omit this option, the command uses a managed bucket named `awscli-lambdaweb-<account-id>-<region>-an`.
@@ -484,7 +484,7 @@ identifiers are fictitious and do not identify live resources.
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cli/latest/reference/lambda-web/deploy.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/lambda-web/deploy.md; AWS CLI v2 command reference; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/lambda-web/deploy.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/lambda-web/deploy.md; AWS CLI v2 command reference; retrieved 2026-12-24)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
 - The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
 - The source states that when `--auth-type` is omitted on creation the command uses `ApplicationManaged`; on update the current authorization type is preserved. Check the endpoint's authorization before deploying.

@@ -74,12 +74,13 @@ schedules = [ "0 * * * *" ]
 
 ## Notes
 
-- A Workflow can be declared both as a `workflows` binding and as an export. Both must use the same class and cannot set the same field to different values.
+- A Workflow declared in `exports` does not need a `workflows` binding. If your configuration already has one, Wrangler still accepts it, as long as the binding uses the same class. From Wrangler 4.162.0, that binding cannot set `limits`, `concurrency`, `schedules`, `default_retention`, or `jurisdiction`. Set them on the export.
 - A `workflows` binding to a Workflow in another Worker cannot use the same `name` as a Workflow export in this Worker; Workflow names are unique per account.
 - The Worker calls each exported Workflow through `ctx.exports`, keyed by class name.
 - Workflows API behavior is documented by the Workflows docs, not here.
-- Docs vs release notes (kept both; the official page's wording in the first bullet above is verbatim and has not been updated): the wrangler 4.162.0 release notes say Wrangler now rejects settings on a `workflows` binding to a Workflow declared in `exports` (so from 4.162.0 put `schedules`, `concurrency`, retention and `jurisdiction` on the `exports` entry only, not on the binding), and uploads Workflow export settings with the Worker. Before 4.162.0 the same-value rule in the first bullet applied. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.162.0
-- Source: https://developers.cloudflare.com/workers/wrangler/configuration/ (cloudflare-docs production `34d908a`, fetched 2026-11-14)
+- wrangler 4.162.0 also uploads Workflow export settings with the Worker. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.162.0
+- wrangler 4.176.2: locally, `step.sleep()`, `step.sleepUntil()` and `step.waitForEvent()` fail the instance when they would wait more than 5 years. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.176.2
+- Source: https://developers.cloudflare.com/workers/wrangler/configuration/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 
