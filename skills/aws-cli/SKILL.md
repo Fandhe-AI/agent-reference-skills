@@ -104,12 +104,13 @@ skills/aws-cli/
 - 手書きガイド: AWS Command Line Interface User Guide for Version 2 (https://docs.aws.amazon.com/cli/latest/userguide/) の Markdown twin、取得 2026-12-02 または 2026-12-24（ページごと）、Document history の最新エントリ 2025-03-20（CC BY-SA 4.0、コードは MIT-0）
 - waiter の説明・Synopsis・Options・Examples: AWS CLI v2 command reference の `aws <service> wait` ページ（`https://docs.aws.amazon.com/cli/latest/reference/`、Markdown twin、取得 2026-12-02 または 2026-12-23（ページごと）、CC BY-SA 4.0 / コードは MIT-0）
 - waiter の照合: `boto/botocore` 1.44.15 または 1.45.7（ページごと）の `waiters-2.json`（Apache-2.0）。照合のみでページに値は載せていない
+- credsd の導入手順の補足: `aws/credential-daemon` の `docs/install.md` と `docs/reference/commands.md`、commit `f499ab1408bac19407a984424500267d93c95d0f`（v0.4.0）、取得 2026-12-24（Apache-2.0）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
 - AWS ドキュメントのコード（コマンド例）は MIT-0
-- botocore は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
+- botocore と `aws/credential-daemon` は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 
 改変内容: 抜粋、トピック単位の再構成、短いページの統合、コードの無いページへの同スキル内からの転記、callout の GitHub alert 記法への変換、タブ表示の見出し化、Topics 一覧・画像・フィードバックの文の省略、共通オプションと Global Options の省略、Available Commands 一覧の省略、コマンド固有 Options の Options / Props 表への配置、CS 等の対象外言語の fence の省略、Markdown への変換、markdownlint に合わせた機械的変更（リンク文字列内側の空白の除去、ページ内リンクの絶対 URL 化）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
 

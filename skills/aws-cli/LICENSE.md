@@ -325,3 +325,18 @@ The JSON files of the Service Authorization Reference for programmatic access st
 code block or link in this skill comes from them. They were read only for a local cross-check; where they list
 entries that the documentation (section 1) does not, the affected pages give only the number of such entries under
 `## Notes` ("Not published").
+
+## 6. Text and commands from aws/credential-daemon: Apache-2.0
+
+`references/get-started/getting-started-credsd-install.md` quotes passages and commands from `docs/install.md` and
+`docs/reference/commands.md` of https://github.com/aws/credential-daemon at commit
+`f499ab1408bac19407a984424500267d93c95d0f` (release v0.4.0, retrieved 2026-12-24), licensed under the Apache License,
+Version 2.0 (license text in section 3).
+
+- Changes: only line wrapping was changed; each quoted passage or command names its source file.
+- Attribution notice from the NOTICE file of aws/credential-daemon (the rest of that file covers vendored source code that
+  this skill does not include):
+
+```text
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+```
