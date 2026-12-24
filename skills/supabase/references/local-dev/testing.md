@@ -165,6 +165,8 @@ INFO: Index "idx_temp" on "public.posts" has 0 scans
 
 ### CI/CD でのテスト
 
+Adapted (not in the official docs): this workflow is written for this page; both actions are pinned to commit SHAs.
+
 ```yaml
 # .github/workflows/test.yml
 name: Database Tests
@@ -174,9 +176,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
 
       - name: Start Supabase
         run: supabase start
@@ -198,6 +200,10 @@ jobs:
 - CI/CD パイプラインにテストを組み込む
 - リンティングを定期的に実行して問題を早期発見する
 - テストファイルはマイグレーションファイルと一緒にバージョン管理する
+
+## Notes
+
+- Adapted workflow (Database Tests): written for this page, not copied from the official docs; `actions/checkout` is pinned to v6.0.2 and `supabase/setup-cli` to v3.2.0 by commit SHA.
 
 ## 関連
 

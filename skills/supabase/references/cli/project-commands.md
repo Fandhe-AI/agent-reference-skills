@@ -42,7 +42,8 @@ supabase projects create <name>
 | `--org-id <id>` | 組織ID（必須） |
 | `--region <region>` | リージョン（必須） |
 | `--db-password <password>` | DB パスワード |
-| `--plan <plan>` | プラン（`free`, `pro`） |
+| `--size <size>` | インスタンスサイズ（`micro`, `small`, `medium`, `large` など） |
+| `--high-availability` | High availability を有効化 |
 | `--yes` | 確認を承認（CLI v3。非対話・JSON・agent 実行では必須。create は既定 Yes） |
 
 #### 使用例
@@ -59,20 +60,20 @@ supabase projects create "My New App" \
 プロジェクトを削除する。
 
 ```bash
-supabase projects delete --ref <project-ref>
+supabase projects delete <ref>
 ```
 
-CLI v3 では確認プロンプトの既定が No。非対話・JSON・agent 実行では `--yes` が必須。
+削除は取り消せないため、対象の ref を確かめてから実行する。CLI v3 では確認プロンプトの既定が No。非対話・JSON・agent 実行では `--yes` が必須。
 
 ### supabase projects api-keys
 
 プロジェクトの API キーを表示する。
 
 ```bash
-supabase projects api-keys --project-ref <ref>
+supabase projects api-keys --remote=<ref>
 ```
 
-`--project-ref` は CLI v3 で deprecated（v4 で削除）。`--remote` を使用（`link` の `--project-ref` は v3 公式で非 deprecated 扱い）。
+対象は既定でリンク済みプロジェクト。`--reveal` は secret API key を全文表示するため、CI ログなど共有される出力では使わない。
 
 #### 出力例
 
@@ -228,14 +229,14 @@ supabase secrets set --env-file .env.production
 |-------|------|
 | `--env-file <path>` | .env ファイルからシークレットを読み込み |
 | `--yes` | ホスト変更の確認を承認（CLI v3。非対話・JSON・agent 実行では必須） |
-| `--project-ref <ref>` | プロジェクト参照ID。v3 で deprecated（v4 で削除）、`--remote` を使用 |
+| `--remote[=<ref\|branch>]` | 対象プロジェクト（既定はリンク済み） |
 
 ### supabase secrets unset
 
 シークレットを削除する。
 
 ```bash
-supabase secrets unset <NAME> [NAME2 ...]
+supabase secrets unset [<NAME> ...]
 ```
 
 #### 使用例
@@ -250,6 +251,8 @@ supabase secrets unset MY_API_KEY OLD_SECRET
 |-------|------|
 | `--yes` | ホスト変更の確認を承認（非対話・JSON・agent 実行では必須） |
 | `--dry-run` | 削除せず対象を表示 |
+| `--all` | `SUPABASE_` 以外の全シークレットを削除。名前を指定しない場合は必須。`--dry-run` で対象を確かめてから使う |
+| `--remote[=<ref\|branch>]` | 対象プロジェクト（既定はリンク済み） |
 
 ## ログイン
 
@@ -280,6 +283,8 @@ supabase login --token sbp_1234567890abcdef
 
 ## Storage 管理
 
+`storage` コマンドはローカルが既定。リンク済みプロジェクトは `--remote`、別のプロジェクトは `--remote=<ref|branch>` を付ける（非対話の書き込みは `--yes` も必要）。
+
 ### supabase storage cp
 
 ファイルをコピー（アップロード/ダウンロード）する。
@@ -292,13 +297,13 @@ supabase storage cp <source> <destination>
 
 ```bash
 # ローカルからリモートにアップロード
-supabase storage cp ./local-file.png ss:///bucket-name/path/file.png
+supabase storage cp ./local-file.png ss:///bucket-name/path/file.png --remote
 
 # リモートからローカルにダウンロード
-supabase storage cp ss:///bucket-name/path/file.png ./local-file.png
+supabase storage cp ss:///bucket-name/path/file.png ./local-file.png --remote
 
 # ディレクトリごとアップロード（再帰的）
-supabase storage cp -r ./local-dir ss:///bucket-name/path/
+supabase storage cp -r ./local-dir ss:///bucket-name/path/ --remote
 ```
 
 #### フラグ
@@ -306,6 +311,7 @@ supabase storage cp -r ./local-dir ss:///bucket-name/path/
 | フラグ | 説明 |
 |-------|------|
 | `-r, --recursive` | ディレクトリを再帰的にコピー |
+| `--remote[=<ref\|branch>]` | リモートの Storage を対象にする |
 
 ### supabase storage ls
 
@@ -429,14 +435,14 @@ supabase branches create [name] [flags]
 | `--with-data` | メインプロジェクトのデータを引き継ぐ |
 | `--persistent` | 永続的なブランチとして作成 |
 | `--notify-url <url>` | ブランチ作成完了通知先 URL |
-| `--project-ref <ref>` | 対象プロジェクト参照ID。v3 で deprecated（v4 で削除）、`--remote` を使用 |
+| `--remote[=<ref>]` | 対象プロジェクト（既定はリンク済み） |
 
 ### supabase branches list
 
 プレビューブランチ一覧を表示する。
 
 ```bash
-supabase branches list [--project-ref <ref>]
+supabase branches list [--remote=<ref>]
 ```
 
 ### supabase branches get
@@ -444,7 +450,7 @@ supabase branches list [--project-ref <ref>]
 指定ブランチの詳細（接続情報等）を取得する。
 
 ```bash
-supabase branches get [name] [--project-ref <ref>]
+supabase branches get [name] [--remote=<ref>]
 ```
 
 ### supabase branches update
@@ -461,7 +467,7 @@ supabase branches update [name] [flags]
 |-------|------|
 | `--git-branch <branch>` | 関連付ける Git ブランチ名 |
 | `--name <name>` | ブランチ名の変更 |
-| `--status <status>` | ブランチステータスの変更 |
+| `--status <status>` | deprecated。指定しても無視される（3.8.0 以降）。スクリプトから外す |
 | `--persistent` | 永続ブランチへの切り替え |
 
 ### supabase branches pause
@@ -469,7 +475,7 @@ supabase branches update [name] [flags]
 プレビューブランチを一時停止する。
 
 ```bash
-supabase branches pause [name] [--project-ref <ref>]
+supabase branches pause [name] [--remote=<ref>]
 ```
 
 ### supabase branches unpause
@@ -477,7 +483,7 @@ supabase branches pause [name] [--project-ref <ref>]
 一時停止中のプレビューブランチを再開する。
 
 ```bash
-supabase branches unpause [name] [--project-ref <ref>]
+supabase branches unpause [name] [--remote=<ref>]
 ```
 
 ### supabase branches delete
@@ -485,7 +491,7 @@ supabase branches unpause [name] [--project-ref <ref>]
 プレビューブランチを削除する。
 
 ```bash
-supabase branches delete [name] [--project-ref <ref>]
+supabase branches delete [name] [--remote=<ref>]
 ```
 
 ## シード
@@ -502,6 +508,7 @@ supabase seed buckets [flags]
 
 | フラグ | 説明 |
 |-------|------|
+| `--remote[=<ref\|branch>]` | リモートを対象にする（ローカルが既定） |
 | `--linked` | リンクされたプロジェクトにシード。v3 で deprecated（v4 で削除）、`--remote` を使用 |
 | `--local` | ローカルデータベースにシード。v3 で deprecated（v4 で削除）、ローカルが既定 |
 
@@ -683,6 +690,8 @@ supabase snippets download <snippet-id>
 
 ## Notes
 
+- `storage ls` / `cp` / `mv` / `rm` と `seed buckets` はローカルが既定。リモートは `--remote`（`--remote=<ref|branch>`）。ホストを変える操作は非対話では `--yes` が必要
+- `projects delete` / `api-keys` / `secrets unset` / `branches update` のフラグは `supabase@3.8.0` の `-h` で照合した（取得日 2026-12-24）。Source: https://github.com/supabase/cli/releases/tag/v3.8.0
 - Source: https://github.com/supabase/cli/releases/tag/v3.6.0（`test db --jobs`）、https://github.com/supabase/cli/releases/tag/v3.3.0（`sso add --dedicated-scope`）。取得日 2026-12-10。フラグは npm `supabase@3.6.0` の `test db -h` / `sso add -h` で確認
 
 ## Related

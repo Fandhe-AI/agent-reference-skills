@@ -4,11 +4,13 @@ The two runtimes of the experimental `supabase stack` commands: Docker (containe
 
 ## Signature / Usage
 
+Adapted (not in the official docs): `stack prepare` in the official guide does not exist in CLI 3.8.0; `stack install` downloads the artifacts.
+
 ```bash
 supabase start --runtime native        # native processes
 supabase start --runtime docker        # require Docker for a new local project
 supabase stack status --output-format json   # `runtime` field: docker | podman | native
-supabase stack prepare --runtime native      # pre-download archives, start nothing
+supabase stack install --runtime native      # pre-download artifacts, start nothing
 ```
 
 ## Options / Props
@@ -33,17 +35,18 @@ Native platform support:
 
 ## Notes
 
-- Experimental: the `supabase stack` commands can change between releases. The default `supabase start` always uses Docker; the runtime choice exists only with `[experimental] stack` on.
+- Experimental: the `supabase stack` commands can change between releases. The default `supabase start` always uses Docker; the runtime choice exists only with `[experimental.stack] enabled = true` or `SUPABASE_EXPERIMENTAL_STACK_ENABLED=1`.
 - Use Docker when available (best isolation for several projects). Use native where no engine exists (agent sandboxes, CI runners); intended for one local project per environment.
 - Auto-selection without `--runtime`: Docker if the daemon answers `docker version`, then Podman (`podman info`), then native on supported platforms. Each check waits up to 10 s; having the `docker` command installed isn't enough. An explicit `--runtime` never falls back.
 - The runtime is recorded at creation and reused; passing a different `--runtime` to an existing local project fails. To switch, start a new named local project or destroy and restart; data isn't converted. Different apps can use different runtimes.
 - A Docker local project keeps the storage it was created with (a Docker 25 host directory stays after upgrading to 26). `SUPABASE_HOME` overrides `~/.supabase`; saved settings live in `~/.supabase/stacks/<id>/` in both runtimes.
 - Postgres starts right away; other services start on first request, stop after 60 s idle (Studio 5 min, Functions never). `--eager` starts everything and disables idle stops. `--preparation on-demand` defers downloads until first request.
 - Native doesn't run as `root` (Postgres `initdb`); set `SUPABASE_NATIVE_POSTGRES_USER` to a non-root account (create it first).
-- Native archives come from `supabase/slim-services` GitHub releases (fallback `supabase-cli-artifacts.s3.us-east-1.amazonaws.com`), checksum-verified, extracted with system `tar`. Allowlisted sandboxes: allow the S3 host, or both `github.com` and `release-assets.githubusercontent.com` (`ghcr.io` alone isn't enough). `prepare` creates the local project if missing (visible in `stack list`, removable via `stack destroy`). `stack destroy` leaves the cache; delete `~/.supabase/cache/stack` to reclaim space.
+- Native archives come from `supabase/slim-services` GitHub releases (fallback `supabase-cli-artifacts.s3.us-east-1.amazonaws.com`), checksum-verified, extracted with system `tar`. Allowlisted sandboxes: allow the S3 host, or both `github.com` and `release-assets.githubusercontent.com` (`ghcr.io` alone isn't enough). `supabase stack install` downloads what `supabase/supabase.lock` pins without creating or starting a stack. `stack destroy` leaves the cache; delete `~/.supabase/cache/stack` to reclaim space.
 - If Postgres is slow on a cold start, raise `health_timeout` under `[db]` (both runtimes).
 - CLI v2.121.0+: native runs each `pg_cron` job in a background worker, so a job body can't contain its own `BEGIN` / `COMMIT`. Earlier versions fail every native `pg_cron` job (`connection failed`, or `job startup timeout` on macOS).
-- Source: https://supabase.com/docs/guides/local-development/docker-and-native-runtimes (fetched 2026-10-17, Supabase CLI v2.121.0; release: https://github.com/supabase/cli/releases/tag/v2.121.0)
+- Adapted from the official docs: the pre-download command is `supabase stack install`; the `stack prepare` in the official guide does not exist in CLI 3.8.0.
+- Source: https://supabase.com/docs/guides/local-development/docker-and-native-runtimes (fetched 2026-12-24; commands checked against `supabase@3.8.0` `-h`)
 
 ## Related
 

@@ -35,7 +35,7 @@ The tools above are for your development workflow. If you're building AI capabil
 
 ## Notes
 
-- The enabling config key is written as `[experimental] stack` on the MCP page. The overview has no config snippet; see Running multiple local projects for the exact form.
+- The MCP page writes the enabling setting as `[experimental] stack`. The CLI 3.8.0 config schema deprecates that boolean form in favor of the table form `[experimental.stack] enabled = true`. The overview has no config snippet; see Running multiple local projects for the exact form.
 - The official page also points to Supabase Evals (https://supabase.com/evals), an open-source benchmark for AI coding agents.
 - Source: https://supabase.com/docs/guides/ai-tools (fetched 2026-10-17, no version pin)
 
