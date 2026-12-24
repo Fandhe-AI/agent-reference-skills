@@ -1,7 +1,7 @@
 ---
 name: aws-sam
 description: >
-  AWS (Amazon Web Services) の AWS SAM テンプレート仕様 (Globals・LanguageExtensions・Fn::ForEach・生成リソース・AWS::Serverless::Function/Api/HttpApi/WebSocketApi/StateMachine、DynamoDB/Kinesis/S3 連携) と AWS Serverless Application Repository (serverlessapplicationrepository、IAM serverlessrepo) operation・データ型・IAM アクション。サーバーレスアプリ公開・共有・デプロイ。CreateCloudFormationChangeSet・PutApplicationPolicy・UnshareApplication。SAM CLI 未収録
+  AWS (Amazon Web Services) の AWS SAM テンプレート仕様 (Globals・LanguageExtensions・Fn::ForEach・生成リソース・AWS::Serverless::Function/Api/HttpApi/WebSocketApi/StateMachine) と AWS Serverless Application Repository (serverlessapplicationrepository、IAM serverlessrepo) operation・データ型・IAM アクション。公開・共有。CreateApplication・ListApplications・CreateCloudFormationChangeSet・PutApplicationPolicy・UnshareApplication。SAM CLI 未収録
 user-invocable: false
 ---
 
