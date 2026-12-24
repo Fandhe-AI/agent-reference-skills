@@ -41,7 +41,7 @@ gcloud cluster-director clusters list --location=us-central1-a
 
 ## Notes
 
-- With future reservations for capacity blocks or in calendar mode you do not need to request quota (see https://docs.cloud.google.com/cluster-director/docs/obtain-capacity). Flex-start and Spot are charged against preemptible quota, on-demand against standard quota; see [choose-consumption-option.md](./choose-consumption-option.md).
+- With future reservations for capacity blocks, or in calendar mode for GPU or TPU instances, you don't need to request quota; for H4D instances in calendar mode, verify that you have sufficient CPU quota. Future reservations, on-demand reservations and on-demand use standard quota; Flex-start and Spot use preemptible quota (https://docs.cloud.google.com/cluster-director/docs/obtain-capacity, retrieved 2026-12-24); see [choose-consumption-option.md](./choose-consumption-option.md).
 - Cluster Director's REST method pages are at `https://docs.cloud.google.com/cluster-director/docs/reference/rest/v1/projects.locations.clusters/create` (and `/delete`, `/get`, `/list`, `/patch`).
 - VPC networks and Cloud Storage quotas themselves are in `gcp-networking` and in `gcp-storage`.
 - The source page shows no commands; the snippet is borrowed from https://docs.cloud.google.com/sdk/gcloud/reference/cluster-director/clusters/list (gcloud 593.0.0 help).

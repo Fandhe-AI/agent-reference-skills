@@ -81,6 +81,7 @@ The source lists every machine type; the rows below show the smallest and larges
 | `c4a-standard-72-lssd` `c4a-highmem-72-lssd` | 16 | 6,000 | 2,400,000 | 1,200,000 | 10,400 | 5,280 |
 | `c4d-standard-8-lssd` `c4d-highmem-8-lssd` | 1 | 375 | 150,000 | 75,000 | 625 | 330 |
 | `c4d-standard-384-lssd` `c4d-highmem-384-lssd` | 32 | 12,000 | 4,800,000 | 2,400,000 | 20,000 | 10,560 |
+| `c4d-standard-384-lssd-metal` `c4d-highmem-384-lssd-metal` (3,000 GiB disks) | 4 | 12,000 | 4,800,000 | 2,400,000 | 20,000 | 10,560 |
 | `c4n-highmem-4-lssd` `c4n-highmem-8-lssd` | 1 | 375 | 150,000 | 75,000 | 625 | 330 |
 | `c4n-highmem-192-lssd` | 32 | 12,000 | 4,800,000 | 2,400,000 | 20,000 | 10,560 |
 | `g4-standard-48` | 4 | 1,500 | 600,000 | 300,000 | 2,500 | 1,320 |
@@ -145,7 +146,7 @@ Machine types that attach disks automatically (counts): A5X `a5x-highgpu-4g-meta
 - Source (Compute Engine overview): https://docs.cloud.google.com/compute/docs/overview (retrieved 2026-11-17)
 - Source (disks overview): https://docs.cloud.google.com/compute/docs/disks (retrieved 2026-11-17)
 - Source (compared page): https://docs.cloud.google.com/compute/docs/overview (overview.md, compute-overview) (retrieved 2026-11-17)
-- Source: https://docs.cloud.google.com/compute/docs/disks/local-ssd (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/compute/docs/disks/local-ssd (retrieved 2026-11-17, C4D bare metal row 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -37,7 +37,7 @@ gcloud compute images list --project opensuse-cloud --no-standard-images
 | TPU version | OS version | Kernel version | Image project | Image family |
 |---|---|---|---|---|
 | TPU7x (Ironwood) | `Ubuntu 24.04 LTS` | 6.8 | `ubuntu-os-accelerator-images` | `ubuntu-accel-2404-amd64-tpu-tpu7x` |
-| v6e (Trillium), v5p | `Ubuntu 22.04 LTS` | 6.8 | `ubuntu-os-accelerator-images` | `ubuntu-accel-2204-amd64-tpu-v5e-v5p-v6e` |
+| v6e (Trillium), v5p, v5e | `Ubuntu 22.04 LTS` | 6.8 | `ubuntu-os-accelerator-images` | `ubuntu-accel-2204-amd64-tpu-v5e-v5p-v6e` |
 
 ### Community and partner image projects
 
@@ -59,7 +59,7 @@ gcloud compute images list --project opensuse-cloud --no-standard-images
 - Oracle Linux import uses the Migrate to Virtual Machines import tool (VM migration is in `gcp-hybrid-migration`).
 - FreeBSD gVNIC support (Preview) is available with release 14.0 and later; for earlier releases create a custom OS image that supports gVNIC or install the driver manually.
 - The source also shows a Console path for listing images.
-- Source: https://docs.cloud.google.com/compute/docs/images (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/compute/docs/images (retrieved 2026-11-17, TPU image table 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

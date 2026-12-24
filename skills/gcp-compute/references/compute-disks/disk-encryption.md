@@ -8,13 +8,20 @@ Compute Engine encrypts customer content at rest by default with Google-owned an
 
 ## Signature / Usage
 
-The source has no commands. To change the Cloud KMS key (CMEK) of an existing disk, run:
+Add a CMEK to an existing disk or snapshot that is protected by a Google-owned and managed key, or change its CMEK, without downtime:
 
 ```bash
-gcloud compute disks update-kms-key example-disk-2 \
-    --zone=us-central1-a --kms-key=example-key \
-    --kms-keyring=example-key-ring --kms-location=global
+gcloud compute disks update-kms-key DISK_NAME \
+--kms-key=projects/KEY_PROJECT_ID/locations/global/keyRings/KEY_RING/cryptoKeys/NEW_KEY_NAME \
+--zone=ZONE
 ```
+
+```bash
+gcloud compute snapshots update-kms-key SNAPSHOT_NAME \
+--kms-key=projects/KEY_PROJECT_ID/locations/global/keyRings/KEY_RING/cryptoKeys/NEW_KEY_NAME
+```
+
+For a regional disk, use `--region=REGION` instead of `--zone=ZONE`.
 
 ## Options / Props
 
@@ -27,6 +34,19 @@ gcloud compute disks update-kms-key example-disk-2 \
 | Local SSD | Yes | No | No |
 | Disk clones, machine images | Yes | Yes | Yes |
 | Standard and instant snapshots | Yes | Yes | Yes |
+
+### Add a CMEK to an existing resource
+
+| Item | Detail |
+|------|--------|
+| Supported resources | Persistent Disk, Hyperdisk, standard snapshots, archive snapshots |
+| Not supported | Instant snapshots, images, machine images, Confidential Hyperdisk volumes |
+| Hyperdisk that is offline, or attached to a first- or second-generation machine type | Supported |
+| Hyperdisk attached (online) to a third- or fourth-generation machine type | Only A3, A4, A4X, A4X Max, C3D, C4N, H3, H4D, M3, M4, M4N, Z3, Z4D, all TPU versions, and all bare metal machine types |
+| Cloned disks | Not while clones of the source disk exist; for a clone, delete the source disk and all its other clones first. Don't add a CMEK and clone the same disk concurrently |
+| Tools | gcloud CLI, REST (`disks.updateKmsKey`, `snapshots.updateKmsKey`) or Terraform; not the Google Cloud console |
+| What changes | The data encryption key (DEK) is re-encrypted with the CMEK; the data itself isn't re-encrypted |
+| Undo | Not possible: you can't remove the key or go back to a Google-owned and managed key |
 
 ### Confidential mode for Hyperdisk Balanced
 
@@ -43,9 +63,10 @@ gcloud compute disks update-kms-key example-disk-2 \
 - Autokey and snapshots: Autokey does not create new keys for snapshots; encrypt a snapshot with the same key as its source disk. The console applies the disk's key automatically; with gcloud, Terraform or the API, look up the disk's key resource identifier and use it.
 - BitLocker on Windows VMs adds a second, independent OS-level layer; Google cannot access or recover BitLocker keys. Warning from the source: if keys are lost the data is unrecoverable; store recovery keys in a regionally redundant location and never start encryption unless recovery keys are stored in Active Directory.
 - Confidential Computing here means Confidential VM on Google Cloud, not Apple Private Cloud Compute (`apple-intelligence`).
-- Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/compute/disks/update-kms-key (gcloud 593.0.0 help).
+- Snippets taken from https://docs.cloud.google.com/compute/docs/disks/customer-managed-encryption (retrieved 2026-12-24).
+- Adding a CMEK to an existing disk, standard snapshot, or archive snapshot is generally available as of December 17, 2026 (https://docs.cloud.google.com/compute/docs/release-notes).
 - Source (CSEK deprecation notice): https://docs.cloud.google.com/compute/docs/deprecations/csek-deprecation-in-compute-engine (retrieved 2026-11-17)
-- Source: https://docs.cloud.google.com/compute/docs/disks/disk-encryption (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/compute/docs/disks/disk-encryption (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

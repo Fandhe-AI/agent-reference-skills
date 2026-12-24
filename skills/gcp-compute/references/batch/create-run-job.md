@@ -99,6 +99,51 @@ gcloud batch jobs submit transcode \
 | `computeResource` | vCPUs (`cpuMilli`), memory (`memoryMib`), extra boot disk (`bootDiskMib`) per task. |
 | VM resources | `instances[].policy` or `instances[].instanceTemplate`; optionally `instanceFlexibilityPolicy`. If undefined (not possible in the console) Batch selects compatible VMs and adds no extra resources. |
 
+### Instance flexibility and disk overrides
+
+`allocationPolicy.instanceFlexibilityPolicy` lets a job run on several machine types. Each instance selection can override boot disks and storage volume disks, so a job can mix machine types that need different disk types or OS images:
+
+```json
+"allocationPolicy":{
+  "instanceFlexibilityPolicy":{
+    "instanceSelections":{
+      "INSTANCE_SELECTION_NAME":{
+        "rank": RANK,
+        "machineTypes": [MACHINE_TYPES],
+        "bootDisk": {
+          "image": "VM_OS_IMAGE_URI",
+          "type": "BOOT_DISK_TYPE",
+          "sizeGb": BOOT_DISK_SIZE
+        },
+        "disks": [
+          {
+            "deviceName": "EXISTING_DURABLE_DISK_NAME",
+            "existingDisk": "projects/PROJECT_ID/EXISTING_DURABLE_DISK_LOCATION/disks/EXISTING_DURABLE_DISK_NAME"
+          },
+          {
+            "newDisk": {
+              "sizeGb": NEW_DURABLE_DISK_SIZE,
+              "type": "NEW_DURABLE_DISK_TYPE"
+            },
+            "deviceName": "NEW_DURABLE_DISK_NAME"
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+| Item | Rule |
+|---|---|
+| Limits | Up to 50 instance selections and 200 unique machine types per job; a machine type can be in only one selection |
+| `rank` | Integer of zero or greater; the lowest value has the highest priority (default `0`) |
+| Override required | When the allowed machine types can't use the same disk types (for example 4th generation or later doesn't support Persistent Disk), or when x86 and Arm machine types are mixed (OS images differ) |
+| Override content | Give all required subfields (`image`, `type`, `sizeGb` for `bootDisk`); every machine type in the selection must support the values |
+| Storage volumes | `disks[].deviceName` must match the job's `volumes[].deviceName`; every selection overrides or inherits a disk with that name |
+| Can't override | Local SSD disks, minimum CPU platform; any disk when you create the job in the Google Cloud console |
+| Not allowed with instance flexibility | `machineType` in the job's `policy`, the `FLEX_START` and `RESERVATION_BOUND` provisioning models, specifically targeted reservations |
+
 ## Notes
 
 - A job's information remains until you or Google Cloud delete it; Google Cloud deletes a job 60 days after it finishes. Export job information before then if you need it. Logs follow the Cloud Logging retention policy.
@@ -108,6 +153,7 @@ gcloud batch jobs submit transcode \
 - The example job uses Spot VMs and a Cloud Storage volume (`gcs.remotePath`); run it in a disposable project first.
 - Snippets taken from https://docs.cloud.google.com/batch/docs/create-run-example-job.
 - Google Cloud Batch (`batch.googleapis.com`) — not the Claude / OpenAI batch APIs (`anthropic-api-core`, `openai-api-core`) and not Kubernetes Jobs (`gcp-gke`).
+- Source (instance flexibility; the JSON is verbatim): https://docs.cloud.google.com/batch/docs/create-run-job-instance-flexibility (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/batch/docs/create-run-job (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
