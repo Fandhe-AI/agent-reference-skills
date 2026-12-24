@@ -119,7 +119,7 @@ gcloud artifacts repositories update REPOSITORY \
 
 ### Access to upstream sources in a VPC Service Controls perimeter
 
-By default Artifact Registry denies access to upstream sources outside the perimeter. Settings apply per project and location; the required role is Artifact Registry Administrator (`roles/artifactregistry.admin`). View the current setting:
+By default Artifact Registry denies access to upstream sources outside the perimeter. Settings apply per project and location; see Required roles below for viewing and changing them. View the current setting:
 
 ```bash
 gcloud artifacts vpcsc-config describe \
@@ -151,7 +151,8 @@ gcloud artifacts vpcsc-config deny \
 |---|---|
 | Create remote repositories and grant access to individual repositories | Artifact Registry Admin (`roles/artifactregistry.admin`) on the project |
 | Save upstream repository credentials in a secret version | Secret Manager Admin (`roles/secretmanager.admin`) on the project |
-| Grant access to upstream sources outside a VPC Service Controls perimeter | Access Context Manager Editor (`roles/accesscontextmanager.policyEditor`) on the organization of the resource where the access policy is applied |
+| View upstream access settings in a VPC Service Controls perimeter (`vpcsc-config describe`) | Artifact Registry Reader (`roles/artifactregistry.reader`) or the `artifactregistry.vpcscconfigs.get` permission on the project, and Access Context Manager Reader (`roles/accesscontextmanager.policyReader`) on the organization |
+| Allow or deny upstream access in a VPC Service Controls perimeter (`vpcsc-config allow` / `deny`) | Artifact Registry Administrator (`roles/artifactregistry.admin`) or the `artifactregistry.vpcscconfigs.update` permission on the project (with Terraform, also `artifactregistry.vpcscconfigs.get`), and Access Context Manager Editor (`roles/accesscontextmanager.policyEditor`) on the organization |
 | Artifact Registry Service Agent on an upstream repository in another project | Artifact Registry Service Agent (`roles/artifactregistry.serviceAgent`) |
 
 ### Settings that cannot be changed after creation
@@ -193,6 +194,7 @@ gcloud artifacts vpcsc-config deny \
 
 ## Notes
 
+- Do not attach resource-based IAM Conditions when granting roles for VPC Service Controls configurations: Artifact Registry does not evaluate resource attributes such as `resource.type` or `resource.name`.
 - You can add authentication to an unauthenticated remote repository after creation, but you cannot change an authenticated repository to unauthenticated.
 - Cleanup policies, labels, CMEK and Artifact Analysis scanning can be set at creation. If you set a `Keep most recent versions` cleanup policy with package prefixes, only artifacts matching the prefixes are kept, up to the number set. Enabling the Container Scanning API starts billing immediately and enables scanning for all new and existing repositories; a repository with scanning disabled is excluded. Run cleanup policies in dry run first and try deletes on a disposable project.
 - Granting `artifactregistry.repositories.create` through `roles/artifactregistry.admin` is highly privileged; do not grant it to lower-trust users. Corrected from the official docs: the source spells the permission `artifact-registry.repositories.create`; the permission ID in the IAM reference is `artifactregistry.repositories.create`.
@@ -202,7 +204,7 @@ gcloud artifacts vpcsc-config deny \
 - Password secret: store the upstream token in Secret Manager and reference the version with `--remote-password-secret-version`; never put the token in the command line. The Service Agent needs Secret Manager Secret Accessor on the secret (see `configure-remote-authentication.md`).
 - The source also shows Console, Terraform (Docker, Maven, npm, Python, Apt, Yum), the Maven, Go (`--remote-go-repo=https://proxy.golang.org`), Apt (Preview), Ruby (Preview) and Yum (Preview) `gcloud` forms, and Maven version policy settings (`version_policy`, `allow_snapshot_overwrites`). The Ruby command is omitted because `--remote-repo` is not a flag of `gcloud artifacts repositories create` in gcloud 593.0.0.
 - After creation: grant access to the repository, optionally configure cleanup policies, and configure Docker, package managers and other clients (Docker, Helm, Java, Node.js, Python, Go, Debian, RPM) to authenticate to the repository. Upstream authentication guides exist for Docker Hub, Maven Central, the npm registry and PyPI.
-- Source: https://docs.cloud.google.com/artifact-registry/docs/repositories/remote-repo (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/artifact-registry/docs/repositories/remote-repo (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -44,8 +44,8 @@ gcloud beta app-lifecycle-manager rollout-kinds create ROLLOUT_KIND_ID \
 - Warning: rollouts update live tenant units. The simple strategies (no soak times) are recommended only for development environments and emergency scenarios; use a progressive strategy for production and set an error budget. Try on a disposable project first.
 - The numbers (1%, 10%, 20%, 30%, ~40%; 18 hours; 5%) are given as examples in the source ("for example", "such as"), not as fixed guarantees.
 - Snippet taken from https://docs.cloud.google.com/app-lifecycle-manager/flags/flags-quickstart (`--rollout-orchestration-strategy=Google.Cloud.Simple.AllAtOnce` is the strategy used there; other strategy values are in the table). The command also exists in the GA track (`gcloud app-lifecycle-manager rollout-kinds create`).
-- Adapted from the official docs: the quickstart's `${ROLLOUT_KIND_ID}`, `${PROJECT_ID}` and `${UNIT_KIND_ID}` shell variables are replaced by upper-case placeholders, because the variables are defined only on the quickstart page. The error-budget field is `allowed_percentage` here and `allowed_ratio` on the update page (see update-saas-offering).
-- Source: https://docs.cloud.google.com/app-lifecycle-manager/rollout-strategies (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the quickstart's `${ROLLOUT_KIND_ID}`, `${PROJECT_ID}` and `${UNIT_KIND_ID}` shell variables are replaced by upper-case placeholders, because the variables are defined only on the quickstart page.
+- Source: https://docs.cloud.google.com/app-lifecycle-manager/rollout-strategies (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
