@@ -21,16 +21,6 @@ Message types referenced by the methods listed under `references/rest/assuredwor
 - Version: v1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
-### `GoogleCloudAssuredworkloadsV1AggregateDbFrameworkComplianceReportResponse`
-
-- The response message for AggregateDbFrameworkComplianceReport.
-- Version: v1
-
-### `GoogleCloudAssuredworkloadsV1AggregatedComplianceReport`
-
-- A point-in-time compliance report for a framework.
-- Version: v1
-
 ### `GoogleCloudAssuredworkloadsV1AnalyzeWorkloadMoveResponse`
 
 - Response containing the analysis results for the hypothetical resource move.
@@ -56,44 +46,9 @@ Message types referenced by the methods listed under `references/rest/assuredwor
 - Represents move analysis results for an asset.
 - Version: v1
 
-### `GoogleCloudAssuredworkloadsV1CELExpression`
-
-- A Common Expression Language (CEL) expression that's used to create a rule.
-- Version: v1
-
-### `GoogleCloudAssuredworkloadsV1CloudControlAssessmentDetails`
-
-- The cloud control assessment details for non-manual cloud controls.
-- Version: v1
-
-### `GoogleCloudAssuredworkloadsV1CloudControlReport`
-
-- The cloud control report.
-- Version: v1
-
-### `GoogleCloudAssuredworkloadsV1ControlAssessmentDetails`
-
-- The details for a control assessment.
-- Version: v1
-
 ### `GoogleCloudAssuredworkloadsV1CreateWorkloadOperationMetadata`
 
 - Operation metadata to give request details of CreateWorkload.
-- Version: v1
-
-### `GoogleCloudAssuredworkloadsV1DbControlComplianceSummary`
-
-- A summary of the compliance status of a control in a framework compliance report.
-- Version: v1
-
-### `GoogleCloudAssuredworkloadsV1DbFindingSummary`
-
-- A summary of the active findings for a finding category in a Data Boundary scope.
-- Version: v1
-
-### `GoogleCloudAssuredworkloadsV1DbFrameworkComplianceSummary`
-
-- A summary of the compliance status of a framework that's deployed in a Data Boundary scope.
 - Version: v1
 
 ### `GoogleCloudAssuredworkloadsV1EnableComplianceUpdatesResponse`
@@ -108,26 +63,6 @@ Message types referenced by the methods listed under `references/rest/assuredwor
 - Version: v1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
-### `GoogleCloudAssuredworkloadsV1FetchDbFrameworkComplianceReportResponse`
-
-- The response message for FetchDbFrameworkComplianceReport.
-- Version: v1
-
-### `GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponse`
-
-- The response message for ListDbControlComplianceSummaries.
-- Version: v1
-
-### `GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponse`
-
-- The response message for ListDbFindingSummaries.
-- Version: v1
-
-### `GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponse`
-
-- The response message for ListDbFrameworkComplianceSummaries.
-- Version: v1
-
 ### `GoogleCloudAssuredworkloadsV1ListViolationsResponse`
 
 - Response message for the `ListViolations` method.
@@ -141,11 +76,6 @@ Message types referenced by the methods listed under `references/rest/assuredwor
 ### `GoogleCloudAssuredworkloadsV1ListWorkloadsResponse`
 
 - Response of ListWorkloads endpoint.
-- Version: v1
-
-### `GoogleCloudAssuredworkloadsV1ManualCloudControlAssessmentDetails`
-
-- The details for a manual cloud control assessment.
 - Version: v1
 
 ### `GoogleCloudAssuredworkloadsV1MoveAnalysisGroup`
@@ -198,31 +128,6 @@ Message types referenced by the methods listed under `references/rest/assuredwor
 - Response for restricting the list of allowed resources.
 - Version: v1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
-
-### `GoogleCloudAssuredworkloadsV1Rule`
-
-- A rule in the cloud control.
-- Version: v1
-
-### `GoogleCloudAssuredworkloadsV1SimilarControls`
-
-- The similar controls.
-- Version: v1
-
-### `GoogleCloudAssuredworkloadsV1StringList`
-
-- A list of strings for the parameter value.
-- Version: v1
-
-### `GoogleCloudAssuredworkloadsV1TargetResourceDetails`
-
-- The details for a target resource.
-- Version: v1
-
-### `GoogleCloudAssuredworkloadsV1Trend`
-
-- The trend of a compliance metric.
-- Version: v1
 
 ### `GoogleCloudAssuredworkloadsV1UpdateDetails`
 
@@ -320,16 +225,6 @@ Message types referenced by the methods listed under `references/rest/assuredwor
 - Version: v1beta1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
-### `GoogleCloudAssuredworkloadsV1beta1AggregateDbFrameworkComplianceReportResponse`
-
-- The response message for AggregateDbFrameworkComplianceReport.
-- Version: v1beta1
-
-### `GoogleCloudAssuredworkloadsV1beta1AggregatedComplianceReport`
-
-- A point-in-time compliance report for a framework.
-- Version: v1beta1
-
 ### `GoogleCloudAssuredworkloadsV1beta1AnalyzeWorkloadMoveResponse`
 
 - Response containing the analysis results for the hypothetical resource move.
@@ -355,44 +250,9 @@ Message types referenced by the methods listed under `references/rest/assuredwor
 - Represents move analysis results for an asset.
 - Version: v1beta1
 
-### `GoogleCloudAssuredworkloadsV1beta1CELExpression`
-
-- A Common Expression Language (CEL) expression that's used to create a rule.
-- Version: v1beta1
-
-### `GoogleCloudAssuredworkloadsV1beta1CloudControlAssessmentDetails`
-
-- The cloud control assessment details for non-manual cloud controls.
-- Version: v1beta1
-
-### `GoogleCloudAssuredworkloadsV1beta1CloudControlReport`
-
-- The cloud control report.
-- Version: v1beta1
-
-### `GoogleCloudAssuredworkloadsV1beta1ControlAssessmentDetails`
-
-- The details for a control assessment.
-- Version: v1beta1
-
 ### `GoogleCloudAssuredworkloadsV1beta1CreateWorkloadOperationMetadata`
 
 - Operation metadata to give request details of CreateWorkload.
-- Version: v1beta1
-
-### `GoogleCloudAssuredworkloadsV1beta1DbControlComplianceSummary`
-
-- A summary of the compliance status of a control in a framework compliance report.
-- Version: v1beta1
-
-### `GoogleCloudAssuredworkloadsV1beta1DbFindingSummary`
-
-- A summary of the active findings for a finding category in a Data Boundary scope.
-- Version: v1beta1
-
-### `GoogleCloudAssuredworkloadsV1beta1DbFrameworkComplianceSummary`
-
-- A summary of the compliance status of a framework that's deployed in a Data Boundary scope.
 - Version: v1beta1
 
 ### `GoogleCloudAssuredworkloadsV1beta1EnableComplianceUpdatesResponse`
@@ -407,26 +267,6 @@ Message types referenced by the methods listed under `references/rest/assuredwor
 - Version: v1beta1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
-### `GoogleCloudAssuredworkloadsV1beta1FetchDbFrameworkComplianceReportResponse`
-
-- The response message for FetchDbFrameworkComplianceReport.
-- Version: v1beta1
-
-### `GoogleCloudAssuredworkloadsV1beta1ListDbControlComplianceSummariesResponse`
-
-- The response message for ListDbControlComplianceSummaries.
-- Version: v1beta1
-
-### `GoogleCloudAssuredworkloadsV1beta1ListDbFindingSummariesResponse`
-
-- The response message for ListDbFindingSummaries.
-- Version: v1beta1
-
-### `GoogleCloudAssuredworkloadsV1beta1ListDbFrameworkComplianceSummariesResponse`
-
-- The response message for ListDbFrameworkComplianceSummaries.
-- Version: v1beta1
-
 ### `GoogleCloudAssuredworkloadsV1beta1ListViolationsResponse`
 
 - Response message for the `ListViolations` method.
@@ -440,11 +280,6 @@ Message types referenced by the methods listed under `references/rest/assuredwor
 ### `GoogleCloudAssuredworkloadsV1beta1ListWorkloadsResponse`
 
 - Response of ListWorkloads endpoint.
-- Version: v1beta1
-
-### `GoogleCloudAssuredworkloadsV1beta1ManualCloudControlAssessmentDetails`
-
-- The details for a manual cloud control assessment.
 - Version: v1beta1
 
 ### `GoogleCloudAssuredworkloadsV1beta1MoveAnalysisGroup`
@@ -492,31 +327,6 @@ Message types referenced by the methods listed under `references/rest/assuredwor
 - Response for restricting the list of allowed resources.
 - Version: v1beta1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
-
-### `GoogleCloudAssuredworkloadsV1beta1Rule`
-
-- A rule in the cloud control.
-- Version: v1beta1
-
-### `GoogleCloudAssuredworkloadsV1beta1SimilarControls`
-
-- The similar controls.
-- Version: v1beta1
-
-### `GoogleCloudAssuredworkloadsV1beta1StringList`
-
-- A list of strings for the parameter value.
-- Version: v1beta1
-
-### `GoogleCloudAssuredworkloadsV1beta1TargetResourceDetails`
-
-- The details for a target resource.
-- Version: v1beta1
-
-### `GoogleCloudAssuredworkloadsV1beta1Trend`
-
-- The trend of a compliance metric.
-- Version: v1beta1
 
 ### `GoogleCloudAssuredworkloadsV1beta1UpdateDetails`
 
@@ -680,19 +490,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `nonCompliantOrgPolicy` | string | Optional. Deprecated: This field is deprecated and will be removed in a future version of the API. The service identifies the violation to acknowledge by `name`, and ignores this field. Don't set this field. The name of the organization policy that was modified with a non-compliant change and resulted in this violation. Formats: \* `projects/{project_number}/policies/{constraint_name}` \* `folders/{folder_id}/policies/{constraint_name}` \* `organizations/{organization_id}/policies/{constraint_name}` |
 | `view` | string enum | Optional. The violation view (`VIOLATION_VIEW_ASSURED_WORKLOADS` or `VIOLATION_VIEW_DATA_BOUNDARY`) that the violation belongs to. If not specified, `VIOLATION_VIEW_ASSURED_WORKLOADS` is used. Values: `VIOLATION_VIEW_UNSPECIFIED`, `VIOLATION_VIEW_ASSURED_WORKLOADS`, `VIOLATION_VIEW_DATA_BOUNDARY`. |
 
-### `GoogleCloudAssuredworkloadsV1AggregateDbFrameworkComplianceReportResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `aggregatedComplianceReports` | `array<GoogleCloudAssuredworkloadsV1AggregatedComplianceReport>` | The daily compliance reports for the requested time range. |
-
-### `GoogleCloudAssuredworkloadsV1AggregatedComplianceReport` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `controlAssessmentDetails` | GoogleCloudAssuredworkloadsV1ControlAssessmentDetails | The number of passing, failing, and not assessed controls in the framework at `report_time`. |
-| `reportTime` | string (google-datetime) | The time that the compliance report represents. |
-
 ### `GoogleCloudAssuredworkloadsV1AnalyzeWorkloadMoveResponse` fields
 
 | Field | Type | Description |
@@ -728,56 +525,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `asset` | string | The full resource name of the asset being analyzed. Example: //compute.googleapis.com/projects/my_project_123/zones/zone1/instances/instance1 |
 | `assetType` | string | Type of the asset being analyzed. Possible values will be among the ones listed here (https://cloud.google.com/asset-inventory/docs/supported-asset-types). |
 
-### `GoogleCloudAssuredworkloadsV1CELExpression` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `expression` | string | Required. The logical expression in CEL. The maximum length of the condition is 1000 characters. For more information, see CEL expression (https://cloud.google.com/security-command-center/docs/compliance-manager-write-cel-expressions). |
-| `resourceTypesValues` | GoogleCloudAssuredworkloadsV1StringList | The resource instance types on which this expression is defined. The format is `/`. For example: `compute.googleapis.com/Instance` |
-
-### `GoogleCloudAssuredworkloadsV1CloudControlAssessmentDetails` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `evaluationState` | string enum | Output only. The evaluation status of the cloud control. Values: `EVALUATION_STATE_UNSPECIFIED`, `EVALUATION_STATE_PASSED`, `EVALUATION_STATE_FAILED`, `EVALUATION_STATE_NOT_ASSESSED`. |
-| `findingsCount` | integer (int32) | The number of findings for the cloud control. |
-| `orgPolicyFindingCount` | string (int64) | Output only. Number of organization policy findings for the cloud control. |
-| `resourceFindingCount` | string (int64) | Output only. Number of resource findings for the cloud control. |
-
-### `GoogleCloudAssuredworkloadsV1CloudControlReport` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `categories` | `array<string>` | The list of categories for the cloud control. |
-| `cloudControl` | string | The name of the cloud control. |
-| `cloudControlAssessmentDetails` | GoogleCloudAssuredworkloadsV1CloudControlAssessmentDetails | The details of a cloud control assessment. |
-| `cloudControlDeployment` | string | The name of the cloud control deployment. |
-| `cloudControlType` | string enum | The type of the cloud control. Values: `TYPE_UNSPECIFIED`, `CUSTOM`, `BUILT_IN`. |
-| `description` | string | The description of the cloud control. |
-| `displayName` | string | The display name of the cloud control. |
-| `enforcementMode` | string enum | The enforcement mode of the cloud control. Values: `ENFORCEMENT_MODE_UNSPECIFIED`, `PREVENTIVE`, `DETECTIVE`, `AUDIT`. |
-| `findingCategory` | string | The category of the finding. |
-| `findingSeverity` | string enum | The severity of the finding. Values: `SEVERITY_UNSPECIFIED`, `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`. |
-| `frameworkMajorRevisionIds` | `array<string (int64)>` | The major revision IDs of the frameworks that the cloud control belongs to. |
-| `majorRevisionId` | string (int64) | The major revision ID of the cloud control. |
-| `manualCloudControlAssessmentDetails` | GoogleCloudAssuredworkloadsV1ManualCloudControlAssessmentDetails | The details of a manual cloud control assessment. |
-| `minorRevisionId` | string (int64) | The minor revision ID of the cloud control. |
-| `rules` | `array<GoogleCloudAssuredworkloadsV1Rule>` | The list of rules that correspond to the cloud control. |
-| `similarControls` | `array<GoogleCloudAssuredworkloadsV1SimilarControls>` | The list of similar controls. |
-
-### `GoogleCloudAssuredworkloadsV1ControlAssessmentDetails` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `assessedPassingControlIds` | `array<string>` | The list of controls that were assessed and are passing. |
-| `assessedPassingControls` | integer (int32) | The number of controls that were assessed and are passing. |
-| `failingControlIds` | `array<string>` | The list of controls that are failing. |
-| `failingControls` | integer (int32) | The number of controls that are failing. |
-| `notAssessedControlIds` | `array<string>` | The list of controls that aren't assessed because they require manual review. |
-| `notAssessedControls` | integer (int32) | The number of controls that aren't assessed because they require manual review. |
-| `passingControlIds` | `array<string>` | The list of controls that are passing or not assessed. |
-| `passingControls` | integer (int32) | The number of controls that are passing or not assessed. |
-
 ### `GoogleCloudAssuredworkloadsV1CreateWorkloadOperationMetadata` fields
 
 | Field | Type | Description |
@@ -786,93 +533,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `createTime` | string (google-datetime) | Optional. Time when the operation was created. |
 | `displayName` | string | Optional. The display name of the workload. |
 | `parent` | string | Optional. The parent of the workload. |
-
-### `GoogleCloudAssuredworkloadsV1DbControlComplianceSummary` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `cloudControlReports` | `array<GoogleCloudAssuredworkloadsV1CloudControlReport>` | The list of cloud control reports. |
-| `complianceFrameworks` | `array<string>` | The list of compliance frameworks that the control belongs to. |
-| `control` | string | The name of the control. |
-| `controlResponsibilityType` | string enum | The responsibility type for the control. Values: `REGULATORY_CONTROL_RESPONSIBILITY_TYPE_UNSPECIFIED`, `GOOGLE`, `CUSTOMER`, `SHARED`. |
-| `description` | string | The description of the control. |
-| `displayName` | string | The display name of the control. |
-| `isFakeControl` | boolean | Whether the control is a fake control. Fake controls are created and mapped to cloud controls that don't belong to a control group. |
-| `name` | string | Identifier. The resource name of the control compliance summary. Format: `organizations/{organization}/locations/{location}/dbFrameworkComplianceReports/{db_framework_compliance_report}/dbControlComplianceSummaries/{db_control_compliance_summary}` |
-| `orgPolicyFindingCount` | string (int64) | Output only. Number of organization policy findings for this control. |
-| `overallEvaluationState` | string enum | Output only. The overall evaluation status of the control. Values: `EVALUATION_STATE_UNSPECIFIED`, `EVALUATION_STATE_PASSED`, `EVALUATION_STATE_FAILED`, `EVALUATION_STATE_NOT_ASSESSED`. |
-| `resourceFindingCount` | string (int64) | Output only. Number of resource findings for this control. |
-| `similarControls` | `array<GoogleCloudAssuredworkloadsV1SimilarControls>` | The list of similar controls. |
-| `totalFindingsCount` | integer (int32) | The total number of findings for the control. |
-
-### `GoogleCloudAssuredworkloadsV1DbFindingSummary` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `findingCategory` | string | Output only. The category of the findings that are summarized. |
-| `findingClass` | string enum | Output only. The class of the findings. Values: `FINDING_CLASS_UNSPECIFIED`, `THREAT`, `VULNERABILITY`, `MISCONFIGURATION`, `OBSERVATION`, `SCC_ERROR`, `POSTURE_VIOLATION`, `TOXIC_COMBINATION`, `SENSITIVE_DATA_RISK`, `CHOKEPOINT`. |
-| `findingCount` | string (int64) | Output only. The total number of active findings in the category. |
-| `name` | string | Identifier. The resource name of the finding summary. |
-| `organizationPolicyFindingCount` | string (int64) | Output only. The number of active organization policy findings in the category. |
-| `relatedFrameworks` | `array<string>` | Optional. The display names of the compliance frameworks that the findings are related to. |
-| `resourceFindingCount` | string (int64) | Output only. The number of active resource findings in the category. |
-| `severity` | string enum | Output only. The severity of the findings. Values: `SEVERITY_UNSPECIFIED`, `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`. |
-| `updateTime` | string (google-datetime) | Output only. The time when the findings in the category were last updated. |
-
-### `GoogleCloudAssuredworkloadsV1DbFrameworkComplianceSummary` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `controlAssessmentDetails` | GoogleCloudAssuredworkloadsV1ControlAssessmentDetails | The number of passing, failing, and not assessed controls in the framework. |
-| `controlsPassingTrend` | GoogleCloudAssuredworkloadsV1Trend | Output only. The trend of passing controls over the trend duration. This field is only populated when using `FRAMEWORK_COMPLIANCE_SUMMARY_VIEW_FULL`. |
-| `findingCount` | string (int64) | Output only. The number of findings that were generated against the framework. This field is only populated when using `FRAMEWORK_COMPLIANCE_SUMMARY_VIEW_FULL`. |
-| `framework` | string | The resource name of the compliance framework. |
-| `frameworkCategories` | `array<string enum>` | The categories of the framework. Values: `FRAMEWORK_CATEGORY_UNSPECIFIED`, `INDUSTRY_DEFINED_STANDARD`, `ASSURED_WORKLOADS`, `DATA_SECURITY`, `GOOGLE_BEST_PRACTICES`, `CUSTOM_FRAMEWORK`. |
-| `frameworkDisplayName` | string | Optional. The display name of the framework. |
-| `frameworkType` | string enum | The type of the framework. Values: `FRAMEWORK_TYPE_UNSPECIFIED`, `BUILT_IN`, `CUSTOM`. |
-| `majorRevisionId` | string (int64) | The major revision ID of the framework. |
-| `minorRevisionId` | string (int64) | The minor revision ID of the framework. |
-| `name` | string | Identifier. The resource name of the framework compliance summary. |
-| `supportedCloudProviders` | `array<string enum>` | The cloud providers that are supported by the framework. Values: `CLOUD_PROVIDER_UNSPECIFIED`, `AWS`, `AZURE`, `GCP`. |
-| `targetResourceDetails` | `array<GoogleCloudAssuredworkloadsV1TargetResourceDetails>` | The details of the target resources (organizations, folders, or projects) that the framework is deployed on. |
-
-### `GoogleCloudAssuredworkloadsV1FetchDbFrameworkComplianceReportResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `controlAssessmentDetails` | GoogleCloudAssuredworkloadsV1ControlAssessmentDetails | The number of passing, failing, and not assessed controls in the framework. |
-| `framework` | string | The resource name of the compliance framework. For example, `organizations/{organization}/locations/{location}/frameworks/{framework_id}`. |
-| `frameworkCategories` | `array<string enum>` | The categories of the framework. Values: `FRAMEWORK_CATEGORY_UNSPECIFIED`, `INDUSTRY_DEFINED_STANDARD`, `ASSURED_WORKLOADS`, `DATA_SECURITY`, `GOOGLE_BEST_PRACTICES`, `CUSTOM_FRAMEWORK`. |
-| `frameworkDescription` | string | The description of the framework. |
-| `frameworkDisplayName` | string | Optional. The display name of the framework. |
-| `frameworkType` | string enum | The type of the framework. Values: `FRAMEWORK_TYPE_UNSPECIFIED`, `BUILT_IN`, `CUSTOM`. |
-| `majorRevisionId` | string (int64) | The latest major revision ID of the framework. |
-| `minorRevisionId` | string (int64) | The latest minor revision ID of the latest major revision of the framework. |
-| `name` | string | The resource name of the framework compliance report. |
-| `supportedCloudProviders` | `array<string enum>` | The cloud providers that are supported by the framework. Values: `CLOUD_PROVIDER_UNSPECIFIED`, `AWS`, `AZURE`, `GCP`. |
-| `targetResourceDetails` | `array<GoogleCloudAssuredworkloadsV1TargetResourceDetails>` | The details of the target resources (organizations, folders, or projects) that the framework is deployed on. |
-| `updateTime` | string (google-datetime) | Output only. The time when the report was last updated. |
-
-### `GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `dbControlComplianceSummaries` | `array<GoogleCloudAssuredworkloadsV1DbControlComplianceSummary>` | The list of control compliance summaries. |
-| `nextPageToken` | string | Output only. A token that can be sent as `page_token` to retrieve the next page. If this field is empty, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
-
-### `GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `dbFindingSummaries` | `array<GoogleCloudAssuredworkloadsV1DbFindingSummary>` | The list of finding summaries, one for each finding category. |
-| `nextPageToken` | string | Output only. A token that can be sent as `page_token` to retrieve the next page. If this field is empty, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
-
-### `GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `dbFrameworkComplianceSummaries` | `array<GoogleCloudAssuredworkloadsV1DbFrameworkComplianceSummary>` | The list of framework compliance summaries. |
-| `nextPageToken` | string | Output only. A token that can be sent as `page_token` to retrieve the next page. If this field is empty, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAssuredworkloadsV1ListViolationsResponse` fields
 
@@ -895,12 +555,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `nextPageToken` | string | The next page token. Return empty if reached the last page. |
 | `workloads` | `array<GoogleCloudAssuredworkloadsV1Workload>` | List of Workloads under a given parent. |
-
-### `GoogleCloudAssuredworkloadsV1ManualCloudControlAssessmentDetails` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `manualCloudControlGuide` | `array<string>` | The guide for assessing a cloud control manually. |
 
 ### `GoogleCloudAssuredworkloadsV1MoveAnalysisGroup` fields
 
@@ -969,46 +623,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `restrictionType` | string enum | Required. The type of restriction for using gcp products in the Workload environment. Values: `RESTRICTION_TYPE_UNSPECIFIED`, `ALLOW_ALL_GCP_RESOURCES`, `ALLOW_COMPLIANT_RESOURCES`, `APPEND_COMPLIANT_RESOURCES`. |
-
-### `GoogleCloudAssuredworkloadsV1Rule` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `celExpression` | GoogleCloudAssuredworkloadsV1CELExpression | The rule's logic expression in Common Expression Language (CEL). |
-| `description` | string | Optional. The rule description. The maximum length is 2000 characters. |
-| `ruleActionTypes` | `array<string enum>` | Required. The functionality that's enabled by the rule. Values: `RULE_ACTION_TYPE_UNSPECIFIED`, `RULE_ACTION_TYPE_PREVENTIVE`, `RULE_ACTION_TYPE_DETECTIVE`, `RULE_ACTION_TYPE_AUDIT`. |
-
-### `GoogleCloudAssuredworkloadsV1SimilarControls` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `controlId` | string | The ID of the control. |
-| `framework` | string | The name of the framework. |
-
-### `GoogleCloudAssuredworkloadsV1StringList` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `values` | `array<string>` | Required. The strings in the list. |
-
-### `GoogleCloudAssuredworkloadsV1TargetResourceDetails` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `createTime` | string (google-datetime) | The create time of the target resource. |
-| `frameworkDeployment` | string | The framework deployment name for the target resource. For example, `organizations/{organization_id}/locations/{location}/frameworkDeployments/{framework_deployment_id}` |
-| `majorRevisionId` | string (int64) | The major revision ID of the framework for the target resource. |
-| `minorRevisionId` | string (int64) | The minor revision ID of the framework for the target resource. |
-| `targetResource` | string | The target resource. For example, `organizations/1234567890`, `projects/1234567890`, or `folders/1234567890`. |
-| `targetResourceDisplayName` | string | The display name of the target resource. For example, `google.com`, `staging-project`, or `development-folder`. |
-| `updateTime` | string (google-datetime) | The update time of the target resource. |
-
-### `GoogleCloudAssuredworkloadsV1Trend` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `duration` | string (google-duration) | Output only. The duration for the trend. |
-| `valuePercent` | number (double) | Output only. The trend value as a percentage. The value can be positive or negative. |
 
 ### `GoogleCloudAssuredworkloadsV1UpdateDetails` fields
 
@@ -1191,19 +805,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `nonCompliantOrgPolicy` | string | Optional. Deprecated: This field is deprecated and will be removed in a future version of the API. The service identifies the violation to acknowledge by `name`, and ignores this field. Don't set this field. The name of the organization policy that was modified with a non-compliant change and resulted in this violation. Formats: \* `projects/{project_number}/policies/{constraint_name}` \* `folders/{folder_id}/policies/{constraint_name}` \* `organizations/{organization_id}/policies/{constraint_name}` |
 | `view` | string enum | Optional. The violation view (`VIOLATION_VIEW_ASSURED_WORKLOADS` or `VIOLATION_VIEW_DATA_BOUNDARY`) that the violation belongs to. If not specified, `VIOLATION_VIEW_ASSURED_WORKLOADS` is used. Values: `VIOLATION_VIEW_UNSPECIFIED`, `VIOLATION_VIEW_ASSURED_WORKLOADS`, `VIOLATION_VIEW_DATA_BOUNDARY`. |
 
-### `GoogleCloudAssuredworkloadsV1beta1AggregateDbFrameworkComplianceReportResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `aggregatedComplianceReports` | `array<GoogleCloudAssuredworkloadsV1beta1AggregatedComplianceReport>` | The daily compliance reports for the requested time range. |
-
-### `GoogleCloudAssuredworkloadsV1beta1AggregatedComplianceReport` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `controlAssessmentDetails` | GoogleCloudAssuredworkloadsV1beta1ControlAssessmentDetails | The number of passing, failing, and not assessed controls in the framework at `report_time`. |
-| `reportTime` | string (google-datetime) | The time that the compliance report represents. |
-
 ### `GoogleCloudAssuredworkloadsV1beta1AnalyzeWorkloadMoveResponse` fields
 
 | Field | Type | Description |
@@ -1239,56 +840,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `asset` | string | The full resource name of the asset being analyzed. Example: //compute.googleapis.com/projects/my_project_123/zones/zone1/instances/instance1 |
 | `assetType` | string | Type of the asset being analyzed. Possible values will be among the ones listed here (https://cloud.google.com/asset-inventory/docs/supported-asset-types). |
 
-### `GoogleCloudAssuredworkloadsV1beta1CELExpression` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `expression` | string | Required. The logical expression in CEL. The maximum length of the condition is 1000 characters. For more information, see CEL expression (https://cloud.google.com/security-command-center/docs/compliance-manager-write-cel-expressions). |
-| `resourceTypesValues` | GoogleCloudAssuredworkloadsV1beta1StringList | The resource instance types on which this expression is defined. The format is `/`. For example: `compute.googleapis.com/Instance` |
-
-### `GoogleCloudAssuredworkloadsV1beta1CloudControlAssessmentDetails` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `evaluationState` | string enum | Output only. The evaluation status of the cloud control. Values: `EVALUATION_STATE_UNSPECIFIED`, `EVALUATION_STATE_PASSED`, `EVALUATION_STATE_FAILED`, `EVALUATION_STATE_NOT_ASSESSED`. |
-| `findingsCount` | integer (int32) | The number of findings for the cloud control. |
-| `orgPolicyFindingCount` | string (int64) | Output only. Number of organization policy findings for the cloud control. |
-| `resourceFindingCount` | string (int64) | Output only. Number of resource findings for the cloud control. |
-
-### `GoogleCloudAssuredworkloadsV1beta1CloudControlReport` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `categories` | `array<string>` | The list of categories for the cloud control. |
-| `cloudControl` | string | The name of the cloud control. |
-| `cloudControlAssessmentDetails` | GoogleCloudAssuredworkloadsV1beta1CloudControlAssessmentDetails | The details of a cloud control assessment. |
-| `cloudControlDeployment` | string | The name of the cloud control deployment. |
-| `cloudControlType` | string enum | The type of the cloud control. Values: `TYPE_UNSPECIFIED`, `CUSTOM`, `BUILT_IN`. |
-| `description` | string | The description of the cloud control. |
-| `displayName` | string | The display name of the cloud control. |
-| `enforcementMode` | string enum | The enforcement mode of the cloud control. Values: `ENFORCEMENT_MODE_UNSPECIFIED`, `PREVENTIVE`, `DETECTIVE`, `AUDIT`. |
-| `findingCategory` | string | The category of the finding. |
-| `findingSeverity` | string enum | The severity of the finding. Values: `SEVERITY_UNSPECIFIED`, `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`. |
-| `frameworkMajorRevisionIds` | `array<string (int64)>` | The major revision IDs of the frameworks that the cloud control belongs to. |
-| `majorRevisionId` | string (int64) | The major revision ID of the cloud control. |
-| `manualCloudControlAssessmentDetails` | GoogleCloudAssuredworkloadsV1beta1ManualCloudControlAssessmentDetails | The details of a manual cloud control assessment. |
-| `minorRevisionId` | string (int64) | The minor revision ID of the cloud control. |
-| `rules` | `array<GoogleCloudAssuredworkloadsV1beta1Rule>` | The list of rules that correspond to the cloud control. |
-| `similarControls` | `array<GoogleCloudAssuredworkloadsV1beta1SimilarControls>` | The list of similar controls. |
-
-### `GoogleCloudAssuredworkloadsV1beta1ControlAssessmentDetails` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `assessedPassingControlIds` | `array<string>` | The list of controls that were assessed and are passing. |
-| `assessedPassingControls` | integer (int32) | The number of controls that were assessed and are passing. |
-| `failingControlIds` | `array<string>` | The list of controls that are failing. |
-| `failingControls` | integer (int32) | The number of controls that are failing. |
-| `notAssessedControlIds` | `array<string>` | The list of controls that aren't assessed because they require manual review. |
-| `notAssessedControls` | integer (int32) | The number of controls that aren't assessed because they require manual review. |
-| `passingControlIds` | `array<string>` | The list of controls that are passing or not assessed. |
-| `passingControls` | integer (int32) | The number of controls that are passing or not assessed. |
-
 ### `GoogleCloudAssuredworkloadsV1beta1CreateWorkloadOperationMetadata` fields
 
 | Field | Type | Description |
@@ -1298,93 +849,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | Optional. The display name of the workload. |
 | `parent` | string | Optional. The parent of the workload. |
 | `resourceSettings` | `array<GoogleCloudAssuredworkloadsV1beta1WorkloadResourceSettings>` | Optional. Resource properties in the input that are used for creating/customizing workload resources. |
-
-### `GoogleCloudAssuredworkloadsV1beta1DbControlComplianceSummary` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `cloudControlReports` | `array<GoogleCloudAssuredworkloadsV1beta1CloudControlReport>` | The list of cloud control reports. |
-| `complianceFrameworks` | `array<string>` | The list of compliance frameworks that the control belongs to. |
-| `control` | string | The name of the control. |
-| `controlResponsibilityType` | string enum | The responsibility type for the control. Values: `REGULATORY_CONTROL_RESPONSIBILITY_TYPE_UNSPECIFIED`, `GOOGLE`, `CUSTOMER`, `SHARED`. |
-| `description` | string | The description of the control. |
-| `displayName` | string | The display name of the control. |
-| `isFakeControl` | boolean | Whether the control is a fake control. Fake controls are created and mapped to cloud controls that don't belong to a control group. |
-| `name` | string | Identifier. The resource name of the control compliance summary. Format: `organizations/{organization}/locations/{location}/dbFrameworkComplianceReports/{db_framework_compliance_report}/dbControlComplianceSummaries/{db_control_compliance_summary}` |
-| `orgPolicyFindingCount` | string (int64) | Output only. Number of organization policy findings for this control. |
-| `overallEvaluationState` | string enum | Output only. The overall evaluation status of the control. Values: `EVALUATION_STATE_UNSPECIFIED`, `EVALUATION_STATE_PASSED`, `EVALUATION_STATE_FAILED`, `EVALUATION_STATE_NOT_ASSESSED`. |
-| `resourceFindingCount` | string (int64) | Output only. Number of resource findings for this control. |
-| `similarControls` | `array<GoogleCloudAssuredworkloadsV1beta1SimilarControls>` | The list of similar controls. |
-| `totalFindingsCount` | integer (int32) | The total number of findings for the control. |
-
-### `GoogleCloudAssuredworkloadsV1beta1DbFindingSummary` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `findingCategory` | string | Output only. The category of the findings that are summarized. |
-| `findingClass` | string enum | Output only. The class of the findings. Values: `FINDING_CLASS_UNSPECIFIED`, `THREAT`, `VULNERABILITY`, `MISCONFIGURATION`, `OBSERVATION`, `SCC_ERROR`, `POSTURE_VIOLATION`, `TOXIC_COMBINATION`, `SENSITIVE_DATA_RISK`, `CHOKEPOINT`. |
-| `findingCount` | string (int64) | Output only. The total number of active findings in the category. |
-| `name` | string | Identifier. The resource name of the finding summary. |
-| `organizationPolicyFindingCount` | string (int64) | Output only. The number of active organization policy findings in the category. |
-| `relatedFrameworks` | `array<string>` | Optional. The display names of the compliance frameworks that the findings are related to. |
-| `resourceFindingCount` | string (int64) | Output only. The number of active resource findings in the category. |
-| `severity` | string enum | Output only. The severity of the findings. Values: `SEVERITY_UNSPECIFIED`, `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`. |
-| `updateTime` | string (google-datetime) | Output only. The time when the findings in the category were last updated. |
-
-### `GoogleCloudAssuredworkloadsV1beta1DbFrameworkComplianceSummary` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `controlAssessmentDetails` | GoogleCloudAssuredworkloadsV1beta1ControlAssessmentDetails | The number of passing, failing, and not assessed controls in the framework. |
-| `controlsPassingTrend` | GoogleCloudAssuredworkloadsV1beta1Trend | Output only. The trend of passing controls over the trend duration. This field is only populated when using `FRAMEWORK_COMPLIANCE_SUMMARY_VIEW_FULL`. |
-| `findingCount` | string (int64) | Output only. The number of findings that were generated against the framework. This field is only populated when using `FRAMEWORK_COMPLIANCE_SUMMARY_VIEW_FULL`. |
-| `framework` | string | The resource name of the compliance framework. |
-| `frameworkCategories` | `array<string enum>` | The categories of the framework. Values: `FRAMEWORK_CATEGORY_UNSPECIFIED`, `INDUSTRY_DEFINED_STANDARD`, `ASSURED_WORKLOADS`, `DATA_SECURITY`, `GOOGLE_BEST_PRACTICES`, `CUSTOM_FRAMEWORK`. |
-| `frameworkDisplayName` | string | Optional. The display name of the framework. |
-| `frameworkType` | string enum | The type of the framework. Values: `FRAMEWORK_TYPE_UNSPECIFIED`, `BUILT_IN`, `CUSTOM`. |
-| `majorRevisionId` | string (int64) | The major revision ID of the framework. |
-| `minorRevisionId` | string (int64) | The minor revision ID of the framework. |
-| `name` | string | Identifier. The resource name of the framework compliance summary. |
-| `supportedCloudProviders` | `array<string enum>` | The cloud providers that are supported by the framework. Values: `CLOUD_PROVIDER_UNSPECIFIED`, `AWS`, `AZURE`, `GCP`. |
-| `targetResourceDetails` | `array<GoogleCloudAssuredworkloadsV1beta1TargetResourceDetails>` | The details of the target resources (organizations, folders, or projects) that the framework is deployed on. |
-
-### `GoogleCloudAssuredworkloadsV1beta1FetchDbFrameworkComplianceReportResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `controlAssessmentDetails` | GoogleCloudAssuredworkloadsV1beta1ControlAssessmentDetails | The number of passing, failing, and not assessed controls in the framework. |
-| `framework` | string | The resource name of the compliance framework. For example, `organizations/{organization}/locations/{location}/frameworks/{framework_id}`. |
-| `frameworkCategories` | `array<string enum>` | The categories of the framework. Values: `FRAMEWORK_CATEGORY_UNSPECIFIED`, `INDUSTRY_DEFINED_STANDARD`, `ASSURED_WORKLOADS`, `DATA_SECURITY`, `GOOGLE_BEST_PRACTICES`, `CUSTOM_FRAMEWORK`. |
-| `frameworkDescription` | string | The description of the framework. |
-| `frameworkDisplayName` | string | Optional. The display name of the framework. |
-| `frameworkType` | string enum | The type of the framework. Values: `FRAMEWORK_TYPE_UNSPECIFIED`, `BUILT_IN`, `CUSTOM`. |
-| `majorRevisionId` | string (int64) | The latest major revision ID of the framework. |
-| `minorRevisionId` | string (int64) | The latest minor revision ID of the latest major revision of the framework. |
-| `name` | string | The resource name of the framework compliance report. |
-| `supportedCloudProviders` | `array<string enum>` | The cloud providers that are supported by the framework. Values: `CLOUD_PROVIDER_UNSPECIFIED`, `AWS`, `AZURE`, `GCP`. |
-| `targetResourceDetails` | `array<GoogleCloudAssuredworkloadsV1beta1TargetResourceDetails>` | The details of the target resources (organizations, folders, or projects) that the framework is deployed on. |
-| `updateTime` | string (google-datetime) | Output only. The time when the report was last updated. |
-
-### `GoogleCloudAssuredworkloadsV1beta1ListDbControlComplianceSummariesResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `dbControlComplianceSummaries` | `array<GoogleCloudAssuredworkloadsV1beta1DbControlComplianceSummary>` | The list of control compliance summaries. |
-| `nextPageToken` | string | Output only. A token that can be sent as `page_token` to retrieve the next page. If this field is empty, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
-
-### `GoogleCloudAssuredworkloadsV1beta1ListDbFindingSummariesResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `dbFindingSummaries` | `array<GoogleCloudAssuredworkloadsV1beta1DbFindingSummary>` | The list of finding summaries, one for each finding category. |
-| `nextPageToken` | string | Output only. A token that can be sent as `page_token` to retrieve the next page. If this field is empty, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
-
-### `GoogleCloudAssuredworkloadsV1beta1ListDbFrameworkComplianceSummariesResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `dbFrameworkComplianceSummaries` | `array<GoogleCloudAssuredworkloadsV1beta1DbFrameworkComplianceSummary>` | The list of framework compliance summaries. |
-| `nextPageToken` | string | Output only. A token that can be sent as `page_token` to retrieve the next page. If this field is empty, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAssuredworkloadsV1beta1ListViolationsResponse` fields
 
@@ -1407,12 +871,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `nextPageToken` | string | The next page token. Return empty if reached the last page. |
 | `workloads` | `array<GoogleCloudAssuredworkloadsV1beta1Workload>` | List of Workloads under a given parent. |
-
-### `GoogleCloudAssuredworkloadsV1beta1ManualCloudControlAssessmentDetails` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `manualCloudControlGuide` | `array<string>` | The guide for assessing a cloud control manually. |
 
 ### `GoogleCloudAssuredworkloadsV1beta1MoveAnalysisGroup` fields
 
@@ -1473,46 +931,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `restrictionType` | string enum | Required. The type of restriction for using gcp products in the Workload environment. Values: `RESTRICTION_TYPE_UNSPECIFIED`, `ALLOW_ALL_GCP_RESOURCES`, `ALLOW_COMPLIANT_RESOURCES`, `APPEND_COMPLIANT_RESOURCES`. |
-
-### `GoogleCloudAssuredworkloadsV1beta1Rule` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `celExpression` | GoogleCloudAssuredworkloadsV1beta1CELExpression | The rule's logic expression in Common Expression Language (CEL). |
-| `description` | string | Optional. The rule description. The maximum length is 2000 characters. |
-| `ruleActionTypes` | `array<string enum>` | Required. The functionality that's enabled by the rule. Values: `RULE_ACTION_TYPE_UNSPECIFIED`, `RULE_ACTION_TYPE_PREVENTIVE`, `RULE_ACTION_TYPE_DETECTIVE`, `RULE_ACTION_TYPE_AUDIT`. |
-
-### `GoogleCloudAssuredworkloadsV1beta1SimilarControls` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `controlId` | string | The ID of the control. |
-| `framework` | string | The name of the framework. |
-
-### `GoogleCloudAssuredworkloadsV1beta1StringList` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `values` | `array<string>` | Required. The strings in the list. |
-
-### `GoogleCloudAssuredworkloadsV1beta1TargetResourceDetails` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `createTime` | string (google-datetime) | The create time of the target resource. |
-| `frameworkDeployment` | string | The framework deployment name for the target resource. For example, `organizations/{organization_id}/locations/{location}/frameworkDeployments/{framework_deployment_id}` |
-| `majorRevisionId` | string (int64) | The major revision ID of the framework for the target resource. |
-| `minorRevisionId` | string (int64) | The minor revision ID of the framework for the target resource. |
-| `targetResource` | string | The target resource. For example, `organizations/1234567890`, `projects/1234567890`, or `folders/1234567890`. |
-| `targetResourceDisplayName` | string | The display name of the target resource. For example, `google.com`, `staging-project`, or `development-folder`. |
-| `updateTime` | string (google-datetime) | The update time of the target resource. |
-
-### `GoogleCloudAssuredworkloadsV1beta1Trend` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `duration` | string (google-duration) | Output only. The duration for the trend. |
-| `valuePercent` | number (double) | Output only. The trend value as a percentage. The value can be positive or negative. |
 
 ### `GoogleCloudAssuredworkloadsV1beta1UpdateDetails` fields
 
@@ -1744,12 +1162,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `assuredworkloads` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/assuredworkloads.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261026) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/assuredworkloads.v1.json, v1beta1 (revision 20261026) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/assuredworkloads.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `assuredworkloads` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/assuredworkloads.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/assuredworkloads.v1.json, v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/assuredworkloads.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Added to the Discovery description: the `nextPageToken` rows of `GoogleCloudAssuredworkloadsV1ListViolationsResponse` and `GoogleCloudAssuredworkloadsV1beta1ListViolationsResponse` end with "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; the Discovery descriptions do not say this. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
+- Added to the Discovery description: the `GoogleCloudAssuredworkloadsV1Violation.orgPolicyConstraint` and `GoogleCloudAssuredworkloadsV1beta1Violation.orgPolicyConstraint` rows end with a sentence that starts "REST JSON field name of the replacement" and names the REST JSON (camelCase) field of the replacement that the Discovery description names with its proto (snake_case) name; the Discovery description does not have this sentence.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - Deprecated: `GoogleCloudAssuredworkloadsV1AcknowledgeViolationRequest.nonCompliantOrgPolicy` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: This field is deprecated and will be removed in a future version of the API."
 - Deprecated: `GoogleCloudAssuredworkloadsV1Violation.orgPolicyConstraint` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use `non_compliant_org_policy` instead, which contains the full resource name of the organization policy, including the constraint name." REST JSON field name of the replacement (a separate field with its own type; see its row): `nonCompliantOrgPolicy` (`non_compliant_org_policy` in the description).
 - Deprecated: `GoogleCloudAssuredworkloadsV1Workload.kmsSettings` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "In order to create a Keyring, callers should specify, ENCRYPTION_KEYS_PROJECT or KEYRING in ResourceSettings.resource_type field." REST JSON field name of the replacement (a field of `resourceSettings[]`, see its row): `resourceSettings[].resourceType` (`ResourceSettings.resource_type` in the description), set to `ENCRYPTION_KEYS_PROJECT` or `KEYRING`.
+- Deprecated: `GoogleCloudAssuredworkloadsV1WorkloadKMSSettings` (the schema; `deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAssuredworkloadsV1beta1AcknowledgeViolationRequest.nonCompliantOrgPolicy` (v1beta1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: This field is deprecated and will be removed in a future version of the API."
 - Deprecated: `GoogleCloudAssuredworkloadsV1beta1Violation.orgPolicyConstraint` (v1beta1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use `non_compliant_org_policy` instead, which contains the full resource name of the organization policy, including the constraint name." REST JSON field name of the replacement (a separate field with its own type; see its row): `nonCompliantOrgPolicy` (`non_compliant_org_policy` in the description).
 - Deprecated: `GoogleCloudAssuredworkloadsV1beta1Workload.cjisSettings` (v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
@@ -1757,6 +1178,11 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `GoogleCloudAssuredworkloadsV1beta1Workload.fedrampModerateSettings` (v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAssuredworkloadsV1beta1Workload.il4Settings` (v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAssuredworkloadsV1beta1Workload.kmsSettings` (v1beta1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "In order to create a Keyring, callers should specify, ENCRYPTION_KEYS_PROJECT or KEYRING in ResourceSettings.resource_type field." REST JSON field name of the replacement (a field of `resourceSettings[]`, see its row): `resourceSettings[].resourceType` (`ResourceSettings.resource_type` in the description), set to `ENCRYPTION_KEYS_PROJECT` or `KEYRING`.
+- Deprecated: `GoogleCloudAssuredworkloadsV1beta1WorkloadCJISSettings` (the schema; `deprecated: true` in the Discovery document). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudAssuredworkloadsV1beta1WorkloadFedrampHighSettings` (the schema; `deprecated: true` in the Discovery document). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudAssuredworkloadsV1beta1WorkloadFedrampModerateSettings` (the schema; `deprecated: true` in the Discovery document). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudAssuredworkloadsV1beta1WorkloadIL4Settings` (the schema; `deprecated: true` in the Discovery document). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudAssuredworkloadsV1beta1WorkloadKMSSettings` (the schema; `deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Source: https://assuredworkloads.googleapis.com/$discovery/rest?version=v1, https://assuredworkloads.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related
