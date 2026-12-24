@@ -25,12 +25,16 @@ supabase migration list --remote
 ## マイグレーション履歴テーブルからマイグレーションファイルを取得
 
 ```sh
-supabase migration fetch
+supabase migration fetch --remote
 ```
 
-リモートのマイグレーション履歴テーブルからファイルを取得する（フラグは `supabase migration fetch --help` で確認）。
+リモートのマイグレーション履歴テーブルからファイルを取得する。`--remote` を付けない場合の対象はローカル DB。
 
 ## マイグレーションのロールバック
+
+> **警告**: 対象 DB の全データが失われる。ユーザースキーマをすべて drop し、`auth` のテーブル（ユーザーなど）も空にしてから、戻した先の version まで migration と seed を適用し直す。
+
+対象はローカル DB が既定で、確認は出ない。`--remote` を付けるとリモートの DB が対象になるため、対象とバックアップを確かめてから実行する。
 
 ```sh
 supabase migration down
@@ -38,17 +42,23 @@ supabase migration down
 
 ## 複数件のロールバック
 
+> **警告**: 1 件の場合と同じく、対象 DB の全データが失われる。
+
 ```sh
-supabase migration down --count 3
+supabase migration down --last 3
 ```
 
 ## マイグレーション履歴の修復
 
+対象 version は位置引数。非対話の実行では `--yes` が必要。
+
 ```sh
-supabase migration repair --remote --yes --status applied --version <timestamp>
+supabase migration repair <timestamp> --status applied --remote
 ```
 
 ## マイグレーションの統合
+
+> **警告**: `insert` / `update` / `delete`、cron ジョブ、storage バケット、vault の secret は統合結果から落ちる。新しい migration に手で戻す。
 
 ```sh
 supabase migration squash
@@ -82,7 +92,7 @@ supabase db pull --remote
 
 ## リモートスキーマを宣言型スキーマのツリーとして取得
 
-> **警告**: pg-delta を有効化していないプロジェクト（legacy `migra` エンジン）では実行しない。`[db.migrations].schema_paths` が書き出したツリーを指すようになり、次回の `db diff` が依存順序を解決できず失敗する。
+> **警告**: pg-delta を opt out しているプロジェクト（legacy `migra` エンジン）では実行しない。`[db.migrations].schema_paths` が書き出したツリーを指すようになり、次回の `db diff` が依存順序を解決できず失敗する。
 
 ```sh
 supabase db pull --remote --declarative
@@ -96,7 +106,7 @@ supabase db pull --remote --declarative
 supabase db schema declarative sync -f <name> --no-apply
 ```
 
-宣言型スキーマファイルとマイグレーション履歴を比較して生成する（ライブ DB は読まない）。`--experimental` フラグまたは `config.toml` の `[experimental.pgdelta] enabled = true` が必要。
+宣言型スキーマファイルとマイグレーション履歴を比較して生成する（ライブ DB は読まない）。pg-delta（既定）が必要。legacy migra に opt out している場合は `--experimental` で 1 回だけ pg-delta を使える。
 
 ## 既存 DB から宣言型スキーマを生成
 
@@ -106,7 +116,7 @@ supabase db schema declarative sync -f <name> --no-apply
 supabase db schema declarative generate --remote --overwrite
 ```
 
-`--experimental` フラグまたは `[experimental.pgdelta] enabled = true` が必要。スクリプトでは対象を明示する（CLI v3 はローカルが既定、リモートは `--remote`。`--local` / `--linked` / `--db-url` は deprecated）。
+pg-delta（既定）が必要（legacy migra では `--experimental` で単発実行）。スクリプトでは対象を明示する（CLI v3 はローカルが既定、リモートは `--remote`。`--local` / `--linked` / `--db-url` は deprecated）。
 
 ## ローカルのマイグレーションをリモートに適用
 

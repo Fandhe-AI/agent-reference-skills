@@ -8,22 +8,20 @@ schema ファイルが source of truth であり、変更は常にファイル�
 
 ## diff エンジンの選択
 
-| 項目 | pg-delta | legacy migra |
+| 項目 | pg-delta（既定） | legacy migra |
 | --- | --- | --- |
-| 選択条件 | `config.toml` に `[experimental.pgdelta]` セクションと `enabled = true` | セクションが無い、または `enabled = false` |
-| 既定 | 最近の `supabase init` で作成したプロジェクト | 既存プロジェクト（opt-in するまで migra） |
+| 選択条件 | 指定なし（すべてのプロジェクトの既定） | `experimental.pgdelta.enabled = false`、または `SUPABASE_EXPERIMENTAL_PGDELTA_ENABLED=false` |
 | migration 生成 | `supabase db schema declarative sync` | `supabase db diff`（ローカルスタックを停止して実行） |
 | DB から宣言ファイルへ export | `supabase db schema declarative generate` | 無し（`db dump` を手動分割） |
 | ファイル順序 | 依存関係から自動 | 辞書順（`[db.migrations].schema_paths` で上書き） |
 
 ```toml
-# supabase/config.toml
 [experimental.pgdelta]
-enabled = true
+enabled = false
 ```
 
-- `db schema declarative` コマンドは pg-delta 必須（legacy では実行不可）。`config.toml` を変えずに 1 回だけ実行するには `--experimental` を付ける
-- `db pull --declarative` は `[experimental.pgdelta]` の設定に関係なく実行されるが、pg-delta でのみ使うこと
+- `db schema declarative` コマンドは pg-delta 必須（legacy では実行不可）。legacy の設定のまま `sync` / `generate` を 1 回だけ実行するには `--experimental` を付ける
+- `db pull --declarative` はエンジン設定に関係なく実行されるが、pg-delta でのみ使うこと
 
 ## pg-delta でのワークフロー
 
@@ -61,13 +59,13 @@ alter table "public"."employees" add column "age" smallint not null;
 ### 本番スキーマの取り込み
 
 ```bash
-supabase db schema declarative generate --linked
+supabase db schema declarative generate --remote
 ```
 
 - `supabase/schemas/`（または `experimental.pgdelta.declarative_schema_path`）に schema ごとのオブジェクト別 SQL ファイルを書く
-- スクリプトでは対象（`--local` / `--linked` / `--db-url`）を明示し、既存ツリーを確認なしで置き換えるには `--overwrite` を付ける
-- 後からリモート DB でツリーを更新するには `supabase db pull --declarative`（migration は作らず migration history にも触れない）
-- migration が無いプロジェクトでは、最初の `sync` の前に `supabase db pull` で baseline migration を作る。無いと最初の `sync` が全スキーマを 1 つの migration として再生成し、`db push` で失敗し得る
+- `--remote` が無ければローカル DB を export する。別の対象は `--remote=<project-ref>` などで指定し、既存ツリーを確認なしで置き換えるには `--overwrite` を付ける
+- 後からリモート DB でツリーを更新するには `supabase db pull --declarative --remote`（migration は作らず migration history にも触れない）
+- migration が無いプロジェクトでは、最初の `sync` の前に `supabase db pull --remote` で baseline migration を作る。無いと最初の `sync` が全スキーマを 1 つの migration として再生成し、`db push` で失敗し得る
 - CLI 2.115.0 より前は宣言ツリーを `supabase/database` に書いていた。2.115.0 以降は `supabase/schemas` を読む。`./database` を使い続けるには `[experimental.pgdelta]` に `declarative_schema_path = "./database"` を設定する
 
 ### ディレクトリ構成
@@ -112,7 +110,7 @@ supabase db reset --version 20241005112233
 ```bash
 supabase login
 supabase link
-supabase db push
+supabase db push --remote
 ```
 
 ## Known caveats
@@ -129,7 +127,7 @@ pg-delta は tables / views / materialized views / functions / triggers / RLS po
 
 ## Legacy migra engine
 
-`[experimental.pgdelta]` を有効にしていないプロジェクトでも宣言的スキーマは使えるが、コマンドが異なり `db schema declarative` は使えない。
+`experimental.pgdelta.enabled = false` のプロジェクトでも宣言的スキーマは使えるが、コマンドが異なり `db schema declarative` は使えない。
 
 ### migration の生成
 
@@ -157,7 +155,7 @@ schema_paths = [
 ### 既存 DB からの開始
 
 ```bash
-supabase db dump > supabase/schemas/prod.sql
+supabase db dump --remote > supabase/schemas/prod.sql
 ```
 
 ### 制限
@@ -166,9 +164,9 @@ migra エンジンは view の owner・grants、view の security invoker、mate
 
 ### pg-delta への切り替え
 
-1. `config.toml` に `[experimental.pgdelta]` と `enabled = true` を追加する
+1. `experimental.pgdelta.enabled = false` を外す（または `true` にする）。シェルやプロジェクトの `.env` に `SUPABASE_EXPERIMENTAL_PGDELTA_ENABLED=false` があれば、それも外す
 2. 宣言的スキーマを使っているなら `[db.migrations].schema_paths` を削除する
-3. `supabase db pull` を 1 回実行して catch-up migration を作る
+3. `supabase db pull --remote` を 1 回実行して catch-up migration を作る
 4. スクリプト・CI の `db diff` を `db schema declarative sync` に置き換える（`supabase stop` は不要になる）
 5. `supabase db reset` で migration 全体を検証する
 
@@ -180,7 +178,7 @@ migra エンジンは view の owner・grants、view の security invoker、mate
 - Warning: pg-delta では `supabase db diff` は live DB を migrations と比較するだけで、`supabase/schemas/` を baseline に使わない。schema ファイルがある状態で `db diff -f` を実行すると CLI は無視した旨を表示し、migrations が空または古いと schema ファイルが既に宣言しているオブジェクトまで含む migration を書き得る。schema ファイルから migration を作るには `db schema declarative sync` を使う
 - Legacy migra で `db pull --declarative` を実行しない（`[db.migrations].schema_paths` が書き換えられ、次回の `db diff` が依存順を解決できず失敗する）。実行済みなら pg-delta に切り替えるか、書き出されたファイルの削除と `schema_paths` の復元で戻す
 - 旧版のこのページは `supabase db diff` を宣言的ワークフローの中心にしていた。現行の公式ガイドは pg-delta 前提の `db schema declarative sync` が中心
-- 出典: https://supabase.com/docs/guides/local-development/declarative-database-schemas / https://supabase.com/docs/guides/local-development/diff-engines （取得日 2026-10-17）。pg-delta は `[experimental.pgdelta]` 名前空間で提供され pre-1.0
+- 出典: https://supabase.com/docs/guides/local-development/declarative-database-schemas / https://supabase.com/docs/guides/local-development/diff-engines （取得日 2026-12-24）。pg-delta は `[experimental.pgdelta]` 名前空間で提供され pre-1.0
 
 ## Related
 

@@ -12,6 +12,7 @@ Database Migration Service migrates data and metadata from a source database int
 
 - Continuous (online): initial full dump and load, then CDC replication. When the destination is ready, finalize (promote) for minimal downtime.
 - One-time: single point-in-time snapshot (dump and load); disable writes on the source during the full dump to avoid losing data.
+- Quick-start (PostgreSQL to Cloud SQL for PostgreSQL or AlloyDB, generally available December 17, 2026): a lightweight continuous flow with automated networking and native replication (see [quick-start-migrations.md](./quick-start-migrations.md)).
 - Homogeneous: same technology (e.g. MySQL to Cloud SQL for MySQL). Heterogeneous: different technology (e.g. Oracle to Cloud SQL for PostgreSQL), using conversion workspaces (interactive SQL editor, Gemini-assisted conversion, customization directives).
 - Oracle flow: convert schema in a conversion workspace (connect to the source, or upload extracted schema files to Cloud Storage offline) → apply schema to the destination → full dump (automatic, or manual by supplying an Oracle System Change Number as the CDC starting point) → CDC from database log files → promote.
 
@@ -66,6 +67,7 @@ Unsupported: Oracle Autonomous Database; SQL Server Standard 2008-2014, Express 
 - Promote cuts over production; try it on a disposable migration first.
 - Cloud SQL / AlloyDB context: managed PostgreSQL / MySQL / SQL Server on Google Cloud — distinct from Supabase Postgres (`supabase`), Cloudflare D1 / Hyperdrive (`cloudflare-storage`), and the `drizzle` / `mssql` client skills. IAM and CMEK basics: `gcp-foundation`.
 - Source: https://docs.cloud.google.com/database-migration/docs/overview (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/database-migration/docs/release-notes (retrieved 2026-12-24; the quick-start entry only)
 - Source: https://docs.cloud.google.com/database-migration/docs/supported-databases (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/database-migration/docs/security-and-encryption (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/database-migration/docs/oracle-to-postgresql/scenario-overview (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)

@@ -134,6 +134,7 @@ const { data: removed, error: removeError } = await supabase.storage
 
 ## 注意点
 
+- 署名付き URL のトークンには数値の `exp` claim（秒単位の Unix 時刻）が必須（Storage v1.104.1 以降。2026-12-02 の変更）。Storage が生成した URL は対応済みで、影響するのは Storage の外でトークンを作る場合のみ。Source: https://supabase.com/changelog/storage-signed-url-expiration-required.md （取得日 2026-12-24）
 - `getPublicUrl()` は API リクエストを発行しない（URL を構築するだけ）。ファイルの存在確認は行われない
 - 署名付き URL の有効期限（秒）は用途に応じて適切に設定する。長すぎるとセキュリティリスクになる
 - 画像変換は Pro プラン以上で利用可能（Free プランでは使用不可）

@@ -12,7 +12,8 @@ Broadcast は、同じチャネルに参加しているクライアント間で�
 - **channel.on('broadcast', ...)**: チャネルからメッセージを受信するリスナーを登録する
 - **self オプション**: `true` にすると、送信者自身にもメッセージが配信される（デフォルト: `false`）
 - **ack オプション**: `true` にすると、サーバーがメッセージ受信を確認応答する（デフォルト: `false`）
-- **replay オプション**: プライベートチャネルで過去のメッセージを取得する（データベース経由 Broadcast のみ）
+- **persist**: `send()` / `httpSend()` で `realtime.messages` に保存し、後から参加するクライアントが replay できるようにする（プライベートチャネルのみ）
+- **replay オプション**: プライベートチャネルで保存済みの過去メッセージを取得する（Database 経由の Broadcast と `persist` 付きの送信）
 
 ### 配信フロー
 
@@ -33,7 +34,7 @@ Broadcast は、同じチャネルに参加しているクライアント間で�
 ### パブリック / プライベートチャネル
 
 - **パブリック（`private: false`）**: 認証なしで subscribe 可能
-- **プライベート（`private: true`）**: 認証済みクライアントのみ subscribe 可能。RLS ポリシーで制御
+- **プライベート（`private: true`）**: RLS ポリシーが許可したクライアントのみ subscribe 可能（ログインの有無ではなくポリシーで決まる）
 
 ## コード例
 
@@ -155,17 +156,76 @@ after insert or update or delete on public.messages
 for each row execute function broadcast_changes();
 ```
 
-```typescript
-// --- Broadcast Replay（プライベートチャネルの過去メッセージ取得） ---
-// データベース経由の Broadcast メッセージのみが対象（最大 3 日間保持）
+### メッセージの保存と replay
 
-const channel = supabase.channel('private-room', {
+`persist: true` は最大の 72 時間、`persist: { ttl }` は秒指定（1〜259200）の間 replay の対象にする。
+
+```js
+const channel = supabase.channel('room:1', {
+  config: {
+    private: true,
+    broadcast: { ack: true },
+  },
+})
+
+channel.subscribe(async (status) => {
+  if (status !== 'SUBSCRIBED') return
+
+  // Store for the maximum retention
+  const result = await channel.send({
+    type: 'broadcast',
+    event: 'message',
+    payload: { text: 'Hello' },
+    persist: true,
+  })
+  console.log(result) // 'ok', or an error code
+
+  // Keep available for replay for one hour
+  await channel.send({
+    type: 'broadcast',
+    event: 'message',
+    payload: { text: 'Hello again' },
+    persist: { ttl: 3600 },
+  })
+})
+```
+
+サーバーからは subscribe せずに `httpSend()` を使える。
+
+```js
+const channel = supabase.channel('room:1', { config: { private: true } })
+
+const result = await channel.httpSend(
+  'message',
+  { text: 'Hello' },
+  { persist: { ttl: 3600 } }
+)
+console.log(result) // { success: true } when Realtime accepts it
+```
+
+保存には `broadcast` に加えて `persistence` extension の `insert` policy が要る。WebSocket での送信と replay の受信では private チャネルに参加するため、`select` policy も要る。REST（`httpSend`）の送信は参加しないため `insert` policy だけでよい。匿名サインインのユーザーも `authenticated` ロールを持つため、除外するときは `is_anonymous` claim を確認する。
+
+```sql
+create policy "authenticated can send and store broadcast on topic"
+on "realtime"."messages"
+for insert
+to authenticated
+with check (
+  (select realtime.topic()) = 'room:1'
+  and realtime.messages.extension in ('broadcast', 'persistence')
+);
+```
+
+参加側は `replay` を指定する。
+
+```typescript
+const channel = supabase.channel('room:1', {
   config: {
     private: true,  // プライベートチャネル
     broadcast: {
       replay: {
         since: Date.now() - 60 * 60 * 1000, // 1時間前から（ミリ秒）
-        limit: 25,                           // 最大 25 件（省略可）
+        limit: 25,                           // 1〜100 件（省略時 25）
       },
     },
   },
@@ -180,12 +240,14 @@ channel.subscribe()
 - `ack: false`（デフォルト）の場合、`send()` は即座に `'ok'` を返すがサーバー到達は保証されない
 - `ack: true` の場合、`send()` は Promise を返しサーバーからの確認を待つ。タイムアウト時は `'timed out'` が返る
 - `self: false`（デフォルト）の場合、送信者自身には配信されない。ローカル状態の更新は別途行う必要がある
-- クライアントライブラリ経由の Broadcast メッセージはデータベースに永続化されない。オフラインのクライアントはメッセージを受信できない
-- データベース経由の Broadcast（`realtime.send()`）は `realtime.messages` に保持され、3 日後に自動削除される
-- Replay 機能はデータベース経由の Broadcast のみ対象。クライアントライブラリ経由のメッセージは Replay できない
+- クライアントや REST から送る Broadcast は `persist` を指定しない限り保存されない。`persist` は supabase-js 2.119.0 以降（protocol 2.0.0）
+- `realtime.messages` の行は 72 時間保持（日次パーティション単位で削除するため少し長く残ることがある）。`ttl` は replay が返す期間で、行の削除時期ではない
+- Database 経由の Broadcast には `ttl`・`ack`・`persistence` policy の確認が無い。batch の REST エンドポイントは `persist` を無視する
+- Realtime は配信後に保存する。`persistence_invalid_ttl` 以外のエラー後に再送すると購読者は二重に受け取る
 - REST API での Broadcast はサーバーサイドからの通知やバッチ送信に適している
-- メッセージの payload サイズは最大 1MB に制限される
-- プライベートチャネルを利用する場合は、ダッシュボードの Realtime 設定で「Allow public access」を無効化する必要がある
+- payload サイズの上限はプラン別（Free 256 KB、Pro / Team 3,000 KB）。[制限](./limits.md) を参照
+- public チャネルへの参加を禁じて private チャネルだけに限定する場合は、ダッシュボードの Realtime 設定で「Allow public access」を無効化する（private チャネルの利用自体には、RLS policy と `private: true` があればよい）
+- Source: https://supabase.com/docs/guides/realtime/broadcast.md 、 https://supabase.com/changelog/realtime-replay-ga.md （2026-12-11 GA、取得日 2026-12-24）。self-hosted は Realtime v2.180.0 以降
 
 ## 関連
 

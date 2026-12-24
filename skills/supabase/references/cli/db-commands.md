@@ -21,11 +21,14 @@ supabase db diff
 | フラグ | 説明 |
 |-------|------|
 | `-f, --file <name>` | 出力マイグレーションファイル名 |
-| `--schema <schemas>` | 対象スキーマ（カンマ区切り。デフォルト: `public`） |
-| `--remote` | リモートプロジェクトとの差分（CLI v3。`--from` / `--to` とは併用不可） |
-| `--linked` | deprecated（v3、v4 で削除）。`--remote` を使用 |
-| `--use-migra` | migra ツールを使用（デフォルト: pgAdmin） |
-| `--use-pg-schema` | 削除（v3 で削除済み） |
+| `-s, --schema <schemas>` | 対象スキーマ（カンマ区切り） |
+| `--remote[=<ref\|branch\|url>]` | リモート DB との差分（`--from` / `--to` とは併用不可） |
+| `--use-pg-delta` / `--use-migra` / `--use-pgadmin` | diff エンジンの指定（既定は pg-delta） |
+| `--from` / `--to` | 比較対象の明示（`local` / `migrations` / `remote` / project ref / branch / Postgres URL） |
+| `-o, --output <path>` | `--from` / `--to` の差分 SQL をレビュー用ファイルへ出力（適用用スクリプトではない） |
+| `--strict-coverage` | pg-delta が管理できないオブジェクトを検出したら失敗にする |
+
+pg-delta（既定）では比較の基準は `supabase/migrations` から組んだ shadow DB で、`supabase/schemas` の宣言ファイルは含まれない。legacy `migra` エンジンでは `db diff` が宣言ファイルを読み、`supabase/schemas/` にファイルがあれば live DB ではなく migrations と比較する（[宣言的スキーマ](../local-dev/declarative-schemas.md)）。
 
 ### 使用例
 
@@ -78,8 +81,11 @@ supabase db dump --remote
 | `-f, --file <path>` | 出力ファイルパス |
 | `--data-only` | データのみダンプ（スキーマなし） |
 | `--role-only` | ロール定義のみダンプ |
-| `--remote` | リモートデータベースをダンプ（CLI v3。ローカルが既定） |
-| `--schema <schema>` | 対象スキーマ |
+| `--remote[=<ref\|branch\|url>]` | リモートデータベースをダンプ（ローカルが既定） |
+| `-s, --schema <schemas>` | 対象スキーマ（カンマ区切り） |
+| `-x, --exclude <schema.table>` | data-only ダンプから除外するテーブル |
+| `--dry-run` | 実行される pg_dump スクリプトを表示 |
+| `-p, --password <password>` | `--remote` で選んだプロジェクトの DB パスワード |
 | `--use-copy` | COPY 文を使用（大量データ向け） |
 | `--keep-comments` | コメントを保持 |
 
@@ -99,7 +105,7 @@ supabase db dump --remote --role-only -f roles.sql
 supabase db dump --remote --schema public -f public_schema.sql
 ```
 
-`--remote` を省くとローカル DB のダンプになる（v3 の既定）。
+`--remote` を省くとローカル DB のダンプになる（v3 の既定）。3.8.0 のリリースノートによると、`--data-only` は復元できない storage テーブルを失敗せずに飛ばす。
 
 ## supabase db lint
 
@@ -160,7 +166,7 @@ supabase db pull --remote
 | `--yes` | 確認プロンプトを承認（非対話・JSON・agent 実行では必須） |
 | `--schema <schemas>` | 対象スキーマ（カンマ区切り） |
 | `--declarative` | schema ファイル（既定 `supabase/schemas/`）を選択した DB から置き換える。migration は作成せず migration history にも触れない |
-| `--diff-engine <pg-delta\|migra>` | 1 回の実行で diff エンジンを切り替える |
+| `--diff-engine <pg-delta\|migra>` | 1 回の実行で diff エンジンを切り替える（既定 `pg-delta`） |
 
 ### 使用例
 
@@ -201,9 +207,10 @@ supabase db push --remote
 | `--remote` | リモートデータベースへ適用（CLI v3。ローカルが既定のためリモート適用には必要） |
 | `--yes` | 確認プロンプトを承認（非対話・JSON・agent 実行では必須） |
 | `--dry-run` | 実行せずに適用されるマイグレーションを表示 |
-| `--include-all` | 既にリモートで適用済みのものも含めて実行 |
+| `--include-all` | 適用先の migration history に無い migration をすべて含める |
 | `--include-roles` | ロール定義も含めて適用 |
-| `--include-seed` | seed.sql も実行 |
+| `--include-seed` | 設定ファイルの seed データも投入 |
+| `--skip-vault` | 設定ファイルの vault secrets 更新を省く |
 | `--password <password>` | DB パスワード |
 
 ### 使用例
@@ -284,8 +291,6 @@ supabase db schema declarative sync [flags]
 
 Generate a new migration by diffing your declarative schema files against the current migration state. When no declarative schema exists yet, the command offers to run `generate` first. After computing the diff, you can optionally name the migration and apply it to the local database.
 
-Requires `--experimental` flag or `[experimental.pgdelta] enabled = true` in config.
-
 ### フラグ
 
 | フラグ | 説明 |
@@ -299,6 +304,7 @@ Requires `--experimental` flag or `[experimental.pgdelta] enabled = true` in con
 | `--strict-coverage` | Fail when bundled pg-delta finds schema objects it cannot manage instead of leaving them unmanaged. |
 | `--fail-on-destructive` | Exit non-zero without writing a migration when sync warns about destructive changes, like DROP TABLE or DROP COLUMN.（CLI v3.3.0 追加） |
 | `--exit-code` | Exit with status 2 when schema changes are found, without prompting, writing or applying a migration (errors keep exiting 1).（CLI v3.6.0 追加） |
+| `--strict-function-bodies` | Fail when a function or procedure body in the declarative schema is invalid or cannot be validated, instead of warning.（CLI v3.7.0 追加） |
 
 ### 使用例
 
@@ -311,7 +317,7 @@ supabase db schema declarative sync -f add_age --no-apply
 - `--apply` と `--no-apply` は排他（ソース上のコメント）。`--apply` / グローバル `--yes` はローカル DB へ適用し、非対話実行はファイルを書いて適用をスキップする
 - under pg-delta, `db diff` は `supabase/schemas/` を baseline に使わない。schema ファイルから migration を作るには `db schema declarative sync` を使う（`db diff` は live DB と migrations の差分を取る）
 - `sync` は schema ファイルと migration history を比較し、live DB は読まない
-- `--fail-on-destructive` / `--exit-code` は CI 向け。フラグ表は CLI 3.6.0 の `supabase db schema declarative sync -h` で実測（`--no-cache` / `--strict-coverage` も同出力）
+- `--fail-on-destructive` / `--exit-code` は CI 向け。フラグ表は CLI 3.8.0 の `supabase db schema declarative sync -h` で実測
 
 ## supabase db schema declarative generate
 
@@ -321,7 +327,7 @@ Generate declarative schema from a database.
 supabase db schema declarative generate [flags]
 ```
 
-Exports the schema of a live database (local, linked, or custom URL) into SQL files under the declarative schema directory. This is the entrypoint for bootstrapping declarative mode. Requires `--experimental` flag or `[experimental.pgdelta] enabled = true` in config.
+Exports the schema of a live database (local, linked, or custom URL) into SQL files under the declarative schema directory. This is the entrypoint for bootstrapping declarative mode. pg-delta（既定）が必要。legacy migra に opt out しているプロジェクトは `--experimental` で 1 回だけ pg-delta を使える。
 
 ### フラグ
 
@@ -375,6 +381,7 @@ Exports the schema of a live database (local, linked, or custom URL) into SQL fi
 - Source: https://supabase.com/llms/cli.txt（取得日 2026-11-14、CLI v3.1.0）
 - Source: https://github.com/supabase/cli/releases/tag/v3.6.0（`db lint --ignore` / `declarative sync --exit-code`、取得日 2026-12-10）。フラグは npm `supabase@3.6.0` の `-h` 出力で確認
 - Postgres 13（v3.2.0）と 14（v3.5.0）はローカル DB として非対応。`db.major_version` は 15 以降を指定する（Source: https://github.com/supabase/cli/releases/tag/v3.5.0、取得日 2026-12-10）。別メジャーで作られたローカル DB ボリュームは `supabase start` が拒否する
+- 3.8.0 の `-h` で各コマンドのフラグを照合した（取得日 2026-12-24）。Source: https://github.com/supabase/cli/releases/tag/v3.8.0
 - `db reset`（v3.3.0）は完了時に API を準備完了にする。`db dump`（v3.2.0）は Supabase CA を pin し、v3.5.0 で関数の権限を保持する
 
 ## Related

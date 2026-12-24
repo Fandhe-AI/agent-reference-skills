@@ -445,6 +445,7 @@ supabase.realtime.setAuth(null)
 ---
 
 ## 注意点
+- `send()` の Broadcast に `persist: true` または `persist: { ttl }` を指定すると保存され、`config.broadcast.replay`（`since` ミリ秒、`limit` 1〜100、既定 25）を指定して参加するクライアントが受け取れる。private チャネルと `persistence` の RLS policy が必要で、supabase-js 2.119.0 以降。`httpSend(event, payload, { persist })` も使える。詳細は [Broadcast](../realtime/broadcast.md)（Source: https://supabase.com/docs/guides/realtime/broadcast.md 、取得日 2026-12-24）
 - Postgres Changes を使用するには、Supabase Dashboard で Realtime を有効にし、対象テーブルの Publication を設定する必要がある
 - `channel.on()` は `subscribe()` より前に呼び出す必要がある
 - DELETE イベントで `old` データを取得するには、テーブルの Replica Identity を `FULL` に設定する必要がある

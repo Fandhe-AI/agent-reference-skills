@@ -54,7 +54,7 @@ supabase db diff -f add_posts_index
 
 ```bash
 # リンク済みプロジェクトにマイグレーションを適用
-supabase db push
+supabase db push --remote
 ```
 
 ### 動作の仕組み
@@ -66,60 +66,63 @@ supabase db push
 
 ### 注意事項
 
-- `supabase db push` はリモートデータベースに直接適用される
+- `db push` はローカル DB が既定（CLI v3）。`--remote` を付けるとリモートデータベースに直接適用される。非対話・CI では `--yes` も必要
 - 本番環境への適用は CI/CD パイプラインを通じて行うことを推奨
 - `--dry-run` フラグで適用内容を事前確認できる
 
 ```bash
-supabase db push --dry-run
+supabase db push --dry-run --remote
 ```
 
 ## CI/CD パイプライン
 
 ### GitHub Actions
 
+この例は、main への push のたびに、未適用の migration を承認なしで本番へ適用する。承認を挟む場合は、先に GitHub の environment を作って Required reviewers を設定し、その名前を job の `environment:` に指定する（未作成の名前を書くと、保護ルールの無い environment が自動で作られ、承認なしで進む）。GitHub Free / Pro / Team では、Required reviewers は public リポジトリでしか使えない。
+
+Adapted (not in the official docs): `actions/checkout` and `supabase/setup-cli` are pinned to commit SHAs and the project ref variable is quoted.
+
 ```yaml
-# .github/workflows/deploy-migrations.yml
-name: Deploy Migrations
+# .github/workflows/production.yml
+name: Deploy Migrations to Production
+
 on:
   push:
-    branches: [main]
-    paths:
-      - 'supabase/migrations/**'
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: supabase/setup-cli@v1
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.PRODUCTION_DB_PASSWORD }}
+      SUPABASE_PROJECT_ID: ${{ secrets.PRODUCTION_PROJECT_ID }}
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
         with:
           version: latest
 
-      - name: Link project
-        run: supabase link --project-ref ${{ secrets.SUPABASE_PROJECT_REF }}
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-
-      - name: Push migrations
-        run: supabase db push
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      - run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
+      - run: supabase db push --yes --remote
 ```
 
 ### 必要なシークレット
 
 - `SUPABASE_ACCESS_TOKEN`: Supabase のアクセストークン（ダッシュボードの Account → Access Tokens で生成）
-- `SUPABASE_PROJECT_REF`: プロジェクトの参照 ID
-- `SUPABASE_DB_PASSWORD`: データベースパスワード
+- `PRODUCTION_PROJECT_ID`: プロジェクトの参照 ID
+- `PRODUCTION_DB_PASSWORD`: データベースパスワード（`SUPABASE_DB_PASSWORD` として渡す）
 
 ## ロールバック
 
 ### 手動ロールバック
 
-Supabase CLI には自動ロールバック機能がないため、逆マイグレーションを作成する。
+`supabase migration down` は DB を作り直して全データを失うため、本番では使わず、逆マイグレーションを作成する。
 
 ```bash
 supabase migration new rollback_posts_table
@@ -152,6 +155,13 @@ psql "postgresql://postgres:<password>@db.<ref>.supabase.co:5432/postgres" \
 - 破壊的変更は複数のマイグレーションに分割する（例: カラム名変更 → 新カラム追加 → データ移行 → 旧カラム削除）
 - マイグレーションファイルは一度コミットしたら変更しない
 - RLS ポリシーはマイグレーションに含める
+
+## Notes
+
+- CLI v3 の対象指定: ローカルが既定、リモートは `--remote`。CI のような非対話の実行で確認を通すには `--yes`
+- Source: https://supabase.com/docs/guides/deployment/database-migrations.md 、 https://supabase.com/docs/guides/deployment/managing-environments.md 、 https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）
+- Source（environment の承認）: https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments （取得日 2026-12-24）
+- Adapted workflow: `actions/checkout` is moved from the official `@v4` to the v6.0.2 commit SHA and `supabase/setup-cli` from `@v1` to the v3.2.0 commit SHA, and the project ref variable is quoted.
 
 ## 関連
 

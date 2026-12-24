@@ -20,11 +20,9 @@ supabase init
 
 | フラグ | 説明 |
 |-------|------|
-| `-i, --interactive` | 対話モードで IDE 設定（VS Code / IntelliJ）を構成する（CLI 3.6.0 の `init -h` で確認） |
+| `-i, --interactive` | 対話モードで IDE 設定（VS Code / IntelliJ）を構成する（CLI 3.8.0 の `init -h` で確認） |
 | `--use-orioledb` | Postgres のストレージエンジンに OrioleDB を使う |
 | `--force` | 新しい `supabase/config.jsonc` を書き、既存の `config.jsonc` を置換して `config.json` / `config.toml` を削除する |
-| `--with-intellij-settings` | IntelliJ IDEA 用の設定を生成（v2 系のフラグ。CLI 3.6.0 の `init -h` には無い） |
-| `--with-vscode-settings` | VS Code 用の設定を生成（v2 系のフラグ。CLI 3.6.0 の `init -h` には無い） |
 
 ### 生成されるファイル
 
@@ -64,19 +62,13 @@ supabase start
 
 ### 除外可能なサービス
 
-| サービス名 | 説明 |
-|-----------|------|
-| `auth` | GoTrue 認証サービス |
-| `realtime` | Realtime サービス |
-| `storage` | Storage サービス |
-| `edge-runtime` | Edge Functions ランタイム |
-| `pgadmin-schema-diff` | PgAdmin スキーマ差分 |
-| `migra` | マイグレーションツール |
-| `studio` | Supabase Studio |
-| `imgproxy` | 画像変換プロキシ |
-| `inbucket` | メールテスト用サーバー（CLI v3 では config が `[local_smtp]`、URL が `MAILPIT_URL`。`--exclude` に渡すサービス名は公式未確認） |
-| `postgrest` | PostgREST API |
-| `pgbouncer` | コネクションプーラー |
+`supabase start`（stack 無効時）の `--exclude` が受け付ける名前は次のとおり（CLI 3.8.0 の `start -h`）。
+
+| サービス名 |
+|-----------|
+| `gotrue`, `realtime`, `storage-api`, `imgproxy`, `kong`, `mailpit`, `postgrest`, `postgres-meta`, `studio`, `edge-runtime`, `logflare`, `vector`, `supavisor` |
+
+stack が有効なときは名前が異なり、`rest` / `auth` / `realtime` / `storage` / `functions` / `studio` / `mail` / `analytics` / `pooler` を指定する。
 
 ### 使用例
 
@@ -88,7 +80,7 @@ supabase start
 supabase start --exclude studio
 
 # 複数サービスを除外
-supabase start --exclude studio,imgproxy,inbucket
+supabase start --exclude studio,imgproxy,mailpit
 ```
 
 ### 起動後の出力
@@ -100,7 +92,7 @@ Started supabase local development setup.
      GraphQL URL: http://127.0.0.1:54321/graphql/v1
           DB URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
       Studio URL: http://127.0.0.1:54323
-    Inbucket URL: http://127.0.0.1:54324
+    Mailpit URL: http://127.0.0.1:54324
       JWT secret: super-secret-jwt-token-with-at-least-32-characters
         anon key: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 service_role key: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
@@ -121,8 +113,9 @@ supabase stop
 
 | フラグ | 説明 |
 |-------|------|
-| `--backup` | DB データをバックアップして停止 |
-| `--no-backup` | バックアップなしで停止（デフォルト） |
+| `--no-backup` | 停止後にすべてのデータボリュームを削除 |
+| `--project-id <string>` | 停止するローカルプロジェクトの ID |
+| `--all` | このマシン上の全プロジェクトのローカルインスタンスを停止 |
 
 ### 使用例
 
@@ -130,8 +123,8 @@ supabase stop
 # 通常停止
 supabase stop
 
-# データをバックアップして停止（次回 start 時に復元）
-supabase stop --backup
+# データボリュームも削除して停止
+supabase stop --no-backup
 ```
 
 ## supabase status
@@ -147,7 +140,7 @@ supabase status
 | フラグ | 説明 |
 |-------|------|
 | `-o, --output <format>` | 出力形式（`pretty`, `env`, `json`, `toml`, `yaml`） |
-| `--override-name <name>` | プロジェクト名を上書き |
+| `--override-name <key>=<name>` | 機械可読出力の変数名を変える（例: `api.url=NEXT_PUBLIC_SUPABASE_URL`） |
 
 ### 使用例
 
@@ -172,7 +165,7 @@ API_URL=http://127.0.0.1:54321
 GRAPHQL_URL=http://127.0.0.1:54321/graphql/v1
 DB_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres
 STUDIO_URL=http://127.0.0.1:54323
-INBUCKET_URL=http://127.0.0.1:54324
+MAILPIT_URL=http://127.0.0.1:54324
 JWT_SECRET=super-secret-jwt-token-with-at-least-32-characters
 ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
@@ -190,17 +183,14 @@ supabase link --project-ref <project-ref>
 
 | フラグ | 説明 |
 |-------|------|
-| `--project-ref <ref>` | プロジェクト参照ID（必須） |
-| `--password <password>` | DB パスワード |
+| `--project-ref <ref>` | プロジェクト参照ID またはブランチ名（位置引数 `<ref-or-branch>` でも指定できる） |
+| `--skip-pooler` | pooler を使わず直接接続する |
 
 ### 使用例
 
 ```bash
 # プロジェクトリンク
 supabase link --project-ref abcdefghijklmnop
-
-# パスワード付き
-supabase link --project-ref abcdefghijklmnop --password your-db-password
 
 # 環境変数でパスワード指定
 export SUPABASE_DB_PASSWORD=your-db-password
@@ -214,15 +204,20 @@ supabase link --project-ref abcdefghijklmnop
 
 ## Notes
 
+- `supabase link --password` は deprecated で無視される（Source: https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md 、取得日 2026-12-24）
+- 3.7.0: `[local] listen_address`（または `SUPABASE_LOCAL_LISTEN_ADDRESS`）で native stack の待ち受けアドレスを `127.0.0.1`（既定）か `0.0.0.0` にする。`0.0.0.0` はこの端末に到達できる相手全員へ API / Studio / database / pooler を公開するため、信頼できるネットワークに限る。Docker / Podman runtime と Docker ベースの `supabase start` は常に全インターフェースで待ち受け、`127.0.0.1` の指定を拒否する
+- 3.7.0: `[local.services.database]` の `exclude_preload_libraries` で `shared_preload_libraries` から `auto_explain` / `pg_cron` / `pg_net` / `pg_tle` / `pgaudit` / `plan_filter` / `plpgsql_check` / `timescaledb` を外せる（除外ライブラリの事前ロードが必要な extension がインストール済みだと起動に失敗する。`plpgsql_check` は例外）。`plpgsql_check_preload = "session"` は接続ごとにロードする（既定 `shared`）
+- 3.8.0: `[auth.mfa.recovery_codes]`（`enroll_enabled` / `verify_enabled`、既定はどちらも `false`）を追加。`auth.signing_keys_path` は RS256 / ES256 / ES384 / ES512 の鍵を受け付ける。ローカルの Edge Functions は ES512 のトークンをまだ検証できないため、`verify_jwt` が有効な関数は拒否する。`gen signing-key --algorithm` が生成できるのは ES256 / RS256 のみ
+- Source: https://github.com/supabase/cli/releases/tag/v3.7.0 、 https://github.com/supabase/cli/releases/tag/v3.8.0 、設定キーは https://github.com/supabase/cli/blob/v3.8.0/apps/cli/schemas/config/v1.json （取得日 2026-12-24）
 - CLI v3.0.0 の削除・改名（公式リリースノートで確認）: `[inbucket]` / `INBUCKET_URL` / `inbucket.url` は `[local_smtp]` / `MAILPIT_URL` / `mailpit.url`（旧 `[inbucket]` が残る config.toml は v3 で読み込めず `start` / `stop` / `status` / `db` 系が失敗する。`[remotes.<name>.inbucket]` も改名、キーは不変）、`[experimental] orioledb_version` は `[db] orioledb_version`（環境変数は `SUPABASE_DB_ORIOLEDB_VERSION`）、`linkedin` / `slack` プロバイダーは `linkedin_oidc` / `slack_oidc`、関数ディレクトリ内の `import_map.json` は `deno.json` または `functions.<slug>.import_map`。`project_id` 未設定時のローカルコンテナ・ボリューム名はプロジェクトのフォルダー名基準（`supabase stop` してから upgrade するか `project_id` を設定）
-- 公式未確認: `supabase start` 出力・`supabase status -o env` の表示ラベル（`Inbucket URL` / `INBUCKET_URL` が v3 で Mailpit 表記になるか）。上の出力例は v2 系のまま
+- `status` / `stack status` の出力は `INBUCKET_URL` に代わり `MAILPIT_URL`（移行ガイド）。上の出力例の表示ラベルは `Mailpit URL` を含め未確認（移行ガイドが示すのは `MAILPIT_URL`）
 - v3.4.0: `supabase init` は `supabase/config.jsonc`（先頭に `$schema` 行）を生成する。TOML を保つなら `supabase config convert --to toml`。v3.4.0 以降、legacy backend の `supabase start` と opt-in なしの `supabase init` は experimental なローカル stack への案内を表示する（7 日に 1 回、対話端末または coding agent 実行時のみ）。Source: https://github.com/supabase/cli/releases/tag/v3.4.0（取得日 2026-12-10）
-- v3.3.0: `stack` 系コマンドの `--stack-id` は削除され `--stack <name or id>` を使う（`db` / `migration` / `inspect` / `storage` / `gen types` / `test db` / `seed buckets` / `functions serve` も `--stack` または `SUPABASE_STACK` を受け付ける）。v3.2.0 で `supabase stack prune`（ディレクトリの無い stack を破棄、`--dry-run` / `--yes`）が追加。公式 CLI リファレンスに stack の記載は無く、npm `supabase@3.6.0` では `experimental.stack.enabled = true` か `SUPABASE_EXPERIMENTAL_STACK_ENABLED=1` が無いと `stack` は未知のサブコマンドになる。リリースノート（Source: https://github.com/supabase/cli/releases/tag/v3.3.0 / v3.2.0、取得日 2026-12-10）由来で、config のキー名は 3.6.0 の実測に従う（本ページ他所の `[experimental] stack = true` は v3.2〜3.4 の記述で未再確認）
+- v3.3.0: `stack` 系コマンドの `--stack-id` は削除され `--stack <name or id>` を使う（`db` / `migration` / `inspect` / `storage` / `gen types` / `test db` / `seed buckets` / `functions serve` も `--stack` または `SUPABASE_STACK` を受け付ける）。v3.2.0 で `supabase stack prune`（ディレクトリの無い stack を破棄、`--dry-run` / `--yes`）が追加。公式 CLI リファレンスに stack の記載は無く、`[experimental.stack] enabled = true` か `SUPABASE_EXPERIMENTAL_STACK_ENABLED=1` が無いと `stack` のサブコマンドは使えない。リリースノート（Source: https://github.com/supabase/cli/releases/tag/v3.3.0 / v3.2.0、取得日 2026-12-10）由来で、有効化の設定は下記のとおり
 - Source: https://github.com/supabase/cli/releases/tag/v3.0.0（取得日 2026-11-14）。`--remote` 等のフラグ変更は https://supabase.com/llms/cli.txt
 - `supabase link --project-ref` は v3 公式で引き続き利用可。それ以外のコマンドの `--project-ref` / `--linked` / `--db-url` は deprecated（v4 で削除、`--remote` を使用）。`supabase stop --all` で全ローカルプロジェクトを停止（`--no-backup` 併用で全データ削除）
-- 実験的な `supabase stack` コマンド（v3 公式 CLI リファレンスには未掲載だがガイドは experimental として現存）: `config.toml` に `[experimental] stack = true`（または `SUPABASE_EXPERIMENTAL_STACK=1`）を設定すると、`supabase start` / `status` / `stop` が stack コマンドとして動作する。環境変数は設定ファイルより優先され、`SUPABASE_EXPERIMENTAL_STACK=0` で 1 セッションだけ従来コマンドに戻せる
+- 実験的な `supabase stack` コマンド（v3 公式 CLI リファレンスには未掲載だがガイドは experimental として現存）: 設定ファイルの `[experimental.stack] enabled = true`（または `SUPABASE_EXPERIMENTAL_STACK_ENABLED=1`。旧名 `SUPABASE_EXPERIMENTAL_STACK` は deprecated）を設定すると、`supabase start` / `status` / `stop` が stack コマンドとして動作する。環境変数は設定ファイルより優先され、`SUPABASE_EXPERIMENTAL_STACK_ENABLED=0` で 1 セッションだけ従来コマンドに戻せる
 - 上記設定時は `--stack <name>` で名前付きローカルプロジェクトを指定できる。stack 専用コマンドは `supabase stack list` / `supabase stack destroy` / `supabase stack stop --all`
-- v2.121.0 以降は `supabase stack destroy` で `--stack-id` を複数回指定でき、確認は 1 回
+- `supabase stack destroy` は `--stack` を繰り返して複数指定できる（3.8.0 の `-h`。`--stack-id` は 3.3.0 で削除）
 - stack モードでは `supabase stop --no-backup` / `--project-id`、`-o` / `--output` は使えない（`--output-format` と `--env` を使う）
 - stack コマンドは experimental で、フラグ・出力が変わり得る。CLI の互換性保証の対象外
 - 詳細: [複数ローカルプロジェクトの同時実行](../local-dev/running-multiple-local-projects.md)
