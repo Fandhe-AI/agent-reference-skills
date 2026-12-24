@@ -52,10 +52,10 @@ then summarize the commits for review.
 - Use workflows for: auditing several subsystems in parallel; comparing independent implementation approaches; researching a question across several sources, then checking the claims; splitting a migration into isolated ownership areas; running an implementation, verification, and synthesis sequence. Keep a task on the main agent when it is a small edit, a short explanation, or a tightly coupled change that needs one continuous line of reasoning.
 - A workflow can call up to 1,000 child tasks over its lifetime. The local active-child limit is CPU-derived and capped at 16. A request-array batch wider than the effective limit queues the remaining work. Attempting a 1,001st child call fails the workflow before that child launches. Each child makes its own model calls, so a broad workflow can use substantially more tokens than a normal turn.
 - The `/workflows` list shows each workflow's status, elapsed time, token usage, and child progress. **R** inside a workflow is not a general retry for completed or failed children. Press **Esc** or **Left** to return to the previous level, or **Space** to close the control room from any level. The available action depends on the selected row and its current state.
-- The workflow continues in the background. Muse Code delivers its completion to the conversation, so you don't need to poll it.
+- The workflow continues in the background. Muse Code delivers its completion to the conversation, so you don't need to poll it. Changelog 1.5.5 adds that a background workflow no longer ends the turn: the model keeps working and can start another workflow while the first one runs.
 - Give each child a bounded responsibility and define the final deliverable. Isolation gives each child a separate Git worktree and prevents concurrent writes from colliding. Keep read-only children in the shared workspace. Worktree isolation follows the same rules as for subagents: it requires a Git repository and is never applied as a silent fallback.
 - Muse Code workflows and subagents are distinct from Claude Code subagents (anthropic-claude-code-extend), OpenAI Codex subagents (openai-codex) and OpenCode agents (opencode-usage).
-- Source: https://dev.meta.ai/docs/muse-code/workflows (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/workflows (retrieved 2026-12-24)
 
 ## Related
 

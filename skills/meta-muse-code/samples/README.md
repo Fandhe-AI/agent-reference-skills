@@ -22,4 +22,6 @@
 | Bundled skills | Drive the built-in /plan, /grilling, /grill-with-docs and /taste skills on a sample project | [bundled-skills.md](./bundled-skills.md) |
 | Loop and cron | Schedule recurring or one-time work in natural language with /loop, then list and cancel it from the same chat | [loop-and-cron.md](./loop-and-cron.md) |
 | Side chats | Branch off the main thread with /side for a multi-turn conversation that never enters the main history | [side-chats.md](./side-chats.md) |
-| Organize a photo library with parallel subagents | Run 16 parallel subagents from one Muse Code prompt, using a larger planner model and a smaller worker model | [organize-photos-with-subagents.md](./organize-photos-with-subagents.md) |
+| Organize a photo library with parallel subagents | Run 16 parallel subagents from one Muse Code prompt, with Muse Ember as both the main agent and the workers | [organize-photos-with-subagents.md](./organize-photos-with-subagents.md) |
+| Port Python to Rust with one long-running agent | Launch one unattended Muse Ember agent and take it through four gated prompts, with the earlier planner and workers setup as an option | [port-python-to-rust.md](./port-python-to-rust.md) |
+| Build a site with the image and video tools | Have Muse Code build a one-page site with its own generated images and a looping hero video, from one prompt | [image-video-site.md](./image-video-site.md) |

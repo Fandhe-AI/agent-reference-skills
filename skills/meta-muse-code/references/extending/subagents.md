@@ -30,7 +30,8 @@ That setting runs the lead and up to 16 subagents at once. `agents.execution_cap
 - Cancellation is cooperative: a cancelled child that never reaches a checkpoint keeps running, and one mid-write finishes that write.
 - The runtime journals every spawn, status change, and control action, so you can answer "which child did what, and when" after the run. A child commits changes only when its task explicitly asks it to.
 - Muse Code subagents are distinct from Claude Code subagents (anthropic-claude-code-extend), OpenAI Codex subagents (openai-codex) and OpenCode agents (opencode-usage).
-- Source: https://dev.meta.ai/docs/muse-code/extending (retrieved 2026-12-07)
+- Source inconsistency: https://dev.meta.ai/docs/muse-code/agents says the default is 64 when the lead runs at `max` or `ultra` effort, and changelog 1.4.0 says new sessions at `max` allow 64 concurrent agents; https://dev.meta.ai/docs/muse-code/extending#multi-agent names only `ultra`.
+- Source: https://dev.meta.ai/docs/muse-code/extending (retrieved 2026-12-24)
 
 ### Background observer agents
 
@@ -44,6 +45,7 @@ Alongside the main session, Muse Code runs a team of background observer agents.
 | Verification | Check that the agent ran the work it claims it finished. |
 
 - All four observers, including verification, are on by default. Rollout gates and your [settings file](https://dev.meta.ai/docs/muse-code/configuration#settings-file) can still disable them.
+- Changelog 1.4.24 says "The skill and verify reminders are now off by default" and can be turned back on in `/plugins` or with `plugins.skill-reminder.enabled` and `plugins.verify-reminder.enabled` in `settings.json`. The official pages do not say how these reminders relate to the skill recall and verification observers.
 - Observers add token usage: each enabled observer makes its own model calls, so the default set of four adds token usage in addition to the main session.
 
 ## Related

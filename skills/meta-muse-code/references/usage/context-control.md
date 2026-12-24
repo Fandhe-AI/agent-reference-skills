@@ -33,7 +33,7 @@ Commands that manage what the model sees and let you save what it produced.
 - `/recap` needs new activity to summarize, and runs between turns, not during one. Muse Code also shows a recap automatically when you come back after 2 minutes away, once the session has at least 2 of your messages. If a run is still going when you come back, the recap appears when that run finishes. A recap is a summary cell only. It doesn't change the model's context.
 - `/export transcript` writes a human-readable `conversation-<stamp>.txt` of the on-screen conversation; `trajectory` writes the full session log as JSON (the same document the `muse export` CLI produces for the current session).
 - Muse Code hooks are distinct from Claude Code hooks (anthropic-claude-code-extend), OpenAI Codex and OpenCode hooks.
-- Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-24)
 
 ## Related
 

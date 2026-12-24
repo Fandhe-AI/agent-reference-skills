@@ -51,7 +51,7 @@ Exit codes of `muse exec`:
 - Headless runs are [sessions](https://dev.meta.ai/docs/muse-code/interactive#session-model) like any other. `muse resume` opens the interactive UI and is not a headless surface.
 - The export document embeds the CLI version that produced it, so pin the version if you gate on its hash.
 - This is Muse Code's `muse exec`, separate from Claude Code headless mode (anthropic-claude-code), `codex exec` (openai-codex) and OpenCode CLI (opencode-usage).
-- Source: https://dev.meta.ai/docs/muse-code/extending (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/extending (retrieved 2026-12-24)
 
 ## Related
 

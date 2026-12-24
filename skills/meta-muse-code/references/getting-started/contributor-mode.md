@@ -37,7 +37,9 @@ To change the saved setting from an interactive session:
 - Headless runs (`muse exec`) use the same saved setting. On a computer with no settings file, a headless run has Contributor mode off. If the settings file exists but the setting has never been saved, a headless run can have Contributor mode on. To control headless runs in scripts and CI, set it on every run with the flag or environment variable.
 - While a per-run override is active, the **Contributor mode** row in `/settings` shows **(run override)**. Switching the row then saves your setting for later runs, but the current run keeps the override.
 - The row appears only while you're signed in with an active Muse Code subscription. It doesn't appear if you use pay-as-you-go billing, your account has Zero Data Retention (ZDR), or your organization manages the setting through its managed configuration (Contributor mode then stays off, and the flag and environment variable have no effect).
-- Source: https://dev.meta.ai/docs/muse-code/subscriptions (retrieved 2026-12-07)
+- The model IDs `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor` were removed from Model API and Muse Code pay-as-you-go on December 16, 2026, and requests to them fail. Use `muse-spark-1.3` or `muse-spark-1.2` there instead.
+- Source: https://dev.meta.ai/docs/muse-code/subscriptions (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/pricing-rate-limits (retrieved 2026-12-24)
 
 ## Related
 

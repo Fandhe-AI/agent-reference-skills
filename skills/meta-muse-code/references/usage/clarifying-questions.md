@@ -31,7 +31,7 @@ Invoke the built-in `/plan` skill to have the agent produce a plan and stop for 
 - Your answers are conversational input that steer the next steps. They don't grant the agent any filesystem, shell, network, or approval authority.
 - The agent asks only when the answer changes what it does next. It won't stop to ask about things it can verify itself, or about conventional defaults.
 - Muse Code's `/plan` skill is distinct from Claude Code plan mode and Agent Skills (anthropic-claude-code-extend) and from OpenAI Codex / OpenCode features.
-- Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-24)
 
 ## Related
 

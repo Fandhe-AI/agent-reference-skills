@@ -26,7 +26,7 @@ When the agent runs work in the background, such as long shell commands or monit
 
 - `/stop` does not blanket-cancel direct subagents; manage those through `/tasks`. This is different from `Esc`, which only ends the current turn.
 - Muse Code subagents are distinct from Claude Code subagents (anthropic-claude-code-extend), OpenAI Codex subagents (openai-codex) and OpenCode agents (opencode-usage).
-- Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-24)
 
 ## Related
 

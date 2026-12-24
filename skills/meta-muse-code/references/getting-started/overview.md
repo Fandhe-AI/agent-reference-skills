@@ -15,7 +15,7 @@ cd /path/to/your/project
 muse
 ```
 
-Reopen the sign-in options any time from an interactive session with `/login`. For a non-interactive environment such as CI, set `META_API_KEY` instead.
+Reopen the sign-in options any time from an interactive session with `/login`. For a non-interactive environment such as CI, set `META_API_KEY` instead. To run against Muse models in your own Google Cloud project or Microsoft Azure resource, see [Cloud Providers](./cloud-providers.md).
 
 ### Interactive or headless
 
@@ -43,10 +43,11 @@ Beyond the CLI, you can drive a Muse Code session from your own program over a s
 - Workflows coordinate parallel and staged agent work when the installed build includes the workflow engine and the rollout is enabled. They are not available on every build or platform.
 - Session messaging lets independent live sessions exchange handoffs, review requests, and status updates.
 - Muse Code is Meta's product and is distinct from Claude Code (anthropic-claude-code-* skills), OpenAI Codex (openai-codex skill), and OpenCode (opencode-usage skill).
-- Source: https://dev.meta.ai/docs/muse-code (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code (retrieved 2026-12-24)
 
 ## Related
 
 - [Install](./install.md)
 - [Authentication](./authentication.md)
 - [Subscriptions](./subscriptions.md)
+- [Cloud Providers](./cloud-providers.md)

@@ -40,7 +40,7 @@ Composer draft: B
 - Older sessions can contain messages that predate rewind support; Muse Code identifies those in the picker or explains that there are no supported rewind points.
 - Rewind is available only in interactive terminal sessions with session logging enabled; unavailable with `muse --no-session-log`.
 - Muse Code rewind is distinct from Claude Code checkpoint/rewind (anthropic-claude-code), which this page does not describe.
-- Source: https://dev.meta.ai/docs/muse-code/rewind (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/rewind (retrieved 2026-12-24)
 
 ## Related
 

@@ -43,9 +43,10 @@ Replies are explicit messages. Include the sending session's name when you want 
 - Muse Code treats a peer message as unverified agent-provided data. A message cannot approve a tool call, grant user consent, change permissions or configuration, or present itself as direct user input. The receiving model gets the sender's identity and a fixed instruction to treat the message body as data. Keep authorization decisions in the receiving session with its user.
 - Use session messages for coordination, status, evidence, and review requests. Don't use them to transfer secrets or to assume that another session executed a command.
 - Scope: connects eligible interactive sessions for the same user account on the same macOS or Linux machine. Currently unavailable on Windows. Headless, `--no-session-log`, and other launch-ineligible surfaces don't appear in the peer list. No cross-user or cross-machine transport.
+- The changelog differs: the source page says headless sessions don't appear in the peer list, while changelog 1.4.15 says `muse exec` runs keep local session messaging and 1.4.0 mentions a peer-message receiver in `muse exec`.
 - Messages contain plain text up to 8,192 bytes. Self-messaging is rejected, and duplicate message IDs are deduplicated. Messaging provides coordination rather than shared state; it doesn't merge transcripts, files, permissions, or task ownership.
 - The local session-messaging preference is on by default; availability also depends on the rollout gate. When available, open `/settings` > **Tools > Session messaging** to turn it off or on. A change applies on the next Muse Code launch.
-- Source: https://dev.meta.ai/docs/muse-code/session-messaging (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/session-messaging (retrieved 2026-12-24)
 
 ## Related
 

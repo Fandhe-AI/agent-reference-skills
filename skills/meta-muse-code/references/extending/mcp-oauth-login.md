@@ -23,7 +23,7 @@ muse mcp logout <server>
 
 - A sign-in done in another terminal is picked up without a restart, and a startup or mid-session 401 tells you the exact `muse mcp login` command to run.
 - Muse Code is a separate product from Claude Code, OpenAI Codex and OpenCode; their MCP login commands differ.
-- Source: https://dev.meta.ai/docs/muse-code/extending (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/extending (retrieved 2026-12-24)
 
 ## Related
 

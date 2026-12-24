@@ -61,7 +61,7 @@ muse workflows recover <run-id> --session <session-id> --apply
 - Restart recovery reads the retained workflow records and script. It reuses committed results and restarts only remaining child work when applicable. Wait for the current workflow attempt to finish or fail before you resume it. One workflow owner runs at a time.
 - The workflow-mode setting applies immediately to the current session.
 - Muse Code workflows are unrelated to GitHub Actions workflows and to Claude Code, OpenAI Codex or OpenCode features of similar names.
-- Source: https://dev.meta.ai/docs/muse-code/workflows (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/workflows (retrieved 2026-12-24)
 
 ## Related
 
