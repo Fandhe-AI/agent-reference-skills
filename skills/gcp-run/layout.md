@@ -42,7 +42,7 @@ skills/gcp-run/
     cloud-run-configuration/      # コンテナー・CPU・メモリ・環境変数・実行環境
       README.md
       <page>.md                   # 例: containers.md / cpu.md / memory-limits.md / execution-environments.md
-    cloud-run-scaling/            # 同時実行・最小 / 最大インスタンス・手動スケーリング・リクエストタイムアウト・GPU
+    cloud-run-scaling/            # 同時実行・最小 / 最大インスタンス・手動スケーリング・リクエストタイムアウト・GPU（fractional GPU は Preview）
       README.md
       <page>.md                   # 例: concurrency.md / min-instances.md / max-instances.md / gpu.md
     cloud-run-security/           # セキュリティ設計・Ingress・サービス ID・シークレット
@@ -63,15 +63,15 @@ skills/gcp-run/
     cloud-run-jobs/               # ジョブの作成・実行・管理・並列度・リトライ・タスクタイムアウト
       README.md
       <page>.md                   # 例: create-jobs.md / execute-jobs.md / parallelism.md / max-retries.md
-    cloud-run-worker-pools/       # Worker pools のデプロイ・管理・手動スケーリング
+    cloud-run-worker-pools/       # Worker pools のデプロイ・管理・手動スケーリング・CPU autoscaling（Preview）
       README.md
-      <page>.md                   # 例: deploy-worker-pools.md / managing-workerpools.md / manual-scaling.md
+      <page>.md                   # 例: deploy-worker-pools.md / managing-workerpools.md / manual-scaling.md / cpu-autoscaling.md
     cloud-run-functions/          # Cloud Run functions: 概要・1st gen との比較・関数の記述・デプロイ・トリガー
       README.md
       <page>.md                   # 例: functions-with-run.md / write-functions.md / deploy-functions.md / function-triggers.md
-    cloud-run-functions-runtimes/ # ランタイム・サポートスケジュール・Node.js / Python・ローカル開発
+    cloud-run-functions-runtimes/ # ランタイム・サポートスケジュール・Node.js / Python・Static（Preview）・ローカル開発
       README.md
-      <page>.md                   # 例: runtime-support.md / nodejs.md / python.md / local-dev-functions.md
+      <page>.md                   # 例: runtime-support.md / nodejs.md / python.md / static-runtime.md / local-dev-functions.md
     cloud-functions-1st-gen/      # Cloud Run functions (1st gen、旧 Cloud Functions 1st gen)・Cloud Functions v2 API 互換・アップグレード
       README.md
       <page>.md                   # 例: concepts-overview.md / deploy-1st-gen.md / upgrade-gen1-functions.md / quotas.md
@@ -84,15 +84,15 @@ skills/gcp-run/
     app-engine-migration/         # App Engine から Cloud Run への移行（比較・standard・flexible）
       README.md
       <page>.md                   # 例: compare-gae-with-run.md / migrate-app-engine-standard-to-run.md
-    scheduler/                    # Cloud Scheduler: ジョブ作成・cron 形式・リトライ・HTTP ターゲット認証・クォータ
+    scheduler/                    # Cloud Scheduler: ジョブ作成・cron 形式・リトライ・HTTP ターゲット認証・CMEK・クォータ
       README.md
-      <page>.md                   # 例: creating.md / cron-job-schedules.md / http-target-auth.md / jobs-on-schedule.md
+      <page>.md                   # 例: creating.md / cron-job-schedules.md / http-target-auth.md / cmek.md / jobs-on-schedule.md
     tasks/                        # Cloud Tasks（Google Tasks API ではない）: キュー作成・設定・HTTP ターゲットタスク・クォータ
       README.md
       <page>.md                   # 例: dual-overview.md / creating-queues.md / creating-http-target-tasks.md / quotas.md
-    workstations/                 # Cloud Workstations: クラスター・構成・ベースイメージ・アクセス制御・クォータ
+    workstations/                 # Cloud Workstations: クラスター・構成・boost・ベースイメージ・アクセス制御・クォータ
       README.md
-      <page>.md                   # 例: overview.md / architecture.md / create-configuration.md / customize-container-images.md
+      <page>.md                   # 例: overview.md / architecture.md / create-configuration.md / boost-workstation.md / customize-container-images.md
   samples/
     README.md
     deploy-service-from-source.md
