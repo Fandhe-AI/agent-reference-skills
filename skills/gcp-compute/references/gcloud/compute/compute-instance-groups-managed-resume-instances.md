@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute instance-groups managed resume-instances
 
-Adapted (not in the official docs): in this help text, the `resume-instances` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `resume-instances` example names the target project with the `PROJECT_ID` placeholder; the `Example:` in the `--instances` flag description also uses `--project=PROJECT_ID` and placeholders for the existing resources; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

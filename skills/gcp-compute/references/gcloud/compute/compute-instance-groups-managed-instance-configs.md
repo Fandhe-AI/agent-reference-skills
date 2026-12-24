@@ -315,7 +315,7 @@ gcloud compute instance-groups managed instance-configs create NAME_ID \
 
 ### gcloud compute instance-groups managed instance-configs delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the `Example:` in the `--instances` flag description also uses `--project=PROJECT_ID` and placeholders for the existing resources; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

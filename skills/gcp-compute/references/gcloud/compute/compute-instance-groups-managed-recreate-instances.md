@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute instance-groups managed recreate-instances
 
+Adapted (not in the official docs): in this help text, the `Example:` in the `--instances` flag description uses `--project=PROJECT_ID` and placeholders for the existing resources; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute instance-groups managed recreate-instances - recreate
