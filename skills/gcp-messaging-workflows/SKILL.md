@@ -120,7 +120,7 @@ skills/gcp-messaging-workflows/
 - `eventarc` グループの Advanced 用コマンド（`message-buses` / `pipelines` / `enrollments` / `google-api-sources`）は `eventarc` グループ内にある
 - `workflows` グループの `executions` と `workflows run` は実行の操作
 - `managed-kafka` の Schema Registry コマンド（`schema-registries`）は beta / alpha のみで GA は無い
-- `gcloud workflows deploy` の `--kms-key` / `--clear-kms-key` は gcloud 593.0.0 / 596.0.1 の help に載らないが、パーサーは受け付ける（`workflows-concepts-executions/creating-updating-workflow.md` の Notes に確認方法と公式ガイドの記述を記載）
+- `gcloud workflows deploy` の `--kms-key` / `--clear-kms-key` は gcloud 593.0.0 / 596.0.1 の help に載らないが、引数として定義されている（593.0.0 はパーサーの実行で、596.0.1 は配布ソースにある非表示フラグの定義で確認。593.0.0 の確認は `workflows-concepts-executions/creating-updating-workflow.md` の Notes に公式ガイドの記述とともに記載）
 
 `references/rest/` `references/rest-schemas/` の API（6）: `pubsub` / `pubsublite`（非推奨）/ `eventarc` / `workflows` / `workflowexecutions` / `managedkafka`。各 `<api>.md` 冒頭の Versions 行で版を確認する。
 
@@ -232,5 +232,5 @@ skills/gcp-messaging-workflows/
 - 非推奨・終了（references で確認したもの）:
   - Pub/Sub Lite は非推奨で、2027-01-31 に停止する。2024-09-24 以降は新規顧客が利用不可。2025-04-15〜2025-07-15 の 90 日間に使っていないプロジェクトは 2025-07-15 から利用不可（`pubsub-concepts/pubsub-lite-deprecation.md`）。移行先は Pub/Sub と Managed Service for Apache Kafka
   - Cloud IoT Core は 2023-08-16 に終了し、Cloud IoT イベントはその時点で非推奨（`eventarc-concepts/event-types.md`）
-- `gcloud workflows deploy` の `--kms-key` は 593.0.0 / 596.0.1 の help に載らない（パーサーは受け付ける）。公式ガイドの記述どおり収録している
+- `gcloud workflows deploy` の `--kms-key` は 593.0.0 / 596.0.1 の help に載らない（引数としては定義されている）。公式ガイドの記述どおり収録している
 - 新しいフラグ・機能は `gcloud help` と公式 reference で確認する
