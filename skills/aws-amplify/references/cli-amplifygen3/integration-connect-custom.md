@@ -79,11 +79,14 @@ Connected to preview
 The following `integration connect custom` example stores a value as a
 secret, so later reads mask it.
 
+Adapted (not in the official docs): `--integ-secret-env-file` is added, because the value of the secret variable is read from that file. Before you run the command, put a `PAYMENTS_API_KEY=VALUE` line with your value in `secrets.env`, and keep the file out of version control.
+
 ```bash
 aws amplifygen3 integration connect custom \
     --name payments-api \
     --integ-env-var PAYMENTS_URL=https://payments.example.com \
     --integ-secret-env-var PAYMENTS_API_KEY \
+    --integ-secret-env-file secrets.env \
     --app my-app \
     --env preview
 ```
@@ -158,6 +161,7 @@ $ aws amplifygen3 integ connect custom --name payments-api \
 - The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - The source page has 2 `Examples` sections; they are merged under one heading in source order.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
+- Example 2 is adapted: the official command passes `--integ-secret-env-var` without `--integ-secret-env-file`, although the option description says the value is read from that file. The adapted command was not run.
 
 ## Related
 
