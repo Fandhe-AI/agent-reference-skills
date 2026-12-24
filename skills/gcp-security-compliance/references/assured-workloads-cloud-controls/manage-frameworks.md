@@ -4,11 +4,11 @@ source: https://docs.cloud.google.com/assured-workloads/docs/manage-frameworks
 
 # Manage frameworks in Assured Workloads
 
-Preview. Applies only to Assured Workloads frameworks. A framework is a set of cloud controls that helps a folder or project meet security and regulatory requirements. Built-in frameworks (for example data boundaries) can be copied and modified, or you can create your own custom framework, then deploy it to a folder or project in Monitor mode or Monitor and prevent mode.
+Applies only to Assured Workloads frameworks. A framework is a set of cloud controls that helps a folder or project meet security and regulatory requirements. Built-in frameworks (for example data boundaries) can be copied and modified, or you can create your own custom framework, then deploy it to a folder or project in Monitor mode or Monitor and prevent mode.
 
 ## Signature / Usage
 
-The source documents these tasks in the Google Cloud console (Compliance > Configure > Frameworks) only: view, create (Create custom framework > Start from an existing framework or Start new), deploy (More Actions > Apply to resources), edit, remove resource assignments, update to a newer release, and delete.
+The source documents these tasks in the Google Cloud console (**Frameworks** page) only: view, create (Create custom framework > Start from an existing framework or Start new), deploy (Actions > Apply to resources), edit, remove resource assignments, update to a newer release, and delete.
 
 ### List frameworks from the command line
 
@@ -25,19 +25,22 @@ gcloud compliance-manager frameworks list \
 
 | Role | ID | When needed |
 |------|----|-------------|
-| Compliance Manager Admin | `roles/cloudsecuritycompliance.admin` | Apply frameworks (on the organization or project) |
-| Organization Policy Administrator | `roles/orgpolicy.policyAdmin` | One of these three, to deploy frameworks that include cloud controls based on organization policies |
-| Assured Workloads Administrator | `roles/assuredworkloads.admin` | Same; also required at organization level to set the OLPC mode when deploying Data Boundary for IL5 in Monitor and prevent mode and no organization-level personnel control (OLPC) mode is configured |
-| Assured Workloads Editor | `roles/assuredworkloads.editor` | One of the three roles for organization-policy-based controls |
+| Assured Workloads Viewer | `roles/assuredworkloads.viewer` | View available frameworks (organization) |
+| Assured Workloads Administrator | `roles/assuredworkloads.admin` | Deploy to a new folder or project, create or modify a custom framework, or set the organization-level personnel control (OLPC) mode, which is needed to deploy the IL5 framework in Monitor and prevent mode when no OLPC mode is configured (organization) |
+| Assured Workloads Administrator and Folder Admin | `roles/assuredworkloads.admin` (organization), `roles/resourcemanager.folderAdmin` (folder) | Deploy or modify a deployment on an existing folder |
+| Assured Workloads Administrator and Project Owner | `roles/assuredworkloads.admin` (organization), `roles/owner` (project) | Deploy or modify a deployment on an existing project |
 
 ### Deployment rules
 
 | Rule | Detail |
 |------|--------|
-| Built-in preventative framework per resource | A single folder or project can have only one built-in preventative framework (such as a data boundary) deployed |
+| Built-in preventive framework per resource | A single folder or project can have only one built-in preventive framework (such as a data boundary) deployed |
 | Detective frameworks per resource | A single folder or project can have multiple detective frameworks |
-| Same framework on several resources | Multiple resources can have the same preventative or detective framework (for example a parent folder and its child projects) |
-| Inheritance | Folders and projects inherit frameworks through the resource hierarchy. If definitions differ, the lower-level cloud control wins (a rule Allow at folder level and Deny at project level resolves to Deny for the project) |
+| Same framework on several resources | Multiple separate folders or projects can have the same preventive or detective framework; nesting preventive deployments across a parent folder and its child folders or projects isn't supported |
+| IL5 and ITAR | Custom frameworks can't be deployed, even in detective mode, to a folder or project that uses the Data Boundary for IL5 or ITAR framework, or to child resources under that folder |
+| Changing the mode | A Monitor deployment can be converted to Monitor and prevent (**Enforce Prevention** on the assignment) unless the resource already has a preventive framework; a preventive deployment can't be converted to detective only |
+| `europe` multi-region | The deployment must reference its framework and cloud controls in the `eu` location, for example `organizations/ORGANIZATION_ID/locations/eu/frameworks/FRAMEWORK_ID`; the console maps this automatically, the API doesn't |
+| Inheritance | Folders and projects inherit the cloud controls of a framework deployed to a parent folder through the resource hierarchy |
 
 ### Deploy modes
 
@@ -51,21 +54,22 @@ gcloud compliance-manager frameworks list \
 | Action | Limit |
 |--------|-------|
 | Edit | Only custom frameworks you created; built-in frameworks cannot be edited; the framework must not be assigned to a resource |
-| Delete | Only custom frameworks you created; built-in frameworks cannot be deleted; the framework must not be assigned to a resource; type `Delete` to confirm |
+| Delete | Only custom frameworks you created; built-in frameworks cannot be deleted; the framework must not be assigned to a resource; type `DELETE` to confirm |
 | Copy | A copied framework includes the latest releases of built-in cloud controls |
 | Audit-only controls | Frameworks that include audit-only controls cannot be deployed; do not add them to a framework used for monitoring |
 
 ## Notes
 
-- Preview: subject to the "Pre-GA Offerings Terms"; available "as is" with limited support.
-- Before deploying frameworks you must be added to an allowlist (the source links a sign-up form).
-- Best practice: deploy at folder level a framework whose cloud controls can apply to all its projects, then deploy more stringent frameworks to individual projects. With nested deployments, resolving violations on parent and child resources is your responsibility.
-- Choosing Monitor and prevent on existing resources (created before the framework was deployed) may cause unintended violations; the source recommends Monitor for existing resources, or applying frameworks to new folders or projects.
+- The Preview label and the allowlist sign-up that this page carried on 2026-11-18 are gone from the source on 2026-12-24.
+- Existing projects: four preventive controls are evaluated only when the Compute Engine or App Engine API is first enabled, so on a project where it is already enabled they don't take effect and raise no violation: `builtin-disable-compute-instance-data-access`, `builtin-gce-zonal-dns-default`, `builtin-prevent-default-network-creation`, `builtin-prevent-default-service-accounts-auto-editor`. For all other cloud controls: some preventive ones take up to 24 hours to take effect, and some are forward-looking and apply only to resources created or updated afterwards.
+- Key Access Justifications is enabled automatically when one of the following frameworks is deployed in Monitor and prevent mode with `builtin-require-cmek` enforced in preventive mode: EU or Switzerland Data Boundary with Access Justifications enrolls the entire organization, for Cloud EKM external keys only; Japan Data Boundary enrolls only the target folder or project, for all key types. Removing the assignment doesn't unenroll.
+- Unassigning a framework deployed in Monitor and prevent mode doesn't remove the organization policies it applied; modify or delete them on the Organization policies page.
+- Applying Monitor and prevent to an existing folder or project can disrupt workloads that conflict with the new policies; the source recommends deploying in Monitor mode first, or using a new folder or project.
 - After deployment, violations can take approximately six hours to appear.
-- Updating to a newer release: remove the resource assignment (existing violations are deactivated and no new violations are created while unassigned), then redeploy. The Update status column shows "Update available".
+- Updating a deployed built-in framework to a newer release happens in place (**Manage resource assignments** > **Update** in the Update status column): target, location and existing parameters stay fixed, and the previous version is restored if the update can't be completed. Custom frameworks, including copies of built-in ones, get no update notification; edit them manually, which requires removing all assignments first and redeploying.
 - Deleting a custom framework is irreversible ("You can't recover a framework after you delete it"); Monitor and prevent can block production changes. Try both on a disposable folder first.
 - The source shows only Console steps for these tasks; no gcloud, REST or Terraform examples.
-- Source: https://docs.cloud.google.com/assured-workloads/docs/manage-frameworks (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/assured-workloads/docs/manage-frameworks (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/compliance-manager/frameworks/list (gcloud 593.0.0 help); the other `gcloud compliance-manager frameworks` and `framework-deployments` commands are in this skill's machine-generated gcloud reference.
 
 ## Related
