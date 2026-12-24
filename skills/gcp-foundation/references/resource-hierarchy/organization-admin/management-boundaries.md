@@ -117,8 +117,8 @@ gcloud resource-manager capability-configs delete \
 | --- | --- | --- |
 | Create, update, delete boundaries and capability configurations | Resource Manager Editor (`roles/resourcemanager.editor`) | Target folder or organization, and the management project if you provide your own |
 | View them | Resource Manager Viewer (`roles/resourcemanager.viewer`) | Target folder or organization |
-| Attach tags to member projects | Tag User (`roles/resourcemanager.tagUser`) | Target folder, organization, or member projects |
-| Attach tags to member projects | Tag Administrator (`roles/resourcemanager.tagAdmin`) | Target folder or organization |
+| Attach tags to member projects | Tag User (`roles/resourcemanager.tagUser`) | Both the tag value and the member projects, directly or through a parent (see Notes) |
+| Create and manage the tag keys and values | Tag Administrator (`roles/resourcemanager.tagAdmin`) | Target folder or organization |
 
 ### Management project
 
@@ -140,9 +140,12 @@ Creating a `CapabilityConfig` enables the matching service APIs on the managemen
 - To go back from a tag key to an untagged boundary, run `boundary-configs update` with `--clear-tag-key`, when no boundaries exist under the parent.
 - You can't create a boundary or capability configuration on a folder that already has the legacy `app-management` (an app-enabled folder) enabled.
 - The guide lists only `AGENT_MANAGEMENT` (`agent-management`) as a supported capability, while the `gcloud` help for `--types` also accepts `app-management`.
-- Management boundaries are not principal access boundary policies, which limit the resources that principals can access.
+- Tag roles, corrected from the official docs: the guide lists both Tag User and Tag Administrator under "Attach tags to member projects". The tags guide gives Tag User, on the tag value and the target resource, for attaching and removing tags, and Tag Administrator for tag definitions. The permissions listed for `roles/resourcemanager.tagAdmin` include no `createTagBinding` permission.
+- Not in the official docs: management boundaries are not principal access boundary policies, which limit the resources that principals can access.
 - Source: https://docs.cloud.google.com/resource-manager/docs/manage-capability-configs
 - Source: https://docs.cloud.google.com/resource-manager/docs/boundaries-and-capabilities-overview
+- Source: https://docs.cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing (tag roles)
+- Source: https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager (tag role permissions)
 - Source: https://docs.cloud.google.com/resource-manager/docs/release-notes (October 30, 2026 entry)
 - Retrieved 2026-12-24. Content is CC BY 4.0; code samples are Apache 2.0.
 

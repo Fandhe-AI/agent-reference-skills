@@ -97,7 +97,7 @@ A SKU group is a collection of related SKUs that defines which SKUs apply to a p
 | Way to look up | What it gives |
 |----------------|---------------|
 | Pricing page in the console | The `SKU group` column shows the groups of each SKU, and a filter by SKU group lists the SKUs of a group. `Discount from SKU group` shows the group that a percent discount comes from (contract pricing only) |
-| Pricing page CSV download | The columns you selected, for all rows: the filters set on the page are not applied |
+| Pricing page CSV download | The columns you selected. The filters set on the page are not applied, but the table view option is: with "View SKUs with historical usage", only those SKUs are downloaded |
 | Pricing API | `billingAccounts.skuGroups` and `billingAccounts.skuGroups.skus` (v1beta), shown above |
 
 Permissions on the billing account for account-specific requests (Billing Account Administrator and Billing Account Viewer have them):
