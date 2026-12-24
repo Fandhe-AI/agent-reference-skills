@@ -1,5 +1,5 @@
 ---
-source: https://docs.cloud.google.com/assured-workloads/docs/control-packages
+source: https://docs.cloud.google.com/assured-workloads/docs/data-boundaries
 ---
 
 # Control packages
@@ -61,6 +61,7 @@ gcloud assured workloads create --organization=123 \
 | South Korea Data Boundary | Data location controls for South Korea-only regions. | Free |
 | Switzerland Data Boundary | Data location controls for Switzerland-only regions. | Free |
 | Switzerland Data Boundary with Access Justifications | Switzerland-only regions; support access set to support personnel based in the EU, whether support is provided by Google or a subprocessor. | Premium |
+| Switzerland Data Boundary with EU Support | Frameworks only (not usable with Assured Workloads folders). Switzerland-only regions; support access set to EU support personnel located in the EU, whether support is provided by Google or a subprocessor. | Premium |
 | Taiwan Data Boundary | Data location controls for Taiwan-only regions. | Free |
 | UK Data Boundary | Data location controls for UK-only regions. | Free |
 | US Data Boundary | Data location controls for US-only regions. | Free |
@@ -80,6 +81,8 @@ gcloud assured workloads create --organization=123 \
 | Data Boundary for Impact Level 5 (IL5) | US-only regions; support personnel with enhanced background checks, who are US Persons and located in the United States, whether support is provided by Google or a subprocessor. | Premium |
 | Data Boundary for International Traffic in Arms Regulations (ITAR) | US-only regions; support access set to US Persons located in the US, whether support is provided by Google or a subprocessor. Support cases are restricted to US Persons located in the US. | Premium |
 | Data Boundary for IRS Publication 1075 | US-only regions; support personnel who completed fingerprint-based CJIS background checks, state-level law enforcement checks and citizenship verification, whether support is provided by Google or a subprocessor. Support cases are restricted to background-checked staff located in the US; escorted session controls supervise and monitor support actions by non-background-checked staff. | Premium |
+| Data Boundary for North Atlantic Treaty Organization (NATO) | Frameworks only (not usable with Assured Workloads folders). NATO member country regions; for workloads subject to Spanish national accreditation, deploy only in `europe-southwest1`. Support access set to personnel with work authorization within, and physically located in, a NATO member country, whether support is provided by Google or a subprocessor. | Premium |
+| India Data Boundary for Ministry of Electronics and Information Technology (MeitY) | Frameworks only (not usable with Assured Workloads folders); GA since December 18, 2026. India-only regions (`asia-south1`, `asia-south2`, `is:in`) with location and endpoint controls. Helps support compliance with the MeitY MeghRaj GI Cloud empanelment guidelines, CERT-In directions, IT Amendment Rules and the DPDP Act. Support cases go to global support personnel; Access Transparency is on by default and Access Approval is optional. | Free |
 | US Data Boundary for Healthcare and Life Sciences | US-only regions; each in-scope service must: be listed on Google Cloud's HIPAA BAA page; be listed on Google Cloud's HITRUST CSF page; support Cloud KMS CMEK; support VPC Service Controls; support Access Transparency logs and Access Approval requests; support at-rest data residency restricted to US locations. | Free |
 | US Data Boundary for Healthcare and Life Sciences with Support | Same service requirements as above, plus support access set to US Persons located in the US, whether support is provided by Google or a subprocessor. | Premium |
 
@@ -92,7 +95,12 @@ gcloud assured workloads create --organization=123 \
 - The help example uses the regime value `FEDRAMP_MODERATE`; the help's `--compliance-regime` value list contains both `fedramp-moderate` and `data-boundary-for-fedramp-moderate`. Pick the value matching your control package.
 - The create example creates a billed Assured Workloads environment under `folders/789`; try it in a test organization or a disposable folder first.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/assured/workloads/create (gcloud 593.0.0 help).
-- Source: https://docs.cloud.google.com/assured-workloads/docs/control-packages (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- India Data Boundary for MeitY is the built-in framework `builtin-india-meity`, deployable to a folder or project in Monitor or Monitor and prevent mode. It denies runtime access to listed global API endpoints with `gcp.restrictEndpointUsage`; CMEK is optional and not enforced; Monitor mode enforces no preventive controls and doesn't confer the data location commitments. Google Cloud MCP servers aren't supported unless noted.
+- Product support added on December 14, 2026: ITAR (13 products, such as Agent Gateway, Agent Identity, Gemini Enterprise and Secure Web Proxy), US Healthcare and Life Sciences with and without Support (10, such as Datastream, Gemini Enterprise and Memorystore for Valkey) and NATO (26, such as Apigee, Firestore and Privileged Access Manager). Full lists: https://docs.cloud.google.com/assured-workloads/docs/release-notes and https://docs.cloud.google.com/assured-workloads/docs/supported-products.
+- The source page moved from `/assured-workloads/docs/control-packages` (which now redirects) to `/assured-workloads/docs/data-boundaries`; it calls the packages data boundaries.
+- Source: https://docs.cloud.google.com/assured-workloads/docs/data-boundaries/india-data-boundary-meity (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/assured-workloads/docs/release-notes (December 14 and 18, 2026 entries; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/assured-workloads/docs/data-boundaries (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

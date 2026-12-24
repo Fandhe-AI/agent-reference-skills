@@ -18,7 +18,7 @@ gcloud projects add-iam-policy-binding PROJECT_ID --member='serviceAccount:servi
 
 ### Per-request protection with templates
 
-Pass `modelArmorConfig` (`promptTemplateName` for the prompt, `responseTemplateName` for the response) in the `generateContent` request. Supported `LOCATION` values: `europe-west1`, `europe-west2`, `europe-west3`, `asia-southeast1`, `asia-south1`.
+Pass `modelArmorConfig` (`promptTemplateName` for the prompt, `responseTemplateName` for the response) in the `generateContent` request. `LOCATION` must be a location where both the target model and the Model Armor template are available; see https://docs.cloud.google.com/model-armor/locations for Model Armor.
 
 ```bash
 curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer $(gcloud auth print-access-token)" "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/gemini-2.0-flash-001:generateContent" -d '{
@@ -45,13 +45,13 @@ curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer $(gcl
 }'
 ```
 
-Blocked response:
+Response when Model Armor blocks the prompt in `INSPECT_AND_BLOCK` mode (HTTP 200):
 
 ```json
 {
   "promptFeedback": {
     "blockReason": "MODEL_ARMOR",
-    "blockReasonMessage": "Blocked by Floor Setting. The prompt violated Responsible AI Safety settings (Harassment, Dangerous), Prompt Injection and Jailbreak filters."
+    "blockReasonMessage": "The prompt violated Responsible AI Safety settings (Harassment, Dangerous), Prompt Injection and Jailbreak filters."
   },
   "usageMetadata": {
     "trafficType": "ON_DEMAND"
@@ -206,18 +206,21 @@ curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer $(gcl
 ## Notes
 
 - Precedence: 1. Model Armor templates in the request (highest). 2. Model Armor floor settings. 3. Gemini Enterprise Agent Platform built-in safety filters (lowest).
+- A block returns HTTP 200, not an error code, so check the body. Blocked prompt: `promptFeedback.blockReason` is `MODEL_ARMOR` and `blockReasonMessage` names the violated filters (for floor settings it starts with `Blocked by Model Armor Floor Setting:`). Blocked response: each blocked entry of `candidates` has `finishReason` `MODEL_ARMOR` and a `finishMessage`. HTTP 4xx is returned only for request or configuration errors, such as `403 PERMISSION_DENIED`, `429 RESOURCE_EXHAUSTED`, `Template not found`.
 - Limitation: with a Sensitive Data Protection template, Model Armor does not pass de-identified (masked, redacted, hashed) data back to Agent Platform; with `INSPECT_AND_BLOCK` it issues a block verdict instead.
 - Limitation: documents and file uploads (such as PDFs) are not supported here; call the Model Armor REST API directly.
 - Limitation: if the request is routed to a region where the template does not exist, it fails with `Template not found`.
 - Fail-open: Agent Platform skips Model Armor sanitization and continues when Model Armor isn't available in the region, is temporarily unreachable, or errors, so unscreened prompts or responses can occasionally pass. `INSPECT_AND_BLOCK` still reports configuration errors such as permission or quota issues.
 - Floor settings use the `Stable` filter version by default; specify a template in the `generateContent` call to override.
+- Data residency enforcement (`floorSettingMetadata.dataResidencyCompliant`) is not supported in floor settings for this integration; use per-request templates to enforce it. Floor settings do not apply to requests sent to the multi-regional endpoints such as `aiplatform.us.rep.googleapis.com`.
 - Switching the floor settings to `INSPECT_AND_BLOCK` blocks every `generateContent` call in the project that violates the filters. Start with `INSPECT_ONLY`, review logs, and try it on a disposable project first.
 - Source inconsistency: the floor-settings enforcement section names the values `INSPECT` or `INSPECT_AND_BLOCK`, while its examples and the gcloud 593.0.0 help use `INSPECT_ONLY` and `INSPECT_AND_BLOCK`. gcloud uses `VERTEX_AI` as the integrated service name and REST uses `AI_PLATFORM`.
 - The IAM binding is at project level and grants the Agent Platform service agent; this is the documented requirement.
-- Omitted: a second gcloud `INSPECT_AND_BLOCK` command that hard-codes the project `modelarmor-api-test` (the same command with `PROJECT_ID` is shown above); the REST `PATCH` that sets `"inspectAndBlock": true` with every filter at `LOW_AND_ABOVE`; a floor-settings `generateContent` example whose first `curl ... -d '{` line is duplicated (the test call above is used instead); and two sample responses, one with a line break inside a JSON string.
+- Omitted: a second gcloud `INSPECT_AND_BLOCK` command that hard-codes the project `modelarmor-api-test` (the same command with `PROJECT_ID` is shown above); the REST `PATCH` that sets `"inspectAndBlock": true` with every filter at `LOW_AND_ABOVE`; a floor-settings `generateContent` example (the test call above is used instead); and the sample responses for floor settings.
 - The Console option for floor settings is omitted; see the source page.
 - The source shows the `inspectOnly` REST example immediately before the test that expects `blockReason` `MODEL_ARMOR`; in inspect-only mode Model Armor does not block, so the test needs the `INSPECT_AND_BLOCK` enforcement type set first.
-- Source: https://docs.cloud.google.com/model-armor/model-armor-vertex-integration (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/model-armor/model-armor-vertex-integration (retrieved 2026-11-18, locations and blocked responses 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/model-armor/data-residency (floor settings; retrieved 2026-12-24)
 
 ## Related
 
