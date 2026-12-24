@@ -8,12 +8,31 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `bedrock` from the Service Authorization Reference. This prefix is split into 2 pages; each page continues the tables of the previous one.
 
+Snippet taken from https://docs.aws.amazon.com/bedrock/latest/userguide/kb-permissions.html (lines 508-519 of its Markdown twin https://docs.aws.amazon.com/bedrock/latest/userguide/kb-permissions.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+			"Effect": "Allow",
+			"Action": [
+				"bedrock:RetrieveAndGenerate"
+			],
+			"Resource": "*"
+		}
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions (continued)
 
 | Action | Description | Access level | Resource types (*required) | Condition keys |
 |---|---|---|---|---|
+| `bedrock:UpdateAutomatedReasoningPolicy` | Grants permission to update an automated reasoning policy | Write | automated-reasoning-policy\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateAutomatedReasoningPolicyAnnotations` | Grants permission to update annotations for a build workflow for an automated reasoning policy | Write | automated-reasoning-policy\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:UpdateAutomatedReasoningPolicyTestCase` | Grants permission to update a test case for automated reasoning policy | Write | automated-reasoning-policy\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:UpdateBlueprint` | Grants permission to update a blueprint for data automation | Write | blueprint\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:UpdateCustomModelDeployment` | Grants permission to update an existing custom model deployment with a new custom model | Write | custom-model\*, custom-model-deployment\* | `aws:ResourceTag/${TagKey}` |
@@ -431,7 +450,7 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" below. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `bedrock:`.
+- Source: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-permissions.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/bedrock/latest/userguide/kb-permissions.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - Checked against the actions table: the "API operations defined by" entry of the reference lists same-named operations of several APIs under one item. For the rows of `DeleteResourcePolicy` (SDK client `bedrock-agent`), `GetResourcePolicy` (SDK client `bedrock-agent`), `PutResourcePolicy` (SDK client `bedrock-agent`), the entry lists actions whose own entries in the actions table link to an operation of another API. Those actions are left out of these rows, the other actions of the entry are kept, and actions whose entries in the actions table link to this API's operation are added (the same mapping as the API reference pages generated from the service models). "not listed" in these rows means that no action remains.
 - Other parts of this prefix: [bedrock-1.md](bedrock-1.md).
