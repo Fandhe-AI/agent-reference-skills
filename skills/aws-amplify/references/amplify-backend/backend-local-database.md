@@ -123,7 +123,6 @@ The command replaces the file. Run it again after each migration. For more infor
 
 ### Test your policies locally
 
- `amplify_admin` can’t switch to the `anon` or `authenticated` role, so SQL from the `local db` commands doesn’t test your RLS policies. Test each policy through the data API as the owner, as a second user and signed out. Follow the steps in [Secure your data](https://docs.aws.amazon.com/amplify/latest/userguide/backend-rls.html), with these local values:
 Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-users.html
 
 > [!WARNING]
@@ -133,6 +132,8 @@ Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-use
 > - **`references auth."user"(id) on delete cascade`** – The delete removes the rows.
 > - **`on delete set null`** – The delete clears the column.
 > - **A plain `references auth."user"(id)`** – The delete fails with 409 `USER_HAS_DEPENDENT_ROWS`, naming your table, while the user still has rows.
+
+ `amplify_admin` can’t switch to the `anon` or `authenticated` role, so SQL from the `local db` commands doesn’t test your RLS policies. Test each policy through the data API as the owner, as a second user and signed out. Follow the steps in [Secure your data](https://docs.aws.amazon.com/amplify/latest/userguide/backend-rls.html), with these local values:
 
 - **Backend URL** – The `local.endpoint` value in `amplify.local.json`. You can also print it with `aws amplifygen3 local status --output text --query data.endpoint`.
 - **Publishable key** – `hpk_v1.local`.
@@ -206,7 +207,7 @@ The local database commands return the following errors:
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/backend-local-database.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/backend-local-database.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
 - Adapted (not in the official docs): the `local db dump` output is written to `$HOME/amplify-db-dump/`, a folder outside your repository, instead of the current directory, because the file holds your data.
 - Moved: the warning about `local reset` is placed before the command; the source puts it after the command.
-- Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-users.html (retrieved 2026-12-24): the warning about deleting a user is added before the list that includes `local backend user delete`.
+- Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-users.html (retrieved 2026-12-24): the warning about deleting a user is added at the start of "Test your policies locally", before the list that includes `local backend user delete`.
 - Source inconsistency: this page passes `--output text` and `--output json` to `aws amplifygen3` commands; https://docs.aws.amazon.com/amplify/latest/userguide/environment-variables.html (retrieved 2026-12-24) says "Run `amplifygen3` directly, because the outer `aws` command doesn’t pass `--output`."
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links, including in-page links, are written as absolute URLs of the official pages; the wording is unchanged.
 
