@@ -85,22 +85,31 @@ Set `RuntimeConfig.properties` with supported Spark properties as part of a `bat
 | `spark.scheduler.shuffleSkew.maxExecutorsRatio` | Maximum ratio of total executors treated as skew | 0.05 | `0.1` |
 | `spark.scheduler.shuffleSkew.ratio` | Multiple of the average finished shuffle map tasks on an executor to treat as skew | 1.5 | `2.0` |
 
+### Lakehouse catalog properties
+
+| Property | Description | Default |
+|----------|-------------|---------|
+| `dataproc.lakehouse.defaultCatalog` | Default Lakehouse runtime catalog: `standard-lh-catalog-REGION` (regional starter catalog) or `projects/PROJECT_ID/catalogs/CATALOG_ID` | `standard-lh-catalog-REGION` on `4.0` and later runtimes; unset on earlier runtimes |
+| `dataproc.lakehouse.catalog.CATALOG_NAME` | Registers a Lakehouse catalog under `CATALOG_NAME` and generates the Apache Iceberg REST catalog Spark properties | Unset |
+| `spark.dataproc.lakehouse.project` | `2.3` and later runtimes. Loads Iceberg catalogs from the project on demand and enables `CREATE`, `DESCRIBE`, `ALTER` and `DROP CATALOG` | Unset |
+| `spark.dataproc.lakehouse.catalog.sql.enabled` | `2.3` and later runtimes. Enables or disables catalog management SQL when `spark.dataproc.lakehouse.project` is set | `true` |
+
 ### Other properties
 
 | Property | Description |
 |----------|-------------|
-| `dataproc.diagnostics.enabled` | Supported in 2.3 and earlier runtimes only. Runs diagnostics on batch failure or cancellation; resources stay in use until diagnostics finish. The tar file URI is in `Batch.RuntimeInfo.diagnosticOutputUri` |
+| `dataproc.diagnostics.enabled` | Supported in 2.3 and earlier runtimes only. Runs diagnostics on batch failure or cancellation; resources stay in use until diagnostics finish. The tar file URI is in `Batch.RuntimeInfo.diagnosticOutputUri`. On `3.0` and later use Cloud Logging and the Spark UI |
 | `dataproc.gcsConnector.version` | Supported in 2.3 and earlier runtimes only. Upgrade to a different Cloud Storage connector version than the runtime's |
 | `dataproc.sparkBqConnector.version` | Supported in 2.3 and earlier runtimes only. Upgrade to a different Spark BigQuery connector version than the runtime's |
 | `dataproc.profiling.enabled` | Supported in 2.3 and earlier runtimes only. `true` enables profiling |
 | `dataproc.profiling.name` | Supported in 2.3 and earlier runtimes only. Profile name on the Profiler service |
 | `spark.jars` | Comma-separated list of jars on the driver and executor classpaths |
 | `spark.archives` | Comma-separated archives extracted into each executor's working directory (.jar, .tar.gz, .tgz, .zip). For interactive sessions, add it when creating the session or runtime profile |
-| `dataproc.artifacts.remove` | Removes default artifacts from runtimes. Supported: `conscrypt`, `delta-lake`, `iceberg`, `rapids`, `spark-bigquery-connector` |
+| `dataproc.artifacts.remove` | Removes default artifacts from runtimes. Supported: `conscrypt`, `delta-lake`, `iceberg`, `rapids`, `spark-bigquery-connector`. After removing `spark-bigquery-connector`, add your own connector JAR with `spark.jars` |
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/managed-spark/docs/concepts/spark-properties-serverless (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/managed-spark/docs/concepts/spark-properties-serverless (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - The source also shows Console steps. Autoscaling properties are on the autoscaling page (Spark dynamic allocation properties).
 - The gcloud example is kept verbatim as text: `other args ...` stands for the remaining arguments, and the gcloud 593.0.0 help for `gcloud dataproc batches submit spark` requires exactly one of `--class=MAIN_CLASS` or `--jar=MAIN_JAR` (see the complete SparkPi example in [spark-batch.md](./spark-batch.md)).
 - The service supports most Spark properties, but not YARN-related and shuffle-related properties such as `spark.master=yarn` and `spark.shuffle.service.enabled`. If application code sets a YARN or shuffle property, the application fails.

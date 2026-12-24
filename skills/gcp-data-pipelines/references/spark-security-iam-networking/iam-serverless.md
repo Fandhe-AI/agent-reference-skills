@@ -31,7 +31,7 @@ gcloud projects add-iam-policy-binding CLUSTER_PROJECT_ID \
 
 | Method | Required permission(s) |
 |---|---|
-| `projects.locations.sessions.create` | `dataproc.sessions.create` (1) |
+| `projects.locations.sessions.create` | `dataproc.sessions.create` (1) (3) |
 | `projects.locations.sessions.delete` | `dataproc.sessions.delete` |
 | `projects.locations.sessions.get` | `dataproc.sessions.get` |
 | `projects.locations.sessions.list` | `dataproc.sessions.list` |
@@ -117,11 +117,13 @@ gcloud projects add-iam-policy-binding CLUSTER_PROJECT_ID \
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/managed-spark/docs/concepts/iam-serverless (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/managed-spark/docs/concepts/iam-serverless (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/managed-spark/docs/concepts/configuring-clusters/service-accounts (the iam-serverless page has no code of its own).
 - Formerly Google Cloud Serverless for Apache Spark / Dataproc Serverless (renamed Managed Service for Apache Spark, https://docs.cloud.google.com/managed-spark/docs/release-notes, retrieved 2026-11-28). The API stays `dataproc.googleapis.com` and roles stay `roles/dataproc.*`.
 - Footnote (1): `dataproc.batches.create`, `dataproc.sessions.create` and `dataproc.sessionTemplates.create` also require the matching `.get` permission and `dataproc.operations.get` to get status updates from the `gcloud` command-line tool.
 - Footnote (2): to cancel batch operations, `dataproc.operations.cancel` also requires `dataproc.batches.cancel`.
+- Footnote (3): if the session references a session template (runtime profile), the template must be in the same project and region as the session, and the caller also needs `dataproc.sessionTemplates.get` (inherited from project, folder or organization IAM policies; session templates don't support resource-level IAM policies).
+- Users of the console or of Google Cloud Data Agent Kit in an IDE also need `compute.networks.get`, `compute.networks.list`, `compute.subnetworks.get`, `compute.subnetworks.list`, `serviceusage.services.get` and `serviceusage.services.list` (https://docs.cloud.google.com/managed-spark/docs/concepts/personas-and-serverless-iam-roles#console-and-ide-permissions).
 - With a `3.0+` runtime and end user credentials (the 3.0+ default), dataplane system operations run as the Dataproc Resource Manager Node Service Agent.
 - For backward compatibility the legacy **Dataproc Editor** and **Dataproc Viewer** roles can be granted with `3.0+` runtimes instead of the Serverless Editor and Viewer roles, and **Dataproc Worker** can be granted instead of **Dataproc Serverless Node**.
 - A service account with the project **Editor** role contains the **Dataproc Worker** permissions. In some projects the batch or session service account may have been granted the project **Editor** role automatically; for least privilege replace it with the Worker role or, for runtime `3.0+`, the **Dataproc Serverless Node** role.
