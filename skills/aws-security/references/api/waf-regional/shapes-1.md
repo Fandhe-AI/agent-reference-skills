@@ -943,7 +943,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### WAFBadRequestException
 
 - Kind: structure (error, client)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1098,7 +1097,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### WAFTagOperationException
 
 - Kind: structure (error, client)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1107,7 +1105,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### WAFTagOperationInternalErrorException
 
 - Kind: structure (error, server)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|

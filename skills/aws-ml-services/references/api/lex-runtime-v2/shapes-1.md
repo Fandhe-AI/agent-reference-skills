@@ -32,7 +32,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### AccessDeniedException
 
 - Kind: structure (error, client, HTTP 403)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -85,7 +84,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### BadGatewayException
 
 - Kind: structure (error, server, HTTP 502)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -138,7 +136,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ConflictException
 
 - Kind: structure (error, client, HTTP 409)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -167,7 +164,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### DependencyFailedException
 
 - Kind: structure (error, client, HTTP 424)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -292,7 +288,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### InternalServerException
 
 - Kind: structure (error, server, HTTP 500)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -385,7 +380,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ResourceNotFoundException
 
 - Kind: structure (error, client, HTTP 404)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -558,7 +552,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ThrottlingException
 
 - Kind: structure (error, client, HTTP 429)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -577,7 +570,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ValidationException
 
 - Kind: structure (error, client, HTTP 400)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|

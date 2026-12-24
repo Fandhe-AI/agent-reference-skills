@@ -29,7 +29,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### AccessDeniedException
 
 - Kind: structure (error, client, HTTP 403)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -92,7 +91,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### CaseAttachmentAttributes
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -115,7 +113,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### CaseEditItem
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -227,7 +224,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### GetMembershipAccountDetailError
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -238,7 +234,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### GetMembershipAccountDetailItem
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -249,7 +244,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### ImpactedAwsRegion
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -258,7 +252,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### IncidentResponder
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -270,7 +263,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### InternalServerException
 
 - Kind: structure (error, server, HTTP 500)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -280,7 +272,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### InvalidTokenException
 
 - Kind: structure (error, client, HTTP 423)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -315,7 +306,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### ListCasesItem
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -333,7 +323,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### ListCommentsItem
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -347,7 +336,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### ListMembershipItem
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -410,7 +398,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### OptInFeature
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -446,7 +433,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### ResourceNotFoundException
 
 - Kind: structure (error, client, HTTP 404)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -455,7 +441,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### SecurityIncidentResponseNotActiveException
 
 - Kind: structure (error, client, HTTP 400)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -475,7 +460,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### ServiceQuotaExceededException
 
 - Kind: structure (error, client, HTTP 402)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -488,7 +472,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### ThreatActorIp
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -498,7 +481,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### ThrottlingException
 
 - Kind: structure (error, client, HTTP 429)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -530,7 +512,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### ValidationExceptionField
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -551,7 +532,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### Watcher
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|

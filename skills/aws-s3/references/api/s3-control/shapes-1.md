@@ -187,7 +187,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### BadRequestException
 
 - Kind: structure (error, client)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -492,7 +491,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### IdempotencyException
 
 - Kind: structure (error, client)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -529,7 +527,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### InternalServiceException
 
 - Kind: structure (error, server)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -538,7 +535,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### InvalidNextTokenException
 
 - Kind: structure (error, client)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -547,7 +543,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### InvalidRequestException
 
 - Kind: structure (error, client)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -768,7 +763,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### JobStatusException
 
 - Kind: structure (error, client)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1110,7 +1104,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### NotFoundException
 
 - Kind: structure (error, client)
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
