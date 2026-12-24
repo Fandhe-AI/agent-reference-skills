@@ -65,7 +65,11 @@ Message types referenced by the methods listed under `references/rest/securityce
 
 ### `Kubernetes`
 
-- Version: v1 (same fields in v1beta2, v1beta1)
+- Version: v1
+
+### `Kubernetes` (v1beta2)
+
+- Version: v1beta2 (same fields in v1beta1)
 
 ### `Label`
 
@@ -165,7 +169,7 @@ Message types referenced by the methods listed under `references/rest/securityce
 
 ### `MitreAttack`
 
-- Version: v1 (same fields in v1beta2, v1beta1)
+- Version: v1 (same fields in v1beta2, v1beta1; in v1beta2 and v1beta1, the `additionalTechniques` and `primaryTechniques` enums also have the value `CLOUD_STORAGE_OBJECT_DISCOVERY`, which v1 does not have)
 
 ### `MuteInfo`
 
@@ -287,6 +291,10 @@ Message types referenced by the methods listed under `references/rest/securityce
 
 - Version: v1 (same fields in v1beta1)
 - Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `RuntimeInfo`
+
+- Version: v1 (same fields in v1beta2, v1beta1)
 
 ### `Secret`
 
@@ -577,7 +585,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `errorCode` | integer (int32) | — |
 | `location` | string | — |
 | `name` | string | — |
-| `state` | string enum | — Values: `JOB_STATE_UNSPECIFIED`, `PENDING`, `RUNNING`, `SUCCEEDED`, `FAILED`. |
+| `state` | string enum | Output only. Values: `JOB_STATE_UNSPECIFIED`, `PENDING`, `RUNNING`, `SUCCEEDED`, `FAILED`. |
 
 ### `KernelRootkit` fields
 
@@ -599,6 +607,19 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `accessReviews` | `array<AccessReview>` | — |
 | `bindings` | `array<GoogleCloudSecuritycenterV1Binding>` | — |
+| `nodePools` | `array<NodePool>` | — |
+| `nodes` | `array<Node>` | — |
+| `objects` | `array<Object>` | — |
+| `pods` | `array<Pod>` | — |
+| `roles` | `array<Role>` | — |
+
+### `Kubernetes` (v1beta2) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `accessReviews` | `array<AccessReview>` | — |
+| `bindings` | `array<GoogleCloudSecuritycenterV1Binding>` | — |
+| `clusters` | `array<GoogleCloudSecuritycenterV1KubernetesCluster>` | — |
 | `nodePools` | `array<NodePool>` | — |
 | `nodes` | `array<Node>` | — |
 | `objects` | `array<Object>` | — |
@@ -706,8 +727,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `finding` | Finding | — |
-| `resource` | Resource | — |
+| `finding` | Finding (definition for this version: [`Finding` (v1)](./securitycenter-1.md#finding)) | — |
+| `resource` | Resource | Output only. |
 | `stateChange` | string enum | — Values: `UNUSED`, `CHANGED`, `UNCHANGED`, `ADDED`, `REMOVED`. |
 
 ### `ListMuteConfigsResponse` fields
@@ -833,7 +854,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `description` | string | — |
 | `name` | string | — |
 | `pubsubTopic` | string | — |
-| `serviceAccount` | string | — |
+| `serviceAccount` | string | Output only. |
 | `streamingConfig` | StreamingConfig | — |
 
 ### `Object` fields
@@ -974,7 +995,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `modules` | `map<string, Config>` | — |
 | `name` | string | — |
 | `serviceEnablementState` | string enum | — Values: `ENABLEMENT_STATE_UNSPECIFIED`, `INHERITED`, `ENABLED`, `DISABLED`. |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `Reference` fields
 
@@ -996,9 +1017,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `adcApplication` | AdcApplication | — |
-| `adcApplicationTemplate` | AdcApplicationTemplateRevision | — |
-| `adcSharedTemplate` | AdcSharedTemplateRevision | — |
+| `adcApplication` | AdcApplication (definition for this version: [`AdcApplication` (v1)](./securitycenter-1.md#adcapplication)) | — |
+| `adcApplicationTemplate` | AdcApplicationTemplateRevision (definition for this version: [`AdcApplicationTemplateRevision` (v1)](./securitycenter-1.md#adcapplicationtemplaterevision)) | — |
+| `adcSharedTemplate` | AdcSharedTemplateRevision (definition for this version: [`AdcSharedTemplateRevision` (v1)](./securitycenter-1.md#adcsharedtemplaterevision)) | — |
 | `application` | GoogleCloudSecuritycenterV1ResourceApplication | — |
 | `awsMetadata` | AwsMetadata | — |
 | `azureMetadata` | AzureMetadata | — |
@@ -1044,6 +1065,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string enum | — Values: `KIND_UNSPECIFIED`, `ROLE`, `CLUSTER_ROLE`. |
 | `name` | string | — |
 | `ns` | string | — |
+
+### `RuntimeInfo` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `evidence` | string enum | — Values: `RUNTIME_EVIDENCE_UNSPECIFIED`, `VULNERABLE_PACKAGE_NOT_LOADED`, `VULNERABLE_PACKAGE_LOADED`, `VULNERABLE_CLASS_OR_SCRIPT_LOADED`, `VULNERABLE_FUNCTION_EXECUTED`. |
+| `firstObservedTime` | string (google-datetime) | — |
+| `impact` | string enum | — Values: `RUNTIME_IMPACT_UNSPECIFIED`, `NO_IMPACT`, `POTENTIAL_IMPACT`, `ACTIVE_IMPACT`. |
+| `lastObservedTime` | string (google-datetime) | — |
 
 ### `Secret` fields
 
@@ -1112,8 +1142,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `cryptoKeyName` | string | — |
 | `logSinkProject` | string | — |
 | `name` | string | — |
-| `onboardingTime` | string (google-datetime) | — |
-| `orgServiceAccount` | string | — |
+| `onboardingTime` | string (google-datetime) | Output only. |
+| `orgServiceAccount` | string | Output only. |
 
 ### `SecurityHealthAnalyticsSettings` fields
 
@@ -1121,9 +1151,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `modules` | `map<string, Config>` | — |
 | `name` | string | — |
-| `serviceAccount` | string | — |
+| `serviceAccount` | string | Output only. |
 | `serviceEnablementState` | string enum | — Values: `ENABLEMENT_STATE_UNSPECIFIED`, `INHERITED`, `ENABLED`, `DISABLED`. |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `SecurityMarks` fields
 
@@ -1171,7 +1201,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `startTime` | string (google-datetime) | — Deprecated (`deprecated: true` in the Discovery document; see Notes). |
+| `startTime` | string (google-datetime) | — Deprecated in v1 only (`deprecated: true` in the v1 Discovery document; see Notes). |
 | `state` | string enum | — Values: `STATE_UNSPECIFIED`, `ACTIVE`, `INACTIVE`. |
 
 ### `SetIamPolicyRequest` fields
@@ -1213,7 +1243,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `error` | Status | — |
-| `finding` | Finding | — |
+| `finding` | Finding (definition for this version: [`Finding` (v1)](./securitycenter-1.md#finding)) | — |
 | `noViolation` | Empty | — |
 
 ### `Simulation` fields
@@ -1221,7 +1251,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `cloudProvider` | string enum | — Values: `CLOUD_PROVIDER_UNSPECIFIED`, `GOOGLE_CLOUD_PLATFORM`, `AMAZON_WEB_SERVICES`, `MICROSOFT_AZURE`. |
-| `createTime` | string (google-datetime) | — |
+| `createTime` | string (google-datetime) | Output only. |
 | `name` | string | — |
 | `resourceValueConfigsMetadata` | `array<ResourceValueConfigMetadata>` | — |
 
@@ -1347,9 +1377,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `modules` | `map<string, Config>` | — |
 | `name` | string | — |
-| `serviceAccount` | string | — |
+| `serviceAccount` | string | Output only. |
 | `serviceEnablementState` | string enum | — Values: `ENABLEMENT_STATE_UNSPECIFIED`, `INHERITED`, `ENABLED`, `DISABLED`. |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `Vulnerability` fields
 
@@ -1361,6 +1391,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `offendingPackage` | Package | — |
 | `providerRiskScore` | string (int64) | — |
 | `reachable` | boolean | — |
+| `runtimeInfo` | RuntimeInfo | — |
 | `securityBulletin` | SecurityBulletin | — |
 
 ### `VulnerabilityCountBySeverity` fields
@@ -1385,7 +1416,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `modules` | `map<string, Config>` | — |
 | `name` | string | — |
 | `serviceEnablementState` | string enum | — Values: `ENABLEMENT_STATE_UNSPECIFIED`, `INHERITED`, `ENABLED`, `DISABLED`. |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `YaraRuleSignature` fields
 
@@ -1395,10 +1426,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta2, v1beta1 of `securitycenter` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/securitycenter.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261023) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/securitycenter.v1.json, v1beta2 (revision 20261023) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/securitycenter.v1beta2.json, v1beta1 (revision 20261023) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/securitycenter.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta2, v1beta1 of `securitycenter` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/securitycenter.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261110) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/securitycenter.v1.json, v1beta2 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/securitycenter.v1beta2.json, v1beta1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/securitycenter.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
-- Deprecated: `SetFindingStateRequest.startTime` (v1, v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
+- Deprecated: `SetFindingStateRequest.startTime` (v1) (`deprecated: true` in the v1 Discovery document; the v1beta1 one does not mark it). The Discovery document states no replacement.
 - Source: https://securitycenter.googleapis.com/$discovery/rest?version=v1, https://securitycenter.googleapis.com/$discovery/rest?version=v1beta2, https://securitycenter.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related

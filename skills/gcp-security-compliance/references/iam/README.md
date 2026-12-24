@@ -9,8 +9,8 @@
 | Cloud Infrastructure Entitlement Management (CIEM) | 1 role | [ciem.md](./ciem.md) |
 | Cloud Controls Partner API | 10 roles, permission index: 14 rows | [cloudcontrolspartner.md](./cloudcontrolspartner.md) |
 | Cloud Notifications | permission index: 1 row | [cloudnotifications.md](./cloudnotifications.md) |
-| Cloud Security Compliance part 1 | 3 roles, permission index: 41 rows | [cloudsecuritycompliance-1.md](./cloudsecuritycompliance-1.md) |
-| Cloud Security Compliance part 2 | permission index: 10 rows | [cloudsecuritycompliance-2.md](./cloudsecuritycompliance-2.md) |
+| Cloud Security Compliance part 1 | 3 roles, permission index: 42 rows | [cloudsecuritycompliance-1.md](./cloudsecuritycompliance-1.md) |
+| Cloud Security Compliance part 2 | permission index: 9 rows | [cloudsecuritycompliance-2.md](./cloudsecuritycompliance-2.md) |
 | Web Security Scanner | 5 roles, permission index: 13 rows | [cloudsecurityscanner.md](./cloudsecurityscanner.md) |
 | Compliance Scanning | 1 role | [compliancescanning.md](./compliancescanning.md) |
 | Data Security Posture Management | 3 roles, permission index: 11 rows | [dspm.md](./dspm.md) |
