@@ -82,7 +82,8 @@ else
 - The picker uses the currently selected file type to filter which files it displays. `FileSavePicker` displays with `PickerViewMode.List`.
 - Make sure every file type listed in `FileTypeChoices` is supported by the app, because users can save as any of them.
 - The legacy `Windows.Storage.Pickers.FileSavePicker` returns a `StorageFile` and needs HWND initialization; see FileSavePicker and Microsoft.Windows.Storage.Pickers (Windows App SDK).
-- Source: https://learn.microsoft.com/en-us/windows/apps/develop/files/pickers-save-file (ms.date 2026-11-10, retrieved 2026-11-14)
+- For complete C# and C++ examples, the official page links to the Windows App SDK Storage Pickers sample: https://github.com/microsoft/WindowsAppSDK-Samples/tree/main/Samples/StoragePickers
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/files/pickers-save-file (ms.date 2026-12-18, retrieved 2026-12-23)
 
 ## Related
 
