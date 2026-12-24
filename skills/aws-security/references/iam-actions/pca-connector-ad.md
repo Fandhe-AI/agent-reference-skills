@@ -89,7 +89,7 @@ Use `pca-connector-ad:<Action>` in the `Action` element of an IAM policy. The ta
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_pca-connector-ad.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `pca-connector-ad:`.
+- No policy example: the service's own documentation has one (https://docs.aws.amazon.com/privateca/latest/userguide/connector-for-ad-getting-started-prerequisites.html, retrieved 2026-12-24), but it does not match the version of the Service Authorization Reference used on this page, so it is not copied here: it limits `ec2:DescribeTags` to VPC endpoint ARNs, but the Service Authorization Reference lists no resource type for that action.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related
