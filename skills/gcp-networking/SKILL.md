@@ -131,7 +131,7 @@ skills/gcp-networking/
 
 `references/rest/` `references/rest-schemas/` の API（10）: `apim`（API Management API。README の説明は既存インフラの shadow API の検出）/ `dns` / `ids` / `networkconnectivity` / `networkmanagement` / `networksecurity` / `networkservices` / `servicedirectory` / `trafficdirector`（Traffic Director API）/ `vpcaccess`（Serverless VPC Access API。README の説明は VPC access connector の管理）。
 
-`references/iam/` のサービス: `apim` / `dns` / `edgecontainer`（Distributed Cloud Edge Container）/ `edgenetwork`（Distributed Cloud Edge Network）/ `firewallinsights` / `ids` / `networkactions`（Service Extensions）/ `networkconnectivity` / `networkmanagement` / `networksecurity`（2 分割）/ `networkservices`（2 分割）/ `servicedirectory` / `vpcaccess` / `cloudnumberregistry` / `serviceextensions`。
+`references/iam/` のサービス: `apim` / `dns` / `edgecontainer`（Distributed Cloud Edge Container）/ `edgenetwork`（Distributed Cloud Edge Network）/ `firewallinsights` / `ids` / `networkactions`（Service Extensions）/ `networkconnectivity`（2 分割）/ `networkmanagement` / `networksecurity`（2 分割）/ `networkservices`（2 分割）/ `servicedirectory` / `vpcaccess` / `cloudnumberregistry` / `serviceextensions`。
 
 ## 探索手順
 
