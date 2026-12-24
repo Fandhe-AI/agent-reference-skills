@@ -112,6 +112,6 @@ skills/aws-bedrock/
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、`Snippet taken from` による転記、ページへの再構成、Markdown 表への変換（Smithy モデルの変換を含む）。`references/iam-actions/` のポリシー例は、プレースホルダーを囲む `{{` `}}` を除去（対象のページには Adapted 行を記載）。
+改変内容: 抜粋、`Snippet taken from` による転記、ページへの再構成、Markdown 表への変換（Smithy モデルの変換を含む）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
