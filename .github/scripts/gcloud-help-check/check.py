@@ -185,6 +185,7 @@ def check_page(f, t, old, ver, helpdir, exc, st, log):
     for cmd, body, note in bs:
         touched = not before or not before[cmd, body, note]; errs = []; allowed = []
         p = os.path.join(helpdir, *cmd.split())
+        if os.path.isdir(p) and not os.path.isfile(p): p = os.path.join(p, 'GROUP')  # コマンドのグループの help
         if not os.path.isfile(p): errs.append(('', f'gcloud {cmd}', f'gcloud {ver} に無いコマンド'))
         else:
             h = open(p, encoding='utf-8').read(); s = sections(body); part = s in (['NAME', 'SYNOPSIS'], ['NAME', 'SYNOPSIS', 'EXAMPLES'])

@@ -100,6 +100,9 @@ class Check(unittest.TestCase):
     def test_caution_between(self): self.expect(0, page(OK, ADAPTED + '\n\nCaution (not in the official docs): do not paste.'))
     def test_reserved_domain(self): self.expect(0, page(HELP.replace('@gmail.com', '@example.com'), ADAPTED))
     def test_beta_part(self): self.expect(0, page(extra=section('beta demo things list', BETA.split('\nDESCRIPTION')[0])))
+    def test_group(self):
+        b = BETA.replace('things list - list things', 'things - manage things').replace('things list [G', 'things COMMAND [G'); write(os.path.join(self.help, 'beta/demo/things/GROUP'), b)
+        self.expect(0, page(extra=section('beta demo things', b.split('\nDESCRIPTION')[0])))
     def test_policy_example_removed(self):
         b = POLICY.replace('    To set the policy, run:\n\n        $ gcloud demo things set-iam-policy my-thing policy.json\n\n', '')
         self.expect(0, page(extra=section('demo things set-iam-policy', b, 'Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole policy.')))
