@@ -32,7 +32,7 @@ firebase ext:migrate --project <project-id>
 
 ## Migrate step by step
 
-Keep the order in [the migration guide](../references/extensions/users-migrate.md): update, install the kit, export into it, deploy, verify, and only then uninstall.
+Follow [the migration guide](../references/extensions/users-migrate.md): update, install the kit, export into it, deploy, and verify. Export before you uninstall, and uninstall only after you verify the kit.
 
 Install the kit:
 

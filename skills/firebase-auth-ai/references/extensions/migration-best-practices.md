@@ -25,6 +25,13 @@ firebase functions:kits:install --package @firebase-function-kits/firestore-bigq
 The CLI prompts for a kit name, an instance name, and the parameters, then lists what the first deploy will create, enable, and grant:
 
 ```text
+i  functions: At the first deploy, the following functions will be created in your project:
+- kit-firestore-bigquery-export-fsexportbigquery
+- kit-firestore-bigquery-export-initBigQuerySync
+- kit-firestore-bigquery-export-setupBigQuerySync
+i  functions: At the first deploy, the following Task Queues will be created in your project:
+- kit-firestore-bigquery-export-initBigQuerySync
+- kit-firestore-bigquery-export-setupBigQuerySync
 i  functions: At the first deploy, the following APIs will be enabled in your project:
 - bigquery.googleapis.com
 - cloudtasks.googleapis.com

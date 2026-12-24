@@ -54,9 +54,11 @@ firebase ext:migrate --ext-instance firestore-bigquery-export-abcd --package @fi
 
 **Warning:** with `--force`, `ext:migrate` deletes the extension immediately after deploying the replacement, without any verification. This can cause brief downtime even when the migration succeeds, because Eventarc can take a few minutes to provision. Verify the kit (step 4 below) **before** you accept the uninstall prompt.
 
+**Warning:** with `--force`, `ext:migrate` also continues when transferring the Secret Manager secrets to Functions management fails, and then uninstalls the extension. The CLI warns that secrets still labelled `firebase-extensions-managed` at uninstall risk permanent data loss. Run it without `--force` when the extension uses secrets.
+
 ### Option B: the kit commands
 
-Write down the extension instance ID and the replacement package name (both from `ext:list`). Keep this order.
+Write down the extension instance ID and the replacement package name (both from `ext:list`). You can reorder commands or do extra work between the steps, but export the configuration before you uninstall, and uninstall only after you verify the kit.
 
 #### 1. Upgrade the extension instance to the latest version
 
@@ -205,6 +207,7 @@ Which roles are needed depends on what the CLI must create and configure. An acc
 - Sample CLI output is reduced to the lines the text refers to. The truncated last log line of the official sample is omitted, and `document_name` varies with your configuration.
 - The official prose names `firebase functions:logs`; the command in firebase-tools 16.0.1 is `functions:log`.
 - `ext:uninstall --immediate` in firebase-tools 16.0.1 warns that uninstalling permanently destroys secrets still labelled `firebase-extensions-managed`; exporting the configuration keeps them.
+- The `--force` behavior on a failed secret transfer is not in the official page; it comes from `lib/extensions/migrate.js` and `lib/commands/ext-migrate.js` in firebase-tools 16.0.1.
 - `--immediate` uninstalls an extension however it was installed.
 
 ## Related

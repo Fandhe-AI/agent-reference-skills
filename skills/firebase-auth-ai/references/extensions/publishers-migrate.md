@@ -73,9 +73,13 @@ export const syncV2 = onDocumentWritten(
 );
 ```
 
-2nd gen functions must be co-located with their trigger resources, and the location users selected is preserved, so it can break. If event functions relied on the user-supplied location, add a param for the trigger location and map it to the function region (users are prompted on first deploy):
+2nd gen functions must be co-located with their trigger resources, and the location users selected is preserved, so it can break. If event functions relied on the user-supplied location, add a param for the trigger location and map it to the function region (users are prompted on first deploy).
+
+Adapted (not in the official docs): the `firebase-functions/params` import is added.
 
 ```ts
+import { defineString, select } from "firebase-functions/params";
+
 defineString("DATABASE_REGION", {
   label: "Firestore Instance Location",
   description:

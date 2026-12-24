@@ -123,7 +123,7 @@ resources:
 - Firebase fills in auto-populated values but **does not provision the products**. Users must enable them (for example set up Cloud Firestore) before installing; say so in `PREINSTALL.md`.
 - A project can have several database instances and buckets, so consider asking users which one to use instead of assuming the default.
 - `secret` values are stored in [Cloud Secret Manager](https://cloud.google.com/secret-manager/), a paid service that might charge your users; document its use in `PREINSTALL.md`.
-- Define a `validationRegex` for `string` parameters. At entry (install, reconfigure, update) the service **does not check** that a database or bucket is set up or that a database path exists; the console or CLI reports an error at deployment. Tell users the requirements in `PREINSTALL.md`.
+- Define a `validationRegex` for `string` parameters. At entry (install, reconfigure, update) the service **does not check** that a database or bucket is set up or that a database path exists. At deployment, the console or CLI displays an error if the database or bucket is not set up; the official page does not say this for a missing database path. Tell users the requirements in `PREINSTALL.md`.
 - If you define a location parameter for your functions, give it `immutable`.
 - System parameter names are prefixed with `firebaseextensions.v1beta.function/`, and they are not environment variables in your code.
 - System parameters are defined automatically for every instance and users can set them at installation; declare values only for special resource needs.
