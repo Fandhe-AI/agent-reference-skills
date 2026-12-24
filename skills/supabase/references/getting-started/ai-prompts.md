@@ -21,7 +21,7 @@ Supabase は AI コーディングツール（Cursor, Claude Code, Codex, GitHub
 
 ## Supabase MCP サーバー
 
-公式ドキュメントは、ホスト型のリモートサーバー `https://mcp.supabase.com/mcp` のみを案内している。Supabase CLI でローカル開発している場合は `http://localhost:54321/mcp` を使う（実験的な `[experimental] stack` 設定を有効にしている場合はポートが割り当て制になるため、`supabase status` の出力の MCP URL を読む）。
+公式ドキュメントは、ホスト型のリモートサーバー `https://mcp.supabase.com/mcp` のみを案内している。Supabase CLI でローカル開発している場合は `http://localhost:54321/mcp` を使う（実験的な `[experimental.stack] enabled` 設定を有効にしている場合はポートが割り当て制になるため、`supabase status` の出力の MCP URL を読む）。
 
 ### 設定
 
@@ -87,6 +87,7 @@ Storage 以外は既定で有効。
 - 公式 URL は `/docs/guides/getting-started/ai-prompts` から `/docs/guides/ai-tools/ai-prompts` に移動した（旧 URL はリダイレクトされる）。MCP・plugins・Agent Skills・BYO MCP の詳細は新しい ai-tools カテゴリに置かれている
 - 旧版のこのページにあった stdio 構成（`npx -y @supabase/mcp-server` + `SUPABASE_ACCESS_TOKEN` 環境変数、`--read-only` / `--project-ref` 引数）は、現行の公式ドキュメントには記載がないため削除した。現行はホスト型 URL とクエリパラメータのみ
 - 旧版の汎用プロンプトテンプレート例は公式の AI Prompts ページには含まれないため削除した
+- ローカル stack の有効化設定は、公式の MCP ページでは `[experimental] stack` 表記。CLI 3.8.0 の config schema はこの boolean 形式を deprecated とするため、本ページは table 形式の `[experimental.stack] enabled` で記載
 
 ## Related
 

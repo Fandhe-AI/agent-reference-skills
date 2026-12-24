@@ -52,6 +52,7 @@ select * from pg_available_extensions order by name;
 
 ## 注意点
 
+- 2026-12-22 以降に新しく `create extension http` を実行すると、`http` extension は必ず `extensions` スキーマに入る。影響を受けるのは、logical backup を新しいプロジェクトへ restore し、かつ `public.http_get` のようにスキーマを固定して参照している場合。restore 先では `extensions.http_get` に直すか、search path に任せる。`public` に導入済みの既存プロジェクトでは、参照を書き換えない。Source: https://supabase.com/changelog/http-extension-install-extensions-schema.md 、 https://supabase.com/docs/guides/database/extensions/http.md （取得日 2026-12-24）
 - Extension は `extensions` スキーマにインストールすることを推奨
 - 一部の Extension はスーパーユーザー権限が必要（Supabase が事前インストール）
 - Extension のバージョンは PostgreSQL のバージョンに依存する

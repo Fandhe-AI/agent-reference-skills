@@ -14,15 +14,6 @@
 4. コンピュートサイズを選択
 5. **Create Replica** をクリック
 
-### CLI から
-
-```bash
-supabase projects create-replica \
-  --project-ref <project-ref> \
-  --region <region-code> \
-  --size <compute-size>
-```
-
 ## リージョン選択
 
 リードレプリカはプライマリとは異なるリージョンに配置可能。ユーザーに近いリージョンに配置することでレイテンシを削減できる。
@@ -34,54 +25,15 @@ supabase projects create-replica \
 - sa-east-1
 - その他（リージョン一覧を参照）
 
-## supabase-js での利用
+## API からの利用
 
-### 基本設定
+リードレプリカへの振り分けは接続先のエンドポイントで決まる。
 
-```typescript
-import { createClient } from '@supabase/supabase-js'
-
-const supabase = createClient(
-  'https://<project-ref>.supabase.co',
-  '<anon-key>'
-)
-```
-
-### リードレプリカの指定
-
-supabase-js v2.39.0 以降で `db` オプションにより利用可能。
-
-```typescript
-const supabase = createClient(
-  'https://<project-ref>.supabase.co',
-  '<anon-key>',
-  {
-    db: {
-      // リードレプリカの接続文字列を指定
-      // Transaction モード（Supavisor pooler）のURLを使用
-      replicaUrl: 'https://<replica-host>.supabase.co'
-    }
-  }
-)
-```
-
-### 読み取り/書き込みの自動ルーティング
-
-- `select` クエリ → リードレプリカにルーティング
-- `insert`, `update`, `delete`, `upsert` → プライマリにルーティング
-- RPC（関数呼び出し）→ デフォルトはプライマリ、`get: true` オプションでレプリカへ
-
-```typescript
-// 読み取り → レプリカに自動ルーティング
-const { data } = await supabase
-  .from('posts')
-  .select('*')
-
-// 書き込み → プライマリに自動ルーティング
-const { data } = await supabase
-  .from('posts')
-  .insert({ title: 'New Post' })
-```
+- API load balancer: Primary と Read Replica へリクエストを分散する。エンドポイントはダッシュボードの API Settings で確認する
+- Data API の `GET` は利用者に最も近いデータベースへ geo-routing される。`GET` 以外は Primary へ送られる。Auth のリクエストは常に Primary が処理する
+- 読み取り専用の Postgres 関数を REST API からレプリカで呼ぶには `rpc` の `get: true` を使う
+- custom domain を使うとリクエストは load balancer を通らない。ダッシュボードの専用エンドポイントを使う
+- すべてのレプリカを削除すると load balancer のエンドポイントも削除されるため、削除前にリクエスト先を Primary に戻す
 
 ## ストリーミングレプリケーション
 
@@ -111,6 +63,7 @@ FROM pg_stat_replication;
 - 各レプリカに独立したコンピュートサイズを設定可能
 - リードレプリカには独自の接続プーラーが割り当てられる
 - リードレプリカの追加・削除はダウンタイムなしで可能
+- Source: https://supabase.com/docs/guides/database/replication/read-replicas.md （取得日 2026-12-24。旧 URL `guides/platform/read-replicas` から移転）
 
 ## 関連
 
