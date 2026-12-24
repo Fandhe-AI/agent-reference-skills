@@ -133,6 +133,41 @@ Use the `x-ces-session-context` extension field within the parameter definition.
 
 Not in the official docs: do not store an end user's credential (such as the token for the **Bearer token** option in Notes) in an agent variable. The source's variable page (variable.md in cx-agent-studio-overview-build) says of dynamic variables: "when they are updated, their new values are appended as `state update` events to the conversation history." The official docs do not say that a variable holding a token is excluded from this. If an API needs per-user credentials, use the **OAuth** option in Notes instead; the official docs do not say whether that option authenticates each end user separately, so stop and check this with the API owner before you rely on it.
 
+### Dynamic server URLs
+
+Agent variables (`$context.variables.VARIABLE_NAME`) and built-in session context variables such as `$context.project_id` can replace segments of `servers.url` and `paths` at runtime. **Do not populate URL variables from end-user input or model-generated values**: CX Agent Studio substitutes them into the request URL and attaches the tool's authentication credentials without checking the host against an allowlist. Set them only from trusted configuration or a validated allowlist (SSRF and credential leakage). The official example, which resolves to `https://staging.api.example.com/v1/pets` when `api_host` is `staging.api.example.com` and `api_version` is `v1`:
+
+```yaml
+openapi: 3.0.0
+info:
+  title: Pets API
+  version: 1.0.0
+servers:
+  - url: 'https://$context.variables.api_host/$context.variables.api_version'
+paths:
+  /pets:
+    get:
+      summary: List all pets
+      operationId: listPets
+      responses:
+        '200':
+          description: OK
+```
+
+- Store full hostnames and path segments in variables: dots and hyphens are parsed as part of the variable name, so don't append a suffix after a reference (`$context.variables.env.example.com`); follow it with `/` or `:`.
+- Initialize every referenced variable before the tool runs; an unset custom variable stays as the literal token in the URL.
+- OpenAPI tools support only one `url` under `servers`.
+
+### Custom CA certificates
+
+HTTPS endpoints are verified against Google's default trust store. For certificates from other CAs (often needed for internal servers behind Service Directory), upload them in **Custom TLS certificate authorities** or set `tlsConfig.caCerts`; uploaded certificates override the default trust store for that tool, and several can be uploaded for rotation. The server certificate needs a SAN matching the API hostname. Each CA certificate must be binary DER (`.der` or `.cer`, 1 MB or smaller); the console checks only the extension, so a renamed PEM file saves but fails at TLS handshake. Convert PEM to DER (`CERT_NAME` is the file name without extension):
+
+```bash
+openssl x509 -in CERT_NAME.pem \
+    -outform der \
+    -out CERT_NAME.der
+```
+
 ### Secret Manager authentication steps
 
 1. Create your secret if you don't have one already.
