@@ -44,7 +44,7 @@ gcloud network-security authz-policies import swp-deny-by-default \
 
 | Traffic | Policy to use |
 |---------|---------------|
-| Agentic AI traffic (Secure Web Proxy deployed as an Agent Gateway) | Authorization policies with extension bindings, configured on the `agentGateway` resource. Policies directly attached to the underlying `Gateway` resource are ignored |
+| Agentic AI traffic (Secure Web Proxy deployed as an Agent Gateway) | Authorization policies with extension bindings, configured on the `agentGateway` resource. Traffic policies attached directly to the underlying `Gateway` resource are ignored |
 | Standard web traffic, granular frontend mTLS, identity checks or custom authorization extensions | Authorization policy on the `Gateway` resource (recommended) |
 | Standard web traffic filtered by service accounts, secure tags or URL lists | Gateway security policy on the `Gateway` resource |
 | Throttling / cost control | Service rate limiting policy (optional, on top of either primary policy) |
@@ -101,6 +101,8 @@ Transport and infrastructure policies (`ServerTlsPolicy`, and `TlsInspectionPoli
 - A dedicated Secure Web Proxy gateway connected to an Agent Gateway is recommended for AI agent traffic, rather than reusing a proxy configured for non-agentic workloads.
 - Multiple authorization policies on one gateway are evaluated in this order: `CUSTOM`, `DENY`, `ALLOW`, then `DENY_BY_DEFAULT` (https://docs.cloud.google.com/load-balancing/docs/auth-policy/auth-policy-overview, retrieved 2026-12-24; policy profiles add a `CONTENT_AUTHZ` stage). If `ALLOW` policies exist and none matches, the request is already denied.
 - Token management policies (Preview) set token budgets for outbound LLM traffic on Agent Gateway; service rate limiting counts requests, not tokens.
+- The setup page for authorization policies directly on a Secure Web Proxy `Gateway` (setup-authz-policies) is marked Preview as a whole.
+- The authorization policy overview says `DENY_BY_DEFAULT` is supported for Secure Web Proxy but "isn't supported for Agent Gateway" (https://docs.cloud.google.com/load-balancing/docs/auth-policy/auth-policy-overview, retrieved 2026-12-24).
 - `DENY_BY_DEFAULT` is in Preview (Secure Web Proxy release notes, 2026-11-25, https://docs.cloud.google.com/secure-web-proxy/docs/release-notes, retrieved 2026-12-24).
 - To analyze request attributes such as HTTP methods or headers, enable TLS inspection; when active, authorization policies give finer control than standard gateway rules for decrypted traffic.
 - Quotas and system limits for policies are in [quotas.md](./quotas.md).

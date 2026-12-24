@@ -56,8 +56,8 @@ gcloud network-security url-lists list --location=global
 - Allocation quotas: These don't reset over time; they are released when you release the resource. Per project per region.
 - Allocation quotas: View instance quotas on the Network Services API quotas page and policy quotas on the Network Security API quotas page in the Google Cloud console.
 - Header size: upstream `Set-Cookie` response headers aren't subject to the cookie limit. The source recommends keeping the total request header size, including cookies, under 60 KiB where possible.
-- Quotas generally apply per Google Cloud project, and are shared across all applications and IP addresses within a project. When consumption exceeds a quota the system blocks access to the resource and the task fails in most cases.
-- Request changes through the Google Cloud console; the Cloud Quotas system also supports quota adjuster automation.
+- In most cases, when you try to use more of a resource than its quota or system limit allows, the system blocks access and the task fails.
+- Most quotas can be adjusted through the Google Cloud console; system limits are fixed.
 - Source: https://docs.cloud.google.com/secure-web-proxy/docs/quotas (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/network-security/url-lists/list (gcloud 593.0.0 help).
 

@@ -42,7 +42,7 @@ gcloud edge-cloud container machines list --location=us-central1
 | Management and audit logging traffic is encrypted and travels over the internet; proxied internet connections are not supported. |
 | A zone belongs to one Google Cloud project, but individual clusters in the zone can be attached to different projects. |
 | Storage is exposed through Rakuten Symcloud Storage; local storage is encrypted with LUKS and supports CMEK with Cloud KMS. LUKS and SED passphrases are rotated automatically on a regular schedule. |
-| Symcloud Storage (called Robin CNS in the console, gcloud CLI and API) is integrated from release 1.14: the required license is obtained and installed automatically. It needs a 3-machine zone, wipes all unused local persistent volumes on each node when enabled, and can't be disabled afterwards. |
+| Symcloud Storage (called Robin CNS in the console, gcloud CLI and API) can be configured on select Distributed Cloud connected configurations. It is integrated from release 1.14 (upgrade the target cluster to 1.14 or later first): the required license is obtained and installed automatically. It needs a 3-machine zone, wipes all unused local persistent volumes on each node when enabled, and can't be disabled afterwards. |
 | GPU workloads run on NVIDIA L4 GPUs on select hardware configurations; the requirement must be specified when ordering. |
 
 ### Features introduced in release 1.14.0

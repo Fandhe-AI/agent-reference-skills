@@ -35,7 +35,7 @@ routingMode: EXPLICIT_ROUTING_MODE
 | Centralized inspection | One inspection point for outbound web requests from cloud workloads and connected offices |
 | Observability | Logging in Cloud Logging; integration with Cloud Trace and OpenTelemetry; Cloud Audit Logs record administrative actions and access requests |
 | Autoscaling | Envoy proxy pool size and capacity adjusted automatically per region |
-| Service rate limiting | Request-count and client-identity based limits on outbound traffic (for example mTLS principals or source IP addresses); see [policies-and-rules-overview.md](./policies-and-rules-overview.md) |
+| Service rate limiting (Preview) | Request-count and client-identity based limits on outbound traffic (for example mTLS principals or source IP addresses); see [policies-and-rules-overview.md](./policies-and-rules-overview.md) |
 | End-to-end encryption | Client-proxy tunnels can use TLS; HTTP and HTTPS `CONNECT` supported for client-initiated end-to-end TLS |
 
 ### Organization policy custom constraints
@@ -48,13 +48,13 @@ Organization Policy Service custom constraints can restrict these resources: `ne
 |--------|---------|
 | Authorization policy | Recommended when deploying as an Agent Gateway, or for non-agentic traffic that requires frontend mTLS or custom authorization extensions |
 | Gateway security policy and rules | Standard non-agentic outbound web traffic; allow or deny by source identity (service account or secure tag), destination hostname and port |
-| Service rate limiting policy | Optional; attachable to a gateway that uses either primary policy |
+| Service rate limiting policy (Preview) | Optional; attachable to a gateway that uses either primary policy |
 
 ### Deployment modes
 
 | Mode | Description |
 |------|-------------|
-| Explicit proxy routing mode | Clients are explicitly configured to point at the proxy; the proxy establishes new TCP connections for the client |
+| Explicit proxy routing mode | Clients are explicitly configured to send HTTP(S) traffic to the proxy |
 | Private Service Connect service attachment mode | Centralizes web proxy deployments across a multi-VPC architecture |
 | Next hop mode | Network routing sends outbound traffic to the proxy automatically; no per-client configuration (see [deploy-next-hop.md](./deploy-next-hop.md)) |
 
@@ -77,7 +77,9 @@ Organization Policy Service custom constraints can restrict these resources: `ne
 - The source page has no code block. Snippet taken from https://docs.cloud.google.com/secure-web-proxy/docs/quickstart.
 - Source: https://docs.cloud.google.com/secure-web-proxy/docs/custom-constraints (resource list; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/secure-web-proxy/docs/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/secure-web-proxy/docs/quickstart (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- The deployment modes come from the quickstart, deploy-service-attachment and deploy-next-hop pages; the current overview page has no such list.
+- Source: https://docs.cloud.google.com/secure-web-proxy/docs/deploy-service-attachment and https://docs.cloud.google.com/secure-web-proxy/docs/deploy-next-hop (deployment modes; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/secure-web-proxy/docs/quickstart (deployment modes rechecked 2026-12-24; retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
 - This is Google Cloud Secure Web Proxy (an outbound forward proxy), not a load balancer; load balancing is in the `gcp-load-balancing` skill, and Service Extensions / Media CDN plugins are there as well.
 
 ## Related

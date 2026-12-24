@@ -64,7 +64,7 @@ monitoring-points download-recreate-install-script \
 | Not preserved | VPC, subnet, proxy and CA certificate settings; re-enter them when you deploy the recreated bundle |
 | First step | Delete the original offline VM, container or instance. Deleting the Monitoring Point in AppNeta instead loses all historical data. |
 | Not available | The AWS quick-create option; Monitoring Points created through Google Cloud Marketplace can be recreated only with Terraform configuration files |
-| Role | Cloud Network Insights Editor (`roles/networkmanagement.CloudNetworkInsightsEditor`) |
+| Role | Cloud Network Insights Editor (`roles/networkmanagement.CloudNetworkInsightsEditor`) on the project that has Cloud Network Insights enabled. To deploy Compute Engine Monitoring Points with Terraform, also Compute Admin (`roles/compute.admin`) on the project you deploy to. |
 
 ### Path types
 
@@ -90,7 +90,7 @@ monitoring-points download-recreate-install-script \
 - Launch stage: the source page does not state a launch stage, deprecation or retirement date for Cloud Network Insights, so none is given here; check the source page before relying on it for new deployments.
 - The gcloud command for recreating downloads AWS CloudFormation and Bicep bundles for AWS and Azure, not Terraform; for Terraform, or Private Service Connect for Google Cloud, use "Download locally" or "Run a command on the host" in the Google Cloud console.
 - Terraform for AWS and Azure was added on 2026-12-10 and recreating offline Monitoring Points on 2026-12-18 (Network Intelligence Center release notes, https://docs.cloud.google.com/network-intelligence-center/docs/release-notes, retrieved 2026-12-24).
-- Recreating deletes the original VM, container or instance first; check the Monitoring Point ID before you delete anything.
+- Before you recreate a Monitoring Point, you delete the original offline VM, container or instance yourself; check the Monitoring Point ID before you delete anything.
 - Generic Cloud Monitoring / Logging belongs to the `gcp-observability` skill.
 - Snippets taken from https://docs.cloud.google.com/sdk/gcloud/reference/network-management/network-monitoring-providers/list and https://docs.cloud.google.com/sdk/gcloud/reference/network-management/network-monitoring-providers/monitoring-points/list (gcloud 593.0.0 help); the overview page has no code. The recreate command is taken from https://docs.cloud.google.com/network-intelligence-center/docs/cloud-network-insights/recreate-monitoring-points (retrieved 2026-12-24; code samples Apache 2.0).
 - Source: https://docs.cloud.google.com/network-intelligence-center/docs/cloud-network-insights/deploy-aws-monitoring-points and https://docs.cloud.google.com/network-intelligence-center/docs/cloud-network-insights/deploy-azure-monitoring-points (deployment types; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)

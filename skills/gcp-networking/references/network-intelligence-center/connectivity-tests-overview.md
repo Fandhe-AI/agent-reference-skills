@@ -66,9 +66,21 @@ gcloud network-management connectivity-tests rerun my-test
 | Internal IP address in a non-Google Cloud network through Cloud Interconnect | Yes | Yes (up to the VLAN attachment) |
 | Internal IP address in a non-Google Cloud network through Cloud VPN or Router appliance | Yes | No |
 
-### Networking features not covered by both analyses
+### Networking features by analysis type
 
-Connectivity Tests supports IPv4 and IPv6 when applicable. Features not listed here are analyzed by both configuration analysis and live data plane analysis on the source's "Supported networking configurations" page.
+Connectivity Tests supports IPv4 and IPv6 when applicable. The source's "Supported networking configurations" page lists these features as analyzed by both configuration analysis and live data plane analysis:
+
+- Compute Engine: single and multiple network interfaces; internal and external IP addresses, including alias IP ranges, privately used public IPv4 addresses and bring your own IP addresses.
+- VPC: VPC networks (including Shared VPC), VPC Network Peering, subnet, static, dynamic and policy-based routes.
+- Serverless endpoints: Serverless VPC Access.
+- Cloud NGFW: global and regional network firewall policies, hierarchical and regional system firewall policies, VPC firewall rules, and all rule components except FQDN objects.
+- Cloud NAT: NAT44 (Public NAT and Private NAT) and NAT rules.
+- Cloud Load Balancing: internal passthrough Network Load Balancers; instance groups, target pools and target instances as backends.
+- Private Service Connect: endpoints for published services (live data plane analysis only when the target producer is an internal passthrough Network Load Balancer), connection propagation through NCC, and interfaces.
+- NCC: VPC spokes, NCC subnet routes, hybrid spokes and NCC dynamic routes.
+- Cloud Interconnect, up to the VLAN attachment.
+
+The following features are covered by only one of the analyses, or only partly by the second:
 
 | Feature | Configuration analysis | Live data plane analysis |
 |---|---|---|
@@ -81,7 +93,7 @@ Connectivity Tests supports IPv4 and IPv6 when applicable. Features not listed h
 | Application Load Balancers, Proxy Network Load Balancers, external passthrough Network Load Balancers, backend buckets | Yes | No |
 | Network endpoint groups: zonal, internet (IP address-based), serverless, hybrid connectivity, Private Service Connect, port mapping | Yes | Only zonal and port mapping NEGs |
 | NCC Gateway spokes (up to NCC Gateway, not through the spoke) | Yes | No |
-| HA VPN and Classic VPN; Router appliance instances | Yes | No |
+| HA VPN and Classic VPN (up to the VPN gateway, unless the peer VPN gateway is in Google Cloud); Router appliance instances | Yes | No |
 
 ### Unsupported
 
@@ -103,7 +115,8 @@ Connectivity Tests supports IPv4 and IPv6 when applicable. Features not listed h
 
 ## Notes
 
-- Cloud Run worker pools: as a source, the selected revision needs running instances (instance count of at least 1 and a non-zero share of the instance split); as a destination, the worker pool must use Direct VPC and have running instances, and each run picks a random IP address allocated to it. Worker pool endpoints were added on 2026-12-15 (Network Intelligence Center release notes, https://docs.cloud.google.com/network-intelligence-center/docs/release-notes, retrieved 2026-12-24).
+- As test sources, Cloud Run revisions that use Direct VPC egress have IP addresses only while they have running instances; if no address is allocated, the test aborts.
+- Cloud Run worker pools: as a source, a detailed configuration analysis needs a revision with running instances (instance count of at least 1 and a non-zero share of the instance split); as a destination, the worker pool must use Direct VPC and have running instances, and each run picks a random IP address allocated to it. Worker pool endpoints were added on 2026-12-15 (Network Intelligence Center release notes, https://docs.cloud.google.com/network-intelligence-center/docs/release-notes, retrieved 2026-12-24).
 - Datastream private connection: test it to a Cloud SQL instance with `--source-datastream-private-connection` and `--destination-cloud-sql-instance`.
 - Cloud SQL external server replicas are supported when they are defined by IP addresses.
 - Live data plane analysis sends multiple TCP or UDP probe packets from source to destination. For internet IP addresses it tests up to the network edge location. Results also show median and 95th percentile one-way latency.
@@ -113,10 +126,10 @@ Connectivity Tests supports IPv4 and IPv6 when applicable. Features not listed h
 - For Google-managed services (Cloud SQL, GKE) only an overall reachability result is returned for the Google-owned VPC network.
 - Live data plane analysis is a one-time diagnostic, not continuous monitoring; use Performance Dashboard (see performance-dashboard-overview.md). Load balancer backends and ECMP paths are chosen randomly per probe.
 - Serverless source IPs are nondeterministic; a random address from the available pool is used per run.
-- GKE: to evaluate GKE network policies and IP masquerading, use Pods as test endpoints.
-- VPC Service Controls can protect Connectivity Tests (service perimeters); VPC Service Controls is in the `gcp-security` skill.
+- GKE: Pods can be source and destination endpoints; IP masquerading and non-FQDN network policies are analyzed by configuration analysis only.
+- VPC Service Controls can protect Connectivity Tests (`networkmanagement.googleapis.com`) with service perimeters (https://docs.cloud.google.com/vpc-service-controls/docs/supported-products, retrieved 2026-12-24); VPC Service Controls is in the `gcp-security` skill.
 - The create example is taken from https://docs.cloud.google.com/network-intelligence-center/docs/connectivity-tests/how-to/running-connectivity-tests (retrieved 2026-12-24; code samples Apache 2.0).
-- Other snippets taken from https://docs.cloud.google.com/sdk/gcloud/reference/network-management/connectivity-tests/describe and https://docs.cloud.google.com/sdk/gcloud/reference/network-management/connectivity-tests/rerun (gcloud 593.0.0 help). The source page has no code. The full `gcloud compute ...` resource flags are in the `gcp-compute` skill.
+- Other snippets taken from https://docs.cloud.google.com/sdk/gcloud/reference/network-management/connectivity-tests/describe and https://docs.cloud.google.com/sdk/gcloud/reference/network-management/connectivity-tests/rerun (gcloud 593.0.0 help); the overview page has no code. The full `gcloud compute ...` resource flags are in the `gcp-compute` skill.
 - Source: https://docs.cloud.google.com/network-intelligence-center/docs/connectivity-tests/concepts/supported-networking-configurations (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/network-intelligence-center/docs/connectivity-tests/concepts/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
