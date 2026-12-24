@@ -154,7 +154,7 @@ skills/gcp-bigquery/
 ## 鮮度・ライセンス・既知の制約
 
 - 取得日: 2026-11-19（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin。2026-12-24 に取得したのは、ガイド 19 ページ（新規 6: AI index・FPE の概念・条件付き割り当て・stream-to-table join・cross-cloud connections・パイプラインの property graph、内容を更新した 13。更新分は追記した箇所だけが対象で、根拠は各ページの 2026-12-24 の Source 行）、`references/bq-cli/` の 3 ページ、`bigqueryml-sql` の 6 ページと `googlesql-functions` の 3 ページ）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分。gcloud 593.0.0 / 596.0.1 の help、Discovery document、roles-permissions ページ。各ページ Notes に記載。例: `rest/bigquery/bigquery.md` は Discovery document `bigquery` v2 の revision 20261107）
-- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版と内容に差分が無かったページは元の版の表記のままにしているため、gcloud 593.0.0 と 596.0.1 の表記が混在する
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版（版の無いものは再取得した内容）と差分が無かったページは元の表記のままにしているため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。`googlesql-syntax` `googlesql-functions` `bigqueryml-sql` `graph-gql` `information-schema` `legacy-sql` `bq-cli` `dataform-cli` の 8 グループは公式の Markdown twin から機械的に変換した。他の 22 カテゴリは公式ガイド由来の手書き
 - 機械変換した SQL・CLI リファレンスの変換規則（各ページの Notes より）: 見出しは公式ページより 1 段下げる、インデントされたコードブロックは fenced にする、各コードブロックの本文は rendered page から取る（twin は結果表の罫線のダッシュを短縮するため）、本文はそれ以外は原文のまま。罫線のダッシュは rendered page に一致するブロックがある箇所のみ復元できており、一致するブロックが無い箇所は twin の短縮のまま。一部のページには `:` で始まる定義リスト記法が残っている

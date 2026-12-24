@@ -137,7 +137,7 @@ skills/gcp-integration/
 ## 鮮度・ライセンス・既知の制約
 
 - 取得日: 2026-12-24（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-23（機械生成分。各ページ Notes に記載）
-- 機械生成ページの版: 各ページの版表記（Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版と内容に差分が無かったページは元の版の表記のままにしているため、`references/iam/` の取得日は 2026-11-14 と 2026-12-23 が混在する（Discovery 由来のページは google-api-python-client v2.204.1）
+- 機械生成ページの版: 各ページの版表記（Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版（版の無いものは再取得した内容）と差分が無かったページは元の表記のままにしているため、`references/iam/` の取得日は 2026-11-14 と 2026-12-23 が混在する（Discovery 由来のページは google-api-python-client v2.204.1）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成（Discovery document / IAM roles-permissions reference）。他の 3 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に理由を残す（例: `application-integration-concepts/configure-javascript-task.md`）

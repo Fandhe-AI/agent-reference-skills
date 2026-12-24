@@ -135,7 +135,7 @@ skills/gcp-devops/
 ## 鮮度・ライセンス・既知の制約
 
 - 取得日: 2026-11-19 / 2026-12-24（ガイド。2026-12-24 に取得し直したページは、各ページの Source 行に記載。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-11-30 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1。Container Registry と Cloud Source Repositories の告知を加えた `iam/containerregistry.md`・`iam/source.md` の Notes は 2026-11-19 の取得に基づく
-- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版と内容に差分が無かったページは元の版の表記のままにしているため、gcloud 593.0.0 と 596.0.1 の表記が混在する
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版（版の無いものは再取得した内容）と差分が無かったページは元の表記のままにしているため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM roles-permissions reference / `google-api-python-client` 同梱の Discovery document）。他の 22 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）。`workload-manager` は alpha / beta のみ、`software-delivery-trust` は alpha のみ、`app-optimize` は beta のみ
