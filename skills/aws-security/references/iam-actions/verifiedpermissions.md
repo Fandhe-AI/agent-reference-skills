@@ -8,6 +8,23 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `verifiedpermissions:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `verifiedpermissions` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/security-iam-getting-started-policies.html (lines 50-61 of its Markdown twin https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/security-iam-getting-started-policies.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+"Version":"2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "verifiedpermissions:CreatePolicy"
+            ],
+            "Resource": "*"
+        }
+    ]
+ }
+```
+
 ## Options / Props
 
 ### Actions
@@ -64,7 +81,7 @@ Use `verifiedpermissions:<Action>` in the `Action` element of an IAM policy. The
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_verifiedpermissions.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (2 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `verifiedpermissions:`.
+- Source: https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/security-iam-getting-started-policies.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/security-iam-getting-started-policies.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - API operations without an entry: the "API operations defined by" section of the reference has 0 entries for this prefix (the rows of "API operations and the actions they authorize"). For 31 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
