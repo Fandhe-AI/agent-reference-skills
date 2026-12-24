@@ -57,7 +57,7 @@ app.post('/sessionLogin', (req, res) => {
 
 For sensitive applications, require a recent sign-in:
 
-Adapted (not in the official docs): the `catch` handler is added.
+Adapted (not in the official docs): setting the cookie, the success response, and the `catch` handler are added.
 
 ```javascript
 getAuth()
@@ -66,7 +66,13 @@ getAuth()
     // Only process if the user just signed in in the last 5 minutes.
     if (new Date().getTime() / 1000 - decodedIdToken.auth_time < 5 * 60) {
       // Create session cookie and set it.
-      return getAuth().createSessionCookie(idToken, { expiresIn });
+      return getAuth()
+        .createSessionCookie(idToken, { expiresIn })
+        .then((sessionCookie) => {
+          const options = { maxAge: expiresIn, httpOnly: true, secure: true };
+          res.cookie('session', sessionCookie, options);
+          res.end(JSON.stringify({ status: 'success' }));
+        });
     }
     // A user that was not recently signed in is trying to set a session cookie.
     // To guard against ID token theft, require re-authentication.
@@ -169,7 +175,7 @@ To verify with a third-party JWT library:
 ## Notes
 
 - Source: https://firebase.google.com/docs/auth/admin/manage-cookies (retrieved 2026-12-23)
-- Adapted: the official login example does not check the request body, so a missing `idToken` or `csrfToken` makes `toString()` throw and the server returns a 500 error; the check here returns 400. The official recent sign-in example has no `catch`, so a rejected token leaves the request without a response. For the app setup and parsers, see the [session cookie sample](../../samples/session-cookie-login.md).
+- Adapted: the official login example does not check the request body, so a missing `idToken` or `csrfToken` makes `toString()` throw and the server returns a 500 error; the check here returns 400. The official recent sign-in example neither sets the cookie nor responds on success, and has no `catch`, so a rejected token also leaves the request without a response. For the app setup and parsers, see the [session cookie sample](../../samples/session-cookie-login.md).
 - Protect the login endpoint against CSRF and keep the cookie `httpOnly` and `secure`.
 - Session cookies cannot be used with other Firebase services; enforce permissions server side after verifying them.
 - Verification needs a project ID: a service account credential, the app option, or the `GCLOUD_PROJECT` environment variable.
