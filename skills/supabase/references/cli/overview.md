@@ -83,7 +83,7 @@ export SUPABASE_ACCESS_TOKEN=<access_token>
 | `--dns-resolver <resolver>` | | DNS リゾルバを指定（`native`, `https`） |
 | `--help` | `-h` | ヘルプを表示 |
 
-グローバルフラグではないが、`db` / `migration` / `gen types` / `test db` などリモートを対象にできるコマンドは `--remote[=<ref|branch|url>]` を受け付ける（省略時はローカル。値は `=` で付ける。URL はデータベース系のみ）。
+`--remote[=<ref|branch|url>]` はグローバルフラグではない。`db` / `migration` / `gen types` / `test db` など、ローカルとリモートの両方を対象にできるコマンドで使う（省略時はローカル。値は `=` で付ける。URL はデータベース系のみ）。`functions deploy` や `secrets set` などリモート専用のコマンドも受け付け、省略時はリンク済みプロジェクトが対象になる。Source: https://supabase.com/docs/guides/local-development/local-and-hosted-projects.md （取得日 2026-12-24）
 
 ### `--debug` の使い方
 

@@ -78,7 +78,7 @@ supabase db push --dry-run --remote
 
 ### GitHub Actions
 
-この例は、main への push のたびに、未適用の migration を承認なしで本番へ適用する。承認を挟む場合は、job に `environment:` を指定し、GitHub の environment の保護ルールで承認者を必須にする。
+この例は、main への push のたびに、未適用の migration を承認なしで本番へ適用する。承認を挟む場合は、先に GitHub の environment を作って Required reviewers を設定し、その名前を job の `environment:` に指定する（未作成の名前を書くと、保護ルールの無い environment が自動で作られ、承認なしで進む）。GitHub Free / Pro / Team では、Required reviewers は public リポジトリでしか使えない。
 
 Adapted (not in the official docs): `actions/checkout` and `supabase/setup-cli` are pinned to commit SHAs and the project ref variable is quoted.
 
@@ -160,6 +160,7 @@ psql "postgresql://postgres:<password>@db.<ref>.supabase.co:5432/postgres" \
 
 - CLI v3 の対象指定: ローカルが既定、リモートは `--remote`。CI のような非対話の実行で確認を通すには `--yes`
 - Source: https://supabase.com/docs/guides/deployment/database-migrations.md 、 https://supabase.com/docs/guides/deployment/managing-environments.md 、 https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）
+- Source（environment の承認）: https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments （取得日 2026-12-24）
 - Adapted workflow: `actions/checkout` is moved from the official `@v4` to the v6.0.2 commit SHA and `supabase/setup-cli` from `@v1` to the v3.2.0 commit SHA, and the project ref variable is quoted.
 
 ## 関連
