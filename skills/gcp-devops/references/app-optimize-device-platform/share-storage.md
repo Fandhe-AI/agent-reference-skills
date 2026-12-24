@@ -22,6 +22,8 @@ gcloud storage buckets add-iam-policy-binding gs://OUTPUT_BUCKET_NAME \
 
 ### Grant the service agent read access on a bucket in another project
 
+Adapted (not in the official docs): the literal `<var>` tags that the source shows around the placeholders are removed.
+
 ```bash
 gcloud storage buckets add-iam-policy-binding gs://BUCKET_NAME \
     --member="serviceAccount:service-PROJECT_NUMBER@gcp-sa-devicerun.iam.gserviceaccount.com" \
@@ -50,7 +52,7 @@ gcloud storage buckets add-iam-policy-binding gs://BUCKET_NAME \
 ## Notes
 
 - Starting January 18, 2027, the caller needs these permissions directly; grant them before that date to avoid `403` (`PERMISSION_DENIED`) errors (2026-11-19 release note).
-- Grant the roles on the specific buckets, not project-wide. Sharing is needed for the service agent when the bucket is in a different project or has bucket-level access restrictions; the source recommends against placing output files in buckets outside the project where DDP was triggered.
+- Prefer bucket-level grants, as in the commands above, over project-wide ones. Sharing is needed for the service agent when the bucket is in a different project or has bucket-level access restrictions; the source recommends against placing output files in buckets outside the project where DDP was triggered.
 - Validation: if the caller or the service agent cannot access the specified buckets, the session fails to start.
 - Related docs named by the source: service agent types, the list of all service agents, and Cloud Storage roles and permissions (IAM documentation).
 - Release notes: https://docs.cloud.google.com/developer-device-platform/release-notes (retrieved 2026-12-24)

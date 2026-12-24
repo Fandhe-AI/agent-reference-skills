@@ -20,7 +20,7 @@ Model a SaaS offering by creating one unit kind for each component you want to m
 gcloud beta app-lifecycle-manager unit-kinds create flags-unit-kind \
   --project=PROJECT_ID \
   --location=global \
-  --saas=flags-quickstart-saas-offering
+  --saas=flags-cli-quickstart-saas-offering
 ```
 
 ## Options / Props

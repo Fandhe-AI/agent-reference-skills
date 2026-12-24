@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/build/docs/securing-builds/store-manage-bu
 
 # Store and manage build logs
 
-Store Cloud Build logs in user-created Cloud Logging or Cloud Storage buckets, or in a region-specific user-owned Cloud Storage bucket, to control retention and analysis. If build log storage is left undefined, Cloud Build stores logs in a Google Cloud-owned bucket with fewer analysis options. Storing logs in your own buckets incurs Cloud Storage and Cloud Logging costs (see the pricing pages).
+Store Cloud Build logs in user-created Cloud Logging or Cloud Storage buckets, or in a region-specific user-owned Cloud Storage bucket, to control retention and analysis. If build log storage is left undefined, Cloud Build creates and uses a user-owned regional bucket; it uses a Google Cloud-owned bucket, which has fewer analysis options, only if creating that bucket fails. Storing logs in your own buckets incurs Cloud Storage and Cloud Logging costs (see the pricing pages).
 
 ## Signature / Usage
 

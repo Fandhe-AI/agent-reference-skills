@@ -206,7 +206,7 @@ gcloud alpha device-run operations cancel OPERATION_ID
 
 ## Notes
 
-- Status: Preview. The 2026-12-15 release note announces `gcloud beta device-run sessions submit xctest`, a maximum test timeout of three hours and the devices above. gcloud 593.0.0 had `submit xctest` only under `gcloud alpha device-run`; update the CLI if the `beta` command is not found. The source still uses `gcloud alpha` for `operations cancel`.
+- Status: Preview. The 2026-12-15 release note announces `gcloud beta device-run sessions submit xctest`, a maximum test timeout of three hours, the iPhone 18 Pro device (`iphone18pro-27-2`) and Xcode 27.2 (`xcode-27-2`). gcloud 593.0.0 had `submit xctest` only under `gcloud alpha device-run`; update the CLI if the `beta` command is not found. The source still uses `gcloud alpha` for `operations cancel`.
 - Test filtering uses `OnlyTestIdentifiers` and `SkipTestIdentifiers` in `.xctestrun` (or `--xctestrun-file`). Discovery does not find superclass-inherited test methods, and only XCTest `test*` methods are supported (not Swift Testing `@Test`).
 - Do not overwrite a shared `gs://` input right after submitting a session that references it; Device Run stages `gs://` inputs asynchronously.
 - Sharding can cost more. Each `--device` entry creates a job that runs the shards on that device pool.
