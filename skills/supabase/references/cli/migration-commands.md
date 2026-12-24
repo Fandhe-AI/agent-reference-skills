@@ -111,7 +111,7 @@ supabase migration down --last 3
 
 ### 注意事項
 
-- **DB の全データが失われる**。ユーザースキーマをすべて drop し、`--last` で戻した先の version まで migration と seed を適用し直す。down 用の SQL は使わない
+- **DB の全データが失われる**。ユーザースキーマをすべて drop し、`auth` のテーブル（ユーザーなど）も空にしてから、`--last` で戻した先の version まで migration と seed を適用し直す。down 用の SQL は使わない
 - `--last` は適用済みの migration 数より小さくする。全件を戻すときは `supabase db reset` を使う
 - ローカル対象では確認が出ない。`--remote` では確認が出る（非対話では `--yes`）。リモートで実行する前に対象とバックアップを確かめる
 - Source: https://github.com/supabase/cli/blob/v3.8.0/apps/cli/src/commands/migration/down/down.handler.ts 、 https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）

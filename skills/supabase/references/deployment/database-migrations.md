@@ -120,7 +120,7 @@ jobs:
 
 ### 手動ロールバック
 
-Supabase CLI には自動ロールバック機能がないため、逆マイグレーションを作成する。
+`supabase migration down` は DB を作り直して全データを失うため、本番では使わず、逆マイグレーションを作成する。
 
 ```bash
 supabase migration new rollback_posts_table

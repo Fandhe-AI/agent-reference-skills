@@ -47,7 +47,6 @@ Edge Functions にはメモリ、実行時間、関数サイズ、関数数な�
 |---|---|---|
 | 呼び出し回数 | 500,000 回/月 | 2,000,000 回/月（含む） |
 | 超過分（呼び出し） | - | $2 / 100 万回 |
-| 実行時間 | - | 含まれる |
 
 ## コード例
 
@@ -80,7 +79,7 @@ Deno.serve(async (req: Request) => {
 
 ```typescript
 Deno.serve(async (req: Request) => {
-  // ストリーミングレスポンスでペイロード制限を回避
+  // ストリーミングレスポンスでメモリ使用量を抑える
   const stream = new ReadableStream({
     async start(controller) {
       for (let i = 0; i < 1000; i++) {
@@ -145,7 +144,7 @@ Deno.serve(async (req: Request) => {
 - シークレット名に `SUPABASE_` プレフィックスは使用不可（システム予約）
 - ポート 25 および 587 へのアウトバウンド接続はブロックされる
 - カスタムドメインなしで HTML を返すと自動的にプレーンテキストに変換される
-- Source: https://supabase.com/docs/guides/functions/limits.md （取得日 2026-12-24）。料金表は今回再確認していない
+- Source: https://supabase.com/docs/guides/functions/limits.md 、 https://supabase.com/docs/guides/functions/pricing.md （取得日 2026-12-24）
 
 ## 関連
 

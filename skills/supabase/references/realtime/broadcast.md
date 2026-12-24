@@ -34,7 +34,7 @@ Broadcast は、同じチャネルに参加しているクライアント間で�
 ### パブリック / プライベートチャネル
 
 - **パブリック（`private: false`）**: 認証なしで subscribe 可能
-- **プライベート（`private: true`）**: 認証済みクライアントのみ subscribe 可能。RLS ポリシーで制御
+- **プライベート（`private: true`）**: RLS ポリシーが許可したクライアントのみ subscribe 可能（ログインの有無ではなくポリシーで決まる）
 
 ## コード例
 
@@ -219,7 +219,7 @@ with check (
 参加側は `replay` を指定する。
 
 ```typescript
-const channel = supabase.channel('private-room', {
+const channel = supabase.channel('room:1', {
   config: {
     private: true,  // プライベートチャネル
     broadcast: {
@@ -246,7 +246,7 @@ channel.subscribe()
 - Realtime は配信後に保存する。`persistence_invalid_ttl` 以外のエラー後に再送すると購読者は二重に受け取る
 - REST API での Broadcast はサーバーサイドからの通知やバッチ送信に適している
 - payload サイズの上限はプラン別（Free 256 KB、Pro / Team 3,000 KB）。[制限](./limits.md) を参照
-- プライベートチャネルを利用する場合は、ダッシュボードの Realtime 設定で「Allow public access」を無効化する必要がある
+- public チャネルへの参加を禁じて private チャネルだけに限定する場合は、ダッシュボードの Realtime 設定で「Allow public access」を無効化する（private チャネルの利用自体には、RLS policy と `private: true` があればよい）
 - Source: https://supabase.com/docs/guides/realtime/broadcast.md 、 https://supabase.com/changelog/realtime-replay-ga.md （2026-12-11 GA、取得日 2026-12-24）。self-hosted は Realtime v2.180.0 以降
 
 ## 関連

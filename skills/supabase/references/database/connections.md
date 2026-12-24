@@ -57,7 +57,7 @@ postgresql://postgres:[PASSWORD]@db.[PROJECT_REF].supabase.co:5432/postgres
 - サーバーレス環境（Vercel, Cloudflare）では必ず Supavisor を使う
 - Transaction モードでは Prepared Statement、LISTEN/NOTIFY、SET は使えない
 - `max_connections` には、プーラー経由の接続と直接接続のほか、Data API（PostgREST）・Auth・Realtime がそれぞれ持つ接続プールも数える。Storage は自前のプールを持たず、専用の DB ロールで共有プーラーに接続する。プールサイズはロールごとに適用されるため、合計が `max_connections` を超えないようにする。Source: https://supabase.com/docs/guides/database/connection-management （取得日 2026-12-24）
-- `connection_limit` はプランによって異なる（Free: 60、Pro: 200〜）
+- `max_connections` の既定は、プランではなく compute サイズで決まる（Nano / Micro 60、Small 90、Medium 120、Large 160）。プーラーに接続できるクライアント数の上限（Nano / Micro 200）とは別。Source: https://supabase.com/docs/guides/platform/compute-and-disk （取得日 2026-12-24）
 - IPv4 アドレスは Pro プラン以上で利用可能
 - SSL はデフォルトで有効
 

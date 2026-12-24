@@ -54,9 +54,9 @@ const { data: { session } } = await supabase.auth.signInWithPassword({
   password: 'password',
 })
 
-// 認証済み状態でチャネルに subscribe
+// 認証済み状態で private チャネルに subscribe（private: true が無いと policy の対象外になる）
 const channel = supabase
-  .channel('private-room')
+  .channel('private-room', { config: { private: true } })
   .on('broadcast', { event: 'message' }, (payload) => {
     console.log('Received:', payload)
   })
@@ -71,10 +71,12 @@ const channel = supabase
 supabase.realtime.setAuth('new-jwt-token')
 ```
 
+次の 3 つは別々の方針の例で、必要なものだけを使う。permissive policy は OR で合成されるため、トピックを問わず許可する policy を一緒に作ると、トピックを絞る policy が効かなくなる。
+
 ```sql
 -- === Broadcast / Presence の認可ポリシー ===
 
--- 認証済みユーザーのみ Broadcast を使用可能にする
+-- 例 1: トピックを問わず、認証済みユーザーのみ Broadcast を使用可能にする
 CREATE POLICY "Authenticated users can use broadcast"
 ON realtime.messages
 FOR ALL
@@ -86,7 +88,7 @@ WITH CHECK (
   extension = 'broadcast'
 );
 
--- 特定のトピック（チャネル）に対するアクセス制御
+-- 例 2: 特定のトピック（チャネル）に対するアクセス制御
 CREATE POLICY "Users can only access their own channels"
 ON realtime.messages
 FOR ALL
@@ -104,16 +106,17 @@ WITH CHECK (
   )
 );
 
--- 特定のロールに基づくアクセス制御
+-- 例 3: app_metadata に保存したロールに基づくアクセス制御
+-- （JWT の最上位の role claim は Postgres のロールで、通常は authenticated）
 CREATE POLICY "Admins can access all channels"
 ON realtime.messages
 FOR ALL
 TO authenticated
 USING (
-  auth.jwt() ->> 'role' = 'admin'
+  auth.jwt() -> 'app_metadata' ->> 'role' = 'admin'
 )
 WITH CHECK (
-  auth.jwt() ->> 'role' = 'admin'
+  auth.jwt() -> 'app_metadata' ->> 'role' = 'admin'
 );
 
 -- === Broadcast の保存（Replay）の認可 ===
