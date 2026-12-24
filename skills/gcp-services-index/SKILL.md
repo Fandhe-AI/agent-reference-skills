@@ -26,7 +26,7 @@ Google Cloud (GCP) 全プロダクトの索引スキル。プロダクト名か�
 
 - 取得時点: 2026-11-14（プロダクト一覧とロール数は 2026-12-23）
 - gcloud: 593.0.0
-- プロダクト一覧: IAM roles-permissions の 357 サービス
+- プロダクト一覧: IAM roles-permissions の 364 サービス
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 
 ## 他スキルとの使い分け
@@ -44,11 +44,12 @@ Google Cloud (GCP) 全プロダクトの索引スキル。プロダクト名か�
 次は対象外。Firebase は本スキルでは扱わない。
 
 - Firebase
-- Maps Platform
+- Maps Platform（Roads Management Insights・Navigation Connect を含む）
+- Google Health API（Fitbit Web API の後継。Cloud Healthcare API とは別）・Google Flow
 - Workspace API
 - Looker / Data Studio
 - Google SecOps / Chronicle
-- 業界別 API（Healthcare / Life Sciences / Financial Services）
+- 業界別 API（Healthcare / Life Sciences / Financial Services / Universal Ledger）
 - Marketplace
 - 認定試験・Cloud Skills Boost
 

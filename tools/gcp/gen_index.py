@@ -36,6 +36,8 @@ for svc, skill in P.items():
     title = m.group(1) if m else svc
     if svc == 'generativelanguage':  # gcp-* が持つのは IAM ページだけ。API 本体は google-gemini-api スキル
         title = 'Gemini API (IAM roles only; for the API itself use the google-gemini-api skill)'
+    if svc == 'jobfunctions':  # 製品のページではなく、見出しの文が他のページと違う
+        title = 'Predefined roles for job functions'
     roles = set(re.findall(r'#### [^|]*?\(`(roles/[A-Za-z0-9_.\-/]+)`\)', t))
     prefixes = sorted({r.split('/')[1].split('.')[0] for r in roles})
     nroles = len(roles)
@@ -75,6 +77,14 @@ OUT_REASON = {
  'endpointsportal': 'deprecated on March 21, 2022 and shut down on March 21, 2023 (the `endpointsportal` row of `../lifecycle/shutdown-and-deprecated.md`); the IAM page has only the Endpoints Portal Service Agent role. Cloud Endpoints itself (OpenAPI / gRPC with ESP / ESPv2) is in `gcp-api-management`',
  'rapidmigrationassessment': 'reached end of sale on July 30, 2024 and was shut down on June 30, 2025 (the `rapidmigrationassessment` row of `../lifecycle/shutdown-and-deprecated.md`); Migration Center, which continues, is in `gcp-hybrid-migration`',
  'marketplacesolutions': 'the gcloud group is `mps`; there are no docs (`https://docs.cloud.google.com/marketplace-solutions/docs`, `ibm-power/docs` and `power-systems/docs` return 404, checked 2026-11-30); gcloud 593.0.0 has only `gcloud alpha mps`, whose subgroups are hidden, and all IAM roles are Beta',
+ # 2026-12-24 に加えた IAM のサービスページ（所在は同日に確認）
+ 'roads': 'the docs are on the Google Maps Platform side (https://developers.google.com/maps/documentation/roads-management-insights/overview , checked 2026-12-24), and Google Maps Platform is outside the scope of the gcp-* skills',
+ 'navigationconnect': 'the docs are on the Google Maps Platform side (https://developers.google.com/maps/documentation/navigation/connect/overview , checked 2026-12-24), and Google Maps Platform is outside the scope of the gcp-* skills',
+ 'health': 'the Google Health API is the next generation of the Fitbit Web API, and its docs are on Google for Developers (https://developers.google.com/health , checked 2026-12-24), not in the Google Cloud docs; it is not the Cloud Healthcare API (`healthcare`)',
+ 'flow': 'there are no Google Cloud docs (`https://docs.cloud.google.com/flow/docs` returns 404, checked 2026-12-24); the role descriptions on the IAM page refer to "Flow generated media"',
+ 'universalledger': 'an industry-specific API for financial institutions (under "Industry solutions" in the Google Cloud docs, https://docs.cloud.google.com/universal-ledger , checked 2026-12-24), and industry-specific APIs are outside the scope of the gcp-* skills',
+ 'automotivecustomdata': 'there are no docs (`https://docs.cloud.google.com/automotive-custom-data/docs` returns 404, checked 2026-12-24), and the IAM page has only the Automotive Custom Data Service Agent role',
+ 'jobfunctions': 'not a product: the page lists predefined roles for job functions (`roles/iam.dataScientist`, `roles/iam.securityAuditor`, and so on), and no gcp-* skill includes the page; which role suits which job is described in https://docs.cloud.google.com/iam/docs/job-functions/roles-for-job-functions (checked 2026-12-24)',
 }
 # IAM のサービスページを持たない対象外の項目（gcloud グループ・docs のまとまり）。out-of-scope.md の Notes に出す（apimig の選定、2026-11-30）
 EXTRA_OUT = [

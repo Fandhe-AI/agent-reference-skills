@@ -51,6 +51,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Assured Workloads | `gcp-security-compliance` | `assuredworkloads` |
 | Audit Manager | `gcp-security-compliance` | `auditmanager` |
 | AutoML | `gcp-agent-platform` | `automl` |
+| Automotive Custom Data | 対象外 | `automotivecustomdata` |
 | Backup and Disaster Recovery | `gcp-storage` | `backupdr` |
 | Backup for GKE | `gcp-gke` | `gkebackup` |
 | Bare Metal Solution | `gcp-compute` | `baremetalsolution` |
@@ -223,6 +224,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Firestore | `gcp-databases-nosql` | `firestore` |
 | Firewall Insights | `gcp-networking` | `firewallinsights` |
 | FleetEngine | 対象外 | `fleetengine` |
+| Flow | 対象外 | `flow` |
 | Fraud Defense (reCAPTCHA Enterprise) (formerly reCAPTCHA Enterprise) | `gcp-sdp-fraud-defense` | `recaptchaenterprise` |
 | Game Servers | 対象外 | `gameservices` |
 | GDC Hardware Management API | `gcp-hybrid-migration` | `gdchardwaremanagement` |
@@ -259,6 +261,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Google Distributed Cloud | `gcp-gke` | `gkeonprem` |
 | Google Earth | 対象外 | `earth` |
 | Google Earth Engine | 対象外 | `earthengine` |
+| Google Health | 対象外 | `health` |
 | Google Kubernetes Engine | `gcp-gke` | `container` |
 | Google SecOps for SAP | `gcp-sap-apps` | — |
 | Google Security Operations | 対象外 | `chronicle` |
@@ -305,6 +308,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Multi-Cluster Ingress | `gcp-gke` | `multiclusteringress` |
 | Multi-Cluster Metering | `gcp-gke` | `multiclustermetering` |
 | Multi-Cluster Service Discovery | `gcp-gke` | `multiclusterservicediscovery` |
+| Navigation Connect | 対象外 | `navigationconnect` |
 | Nest Console | 対象外 | `nestconsole` |
 | NetApp Cloud Volumes Service | `gcp-storage` | `netappcloudvolumes` |
 | Network Connectivity Center | `gcp-networking` | `networkconnectivity` |
@@ -327,6 +331,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Policy Controller | `gcp-gke` | `anthospolicycontroller` |
 | Policy Remediator Manager | `gcp-foundation` | `policyremediatormanager` |
 | Policy Simulator | `gcp-foundation` | `policysimulator` |
+| Predefined roles for job functions | 対象外 | `jobfunctions` |
 | Privileged Access Manager | `gcp-security` | `privilegedaccessmanager` |
 | Progressive Rollout | `gcp-devops` | `progressiverollout` |
 | Proximity Beacon | 対象外 | `proximitybeacon` |
@@ -344,6 +349,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Resource Settings | `gcp-foundation` | `resourcesettings` |
 | RISC Configuration Service | `gcp-security-compliance` | `riscconfigurationservice` |
 | RISE with SAP on Google Cloud | `gcp-sap` | — |
+| Roads Management Insights | 対象外 | `roads` |
 | Route Optimization | 対象外 | `routeoptimization` |
 | SaaS Config API | `gcp-devops` | `saasconfig` |
 | SaaS Service Management | `gcp-devops` | `saasservicemgmt` |
@@ -390,6 +396,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Transfer Appliance | `gcp-storage` | `transferappliance` |
 | Translation | `gcp-ai-apis` | `cloudtranslate` |
 | Translation Hub | `gcp-ai-apis` | `translationhub` |
+| Universal Ledger | 対象外 | `universalledger` |
 | Vector Search | `gcp-agent-platform` | `vectorsearch` |
 | Vertex AI (now Agent Platform (Gemini Enterprise Agent Platform)) | `gcp-agent-platform` | `aiplatform` |
 | Vertex AI Agent Engine (formerly LangChain on Vertex AI) | `gcp-agent-platform` | `aiplatform` |
@@ -413,7 +420,7 @@ grep -i "<product>" references/lookup/product-to-skill.md
 
 ## Notes
 
-- 357 IAM service ids as of 2026-12-23.
+- 364 IAM service ids as of 2026-12-23.
 - `—` in the IAM service id column marks design-guide entries (Architecture Center, Well-Architected Framework, enterprise foundations blueprint) and SAP solution guides that have no IAM service.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved 2026-12-23)
 

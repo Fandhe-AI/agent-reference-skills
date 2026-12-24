@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 |---|---|---|
-| out-of-scope | Out-of-scope products (70) | [out-of-scope.md](./out-of-scope.md) |
+| out-of-scope | Out-of-scope products (77) | [out-of-scope.md](./out-of-scope.md) |
 | gcp-agent-platform | Products owned by this skill (17) | [gcp-agent-platform.md](./gcp-agent-platform.md) |
 | gcp-agent-platform-ml | Products owned by this skill (2) | [gcp-agent-platform-ml.md](./gcp-agent-platform-ml.md) |
 | gcp-agent-search | Products owned by this skill (1) | [gcp-agent-search.md](./gcp-agent-search.md) |
