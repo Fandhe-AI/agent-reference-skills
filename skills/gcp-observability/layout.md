@@ -11,7 +11,7 @@ skills/gcp-observability/
   coverage.md                     # 収録範囲・対象外（SKILL.md から分離）
   freshness.md                    # 取得日・版・ライセンス・非推奨・既知の制約（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14 / 2026-12-01
+    gcloud/                       # 機械生成: gcloud 593.0.0 / 596.0.1、取得 2026-11-14 / 2026-12-01 / 2026-12-23
       README.md
       app-topology/               # domains・locations・resources-graph
         README.md
@@ -37,12 +37,12 @@ skills/gcp-observability/
     iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
       README.md
       <service>.md                # clouddebugger / cloudprofiler / cloudtrace / errorreporting / logging / monitoring-1 / monitoring-2 / observability / servicehealth / telemetry / apptopology / firebasetelemetry / firebasetelemetryadmin / telemetrymanagement
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # clouderrorreporting / cloudprofiler / cloudtrace / logging / monitoring / observability
         <api>.md
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # rest/ と同じ 6 API

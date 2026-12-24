@@ -34,10 +34,10 @@ skills/gcp-observability/
   coverage.md                     # 収録範囲・対象外（SKILL.md から分離）
   freshness.md                    # 取得日・版・ライセンス・非推奨・既知の制約（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14 / 2026-12-01
+    gcloud/                       # 機械生成: gcloud 593.0.0 / 596.0.1、取得 2026-11-14 / 2026-12-01 / 2026-12-23
     iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
     observability-overview/
     logging-concepts/
     logging-routing-sinks/
