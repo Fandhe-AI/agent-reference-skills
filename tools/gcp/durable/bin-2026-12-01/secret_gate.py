@@ -5,22 +5,22 @@ Known key formats (GitHub, Google, AWS, Slack, PEM, JWT, sk-, credentials in a U
 the key name and even if the value looks like a placeholder. A self-test with samples built at run time comes first in every
 run: if a format is not detected, or a harmless line is, exit 2. --selftest runs only the self-test."""
 import random, re, string, sys
-FMT = {k: re.compile(v) for k, v in {
-    'github': r'\bgh[pousr]_[A-Za-z0-9]{36,}|\bgithub_pat_[A-Za-z0-9_]{60,}',
+FMT = {
+    'github': r'\bgh[pousr]_[A-Za-z0-9]{36,}|\bgithub_pat_[A-Za-z0-9_]{60,}|(?<![A-Za-z0-9])ghs_[0-9]+_eyJ[0-9A-Za-z_-]{10,}',
     'google-api': r'\bAIza[0-9A-Za-z_-]{35}',
-    'google-oauth': r'\bya29\.[0-9A-Za-z_-]{20,}',
+    'google-oauth': r'\bya29\.[0-9A-Za-z_.-]{20,}',
     'google-secret': r'\bGOCSPX-[0-9A-Za-z_-]{20,}',
     'aws': r'\b(?:AKIA|ASIA)[0-9A-Z]{16}\b',
     'slack': r'\bxox[abprs]-[0-9A-Za-z-]{20,}',
     'pem': r'-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----',
-    'jwt': r'\beyJ[0-9A-Za-z_-]{10,}\.eyJ[0-9A-Za-z_-]{10,}\.[0-9A-Za-z_-]{10,}',
-    'sk': r'\bsk-(?:[a-z]+-)*[A-Za-z0-9_]{32,}',
-    'url-cred': r'\b[a-z][a-z0-9+.-]*://[^\s/:@<>"\'`]+:[^\s/@<>"\'`]{6,}@[A-Za-z0-9]',
-}.items()}
+    'jwt': r'(?<![A-Za-z0-9])eyJ[0-9A-Za-z_-]{10,}\.eyJ[0-9A-Za-z_-]{10,}\.[0-9A-Za-z_-]{10,}',
+    'sk': r'\bsk-(?:[a-z]+-)*[A-Za-z0-9_]{32,}|\bsk-(?:proj|svcacct|admin|or-v1|ant-[a-z]+[0-9]{2})-[A-Za-z0-9_-]{32,}',
+    'url-cred': r'\b[a-z][a-z0-9+.-]{0,30}://[^\s/:@<>"\'`]*:[^\s/@<>"\'`]{6,}@[A-Za-z0-9$\[{]',
+}
 
 
 def formats(line):
-    return [k for k, r in FMT.items() if r.search(line)]
+    return [k for k, r in FMT.items() if re.search(r, line)]
 
 
 def selftest():
@@ -32,7 +32,11 @@ def selftest():
                ('google-oauth', 'ya' + '29.' + an(40)), ('google-secret', 'GOC' + 'SPX-' + an(28)), ('aws', 'AK' + 'IA' + an(16, up)),
                ('aws', 'AS' + 'IA' + an(16, up)), ('slack', 'xo' + 'xb-' + an(30)), ('pem', '-----BEGIN RSA ' + 'PRIVATE KEY-----'),
                ('pem', '-----BEGIN ' + 'PRIVATE KEY-----'), ('jwt', '.'.join(['ey' + 'J' + an(20), 'ey' + 'J' + an(20), an(20)])),
-               ('sk', 'sk' + '-' + an(40)), ('sk', 'sk' + '-proj-' + an(40)), ('url-cred', 'postgres://u:' + an(10) + '@h.example')]
+               ('sk', 'sk' + '-' + an(40)), ('sk', 'sk' + '-proj-' + an(40)), ('url-cred', 'postgres://u:' + an(10) + '@h.example'),
+               ('github', '_gh' + 's_' + an(6, string.digits) + '_ey' + 'J' + an(12) + '-_' + an(9)), ('google-oauth', 'ya' + '29.' + '.'.join(an(8) for _ in range(4))),
+               ('jwt', '_' + '.'.join(['ey' + 'J' + an(20), 'ey' + 'J' + an(20), an(20)])),
+               *(('sk', 'sk' + x + '-'.join(an(9) for _ in range(5))) for x in ('-proj-', '-svcacct-', '-admin-', '-or-v1-', '-ant-api03-')),
+               *(('url-cred', 'redis://' + u + ':' + an(10) + '@' + h) for u, h in (('', 'h.example'), ('u', '$HOST'), ('u', '{host}'), ('u', '[::1]')))]
     harmless = ['hyperdisk-balanced-high-availability', 'https://example.com:443/a@b', 'gs://BUCKET/a:b', 'id-token: write', 'PROJECT_ID']
     return sorted({k for k, v in samples if k not in formats(f'x {v} y')} | {'harmless' for v in harmless if formats(v)})
 
@@ -45,11 +49,14 @@ try:
         print('selftest ok'); sys.exit(0)
     key = re.compile(r'(password|passwd|secret|client_secret|api_?key|[a-z_]*token|aws_secret_access_key|private_?key)\s*[:=]\s*(\S{8,})', re.I)
     ph = re.compile(r'''^["'`]?(\$|<|\{\{|[A-Z][A-Z0-9_]{3,}(["'`\s,;)\]]|$)|YOUR|REPLACE)''')
-    f = None; ln = 0; hits = 0; bad = []; keys = []
+    f = None; ln = 0; hits = 0; bad = []; keys = []; old = new = 0  # old / new: lines left in the hunk
     for l in sys.stdin:
-        if l.startswith('+++ '): f = l[6:].strip(); continue
-        m = re.match(r'@@ -\S+ \+(\d+)', l)
-        if m: ln = int(m.group(1)); continue
+        if l.startswith('\\'): continue  # "\ No newline at end of file"
+        if old <= 0 and new <= 0:  # headers are read only outside a hunk: an added line that starts with "++ " looks like one
+            if l.startswith('+++ '): f = l[6:].strip(); continue
+            m = re.match(r'@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@', l)
+            if m: old, ln, new = int(m.group(1) or 1), int(m.group(2)), int(m.group(3) or 1); continue
+        old -= not l.startswith('+'); new -= not l.startswith('-')
         if l.startswith('+'):
             keys += [(f'{f}:{ln}', k) for k in formats(l[1:])]
             for k in key.finditer(l[1:]):
