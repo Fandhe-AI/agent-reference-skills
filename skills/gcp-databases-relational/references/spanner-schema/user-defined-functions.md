@@ -49,8 +49,10 @@ SELECT hr.calculate_bonus(base_salary, 10.0) FROM Employees WHERE department = '
 
 PostgreSQL:
 
+Corrected from the official docs: `AS` before `RETURN` is removed.
+
 ```sql
-CREATE FUNCTION hr.calculate_bonus(salary BIGINT, bonus_percent DECIMAL) RETURNS BIGINT AS RETURN (
+CREATE FUNCTION hr.calculate_bonus(salary BIGINT, bonus_percent DECIMAL) RETURNS BIGINT RETURN (
   SELECT (salary * bonus_percent / 100::BIGINT)::BIGINT
 );
 ```
@@ -107,7 +109,7 @@ You can't drop a UDF that another UDF, view, column expression or task depends o
 - Source inconsistency: the overview says UDFs don't support dependencies on tables and views (https://docs.cloud.google.com/spanner/docs/user-defined-functions); the GoogleSQL DDL reference says `SQL SECURITY INVOKER` is "Required for SQL functions whose body reads from tables or views" (https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#create_function), and the guide allows a select statement as a PostgreSQL body.
 - Source inconsistency: the PostgreSQL syntax block marks `parameter_name` as optional, while the same guide says "Spanner requires this parameter for consistency with GoogleSQL, unlike standard PostgreSQL, which allows positional arguments for unnamed parameters". Always name the parameters.
 - Source inconsistency: for PostgreSQL `DEFAULT` values, the guide requires "a constant expression", while the DDL reference (https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#create_function) says the value "Must be a literal, optionally with a single cast".
-- Source inconsistency: the guide's PostgreSQL example writes `AS RETURN (...)`, while its syntax block has only `RETURN function_body` and the PostgreSQL DDL reference says "`AS` isn't supported for SQL functions". The example is kept verbatim and was not run.
+- Corrected from the official docs: the guide's PostgreSQL example (https://docs.cloud.google.com/spanner/docs/create-manage-user-defined-functions) writes `AS RETURN (...)`. Its own syntax block has only `RETURN function_body`, and the PostgreSQL DDL reference says "You must define the body using `RETURN function_body`; `AS` isn't supported for SQL functions", so `AS` is removed here. The example was not run.
 - SQL UDF support for both dialects is in the December 09, 2026 release note (https://docs.cloud.google.com/spanner/docs/release-notes).
 - Source: https://docs.cloud.google.com/spanner/docs/user-defined-functions (rendered HTML, retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/spanner/docs/create-manage-user-defined-functions (rendered HTML, retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
