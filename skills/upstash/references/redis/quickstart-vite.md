@@ -212,7 +212,7 @@ export const config: Config = { path: "/api/views" };
 - In production the Vite proxy is gone: serve `dist/` from the same server, or deploy the API separately and set the two variables there
 - Cloudflare: the example's `runWorkerFirst: ["/api/*"]` is needed, otherwise a browser navigating to `/api/views` gets the SPA. Plugin version 1 reads `wrangler.jsonc` instead (`npx cf migrate` converts it). Add `.dev.vars`, `.prod.vars` and `.cloudflare/` to `.gitignore`
 - Cloudflare worker types: `npx cf workers types` writes `.cloudflare/types/index.d.ts`; include it from a `worker/tsconfig.json`
-- Vercel: `Redis.fromEnv()` also reads the `KV_REST_API_URL` / `KV_REST_API_TOKEN` set by the Marketplace integration. Netlify: set the variables in project configuration, not in `netlify.toml`
+- Vercel: `Redis.fromEnv()` also reads the `KV_REST_API_URL` / `KV_REST_API_TOKEN` set by the Marketplace integration. Netlify: set the variables in project configuration, not in `netlify.toml`, and install the types used by the example with `npm install -D @netlify/functions`
 - REST (`@upstash/redis`) suits Workers and serverless functions; on a long-running Node.js server a TCP client such as `ioredis` also works and has lower per-command latency
 - These endpoints are public and unauthenticated; rate limit them (see the ratelimit `vite.md` page in this skill)
 - Source: https://upstash.com/docs/redis/quickstarts/vite (fetched 2026-12-24 from upstash/docs `1edb649b`)

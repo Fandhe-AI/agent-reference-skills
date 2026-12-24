@@ -104,6 +104,8 @@ serve({ fetch: app.fetch, port: 3001 }, (info) => {
 
 For Express and Hono, add the `dev` script from the [Vite quickstart](../redis/quickstart-vite.md) so `npm run dev` starts Vite and `server/index.ts` together; `--env-file=.env` loads the credentials:
 
+Snippet taken from https://upstash.com/docs/redis/quickstarts/vite
+
 ```json package.json
 {
   "scripts": {

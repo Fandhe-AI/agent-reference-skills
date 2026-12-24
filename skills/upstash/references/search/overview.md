@@ -4,7 +4,7 @@ Upstash Search is a standalone, AI-powered search product combining full-text an
 
 ## Notes
 
-- **Not the same as Redis Search** (`references/redis/search-*.md` in this skill): Redis Search is a full-text-only extension built into an Upstash Redis database (Tantivy-based, indexes existing Redis keys). Upstash Search is a separate product/database type that combines semantic (vector) and full-text search from the ground up and does not index Redis keys
+- **Not the same as Redis Search** (`references/redis/search-*.md` in this skill): Redis Search is a full-text (and, since `@upstash/redis` 1.41.0, hybrid) search extension built into an Upstash Redis database (Tantivy-based, indexes existing Redis keys). Upstash Search is a separate product/database type that combines semantic (vector) and full-text search from the ground up and does not index Redis keys
 - Setup is plug-and-play with sensible presets; designed for serverless architectures and frameworks like Next.js
 - Built on the same LLM/vector expertise as Upstash Vector and Redis
 - Scales to large datasets; Upstash reports indexing Wikipedia across seven languages as a capability demonstration

@@ -233,7 +233,7 @@ upstash redis create --help
 upstash redis delete --db-id <DB_ID> --dry-run
 ```
 
-> **警告**: `--dry-run` なしで削除コマンドを実行するとリソースが即時削除される。本番環境では必ず `--dry-run` で動作を確認してから実行すること（`delete` / `remove-member` が対象）。
+> **警告**: `--dry-run` なしで削除コマンドを実行するとリソースが即時削除される。本番環境では必ず `--dry-run` で動作を確認してから実行すること（`delete` / `remove-member` が対象）。`redis backup restore` には `--dry-run` が無く、実行するとすぐに復元が始まり、対象 DB の既存データが削除される。
 
 成功時の出力は JSON（`start-redis` は markdown、`login` / `logout` は平文）。JSON は `jq` と組み合わせて利用できる。
 
