@@ -47,7 +47,7 @@ skills/gcp-observability/
       <api>/
         README.md                 # rest/ と同じ 6 API
         <api>.md
-    observability-overview/       # Google Cloud Observability の概要・scopes・非推奨一覧・Application Monitoring・App Topology
+    observability-overview/       # Google Cloud Observability の概要・集約（centralized observability）・scopes・非推奨一覧・Application Monitoring・App Topology
       README.md
       <page>.md                   # 例: deprecations.md
     logging-concepts/             # Cloud Logging の概要・LogEntry・構造化ログ・保存・リージョン・IAM・トレース相関
@@ -71,7 +71,7 @@ skills/gcp-observability/
     observability-storage-analytics/  # observability bucket・CMEK・Observability Analytics の SQL・analytics views
       README.md
       <page>.md
-    monitoring-concepts-metrics/  # Cloud Monitoring の概要・metric model・kind と type・metrics scope・IAM・user-defined metrics
+    monitoring-concepts-metrics/  # Cloud Monitoring の概要・metric model・kind と type・metrics scope（management project は Preview）・IAM・user-defined metrics
       README.md
       <page>.md
     monitoring-alerting-policies/ # alerting policies の概念・Console / API での作成・ドキュメントと変数
@@ -110,7 +110,7 @@ skills/gcp-observability/
     profiler-error-reporting/     # Cloud Profiler（Go / Node.js / Python）と Error Reporting（グルーピング・収集・Node.js / Python）
       README.md
       <page>.md
-    service-health/               # Personalized Service Health: イベント・影響・組織ビュー・アラート・ログ・インシデントレポート
+    service-health/               # Personalized Service Health: イベント・影響・組織ビュー・アラート・ログ・インシデントレポート・agent skill と MCP server
       README.md
       <page>.md
 ```
