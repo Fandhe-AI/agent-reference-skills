@@ -19,13 +19,13 @@ gcloud beta device-run devices list
 Filter by operating system (Android):
 
 ```bash
-gcloud beta device-run devices list --filter="PLATFORM=ANDROID"
+gcloud beta device-run devices list --filter="platform=ANDROID"
 ```
 
 Filter by operating system (iOS):
 
 ```bash
-gcloud beta device-run devices list --filter="PLATFORM=iOS"
+gcloud beta device-run devices list --filter="platform=IOS"
 ```
 
 List sessions in the project (likely none at first):
@@ -44,17 +44,21 @@ Ask an administrator to grant these IAM roles on the project:
 |---|---|
 | Roles Viewer (basic role) | `roles/viewer` |
 | Device Run Admin | `roles/devicerun.admin` |
-| Device Streaming Admin | `roles/devicestreaming.admin` |
 | Service Usage Consumer | `roles/serviceusage.serviceUsageConsumer` |
+| Storage Object Viewer (to read test input files in Device Run) | `roles/storage.objectViewer` |
+| Storage Object User (to write outputs and smart-sharding records) | `roles/storage.objectUser` |
 
 ## Notes
 
 - Status: Preview. During Preview the Device Streaming API requires the Cloud Testing API to be enabled.
+- `roles/devicerun.admin` includes `roles/devicestreaming.admin` and `roles/devicerun.viewer`, so they need no separate grant.
+- Enabling `devicestreaming.googleapis.com` automatically enables the Device Run API (`devicerun.googleapis.com`).
+- To scope Cloud Storage access, grant the two storage roles on specific buckets to the calling principal; see [share-storage.md](./share-storage.md).
 - Custom roles or other predefined roles can also provide the permissions.
-- Support: the DDP Developer Forum (discuss.google.dev) and the Google Issue Tracker are named for help, bugs and feature requests. Agent skills are in the `google/skills` GitHub repository (https://github.com/google/skills/tree/main/skills/cloud/developer-device-platform-basics).
+- Support: the Google Issue Tracker is named for bugs and feature requests. Agent skills are in the `google/skills` GitHub repository (https://github.com/google/skills/tree/main/skills/cloud/developer-device-platform-device-streaming).
 - Clean up: to avoid charges, delete the Google Cloud project with the resources; try this on a disposable project.
 - Firebase Test Lab users: the source links a migration guide, a command and flag translation page and a migration skill for AI agents.
-- Source: https://docs.cloud.google.com/developer-device-platform/quickstart (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/developer-device-platform/quickstart (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

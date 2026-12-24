@@ -87,12 +87,13 @@ gcloud artifacts docker tags delete LOCATION-docker.pkg.dev/PROJECT/REPOSITORY/I
 
 ## Notes
 
+- The HTML page at the source URL now redirects to the Artifact Registry overview (checked 2026-12-24); the content here comes from the earlier page, whose `.md.txt` copy is still served.
 - Container Registry is shut down (March 18, 2025). `gcr.io` URLs hosted on Artifact Registry, including Google-owned images, are not affected; most Google-owned images previously on Container Registry (for example the Cloud Build official builder images) now live in `gcr.io` repositories on Artifact Registry and need no URL change.
 - Snippets taken from https://docs.cloud.google.com/artifact-registry/docs/docker/manage-images (gcloud commands); the transition page itself has no code blocks.
 - Commands for Container Registry itself (`gcloud container images`) are not shown in code here because the service is shut down; use the mapping table.
 - `mirror.gcr.io` in a VPC Service Controls perimeter: see "Use Artifact Registry with VPC Service Controls" (`gcp-security` covers VPC Service Controls).
 - Artifact Analysis and vulnerability scanning are covered by `gcp-security`.
-- Source: https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
