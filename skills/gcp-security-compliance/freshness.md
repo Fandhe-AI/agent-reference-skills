@@ -4,7 +4,7 @@ SKILL.md から分けた節。原文のまま置いている。
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-18（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin。2026-12-24 に取得し直した出典は、各ページの Source 行にその日付を記載）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分: gcloud 593.0.0 / 596.0.1 の help・IAM roles-permissions reference・Discovery document）
+- 取得日: 2026-11-18（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-12-24（ガイドの一部。取得し直した出典は各ページの Source 行に記載）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分: gcloud 593.0.0 / 596.0.1 の help・IAM roles-permissions reference・Discovery document）
 - 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページを最後に生成・更新した時点を示す。内容に差分が無かったページは再生成していないため、次の版が混在する
   - gcloud: 596.0.1 は `assured workloads` の `create` / `update`、`audit-manager` の全ページ、`compliance-manager frameworks`、`model-armor` の全ページ、`workspace-key-access configs`。ほかは 593.0.0
   - Discovery: google-api-python-client v2.204.1 は `assuredworkloads` / `auditmanager` / `securitycenter`、v2.202.0 は `accessapproval` / `cloudcontrolspartner` / `securityposture` / `websecurityscanner`
