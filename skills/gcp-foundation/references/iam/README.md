@@ -55,8 +55,8 @@
 | Recommender part 4 | permission index: 136 rows | [recommender-4.md](./recommender-4.md) |
 | Recommender part 5 | permission index: 127 rows | [recommender-5.md](./recommender-5.md) |
 | Recommender part 6 | permission index: 120 rows | [recommender-6.md](./recommender-6.md) |
-| Resource Manager part 1 | 10 roles | [resourcemanager-1.md](./resourcemanager-1.md) |
-| Resource Manager part 2 | 9 roles, permission index: 46 rows | [resourcemanager-2.md](./resourcemanager-2.md) |
+| Resource Manager part 1 | 7 roles | [resourcemanager-1.md](./resourcemanager-1.md) |
+| Resource Manager part 2 | 12 roles, permission index: 46 rows | [resourcemanager-2.md](./resourcemanager-2.md) |
 | Resource Manager part 3 | permission index: 2 rows | [resourcemanager-3.md](./resourcemanager-3.md) |
 | Resource Manager part 4 | permission index: 27 rows | [resourcemanager-4.md](./resourcemanager-4.md) |
 | Resource Settings | 2 roles, permission index: 3 rows | [resourcesettings.md](./resourcesettings.md) |
