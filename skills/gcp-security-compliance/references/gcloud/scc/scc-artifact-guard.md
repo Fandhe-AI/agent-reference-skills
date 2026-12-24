@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha scc artifact-guard connectors create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`); the examples start on their own lines instead of after the sentences before them (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project (in the example with `--project`) with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`); the examples start on their own lines instead of after the sentences before them (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -29,8 +29,7 @@ EXAMPLES
 
         $ gcloud alpha scc artifact-guard connectors create my-connector \
             --location=global --organization=ORGANIZATION_ID \
-            --pipeline-type=google-cloud-build \
-            --project=PROJECT_ID
+            --pipeline-type=google-cloud-build
 
     To create a connector named my-connector in projects/123/locations/global:
 
@@ -41,7 +40,7 @@ EXAMPLES
 
 ### gcloud alpha scc artifact-guard connectors delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`); the example starts on its own line instead of after "organizations/123/locations/global/connectors/myConnector:" (Notes); the sentences, `OR` separators and commands are on separate lines; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the existing resources with placeholders (`ORGANIZATION_ID`); the example starts on its own line instead of after "organizations/123/locations/global/connectors/myConnector:" (Notes); the sentences, `OR` separators and commands are on separate lines; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -58,19 +57,17 @@ EXAMPLES
     organizations/123/locations/global/connectors/myConnector:
 
         $ gcloud alpha scc artifact-guard connectors delete \
-            organizations/123/locations/global/connectors/myConnector \
-            --project=PROJECT_ID
+            organizations/123/locations/global/connectors/myConnector
 
     OR
 
         $ gcloud alpha scc artifact-guard connectors delete myConnector \
-            --location=global --organization=ORGANIZATION_ID \
-            --project=PROJECT_ID
+            --location=global --organization=ORGANIZATION_ID
 ```
 
 ### gcloud alpha scc artifact-guard connectors describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the example starts on its own line instead of after "organizations/123/locations/global/connectors/myConnector:" (Notes); the sentences, `OR` separators and commands are on separate lines; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the existing resources with placeholders (`ORGANIZATION_ID`), for checking a resource before a change (give it the same organization, location and ID as the change; Notes); the example starts on its own line instead of after "organizations/123/locations/global/connectors/myConnector:" (Notes); the sentences, `OR` separators and commands are on separate lines; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -87,14 +84,12 @@ EXAMPLES
     organizations/123/locations/global/connectors/myConnector:
 
         $ gcloud alpha scc artifact-guard connectors describe \
-            organizations/123/locations/global/connectors/myConnector \
-            --project=PROJECT_ID
+            organizations/123/locations/global/connectors/myConnector
 
     OR
 
         $ gcloud alpha scc artifact-guard connectors describe myConnector \
-            --location=global --organization=ORGANIZATION_ID \
-            --project=PROJECT_ID
+            --location=global --organization=ORGANIZATION_ID
 ```
 
 ### gcloud alpha scc artifact-guard connectors list
@@ -192,19 +187,18 @@ SYNOPSIS
         --policy-file-path=PATH_TO_FILE [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
 
 ```bash
 gcloud alpha scc artifact-guard policies create POLICY_ID \
     --location=LOCATION \
     --organization=ORGANIZATION \
-    --policy-file-path=PATH_TO_FILE \
-    --project=PROJECT_ID
+    --policy-file-path=PATH_TO_FILE
 ```
 
 ### gcloud alpha scc artifact-guard policies delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`); the sentences, `OR` separators and commands are on separate lines; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the existing resources with placeholders (`ORGANIZATION_ID`); the sentences, `OR` separators and commands are on separate lines; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -226,13 +220,12 @@ EXAMPLES
     OR
 
         $ gcloud alpha scc artifact-guard policies delete myPolicy \
-            --location=global --organization=ORGANIZATION_ID \
-            --project=PROJECT_ID
+            --location=global --organization=ORGANIZATION_ID
 ```
 
 ### gcloud alpha scc artifact-guard policies describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the sentences, `OR` separators and commands are on separate lines; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the existing resources with placeholders (`ORGANIZATION_ID`), for checking a resource before a change (give it the same organization, location and ID as the change; Notes); the sentences, `OR` separators and commands are on separate lines; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -254,8 +247,7 @@ EXAMPLES
     OR
 
         $ gcloud alpha scc artifact-guard policies describe myPolicy \
-            --location=global --organization=ORGANIZATION_ID \
-            --project=PROJECT_ID
+            --location=global --organization=ORGANIZATION_ID
 ```
 
 ### gcloud alpha scc artifact-guard policies list
@@ -288,7 +280,7 @@ EXAMPLES
 
 ### gcloud alpha scc artifact-guard policies update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`); the sentences, `OR` separators and commands are on separate lines; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`ORGANIZATION_ID`); the sentences, `OR` separators and commands are on separate lines; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -313,8 +305,7 @@ EXAMPLES
 
         $ gcloud alpha scc artifact-guard policies update myPolicy \
             --location=global --organization=ORGANIZATION_ID \
-            --policy-file-path=policy.yaml \
-            --project=PROJECT_ID
+            --policy-file-path=policy.yaml
 ```
 
 ## Options / Props
@@ -383,9 +374,9 @@ EXAMPLES
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Adapted from the official docs: the help of `gcloud alpha scc artifact-guard policies create` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID`; optional arguments are left out. Before running `gcloud alpha scc artifact-guard policies create`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `scan` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CONNECTOR_ID`, `ORGANIZATION_ID`), also in their descriptions.
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Adapted from the official docs: the help of `gcloud alpha scc artifact-guard policies create` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud alpha scc artifact-guard policies create`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same organization or project, location and ID as the change.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `scan` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`, except the `connectors` and `policies` examples that name an organization (`--organization` or `organizations/...`): the connector or policy belongs to either an organization or a project, and adding `--project` to `--organization` makes the command fail when it cannot prompt ("Failed to determine type of [connector] resource", tested with gcloud 596.0.1 `describe`). Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same organization or project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CONNECTOR_ID`, `ORGANIZATION_ID`); the full resource names, the `--parent` value and the descriptions keep the numbers of the help (such as `organizations/123`), so replace those too.
+- Corrected from the official docs (examples for checking before a change): the `describe` examples here use placeholders for resource IDs, for checking a resource before a change; they name an organization, so they do not take `--project` (see above). The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same organization or project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: the help puts the `gcloud alpha scc artifact-guard connectors create` examples (2 of them) on the same line as the sentence before each ("... organizations/123/locations/global:        $ gcloud alpha scc artifact-guard connectors create ..."); this page starts each example on its own line, so that it is shown and adapted as the other examples are (Adapted).
 - Corrected from the official docs: the help puts the `gcloud alpha scc artifact-guard connectors delete` example on the same line as the sentence before it ("... organizations/123/locations/global/connectors/myConnector:        $ gcloud alpha scc artifact-guard connectors delete ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
 - Corrected from the official docs: the help puts the `gcloud alpha scc artifact-guard connectors describe` example on the same line as the sentence before it ("... organizations/123/locations/global/connectors/myConnector:        $ gcloud alpha scc artifact-guard connectors describe ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).

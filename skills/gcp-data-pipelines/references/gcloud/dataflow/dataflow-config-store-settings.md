@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud dataflow config-store-settings create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FOLDER_ID`, `ORGANIZATION_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder (`PROJECT_NUMBER` in the example that gives a project number) and the existing resources with placeholders (`FOLDER_ID`, `ORGANIZATION_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -44,12 +44,10 @@ EXAMPLES
     To create a setting on a folder or an organization:
 
         $ gcloud dataflow config-store-settings create SETTING_NAME \
-            --folder=FOLDER_ID --location=us-central1 --value="VALUE" \
-            --project=PROJECT_ID
+            --folder=FOLDER_ID --location=us-central1 --value="VALUE"
 
         $ gcloud dataflow config-store-settings create SETTING_NAME \
-            --organization=ORGANIZATION_ID --location=us-central1 --value="VALUE" \
-            --project=PROJECT_ID
+            --organization=ORGANIZATION_ID --location=us-central1 --value="VALUE"
 
 POSITIONAL ARGUMENTS
      Setting resource - The ConfigStore setting to create. The arguments in
@@ -131,7 +129,7 @@ NOTES
 
 ### gcloud dataflow config-store-settings delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FOLDER_ID`, `ORGANIZATION_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder (`PROJECT_NUMBER` in the example that gives a project number) and the existing resources with placeholders (`FOLDER_ID`, `ORGANIZATION_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -159,12 +157,10 @@ EXAMPLES
     To delete the same setting on a folder or an organization:
 
         $ gcloud dataflow config-store-settings delete SETTING_NAME \
-            --folder=FOLDER_ID --location=us-central1 \
-            --project=PROJECT_ID
+            --folder=FOLDER_ID --location=us-central1
 
         $ gcloud dataflow config-store-settings delete SETTING_NAME \
-            --organization=ORGANIZATION_ID --location=us-central1 \
-            --project=PROJECT_ID
+            --organization=ORGANIZATION_ID --location=us-central1
 
 POSITIONAL ARGUMENTS
      Setting resource - The ConfigStore setting to delete. The arguments in
@@ -261,12 +257,10 @@ EXAMPLES
     To describe the same setting on a folder or an organization:
 
         $ gcloud dataflow config-store-settings describe SETTING_NAME \
-            --folder=FOLDER_ID --location=us-central1 \
-            --project=PROJECT_ID
+            --folder=FOLDER_ID --location=us-central1
 
         $ gcloud dataflow config-store-settings describe SETTING_NAME \
-            --organization=ORGANIZATION_ID --location=us-central1 \
-            --project=PROJECT_ID
+            --organization=ORGANIZATION_ID --location=us-central1
 
 POSITIONAL ARGUMENTS
      Setting resource - The ConfigStore setting to describe. The arguments in
@@ -456,12 +450,10 @@ EXAMPLES
     To resolve the same setting on a folder or an organization:
 
         $ gcloud dataflow config-store-settings resolve SETTING_NAME \
-            --folder=FOLDER_ID --location=us-central1 \
-            --project=PROJECT_ID
+            --folder=FOLDER_ID --location=us-central1
 
         $ gcloud dataflow config-store-settings resolve SETTING_NAME \
-            --organization=ORGANIZATION_ID --location=us-central1 \
-            --project=PROJECT_ID
+            --organization=ORGANIZATION_ID --location=us-central1
 
 POSITIONAL ARGUMENTS
      Setting resource - The ConfigStore setting to resolve. The arguments in
@@ -627,8 +619,8 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `resolve` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`FOLDER_ID`, `ORGANIZATION_ID`), also in their descriptions.
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `resolve` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID` (`--project=PROJECT_NUMBER` in the `create` and `delete` examples that give a project number; the `resolve`, `describe` and `list` examples keep the number of the help, `123456789`, so replace it with yours), except the examples with `--folder` or `--organization`: those name the parent of the setting themselves, and adding `--project` makes the command fail when it cannot prompt ("Failed to determine type of [setting] resource", tested with gcloud 596.0.1 `describe` and `resolve`). Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`FOLDER_ID`, `ORGANIZATION_ID`).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (except the one that keeps the project number of the help and those with `--folder` or `--organization`, see above) and placeholders for resource IDs, for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
