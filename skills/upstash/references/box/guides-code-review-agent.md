@@ -52,6 +52,7 @@ export async function reviewPullRequest(input: { repo: string; base: string; hea
 
 ## Notes
 
+- TypeScript: import Zod from `zod/v3`; the SDK's types do not accept Zod 4 schemas yet (Source: https://upstash.com/docs/box/overall/sdks, fetched 2026-12-24 from upstash/docs `1edb649b`). The official example on this page still imports from `zod`, so with Zod 4 installed change the import
 - Source: https://upstash.com/docs/box/guides/code-review-agent (fetched 2026-11-14; no version pin on the site).
 - Fail the CI job when `verdict === "changes_requested"` to gate merges automatically
 - `responseSchema` guarantees a typed, structured result you can persist as JSON and branch on in a follow-up CI step
