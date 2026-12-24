@@ -3,7 +3,7 @@
 GCP スキル（`gcp-*`）の作業ディレクトリ `_/tools/gcp/` の 2026-12-11 時点のスナップショット。
 `_/` は gitignore 対象のため、ローカルの `_/` が失われても既存の `gcp-*` スキルを更新できる（機械生成ページの再生成、`/update-skill` の作業、検査の再実行）よう、ツールと小さな判断データだけをリポジトリに置く。`tools/azure/`・`tools/aws/` と同じ扱い。
 
-- 中身は作業時のファイルを無加工でコピーしたもの（コード・メモ・表とも編集なし）。例外は下記「パスのプレースホルダー」の置き換えと、`gen_sqlref.py` の部分更新（`--write` / `--existing`）と訂正（`SQL_FIXES` への `ai-forecast.md` の 1 件、`STALE_TWIN_FIXES` の `ai-predict.md` の 1 件）の追加だけ。訂正はオプションなしの実行にも効き、公式の原文が変わって置換前の文字列が見つからないと生成が止まる
+- 中身は作業時のファイルを無加工でコピーしたもの（コード・メモ・表とも編集なし）。例外は下記「パスのプレースホルダー」の置き換えと、`gen_sqlref.py` の部分更新（`--write` / `--existing`）と訂正（`SQL_FIXES` への `ai-forecast.md` の 1 件、`STALE_TWIN_FIXES` の `ai-predict.md` の 1 件）、`secret_gate.py` の鍵形式の検査と自己テストの追加だけ。訂正はオプションなしの実行にも効き、公式の原文が変わって置換前の文字列が見つからないと生成が止まる
 - `gen_machine.py` は、版ごとの差も出す。enum の値だけが違う型は版ごとの定義に分け、片方の版だけにある引数と引数の enum の値には版の印を付ける。復元した後に `python3 -I selftest_gen_versions.py data` で確かめられる（enum の値と引数が違う 3 版の小さな例を一時ディレクトリで生成する）
 - 配布スキル（`skills/`）ではなく、`npx skills add` の対象外
 - このディレクトリから直接実行する想定ではない。下記の手順で `_/tools/gcp/` へ戻してから使う
@@ -79,7 +79,7 @@ PY
 | `durable/regen/bin/gen_all.sh`（`durable/regen/bin/skills.tsv`） | 全 `gcp-*` の `gen_machine.py` の一括実行（スキルごとの help の取得日を渡す） | 全 `gcp-*` |
 | `durable/bin/g1.sh`・`g2.sh` | 同梱 gcloud 593.0.0 のラッパー（`HOME`・`CLOUDSDK_CONFIG` を scratch に向け、SDK や設定を変えるコマンドを止める）。help の例のパース検査に使う | 検査 |
 | `durable/bin/` のその他・`durable/<ファミリー>/` の `*-tools`・`machine-tools`・`prepr-tools`・`durable/sap/bin`・`durable/tools/bigquery-tools` | 各波の手書き・生成の補助（twin の取得、選定、lifecycle の書き込み、PR 前の点検、分割 PR の連鎖、スレッドの返信・解決） | 各ファミリー |
-| `durable/bin-2026-12-01/secret_gate.py` | 秘密情報ゲート（GCP 版。差分を stdin で読み、値は表示しない） | 全差分 |
+| `durable/bin-2026-12-01/secret_gate.py` | 秘密情報ゲート（GCP 版。差分を stdin で読み、代入の形と既知の鍵形式を調べる。値は表示しない。`--selftest` で自己テストだけを実行する） | 全差分 |
 
 使い方は各ツールの docstring と、`durable/carryover.md`（ファミリー横断の持ち越し）・`durable/leftovers/`（再生成の計測・手書きの残作業の指示書と報告）・`durable/sap/decisions.md` を参照する。
 
@@ -149,7 +149,7 @@ PY
 - `make_pr.py` の `PRBODY` 未設定時の既定値はプレースホルダーを含む（`<SCRATCH>/prbody.md`）。復元手順で置き換えるまで開けない。シェルスクリプトのプレースホルダー（`SS=<SCRATCH>` など）はリダイレクトと解釈されるため、`set -e` の無いスクリプトは置き換え前に実行すると空の変数のまま後続を実行しうる
 - `durable/bin/resolve_split.sh` は GraphQL のスレッド取得・解決の失敗で非ゼロを返さず、`reviewThreads(first:100)` の続きを取らない。呼び出し元の `durable/bin/mkchain.sh` と `durable/sap/bin/sap_chain.sh` は出力に `OPEN` が無ければマージへ進む。`sap_chain.sh` は `secret-reviewed.txt` が読めなくても `grep` の失敗を `wc` が 0 にして PR 作成へ進む。再利用するときはスレッドの全件確認を別に行う
 - `durable/bin-2026-12-01/mkfinal-am.sh`・`durable/bin-scratch/mkfinal.sh`・`pushreflect.sh`・`repushreflect.sh` は `git push ... | grep -v '^remote:' || true` で `git push` の失敗も握りつぶす。`durable/bin-2026-12-01/threads.sh`・`durable/bin-scratch/threads.sh` は GraphQL のカーソルを未クォートのコマンド置換で展開する
-- `durable/bin-2026-12-01/secret_gate.py`（GCP 版）のプレースホルダー判定 `[A-Z][A-Z0-9_]{3,}` は、大文字英数字だけの資格情報も素通りさせうる（AWS 版の `_/tools/aws/tools/secret_gate.py` は鍵の形 `akid` / `secret40` に一致する値を例外にしている）
+- `durable/bin-2026-12-01/secret_gate.py`（GCP 版）のプレースホルダー判定 `[A-Z][A-Z0-9_]{3,}` は、大文字英数字だけの資格情報も素通りさせうる。既知の鍵形式（GitHub・Google・AWS のアクセスキー ID・Slack・PEM・JWT・`sk-`・URL 内の認証情報）は、この判定と関係なく検出する。AWS のシークレットアクセスキーのように、決まった接頭辞の無い値は対象外（AWS 版の `_/tools/aws/tools/secret_gate.py` は鍵の形 `akid` / `secret40` に一致する値を例外にしている）
 - `durable/bin/quote_vars.py` は代入接頭辞の正規表現が `+=` を認識せず、`NAMES+=${NAME}` を語全体で引用してコマンド呼び出しに変える。`durable/data-pipelines/data-pipelines-tools/eff.py` は 3 列の TSV の末尾改行をパスに残し、`heads.sh`・`peek.sh` は twin をツール自身の配下で探す（`common.py` の `SRCS` は `data-pipelines-pool`）
 - `gen_machine.py` の docstring にある `--tag` は実装されていない。`HELP` 環境変数を最上位で必須にするため、`--only rest` / `--only iam` でも未設定だと `KeyError` で止まる。分割ページの `Release tracks on this page:` はパートではなくグループ全体のトラックから算出する。保管時の Codex のレビュー（#2435）は差分の切り詰めで完了していない
 - `gen_sqlref.py` はコードフェンスの開始文字の種類・長さを照合しないため、ネストしたフェンスで境界が崩れうる。モジュールの最上位で `sys.argv` の解析とファイルの読み込みを行うため、import すると副作用がある。保管時の Codex のレビュー（#2436・#2437）は差分の切り詰めで完了していない
