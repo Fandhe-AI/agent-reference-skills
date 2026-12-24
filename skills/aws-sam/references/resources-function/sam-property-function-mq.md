@@ -51,7 +51,7 @@ The following is an example of an `MQ` event source type for an Amazon MQ broker
 
 ##### YAML
 
-Adapted (not in the official docs): `Queues` is written as a list; the source writes it as the single string `List of queues`, while the property type is List.
+Adapted (not in the official docs): `Queues` is written as a list; the source writes it as the single string `List of queues`, while the property type is List. The placeholder text is replaced with the sample queue name `MyQueue`.
 
 ```yaml
 Events:
@@ -60,7 +60,7 @@ Events:
     Properties:
       Broker: arn:aws:mq:us-east-2:123456789012:broker:MyBroker:b-1234a5b6-78cd-901e-2fgh-3i45j6k178l9
       Queues:
-        - List of queues
+        - MyQueue
       SourceAccessConfigurations:
         - Type: BASIC_AUTH
           URI: arn:aws:secretsmanager:us-east-1:01234567890:secret:MyBrokerSecretName
@@ -89,7 +89,7 @@ Events:
 - Callout labels in "Properties" were restored from the rendered page (the Markdown twin dropped them).
 - Links that the Markdown twin adds inside code blocks were removed to match the rendered page.
 - Adapted from the official docs: the source Markdown twin wraps 10 placeholder values in the code on this page in double curly braces (for example `{{Integer}}`); only the braces were removed, leaving the values unchanged.
-- Adapted (not in the official docs): the example writes `Queues: List of queues` (a string); this page lists the type of `Queues` as List, and https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-lambda-eventsourcemapping.html (retrieved 2026-12-24) gives it as Array of String. The placeholder text is kept as the only list item.
+- Adapted (not in the official docs): the example writes `Queues: List of queues` (a string); this page lists the type of `Queues` as List, and https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-lambda-eventsourcemapping.html (retrieved 2026-12-24) gives it as Array of String. The placeholder text `List of queues` is replaced with the sample queue name `MyQueue` as the only list item.
 - Source inconsistency: the `SourceAccessConfigurations` URI in the example has an 11-digit account ID and a Region (`us-east-1`) that differs from the broker ARN (`us-east-2`); the values are kept as published.
 
 ## Related
