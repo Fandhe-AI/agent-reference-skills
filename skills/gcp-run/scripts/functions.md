@@ -138,7 +138,7 @@ curl localhost:8080
 
 ### Deploy with `gcloud functions` (backward compatibility)
 
-Set all future first-time deployments to Cloud Run functions (2nd gen):
+Use 2nd gen when neither `--gen2` nor `--no-gen2` is passed (`functions/gen2` property):
 
 ```bash
 gcloud config set functions/gen2 true
@@ -281,6 +281,7 @@ Deployer roles on the project: Cloud Run Source Developer (`roles/run.sourceDeve
 - Source: https://github.com/GoogleCloudPlatform/functions-framework-python/blob/v3.10.2/src/functions_framework/_cli.py (Python bind behavior; retrieved 2026-11-15)
 - Source: https://docs.cloud.google.com/scheduler/docs/http-target-auth (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/functions/docs/managing (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/config/set (`functions/gen2` property) (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/functions/1stgendocs/deploy (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/functions/1stgendocs/migrating/upgrade-gen1-functions (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 
