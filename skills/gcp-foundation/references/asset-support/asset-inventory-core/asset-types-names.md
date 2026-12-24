@@ -77,7 +77,8 @@ Unless stated, resource types are available in export, list, monitor, search, an
 
 | Case | Behavior |
 |------|----------|
-| Cloud SQL, Cloud Run functions, BigQuery Data Transfer Service, Workflows, Secret Manager, Cloud Logging, Dataflow, Vertex AI, and others marked in the catalog | Synced every 7 hours; asset change history might be incomplete. In Google Kubernetes Engine, this applies to `autoscaling.k8s.io/HorizontalPodAutoscaler` |
+| BigQuery Data Transfer Service, Cloud Healthcare API, Cloud Logging, Cloud Next Generation Firewall Enterprise, Cloud OS Config, Cloud Run functions, Cloud SQL, Dataflow, Network Security Integration, Secret Manager, Secure Source Manager, Secure Web Proxy, Service Management, Vertex AI, Workflows | Synced every 7 hours; asset change history might be incomplete |
+| `autoscaling.k8s.io/HorizontalPodAutoscaler` (Google Kubernetes Engine) | Synced every 7 hours; asset change history might be incomplete. The other Google Kubernetes Engine types carry no such note |
 | Compute Engine `Address`, `BackendService`, `Disk`, `ForwardingRule` | Search and analysis APIs return global and regional (or zonal and regional) resources; list, export, query, and monitor APIs return only regional (or zonal) |
 | `GlobalAddress`, `GlobalForwardingRule`, `RegionBackendService`, `RegionDisk` | Not available in analysis and search APIs; use `Address`, `ForwardingRule`, `BackendService`, `Disk` instead |
 | `compute.googleapis.com/Instance` searchable attributes | `deletionProtection`, `externalIPs`, `internalIPs`, `machineType`, `networkInterfaceNetworks`, `networkInterfaceNames`, `osLongName`, `osShortName`; metadata fields `block-project-ssh-keys`, `enable-oslogin`, `enable-osconfig`, `serial-port-enable` |
@@ -101,7 +102,7 @@ Relationship types require Security Command Center Premium or Enterprise tier, a
 | `appengine.googleapis.com/Application`, `Service`, `Version` | `APP_ENGINE_APPLICATION_TO_SERVICE`, `APP_ENGINE_SERVICE_TO_VERSION`, `VERSION_TO_SERVICE`, and others |
 | `bigtableadmin.googleapis.com/Instance` | `BIGTABLE_INSTANCE_TO_CLUSTER`, `BIGTABLE_INSTANCE_TO_TABLE`, `BIGTABLE_INSTANCE_TO_APP_PROFILE` |
 
-Types that the official table doesn't mark as unavailable in the search APIs: `INSTANCE_TO_INSTANCEGROUP`, `INSTANCE_TO_INSTANCEGROUPMANAGER`, `COMPUTE_INSTANCE_IS_IN_TARGET_POOL`, `INSTANCEGROUP_TO_INSTANCEGROUPMANAGER`, `SERVICE_TO_APPLICATION`, `VERSION_TO_APPLICATION`, `VERSION_TO_SERVICE`, `NODE_TO_CLUSTER`, `NODE_TO_COMPUTE_INSTANCE`, `NAMESPACE_TO_CLUSTER`.
+Types that you can use in the search APIs (not in the analysis APIs), because the official table doesn't mark them as unavailable: `INSTANCE_TO_INSTANCEGROUP`, `INSTANCE_TO_INSTANCEGROUPMANAGER`, `COMPUTE_INSTANCE_IS_IN_TARGET_POOL`, `INSTANCEGROUP_TO_INSTANCEGROUPMANAGER`, `SERVICE_TO_APPLICATION`, `VERSION_TO_APPLICATION`, `VERSION_TO_SERVICE`, `NODE_TO_CLUSTER`, `NODE_TO_COMPUTE_INSTANCE`, `NAMESPACE_TO_CLUSTER`.
 
 ## Notes
 
