@@ -105,15 +105,15 @@ skills/aws-cloudformation/
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。Cloud Control は `models/cloudcontrol/service/2021-09-30/cloudcontrol-2021-09-30.json`、CloudFormation は `models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json`
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）。`cloudcontrol` の operation ページは `not listed`。`references/iam-actions/` の表は `list_cloudcontrol.html` と `list_cloudformation.html` の 2 節を併合したもの
-- 手書きガイド: AWS CloudFormation User Guide（`https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
-- 手書きガイド: AWS CloudFormation Template Reference Guide（`https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: AWS CloudFormation User Guide（`https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/`）の Markdown twin、取得 2026-12-02（一部のページは 2026-12-23 または 2026-12-24、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: AWS CloudFormation Template Reference Guide（`https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/`）の Markdown twin、取得 2026-12-02（`intrinsic-function-reference-getavailabilityzones.md` は 2026-12-24。CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: Cloud Control API User Guide（`https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: AWS CloudFormation Hooks User Guide（`https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/`）の Markdown twin、取得 2026-12-02 または 2026-12-24（ページごと）（CC BY-SA 4.0、コードは MIT-0）
-- 手書きガイド: CloudFormation Command Line Interface (CLI) User Guide（`https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: CloudFormation Command Line Interface (CLI) User Guide（`https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/`）の Markdown twin、取得 2026-12-02（`resource-type-test.md` は 2026-12-24。CC BY-SA 4.0、コードは MIT-0）
 - ポリシー例: CloudFormation User Guide の `control-access-with-iam.html`（取得 2026-12-01、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `cloudcontrol/2021-09-30/service-2.json` と `cloudformation/2010-05-15/service-2.json` から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の `cloudcontrol`・`cloudformation` ページ
-- 訂正（`Corrected from the official docs`）と食い違い（`Source inconsistency`）の根拠: AWS CloudFormation API Reference（`https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/`、取得 2026-12-02・2026-12-04、CC BY-SA 4.0）
+- 訂正（`Corrected from the official docs`）と食い違い（`Source inconsistency`）の根拠: AWS CloudFormation API Reference（`https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/`、取得 2026-12-02・2026-12-03・2026-12-04・2026-12-17、CC BY-SA 4.0）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
