@@ -1,13 +1,13 @@
 ---
 name: aws-amplify
 description: >
-  AWS (Amazon Web Services) の AWS Amplify。Gen 3 ガイド（aws amplifygen3、amplify.jsonc、環境変数、独自ドメイン、ロールバック、Hosting 移行、Next.js/Nuxt/Astro/SvelteKit、Data API、ローカル開発、Lambda、S3 統合）。API は amplify (CreateApp・CreateBranch・StartJob・CreateDomainAssociation)、amplifybackend (CreateBackend・CreateBackendAuth)、amplifyuibuilder (CreateComponent・CreateForm・StartCodegenJob)、amplifygen3。IAM アクション・AWS CLI・boto3、データ型・エラー型。
+  AWS (Amazon Web Services) の AWS Amplify。Gen 3 ガイドと CLI（aws amplifygen3、amplify.jsonc、環境変数、独自ドメイン、ロールバック、Hosting 移行、Next.js/Nuxt/Astro/SvelteKit、Data API、ローカル開発、Lambda、S3 統合）。API は amplify(CreateApp・CreateBranch・StartJob・CreateDomainAssociation)、amplifybackend(CreateBackend・CreateBackendAuth)、amplifyuibuilder(CreateComponent・CreateForm・StartCodegenJob)、amplifygen3。IAM アクション・AWS CLI・boto3、データ型・エラー型。
 user-invocable: false
 ---
 
 # aws-amplify
 
-AWS (Amazon Web Services) の AWS Amplify 系スキル。収録するのは `amplify`・`amplifybackend`・`amplifyuibuilder`・`amplifygen3` の operation・データ型・エラー型、IAM アクション 4 プレフィックスのページ、AWS Amplify (Gen 3) User Guide の導入・フレームワーク・デプロイ・カスタマイズ・バックエンド（概要・データベース・Auth・ユーザー管理・Data API・ローカル開発・サーバー側ロジック）・統合（S3・Aurora DSQL・Bedrock・カスタム統合）・セキュリティ・監視（概要・CloudWatch メトリクス・メトリクスの表示・アクセスログ・データベースログ・ランタイムログ・firewall ログ）・リファレンス（料金・クォータ・`amplify.jsonc`・CLI テレメトリ）のガイド。
+AWS (Amazon Web Services) の AWS Amplify 系スキル。収録するのは `amplify`・`amplifybackend`・`amplifyuibuilder`・`amplifygen3` の operation・データ型・エラー型、IAM アクション 4 プレフィックスのページ、AWS Amplify (Gen 3) User Guide の導入・フレームワーク・デプロイ・カスタマイズ・バックエンド（概要・データベース・Auth・ユーザー管理・Data API・ローカル開発・サーバー側ロジック）・統合（S3・Aurora DSQL・Bedrock・カスタム統合）・セキュリティ・監視（概要・CloudWatch メトリクス・メトリクスの表示・アクセスログ・データベースログ・ランタイムログ・firewall ログ）・リファレンス（料金・クォータ・`amplify.jsonc`・CLI テレメトリ）のガイド、`aws amplifygen3` のコマンドリファレンス。
 
 `amplify`（Amplify Hosting の API）と `amplifygen3`（新しい AWS Amplify の API）は別物。
 
@@ -16,10 +16,11 @@ AWS (Amazon Web Services) の AWS Amplify 系スキル。収録するのは `amp
 - 収録済み `amplifyuibuilder`（AWS Amplify UI Builder）: operation（component・form・theme の作成・更新・export、codegen job、metadata、tag、token の交換など）とデータ型・エラー型
 - 収録済み IAM アクション（`references/iam-actions/`）: `amplify`・`amplifybackend`・`amplifyuibuilder` と `amplifygen3`（AWS Amplify Gen 3）。`amplifygen3` の API モデルのページは `references/api/amplifygen3/`（収録ページは同じディレクトリの README）
 - 収録済みガイド（AWS Amplify User Guide）: 導入（`references/getting-started/`。概要・チュートリアル・基本概念・Amplify Hosting との比較と移行・AI エージェントでのデプロイ）、フレームワーク（`references/frameworks/`。Next.js・Nuxt・Astro・SvelteKit と SSR 対応機能の比較）、デプロイ（`references/create-and-deploy-an-app/`。アプリの作成・削除、Git なしのデプロイ、ビルド設定とログ、環境、デプロイの昇格・段階的リリース・ロールバック・skew protection、Git 連携・PR プレビュー・GitHub Actions・Gen 2 バックエンド）、カスタマイズ（`references/customize-your-app/`。環境変数・シークレット・独自ドメイン・リダイレクト・レスポンスヘッダー・キャッシュ・VPC 接続・IAM 権限）、バックエンド（`references/amplify-backend/`。概要と追加・削除、データベースの接続・migration・seed・RLS・拡張・PostgreSQL との差異・バックアップ・容量、Auth のセッション・SSR・各サインイン方式・管理サインインページ・設定・メール・ユーザー管理、Data API、API キーとロール・型生成、ローカル開発、サーバー側コードと Lambda）、統合（`references/integrations/`。概要・first-party・Amazon S3・Aurora DSQL・Bedrock・カスタム統合）、セキュリティ（`references/security/`。概要と責任分界・firewall・アクセス制御・IAM・backend の認可と資格情報・データ保護・コンプライアンス・インフラ・回復性・confused deputy 防止）、監視（`references/monitoring/`。概要・CloudWatch メトリクス・メトリクスの表示・アクセスログ・データベースログ・ランタイムログ・firewall ログ）、リファレンス（`references/reference/`。料金と spend limit・クォータ・`amplify.jsonc` の設定・CLI テレメトリ）
-- 未収録: 上記 9 カテゴリ以外の AWS Amplify User Guide のページ（CLI reference の章・Document history など）
-- 未収録: Amplify フレームワーク（ライブラリ）・Amplify CLI・Amplify UI ライブラリのドキュメント。各 operation の `CLI:` 行は AWS CLI（`aws amplify` / `aws amplifybackend` / `aws amplifyuibuilder`）であり、Amplify CLI ではない
+- 収録済み `aws amplifygen3` コマンド（`references/cli-amplifygen3/`）: AWS CLI v2 command reference の 139 ページ（コマンドグループのページを含む）。`create`・`deploy`・`rollback` と、`access-control`・`app`・`backend`・`branch`・`cache`・`db`・`deployment`・`domain`・`env`・`integration`・`local`・`logs`・`logs-config`・`migration`・`network`・`telemetry`・`templates`・`var` の各グループ
+- 未収録: AWS Amplify User Guide の Reference 章と CLI reference 章の扉ページ、Document history（ほかの全ページは収録済み）
+- 未収録: Amplify フレームワーク（ライブラリ）・Amplify CLI・Amplify UI ライブラリのドキュメント。各 operation の `CLI:` 行と `references/cli-amplifygen3/` は AWS CLI のコマンドであり、Amplify CLI ではない。`amplifygen3` の operation には同名の AWS CLI コマンドが無いため `CLI:` 行は「not listed」で、操作は `references/cli-amplifygen3/` のコマンドで行う
 
-参照本文は英語（Smithy モデルからの生成物と、公式ガイドの転記）。
+参照本文は英語（Smithy モデルからの生成物と、公式ガイド・AWS CLI コマンドリファレンスの転記）。
 
 ## ディレクトリ構成
 
@@ -167,6 +168,9 @@ skills/aws-amplify/
       quotas-chapter.md
       yml-specification-syntax.md
       reference-telemetry.md
+    cli-amplifygen3/              # AWS CLI: aws amplifygen3 のコマンド 139 ページ
+      README.md                   # 全ページの一覧
+      <command>.md                # 例: deploy.md、db-query.md（aws amplifygen3 db query）
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
       amplify/
@@ -208,6 +212,7 @@ skills/aws-amplify/
 補足:
 
 - ガイドは各カテゴリの README の表からページへ。使い方・手順はガイド、入出力とエラーは `api/`
+- `aws amplifygen3` のオプションは `references/cli-amplifygen3/<グループ>-<コマンド>.md`（`db query` → `db-query.md`）。グループのページ（`db.md`）に下位コマンドの一覧がある
 - operation は各 README の表から `operations-1.md`（`amplifygen3` は `operations-2.md` まで）へ。operation 見出しは `### \`CreateApp\`` の形式
 - データ型・エラー型 → 各 README から `shapes-1.md`（`amplifygen3` は `shapes-2.md` まで）へ。型は見出しで引ける
 - IAM アクション → `references/iam-actions/README.md` からプレフィックスごとのページへ。アクセスレベル・リソース型・condition key と operation の対応が載る
@@ -256,6 +261,8 @@ skills/aws-amplify/
 | クォータ（アプリ・backend・Data API・Auth・データベースの上限）を知りたい | reference | [references/reference/README.md](references/reference/README.md) |
 | `amplify.jsonc` の全プロパティ（`deploy`・`env`・`backend`・`routes`・`cache_key`）を知りたい | reference | [references/reference/README.md](references/reference/README.md) |
 | AWS CLI for Amplify のテレメトリと無効化を知りたい | reference | [references/reference/README.md](references/reference/README.md) |
+| `aws amplifygen3` のコマンドの書式・オプション・例（`create`・`deploy`・`rollback`・`env`・`var`・`domain`・`logs`・`access-control`・`integration`・`network` など）を知りたい | cli-amplifygen3 | [references/cli-amplifygen3/README.md](references/cli-amplifygen3/README.md) |
+| backend・DB・ローカル開発のコマンド（`backend`・`branch`・`db`・`migration`・`local`）のオプションを知りたい | cli-amplifygen3 | [references/cli-amplifygen3/README.md](references/cli-amplifygen3/README.md) |
 | SSR 対応機能とフレームワークの対応版を比較したい | frameworks | [references/frameworks/README.md](references/frameworks/README.md) |
 | 収録済みのモデルから目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
 | Amplify アプリ・ブランチ・デプロイ / ジョブ（`CreateApp`・`CreateBranch`・`StartJob`）、ドメイン関連付け、Webhook、バックエンド環境の入出力・エラーを知りたい | api (amplify) | [references/api/amplify/README.md](references/api/amplify/README.md) |
@@ -280,14 +287,15 @@ skills/aws-amplify/
 - IAM アクション・リソース型・condition key（`references/iam-actions/`）と operation の IAM アクション行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_amplify.html`・`list_amplifybackend.html`・`list_amplifygen3.html`・`list_amplifyuibuilder.html`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
 - ポリシー例（`iam-actions/` の `amplify.md`・`amplifygen3.md`）: Amplify User Guide（`https://docs.aws.amazon.com/amplify/latest/userguide/`）の `security_iam_id-based-policy-examples` の Markdown twin、取得 2026-12-01（MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `service-2.json` から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の `amplify`・`amplifybackend`・`amplifyuibuilder` ページに載るコマンドのみ
-- 手書きガイド（`references/getting-started/`・`references/frameworks/`・`references/create-and-deploy-an-app/`・`references/customize-your-app/`・`references/amplify-backend/`・`references/integrations/`・`references/security/`・`references/monitoring/`・`references/reference/`）: AWS Amplify User Guide（`https://docs.aws.amazon.com/amplify/latest/userguide/`）の Markdown twin、取得 2026-12-24（本文は CC BY-SA 4.0、コードは MIT-0）
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。`amplifygen3` のページ）に載るコマンドのみ
+- `aws amplifygen3` のコマンドリファレンス（`references/cli-amplifygen3/`）: AWS CLI v2 command reference 2.44.8（`https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/`）の Markdown twin、取得 2026-12-24（本文は CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド（`references/` の `getting-started/`・`frameworks/`・`create-and-deploy-an-app/`・`customize-your-app/`・`amplify-backend/`・`integrations/`・`security/`・`monitoring/`・`reference/`）: AWS Amplify User Guide（`https://docs.aws.amazon.com/amplify/latest/userguide/`）の Markdown twin、取得 2026-12-24（本文は CC BY-SA 4.0、コードは MIT-0）
 - `references/security/security-iam-awsmanpol.md` のポリシー JSON: AWS Managed Policy Reference の `AmplifyGen3ServiceRolePolicy`（`https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmplifyGen3ServiceRolePolicy.html`）の Markdown twin、取得 2026-12-24（本文は CC BY-SA 4.0、コードは MIT-0）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/getting-started/`・`references/frameworks/`・`references/create-and-deploy-an-app/`・`references/customize-your-app/`・`references/amplify-backend/`・`references/integrations/`・`references/security/`・`references/monitoring/`・`references/reference/`・`references/iam-actions/` と `references/api/` の各 `operations-N.md` の「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する（`docs.aws.amazon.com` の内容を追加収録する際も同様）
-- AWS ドキュメントのコードは MIT-0（`references/getting-started/`・`references/frameworks/`・`references/create-and-deploy-an-app/`・`references/customize-your-app/`・`references/amplify-backend/`・`references/integrations/`・`references/security/`・`references/monitoring/`・`references/reference/` のコード。ポリシー例は `iam-actions/` の `amplify.md` と `amplifygen3.md`。`amplifybackend.md` と `amplifyuibuilder.md` は Notes に No policy example がある）
+- AWS ドキュメントの本文由来の内容（上記の手書きガイド 9 カテゴリ・`references/cli-amplifygen3/`・`references/iam-actions/` と `references/api/` の各 `operations-N.md` の「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する（`docs.aws.amazon.com` の内容を追加収録する際も同様）
+- AWS ドキュメントのコードは MIT-0（上記の手書きガイド 9 カテゴリと `references/cli-amplifygen3/` のコード。ポリシー例は `iam-actions/` の `amplify.md` と `amplifygen3.md`。`amplifybackend.md` と `amplifyuibuilder.md` は Notes に No policy example がある）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 

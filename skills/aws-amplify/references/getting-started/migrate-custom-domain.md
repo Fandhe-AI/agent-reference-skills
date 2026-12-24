@@ -38,16 +38,17 @@ Done when: the TTLs are lowered, the hostname list is final, and each target env
 
 Amplify Hosting creates a routing record for the root domain and one for each subdomain. Amplify can’t add a hostname while its old record exists. First, save the list of these records. Run this before you remove the domain, because it reads the domain from your Amplify Hosting app. Replace `<your-domain>` with your root domain and `<zone-id>` with your Route 53 hosted zone ID.
 
-Adapted (not in the official docs): the shell variables are enclosed in double quotes.
+Adapted (not in the official docs): the file is written to a folder outside your repository that only you can read. The shell variables are enclosed in double quotes.
 
 ```bash
+mkdir -p -m 700 "$HOME/amplify-hosting-export"
 HOSTING_CF_DOMAIN=$(aws amplify get-domain-association --app-id "${AMPLIFY_HOSTING_APP_ID}" --domain-name <your-domain> \
   --query 'domainAssociation.subDomains[0].dnsRecord' --output text | awk '{print $NF}')
 if [ -z "$HOSTING_CF_DOMAIN" ]; then
   echo "Domain not found in Amplify Hosting. Check the domain name; run this before you remove the domain."
 else
   aws route53 list-resource-record-sets --hosted-zone-id <zone-id> \
-    --query "ResourceRecordSets[?AliasTarget.DNSName=='$HOSTING_CF_DOMAIN.' || ResourceRecords[0].Value=='$HOSTING_CF_DOMAIN']" > hosting-records.json
+    --query "ResourceRecordSets[?AliasTarget.DNSName=='$HOSTING_CF_DOMAIN.' || ResourceRecords[0].Value=='$HOSTING_CF_DOMAIN']" > "$HOME/amplify-hosting-export/hosting-records.json"
 fi
 ```
 
@@ -67,11 +68,13 @@ Remove the domain from Amplify Hosting. This removes the root domain and all its
 
 Delete the remaining records right away. Amplify Hosting doesn’t always delete its own records. It might already have removed some, so list them again instead of using `hosting-records.json`, and delete them in one change. Run this in the same shell as the first command, because it uses `$HOSTING_CF_DOMAIN`.
 
+Adapted (not in the official docs): the file is written to a folder outside your repository that only you can read.
+
 ```bash
 aws route53 list-resource-record-sets --hosted-zone-id <zone-id> \
-  --query "{Changes: ResourceRecordSets[?AliasTarget.DNSName=='$HOSTING_CF_DOMAIN.' || ResourceRecords[0].Value=='$HOSTING_CF_DOMAIN'].{Action: 'DELETE', ResourceRecordSet: @}}" > delete-hosting-records.json
-if grep -q ResourceRecordSet delete-hosting-records.json; then
-  aws route53 change-resource-record-sets --hosted-zone-id <zone-id> --change-batch file://delete-hosting-records.json
+  --query "{Changes: ResourceRecordSets[?AliasTarget.DNSName=='$HOSTING_CF_DOMAIN.' || ResourceRecords[0].Value=='$HOSTING_CF_DOMAIN'].{Action: 'DELETE', ResourceRecordSet: @}}" > "$HOME/amplify-hosting-export/delete-hosting-records.json"
+if grep -q ResourceRecordSet "$HOME/amplify-hosting-export/delete-hosting-records.json"; then
+  aws route53 change-resource-record-sets --hosted-zone-id <zone-id> --change-batch "file://$HOME/amplify-hosting-export/delete-hosting-records.json"
 else
   echo "Amplify Hosting already removed its records."
 fi
@@ -175,25 +178,25 @@ For each subdomain, for example `www`:
 
 1. Remove the subdomain from the Amplify Hosting domain, and keep the others. Amplify Hosting stops serving the hostname when the update starts.
 
-   Adapted (not in the official docs): the shell variables are enclosed in double quotes.
+   Adapted (not in the official docs): the file is written to a folder outside your repository that only you can read. The shell variables are enclosed in double quotes.
 
    ```bash
    SUB=www
    aws amplify get-domain-association --app-id "${AMPLIFY_HOSTING_APP_ID}" --domain-name <your-domain> \
-     --query "domainAssociation.subDomains[?subDomainSetting.prefix!='$SUB'].subDomainSetting" > keep.json
+     --query "domainAssociation.subDomains[?subDomainSetting.prefix!='$SUB'].subDomainSetting" > "$HOME/amplify-hosting-export/keep.json"
    aws amplify update-domain-association --app-id "${AMPLIFY_HOSTING_APP_ID}" --domain-name <your-domain> \
-     --sub-domain-settings file://keep.json
+     --sub-domain-settings "file://$HOME/amplify-hosting-export/keep.json"
    ```
 
 1. Delete the hostname’s record, and add the hostname to Amplify right away. Don’t wait for the Amplify Hosting update to finish. Amplify accepts the hostname during the update. In testing, waiting tripled the outage, from 1.5 minutes to 4.5 minutes. Replace `<environment>` with the environment the hostname serves.
 
-   Adapted (not in the official docs): the shell variables are enclosed in double quotes.
+   Adapted (not in the official docs): the file is written to a folder outside your repository that only you can read. The shell variables are enclosed in double quotes.
 
    ```bash
    aws route53 list-resource-record-sets --hosted-zone-id <zone-id> \
-     --query "{Changes: ResourceRecordSets[?Name=='$SUB.<your-domain>.' && ResourceRecords[0].Value=='$HOSTING_CF_DOMAIN'].{Action: 'DELETE', ResourceRecordSet: @}}" > delete-record.json
-   if grep -q ResourceRecordSet delete-record.json; then
-     aws route53 change-resource-record-sets --hosted-zone-id <zone-id> --change-batch file://delete-record.json
+     --query "{Changes: ResourceRecordSets[?Name=='$SUB.<your-domain>.' && ResourceRecords[0].Value=='$HOSTING_CF_DOMAIN'].{Action: 'DELETE', ResourceRecordSet: @}}" > "$HOME/amplify-hosting-export/delete-record.json"
+   if grep -q ResourceRecordSet "$HOME/amplify-hosting-export/delete-record.json"; then
+     aws route53 change-resource-record-sets --hosted-zone-id <zone-id> --change-batch "file://$HOME/amplify-hosting-export/delete-record.json"
    else
      echo "Amplify Hosting already removed the record."
    fi
@@ -274,6 +277,7 @@ A DNS record is missing or wrong, or CAA records block the certificate. Run `aws
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/migrate-custom-domain.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/migrate-custom-domain.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
 - Corrected from the official docs: the source says "When you no longer need the app, delete it" with no exception; https://docs.aws.amazon.com/amplify/latest/userguide/migrate-app.html (retrieved 2026-12-24) says to keep the Amplify Hosting app of an Amplify Gen 2 backend. The exception is quoted before the delete command.
 - Adapted: the source leaves `$AMPLIFY_HOSTING_APP_ID` and `$SUB` unquoted in the shell examples; they are enclosed in double quotes, so that the shell doesn’t split or expand the values.
+- Adapted: the source writes `hosting-records.json`, `delete-hosting-records.json`, `keep.json` and `delete-record.json` to the current folder. https://docs.aws.amazon.com/amplify/latest/userguide/migrate-app.html (retrieved 2026-12-24) says that `deploy` "uploads the files in your current folder". The examples use `$HOME/amplify-hosting-export` instead, the same folder as [Steps to migrate your app](./migrate-app.md).
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; in-page links are written as absolute URLs of the source page; the wording is unchanged.
 
 ## Related
