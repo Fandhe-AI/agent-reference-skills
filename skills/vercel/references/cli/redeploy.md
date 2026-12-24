@@ -15,7 +15,7 @@ vercel redeploy https://example-app.vercel.app --environment=staging
 
 | Name | Description |
 |------|-------------|
-| `--json` | Get a structured result; requires a deployment ID or URL |
+| `--json` | Use with a deployment ID or URL to get a structured result |
 | `--approve-commit-author` | If the commit author isn't a team member or has the Viewer role, adds them as a Developer to unblock the build. This can add a paid seat to the team; check the author and team before you use it |
 | `--no-wait` | Exit immediately after requesting redeploy without waiting for completion |
 | `--environment`, `-e` | Environment to redeploy to: `production`, `preview`, or a custom environment name. Without it, redeploys to the environment of the original deployment |
