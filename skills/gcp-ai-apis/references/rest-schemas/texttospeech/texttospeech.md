@@ -18,7 +18,12 @@ Message types referenced by the methods listed under `references/rest/texttospee
 ### `AudioConfig`
 
 - Description of audio data to be synthesized.
-- Version: v1 (same fields in v1beta1)
+- Version: v1
+
+### `AudioConfig` (v1beta1)
+
+- Description of audio data to be synthesized.
+- Version: v1beta1
 
 ### `CancelOperationRequest`
 
@@ -209,6 +214,17 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `speakingRate` | number (double) | Optional. Input only. Speaking rate/speed, in the range \[0.25, 2.0\]. 1.0 is the normal native speed supported by the specific voice. 2.0 is twice as fast, and 0.5 is half as fast. If unset(0.0), defaults to the native 1.0 speed. Any other values < 0.25 or > 2.0 will return an error. |
 | `volumeGainDb` | number (double) | Optional. Input only. Volume gain (in dB) of the normal native volume supported by the specific voice, in the range \[-96.0, 16.0\]. If unset, or set to a value of 0.0 (dB), will play at normal native signal amplitude. A value of -6.0 (dB) will play at approximately half the amplitude of the normal native signal amplitude. A value of +6.0 (dB) will play at approximately twice the amplitude of the normal native signal amplitude. Strongly recommend not to exceed +10 (dB) as there's usually no effective increase in loudness for any value greater than that. |
 
+### `AudioConfig` (v1beta1) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `audioEncoding` | string enum | Required. The format of the audio byte stream. Values: `AUDIO_ENCODING_UNSPECIFIED`, `LINEAR16`, `MP3`, `MP3_64_KBPS`, `OGG_OPUS`, `MULAW`, `ALAW`, `PCM`, `M4A`. |
+| `effectsProfileId` | `array<string>` | Optional. Input only. An identifier which selects 'audio effects' profiles that are applied on (post synthesized) text to speech. Effects are applied on top of each other in the order they are given. See audio profiles (https://cloud.google.com/text-to-speech/docs/audio-profiles) for current supported profile ids. |
+| `pitch` | number (double) | Optional. Input only. Speaking pitch, in the range \[-20.0, 20.0\]. 20 means increase 20 semitones from the original pitch. -20 means decrease 20 semitones from the original pitch. |
+| `sampleRateHertz` | integer (int32) | Optional. The synthesis sample rate (in hertz) for this audio. When this is specified in SynthesizeSpeechRequest, if this is different from the voice's natural sample rate, then the synthesizer will honor this request by converting to the desired sample rate (which might result in worse audio quality), unless the specified sample rate is not supported for the encoding chosen, in which case it will fail the request and return google.rpc.Code.INVALID_ARGUMENT. |
+| `speakingRate` | number (double) | Optional. Input only. Speaking rate/speed, in the range \[0.25, 2.0\]. 1.0 is the normal native speed supported by the specific voice. 2.0 is twice as fast, and 0.5 is half as fast. If unset(0.0), defaults to the native 1.0 speed. Any other values < 0.25 or > 2.0 will return an error. |
+| `volumeGainDb` | number (double) | Optional. Input only. Volume gain (in dB) of the normal native volume supported by the specific voice, in the range \[-96.0, 16.0\]. If unset, or set to a value of 0.0 (dB), will play at normal native signal amplitude. A value of -6.0 (dB) will play at approximately half the amplitude of the normal native signal amplitude. A value of +6.0 (dB) will play at approximately twice the amplitude of the normal native signal amplitude. Strongly recommend not to exceed +10 (dB) as there's usually no effective increase in loudness for any value greater than that. |
+
 ### `CustomPronunciationParams` fields
 
 | Field | Type | Description |
@@ -333,7 +349,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `audioConfig` | AudioConfig | Required. The configuration of the synthesized audio. |
+| `audioConfig` | AudioConfig (definitions by version: [`AudioConfig` (v1)](#audioconfig), [`AudioConfig` (v1beta1)](#audioconfig-v1beta1)) | Required. The configuration of the synthesized audio. |
 | `input` | SynthesisInput | Required. The Synthesizer requires either plain text or SSML as input. |
 | `outputGcsUri` | string | Required. Specifies a Cloud Storage URI for the synthesis results. Must be specified in the format: `gs://bucket_name/object_name`, and the bucket must already exist. |
 | `voice` | VoiceSelectionParams | Required. The desired voice of the synthesized audio. |
@@ -343,7 +359,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `advancedVoiceOptions` | AdvancedVoiceOptions | Optional. Advanced voice options. |
-| `audioConfig` | AudioConfig | Required. The configuration of the synthesized audio. |
+| `audioConfig` | AudioConfig (definition for this version: [`AudioConfig` (v1)](#audioconfig)) | Required. The configuration of the synthesized audio. |
 | `input` | SynthesisInput | Required. The Synthesizer requires either plain text or SSML as input. |
 | `voice` | VoiceSelectionParams | Required. The desired voice of the synthesized audio. |
 
@@ -352,7 +368,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `advancedVoiceOptions` | AdvancedVoiceOptions | Optional. Advanced voice options. |
-| `audioConfig` | AudioConfig | Required. The configuration of the synthesized audio. |
+| `audioConfig` | AudioConfig (definition for this version: [`AudioConfig` (v1beta1)](#audioconfig-v1beta1)) | Required. The configuration of the synthesized audio. |
 | `enableTimePointing` | `array<string enum>` | Whether and what timepoints are returned in the response. Values: `TIMEPOINT_TYPE_UNSPECIFIED`, `SSML_MARK`. |
 | `input` | SynthesisInput | Required. The Synthesizer requires either plain text or SSML as input. |
 | `voice` | VoiceSelectionParams | Required. The desired voice of the synthesized audio. |
@@ -367,7 +383,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `audioConfig` | AudioConfig | The audio metadata of `audio_content`. |
+| `audioConfig` | AudioConfig (definition for this version: [`AudioConfig` (v1beta1)](#audioconfig-v1beta1)) | The audio metadata of `audio_content`. |
 | `audioContent` | string (byte) | The audio data bytes encoded as specified in the request, including the header for encodings that are wrapped in containers (e.g. MP3, OGG_OPUS). For LINEAR16 audio, we include the WAV header. Note: as with all bytes fields, protobuffers use a pure binary representation, whereas JSON representations use base64. |
 | `timepoints` | `array<Timepoint>` | A link between a position in the original request input and a corresponding time in the output audio. It's only supported via `<mark>` of SSML input. |
 

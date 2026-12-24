@@ -92,7 +92,7 @@ skills/gcp-agent-platform-ml/
 手書きの 15 カテゴリが合計 126 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/` のコマンド数（リリーストラック合算）: `colab` 52 / `notebooks` 3 / `workbench` 60
-- `references/rest/` `references/rest-schemas/` の API（2）: `notebooks`（Notebooks API。スキーマ定義 104）/ `colaboratory`（Colab API。スキーマ 12）。各メソッドの `Versions` 行で v1 / v2 / v1beta を確認する
+- `references/rest/` `references/rest-schemas/` の API（2）: `notebooks`（Notebooks API。スキーマ定義 107）/ `colaboratory`（Colab API。スキーマ 12）。各メソッドの `Versions` 行で v1 / v2 / v1beta を確認する
 - `references/iam/` は Notebooks（`notebooks-1` ... `notebooks-4`。ロール 7）と Visual Inspection AI（`visualinspection`。ロール 5）の事前定義ロールと権限
 
 ## 探索手順

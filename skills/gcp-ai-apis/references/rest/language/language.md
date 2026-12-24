@@ -57,7 +57,7 @@ Base URL: `https://language.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://language.googleapis.com/v2/documents:classifyText`
 - Classifies a document into categories.
 - Scopes: `https://www.googleapis.com/auth/cloud-language`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`ClassifyTextRequest` (v2)](../../rest-schemas/language/language-1.md#classifytextrequest), [`ClassifyTextRequest` (v1, v1beta2)](../../rest-schemas/language/language-1.md#classifytextrequest-v1); Response: [`ClassifyTextResponse` (v2)](../../rest-schemas/language/language-1.md#classifytextresponse), [`ClassifyTextResponse` (v1, v1beta2)](../../rest-schemas/language/language-1.md#classifytextresponse-v1)
+- Request: [`ClassifyTextRequest` (v2)](../../rest-schemas/language/language-1.md#classifytextrequest), [`ClassifyTextRequest`](../../rest-schemas/language/language-1.md#classifytextrequest-v1) (same fields in v1, v1beta2; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: [`ClassifyTextResponse` (v2)](../../rest-schemas/language/language-1.md#classifytextresponse), [`ClassifyTextResponse` (v1, v1beta2)](../../rest-schemas/language/language-1.md#classifytextresponse-v1)
 - Request body fields that not every version has (Discovery documents): `classificationModelOptions` (v1, v1beta2 only). Send only the fields of the version you call.
 
 ### `language.documents.moderateText`
@@ -66,7 +66,7 @@ Base URL: `https://language.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://language.googleapis.com/v2/documents:moderateText`
 - Moderates a document for harmful and sensitive categories.
 - Scopes: `https://www.googleapis.com/auth/cloud-language`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`ModerateTextRequest` (v2)](../../rest-schemas/language/language-1.md#moderatetextrequest), [`ModerateTextRequest` (v1, v1beta2)](../../rest-schemas/language/language-1.md#moderatetextrequest-v1); Response: [`ModerateTextResponse` (v2)](../../rest-schemas/language/language-1.md#moderatetextresponse), [`ModerateTextResponse` (v1, v1beta2)](../../rest-schemas/language/language-1.md#moderatetextresponse-v1)
+- Request: [`ModerateTextRequest` (v2)](../../rest-schemas/language/language-1.md#moderatetextrequest), [`ModerateTextRequest`](../../rest-schemas/language/language-1.md#moderatetextrequest-v1) (same fields in v1, v1beta2; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: [`ModerateTextResponse` (v2)](../../rest-schemas/language/language-1.md#moderatetextresponse), [`ModerateTextResponse` (v1, v1beta2)](../../rest-schemas/language/language-1.md#moderatetextresponse-v1)
 - Request body fields that not every version has (Discovery documents): `modelVersion` (v2 only). Send only the fields of the version you call.
 
 ### Example request
