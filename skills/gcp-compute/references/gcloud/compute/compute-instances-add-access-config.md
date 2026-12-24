@@ -114,9 +114,12 @@ FLAGS
      At most one of these can be specified:
 
        --public-ptr-domain=PUBLIC_PTR_DOMAIN
-          Assigns a custom PTR domain for the external IP in the access
-          configuration. Mutually exclusive with no-public-ptr. This option can
-          only be specified for the default network-interface, "nic0".
+          Fully qualified domain name (FQDN) assigned as the custom DNS PTR
+          record for reverse DNS resolution of the external IP address in the
+          access configuration. The domain string must be a valid DNS name (for
+          example, mail.example.com.). Must be specified with --public-ptr.
+          This option can only be specified for the default network interface
+          (nic0) and is mutually exclusive with --no-public-ptr.
 
        --no-public-ptr-domain
           If both this flag and --public-ptr are specified, creates a DNS PTR
@@ -187,14 +190,14 @@ SYNOPSIS
 | `gcloud compute instances add-access-config` | `--zone=ZONE` | FLAGS | Zone of the instance to operate on. |
 | `gcloud compute instances add-access-config` | `--public-ptr` | FLAGS | Creates a DNS PTR record for the external IP in the access configuration. |
 | `gcloud compute instances add-access-config` | `--no-public-ptr` | FLAGS | If provided, no DNS PTR record is created for the external IP in the access configuration. |
-| `gcloud compute instances add-access-config` | `--public-ptr-domain=PUBLIC_PTR_DOMAIN` | FLAGS | Assigns a custom PTR domain for the external IP in the access configuration. |
+| `gcloud compute instances add-access-config` | `--public-ptr-domain=PUBLIC_PTR_DOMAIN` | FLAGS | Fully qualified domain name (FQDN) assigned as the custom DNS PTR record for reverse DNS resolution of the external IP address in the access configuration. |
 | `gcloud compute instances add-access-config` | `--no-public-ptr-domain` | FLAGS | If both this flag and --public-ptr are specified, creates a DNS PTR record for the external IP in the access configuration with the PTR domain name being the DNS name of the instance. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add-access-config` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instances/add-access-config (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

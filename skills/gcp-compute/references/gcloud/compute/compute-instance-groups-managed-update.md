@@ -128,9 +128,11 @@ FLAGS
         disable.
 
      --list-managed-instances-results=MODE
-        Pagination behavior for the group's listManagedInstances API method.
-        This flag does not affect the group's gcloud or console list-instances
-        behavior. By default it is set to pageless. MODE must be one of:
+        Pagination behavior for the managed instance group's
+        listManagedInstances API method. This setting governs only the
+        underlying API response and does not affect gcloud CLI or Google Cloud
+        console instance listing behavior. Default is pageless. MODE must be
+        one of:
 
          pageless
             Pagination is disabled for the group's listManagedInstances API
@@ -311,7 +313,13 @@ FLAGS
      Stateful policy settings for the managed instance group.
 
      --remove-stateful-disks=DEVICE_NAME,[DEVICE_NAME,...]
-        Remove stateful configuration for the specified disks.
+        Device names of the disks whose stateful configuration should be
+        removed from the managed instance group's stateful policy, provided as
+        a comma-separated list. When statefulness is removed for a disk, its
+        data is no longer preserved during instance recreations, auto-healing,
+        or updates. This flag only modifies the group's stateful policy and
+        does not immediately detach or delete the underlying disks from
+        currently running instances.
 
      --remove-stateful-external-ips=INTERFACE_NAME,[...]
         Remove stateful configuration for the specified interfaces for external
@@ -427,24 +435,30 @@ FLAGS
      At most one of these can be specified:
 
        --remove-workload-policy
-          Detaches the workload policy from the managed instance group.
+          Detach the currently assigned workload policy from the managed
+          instance group.
 
        --workload-policy=WORKLOAD_POLICY
-          Specifies the workload policy for the managed instance group. It can
-          be a full or partial URL to a resource policy containing the workload
-          policy.
+          Full or partial URL of a resource policy containing the workload
+          configuration for the managed instance group. This value must be
+          provided as a string, formatted as either a complete API endpoint URI
+          (for example,
+          https://compute.googleapis.com/compute/v1/projects/my-project/regions/us-central1/resourcePolicies/my-policy)
+          or a relative resource path (for example,
+          regions/us-central1/resourcePolicies/my-policy).
 
      Parameters for setting standby policy.
 
      --standby-policy-initial-delay=STANDBY_POLICY_INITIAL_DELAY
-        Specifies the number of seconds that the MIG should wait before
-        suspending or stopping a VM. The initial delay gives the initialization
-        script the time to prepare your VM for a quick scale out.
+        Number of seconds that the managed instance group (MIG) waits before
+        suspending or stopping a VM instance. This initial delay gives
+        initialization scripts time to prepare the VM instance for a quick
+        scale-out before transitioning into a standby state.
 
      --standby-policy-mode=STANDBY_POLICY_MODE
-        Defines how a MIG resumes or starts VMs from a standby pool when the
-        group scales out. The default mode is manual. STANDBY_POLICY_MODE must
-        be one of:
+        Defines how a managed instance group (MIG) resumes or starts VM
+        instances from a standby pool when the group scales out. Default is
+        manual. STANDBY_POLICY_MODE must be one of:
 
          manual
             MIG does not automatically resume or start VMs in the standby pool
@@ -456,15 +470,23 @@ FLAGS
      Parameters for setting update policy for this managed instance group.
 
      --update-policy-max-surge=MAX_SURGE
-        Maximum additional number of VMs that can be created during the update
-        process. This can be a fixed number (e.g. 5) or a percentage of size to
-        the managed instance group (e.g. 10%).
+        Maximum number of additional VM instances that can be temporarily
+        created above the managed instance group's target size during an update
+        process. This value can be specified either as a fixed integer
+        representing an exact number of VM instances (for example, 5) or as a
+        percentage string relative to the group's target size (for example,
+        10%). When using a percentage, the % symbol must be explicitly
+        included. Specifying this surge capacity ensures that the group
+        maintains availability during a rolling update by spinning up new
+        instances before terminating out-of-date ones.
 
      --update-policy-max-unavailable=MAX_UNAVAILABLE
-        Maximum number of VMs that can be unavailable during the update
-        process. This can be a fixed number (e.g. 5) or a percentage of size to
-        the managed instance group (e.g. 10%). Defaults to the number of zones
-        in which the managed instance group operates.
+        Maximum number of VM instances that can be unavailable during the
+        update process. Express this value as either a fixed integer
+        representing the exact count (for example, 5) or as a percentage string
+        relative to the managed instance group's target size (for example,
+        10%). This value defaults to the number of zones in which the managed
+        instance group operates.
 
      --update-policy-minimal-action=UPDATE_POLICY_MINIMAL_ACTION
         Use this flag to minimize disruption as much as possible or to apply a
@@ -510,8 +532,9 @@ FLAGS
             flag.
 
      --update-policy-replacement-method=UPDATE_POLICY_REPLACEMENT_METHOD
-        Type of replacement method. Specifies what action will be taken to
-        update VMs. UPDATE_POLICY_REPLACEMENT_METHOD must be one of:
+        Replacement method used to update VM instances during a managed
+        instance group rolling update. UPDATE_POLICY_REPLACEMENT_METHOD must be
+        one of:
 
          recreate
             Recreate VMs and preserve the VM names. The VM IDs and creation
@@ -667,7 +690,7 @@ SYNOPSIS
 | `gcloud compute instance-groups managed update` | `--default-action-on-vm-failure=ACTION_ON_VM_FAILURE` | FLAGS | Specifies the action that a MIG performs on a failed VM. |
 | `gcloud compute instance-groups managed update` | `--description=DESCRIPTION` | FLAGS | An optional description for this group. |
 | `gcloud compute instance-groups managed update` | `--[no-]force-update-on-repair` | FLAGS | Specifies whether to apply the group's latest configuration when repairing a VM. |
-| `gcloud compute instance-groups managed update` | `--list-managed-instances-results=MODE` | FLAGS | Pagination behavior for the group's listManagedInstances API method. |
+| `gcloud compute instance-groups managed update` | `--list-managed-instances-results=MODE` | FLAGS | Pagination behavior for the managed instance group's listManagedInstances API method. |
 | `gcloud compute instance-groups managed update` | `--on-repair-allow-changing-zone=ON_REPAIR_ALLOW_CHANGING_ZONE` | FLAGS | Specifies whether the MIG can change a VM's zone during a repair. |
 | `gcloud compute instance-groups managed update` | `--size=SIZE` | FLAGS | Target number of running instances in managed instance group. |
 | `gcloud compute instance-groups managed update` | `--stopped-size=STOPPED_SIZE` | FLAGS | Specifies the target size of stopped VMs in the group. |
@@ -687,29 +710,29 @@ SYNOPSIS
 | `gcloud compute instance-groups managed update` | `--target-distribution-shape=SHAPE` | FLAGS | Specifies how a regional managed instance group distributes its instances across zones within the region. |
 | `gcloud compute instance-groups managed update` | `--region=REGION` | FLAGS | Region of the managed instance group to update. |
 | `gcloud compute instance-groups managed update` | `--zone=ZONE` | FLAGS | Zone of the managed instance group to update. |
-| `gcloud compute instance-groups managed update` | `--remove-stateful-disks=DEVICE_NAME,[DEVICE_NAME,...]` | FLAGS | Remove stateful configuration for the specified disks. |
+| `gcloud compute instance-groups managed update` | `--remove-stateful-disks=DEVICE_NAME,[DEVICE_NAME,...]` | FLAGS | Device names of the disks whose stateful configuration should be removed from the managed instance group's stateful policy, provided as a comma-separated list. |
 | `gcloud compute instance-groups managed update` | `--remove-stateful-external-ips=INTERFACE_NAME,[...]` | FLAGS | Remove stateful configuration for the specified interfaces for external IPs. |
 | `gcloud compute instance-groups managed update` | `--remove-stateful-internal-ips=INTERFACE_NAME,[...]` | FLAGS | Remove stateful configuration for the specified interfaces for internal IPs. |
 | `gcloud compute instance-groups managed update` | `--stateful-disk=[auto-delete=AUTO-DELETE],[device-name=DEVICE-NAME]` | FLAGS | Disks considered stateful by the instance group. |
 | `gcloud compute instance-groups managed update` | `--stateful-external-ip=[enabled],[auto-delete=AUTO-DELETE],[interface-name=INTERFACE-NAME]` | FLAGS | Managed instance groups preserve stateful IPs on VM autohealing, update, and recreate events. |
 | `gcloud compute instance-groups managed update` | `--stateful-internal-ip=[enabled],[auto-delete=AUTO-DELETE],[interface-name=INTERFACE-NAME]` | FLAGS | Managed instance groups preserve stateful IPs on VM autohealing, update, and recreate events. |
-| `gcloud compute instance-groups managed update` | `--remove-workload-policy` | FLAGS | Detaches the workload policy from the managed instance group. |
-| `gcloud compute instance-groups managed update` | `--workload-policy=WORKLOAD_POLICY` | FLAGS | Specifies the workload policy for the managed instance group. |
-| `gcloud compute instance-groups managed update` | `--standby-policy-initial-delay=STANDBY_POLICY_INITIAL_DELAY` | FLAGS | Specifies the number of seconds that the MIG should wait before suspending or stopping a VM. |
-| `gcloud compute instance-groups managed update` | `--standby-policy-mode=STANDBY_POLICY_MODE` | FLAGS | Defines how a MIG resumes or starts VMs from a standby pool when the group scales out. |
-| `gcloud compute instance-groups managed update` | `--update-policy-max-surge=MAX_SURGE` | FLAGS | Maximum additional number of VMs that can be created during the update process. |
-| `gcloud compute instance-groups managed update` | `--update-policy-max-unavailable=MAX_UNAVAILABLE` | FLAGS | Maximum number of VMs that can be unavailable during the update process. |
+| `gcloud compute instance-groups managed update` | `--remove-workload-policy` | FLAGS | Detach the currently assigned workload policy from the managed instance group. |
+| `gcloud compute instance-groups managed update` | `--workload-policy=WORKLOAD_POLICY` | FLAGS | Full or partial URL of a resource policy containing the workload configuration for the managed instance group. |
+| `gcloud compute instance-groups managed update` | `--standby-policy-initial-delay=STANDBY_POLICY_INITIAL_DELAY` | FLAGS | Number of seconds that the managed instance group (MIG) waits before suspending or stopping a VM instance. |
+| `gcloud compute instance-groups managed update` | `--standby-policy-mode=STANDBY_POLICY_MODE` | FLAGS | Defines how a managed instance group (MIG) resumes or starts VM instances from a standby pool when the group scales out. |
+| `gcloud compute instance-groups managed update` | `--update-policy-max-surge=MAX_SURGE` | FLAGS | Maximum number of additional VM instances that can be temporarily created above the managed instance group's target size during an update process. |
+| `gcloud compute instance-groups managed update` | `--update-policy-max-unavailable=MAX_UNAVAILABLE` | FLAGS | Maximum number of VM instances that can be unavailable during the update process. |
 | `gcloud compute instance-groups managed update` | `--update-policy-minimal-action=UPDATE_POLICY_MINIMAL_ACTION` | FLAGS | Use this flag to minimize disruption as much as possible or to apply a more disruptive action than is strictly necessary. |
 | `gcloud compute instance-groups managed update` | `--update-policy-most-disruptive-action=UPDATE_POLICY_MOST_DISRUPTIVE_ACTION` | FLAGS | Use this flag to prevent an update if it requires more disruption than you can afford. |
-| `gcloud compute instance-groups managed update` | `--update-policy-replacement-method=UPDATE_POLICY_REPLACEMENT_METHOD` | FLAGS | Type of replacement method. |
+| `gcloud compute instance-groups managed update` | `--update-policy-replacement-method=UPDATE_POLICY_REPLACEMENT_METHOD` | FLAGS | Replacement method used to update VM instances during a managed instance group rolling update. |
 | `gcloud compute instance-groups managed update` | `--update-policy-type=UPDATE_TYPE` | FLAGS | Specifies the type of update process. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Adapted from the official docs: the help of `gcloud compute instance-groups managed update` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute instance-groups managed update`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Add the update flags on this page for the fields you change.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute instance-groups managed update --http-health-check`: "HttpHealthCheck is deprecated. Use --health-check instead."; `gcloud compute instance-groups managed update --https-health-check`: "HttpsHealthCheck is deprecated. Use --health-check instead.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute instance-groups managed update --http-health-check`: "HttpHealthCheck is deprecated. Use --health-check instead."; `gcloud compute instance-groups managed update --https-health-check`: "HttpsHealthCheck is deprecated. Use --health-check instead.".
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instance-groups/managed/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

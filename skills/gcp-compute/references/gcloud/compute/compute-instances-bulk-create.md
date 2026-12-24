@@ -651,10 +651,16 @@ OPTIONAL FLAGS
             (https://cloud.google.com/compute/docs/startupscript).
 
      --metadata-from-file=KEY=LOCAL_FILE_PATH,[...]
-        Same as --metadata except that the value for the entry will be read
-        from a local file. A value can be read from standard input by
-        specifying ``-'' as the file path. This is useful for values that are
-        too large such as startup-script contents.
+        Comma-separated list of key-value pairs where the key is the metadata
+        entry name and the value is the path to a local file containing the
+        metadata content (for example,
+        startup-script=./startup.sh,ssh-keys=./keys.pub). If a file path
+        contains spaces, then enclose the path or the flag value in double
+        quotes (for example, "startup-script=./my script.sh"). You can also
+        read a value from standard input by specifying '-' as the file path.
+        This flag reads values directly from the local filesystem and is
+        functionally equivalent to the --metadata flag, but is suitable for
+        payloads that are too large to pass inline.
 
      --min-count=MIN_COUNT
         The minimum number of Compute Engine virtual machines that must be
@@ -713,7 +719,8 @@ OPTIONAL FLAGS
 
          nic-type
             Specifies the Network Interface Controller (NIC) type for the
-            interface. NIC_TYPE must be one of: GVNIC, VIRTIO_NET.
+            interface. NIC_TYPE must be one of: GVNIC, IDPF, IRDMA, MRDMA,
+            VIRTIO_NET.
 
          no-address
             If specified the interface will have no external IP. If not
@@ -738,14 +745,15 @@ OPTIONAL FLAGS
             is disabled by default.
 
      --network-performance-configs=[PROPERTY=VALUE,...]
-        Configures network performance settings for the instance. If this flag
-        is not specified, the instance will be created with its default network
-        performance configuration.
+        Network performance configuration settings for the instance, formatted
+        as a comma-separated list of key-value pairs. If this flag is not
+        specified, the instance is created with its default network performance
+        configuration.
 
          total-egress-bandwidth-tier
-            Total egress bandwidth is the available outbound bandwidth from a
-            VM, regardless of whether the traffic is going to internal IP or
-            external IP destinations. The following tier values are allowed:
+            Total available outbound bandwidth from a VM instance, regardless
+            of whether the traffic is routed to internal or external IP
+            destinations. The following tier values are allowed:
             [DEFAULT,TIER_1]
 
      --network-tier=NETWORK_TIER
@@ -1042,30 +1050,35 @@ OPTIONAL FLAGS
      Custom machine type extensions.
 
      --custom-cpu=CUSTOM_CPU
-        A whole number value specifying the number of cores that are needed in
-        the custom machine type.
-
-        For some machine types, shared-core values can also be used. For
-        example, for E2 machine types, you can specify micro, small, or medium.
+        Number of vCPUs required for a custom machine type configuration. Must
+        be provided as a whole number (for example, 4) for dedicated cores, or
+        as a specific string identifier (micro, small, or medium) when
+        configuring shared-core machine families such as E2. Must be specified
+        with --custom-memory.
 
         This flag argument must be specified if any of the other arguments in
         this group are specified.
 
      --custom-memory=CUSTOM_MEMORY
-        A whole number value indicating how much memory is desired in the
-        custom machine type. A size unit should be provided (eg. 3072MB or 9GB)
-        - if no units are specified, GB is assumed.
+        Amount of memory allocated for a custom machine type instance. A size
+        unit can be provided (for example, 3072MB or 9GB). If no unit is
+        specified, GB is assumed. Must be specified with --custom-cpu.
 
         This flag argument must be specified if any of the other arguments in
         this group are specified.
 
      --custom-extensions
-        Use the extended custom machine type.
+        Enables extended custom machine types for the instance, allowing the
+        memory-to-vCPU ratio to exceed standard limitations. Must be specified
+        with --custom-cpu and --custom-memory.
 
      --custom-vm-type=CUSTOM_VM_TYPE
-        Specifies a custom machine type. The default is n1. For more
-        information about custom machine types, see:
-        https://cloud.google.com/compute/docs/general-purpose-machines#custom_machine_types
+        Base machine series used to construct a custom machine type when
+        configuring custom vCPU and memory dimensions. Accepts a string value
+        representing the machine family series (for example, n1, n2, e2, or
+        n2d). The default is n1. Must be specified with --custom-cpu and
+        --custom-memory. For more information, see Custom machine types
+        (https://cloud.google.com/compute/docs/general-purpose-machines#custom_machine_types).
 
      --image-project=IMAGE_PROJECT
         The Google Cloud project against which all image and image family
@@ -1254,7 +1267,11 @@ OPTIONAL FLAGS
           manage your Google SQL Service instances.
 
        --no-scopes
-          Create instance without scopes
+          Create the instance without default Google Cloud API access scopes.
+          When specified, the instance is configured without default access
+          scopes, preventing attached service accounts from authenticating with
+          Google Cloud APIs unless alternative credentials are provided.
+          Mutually exclusive with --scopes.
 
      At most one of these can be specified:
 
@@ -1269,7 +1286,10 @@ OPTIONAL FLAGS
           account.
 
        --no-service-account
-          Create instance without service account
+          Create the instance without an attached service account. Applications
+          running on the VM instance do not have automatic access to Google
+          Cloud APIs. Must be specified with --no-scopes. This flag is mutually
+          exclusive with --service-account.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -1508,13 +1528,13 @@ SYNOPSIS
 | `gcloud compute instances bulk create` | `--max-count-per-zone=[ZONE=MAX_COUNT_PER_ZONE,...]` | OPTIONAL FLAGS | Maximum number of instances per zone specified as key-value pairs. |
 | `gcloud compute instances bulk create` | `--max-run-duration=MAX_RUN_DURATION` | OPTIONAL FLAGS | Limits how long this VM instance can run, specified as a duration relative to the last time when the VM began running. |
 | `gcloud compute instances bulk create` | `--metadata=KEY=VALUE,[KEY=VALUE,...]` | OPTIONAL FLAGS | Metadata to be made available to the guest operating system running on the instances. |
-| `gcloud compute instances bulk create` | `--metadata-from-file=KEY=LOCAL_FILE_PATH,[...]` | OPTIONAL FLAGS | Same as --metadata except that the value for the entry will be read from a local file. |
+| `gcloud compute instances bulk create` | `--metadata-from-file=KEY=LOCAL_FILE_PATH,[...]` | OPTIONAL FLAGS | Comma-separated list of key-value pairs where the key is the metadata entry name and the value is the path to a local file containing the metadata content (for example, startup-script=./startup.sh,ssh-keys=./keys.pub). |
 | `gcloud compute instances bulk create` | `--min-count=MIN_COUNT` | OPTIONAL FLAGS | The minimum number of Compute Engine virtual machines that must be successfully created for the operation to be considered a success. |
 | `gcloud compute instances bulk create` | `--min-cpu-platform=PLATFORM` | OPTIONAL FLAGS | When specified, the VM will be scheduled on host with specified CPU architecture or a newer one. |
 | `gcloud compute instances bulk create` | `--min-node-cpu=MIN_NODE_CPU` | OPTIONAL FLAGS | Minimum number of virtual CPUs this instance will consume when running on a sole-tenant node. |
 | `gcloud compute instances bulk create` | `--network=NETWORK` | OPTIONAL FLAGS | Specifies the network that the VM instances are a part of. |
 | `gcloud compute instances bulk create` | `--network-interface=[PROPERTY=VALUE,...]` | OPTIONAL FLAGS | Adds a network interface to the instance. |
-| `gcloud compute instances bulk create` | `--network-performance-configs=[PROPERTY=VALUE,...]` | OPTIONAL FLAGS | Configures network performance settings for the instance. |
+| `gcloud compute instances bulk create` | `--network-performance-configs=[PROPERTY=VALUE,...]` | OPTIONAL FLAGS | Network performance configuration settings for the instance, formatted as a comma-separated list of key-value pairs. |
 | `gcloud compute instances bulk create` | `--network-tier=NETWORK_TIER` | OPTIONAL FLAGS | Specifies the network tier that will be used to configure the instance. |
 | `gcloud compute instances bulk create` | `--performance-monitoring-unit=PERFORMANCE_MONITORING_UNIT` | OPTIONAL FLAGS | The type of performance monitoring counters (PMCs) to enable in the instance. |
 | `gcloud compute instances bulk create` | `--post-key-revocation-action-type=POLICY` | OPTIONAL FLAGS | Specifies the behavior of the instance when the KMS key of one of its attached disks is revoked. |
@@ -1544,10 +1564,10 @@ SYNOPSIS
 | `gcloud compute instances bulk create` | `--boot-disk-kms-project=BOOT_DISK_KMS_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
 | `gcloud compute instances bulk create` | `--confidential-compute` | OPTIONAL FLAGS | (DEPRECATED) The instance boots with Confidential Computing enabled. |
 | `gcloud compute instances bulk create` | `--confidential-compute-type=CONFIDENTIAL_COMPUTE_TYPE` | OPTIONAL FLAGS | The instance boots with Confidential Computing enabled. |
-| `gcloud compute instances bulk create` | `--custom-cpu=CUSTOM_CPU` | OPTIONAL FLAGS | A whole number value specifying the number of cores that are needed in the custom machine type. |
-| `gcloud compute instances bulk create` | `--custom-memory=CUSTOM_MEMORY` | OPTIONAL FLAGS | A whole number value indicating how much memory is desired in the custom machine type. |
-| `gcloud compute instances bulk create` | `--custom-extensions` | OPTIONAL FLAGS | Use the extended custom machine type. |
-| `gcloud compute instances bulk create` | `--custom-vm-type=CUSTOM_VM_TYPE` | OPTIONAL FLAGS | Specifies a custom machine type. |
+| `gcloud compute instances bulk create` | `--custom-cpu=CUSTOM_CPU` | OPTIONAL FLAGS | Number of vCPUs required for a custom machine type configuration. |
+| `gcloud compute instances bulk create` | `--custom-memory=CUSTOM_MEMORY` | OPTIONAL FLAGS | Amount of memory allocated for a custom machine type instance. |
+| `gcloud compute instances bulk create` | `--custom-extensions` | OPTIONAL FLAGS | Enables extended custom machine types for the instance, allowing the memory-to-vCPU ratio to exceed standard limitations. |
+| `gcloud compute instances bulk create` | `--custom-vm-type=CUSTOM_VM_TYPE` | OPTIONAL FLAGS | Base machine series used to construct a custom machine type when configuring custom vCPU and memory dimensions. |
 | `gcloud compute instances bulk create` | `--image-project=IMAGE_PROJECT` | OPTIONAL FLAGS | The Google Cloud project against which all image and image family references will be resolved. |
 | `gcloud compute instances bulk create` | `--image=IMAGE` | OPTIONAL FLAGS | Specifies the boot image for the instances. |
 | `gcloud compute instances bulk create` | `--image-family=IMAGE_FAMILY` | OPTIONAL FLAGS | The image family for the operating system that the boot disk will be initialized with. |
@@ -1562,17 +1582,17 @@ SYNOPSIS
 | `gcloud compute instances bulk create` | `--reservation=RESERVATION` | OPTIONAL FLAGS | The name of the reservation, required when --reservation-affinity=specific. |
 | `gcloud compute instances bulk create` | `--reservation-affinity=RESERVATION_AFFINITY` | OPTIONAL FLAGS | The type of reservation for the instance. Default: "any". |
 | `gcloud compute instances bulk create` | `--scopes=[SCOPE,...]` | OPTIONAL FLAGS | If not provided, the instance will be assigned the default scopes, described below. |
-| `gcloud compute instances bulk create` | `--no-scopes` | OPTIONAL FLAGS | Create instance without scopes |
+| `gcloud compute instances bulk create` | `--no-scopes` | OPTIONAL FLAGS | Create the instance without default Google Cloud API access scopes. |
 | `gcloud compute instances bulk create` | `--service-account=SERVICE_ACCOUNT` | OPTIONAL FLAGS | A service account is an identity attached to the instance. |
-| `gcloud compute instances bulk create` | `--no-service-account` | OPTIONAL FLAGS | Create instance without service account |
+| `gcloud compute instances bulk create` | `--no-service-account` | OPTIONAL FLAGS | Create the instance without an attached service account. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute instances bulk create --confidential-compute`: "The --confidential-compute flag will soon be deprecated. Please use --confidential-compute-type=SEV instead"; `gcloud compute instances bulk create --maintenance-policy`: "The --maintenance-policy flag is now deprecated. Please use --on-host-maintenance instead."; `gcloud compute instances bulk create --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances.".
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute instances bulk create --confidential-compute`: "The --confidential-compute flag will soon be deprecated. Please use --confidential-compute-type=SEV instead"; `gcloud compute instances bulk create --maintenance-policy`: "The --maintenance-policy flag is now deprecated. Please use --on-host-maintenance instead."; `gcloud compute instances bulk create --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances.".
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instances/bulk/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

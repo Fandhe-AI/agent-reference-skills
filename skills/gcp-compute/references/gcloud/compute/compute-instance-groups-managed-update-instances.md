@@ -62,10 +62,17 @@ REQUIRED FLAGS
      Exactly one of these must be specified:
 
        --all-instances
-          Update all instances in the group.
+          Immediately apply the configuration update to all instances in the
+          managed instance group according to the command's action flags,
+          rather than following the group's rolling update policy.
 
        --instances=INSTANCE,[INSTANCE,...]
-          Names of instances to update.
+          Comma-separated list of names or URIs of the VM instances to update
+          within the specified managed instance group. The targeted instances
+          must already exist as current members of the group. Specifying this
+          flag restricts the update operation exclusively to the listed
+          instances instead of applying changes to the entire managed instance
+          group.
 
 OPTIONAL FLAGS
      --minimal-action=MINIMAL_ACTION; default="none"
@@ -195,8 +202,8 @@ SYNOPSIS
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
 | `gcloud compute instance-groups managed update-instances` | `NAME` | POSITIONAL ARGUMENTS | Name of the managed instance group to operate on. |
-| `gcloud compute instance-groups managed update-instances` | `--all-instances` | REQUIRED FLAGS | Update all instances in the group. |
-| `gcloud compute instance-groups managed update-instances` | `--instances=INSTANCE,[INSTANCE,...]` | REQUIRED FLAGS | Names of instances to update. |
+| `gcloud compute instance-groups managed update-instances` | `--all-instances` | REQUIRED FLAGS | Immediately apply the configuration update to all instances in the managed instance group according to the command's action flags, rather than following the group's rolling update policy. |
+| `gcloud compute instance-groups managed update-instances` | `--instances=INSTANCE,[INSTANCE,...]` | REQUIRED FLAGS | Comma-separated list of names or URIs of the VM instances to update within the specified managed instance group. |
 | `gcloud compute instance-groups managed update-instances` | `--minimal-action=MINIMAL_ACTION` | OPTIONAL FLAGS | Use this flag to minimize disruption as much as possible or to apply a more disruptive action than is strictly necessary. Default: "none". |
 | `gcloud compute instance-groups managed update-instances` | `--most-disruptive-allowed-action=MOST_DISRUPTIVE_ALLOWED_ACTION` | OPTIONAL FLAGS | Use this flag to prevent an update if it requires more disruption than you can afford. Default: "replace". |
 | `gcloud compute instance-groups managed update-instances` | `--region=REGION` | OPTIONAL FLAGS | Region of the managed instance group to operate on. |
@@ -204,9 +211,9 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update-instances` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NAME_ID`), also in their descriptions.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instance-groups/managed/update-instances (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
