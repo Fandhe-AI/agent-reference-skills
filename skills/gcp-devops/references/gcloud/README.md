@@ -13,5 +13,5 @@
 | gcloud device-run | 27 commands across release tracks | [device-run/README.md](./device-run/README.md) |
 | gcloud software-delivery-trust | 24 commands and 1 command group across release tracks | [software-delivery-trust/README.md](./software-delivery-trust/README.md) |
 | gcloud source | 31 commands across release tracks | [source/README.md](./source/README.md) |
-| gcloud source-manager | 159 commands across release tracks | [source-manager/README.md](./source-manager/README.md) |
-| gcloud workload-manager | 7 commands across release tracks | [workload-manager/README.md](./workload-manager/README.md) |
+| gcloud source-manager | 174 commands across release tracks | [source-manager/README.md](./source-manager/README.md) |
+| gcloud workload-manager | 14 commands across release tracks | [workload-manager/README.md](./workload-manager/README.md) |

@@ -45,7 +45,7 @@ skills/gcp-devops/
       device-run/                 # Developer Device Platform（Device Run）: devices・sessions・software-versions・operations・locations（alpha / beta のみ）
         README.md
         device-run-<group>.md
-      workload-manager/           # Workload Manager: evaluations・rules（alpha のみ）
+      workload-manager/           # Workload Manager: evaluations・rules（alpha / beta）
         README.md
         workload-manager-<group>.md
       software-delivery-trust/    # attestations・authorities・policies・policy-bindings・settings・operations（alpha のみ。ガイドなし）
@@ -134,7 +134,7 @@ skills/gcp-devops/
 
 `references/gcloud/` が担当する gcloud グループ（13）: `artifacts` / `builds` / `deploy` / `source-manager` / `source` / `developer-connect` / `apphub` / `design-center` / `app-lifecycle-manager` / `app-optimize` / `workload-manager` / `software-delivery-trust` / `device-run`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）（各ページ冒頭に明記）。
 
-- alpha のみのグループは `workload-manager` と `software-delivery-trust`、beta のみのグループは `app-optimize`。`device-run` は alpha と beta のみ（devices・sessions・software-versions は alpha / beta、operations・locations は alpha のみ）。`design-center` は GA と alpha、`app-lifecycle-manager` は GA・alpha・beta のコマンドを持つ（gcloud 593.0.0 の生成ページで確認）
+- alpha のみのグループは `software-delivery-trust`、beta のみのグループは `app-optimize`。`workload-manager` は alpha / beta のみ。`device-run` は alpha と beta のみ（devices・sessions・software-versions は alpha / beta、operations・locations は alpha のみ）。`design-center` は GA と alpha、`app-lifecycle-manager` は GA と beta のコマンドを持つ（gcloud 593.0.0 / 596.0.1 の生成ページで確認）
 - `source` グループは Cloud Source Repositories（新規顧客は利用不可）。Secure Source Manager は `source-manager` グループ
 - `deploy` グループの `releases create` の `--skaffold-file` 等は Skaffold に依存する。Skaffold の gcloud 同梱終了は上記の告知と `cloud-deploy-skaffold-targets/` を参照する
 - `gcloud container images`（Container Registry 向けの旧コマンド）は `container` グループで `gcp-gke` の担当

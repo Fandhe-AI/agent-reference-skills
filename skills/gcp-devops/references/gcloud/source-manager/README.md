@@ -16,12 +16,12 @@
 | gcloud source-manager locations | 3 commands (alpha, beta, ga); source-manager locations list … | [source-manager-locations.md](./source-manager-locations.md) |
 | gcloud source-manager operations | 6 commands (alpha, beta, ga); source-manager operations describe … | [source-manager-operations.md](./source-manager-operations.md) |
 | gcloud source-manager pull-requests close | 3 commands (alpha, beta, ga); source-manager pull-requests close … | [source-manager-pull-requests-close.md](./source-manager-pull-requests-close.md) |
-| gcloud source-manager pull-requests comments | 16 commands (alpha, beta); beta source-manager pull-requests comments batch-create … | [source-manager-pull-requests-comments.md](./source-manager-pull-requests-comments.md) |
-| gcloud source-manager pull-requests create | 2 commands (alpha, beta); beta source-manager pull-requests create … | [source-manager-pull-requests-create.md](./source-manager-pull-requests-create.md) |
-| gcloud source-manager pull-requests describe | 2 commands (alpha, beta); beta source-manager pull-requests describe … | [source-manager-pull-requests-describe.md](./source-manager-pull-requests-describe.md) |
-| gcloud source-manager pull-requests list | 2 commands (alpha, beta); beta source-manager pull-requests list … | [source-manager-pull-requests-list.md](./source-manager-pull-requests-list.md) |
-| gcloud source-manager pull-requests list-file-diffs | 2 commands (alpha, beta); beta source-manager pull-requests list-file-diffs … | [source-manager-pull-requests-list-file-diffs.md](./source-manager-pull-requests-list-file-diffs.md) |
-| gcloud source-manager pull-requests merge | 2 commands (alpha, beta); beta source-manager pull-requests merge … | [source-manager-pull-requests-merge.md](./source-manager-pull-requests-merge.md) |
-| gcloud source-manager pull-requests open | 2 commands (alpha, beta); beta source-manager pull-requests open … | [source-manager-pull-requests-open.md](./source-manager-pull-requests-open.md) |
-| gcloud source-manager pull-requests update | 2 commands (alpha, beta); beta source-manager pull-requests update … | [source-manager-pull-requests-update.md](./source-manager-pull-requests-update.md) |
+| gcloud source-manager pull-requests comments | 24 commands (alpha, beta, ga); source-manager pull-requests comments batch-create … | [source-manager-pull-requests-comments.md](./source-manager-pull-requests-comments.md) |
+| gcloud source-manager pull-requests create | 3 commands (alpha, beta, ga); source-manager pull-requests create … | [source-manager-pull-requests-create.md](./source-manager-pull-requests-create.md) |
+| gcloud source-manager pull-requests describe | 3 commands (alpha, beta, ga); source-manager pull-requests describe … | [source-manager-pull-requests-describe.md](./source-manager-pull-requests-describe.md) |
+| gcloud source-manager pull-requests list | 3 commands (alpha, beta, ga); source-manager pull-requests list … | [source-manager-pull-requests-list.md](./source-manager-pull-requests-list.md) |
+| gcloud source-manager pull-requests list-file-diffs | 3 commands (alpha, beta, ga); source-manager pull-requests list-file-diffs … | [source-manager-pull-requests-list-file-diffs.md](./source-manager-pull-requests-list-file-diffs.md) |
+| gcloud source-manager pull-requests merge | 3 commands (alpha, beta, ga); source-manager pull-requests merge … | [source-manager-pull-requests-merge.md](./source-manager-pull-requests-merge.md) |
+| gcloud source-manager pull-requests open | 3 commands (alpha, beta, ga); source-manager pull-requests open … | [source-manager-pull-requests-open.md](./source-manager-pull-requests-open.md) |
+| gcloud source-manager pull-requests update | 3 commands (alpha, beta, ga); source-manager pull-requests update … | [source-manager-pull-requests-update.md](./source-manager-pull-requests-update.md) |
 | gcloud source-manager repos | 27 commands (alpha, beta, ga); source-manager repos add-iam-policy-binding … | [source-manager-repos.md](./source-manager-repos.md) |
