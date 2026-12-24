@@ -38,7 +38,7 @@
 | Identity and Access Management part 1 | 6 roles | [iam-1.md](./iam-1.md) |
 | Identity and Access Management part 2 | 1 role | [iam-2.md](./iam-2.md) |
 | Identity and Access Management part 3 | 1 role | [iam-3.md](./iam-3.md) |
-| Identity and Access Management part 4 | 29 roles, permission index: 156 rows | [iam-4.md](./iam-4.md) |
+| Identity and Access Management part 4 | 29 roles, permission index: 162 rows | [iam-4.md](./iam-4.md) |
 | Identity Platform | 2 roles | [identityplatform.md](./identityplatform.md) |
 | Identity Toolkit | 4 roles, permission index: 7 rows | [identitytoolkit.md](./identitytoolkit.md) |
 | Cloud License Manager | 2 roles, permission index: 17 rows | [licensemanager.md](./licensemanager.md) |
