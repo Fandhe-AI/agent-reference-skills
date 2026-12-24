@@ -56,6 +56,7 @@ postgresql://postgres:[PASSWORD]@db.[PROJECT_REF].supabase.co:5432/postgres
 - dedicated pooler（PgBouncer）の CVE-2026-145680 の修正（2026-12-16）以降、パスワードの無いロールと `valid until` が過去のロールは dedicated pooler から接続できない。期限切れはパスワードを変えても解消しないため `alter role <role> valid until '<日付>';` で期限を更新し、パスワードの無いロールには設定する。self-hosted で独自の PgBouncer を使う場合は 1.26.2 以降へ更新する。Source: https://supabase.com/changelog/pgbouncer-pooler-cve-2026-145680.md （取得日 2026-12-24）
 - サーバーレス環境（Vercel, Cloudflare）では必ず Supavisor を使う
 - Transaction モードでは Prepared Statement、LISTEN/NOTIFY、SET は使えない
+- `max_connections` には、プーラー経由の接続と直接接続のほか、Data API（PostgREST）・Auth・Realtime がそれぞれ持つ接続プールも数える。Storage は自前のプールを持たず、専用の DB ロールで共有プーラーに接続する。プールサイズはロールごとに適用されるため、合計が `max_connections` を超えないようにする。Source: https://supabase.com/docs/guides/database/connection-management （取得日 2026-12-24）
 - `connection_limit` はプランによって異なる（Free: 60、Pro: 200〜）
 - IPv4 アドレスは Pro プラン以上で利用可能
 - SSL はデフォルトで有効
