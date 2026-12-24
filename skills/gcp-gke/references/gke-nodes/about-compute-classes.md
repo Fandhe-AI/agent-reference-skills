@@ -111,8 +111,8 @@ spec:
 | `spec.autoscalingPolicy` | Node consolidation parameters; in the cluster-level default class these apply to all nodes |
 | `enableNestedVirtualization` | In a `spec.priorities` rule, or in `spec.priorityDefaults` for rules that omit it. Default `false`. With `podFamily: general-purpose` (Pod-based billing; Autopilot clusters and Autopilot ComputeClasses in Standard clusters) it needs 1.37.2-gke.1803000 or later; `general-purpose-arm` isn't supported |
 | `storage.bootDiskStoragePools` | Node boot disks from Hyperdisk Storage Pools or Exapools; 1.37.2-gke.1803000 or later (see [hyperdisk.md](../gke-storage/hyperdisk.md)) |
-| `storage.bootDiskProvisionedIops`, `storage.bootDiskProvisionedThroughput` | IOPS and throughput of Hyperdisk Balanced boot disks |
-| `spec.buffers` | Active or standby capacity buffers; 1.37.1-gke.3020000 or later (see [capacity-buffer.md](../gke-autoscaling/capacity-buffer.md)) |
+| `storage.bootDiskProvisionedIops`, `storage.bootDiskProvisionedThroughput` | IOPS (3000 to 160000) and throughput in MiB/s (140 to 2400) of each node's boot disk; 1.37.2-gke.1803000 or later, and only when `bootDiskType` is `hyperdisk-balanced` |
+| `spec.buffers` | Active or standby capacity buffers; 1.37.1-gke.3020000 or later; don't combine with `minimumCapacity` in the same ComputeClass (see [capacity-buffer.md](../gke-autoscaling/capacity-buffer.md)) |
 
 ### Default ComputeClass effects
 

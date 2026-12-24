@@ -55,7 +55,7 @@ principal://TRUST_DOMAIN/resources/container/projects/PROJECT_NUMBER/locations/C
 | Bound | Tied to the Pod's X.509 certificate; usable only over mTLS connections authenticated with it. Always uses the `https://www.googleapis.com/auth/cloud-platform` scope |
 | Unbound | Not tied to a Pod; works over non-mTLS connections and is more exposed to token replay |
 
-To get unbound tokens while keeping the certificates, set the environment variable `GOOGLE_API_ENABLE_RUNTIME_BOUND_TOKEN` to `false`; also set `GOOGLE_API_USE_CLIENT_CERTIFICATE` to `false` to stop client libraries from routing requests to mTLS endpoints.
+To get unbound tokens while keeping the certificates, set the environment variable `GOOGLE_API_ENABLE_RUNTIME_BOUND_TOKEN` to `false`. This applies to the whole process and to both access and ID tokens, and peer agents that require bound ID tokens reject unbound ones. Also set `GOOGLE_API_USE_CLIENT_CERTIFICATE` to `false` to stop client libraries from routing requests to mTLS endpoints.
 
 ### ID token format
 
@@ -79,6 +79,7 @@ Bound ID tokens also carry `cnf.x5t#S256`, the fingerprint of the Pod's leaf cer
 
 - Versions: the page requires GKE 1.37.2-gke.1803000 or later. The release notes say new clusters need 1.37.3-gke.1094000 or later in the Rapid channel, or 1.37.2-gke.1803000 or later in the Regular and Extended channels.
 - Limitations: Linux node pools only; automatic bound tokens only with `google-auth` 2.61.0 or later (Python) or `google-auth-library-oauth2-http` 1.55.0 or later (Java; with GAX-based Cloud Client Libraries also GAX 2.88.0 or later). Some Cloud Client Libraries don't route to mTLS endpoints automatically, so requests with bound tokens can fail with HTTP `401` or gRPC `UNAUTHENTICATED`.
+- Certificate rotation: GKE rotates Pod certificates before they expire. A client that loads the certificate only once fails with HTTP `401` or gRPC `UNAUTHENTICATED` on requests with bound tokens after the next rotation; test the client for more than 24 hours.
 - Agent-to-agent calls: the caller sends an ID token whose `aud` is the receiving agent's endpoint in the `Authorization: Bearer` header, and the receiver validates it with the public keys of the agent identity pool. IAM isn't checked in this flow. Bound ID tokens work only within one trust domain.
 - External services: the Agent Identity auth manager handles 3-legged OAuth (on behalf of a user), 2-legged OAuth (as the agent) and API keys.
 - Allow, deny and Principal Access Boundary policies all accept agent principal identifiers.

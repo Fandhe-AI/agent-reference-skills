@@ -30,7 +30,7 @@ volumeBindingMode: WaitForFirstConsumer
 | --- | --- | --- | --- |
 | Persistent Disk | Autopilot, Standard | `ReadWriteOnce`; also read-only on many nodes. Zonal by default; regional (two zones) available. Persistent. | High-performance, highly available durable block storage. Types: Balanced (default for dynamic provisioning on GKE 1.24 and later), Performance (SSD), Standard (HDD), Extreme (SAP HANA / Oracle class). |
 | Hyperdisk | Autopilot, Standard | Mostly `ReadWriteOnce`; zonal; persistent. Hyperdisk ML supports `ReadOnlyMany`. | Need to resize and tune IOPS / throughput independently. Balanced, Throughput, Extreme, ML. |
-| Hyperdisk Storage Pool | Standard (boot and attached disks), Autopilot (attached Hyperdisks only) | Pre-provisioned pool of capacity, throughput and IOPS shared by disks in the pool. | Pooled performance and cost optimization. |
+| Hyperdisk Storage Pool | Standard and Autopilot (boot disks and attached Hyperdisks). On Autopilot, boot disks need a custom ComputeClass and GKE 1.37.2-gke.1803000 or later | Pre-provisioned pool of capacity, throughput and IOPS shared by disks in the pool. | Pooled performance and cost optimization. |
 | Local SSD | Standard; Autopilot support is in preview on A2 Ultra A100 machines, on clusters and node pools running GKE 1.27 and later | Attached to one node; ephemeral (tied to the Pod lifecycle for emptyDir). | Hot caching, real-time analytics, lowest-latency ephemeral storage. |
 | Managed Lustre | Autopilot, Standard with Container-Optimized OS nodes | Parallel file system; persistent. | AI/ML and HPC needing high-throughput multi-Pod file access; volumes can be expanded without downtime. |
 | Filestore | Autopilot, Standard | NFS, `ReadWriteMany`. Enterprise tier defaults to regional availability, other tiers zonal. Persistent. | Shared multi-reader/writer file access (CMS, migrations, analytics, rendering, media). Multishares: one enterprise-tier instance shared with up to 80 PersistentVolumes; each share is 10 GiB or larger, and the instance itself is 1 TiB to 10 TiB (see Notes). |
@@ -47,7 +47,7 @@ volumeBindingMode: WaitForFirstConsumer
 - Clarified from the official docs: this page says multishares let you "share a Filestore enterprise tier instance of 10 GiB or larger with up to 80 PersistentVolumes"; in the Filestore docs, 10 GiB is the minimum capacity of each share ("Enterprise multishares minimum share capacity: 10 GiB"), and the Multishares for GKE (Enterprise) instance capacity is 1 TiB to 10 TiB.
 - Source (Filestore limits): https://docs.cloud.google.com/filestore/docs/limits (retrieved 2026-11-15)
 - Source (Filestore service tiers): https://docs.cloud.google.com/filestore/docs/service-tiers (retrieved 2026-11-15)
-- Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/storage-overview (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/storage-overview (retrieved 2026-11-16; Hyperdisk Storage Pool section rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/persistent-volumes
 
 ## Related

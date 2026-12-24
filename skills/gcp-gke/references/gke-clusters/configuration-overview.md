@@ -51,7 +51,7 @@ Snippets taken from https://docs.cloud.google.com/kubernetes-engine/docs/how-to/
 | Modes | Autopilot (recommended, fully managed); Standard (configure the infrastructure) |
 | Autopilot availability | Always regional |
 | Regional default | Each node pool replicated across three zones of the control plane's region |
-| Control plane endpoints | GKE 1.38 or later, no IP-endpoint-related flags: DNS-based endpoint enabled, IP-based endpoints disabled (also the console default for all versions). Earlier versions: internal and external endpoints enabled, DNS-based endpoint disabled |
+| Control plane endpoints | Without any IP-based endpoint settings, GKE 1.38 or later (however you create the cluster) and the Google Cloud console in all versions: DNS-based endpoint enabled, internal and external IP-based endpoints disabled. Outside the console before 1.38, or with IP-based endpoint settings but no `--enable-dns-access`: IP-based endpoints enabled, DNS-based endpoint disabled |
 | Default release channel | Regular (Autopilot and Standard); Autopilot always uses release channels |
 | Alpha clusters | Standard only; not for production, cannot be upgraded or added to release channels, expire within 30 days |
 | Default Standard node pool | Three nodes per cluster zone, image `cos_containerd`, general-purpose machine type |
@@ -67,9 +67,8 @@ Preview; restricted unless AI zones are enabled for the project. Names carry an 
 - If org policy `iam.automaticIamGrantsForDefaultServiceAccounts` is enforced (default for organizations created on or after May 3, 2024), the Compute Engine default service account may not automatically get the GKE node permissions. Prefer a custom node service account with `roles/container.defaultNodeServiceAccount`.
 - This page has no Console / Terraform code of its own beyond what is summarized.
 - Source inconsistency: this page says alpha clusters "cannot be upgraded or added to release channels", while release-channels.md says "Enroll alpha clusters in the Rapid channel to access alpha patch versions". See release-channels.md for the release-channel page itself.
-- The control plane endpoint default changed on 2026-12-22; see [network-isolation.md](../gke-networking-core/network-isolation.md).
-- Source: https://docs.cloud.google.com/kubernetes-engine/docs/how-to/latest/network-isolation (control plane endpoint default only; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/configuration-overview (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- The control plane endpoint default is described in the GKE release note dated 2026-12-22; see [network-isolation.md](../gke-networking-core/network-isolation.md).
+- Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/configuration-overview (retrieved 2026-11-16; control plane access section rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

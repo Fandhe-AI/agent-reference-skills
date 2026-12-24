@@ -81,6 +81,7 @@ Existing parameters continue to work as-is; migrate to benefit from NVMe instead
 - Corrected from the official docs: the `gcloud container clusters create --help` examples use the name `example_cluster`, but GKE cluster names allow only lowercase letters, numbers, and hyphens; the examples use `example-cluster`.
 - Adapted from the official docs: the help examples omit `--machine-type`, so the cluster would use the default `e2-medium`, which this page lists as not supported for Local SSD; the examples set `n2-standard-2`. Choose a machine type whose Local SSD count limits include the `count` you pass (see the Compute Engine machine series pages).
 - Source (gcloud help): `gcloud container clusters create --help` (gcloud 593.0.0, retrieved 2026-11-14)
+- Source inconsistency: this page says Autopilot and node auto-provisioning support Local SSD only through custom ComputeClasses, while the 2026-11-30 release note also lists C4N Local SSD machine types with the Performance ComputeClass in Autopilot clusters.
 - C4N support is from the GKE release notes (https://docs.cloud.google.com/kubernetes-engine/docs/release-notes, 2026-11-30, retrieved 2026-12-24); the Autopilot version also appears in https://docs.cloud.google.com/kubernetes-engine/docs/how-to/persistent-volumes/local-ssd (retrieved 2026-12-24).
 - Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/local-ssd (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 

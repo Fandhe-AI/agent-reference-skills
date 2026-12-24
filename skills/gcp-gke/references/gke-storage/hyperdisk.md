@@ -93,12 +93,12 @@ GKE applies only the parameters that correspond to the disk type it creates. Bes
 
 | Item | Detail |
 | --- | --- |
-| Disk type | Only Hyperdisk Balanced; use a machine series that supports it. Third generation series (such as C3) default to Persistent Disk, so set the `hyperdisk-balanced` boot disk type explicitly |
-| Manual node pools | `--storage-pools` with `--disk-type=hyperdisk-balanced` when you create a cluster or node pool; also `gcloud container node-pools update` |
+| Disk type | Only Hyperdisk Balanced; use a third generation or later machine series that supports it. Third generation series (such as C3) default to Persistent Disk, so set the `hyperdisk-balanced` boot disk type explicitly |
+| Manual node pools | `--storage-pools` with `--disk-type=hyperdisk-balanced` when you create a cluster or node pool; `gcloud container node-pools update --storage-pools` adds or replaces pools but can't remove them, and GKE immediately recreates the nodes, regardless of maintenance policies |
 | Custom ComputeClass | `storage.bootDiskStoragePools` in a priority rule; GKE 1.37.2-gke.1803000 or later. One pool per zone; `name` and `zone` are required, `project` is optional |
 | Not supported | Secondary boot disks; standard node pool auto-creation without a custom ComputeClass; Autopilot Pod-based billing |
 
-Storage Pools must already exist, and the node locations must exactly match the zones of the pools.
+Storage Pools must already exist, and the node locations must exactly match the zones of the pools. In a ComputeClass, set `whenUnsatisfiable: DoNotScaleUp`: with `ScaleUpAnyway`, GKE can silently fall back to standard `pd-balanced` boot disks if provisioning in the pool fails.
 
 ## Notes
 

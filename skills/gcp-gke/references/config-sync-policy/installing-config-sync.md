@@ -85,13 +85,13 @@ For reconcilers use `spec.override.resources` on the RootSync/RepoSync.
 nomos status
 ```
 
+A successful installation shows `SYNCED` or `PENDING`. In the console, the **Packages** tab shows **Installed** and, for a configured source, **Synced**.
+
 To wait for syncing in a script (nomos 1.26.0 or later), use `--poll-until` with a time limit, because the command otherwise keeps polling:
 
 ```bash
 timeout 5m nomos status --poll-until=current
 ```
-
-A successful installation shows `SYNCED` or `PENDING`. In the console, the **Packages** tab shows **Installed** and, for a configured source, **Synced**.
 
 ## Options / Props
 
@@ -123,7 +123,7 @@ A successful installation shows `SYNCED` or `PENDING`. In the console, the **Pac
 - Console "Deploy Package" sets Cluster scoped sync (creates a RootSync) or Namespace scoped sync (creates a RepoSync). For OCI only Workload Identity authentication is selectable in the console.
 - Terraform uses `google_gke_hub_feature_membership` with `configmanagement` / `config_sync` blocks; `enabled = true` is required (introduced in Terraform provider 5.41.0).
 - The source also shows Console and Terraform; they're omitted here. The `apply-spec.yaml` block is verbatim (including its source indentation).
-- `nomos status --poll-until` polls every five seconds unless `--poll` is set and checks all kubeconfig contexts by default; an unreachable cluster or one without Config Sync keeps it polling, so select clusters with `--contexts`. Right after a push it can exit on the previous commit, before Config Sync fetches the new one.
+- `nomos status --poll-until` polls every five seconds unless `--poll` is set and checks all kubeconfig contexts by default; a cluster that is unreachable, has no Config Sync, or reports an error keeps it polling, so select clusters with `--contexts`. Right after a push it can exit on the previous commit, before Config Sync fetches the new one.
 - Source: https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/how-to/nomos-command (`--poll-until` only; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/how-to/installing-config-sync (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 

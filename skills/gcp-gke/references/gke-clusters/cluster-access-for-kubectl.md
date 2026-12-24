@@ -99,7 +99,7 @@ kubectl run my-app --image us-docker.pkg.dev/my-project/my-repo/my-app:1.0 --con
 |------|-------------|
 | Default kubeconfig path | `$HOME/.kube/config` |
 | Endpoint selection order | External IP (if enabled), then internal IP, then DNS address (if IP access is disabled) |
-| Clusters with only the DNS-based endpoint | `get-credentials` without endpoint flags uses the DNS-based endpoint. This is the default for clusters created in GKE 1.38 or later without IP-endpoint-related flags; connecting needs the `container.clusters.connect` IAM permission |
+| Clusters with only the DNS-based endpoint | `get-credentials` without endpoint flags uses the DNS-based endpoint. This is the default for clusters created without IP-based endpoint settings in GKE 1.38 or later, or in the Google Cloud console in any version; connecting needs the `container.clusters.connect` IAM permission |
 | `--internal-ip` | kubeconfig uses the internal IP-based endpoint |
 | `--dns-endpoint` | kubeconfig uses the DNS-based endpoint; omits `certificate-authority-data` (GFE presents a publicly signed certificate) |
 | IP-based endpoints | kubeconfig includes `certificate-authority-data` (cluster root CA) |
