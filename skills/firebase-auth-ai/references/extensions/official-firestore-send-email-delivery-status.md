@@ -14,8 +14,13 @@ Adding a document like this starts processing. The state usually goes `PENDING` 
 
 Snippet taken from <https://firebase.google.com/docs/extensions/official/firestore-send-email>
 
+Adapted (not in the official docs): `getFirestore()` replaces the namespaced `admin.firestore()`, and the write is awaited.
+
 ```javascript
-admin.firestore().collection('mail').add({
+import { getFirestore } from "firebase-admin/firestore";
+
+// In an async function, after initializeApp():
+await getFirestore().collection('mail').add({
   to: 'someone@example.com',
   message: {
     subject: 'Hello from Firebase!',
@@ -49,7 +54,7 @@ admin.firestore().collection('mail').add({
 - Source: https://firebase.google.com/docs/extensions/official/firestore-send-email/delivery-status (retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/extensions/faq-and-troubleshooting (retrieved 2026-12-23; the shutdown date and its effects)
 - Source: https://firebase.google.com/docs/extensions/official/firestore-send-email (retrieved 2026-12-23; the snippet above)
-- The snippet uses the namespaced `admin.firestore()`; with `firebase-admin` 14 use `getFirestore()` from `firebase-admin/firestore`.
+- Adapted: the official snippet calls `admin.firestore()`, which `firebase-admin` 14.7.0 does not export, and does not wait for `add()`. The snippet here uses `getFirestore()` and awaits the write.
 - In `SUCCESS` or `ERROR`, further changes to the document do not send another email. To resend with updates, set `state` to `PENDING` or `RETRY`.
 - Retries are not automatic. For recoverable failures or after fixing the document, set `delivery.state` to `RETRY`; delivery is attempted again and `attempts` increments.
 

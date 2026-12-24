@@ -122,39 +122,41 @@ export const backfilldata = functions.tasks.taskQueue().onDispatch(async (data) 
 
 ### Report status
 
+Adapted (not in the official docs): the calls in this section are awaited. Run them in your `async` task function.
+
 ```javascript
 import { getExtensions } from "firebase-admin/extensions";
 
 // ...
 
-getExtensions().runtime().setProcessingState(processingState, message);
+await getExtensions().runtime().setProcessingState(processingState, message);
 ```
 
 ```javascript
-getExtensions().runtime().setProcessingState(
+await getExtensions().runtime().setProcessingState(
   "PROCESSING_COMPLETE",
   `Backfill complete. Successfully processed ${numSuccess} documents.`
 );
 
-getExtensions().runtime().setProcessingState(
+await getExtensions().runtime().setProcessingState(
   "PROCESSING_WARNING",
   `Backfill complete. ${numSuccess} documents processed successfully.`
     + ` ${numFailed} documents failed to process. ${listOfErrors}.`
     + ` ${instructionsToFixTheProblem}`
 );
 
-getExtensions().runtime().setProcessingState(
+await getExtensions().runtime().setProcessingState(
   "PROCESSING_FAILED",
   `Backfill failed. ${errorMsg} ${optionalInstructionsToFixTheProblem}.`
 );
 
-getExtensions().runtime().setProcessingState("NONE");
+await getExtensions().runtime().setProcessingState("NONE");
 ```
 
 For errors that leave the extension unusable, use the same import:
 
 ```javascript
-getExtensions().runtime().setFatalError(`Post-installation setup failed. ${errorMessage}`);
+await getExtensions().runtime().setFatalError(`Post-installation setup failed. ${errorMessage}`);
 ```
 
 ### Tune the task queue
@@ -204,6 +206,7 @@ Do not pass `retryConfig` or `rateLimits` to `taskQueue()` in an extension: they
 - Source: https://firebase.google.com/docs/extensions/publishers/lifecycle-events (retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/extensions/faq-and-troubleshooting (retrieved 2026-12-23; the shutdown date and its effects)
 - `processingMessage` is set as the processing status in the console when the function is triggered; update or clear it with `setProcessingState()` when done. Users see the status on the extension details page.
+- Adapted: `setProcessingState()` and `setFatalError()` return promises (`firebase-admin` 14.7.0), which the official status snippets do not wait for. They are awaited here, so that the function does not end before the status is saved.
 - Report status only once per lifecycle event; in particular, not once per invocation of a split task.
 - **Note:** do not enqueue all subtasks at once for parallel processing. Authorization happens at enqueue time, so tasks late in the queue fail if it has expired when they start. Run them serially.
 - Adapted: the official examples use `functions.tasks` and `DOCS_PER_BACKFILL` without importing or defining them. `200` is only a sample value. Call `initializeApp()` from `firebase-admin/app` once before the functions run.

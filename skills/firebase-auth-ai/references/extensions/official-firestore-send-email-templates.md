@@ -27,9 +27,13 @@ A template document with ID `following`:
 
 Send with it by adding `template.name` and `template.data` to a mail document:
 
+Adapted (not in the official docs): `getFirestore()` replaces the namespaced `admin.firestore()`, and the write is awaited.
+
 ```javascript
-admin
-  .firestore()
+import { getFirestore } from "firebase-admin/firestore";
+
+// In an async function, after initializeApp():
+await getFirestore()
   .collection("MAIL_COLLECTION")
   .add({
     toUids: ["abc123"],
@@ -79,7 +83,7 @@ Include it by its document ID:
 - Source: https://firebase.google.com/docs/extensions/faq-and-troubleshooting (retrieved 2026-12-23; the shutdown date and its effects)
 - Each of a partial's `subject`, `html`, `text`, and `amp` is a partial used only in its own environment.
 - `toUids` requires the "Users collection" parameter; see [Trigger Email](./official-firestore-send-email.md).
-- The example uses the namespaced `admin.firestore()`; with `firebase-admin` 14 use `getFirestore()` from `firebase-admin/firestore`.
+- Adapted: the official snippet calls `admin.firestore()`, which `firebase-admin` 14.7.0 does not export, and does not wait for `add()`. The snippet here uses `getFirestore()` and awaits the write.
 
 ## Related
 

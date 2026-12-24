@@ -12,8 +12,13 @@ source: https://firebase.google.com/docs/extensions/official/firestore-send-emai
 
 A document write that triggers it (server-side code):
 
+Adapted (not in the official docs): `getFirestore()` replaces the namespaced `admin.firestore()`, and the write is awaited.
+
 ```javascript
-admin.firestore().collection('mail').add({
+import { getFirestore } from "firebase-admin/firestore";
+
+// In an async function, after initializeApp():
+await getFirestore().collection('mail').add({
   to: 'someone@example.com',
   message: {
     subject: 'Hello from Firebase!',
@@ -71,7 +76,7 @@ message: {
 - Source: https://firebase.google.com/docs/extensions/official/firestore-send-email (retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/extensions/faq-and-troubleshooting (retrieved 2026-12-23; the shutdown date and its effects)
 - `message` should generally be written only by trusted code on your servers or in Cloud Functions.
-- The example uses the namespaced `admin.firestore()`; with `firebase-admin` 14 use `getFirestore()` from `firebase-admin/firestore` (the namespaced call does not exist there).
+- Adapted: the official snippet calls `admin.firestore()`, which `firebase-admin` 14.7.0 does not export, and does not wait for `add()`. The snippet here uses `getFirestore()` and awaits the write.
 - The CLI behavior (manifest only) is from firebase-tools 16.0.1.
 - Delivery results and retries: [delivery status](./official-firestore-send-email-delivery-status.md).
 
