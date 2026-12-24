@@ -630,6 +630,8 @@ The following example uses the `ML.LABEL_ENCODER` function to encode the seven
 day-of-week names (`Monday` through `Sunday`) into a single `INT64` future
 covariate column and forecast daily bike trips:
 
+Adapted (not in the official docs): `horizon => 7` is added, because the future covariate `day_of_week_encoded` covers only 2016-06-01 to 2016-06-07 and the default horizon is 10.
+
 ```sql
 WITH
   raw_data AS (
@@ -661,7 +663,8 @@ FROM
     model => 'TimesFM 3.0',
     timestamp_col => 'dt',
     target_cols => ['num_trips'],
-    future_covariate_cols => ['day_of_week_encoded']
+    future_covariate_cols => ['day_of_week_encoded'],
+    horizon => 7
   );
 ```
 
@@ -739,6 +742,7 @@ The following limitations apply to `AI.FORECAST`:
 - Converted mechanically from the official Markdown twin: headings are one level lower than on the page; indented code blocks are fenced; and the text of each code block is taken from the rendered page, because the twin shortens the dashes in result-table borders. The other changes to the text and the code examples, beyond this conversion, are listed in the Notes below.
 - Links to other pages of this reference point to the local files when the target heading exists here; all other links point to the official docs.
 - Corrected from the official docs: the multivariate example with past and future covariates gives `is_weekend` only for 2016-06-01 to 2016-06-07 and omits `HORIZON` (default `10`), although all input columns must span `CONTEXT_WINDOW` + `HORIZON`; `horizon => 7` is added, which also matches the seven rows of the example result.
+- Corrected from the official docs: the categorical covariate example gives `day_of_week_encoded` only for 2016-06-01 to 2016-06-07 and omits `HORIZON` (default `10`), although all input columns must span `CONTEXT_WINDOW` + `HORIZON`; `horizon => 7` is added, which also matches the seven rows of the example result.
 
 ## Related
 

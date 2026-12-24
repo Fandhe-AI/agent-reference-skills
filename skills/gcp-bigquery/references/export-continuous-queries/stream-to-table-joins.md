@@ -75,7 +75,7 @@ LEFT OUTER JOIN
 - Joins with change data capture tables don't include streamed row modifications that a background job hasn't applied yet.
 - `SNAPSHOT` scans and state consume slots of the same `CONTINUOUS` reservation; longer intervals reduce slot use.
 - The official join type list names only `INNER JOIN` and `LEFT OUTER JOIN` as supported, while one error message also mentions left semi and anti joins.
-- The unsupported "joins between multiple dimension tables" are joins among dimension tables before the stream join; the official "Filtered multi-table stream enrichment" example joins the stream to two `SNAPSHOT` tables (products and stores) one after the other.
+- The unsupported "joins between multiple dimension tables" are read here as joins among dimension tables before the stream join (an interpretation, not stated in the source), because the official "Filtered multi-table stream enrichment" example joins the stream to two `SNAPSHOT` tables (products and stores) one after the other.
 - Source: https://docs.cloud.google.com/bigquery/docs/continuous-query-stream-to-table-joins (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

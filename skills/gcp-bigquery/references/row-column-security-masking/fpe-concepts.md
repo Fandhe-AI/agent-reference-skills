@@ -124,6 +124,7 @@ ViaDelegation roles: `roles/cloudkms.cryptoKeyEncrypterViaDelegation` (`KEYS.NEW
 ## Notes
 
 - Generally available: the release notes of December 9, 2026 announce the FPE functions as GA.
+- `KEYS.KEYSET_CHAIN` must be passed directly as the first argument to `FPE_ENCRYPT` or `FPE_DECRYPT` and can't be passed through a UDF parameter; embed it in a self-contained SQL UDF, or call the function at the top level.
 - FPE is deterministic for a given keyset and tweak, so `JOIN`, `GROUP BY`, and `COUNT(DISTINCT)` work on ciphertext (same keyset, tweak, and format). Static tweaks leak frequency information.
 - Ciphertexts aren't authenticated: tampered ciphertexts, keys, or tweaks may decrypt without error to wrong plaintext.
 - Data key rotation (`KEYS.ROTATE_KEYSET`, `KEYS.ROTATE_WRAPPED_KEYSET`) isn't supported; create a new keyset and re-encrypt. Rotating the Cloud KMS key-encryption key with `KEYS.REWRAP_KEYSET` is supported.

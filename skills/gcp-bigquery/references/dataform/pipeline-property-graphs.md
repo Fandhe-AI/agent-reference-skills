@@ -138,7 +138,7 @@ semantic_model:
 | Entity | `name`, `source`, `primary_key` | `source.ref` adds an upstream dependency; a qualified table string is also accepted. Without `fields` and metrics, all columns become properties |
 | Field (in `fields`) | `name` | Optional `expression`, `description`, `label`, `dimension`, `datatype`, `ai_context` |
 | Relationship | `name`, `from`, `to`, `from_columns`, `to_columns` | N:1; backed by the `from` entity's table. `to_columns` must match the `to` entity's `primary_key`. Model M:N with a bridge entity and two relationships |
-| Metric | `name`, `entity`, `expression` | Aggregate SQL; `COUNT(*)` and literal-only counts are rejected. An entity with metrics needs an explicit `fields` list |
+| Metric | `name`, `entity`, `expression` | `name` must differ from every field name of the target entity. Aggregate SQL, or a derived measure defined with `AGG(SIBLING_METRIC)`; `COUNT(*)` and literal-only counts are rejected. An entity with metrics needs an explicit `fields` list |
 
 A deployment target (no leading `//`; `GRAPH_NAME` must match `semantic_model[].name`):
 
