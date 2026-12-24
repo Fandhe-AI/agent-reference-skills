@@ -81,6 +81,7 @@ retrieved_memories = client.memory_banks.memories.retrieve(
 - Adapted from the official docs: the retrieve example used `scope={"user_id": "123"}` and the comment `# Retrieve memories for User ID 123.`; it builds `SCOPE` from `AUTHENTICATED_USER_ID` instead.
 - Not in the official docs: `.page` is only the first page ("at most 3 memories" by default); to enumerate a scope, iterate `client.memory_banks.memories.list` with the `scope` filter (api-quickstart.md Notes).
 - Distinct from Claude Code memory (CLAUDE.md, auto-memory) and from Anthropic or OpenAI agent memory features: this is the Google Agent Platform managed memory service for agents built with ADK or Agent Runtime.
+- `roles/aiplatform.user`, `editor` and `viewer` no longer include Memory Bank permissions (2026-12-07 release note); user accounts and custom service accounts need a dedicated Memory Bank role or a custom role (access-control.md in security-iam-vpc-sc-cmek).
 
 ## Related
 
