@@ -11,7 +11,7 @@ Google Cloud (GCP) の CI/CD・成果物管理・ソース管理・アプリケ�
 
 参照本文は英語（公式ドキュメント・`gcloud help` の原語）。
 
-**Container Registry は停止済み**（`artifact-registry-docker-gcr-transition/transition-from-gcr.md`）。公式の記述は「Container Registry is deprecated. Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable.」で、Artifact Registry 上でホストされる `gcr.io` の URL（Google 提供のイメージを含む）は停止の影響を受けない（`gcr-repositories.md`）。生成ページの `iam/containerregistry.md` の Notes にも同じ告知がある。移行は Artifact Registry へ。
+**Container Registry は停止済み**（`artifact-registry-docker-gcr-transition/transition-from-gcr.md`）。公式の記述は「Container Registry is shut down as of March 18, 2025. Writing images to Container Registry is unavailable.」で、Artifact Registry 上でホストされる `gcr.io` の URL（Google 提供のイメージを含む）は停止の影響を受けない（`gcr-repositories.md`）。生成ページの `iam/containerregistry.md` の Notes にも同じ告知がある。移行は Artifact Registry へ。
 
 **Cloud Source Repositories は新規顧客が利用できない**（End of Sale）。`secure-source-manager/enable-disable-cloud-source-repositories.md` に「effective June 17, 2024」と記載され、停止日は未告知（`migration-guides.md` は「A shutdown date will be communicated at least one year before」の趣旨）。移行先は Secure Source Manager（`csr-ssm-migration-guide.md`・`csr-ssm-permission-mapping.md`）。gcloud の `source` グループと `iam/source.md` の Notes にも同日付の告知を出している。
 
@@ -135,7 +135,7 @@ skills/gcp-devops/
 ## 鮮度・ライセンス・既知の制約
 
 - 取得日: 2026-11-19 / 2026-12-24（ガイド。2026-12-24 に取得し直したページは、各ページの Source 行に記載。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-11-30 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1。Container Registry と Cloud Source Repositories の告知を加えた `iam/containerregistry.md`・`iam/source.md` の Notes は 2026-11-19 の取得に基づく
-- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページを最後に生成した時点を示す。596.0.1 で内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM roles-permissions reference / `google-api-python-client` 同梱の Discovery document）。他の 22 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）。`workload-manager` は alpha / beta のみ、`software-delivery-trust` は alpha のみ、`app-optimize` は beta のみ
