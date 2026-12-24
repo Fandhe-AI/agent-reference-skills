@@ -79,7 +79,16 @@ Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/environment
 
 > Don’t commit `.env` files to version control. Use `aws amplifygen3 var upload` to set the values in Amplify instead.
 
-Integration variables are available to the build and to server-side code, such as API routes and server components. A variable reaches browser code only if its name has your framework’s public prefix, such as `NEXT_PUBLIC_`. To run your app locally against the same bucket, download the environment’s variables with `aws amplifygen3 var download .env.local --env preview`. Your local AWS credentials must be allowed to access the bucket.
+Integration variables are available to the build and to server-side code, such as API routes and server components. A variable reaches browser code only if its name has your framework’s public prefix, such as `NEXT_PUBLIC_`. To run your app locally against the same bucket, download the environment’s variables with:
+
+Adapted (not in the official docs): the file is written to a folder outside your repository that only you can read, because it can contain sensitive values.
+
+```bash
+mkdir -p -m 700 "$HOME/amplify-env"
+aws amplifygen3 var download "$HOME/amplify-env/.env.local" --env preview
+```
+
+Your local AWS credentials must be allowed to access the bucket.
 
 ### How to perform user access control with the backend
 
@@ -186,7 +195,8 @@ The `delete` command asks for confirmation. In a non-interactive session such as
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/integrations-amazon-s3.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/integrations-amazon-s3.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
-- Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/environment-variables.html (retrieved 2026-12-24): the line about not committing `.env` files is added before the paragraph that downloads variables to `.env.local`.
+- Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/environment-variables.html (retrieved 2026-12-24): the line about not committing `.env` files is added before the paragraph about integration variables, which leads to the command that downloads them.
+- Adapted (not in the official docs): the variables are downloaded to `$HOME/amplify-env/.env.local`, a folder outside your repository, instead of the current directory. https://docs.aws.amazon.com/amplify/latest/userguide/environment-variables.html (retrieved 2026-12-24) says "Don’t commit `.env` files to version control." The inline command is moved into a code block.
 - Mechanical change: heading levels are shifted under the template sections; links, including in-page links, are written as absolute URLs of the official pages; the wording is unchanged.
 
 ## Related
