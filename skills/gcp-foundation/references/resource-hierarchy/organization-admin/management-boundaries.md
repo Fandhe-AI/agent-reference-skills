@@ -118,7 +118,7 @@ gcloud resource-manager capability-configs delete \
 | Create, update, delete boundaries and capability configurations | Resource Manager Editor (`roles/resourcemanager.editor`) | Target folder or organization, and the management project if you provide your own |
 | View them | Resource Manager Viewer (`roles/resourcemanager.viewer`) | Target folder or organization |
 | Attach tags to member projects | Tag User (`roles/resourcemanager.tagUser`) | Both the tag value and the member projects, directly or through a parent (see Notes) |
-| Create and manage the tag keys and values | Tag Administrator (`roles/resourcemanager.tagAdmin`) | Target folder or organization |
+| Create and manage the tag keys and values | Tag Administrator (`roles/resourcemanager.tagAdmin`) | Organization or project that holds the tag key |
 
 ### Management project
 
@@ -145,6 +145,7 @@ Creating a `CapabilityConfig` enables the matching service APIs on the managemen
 - Source: https://docs.cloud.google.com/resource-manager/docs/manage-capability-configs
 - Source: https://docs.cloud.google.com/resource-manager/docs/boundaries-and-capabilities-overview
 - Source: https://docs.cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing (tag roles)
+- Source: https://docs.cloud.google.com/resource-manager/docs/tags/tags-overview (where tag keys can be created)
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager (tag role permissions)
 - Source: https://docs.cloud.google.com/resource-manager/docs/release-notes (October 30, 2026 entry)
 - Retrieved 2026-12-24. Content is CC BY 4.0; code samples are Apache 2.0.
