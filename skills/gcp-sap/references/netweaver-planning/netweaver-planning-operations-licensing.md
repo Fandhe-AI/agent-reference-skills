@@ -12,7 +12,7 @@ Planning guidance for monitoring with Google Cloud's Agent for SAP, scale-out of
 
 As mandated by SAP, to get support from SAP and to enable SAP to meet its service-level agreements (SLAs), you must install Google Cloud's Agent for SAP on all Compute Engine instances and Bare Metal Solution servers that run any SAP system. Support prerequisites: [SAP Note 2456406 - SAP on Google Cloud Platform: Support Prerequisites](https://launchpad.support.sap.com/#/notes/2456406).
 
-- Version 3.16 (latest at retrieval, 2026-11-30) of Google Cloud's Agent for SAP is the successor of Google Cloud's monitoring agent for SAP NetWeaver version 2, monitoring agent for SAP HANA version 2, and the Cloud Storage Backint agent for SAP HANA. In addition to metric collection it includes the optional feature Backint based backup and recovery for SAP HANA.
+- Version 3.17 (latest at retrieval, 2026-12-24) of Google Cloud's Agent for SAP is the successor of Google Cloud's monitoring agent for SAP NetWeaver version 2, monitoring agent for SAP HANA version 2, and the Cloud Storage Backint agent for SAP HANA. In addition to metric collection it includes the optional feature Backint based backup and recovery for SAP HANA.
 - You can opt in to these features to enable products and services such as Workload Manager for your SAP workloads.
 - SAP Host Agent, with the `saposcol` program, is required on any host that runs an SAP system. It is installed automatically during installation of new SAP system instances with SAP kernel 7.20 or higher.
 - Install the agent on the host alongside the SAP system (see Install the agent on a Compute Engine instance in the Agent for SAP guide).
@@ -70,8 +70,8 @@ For issues with Google Cloud infrastructure or services, contact Customer Care. 
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/netweaver-planning-guide (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/netweaver-ha-config-sles-tf (retrieved 2026-11-30; the `systemctl` snippet above, CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/netweaver-planning-guide (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/netweaver-ha-config-sles-tf (retrieved 2026-12-24; the `systemctl` snippet above, CC BY 4.0, code samples Apache 2.0)
 - The source page has no code block; the snippet is borrowed from the Terraform HA guide of the same product, which uses it to verify Google Cloud's Agent for SAP. The guide there says that if the agent is not running you should restart it (see the Agent for SAP operations guide).
 - SAP Notes need an SAP user account and cannot be checked here; only the source's own sentences are given.
 - Agent for SAP installation and operation are documented in the agent-for-sap categories of this skill.

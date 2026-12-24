@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-conf
 
 # Configure Google Cloud's Agent for SAP on a Bare Metal Solution server
 
-Configuration steps that follow the package installation of version 3.16 (latest) of Google Cloud's Agent for SAP on a Bare Metal Solution server: set `bare_metal`, add the `cloud_properties` section, restart the agent, and set up the IAM service account the agent uses to reach Google Cloud resources. The same service account and key setup is the source's guide for backing up SAP HANA databases in an on-premises environment with the Backint feature.
+Configuration steps that follow the package installation of version 3.17 (latest) of Google Cloud's Agent for SAP on a Bare Metal Solution server: set `bare_metal`, add the `cloud_properties` section, restart the agent, and set up the IAM service account the agent uses to reach Google Cloud resources. The same service account and key setup is the source's guide for backing up SAP HANA databases in an on-premises environment with the Backint feature.
 
 ## Signature / Usage
 
@@ -88,7 +88,7 @@ The full parameter table is on the configuration parameters page.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-bms (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-bms (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - The service account JSON key is a long-lived secret: upload it to a secure location on the server that the agent can access, as the source says. The source also shows the Console steps for creating the service account and key; they are summarized above.
 - On-premises Backint: the source says this service account and key setup can also be used to back up and recover an on-premises SAP HANA database with the agent's Backint feature. The Backint feature additionally needs the Cloud Storage roles / permissions described in the Backint configuration guide (Storage Object Admin, `storage.objectAdmin`, stated there for Compute Engine and Bare Metal Solution service accounts); this page's minimum role (Workload Manager Insights Writer) does not cover them, and the source does not restate them for on-premises hosts.
 - Features supported only on Linux (not Windows): Process Monitoring metrics, Workload Manager evaluation metrics, SAP HANA monitoring metrics, Backint based backup and recovery for SAP HANA.
