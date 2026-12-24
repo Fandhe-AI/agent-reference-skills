@@ -194,6 +194,7 @@ A multi-target's `executionConfigs` can be inherited by each child target.
 | Field | Description |
 |---|---|
 | `metadata.name` | Arbitrary name referenced by targets that use this type. |
+| `tasks.render` / `tasks.deploy` | Render and deploy tasks, as listed in the full-schema example of the source. The section on custom target types in the same page documents `customActions` instead (rows below). |
 | `customActions.renderAction` | `customAction.name` in `skaffold.yaml` for render. |
 | `customActions.deployAction` | `customAction.name` in `skaffold.yaml` for deploy. |
 | `customActions.includeSkaffoldModules` | `configs` from `googleCloudStorage` (`source`, `path`) or `git` (`repo`, `path`, `ref`). |
@@ -248,7 +249,7 @@ A multi-target's `executionConfigs` can be inherited by each child target.
 - The source also shows Console steps and field-by-field prose for repeated properties of the Cloud Run target; the Target table covers them. Terraform is not shown.
 - Omitted code blocks (the tables below cover their fields): the Target, `CustomTargetType`, `Automation` parts of the combined skeleton, the Cloud Run target skeleton, the `CustomTargetType` skeleton, the standard / canary / custom canary strategy skeletons, hook (`tasks` / `actions`) and analysis (`alertPolicyChecks` / `customChecks`) snippets, the legacy `executionConfigs` syntax (`privatePool` / `defaultPool`), and the `Automation`, `DeployPolicy` and `rolloutRestriction` skeletons. The pipeline skeleton shown is the first part of the source's combined skeleton. Rule-specific automation configuration is on the automation-rules page.
 - Corrected from the official docs: the Automation `serviceAccount` row names `clouddeploy.releases.promote` as the permission for promoting; no such permission exists in the Cloud Deploy IAM permission list, and the automation rules page names `clouddeploy.rollouts.create` for `promoteReleaseRule`, so that permission is shown here.
-- Source: https://docs.cloud.google.com/deploy/docs/config-files (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/deploy/docs/config-files (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -3,7 +3,7 @@
 | Name | Description | Path |
 |---|---|---|
 | App Development Experience | 1 role | [appdevelopmentexperience.md](./appdevelopmentexperience.md) |
-| App Engine | 12 roles, permission index: 28 rows | [appengine.md](./appengine.md) |
+| App Engine | 12 roles, permission index: 25 rows | [appengine.md](./appengine.md) |
 | App Engine flexible environment | 1 role | [appengineflex.md](./appengineflex.md) |
 | Cloud Run functions | 7 roles, permission index: 15 rows | [cloudfunctions.md](./cloudfunctions.md) |
 | Cloud Scheduler | 4 roles, permission index: 11 rows | [cloudscheduler.md](./cloudscheduler.md) |
