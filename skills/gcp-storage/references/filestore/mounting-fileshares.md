@@ -134,8 +134,8 @@ Recommended NFS `mount` options:
 
 | Tier | Capacity | Connections |
 |---|---|---|
-| Regional, zonal | 1-9.75 TiB | `nconnect=2` |
-| Regional, zonal | 10-100 TiB | `nconnect=7` |
+| Regional, zonal | 100 GiB to 10,239 GiB | `nconnect=2` |
+| Regional, zonal | 10 TiB to 100 TiB | `nconnect=7` |
 | Basic SSD | - | `nconnect=7` |
 | Enterprise | - | `nconnect=2` |
 | High scale SSD | - | `nconnect=7` |
@@ -149,7 +149,7 @@ Recommended NFS `mount` options:
 - The source also covers Windows multi-NIC routing (`route -p add`) and the `/etc/fstab` multi-NIC network configuration. For GKE use the Filestore CSI driver; for remote clients see https://docs.cloud.google.com/filestore/docs/remote-mounting
 - Source inconsistency: the `nconnect` recommendation is scoped to regional, zonal and enterprise instances, but its table also lists Basic SSD and the former High scale SSD tier.
 - Filestore is NFS file storage, not an object API; distinct from Cloud Storage and Cloud Storage FUSE.
-- Source: https://docs.cloud.google.com/filestore/docs/mounting-fileshares (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/filestore/docs/mounting-fileshares (retrieved 2026-11-15, `nconnect` table 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
