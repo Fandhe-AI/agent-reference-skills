@@ -110,7 +110,7 @@ skills/gcp-load-balancing/
 
 - 取得日: 2026-11-17（ガイド。2026-12 に更新・新設したページは各ページ `## Notes` の取得日。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- 本スキルの 10 カテゴリはすべて公式ガイド由来の手書き。機械生成（gcloud 593.0.0 の help・Discovery document・IAM roles-permissions reference、取得 2026-11-14）は `gcp-compute` / `gcp-networking` 側にある
+- 本スキルの 10 カテゴリはすべて公式ガイド由来の手書き。機械生成（gcloud の help・Discovery document・IAM roles-permissions reference）は `gcp-compute` / `gcp-networking` 側にある。gcloud の版・Discovery document のタグ・取得日はページごとに異なるため、両スキルの各ページの Notes で確認する
 - Media CDN の拡張（`CdnEdgeExtension`）と Secure Web Proxy の拡張は Preview と明記されている（`service-extensions/media-cdn-extensions-overview.md` / `swp-extensions-overview.md`）
 - Agent Gateway としての利用と IPv6-only バックエンドは Preview（IAP の extension binding は Private Preview）
 - ロードバランサーは種類・スキーム・ティア・リージョンごとに機能の可用性が異なる。各ページの前提と `lb-overview/features.md` を確認してから当てはめる
