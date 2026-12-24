@@ -267,6 +267,7 @@ gcloud dataflow flex-template build gs://example-bucket/custom-pipeline-private-
 
 - `gcloud dataflow flex-template build` accepts `--cloud-build-worker-pool` (added to `gcloud beta` in gcloud 595.0.0, GA in 596.0.0), in the format `projects/{project}/locations/{region}/workerPools/{workerPool}`. It applies when the command builds the image (with `--image-gcr-path`). The build is submitted to the worker pool's region and runs on the worker release configured on the pool; if the pool doesn't set one, Cloud Build's default legacy release is used, which can't pull some Flex Template base images. Set it with `gcloud builds worker-pools update POOL --region=REGION --worker-release=stable`. Command reference: [dataflow-flex-template.md](../gcloud/dataflow/dataflow-flex-template.md).
 - Source: https://docs.cloud.google.com/sdk/docs/release-notes (retrieved 2026-12-24; 595.0.0 and 596.0.0 entries)
+- Source inconsistency: the Dockerfile example uses the `apache/beam_python3.10_sdk:2.78.0` image, while the Beam runtime support page lists Python 3.10 only for Apache Beam 2.73.0 through 2.77.0 (https://docs.cloud.google.com/dataflow/docs/support/beam-runtime-support, retrieved 2026-12-24). The example is kept verbatim.
 
 ## Related
 

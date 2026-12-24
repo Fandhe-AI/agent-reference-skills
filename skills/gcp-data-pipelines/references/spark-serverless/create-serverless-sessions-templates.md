@@ -44,6 +44,8 @@ In the gcloud CLI, runtime profiles are session templates. There is no `create` 
 - The session creation command is in the beta track (`gcloud beta dataproc sessions create spark`).
 - Formerly Dataproc Serverless; gcloud group, API and property names keep `dataproc`.
 - The source lists Artifact Registry or Container Registry URIs for a custom Spark image. Container Registry is shut down: "Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable." "`gcr.io` URLs hosted on Artifact Registry, including Google-owned images with `gcr.io` URLs, are not affected by the shutdown." (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr, retrieved 2026-11-19, as recorded in the gcp-devops skill, which covers Artifact Registry and the transition). Push new custom images to Artifact Registry.
+- Runtime `4.0` limitations such as unsupported Jupyter sessions are from https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0 (retrieved 2026-12-24).
+- Source inconsistency: for idle and maximum session time the source gives `10m` to `14d` for the gcloud CLI and REST API (14 days is 336 hours) and 10 minutes to 330 hours for the console.
 
 ## Related
 
