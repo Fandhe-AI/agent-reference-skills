@@ -71,7 +71,7 @@ skills/gcp-observability/
     observability-storage-analytics/  # observability bucket・CMEK・Observability Analytics の SQL・analytics views
       README.md
       <page>.md
-    monitoring-concepts-metrics/  # Cloud Monitoring の概要・metric model・kind と type・metrics scope（management project は Preview）・IAM・user-defined metrics
+    monitoring-concepts-metrics/  # Cloud Monitoring の概要・metric model・kind と type・metrics scope（management project との自動同期は Preview）・IAM・user-defined metrics
       README.md
       <page>.md
     monitoring-alerting-policies/ # alerting policies の概念・Console / API での作成・ドキュメントと変数
