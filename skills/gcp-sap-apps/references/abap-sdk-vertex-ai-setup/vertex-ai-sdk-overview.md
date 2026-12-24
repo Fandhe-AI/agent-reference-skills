@@ -52,7 +52,7 @@ out->write( |Exception occurred, reason: { lv_err_msg }| ).
 | Generate embeddings (search, classification, clustering, outlier detection) | Yes | Yes |
 | Use Agent Platform Vector Search | Yes | Yes |
 | Use Agent Platform Feature Store (sync online store with BigQuery feature data, serve features, search an online store by entity or embedding) | Yes | Yes |
-| SAP function calling | "Use SAP function calling with Agent Platform hosted models" (Gemini and Claude) | "Use SAP function calling with Gemini" |
+| SAP function calling | "Use SAP function calling with Agent Platform hosted models" (the overview names Gemini and Claude; the function calling guide also covers Gemma, without chaining) | "Use SAP function calling with Gemini" |
 
 ### Pricing
 

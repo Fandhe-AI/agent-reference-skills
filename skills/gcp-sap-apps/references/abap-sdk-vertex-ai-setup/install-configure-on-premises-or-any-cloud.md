@@ -11,7 +11,7 @@ The Agent Platform SDK for ABAP is installed on an SAP host system that can run 
 ### Installation
 
 - When you install the latest version of the on-premises or any cloud edition of ABAP SDK for Google Cloud, the Agent Platform SDK for ABAP is installed for you.
-- If you use version 1.7 or earlier of the on-premises or any cloud edition, update your SDK to the latest version to get the Agent Platform SDK for ABAP (update steps: `#abap-sdk-update` on https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config).
+- If you use version 1.7 or earlier of the on-premises or any cloud edition, update your SDK to the latest version to get the Agent Platform SDK for ABAP (update steps: `#abap-sdk-update` on https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config). Before you update to version 1.16 or later, remove any `cl_http_utility=>escape_url` calls on SDK path or query parameters (the SDK now encodes them, and double encoding causes HTTP 400 or 404 errors). If you use RFC destinations, also grant `S_RFC_ADM` with `ACTVT = 03` on each configured RFC destination to the dialog and background users who call Google Cloud APIs.
 - For prototyping with minimal setup, see the quick prototyping page of this category.
 
 ### Enable APIs
@@ -99,6 +99,7 @@ If you do not provide a value for an optional parameter, the SDK uses the defaul
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/install-configure-vertex-ai-sdk-abap (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (update cautions, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/services/enable (gcloud 593.0.0 help, first EXAMPLES block; the install twin has no code). Adapted: the placeholder `my-consumed-service` is replaced with `aiplatform.googleapis.com`, and for Gemma on Cloud Run `generativelanguage.googleapis.com` and `run.googleapis.com` (the service names in the twin's API library links; the multi-service form is the `SERVICE [SERVICE ...]` synopsis).
 - Edition: on-premises or any cloud edition v1.16. Gemma, Claude, Cloud Run deployment and the SPRO / `/GOOG/SDK_IMG` configuration are on this page; the SAP BTP edition v1.1 uses SAP Fiori apps and lists only Gemini models (see install-configure-btp.md).
 - Source inconsistency: the authentication row for "Gemma (Accessed through Gemini API)" says "For information about setting up authentication to invoke Cloud Run" but links to the API keys page; it is kept as meaning API key setup.
