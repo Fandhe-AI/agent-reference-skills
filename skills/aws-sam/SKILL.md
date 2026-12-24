@@ -1,22 +1,25 @@
 ---
 name: aws-sam
 description: >
-  AWS (Amazon Web Services) の AWS SAM テンプレート仕様 (Globals・LanguageExtensions・Fn::ForEach・生成リソース・AWS::Serverless::Function/Api、DynamoDB/Kinesis/S3 連携) と AWS Serverless Application Repository (serverlessapplicationrepository、IAM serverlessrepo) operation・データ型・IAM アクション。サーバーレスアプリ公開・共有・デプロイ。CreateApplication・CreateCloudFormationChangeSet・PutApplicationPolicy・ListApplications・UnshareApplication。SAM CLI 未収録
+  AWS (Amazon Web Services) のAWS SAMテンプレート仕様(Globals・LanguageExtensions・Fn::ForEach・生成リソース・AWS::Serverless::Function/Api/HttpApi、DynamoDB/Kinesis/S3 連携)とAWS Serverless Application Repository(serverlessapplicationrepository、IAM serverlessrepo) operation・データ型・IAMアクション。サーバーレスアプリ公開・共有・デプロイ。CreateApplication・CreateCloudFormationChangeSet・PutApplicationPolicy・ListApplications・UnshareApplication。SAM CLI未収録
 user-invocable: false
 ---
 
 # aws-sam
 
-AWS (Amazon Web Services) の AWS SAM と AWS Serverless Application Repository のスキル。**収録しているのは AWS SAM のテンプレート仕様、`AWS::Serverless::Function` とそのプロパティ型、`AWS::Serverless::Api` のプロパティ型、`serverlessapplicationrepository` の operation とデータ型、`serverlessrepo:` の IAM アクション**。
+AWS (Amazon Web Services) の AWS SAM と AWS Serverless Application Repository のスキル。**収録しているのは AWS SAM のテンプレート仕様、`AWS::Serverless::Function` とそのプロパティ型、`AWS::Serverless::Api`・`AWS::Serverless::HttpApi`・`AWS::Serverless::WebSocketApi` とそのプロパティ型、`AWS::Serverless::StateMachine` のプロパティ型の一部、`serverlessapplicationrepository` の operation とデータ型、`serverlessrepo:` の IAM アクション**。
 
 - 収録済み: テンプレート仕様（`references/template-specification/`、23 ページ）。テンプレートの構成、`Globals`、組み込み関数、`AWS::LanguageExtensions`、リソース属性、API Gateway 拡張、生成される CloudFormation リソース
 - 収録済み: `AWS::Serverless::Function` のプロパティ型と `AWS::Serverless::Function` 本体（`references/resources-function/`、44 ページ = プロパティ型 43 + 本体 1）: `AcceleratorConfig`・`AlexaSkill`・`Api`・`ApiFunctionAuth`・`CapacityProviderConfig`・`CloudWatchEvent`・`CloudWatchLogs`・`Cognito`・`DeadLetterConfig`（`EventBridgeRule` 用）・`DeadLetterConfig`（`Schedule`・`ScheduleV2` 用）・`DeadLetterQueue`・`DeploymentPreference`・`DocumentDB`・`DurableConfig`・`DynamoDB`・`EventBridgeRule`・`EventInvokeConfiguration`・`EventInvokeDestinationConfiguration`・`EventSource`・`FunctionCode`・`FunctionScalingConfig`・`FunctionUrlConfig`・`Hooks`・`HttpApi`・`HttpApiFunctionAuth`・`IoTRule`・`Kinesis`・`MQ`・`MSK`・`OnFailure`・`OnSuccess`・`RequestModel`・`RequestParameter`・`ResourcePolicyStatement`・`RuntimeConfig`・`S3`・`Schedule`・`ScheduleV2`・`SelfManagedKafka`・`SNS`・`SQS`・`SqsSubscriptionObject`・`Target`
-- 収録済み: `AWS::Serverless::Api` のプロパティ型（`references/resources-api/`、15 ページ）: `ApiAuth`・`ApiDefinition`・`ApiUsagePlan`・`CognitoAuthorizationIdentity`・`CognitoAuthorizer`・`CorsConfiguration`・`DomainAccessAssociation`・`DomainConfiguration`・`EndpointConfiguration`・`LambdaRequestAuthorizationIdentity`・`LambdaRequestAuthorizer`・`LambdaTokenAuthorizationIdentity`・`LambdaTokenAuthorizer`・`ResourcePolicyStatement`・`Route53Configuration`
+- 収録済み: `AWS::Serverless::Api` のプロパティ型と `AWS::Serverless::Api` 本体（`references/resources-api/`、16 ページ = プロパティ型 15 + 本体 1）: `ApiAuth`・`ApiDefinition`・`ApiUsagePlan`・`CognitoAuthorizationIdentity`・`CognitoAuthorizer`・`CorsConfiguration`・`DomainAccessAssociation`・`DomainConfiguration`・`EndpointConfiguration`・`LambdaRequestAuthorizationIdentity`・`LambdaRequestAuthorizer`・`LambdaTokenAuthorizationIdentity`・`LambdaTokenAuthorizer`・`ResourcePolicyStatement`・`Route53Configuration`
+- 収録済み: `AWS::Serverless::HttpApi` 本体とプロパティ型（`references/resources-httpapi/`、9 ページ = プロパティ型 8 + 本体 1）: `HttpApiAuth`・`HttpApiCorsConfiguration`・`HttpApiDefinition`・`HttpApiDomainConfiguration`・`LambdaAuthorizationIdentity`・`LambdaAuthorizer`・`OAuth2Authorizer`・`Route53Configuration`
+- 収録済み: `AWS::Serverless::WebSocketApi` 本体とプロパティ型（`references/resources-websocketapi/`、5 ページ = プロパティ型 4 + 本体 1）: `Route53Configuration`・`RouteConfiguration`・`WebSocketApiAuth`・`WebSocketApiDomainConfiguration`
+- 収録済み: `AWS::Serverless::StateMachine` のプロパティ型（`references/resources-statemachine/`、10 ページ）: `Api`・`ApiStateMachineAuth`・`CloudWatchEvent`・`DeadLetterConfig`（`EventBridgeRule` 用）・`DeadLetterConfig`（`Schedule` 用）・`EventBridgeRule`・`EventSource`・`ResourcePolicyStatement`・`Schedule`・`Target`（`Schedule` 用）
 - 収録済み: `serverlessapplicationrepository` の全 operation（14 件、`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
 - 収録済み: IAM アクション（`references/iam-actions/serverlessrepo.md`）
-- 未収録: AWS SAM CLI のコマンドリファレンス、`AWS::Serverless::Function` 以外の `AWS::Serverless::*` の各リソースページ、開発ガイドの大部分
+- 未収録: AWS SAM CLI のコマンドリファレンス、`AWS::Serverless::StateMachine` の本体と `ScheduleV2`・`Target`（`EventBridgeRule` 用）、`AWS::Serverless::GraphQLApi` などその他の `AWS::Serverless::*` の各リソースページ、開発ガイドの大部分
 
-参照本文は英語。`template-specification/`・`resources-function/`・`resources-api/` は AWS SAM Developer Guide の転記、`api/` と `iam-actions/` は Smithy モデル・Service Authorization Reference からの生成物。
+参照本文は英語。`template-specification/`・`resources-function/`・`resources-api/`・`resources-httpapi/`・`resources-websocketapi/`・`resources-statemachine/` は AWS SAM Developer Guide の転記、`api/` と `iam-actions/` は Smithy モデル・Service Authorization Reference からの生成物。
 
 ## ディレクトリ構成
 
@@ -27,7 +30,10 @@ skills/aws-sam/
   references/
     template-specification/       # 手書き: README.md + テンプレート仕様 23 ページ
     resources-function/           # 手書き: README.md + Function 本体とプロパティ型 44 ページ
-    resources-api/                # 手書き: README.md + Api プロパティ型 15 ページ
+    resources-api/                # 手書き: README.md + Api 本体とプロパティ型 16 ページ
+    resources-httpapi/            # 手書き: README.md + HttpApi 本体とプロパティ型 9 ページ
+    resources-websocketapi/       # 手書き: README.md + WebSocketApi 本体とプロパティ型 5 ページ
+    resources-statemachine/       # 手書き: README.md + StateMachine プロパティ型 10 ページ
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
       serverlessapplicationrepository/  # README.md + operations-1.md + shapes-1.md
@@ -40,7 +46,7 @@ skills/aws-sam/
 ## 探索手順
 
 1. 下記マッピング表でタスクに対応する README を探す
-2. テンプレートの書き方・生成されるリソース → `references/template-specification/README.md`、`AWS::Serverless::Function` とそのプロパティ → `references/resources-function/README.md`、`AWS::Serverless::Api` のプロパティ → `references/resources-api/README.md`
+2. テンプレートの書き方・生成されるリソース → `references/template-specification/README.md`、`AWS::Serverless::Function` とそのプロパティ → `references/resources-function/README.md`、`AWS::Serverless::Api` とそのプロパティ → `references/resources-api/README.md`、`AWS::Serverless::HttpApi` → `references/resources-httpapi/README.md`、`AWS::Serverless::WebSocketApi` → `references/resources-websocketapi/README.md`、`AWS::Serverless::StateMachine` のプロパティ → `references/resources-statemachine/README.md`
 3. operation → `references/api/serverlessapplicationrepository/README.md` で名前を探し、リンク先の `operations-1.md` の見出しを開く
 4. データ型・エラー型 → 同 README の Data types 行から `shapes-1.md` へ。型は `### <型名>` 見出しで引ける
 5. IAM アクション・リソース型・condition key → `references/iam-actions/README.md` から `serverlessrepo.md` へ
@@ -51,7 +57,10 @@ skills/aws-sam/
 |--------|---------|------------|
 | テンプレートの構成、`Globals`、組み込み関数、`Fn::ForEach` などの言語拡張、リソース属性、API Gateway 拡張、生成される CloudFormation リソースと LogicalId | template-specification | [template-specification](references/template-specification/README.md) |
 | `AWS::Serverless::Function` 本体の全プロパティと戻り値、Function のイベントソース（`Api`・`HttpApi`・`Cognito`・`CloudWatchLogs`・`S3`・SQS / SNS / 自己管理 Kafka・DynamoDB / Kinesis / MSK / MQ / DocumentDB、EventBridge とスケジュール）、API の認可、関数 URL、非同期呼び出しの送信先、`DeploymentPreference`、デッドレター、durable 実行、customer-managed runtime、キャパシティープロバイダーの指定 | resources-function | [resources-function](references/resources-function/README.md) |
-| `AWS::Serverless::Api` の認可（Cognito / Lambda オーソライザー・IAM）、CORS、カスタムドメインと Route 53、エンドポイント種別、OpenAPI 定義の指定、使用量プラン、リソースポリシー | resources-api | [resources-api](references/resources-api/README.md) |
+| `AWS::Serverless::Api` 本体の全プロパティと戻り値、認可（Cognito / Lambda オーソライザー・IAM）、CORS、カスタムドメインと Route 53、エンドポイント種別、OpenAPI 定義の指定、使用量プラン、リソースポリシー | resources-api | [resources-api](references/resources-api/README.md) |
+| `AWS::Serverless::HttpApi` 本体の全プロパティと戻り値、HTTP API の認可（OAuth 2.0 / JWT・Lambda オーソライザー・IAM）、CORS、OpenAPI 定義の指定、カスタムドメインと Route 53 | resources-httpapi | [resources-httpapi](references/resources-httpapi/README.md) |
+| `AWS::Serverless::WebSocketApi` 本体の全プロパティと戻り値、ルートの設定、認可、カスタムドメインと Route 53 | resources-websocketapi | [resources-websocketapi](references/resources-websocketapi/README.md) |
+| ステートマシンのイベントソース（API・EventBridge ルール・スケジュール）、API の認可とリソースポリシー、デッドレター、スケジュールのターゲット | resources-statemachine | [resources-statemachine](references/resources-statemachine/README.md) |
 | 収録モデルの索引 | api | [api](references/api/README.md) |
 | CreateApplication / CreateApplicationVersion / CreateCloudFormationChangeSet / CreateCloudFormationTemplate / DeleteApplication / GetApplication / GetApplicationPolicy / GetCloudFormationTemplate / ListApplicationDependencies / ListApplicationVersions / ListApplications / PutApplicationPolicy / UnshareApplication / UpdateApplication の入出力・エラー、データ型 | api (serverlessapplicationrepository) | [serverlessapplicationrepository](references/api/serverlessapplicationrepository/README.md) |
 | `serverlessrepo:` の IAM アクションのアクセスレベル・リソース型・ARN・condition key、operation との対応 | iam-actions | [iam-actions](references/iam-actions/README.md) |
@@ -74,11 +83,11 @@ skills/aws-sam/
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/template-specification/`、`references/resources-function/`、`references/resources-api/`、`references/iam-actions/`、`references/api/` ページの「IAM actions」行）は `docs.aws.amazon.com` 由来で CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントの本文由来の内容（`references/template-specification/`、`references/resources-function/`、`references/resources-api/`、`references/resources-httpapi/`、`references/resources-websocketapi/`、`references/resources-statemachine/`、`references/iam-actions/`、`references/api/` ページの「IAM actions」行）は `docs.aws.amazon.com` 由来で CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
 - AWS ドキュメントのコード（手書きガイドのコード例）は MIT-0。本スキルの機械生成ページにはポリシー例を含まない
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、ページへの再構成、`Snippet taken from` による転記、callout の GitHub alert 化、Markdown twin がプレースホルダーに付けた二重波括弧の除去、動かないコード例の省略、リンク一覧の省略、Markdown 表への変換（Smithy モデルの変換を含む）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
+改変内容: 抜粋、ページへの再構成、`Snippet taken from` による転記、callout の GitHub alert 化、Markdown twin がプレースホルダーに付けた二重波括弧の除去、Markdown twin がコードブロックに付けたリンクと余分な空白の除去、公式の誤りの訂正（`Corrected from the official docs`、根拠は各ページの `## Notes`）、動かないコード例の省略、リンク一覧の省略、Markdown 表への変換（Smithy モデルの変換を含む）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
