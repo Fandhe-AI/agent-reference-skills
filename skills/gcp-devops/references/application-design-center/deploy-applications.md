@@ -99,7 +99,7 @@ Update the application to use it, then redeploy with `--replace`:
 
 | Task | Required roles |
 |---|---|
-| Deploy an application and apply template revisions | Application Admin (`roles/designcenter.applicationAdmin`) or Application Operator (`roles/designcenter.applicationOperator`) |
+| Deploy an application and apply template revisions | Application Admin (`roles/designcenter.applicationAdmin`) or Application Operator (`roles/designcenter.applicationOperator`), on the app-enabled folder or management project |
 | Automatically create a service account during deployment | Service Account Admin (`roles/iam.serviceAccountAdmin`) on the management project, and Project IAM Admin (`roles/resourcemanager.projectIamAdmin`) on the management project and each deployment project |
 
 ### Placeholders

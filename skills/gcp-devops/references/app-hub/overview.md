@@ -81,7 +81,7 @@ gcloud apphub applications create APPLICATION_NAME \
 - Registering at once is limited to 10 services and workloads at a time.
 - You cannot set or modify attributes for shared services.
 - Location choice affects which services and workloads you can register and data residency; it cannot be changed after the application is created (see global-regional-applications.md).
-- Application metadata ingestion of supported resources' `Service` metadata is always on; the ingested metadata is accessible only when you explicitly enable App Hub.
+- Application metadata ingestion of supported resources' `Service` metadata is always on (https://docs.cloud.google.com/app-hub/docs/supported-resources); the ingested metadata is accessible only when you explicitly enable App Hub.
 - Cloud Hub, Gemini Cloud Assist and Google Cloud Observability application monitoring use the App Hub data model.
 - Console and Terraform forms of application creation are omitted; see register-resources.md.
 - Source: https://docs.cloud.google.com/app-hub/docs/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)

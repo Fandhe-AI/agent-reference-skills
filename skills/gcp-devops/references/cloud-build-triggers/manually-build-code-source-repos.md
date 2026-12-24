@@ -84,7 +84,7 @@ gcloud builds triggers run TRIGGER_NAME \
 - Cloud Source Repositories: effective June 17, 2024 it is unavailable to new customers; organizations that used it before that date are not affected.
 - To run on a schedule see the schedule page. To build from the working directory or to submit builds without a trigger use `gcloud builds submit`.
 - The source also shows Console steps.
-- Source: https://docs.cloud.google.com/build/docs/manually-build-code-source-repos (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/build/docs/manually-build-code-source-repos (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

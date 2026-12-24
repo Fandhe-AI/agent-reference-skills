@@ -131,7 +131,7 @@ jobs:
           service_account: 'SERVICE_ACCOUNT_EMAIL'
 ```
 
-Then configure Docker in a later step. Without a hostname, the command configures only legacy `gcr.io` hosts:
+Then configure Docker in a later step. If the gcloud CLI is not installed on the runner, set it up first (for example with the `google-github-actions/setup-gcloud` action). Without a hostname, the command configures only legacy `gcr.io` hosts:
 
 ```bash
 gcloud auth configure-docker \

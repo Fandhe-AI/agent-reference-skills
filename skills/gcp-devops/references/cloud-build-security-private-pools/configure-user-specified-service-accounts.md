@@ -43,7 +43,7 @@ options:
 
 ### Create a trigger with a user-specified service account
 
-Adapted (not in the official docs): added the missing `\` line continuations after `--branch-pattern=BRANCH_PATTERN` and `--build-config=BUILD_CONFIG_FILE`.
+Adapted (not in the official docs): added the missing `\` line continuations after `--branch-pattern=BRANCH_PATTERN`, `--build-config=BUILD_CONFIG_FILE` and `--service-account=SERVICE_ACCOUNT`.
 
 ```bash
 gcloud builds triggers create github \
