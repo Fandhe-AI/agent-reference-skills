@@ -115,6 +115,8 @@ SYNOPSIS
         [--source-disk-csek-key=[PROPERTY=VALUE,...]]
         [--source-instance-zone=SOURCE_INSTANCE_ZONE]
         [--storage-location=LOCATION]
+        [--exclude-disks=DISK_DEVICE_NAME[,DISK_DEVICE_NAME],[...]
+          | --include-disks=DISK_DEVICE_NAME[,DISK_DEVICE_NAME],[...]]
         [--kms-key=KMS_KEY : --kms-keyring=KMS_KEYRING
           --kms-location=KMS_LOCATION --kms-project=KMS_PROJECT]
         [GCLOUD_WIDE_FLAG ...]
@@ -132,7 +134,10 @@ EXAMPLES
 
 POSITIONAL ARGUMENTS
      IMAGE
-        Name of the machineImage to create.
+        Unique name of the machine image to create. This string value must be 1
+        to 63 characters in length, begin with a lowercase letter, and consist
+        solely of lowercase letters, numbers, and hyphens, without ending in a
+        hyphen.
 
 REQUIRED FLAGS
      --source-instance=SOURCE_INSTANCE
@@ -212,6 +217,20 @@ OPTIONAL FLAGS
         Google Cloud Storage location, either regional or multi-regional, where
         machine image's content is to be stored. If absent, a nearby regional
         or multi-regional location is chosen automatically.
+
+     At most one of these can be specified:
+
+       --exclude-disks=DISK_DEVICE_NAME[,DISK_DEVICE_NAME],[...]
+          Specifies a filter for disks to be excluded from the machine image.
+          The filter is a comma-separated list of disk device names. Excluding
+          the boot disk device name is not permitted. Cannot be used in
+          conjunction with --include-disks.
+
+       --include-disks=DISK_DEVICE_NAME[,DISK_DEVICE_NAME],[...]
+          Specifies a filter for disks to be included in the machine image. The
+          filter is a comma-separated list of disk device names and must always
+          include the boot disk's device name. Cannot be used in conjunction
+          with --exclude-disks.
 
      Key resource - The Cloud KMS (Key Management Service) cryptokey that will
      be used to protect the machine image. The 'Compute Engine Service Agent'
@@ -293,7 +312,10 @@ EXAMPLES
 
 POSITIONAL ARGUMENTS
      IMAGE [IMAGE ...]
-        Names of the machineImages to delete.
+        Space-separated list of Compute Engine machine image names to
+        permanently delete. This action is irreversible and permanently removes
+        the machine image resource, but does not delete or affect the virtual
+        machine instance or disks that were originally used to create it.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -334,7 +356,11 @@ EXAMPLES
 
 POSITIONAL ARGUMENTS
      IMAGE
-        Name of the machineImage to describe.
+        Name or fully qualified URI of the Compute Engine machine image to
+        describe. This string value must specify an existing machine image
+        resource accessible within the active project. When provided, the
+        command outputs the configuration properties, source instance, and
+        current state metadata of the specified machine image.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -503,7 +529,12 @@ EXAMPLES
 
 POSITIONAL ARGUMENTS
      IMAGE
-        Name of the machineImage to import.
+        Name of the destination Compute Engine machine image to create during
+        the import process. This value must be a valid Google Cloud resource
+        identifier, consisting of 1 to 63 characters, containing only lowercase
+        letters, numbers, and hyphens, and must start with a letter. It
+        represents the final entity name for the converted virtual disk or
+        external appliance inside your project.
 
 REQUIRED FLAGS
      --cmd-deprecated
@@ -726,28 +757,39 @@ OPTIONAL FLAGS
      Custom machine type extensions.
 
      --custom-cpu=CUSTOM_CPU
-        A whole number value specifying the number of cores that are needed in
-        the custom machine type.
-
-        For some machine types, shared-core values can also be used. For
-        example, for E2 machine types, you can specify micro, small, or medium.
+        Total number of CPU cores allocated to the custom machine type of the
+        imported machine image. This value must be specified as an integer
+        representing the exact number of dedicated cores required (for example,
+        2, 4, or 8). For supported shared-core machine series, such as E2, this
+        accepts specific string identifiers representing the shared capacity
+        tier instead of integer counts: micro, small, or medium.
 
         This flag argument must be specified if any of the other arguments in
         this group are specified.
 
      --custom-memory=CUSTOM_MEMORY
-        A whole number value indicating how much memory is desired in the
-        custom machine type. A size unit should be provided (eg. 3072MB or 9GB)
-        - if no units are specified, GB is assumed.
+        Amount of memory for the custom machine type of the imported machine
+        image. The value must be a whole number and should include a size unit
+        (for example, 3072MB or 9GB). If no unit is specified, GB is assumed.
+        This flag explicitly defines the memory capacity parameter when
+        configuring the imported image to run on a custom hardware shape rather
+        than a predefined machine type.
 
         This flag argument must be specified if any of the other arguments in
         this group are specified.
 
      --custom-extensions
-        Use the extended custom machine type.
+        Allow the custom machine type to use extended memory beyond the
+        standard memory-to-vCPU ratio limits during the import operation. This
+        flag is required when deploying a custom machine instance shape that
+        utilizes extended RAM capabilities.
 
      --custom-vm-type=CUSTOM_VM_TYPE
-        Specifies a custom machine type. The default is n1. For more
+        Machine series (for example, n2 or e2) used as the base to construct a
+        custom machine type for the imported machine image. This string value
+        defines the underlying hardware family, which establishes the
+        operational boundaries and permitted limit ratios when defining custom
+        CPU and memory parameter combinations. The default is n1. For more
         information about custom machine types, see:
         https://cloud.google.com/compute/docs/general-purpose-machines#custom_machine_types
 
@@ -809,7 +851,12 @@ OPTIONAL FLAGS
           manage your Google SQL Service instances.
 
        --no-scopes
-          Import machine image without scopes
+          Prevent the inclusion of service account access scopes in the
+          imported machine image. When specified, the import process ensures
+          that no default or custom API access scopes are attached to the
+          resulting machine image configuration, meaning any virtual machine
+          instances subsequently created from this image lack inherent Google
+          Cloud API access unless explicitly granted upon instance creation.
 
      At most one of these can be specified:
 
@@ -824,7 +871,13 @@ OPTIONAL FLAGS
           service account.
 
        --no-service-account
-          Import machine image without service account
+          Import the machine image without attaching a service account. Must be
+          specified with --no-scopes. When specified, no service account is
+          stored with the resulting machine image configuration, thereby
+          restricting subsequent access to other Google Cloud API services for
+          instances created from it. This flag overrides the default behavior
+          of attaching the Compute Engine default service account and is
+          mutually exclusive with the --service-account flag.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -1454,7 +1507,7 @@ SYNOPSIS
 | `gcloud compute machine-images add-iam-policy-binding` | `MACHINE_IMAGE` | POSITIONAL ARGUMENTS | ID of the machine image or fully qualified identifier for the machine image. |
 | `gcloud compute machine-images add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
 | `gcloud compute machine-images add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
-| `gcloud compute machine-images create` | `IMAGE` | POSITIONAL ARGUMENTS | Name of the machineImage to create. |
+| `gcloud compute machine-images create` | `IMAGE` | POSITIONAL ARGUMENTS | Unique name of the machine image to create. |
 | `gcloud compute machine-images create` | `--source-instance=SOURCE_INSTANCE` | REQUIRED FLAGS | The source instance to create a machine image from. |
 | `gcloud compute machine-images create` | `--csek-key-file=FILE` | OPTIONAL FLAGS | (DEPRECATED) Path to a Customer-Supplied Encryption Key (CSEK) key file that maps Compute Engine machine images to user managed keys to be used when creating, mounting, or taking snapshots of disks. |
 | `gcloud compute machine-images create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Specifies a text description of the machine image. |
@@ -1464,18 +1517,20 @@ SYNOPSIS
 | `gcloud compute machine-images create` | `--source-disk-csek-key=[PROPERTY=VALUE,...]` | OPTIONAL FLAGS | (DEPRECATED) Customer-supplied encryption key of the disk attached to the source instance. |
 | `gcloud compute machine-images create` | `--source-instance-zone=SOURCE_INSTANCE_ZONE` | OPTIONAL FLAGS | Zone of the instance to operate on. |
 | `gcloud compute machine-images create` | `--storage-location=LOCATION` | OPTIONAL FLAGS | Google Cloud Storage location, either regional or multi-regional, where machine image's content is to be stored. |
+| `gcloud compute machine-images create` | `--exclude-disks=DISK_DEVICE_NAME[,DISK_DEVICE_NAME],[...]` | OPTIONAL FLAGS | Specifies a filter for disks to be excluded from the machine image. |
+| `gcloud compute machine-images create` | `--include-disks=DISK_DEVICE_NAME[,DISK_DEVICE_NAME],[...]` | OPTIONAL FLAGS | Specifies a filter for disks to be included in the machine image. |
 | `gcloud compute machine-images create` | `--kms-key=KMS_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
 | `gcloud compute machine-images create` | `--kms-keyring=KMS_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
 | `gcloud compute machine-images create` | `--kms-location=KMS_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
 | `gcloud compute machine-images create` | `--kms-project=KMS_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
-| `gcloud compute machine-images delete` | `IMAGE [IMAGE ...]` | POSITIONAL ARGUMENTS | Names of the machineImages to delete. |
-| `gcloud compute machine-images describe` | `IMAGE` | POSITIONAL ARGUMENTS | Name of the machineImage to describe. |
+| `gcloud compute machine-images delete` | `IMAGE [IMAGE ...]` | POSITIONAL ARGUMENTS | Space-separated list of Compute Engine machine image names to permanently delete. |
+| `gcloud compute machine-images describe` | `IMAGE` | POSITIONAL ARGUMENTS | Name or fully qualified URI of the Compute Engine machine image to describe. |
 | `gcloud compute machine-images get-iam-policy` | `MACHINE_IMAGE` | POSITIONAL ARGUMENTS | ID of the machine image or fully qualified identifier for the machine image. |
 | `gcloud compute machine-images get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
 | `gcloud compute machine-images get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
 | `gcloud compute machine-images get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
 | `gcloud compute machine-images get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
-| `gcloud compute machine-images import` | `IMAGE` | POSITIONAL ARGUMENTS | Name of the machineImage to import. |
+| `gcloud compute machine-images import` | `IMAGE` | POSITIONAL ARGUMENTS | Name of the destination Compute Engine machine image to create during the import process. |
 | `gcloud compute machine-images import` | `--cmd-deprecated` | REQUIRED FLAGS | The command you're using is deprecated and will be removed by December 31, 2025. |
 | `gcloud compute machine-images import` | `--source-uri=SOURCE_URI` | REQUIRED FLAGS | Cloud Storage path to one of: OVF descriptor OVA file Directory with OVF package. |
 | `gcloud compute machine-images import` | `--no-address` | OPTIONAL FLAGS | Temporary VMs are created in your project during machine image import. |
@@ -1500,14 +1555,14 @@ SYNOPSIS
 | `gcloud compute machine-images import` | `--tags=TAG,[TAG,...]` | OPTIONAL FLAGS | Specifies a list of tags to apply to the VMs created from the imported machine image. |
 | `gcloud compute machine-images import` | `--timeout=TIMEOUT` | OPTIONAL FLAGS | Maximum time an import can last before it fails as "TIMEOUT". Default: "2h". |
 | `gcloud compute machine-images import` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the machine image to import. |
-| `gcloud compute machine-images import` | `--custom-cpu=CUSTOM_CPU` | OPTIONAL FLAGS | A whole number value specifying the number of cores that are needed in the custom machine type. |
-| `gcloud compute machine-images import` | `--custom-memory=CUSTOM_MEMORY` | OPTIONAL FLAGS | A whole number value indicating how much memory is desired in the custom machine type. |
-| `gcloud compute machine-images import` | `--custom-extensions` | OPTIONAL FLAGS | Use the extended custom machine type. |
-| `gcloud compute machine-images import` | `--custom-vm-type=CUSTOM_VM_TYPE` | OPTIONAL FLAGS | Specifies a custom machine type. |
+| `gcloud compute machine-images import` | `--custom-cpu=CUSTOM_CPU` | OPTIONAL FLAGS | Total number of CPU cores allocated to the custom machine type of the imported machine image. |
+| `gcloud compute machine-images import` | `--custom-memory=CUSTOM_MEMORY` | OPTIONAL FLAGS | Amount of memory for the custom machine type of the imported machine image. |
+| `gcloud compute machine-images import` | `--custom-extensions` | OPTIONAL FLAGS | Allow the custom machine type to use extended memory beyond the standard memory-to-vCPU ratio limits during the import operation. |
+| `gcloud compute machine-images import` | `--custom-vm-type=CUSTOM_VM_TYPE` | OPTIONAL FLAGS | Machine series (for example, n2 or e2) used as the base to construct a custom machine type for the imported machine image. |
 | `gcloud compute machine-images import` | `--scopes=[SCOPE,...]` | OPTIONAL FLAGS | If not provided, the machine image will be assigned the default scopes, described below. |
-| `gcloud compute machine-images import` | `--no-scopes` | OPTIONAL FLAGS | Import machine image without scopes |
+| `gcloud compute machine-images import` | `--no-scopes` | OPTIONAL FLAGS | Prevent the inclusion of service account access scopes in the imported machine image. |
 | `gcloud compute machine-images import` | `--service-account=SERVICE_ACCOUNT` | OPTIONAL FLAGS | A service account is an identity attached to the machine image. |
-| `gcloud compute machine-images import` | `--no-service-account` | OPTIONAL FLAGS | Import machine image without service account |
+| `gcloud compute machine-images import` | `--no-service-account` | OPTIONAL FLAGS | Import the machine image without attaching a service account. |
 | `gcloud compute machine-images list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
 | `gcloud compute machine-images list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
 | `gcloud compute machine-images list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
@@ -1523,7 +1578,7 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name). Existing resources that these examples name with fixed names (such as `my-auth-provider`) are written as placeholders (`MACHINE_IMAGE_ID`), also in their descriptions.
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The `get-iam-policy` section of this page shows the current policy of the same resource.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `import` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`IMAGE_ID`), also in their descriptions.
@@ -1531,12 +1586,12 @@ SYNOPSIS
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute machine-images create --csek-key-file`: "The --csek-key-file flag is deprecated."; `gcloud compute machine-images create --require-csek-key-create`: "The --require-csek-key-create flag is deprecated. Enabled by default, use --no-require-csek-key-create to disable."; `gcloud compute machine-images create --source-disk-csek-key`: "The --source-disk-csek-key flag is deprecated."; `gcloud compute machine-images import`: "This command is being deprecated. Instead, use the gcloud migration vms machine-image-imports command. For more information, See "gcloud alpha migration vms machine-image-imports --help"."; `gcloud compute machine-images import --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances.".
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute machine-images create --csek-key-file`: "The --csek-key-file flag is deprecated."; `gcloud compute machine-images create --require-csek-key-create`: "The --require-csek-key-create flag is deprecated. Enabled by default, use --no-require-csek-key-create to disable."; `gcloud compute machine-images create --source-disk-csek-key`: "The --source-disk-csek-key flag is deprecated."; `gcloud compute machine-images import`: "This command is being deprecated. Instead, use the gcloud migration vms machine-image-imports command. For more information, See "gcloud alpha migration vms machine-image-imports --help"."; `gcloud compute machine-images import --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (the help text above is verbatim): in `machine-images import`, the `--cloudbuild-service-account` description says "You must specify the --logs-location flag when you set a user-managed service account", but the command has no `--logs-location` flag; the flag in the SYNOPSIS and FLAGS is `--log-location`. In `machine-images get-iam-policy`, the DESCRIPTION refers to "gcloud compute machine-images get-iam-policy set-iam-policy", which is not a command; the command that sets the policy is `gcloud compute machine-images set-iam-policy MACHINE_IMAGE POLICY_FILE` (see its SYNOPSIS on this page).
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `import` example omits `--cmd-deprecated`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --cmd-deprecated: Must be specified."); the runnable form adds it.
-- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Deprecated alpha / beta commands (the 593.0.0 help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page leaves out for alpha and beta commands; quoted verbatim): `gcloud beta compute machine-images import`: "This command is being deprecated. Instead, use the gcloud migration vms machine-image-imports command. For more information, See "gcloud alpha migration vms machine-image-imports --help"."; `gcloud alpha compute machine-images import`: "This command is being deprecated. Instead, use the gcloud migration vms machine-image-imports command. For more information, See "gcloud alpha migration vms machine-image-imports --help".". Do not start new work with them; use the command that the quote names, where it names one.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
+- Deprecated alpha / beta commands (the 596.0.1 help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page leaves out for alpha and beta commands; quoted verbatim): `gcloud beta compute machine-images import`: "This command is being deprecated. Instead, use the gcloud migration vms machine-image-imports command. For more information, See "gcloud alpha migration vms machine-image-imports --help"."; `gcloud alpha compute machine-images import`: "This command is being deprecated. Instead, use the gcloud migration vms machine-image-imports command. For more information, See "gcloud alpha migration vms machine-image-imports --help".". Do not start new work with them; use the command that the quote names, where it names one.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/machine-images (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
