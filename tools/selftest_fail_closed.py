@@ -75,8 +75,8 @@ def thread_cases(tmp):
     row = 'T1\\tskills/s/SKILL.md\\tP2 SKILL.md\\n'
     for i, script in enumerate(('sap/bin/sap_chain.sh', 'bin/mkchain.sh', 'bin-scratch/mkchain.sh')):
         for j, (name, env, want) in enumerate([('未解決なし', {}, True), ('スレッドの取得に失敗', {'FAKE_THREADS': '1'}, False), ('分割の P2 を解決', {'FAKE_OPEN': row}, True),
-                                               ('スレッドの解決に失敗', {'FAKE_OPEN': row, 'FAKE_MUTATION': '1'}, False),
-                                               ('2 件のうち先頭だけ解決に失敗', {'FAKE_OPEN': row + row.replace('T1', 'T2'), 'FAKE_MUTATION': 'T1'}, False)]):
+                                                ('スレッドの解決に失敗', {'FAKE_OPEN': row, 'FAKE_MUTATION': '1'}, False),
+                                                ('2 件のうち先頭だけ解決に失敗', {'FAKE_OPEN': row + row.replace('T1', 'T2'), 'FAKE_MUTATION': 'T1'}, False)]):
             _, merged, out = chain(os.path.join(tmp, f'thr{i}-{j}'), script, env=env, pr='12')
             check(f'{script} {name}: {"マージする" if want else "マージせずに止まる"}', merged == want and ('STOP' in out) != want)
 
@@ -94,14 +94,16 @@ def count_cases(tmp):
 
     for f in sorted(glob.glob(os.path.join(GCP, '*/prepr-tools/secret_shapes_tree.py'))):
         n = os.path.relpath(f, GCP)
-        for name, d, rc in (('正常', ok, 0), ('検出あり', hit, 3), ('ディレクトリ無し', ok + '-none', 2), ('.md が無い', empty, 2)):
+        for name, d, rc in (('正常', ok, 0), ('検出あり', hit, 3), ('ディレクトリ無し', ok + '-none', 2), ('.md が無い', empty, 2), *([('読めないディレクトリがある', part, 2)] if os.getuid() else [])):
             check(f'{n} {name}', run([*PY, f, d]).returncode == rc)
     os.chmod(os.path.join(part, 'closed'), 0o755)  # 一時ディレクトリを片付けられるように戻す
 
 
 def aws_cases(tmp):
     for i, (name, page, gate, want) in enumerate([('正常', 'x\n', None, 0), ('検出あり', HIT + '\n', None, 1), ('ゲートの構文エラー', 'x\n', SYNTAX, 2),
-                                                 ('ゲートのファイル無し', 'x\n', '', 2), ('生成物が無い', None, None, 2)]):
+                                                  ('ゲートのファイル無し', 'x\n', '', 2), ('生成物が無い', None, None, 2),
+                                                  ('件数の行だけを出して 1 で終わる', 'x\n', 'print("secret-pattern hits 0 {} exempt 0 review 0")\nraise SystemExit(1)\n', 2),
+                                                  ('ゲートが何も出さずに 0 で終わる', 'x\n', 'pass\n', 2)]):
         t = os.path.join(tmp, f'aws{i}'); a = os.path.join(t, 'aws/tools'); os.makedirs(a); os.makedirs(os.path.join(t, 'w'))
         shutil.copy(os.path.join(TOOLS, 'aws/tools/run_checks.sh'), a)
         if gate is None: shutil.copy(os.path.join(TOOLS, 'aws/tools/secret_gate.py'), a)
@@ -125,7 +127,9 @@ def azure_cases(tmp):
     def gate(page):
         return run(['bash', '-c', 'printf "%s\\n" "+++ b/azure-x/a.md" "@@ -0,0 +1 @@" "+$1" | "$2" -B -I "$3"', '_', page, sys.executable, os.path.join(z, 'secret_gate.py')]).stdout
     hit = gate(HIT)
-    for name, d, ok in (('正常', 'gen', True), ('対象のページが無い', 'none', False)): check(f'azure secret_feed.py {name}', (run([*PY, os.path.join(z, 'secret_feed.py'), p(d)]).returncode == 0) == ok)
+    write(p('part/azure-x/a.md'), 'x\n'); os.makedirs(p('part/azure-x/closed')); os.chmod(p('part/azure-x/closed'), 0)
+    for name, d, ok in (('正常', 'gen', True), ('対象のページが無い', 'none', False), *([('読めないディレクトリがある', 'part', False)] if os.getuid() else [])): check(f'azure secret_feed.py {name}', (run([*PY, os.path.join(z, 'secret_feed.py'), p(d)]).returncode == 0) == ok)
+    os.chmod(p('part/azure-x/closed'), 0o755)
     for name, text, want in (('正常', gate('x'), 0), ('保留の外に検出あり', hit, 1), ('ゲートの出力が空（異常終了）', '', 1), ('REVIEW の行が欠けている', hit.split('\n')[0] + '\n', 1)):
         write(p('gate.txt'), text)
         r = run([*PY, os.path.join(z, 'mark_held_units.py'), *map(p, ('gen', 'plan.tsv', 'held.tsv', 'out.tsv', 'out-held.txt', 'gate.txt'))])
