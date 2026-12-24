@@ -565,16 +565,18 @@ Adapted (not in the official docs): a JSON value that matches the table, written
 | Field | Type | Description |
 |---|---|---|
 | `enableFencing` | boolean | Without fencing, if health check fails for all configured items in the current geo bucket, we failover to the next nearest geo bucket. With fencing, if health checking is enabled, as long as some targets in the current geo bucket are healthy, we return only the healthy targets. However, if all targets are unhealthy, we don't failover to the next nearest bucket; instead, we return all the items in the current bucket even when all targets are unhealthy. |
-| `item` | `array<GeoPolicyItem>` | The primary geo routing configuration. If there are multiple items with the same location, an error is returned instead. |
+| `items` | `array<GeoPolicyItem>` | The primary geo routing configuration. If there are multiple items with the same location, an error is returned instead. |
+| `kind` | string | Output only. |
 
 ### `GeoPolicyItem` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `healthCheckedTargets` | HealthCheckTargets | For A and AAAA types only. Endpoints to return in the query result only if they are healthy. These can be specified along with `rrdata` within this item. |
+| `kind` | string | Output only. |
 | `location` | string | The geo-location granularity is a GCP region. This location string should correspond to a GCP region. e.g. "us-east1", "southamerica-east1", "asia-east1", etc. |
-| `rrdata` | `array<string>` | — |
-| `signatureRrdata` | `array<string>` | DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked targets for DNSSEC-enabled zones, you can only use at most one health-checked IP address per item. |
+| `rrdatas` | `array<string>` | — |
+| `signatureRrdatas` | `array<string>` | DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked targets for DNSSEC-enabled zones, you can only use at most one health-checked IP address per item. |
 
 ### `GlueRecord` fields
 
@@ -597,7 +599,7 @@ Adapted (not in the official docs): a JSON value that matches the table, written
 | Field | Type | Description |
 |---|---|---|
 | `externalEndpoints` | `array<string>` | The Internet IP addresses to be health checked. The format matches the format of ResourceRecordSet.rrdata as defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) |
-| `internalLoadBalancer` | `array<LoadBalancerTarget>` | Configuration for internal load balancers to be health checked. |
+| `internalLoadBalancers` | `array<LoadBalancerTarget>` | Configuration for internal load balancers to be health checked. |
 
 ### `ImportDomainRequest` fields
 
@@ -641,6 +643,7 @@ Adapted (not in the official docs): a JSON value that matches the table, written
 |---|---|---|
 | `ipAddress` | string | The frontend IP address of the load balancer to health check. |
 | `ipProtocol` | string enum | The protocol of the load balancer to health check. Values: `UNDEFINED`, `TCP`, `UDP`. |
+| `kind` | string | Output only. |
 | `loadBalancerType` | string enum | The type of load balancer specified by this target. This value must match the configuration of the load balancer located at the LoadBalancerTarget's IP address, port, and region. Use the following: - \*regionalL4ilb\*: for a regional internal passthrough Network Load Balancer. - \*regionalL7ilb\*: for a regional internal Application Load Balancer. - \*globalL7ilb\*: for a global internal Application Load Balancer. Values: `NONE`, `GLOBAL_L7ILB`, `REGIONAL_L4ILB`, `REGIONAL_L7ILB`. |
 | `networkUrl` | string | The fully qualified URL of the network that the load balancer is attached to. This should be formatted like `https://www.googleapis.com/compute/v1/projects/{project}/global/networks/{network}`. |
 | `port` | string | The configured port of the load balancer. |
@@ -725,6 +728,7 @@ Adapted (not in the official docs): a JSON value that matches the table, written
 | Field | Type | Description |
 |---|---|---|
 | `backupGeoTargets` | GeoPolicy | Backup targets provide a regional failover policy for the otherwise global primary targets. If serving state is set to `BACKUP`, this policy essentially becomes a geo routing policy. |
+| `kind` | string | Output only. |
 | `primaryTargets` | HealthCheckTargets | Endpoints that are health checked before making the routing decision. Unhealthy endpoints are omitted from the results. If all endpoints are unhealthy, we serve a response based on the `backup_geo_targets`. |
 | `trickleTraffic` | number (double) | When serving state is `PRIMARY`, this field provides the option of sending a small percentage of the traffic to the backup targets. |
 
@@ -735,6 +739,7 @@ Adapted (not in the official docs): a JSON value that matches the table, written
 | `geo` | GeoPolicy | — |
 | `geoPolicy` | GeoPolicy | — Deprecated (`deprecated: true` in the Discovery document; see Notes). |
 | `healthCheck` | string | The fully qualified URL of the HealthCheck to use for this RRSetRoutingPolicy. Format this URL like `https://www.googleapis.com/compute/v1/projects/{project}/global/healthChecks/{healthCheck}`. https://cloud.google.com/compute/docs/reference/rest/v1/healthChecks |
+| `kind` | string | Output only. |
 | `primaryBackup` | PrimaryBackupPolicy | — |
 | `wrr` | WrrPolicy | — |
 | `wrrPolicy` | WrrPolicy | — Deprecated (`deprecated: true` in the Discovery document; see Notes). |
@@ -811,10 +816,11 @@ Adapted (not in the official docs): a JSON value that matches the table, written
 
 | Field | Type | Description |
 |---|---|---|
+| `kind` | string | Output only. |
 | `name` | string | For example, www.example.com. |
 | `routingPolicy` | RRSetRoutingPolicy | Configures dynamic query responses based on either the geo location of the querying user or a weighted round robin based routing policy. A valid `ResourceRecordSet` contains only `rrdata` (for static resolution) or a `routing_policy` (for dynamic resolution). |
-| `rrdata` | `array<string>` | As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see examples. |
-| `signatureRrdata` | `array<string>` | As defined in RFC 4034 (section 3.2). |
+| `rrdatas` | `array<string>` | As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see examples. |
+| `signatureRrdatas` | `array<string>` | — |
 | `ttl` | integer (int32) | Number of seconds that this `ResourceRecordSet` can be cached by resolvers. |
 | `type` | string | The identifier of a supported record type. See the list of Supported DNS record types. |
 
@@ -910,20 +916,22 @@ Adapted (not in the official docs): a JSON value that matches the table, written
 
 | Field | Type | Description |
 |---|---|---|
-| `item` | `array<WrrPolicyItem>` | — |
+| `items` | `array<WrrPolicyItem>` | — |
+| `kind` | string | Output only. |
 
 ### `WrrPolicyItem` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `healthCheckedTargets` | HealthCheckTargets | Endpoints that are health checked before making the routing decision. The unhealthy endpoints are omitted from the result. If all endpoints within a bucket are unhealthy, we choose a different bucket (sampled with respect to its weight) for responding. If DNSSEC is enabled for this zone, only one of `rrdata` or `health_checked_targets` can be set. |
-| `rrdata` | `array<string>` | — |
-| `signatureRrdata` | `array<string>` | DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked targets for DNSSEC-enabled zones, you can only use at most one health-checked IP address per item. |
+| `kind` | string | Output only. |
+| `rrdatas` | `array<string>` | — |
+| `signatureRrdatas` | `array<string>` | DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked targets for DNSSEC-enabled zones, you can only use at most one health-checked IP address per item. |
 | `weight` | number (double) | The weight corresponding to this `WrrPolicyItem` object. When multiple `WrrPolicyItem` objects are configured, the probability of returning an `WrrPolicyItem` object's data is proportional to its weight relative to the sum of weights configured for all items. This weight must be non-negative. |
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1, v1alpha2 of `domains` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/domains.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260603) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/domains.v1.json, v1beta1 (revision 20260603) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/domains.v1beta1.json, v1alpha2 (revision 20260603) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/domains.v1alpha2.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1, v1alpha2 of `domains` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/domains.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/domains.v1.json, v1beta1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/domains.v1beta1.json, v1alpha2 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/domains.v1alpha2.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Added to the Discovery description: the `nextPageToken` rows of `ListRegistrationsResponse`, `RetrieveGoogleDomainsDnsRecordsResponse` and `RetrieveImportableDomainsResponse` end with "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; the Discovery descriptions do not say this. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.

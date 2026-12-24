@@ -11,3 +11,6 @@
 | Check verification status | After you add a domain to your AWS Amplify app in any mode, you can check its status. | [customize-your-app-custom-domains-verify.md](./customize-your-app-custom-domains-verify.md) |
 | Redirects and rewrites | A redirect sends the browser to a different URL. | [redirects.md](./redirects.md) |
 | Set response headers | With response headers, you can protect your app from common web attacks and let browsers on other sites call your app. | [custom-headers.md](./custom-headers.md) |
+| Caching | With AWS Amplify, you can cache your app’s responses at the edge. | [caching.md](./caching.md) |
+| Connect your app to private resources | Use a network connector when your app must reach a private resource in an existing Amazon Virtual Private Cloud (VPC), for example a database with no public endpoint. | [customize-your-app-vpc.md](./customize-your-app-vpc.md) |
+| Permissions for your app | Each environment of your app has an execution role, an AWS Identity and Access Management (IAM) role that grants access to AWS resources during build and runtime. | [add-IAM-roles.md](./add-IAM-roles.md) |
