@@ -265,7 +265,7 @@ skills/aws-amplify/
 - boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の `amplify`・`amplifybackend`・`amplifyuibuilder` ページに載るコマンドのみ
 - 手書きガイド（`references/getting-started/`・`references/frameworks/`・`references/create-and-deploy-an-app/`・`references/customize-your-app/`・`references/amplify-backend/`・`references/integrations/`・`references/security/`・`references/monitoring/`）: AWS Amplify User Guide（`https://docs.aws.amazon.com/amplify/latest/userguide/`）の Markdown twin、取得 2026-12-24（本文は CC BY-SA 4.0、コードは MIT-0）
-- `references/security/security-iam-awsmanpol.md` のポリシー JSON: AWS Managed Policy Reference の `AmplifyGen3ServiceRolePolicy`（`https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmplifyGen3ServiceRolePolicy.html`）の Markdown twin、取得 2026-12-24
+- `references/security/security-iam-awsmanpol.md` のポリシー JSON: AWS Managed Policy Reference の `AmplifyGen3ServiceRolePolicy`（`https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmplifyGen3ServiceRolePolicy.html`）の Markdown twin、取得 2026-12-24（本文は CC BY-SA 4.0、コードは MIT-0）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 

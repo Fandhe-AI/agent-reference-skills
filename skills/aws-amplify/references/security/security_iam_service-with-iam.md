@@ -155,7 +155,6 @@ When you use an IAM user or role to perform actions in AWS, you are considered a
 A service role is an [IAM role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html#iam-term-service-role) that a service assumes to perform actions on your behalf. An IAM administrator can create, modify, and delete a service role from within IAM. For more information, see [Create a role to delegate permissions to an AWS service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html) in the *IAM User Guide*.
 
 > [!WARNING]
-> **Warning**  
 > Changing the permissions for a service role might break AWS Amplify functionality. Edit service roles only when AWS Amplify provides guidance to do so.
 
 #### Service-linked roles
@@ -168,7 +167,7 @@ A service-linked role is a type of service role that is linked to an AWS service
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/security_iam_service-with-iam.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/security_iam_service-with-iam.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
 - Omitted: the **Topics** link list of the source page.
-- Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; the `{{key-name}}` placeholders that the twin writes are written as `key-name`, without the space after them; links are written as absolute URLs of the official pages; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; the bare `Warning` / `Note` title line of a callout is replaced by the alert type; the `{{key-name}}` placeholders that the twin writes are written as `key-name`, without the space after them; links are written as absolute URLs of the official pages; the wording is unchanged.
 
 ## Related
 

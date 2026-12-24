@@ -26,7 +26,6 @@ Variable values can’t be empty. To change the variables later, use `aws amplif
 A custom integration connects only to an environment whose role permissions mode is `full`, even when the integration points to no AWS resource. New environments use `scoped` mode, so change the mode before you connect. Without this step, the `connect` command fails.
 
 > [!WARNING]
-> **Warning**  
 > In `full` mode, your app can use every permission attached to the environment’s role, not only the permissions that its integrations need. Attach to the role only the permissions that your app needs.
 
 The following AWS CLI command sets the `preview` environment to `full` mode.
@@ -76,7 +75,7 @@ The `delete` command asks for confirmation. In a non-interactive session such as
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/integrations-custom.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/integrations-custom.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
 - Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/environment-variables.html (retrieved 2026-12-24): the warning about `.env` files is added before the example that uses `.env.secrets`.
-- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; the bare `Warning` / `Note` title line of a callout is replaced by the alert type; the wording is unchanged.
 
 ## Related
 

@@ -22,7 +22,6 @@ You manage access control with the `aws amplifygen3 access-control` command. You
 There is no app-wide switch. You turn access control on or off for each environment.
 
 > [!WARNING]
-> **Warning**  
 > The `access-control disable` command does not ask for confirmation. It makes every deployment in the environment public. Confirm that you want this before you run the command.
 
 ### What access control does not cover
@@ -137,7 +136,6 @@ The `enable` command fails if the environment already has access control on. In 
 To turn access control off, run the `disable` command.
 
 > [!WARNING]
-> **Warning**  
 > The `disable` command runs at once and does not ask for confirmation. Every deployment in the environment becomes public. The command clears the scope, rule, and conditions of the environment, so you must set them again when you turn access control on. The app’s identity provider stays in place.
 
 ```bash
@@ -255,7 +253,7 @@ A site with access control supports up to 200 transactions per second (TPS) of a
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/access-control.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/access-control.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
-- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links, including in-page links, are written as absolute URLs of the official pages; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; the bare `Warning` / `Note` title line of a callout is replaced by the alert type; links, including in-page links, are written as absolute URLs of the official pages; the wording is unchanged.
 
 ## Related
 

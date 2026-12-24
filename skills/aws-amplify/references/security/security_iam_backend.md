@@ -24,12 +24,13 @@ Every backend control-plane operation maps to an IAM action in the `amplifygen3`
  **Amplify determines your tenancy from the calling AWS account** – The account that signs the request owns the backends it creates and can see only its own backends. There is no cross-account sharing of a backend. The same holds on a backend’s data API: a SigV4-signed data request is accepted only when a principal in the account that owns the backend signed it. A request signed from any other account is refused with HTTP 403, even if that account has granted its own principals `amplifygen3:Connect`.
 
 > [!NOTE]
-> **Note**  
 > **Most backend control-plane actions support resource-level permissions.** Which resource an action authorizes against depends on the action:  
-> **Branch actions** authorize against the branch ARN, `arn:aws:amplifygen3:_region_:_account-id_:app/app-name/environment/environment-name/branch/branch-name `. These actions are `GetBranch`, `DeleteBranch`, `ListApiKeys`, `GetApiKey`, `RevokeApiKey`, `GetRestoreWindow`, and `RestoreBranch`.
-> **Environment actions** authorize against the environment ARN, `arn:aws:amplifygen3:_region_:_account-id_:app/app-name/environment/environment-name `. These actions are `ListBranches` and `CreateDeployment`.
-> **Deployment actions** authorize against the deployment ARN. `GetDeployment` is one of them.
-> **App actions** such as `DeleteBackendFromApp` and `ResumeBackend` authorize against the app.
+>
+> - **Branch actions** authorize against the branch ARN, `arn:aws:amplifygen3:_region_:_account-id_:app/app-name/environment/environment-name/branch/branch-name `. These actions are `GetBranch`, `DeleteBranch`, `ListApiKeys`, `GetApiKey`, `RevokeApiKey`, `GetRestoreWindow`, and `RestoreBranch`.
+> - **Environment actions** authorize against the environment ARN, `arn:aws:amplifygen3:_region_:_account-id_:app/app-name/environment/environment-name `. These actions are `ListBranches` and `CreateDeployment`.
+> - **Deployment actions** authorize against the deployment ARN. `GetDeployment` is one of them.
+> - **App actions** such as `DeleteBackendFromApp` and `ResumeBackend` authorize against the app.
+>
 > Scope a grant to the resources that a principal needs, and separate environments that need different trust levels into different AWS accounts.
 
 Amplify backends do not currently support:
@@ -380,7 +381,7 @@ Amplify also limits the auth emails that any caller can request for one address.
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/security_iam_backend.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/security_iam_backend.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
 - Source inconsistency: this page names `amplifygen3:GetBackend`; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_amplifygen3.html, retrieved 2026-12-24) lists no action with that name.
 - Omitted: the **Topics** link list of the source page.
-- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; spaces just inside emphasis markers (`** text **`) are removed; the leading spaces of lines inside an alert are removed; links, including in-page links, are written as absolute URLs of the official pages; zero-width characters are removed; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; the bare `Warning` / `Note` title line of a callout is replaced by the alert type; the four action items in the note, which the HTML page shows as a list and the twin writes as lines, are written as a list; spaces just inside emphasis markers (`** text **`) are removed; the leading spaces of lines inside an alert are removed; links, including in-page links, are written as absolute URLs of the official pages; zero-width characters are removed; the wording is unchanged.
 
 ## Related
 
