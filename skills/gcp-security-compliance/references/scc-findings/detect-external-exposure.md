@@ -192,6 +192,7 @@ All other External Exposure detections are enabled by default and don't appear o
 - HTTP 401 or 403 responses to the scanner are expected when IAM, IAP or Cloud Armor protects an endpoint.
 - With an organization-level activation, attack path simulations use supported External Exposure findings, and assign an attack exposure score when a confirmed exposure connects to a potential lateral movement path toward your high-value resources ([attack-exposure-supported-features.md](../scc-attack-exposure/attack-exposure-supported-features.md)).
 - The findings page has an **External Exposure** view, and the dashboard is at **Risk overview** > **External Exposure**. The dashboard shows active findings across all time, so set the findings page time range to **All time** when you compare counts.
+- The custom ports example is kept as in the source, but ports 8081 and 8188 are already in the standard port list above. Replace them with the ports that your services use and that aren't in that list.
 - `--data` in the PATCH examples changes the service settings of the scope in the URL. The source lists no command to read the settings first; `gcloud scc manage services describe` accepts `external-exposure` ([scc-manage-services-describe.md](../gcloud/scc/scc-manage-services-describe.md)).
 - The commands that grant the user roles, the console steps and the sample log entry are omitted here.
 - The Security Command Center Enterprise service tier shuts down on May 21, 2027; organizations on it move to Premium automatically on or after that date.
