@@ -22,7 +22,7 @@ vercel kms add-grant iss_example --scope my-team --project prj_example --environ
 vercel kms update-grant iss_example prj_example --scope my-team --environment production
 vercel kms update-grant iss_example prj_example --scope my-team --token-claims '{"aud":"https://example.com"}'
 vercel kms update-grant iss_example prj_example --scope my-team --remove-token-claims
-vercel kms remove-grant iss_example prj_example --scope my-team --yes
+vercel kms remove-grant iss_example prj_example --scope my-team --confirm-name prj_example
 ```
 
 ## Options / Props
@@ -47,7 +47,7 @@ vercel kms remove-grant iss_example prj_example --scope my-team --yes
 | `--token-claims <JSON>` | `add-grant`, `update-grant` | Claims included in signed tokens. Inline JSON object, `@<file>`, or `@-` |
 | `--remove-token-claims` | `update-grant` | Remove the grant's token claims. Conflicts with `--token-claims` |
 | `--json` | `list`, `inspect`, `create`, `import`, `update`, `add-key`, `import-key`, `activate-key`, `add-grant`, `update-grant` | Structured output (`--format=json` also accepted) |
-| `--yes`, `-y` | `delete`, `revoke-key`, `remove-grant` | Confirm without a prompt; required in non-interactive mode per the docs page. Deprecated as of vercel@68.0.0 (`delete`) and vercel@68.3.0 (`revoke-key`, `remove-grant`) in favor of `--confirm-name` (see Notes) |
+| `--yes`, `-y` | `delete`, `revoke-key`, `remove-grant` | Confirm without a prompt. Deprecated as of vercel@68.0.0 (`delete`) and vercel@68.3.0 (`revoke-key`, `remove-grant`) in favor of `--confirm-name` (see Notes) |
 | `--confirm-name <ID>` | `delete`, `revoke-key`, `remove-grant` | vercel@68.0.0 (`delete`) / vercel@68.3.0 (`revoke-key`, `remove-grant`): approval that names what the command acts on: the issuer ID for `delete`, the key ID for `revoke-key`, the project ID for `remove-grant` |
 
 ### Destructive operations
@@ -70,12 +70,12 @@ vercel kms remove-grant iss_example prj_example --scope my-team --yes
 - Deprecated forms: `remove`, `rm-grant`, `delete-grant`; use the names above
 - `inspect` shows an issuer's signing keys, grants, and claims schema. Use the `keyId` from the staged key's output as the second argument to `activate-key`. See the KMS docs for key rotation and project grants
 - Relying parties may retain cached public keys until they refresh the issuer's JWKS
-- Non-interactive mode returns JSON on stdout with `status`, `message`, and suggested `next` commands; results include `issuers`/`pagination`, `issuer`, `signingKey`, `grant`. For example `vercel kms list --scope my-team --non-interactive | jq -r '.issuers[].id'`. `delete`, `revoke-key`, `remove-grant` use `--non-interactive --yes` and have no `--json`
+- Non-interactive mode returns JSON on stdout with `status`, `message`, and suggested `next` commands; results include `issuers`/`pagination`, `issuer`, `signingKey`, `grant`. For example `vercel kms list --scope my-team --non-interactive | jq -r '.issuers[].id'`. `delete`, `revoke-key`, `remove-grant` use `--non-interactive` for structured output, take `--confirm-name` to approve, and have no `--json`
 - Release notes (vercel@68.0.0): `vercel kms delete` now takes an approval that names the issuer, `--confirm-name <ID>`, in place of `--yes`. Before it asks, it shows the issuer, its team, how many signing keys go with it, and that tokens it signed stop verifying. The command now checks that the issuer exists before it asks for approval
 - Release notes (vercel@68.3.0): `vercel kms revoke-key` and `vercel kms remove-grant` now take `--confirm-name <ID>` in place of `--yes`: the key ID for `revoke-key`, the project ID for `remove-grant`. Before they ask, they show the key and its issuer, or the grant, its issuer, and the environments that lose access. Both commands now check that the issuer and the key or grant exist before they ask for approval, and `remove-grant` reports a missing grant as JSON in non-interactive mode
 - Release notes (vercel@68.0.0, 68.3.0): agents can no longer revoke a key, remove a grant or delete an issuer with `--yes`. Without `--confirm-name` they get `confirmation_required` (exit 2), with the preview in `data.effects` and the command to run once the user approves. People and scripts keep today's exit codes, JSON, and piped answers, and `--yes` still works for them with a deprecation warning until the next major
 - `delete` also accepts `rm` and `del`; the older `remove`, `rm-grant`, and `delete-grant` forms are deprecated
-- Source: https://vercel.com/docs/cli/kms (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/kms (fetched 2026-12-10; destructive operations and output sections re-checked 2026-12-24)
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related
