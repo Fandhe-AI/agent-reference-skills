@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute reservations update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`RESERVATION_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`RESERVATION_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -33,7 +33,7 @@ DESCRIPTION
 
 EXAMPLES
     To add project-1,project-2,project-3 to the list of projects that are
-    shared with a Compute Engine reservation, my-reservation in zone:
+    shared with a Compute Engine reservation, RESERVATION_ID in zone:
     us-central1-a, run:
 
         $ gcloud compute reservations update RESERVATION_ID \
@@ -42,7 +42,7 @@ EXAMPLES
           --project=PROJECT_ID
 
     To remove project-1,project-2,project-3 from the list of projects that are
-    shared with a Compute Engine reservation, my-reservation in zone:
+    shared with a Compute Engine reservation, RESERVATION_ID in zone:
     us-central1-a, run:
 
         $ gcloud compute reservations update RESERVATION_ID \
@@ -51,7 +51,7 @@ EXAMPLES
           --project=PROJECT_ID
 
     To update the number of reserved VM instances to 500 for a Compute Engine
-    reservation, my-reservation in zone: us-central1-a, run:
+    reservation, RESERVATION_ID in zone: us-central1-a, run:
 
         $ gcloud compute reservations update RESERVATION_ID \
           --zone=us-central1-a --vm-count=500 \
@@ -59,7 +59,8 @@ EXAMPLES
 
 POSITIONAL ARGUMENTS
      RESERVATION
-        Name of the reservation to update.
+        The name or URI of the existing Compute Engine reservation that you
+        want to update in the specified zone.
 
 FLAGS
      --add-share-with=PROJECT,[PROJECT,...]
@@ -106,14 +107,16 @@ FLAGS
         enable and --no-require-specific-reservation to disable.
 
      --reservation-sharing-policy=RESERVATION_SHARING_POLICY
-        The reservation sharing policy to use for this reservation.
+        Reservation sharing policy that specifies whether the reservation
+        capacity can be shared with Google Cloud services.
         RESERVATION_SHARING_POLICY must be one of:
 
          ALLOW_ALL
-            The reservation can be shared with Google Cloud services.
+            Reservation can be shared with Google Cloud services.
          DISALLOW_ALL
-            The reservation won't be shared with Google Cloud services. If you
-            omit this flag during creation, the default value is DISALLOW_ALL.
+            Reservation cannot be shared with Google Cloud services. If you
+            omit this flag during creation, then the default value is
+            DISALLOW_ALL.
 
      --scheduling-type=SCHEDULING_TYPE
         How Compute Engine schedules maintenance events for your reserved
@@ -233,14 +236,14 @@ SYNOPSIS
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
-| `gcloud compute reservations update` | `RESERVATION` | POSITIONAL ARGUMENTS | Name of the reservation to update. |
+| `gcloud compute reservations update` | `RESERVATION` | POSITIONAL ARGUMENTS | The name or URI of the existing Compute Engine reservation that you want to update in the specified zone. |
 | `gcloud compute reservations update` | `--add-share-with=PROJECT,[PROJECT,...]` | FLAGS | If this reservation is shared (--share-setting is projects), then specify a comma-separated list of projects to share the reservation with. |
 | `gcloud compute reservations update` | `--add-share-with-project=PROJECT,[PROJECT,...]` | FLAGS | Specify a comma-separated list of projects to share the reservation with. |
 | `gcloud compute reservations update` | `--early-access-maintenance=EARLY_ACCESS_MAINTENANCE` | FLAGS | Enable this feature to receive quarterly updates and new features for your reservation earlier than the standard schedule.. |
 | `gcloud compute reservations update` | `--[no-]enable-emergent-maintenance` | FLAGS | Enables the reservation to receive notifications when urgent maintenance for a GPU VM starts after the VM encounters a host error. |
 | `gcloud compute reservations update` | `--remove-share-with=PROJECT,[PROJECT,...]` | FLAGS | A list of specific projects to remove from the list of projects that this reservation is shared with. |
 | `gcloud compute reservations update` | `--[no-]require-specific-reservation` | FLAGS | Whether VMs with matching properties can automatically consume the reservation, or whether VMs must target the reservation to consume it. |
-| `gcloud compute reservations update` | `--reservation-sharing-policy=RESERVATION_SHARING_POLICY` | FLAGS | The reservation sharing policy to use for this reservation. |
+| `gcloud compute reservations update` | `--reservation-sharing-policy=RESERVATION_SHARING_POLICY` | FLAGS | Reservation sharing policy that specifies whether the reservation capacity can be shared with Google Cloud services. |
 | `gcloud compute reservations update` | `--scheduling-type=SCHEDULING_TYPE` | FLAGS | How Compute Engine schedules maintenance events for your reserved hosts. |
 | `gcloud compute reservations update` | `--share-setting=SHARE_SETTING` | FLAGS | The projects that can use the reservation. |
 | `gcloud compute reservations update` | `--vm-count=VM_COUNT` | FLAGS | The number of VM instances that are allocated to this reservation. |
@@ -248,10 +251,10 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`RESERVATION_ID`), also in their descriptions.
 - Corrected from the official docs (the help text above is verbatim): the `--share-setting` value `projects` says "you must also include the --share-with flag in the command", but `update` has no `--share-with` flag (its SYNOPSIS has `--add-share-with`, `--add-share-with-project` and `--remove-share-with`); use `--add-share-with` to list the projects to share the reservation with.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/reservations/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
