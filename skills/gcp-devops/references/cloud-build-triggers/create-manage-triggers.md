@@ -159,7 +159,7 @@ steps:
 - To remove `includeBuildLogs` (show or hide build logs) you must use gcloud; the console edits all other fields.
 - Deleting a trigger is irreversible: try the commands on a disposable project first.
 - Access to private Git repositories during `git fetch` needs credentials stored in Secret Manager (see "Accessing private GitHub repositories" in the Cloud Build docs).
-- Only organization policy `constraints/cloudbuild.allowedIntegrations` can block builds from specific sources; the policy overrides the trigger and the build does not run.
+- To allow builds only from specific sources, set the organization policy `constraints/cloudbuild.allowedIntegrations`; the policy overrides the trigger and the build does not run.
 - Security implications: the trigger's service account (the default Cloud Build service account or a user-specified one) can give elevated build-time permissions to anyone who uses the trigger. A user with no access to your Cloud project but with write access to the repository can change the code being built. With GitHub pull request triggers, any user with read access to the repository can submit a pull request that may run a build with the pull request's code; see the comment control setting when creating GitHub triggers. Use a dedicated service account with only the required roles.
 - The source also shows Console steps for every task. Cloud Build is Google Cloud's managed build service; GitHub Actions workflows are covered by the `github-docs` skill. IAM and service accounts are in `gcp-foundation`.
 - Source: https://docs.cloud.google.com/build/docs/automating-builds/create-manage-triggers (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)

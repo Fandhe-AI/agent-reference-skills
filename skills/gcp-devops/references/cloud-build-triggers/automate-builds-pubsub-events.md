@@ -25,7 +25,7 @@ Use the `gcr` topic (or create it as described in "Configuring Pub/Sub notificat
 
 Filters: `_IMAGE_TAG` != `""` and `_ACTION` == `INSERT`.
 
-Adapted (not in the official docs): the source's `\ # or --inline-config=...` and `# or --branch=...` comments break the line continuation; `--substitutions=\` followed by separately quoted fragments splits into stray arguments, so the values are joined into one single-quoted argument; the source's `_IMAGE_TAG_` (trailing underscore) does not match the filter's `_IMAGE_TAG`; and `--service-account` is added because the source omits it (a trigger without one uses the default Cloud Build service account).
+Adapted (not in the official docs): the source's `\ # or --inline-config=...` comment breaks the line continuation and is removed; `--branch=BRANCH_NAME` is used instead of the source's `--tag=TAG_NAME  # or --branch=BRANCH_NAME`; `--substitutions=\` followed by separately quoted fragments splits into stray arguments, so the values are joined into one single-quoted argument; the source's `_IMAGE_TAG_` (trailing underscore) does not match the filter's `_IMAGE_TAG`; and `--service-account` is added because the source omits it (it can be omitted only in projects that use the legacy Cloud Build service account; see Notes).
 
 ```bash
 gcloud builds triggers create pubsub \
@@ -52,7 +52,7 @@ Use the `gcs` topic (or create it as described in "Configuring Pub/Sub notificat
 
 Console filters: `_EVENT_TYPE` == `OBJECT_FINALIZE`, `_OBJECT_ID` matches `^<object-id>$`, `_BUCKET_ID` matches `^<bucket-id>$`.
 
-Adapted (not in the official docs): same continuation, substitution quoting and `--service-account` fixes as above; the `<object-id>` and `<bucket-id>` placeholders become `OBJECT_ID_REGEX` and `BUCKET_ID_REGEX`.
+Adapted (not in the official docs): same continuation, `--branch`, substitution quoting and `--service-account` changes as above; the `<object-id>` and `<bucket-id>` placeholders become `OBJECT_ID_REGEX` and `BUCKET_ID_REGEX`.
 
 ```bash
 gcloud builds triggers create pubsub \
