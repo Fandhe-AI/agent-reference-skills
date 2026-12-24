@@ -17,7 +17,7 @@ Shared preparation for the two Terraform deployment guides, "Terraform: SAP HANA
 - For workloads that need data residency, access control, support personnel or regulatory compliance, create the required Assured Workloads folder first (see the compliance and sovereign controls page of the SAP on Google Cloud docs).
 - If OS login is enabled in the project metadata (the scale-out guide: "and you are deploying scale-out nodes"), disable it temporarily until deployment is complete. The procedure configures SSH keys in instance metadata; with OS login enabled, metadata-based SSH keys are disabled and the deployment fails. Enable OS login again afterwards.
 
-To avoid exposing a VM to the internet: use a NAT gateway; create firewall rules that block external access you do not need; give each VM a network tag (`network_tags = "TAG"` in the Google-provided Terraform file) and create it without an external IP (`public_ip = false`).
+To avoid exposing a VM to the internet: use a NAT gateway; create firewall rules that block external access you do not need; give each VM a network tag (`network_tags = ["TAG"]` in the Google-provided Terraform file) and create it without an external IP (`public_ip = false`).
 
 ### Set up the Google account and project
 
@@ -65,8 +65,9 @@ IMDB_AFL20_059_11-80002031.SAR
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-deployment-guide-tf (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-deployment-tf (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-deployment-guide-tf (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-deployment-tf (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source writes `network_tags = "TAG"`, but `variables.tf` of the official module (https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sap_hana/sap_hana_module.zip, checked 2026-12-24) declares `network_tags` as `list(string)`.
 - The source also shows the Console steps for the project, bucket, upload and Cloud NAT; they are omitted here.
 - Excluded page: the Deployment Manager based guide https://docs.cloud.google.com/sap/docs/sap-hana-deployment-guide is not collected. Its page carries "Cloud Deployment Manager reaches end of support on March 31, 2026." (https://docs.cloud.google.com/sap/docs/sap-hana-deployment-guide, retrieved 2026-11-30). Deployment Manager is covered by the gcp-iac skill; the Terraform-based guide is https://docs.cloud.google.com/sap/docs/sap-hana-deployment-guide-tf.
 - Source inconsistency: SAP pages give different Deployment Manager end-of-support dates ("reached ... December 31, 2025" on the SAP HANA HA configuration guides, "reached ... March 31, 2026" and "reaches ... March 31, 2026" elsewhere); each is kept as the page writes it.
