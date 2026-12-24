@@ -20,7 +20,7 @@
 | Gemini Cloud Assist part 1 | 5 roles | [geminicloudassist-1.md](./geminicloudassist-1.md) |
 | Gemini Cloud Assist part 2 | 2 roles | [geminicloudassist-2.md](./geminicloudassist-2.md) |
 | Gemini Cloud Assist part 3 | 2 roles | [geminicloudassist-3.md](./geminicloudassist-3.md) |
-| Gemini Cloud Assist part 4 | 1 role, permission index: 20 rows | [geminicloudassist-4.md](./geminicloudassist-4.md) |
+| Gemini Cloud Assist part 4 | 1 role, permission index: 25 rows | [geminicloudassist-4.md](./geminicloudassist-4.md) |
 | Gemini Code Assist Management | 1 role | [geminicodeassistmanagement.md](./geminicodeassistmanagement.md) |
 | Gemini API | 1 role | [generativelanguage.md](./generativelanguage.md) |
 | IAM Connectors | 4 roles, permission index: 22 rows | [iamconnectors.md](./iamconnectors.md) |
