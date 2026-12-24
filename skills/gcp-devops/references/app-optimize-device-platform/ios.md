@@ -221,3 +221,4 @@ gcloud alpha device-run operations cancel OPERATION_ID
 - [device-run.md](./device-run.md)
 - [android-instrument.md](./android-instrument.md)
 - [share-storage.md](./share-storage.md)
+- [smart-sharding.md](./smart-sharding.md)

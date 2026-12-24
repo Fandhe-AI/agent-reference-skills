@@ -12,3 +12,5 @@
 | Android instrumentation tests | sessions submit instrumentation, Orchestrator, sharding | [android-instrument.md](./android-instrument.md) |
 | iOS XCTests | Build and package XCTests, sessions submit xctest | [ios.md](./ios.md) |
 | Share storage | Granting the DDP service agent access to buckets | [share-storage.md](./share-storage.md) |
+| Device Run smart sharding | Algorithm, YAML timing record, Orchestrator overhead, 30-day window, incompatible options | [smart-sharding.md](./smart-sharding.md) |
+| Device Run pricing page and billing reports | `billingReport` fields, billable device time rules; rates not included | [billing-reports.md](./billing-reports.md) |

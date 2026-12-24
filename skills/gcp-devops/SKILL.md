@@ -117,8 +117,8 @@ skills/gcp-devops/
 
 次は収録していない。必要なときは公式ドキュメントを確認する（https://docs.cloud.google.com/ 配下）。
 
-- 料金（取得していない）。公式の料金ページ（`artifact-registry/pricing`・`build/pricing`・`deploy/pricing`・`app-hub/pricing`・`developer-connect/pricing`・`developer-device-platform/pricing`・`source-repositories/pricing`、いずれも docs.cloud.google.com 配下のパス）と各 `billing-questions` で確認する
-- Artifact Registry: connector リポジトリの作成手順と上流の認証（`repositories/connector-repo`・`repositories/configure-connector-authentication`。モードの説明と制限は `artifact-registry-remote-virtual/remote-overview.md` にある）・Maven / Java・Go・Helm・Apt / Yum・Ruby・Conda・KFP の形式別ガイド（リポジトリ作成と remote の認証の形式別の節で代替）・形式別の remote 認証の個別ページ・リポジトリのラベルと削除・gcloud の既定値・App Engine / Compute Engine / Cloud Run functions / GKE との連携・GKE private cluster・Pub/Sub 通知・監査ログ・トラブルシューティング（形式別を含む）・Trusted Partner Cloud との差異（取得できなかったページ）。Artifact Analysis は `gcp-security`
+- 料金（取得していない）。公式の料金ページ（`artifact-registry/pricing`・`build/pricing`・`deploy/pricing`・`app-hub/pricing`・`developer-connect/pricing`・`source-repositories/pricing`、いずれも docs.cloud.google.com 配下のパス）と各 `billing-questions` で確認する。`developer-device-platform/pricing` は、課金対象時間（`billingReport`）の説明だけを `app-optimize-device-platform/billing-reports.md` に収録し、単価は未収録
+- Artifact Registry: Maven / Java・Go・Helm・Apt / Yum・Ruby・Conda・KFP の形式別ガイド（リポジトリ作成と remote の認証の形式別の節で代替）・形式別の remote 認証の個別ページ・リポジトリのラベルと削除・gcloud の既定値・App Engine / Compute Engine / Cloud Run functions / GKE との連携・GKE private cluster・Pub/Sub 通知・監査ログ・トラブルシューティング（形式別を含む）・Trusted Partner Cloud との差異（取得できなかったページ）。Artifact Analysis は `gcp-security`
 - Container Registry: 旧パスの移行サブページ。`transition-from-gcr` 自体も、現在は Artifact Registry の概要ページ（`artifact-registry/docs/overview`）へリダイレクトする（2026-12-24 確認）。収録済みの `transition-from-gcr.md` は以前のページの内容
 - Cloud Build: 通知（notifier 別 9 件）・GitHub Enterprise / GitLab Enterprise / Bitbucket Data Center の接続とビルド・private pool からの private GKE cluster / 静的外部 IP / JFrog Artifactory へのアクセス・Packer・Compute Engine / App Engine / Firebase / Cloud Run functions へのデプロイ・Java / Go のビルド・規制対応・トラブルシューティング。取得できなかったページ（Workflows へのデプロイ・experimental features・ビルドの summary と insights）
 - Cloud Deploy: チュートリアル（`deploy-app-*`）・Cloud Monitoring による分析・Pub/Sub 通知・CMEK・ラベル / アノテーション・タグ・pipeline の削除
@@ -127,7 +127,7 @@ skills/gcp-devops/
 - App Hub: application template・モニタリング・最適化・メタデータ スキーマ・VPC Service Controls・リージョン エンドポイント・トラブルシューティング
 - Application Design Center: リソース別の構成（`configure-*`）・クイックスタート・Google 提供 template・composite template・GKE 構成例・モニタリング・チュートリアル
 - App Lifecycle Manager: blueprint の作成とアップロード・テナントの関連付け・feature flags の詳細（manifests・sets・targeting・experimentation・Go / Java SDK）・リソースの削除・用語集
-- App Optimize・Developer Device Platform: Device Run の smart sharding の専用ページ（`device-run/smart-sharding`。使い方の例は `app-optimize-device-platform/android-instrument.md` にある）・レポートの削除・一覧・メタデータ取得・MCP・最適化データ・Device Streaming（`devicestreaming` は担当外）・デバイス カタログ・Android executable テスト・Firebase Test Lab からの移行・用語集。Cloud Hub の Optimize は `gcp-foundation`
+- App Optimize・Developer Device Platform: レポートの削除・一覧・メタデータ取得・MCP・最適化データ・Device Streaming（`devicestreaming` は担当外）・デバイス カタログ・Android executable テスト・Firebase Test Lab からの移行・用語集。Cloud Hub の Optimize は `gcp-foundation`
 - Workload Manager: SAP 以外のワークロード別の agent 設定とデプロイ・監視（Oracle・SQL Server・MySQL・Redis・OpenShift）・ベスト プラクティスのルール一覧・クライアント ライブラリ
 - 各プロダクトの監査ログ ページ（メソッドと権限タイプの対応表）、MCP のツール定義、Java / C# / PHP / C++ / Ruby の SDK 固有の手順、Console の操作手順（各ページの Notes に省略した形式を記載）
 - `software-delivery-trust`・`progressiverollout`・`remotebuildexecution` のガイド（機械生成ページのみ。製品の説明は書かない）

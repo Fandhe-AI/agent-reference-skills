@@ -159,3 +159,5 @@ sessionReport:
 - [ios.md](./ios.md)
 - [share-storage.md](./share-storage.md)
 - [quickstart.md](./quickstart.md)
+- [smart-sharding.md](./smart-sharding.md)
+- [billing-reports.md](./billing-reports.md)
