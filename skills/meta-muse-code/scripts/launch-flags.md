@@ -66,11 +66,14 @@ Prints raw provider request and response lines to stderr; credentials are scrubb
 
 - The interactive TUI (`muse ...`) and headless (`muse exec ...`) have separate flag sets; some flags exist on only one.
 - The Meta provider does not accept reasoning effort `none`.
+- The official pages differ on the default reasoning effort; see [Model and reasoning effort](../references/configuration/model-and-reasoning-effort.md).
 - `--subagent-worktree-isolation` is a compatibility flag; isolation is requested per subagent.
 - `--no-session-log` disables resume and other retained-session features.
 - Permission and sandbox flags are in [permissions.md](./permissions.md).
 - These flags belong to Muse Code, not Claude Code, OpenAI Codex or OpenCode.
-- Source: https://dev.meta.ai/docs/muse-code/configuration (retrieved 2026-12-07)
+- The bare `-w` option creates a Muse Code-managed worktree from `HEAD` for that session.
+- Source: https://dev.meta.ai/docs/muse-code/configuration (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/session-messaging (retrieved 2026-12-24)
 
 ## Related
 

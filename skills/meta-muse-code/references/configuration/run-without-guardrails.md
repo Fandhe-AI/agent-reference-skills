@@ -26,7 +26,7 @@ For a run inside an already-isolated environment, you can lower or remove the gu
 
 - Use `--yolo` only where you already trust both the environment and the code, such as a disposable CI container. Never use it on a workstation with access to real credentials or infrastructure.
 - `--yolo` removes both layers and trusts the workspace, so it loads the checkout's `AGENTS.md`, rules, and skills. On a pull-request or fork checkout, those files are attacker-controlled instructions.
-- Source: https://dev.meta.ai/docs/muse-code/permissions (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/permissions (retrieved 2026-12-24)
 
 ## Related
 

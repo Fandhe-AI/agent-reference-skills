@@ -41,9 +41,11 @@ Cancel scheduled job 3a3a0d42, then list scheduled jobs to confirm none remain.
 ## Notes
 
 - `/loop` translates the cadence into a five-field cron expression (`0 8 * * *` in the recorded run) using the machine's local timezone. Recurring jobs use deterministic forward jitter capped at 30 minutes and expire seven days after creation.
+- Source inconsistency: changelog 1.4.0 says a new `/loop` job "now runs until you delete it instead of stopping on its own after about a week", while this recipe still gives a 7-day expiry. Don't rely on expiry: delete a loop you no longer need.
 - Jobs belong to the session that created them and fire only while Muse Code is running; resume the session to restore its scheduler. A missed recurring interval gets at most one catch-up run.
 - To change a cadence or prompt, cancel the old job and create a replacement; use the ID from your own session. Work that must run with Muse Code closed needs an external scheduler.
-- Source: https://dev.meta.ai/docs/cookbook/loop-and-cron (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/cookbook/loop-and-cron (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

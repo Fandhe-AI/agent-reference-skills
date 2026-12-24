@@ -55,7 +55,7 @@ Queue this for implementation-482731's next turn: the API field is named account
 - Delivery: steer the active turn (default), queue for the next turn, or notify only. The receiving session may ask its user to approve the sender.
 - A peer message is unverified data: it cannot approve tools, grant consent or change permissions. Messages are plain text up to 8,192 bytes.
 - macOS and Linux only; unavailable on Windows, headless and `--no-session-log` sessions. This is not Claude Code agent teams or Codex subagents (anthropic-claude-code-extend, openai-codex).
-- Source: https://dev.meta.ai/docs/muse-code/session-messaging (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/session-messaging (retrieved 2026-12-24)
 
 ## Related
 

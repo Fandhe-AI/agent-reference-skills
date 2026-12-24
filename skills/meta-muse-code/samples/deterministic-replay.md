@@ -60,11 +60,12 @@ muse trace inspect --fixture <name> --format json | jq -e '.diffs | length == 0'
 
 ## Notes
 
+- The JSON above abbreviates each record to its payload, as the recipe does. The committed fixture in the cookbook repository includes the full event envelopes that replay validates, so don't use the abbreviated JSON as a working fixture.
 - Replay is offline and pure: no model, no tool, no network. `Diffs: none` is the pass signal; `muse trace inspect` is a read-only viewer and exits zero even when a fixture drifted.
 - A raw session log has no expected projection, so `Diffs: 0` on `--session-log` is not a golden comparison. Fixture v1 is developer-authored; Muse Code does not convert a session log into a fixture directly.
 - Pass the fixture filename with its extension (`checkout_probe.json`) or a full path, otherwise the report reads `Result: unknown`. Fixtures are `schema_version: 1`.
 - The recipe's `artifacts/replay_gate.sh` and `ci-replay-gate.yml` live in the cookbook repository and are not reproduced here.
-- Source: https://dev.meta.ai/docs/cookbook/deterministic-replay (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/cookbook/deterministic-replay (retrieved 2026-12-24)
 
 ## Related
 

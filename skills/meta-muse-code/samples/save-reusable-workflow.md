@@ -38,7 +38,7 @@ muse workflows recover <run-id> --session <session-id> --apply
 - Workflows load once at session start: save before launching the session. Project workflows load only after the workspace is trusted.
 - Names: lowercase letters, digits, periods, underscores and hyphens, starting with a letter or digit, up to 64 characters. Source must be a nonempty UTF-8 file up to 512 KiB; saving does not parse the JavaScript, and an existing destination needs `--overwrite`.
 - Recovery needs a workflow-engine-enabled build and a retained session.
-- Source: https://dev.meta.ai/docs/muse-code/workflows (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/workflows (retrieved 2026-12-24)
 
 ## Related
 

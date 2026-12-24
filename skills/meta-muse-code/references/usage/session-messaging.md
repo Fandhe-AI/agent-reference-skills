@@ -62,6 +62,7 @@ Names are normalized to lowercase before validation, then must:
 - The sender can also request that a session stay idle, wake when idle, or wake at a safe point. Muse Code defaults to waking the recipient when it is idle.
 - Muse Code session messaging is its own local feature; it is unrelated to Claude Code, OpenAI Codex or OpenCode inter-agent mechanisms and to MCP or ACP.
 - Source: https://dev.meta.ai/docs/muse-code/session-messaging (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

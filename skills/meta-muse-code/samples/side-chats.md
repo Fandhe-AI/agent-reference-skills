@@ -8,6 +8,41 @@ Branch off the main thread with `/side` for a multi-turn conversation that never
 
 ## Signature / Usage
 
+Create the sample project:
+
+```bash
+mkdir -p /tmp/sidechat_demo && cd /tmp/sidechat_demo
+cat > widget.py <<'EOF'
+"""Frobnicator widget: computes a stability score for a Quibbex reading."""
+
+def stability_score(reading: float) -> float:
+    """Return the Frobnicator stability score for a Quibbex sensor reading.
+
+    The score is the reading scaled by the Wozzle constant (0.73) and clamped
+    to the range [0.0, 1.0].
+    """
+    WOZZLE = 0.73
+    scaled = reading * WOZZLE
+    if scaled < 0.0:
+        return 0.0
+    if scaled > 1.0:
+        return 1.0
+    return scaled
+EOF
+cat > test_widget.py <<'EOF'
+from widget import stability_score
+
+def test_midrange():
+    assert abs(stability_score(1.0) - 0.73) < 1e-9
+
+def test_clamped_high():
+    assert stability_score(5.0) == 1.0
+
+def test_clamped_low():
+    assert stability_score(-2.0) == 0.0
+EOF
+```
+
 Start a long task on the main thread:
 
 ```bash
@@ -47,7 +82,7 @@ history.
 - Side chats are scoped to investigation: subagents and workflows are denied (`side chat cannot start subagents or workflows`) and mutation happens only when you ask.
 - `/side` right after a new session can fail with `source session log is unavailable` until the main thread has a committed turn. 
 - `--yolo` disables approval and the sandbox and trusts the workspace for the run; run it only inside an already-isolated container or VM that holds no real credentials, never on a workstation; limiting the run to a demo folder does not keep the agent away from other files or credentials on the host (see [Run without guardrails](../references/configuration/run-without-guardrails.md)).
-- Source: https://dev.meta.ai/docs/cookbook/side-chats (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/cookbook/side-chats (retrieved 2026-12-24)
 
 ## Related
 

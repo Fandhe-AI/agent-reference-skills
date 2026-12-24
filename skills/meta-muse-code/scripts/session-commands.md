@@ -97,10 +97,11 @@ muse -w
 
 - `/export` also takes `--out <path>` and `--redacted`.
 - `/rewind` changes conversation history only; workspace files are not restored.
-- Other commands: `/help`, `/keymap`, `/models`, `/effort`, `/settings`, `/login`, `/upgrade`, `/mcp`, `/workflows`, `/plugins`, `/cron`.
+- Other commands: `/help`, `/keymap`, `/models`, `/effort`, `/settings`, `/login`, `/upgrade`, `/mcp`, `/workflows`, `/plugins`, `/cron`, `/theme`, and `/onboarding` (`/onboarding` shows the 1.5.5 first-start welcome again; changelog only).
 - Session messaging is unavailable on Windows; session names are 3-32 characters of lowercase letters, digits and single hyphens.
 - Slash commands here are Muse Code's own and differ from Claude Code, OpenAI Codex and OpenCode slash commands.
-- Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

@@ -32,6 +32,7 @@ Set a goal for work that spans many turns, or schedule a recurring prompt with `
 - There is no dedicated loop-monitor panel. A loop is an ordinary scheduled job the agent manages with its cron tools. Pair it with a `/goal` if you want the runtime to hold progress to a defined outcome.
 - Muse Code skills and `/loop` are distinct from Claude Code skills and `/loop` (anthropic-claude-code-extend), OpenAI Codex (openai-codex) and OpenCode (opencode-usage) features.
 - Source: https://dev.meta.ai/docs/muse-code/interactive (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

@@ -4,7 +4,7 @@ source: https://dev.meta.ai/docs/muse-code/configuration#settings-file
 
 # Settings file
 
-User settings live at `~/.config/muse/settings.json`. `settings.json` must set `"schema_version": 1`.
+User settings live at `~/.config/muse/settings.json`, or at `$XDG_CONFIG_HOME/muse/settings.json` when `XDG_CONFIG_HOME` is set. `settings.json` must set `"schema_version": 1`.
 
 ## Signature / Usage
 
@@ -50,11 +50,13 @@ The file holds:
 
 - `settings.json` must set `"schema_version": 1`. A file that omits that key fails every command at startup with `malformed settings file`. An unrecognized value fails with `unsupported settings schema version`.
 - A **missing** file is fine, because Muse Code applies defaults. Create the file only when you have something to set, and always include `"schema_version": 1`.
+- To use Muse models from your cloud provider, keep a second settings file in a directory of its own; see [Cloud Providers](../getting-started/cloud-providers.md).
 - `session_retention_days` deletes saved sessions you haven't opened for a while.
 - Muse Code is a separate product from Claude Code (anthropic-claude-code* skills), OpenAI Codex (openai-codex) and OpenCode (opencode-usage); its settings file and keys are not interchangeable with theirs.
-- Source: https://dev.meta.ai/docs/muse-code/configuration (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/configuration (retrieved 2026-12-24)
 
 ## Related
 
 - [Data sent to Meta](./data-sent-to-meta.md)
 - [Permission profiles](./permission-profiles.md)
+- [Cloud Providers](../getting-started/cloud-providers.md)

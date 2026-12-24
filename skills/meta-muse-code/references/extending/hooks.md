@@ -44,6 +44,7 @@ Lifecycle events (a hook binds to exactly one): `SessionStart`, `UserPromptSubmi
 - The source page does not document the hook file schema (matchers, handler fields); none is stated here.
 - Muse Code hooks are distinct from Claude Code hooks (anthropic-claude-code-extend), OpenAI Codex hooks (openai-codex) and OpenCode plugins (opencode-usage).
 - Source: https://dev.meta.ai/docs/muse-code/extending (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

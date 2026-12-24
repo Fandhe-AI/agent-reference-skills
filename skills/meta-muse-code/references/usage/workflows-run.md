@@ -56,6 +56,7 @@ then summarize the commits for review.
 - Give each child a bounded responsibility and define the final deliverable. Isolation gives each child a separate Git worktree and prevents concurrent writes from colliding. Keep read-only children in the shared workspace. Worktree isolation follows the same rules as for subagents: it requires a Git repository and is never applied as a silent fallback.
 - Muse Code workflows and subagents are distinct from Claude Code subagents (anthropic-claude-code-extend), OpenAI Codex subagents (openai-codex) and OpenCode agents (opencode-usage).
 - Source: https://dev.meta.ai/docs/muse-code/workflows (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

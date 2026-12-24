@@ -47,6 +47,7 @@ Replies are explicit messages. Include the sending session's name when you want 
 - Messages contain plain text up to 8,192 bytes. Self-messaging is rejected, and duplicate message IDs are deduplicated. Messaging provides coordination rather than shared state; it doesn't merge transcripts, files, permissions, or task ownership.
 - The local session-messaging preference is on by default; availability also depends on the rollout gate. When available, open `/settings` > **Tools > Session messaging** to turn it off or on. A change applies on the next Muse Code launch.
 - Source: https://dev.meta.ai/docs/muse-code/session-messaging (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

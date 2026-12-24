@@ -29,7 +29,9 @@ muse --approval-judge off
 ## Notes
 
 - `--approval-judge <on|off>` controls the built-in judge.
-- Source: https://dev.meta.ai/docs/muse-code/permissions (retrieved 2026-12-07)
+- The permissions page says in-workspace `write_file` and `edit_file` writes still pass in any mode. The changelog (1.5.5) says writes to protected files such as `.mcp.json` now go through approval.
+- Source: https://dev.meta.ai/docs/muse-code/permissions (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

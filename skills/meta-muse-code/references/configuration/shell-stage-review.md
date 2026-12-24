@@ -19,7 +19,7 @@ wc -l report.log && echo cleaning && rm -rf report.log
 - The command runs as one unit only after every stage passes. If you reject the held stage, nothing runs, not even the safe stages before it.
 - How Muse Code treats a stage with no matching rule depends on the approval mode. A command that the parser cannot safely decompose, such as shell grouping or control flow that produces no reviewable stages, can also stop for review.
 - On Windows, agent-run commands go through PowerShell rather than Bash, and the same stage-by-stage review applies.
-- Source: https://dev.meta.ai/docs/muse-code/permissions (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/permissions (retrieved 2026-12-24)
 
 ## Related
 
