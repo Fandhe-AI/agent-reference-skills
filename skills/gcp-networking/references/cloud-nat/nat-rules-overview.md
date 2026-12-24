@@ -115,7 +115,7 @@ gcloud compute routers nats rules create 1 --nat=my-nat \
 | Destination-based and next-hop-only | Every VM in the configured source subnets, from each such rule |
 | Source-based | Only VMs whose primary IP or alias range matches the rule; VMs with IP forwarding receive ports from all source-based rules |
 
-For each rule from which a VM receives ports, Private NAT reserves twice `minPortsPerVm` (default 32 with dynamic port allocation, 64 with static). Size the `PRIVATE_NAT` subnets of each rule accordingly.
+For each rule from which a VM receives ports, Private NAT reserves twice the `minPortsPerVm` value. `minPortsPerVm` itself defaults to 32 with dynamic port allocation (the default for Private NAT) or 64 with static port allocation. Size the `PRIVATE_NAT` subnets of each rule for the reserved ports of all VMs that receive ports from it.
 
 ## Notes
 
@@ -123,7 +123,7 @@ For each rule from which a VM receives ports, Private NAT reserves twice `minPor
 - The source puts a Preview label ("Pre-GA Offerings Terms"; as is, limited support) on the "NAT rules for Private NAT" section and on matching the next hop with a source or destination IP address. Destination-based rules for Private NAT are Preview since 2026-12-14 (Cloud NAT release notes, https://docs.cloud.google.com/nat/docs/release-notes, retrieved 2026-12-24).
 - Rule limits: see quota.md (150 per gateway, 2,500 per Cloud Router).
 - Worked examples in the source: IP forwarding VM with two source rules (`192.168.1.0/24` to `203.0.113.10`, `192.168.2.0/24` to `203.0.113.20`, default `203.0.113.30`); destination rules needing two gateways when one subnet differs.
-- Second snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/compute/routers/nats/rules/create (gcloud 593.0.0 help). The full flag list is in the `gcp-compute` skill.
+- The `gcloud compute routers nats rules create` snippet is taken from https://docs.cloud.google.com/sdk/gcloud/reference/compute/routers/nats/rules/create (gcloud 593.0.0 help). The full flag list is in the `gcp-compute` skill.
 - Source: https://docs.cloud.google.com/nat/docs/nat-rules-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
