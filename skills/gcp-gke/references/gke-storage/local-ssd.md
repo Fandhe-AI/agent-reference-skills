@@ -66,7 +66,7 @@ Existing parameters continue to work as-is; migrate to benefit from NVMe instead
 | First / second generation (N1, N2, ...) | GKE 1.25.3-gke.1800 or later; you specify the number of Local SSD volumes. Machine type `n1-standard-1` or larger; default `e2-medium` is not supported. |
 | Third generation | 1.25.13-gke.200 to 1.26, 1.26.8-gke.200 to 1.27, 1.27.5-gke.200 to 1.28, 1.28.1-gke.200 to 1.29 or later; capacity is fixed by the machine type. |
 | Fourth generation | 1.32.1-gke.1357000 or later; capacity fixed by the machine type. |
-| C4N | Not supported by GKE with Local SSD (Preview in Compute Engine). |
+| C4N (`c4n-standard-*-lssd`, `c4n-highmem-*-lssd`) | Generally available on GKE since 2026-11-30. Manually scaled or autoscaled node pools in Standard clusters; 1.37.2-gke.1606000 or later for node auto-provisioning and custom ComputeClasses (Standard and Autopilot) and for the Performance ComputeClass (Autopilot). |
 
 ## Notes
 
@@ -81,6 +81,7 @@ Existing parameters continue to work as-is; migrate to benefit from NVMe instead
 - Corrected from the official docs: the `gcloud container clusters create --help` examples use the name `example_cluster`, but GKE cluster names allow only lowercase letters, numbers, and hyphens; the examples use `example-cluster`.
 - Adapted from the official docs: the help examples omit `--machine-type`, so the cluster would use the default `e2-medium`, which this page lists as not supported for Local SSD; the examples set `n2-standard-2`. Choose a machine type whose Local SSD count limits include the `count` you pass (see the Compute Engine machine series pages).
 - Source (gcloud help): `gcloud container clusters create --help` (gcloud 593.0.0, retrieved 2026-11-14)
+- C4N support is from the GKE release notes (https://docs.cloud.google.com/kubernetes-engine/docs/release-notes, 2026-11-30, retrieved 2026-12-24); the Autopilot version also appears in https://docs.cloud.google.com/kubernetes-engine/docs/how-to/persistent-volumes/local-ssd (retrieved 2026-12-24).
 - Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/local-ssd (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

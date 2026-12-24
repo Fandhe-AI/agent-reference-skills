@@ -62,6 +62,33 @@ spec:
 
 Replace `COMPUTE_CLASS` with a ComputeClass in the cluster, such as `n4` or the built-in `autopilot`.
 
+### Enable nested virtualization
+
+Requires GKE 1.37.0-gke.4713000 or later:
+
+```yaml
+apiVersion: cloud.google.com/v1
+kind: ComputeClass
+metadata:
+  name: nested-virt-class
+spec:
+  priorities:
+  - machineFamily: c3
+    spot: true
+    enableNestedVirtualization: true
+  - machineFamily: c4
+    spot: false
+    enableNestedVirtualization: true
+  - machineFamily: n4d
+    spot: true
+    enableNestedVirtualization: true
+  nodePoolConfig:
+    imageType: "cos_containerd"
+  nodePoolAutoCreation:
+    enabled: true
+  whenUnsatisfiable: DoNotScaleUp
+```
+
 ### Implicit cluster-level default
 
 If a cluster-level default is enabled and no ComputeClass named `default` exists, GKE behaves as if these rules applied:
@@ -82,6 +109,10 @@ spec:
 | Autopilot in GKE Standard | Run workloads in Autopilot mode (container-optimized compute platform, Pod-based billing) in Standard clusters |
 | `spec.whenUnsatisfiable` | `ScaleUpAnyway` lets GKE create nodes outside the priority rules (avoids Pending Pods); `DoNotScaleUp` forces the listed machine families |
 | `spec.autoscalingPolicy` | Node consolidation parameters; in the cluster-level default class these apply to all nodes |
+| `enableNestedVirtualization` | In a `spec.priorities` rule, or in `spec.priorityDefaults` for rules that omit it. Default `false`. With `podFamily: general-purpose` (Pod-based billing; Autopilot clusters and Autopilot ComputeClasses in Standard clusters) it needs 1.37.2-gke.1803000 or later; `general-purpose-arm` isn't supported |
+| `storage.bootDiskStoragePools` | Node boot disks from Hyperdisk Storage Pools or Exapools; 1.37.2-gke.1803000 or later (see [hyperdisk.md](../gke-storage/hyperdisk.md)) |
+| `storage.bootDiskProvisionedIops`, `storage.bootDiskProvisionedThroughput` | IOPS and throughput of Hyperdisk Balanced boot disks |
+| `spec.buffers` | Active or standby capacity buffers; 1.37.1-gke.3020000 or later (see [capacity-buffer.md](../gke-autoscaling/capacity-buffer.md)) |
 
 ### Default ComputeClass effects
 
@@ -96,6 +127,10 @@ spec:
 - A namespace-level default prevents the cluster-level default from applying to that Pod.
 - A cluster-level default named `default` that already exists is used as-is. Restrict create / update / patch / delete on it with an RBAC ClusterRole.
 - If you switch an Autopilot cluster to a custom cluster-level default, Pods no longer use the Autopilot compute platform by default; in GKE 1.34.1-gke.1829001 and later add the node selector `cloud.google.com/compute-class: autopilot` per Pod.
+- Nested virtualization: Pods that use nested VMs need `securityContext.privileged: true` (restricted on Autopilot), Windows Server node pools aren't supported, and the setting can't be changed on an existing node pool. The org policy constraint that disables VM nested virtualization blocks it.
+- Source: https://docs.cloud.google.com/kubernetes-engine/docs/how-to/nested-virtualization (nested virtualization example and limits; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/about-custom-compute-classes (field list additions only; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/kubernetes-engine/docs/reference/crds/computeclass (field versions only; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/about-compute-classes (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the Deployment `nodeSelector:` / `cloud.google.com/compute-class: COMPUTE_CLASS` lines had lost their indentation.
 
