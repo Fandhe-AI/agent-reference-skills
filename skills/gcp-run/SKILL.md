@@ -82,7 +82,7 @@ skills/gcp-run/
 | `gcloud functions`（deploy / call / logs / runtimes / event-types / upgrade / invoker policy）のフラグを調べたい | gcloud/functions | [references/gcloud/functions/README.md](references/gcloud/functions/README.md) |
 | `gcloud app`（deploy / versions / services / instances / firewall-rules / domain-mappings / migrate-to-run）のフラグを調べたい | gcloud/app | [references/gcloud/app/README.md](references/gcloud/app/README.md) |
 | `gcloud tasks`（queues / create-http-task / create-app-engine-task / run / buffer / cmek-config）のフラグを調べたい | gcloud/tasks | [references/gcloud/tasks/README.md](references/gcloud/tasks/README.md) |
-| `gcloud scheduler`（jobs create / update / run / pause / resume / locations / cmek-config）のフラグを調べたい | gcloud/scheduler | [references/gcloud/scheduler/README.md](references/gcloud/scheduler/README.md) |
+| `gcloud scheduler`（jobs create / update / run / pause / resume / locations / cmek-config / operations）のフラグを調べたい | gcloud/scheduler | [references/gcloud/scheduler/README.md](references/gcloud/scheduler/README.md) |
 | `gcloud workstations`（clusters / configs / create / start / stop / ssh / start-tcp-tunnel / suspend）のフラグを調べたい | gcloud/workstations | [references/gcloud/workstations/README.md](references/gcloud/workstations/README.md) |
 | ロール ID の権限一覧・事前定義ロールを調べたい（`roles/run.invoker` / `roles/run.admin` / `cloudfunctions.*` / `cloudtasks.*` / `cloudscheduler.*` / `workstations.*` / `appengine.*` / `runapps.*`） | iam | [references/iam/README.md](references/iam/README.md) |
 | REST のメソッド・パスを調べたい（Cloud Run Admin API v1 / v2・Cloud Functions API・App Engine Admin API・Cloud Scheduler API・Cloud Tasks API・Cloud Workstations API） | rest | [references/rest/README.md](references/rest/README.md) |

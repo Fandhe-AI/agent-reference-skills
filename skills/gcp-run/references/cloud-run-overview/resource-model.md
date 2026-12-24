@@ -66,6 +66,7 @@ Top-level singleton resource with a dedicated URL (can be disabled), restart pol
 ## Notes
 
 - Source: https://docs.cloud.google.com/run/docs/resource-model (retrieved 2026-11-15, worker pool scaling 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/run/docs/release-notes (November 18, 2026 entry; retrieved 2026-12-24)
 - The resource-model page has no code block; the two gcloud commands are taken from https://docs.cloud.google.com/run/docs/deploying.
 - `gcloud run services replace` replaces the whole service configuration with the YAML.
 - If the exported file has `spec.template.metadata.name` (a revision name), delete it or set a new revision name before applying; revision names are immutable, so reusing the existing name with a changed configuration is rejected.
