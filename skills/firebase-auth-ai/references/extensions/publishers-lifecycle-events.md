@@ -122,7 +122,7 @@ export const backfilldata = functions.tasks.taskQueue().onDispatch(async (data) 
 
 ### Report status
 
-Adapted (not in the official docs): the calls in this section are awaited. Run them in your `async` task function.
+Adapted (not in the official docs): the call is awaited. Run the calls in this section in your `async` task function.
 
 ```javascript
 import { getExtensions } from "firebase-admin/extensions";
@@ -131,6 +131,8 @@ import { getExtensions } from "firebase-admin/extensions";
 
 await getExtensions().runtime().setProcessingState(processingState, message);
 ```
+
+Adapted (not in the official docs): the calls are awaited.
 
 ```javascript
 await getExtensions().runtime().setProcessingState(
@@ -154,6 +156,8 @@ await getExtensions().runtime().setProcessingState("NONE");
 ```
 
 For errors that leave the extension unusable, use the same import:
+
+Adapted (not in the official docs): the call is awaited.
 
 ```javascript
 await getExtensions().runtime().setFatalError(`Post-installation setup failed. ${errorMessage}`);

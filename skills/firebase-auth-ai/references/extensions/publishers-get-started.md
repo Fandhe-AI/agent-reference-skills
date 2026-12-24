@@ -52,7 +52,7 @@ Name extensions `<firebase-product>-<description-of-tasks-performed>`. In `funct
 
 Replace `functions/index.js`.
 
-Adapted (not in the official docs): the `initializeApp` import is added.
+Adapted (not in the official docs): the `initializeApp` import is added, and the listener path and comments match the declaration below.
 
 ```javascript
 import { database, logger } from "firebase-functions/v1";
@@ -61,10 +61,10 @@ import { initializeApp } from "firebase-admin/app";
 const app = initializeApp();
 
 // Listens for new messages added to /messages/{pushId}/original and creates an
-// uppercase version of the message to /messages/{pushId}/uppercase
+// uppercase version of the message to /messages/{pushId}/upper
 // for all databases in 'us-central1'
 export const makeuppercase = database
-  .ref("/messages/{pushId}/uppercase")
+  .ref("/messages/{pushId}/original")
   .onCreate(async (snapshot, context) => {
     // Grab the current value of what was written to the Realtime Database.
     const original = snapshot.val();
@@ -73,7 +73,7 @@ export const makeuppercase = database
     logger.log("Uppercasing", context.params.pushId, original);
     const uppercase = original.toUpperCase();
 
-    // Setting an "uppercase" sibling in the Realtime Database.
+    // Setting an "upper" sibling in the Realtime Database.
     const upperRef = snapshot.ref.parent.child("upper");
     await upperRef.set(uppercase);
 });
@@ -406,7 +406,7 @@ The tutorial says not to publish this example. For a real extension:
 - Source: https://firebase.google.com/docs/extensions/publishers/get-started (retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/extensions/faq-and-troubleshooting (retrieved 2026-12-23; the shutdown date and its effects)
 - The `package.json` fence is an excerpt (`...`), and `extension.yaml` and code snippets are fragments to merge into the files.
-- The comments in the step 4 code say `uppercase`, and its `.ref()` path ends in `/uppercase`; the declaration watches `.../original` (which wins) and the code writes a child named `upper`. Step 6 replaces the path with `process.env.MESSAGE_PATH`.
+- Adapted: the official step 4 code listens on `.../uppercase` and its comments name that path, while the declaration in `extension.yaml` watches `.../original` (which wins in a deployed extension) and the code writes a child named `upper`. The path and comments here match the declaration and the code. Step 6 replaces the path with `process.env.MESSAGE_PATH`.
 - The role declaration matters because installing creates a per-instance service account with exactly the declared roles.
 - Hooks can also be synchronous (they block the extension, for example for user preprocessing). If the user enables no events, no channel is provisioned.
 - Adapted: `publish()` returns a promise, which the official step 7 fragment does not wait for. It is awaited here (`makeuppercase` is `async`), so that the function does not end before the event is sent.
