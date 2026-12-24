@@ -77,9 +77,11 @@ AWS IAM example
 
 ##### YAML
 
+Adapted (not in the official docs): changed `Authorizers: AWS_IAM` to `DefaultAuthorizer: AWS_IAM`, as in the IAM permission example of the same guide.
+
 ```yaml
 Auth:
-  Authorizers: AWS_IAM
+  DefaultAuthorizer: AWS_IAM
 ```
 
 ## Options / Props
@@ -103,7 +105,7 @@ Auth:
 - Adapted from the official docs: the source Markdown twin wraps 8 placeholder values in the code on this page in double curly braces (for example `{{Boolean}}`); only the braces were removed, leaving the values unchanged.
 - Corrected from the official docs: the source says "`CALLER_CREDENTIALS` maps to `arn:aws:iam:::<user>/`, which uses the caller credentials to invoke the endpoint."; https://docs.aws.amazon.com/apigateway/latest/api/API_PutIntegration.html (retrieved 2026-12-24) shows "To require that the caller's identity be passed through from the request, specify the string `arn:aws:iam::\*:user/\*`."
 - Adapted (not in the official docs): the CognitoAuth example writes `IpRangeDenylist`, which is not a property of ResourcePolicyStatement, so the list of addresses would not be applied as a block list; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-api-resourcepolicystatement.html (retrieved 2026-12-24) names the property `IpRangeBlacklist`.
-- Source inconsistency: the "AWS IAM" example writes `Authorizers: AWS_IAM`, while the example in https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-controlling-access-to-apis-permissions.html uses `DefaultAuthorizer: AWS_IAM`.
+- Corrected from the official docs: the source says "Authorizers: AWS_IAM" in the "AWS IAM" example; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-controlling-access-to-apis-permissions.html (retrieved 2026-12-24) shows "DefaultAuthorizer: AWS_IAM #sets AWS_IAM auth for all methods in this API".
 - Source inconsistency: the CognitoAuth example sets `AuthType`, which https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-api-cognitoauthorizer.html does not list as a property.
 
 ## Related
