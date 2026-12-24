@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-conf
 
 # Agent for SAP configuration parameters: general, discovery, process monitoring and Workload Manager
 
-Configuration parameters of version 3.16 (latest) of Google Cloud's Agent for SAP running on a Compute Engine instance, a Bare Metal Solution server or a VM fleet, including the parameters that control metrics collection. Backint parameters are on the Backint parameters page of the agent-for-sap-backup category; SAP HANA monitoring parameters are on the next page of this category.
+Configuration parameters of version 3.17 (latest) of Google Cloud's Agent for SAP running on a Compute Engine instance, a Bare Metal Solution server or a VM fleet, including the parameters that control metrics collection. Backint parameters are on the Backint parameters page of the agent-for-sap-backup category; SAP HANA monitoring parameters are on the next page of this category.
 
 ## Signature / Usage
 
@@ -57,7 +57,6 @@ Default configuration file (Compute Engine instance; on Bare Metal Solution `bar
 | `collection_configuration.hana_metrics_config.sid` | String | SID of the SAP HANA instance. |
 | `collection_configuration.collect_workload_validation_metrics` | Boolean | Enable Workload Manager evaluation metrics; default `true` from version 3.2; Linux only. |
 | `collection_configuration.workload_validation_metrics_frequency` | Int | Seconds between Workload Manager evaluation metrics. Default `300`; do not modify (might impact the entire feature); add it under `collection_configuration` if needed. |
-| `collection_configuration.workload_validation_collection_definition.fetch_latest_config` | Boolean | Optional. Default `true`: collect the latest set of evaluation metrics without updating the agent; set `false` to turn off. |
 | `collection_configuration.workload_validation_db_metrics_config.hana_db_user` | String | User for the SAP HANA evaluation queries; needs read permission on the database. |
 | `collection_configuration.workload_validation_db_metrics_config.hana_db_password` | String | Password of that user. |
 | `collection_configuration.workload_validation_db_metrics_config.hana_db_password_secret_name` | String | Secret Manager secret that stores the password; alternatively set `hdbuserstore_key`. |
@@ -69,9 +68,11 @@ Default configuration file (Compute Engine instance; on Bare Metal Solution `bar
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-vm, https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-bms and https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-manage-on-vm-fleet (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0). The parameter tables are the same in all three pages except the differences below.
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-vm, https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-bms and https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-manage-on-vm-fleet (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0). The parameter tables are the same in all three pages except the differences below.
 - SAP HANA authentication order of preference: if specified, `hdbuserstore_key` is preferred over `hana_db_password`, which is preferred over `hana_db_password_secret_name`; set only one option in your configuration file.
 - Source inconsistency: the fleet page's default configuration file shows `"bare_metal": ,` (no value); that block is left out and the Compute Engine instance default above is used.
+- Deprecated in version 3.17: the `fetch_latest_config` parameter (`collection_configuration.workload_validation_collection_definition.fetch_latest_config`) "is deprecated and should be removed from the agent configuration file if present" (What's new). The current parameter tables no longer list it; in 3.16 and earlier documentation it defaulted to `true`.
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/whats-new (version 3.17 entry; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Difference on the VM fleet page: `cloud_properties.instance_name` reads "If your SAP system is running on a Compute Engine instance, then specify the name that compute instance. The agent automatically detects the compute instance name upon installation. If your SAP system is running on a Bare Metal Solution server, then specify the name of that server."
 - Do not put plain text passwords in the configuration file if you can use Secret Manager or an `hdbuserstore` key (source recommendation). Secret Manager roles belong to the gcp-security skill.
 - Linux only: Process Monitoring, Workload Manager evaluation and SAP HANA monitoring; they are not supported on Windows.
