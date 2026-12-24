@@ -76,7 +76,7 @@ skills/gcp-storage/
     lustre-parallelstore/            # 公式ガイド由来: Managed Lustre・Parallelstore の概要・作成・Compute Engine 接続
       README.md
       <page>.md                      # 例: managed-lustre-create-instance.md / managed-lustre-quotas.md / parallelstore-create-instance.md
-    netapp-volumes/                  # 公式ガイド由来: NetApp Volumes のサービスレベル・プール・ボリューム・NFS・スナップショット・バックアップ
+    netapp-volumes/                  # 公式ガイド由来: NetApp Volumes のサービスレベル・プール・ボリューム・NFS・スナップショット・バックアップ・保守イベント
       README.md
       <page>.md                      # 例: service-levels.md / create-storage-pool.md / connect-nfs-clients.md / networking.md / iam.md
     backup-dr/                       # 公式ガイド由来: Backup and DR の保管庫・プラン・クイックスタート・IAM・非推奨
@@ -161,7 +161,7 @@ skills/gcp-storage/
 | Transfer Appliance 4.0 の注文・セットアップ・データコピー・返送・セキュリティ | transfer-appliance | [references/transfer-appliance/README.md](references/transfer-appliance/README.md) |
 | Filestore（マネージド NFS）のティア・インスタンス作成・マウント・バックアップ・スナップショット・制限・リージョン・IAM | filestore | [references/filestore/README.md](references/filestore/README.md) |
 | Managed Lustre・Parallelstore の概要・インスタンス作成・Compute Engine からの接続・クォータ | lustre-parallelstore | [references/lustre-parallelstore/README.md](references/lustre-parallelstore/README.md) |
-| NetApp Volumes のサービスレベル・ストレージプール・ボリューム作成・マウント・スナップショット・バックアップ・ネットワーク・IAM | netapp-volumes | [references/netapp-volumes/README.md](references/netapp-volumes/README.md) |
+| NetApp Volumes のサービスレベル・ストレージプール・ボリューム作成・マウント・スナップショット・バックアップ・ネットワーク・IAM・保守イベント（Unified Maintenance の通知） | netapp-volumes | [references/netapp-volumes/README.md](references/netapp-volumes/README.md) |
 | Backup and DR の保管庫・バックアッププラン・Compute Engine クイックスタート・IAM・Terraform・非推奨 | backup-dr | [references/backup-dr/README.md](references/backup-dr/README.md) |
 | Cloud Storage の新機能・変更・非推奨の経緯（2025-2026）を知りたい | cloud-storage-release-notes | [references/cloud-storage-release-notes/README.md](references/cloud-storage-release-notes/README.md) |
 | 典型的な使い方を知りたい（セキュアなバケット・署名付き URL・ソフト削除・FUSE・Anywhere Cache・Insights・転送・Filestore・Lustre・NetApp・Backup and DR の 14 件） | samples | [samples/README.md](samples/README.md) |
@@ -195,7 +195,8 @@ skills/gcp-storage/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: ガイド（手書き）は 2026-11-15、機械生成のカテゴリは 2026-11-14 / 2026-12-01 / 2026-12-23（gcloud 593.0.0 / 596.0.1）。`ftp` / `storagebatchoperations` の IAM ページは 2026-12-23
+- 取得日: ガイド（手書き）は 2026-11-15（2026-12-24 に再取得した出典は、各ページの Notes の `Source:` 行に日付を記載）、機械生成のカテゴリは 2026-11-14 / 2026-12-01 / 2026-12-23（gcloud 593.0.0 / 596.0.1）
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページを最後に生成・更新した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1、google-api-python-client v2.202.0（`storagetransfer` / `storagebatchoperations` / `netapp` / `parallelstore`）と v2.204.1（`storage` / `file` / `backupdr`）、IAM の取得日 2026-11-14 と 2026-12-23（`storage` / `storagebatchoperations` / `backupdr` / `ftp`）が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / Discovery / IAM reference、取得 2026-11-14 / 2026-12-01 / 2026-12-23）。上記 15 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）
