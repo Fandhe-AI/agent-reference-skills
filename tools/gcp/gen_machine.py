@@ -118,9 +118,16 @@ def ro_desc(p):
     return d or ('Output only.' if p.get('readOnly') else d)
 
 
+RO_MARK = '\x07'  # 印を補った行の目印。ro_note が見てから、ページを書く前に取り除く
+
+
+def ro_mark(p):
+    return RO_MARK if p.get('readOnly') and not one_line(p.get("description"), 300) else ''
+
+
 def ro_note(body, title):
     """`ro_desc` の印があるページに足す Notes の行。"""
-    if not re.search(r'\| Output only\.(?: Values:[^|]*)? \|', body):
+    if RO_MARK not in body:
         return []
     pk, _tag, sha = DISC_PIN
     return ['- `Output only.` marks a field that has `readOnly: true` in the pinned Discovery documents linked on the `Generated from` line (they give no '
@@ -3625,13 +3632,13 @@ def gen_rest():
                         _npt = (f' In REST JSON, `page_token` in the description is this `pageToken` field{_sz}; set it to the `nextPageToken` of the previous response.'
                                 if any((e['m'].get('request') or {}).get('$ref') == nm and 'nextPageToken' in (((e['d'].get('schemas') or {}).get((e['m'].get('response') or {}).get('$ref')) or {}).get('properties') or {})
                                        for e in meths.values()) else '')
-                    P.append(f'| `{pn}` | {tcell(p)}{_vr} | {cell(ro_desc(p))}{_npt}{oneof_mark(pn, oneofs_of(name, nm, svers.get(sn, [v])), p.get("description"))}{dep_mark(p, pp)}{enum_of(p)} |')
+                    P.append(f'| `{pn}` | {tcell(p)}{_vr} | {cell(ro_desc(p))}{ro_mark(p)}{_npt}{oneof_mark(pn, oneofs_of(name, nm, svers.get(sn, [v])), p.get("description"))}{dep_mark(p, pp)}{enum_of(p)} |')
             elif s.get('type') == 'array' and (s.get('items') or {}).get('properties'):
                 # 配列そのものの型（translate v2 の DetectionsResource）は、要素のフィールドを `[].name` の行で表に出す（#1416 の Codex P2）
                 L.append('- Type: array; each element is an object with the fields in the table below (`[]` stands for an element of the array)')
                 P += ['| Field | Type | Description |', '|---|---|---|']
                 for pn, p, pp in walk_props(s['items']['properties'], '[].'):
-                    P.append(f'| `{pn}` | {tcell(p)} | {cell(ro_desc(p))}{dep_mark(p, pp)}{enum_of(p)} |')
+                    P.append(f'| `{pn}` | {tcell(p)} | {cell(ro_desc(p))}{ro_mark(p)}{dep_mark(p, pp)}{enum_of(p)} |')
             elif s.get('type') == 'array' and ref_of(s.get('items') or {}):
                 L.append(f'- Type: array of `{ref_of(s["items"])}`')
             elif s.get('type') and s['type'] != 'object': L.append(f'- Type: {s["type"]}')
@@ -3696,6 +3703,7 @@ def gen_rest():
             _at = len(L)
             L += ['## Notes', '', f'- Generated from the Discovery document(s) {", ".join(used)} of `{name}` (retrieved {DATE}; ' + disc_pin(name, used, revs) + '); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version\'s heading has no suffix, the other versions\' headings have the suffix `(version)`), and each type\'s `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.'] + (['- Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.'] if any(inline_props(p)[0] for sn, _ in pb for p in (schemas[sn][1].get('properties') or {}).values()) else []) + page_notes('\n'.join(L), name) + ([BINDING_NOTE] if '### Example `Binding` value' in '\n'.join(L) else []) + ([BYTE_NOTE] if 'string (byte)' in '\n'.join(L) else []) + dep_schema_notes([(sn.split(' ')[0], schemas[sn][1].get('properties') or {}, ', '.join(svers.get(sn, [schemas[sn][0]])) if len(used) > 1 else '', schemas[sn][1].get('description') or '') for sn, _ in pb], {x.split(' ')[0] for x in schemas}) + oneof_notes(name, [(sn.split(' ')[0], svers.get(sn, [schemas[sn][0]])) for sn, _ in pb]) + [f'- Source: {srcs} (https://developers.google.com/discovery)', '', '## Related', '', '- [README.md](./README.md)']
             L[_at + 3:_at + 3] = _ro
+            L = [x.replace(RO_MARK, '') for x in L]
             _txt = re.sub('\x01([^\x01]+)\x01', lambda m: _vlink(m, fn), '\n'.join(L))
             _txt = re.sub('\x03([^\x03]+)\x03', lambda m: f'[`{m.group(1)}`](' + ('' if _file_of[m.group(1)] == fn else './' + _file_of[m.group(1)]) + '#' + m.group(1).lower() + ')', _txt)
             w(os.path.join(OUT, 'rest-schemas', name, fn), _txt)
