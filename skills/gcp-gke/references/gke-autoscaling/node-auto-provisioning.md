@@ -110,14 +110,14 @@ Setting precedence: ComputeClass / Pod spec, then cluster NAP default, then Goog
 |----------------|------------------------|
 | C4 (no Local SSD) | 1.28.15-gke.1159000+, 1.29.10-gke.1227000+, 1.30.3-gke.1225000+; `-lssd`: 1.33.1-gke.1545000+; `-metal`: not supported |
 | C4A VMs | 1.30.7-gke.1136000+, 1.31.3-gke.1056000+ |
-| C4A `c4a-highmem-96-metal` | 1.35.3-gke.1389000+ (`c4a-standard-96-metal` not supported) |
+| C4A `c4a-highmem-96-metal` | 1.35.3-gke.1389000+ (`c4a-standard-96-metal`: 1.36.0-gke.2684000+) |
 | C4D VMs / bare metal | 1.32.3-gke.1717000+ / 1.37.0-gke.4713000+ |
-| C4N (no Local SSD) | 1.36.0-gke.3009002+; `-lssd` not supported |
+| C4N (no Local SSD) | 1.36.0-gke.3009002+; `c4n-standard-*-lssd` and `c4n-highmem-*-lssd`: 1.37.2-gke.1606000+ |
 | H4D | 1.33.2-gke.4731000+ |
 | M4 `megamem` / `ultramem` | 1.33.4-gke.1013000+; `m4-hypermem` not supported |
 | N4 / N4A | 1.29.3+ / 1.34.1-gke.3403001+ |
 | N4D | 1.33.12-gke.1208000+, 1.34.1-gke.2037000+ |
-| Z3 / Z4D / Z4M | 1.29+ (`z3-highmem-192-highlssd-metal` unsupported) / 1.36.3-gke.1244000+ (`z4d-*-metal` unsupported) / 1.37.0-gke.4713000+ |
+| Z3 / Z4D / Z4M | 1.29+ (`z3-highmem-192-highlssd-metal`: 1.37.0-gke.4713000+) / 1.36.3-gke.1244000+ (`z4d-*-metal` unsupported) / 1.37.0-gke.4713000+ |
 
 | GPU / TPU | Minimum GKE version |
 |-----------|---------------------|
@@ -136,7 +136,7 @@ Setting precedence: ComputeClass / Pod spec, then cluster NAP default, then Goog
 - The source also shows Console and some inline settings omitted here.
 - The TPU example uses the unpinned image tag `:latest`; pin a specific tag or digest for production use.
 - Corrected from the official docs: the source TPU Deployment has no `spec.selector` and no Pod template labels (only Deployment `metadata.labels`). `apps/v1` Deployments require `spec.selector`, and it must match `spec.template.metadata.labels`, so both were added with `app: tpu-workload`.
-- Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/node-auto-provisioning (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/node-auto-provisioning (retrieved 2026-11-16; machine series and GPU / TPU version tables rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

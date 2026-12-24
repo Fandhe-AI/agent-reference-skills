@@ -20,20 +20,18 @@ const middleware = defaultSettingsMiddleware({
 });
 ```
 
+Adapted (not in the official docs): the `gateway` import is added to this second example.
+
 ```ts
 import { streamText, wrapLanguageModel, defaultSettingsMiddleware } from 'ai';
 import { gateway } from '@ai-sdk/gateway';
 
 // Create a model with default settings
 const modelWithDefaults = wrapLanguageModel({
-  model: gateway('openai/gpt-6-astra'),
+  model: gateway('anthropic/claude-sonnet-4.5'),
   middleware: defaultSettingsMiddleware({
     settings: {
-      providerOptions: {
-        openai: {
-          reasoningEffort: 'high',
-        },
-      },
+      reasoning: 'high',
     },
   }),
 });
@@ -59,8 +57,9 @@ Returns a middleware object that merges the default settings with the parameters
 
 ## Notes
 
-- The official usage example pairs `gateway('anthropic/claude-sonnet-4.5')` with `providerOptions.openai`; provider options are keyed by the actual provider, so this page uses an OpenAI model (as in the Provider Management guide).
 - To apply default system instructions, use `defaultInstructionsMiddleware`.
+- Adapted (not in the official docs): the `gateway` import is added to the second example.
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/default-settings-middleware (ai@7.1.19, retrieved 2026-12-24)
 
 ## Related
 

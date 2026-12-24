@@ -34,7 +34,7 @@ The only required parameter is `--image-identifier` (which must be the ARN of th
 | --execution-role-arn | The IAM role that provides runtime permissions for the MicroVM to interact with other AWS services. |
 | --idle-policy | Controls automatic suspend and resume behavior. See idle policy configuration in the following section. |
 | --maximum-duration-in-seconds | The maximum total lifespan of the MicroVM, including both running and suspended time. Lambda terminates the MicroVM when this duration is exceeded. Range: 1–28,800 seconds (8 hours). |
-| --run-hook-payload | A string payload (max 16 KB) delivered to the /run lifecycle hook when the MicroVM starts. |
+| --run-hook-payload | A string payload (maximum 4,096 characters) delivered to the /run lifecycle hook when the MicroVM starts. |
 | --logging | Logging configuration. Customize the CloudWatch log group and stream, or disable logging entirely. |
 | --ingress-network-connectors | The ARNs of ingress connectors for inbound connectivity. |
 | --egress-network-connectors | The ARNs of egress connectors for outbound connectivity (internet or VPC). |
@@ -57,7 +57,7 @@ When enabled, the idle policy controls automatic suspension and resumption. The 
 
 #### Runtime payloads
 
-With the `runHookPayload` parameter, you can pass per-MicroVM configuration data (max 16 KB string) at run time. Lambda delivers this payload as part of the request body to the `/run` lifecycle hook. Lambda also injects the `microvmId` into the request body.
+With the `runHookPayload` parameter, you can pass per-MicroVM configuration data (string, maximum 4,096 characters) at run time. Lambda delivers this payload as part of the request body to the `/run` lifecycle hook. Lambda also injects the `microvmId` into the request body.
 
 The `/run` hook receives a JSON body with the following structure:
 
@@ -369,7 +369,7 @@ For information about supported service integrations with Lambda MicroVMs, see [
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/microvms-launching.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/microvms-launching.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/microvms-launching.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/microvms-launching.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - `terminate-microvm` ends a MicroVM permanently and stops all charges; use it only on MicroVMs that you no longer need.
 - Every MicroVM endpoint requires an authentication token. Generate short-lived tokens, limit them to specific ports with `allowedPorts`, and keep lifecycle hook ports separate, as the page and the best-practices page describe.
 - Omitted: the "SDK examples" section (its introduction and the boto3 and AWS SDK for JavaScript examples), because a review raised as P1 that the examples send a request to the endpoint right after `RunMicrovm`, which returns while the MicroVM is `PENDING`, without waiting for it to become reachable; correcting them would need code that is not in the source.

@@ -28,11 +28,14 @@ Capabilities of popular models (excerpt; Check = supported, Cross = not supporte
 | --- | --- | --- | --- | --- | --- |
 | xAI Grok | `grok-4.7` | Check | Check | Check | Check |
 | xAI Grok | `grok-4` | Check | Check | Check | Check |
+| OpenAI | `gpt-6.3-astra` | Check | Check | Check | Check |
 | OpenAI | `gpt-6.2-astra` | Check | Check | Check | Check |
 | OpenAI | `gpt-6-astra` | Check | Check | Check | Check |
 | OpenAI | `gpt-5.6` | Check | Check | Check | Check |
 | OpenAI | `gpt-5` | Check | Check | Check | Check |
+| Anthropic | `claude-opus-5-6` | Check | Check | Check | Check |
 | Anthropic | `claude-opus-5-5` | Check | Check | Check | Check |
+| Anthropic | `claude-sonnet-5-6` | Check | Check | Check | Check |
 | Anthropic | `claude-sonnet-5-5` | Check | Check | Check | Check |
 | Anthropic | `claude-opus-4-0` | Check | Check | Check | Check |
 | Google | `gemini-3.8-flash` | Check | Check | Check | Check |
@@ -49,10 +52,11 @@ Capabilities of popular models (excerpt; Check = supported, Cross = not supporte
 - The official page still links the v3 specification; at ai 7 / @ai-sdk/provider 4 the current contract is `LanguageModelV4` (packages/provider/src/language-model/v4/language-model-v4.ts), as referenced by the middleware and testing pages.
 - The table above is an excerpt of the model list on the official page; the full table (xAI, OpenAI, Anthropic, Google, Mistral, DeepSeek, Cerebras, Groq rows) is on the source page and is not exhaustive. Model IDs are transcribed as published and not normalized.
 - Self-hosted models: Ollama provider (community), LM Studio (OpenAI-compatible), Baseten, Browser AI; any self-hosted provider supporting the OpenAI specification works with the OpenAI Compatible Provider.
-- Community providers listed on the page include Ollama (`ollama-ai-provider`), Redis Agent Memory (`@redis/vercel-ai-sdk`), ZeroGPU (`@zerogpu/ai-sdk-provider`), Upstash AgentKit (`@upstash/agentkit-ai-sdk`), OpenRouter (`@openrouter/ai-sdk-provider`), Cloudflare Workers AI (`workers-ai-provider`), Portkey, Mem0, Letta, Claude Code Provider (`ai-sdk-provider-claude-code`), Codex CLI Provider (`ai-sdk-provider-codex-cli`), Gemini CLI, OpenCode, A2A, ACP, MCP Sampling and others; see the source page for the full list.
+- Community providers listed on the page include Ollama (`ollama-ai-provider`), Redis Agent Memory (`@redis/vercel-ai-sdk`), ZeroGPU (`@zerogpu/ai-sdk-provider`), Upstash AgentKit (`@upstash/agentkit-ai-sdk`), Membase (`@membaseai/vercel-ai-sdk`), deAPI (`@deapi/ai-sdk-provider`), OpenRouter (`@openrouter/ai-sdk-provider`), Cloudflare Workers AI (`workers-ai-provider`), Portkey, Mem0, Letta, Claude Code Provider (`ai-sdk-provider-claude-code`), Codex CLI Provider (`ai-sdk-provider-codex-cli`), Gemini CLI, OpenCode, A2A, ACP, MCP Sampling and others; see the source page for the full list.
 - Model capability rows for OpenAI, Anthropic and Google are generated from provider model catalogs on the official page (`pnpm generate:model-capabilities-docs`); at ai@7.1.4 the Mistral `pixtral-large-latest` row is gone and `mistral-large-latest` supports image input.
-- Source: https://ai-sdk.dev/docs/foundations/providers-and-models (ai@7.1.4, retrieved 2026-12-10)
+- Source: https://ai-sdk.dev/docs/foundations/providers-and-models (ai@7.1.19, retrieved 2026-12-24)
 - 7.1.4 changes on the source page: `grok-4`, `grok-3` and `grok-3-mini` now show image input as supported; new rows `gpt-6.2-astra`, `gpt-6.2-sol`, `gemini-nano-banana-3` and `gemini-4-neon`; new community provider Upstash AgentKit. The excerpt table above includes only `grok-4` (updated) and `gpt-6.2-astra` (new).
+- 7.1.19 changes on the source page: new rows `gpt-6.3-astra`, `claude-opus-5-6` and `claude-sonnet-5-6`; the rows `grok-4-1-fast-reasoning`, `grok-4-1-fast-non-reasoning`, `grok-4-fast-reasoning`, `grok-4-fast-non-reasoning`, `grok-code-fast-1` and `grok-3` are gone; new community providers Membase (`/providers/community-providers/membase`) and deAPI (`/providers/community-providers/deapi`).
 - The language model specification is published as an open-source package and can be used to create custom providers.
 
 ## Related

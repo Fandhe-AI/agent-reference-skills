@@ -2,11 +2,12 @@
 name: github-docs
 description: >
   GitHub 公式ドキュメント (docs.github.com)。REST API, GraphQL, Webhooks,
-  GitHub Apps, OAuth Apps, gh CLI, PAT / GITHUB_TOKEN, Actions (jobs, steps,
-  expressions, workflow commands, concurrency, OIDC, artifact attestations),
+  workload federation, Actions (lockfile, OIDC, jobs, steps, expressions,
+  workflow commands, concurrency, artifact attestations), gh CLI,
+  GitHub Apps, OAuth Apps, PAT/GITHUB_TOKEN,
   pull requests, issues, Projects v2, Codespaces, Packages,
   Copilot API, code scanning, secret scanning, Dependabot,
-  SBOM, Teams, Billing, events / notifications。
+  SBOM, Teams, Billing, events/notifications。
 user-invocable: false
 ---
 
@@ -14,7 +15,7 @@ user-invocable: false
 
 GitHub 公式ドキュメント (docs.github.com) の主要セクションを網羅したスキル。
 
-出典: docs.github.com Article Body API (free-pro-team@latest)、取得日 2026-10-17（`pull_request_target` 既定ブロック・ARM32 廃止・Copilot code review API・AI Scan `repository_scan` に関する記述のみ 2026-11-14 に再取得）。REST は X-GitHub-Api-Version 2026-03-10 で記述（ヘッダー省略時の既定は 2022-11-28）。
+出典: docs.github.com Article Body API (free-pro-team@latest)、取得日 2026-10-17（一部は 2026-11-14 に再取得。2026-10-17 以降に公式で変わった Actions・GitHub Apps・認証・gh CLI・Pull requests・リポジトリ・Webhook・GraphQL・REST API の項目は 2026-12-24 に再照合。それ以外の記述は再照合していない）。REST は X-GitHub-Api-Version 2026-03-10 で記述（ヘッダー省略時の既定は 2022-11-28）。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
 ## ディレクトリ構成
@@ -58,6 +59,7 @@ skills/github-docs/
       oauth-apps.md
       permissions-events.md
       webhooks.md
+      workload-federation.md
     authentication/
       README.md
       deploy-keys.md
@@ -170,6 +172,7 @@ skills/github-docs/
         trees.md
       issues/
         README.md
+        artifacts.md
         assignees.md
         comments.md
         issues.md
@@ -223,6 +226,7 @@ skills/github-docs/
         dependabot-alerts.md
         dependabot-repository-access.md
         dependabot-secrets.md
+        dependabot-updates.md
         secret-scanning.md
         secret-scanning-push-protection.md
       teams/
@@ -291,7 +295,7 @@ skills/github-docs/
 | ワークフローコマンド（::add-mask:: / GITHUB_OUTPUT / ジョブサマリー）、concurrency と queue、Actions の制限値 | actions | [references/actions/README.md](references/actions/README.md) |
 | OIDC クラウド連携（id-token）、lockfile（gh actions-lock）、artifact attestations | actions | [references/actions/README.md](references/actions/README.md) |
 | カスタムアクション作成（JavaScript・Docker・複合アクション）、immutable releases | actions/creating-actions | [references/actions/creating-actions/README.md](references/actions/creating-actions/README.md) |
-| GitHub App 作成・認証・インストール、OAuth Apps との比較 | apps | [references/apps/README.md](references/apps/README.md) |
+| GitHub App 作成・認証・インストール、workload federation、OAuth Apps との比較 | apps | [references/apps/README.md](references/apps/README.md) |
 | SSH キー・PAT・2FA・SAML SSO・デプロイキー | authentication | [references/authentication/README.md](references/authentication/README.md) |
 | gh コマンド、CLI クイックスタート、CLI 拡張機能 | cli | [references/cli/README.md](references/cli/README.md) |
 | GraphQL クエリ・ミューテーション・スキーマ・ページネーション | graphql | [references/graphql/README.md](references/graphql/README.md) |
@@ -314,7 +318,7 @@ skills/github-docs/
 | デプロイ・環境 API | rest-api/deployments | [references/rest-api/deployments/README.md](references/rest-api/deployments/README.md) |
 | Gist API | rest-api/gists | [references/rest-api/gists/README.md](references/rest-api/gists/README.md) |
 | Git データ API（blobs・commits・refs・tags・trees） | rest-api/git | [references/rest-api/git/README.md](references/rest-api/git/README.md) |
-| Issue API（ラベル・マイルストーン・コメント・担当者） | rest-api/issues | [references/rest-api/issues/README.md](references/rest-api/issues/README.md) |
+| Issue API（ラベル・マイルストーン・コメント・担当者・artifacts） | rest-api/issues | [references/rest-api/issues/README.md](references/rest-api/issues/README.md) |
 | Organization API | rest-api/orgs | [references/rest-api/orgs/README.md](references/rest-api/orgs/README.md) |
 | パッケージ API | rest-api/packages | [references/rest-api/packages/README.md](references/rest-api/packages/README.md) |
 | Pages API | rest-api/pages | [references/rest-api/pages/README.md](references/rest-api/pages/README.md) |
@@ -322,7 +326,7 @@ skills/github-docs/
 | PR API（レビュー・レビューコメント・レビューリクエスト） | rest-api/pulls | [references/rest-api/pulls/README.md](references/rest-api/pulls/README.md) |
 | リポジトリ API（ブランチ・コンテンツ・リリース・Webhook） | rest-api/repos | [references/rest-api/repos/README.md](references/rest-api/repos/README.md) |
 | 検索 API | rest-api/search | [references/rest-api/search/README.md](references/rest-api/search/README.md) |
-| セキュリティ API（code scanning・secret scanning・Dependabot alerts/secrets/repository access） | rest-api/security | [references/rest-api/security/README.md](references/rest-api/security/README.md) |
+| セキュリティ API（code scanning・secret scanning・Dependabot alerts/updates/secrets/repository access） | rest-api/security | [references/rest-api/security/README.md](references/rest-api/security/README.md) |
 | ユーザー API | rest-api/users | [references/rest-api/users/README.md](references/rest-api/users/README.md) |
 | Webhook 作成・イベントペイロード・セキュリティ・ベストプラクティス | webhooks | [references/webhooks/README.md](references/webhooks/README.md) |
 | 典型的な Actions ワークフロー・デプロイ・CI パターンを知りたい | samples | [samples/README.md](samples/README.md) |

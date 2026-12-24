@@ -194,6 +194,7 @@ Generated from the Discovery schema (not in the official docs); values show each
   "destinationDetails": "DestinationDetails",
   "name": "string",
   "operationId": "string",
+  "reportExportFormats": "array<string enum>",
   "reportGenerationState": "string enum",
   "reportSummary": "ReportSummary",
   "scope": "string",
@@ -214,6 +215,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
   "destinationDetails": {},
   "name": "",
   "operationId": "",
+  "reportExportFormats": [],
   "reportGenerationState": "IN_PROGRESS",
   "reportSummary": {},
   "scope": "",
@@ -235,7 +237,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `destinationDetails` | DestinationDetails | Output only. Cloud Storage bucket where the audit report is uploaded to. |
 | `name` | string | Identifier. Name of the audit report, in one of the following formats: \* `projects/{project}/locations/{location}/auditReports/{audit_report}` \* `folders/{folder}/locations/{location}/auditReports/{audit_report}` \* `organizations/{organization}/locations/{location}/auditReports/{audit_report}` |
 | `operationId` | string | Output only. Client operation ID for the audit report. |
-| `reportGenerationState` | string enum | Output only. State of audit report generation. Values: `REPORT_GENERATION_STATE_UNSPECIFIED`, `IN_PROGRESS`, `COMPLETED`, `FAILED`, `SUMMARY_UNKNOWN`. |
+| `reportExportFormats` | `array<string enum>` | Output only. Additional formats in which the audit report was requested to be exported. Values: `REPORT_EXPORT_FORMAT_UNSPECIFIED`, `REPORT_EXPORT_FORMAT_PDF`. |
+| `reportGenerationState` | string enum | Output only. State of audit report generation. Values: `REPORT_GENERATION_STATE_UNSPECIFIED`, `IN_PROGRESS`, `COMPLETED`, `FAILED`, `SUMMARY_UNKNOWN`, `DONE_WITH_ERRORS`. |
 | `reportSummary` | ReportSummary | Output only. Report summary that includes information about compliance and violation counts. |
 | `scope` | string | Output only. Organization, folder, or project that the report is generated for, in one of the following formats: \* `projects/{project}/locations/{location}` \* `folders/{folder}/locations/{location}` \* `organizations/{organization}/locations/{location}` |
 | `scopeId` | string | Output only. Project number, folder ID, or organization ID that the audit report was generated for. |
@@ -253,6 +256,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `name` | string | Identifier. Unique identifier for the audit schedule. Format: projects/{project}/locations/{location}/auditSchedules/{audit_schedule} folders/{folder}/locations/{location}/auditSchedules/{audit_schedule} organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule} |
 | `nextRunTime` | string (google-datetime) | Output only. Calculated timestamp for the next scheduled run. |
 | `parameterOverrides` | `map<string, ParameterOverrides>` | Optional. Maps dynamic parameter overrides by Cloud Control resource name at execution time. For example, `{"organizations/123/locations/global/cloudControls/control-1": {parameters: [...]}}` |
+| `reportExportFormats` | `array<string enum>` | Optional. Formats in which to export each scheduled audit report, in addition to the ODF report. Each format can be listed only once. Values: `REPORT_EXPORT_FORMAT_UNSPECIFIED`, `REPORT_EXPORT_FORMAT_PDF`. |
 | `reportFormat` | string enum | Required. Format for the audit report. Values: `AUDIT_REPORT_FORMAT_UNSPECIFIED`, `AUDIT_REPORT_FORMAT_ODF`. |
 | `scheduleConfig` | ScheduleConfig | Required. Configuration that defines when and how often audit runs are automatically triggered for this schedule. |
 | `state` | string enum | Optional. State of the audit schedule. While most states are managed by the system, you can use UpdateAuditSchedule to start, pause, or delete the schedule. Values: `SCHEDULE_STATE_UNSPECIFIED`, `SCHEDULE_STATE_ACTIVE`, `SCHEDULE_STATE_PAUSED`, `SCHEDULE_STATE_COMPLETED`, `SCHEDULE_STATE_FAILED_SETUP`, `SCHEDULE_STATE_ERROR`, `SCHEDULE_STATE_DELETED`. |
@@ -335,6 +339,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `complianceStandard` | string | Optional. Deprecated. Compliance standard for the audit report. Use the `compliance_framework` field instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `complianceFramework` (`compliance_framework` in the description). |
 | `gcsUri` | string | URL for the Cloud Storage bucket where the report and evidence is uploaded. You must select a bucket that was provided during the enrollment process. |
 | `parameterOverrides` | `map<string, ParameterOverrides>` | Optional. Maps dynamic parameter overrides by Cloud Control resource name at execution time. For example, `{"organizations/123/locations/global/cloudControls/control-1": {parameters: [...]}}` |
+| `reportExportFormats` | `array<string enum>` | Optional. Formats in which to export the audit report, in addition to the ODF report. Each format can be listed only once. Values: `REPORT_EXPORT_FORMAT_UNSPECIFIED`, `REPORT_EXPORT_FORMAT_PDF`. |
 | `reportFormat` | string enum | Required. Format for the audit report. Values: `AUDIT_REPORT_FORMAT_UNSPECIFIED`, `AUDIT_REPORT_FORMAT_ODF`. |
 | `validateOnly` | boolean | Optional. If `true`, only validates the request and does not generate the audit report. This executes standard request validation (such as schema, framework existence, scope, and IAM checks) and skips the apply phase. Use this field for the following purposes: \* \*\*Infrastructure as Code (IaC)\*\*: Allow tools like Terraform to run dry-run mutations (e.g., `terraform plan`) without creating real resources or incurring costs. \* \*\*User Interface Validation\*\*: Enable real-time form and permission validation in custom UIs before submitting requests. \* \*\*CI/CD & Automation\*\*: Test your scripts, permissions, and parameters safely without triggering expensive Long-Running Operations (LROs) or consuming resource quotas. |
 
@@ -511,7 +516,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `auditmanager` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/auditmanager.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261028) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/auditmanager.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `auditmanager` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/auditmanager.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261116) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/auditmanager.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `AuditReport.complianceStandard` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use the `compliance_framework` field instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `complianceFramework` (`compliance_framework` in the description).

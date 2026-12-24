@@ -35,7 +35,7 @@ If hipThreads was installed in its default location under the ROCm installation,
 | `std::unique_lock` | `hip::unique_lock` | `<hip/mutex>` |
 | `std::condition_variable_any` | `hip::condition_variable_any` (also `hip::spin_condition_variable`, `hip::pseudo_condition_variable`) | `<hip/condition_variable>`, `<hip/pseudo_condition_variable>` |
 
-Environment variables:
+Environment variables (only `HIPTHREADS_VCORES_PER_WGP` affects the hipThreads runtime; the others are read by the test suite when it runs under lit):
 
 | Name | Description |
 | --- | --- |
@@ -49,7 +49,11 @@ Environment variables:
 
 ## Notes
 
-- Install: hipThreads is included with the ROCm Core SDK on Linux and Windows. Standalone on Linux: `amdrocm-threads<dev/devel><rocm_version>-<llvm_target>` (`-dev` on Debian-based, `-devel` on RPM-based), e.g. `sudo apt install amdrocm-threads-dev`, `sudo dnf install amdrocm-threads-devel`, `sudo zypper install amdrocm-threads-devel`
+- Supported GPUs: the 10.2.0 release notes list hipThreads 1.0.0 for Radeon and Ryzen on Linux and Windows, not for Instinct
+- Install: hipThreads is included with the ROCm Core SDK on Linux and Windows. Standalone on Linux: `amdrocm-threads<dev/devel><rocm_version>-<llvm_target>` (`-dev` on Debian-based, `-devel` on RPM-based), e.g. `sudo apt install amdrocm-threads-dev`, `sudo dnf install amdrocm-threads-devel`, `sudo zypper install amdrocm-threads-devel`. The 10.2.0 transition guide spells the package `amdrocm-thread`; if one name is not found, search the repository for the other
+- The GPU architecture of the consuming project must match the one hipThreads was packaged for; a mismatch gives undefined device-symbol errors at runtime. On Windows, set `CMAKE_HIP_ARCHITECTURES` explicitly
+- Stack: a callable runs within the HIP stack limit `hipLimitStackSize`, 1024 bytes per thread by default. Exceeding it is undefined behavior without a dedicated diagnostic. Keep large objects on the device heap, or raise the limit with `hipDeviceSetLimit` before constructing the first `hip::wthread`
+- One GPU per process: the scheduler binds to the device that is current when the first `hip::wthread` is created. Call `hipSetDevice` before that, and do not switch afterwards. `HSA_CU_MASK` and compute partitioning (CPX/SPX) are not accounted for: the scheduler sizes itself from the full compute-unit count of the device
 - Execution model: a single persistent scheduler kernel is launched on a dedicated stream when the first `hip::wthread` is created and persists until the last one is destroyed. Each `hip::wthread` construction submits a work item to the scheduler, which dispatches it to a vcore; joining waits for the work item without tearing down the kernel. A logical thread runs as fibers (one per hardware lane) in lockstep within a wavefront
 - Scheduling is cooperative: `hip::this_thread::pseudo_yield` runs the next work item nested inside the current one. There is no preemption or hardware blocking; `condition_variable` spins and yields rather than blocks
 - Concurrency: `hardware_concurrency() = multiprocessorCount * vcoresPerWgp`. Tune with the `HIPTHREADS_DEFAULT_VCORES_PER_WGP` CMake option (compile time) or `HIPTHREADS_VCORES_PER_WGP` (runtime). Setting it too high can reduce performance
@@ -59,7 +63,7 @@ Environment variables:
 - Yield-loops deadlock unconditionally; prefer `hip::spin_mutex` / `hip::spin_condition_variable` over `pseudo_` variants when a yield-loop is possible (`spin_` variants busy-wait; `pseudo_` variants busy-wait but periodically call `pseudo_yield`)
 - A `hip::wthread` with static storage duration is undefined behavior. Constructing one inside a `__host__ __device__` function callable from the host is unsupported; use separate host-only and device-only functions
 - Not provided in this release: `std::recursive_mutex`, `timed_mutex`, `recursive_timed_mutex` and timed locking; `shared_mutex` / `shared_lock`; `scoped_lock`, variadic `std::lock` / `try_lock`; `std::condition_variable` bound to `unique_lock<mutex>` (use `hip::condition_variable_any`) and `notify_all_at_thread_exit`; `jthread` / `stop_token`; `future` / `promise` / `packaged_task` / `async`; `latch` / `barrier` / `semaphore`; `thread_local` and exception propagation across threads
-- Source: `rocm.docs.amd.com/projects/hipThreads/en/docs-10.1.0/` (ROCm/rocm-libraries `projects/hipthreads/docs`, commit `39d8d60365d2272a5366f76ccb3bfba24b219eaf`: https://github.com/ROCm/rocm-libraries/tree/39d8d60365d2272a5366f76ccb3bfba24b219eaf/projects/hipthreads/docs). The C++ API reference page is not covered here
+- Source: https://rocm.docs.amd.com/projects/hipThreads/en/docs-10.2.0/index.html (https://github.com/ROCm/rocm-libraries/tree/therock-10.2/projects/hipthreads/docs) and https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html. The C++ API reference page is not covered here
 
 ## Related
 

@@ -1,14 +1,14 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/agent-registry-control/service/2025-12-01/agent-registry-control-2025-12-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/agent-registry-control/service/2025-12-01/agent-registry-control-2025-12-01.json
 ---
 
-# Agent Registry Control data types (agent-registry-control)
+# Agent Registry Control data types (agent-registry-control) (part 1/2)
 
 ## Signature / Usage
 
 Structures, unions, enums and errors referenced by the operations of `agent-registry-control`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/agent-registry-control/service/2025-12-01/agent-registry-control-2025-12-01.json#L43-L53 (shape `AgUiDescriptor`, lines 43-53 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/agent-registry-control/service/2025-12-01/agent-registry-control-2025-12-01.json#L43-L53 (shape `AgUiDescriptor`, lines 43-53 of the model file, verbatim):
 
 ```json
     "com.amazonaws.agentregistrycontrol#AgUiDescriptor": {
@@ -74,6 +74,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `authorizerType` | string | no |  | The type of authorizer configured on the AgentCore Gateway resource that the registry record was detected from. |
 | `authorizerConfiguration` | [AuthorizerConfiguration](shapes-1.md#authorizerconfiguration) | no |  |  |
 | `workloadIdentityDetails` | [WorkloadIdentityDetails](shapes-1.md#workloadidentitydetails) | no |  | The workload identity details for the AgentCore Gateway resource. Present when the gateway has a workload identity configured. |
+| `workloadIdentityTemplateArn` | string | no | length 1..1011 | The Amazon Resource Name (ARN) of the IAM workload identity template associated with the AgentCore Gateway resource. Present when the gateway has a workload identity template configured. Otherwise, this field is absent. |
 
 ### AgentCoreRuntimeProtocolConfiguration
 
@@ -105,6 +106,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `protocolConfiguration` | [AgentCoreRuntimeProtocolConfiguration](shapes-1.md#agentcoreruntimeprotocolconfiguration) | no |  | The protocol configuration of the AgentCore Runtime resource that the registry record was detected from. |
 | `authorizerConfiguration` | [AuthorizerConfiguration](shapes-1.md#authorizerconfiguration) | no |  |  |
 | `workloadIdentityDetails` | [WorkloadIdentityDetails](shapes-1.md#workloadidentitydetails) | no |  | The workload identity details for the AgentCore Runtime resource. Present when the runtime has a workload identity configured. |
+| `workloadIdentityTemplateArn` | string | no | length 1..1011 | The Amazon Resource Name (ARN) of the IAM workload identity template associated with the AgentCore Runtime resource. Present when the runtime has a workload identity template configured. Otherwise, this field is absent. |
 
 ### AgentSkillsAdditionalData
 
@@ -179,7 +181,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### AssociationApprovalStatus
 
 - Kind: enum
-- The curator's decision on a Record's Publisher association.
+- A curator's decision on a publisher association: `APPROVED` or `REJECTED`.
 
 | Value | Description |
 |---|---|
@@ -189,7 +191,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### AssociationStatus
 
 - Kind: enum
-- The Record\<->Publisher association's status.
+- The status of an association between a registry record and a publisher:<br>- `PENDING_APPROVAL` - The association is waiting for a curator to approve or reject it.<br>- `APPROVED` - A curator approved the association.<br>- `REJECTED` - A curator rejected the association.<br>- `SUSPENDED` - The association was approved but is suspended, for example because the publisher's domain could no longer be verified. `statusReason`, when present, describes why.
 
 | Value | Description |
 |---|---|
@@ -252,7 +254,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `scope` | [AutoDetectionScope](shapes-1.md#autodetectionscope) | yes |  | The source from which resources are detected. For example, `ORGANIZATION` sources resources from all member accounts of an Amazon Web Services organization. |
+| `scope` | [AutoDetectionScope](shapes-1.md#autodetectionscope) | yes |  | The registry detects resources from this source. Valid values are:<br>- `ORGANIZATION` – Sources resources from the management account and all member accounts of an Amazon Web Services organization.<br>- `ACCOUNT` – Sources resources from only the Amazon Web Services account that owns the registry, and doesn't require an organization. |
 | `enabled` | boolean | yes |  | Specifies whether auto-detection is requested for the registry. Setting this to `true` is necessary but not sufficient for auto-detection to become active; the preconditions of the configured scope must also be met. |
 
 ### AutoDetectionScope
@@ -262,6 +264,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Value | Description |
 |---|---|
 | `ORGANIZATION` |  |
+| `ACCOUNT` |  |
 
 ### AutoDetectionStatus
 
@@ -386,7 +389,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### DependencyException
 
 - Kind: structure (error, server, HTTP 503)
-- This exception is thrown on a database (or other dependency) error. Modeled as a server error so SDKs retry it (5xx) and it feeds server-error alarming. Marked @retryable because it represents a transient downstream failure that is safe to retry (matches the forwarder's own retry-on-DependencyException behavior).
+- A service that the request depends on returned an error or was unavailable. Retry the request.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -439,7 +442,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### DomainChallenge
 
 - Kind: structure
-- Server-generated DNS-01 challenge the caller must publish to prove ownership.
+- The Domain Name System (DNS) TXT record that you create to prove that you control a publisher's domain.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -488,15 +491,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### Identifier
 
 - Kind: union
-- The identifier value. Discriminated union — exactly one member is set. GA supports `domain` only; other identifier types are added as new members (backward-compatible) in a later task.
+- Identifies a publisher by one of the supported identifier types. A domain name is the only supported type.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `domain` | string | no | length 1..253; pattern `^(?=.{1,253}$)([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}$` |  |
+| `domain` | string | no | length 1..253; pattern `^(?=.{1,253}$)([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}$` | The fully qualified domain name of the publisher, such as `example.com`. The name must have at least two labels and can be up to 253 characters long. Domain names aren't case sensitive. |
 
 ### IdentifierType
 
 - Kind: enum
+- The type of a publisher's identifier. `DOMAIN` is the only supported value.
 
 | Value | Description |
 |---|---|
@@ -632,30 +636,30 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### PublisherAssociation
 
 - Kind: structure
-- An association between a registry record and a publisher, including the record's public identifier.
+- An association between a registry record and a publisher, including the public identifier assigned to the registry record.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `recordArn` | string | yes | length 1..2048; pattern `^arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}/record/[a-zA-Z0-9]{12}$` |  |
-| `publicIdentifier` | string | yes | length 1..512; pattern `^urn:air:([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}(:[a-z0-9._-]+)*:[a-zA-Z0-9._/-]+([#;+$@][a-z][a-z0-9-]*)?$` |  |
-| `publisher` | string | yes | length 1..2048; pattern `^arn:(aws\|aws-cn\|aws-us-gov):[a-z0-9-]+::[0-9]{12}:[a-zA-Z0-9._/-]+$` |  |
-| `status` | [AssociationStatus](shapes-1.md#associationstatus) | yes |  |  |
-| `statusReason` | string | no | length 0..255 | The reason for the association's current status, such as why it is suspended. Present only when a reason is available. |
+| `recordArn` | string | yes | length 1..2048; pattern `^arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}/record/[a-zA-Z0-9]{12}$` | The Amazon Resource Name (ARN) of the associated registry record. |
+| `publicIdentifier` | string | yes | length 1..512; pattern `^[uU][rR][nN]:[aA][iI][rR]:([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}:([a-zA-Z0-9._~!$&'()*+,;=:@/-]\|%[0-9a-fA-F]{2})+(\?\+([a-zA-Z0-9._~!$&'()*+,;=:@-]\|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&'()*+,;=:@/?-]\|%[0-9a-fA-F]{2})*)?(\?=([a-zA-Z0-9._~!$&'()*+,;=:@-]\|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&'()*+,;=:@/?-]\|%[0-9a-fA-F]{2})*)?(#([a-zA-Z0-9._~!$&'()*+,;=:@/?-]\|%[0-9a-fA-F]{2})*)?$` | The public identifier assigned to the registry record. It has the form `urn:air:authority:[category/...]name[:kind]`:<br>- `authority` - The publisher's domain, prefixed by the subdomain if you specified one, in lowercase.<br>- `category` - The categories that you specified, in order, each followed by `/`. Absent if you specified none.<br>- `name` - The registry record's name.<br>- `kind` - A suffix derived from the record type: `mcp` for `MCP`, `agent` for `AGENT` and `CUSTOM`, `skill` for `SKILL`, and `webbot` for `WEB_BOT`. Gateway records have no suffix.<br>For example, `urn:air:example.com:finance-agent`, `urn:air:agents.example.com:financial/money/finance-agent`, and `urn:air:example.com:weather:mcp`. |
+| `publisher` | string | yes | length 1..2048; pattern `^arn:(aws\|aws-cn\|aws-us-gov):[a-z0-9-]+::[0-9]{12}:[a-zA-Z0-9._/-]+$` | The Amazon Resource Name (ARN) of the publisher that the registry record is associated with. |
+| `status` | [AssociationStatus](shapes-1.md#associationstatus) | yes |  | The status of the association is one of the following:<br>- `PENDING_APPROVAL` - The association is waiting for a curator to approve or reject it.<br>- `APPROVED` - A curator approved the association.<br>- `REJECTED` - A curator rejected the association.<br>- `SUSPENDED` - The association was approved but is suspended, for example because the publisher's domain could no longer be verified. `statusReason`, when present, describes why. |
+| `statusReason` | string | no | length 0..255; pattern `^[\P{C}\t\r\n]*$`; sensitive | The reason for the association's current status, such as why it is suspended. Present only when a reason is available. |
 
 ### PublisherSummary
 
 - Kind: structure
-- Lightweight projection for list results.
+- Summary information about a publisher.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `value` | [Identifier](shapes-1.md#identifier) | yes |  |  |
-| `identifierType` | [IdentifierType](shapes-1.md#identifiertype) | no | model default `"DOMAIN"` | The identifier type. `DOMAIN` is the only supported value. |
-| `status` | [VerificationStatus](shapes-1.md#verificationstatus) | yes |  | The domain verification status of the publisher: `ACTION_REQUIRED`, `ACTIVE`, `SUSPENDED`, `FAILED`, or `DELETING`. Only an `ACTIVE` publisher accepts new registry record associations. |
+| `value` | [Identifier](shapes-1.md#identifier) | yes |  | The domain that the publisher represents. |
+| `identifierType` | [IdentifierType](shapes-1.md#identifiertype) | no | model default `"DOMAIN"` | The type of the publisher's identifier. `DOMAIN` is the only supported value. |
+| `status` | [VerificationStatus](shapes-1.md#verificationstatus) | yes |  | The domain verification status of the publisher. Only an `ACTIVE` publisher accepts new registry record associations. The status is one of the following:<br>- `ACTION_REQUIRED` - The registry is waiting to find the Domain Name System (DNS) TXT record described by the publisher's `domainChallenge`, which `GetPublisher` returns.<br>- `ACTIVE` - The domain is verified. You can associate registry records with the publisher.<br>- `SUSPENDED` - The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to `ACTIVE` when the record is found again, and becomes `FAILED` if the record stays missing. If you can't restore the record, call `ValidatePublisher` to restart verification with a new challenge.<br>- `FAILED` - Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call `ValidatePublisher` to try again.<br>- `DELETING` - A delete is in progress. You can't associate registry records with the publisher. |
 | `createdAt` | timestamp | yes |  | The date and time that the publisher was created. |
-| `publisherArn` | string | yes | length 1..2048; pattern `^arn:(aws\|aws-cn\|aws-us-gov):[a-z0-9-]+::[0-9]{12}:[a-zA-Z0-9._/-]+$` |  |
-| `associationCount` | integer | no | range 0.. | The number of registry records associated with the publisher, in any association status. Omitted when the count isn't available. |
-| `pendingAssociationApprovalCount` | integer | no | range 0.. | The number of the publisher's associations that are in PENDING_APPROVAL. Omitted when the count isn't available. |
+| `publisherArn` | string | yes | length 1..2048; pattern `^arn:(aws\|aws-cn\|aws-us-gov):[a-z0-9-]+::[0-9]{12}:[a-zA-Z0-9._/-]+$` | The Amazon Resource Name (ARN) of the publisher. |
+| `associationCount` | integer | no | range 0.. | The number of registry records associated with the publisher, in any association status. Absent when the count isn't available. |
+| `pendingAssociationApprovalCount` | integer | no | range 0.. | The number of the publisher's associations that are `PENDING_APPROVAL`. Absent when the count isn't available. |
 
 ### RecordType
 
@@ -852,7 +856,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `createdByAutoDetection` | boolean | no |  | Specifies whether the registry record was created by auto-detection. `true` indicates the record was automatically created by the service based on the registry's auto-detection configuration; `false` indicates the record was created through a control-plane API call. |
 | `createdBy` | string | no | length 12..12; pattern `^[0-9]{12}$` | The ID of the Amazon Web Services account that created the registry record. |
 | `provenanceSummaryList` | list<[ProvenanceSummary](shapes-1.md#provenancesummary)> | no | length ..1 | The condensed provenance lineage for the registry record. Each entry contains the source relation, source identifier, and source type of an auto-detection lineage entry. Populated for records created by auto-detection. |
+| `publisherAssociation` | [RegistryRecordPublisherAssociation](shapes-2.md#registryrecordpublisherassociation) | no |  | The association between the registry record and a publisher. Present only when the registry record is associated with a publisher. |
 | `customMetadataSchemaComplianceStatus` | [CustomMetadataSchemaComplianceStatus](shapes-1.md#custommetadataschemacompliancestatus) | no |  | Indicates whether this record's custom metadata conforms to the registry's current schema. |
+| `quarantineStatus` | [QuarantineStatus](shapes-2.md#quarantinestatus) | no |  | The quarantine status of the workload that the record describes. Absent when the workload is not quarantined. |
 
 ### RegistryRecordSynchronizedSource
 
@@ -974,6 +980,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `agentcoreRuntime` | [AgentCoreRuntimeSourceDetails](shapes-1.md#agentcoreruntimesourcedetails) | no |  | The source details for a registry record that was auto-detected from an Amazon Bedrock AgentCore Runtime resource. Populated when the source type is `AWS::BedrockAgentCore::Runtime`. |
 | `agentcoreGateway` | [AgentCoreGatewaySourceDetails](shapes-1.md#agentcoregatewaysourcedetails) | no |  | The source details for a registry record that was auto-detected from an Amazon Bedrock AgentCore Gateway resource. Populated when the source type is `AWS::BedrockAgentCore::Gateway`. |
+| `quickAgent` | [QuickAgentSourceDetails](shapes-2.md#quickagentsourcedetails) | no |  | The source details for a registry record that was auto-detected from an Amazon Quick agent. Populated when the source type is `AWS::QuickSight::Agent`. |
+| `devopsAgentAgentSpace` | [DevOpsAgentAgentSpaceSourceDetails](shapes-2.md#devopsagentagentspacesourcedetails) | no |  | The source details for a registry record that was auto-detected from an Amazon Web Services DevOps Agent agent space. Populated when the source type is `AWS::DevOpsAgent::AgentSpace`. |
+| `eksDeployment` | [EksDeploymentSourceDetails](shapes-2.md#eksdeploymentsourcedetails) | no |  | The source details for a registry record that was auto-detected from an Amazon Elastic Kubernetes Service (Amazon EKS) Deployment. Populated when the source type is `AWS::EKS::Deployment`. |
 
 ### SourceType
 
@@ -983,6 +992,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|
 | `AWS::BedrockAgentCore::Runtime` |  |
 | `AWS::BedrockAgentCore::Gateway` |  |
+| `AWS::QuickSight::Agent` |  |
+| `AWS::DevOpsAgent::AgentSpace` |  |
+| `AWS::EKS::Deployment` |  |
 
 ### ThrottlingException
 
@@ -1430,6 +1442,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### VerificationStatus
 
 - Kind: enum
+- The domain verification status of a publisher:<br>- `ACTION_REQUIRED` - The registry is waiting to find the DNS TXT record described by `domainChallenge`.<br>- `ACTIVE` - The domain is verified. You can associate registry records with the publisher.<br>- `SUSPENDED` - The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to `ACTIVE` when the record is found again, and becomes `FAILED` if the record stays missing. If you can't restore the record, call `ValidatePublisher` to restart verification with a new challenge.<br>- `FAILED` - Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call `ValidatePublisher` to try again.<br>- `DELETING` - A delete is in progress. You can't associate registry records with the publisher.
 
 | Value | Description |
 |---|---|
@@ -1450,7 +1463,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/agent-registry-control/service/2025-12-01/agent-registry-control-2025-12-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/agent-registry-control/service/2025-12-01/agent-registry-control-2025-12-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Mentions deprecation: the model description of the data type `RegistryRecordStatus` says "The lifecycle status of a registry record. A record is DRAFT before it is submitted, PENDING_APPROVAL while it awaits curator review, and APPROVED after it is approved and discoverable. Rejecting a newer revision keeps the last approved revision discoverable. A DEPRECATED record isn't discoverable. CREATING, UPDATING, CREATE_FAILED, and UPDATE_FAILED reflect an asynchronous change that is in progress or has failed. CREATE_PENDING_AUTH and UPDATE_PENDING_AUTH mean that the record waits for a GitHub user to authorize access before it synchronizes from its GitHub source." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
 
 ## Related

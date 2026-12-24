@@ -109,6 +109,15 @@ To give you more control over how your functions' logs are captured, processed, 
 - **Log level** - for logs in JSON format, choose the detail level of the logs Lambda sends to Amazon CloudWatch, such as ERROR, DEBUG, or INFO
 - **Log group** - choose the CloudWatch log group your function sends logs to
 
+> [!NOTE]
+> To send your Python function's logs to CloudWatch as structured JSON, set the function's log format to JSON:
+>
+> **Console** - On the function's configuration page, choose **Monitoring and operations tools**. In the **Logging configuration** pane, choose **Edit**. Under **Log content**, for **Log format**, select **JSON**, and then choose **Save**.
+>
+> **AWS CLI** - Run `aws lambda update-function-configuration --function-name myFunction --logging-config LogFormat=JSON`.
+>
+> If you switch to JSON and don't set a log level, Lambda sets the application and system log levels to INFO. With plain text, the default for Python is WARN. For more details, including AWS SAM and CloudFormation, see [Setting your Event Function's log format](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-logformat.html#monitoring-cloudwatchlogs-set-format).
+
 For more information about these logging options, and instructions on how to configure your function to use them, see [Configuring advanced logging controls for Lambda Event Functions](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-logs.html#monitoring-cloudwatchlogs-advanced).
 
 To learn more about using the log format and log level options with your Python functions, see the guidance in the following sections.
@@ -827,7 +836,7 @@ To complete the steps in this section, you must have the following:
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/python-logging.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/python-logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/python-logging.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/python-logging.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Corrected from the official docs: the source says "WARN and lower"; https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-log-level.html (retrieved 2026-12-02) states that "if you set an Event Function's application log level to WARN, Lambda doesn't send log outputs at the INFO and DEBUG levels".
 - Corrected from the official docs: the source says "or lower"; the Lambda guide page https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-log-level.html (retrieved 2026-12-02) shows that a WARN level excludes the INFO and DEBUG outputs, so the text reads "or higher severity".
 - Destructive: `sam delete` deletes the CloudFormation stack and its resources, including the public API endpoint; run it only for the example stack you deployed.

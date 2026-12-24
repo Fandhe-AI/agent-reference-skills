@@ -105,7 +105,7 @@ Base URL: `https://notebooks.googleapis.com`. Methods are listed by `id`; the `V
 - Creates a new Instance in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
 - Request: [`Instance` (v2)](../../rest-schemas/notebooks/notebooks.md#instance), [`Instance` (v1)](../../rest-schemas/notebooks/notebooks.md#instance-v1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `acceleratorConfig`, `bootDiskSizeGb`, `bootDiskType`, `canIpForward`, `containerImage`, `customGpuDriverPath`, `dataDiskSizeGb`, `dataDiskType`, `diskEncryption`, `disks`, `installGpuDriver`, `instanceMigrationEligibility` and 17 more (v1 only); `disableProxyAccess`, `enableDeletionProtection`, `enableManagedEuc`, `enableThirdPartyIdentity`, `gceSetup`, `healthInfo`, `healthState`, `id`, `satisfiesPzi`, `satisfiesPzs`, `thirdPartyProxyUrl` (v2 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `acceleratorConfig`, `bootDiskSizeGb`, `bootDiskType`, `canIpForward`, `containerImage`, `customGpuDriverPath`, `dataDiskSizeGb`, `dataDiskType`, `diskEncryption`, `installGpuDriver`, `kmsKey`, `machineType` and 14 more (v1 only); `disableProxyAccess`, `enableDeletionProtection`, `enableManagedEuc`, `enableThirdPartyIdentity`, `gceSetup` (v2 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `disks`, `instanceMigrationEligibility`, `migrated` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body); `healthInfo`, `healthState`, `id`, `satisfiesPzi`, `satisfiesPzs`, `thirdPartyProxyUrl` (v2 only; defined as `Output only` in the v2 schema, so do not send them in a request body).
 
 ### `notebooks.projects.locations.instances.delete`
 
@@ -266,7 +266,7 @@ Base URL: `https://notebooks.googleapis.com`. Methods are listed by `id`; the `V
 - Rollbacks a notebook instance to the previous version.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/notebooks`
 - Request: [`RollbackInstanceRequest` (v2)](../../rest-schemas/notebooks/notebooks.md#rollbackinstancerequest), [`RollbackInstanceRequest` (v1)](../../rest-schemas/notebooks/notebooks.md#rollbackinstancerequest-v1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `revisionId` (v2 only). Send only the fields of the version you call.
+- Request body field that not every version has (Discovery documents): `revisionId` (v2 only). The v2 `RollbackInstanceRequest` schema describes it as "Required. Output only. Revision Id" and marks it `readOnly`; the two labels conflict, and the Discovery document does not say whether to send it.
 
 ### `notebooks.projects.locations.instances.setAccelerator`
 

@@ -99,7 +99,7 @@ vercel drains update drn_example --all
 
 ### Pausing and resuming
 
-Data generated while paused is not sent and cannot be recovered after resuming. `pause` asks for confirmation, so add `--yes` (`-y`) in scripts or with `--json`. `resume` needs no confirmation.
+Data generated while paused is not sent and cannot be recovered after resuming. `pause` asks for confirmation; approve without a prompt by passing the drain ID to `--confirm-name`. `resume` needs no confirmation.
 
 ```sh
 vercel drains pause drn_example
@@ -107,7 +107,7 @@ vercel drains resume drn_example
 ```
 
 ```sh
-vercel drains pause drn_example --yes --json
+vercel drains pause drn_example --confirm-name drn_example --json
 ```
 
 ### Deleting
@@ -118,13 +118,13 @@ vercel drains pause drn_example --yes --json
 vercel drains delete drn_example
 ```
 
-In scripts or with JSON output, skip confirmation with `--yes` (`-y`) as the official page documents. Release notes (vercel@67.0.0): `delete` now takes `--confirm-name <ID>` in place of `--yes`; `--yes` still works for people and scripts with a deprecation warning until the next major, and agents get `confirmation_required` (exit 2) without `--confirm-name`.
+To confirm deletion without a prompt, repeat the drain ID with `--confirm-name` (`--yes` is deprecated).
 
 ```sh
-vercel drains delete drn_example --yes --json
+vercel drains delete drn_example --confirm-name drn_example --json
 ```
 
 ## Notes
 
-- Source: https://vercel.com/docs/cli/drains (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/drains (fetched 2026-12-10; pause and delete last verified 2026-12-24)
 - If `create` fails with an unknown result, check with `vercel drains list` that it was not already created before retrying.

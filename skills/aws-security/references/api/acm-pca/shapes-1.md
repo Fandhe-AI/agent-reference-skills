@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json
 ---
 
 # AWS Certificate Manager Private Certificate Authority data types (acm-pca)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `acm-pca`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json#L4079-L4089 (shape `PolicyQualifierId`, lines 4079-4089 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json#L4810-L4820 (shape `PolicyQualifierId`, lines 4810-4820 of the model file, verbatim):
 
 ```json
     "com.amazonaws.acmpca#PolicyQualifierId": {
@@ -88,6 +88,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `IssueCertificate` |  |
 | `GetCertificate` |  |
 | `ListPermissions` |  |
+| `CreateCertificateAuthorityAssociation` |  |
+| `DescribeCertificateAuthority` |  |
+| `GetCertificateAuthorityCertificate` |  |
+| `DeleteCertificateAuthorityAssociation` |  |
 
 ### ApiPassthrough
 
@@ -98,6 +102,17 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `Extensions` | [Extensions](shapes-1.md#extensions) | no |  | Specifies X.509 extension information for a certificate. |
 | `Subject` | [ASN1Subject](shapes-1.md#asn1subject) | no |  |  |
+
+### Association
+
+- Kind: structure
+- Represents an association between a service-affiliated private certificate authority (CA) and an Amazon Web Services resource. The affiliated Amazon Web Services service uses the private CA to issue certificates for the associated resource.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `CertificateAuthorityArn` | string | no | length 5..200; pattern `^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$` | The Amazon Resource Name (ARN) of the service-affiliated private CA. |
+| `AssociatedResourceArn` | string | no | length 5..256; pattern `^arn:[a-z0-9][a-z0-9-]*:[a-z0-9-]+:[a-z0-9-]*:([0-9]{0,12}\|o-[a-z0-9]{10,32}):.+$` | The Amazon Resource Name (ARN) of the Amazon Web Services resource associated with the private CA. |
+| `CreatedAt` | timestamp | no |  | The date and time at which the association was created. |
 
 ### AuditReportResponseFormat
 
@@ -117,6 +132,17 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `CREATING` |  |
 | `SUCCESS` |  |
 | `FAILED` |  |
+
+### BatchCreateCertificateAuthorityReplicaRequestEntry
+
+- Kind: structure
+- Describes a replica to create in a [BatchCreateCertificateAuthorityReplica](https://docs.aws.amazon.com/privateca/latest/APIReference/API_BatchCreateCertificateAuthorityReplica.html) request.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ReplicaRegion` | string | yes | length 1..64; pattern `^([a-z]+-){2,3}\d+$` | The Amazon Web Services Region in which to create the replica. Specify a Region other than the Region of the primary CA. If the Region is an opt-in Region, you must enable it for your account first. |
+| `Tags` | list<[Tag](shapes-1.md#tag)> | no | length 1..50 | The key-value pairs to attach to the replica. You can attach up to 50 tags to a private CA. Amazon Web Services Private CA doesn't copy the tags of the primary CA to the replica. |
+| `IdempotencyToken` | string | yes | length 1..64; pattern `^[!-~]+$` | A unique, case-sensitive string that ensures the `BatchCreateCertificateAuthorityReplica` request for this Region completes no more than one time. If this token matches a previous request, Amazon Web Services Private CA returns the same replica instead of creating another one. |
 
 ### CertificateAuthority
 
@@ -139,7 +165,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `RevocationConfiguration` | [RevocationConfiguration](shapes-1.md#revocationconfiguration) | no |  | Information about the Online Certificate Status Protocol (OCSP) configuration or certificate revocation list (CRL) created and maintained by your private CA. |
 | `RestorableUntil` | timestamp | no |  | The period during which a deleted CA can be restored. For more information, see the `PermanentDeletionTimeInDays` parameter of the [DeleteCertificateAuthorityRequest](https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeleteCertificateAuthorityRequest.html) action. |
 | `KeyStorageSecurityStandard` | [KeyStorageSecurityStandard](shapes-1.md#keystoragesecuritystandard) | no |  | Defines a cryptographic key management compliance standard for handling and protecting CA keys.<br>Default: FIPS_140_2_LEVEL_3_OR_HIGHER<br>Note:<br>Starting January 26, 2023, Amazon Web Services Private CA protects all CA private keys in non-China regions using hardware security modules (HSMs) that comply with FIPS PUB 140-2 Level 3.<br>For information about security standard support in different Amazon Web Services Regions, see [Storage and security compliance of Amazon Web Services Private CA private keys](https://docs.aws.amazon.com/privateca/latest/userguide/data-protection.html#private-keys). |
-| `UsageMode` | [CertificateAuthorityUsageMode](shapes-1.md#certificateauthorityusagemode) | no |  | Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.<br>The default value is GENERAL_PURPOSE. |
+| `UsageMode` | [CertificateAuthorityUsageMode](shapes-1.md#certificateauthorityusagemode) | no |  | Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For `SERVICE_AFFILIATED`, you must also specify `ServiceAffiliation`.<br>You can't change the usage mode after you create the CA.<br>The default value is GENERAL_PURPOSE. |
+| `ServiceAffiliation` | [ServiceAffiliation](shapes-1.md#serviceaffiliation) | no |  | Service-affiliation details for the CA. Present only when the CA is service-affiliated. |
+| `MultiRegionConfiguration` | [MultiRegionConfiguration](shapes-1.md#multiregionconfiguration) | no |  | The multi-Region configuration of the private CA. This field is present only when the private CA is the primary or a replica of a multi-Region CA. |
 
 ### CertificateAuthorityConfiguration
 
@@ -184,6 +212,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|
 | `GENERAL_PURPOSE` |  |
 | `SHORT_LIVED_CERTIFICATE` |  |
+| `SERVICE_AFFILIATED` | Only the Amazon Web Services service that the CA is affiliated with can issue certificates from it, on behalf of its resources. |
 
 ### CertificateMismatchException
 
@@ -202,6 +231,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `message` | string | no |  |  |
+
+### ConflictException
+
+- Kind: structure (error, client)
+- The request was rejected because it conflicts with the current state of the specified resource.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | yes |  |  |
+| `resourceId` | string | yes |  | The identifier of the resource involved in the conflict. |
 
 ### CrlConfiguration
 
@@ -317,6 +356,17 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `SubjectAlternativeNames` | list<[GeneralName](shapes-1.md#generalname)> | no | length 1..150 | The subject alternative name extension allows identities to be bound to the subject of the certificate. These identities may be included in addition to or in place of the identity in the subject field of the certificate. |
 | `CustomExtensions` | list<[CustomExtension](shapes-1.md#customextension)> | no | length 1..150 | Contains a sequence of one or more X.509 extensions, each of which consists of an object identifier (OID), a base64-encoded value, and the critical flag. For more information, see the [Global OID reference database.](https://oidref.com/2.5.29) |
 
+### FailedReplica
+
+- Kind: structure
+- Describes a replica Region where a [BatchCreateCertificateAuthorityReplica](https://docs.aws.amazon.com/privateca/latest/APIReference/API_BatchCreateCertificateAuthorityReplica.html) request failed.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Region` | string | yes | length 1..64; pattern `^([a-z]+-){2,3}\d+$` | The replica Region where the request failed. |
+| `FailureReason` | [ReplicaFailureReason](shapes-1.md#replicafailurereason) | yes |  | The reason Amazon Web Services Private CA could not create the replica. Valid values:<br>- `CONFLICT` – The Region already has a replica of the CA. You don't need to retry this Region.<br>- `INVALID_TAG` – A tag for the replica is not valid. Fix the tag, and then retry the Region.<br>- `LIMIT_EXCEEDED` – The Region is at its quota for CAs. Delete a CA in the Region or request a quota increase, and then retry the Region.<br>- `OTHER` – The request failed for another reason. For details, see `Message`.<br>- `REQUEST_IN_PROGRESS` – An earlier request with the same idempotency token hasn't finished. Retry the Region later.<br>- `REQUEST_TIMED_OUT` – The request for the Region didn't finish in time. Retry the Region. |
+| `Message` | string | yes |  | A description of the failure. |
+
 ### FailureReason
 
 - Kind: enum
@@ -406,6 +456,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `message` | string | no |  |  |
 
+### IssueCertificateReturnValue
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `ARN` |  |
+| `CERTIFICATE` |  |
+
 ### KeyAlgorithm
 
 - Kind: enum
@@ -486,6 +545,24 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `message` | string | no |  |  |
 
+### MultiRegionConfiguration
+
+- Kind: structure
+- Contains information about the role of a private CA in a multi-Region CA.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `MultiRegionType` | [MultiRegionType](shapes-1.md#multiregiontype) | no |  | Whether the private CA is the primary (`PRIMARY`) or a replica (`REPLICA`) of a multi-Region CA. |
+
+### MultiRegionType
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `PRIMARY` |  |
+| `REPLICA` |  |
+
 ### OcspConfiguration
 
 - Kind: structure
@@ -517,7 +594,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `CreatedAt` | timestamp | no |  | The time at which the permission was created. |
 | `Principal` | string | no | length 0..128; pattern `^[^*]+$` | The Amazon Web Services service or entity that holds the permission. At this time, the only valid principal is `acm.amazonaws.com`. |
 | `SourceAccount` | string | no | length 12..12; pattern `^[0-9]+$` | The ID of the account that assigned the permission. |
-| `Actions` | list<[ActionType](shapes-1.md#actiontype)> | no | length 1..3 | The private CA actions that can be performed by the designated Amazon Web Services service. |
+| `Actions` | list<[ActionType](shapes-1.md#actiontype)> | no | length 1..4 | The private CA actions that can be performed by the designated Amazon Web Services service. |
 | `Policy` | string | no | length 1..81920; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]+$` | The name of the policy that is associated with the permission. |
 
 ### PermissionAlreadyExistsException
@@ -566,6 +643,31 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `CpsUri` | string | yes | length 0..256 | Contains a pointer to a certification practice statement (CPS) published by the CA. |
 
+### Replica
+
+- Kind: structure
+- Contains information about a replica of a multi-Region private certificate authority (CA).
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Arn` | string | no | length 5..200; pattern `^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$` | The Amazon Resource Name (ARN) of the replica. |
+| `Region` | string | no | length 1..64; pattern `^([a-z]+-){2,3}\d+$` | The Amazon Web Services Region of the replica. |
+| `Status` | [CertificateAuthorityStatus](shapes-1.md#certificateauthoritystatus) | no |  | The status of the replica. Valid values:<br>- `CREATING` – Amazon Web Services Private CA is creating the replica.<br>- `ACTIVE` – The replica is active.<br>- `DISABLED` – The replica is disabled.<br>- `FAILED` – Amazon Web Services Private CA could not create the replica. For the cause, see `FailureReason`. |
+| `FailureReason` | [FailureReason](shapes-1.md#failurereason) | no |  | The reason Amazon Web Services Private CA could not create the replica. |
+
+### ReplicaFailureReason
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `REQUEST_TIMED_OUT` |  |
+| `LIMIT_EXCEEDED` |  |
+| `INVALID_TAG` |  |
+| `CONFLICT` |  |
+| `REQUEST_IN_PROGRESS` |  |
+| `OTHER` |  |
+
 ### RequestAlreadyProcessedException
 
 - Kind: structure (error, client)
@@ -588,6 +690,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 - Kind: structure (error, client)
 - Your request is already in progress.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### ResourceInUseException
+
+- Kind: structure (error, client)
+- The requested resource can not be deleted or modified because it is currently in use.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -644,6 +755,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|
 | `PUBLIC_READ` |  |
 | `BUCKET_OWNER_FULL_CONTROL` |  |
+
+### ServiceAffiliation
+
+- Kind: structure
+- Contains service-affiliation details, such as the affiliated Amazon Web Services service code, for a service-affiliated private certificate authority (CA). Only the Amazon Web Services service that the CA is affiliated with can issue certificates from it. This field is present only for service-affiliated CAs.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ServiceAffiliationCode` | string | yes | length 1..128; pattern `^[A-Z][A-Z0-9_]*$` | A code identifying the Amazon Web Services service that the private CA is affiliated with. |
 
 ### SigningAlgorithm
 
@@ -708,7 +828,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Corrected from the official docs: the model documentation of `CertificateAuthority` says "You must then call the GetCertificateAuthorityCertificate action to retrieve a private CA certificate signing request (CSR)."; the operation that returns the CSR is `GetCertificateAuthorityCsr`, while `GetCertificateAuthorityCertificate` retrieves the certificate and certificate chain of the CA (https://docs.aws.amazon.com/privateca/latest/APIReference/API_GetCertificateAuthorityCertificate.html, retrieved 2026-12-13). The API Reference page of `CertificateAuthority` repeats the model text. The AWS Private CA API Reference (GetCertificateAuthorityCsr) (https://docs.aws.amazon.com/privateca/latest/APIReference/API_GetCertificateAuthorityCsr.html, retrieved 2026-12-13) states "Retrieves the certificate signing request (CSR) for your private certificate authority (CA).". The page shows the corrected text "Contains information about your private certificate authority (CA). Your private CA can issue and revoke X.509 digital certificates. Digital certificates verify that the entity named in the certificate Subject field owns or controls the public key contained in the Subject Public Key Info field. Call the [CreateCertificateAuthority](https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html) action to create your private CA. You must then call the [GetCertificateAuthorityCsr](https://docs.aws.amazon.com/privateca/latest/APIReference/API_GetCertificateAuthorityCsr.html) action to retrieve a private CA certificate signing request (CSR). Sign the CSR with your Amazon Web Services Private CA-hosted or on-premises root or subordinate CA certificate. Call the [ImportCertificateAuthorityCertificate](https://docs.aws.amazon.com/privateca/latest/APIReference/API_ImportCertificateAuthorityCertificate.html) action to import the signed certificate into Certificate Manager (ACM)." instead of the model text.
 - Corrected from the official docs: the model documentation of `CertificateAuthority.Arn` says "The format is 12345678-1234-1234-1234-123456789012"; `12345678-1234-1234-1234-123456789012` is only the CA ID at the end of the ARN and does not match the member's own `smithy.api#pattern`; the AWS Private CA API Reference page of `DescribeCertificateAuthority` (https://docs.aws.amazon.com/privateca/latest/APIReference/API_DescribeCertificateAuthority.html, retrieved 2026-12-13) also requires `CertificateAuthorityArn` to be of the form `arn:aws:acm-pca:region:account:certificate-authority/12345678-1234-1234-1234-123456789012`. The API Reference page of `CertificateAuthority` repeats the model text. The Service Authorization Reference (AWS Private Certificate Authority, resource type `certificate-authority`) (https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsprivatecertificateauthority.html, retrieved 2026-12-01) states "arn:${Partition}:acm-pca:${Region}:${Account}:certificate-authority/${CertificateAuthorityId}". The table shows the corrected text "Amazon Resource Name (ARN) for your private certificate authority (CA). The format is `arn:aws:acm-pca:region:account:certificate-authority/12345678-1234-1234-1234-123456789012`." instead of the model text.
 - Corrected from the official docs: the model documentation of `KeyUsage.DataEncipherment` says "Key can be used to decipher data."; data encipherment is the use of the subject public key to encipher data. The statement is from the API Reference of the sibling service AWS Private CA Connector for Active Directory, whose `KeyUsageFlags` carries the same X.509 key usage; in this model the sibling members `KeyEncipherment` and `EncipherOnly` also describe encipherment, and the API Reference page of `KeyUsage` (https://docs.aws.amazon.com/privateca/latest/APIReference/API_KeyUsage.html, retrieved 2026-12-13) repeats the model text. The AWS Private CA Connector for Active Directory API Reference (KeyUsageFlags, `DataEncipherment`) (https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_KeyUsageFlags.html, retrieved 2026-12-13) states "DataEncipherment is asserted when the subject public key is used for directly enciphering raw user data without the use of an intermediate symmetric cipher.". The table shows the corrected text "Key can be used to encipher data." instead of the model text.

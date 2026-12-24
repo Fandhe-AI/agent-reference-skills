@@ -727,7 +727,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `agentAssistantRecord` | GoogleCloudDialogflowV2AgentAssistantRecord | — |
+| `agentAssistantRecord` | GoogleCloudDialogflowV2AgentAssistantRecord | Output only. |
 | `answerFeedback` | GoogleCloudDialogflowV2AnswerFeedback | — |
 | `name` | string | — |
 
@@ -888,13 +888,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `cesToolSpecs` | `array<GoogleCloudDialogflowV2CesToolSpec>` | — |
-| `createTime` | string (google-datetime) | — |
+| `createTime` | string (google-datetime) | Output only. |
 | `description` | string | — |
 | `displayName` | string | — |
 | `name` | string | — |
 | `skillConfigs` | `array<GoogleCloudDialogflowV2CompanionAgentSkillConfig>` | — |
 | `toolsetTools` | `array<GoogleCloudDialogflowV2ToolsetTool>` | — |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `GoogleCloudDialogflowV2CompanionAgentGuidanceSkillConfig` fields
 
@@ -950,16 +950,16 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `connectionId` | string | — |
-| `errorDetails` | GoogleCloudDialogflowV2ConnectionErrorDetails | — |
-| `state` | string enum | — Values: `STATE_UNSPECIFIED`, `CONNECTED`, `DISCONNECTED`, `AUTHENTICATION_FAILED`, `KEEPALIVE`. |
-| `updateTime` | string (google-datetime) | — |
+| `connectionId` | string | Output only. |
+| `errorDetails` | GoogleCloudDialogflowV2ConnectionErrorDetails | Output only. |
+| `state` | string enum | Output only. Values: `STATE_UNSPECIFIED`, `CONNECTED`, `DISCONNECTED`, `AUTHENTICATION_FAILED`, `KEEPALIVE`. |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `GoogleCloudDialogflowV2ConnectionErrorDetails` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `certificateState` | string enum | — Values: `CERTIFICATE_STATE_UNSPECIFIED`, `CERTIFICATE_VALID`, `CERTIFICATE_INVALID`, `CERTIFICATE_EXPIRED`, `CERTIFICATE_HOSTNAME_NOT_FOUND`, `CERTIFICATE_UNAUTHENTICATED`, `CERTIFICATE_TRUST_STORE_NOT_FOUND`, `CERTIFICATE_HOSTNAME_INVALID_FORMAT`, `CERTIFICATE_QUOTA_EXCEEDED`. |
+| `certificateState` | string enum | Output only. Values: `CERTIFICATE_STATE_UNSPECIFIED`, `CERTIFICATE_VALID`, `CERTIFICATE_INVALID`, `CERTIFICATE_EXPIRED`, `CERTIFICATE_HOSTNAME_NOT_FOUND`, `CERTIFICATE_UNAUTHENTICATED`, `CERTIFICATE_TRUST_STORE_NOT_FOUND`, `CERTIFICATE_HOSTNAME_INVALID_FORMAT`, `CERTIFICATE_QUOTA_EXCEEDED`. |
 | `errorMessage` | string | — |
 
 ### `GoogleCloudDialogflowV2Context` fields
@@ -976,15 +976,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `conversationProfile` | string | — |
 | `conversationStage` | string enum | — Values: `CONVERSATION_STAGE_UNSPECIFIED`, `VIRTUAL_AGENT_STAGE`, `HUMAN_ASSIST_STAGE`. |
-| `endTime` | string (google-datetime) | — |
-| `ingestedContextReferences` | `map<string, GoogleCloudDialogflowV2ConversationContextReference>` | — |
-| `initialConversationProfile` | GoogleCloudDialogflowV2ConversationProfile | — |
-| `initialGeneratorContexts` | `map<string, GoogleCloudDialogflowV2ConversationGeneratorContext>` | — |
-| `lifecycleState` | string enum | — Values: `LIFECYCLE_STATE_UNSPECIFIED`, `IN_PROGRESS`, `COMPLETED`. |
-| `name` | string | — |
-| `phoneNumber` | GoogleCloudDialogflowV2ConversationPhoneNumber | — |
-| `startTime` | string (google-datetime) | — |
-| `telephonyConnectionInfo` | GoogleCloudDialogflowV2ConversationTelephonyConnectionInfo | — |
+| `endTime` | string (google-datetime) | Output only. |
+| `ingestedContextReferences` | `map<string, GoogleCloudDialogflowV2ConversationContextReference>` | Output only. |
+| `initialConversationProfile` | GoogleCloudDialogflowV2ConversationProfile | Output only. |
+| `initialGeneratorContexts` | `map<string, GoogleCloudDialogflowV2ConversationGeneratorContext>` | Output only. |
+| `lifecycleState` | string enum | Output only. Values: `LIFECYCLE_STATE_UNSPECIFIED`, `IN_PROGRESS`, `COMPLETED`. |
+| `name` | string | Output only. |
+| `phoneNumber` | GoogleCloudDialogflowV2ConversationPhoneNumber | Output only. |
+| `startTime` | string (google-datetime) | Output only. |
+| `telephonyConnectionInfo` | GoogleCloudDialogflowV2ConversationTelephonyConnectionInfo | Output only. |
 
 ### `GoogleCloudDialogflowV2ConversationContext` fields
 
@@ -997,7 +997,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `contextContents` | `array<GoogleCloudDialogflowV2ConversationContextReferenceContextContent>` | — |
-| `createTime` | string (google-datetime) | — |
+| `createTime` | string (google-datetime) | Output only. |
 | `languageCode` | string | — |
 | `updateMode` | string enum | — Values: `UPDATE_MODE_UNSPECIFIED`, `APPEND`, `OVERWRITE`. |
 
@@ -1008,21 +1008,21 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `answerRecord` | string | — |
 | `content` | string | — |
 | `contentFormat` | string enum | — Values: `CONTENT_FORMAT_UNSPECIFIED`, `JSON`, `PLAIN_TEXT`. |
-| `ingestionTime` | string (google-datetime) | — |
+| `ingestionTime` | string (google-datetime) | Output only. |
 
 ### `GoogleCloudDialogflowV2ConversationDataset` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `conversationCount` | string (int64) | — |
-| `conversationInfo` | GoogleCloudDialogflowV2ConversationInfo | — |
-| `createTime` | string (google-datetime) | — |
+| `conversationCount` | string (int64) | Output only. |
+| `conversationInfo` | GoogleCloudDialogflowV2ConversationInfo | Output only. |
+| `createTime` | string (google-datetime) | Output only. |
 | `description` | string | — |
 | `displayName` | string | — |
-| `inputConfig` | GoogleCloudDialogflowV2InputConfig | — |
-| `name` | string | — |
-| `satisfiesPzi` | boolean | — |
-| `satisfiesPzs` | boolean | — |
+| `inputConfig` | GoogleCloudDialogflowV2InputConfig | Output only. |
+| `name` | string | Output only. |
+| `satisfiesPzi` | boolean | Output only. |
+| `satisfiesPzs` | boolean | Output only. |
 
 ### `GoogleCloudDialogflowV2ConversationEvent` fields
 
@@ -1038,7 +1038,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `generatorType` | string enum | — Values: `GENERATOR_TYPE_UNSPECIFIED`, `FREE_FORM`, `AGENT_COACHING`, `SUMMARIZATION`, `TRANSLATION`, `AGENT_FEEDBACK`, `CUSTOMER_MESSAGE_GENERATION`. |
+| `generatorType` | string enum | Output only. Values: `GENERATOR_TYPE_UNSPECIFIED`, `FREE_FORM`, `AGENT_COACHING`, `SUMMARIZATION`, `TRANSLATION`, `AGENT_FEEDBACK`, `CUSTOMER_MESSAGE_GENERATION`. |
 
 ### `GoogleCloudDialogflowV2ConversationInfo` fields
 
@@ -1051,40 +1051,40 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `articleSuggestionModelMetadata` | GoogleCloudDialogflowV2ArticleSuggestionModelMetadata | — |
-| `createTime` | string (google-datetime) | — |
+| `createTime` | string (google-datetime) | Output only. |
 | `datasets` | `array<GoogleCloudDialogflowV2InputDataset>` | — |
 | `displayName` | string | — |
 | `languageCode` | string | — |
 | `name` | string | — |
-| `satisfiesPzi` | boolean | — |
-| `satisfiesPzs` | boolean | — |
+| `satisfiesPzi` | boolean | Output only. |
+| `satisfiesPzs` | boolean | Output only. |
 | `smartReplyModelMetadata` | GoogleCloudDialogflowV2SmartReplyModelMetadata | — |
-| `state` | string enum | — Values: `STATE_UNSPECIFIED`, `CREATING`, `UNDEPLOYED`, `DEPLOYING`, `DEPLOYED`, `UNDEPLOYING`, `DELETING`, `FAILED`, `PENDING`. |
+| `state` | string enum | Output only. Values: `STATE_UNSPECIFIED`, `CREATING`, `UNDEPLOYED`, `DEPLOYING`, `DEPLOYED`, `UNDEPLOYING`, `DELETING`, `FAILED`, `PENDING`. |
 
 ### `GoogleCloudDialogflowV2ConversationModelEvaluation` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `createTime` | string (google-datetime) | — |
+| `createTime` | string (google-datetime) | Output only. |
 | `displayName` | string | — |
 | `evaluationConfig` | GoogleCloudDialogflowV2EvaluationConfig | — |
 | `name` | string | — |
-| `rawHumanEvalTemplateCsv` | string | — |
-| `smartReplyMetrics` | GoogleCloudDialogflowV2SmartReplyMetrics | — |
+| `rawHumanEvalTemplateCsv` | string | Output only. |
+| `smartReplyMetrics` | GoogleCloudDialogflowV2SmartReplyMetrics | Output only. |
 
 ### `GoogleCloudDialogflowV2ConversationPhoneNumber` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `countryCode` | integer (int32) | — |
-| `phoneNumber` | string | — |
+| `countryCode` | integer (int32) | Output only. |
+| `phoneNumber` | string | Output only. |
 
 ### `GoogleCloudDialogflowV2ConversationProfile` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `automatedAgentConfig` | GoogleCloudDialogflowV2AutomatedAgentConfig | — |
-| `createTime` | string (google-datetime) | — |
+| `createTime` | string (google-datetime) | Output only. |
 | `displayName` | string | — |
 | `humanAgentAssistantConfig` | GoogleCloudDialogflowV2HumanAgentAssistantConfig | — |
 | `humanAgentHandoffConfig` | GoogleCloudDialogflowV2HumanAgentHandoffConfig | — |
@@ -1099,16 +1099,16 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `sttConfig` | GoogleCloudDialogflowV2SpeechToTextConfig | — |
 | `timeZone` | string | — |
 | `ttsConfig` | GoogleCloudDialogflowV2SynthesizeSpeechConfig | — |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `GoogleCloudDialogflowV2ConversationTelephonyConnectionInfo` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `dialedNumber` | string | — |
-| `extraMimeContents` | `array<GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoMimeContent>` | — |
+| `dialedNumber` | string | Output only. |
+| `extraMimeContents` | `array<GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoMimeContent>` | Output only. |
 | `sdp` | string | — |
-| `sipHeaders` | `array<GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoSipHeader>` | — |
+| `sipHeaders` | `array<GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoSipHeader>` | Output only. |
 
 ### `GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoMimeContent` fields
 
@@ -1214,12 +1214,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | — |
 | `enableAutoReload` | boolean | — |
 | `knowledgeTypes` | `array<string enum>` | — Values: `KNOWLEDGE_TYPE_UNSPECIFIED`, `FAQ`, `EXTRACTIVE_QA`, `ARTICLE_SUGGESTION`, `AGENT_FACING_SMART_REPLY`. |
-| `latestReloadStatus` | GoogleCloudDialogflowV2DocumentReloadStatus | — |
+| `latestReloadStatus` | GoogleCloudDialogflowV2DocumentReloadStatus | Output only. |
 | `metadata` | `map<string, string>` | — |
 | `mimeType` | string | — |
 | `name` | string | — |
 | `rawContent` | string (byte) | — |
-| `state` | string enum | — Values: `STATE_UNSPECIFIED`, `CREATING`, `ACTIVE`, `UPDATING`, `RELOADING`, `DELETING`. |
+| `state` | string enum | Output only. Values: `STATE_UNSPECIFIED`, `CREATING`, `ACTIVE`, `UPDATING`, `RELOADING`, `DELETING`. |
 
 ### `GoogleCloudDialogflowV2DocumentReloadStatus` fields
 
@@ -1272,18 +1272,18 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `agentVersion` | string | — |
 | `description` | string | — |
 | `fulfillment` | GoogleCloudDialogflowV2Fulfillment | — |
-| `name` | string | — |
-| `state` | string enum | — Values: `STATE_UNSPECIFIED`, `STOPPED`, `LOADING`, `RUNNING`. |
+| `name` | string | Output only. |
+| `state` | string enum | Output only. Values: `STATE_UNSPECIFIED`, `STOPPED`, `LOADING`, `RUNNING`. |
 | `textToSpeechSettings` | GoogleCloudDialogflowV2TextToSpeechSettings | — |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `GoogleCloudDialogflowV2EnvironmentHistory` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `entries` | `array<GoogleCloudDialogflowV2EnvironmentHistoryEntry>` | — |
-| `nextPageToken` | string | — |
-| `parent` | string | — |
+| `entries` | `array<GoogleCloudDialogflowV2EnvironmentHistoryEntry>` | Output only. |
+| `nextPageToken` | string | Output only. |
+| `parent` | string | Output only. |
 
 ### `GoogleCloudDialogflowV2EnvironmentHistoryEntry` fields
 
@@ -1319,8 +1319,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `done` | boolean | — |
-| `pipelineStatus` | GoogleRpcStatus | — |
+| `done` | boolean | Output only. |
+| `pipelineStatus` | GoogleRpcStatus | Output only. |
 
 ### `GoogleCloudDialogflowV2EventInput` fields
 
@@ -1434,7 +1434,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `answerRecord` | string | — |
 | `companionSuggestion` | GoogleCloudDialogflowV2CompanionSuggestion | — |
 | `latestMessage` | string | — |
-| `suggestionIndex` | integer (int32) | — |
+| `suggestionIndex` | integer (int32) | Output only. |
 
 ### `GoogleCloudDialogflowV2GenerateStatelessSuggestionRequest` fields
 
@@ -1513,33 +1513,33 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `agentCoachingContext` | GoogleCloudDialogflowV2AgentCoachingContext | — |
 | `cesAppSpecs` | `array<GoogleCloudDialogflowV2CesAppSpec>` | — Deprecated (`deprecated: true` in the Discovery document; see Notes). |
 | `cesToolSpecs` | `array<GoogleCloudDialogflowV2CesToolSpec>` | — |
-| `createTime` | string (google-datetime) | — |
+| `createTime` | string (google-datetime) | Output only. |
 | `description` | string | — |
 | `freeFormContext` | GoogleCloudDialogflowV2FreeFormContext | — |
 | `inferenceParameter` | GoogleCloudDialogflowV2InferenceParameter | — |
-| `name` | string | — |
+| `name` | string | Output only. |
 | `publishedModel` | string | — |
 | `suggestionDedupingConfig` | GoogleCloudDialogflowV2SuggestionDedupingConfig | — |
 | `summarizationContext` | GoogleCloudDialogflowV2SummarizationContext | — |
 | `tools` | `array<string>` | — |
 | `toolsetTools` | `array<GoogleCloudDialogflowV2ToolsetTool>` | — |
 | `triggerEvent` | string enum | — Values: `TRIGGER_EVENT_UNSPECIFIED`, `END_OF_UTTERANCE`, `MANUAL_CALL`, `CUSTOMER_MESSAGE`, `AGENT_MESSAGE`. |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `GoogleCloudDialogflowV2GeneratorEvaluation` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `completeTime` | string (google-datetime) | — |
-| `createTime` | string (google-datetime) | — |
+| `completeTime` | string (google-datetime) | Output only. |
+| `createTime` | string (google-datetime) | Output only. |
 | `displayName` | string | — |
-| `evaluationStatus` | GoogleCloudDialogflowV2EvaluationStatus | — |
+| `evaluationStatus` | GoogleCloudDialogflowV2EvaluationStatus | Output only. |
 | `generatorEvaluationConfig` | GoogleCloudDialogflowV2GeneratorEvaluationConfig | — |
 | `initialGenerator` | GoogleCloudDialogflowV2Generator | — |
-| `name` | string | — |
-| `satisfiesPzi` | boolean | — |
-| `satisfiesPzs` | boolean | — |
-| `summarizationMetrics` | GoogleCloudDialogflowV2SummarizationEvaluationMetrics | — |
+| `name` | string | Output only. |
+| `satisfiesPzi` | boolean | Output only. |
+| `satisfiesPzs` | boolean | Output only. |
+| `summarizationMetrics` | GoogleCloudDialogflowV2SummarizationEvaluationMetrics | Output only. |
 
 ### `GoogleCloudDialogflowV2GeneratorEvaluationConfig` fields
 
@@ -1612,17 +1612,17 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `text` | string | — |
-| `title` | string | — |
-| `uri` | string | — |
+| `text` | string | Output only. |
+| `title` | string | Output only. |
+| `uri` | string | Output only. |
 
 ### `GoogleCloudDialogflowV2GroundingChunkWeb` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `domain` | string | — |
-| `title` | string | — |
-| `uri` | string | — |
+| `domain` | string | Output only. |
+| `title` | string | Output only. |
+| `uri` | string | Output only. |
 
 ### `GoogleCloudDialogflowV2GroundingMetadata` fields
 
@@ -1898,7 +1898,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `request` | GoogleCloudDialogflowV2InitializeEncryptionSpecRequest | — |
+| `request` | GoogleCloudDialogflowV2InitializeEncryptionSpecRequest | Output only. |
 
 ### `GoogleCloudDialogflowV2InitializeEncryptionSpecRequest` fields
 
@@ -1951,7 +1951,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | — |
 | `endInteraction` | boolean | — |
 | `events` | `array<string>` | — |
-| `followupIntentInfo` | `array<GoogleCloudDialogflowV2IntentFollowupIntentInfo>` | — |
+| `followupIntentInfo` | `array<GoogleCloudDialogflowV2IntentFollowupIntentInfo>` | Output only. |
 | `inputContextNames` | `array<string>` | — |
 | `isFallback` | boolean | — |
 | `liveAgentHandoff` | boolean | — |
@@ -1963,7 +1963,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `parentFollowupIntentName` | string | — |
 | `priority` | integer (int32) | — |
 | `resetContexts` | boolean | — |
-| `rootFollowupIntentName` | string | — |
+| `rootFollowupIntentName` | string | Output only. |
 | `trainingPhrases` | `array<GoogleCloudDialogflowV2IntentTrainingPhrase>` | — |
 | `webhookState` | string enum | — Values: `WEBHOOK_STATE_UNSPECIFIED`, `WEBHOOK_STATE_ENABLED`, `WEBHOOK_STATE_ENABLED_FOR_SLOT_FILLING`. |
 
@@ -2003,6 +2003,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 ## Notes
 
 - Generated from the Discovery document(s) v3, v2, v3beta1, v2beta1 of `dialogflow` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/dialogflow.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v3 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v3.json, v2 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v2.json, v3beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v3beta1.json, v2beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v2beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- `Output only.` marks a field that has `readOnly: true` in the pinned Discovery documents linked on the `Generated from` line (they give no description for these fields). The Discovery API defines `readOnly` (`JsonSchema.readOnly` in discovery.v1.json, same commit, https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discovery.v1.json) as: "The value is read-only, generated by the service. The value cannot be modified by the client. If the value is included in a POST, PUT, or PATCH request, it is ignored by the service." This is the general definition; how the Dialogflow API handles such a field in a request was not tested.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GoogleCloudDialogflowV2FulfillmentGenericWebService.isCloudFunction` (v2) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDialogflowV2Generator.cesAppSpecs` (v2) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.

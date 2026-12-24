@@ -4,7 +4,7 @@ source: https://ai-sdk.dev/docs/reference/ai-sdk-core/create-mcp-client
 
 # createMCPClient
 
-Creates a lightweight Model Context Protocol (MCP) client that connects to an MCP server. Provides tools (MCP -> AI SDK tool conversion), resources, prompts, completions, elicitation handling, and experimental events (`client.experimental_events`).
+Creates a lightweight Model Context Protocol (MCP) client that connects to an MCP server. Provides tools (MCP -> AI SDK tool conversion), resources, prompts, completions, elicitation handling, notifications and cancellation, and experimental events (`client.experimental_events`).
 
 ## Signature / Usage
 
@@ -61,7 +61,7 @@ try {
 | name | string | Optional. Deprecated; use `clientName`. |
 | version | string | Optional. Defaults to "1.0.0". |
 | onUncaughtError | `(error: unknown) => void` | Optional. Handler for uncaught errors. |
-| maxRetries | number | Optional. Retries for transient `tools/call` failures; defaults to 0 (disabled, opt-in). |
+| maxRetries | number | Optional. Retries for transient `tools/call` failures; defaults to 0 (disabled, opt-in). Because a failed call may already have run, only tools annotated `readOnlyHint` or `idempotentHint` are retried after transient failures; other tools and direct `callTool()` calls are retried only when a top-level error code confirms the connection could not be opened. |
 | initialInitializeResult | InitializeResult | Optional. Initialize result from a previous legacy session; reused without sending a new `initialize`. |
 | capabilities | ClientCapabilities | Optional. Advertised during legacy initialization or on each stateless modern request, e.g. `{ elicitation: {} }`. |
 
@@ -97,19 +97,23 @@ Returned `MCPClient`:
 | toolsFromDefinitions | `(definitions: ListToolsResult, options?: { schemas? }) => McpToolSet` | Converts existing definitions without listing again. |
 | listResources | `async (options?) => Promise<ListResourcesResult>` | Lists resources. |
 | readResource | `async (args: { uri; options? }) => Promise<ReadResourceResult>` | Reads a resource by URI. |
-| listResourceTemplates | `async (options?) => Promise<ListResourceTemplatesResult>` | Lists resource templates. |
+| listResourceTemplates | `async (options?: { params?; options? }) => Promise<ListResourceTemplatesResult>` | Lists resource templates; `params` takes pagination parameters including the cursor. |
 | complete | `async (args: CompleteRequestParams & { options? }) => Promise<CompleteResult>` | Autocompletion (`ref`, `argument`, optional `context.arguments`); server must advertise completions. |
 | listPrompts | `async (options?) => Promise<ListPromptsResult>` | Lists prompts. |
 | getPrompt | `async (args: { name; arguments?; options? }) => Promise<GetPromptResult>` | Retrieves a prompt (experimental). |
 | onElicitationRequest | `(schema: typeof ElicitationRequestSchema, handler) => void` | Registers an elicitation handler returning `{ action: 'accept' \| 'decline' \| 'cancel', content? }`. |
+| onNotification | `(handler: (notification: JSONRPCNotification) => void \| Promise<void>) => () => void` | Registers a handler for incoming JSON-RPC notifications and returns an unsubscribe function. Handler errors are forwarded to `onUncaughtError`. |
+| subscribe | `async ({ notifications, onNotification, options? }) => Promise<MCPSubscription>` | Opens a `subscriptions/listen` subscription (MCP `2026-07-28`), resolving once the server acknowledges it. `notifications` is a `SubscriptionFilter` (`toolsListChanged`, `promptsListChanged`, `resourcesListChanged`, `resourceSubscriptions`). The handle has `id`, `notifications` (honored subset), `closed` (`{ graceful: true }` or `{ graceful: false, reason?, error? }`) and an idempotent `close()`. `options.timeout` / `maxTotalTimeout` bound only the wait for acknowledgment. |
 | close | `() => Promise<void>` | Closes the connection and cleans up. |
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/create-mcp-client (ai@7.1.4, retrieved 2026-12-10): `experimental_listPrompts` / `experimental_getPrompt` are now `listPrompts` / `getPrompt` (no longer experimental); the stdio transport is `StdioMCPTransport`.
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/create-mcp-client (ai@7.1.19, retrieved 2026-12-24)
+- ai@7.0.173: `experimental_listPrompts` / `experimental_getPrompt` are now `listPrompts` / `getPrompt` (no longer experimental); the stdio transport is `StdioMCPTransport`.
 - The upstream example passes `command: 'node server.js'`; corrected here to `command: 'node'` + `args: ['server.js']` because `command` is the executable and arguments go in `args`.
 - Distinct from other skills: this is the MCP **client** of the AI SDK. The Claude API MCP connector is covered by anthropic-api-tools-mcp, MCP in Claude Code by anthropic-claude-code-extend, MCP consumption in the Agents SDK by openai-agents, and publishing MCP servers for ChatGPT apps by openai-apps-sdk.
-- The client does not support in-band notifications from an MCP server. Experimental webhook delivery is covered by the MCP Events pages.
+- Request cancellation and progress: requests accept `RequestOptions` (`signal`, `timeout`, `maxTotalTimeout`, `onProgress`, `resetTimeoutOnProgress`). `onProgress` attaches a unique `_meta.progressToken` and routes matching `notifications/progress` updates until the request settles; `resetTimeoutOnProgress: true` resets `timeout` on each, while `maxTotalTimeout` stays a hard upper bound. On Streamable HTTP, abort or timeout cancels the HTTP request and closes any SSE response stream; on stdio and legacy SSE the client sends a best-effort `notifications/cancelled`. Late responses for a cancelled request ID are ignored.
+- Experimental webhook delivery is covered by the MCP Events pages.
 - Errors: `MCPClientError` (initialization failures, protocol version mismatches, missing server capabilities, connection failures) with optional `code` (JSON-RPC application error), `statusCode`, `url`, `responseBody` (HTTP context; undefined for network errors, timeouts, aborts, stdio failures). Use `MCPClientError.isInstance(error)`. A missing `statusCode` alone does not indicate a retryable failure. OAuth failures can throw `UnauthorizedError` or `MCPClientOAuthError`. Tool execution errors propagate as `CallToolError`. Redact `url` / `responseBody` before logging.
 
 ```typescript

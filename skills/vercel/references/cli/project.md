@@ -203,8 +203,11 @@ At least one setting option is required; omitted settings are unchanged. Default
 - Release notes (vercel@66.0.0): `vercel project inspect` shows the Git repository that the project is connected to and its production branch, in a new Git section and in the `repository` field of the JSON output (`provider`, `name`, `productionBranch`). When the Git remotes of the current directory and the connected repository have different names, the command prints a warning (`git_repository_mismatch` in the `warnings` field of the JSON output): pushes create deployments only when they go to the connected repository
 - Release notes (vercel@66.0.0): `vercel project update` gained `--git-branch`, `--ignore-command` (reset with `--auto-detect ignore-command`) and `--source-files-outside-root-directory` / `--no-source-files-outside-root-directory`. The Production Branch has its own API request, and the command sends it first. If the request for the other settings then fails, the error says that the Production Branch was already changed
 - The release notes in the 65.17.0 to 68.9.0 range contain no entry that makes `vercel project ls` write to stdout, so that change is not recorded here
+- Release notes (vercel@69.1.0): in a run that cannot prompt, `vercel project protection enable` / `disable` no longer link a project that only shares the folder name; without a linked or named project they stop with `not_linked` and change nothing.
+- Release notes (vercel@69.4.0): `vercel project members add` shows pending and expired team invitations when it cannot assign a role.
+- Release notes (vercel@69.5.0): `vercel project update --git-branch` on a project with no connected Git repository says that nothing was changed and that other settings were not sent.
 - Source: https://vercel.com/docs/cli/project (fetched 2026-12-10)
-- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 

@@ -41,11 +41,18 @@ Console path: **CCAI Platform** > **Create**. If **Create** is disabled with an 
 - **Deployment schedule**: **Rapid** (updates as early as possible), **Regular** (updates at least two days after updates are available with rapid deployment), **Critical** (updates outside your peak business hours, within one week after all regular deployment schedule instances are updated; recommended for production). For **Critical** you must define at least one schedule of peak hours (days, start time and end time in UTC).
 - **Login method**: **Email/password** (addresses and passwords specific to this instance) or **SAML** (single sign-on).
 - **Private access (Preview)**: restricts public access to the instance from the internet (end-users can still contact your contact center as they normally would). Agents, managers and administrators then need Private Service Connect. Ingress takes **Allowed project IDs** for the Private Service Connect connection; egress takes a service attachment per component type. A private ingress instance gets a service attachment (see **Private access** > **Service attachments** on the instance detail page).
-- **Extensions**: optional **Advanced reporting** and **Agent desktop** checkboxes.
+- **Extensions**: optional **Advanced reporting** and **Agent desktop** checkboxes. The **Screen share** checkbox is inactive when you create or edit an instance; contact your account manager to provision Screen Share.
 
 ### Check the version number of your instance
 
 In the console, open **CCAI Platform** and read the **Version** column; compare it with the CCAI Platform release notes.
+
+### Delete an instance
+
+Deleting an instance is immediate, permanent and irreversible (0-day retention, no recovery window). Delete it on the **CCAI Platform instances** page or with `projects.locations.contactCenters.delete`; there is no gcloud command. Deletion removes all configuration and data and removes the automatic project lien.
+
+- Each active instance places a project lien (`resourcemanager.projects.delete`) on its parent project. If you remove the lien and shut down the project, the instance is scheduled for permanent deletion, which can complete before the 30-day project recovery period ends; restoring the project doesn't recover it.
+- `roles/contactcenteraiplatform.admin` and the Admin, Writer, Owner and Editor basic roles grant `contactcenteraiplatform.contactCenters.delete`. To restrict deletion, grant custom roles without it, or attach an IAM deny policy on `contactcenteraiplatform.googleapis.com/contactCenters.delete` at the folder or organization level (so project owners can't change the policy).
 
 ### Initial setup areas
 
@@ -61,7 +68,7 @@ Run this quickstart only on the demo instance from step 1 or another non-product
 4. Go to **Settings** > **Queue**, click **Edit/View** under **IVR (Interactive Voice Response)**, edit the **Menu Structure** and add two items, `Support` and `Billing`.
 5. For each menu item set **Channel Settings** to **Human Agents**, click **Assign Human Agents**, enter the team in **Cascade Group 1** (`Support Team` for Support) and click **Save**. After a refresh the menu items show numbers in blue boxes; these are the numbered options presented to callers.
 6. Test the IVR: go to **Settings** > **Call** and record the **Global Outbound Phone Number**; sign in to the portal as one of the support agents, set the call adapter status to **Available**, and allow microphone access and browser notifications if prompted; from a separate phone line dial the recorded number, press the number shown next to `Support` in step 5, and answer the call as the agent using the call adapter.
-7. Clean up: to avoid charges, delete the project in the console (**Manage resources**, select the project, **Delete**, type the project ID, **Shut down**) only if you created that project just for this quickstart. Deleting a project triggers the deletion of the CCAI Platform instance. If you used an existing or shared project, do not delete the project. Delete the CCAI Platform instance (REST method `projects.locations.contactCenters.delete`, a long-running operation that needs `contactcenteraiplatform.contactCenters.delete`) only if that instance was provisioned just for this quickstart (for example the demo instance from step 1) and nothing else uses it. If you used an existing instance, do not delete it: remove or deactivate only the four test users, the two teams and the IVR menu items you created in steps 2 to 5 (the source gives no steps for removing them).
+7. Clean up: to avoid charges, delete the project in the console (**Manage resources**, select the project, **Delete**, type the project ID, **Shut down**) only if you created that project just for this quickstart. An active instance places a lien on the project that blocks deleting it, so delete the instance first (see Delete an instance); if you remove the lien instead, shutting down the project schedules the instance for permanent deletion. If you used an existing or shared project, do not delete the project. Delete the CCAI Platform instance (REST method `projects.locations.contactCenters.delete`, a long-running operation that needs `contactcenteraiplatform.contactCenters.delete`) only if that instance was provisioned just for this quickstart (for example the demo instance from step 1) and nothing else uses it. If you used an existing instance, do not delete it: remove or deactivate only the four test users, the two teams and the IVR menu items you created in steps 2 to 5 (the source gives no steps for removing them).
 
 ### Assign agents to channels
 
@@ -122,7 +129,7 @@ Users of the CCAI Platform portal are allocated roles that determine their permi
 - License types (for billing): **Admin** (one or more administrator permissions), **Manager** (one or more manager permissions, no Admin permissions), **Agent** (only agent permissions), **Screen Share agent** (only agent permissions and Screen Share permissions). With several roles the highest impact license type applies: Admin > Manager > Screen Share agent > Agent. Any custom role is assigned a license type. The permission-to-license breakdown is shown as images in the source and is not reproduced here.
 - The quickstart, channel setup and user roles pages show the Console only; there are no REST, gcloud or client library examples, and the screenshots are omitted.
 - Adapted from the official docs: the source's IVR test says "When prompted, press `1` for Support."; the page says to press the number shown next to `Support` in step 5 instead, because on an instance that already had menu items `Support` may not be `1`.
-- Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/get-started (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/get-started (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs (overview page, retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0). For the countries and Google Cloud regions where CCAI Platform is available, see https://docs.cloud.google.com/contact-center/ccai-platform/docs/localities.
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/create-contact-center (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/setup-agents-channels (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

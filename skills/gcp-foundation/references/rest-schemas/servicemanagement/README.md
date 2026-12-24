@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Service Management API (servicemanagement) | 110 schemas | [servicemanagement.md](./servicemanagement.md) |
+| Service Management API (servicemanagement) | 112 schemas | [servicemanagement.md](./servicemanagement.md) |

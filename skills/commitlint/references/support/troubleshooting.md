@@ -27,4 +27,4 @@ Supported rule names are: body-case, body-empty, ...
 npm update @commitlint/config-conventional
 ```
 
-> **NOTE**: 詳細は [GitHub PR #3871](https://github.com/conventional-changelog/commitlint/pull/3871) のコメントを参照。
+> **NOTE**: 詳細は [GitHub PR #3871](https://github.com/conventional-changelog/commitlint/pull/3871#issuecomment-1911455325) のコメントを参照。

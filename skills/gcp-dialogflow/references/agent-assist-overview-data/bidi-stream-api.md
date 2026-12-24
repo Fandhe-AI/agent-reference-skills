@@ -59,6 +59,8 @@ Adapted (not in the official docs): removed the stray `f` after the `name` line 
 - Quota: the number of concurrent `BidiStreamingAnalyzeContent` requests is limited by the quota `ConcurrentBidiStreamingSessionsPerProjectPerRegion`. For quotas, `BidiStreamingAnalyzeContent` requests to the global and US multi-region Dialogflow endpoints count in the `us-central1` region.
 - Quota usage and increase requests: Google Cloud quotas guide https://cloud.google.com/docs/quotas/view-manage#managing_your_quota_console.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/bidi-stream-api (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Dialogflow CX virtual-agent sessions using `Participants.BidiStreamingAnalyzeContent` support connections of up to 30 minutes, increased from 15 minutes (release notes, December 14, 2026).
+- Source: https://docs.cloud.google.com/dialogflow/docs/release-notes (release notes, December 14, 2026; retrieved 2026-12-24)
 
 ## Related
 

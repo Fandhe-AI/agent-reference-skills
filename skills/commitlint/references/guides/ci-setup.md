@@ -173,8 +173,10 @@ spec:
 
 ## BitBucket Pipelines
 
+Adapted (not in the official docs): `name` and `script` are indented under `step`; in the official example they sit at the same level as `- step:`, which parses as a `null` step.
+
 ```yaml
-image: node:18
+image: node:22
 pipelines:
   pull-requests:
     default:
@@ -234,3 +236,10 @@ workflows:
     scripts:
       - npx commitlint --from=HEAD~1
 ```
+
+## Notes
+
+- Source: https://commitlint.js.org/guides/ci-setup (docs of v21.3.0, retrieved 2026-12-24)
+- Source inconsistency: in the BitBucket example of `docs/guides/ci-setup.md` at tag v21.3.0, `name` and `script` are not indented under `- step:`, so YAML reads `step` as `null`. The example above indents them.
+- BitBucket clone depth: the commitlint docs say 20 commits by default, but Atlassian's documentation says the default is the last 50 commits (https://support.atlassian.com/bitbucket-cloud/docs/git-clone-behavior/, retrieved 2026-12-24). This page follows Atlassian.
+- The Azure Pipelines example keeps the official `versionSpec: "20.x"`, but `@commitlint/cli` v21.3.0 declares `engines.node` `>=22.12.0`.

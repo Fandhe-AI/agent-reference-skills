@@ -29,7 +29,7 @@ yarn husky init
 ## Husky の初期化（pnpm）
 
 ```sh
-pnpm exec husky init
+pnpm husky init
 ```
 
 ## Husky の初期化（bun）
@@ -42,21 +42,27 @@ bunx husky init
 
 Husky の初期化後に実行する。
 
+Adapted (not in the official docs): the hook argument is wrapped in double quotes so that a path with spaces is not split.
+
 ```sh
-echo "npx --no -- commitlint --edit \$1" > .husky/commit-msg
+echo "npx --no -- commitlint --edit \"\$1\"" > .husky/commit-msg
 ```
 
-## commit-msg フックの設定（Windows PowerShell）
+## commit-msg フックの設定（Windows）
 
-```powershell
-echo "npx --no -- commitlint --edit `$1" > .husky/commit-msg
+Adapted (not in the official docs): the hook argument is wrapped in double quotes, written as `\x22` in the JavaScript string.
+
+```sh
+node -e "fs.writeFileSync('.husky/commit-msg', 'npx --no -- commitlint --edit \x22$'+'1\x22\n')"
 ```
 
 ## commit-msg フックの設定（npm スクリプト経由）
 
+Adapted (not in the official docs): the hook argument is wrapped in double quotes so that a path with spaces is not split.
+
 ```sh
 npm pkg set scripts.commitlint="commitlint --edit"
-echo "npm run commitlint \${1}" > .husky/commit-msg
+echo "npm run commitlint \"\${1}\"" > .husky/commit-msg
 ```
 
 ## npm スクリプトへの commit ショートカット追加
@@ -70,3 +76,7 @@ echo "npm run commitlint \${1}" > .husky/commit-msg
   }
 }
 ```
+
+## Notes
+
+- Adapted in the commit-msg hook commands: docs/guides/local-setup.md (v21.3.0) leaves `$1` / `${1}` unquoted in the generated `commit-msg` file, which splits a path that contains spaces. The Windows command writes the quotes as `\x22`.

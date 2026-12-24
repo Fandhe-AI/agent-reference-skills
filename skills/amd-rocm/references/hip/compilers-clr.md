@@ -5,8 +5,7 @@ HIP source is compiled by `amdclang++`/`hipcc` for a target GPU architecture (GF
 ## Signature / Usage
 
 ```bash
-# Offline compilation targeting a specific GPU architecture (GFX IP)
-amdclang++ --offload-arch=gfx942 kernel.cpp -o kernel
+amdclang++ --offload-arch=gfx942 kernel.cpp -o kernel.out
 ```
 
 ## Options / Props
@@ -26,6 +25,8 @@ amdclang++ --offload-arch=gfx942 kernel.cpp -o kernel
 
 - CLR sits between the HIP-Clang compiler output and ROCm hardware: the compiler generates code that CLR's runtime layer executes on the device.
 - Building CLR from source uses the `rocm-hip-libraries` meta package and CMake flags such as `-DCLR_BUILD_HIP=ON`.
+- Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/understand/compilers.html
+- Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/understand/amd_clr.html
 
 ## Related
 

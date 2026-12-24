@@ -142,7 +142,7 @@ skills/aws-lambda/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/`、`references/api/` ページの「IAM actions」行、手書きガイドのカテゴリ）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（手書きガイドのカテゴリに収録）
+- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（手書きガイドのカテゴリと、`references/iam-actions/lambda.md` のポリシー例に収録。このポリシー例は Lambda Developer Guide の `lambda-managed-instances-security` から転記、取得 2026-12-24）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 

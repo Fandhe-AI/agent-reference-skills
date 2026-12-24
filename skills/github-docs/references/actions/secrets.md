@@ -190,6 +190,17 @@ steps:
 
 ---
 
+## ログ内のシークレット検出（secret scanning）
+
+secret scanning は、完了したワークフロー実行のログから対応する provider パターンを検出し、アラートを作成する（2026-12-08 に一般提供）。`location:actions-logs` で絞り込める。
+
+- 対象は有効化後に完了した実行だけ。既存のログは走査されない。generic / custom / AI 検出のパターンは対象外
+- 既存のログマスキングの代替ではない。アラートはログから資格情報を消さないため、資格情報をローテーションし、同じワークフローの他の実行も確認する
+- 対象は GitHub Secret Protection または GitHub Advanced Security を持つ GitHub Enterprise Cloud。enterprise の Policies > Advanced Security で有効化する（既定は off。secret scanning が有効なリポジトリだけに適用）
+- Source: https://github.blog/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/ （2026-12-24 取得）
+
+---
+
 ## フォークリポジトリとシークレット
 
 - **`GITHUB_TOKEN` 以外のシークレット**はフォークからの PR のランナーに渡されない

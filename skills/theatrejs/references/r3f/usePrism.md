@@ -13,12 +13,17 @@ const scaledIntensity = usePrism(() => {
 }, [lightObj])
 ```
 
+```ts
+export declare function usePrism<T>(fn: () => T, deps: unknown[], debugLabel?: string): T;
+```
+
 ## Options / Props
 
 | Name | Type | Description |
 |------|------|-------------|
 | `fn` | `() => T` | Function executed within a prism context; may call `val()` on pointers |
 | `deps` | `unknown[]` | Dependency array (same semantics as `useMemo`) |
+| `debugLabel` | `string` | Optional label used by the debugger |
 
 Returns `T` — the current computed value.
 
@@ -28,6 +33,7 @@ Returns `T` — the current computed value.
 - Re-renders when any tracked value (or a listed dependency) changes
 - Requires a `deps` array; missing deps cause stale closures just like `useMemo`
 - Imported from `@theatre/react`
+- Source: https://unpkg.com/@theatre/react@0.7.2/dist/index.d.ts (fetched 2026-12-24)
 
 ## Related
 

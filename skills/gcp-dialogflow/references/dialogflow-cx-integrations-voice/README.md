@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 |------|-------------|------|
-| Integrations overview | Partner, built-in, open source, avatar and independent Dialogflow CX integrations | [integration.md](./integration.md) |
+| Integrations overview | Partner, built-in, open source, avatar and independent Dialogflow CX integrations, inbound request verification (Google Chat, Slack) | [integration.md](./integration.md) |
 | Dialogflow CX Messenger | Embeddable chat dialog, authenticated / unauthenticated setup, feedback component | [dialogflow-messenger.md](./dialogflow-messenger.md) |
 | Messenger JavaScript functions | `renderCustomText`, `sendQuery`, `startNewSession`, `openChat` and related functions | [javascript-functions.md](./javascript-functions.md) |
 | SIP trunk overview | Integration process for SBC to Google Telephony Platform | [sip-trunk-overview.md](./sip-trunk-overview.md) |

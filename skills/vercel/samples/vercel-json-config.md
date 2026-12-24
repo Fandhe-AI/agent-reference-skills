@@ -46,5 +46,7 @@ Configure redirects, rewrites, serverless functions, and cron jobs in a single `
 
 - `redirects` sends the browser to a new URL (307 temporary when `permanent: false`, 308 permanent when `true`).
 - `rewrites` proxies internally — the browser URL does not change; use `/(.*) → /index.html` for SPAs.
-- `functions.maxDuration` limits are plan-dependent: 60 s (Hobby), 300 s (Pro), 900 s (Enterprise).
+- `functions.maxDuration` limits are plan-dependent: 300 s (Hobby), 800 s (Pro / Enterprise; up to 1,800 s per function in beta). The default is 300 s on every plan.
+- Cron Jobs are legacy: existing jobs migrate automatically to [Schedules](../references/configuration/vercel-json.md) after June 30, 2027, once Schedules is generally available; `crons` still works
 - `crons` only run against the **production** deployment; cron expressions follow standard 5-field POSIX format.
+- Source: https://vercel.com/changelog/vercel-cron-jobs-will-migrate-to-schedules (fetched 2026-12-24)

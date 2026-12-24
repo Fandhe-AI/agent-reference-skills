@@ -11,7 +11,7 @@ skills/gcp-security-compliance/
   coverage.md                     # 収録範囲・対象外（SKILL.md から分離）
   freshness.md                    # 取得日・版・ライセンス・非推奨・既知の制約（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14 / 2026-12-01
+    gcloud/                       # 機械生成: gcloud 593.0.0（取得 2026-11-14 / 2026-12-01）/ 596.0.1（取得 2026-12-23）
       README.md
       access-approval/
         README.md                 # gcloud access-approval（requests・service-account・settings）
@@ -40,12 +40,12 @@ skills/gcp-security-compliance/
     iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
       README.md
       <service>.md                # accessapproval / assuredworkloads / auditmanager / axt（Access Transparency）/ ciem / cloudcontrolspartner / cloudsecuritycompliance-1・2 / cloudsecurityscanner（Web Security Scanner）/ dspm / modelarmor / riskmanager / securitycenter-1〜4 / securitycentermanagement / securityposture ほか
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # accessapproval / assuredworkloads / auditmanager / cloudcontrolspartner / securitycenter / securityposture / websecurityscanner
         <api>.md
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # rest/ と同じ 7 API

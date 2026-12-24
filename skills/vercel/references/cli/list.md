@@ -44,8 +44,9 @@ vercel list --json
 - When more deployments remain, the output ends with the command for the next page, which passes a cursor to `--next`
 - `BLOCKED` = deployments that Vercel blocked from building
 - Metadata filtering useful for finding deployments by Git commit SHA; repeat `--meta` for multiple key/value pairs. To see a deployment's meta values, use `GET /deployments/{idOrUrl}` in the REST API
+- Release notes (vercel@69.8.0): `vercel list` marks the deployment that production serves with `(Current)`, and `--json` adds `current` to each deployment when listing one project.
 - Source: https://vercel.com/docs/cli/list (fetched 2026-12-10)
-- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 

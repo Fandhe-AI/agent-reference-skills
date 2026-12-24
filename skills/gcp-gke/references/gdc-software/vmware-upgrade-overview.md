@@ -69,6 +69,12 @@ Non-advanced to non-advanced (1.33 and earlier):
 - Advanced clusters use Google Distributed Cloud for bare metal as the underlying framework; "bare metal" may appear in node labels and API resources.
 - Version rules and best practices: https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/how-to/upgrade-version-rules and https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/how-to/upgrade-best-practices
 - Former names: Google Distributed Cloud Virtual, Anthos clusters on VMware.
+- Upgrading to 1.37 (1.37.0-gke.895, Kubernetes v1.37.4-gke.200, 2026-12-17) has breaking changes:
+  - `etcd` goes from 3.5 to 3.6, and an upgraded control plane can't be rolled back by reverting the binary. Back up first (`gkectl backup admin` and `gkectl backup cluster`) and keep worker node pools at 1.36 until you verify the upgraded control plane.
+  - `kube-apiserver` and `kubelet` no longer accept `TLS_RSA_WITH_AES_128_GCM_SHA256` and `TLS_RSA_WITH_AES_256_GCM_SHA384`; move clients to ECDHE cipher suites or TLS 1.3 first.
+  - Kubernetes 1.37 stops exposing `apiserver_storage_objects`, `apiserver_cache_list_total` and some cAdvisor metrics.
+  - `gkectl update cluster` rejects IP address changes to an existing pool in `loadBalancer.metalLB.addressPools`; add a new address pool instead.
+- Source: https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/release-notes (1.37.0-gke.895 entry only; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/how-to/upgrade-overview (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

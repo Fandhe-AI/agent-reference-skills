@@ -163,10 +163,11 @@ If no scaling type is specified, automatic scaling is used.
 
 ## Notes
 
-- The example uses `runtime: python315`; per the support schedule that runtime is Preview. See [standard-support-schedule.md](./standard-support-schedule.md) for supported runtime IDs; runtimes past end of support cannot be re-deployed.
+- The example uses `runtime: python315` (GA since November 23, 2026). See [standard-support-schedule.md](./standard-support-schedule.md) for supported runtime IDs; runtimes past end of support cannot be re-deployed.
 - `automatic_scaling.min_instances` / `min_idle_instances` need warmup requests (`inbound_services: - warmup`) to be enabled and handled by the app.
 - The source also describes per-language `handlers` details and links to cache expiration, bundled services and VPC pages that are not reproduced here.
 - Source inconsistency: this page sets the `max_instances` default to 20 for new apps from March 2025; https://docs.cloud.google.com/appengine/migration-center/run/compare-gae-with-run lists the App Engine standard maximum instances as "None".
+- Source: https://docs.cloud.google.com/appengine/docs/standard/python3/release-notes (November 23, 2026 entry; retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/appengine/docs/standard/reference/app-yaml (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

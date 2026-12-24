@@ -344,7 +344,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. Resource name for this policy./policy" for a policy under a key. Format for this method (from its `flatPath`): `projects/{projectsId}/keys/{keysId}/policy`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Identifier. Resource name for this policy. Format: "projects/{project}/keys/{key}/policy" for a policy under a key. |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. The mask to control which fields of the policy get updated. If the mask is not present, all fields are updated. |
 
 ### `recaptchaenterprise.projects.relatedaccountgroupmemberships.search` parameters
@@ -371,10 +371,10 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `recaptchaenterprise` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/recaptchaenterprise.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/recaptchaenterprise.v1.json). Resources on this page: projects.
+- Generated from the Discovery document(s) v1 of `recaptchaenterprise` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/recaptchaenterprise.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/recaptchaenterprise.v1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/recaptchaenterprise/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
-- Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose resource-name format is that of another route of the API; the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
+- Added to the Discovery description: the `pageToken` rows of `recaptchaenterprise.projects.firewallpolicies.list`, `recaptchaenterprise.projects.keys.list`, `recaptchaenterprise.projects.keys.listIpOverrides`, `recaptchaenterprise.projects.relatedaccountgroups.list` and `recaptchaenterprise.projects.relatedaccountgroups.memberships.list` end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
 - Source: https://recaptchaenterprise.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related

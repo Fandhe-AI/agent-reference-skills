@@ -40,6 +40,15 @@ const gateway = createGateway({
 
 Features: access models from multiple providers without installing extra provider modules; same code across providers; automatic authentication when deployed on Vercel; pricing information; observability through the Vercel dashboard. The AI SDK automatically uses the AI Gateway when a model string in `creator/model-name` format is passed.
 
+Look up model capabilities: `gatewayModelCapabilities` returns a model's serving providers, declared capabilities and supported option keys by namespace (the endpoint is keyed by modality); `undefined` for IDs outside the bundled catalog.
+
+```ts
+import { gatewayModelCapabilities } from '@ai-sdk/gateway';
+
+const model = gatewayModelCapabilities('openai/gpt-6-astra');
+console.log(model?.endpoints.language);
+```
+
 ## Options / Props
 
 `createGateway` settings (all optional):
@@ -71,9 +80,74 @@ Features: access models from multiple providers without installing extra provide
 | quotaEntityId | string | Entity against which quota is tracked and enforced. |
 | has | Array of `'implicit-caching' \| 'reasoning' \| 'structured-output' \| 'tool-use' \| 'vision' \| `quantization:${string}` \| `!quantization:${string}`` | Restricts routing to provider models with all capabilities. Applies to BYOK and system credentials. Request fails if none satisfy. |
 | providerTimeouts | object | Per-provider timeouts for BYOK credentials in ms, e.g. `providerTimeouts: { byok: { openai: 5000, anthropic: 2000 } }`. |
-| serviceTier | `'flex' \| 'priority'` | Unified service tier intent translated to each provider's option; overrides any tier set in per-provider options. Leave unset for provider default. |
+| serviceTier | `'flex' \| 'priority' \| 'fast'` | Unified service tier intent translated to each provider's option on supported paths; `'fast'` is an alias for `'priority'`; `'ultrafast'` is not accepted (set `providerOptions.openai.serviceTier: 'ultrafast'` and no gateway tier or `speed: 'fast'`); overrides any tier set in per-provider options. With AI Gateway credentials, a tier with no pricing for the model and provider endpoint is dropped and the request runs on the default tier (BYOK requests skip this check). Leave unset for provider default. |
+| speed | `'fast'` | Requests the faster serving path for models that offer one (same as the `-fast` model ID), usually at a higher price per token; no effect on models without a fast version. |
+| allowFallbackFromFast | boolean | When no fast provider can serve a fast request, AI Gateway falls back to the standard model; `false` skips that automatic attempt (explicit `models` fallbacks still apply). Default `true`. |
+| sessionId | string | Stable opaque ID for a conversation, agent run or workflow; AI Gateway tries the provider that served the session's last request first (keeps its prompt cache warm). Without it the session is derived from the start of the conversation. |
+| sessionAffinity | boolean | `false` stops AI Gateway from pinning and promoting providers, e.g. to keep the exact `order`. Default `true`. Language models. |
+| caching | `'auto'` | Lets AI Gateway add cache markers for providers (such as Anthropic) that only cache a prompt when the request marks what to cache; without it no markers are added. |
 
 Conditional fallback conditions: `{ question, confidenceBelow }` (Choice / Score), `{ question, probabilityBetween: [min, max] }` (Boolean, P(true), inclusive bounds within `[0, 1]`), combined with `{ any }`, `{ all }`, `{ atLeast: { count, conditions } }`; 1 to 20 conditions per list, nesting up to 5 levels, question IDs 1 to 256 characters.
+
+Typed `providerOptions`: for a known model ID (string or `gateway(modelId)`), TypeScript infers `providerOptions` from the bundled model catalog. Other keys and unlisted model IDs are still accepted; AI Gateway validates requests at runtime.
+
+Session affinity: `providerMetadata.gateway.routing` reports `clientSessionId`, `clientSessionIdSource` (`'explicit'`, `'agent'` for the Claude Code session header, `'fingerprint'`) and `affinity` (`pinned`, `pinnedProvider`). The pinned provider goes ahead of `order` and of the `sort` winner; filters such as `only` and `zeroDataRetention` apply first.
+
+```ts
+import type { GatewayProviderOptions } from '@ai-sdk/gateway';
+import { generateText } from 'ai';
+
+const result = await generateText({
+  model: 'anthropic/claude-sonnet-5.5',
+  prompt: 'Summarize this report...',
+  providerOptions: {
+    gateway: {
+      sessionId: 'sess_8f3KQ2vXr9mT',
+    } satisfies GatewayProviderOptions,
+  },
+});
+
+console.log(JSON.stringify(result.providerMetadata?.gateway?.routing, null, 2));
+```
+
+Prompt caching with `caching: 'auto'` (later requests report `usage.inputTokenDetails.cacheReadTokens`):
+
+```ts
+import type { GatewayProviderOptions } from '@ai-sdk/gateway';
+import { generateText } from 'ai';
+
+const { usage } = await generateText({
+  model: 'anthropic/claude-sonnet-5.5',
+  system: `A long, stable system prompt...`,
+  prompt: 'What is required before a production deployment?',
+  providerOptions: {
+    gateway: {
+      caching: 'auto',
+    } satisfies GatewayProviderOptions,
+  },
+});
+
+console.log('Cache writes:', usage.inputTokenDetails.cacheWriteTokens);
+console.log('Cache reads:', usage.inputTokenDetails.cacheReadTokens);
+```
+
+### Vercel Token Pass
+
+Monthly subscription for Vercel Pro teams with monthly credit for featured open-weight models served with zero data retention and no prompt training. It works with any AI Gateway credential; while credit remains, AI Gateway prioritizes the `token-pass` provider for featured models:
+
+```ts
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: 'zai/glm-5.3',
+  prompt: 'Explain how zero data retention works.',
+});
+```
+
+- Standard credentials (API key, OIDC, access token): draw from Token Pass first, then fall back to AI Gateway credits if it runs out or errors.
+- Token Pass-scoped API keys (**Restrict to Token Pass only**, or `vercel ai-gateway api-keys create --token-pass`): non-featured models, requests excluding `token-pass`, or requests after credit runs out return HTTP `403` with no fallback.
+- With a standard credential, `providerOptions.gateway.order` / `only` without `'token-pass'` routes to the named providers and bills AI Gateway credits instead.
+- `getCredits()` reports the standard credit balance only; Token Pass balance is tracked in the Vercel dashboard.
 
 ### Authentication
 
@@ -127,6 +201,42 @@ import { experimental_cancelBatch as cancelBatch } from 'ai';
 await cancelBatch({ provider: gateway, batch });
 ```
 
+Verify batch webhooks with `verifyGatewayWebhook` (exported from both `ai` and `@ai-sdk/gateway`) before trusting the event. Reserve the callback token before submitting the batch, then persist the signing secret and the minimal `batch` reference; while the reservation is still pending, return a retryable response (`503` below) so that an early delivery is sent again:
+
+```ts
+import { GatewayWebhookVerificationError, verifyGatewayWebhook } from 'ai';
+
+export async function POST(request: Request) {
+  const token = new URL(request.url).searchParams.get('token');
+  if (token == null) return new Response(null, { status: 401 });
+
+  const record = await loadBatchWebhook(token);
+  if (record == null) return new Response(null, { status: 401 });
+  if (record.state !== 'ready') return new Response(null, { status: 503 });
+
+  let event;
+  try {
+    event = await verifyGatewayWebhook({
+      request,
+      secret: record.signingSecret,
+    });
+  } catch (error) {
+    if (GatewayWebhookVerificationError.isInstance(error)) {
+      return new Response(null, { status: error.statusCode });
+    }
+    throw error;
+  }
+
+  if (event.type === 'batch.completed') {
+    await enqueueBatchResultFetch({ batch: record.batch });
+  }
+
+  return new Response(null, { status: 204 });
+}
+```
+
+`verifyGatewayWebhook` enforces a bounded raw-body read (default 64 KiB), verifies the `x-ai-gateway-signature` HMAC-SHA256 digest with Web Crypto, rejects stale timestamps (default 5 minutes, `maxAgeSeconds`) and parses a typed `GatewayWebhookEvent`. Failures throw `GatewayWebhookVerificationError` with `statusCode` `401` (signature / timestamp), `413` (oversized body) or `400` (malformed payload). Deliveries are best-effort and retried with the same `x-ai-gateway-idempotency-key` (`<jobId>-<status>`), usable for deduplication.
+
 Extraction models (experimental): `gateway.extractionModel(modelId)` creates a model for `experimental_extract` (extraction is experimental and the API may change in patch releases).
 
 ```ts
@@ -146,12 +256,12 @@ console.log(answers.invoiceNumber.value); // 'INV-2041'
 console.log(answers.contacts.value); // ['Ana', 'Bo']
 ```
 
-Live models (experimental): Live models such as `openai/gpt-live-1.1` hold one continuous conversation (`session-start` opens it, PCM16 audio streams both ways, `session-close` ends it with final usage). `gateway.experimental_realtime()` returns a Live model for known Live model IDs and connects to the Gateway Live route; pass `{ api: 'live' }` for a Live model ID the SDK does not know yet, or `{ api: 'realtime' }` to force the realtime route.
+Live models (experimental): Live models such as `openai/gpt-live-1.2` hold one continuous conversation (`session-start` opens it, PCM16 audio streams both ways, `session-close` ends it with final usage). `gateway.experimental_realtime()` returns a Live model for known Live model IDs and connects to the Gateway Live route; pass `{ api: 'live' }` for a Live model ID the SDK does not know yet, or `{ api: 'realtime' }` to force the realtime route.
 
 ```ts
 import { gateway } from '@ai-sdk/gateway';
 
-const live = gateway.experimental_realtime('openai/gpt-live-1.1');
+const live = gateway.experimental_realtime('openai/gpt-live-1.2');
 const newerLive = gateway.experimental_realtime('openai/gpt-live-2', {
   api: 'live',
 });
@@ -164,7 +274,7 @@ import { gateway } from '@ai-sdk/gateway';
 
 export async function POST() {
   const token = await gateway.experimental_realtime.getToken({
-    model: 'openai/gpt-live-1.1',
+    model: 'openai/gpt-live-1.2',
   });
 
   return Response.json(token);
@@ -177,13 +287,16 @@ export async function POST() {
 import { gateway } from '@ai-sdk/gateway';
 import { experimental_useRealtime } from '@ai-sdk/react';
 
-const model = gateway.experimental_realtime('openai/gpt-live-1.1');
+const model = gateway.experimental_realtime('openai/gpt-live-1.2');
 
 export default function LivePage() {
   const live = experimental_useRealtime({
     model,
     api: { token: '/api/live/setup' },
-    sessionConfig: { instructions: 'Keep replies brief.' },
+    sessionConfig: {
+      instructions: 'Keep replies brief.',
+      providerOptions: { openai: { speechEagerness: 'high' } },
+    },
   });
 
   // live.connect(), live.close(), live.session?.usage, ...
@@ -295,7 +408,7 @@ const { text } = await generateText({
 ## Notes
 
 - Extraction models: `gateway.extractionModel()` also accepts language model IDs with structured-output support (such as `'openai/gpt-6-luna'`), directly or in `providerOptions.gateway.models`; language models support all seven field types (plus image and PDF inputs when the model supports vision or file input) and return `value` only, without `pNull`, `confidence`, `guess` or `source`. Which field types are supported depends on the model; a field the model cannot extract throws `Experimental_ExtractionUnsupportedFieldTypeError` with the `fieldId` and `fieldType`, after the request reaches the gateway. Send file state inline (bytes or base64); URL files are downloaded by `experimental_extract` when you pass `experimental_download`; file references are sent unchanged and the gateway rejects them for now. Gateway provider options (`user`, `tags`, `models`) go under `providerOptions.gateway`.
-- Live models: sessions accept `instructions`, `voice`, `inputAudioFormat`, `outputAudioFormat` and `providerOptions` (`gateway`, and `openai` with `delegation`, `input`, `store` and `voice`). Audio is `audio/pcm` at 16000 or 24000 Hz, the same format in both directions. Live uses client delegation: your application submits context with `context-append` instead of the turn-based tool loop, and `sendTextMessage()` and `addToolOutput()` are not available. Live model IDs must be fully qualified (`creator/model-name`). Live through the Gateway provider uses WebSocket only (for WebRTC use `@ai-sdk/openai` directly); Responses delegation is not supported.
+- Live models: sessions accept `instructions`, `voice`, `inputAudioFormat`, `outputAudioFormat` and `providerOptions` (`gateway`, and `openai` with `delegation`, `input`, `speechEagerness`, `store` and `voice`). `speechEagerness` (`'low'`, `'medium'`, `'high'`; OpenAI defaults to `'medium'`) sets how readily the model starts a reply when the caller pauses. Audio is `audio/pcm` at 16000 or 24000 Hz, the same format in both directions; the Gateway Live protocol also accepts `audio/pcma` and `audio/pcmu` at 8000 Hz for server clients that encode and decode G.711 themselves (`experimental_useRealtime` supports PCM16 only). Live uses client delegation: your application submits context with `context-append` instead of the turn-based tool loop, and `sendTextMessage()` and `addToolOutput()` are not available. Live model IDs must be fully qualified (`creator/model-name`). Live through the Gateway provider uses WebSocket only (for WebRTC use `@ai-sdk/openai` directly); Responses delegation is not supported.
 - Batch support and realtime support are experimental and the API may change in patch releases.
 - Vercel access tokens with `teamIdOrSlug` are supported for model requests only; helper methods such as `getCredits`, `getSpendReport`, `getGenerationInfo` require an AI Gateway API key or OIDC authentication.
 - If an API key or Vercel access token is present (passed directly or via environment), it is always used instead of OIDC, even if invalid.
@@ -303,9 +416,10 @@ const { text } = await generateText({
 - After streaming starts, a well-formed upstream provider error surfaces as `StreamProviderError` (use its `type`, `code`, `statusCode`, `isRetryable`).
 - Realtime WebSocket route sends the short-lived token via the versioned `Sec-WebSocket-Protocol` subprotocol and the model id via `?ai-model-id=`; keep that header under an 8 KiB safe budget. Routing knobs like `order` / `only` do not apply to realtime. Do not expose the Gateway API key or OIDC token to browser clients.
 - Available models: OpenAI, Anthropic, Google, Meta, xAI, Mistral, DeepSeek, Amazon Bedrock, Cohere, Perplexity, Alibaba and others; 20+ providers. Model IDs in examples are copied as written.
+- Migrating from another AI gateway: update endpoint, credentials and model IDs (`creator/model-name`); the official page links guides for Cloudflare (https://vercel.com/kb/guide/cloudflare-aig-to-vercel-aig), Netlify (https://vercel.com/kb/guide/netlify-aig-to-vercel-aig) and Neon (https://vercel.com/kb/guide/neon-aig-to-vercel-aig).
 - Platform configuration (AI Gateway dashboard, OIDC, BYOK, pricing, deployment) belongs to the vercel skill; this page covers the AI SDK `gateway` provider API only.
-- Package version at the pinned tag: `@ai-sdk/gateway` 4.0.166.
-- Source: https://ai-sdk.dev/providers/ai-sdk-providers/ai-gateway (ai@7.1.4, retrieved 2026-12-10)
+- Package version at the pinned tag: `@ai-sdk/gateway` 4.0.180.
+- Source: https://ai-sdk.dev/providers/ai-sdk-providers/ai-gateway (ai@7.1.19, retrieved 2026-12-24)
 
 ### Gateway-executed tool changes (ai@7.0.173)
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 5/19)
@@ -288,7 +288,7 @@ Response (`DeleteApplicationStatusCheckResult`):
 |---|---|---|---|
 | `ApplicationStatusCheck` | [ApplicationStatusCheckResponseObject](shapes-11.md#applicationstatuscheckresponseobject) |  | Information about the deleted application status check. |
 
-Example from the model (`smithy.api#examples` of `DeleteApplicationStatusCheck`, lines 33164-33179 of the model file, verbatim): To delete an application status check
+Example from the model (`smithy.api#examples` of `DeleteApplicationStatusCheck`, lines 33329-33344 of the model file, verbatim): To delete an application status check
 
 ```json
           {
@@ -476,7 +476,7 @@ Request (`DeleteCustomerGatewayRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DeleteCustomerGateway`, lines 33611-33617 of the model file, verbatim): To delete a customer gateway
+Example from the model (`smithy.api#examples` of `DeleteCustomerGateway`, lines 33776-33782 of the model file, verbatim): To delete a customer gateway
 
 ```json
           {
@@ -505,7 +505,7 @@ Request (`DeleteDhcpOptionsRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DeleteDhcpOptions`, lines 33657-33663 of the model file, verbatim): To delete a DHCP options set
+Example from the model (`smithy.api#examples` of `DeleteDhcpOptions`, lines 33822-33828 of the model file, verbatim): To delete a DHCP options set
 
 ```json
           {
@@ -684,7 +684,7 @@ Request (`DeleteInternetGatewayRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DeleteInternetGateway`, lines 34204-34210 of the model file, verbatim): To delete an Internet gateway
+Example from the model (`smithy.api#examples` of `DeleteInternetGateway`, lines 34369-34375 of the model file, verbatim): To delete an Internet gateway
 
 ```json
           {
@@ -934,7 +934,7 @@ Response (`DeleteKeyPairResult`):
 | `Return` | boolean |  | Is `true` if the request succeeds, and an error otherwise. |
 | `KeyPairId` | string |  | The ID of the key pair. |
 
-Example from the model (`smithy.api#examples` of `DeleteKeyPair`, lines 34784-34790 of the model file, verbatim): To delete a key pair
+Example from the model (`smithy.api#examples` of `DeleteKeyPair`, lines 34949-34955 of the model file, verbatim): To delete a key pair
 
 ```json
           {
@@ -968,7 +968,7 @@ Response (`DeleteLaunchTemplateResult`):
 |---|---|---|---|
 | `LaunchTemplate` | [LaunchTemplate](shapes-11.md#launchtemplate) |  | Information about the launch template. |
 
-Example from the model (`smithy.api#examples` of `DeleteLaunchTemplate`, lines 34857-34873 of the model file, verbatim): To delete a launch template
+Example from the model (`smithy.api#examples` of `DeleteLaunchTemplate`, lines 35022-35038 of the model file, verbatim): To delete a launch template
 
 ```json
           {
@@ -1014,7 +1014,7 @@ Response (`DeleteLaunchTemplateVersionsResult`):
 | `SuccessfullyDeletedLaunchTemplateVersions` | list<[DeleteLaunchTemplateVersionsResponseSuccessItem](shapes-2.md#deletelaunchtemplateversionsresponsesuccessitem)> |  | Information about the launch template versions that were successfully deleted. |
 | `UnsuccessfullyDeletedLaunchTemplateVersions` | list<[DeleteLaunchTemplateVersionsResponseErrorItem](shapes-9.md#deletelaunchtemplateversionsresponseerroritem)> |  | Information about the launch template versions that could not be deleted. |
 
-Example from the model (`smithy.api#examples` of `DeleteLaunchTemplateVersions`, lines 34930-34949 of the model file, verbatim): To delete a launch template version
+Example from the model (`smithy.api#examples` of `DeleteLaunchTemplateVersions`, lines 35095-35114 of the model file, verbatim): To delete a launch template version
 
 ```json
           {
@@ -1230,7 +1230,7 @@ Response (`DeleteNatGatewayResult`):
 |---|---|---|---|
 | `NatGatewayId` | string |  | The ID of the NAT gateway. |
 
-Example from the model (`smithy.api#examples` of `DeleteNatGateway`, lines 35525-35534 of the model file, verbatim): To delete a NAT gateway
+Example from the model (`smithy.api#examples` of `DeleteNatGateway`, lines 35690-35699 of the model file, verbatim): To delete a NAT gateway
 
 ```json
           {
@@ -1262,7 +1262,7 @@ Request (`DeleteNetworkAclRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DeleteNetworkAcl`, lines 35588-35594 of the model file, verbatim): To delete a network ACL
+Example from the model (`smithy.api#examples` of `DeleteNetworkAcl`, lines 35753-35759 of the model file, verbatim): To delete a network ACL
 
 ```json
           {
@@ -1293,7 +1293,7 @@ Request (`DeleteNetworkAclEntryRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DeleteNetworkAclEntry`, lines 35609-35617 of the model file, verbatim): To delete a network ACL entry
+Example from the model (`smithy.api#examples` of `DeleteNetworkAclEntry`, lines 35774-35782 of the model file, verbatim): To delete a network ACL entry
 
 ```json
           {
@@ -1408,7 +1408,7 @@ Request (`DeleteNetworkInterfaceRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DeleteNetworkInterface`, lines 35904-35910 of the model file, verbatim): To delete a network interface
+Example from the model (`smithy.api#examples` of `DeleteNetworkInterface`, lines 36069-36075 of the model file, verbatim): To delete a network interface
 
 ```json
           {
@@ -1466,11 +1466,11 @@ Response (`DeleteNetworkingFlexCostAllocationPoliciesResult`):
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

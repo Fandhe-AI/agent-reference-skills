@@ -80,6 +80,38 @@ const result = await generateText({
 });
 ```
 
+Type safety: by default, TypeScript infers the type of `providerOptions` from the model you pass to `generateText`, `streamText`, or `ToolLoopAgent`, with autocomplete and type checking for known options of supported providers.
+
+```ts
+import { anthropic } from '@ai-sdk/anthropic';
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: anthropic('claude-opus-5-5'),
+  prompt: 'Why is the sky blue?',
+  providerOptions: {
+    anthropic: {
+      speed: 'fast',
+    },
+  },
+});
+```
+
+The AI SDK accepts custom option names, so a misspelled key can pass type checking. To catch typos or validate options defined outside the model call, use `satisfies` with the provider's exported type.
+
+```ts
+import type { OpenAILanguageModelResponsesOptions } from '@ai-sdk/openai';
+import type { AnthropicLanguageModelOptions } from '@ai-sdk/anthropic';
+
+const openaiOptions = {
+  store: false,
+} satisfies OpenAILanguageModelResponsesOptions;
+
+const anthropicOptions = {
+  speed: 'fast',
+} satisfies AnthropicLanguageModelOptions;
+```
+
 ## Options / Props
 
 OpenAI (`providerOptions.openai`):
@@ -105,7 +137,9 @@ Anthropic (`providerOptions.anthropic`):
 - Supported effort levels vary by model; an unsupported effort results in an error.
 - Thinking is supported on `claude-opus-4-20250514`, `claude-sonnet-4-20250514`, and `claude-sonnet-4-5-20250929`.
 - With the AI Gateway, use the underlying provider name (e.g. `openai`, `anthropic`) as the key, not `gateway`; gateway-specific options (routing, fallbacks) go under `gateway` in the same call.
-- Each provider exports an options type (`OpenAILanguageModelResponsesOptions`, `AnthropicLanguageModelOptions`) for use with `satisfies`.
+- Each provider exports an options type (`OpenAILanguageModelResponsesOptions`, `AnthropicLanguageModelOptions`) for use with `satisfies`; since `providerOptions` is now inferred from the model, the exported type is needed mainly to catch misspelled keys.
+- For `claude-opus-5-5`, the editor suggests `'fast'` and `'standard'` for `speed` and flags `speed: 'slow'` as a type error; for `claude-sonnet-4-6` it no longer suggests `speed` because that model does not support it.
+- Source: https://ai-sdk.dev/docs/foundations/provider-options (ai@7.1.19, retrieved 2026-12-24)
 - Message-level and message-part-level application is described in Prompts.
 
 ## Related

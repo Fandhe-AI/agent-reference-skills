@@ -105,7 +105,7 @@ curl -X POST   -H "Authorization: Bearer $(gcloud auth print-access-token)"   -H
 | Placeholder / flag | Description |
 |---|---|
 | `CLUSTER_ID` | Must begin with a lowercase letter; lowercase letters, numbers and hyphens. |
-| `POSTGRES_VERSION` | `POSTGRES_14` … `POSTGRES_18` (gcloud enum; the source prose lists `14`–`18`, and PostgreSQL 18 is the default). |
+| `POSTGRES_VERSION` | `POSTGRES_14` … `POSTGRES_18` (GA gcloud enum; PostgreSQL 18 is the default). `POSTGRES_19` (Preview) works only with `gcloud beta alloydb clusters create`. |
 | `PASSWORD` | Password for the default `postgres` user. |
 | `NETWORK` (optional) | VPC network configured for private services access; `default` network if `--network` is omitted. For Shared VPC use the full path, for example `projects/cymbal-project/global/networks/shared-vpc-network`. |
 | `--enable-private-service-connect` | Use Private Service Connect as the connectivity method. |
@@ -113,15 +113,15 @@ curl -X POST   -H "Authorization: Bearer $(gcloud auth print-access-token)"   -H
 | `RANGE` | Name of an allocated IP range for private services access. |
 | `KEY_ID`, `KEYRING_ID`, `LOCATION_ID`, `PROJECT_ID` | CMEK key, key ring, key ring region (must equal the cluster region) and key ring project. |
 | `CPU_COUNT` | Specify either `cpu_count` or `machine_type`. Only `cpu_count` creates an N2 instance: 2 = 2 vCPUs 16 GB, 4 = 32 GB, 8 = 64 GB, 16 = 128 GB, 32 = 256 GB, 64 = 512 GB, 96 = 768 GB, 128 = 864 GB. If both are given they must match. |
-| `MACHINE_TYPE` | For example `n2-highmem-4`, `c4-highmem-4-lssd`, `c4a-highmem-4-lssd`. |
+| `MACHINE_TYPE` | For example `n2-highmem-4`, `c4-highmem-4-lssd`, `c4a-highmem-4-lssd`, `z4d-highmem-16-standardlssd`. |
 | `ALLOWED_PROJECT_LIST` (optional) | Comma-separated project IDs or project numbers allowed to access the instance (Private Service Connect). Only instances in PSC-enabled clusters can set `--allowed-psc-projects`. |
-| `DATABASE_VERSION` (REST) | Enum string, for example `POSTGRES_17`. |
+| `DATABASE_VERSION` (REST) | Enum string, for example `POSTGRES_17`. PostgreSQL 19 (Preview) needs the `v1beta` API, not `v1`. |
 
-Console machine series and vCPUs: C4A 1, 2, 4, 8, 16, 32, 48, 64, 72; N2 (default) 2, 4, 8, 16, 32, 64, 96, 128; C4 4, 8, 16, 24, 32, 48, 96, 144, 192, 288; Z3 8, 14, 16, 22, 32, 44, 88. Console presets: Production (single zone) 4 vCPU / 32 GB; Production (multi-zone) 8 vCPU / 64 GB.
+Console machine series and vCPUs: C4A 1, 2, 4, 8, 16, 32, 48, 64, 72; N2 (default) 2, 4, 8, 16, 32, 64, 96, 128; C4 4, 8, 16, 24, 32, 48, 96, 144, 192, 288; Z3 8, 14, 16, 22, 32, 44, 88; Z4D 16. Console presets: Production (single zone) 4 vCPU / 32 GB; Production (multi-zone) 8 vCPU / 64 GB.
 
 ## Notes
 
-- Source inconsistency: the prose lists `14`–`18`, but gcloud 593.0.0 accepts only `POSTGRES_14`–`POSTGRES_18` (`gcloud alloydb clusters create --help`).
+- Source inconsistency: the source prose lists the version values as `14`–`19`, but `--database-version` takes the enum form (`POSTGRES_14`–`POSTGRES_18` on the GA track, gcloud 593.0.0 `gcloud alloydb clusters create --help`). For `19` (Preview), use `gcloud beta alloydb clusters create` because the GA `gcloud alloydb` command doesn't accept `POSTGRES_19`, and it isn't available in the console or Terraform during Preview (see `db-version-policies.md`).
 - The console option "Create an IAM database user" (selected by default) enables the `alloydb.iam_authentication` flag on the primary and creates an IAM database user.
 - C4A (Axion, Arm) is offered at 1, 2, 4, 8, 16, 32, 48, 64 and 72 vCPUs with up to 576 GB DDR5, in `asia-east1`, `asia-southeast1`, `europe-west1`, `europe-west2`, `europe-west3`, `europe-west4`, `us-central1`, `us-east1`, `us-east4`. To move an N2 instance to C4A, modify its `machine_type`; do not delete the N2 instance and create a C4A instance in the same cluster.
 - 1 vCPU (C4A, 8 GB, no ultra-fast cache) is for development and testing only. HA can be configured but no uptime SLA is offered. Use 2+ vCPUs for production.
@@ -134,6 +134,7 @@ Console machine series and vCPUs: C4A 1, 2, 4, 8, 16, 32, 48, 64, 72; N2 (defaul
 - The source also shows Console steps, Terraform (with a Cloud Shell workflow and a warning to keep Terraform state consistent) and REST instance creation.
 - Managed PostgreSQL on Google Cloud; distinct from Supabase Postgres (`supabase`), Cloudflare D1 / Hyperdrive (`cloudflare-storage`), and the Node.js client `mssql` / ORM `drizzle` skills.
 - Source: https://docs.cloud.google.com/alloydb/docs/cluster-create (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/alloydb/docs/cluster-create (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the PostgreSQL 19 and Z4D statements)
 
 ## Related
 

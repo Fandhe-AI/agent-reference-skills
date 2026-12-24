@@ -65,7 +65,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - Updates the parameters of an asset.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Asset` (v1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#asset), [`Asset` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#asset-v1alpha1); Response: [`Asset` (v1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#asset), [`Asset` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#asset-v1alpha1)
-- Request body fields that not every version has (Discovery documents): `awsApiGatewayRestApiDetails`, `awsAppSyncGraphqlApiDetails`, `awsApplicationLoadBalancerDetails`, `awsAthenaWorkGroupDetails`, `awsAutoscalingGroupDetails`, `awsBatchComputeEnvironmentDetails`, `awsCloudFrontDistributionDetails`, `awsDynamodbTableDetails`, `awsEbsVolumeDetails`, `awsEcrRepositoryDetails`, `awsEcsClusterDetails`, `awsEfsFileSystemDetails` and 20 more (v1alpha1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `structuredAttributes` (v1alpha1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `awsApiGatewayRestApiDetails`, `awsAppSyncGraphqlApiDetails`, `awsApplicationLoadBalancerDetails`, `awsAthenaWorkGroupDetails`, `awsAutoscalingGroupDetails`, `awsBatchComputeEnvironmentDetails`, `awsCloudFrontDistributionDetails`, `awsDynamodbTableDetails`, `awsEbsVolumeDetails`, `awsEcrRepositoryDetails`, `awsEcsClusterDetails`, `awsEfsFileSystemDetails` and 19 more (v1alpha1 only; defined as `Output only` in the v1alpha1 schema, so do not send them in a request body).
 
 ### `migrationcenter.projects.locations.assets.reportAssetFrames`
 
@@ -122,7 +122,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - Creates a new discovery client.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`DiscoveryClient` (v1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#discoveryclient), [`DiscoveryClient` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#discoveryclient-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `recommendedVersions` (v1alpha1 only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `recommendedVersions` (v1alpha1 only; defined as `Output only` in the v1alpha1 schema, so do not send it in a request body).
 
 ### `migrationcenter.projects.locations.discoveryClients.delete`
 
@@ -155,7 +155,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - Updates a discovery client.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`DiscoveryClient` (v1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#discoveryclient), [`DiscoveryClient` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#discoveryclient-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `recommendedVersions` (v1alpha1 only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `recommendedVersions` (v1alpha1 only; defined as `Output only` in the v1alpha1 schema, so do not send it in a request body).
 
 ### `migrationcenter.projects.locations.discoveryClients.sendHeartbeat`
 

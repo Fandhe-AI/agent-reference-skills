@@ -58,7 +58,7 @@
 | `StartReplication` | Starts replication for a stopped Source Server. | [operations-1.md](operations-1.md#startreplication) |
 | `StartSourceNetworkRecovery` | Deploy VPC for the specified Source Network and modify launch templates to use this network. | [operations-1.md](operations-1.md#startsourcenetworkrecovery) |
 | `StartSourceNetworkReplication` | Starts replication for a Source Network. | [operations-1.md](operations-1.md#startsourcenetworkreplication) |
-| `StopFailback` | Stops the failback process for a specified Recovery Instance. | [operations-1.md](operations-1.md#stopfailback) |
+| `StopFailback` | Stops the failback process for a specified Recovery Instance. | [operations-2.md](operations-2.md#stopfailback) |
 | `StopReplication` | Stops replication for a Source Server. | [operations-2.md](operations-2.md#stopreplication) |
 | `StopSourceNetworkReplication` | Stops replication for a Source Network. | [operations-2.md](operations-2.md#stopsourcenetworkreplication) |
 | `TagResource` | Adds or overwrites only the specified tags for the specified Elastic Disaster Recovery resource or resources. | [operations-2.md](operations-2.md#tagresource) |

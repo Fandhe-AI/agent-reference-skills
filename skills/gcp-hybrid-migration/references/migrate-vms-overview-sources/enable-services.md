@@ -55,8 +55,8 @@ You should then be able to open the Migrate to Virtual Machines page in the Goog
 
 | Role | Title | Description |
 |---|---|---|
-| `roles/vmmigration.admin` | VM Migration Administrator | Allows users to create new Migrate to Virtual Machines sources and perform all other migration operations. |
-| `roles/vmmigration.viewer` | VM Migration Viewer | Allows users to retrieve information about Migrate to Virtual Machines in the Google Cloud console. Intended for users who are performing migrations, but not setting up the system or adding new migration sources. |
+| `roles/vmmigration.admin` | VM Migration Administrator | Allows users to create new Migrate to Virtual Machines sources and perform all other migration operations. Doesn't include `iam.serviceAccounts.actAs`; attaching a service account to a migrated VM or imported machine image also requires `roles/iam.serviceAccountUser` on the target service account. |
+| `roles/vmmigration.viewer` | VM Migration Viewer | Allows users to retrieve information about Migrate to Virtual Machines in the Google Cloud console. Intended for users who monitor migrations but don't perform them. |
 
 ### Project types
 
@@ -68,11 +68,12 @@ You should then be able to open the Migrate to Virtual Machines page in the Goog
 ## Notes
 
 - Applies to Migrate to Virtual Machines documentation version 5.0.
-- To let a user view a migration but not perform one, assign `roles/vmmigration.viewer`. `roles/vmmigration.admin` allows creating sources and performing all other migration operations.
+- To let a user view a migration without performing one, grant `roles/vmmigration.viewer`. `roles/vmmigration.admin` allows creating sources and performing all other migration operations.
+- If you attach a service account to a migrated Compute Engine instance or an imported machine image, both the calling principal and the Migrate to Virtual Machines service agent also require `roles/iam.serviceAccountUser` on the target service account (see [target-service-account-shared-vpc.md](./target-service-account-shared-vpc.md)).
 - Source: the page also shows Console steps for selecting or creating the host project (omitted here; note the project name and ID).
 - Next step in the source: install the Migrate Connector (https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/migrate-connector).
 - Distance: `gcp-foundation` holds IAM in general and Service Usage; this page covers only what Migrate to Virtual Machines needs.
-- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/get-started/enable-services (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/get-started/enable-services (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

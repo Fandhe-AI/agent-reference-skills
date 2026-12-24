@@ -49,7 +49,7 @@ _TABLE_SUFFIX BETWEEN '20160801' AND '20170630'
 
 | Topic | Detail |
 |-------|--------|
-| Time series | TimesFM (Preview, used through the `AI.FORECAST` function), `ARIMA_PLUS` and `ARIMA_PLUS_XREG` for forecasting and anomaly detection |
+| Time series | TimesFM (used through the `AI.FORECAST` function; `TimesFM 2.5` is generally available, `TimesFM 3.0` is Preview, see Notes), `ARIMA_PLUS` and `ARIMA_PLUS_XREG` for forecasting and anomaly detection |
 | Edition limitation | BigQuery ML isn't available in the Standard edition. Some features may be unavailable with reservations of certain editions. |
 | Regions | Same regions as BigQuery (see BigQuery ML locations) |
 | Datasets | A model can use data from multiple BigQuery datasets for training and prediction |
@@ -60,6 +60,8 @@ _TABLE_SUFFIX BETWEEN '20160801' AND '20170630'
 
 - Source: https://docs.cloud.google.com/bigquery/docs/bqml-introduction (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
 - The source page has no code block. Snippet taken from https://docs.cloud.google.com/bigquery/docs/create-machine-learning-model. The query reads a public sample dataset and is billed by bytes processed.
+- Source inconsistency: this page's source still labels the built-in TimesFM model "(Preview)", while the TimesFM model page lists the launch stage of `TimesFM 2.5` (default) as general availability and of `TimesFM 3.0` as Preview.
+- Source: https://docs.cloud.google.com/bigquery/docs/timesfm-model (retrieved 2026-12-24; launch stages only)
 - Dry run: you can dry run `CREATE MODEL` for internally trained models to estimate data processed; you can't for externally trained models.
 - BigQuery ML models can be registered to the Agent Platform Model Registry; remote models call Agent Platform models from BigQuery. The Gemini Developer API and the `google-genai` SDK are in `google-gemini-api`.
 - Pricing amounts are not copied; see https://cloud.google.com/bigquery/pricing#bqml.

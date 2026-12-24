@@ -58,7 +58,7 @@ gh extension remove EXTENSION-NAME
 gh extension install github/gh-actions-lock
 ```
 
-ワークフロー依存関係 lockfile は public preview（仕様変更の可能性あり）。GitHub CLI が事前に必要。
+ワークフロー依存関係 lockfile は 2026-10-28 に一般提供（GA）。GitHub CLI が事前に必要。reusable workflow の呼び出し（`jobs.<job_id>.uses`）は固定されないため、完全な commit SHA で参照する。
 
 ## gh-actions-lock 拡張機能のアップグレード
 
@@ -68,7 +68,7 @@ gh extension upgrade gh-actions-lock
 
 ## ワークフロー lockfile の生成（全ワークフロー）
 
-> **警告**: `uses` 参照が解決済みの具体バージョンへ書き換えられ（例: `@v3` が `@v3.1.0`）、自リポジトリ内の `uses: ./…` も書き換わる。lockfile 以外の差分も含むため、コミット前に全差分をレビューする。lockfile は手動編集しない。
+> **警告**: `uses` 参照が解決済みの具体バージョンへ書き換えられる（例: `@v3` が `@v3.1.0`）。lockfile 以外の差分も含むため、コミット前に全差分をレビューする。lockfile は手動編集しない。自リポジトリ内の `uses: ./…` は、`--migrate-local-actions` を渡した場合に限り、ワークフロー内だけが `uses: $/…` に書き換わる（`action.yml` 内の `./` は手で直す）。
 
 ```sh
 gh actions-lock
@@ -94,13 +94,15 @@ gh actions-lock --help
 gh actions-lock --relock
 ```
 
-tag の指す先が上流で変わり正当な移動と確認できた場合のみ実行する。固定済みコミットが到達不能な場合に新しいコミットを受け入れるには、次の `--accept-moved` を併用する。
+上流の履歴を確認し、正当な移動と判断した場合のみ実行する。ブランチや部分バージョン（`main`, `v3`）は移動しても `ref-moved` 警告で固定 commit のまま、完全なバージョンタグ（`v3.1.0`）の移動はエラーになる。
+
+## 書き換えられた履歴の受け入れ
 
 ```sh
-gh actions-lock --relock --accept-moved
+gh actions-lock --accept-moved
 ```
 
-> **警告**: 上流の force-push や削除で元コミットが消えた場合に新コミットを受け入れる操作。上流リポジトリの履歴を確認してから実行する。
+> **警告**: force-push 等で固定済み commit が参照の履歴から消えた場合（`--relock` では直らない）に、新しい commit を受け入れる操作。上流リポジトリの履歴を確認してから手動で実行し、自動化では使わない。
 
 ## artifact attestation の検証（バイナリ）
 

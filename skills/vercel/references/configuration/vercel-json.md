@@ -23,6 +23,7 @@ Static JSON configuration file for overriding Vercel project defaults. Place in 
 | `bunVersion` | `"1.4.x" \| "1.x"` | — | Use Bun runtime (Beta, all plans) instead of Node.js for Vercel Functions and Routing Middleware not using the Edge runtime. Vercel manages Bun minor versions; `1.4.x` and `1.x` are the only valid values |
 | `cleanUrls` | `boolean` | `false` | Remove `.html` extensions and redirect extension-based paths with 308 |
 | `crons` | `Cron[]` | — | Schedule cron jobs for the production deployment |
+| `schedules` | `Object` | — | Named schedules (public beta); see [schedules](#schedules-public-beta) below |
 | `devCommand` | `string \| null` | — | Override the Development Command |
 | `fluid` | `boolean` | — | Enable Fluid compute per-deployment (enabled by default for new projects since April 2025) |
 | `framework` | `string \| null` | — | Override the Framework Preset slug (use `null` for "Other") |
@@ -150,12 +151,47 @@ Static JSON configuration file for overriding Vercel project defaults. Place in 
 | `caseSensitive` | `boolean` | No | Default `false` |
 | `preserveQueryParams` | `boolean` | No | Default `false` |
 
+### schedules (public beta)
+
+Each key of the `schedules` object is a schedule name (1 to 256 characters; renaming a key deletes the old schedule and creates a new one). Set exactly one target: `function`, `path`, `topic`, or `entrypoint`.
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `schedule` | `string` | — | Five-field cron expression evaluated in `timezone`; required unless declared in code |
+| `timezone` | `string` | `UTC` | IANA timezone |
+| `jitter` | `integer` | 1 min (Pro, Enterprise), 15 min (Hobby) | Jitter window in minutes, 1 to 15; Hobby always uses 15 |
+| `function` | `string` | — | Function identifier (path under `.vercel/output/functions` without `.func`) of a private function whose only trigger is `schedule/v1beta` |
+| `path` | `string` | — | Path on the deployment to request; starts with `/`, up to 512 characters |
+| `requestMethod` | `"GET" \| "POST"` | `POST` | HTTP method for `path`; only valid with `path` |
+| `topic` | `string` | — | Vercel Queues topic to publish to |
+| `perimeter` | `string` | — | Egress Firewall perimeter ID; only valid with `entrypoint` per the configuration page (private beta; the release notes below also mention `image`) |
+
+`service`, `root`, `entrypoint`, `runtime`, `run`, `bindings`, and `publishContainerImages` are also accepted; see the Schedules configuration page. To keep an existing Cron Job route handler, use `path` with `"requestMethod": "GET"` and remove the matching `crons` entry in the same change (keeping both runs the route twice). New production schedules start active even if you disabled Cron Jobs, so omit jobs you want to keep paused. If `CRON_SECRET` is set, path schedules send it as a `Bearer` token, so keep the check while the route is public.
+
+```json title="vercel.json"
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "daily-report": {
+      "schedule": "0 9 * * *",
+      "path": "/api/daily-report",
+      "requestMethod": "GET"
+    },
+    "cleanup": {
+      "schedule": "0 * * * *",
+      "path": "/api/cleanup",
+      "requestMethod": "GET"
+    }
+  }
+}
+```
+
 ## Notes
 
 - `proxy`: TypeScript/JavaScript entrypoints run on Node.js, or Bun when `bunVersion` is set; Python entrypoints run on the Python runtime; the middleware must use the same runtime as the app. In TS/JS the matcher can instead be exported as `config.matcher` from the entrypoint. Set per-function options with `functions` keyed by the entrypoint path (e.g. `"proxy.ts": { "maxDuration": 10 }`)
 - `routes` `request.path` transform: only `op: "set"` with a single string `args` (must start with `/`, no `//host`, no query string, no whitespace or control characters); it overrides the path the runtime sees (`req.url`), does not change route selection, and is last-write-wins across matching routes. Inside a service's own `routes` it changes the path the service observes
 - Deprecated `routes` properties: `handle` (use `rewrites`), `important` (use `redirects` / `headers`), `override` (use `rewrites`)
-- `crons`: Cron Jobs are described as a legacy feature to be migrated to Schedules (timezones, private function and queue targets, runtime creation)
+- `crons`: Cron Jobs are described as a legacy feature to be migrated to Schedules (timezones, private function and queue targets, runtime creation). Schedules are in public beta (changelog 2026-11-05); existing jobs migrate automatically after June 30, 2027, once Schedules is generally available, with no action required; the `crons` key and `vercel crons` keep working (changelog 2026-12-17)
 - `bunVersion`: if `package.json` sets `engines.node` and no Bun version, `engines.node` takes precedence; the build warns and functions run on Node.js. Remove `engines.node` to run on Bun
 - `public`: the validator no longer accepts it; remove the key
 - Legacy properties still supported but deprecated: `name`, `version`, `alias`, `scope`, `env`, `build.env`, `builds`
@@ -166,18 +202,24 @@ Static JSON configuration file for overriding Vercel project defaults. Place in 
 - `cleanUrls` does not work with Next.js under `vercel dev` (works in deployed env)
 - `has` in `redirects` / `rewrites` does not work locally with `vercel dev`
 - Bulk redirects do not support wildcard or header matching
-- Source: https://vercel.com/docs/project-configuration/vercel-json (fetched 2026-11-14)
+- Source: https://vercel.com/docs/project-configuration/vercel-json (fetched 2026-11-14; `crons` section re-checked 2026-12-24)
+- Source: https://vercel.com/docs/schedules/configuration (fetched 2026-12-24)
+- Source: https://vercel.com/docs/schedules/migrate-from-cron-jobs (fetched 2026-12-24)
+- Source: https://vercel.com/changelog/vercel-schedules-is-now-in-public-beta (fetched 2026-12-24)
+- Source: https://vercel.com/changelog/vercel-cron-jobs-will-migrate-to-schedules (fetched 2026-12-24)
 - `routes` is case-insensitive for `src`; prefer `rewrites`/`redirects`/`headers` for new code
 
-### Release notes: vercel.json changes in Vercel CLI 65.16.0 to 68.9.0
+### Release notes: vercel.json changes in Vercel CLI 65.16.0 to 69.8.0
 
 These fields appear only in the CLI release notes, not on the vercel.json docs page above (not re-verified against the schema).
 
-- `functions` (including service functions): `triggers` is accepted as the stable name of `experimentalTriggers` with the same fields. `vercel build`, `vercel dev` and `vercel deploy` send and read it as `experimentalTriggers`; a function that sets both is rejected (vercel@68.9.0)
+- `functions` (including service functions): `triggers` is accepted as the stable name of `experimentalTriggers` with the same fields. A function that sets both is rejected (vercel@68.9.0). In 68.9.0 `vercel build`, `vercel dev` and `vercel deploy` sent and read it as `experimentalTriggers`; since vercel@69.0.0 `vercel build` writes `triggers` to `.vc-config.json`
 - `services.<name>`: accepts `proxy` with the same shape as the top-level `proxy` (vercel@68.0.0); `image` (and `daemons.<name>.image`) runs a prebuilt Vercel Container Registry image instead of building one, an image without a tag or digest runs `:latest`, and an image service or daemon needs no root or entrypoint and cannot set build settings or `functions` (vercel@67.0.0)
 - `publishContainerImages` (top-level, `services.<name>`, `schedules.<name>`, `builds[].config`): pushes Dockerfile images to Vercel Container Registry when OCI layout output is enabled (vercel@68.3.0); it also covers the container images of Next.js `route.go` handlers (vercel@68.7.0)
 - `schedules.<name>`: prebuilt Vercel Container Registry images are supported on command schedules (vercel@68.7.0). `command` was renamed `run` in vercel@65.16.0 (same argument array and rules; requires a Dockerfile or Containerfile entrypoint and a root), and `command` is no longer accepted
-- Source: https://vercel.com/docs/cli/release-notes (vercel@65.16.0 to 68.9.0, fetched 2026-12-10)
+- `functions` `triggers` / `experimentalTriggers`: top-level `subscribers` and bare `queue/v1` markers are accepted (vercel@69.1.0); function-target `subscribers` compile into `queue/v1` triggers in `.vc-config.json` using the subscriber key as the consumer group, and untargeted bare queue trigger markers warn (vercel@69.5.0)
+- `daemons.<name>.perimeter` (vercel@69.1.0) and `perimeter` on schedules with an `entrypoint` or `image` (vercel@69.5.0) are accepted
+- Source: https://vercel.com/docs/cli/release-notes (vercel@65.16.0 to 69.8.0, fetched 2026-12-24)
 
 ## Related
 

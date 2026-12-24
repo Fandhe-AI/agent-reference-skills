@@ -40,12 +40,15 @@ gcloud logging write my-test-log "A simple entry."
 
 ## Notes
 
+- As of 2026-12-24 the source URL redirects to "Choose an instrumentation approach". This page keeps the content retrieved on 2026-11-18; for the current recommendations per platform, see [choose-approach.md](../opentelemetry-telemetry-api/choose-approach.md).
+- The Ops Agent row describes Fluent Bit as the logging component. Since Ops Agent 2.72.0 the Metrics Agent service handles all supported logging pipelines; see [ops-agent.md](../ops-agent-install-configure/ops-agent.md).
 - Two ways to write structured logs: set specific fields in the `LogEntry` envelope (schema determined by Cloud Logging), or set `jsonPayload` (schema determined by you).
 - The container runtime itself is in `docker`; the Ops Agent is covered in the Ops Agent pages of this skill.
 - Source: https://docs.cloud.google.com/logging/docs/agent-or-library (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
+- [choose-approach.md](../opentelemetry-telemetry-api/choose-approach.md)
 - [structured-logging.md](./structured-logging.md)
 - [setup.md](./setup.md)
 - [overview.md](./overview.md)
