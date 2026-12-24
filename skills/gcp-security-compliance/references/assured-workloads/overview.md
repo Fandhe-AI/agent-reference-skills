@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/assured-workloads/docs/overview
 
 # Overview of Assured Workloads
 
-Assured Workloads lets private and public sector organizations configure a sovereign data and access boundary (residency, access and personnel controls) for sensitive workloads. Predefined control packages are applied to folders; the controls are enforced with organization policy constraints and other features, while the workload keeps the scale, cost and service availability of commercial cloud infrastructure.
+Assured Workloads lets private and public sector organizations configure a sovereign data and access boundary (residency, access and personnel controls) for sensitive workloads. Predefined data boundaries (called control packages in earlier versions of the docs) are applied to folders or projects; the controls are enforced with organization policy constraints and other features, while the workload keeps the scale, cost and service availability of commercial cloud infrastructure.
 
 ## Signature / Usage
 
@@ -18,6 +18,13 @@ gcloud assured workloads violations list --location=LOCATION --organization=ORGA
 
 ## Options / Props
 
+### Two experiences
+
+| Experience | Description |
+|---|---|
+| Assured Workloads folders | Generally available since September 2020. Folder-level compliance boundaries, with features for monitoring and migrating workloads; uses the Assured Workloads API. |
+| Assured Workloads frameworks | Newer experience. Deploys compliance boundaries in detective or preventive mode to new or existing folders and projects, with built-in and custom frameworks that consist of cloud controls. Data boundaries are available as built-in frameworks with equivalent data residency, access and personnel controls. See [frameworks-overview.md](./frameworks-overview.md). |
+
 ### Capabilities
 
 | Capability | Description |
@@ -25,7 +32,7 @@ gcloud assured workloads violations list --location=LOCATION --organization=ORGA
 | Regional data boundaries and regulatory data boundaries | Compliance enforcement through control packages. |
 | Personnel data access controls | Control which Google personnel can access data when fulfilling support tasks. |
 | Encryption key management controls | Depends on the control package. |
-| Compliance updates | Workload updates let you evaluate and apply newer control package configurations to a deployed folder. |
+| Compliance updates | Workload updates let you evaluate and apply newer data boundary configurations to a deployed Assured Workloads folder; a deployed framework can be updated in place to the latest release. |
 | Monitoring for violations | Organization policy and resource violations. |
 
 ### Control package families
@@ -33,7 +40,7 @@ gcloud assured workloads violations list --location=LOCATION --organization=ORGA
 | Family | Description |
 |---|---|
 | Regional data boundaries | Data residency by restricting the geographic location where resources can be stored; some also give independent control over Google's access to your data (for example approving only specific provider behaviors). Example: with the EU Data Boundary package, resource usage is restricted to EU-only regions. |
-| Regulatory data boundaries | Controls for a specific regulatory or compliance requirement: Canada Controlled Goods Program (CGP), Criminal Justice Information Systems (CJIS), FedRAMP Moderate and FedRAMP High, Healthcare and Life Sciences Controls (with or without US Support) for HIPAA and HITRUST, Impact Level 2 / 4 / 5 (IL2, IL4, IL5), ITAR, IRS Publication 1075. |
+| Regulatory data boundaries | Controls for a specific regulatory or compliance requirement: Canada Controlled Goods Program (CGP), Criminal Justice Information Systems (CJIS), FedRAMP Moderate and FedRAMP High, Healthcare and Life Sciences Controls (with or without US Support) for HIPAA and HITRUST, Impact Level 2 / 4 / 5 (IL2, IL4, IL5), ITAR, IRS Publication 1075; for Assured Workloads frameworks only: India Data Boundary for Ministry of Electronics and Information Technology (MeitY), North Atlantic Treaty Organization (NATO). |
 | Sovereign Controls by Partners | Control packages operated and managed by partners: a local trusted partner manages encryption keys, access justification and audits. |
 
 ### Personnel access and key management
@@ -95,13 +102,13 @@ gcloud assured workloads violations list --location=LOCATION --organization=ORGA
 
 ## Notes
 
-- Control package renaming (June 2025): Control package names in the console and APIs changed as of June 2025; the new names are reflected in the `ComplianceRegime` enums used to create a workload through the API. Only the names changed, not the functionality. The source lists "some" packages:
+- Control package renaming (June 2025): Control package names in the console and APIs changed as of June 2025; the new names are reflected in the `ComplianceRegime` enums used to create a workload through the API. Only the names changed, not the functionality. The source listed "some" packages; the renaming table was on the source page on 2026-11-18 and is no longer there on 2026-12-24.
 - Use Assured Workloads when you must meet specific regulatory, regional or sovereignty requirements: strict regulations on data storage, key management and access (financial services, healthcare, government), data that must stay in certain regions or countries, or control over Google Cloud personnel access.
 - Support for Google Cloud products varies by control package; see the supported products page of the official docs.
-- Source inconsistency: the page text calls the table "new and previous" names, but the column headers read "Upcoming name" and "Current name". The "Data Boundary" names in the first column are the names used on the control packages page; the second column holds the earlier names.
+- Source inconsistency (2026-11-18 version): the page text called the table "new and previous" names, but the column headers read "Upcoming name" and "Current name". The "Data Boundary" names in the first column are the names used on the control packages page; the second column holds the earlier names.
 - Snippet taken from https://docs.cloud.google.com/assured-workloads/docs/monitor-folder
 - Pricing is not copied; see the Assured Workloads pricing page. The source also points to a free trial program and to Audit Manager for auditing your environment (see the audit-manager category of this skill).
-- Source: https://docs.cloud.google.com/assured-workloads/docs/overview (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/assured-workloads/docs/overview (retrieved 2026-12-24, renaming table 2026-11-18; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

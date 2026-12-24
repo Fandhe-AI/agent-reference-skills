@@ -30,6 +30,7 @@ gcloud access-approval settings update --folder=FOLDER_NUMBER \
 | Agent Registry | GA | None |
 | Agent Runtime on Gemini Enterprise Agent Platform | GA | None |
 | Agent Search | GA | None |
+| AI Protection | GA | Access Approval supports AI Protection in the Security Command Center Enterprise tier. |
 | AlloyDB for PostgreSQL | GA | None |
 | Apigee | GA | Not supported: Apigee portal; features in the Preview launch stage. Apigee Hybrid customers must upgrade to the latest version for full Access Approval support. |
 | API keys | GA | None |
@@ -81,12 +82,15 @@ gcloud access-approval settings update --folder=FOLDER_NUMBER \
 | Cloud VPN | GA | None |
 | Cloud Vision API | Preview | None |
 | Cloud Workstations | GA | None |
+| Cluster Director | GA | None |
 | Compliance Manager | GA | None |
 | Compute Engine | GA | None |
 | Connect Agent | GA | None |
+| Connectivity Tests | GA | None |
+| Context-Aware Access | GA | None |
 | Customer Experience Agent Studio | GA | None |
 | Customer Experience Insights | GA | None |
-| Database Center | GA | None |
+| Database Center | GA | Includes the customized dashboard views saved in Database Center and the queries saved in the database Studio query editors in the Google Cloud console. |
 | Database Insights API | GA | None |
 | Database Migration Service | GA | None |
 | Dataflow | GA | None |
@@ -96,6 +100,7 @@ gcloud access-approval settings update --folder=FOLDER_NUMBER \
 | Datastream | GA | None |
 | Developer Connect | GA | None |
 | Database Migration Service | GA | None |
+| Dialogflow CX | GA | None |
 | Google Distributed Cloud | GA | None |
 | DNS Armor | GA | None |
 | Document AI | GA | None |
@@ -110,7 +115,7 @@ gcloud access-approval settings update --folder=FOLDER_NUMBER \
 | Gemini Data Analytics | GA | None |
 | Gemini Enterprise | GA | None |
 | Gemini Enterprise Agent Platform | GA | Currently supported: Online prediction; Batch prediction; Agent Platform Model Registry; AI Platform Training; Gemini Enterprise Agent Platform Pipelines; Agent Platform Model Monitoring; Vector Search; Gemini Enterprise Agent Platform model tuning. See the limitations of Access Transparency in Agent Platform. |
-| Gemini Enterprise for Customer Experience | GA | None |
+| Gemini for customer experience | GA | None |
 | GKE Connect | GA | None |
 | GKE Hub | GA | None |
 | GKE Hub API | GA | None |
@@ -157,11 +162,13 @@ gcloud access-approval settings update --folder=FOLDER_NUMBER \
 | Sensitive Data Protection | GA | None |
 | Serverless VPC Access | GA | None |
 | Service connectivity automation | GA | None |
+| Service Extensions | GA | None |
 | Service Management | GA | None |
 | Service Usage | GA | None |
 | Spanner | GA | None |
 | Speaker ID | GA | None |
 | Speech-to-Text | GA | None |
+| Storage batch operations | GA | None |
 | Storage Intelligence | GA | None |
 | Storage Transfer Service | GA | None |
 | Text-to-Speech | GA | None |
@@ -181,7 +188,7 @@ gcloud access-approval settings update --folder=FOLDER_NUMBER \
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/access-approval/settings/update (gcloud 593.0.0 help).
 - Corrected from the official docs: the help example was `gcloud access-approval settings update --folder=f1 \` / `--enrolled_services=all`. The help states that for project and folder enrollments only `all` is supported for `--enrolled_services`; a comma-separated list of services applies to organizations.
 - The source's links per service are omitted; see the official page for each service's documentation URL. Release notes: `https://docs.cloud.google.com/assured-workloads/access-approval/docs/release-notes`.
-- Source: https://docs.cloud.google.com/assured-workloads/access-approval/docs/supported-services (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/assured-workloads/access-approval/docs/supported-services (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
