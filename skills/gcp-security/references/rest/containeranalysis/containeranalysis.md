@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://containeranalysis.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://containeranalysis.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `containeranalysis.projects.locations.notes.batchCreate`
 
@@ -247,7 +247,7 @@ Base URL: `https://containeranalysis.googleapis.com`. Methods are listed by `id`
 - `GET https://containeranalysis.googleapis.com/v1/{+parent}/notes`
 - Lists notes for the specified project.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListNotesResponse` (v1, v1beta1)](../../rest-schemas/containeranalysis/containeranalysis-2.md#listnotesresponse), [`ListNotesResponse` (v1alpha1)](../../rest-schemas/containeranalysis/containeranalysis-2.md#listnotesresponse-v1alpha1)
+- Request: —; Response: [`ListNotesResponse`](../../rest-schemas/containeranalysis/containeranalysis-2.md#listnotesresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)), [`ListNotesResponse` (v1alpha1)](../../rest-schemas/containeranalysis/containeranalysis-2.md#listnotesresponse-v1alpha1)
 
 ### `containeranalysis.projects.notes.occurrences.list`
 
@@ -337,7 +337,7 @@ Base URL: `https://containeranalysis.googleapis.com`. Methods are listed by `id`
 - `GET https://containeranalysis.googleapis.com/v1/{+parent}/occurrences:vulnerabilitySummary`
 - Gets a summary of the number and severity of occurrences.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`VulnerabilityOccurrencesSummary` (v1, v1beta1)](../../rest-schemas/containeranalysis/containeranalysis-3.md#vulnerabilityoccurrencessummary), [`GetVulnzOccurrencesSummaryResponse` (v1alpha1)](../../rest-schemas/containeranalysis/containeranalysis-2.md#getvulnzoccurrencessummaryresponse)
+- Request: —; Response: [`VulnerabilityOccurrencesSummary`](../../rest-schemas/containeranalysis/containeranalysis-3.md#vulnerabilityoccurrencessummary) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)), [`GetVulnzOccurrencesSummaryResponse` (v1alpha1)](../../rest-schemas/containeranalysis/containeranalysis-2.md#getvulnzoccurrencessummaryresponse)
 
 ### `containeranalysis.projects.occurrences.list`
 
@@ -345,7 +345,7 @@ Base URL: `https://containeranalysis.googleapis.com`. Methods are listed by `id`
 - `GET https://containeranalysis.googleapis.com/v1/{+parent}/occurrences`
 - Lists occurrences for the specified project.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListOccurrencesResponse` (v1, v1beta1)](../../rest-schemas/containeranalysis/containeranalysis-2.md#listoccurrencesresponse), [`ListOccurrencesResponse` (v1alpha1)](../../rest-schemas/containeranalysis/containeranalysis-2.md#listoccurrencesresponse-v1alpha1)
+- Request: —; Response: [`ListOccurrencesResponse`](../../rest-schemas/containeranalysis/containeranalysis-2.md#listoccurrencesresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)), [`ListOccurrencesResponse` (v1alpha1)](../../rest-schemas/containeranalysis/containeranalysis-2.md#listoccurrencesresponse-v1alpha1)
 
 ### `containeranalysis.projects.occurrences.patch`
 
@@ -679,6 +679,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The name of the project in the form of `projects/[PROJECT_ID]`, under which the note is to be created. Format for this method (from its `flatPath`): `projects/{projectsId}`. |
 | `noteId` | query | string | yes | Required. The ID to use for this note. |
+| `name` | query | string | no | The name of the project. Should be of the form "providers/{provider_id}". @Deprecated. Only in v1alpha1 (not in v1, v1beta1). |
 
 ### `containeranalysis.projects.notes.delete` parameters
 
@@ -706,7 +707,8 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The filter expression. |
 | `pageSize` | query | integer (int32) | no | Number of notes to return in the list. Must be positive. Max allowed page size is 1000. If not specified, page size defaults to 20. |
 | `pageToken` | query | string | no | Token to provide to skip to a particular spot in the list. In the REST JSON response the field is `nextPageToken` (`ListNotesResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | If set, the request will return all reachable Notes and report all unreachable regions in the `unreachable` field in the response. Only applicable for requests in the global region. |
+| `returnPartialSuccess` | query | boolean | no | If set, the request will return all reachable Notes and report all unreachable regions in the `unreachable` field in the response. Only applicable for requests in the global region. Only in v1, v1beta1 (not in v1alpha1). |
+| `name` | query | string | no | The name field will contain the project Id for example: "providers/{provider_id} @Deprecated. Only in v1alpha1 (not in v1, v1beta1). |
 
 ### `containeranalysis.projects.notes.occurrences.list` parameters
 
@@ -747,6 +749,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The name of the project in the form of `projects/[PROJECT_ID]`, under which the occurrence is to be created. Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `name` | query | string | no | The name of the project. Should be of the form "projects/{project_id}". @Deprecated. Only in v1alpha1 (not in v1, v1beta1). |
 
 ### `containeranalysis.projects.occurrences.delete` parameters
 
@@ -778,7 +781,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The name of the project to get a vulnerability summary for in the form of `projects/[PROJECT_ID]`. Format for this method (from its `flatPath`): `projects/{projectsId}`. |
 | `filter` | query | string | no | The filter expression. |
-| `returnPartialSuccess` | query | boolean | no | If set, the request will return all reachable occurrence summaries and report all unreachable regions in the `unreachable` field in the response. Only applicable for requests in the global region. |
+| `returnPartialSuccess` | query | boolean | no | If set, the request will return all reachable occurrence summaries and report all unreachable regions in the `unreachable` field in the response. Only applicable for requests in the global region. Only in v1, v1beta1 (not in v1alpha1). |
 
 ### `containeranalysis.projects.occurrences.list` parameters
 
@@ -788,7 +791,9 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The filter expression. |
 | `pageSize` | query | integer (int32) | no | Number of occurrences to return in the list. Must be positive. Max allowed page size is 1000. If not specified, page size defaults to 20. |
 | `pageToken` | query | string | no | Token to provide to skip to a particular spot in the list. In the REST JSON response the field is `nextPageToken` (`ListOccurrencesResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | If set, the request will return all reachable Occurrences and report all unreachable regions in the `unreachable` field in the response. Only applicable for requests in the global region. |
+| `returnPartialSuccess` | query | boolean | no | If set, the request will return all reachable Occurrences and report all unreachable regions in the `unreachable` field in the response. Only applicable for requests in the global region. Only in v1, v1beta1 (not in v1alpha1). |
+| `kind` | query | string enum | no | The kind of occurrences to filter on. Values: `KIND_UNSPECIFIED`, `PACKAGE_VULNERABILITY`, `BUILD_DETAILS`, `IMAGE_BASIS`, `PACKAGE_MANAGER`, `DEPLOYABLE`, `DISCOVERY`, `ATTESTATION_AUTHORITY`, `UPGRADE`, `COMPLIANCE`, `SBOM`, `SPDX_PACKAGE`, `SPDX_FILE`, `SPDX_RELATIONSHIP`, `DSSE_ATTESTATION`, `VULNERABILITY_ASSESSMENT`, `SBOM_REFERENCE`, `SECRET`, `AI_SKILL_ANALYSIS`. Only in v1alpha1 (not in v1, v1beta1). |
+| `name` | query | string | no | The name field contains the project Id. For example: "projects/{project_id} @Deprecated. Only in v1alpha1 (not in v1, v1beta1). |
 
 ### `containeranalysis.projects.occurrences.patch` parameters
 

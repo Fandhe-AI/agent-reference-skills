@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `sql.Backups.CreateBackup`
 
@@ -56,7 +56,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `DELETE https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/backupRuns/{id}`
 - Deletes the backup taken by a backup run.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.backupRuns.get`
 
@@ -72,7 +72,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/backupRuns`
 - Creates a new backup run on demand.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `BackupRun`; Response: `Operation`
+- Request: `BackupRun`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.backupRuns.list`
 
@@ -88,7 +88,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/sql/v1beta4/{+parent}/backups`
 - Creates a backup for a Cloud SQL instance. This API can be used only to create on-demand backups.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `Backup`; Response: `Operation`
+- Request: `Backup`; Response: [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.backups.deleteBackup`
 
@@ -96,7 +96,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `DELETE https://sqladmin.googleapis.com/sql/v1beta4/{+name}`
 - Deletes the backup.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.backups.getBackup`
 
@@ -120,7 +120,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `PATCH https://sqladmin.googleapis.com/sql/v1beta4/{+name}`
 - Updates the retention period and the description of the backup. You can use this API to update final backups only.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `Backup`; Response: `Operation`
+- Request: `Backup`; Response: [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.blueGreenDeployments.create`
 
@@ -128,7 +128,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/{+parent}/blueGreenDeployments`
 - Creates a blue-green deployment under a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: [`BlueGreenDeployment` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#bluegreendeployment), [`BlueGreenDeployment` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#bluegreendeployment-v1beta4); Response: `Operation`
+- Request: [`BlueGreenDeployment` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#bluegreendeployment), [`BlueGreenDeployment` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#bluegreendeployment-v1beta4); Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 - Request body fields that not every version has (Discovery documents): `targetConfig` (v1beta4 only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `pairedNodes` (v1beta4 only; defined as `Output only` in the v1beta4 schema, so do not send it in a request body).
 
 ### `sql.blueGreenDeployments.delete`
@@ -137,7 +137,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `DELETE https://sqladmin.googleapis.com/v1/{+name}`
 - Deletes a blue-green deployment.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.blueGreenDeployments.get`
 
@@ -161,7 +161,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/{+name}:switchover`
 - Switches over to green instance for a blue-green deployment.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `SwitchoverBlueGreenDeploymentRequest`; Response: `Operation`
+- Request: `SwitchoverBlueGreenDeploymentRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.connect.generateEphemeral`
 
@@ -193,7 +193,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `DELETE https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/databases/{database}`
 - Deletes a database from a Cloud SQL instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.databases.get`
 
@@ -209,7 +209,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/databases`
 - Inserts a resource containing information about a database inside a Cloud SQL instance. \*\*Note:\*\* You can't modify the default character set and collation.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `Database`; Response: `Operation`
+- Request: `Database`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.databases.list`
 
@@ -225,7 +225,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `PATCH https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/databases/{database}`
 - Partially updates a resource containing information about a database inside a Cloud SQL instance. This method supports patch semantics.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `Database`; Response: `Operation`
+- Request: `Database`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.databases.update`
 
@@ -233,7 +233,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `PUT https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/databases/{database}`
 - Updates a resource containing information about a database inside a Cloud SQL instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `Database`; Response: `Operation`
+- Request: `Database`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.flags.list`
 
@@ -265,7 +265,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/rotateEntraIdCertificate`
 - Rotates the server certificate version to one previously added with the addEntraIdCertificate method.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `InstancesRotateEntraIdCertificateRequest`; Response: `Operation`
+- Request: `InstancesRotateEntraIdCertificateRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.RotateServerCertificate`
 
@@ -273,7 +273,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/rotateServerCertificate`
 - Rotates the server certificate version to one previously added with the addServerCertificate method. For instances not using Certificate Authority Service (CAS) server CA, use RotateServerCa instead.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `InstancesRotateServerCertificateRequest`; Response: `Operation`
+- Request: `InstancesRotateServerCertificateRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.acquireSsrsLease`
 
@@ -289,7 +289,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/addEntraIdCertificate`
 - Adds a new Entra ID certificate for the specified instance. If an Entra ID certificate was previously added but never used in a certificate rotation, this operation replaces that version.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.addServerCa`
 
@@ -297,7 +297,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/addServerCa`
 - Adds a new trusted Certificate Authority (CA) version for the specified instance. Required to prepare for a certificate rotation. If a CA version was previously added but never used in a certificate rotation, this operation replaces that version. There cannot be more than one CA version waiting to be rotated in. For instances that have enabled Certificate Authority Service (CAS) based server CA, use AddServerCertificate to add a new server certificate.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.addServerCertificate`
 
@@ -305,7 +305,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/addServerCertificate`
 - Add a new trusted server certificate version for the specified instance using Certificate Authority Service (CAS) server CA. Required to prepare for a certificate rotation. If a server certificate version was previously added but never used in a certificate rotation, this operation replaces that version. There cannot be more than one certificate version waiting to be rotated in. For instances not using CAS server CA, use AddServerCa instead.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.clone`
 
@@ -313,7 +313,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/clone`
 - Creates a Cloud SQL instance as a clone of the source instance. Using this operation might cause your instance to restart.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `InstancesCloneRequest`; Response: `Operation`
+- Request: `InstancesCloneRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.delete`
 
@@ -321,7 +321,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `DELETE https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}`
 - Deletes a Cloud SQL instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.demote`
 
@@ -329,7 +329,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/demote`
 - Demotes an existing standalone instance to be a Cloud SQL read replica for an external database server.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `InstancesDemoteRequest`; Response: `Operation`
+- Request: `InstancesDemoteRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.demoteMaster`
 
@@ -337,7 +337,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/demoteMaster`
 - Demotes the stand-alone instance to be a Cloud SQL read replica for an external database server.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `InstancesDemoteMasterRequest`; Response: `Operation`
+- Request: `InstancesDemoteMasterRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.executeSql`
 
@@ -353,7 +353,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/export`
 - Exports data from a Cloud SQL instance to a Cloud Storage bucket as a SQL dump or CSV file.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `InstancesExportRequest`; Response: `Operation`
+- Request: `InstancesExportRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.failover`
 
@@ -361,7 +361,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/failover`
 - Initiates a manual failover of a high availability (HA) primary instance to a standby instance, which becomes the primary instance. Users are then rerouted to the new primary. For more information, see the Overview of high availability (https://cloud.google.com/sql/docs/mysql/high-availability) page in the Cloud SQL documentation. If using Legacy HA (MySQL only), this causes the instance to failover to its failover replica instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `InstancesFailoverRequest`; Response: `Operation`
+- Request: `InstancesFailoverRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.get`
 
@@ -377,7 +377,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/import`
 - Imports data into a Cloud SQL instance from a SQL dump or CSV file in Cloud Storage.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `InstancesImportRequest`; Response: `Operation`
+- Request: `InstancesImportRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.insert`
 
@@ -385,7 +385,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances`
 - Creates a new Cloud SQL instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `DatabaseInstance`; Response: `Operation`
+- Request: `DatabaseInstance`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.list`
 
@@ -409,7 +409,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `PATCH https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}`
 - Partially updates settings of a Cloud SQL instance by merging the request with the current configuration. This method supports patch semantics.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `DatabaseInstance`; Response: `Operation`
+- Request: `DatabaseInstance`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.pointInTimeRestore`
 
@@ -417,7 +417,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/{+parent}:pointInTimeRestore`
 - Point in time restore for an instance managed by Google Cloud Backup and Disaster Recovery.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `PointInTimeRestoreContext`; Response: `Operation`
+- Request: `PointInTimeRestoreContext`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.preCheckMajorVersionUpgrade`
 
@@ -425,7 +425,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/preCheckMajorVersionUpgrade`
 - Execute MVU Pre-checks
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `InstancesPreCheckMajorVersionUpgradeRequest`; Response: `Operation`
+- Request: `InstancesPreCheckMajorVersionUpgradeRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.promoteReplica`
 
@@ -433,7 +433,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/promoteReplica`
 - Promotes the read replica instance to be an independent Cloud SQL primary instance. Using this operation might cause your instance to restart.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.reencrypt`
 
@@ -441,7 +441,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/reencrypt`
 - Reencrypt CMEK instance with latest key version.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `InstancesReencryptRequest`; Response: `Operation`
+- Request: `InstancesReencryptRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.releaseSsrsLease`
 
@@ -457,7 +457,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/resetSslConfig`
 - Deletes all client certificates and generates a new server SSL certificate for the instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.restart`
 
@@ -465,7 +465,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/restart`
 - Restarts a Cloud SQL instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.restoreBackup`
 
@@ -473,7 +473,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/restoreBackup`
 - Restores a backup of a Cloud SQL instance. Using this operation might cause your instance to restart.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `InstancesRestoreBackupRequest`; Response: `Operation`
+- Request: `InstancesRestoreBackupRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.rotateServerCa`
 
@@ -481,7 +481,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/rotateServerCa`
 - Rotates the server certificate to one signed by the Certificate Authority (CA) version previously added with the addServerCA method. For instances that have enabled Certificate Authority Service (CAS) based server CA, use RotateServerCertificate to rotate the server certificate.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `InstancesRotateServerCaRequest`; Response: `Operation`
+- Request: `InstancesRotateServerCaRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.startReplica`
 
@@ -489,7 +489,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/startReplica`
 - Starts the replication in the read replica instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.stopReplica`
 
@@ -497,7 +497,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/stopReplica`
 - Stops the replication in the read replica instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.switchover`
 
@@ -505,7 +505,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/switchover`
 - Switches over from the primary instance to the DR replica instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.truncateLog`
 
@@ -513,7 +513,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/truncateLog`
 - Truncate MySQL general and slow query log tables MySQL only.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `InstancesTruncateLogRequest`; Response: `Operation`
+- Request: `InstancesTruncateLogRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.instances.update`
 
@@ -521,7 +521,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `PUT https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}`
 - Updates settings of a Cloud SQL instance. Using this operation might cause your instance to restart.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `DatabaseInstance`; Response: `Operation`
+- Request: `DatabaseInstance`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.operations.cancel`
 
@@ -537,7 +537,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `GET https://sqladmin.googleapis.com/v1/projects/{project}/operations/{operation}`
 - Retrieves an instance operation that has been performed on an instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.operations.list`
 
@@ -545,7 +545,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `GET https://sqladmin.googleapis.com/v1/projects/{project}/operations`
 - Lists all instance operations that have been performed on the given Cloud SQL instance in the reverse chronological order of the start time.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `OperationsListResponse`
+- Request: —; Response: [`OperationsListResponse`](../../rest-schemas/sqladmin/sqladmin-1.md#operationslistresponse) (same fields in v1, v1beta4; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `sql.projects.instances.getDiskShrinkConfig`
 
@@ -569,7 +569,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/performDiskShrink`
 - Perform Disk Shrink on primary instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `PerformDiskShrinkContext`; Response: `Operation`
+- Request: `PerformDiskShrinkContext`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.projects.instances.rescheduleMaintenance`
 
@@ -577,7 +577,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/rescheduleMaintenance`
 - Reschedules the maintenance on the given instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `SqlInstancesRescheduleMaintenanceRequestBody`; Response: `Operation`
+- Request: `SqlInstancesRescheduleMaintenanceRequestBody`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.projects.instances.resetReplicaSize`
 
@@ -585,7 +585,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/resetReplicaSize`
 - Reset Replica Size to primary instance disk size.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `SqlInstancesResetReplicaSizeRequest`; Response: `Operation`
+- Request: `SqlInstancesResetReplicaSizeRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.projects.instances.startExternalSync`
 
@@ -593,7 +593,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/startExternalSync`
 - Start External primary instance migration.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `SqlInstancesStartExternalSyncRequest`; Response: `Operation`
+- Request: `SqlInstancesStartExternalSyncRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.projects.instances.verifyExternalSyncSettings`
 
@@ -617,7 +617,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `DELETE https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/sslCerts/{sha1Fingerprint}`
 - Deletes the SSL certificate. For First Generation instances, the certificate remains valid until the instance is restarted.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.sslCerts.get`
 
@@ -633,7 +633,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/sslCerts`
 - Creates an SSL certificate and returns it along with the private key and server certificate authority. The new certificate will not be usable until the instance is restarted.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `SslCertsInsertRequest`; Response: `SslCertsInsertResponse`
+- Request: `SslCertsInsertRequest`; Response: [`SslCertsInsertResponse`](../../rest-schemas/sqladmin/sqladmin-2.md#sslcertsinsertresponse) (same fields in v1, v1beta4; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `sql.sslCerts.list`
 
@@ -657,7 +657,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `DELETE https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/users`
 - Deletes a user from a Cloud SQL instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: —; Response: `Operation`
+- Request: —; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.users.get`
 
@@ -673,7 +673,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/users`
 - Creates a new user in a Cloud SQL instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `User`; Response: `Operation`
+- Request: `User`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.users.list`
 
@@ -689,7 +689,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `PUT https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/users`
 - Updates an existing user in a Cloud SQL instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `User`; Response: `Operation`
+- Request: `User`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.workloadCaptures.list`
 
@@ -705,7 +705,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/workloadCaptures:start`
 - Starts capturing the SQL queries, transactions, and other operations executed on the primary instance. This traffic is securely stored and forms a "captured workload". This workload can be replayed later on a different instance to safely test performance impacts, database upgrades, configuration changes etc. before applying them to production.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `WorkloadCapturesStartRequest`; Response: `Operation`
+- Request: `WorkloadCapturesStartRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.workloadCaptures.startReplay`
 
@@ -713,7 +713,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/workloadCaptures/{workloadId}:startReplay`
 - Starts executing a captured workload on a separate Cloud SQL instance provisioned for workload replay. This target instance simulates the production environment without affecting the primary instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `WorkloadCapturesStartReplayRequest`; Response: `Operation`
+- Request: `WorkloadCapturesStartReplayRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.workloadCaptures.stop`
 
@@ -721,7 +721,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/workloadCaptures:stop`
 - Stops capturing the query traffic and related operations executed on the primary instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `WorkloadCapturesStopRequest`; Response: `Operation`
+- Request: `WorkloadCapturesStopRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### `sql.workloadCaptures.stopReplay`
 
@@ -729,7 +729,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://sqladmin.googleapis.com/v1/projects/{project}/instances/{instance}/workloadCaptures:stopReplay`
 - Stops an active workload replay on the target Cloud SQL replay instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
-- Request: `WorkloadCapturesStopReplayRequest`; Response: `Operation`
+- Request: `WorkloadCapturesStopReplayRequest`; Response: [`Operation` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#operation), [`Operation` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#operation-v1beta4)
 
 ### Example request
 
