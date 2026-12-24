@@ -30,13 +30,14 @@ Restore is for going back to a previous version ("To restore or revert to a prev
 
 ### Versions and deployments
 
-When you deploy a version, CX Agent Studio creates a deployment from the immutable snapshot captured when that version was created. The snapshot stores:
+A version is an immutable snapshot of the agent application (the `AppSnapshot` object in the REST API) with:
 
-- Basic application settings and metadata, including the application name.
-- All configured agents and instructions.
-- All associated tools, examples, guardrails, and toolsets.
+- Agent application settings and metadata: display name, global model and instructions, language, time zone, voice, error handling, tool execution mode, variables, and logging settings (BigQuery export, Cloud Logging, conversation logging, redaction, audio recording).
+- Agents: all root agents and sub-agents with instructions, model overrides and agent settings.
+- Tools and toolsets.
+- Examples and guardrails.
 
-Snapshots capture application design and configuration resources, but don't include deployments or evaluation runs. Changes to the draft (for example renaming the application or editing agent instructions) don't alter a deployed version. A version attached to a deployment displays a **Live** badge in the **Versions** pane.
+Snapshots don't include deployments, evaluation runs, conversation history or project location settings. When you deploy a version, CX Agent Studio serves traffic from that snapshot. Editing the draft (including settings) doesn't change existing versions or deployments: for example, if you enable BigQuery export after creating a version, traffic served by that version doesn't export logs. To apply changes to live traffic, create a new version and update the deployment to use it. A version attached to a deployment displays a **Live** badge in the **Versions** pane.
 
 A deployment is addressed by this resource name:
 
@@ -67,7 +68,7 @@ Adapted (not in the official docs): removed `config.session`, which the `ces` RE
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/deploy/api-access (the deployment resource-name pattern and the `runSession` request body).
 - Corrected from the official docs: the source's request body sets `"session"` inside `config` and ends the `deployment` line with a trailing comma, which is invalid JSON; `SessionConfig` in the `ces` Discovery document has no `session` field, and the URL path carries the session. Both were removed, as on the API access page.
 - Deleting a version requires confirmation; try it in a disposable project first.
-- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/version (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/version (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

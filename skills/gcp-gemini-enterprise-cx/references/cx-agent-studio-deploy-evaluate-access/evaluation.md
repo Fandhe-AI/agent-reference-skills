@@ -91,6 +91,12 @@ Preview, subject to the "Pre-GA Offerings Terms". Only agent applications with a
 
 ## Notes
 
+### Redaction evaluations
+
+- Golden test case turns can carry **Redaction expectations**: **Must hide** values (with optional expected info type and visible last digits, default 0) and **Must keep** values. Use only synthetic or sanitized values; never enter real personal data.
+- With **Score redaction** checked, the run redacts each replayed turn with the app's redaction settings (without storing or logging the test data). Turn status, most to least severe: `MISCONFIG` (Sensitive Data Protection failed open), `LEAK`, `OVER_REDACT`, `PASS`. The tables can also show `ERROR`.
+- Saved app redaction settings need only evaluation permissions (for example `roles/ces.evalsEditor`); `redaction_config_override` also needs `ces.apps.update`.
+
 ### Metrics
 
 - Tool correctness: golden, scenario, simulation. Percentage of expected parameters matched; a missed tool call scores 0, a call with no input parameters scores 1 if present. An unexpected tool call in a golden evaluation fails the result but doesn't change the value.
@@ -108,7 +114,7 @@ Preview, subject to the "Pre-GA Offerings Terms". Only agent applications with a
 - The source also shows Console click-paths for each step, not repeated here.
 - The evaluation page requires `session_parameters` keys to be declared variables but gives no steps to declare one; the steps before the simulation YAML are quoted from the CX Agent Studio quickstart, which creates a **Text** variable named `username`. Which variable type `product_id` needs is not stated in the official docs.
 - Added (not in the official docs): the advice to use non-production endpoints and test data for side-effecting tools before a run (required for simulations), with **Tool fake** as an option for goldens and scenarios. The official page describes **Tool fake** only as "Use mocked data instead of real production API calls." under the **Goldens** and **Scenarios** settings; it does not list it for simulations (it says simulations "are executed by the same simulated-user pipeline as scenarios" in the metrics section only), and it does not say what mocked data is returned or how to define it per tool. A setting that stops tool calls during a simulation run is not stated in the official docs.
-- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/evaluation (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/evaluation (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/quick/create-agent (steps to create a variable; retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
