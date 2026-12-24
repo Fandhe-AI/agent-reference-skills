@@ -63,10 +63,12 @@ REQUIRED FLAGS
 
 FLAGS
      --destination-range=CIDR_RANGE
-        Limit results to prefixes.
+        IPv4 or IPv6 destination network prefix, in CIDR notation (for example,
+        10.0.0.0/24 or 2001:db8::/32), used to filter the returned BGP routes.
 
      --policy-applied
-        Routes returned are post-policy evaluation. Enabled by default, use
+        If set, returns BGP routes after routing policy evaluation
+        (post-policy) instead of raw pre-policy routes. Enabled by default, use
         --no-policy-applied to disable.
 
      --region=REGION
@@ -189,8 +191,8 @@ SYNOPSIS
 | `gcloud compute routers list-bgp-routes` | `--address-family=ADDRESS_FAMILY` | REQUIRED FLAGS | Limit results to routes learned for this Address Family Identifier. |
 | `gcloud compute routers list-bgp-routes` | `--peer=PEER` | REQUIRED FLAGS | Limit results to routes learned from this peer (name). |
 | `gcloud compute routers list-bgp-routes` | `--route-direction=ROUTE_DIRECTION` | REQUIRED FLAGS | Limit results to routes in this direction. |
-| `gcloud compute routers list-bgp-routes` | `--destination-range=CIDR_RANGE` | FLAGS | Limit results to prefixes. |
-| `gcloud compute routers list-bgp-routes` | `--policy-applied` | FLAGS | Routes returned are post-policy evaluation. |
+| `gcloud compute routers list-bgp-routes` | `--destination-range=CIDR_RANGE` | FLAGS | IPv4 or IPv6 destination network prefix, in CIDR notation (for example, 10.0.0.0/24 or 2001:db8::/32), used to filter the returned BGP routes. |
+| `gcloud compute routers list-bgp-routes` | `--policy-applied` | FLAGS | If set, returns BGP routes after routing policy evaluation (post-policy) instead of raw pre-policy routes. |
 | `gcloud compute routers list-bgp-routes` | `--region=REGION` | FLAGS | Region of the router to list. |
 | `gcloud compute routers list-bgp-routes` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
 | `gcloud compute routers list-bgp-routes` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
@@ -200,10 +202,10 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the example ends with a stray unmatched `"` after `--route-direction=INBOUND`; the runnable form drops it.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/routers/list-bgp-routes (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

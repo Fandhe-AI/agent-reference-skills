@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute routers add-bgp-peer
 
+Adapted (not in the official docs): in this help text, the `add-bgp-peer` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute routers add-bgp-peer - add a BGP peer to a Compute Engine
@@ -43,6 +45,15 @@ SYNOPSIS
 DESCRIPTION
     Add a BGP peer to a Compute Engine router.
 
+EXAMPLES
+    To add a BGP peer named my-bgp-peer with peer ASN 65002 on interface
+    my-interface to a router named NAME_ID in region us-central1, run:
+
+        $ gcloud compute routers add-bgp-peer NAME_ID \
+            --peer-name=my-bgp-peer --interface=my-interface \
+            --peer-asn=65002 --region=us-central1 \
+            --project=PROJECT_ID
+
 POSITIONAL ARGUMENTS
      NAME
         Name of the router to operate on.
@@ -67,22 +78,33 @@ OPTIONAL FLAGS
         specified, will use Google-managed priorities.
 
      --advertisement-mode=MODE
-        The new advertisement mode for this peer. MODE must be one of:
+        The BGP advertisement mode for this peer, which determines how routes
+        are advertised.
+
+        MODE must be one of:
 
          CUSTOM
-            Custom (user-configured) BGP advertisements.
+            Custom (user-configured) BGP advertisement mode, which overrides
+            the parent Cloud Router's advertisement configuration and
+            advertises only explicitly defined route prefixes or subnet groups
+            (does not affect NCC transit dynamic routes).
          DEFAULT
-            Default (Google-managed) BGP advertisements.
+            Default BGP advertisement mode, which inherits the advertisement
+            configuration of the parent Cloud Router (advertises eligible VPC
+            subnet routes if the router uses DEFAULT mode, or the router's
+            custom routes if the router uses CUSTOM mode).
 
      --async
         Return immediately, without waiting for the operation in progress to
         complete.
 
      --custom-learned-route-priority=PRIORITY
-        An integral value 0 <= priority <= 65535, to be applied to all custom
-        learned route IP address ranges for this peer. If not specified, a
-        Google-managed priority value of 100 is used. The routes with the
-        lowest priority value win.
+        Routing priority assigned to all manually configured custom learned
+        route IP address ranges for this BGP peer. This value must be an
+        integer between 0 and 65535, inclusive. Routes with the lowest priority
+        value are preferred during route selection. If omitted when adding a
+        peer, defaults to 100; when updating a peer, the existing priority is
+        preserved.
 
      --[no-]enable-ipv4
         If IPv4 is enabled, the peer connection can be established with IPv4
@@ -192,9 +214,10 @@ OPTIONAL FLAGS
         CLOUDSDK_COMPUTE_REGION.
 
      --set-advertisement-groups=[GROUP,...]
-        The list of pre-defined groups of IP ranges to dynamically advertise on
-        this peer. This list can only be specified in custom advertisement
-        mode.
+        Comma-separated list of predefined groups of IP ranges to dynamically
+        advertise on this peer, replacing any previously configured groups.
+        This flag can only be specified when operating in custom advertisement
+        mode (or when setting --advertisement-mode=CUSTOM).
 
         GROUP must be (only one value is supported):
 
@@ -203,20 +226,23 @@ OPTIONAL FLAGS
             routes learned for subnets that use VPC Network Peering.
 
      --set-advertisement-ranges=[CIDR_RANGE=DESC,...]
-        The list of individual IP ranges, in CIDR format, to dynamically
-        advertise on this peer. Each IP range can (optionally) be given a text
-        description DESC. For example, to advertise a specific range, use
-        --set-advertisement-ranges=192.168.10.0/24. To store a description with
-        the range, use --set-advertisement-ranges=192.168.10.0/24=my-networks.
-        This list can only be specified in custom advertisement mode.
+        Comma-separated list of individual IP ranges, in CIDR format, to
+        dynamically advertise on this peer. Each IP range can optionally
+        include a text description DESC delimited by an equals sign (for
+        example, --set-advertisement-ranges=192.168.10.0/24 or
+        --set-advertisement-ranges=192.168.10.0/24=my-networks). Replaces
+        existing custom advertisement ranges on this peer. This flag can only
+        be specified when operating in custom advertisement mode (enabled with
+        --advertisement-mode=CUSTOM).
 
      --set-custom-learned-route-ranges=[CIDR_RANGE,...]
-        The list of user-defined custom learned route IP address ranges for
-        this peer. This list is a comma separated IP address ranges such as
-        1.2.3.4,6.7.0.0/16,2001:db8:abcd:12::/64 where each IP address range
-        must be a valid CIDR-formatted prefix. If an IP address is provided
-        without a subnet mask, it is interpreted as a /32 singular IP address
-        range for IPv4, and /128 for IPv6.
+        Comma-separated list of user-defined custom learned route IP address
+        ranges for this BGP peer (for example,
+        192.0.2.1,198.51.100.0/24,2001:db8:abcd:12::/64), replacing any
+        existing custom learned route ranges. Each entry must be a valid IPv4
+        or IPv6 CIDR-formatted prefix. If an IP address is provided without a
+        subnet mask, it is interpreted as a /32 singular IP address range for
+        IPv4, and /128 for IPv6.
 
      Arguments to configure BFD (Bidirectional Forwarding Detection) settings:
 
@@ -348,9 +374,9 @@ SYNOPSIS
 | `gcloud compute routers add-bgp-peer` | `--peer-asn=PEER_ASN` | REQUIRED FLAGS | The BGP autonomous system number (ASN) for this BGP peer. |
 | `gcloud compute routers add-bgp-peer` | `--peer-name=PEER_NAME` | REQUIRED FLAGS | The name of the new BGP peer being added. |
 | `gcloud compute routers add-bgp-peer` | `--advertised-route-priority=ADVERTISED_ROUTE_PRIORITY` | OPTIONAL FLAGS | The priority of routes advertised to this BGP peer. |
-| `gcloud compute routers add-bgp-peer` | `--advertisement-mode=MODE` | OPTIONAL FLAGS | The new advertisement mode for this peer. |
+| `gcloud compute routers add-bgp-peer` | `--advertisement-mode=MODE` | OPTIONAL FLAGS | The BGP advertisement mode for this peer, which determines how routes are advertised. |
 | `gcloud compute routers add-bgp-peer` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
-| `gcloud compute routers add-bgp-peer` | `--custom-learned-route-priority=PRIORITY` | OPTIONAL FLAGS | An integral value 0 \<= priority \<= 65535, to be applied to all custom learned route IP address ranges for this peer. |
+| `gcloud compute routers add-bgp-peer` | `--custom-learned-route-priority=PRIORITY` | OPTIONAL FLAGS | Routing priority assigned to all manually configured custom learned route IP address ranges for this BGP peer. |
 | `gcloud compute routers add-bgp-peer` | `--[no-]enable-ipv4` | OPTIONAL FLAGS | If IPv4 is enabled, the peer connection can be established with IPv4 route exchange. |
 | `gcloud compute routers add-bgp-peer` | `--[no-]enable-ipv6` | OPTIONAL FLAGS | If IPv6 is enabled, the peer connection can be established with IPv6 route exchange. |
 | `gcloud compute routers add-bgp-peer` | `--[no-]enabled` | OPTIONAL FLAGS | If enabled, the peer connection can be established with routing information. |
@@ -365,9 +391,9 @@ SYNOPSIS
 | `gcloud compute routers add-bgp-peer` | `--peer-ipv4-nexthop-address=PEER_IPV4_NEXTHOP_ADDRESS` | OPTIONAL FLAGS | If IPv4 route exchange is enabled for IPv6-based BGP, the IPv4 next hop address of the peer router. |
 | `gcloud compute routers add-bgp-peer` | `--peer-ipv6-nexthop-address=PEER_IPV6_NEXTHOP_ADDRESS` | OPTIONAL FLAGS | If IPv6 route exchange is enabled for IPv4-based BGP, the IPv6 next hop address of the peer router. |
 | `gcloud compute routers add-bgp-peer` | `--region=REGION` | OPTIONAL FLAGS | Region of the router to operate on. |
-| `gcloud compute routers add-bgp-peer` | `--set-advertisement-groups=[GROUP,...]` | OPTIONAL FLAGS | The list of pre-defined groups of IP ranges to dynamically advertise on this peer. |
-| `gcloud compute routers add-bgp-peer` | `--set-advertisement-ranges=[CIDR_RANGE=DESC,...]` | OPTIONAL FLAGS | The list of individual IP ranges, in CIDR format, to dynamically advertise on this peer. |
-| `gcloud compute routers add-bgp-peer` | `--set-custom-learned-route-ranges=[CIDR_RANGE,...]` | OPTIONAL FLAGS | The list of user-defined custom learned route IP address ranges for this peer. |
+| `gcloud compute routers add-bgp-peer` | `--set-advertisement-groups=[GROUP,...]` | OPTIONAL FLAGS | Comma-separated list of predefined groups of IP ranges to dynamically advertise on this peer, replacing any previously configured groups. |
+| `gcloud compute routers add-bgp-peer` | `--set-advertisement-ranges=[CIDR_RANGE=DESC,...]` | OPTIONAL FLAGS | Comma-separated list of individual IP ranges, in CIDR format, to dynamically advertise on this peer. |
+| `gcloud compute routers add-bgp-peer` | `--set-custom-learned-route-ranges=[CIDR_RANGE,...]` | OPTIONAL FLAGS | Comma-separated list of user-defined custom learned route IP address ranges for this BGP peer (for example, 192.0.2.1,198.51.100.0/24,2001:db8:abcd:12::/64), replacing any existing custom learned route ranges. |
 | `gcloud compute routers add-bgp-peer` | `--bfd-min-receive-interval=BFD_MIN_RECEIVE_INTERVAL` | OPTIONAL FLAGS | The minimum receive interval between BFD control packets. |
 | `gcloud compute routers add-bgp-peer` | `--bfd-min-transmit-interval=BFD_MIN_TRANSMIT_INTERVAL` | OPTIONAL FLAGS | The minimum transmit interval between BFD control packets. |
 | `gcloud compute routers add-bgp-peer` | `--bfd-multiplier=BFD_MULTIPLIER` | OPTIONAL FLAGS | The number of consecutive BFD control packets that must be missed before BFD declares that a peer is unavailable. |
@@ -375,10 +401,11 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add-bgp-peer` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NAME_ID`), also in their descriptions.
 - Corrected from the official docs (the help text above is verbatim): the `--peer-asn` description ends with "for example --asn=64512", but this command has no `--asn` flag; the example value is for `--peer-asn` (`--peer-asn=64512`).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/routers/add-bgp-peer (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
