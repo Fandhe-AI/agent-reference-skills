@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # ABAP SDK quickstarts index
 
-A curated list of quickstarts for trying the ABAP SDK for Google Cloud: the SAP BTP edition (v1.1) and the on-premises or any cloud edition (v1.15). Each quickstart gives a basic understanding of the fundamentals used at scale in a development environment. The quickstart pages themselves are in the category `abap-sdk-quickstarts` of this skill.
+A curated list of quickstarts for trying the ABAP SDK for Google Cloud: the SAP BTP edition (v1.1) and the on-premises or any cloud edition (v1.16). Each quickstart gives a basic understanding of the fundamentals used at scale in a development environment. The quickstart pages themselves are in the category `abap-sdk-quickstarts` of this skill.
 
 ## Signature / Usage
 
@@ -25,7 +25,7 @@ The Cloud Run functions quickstart invokes this 2nd gen HTTP function (the block
 
 ## Options / Props
 
-| Quickstart | Section on the source page | SAP BTP edition v1.1 | On-premises or any cloud edition v1.15 |
+| Quickstart | Section on the source page | SAP BTP edition v1.1 | On-premises or any cloud edition v1.16 |
 | --- | --- | --- | --- |
 | Validate addresses: parse, standardize and validate business addresses stored in SAP | Maps platform | yes | yes |
 | Publish messages to Google Cloud Pub/Sub: publish messages to a Pub/Sub topic | Messaging and data analytics | yes | yes |
@@ -37,7 +37,7 @@ The Cloud Run functions quickstart invokes this 2nd gen HTTP function (the block
 ## Notes
 
 - Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/quickstart (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart-cloud-functions ; the block is copied with the common leading indentation removed, so the first four lines keep two spaces as in the source (its last line is indented less).
 - The quickstart "Call Vertex AI Agents" (https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart-call-vertex-ai-agent) is covered by the category `abap-sdk-vertex-ai-setup` in this skill.
 - Cloud Run functions itself is covered by the gcp-run skill, Pub/Sub by gcp-messaging-workflows, Document AI and Cloud Translation by gcp-ai-apis.

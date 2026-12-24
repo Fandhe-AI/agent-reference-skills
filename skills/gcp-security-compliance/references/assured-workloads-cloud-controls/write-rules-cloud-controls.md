@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/assured-workloads/docs/write-rules-cloud-c
 
 # Write rules for custom cloud controls (Assured Workloads)
 
-Preview. Applies only to Assured Workloads frameworks. A custom cloud control uses Common Expression Language (CEL) expressions to evaluate properties of the scanned resource. An expression may check a single value or be a compound expression, and it must resolve to a boolean `false` to trigger a finding.
+Applies only to Assured Workloads frameworks. A custom cloud control uses Common Expression Language (CEL) expressions to evaluate properties of the scanned resource. An expression may check a single value or be a compound expression, and it must resolve to a boolean `false` to trigger a finding.
 
 ## Signature / Usage
 
@@ -40,14 +40,14 @@ Adapted (not in the official docs): the key-rotation example converts `rotationP
 
 ## Notes
 
-- Preview: subject to the "Pre-GA Offerings Terms"; available "as is" with limited support.
+- The Preview label that this page carried on 2026-11-18 is gone from the source on 2026-12-24.
 - Corrected from the official docs: the source example reads `resource.data.state = "PENDING_GENERATION"`; the single `=` is not a CEL comparison, so it is shown as `==`.
 - In the table, `\|` is a Markdown escape for the CEL `||` operator and the `|` in a regular-expression alternation; apart from the corrections noted below, the expression text is verbatim. Replace `PROJECT_ID`, `IP_ADDRESS_1` and `IP_ADDRESS_2` with your own values.
 - Find resource type names in the Cloud Asset Inventory asset types list. CEL references: the CEL spec and language definition on GitHub (`google/cel-spec`).
 - Corrected from the official docs: the source's examples conflict with the rule that a finding is triggered only when the result is `false`. (1) `'^gcp-vm-(linux|windows)-v\\\\d+$'` leaves `\\d` in the regular expression after CEL unescapes the string, which matches a literal backslash and `d`, not a digit; it is `[0-9]+` here. (2) `resource.data.state == 'ENABLED' && !(...)` is `true` for an enabled service that is not on the list, so a disallowed service never raised a finding; the expression is inverted to `state != 'ENABLED' || (...)`. (3) The Cloud SQL expression was `false` for every instance without `ipv4Enabled`, raising a finding for instances with no public IP, and `ipAddress.matches('IP_ADDRESS')` is an unanchored regular expression in which `.` matches any character (`10.0.0.1` also matches `110.0.0.10`); it now returns `true` for out-of-scope instances and uses exact membership (`in [...]`). Replace `IP_ADDRESS_1` / `IP_ADDRESS_2` with the allowed addresses.
 - Corrected from the official docs: the key-rotation example compares `resource.data.rotationPeriod` with `duration('60h')` directly. In the Cloud Asset Inventory resource data the field is a JSON duration string such as `"86400s"`, so it is wrapped in `duration(...)`; the CEL spec defines both `duration(string)` and the identity `duration(google.protobuf.Duration)`, so the wrapped form works in either case (https://github.com/google/cel-spec/blob/master/doc/langdef.md).
 - Corrected from the official docs: the network example used `matches()`, an unanchored regular expression, for the network URLs, so a network named `default-untrusted` also satisfied the `default` condition; both URLs are compared with `==`.
-- Source: https://docs.cloud.google.com/assured-workloads/docs/write-rules-cloud-controls (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/assured-workloads/docs/write-rules-cloud-controls (retrieved 2026-11-18, Preview label 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

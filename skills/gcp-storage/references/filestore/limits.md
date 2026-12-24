@@ -23,9 +23,9 @@ Client connections:
 | Service tier | Custom performance off | Custom performance on |
 |---|---|---|
 | Basic HDD / Basic SSD | 500 connections per instance | Not supported |
-| Zonal (1 to 9.75 TiB) | 2,000 per 1 TiB, increments of 500, up to 19,500 | 100 per 1,000 purchased IOPS |
+| Zonal (100 GiB to 10,239 GiB) | 2,000 per 1 TiB (1,024 GiB to 10,239 GiB only), increments of 500, up to 20,000 | 100 per 1,000 purchased IOPS |
 | Zonal (10 to 100 TiB) | 8,000 per 10 TiB, increments of 2,000, up to 80,000 | 100 per 1,000 purchased IOPS |
-| Regional (100 GiB to 10,239 GiB) | 2,000 per 1 TiB, increments of 500, up to 19,500 | 100 per 1,000 purchased IOPS |
+| Regional (100 GiB to 10,239 GiB) | 2,000 per 1 TiB (1,024 GiB to 10,239 GiB only), increments of 500, up to 20,000 | 100 per 1,000 purchased IOPS |
 | Regional (10 to 100 TiB) | 8,000 per 10 TiB, increments of 2,000, up to 80,000 | 100 per 1,000 purchased IOPS |
 | Enterprise | 2,000 per 1 TiB, increments of 500, up to 20,000 | Not supported |
 
@@ -33,7 +33,7 @@ Client connections:
 |---|---|---|---|
 | Basic HDD | 1 TiB to 63.9 TiB | 16 TiB | 67,108,864 per 1 TiB |
 | Basic SSD | 2.5 TiB to 63.9 TiB | 16 TiB | 67,108,864 per 1 TiB |
-| Zonal (lower) | 1 TiB to 9.75 TiB | up to instance capacity | about 89,000,000 per 1 TiB |
+| Zonal (lower) | 100 GiB to 10,239 GiB | up to instance capacity | about 89,000,000 per 1 TiB |
 | Zonal (higher) | 10 TiB to 100 TiB | up to instance capacity | about 89,000,000 per 1 TiB |
 | Regional (lower) | 100 GiB to 10,239 GiB | up to instance capacity | about 89,000,000 per 1 TiB |
 | Regional (higher) | 10 TiB to 100 TiB | up to instance capacity | about 89,000,000 per 1 TiB |
@@ -65,8 +65,9 @@ Filestore agent volumes (elastic NFS backed by regional volume pools):
 ## Notes
 
 - File counts indicate the maximum for small or empty files; supported counts fall as file size grows. A very large number of files can delay performance.
+- Custom performance cannot be deactivated on zonal or regional instances below 1,024 GiB, so the capacity-based connection limits apply only from 1,024 GiB to 10,239 GiB.
 - Exceeding the recommended file-locking clients introduces inconsistent locking that may cause outages during maintenance.
-- Source: https://docs.cloud.google.com/filestore/docs/limits (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/filestore/docs/limits (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
