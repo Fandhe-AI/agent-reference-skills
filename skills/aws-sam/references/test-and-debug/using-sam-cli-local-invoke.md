@@ -265,7 +265,7 @@ For a demo of using `sam local`, see [AWS SAM for local development. Testing AWS
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; non-breaking spaces are written as spaces; trailing spaces in the code are removed; the wording is unchanged.
 - Adapted from the official docs: the source Markdown twin wraps 9 placeholder values in the code on this page in double curly braces; only the braces were removed, leaving the values unchanged.
 - Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Python 3.9 |  python3.9  | Amazon Linux 2 |  Dec 15, 2025  |  Jul 29, 2027  |  Aug 31, 2027  |" in its "Deprecated runtimes" table; `python3.9` is used in the examples on this page.
-- For the environment variable file and layers, see [Locally invoke Lambda Event Functions with AWS SAM](./serverless-sam-cli-using-invoke.md).
+- For the environment variable file, see [Locally invoke Lambda Event Functions with AWS SAM](./serverless-sam-cli-using-invoke.md).
 
 ## Related
 

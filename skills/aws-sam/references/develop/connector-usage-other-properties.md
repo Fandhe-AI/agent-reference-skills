@@ -55,7 +55,7 @@ Resources:
   ...
 ```
 
-Here's an example, using a supported combination of `Arn` and `Type` to define a destination resource in the same template:
+Here's an example, using a supported combination of `Arn` and `Type` to define a destination resource:
 
 Adapted (not in the official docs): `Permissions` is added to the connector.
 
@@ -86,7 +86,7 @@ For more information on using connectors, refer to [AWS SAM connector reference]
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; links are written as absolute URLs of the official pages; trailing spaces in the code are removed; the wording is unchanged except for the correction below.
 - Adapted from the official docs: the source Markdown twin wraps 7 placeholder values in the code on this page in double curly braces; only the braces were removed, leaving the values unchanged.
 - Adapted from the official docs: the last example in the source has no `Permissions`, which https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-connector.html (retrieved 2026-12-24) marks as required; the values are those of the connector with the same destination in https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/connector-usage-single-source.html (retrieved 2026-12-24).
-- Corrected from the official docs: the source says "to define a destination resource from another template" before the last example, which uses `!GetAtt MyTable.Arn`; https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-getatt.html (retrieved 2026-12-24) shows "The `Fn::GetAtt` intrinsic function returns the value of an attribute from a resource in the template."
+- Corrected from the official docs: the source says "to define a destination resource from another template" before the last example, which uses `!GetAtt MyTable.Arn`; https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-getatt.html (retrieved 2026-12-24) shows "The `Fn::GetAtt` intrinsic function returns the value of an attribute from a resource in the template." The words "from another template" are removed.
 
 ## Related
 

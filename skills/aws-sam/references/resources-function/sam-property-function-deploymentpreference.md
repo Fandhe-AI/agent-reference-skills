@@ -94,3 +94,4 @@ DeploymentPreference:
 
 - [resources-function](./README.md)
 - [CloudFormation resources generated when AWS::Serverless::Function is specified](../template-specification/sam-specification-generated-resources-function.md)
+- [AWS::Serverless::Function](./sam-resource-function.md)

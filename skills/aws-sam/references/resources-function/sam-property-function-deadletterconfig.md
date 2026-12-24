@@ -59,3 +59,4 @@ DeadLetterConfig:
 - [resources-function](./README.md)
 - [CloudWatchEvent](./sam-property-function-cloudwatchevent.md)
 - [DeadLetterQueue](./sam-property-function-deadletterqueue.md)
+- [AWS::Serverless::Function](./sam-resource-function.md)

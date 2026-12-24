@@ -76,3 +76,4 @@ CWSchedule:
 - [resources-function](./README.md)
 - [ScheduleV2](./sam-property-function-schedulev2.md)
 - [DeadLetterConfig (Schedule / ScheduleV2)](./sam-property-function-scheduledeadletterconfig.md)
+- [AWS::Serverless::Function](./sam-resource-function.md)
