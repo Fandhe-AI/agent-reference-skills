@@ -22,8 +22,8 @@
 | Secured Landing Zone | 8 roles, permission index: 8 rows | [securedlandingzone.md](./securedlandingzone.md) |
 | Security Command Center part 1 | 29 roles | [securitycenter-1.md](./securitycenter-1.md) |
 | Security Command Center part 2 | 13 roles | [securitycenter-2.md](./securitycenter-2.md) |
-| Security Command Center part 3 | 3 roles, permission index: 1 row | [securitycenter-3.md](./securitycenter-3.md) |
-| Security Command Center part 4 | permission index: 97 rows | [securitycenter-4.md](./securitycenter-4.md) |
+| Security Command Center part 3 | 3 roles, permission index: 4 rows | [securitycenter-3.md](./securitycenter-3.md) |
+| Security Command Center part 4 | permission index: 94 rows | [securitycenter-4.md](./securitycenter-4.md) |
 | Security Center Management API | 13 roles, permission index: 37 rows | [securitycentermanagement.md](./securitycentermanagement.md) |
 | Security Posture API | 7 roles, permission index: 21 rows | [securityposture.md](./securityposture.md) |
 | Service Security Insights | 1 role, permission index: 8 rows | [servicesecurityinsights.md](./servicesecurityinsights.md) |

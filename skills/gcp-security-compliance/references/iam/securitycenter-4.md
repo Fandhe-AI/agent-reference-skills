@@ -22,9 +22,6 @@ gcloud iam roles describe roles/securitycenter.admin
 
 | Permission | Roles |
 |---|---|
-| `securitycenter.assets.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/securitycenter.admin`, `roles/cloudhub.operator`, `roles/iam.securityAuditor`, `roles/iam.supportUser`, `roles/securitycenter.adminEditor`, `roles/securitycenter.adminViewer`, `roles/securitycenter.assetsViewer` (+3 service agent roles) |
-| `securitycenter.assets.listAssetPropertyNames` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/securitycenter.admin`, `roles/cloudhub.operator`, `roles/iam.securityAuditor`, `roles/iam.supportUser`, `roles/securitycenter.adminEditor`, `roles/securitycenter.adminViewer`, `roles/securitycenter.assetsViewer` (+1 service agent role) |
-| `securitycenter.assets.runDiscovery` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/securitycenter.admin`, `roles/securitycenter.adminEditor`, `roles/securitycenter.assetsDiscoveryRunner` |
 | `securitycenter.assetsecuritymarks.update` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/securitycenter.admin`, `roles/securitycenter.adminEditor`, `roles/securitycenter.assetSecurityMarksWriter` (+3 service agent roles) |
 | `securitycenter.attackpaths.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/chronicle.admin`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/securitycenter.admin`, `roles/chronicle.soarAdmin`, `roles/chronicle.soarThreatManager`, `roles/chronicle.soarVulnerabilityManager`, `roles/cloudhub.operator`, `roles/iam.securityAuditor`, `roles/iam.supportUser`, `roles/securitycenter.adminEditor`, `roles/securitycenter.adminViewer`, `roles/securitycenter.attackPathsViewer` |
 | `securitycenter.bigQueryExports.create` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/securitycenter.admin`, `roles/securitycenter.adminEditor`, `roles/securitycenter.bigQueryExportsEditor`, `roles/securitycenter.settingsAdmin`, `roles/securitycenter.settingsEditor` |
@@ -122,7 +119,7 @@ gcloud iam roles describe roles/securitycenter.admin
 
 ## Notes
 
-- Roles and permissions of the `securitycenter` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
+- Roles and permissions of the `securitycenter` service from the IAM roles and permissions reference (retrieved 2026-12-23); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
 - The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/securitycenter (CC BY 4.0; https://developers.google.com/site-policies)
 
