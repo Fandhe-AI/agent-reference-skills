@@ -35,7 +35,11 @@ echo "compare base exit $?" >> "$C/exits.txt"
 python3 -I "$A/tools/compare_op_actions.py" "$PREV" "$G" --examples 12 > "$C/compare_prev.txt" 2>&1
 echo "compare prev exit $?" >> "$C/exits.txt"
 E="$C/empty"; mkdir -p "$E"
-(cd "$(dirname "$G")" && diff -ruN "$E" "$(basename "$G")" | python3 -I "$A/tools/secret_gate.py") > "$C/secret_gate_stdin.txt" 2>&1
+# diff の終了コードは 1（差がある = 検査する中身がある）だけを正常とする。生成物が無い・読めないときに、空の入力を「検出なし」にしない
+(cd "$(dirname "$G")" || exit 2
+ diff -ruN "$E" "$(basename "$G")" | python3 -I "$A/tools/secret_gate.py"; ps=("${PIPESTATUS[@]}")
+ [ "${ps[0]}" -eq 1 ] || { echo "diff exit ${ps[0]}: nothing scanned or read error"; exit 2; }
+ exit "${ps[1]}") > "$C/secret_gate_stdin.txt" 2>&1
 echo "secret_gate stdin exit $?" >> "$C/exits.txt"
 python3 -I "$A/tools/gen_iam.py" --self-test-successor > "$C/gen_iam_selftest.txt" 2>&1
 echo "gen_iam self-test exit $?" >> "$C/exits.txt"

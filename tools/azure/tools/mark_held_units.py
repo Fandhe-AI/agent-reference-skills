@@ -104,7 +104,11 @@ print(f"units held {len(held_units)}; held-value hits {hits_total} in {len(found
 rc = 0
 if gate_txt:
     outside = 0
-    for l in open(gate_txt, encoding="utf-8"):
+    gate = open(gate_txt, encoding="utf-8").read().splitlines()
+    m = next((x for x in (re.match(r"secret-pattern hits \d+ .* review (\d+)$", l) for l in gate) if x), None)
+    if not m or (int(m.group(1)) > 0) != any(re.match(r"\s*REVIEW ", l) for l in gate):
+        sys.exit(f"secret_gate output is incomplete (no summary line, or it does not match the REVIEW lines): {gate_txt}")
+    for l in gate:
         m = re.match(r"^\s*REVIEW (\S+):\d+ ", l)
         if m and page_unit.get(m.group(1)) not in held_units:
             outside += 1
