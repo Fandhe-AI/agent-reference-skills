@@ -123,7 +123,7 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: [`Finding` (v1)](../../rest-schemas/securitycenter/securitycenter-1.md#finding), [`GoogleCloudSecuritycenterV1beta1Finding` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-1.md#googlecloudsecuritycenterv1beta1finding); Response: [`Finding` (v1)](../../rest-schemas/securitycenter/securitycenter-1.md#finding), [`GoogleCloudSecuritycenterV1beta1Finding` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-1.md#googlecloudsecuritycenterv1beta1finding)
-- Request body fields that not every version has (Discovery documents): `access`, `affectedResources`, `agent`, `agentAnomaly`, `agentDataAccessEvents`, `agentSessions`, `aiModel`, `application`, `artifactGuardPolicies`, `attackExposure`, `backupDisasterRecovery`, `canonicalName` and 51 more (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `access`, `affectedResources`, `agent`, `agentAnomaly`, `agentDataAccessEvents`, `agentSessions`, `aiModel`, `application`, `artifactGuardPolicies`, `attackExposure`, `backupDisasterRecovery`, `canonicalName` and 46 more (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `contacts`, `externalSystems`, `muteInfo`, `muteUpdateTime`, `parentDisplayName` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `securitycenter.organizations.sources.findings.externalSystems.patch`
 
@@ -157,7 +157,7 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: [`Finding` (v1)](../../rest-schemas/securitycenter/securitycenter-1.md#finding), [`GoogleCloudSecuritycenterV1beta1Finding` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-1.md#googlecloudsecuritycenterv1beta1finding); Response: [`Finding` (v1)](../../rest-schemas/securitycenter/securitycenter-1.md#finding), [`GoogleCloudSecuritycenterV1beta1Finding` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-1.md#googlecloudsecuritycenterv1beta1finding)
-- Request body fields that not every version has (Discovery documents): `access`, `affectedResources`, `agent`, `agentAnomaly`, `agentDataAccessEvents`, `agentSessions`, `aiModel`, `application`, `artifactGuardPolicies`, `attackExposure`, `backupDisasterRecovery`, `canonicalName` and 51 more (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `access`, `affectedResources`, `agent`, `agentAnomaly`, `agentDataAccessEvents`, `agentSessions`, `aiModel`, `application`, `artifactGuardPolicies`, `attackExposure`, `backupDisasterRecovery`, `canonicalName` and 46 more (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `contacts`, `externalSystems`, `muteInfo`, `muteUpdateTime`, `parentDisplayName` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `securitycenter.organizations.sources.findings.setMute`
 
@@ -1013,13 +1013,13 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/sources/{sourcesId}`. |
-| `compareDuration` | query | string (google-duration) | no | — |
+| `compareDuration` | query | string (google-duration) | no | — v1 only (v1beta1 does not have this parameter). Deprecated (`deprecated: true` in the v1 Discovery document). |
 | `fieldMask` | query | string (google-fieldmask) | no | — |
 | `filter` | query | string | no | — |
 | `orderBy` | query | string | no | — |
 | `pageSize` | query | integer (int32) | no | — |
 | `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListFindingsResponse`); pass its value as `pageToken`. |
-| `readTime` | query | string (google-datetime) | no | — |
+| `readTime` | query | string (google-datetime) | no | — Deprecated in v1 only (`deprecated: true` in the v1 Discovery document, not in the v1beta1 one). |
 
 ### `securitycenter.organizations.sources.findings.patch` parameters
 
@@ -1543,13 +1543,13 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/sources/{sourcesId}`. |
-| `compareDuration` | query | string (google-duration) | no | — |
+| `compareDuration` | query | string (google-duration) | no | — Deprecated (`deprecated: true` in the Discovery document). |
 | `fieldMask` | query | string (google-fieldmask) | no | — |
 | `filter` | query | string | no | — |
 | `orderBy` | query | string | no | — |
 | `pageSize` | query | integer (int32) | no | — |
 | `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListFindingsResponse`); pass its value as `pageToken`. |
-| `readTime` | query | string (google-datetime) | no | — |
+| `readTime` | query | string (google-datetime) | no | — Deprecated (`deprecated: true` in the Discovery document). |
 
 ### `securitycenter.projects.sources.findings.patch` parameters
 
@@ -1644,11 +1644,12 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta2, v1beta1 of `securitycenter` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/securitycenter.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261023) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/securitycenter.v1.json, v1beta2 (revision 20261023) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/securitycenter.v1beta2.json, v1beta1 (revision 20261023) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/securitycenter.v1beta1.json). Resources on this page: organizations, projects.
+- Generated from the Discovery document(s) v1, v1beta2, v1beta1 of `securitycenter` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/securitycenter.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261110) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/securitycenter.v1.json, v1beta2 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/securitycenter.v1beta2.json, v1beta1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/securitycenter.v1beta1.json). Resources on this page: organizations, projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/securitycenter/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Deprecated methods (`deprecated: true` in Discovery): `securitycenter.organizations.updateOrganizationSettings`, `securitycenter.projects.assets.group`, `securitycenter.projects.assets.list`. Avoid them in new code.
-- Regional endpoints: the Discovery documents (`securitycenter` v1 revision 20261023, v1beta2 revision 20261023, v1beta1 revision 20261023) each list 3 endpoints of the form `https://securitycenter.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `eu`, `me-central2`, `us`. The method URLs above use the global host `https://securitycenter.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://securitycenter.me-central2.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery documents (`securitycenter` v1 revision 20261110, v1beta2 revision 20261202, v1beta1 revision 20261202) each list 3 endpoints of the form `https://securitycenter.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `eu`, `me-central2`, `us`. The method URLs above use the global host `https://securitycenter.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://securitycenter.me-central2.rep.googleapis.com/`) and keep the path.
+- Added to the Discovery description: the `pageToken` rows of 22 methods (`securitycenter.organizations.securityHealthAnalyticsSettings.customModules.listDescendant` … `securitycenter.projects.sources.list`) end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
 - Source: https://securitycenter.googleapis.com/$discovery/rest?version=v1, https://securitycenter.googleapis.com/$discovery/rest?version=v1beta2, https://securitycenter.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related
