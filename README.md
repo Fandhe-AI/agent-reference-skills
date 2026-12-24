@@ -87,7 +87,7 @@ npx skills add Fandhe-AI/agent-reference-skills --skill react-router -g
 
 詳細なディレクトリ構成（`.claude/` の Agent・Rule・ワークフロースキル、`skills/` のスキル構造）は [CLAUDE.md](CLAUDE.md) の「Repository Structure」を参照。
 
-## スキル一覧（全 235 スキル）
+## スキル一覧（全 237 スキル）
 
 `aws-*` と `gcp-*` は下の表に載せていない。全スキルの名前は [docs/skills-list.md](docs/skills-list.md) を参照。
 
