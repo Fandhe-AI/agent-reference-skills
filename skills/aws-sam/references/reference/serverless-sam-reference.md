@@ -61,3 +61,4 @@ With AWS SAM, you can choose from a list of policy templates to scope your AWS L
 - [Telemetry in the AWS SAM CLI](./serverless-sam-telemetry.md)
 - [Image repositories for AWS SAM](./serverless-image-repositories.md)
 - [AWS SAM template](../template-specification/sam-specification.md)
+- [Install the AWS SAM CLI](../getting-started/install-sam-cli.md)

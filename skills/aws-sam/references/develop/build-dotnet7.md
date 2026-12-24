@@ -139,3 +139,4 @@ For a reference of the **sam build** command, see [sam build](https://docs.aws.a
 - [README](./README.md)
 - [Building Rust Lambda Event Functions with Cargo Lambda in AWS SAM](./building-rust.md)
 - [Building Python Lambda Event Functions with uv in AWS SAM](./building-python-uv.md)
+- [Install the AWS SAM CLI](../getting-started/install-sam-cli.md)

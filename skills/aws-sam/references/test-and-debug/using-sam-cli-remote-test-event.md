@@ -211,3 +211,6 @@ You can get a shareable test event from the EventBridge schema registry, modify 
 - [README](./README.md)
 - [Locally run API Gateway with AWS SAM](./serverless-sam-cli-using-start-api.md)
 - [Locally invoke Lambda Event Functions with AWS SAM](./serverless-sam-cli-using-invoke.md)
+- [AWS SAM prerequisites](../getting-started/prerequisites.md)
+- [Install the AWS SAM CLI](../getting-started/install-sam-cli.md)
+- [Configuring the AWS SAM CLI](../sam-cli-usage/using-sam-cli-configure.md)

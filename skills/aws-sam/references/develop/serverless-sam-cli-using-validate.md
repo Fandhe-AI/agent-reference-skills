@@ -31,3 +31,4 @@ $ sam validate
 - [README](./README.md)
 - [Build your application with AWS SAM](./serverless-building.md)
 - [Introduction to building with AWS SAM](./using-sam-cli-build.md)
+- [Configuring the AWS SAM CLI](../sam-cli-usage/using-sam-cli-configure.md)

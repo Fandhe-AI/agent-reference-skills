@@ -587,3 +587,4 @@ The `restore-keys` entry lets a run start from the most recent cache when the ke
 - [README](./README.md)
 - [Building Python Lambda Event Functions with uv in AWS SAM](./building-python-uv.md)
 - [Building Lambda Event Functions with custom runtimes in AWS SAM](./building-custom-runtimes.md)
+- [AWS SAM CLI](../sam-cli-usage/using-sam-cli.md)

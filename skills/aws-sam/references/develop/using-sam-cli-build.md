@@ -597,3 +597,5 @@ To learn more about using the `sam build` command, see the following:
 - [README](./README.md)
 - [Default build with AWS SAM](./serverless-sam-cli-using-build.md)
 - [Build your application with AWS SAM](./serverless-building.md)
+- [How AWS SAM works](../overview/what-is-sam-overview.md)
+- [Tutorial: Deploy a Hello World application with AWS SAM](../getting-started/serverless-getting-started-hello-world.md)

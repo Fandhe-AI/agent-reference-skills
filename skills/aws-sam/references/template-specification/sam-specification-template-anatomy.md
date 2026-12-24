@@ -113,3 +113,4 @@ To download and deploy a sample serverless application that contains an AWS SAM 
 - [AWS SAM template](./sam-specification.md)
 - [Globals section of the AWS SAM template](./sam-specification-template-anatomy-globals.md)
 - [CloudFormation language extensions support](./sam-specification-language-extensions.md)
+- [Tutorial: Deploy a Hello World application with AWS SAM](../getting-started/serverless-getting-started-hello-world.md)

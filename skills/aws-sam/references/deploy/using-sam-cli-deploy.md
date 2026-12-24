@@ -778,3 +778,8 @@ To learn more about using the AWS SAM CLI `sam deploy` command, see the followin
 - [README](./README.md)
 - [Options for deploying your application with AWS SAM](./deploying-options.md)
 - [Using CI/CD systems and pipelines to deploy with AWS SAM](./deploying-cicd-overview.md)
+- [How AWS SAM works](../overview/what-is-sam-overview.md)
+- [Tutorial: Deploy a Hello World application with AWS SAM](../getting-started/serverless-getting-started-hello-world.md)
+- [AWS SAM prerequisites](../getting-started/prerequisites.md)
+- [Install the AWS SAM CLI](../getting-started/install-sam-cli.md)
+- [Configuring the AWS SAM CLI](../sam-cli-usage/using-sam-cli-configure.md)

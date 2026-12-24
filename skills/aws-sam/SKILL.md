@@ -30,7 +30,7 @@ AWS (Amazon Web Services) の AWS SAM と AWS Serverless Application Repository 
 - 収録済み: AWS SAM CLI コマンドリファレンス（`references/sam-cli-command-reference/`、42 ページ）。コマンドの構文・引数・オプション・例: `sam build`・`sam delete`・`sam deploy`・`sam init`・`sam list`・`sam list endpoints`・`sam list resources`・`sam list stack-outputs`・`sam local callback`・`sam local callback fail`・`sam local callback heartbeat`・`sam local callback succeed`・`sam local execution`・`sam local execution get`・`sam local execution history`・`sam local execution stop`・`sam local generate-event`・`sam local invoke`・`sam local start-api`・`sam local start-lambda`・`sam logs`・`sam package`・`sam pipeline bootstrap`・`sam pipeline init`・`sam publish`・`sam remote callback`・`sam remote callback fail`・`sam remote callback heartbeat`・`sam remote callback succeed`・`sam remote execution`・`sam remote execution get`・`sam remote execution history`・`sam remote execution stop`・`sam remote invoke`・`sam remote test-event`・`sam remote test-event delete`・`sam remote test-event get`・`sam remote test-event list`・`sam remote test-event put`・`sam sync`・`sam traces`・`sam validate`
 - 収録済み: `serverlessapplicationrepository` の全 operation（14 件、`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
 - 収録済み: IAM アクション（`references/iam-actions/serverlessrepo.md`）
-- 未収録: 章の案内ページ（`chapter-create-application`・`reference-sam-cli`・`serverless-example-applications`・`serverless-getting-started`・`serverless-monitoring`・`serverless-sam-cli-command-reference`・`terraform-reference`）と Document history
+- 未収録: 章の案内ページ（`chapter-create-application`・`reference-sam-cli`・`serverless-example-applications`・`serverless-getting-started`・`serverless-monitoring`・`serverless-sam-cli-command-reference`・`terraform-reference`。前置きとリンク一覧だけで、リンク先の開発ガイドのページは収録済み）と Document history
 
 参照本文は英語。`overview/`・`getting-started/`・`sam-cli-usage/`・`example-applications/`・`template-specification/`・`resources-function/`・`resources-api/`・`resources-httpapi/`・`resources-websocketapi/`・`resources-statemachine/`・`resources-graphqlapi/`・`resources-other/`・`develop/`・`test-and-debug/`・`debug/`・`deploy/`・`monitoring/`・`publishing/`・`terraform/`・`reference/`・`policy-templates/`・`sam-cli-command-reference/` は AWS SAM Developer Guide の転記、`api/` と `iam-actions/` は Smithy モデル・Service Authorization Reference からの生成物。
 
@@ -122,17 +122,18 @@ skills/aws-sam/
 
 - 手書きガイド: AWS SAM Developer Guide (`https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/`) の Markdown twin、取得 2026-12-24（本文 CC BY-SA 4.0、コードは MIT-0）
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/serverlessapplicationrepository/service/2017-09-08/serverlessapplicationrepository-2017-09-08.json`
-- IAM アクション・リソース型・condition key（`references/iam-actions/`）と operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_serverlessrepo.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- IAM アクション・リソース型・condition key（`references/iam-actions/`）と operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_serverlessrepo.html`）の Markdown twin `full.md`（CC BY-SA 4.0）。取得日は `references/iam-actions/` が 2026-12-23、`IAM actions` 行が 2026-12-01
+- `references/iam-actions/serverlessrepo.md` のポリシー例: AWS Serverless Application Repository Developer Guide（`https://docs.aws.amazon.com/serverlessrepo/latest/devguide/security_iam_service-with-iam.html`）の Markdown twin、取得 2026-12-24（コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `botocore/data/serverlessrepo/2017-09-08/service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `serverlessrepo` ページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/overview/`、`references/getting-started/`、`references/sam-cli-usage/`、`references/example-applications/`、`references/template-specification/`、`references/resources-function/`、`references/resources-api/`、`references/resources-httpapi/`、`references/resources-websocketapi/`、`references/resources-statemachine/`、`references/resources-graphqlapi/`、`references/resources-other/`、`references/develop/`、`references/test-and-debug/`、`references/debug/`、`references/deploy/`、`references/monitoring/`、`references/publishing/`、`references/terraform/`、`references/reference/`、`references/policy-templates/`、`references/sam-cli-command-reference/`、`references/iam-actions/`、`references/api/` ページの「IAM actions」行）は `docs.aws.amazon.com` 由来で CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（手書きガイドのコード例）は MIT-0。本スキルの機械生成ページにはポリシー例を含まない
+- AWS ドキュメントのコード（手書きガイドのコード例と、`references/iam-actions/serverlessrepo.md` のポリシー例）は MIT-0
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、ページへの再構成、`Snippet taken from` による転記、callout の GitHub alert 化、Markdown twin がプレースホルダーに付けた二重波括弧の除去、Markdown twin がコードブロックに付けたリンク・表示用の行番号・余分な空白の除去、公式の誤りの訂正（`Corrected from the official docs`、根拠は各ページの `## Notes`）、動かないコード例の省略、リンク一覧の省略、Markdown 表への変換（Smithy モデルの変換を含む）、図（画像）の省略、タブの見出し・ラベル化、Markdown twin が callout 内で潰したリストの復元、置き換え可能な文字列の斜体化。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
+改変内容: 抜粋、ページへの再構成、`Snippet taken from` による転記、callout の GitHub alert 化、Markdown twin がプレースホルダーに付けた二重波括弧の除去、Markdown twin がコードブロックに付けたリンク・表示用の行番号・余分な空白の除去、公式の誤りの訂正（`Corrected from the official docs`、根拠は各ページの `## Notes`）、動かないコード例や安全でないコード例の省略、リンク一覧の省略、Markdown 表への変換（Smithy モデルの変換を含む）、図（画像）の省略、タブの見出し・ラベル化、Markdown twin が callout 内で潰したリストの復元、置き換え可能な文字列の斜体化。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。

@@ -75,3 +75,4 @@ For more information about IAM policies, see [Managing IAM policies](https://doc
 - [README](./README.md)
 - [Control API access with your AWS SAM template](./serverless-controlling-access-to-apis.md)
 - [Lambda authorizer examples for AWS SAM](./serverless-controlling-access-to-apis-lambda-authorizer.md)
+- [Tutorial: Deploy a Hello World application with AWS SAM](../getting-started/serverless-getting-started-hello-world.md)

@@ -65,3 +65,4 @@ To complete all prerequisites and set up Terraform, see [Getting started with Te
 - [Using the AWS SAM CLI with Terraform for local debugging and testing](./using-samcli-terraform.md)
 - [Using the AWS SAM CLI with Serverless.tf for local debugging and testing](./using-samcli-serverlesstf.md)
 - [sam metadata resource](./terraform-sam-metadata.md)
+- [How AWS SAM works](../overview/what-is-sam-overview.md)

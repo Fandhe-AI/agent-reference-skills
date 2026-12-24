@@ -277,3 +277,7 @@ For a demo of using `sam local`, see [AWS SAM for local development. Testing AWS
 - [README](./README.md)
 - [Introduction to testing with sam local invoke](./using-sam-cli-local-invoke.md)
 - [Introduction to testing with sam local start-api](./using-sam-cli-local-start-api.md)
+- [How AWS SAM works](../overview/what-is-sam-overview.md)
+- [AWS SAM prerequisites](../getting-started/prerequisites.md)
+- [Install the AWS SAM CLI](../getting-started/install-sam-cli.md)
+- [Configuring the AWS SAM CLI](../sam-cli-usage/using-sam-cli-configure.md)
