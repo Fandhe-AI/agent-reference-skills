@@ -228,7 +228,7 @@ NOTES
 
 ### gcloud ai models describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MODEL_ID`, `VERSION_ID`), also in its description, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MODEL_ID`, `VERSION_ID`), also in its description (which keeps the project name `example` of the help), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -239,12 +239,12 @@ SYNOPSIS
     gcloud ai models describe (MODEL : --region=REGION) [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    Describe a model MODEL_ID of project PROJECT_ID in region us-central1, run:
+    Describe a model MODEL_ID of project example in region us-central1, run:
 
         $ gcloud ai models describe MODEL_ID --project=PROJECT_ID \
             --region=us-central1
 
-    Describe a model MODEL_ID of version VERSION_ID of project PROJECT_ID in region us-central1,
+    Describe a model MODEL_ID of version VERSION_ID of project example in region us-central1,
     run:
 
         $ gcloud ai models describe MODEL_ID@VERSION_ID --project=PROJECT_ID \
