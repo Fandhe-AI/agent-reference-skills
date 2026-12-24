@@ -37,7 +37,7 @@ for svc, skill in P.items():
     if svc == 'generativelanguage':  # gcp-* が持つのは IAM ページだけ。API 本体は google-gemini-api スキル
         title = 'Gemini API (IAM roles only; for the API itself use the google-gemini-api skill)'
     if svc == 'jobfunctions':  # 製品のページではなく、見出しの文が他のページと違う
-        title = 'Predefined roles for job functions (role definitions not included)'
+        title = 'Predefined roles for job functions (permission lists not included)'
     roles = set(re.findall(r'#### [^|]*?\(`(roles/[A-Za-z0-9_.\-/]+)`\)', t))
     prefixes = sorted({r.split('/')[1].split('.')[0] for r in roles})
     nroles = len(roles)
@@ -97,7 +97,7 @@ if _ro: raise SystemExit(f'OUT_REASON: not OUT in product_map: {_ro}')
 DOCS_FIX = {'datalineage': ('https://docs.cloud.google.com/knowledge-catalog/docs/about-data-lineage',
             'Docs (Data Lineage API): the Discovery document gives `https://cloud.google.com/data-catalog`, the top page of Data Catalog; the Docs column links the data lineage overview of Knowledge Catalog instead (retrieved 2026-11-21).'),
  'jobfunctions': ('https://docs.cloud.google.com/iam/docs/job-functions/roles-for-job-functions',
-            'Predefined roles for job functions (`jobfunctions`) is not a product but a list of 9 `roles/iam.*` roles, such as `roles/iam.dataScientist` and `roles/iam.securityAuditor`. `gcp-foundation` covers how to choose roles, but not the definitions of these roles: see https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions . The Docs column links the page that describes which role suits which job (checked 2026-12-24).')}
+            'Predefined roles for job functions (`jobfunctions`) is not a product but a list of 9 `roles/iam.*` roles, such as `roles/iam.dataScientist` and `roles/iam.securityAuditor`. `gcp-foundation` lists their IDs, titles, and descriptions (`references/iam-guides/role-types/job-function-roles.md`), but not their permissions: see https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions . The Docs column links the page that describes which role suits which job (checked 2026-12-24).')}
 # 状態の表示。範囲の限定（scope）があれば括弧で添える（例: Data Catalog は検索・カタログ機能のみ停止）
 def life_label(x): return LABEL[x['status']] + (f' ({x["scope"]})' if x.get('scope') else '')
 def status(skill): return '対象外' if skill == 'OUT' else ('収録済み' if skill in PUBLISHED else STATUS)
