@@ -40,19 +40,18 @@ The connector name and VPC are immutable – delete the connector and recreate i
 [--help]
 ```
 
-### Options
+## Options / Props
 
-`--name` (string) [required]
-Name of the connector to show. If omitted, the command prompts for it; in CI you must pass it. Shorthand: -n.
-
-`--include-tags` (boolean)
-Also show the tags on the network connector. The tags are read with one more call, to ListTagsForResource, which needs the amplifygen3:ListTagsForResource permission. If that call fails, the command fails. With `--output` json, the tags are in Tags. Without this flag, the tags are not read.
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--name` | string, required | — | Name of the connector to show. If omitted, the command prompts for it; in CI you must pass it. Shorthand: -n. |
+| `--include-tags` | boolean | — | Also show the tags on the network connector. The tags are read with one more call, to ListTagsForResource, which needs the amplifygen3:ListTagsForResource permission. If that call fails, the command fails. With `--output` json, the tags are in Tags. Without this flag, the tags are not read. |
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/get.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/get.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section is omitted because it is the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
 
 ## Related

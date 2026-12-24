@@ -40,19 +40,18 @@ The command asks y/N before deleting. Pass `--yes` to skip the prompt; it is req
 [--help]
 ```
 
-### Options
+## Options / Props
 
-`--name` (string) [required]
-Name of the connector to delete. If omitted, the command prompts for it; in CI you must pass it. Shorthand: -n.
-
-`--yes` (boolean)
-Skip the confirmation prompt and delete the network connector immediately. Required in a headless CI (CI=true) session, where there is no prompt to answer.
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--name` | string, required | — | Name of the connector to delete. If omitted, the command prompts for it; in CI you must pass it. Shorthand: -n. |
+| `--yes` | boolean | — | Skip the confirmation prompt and delete the network connector immediately. Required in a headless CI (CI=true) session, where there is no prompt to answer. |
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/delete.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/delete.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section is omitted because it is the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
 
 ## Related

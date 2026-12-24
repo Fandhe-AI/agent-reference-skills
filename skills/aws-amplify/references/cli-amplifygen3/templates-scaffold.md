@@ -38,19 +38,18 @@ Write the built-in auth email for each flow to email-templates/\<flow>.html in t
 [--help]
 ```
 
-### Options
+## Options / Props
 
-`--flow` (string)
-Scaffold only this flow: verification, resetPassword, magicLink, emailOtp, changeEmail, deleteUser. Default: all six flows.
-
-`--force` (boolean)
-Overwrite existing template files.
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--flow` | string | — | Scaffold only this flow: verification, resetPassword, magicLink, emailOtp, changeEmail, deleteUser. Default: all six flows. |
+| `--force` | boolean | — | Overwrite existing template files. |
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/templates/scaffold.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/templates/scaffold.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section is omitted because it is the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
 
 ## Related

@@ -41,17 +41,6 @@ Secrets are written with an empty value, so no secret is saved on disk. Fill in 
 [--help]
 ```
 
-### Options
-
-`file` (string)
-Path of the dotenv file to write. Defaults to .env in the current directory.
-
-`--app` (string)
-App name. If omitted, the name is read from amplify.jsonc in the current directory, then package.json, then the current directory name. Shorthand: -a.
-
-`--env` (string)
-Environment to download the variables of. Defaults to preview. Shorthand: -e.
-
 ### Examples
 
 **To save an environment’s variables to a file**
@@ -81,11 +70,19 @@ Secrets are written with an empty value, so no secret is saved on disk. Fill in
 their values before uploading the file again with
 `aws amplifygen3 var upload`, which rejects empty values.
 
+## Options / Props
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `file` | string | — | Path of the dotenv file to write. Defaults to .env in the current directory. |
+| `--app` | string | — | App name. If omitted, the name is read from amplify.jsonc in the current directory, then package.json, then the current directory name. Shorthand: -a. |
+| `--env` | string | — | Environment to download the variables of. Defaults to preview. Shorthand: -e. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/var/download.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/var/download.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - The example is adapted because the downloaded dotenv file holds environment variables: it is written under `mktemp -d` instead of the current directory, so it is not left in a repository. The `Output:` block is the official one, for the unadapted file name.
 
 ## Related

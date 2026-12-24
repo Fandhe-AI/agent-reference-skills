@@ -39,17 +39,6 @@ List the environment variables of an environment, sorted by name. Secrets are sh
 [--help]
 ```
 
-### Options
-
-`--all` (boolean)
-Also list the variables provided by integrations connected to the environment. If one has the same name as a variable you set, your variable is shown.
-
-`--app` (string)
-App name. If omitted, the name is read from amplify.jsonc in the current directory, then package.json, then the current directory name. Shorthand: -a.
-
-`--env` (string)
-Environment to list the variables of. Defaults to preview. Shorthand: -e.
-
 ### Examples
 
 **Example 1: To list an environment’s variables**
@@ -95,11 +84,19 @@ DB_PASSWORD=********
 LOG_LEVEL=info
 ```
 
+## Options / Props
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--all` | boolean | — | Also list the variables provided by integrations connected to the environment. If one has the same name as a variable you set, your variable is shown. |
+| `--app` | string | — | App name. If omitted, the name is read from amplify.jsonc in the current directory, then package.json, then the current directory name. Shorthand: -a. |
+| `--env` | string | — | Environment to list the variables of. Defaults to preview. Shorthand: -e. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/var/list.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/var/list.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
 
 ## Related

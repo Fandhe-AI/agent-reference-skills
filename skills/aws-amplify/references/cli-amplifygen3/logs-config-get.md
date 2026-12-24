@@ -39,17 +39,6 @@ Show the log sampling settings of an environment. For access logs and firewall (
 [--help]
 ```
 
-### Options
-
-`--env` (string)
-Environment to show. Defaults to preview. Shorthand: -e.
-
-`--app` (string)
-App name. If omitted, the name is read from the config file (amplify.jsonc by default, see `--config`), then package.json in the current directory, then the current directory name. Shorthand: -a.
-
-`--config` (string)
-Path to the configuration file to read the app name from when `--app` is not passed. Defaults to amplify.jsonc in the current directory. Shorthand: -c.
-
 ### Examples
 
 **To show an environment’s log sampling settings**
@@ -86,11 +75,19 @@ A destination that has never been configured reports `Not configured` and
 `-` rather than a rate. To change these settings, use
 `aws amplifygen3 logs-config edit`.
 
+## Options / Props
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--env` | string | — | Environment to show. Defaults to preview. Shorthand: -e. |
+| `--app` | string | — | App name. If omitted, the name is read from the config file (amplify.jsonc by default, see `--config`), then package.json in the current directory, then the current directory name. Shorthand: -a. |
+| `--config` | string | — | Path to the configuration file to read the app name from when `--app` is not passed. Defaults to amplify.jsonc in the current directory. Shorthand: -c. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/logs-config/get.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/logs-config/get.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
 
 ## Related

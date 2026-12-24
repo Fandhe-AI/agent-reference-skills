@@ -39,17 +39,6 @@ key <value>
 [--help]
 ```
 
-### Options
-
-`key` (string) [required]
-Name of the variable to remove.
-
-`--app` (string)
-App name. If omitted, the name is read from amplify.jsonc in the current directory, then package.json, then the current directory name. Shorthand: -a.
-
-`--env` (string)
-Environment to remove the variable from. Defaults to preview. Repeat the flag for several environments, for example -e preview -e production. Shorthand: -e.
-
 ### Examples
 
 **Example 1: To remove a variable**
@@ -92,11 +81,19 @@ preview
 production
 ```
 
+## Options / Props
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `key` | string, required | — | Name of the variable to remove. |
+| `--app` | string | — | App name. If omitted, the name is read from amplify.jsonc in the current directory, then package.json, then the current directory name. Shorthand: -a. |
+| `--env` | string | — | Environment to remove the variable from. Defaults to preview. Repeat the flag for several environments, for example -e preview -e production. Shorthand: -e. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/var/unset.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/var/unset.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 
 ## Related
 

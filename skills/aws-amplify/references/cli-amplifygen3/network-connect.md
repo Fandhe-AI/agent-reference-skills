@@ -43,28 +43,21 @@ The attachment is saved on the environment, not in amplify.jsonc, and takes effe
 [--help]
 ```
 
-### Options
+## Options / Props
 
-`--name` (string) [required]
-Name of the connector to attach. It must already exist (see `aws amplifygen3 network create`). If omitted, the command prompts for it; in CI you must pass it. Shorthand: -n.
-
-`--env` (string) [required]
-Environment to attach the connector to, such as preview or production. The connector replaces any connector already attached to each requested stage, starting with the next deploy. If omitted, the command prompts for it; in CI you must pass it. Shorthand: -e.
-
-`--stage` (string)
-Stage to attach the connector to: build (while your app is built, for example to run a database migration) or runtime (while it serves requests). Repeatable: pass `--stage` once per stage. Omit `--stage` to attach both stages. The order the stages are supplied in does not matter. The connector named by `--name` is attached to every requested stage; a stage that is not requested keeps whatever it is attached to now.
-
-`--app` (string)
-App name. If omitted, the name is read from the config file (amplify.jsonc by default, see `--config`), then package.json in the current directory, then the current directory name. Shorthand: -a.
-
-`--config` (string)
-Path to the configuration file to read the app name from when `--app` is not passed. Defaults to amplify.jsonc in the current directory. Shorthand: -c.
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--name` | string, required | — | Name of the connector to attach. It must already exist (see `aws amplifygen3 network create`). If omitted, the command prompts for it; in CI you must pass it. Shorthand: -n. |
+| `--env` | string, required | — | Environment to attach the connector to, such as preview or production. The connector replaces any connector already attached to each requested stage, starting with the next deploy. If omitted, the command prompts for it; in CI you must pass it. Shorthand: -e. |
+| `--stage` | string | — | Stage to attach the connector to: build (while your app is built, for example to run a database migration) or runtime (while it serves requests). Repeatable: pass `--stage` once per stage. Omit `--stage` to attach both stages. The order the stages are supplied in does not matter. The connector named by `--name` is attached to every requested stage; a stage that is not requested keeps whatever it is attached to now. |
+| `--app` | string | — | App name. If omitted, the name is read from the config file (amplify.jsonc by default, see `--config`), then package.json in the current directory, then the current directory name. Shorthand: -a. |
+| `--config` | string | — | Path to the configuration file to read the app name from when `--app` is not passed. Defaults to amplify.jsonc in the current directory. Shorthand: -c. |
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/connect.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/connect.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section is omitted because it is the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
 
 ## Related

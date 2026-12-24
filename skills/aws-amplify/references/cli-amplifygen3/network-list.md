@@ -37,16 +37,17 @@ List the network connectors in your AWS account and Region, with each connector�
 [--help]
 ```
 
-### Options
+## Options / Props
 
-`--show-attachments` (boolean)
-Add a column with the number of environments each connector is attached to. Off by default because it makes one extra request per connector, which is slower when you have many connectors.
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--show-attachments` | boolean | — | Add a column with the number of environments each connector is attached to. Off by default because it makes one extra request per connector, which is slower when you have many connectors. |
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/list.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/list.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section is omitted because it is the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
 
 ## Related

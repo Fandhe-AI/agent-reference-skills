@@ -44,31 +44,22 @@ The update takes a while: the connector enters UPDATING. Pass `--watch` to wait 
 [--help]
 ```
 
-### Options
+## Options / Props
 
-`--name` (string) [required]
-Name of the connector to edit. If omitted, the command prompts for it; in CI you must pass it. Shorthand: -n.
-
-`--subnet` (string)
-ID of a subnet in the connector’s VPC, for example subnet-0abc1234. Repeat the flag for more subnets (up to 16). The subnets you pass replace all of the connector’s current subnets.
-
-`--security-group` (string)
-ID of a security group in the connector’s VPC, for example sg-0abc1234. Repeat the flag for more groups (up to 5). The groups you pass replace all of the connector’s current security groups.
-
-`--operator-role-arn` (string)
-ARN of an IAM role in your account that Amplify assumes to manage the connector’s network interfaces, for example arn:aws:iam::123456789012:role/MyOperatorRole. Replaces the connector’s current role. The role’s trust policy must let network-connectors.amplifygen3.amazonaws.com call sts:AssumeRole.
-
-`--watch` (boolean)
-Wait until the connector is ACTIVE or UPDATE_FAILED, instead of returning while it is still UPDATING. In CI or when run by an agent, the wait stops after 60 seconds unless you pass `--timeout`; the command then reports that the update is still in progress.
-
-`--timeout` (string)
-How long `--watch` waits before it stops, for example 30s, 5m, or 1h. Defaults to 10m in a terminal and 60s in CI or when run by an agent. Has no effect without `--watch`.
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--name` | string, required | — | Name of the connector to edit. If omitted, the command prompts for it; in CI you must pass it. Shorthand: -n. |
+| `--subnet` | string | — | ID of a subnet in the connector’s VPC, for example subnet-0abc1234. Repeat the flag for more subnets (up to 16). The subnets you pass replace all of the connector’s current subnets. |
+| `--security-group` | string | — | ID of a security group in the connector’s VPC, for example sg-0abc1234. Repeat the flag for more groups (up to 5). The groups you pass replace all of the connector’s current security groups. |
+| `--operator-role-arn` | string | — | ARN of an IAM role in your account that Amplify assumes to manage the connector’s network interfaces, for example arn:aws:iam::123456789012:role/MyOperatorRole. Replaces the connector’s current role. The role’s trust policy must let network-connectors.amplifygen3.amazonaws.com call sts:AssumeRole. |
+| `--watch` | boolean | — | Wait until the connector is ACTIVE or UPDATE_FAILED, instead of returning while it is still UPDATING. In CI or when run by an agent, the wait stops after 60 seconds unless you pass `--timeout`; the command then reports that the update is still in progress. |
+| `--timeout` | string | — | How long `--watch` waits before it stops, for example 30s, 5m, or 1h. Defaults to 10m in a terminal and 60s in CI or when run by an agent. Has no effect without `--watch`. |
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/edit.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/edit.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section is omitted because it is the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
 
 ## Related

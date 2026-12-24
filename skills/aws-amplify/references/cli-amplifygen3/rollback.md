@@ -44,20 +44,6 @@ While a gradual rollout is in progress the command fails (exit 251): run `aws am
 [--help]
 ```
 
-### Options
-
-`--env` (string)
-Environment to roll back. Defaults to preview. Shorthand: -e.
-
-`--id` (string)
-Roll back only if this deployment is the environment’s active deployment; otherwise the command makes no change. The ID must name a deployment of the environment, or the command fails with a not-found error. Find IDs with `aws amplifygen3 deployment list`.
-
-`--app` (string)
-App name. If omitted, the name is read from the config file (amplify.jsonc by default, see `--config`), then package.json in the current directory, then the current directory name. Shorthand: -a.
-
-`--config` (string)
-Path to the configuration file to read the app name from when `--app` is not passed. Defaults to amplify.jsonc in the current directory. Shorthand: -c.
-
 ### Examples
 
 **Example 1: To roll an environment back to its previous deployment**
@@ -107,9 +93,18 @@ Rolled back environment 'production' from deployment 'd-abc123xyz' to the most r
 To move to a particular earlier deployment instead of the previous one, use
 `aws amplifygen3 deployment promote`.
 
+## Options / Props
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--env` | string | — | Environment to roll back. Defaults to preview. Shorthand: -e. |
+| `--id` | string | — | Roll back only if this deployment is the environment’s active deployment; otherwise the command makes no change. The ID must name a deployment of the environment, or the command fails with a not-found error. Find IDs with `aws amplifygen3 deployment list`. |
+| `--app` | string | — | App name. If omitted, the name is read from the config file (amplify.jsonc by default, see `--config`), then package.json in the current directory, then the current directory name. Shorthand: -a. |
+| `--config` | string | — | Path to the configuration file to read the app name from when `--app` is not passed. Defaults to amplify.jsonc in the current directory. Shorthand: -c. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/rollback.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/rollback.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
