@@ -8,7 +8,7 @@ Tables of the Java, Python and Go runtime versions supported by each Apache Beam
 
 ## Signature / Usage
 
-To determine the earliest supported Go version for an Apache Beam SDK release, review the SDK's `go.mod` file. Replace `BEAM_SDK_VERSION` with the Apache Beam SDK version number, such as `2.76.0`.
+To determine the earliest supported Go version for an Apache Beam SDK release, review the SDK's `go.mod` file. Replace `BEAM_SDK_VERSION` with the Apache Beam SDK version number, such as `2.78.0`.
 
 ```text
 https://raw.githubusercontent.com/apache/beam/vBEAM_SDK_VERSION/sdks/go.mod
@@ -20,7 +20,7 @@ https://raw.githubusercontent.com/apache/beam/vBEAM_SDK_VERSION/sdks/go.mod
 
 | Apache Beam releases | Supported Java versions |
 |---|---|
-| 2.74.0-2.76.0 | 11, 17, 21, 25 |
+| 2.74.0-2.78.0 | 11, 17, 21, 25 |
 | 2.69.0-2.73.0 | 8, 11, 17, 21, 25 |
 | 2.52.0-2.68.0 | 8, 11, 17, 21 |
 | 2.37.0-2.51.0 | 8, 11, 17 |
@@ -31,7 +31,8 @@ https://raw.githubusercontent.com/apache/beam/vBEAM_SDK_VERSION/sdks/go.mod
 
 | Apache Beam releases | Supported Python versions |
 |---|---|
-| 2.73.0-2.76.0 | 3.10, 3.11, 3.12, 3.13, 3.14 |
+| 2.78.0 | 3.11, 3.12, 3.13, 3.14 |
+| 2.73.0-2.77.0 | 3.10, 3.11, 3.12, 3.13, 3.14 |
 | 2.70.0-2.72.0 | 3.10, 3.11, 3.12, 3.13 |
 | 2.69.0 | 3.9, 3.10, 3.11, 3.12, 3.13 |
 | 2.61.0-2.68.0 | 3.9, 3.10, 3.11, 3.12 |
@@ -53,7 +54,7 @@ https://raw.githubusercontent.com/apache/beam/vBEAM_SDK_VERSION/sdks/go.mod
 
 | Apache Beam releases | Supported Go versions |
 |---|---|
-| 2.73.0-2.76.0 | 1.26 or later |
+| 2.73.0-2.78.0 | 1.26 or later |
 | 2.69.0-2.72.0 | 1.25 or later |
 | 2.64.0-2.68.0 | 1.23 or later |
 | 2.63.0 | 1.22.10 or later |
@@ -69,7 +70,7 @@ https://raw.githubusercontent.com/apache/beam/vBEAM_SDK_VERSION/sdks/go.mod
 - Python 2 appears in the older rows of the Python table as written in the source; the Python quickstart states: "Dataflow no longer supports pipelines using Python 2." (https://docs.cloud.google.com/dataflow/docs/guides/create-pipeline-python, retrieved 2026-11-28).
 - Versions are copied exactly as the source writes them.
 - Snippet is the `go.mod` URL pattern shown in the source.
-- Source: https://docs.cloud.google.com/dataflow/docs/support/beam-runtime-support (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dataflow/docs/support/beam-runtime-support (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

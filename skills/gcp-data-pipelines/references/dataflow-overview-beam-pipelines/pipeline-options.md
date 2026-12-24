@@ -234,6 +234,12 @@ Snippet taken from https://docs.cloud.google.com/dataflow/docs/guides/setting-pi
 - Corrected from the official docs: three option rows link the gcloud flag as `--additional_experiments`; the gcloud 593.0.0 help for `gcloud dataflow flex-template run` names it `--additional-experiments`, and the rows use that name.
 - Snippet taken from https://docs.cloud.google.com/dataflow/docs/guides/setting-pipeline-options
 
+### Launcher VM placement
+
+- Since December 15, 2026, Dataflow selects zones and machine types flexibly for the Flex Template launcher VM. If you don't set the zone, the launcher VM can be placed in any available zone in the region; if you don't set `launcherMachineType` (`launcher_machine_type`), Dataflow falls back across compatible 2nd and 4th generation machine types, including for jobs with the `enable_confidential_compute` experiment. A value that you set is used as is.
+- The pipeline options reference still says the default is typically `e2-standard-2` (retrieved 2026-12-24).
+- Source: https://docs.cloud.google.com/dataflow/docs/release-notes (retrieved 2026-12-24; December 15, 2026 entry)
+
 ## Related
 
 - [setting-pipeline-options.md](./setting-pipeline-options.md)
