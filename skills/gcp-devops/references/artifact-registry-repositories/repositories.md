@@ -52,7 +52,7 @@ The mode cannot be changed after the repository is created. Each repository hold
 |---|---|
 | Standard | Private artifacts; upload and download directly; Artifact Analysis can scan. |
 | Remote | Read-only proxy that caches artifacts from upstream standard Artifact Registry repositories or external sources (Docker Hub, Maven Central, PyPI, Debian, CentOS). First request downloads and caches; later requests serve the cache. |
-| Connector (Preview) | Proxy that does not cache; all requests are handled by the upstream source. For full auditability or policies that prevent caching. |
+| Connector | Proxy that does not cache; all requests are handled by the upstream source. For full auditability or policies that prevent caching. |
 | Virtual | Read-only single access point over one or more upstream repositories of the same format; an upstream can be standard, remote or virtual. Priority controls order; helps mitigate dependency confusion. |
 
 ### Cleanup policy criteria
@@ -90,7 +90,7 @@ The mode cannot be changed after the repository is created. Each repository hold
 - Labels group and filter repositories (by stage, team, billing); tags on repositories are for programmatic policy control across an organization.
 - Artifact Analysis, Cloud KMS and VPC Service Controls details are in `gcp-security`; IAM and organization policy in `gcp-foundation`.
 - The source page has no code block; the text block above is the source's example image listing.
-- Source: https://docs.cloud.google.com/artifact-registry/docs/repositories (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/artifact-registry/docs/repositories (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

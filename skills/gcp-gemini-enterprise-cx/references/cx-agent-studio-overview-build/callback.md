@@ -25,9 +25,9 @@ Callbacks are an advanced feature that hooks into a specific agent's execution w
 |---|---|
 | Name | after_agent_callback |
 | Execution | Called after the agent completes. |
-| Purpose | Useful for cleanup tasks, post-execution validation, modifying final state, or updating the agent response. |
+| Purpose | Useful for cleanup tasks, post-execution validation, modifying final state, or appending to the agent response. |
 | Arguments | CallbackContext |
-| Return | Content (optional): If set, replace the agent's output with the provided output. |
+| Return | Content (optional): If set, the callback appends the provided output to the agent's response instead of replacing it. To replace or modify a model response, use `after_model_callback`. |
 | ADK callback | [after agent callback](https://google.github.io/adk-docs/callbacks/types-of-callbacks/#after-agent-callback) |
 
 ### before_model_callback
@@ -196,7 +196,11 @@ def after_model_callback(callback_context: CallbackContext, llm_response: LlmRes
 
 ## Notes
 
-- Sandbox: Python callback code runs in a sandboxed environment. No Private network access (PNA): callbacks cannot reach private IP addresses or resolve private DNS domains, even if Service Directory is configured; use a tool type that supports Private network access (OpenAPI or MCP tools) instead. Callbacks can only access endpoints publicly available on the internet.
+- Sandbox: Python callback code runs in a sandboxed environment. No Private network access (PNA): callbacks cannot reach private IP addresses or resolve private DNS domains, even if Service Directory is configured; use a tool type that supports Private network access (OpenAPI or MCP tools) instead. Public internet endpoints are reachable only with the pre-injected `ces_requests` client.
+- Sandbox packages: only a curated set of preinstalled libraries (see the Python runtime reference); `pip install`, `requirements.txt` and external PyPI packages aren't supported. Unbundled top-level imports fail validation on **Save**; unbundled imports inside a function body fail at runtime. For third-party packages or custom SDKs, deploy the logic to Cloud Run or Cloud Run functions and expose it as an OpenAPI tool.
+- Debugging: client logging libraries such as `google.cloud.logging` aren't in the sandbox; use `print()`. Output appears in the simulator trace (`stdout`) and streams to Cloud Logging when **Enable Cloud Logging** is on in the agent application settings.
+- Multimodal input: the underlying model accepts `image/png`, `image/jpeg` and `image/webp` up to 7 MiB. In callbacks, audio blobs become text transcripts, and non-transcript `inline_data` parts (such as images) might be missing from session `events` (and `get_last_user_input()`). Validate images client-side and track uploads across turns with a boolean session variable.
+- Best practices (the official "Best practices and patterns" page): prefer built-in features (handoff rules, modular components, guardrails, `x-ces-session-context`) to custom code, keep callbacks few and lightweight, pick the lowest-frequency stage, and guard against runtime exceptions.
 - Create a callback: open the agent settings, **Add code**, select a callback type, provide Python code, **Save**. Classes and functions available to callback code are in the Python runtime reference; the channel or modality of a conversation can be checked with the `_session` global variable.
 - Custom payloads: supplementary non-textual structured data (typically JSON) in an agent's response, for example agent escalation/handoff routing instructions (such as a queue), or rich content and client-side actions (image URLs, quick-reply chips). They can be returned alone deterministically, with an LLM-generated text response, or with a static text response. The payload value is not visible to the LLM. Payloads are generated and set only in callbacks (`before_model_callback` or `after_model_callback`), as a Blob with `mime_type` `application/json`, created with `Part.from_json(data=payload_string)`.
 - At runtime the payload is populated as a Struct in the `payload` field of both `RunSession` and `BidiRunSession` of the `ces` v1 SessionService (https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/reference/rpc/google.cloud.ces.v1#google.cloud.ces.v1.SessionService.RunSession).
@@ -204,7 +208,7 @@ def after_model_callback(callback_context: CallbackContext, llm_response: LlmRes
 - Corrected from the official docs: the source's `before_tool_callback` sample modifies `input['input_arg']` and `input['additional_arg']` ("Modify the arguments for the tool call in-place.") and then unconditionally returns `{"result": "ok"}` ("Override the tool call and return a mocked result."); by the page's own contract for the return value ("If set, tool execution is skipped and this output is provided to the model."), the tool is then never called, so the argument changes have no effect. The page keeps both behaviors but separates them by tool name: returning the mocked dictionary skips the tool, modifying the arguments is followed by `return None`, so the tool runs, and the arguments of any other tool are left unchanged, because `input_arg` / `additional_arg` are example argument names that another tool may not accept. That in-place changes to `input` reach the tool when `None` is returned rests on the source's comment and the table's Purpose ("inspection and modification of tool arguments"); the CX Agent Studio runtime's handling is not otherwise stated in the official docs. `TOOL_TO_MOCK` and `TOOL_TO_MODIFY` are placeholders for your tools' names; `tool.name` is used the same way in the source's `after_tool_callback` sample (`if tool.name == "get_user_info":`).
 - The source's `before_model_callback` sample skips the LLM call and forces a function call.
 - The source also has code samples for `before_agent_callback` (set a default `username` variable), `after_agent_callback` (increment a per-agent counter), `after_tool_callback` (override a `get_user_info` response) and a `before_model_callback` custom payload when an `escalate` tool is called; they are omitted here.
-- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/callback (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/callback (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

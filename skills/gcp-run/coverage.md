@@ -11,7 +11,7 @@ SKILL.md から分けた節。原文のまま置いている。
 - ボリュームマウント（Cloud Storage / NFS / in-memory）— `run/docs/configuring/services/cloud-storage-volume-mounts`
 - ベースイメージ・自動更新・ビルド設定 — `run/docs/configuring/services/runtime-base-images`
 - HTTP/2・セッションアフィニティ・Webhook — `run/docs/configuring/http2`、`run/docs/configuring/session-affinity`
-- jobs / worker pools の GPU・Worker pool の Kafka autoscaler — `run/docs/configuring/jobs/gpu`、`run/docs/configuring/workerpools/kafka-autoscaler`
+- jobs / worker pools の GPU・Worker pool の外部メトリクスによる自動スケーリング（CREMA。旧 Kafka autoscaler のページはここへ転送） — `run/docs/configuring/jobs/gpu`、`run/docs/configuring/workerpools/crema-autoscaling`
 - 高度なセキュリティ（IAP・CMEK・VPC Service Controls・Binary Authorization・Cloud Armor・custom audiences）— `run/docs/securing/identity-aware-proxy-cloud-run`、`run/docs/securing/using-cmek`、`run/docs/securing/using-vpc-service-controls`
 - Direct VPC への移行・Shared VPC host / service project・Cloud Service Mesh — `run/docs/configuring/migrate-direct-vpc`、`run/docs/configuring/shared-vpc-host-project`
 - マルチリージョン・CDN — `run/docs/multiple-regions`、`run/docs/set-up-cdn`

@@ -71,7 +71,7 @@ If you have no API key or Cloud Build could not retrieve one, create one on the 
 | `--name`, `--description` | Trigger name; optional description |
 | `--region` | Trigger region; must be a region other than `global` |
 | `--secret` | `projects/PROJECT_ID/secrets/SECRET_NAME/versions/SECRET_VERSION` used to authenticate incoming requests |
-| `--service-account` | Service account for all user-controlled operations of the trigger; if not defined the default Cloud Build service account is used |
+| `--service-account` | Service account for all user-controlled operations of the trigger; can be omitted only in projects that use the legacy Cloud Build service account (see Notes) |
 | `--repository` | `projects/PROJECT_ID/locations/REGION/connections/CONNECTION_NAME/repositories/REPO_NAME` |
 | `--build-config` | Path to a build config in a Cloud Build repository; cannot be combined with `--inline-config` or Dockerfile flags |
 | `--inline-config` | Path to a local inline build config; cannot be combined with `--build-config` or Dockerfile flags |
@@ -98,13 +98,13 @@ If you have no API key or Cloud Build could not retrieve one, create one on the 
 - Credentials: the webhook URL contains your API key and secret value as query parameters. Treat both as credentials, never commit the URL, and restrict the API key. The `curl` example puts the whole URL on the command line, so it is visible in the shell history and the process list while it runs; do not echo or log it, and run it only from a trusted shell. Prefer a placeholder in scripts and read values from Secret Manager at call time.
 - Webhook secrets live in Secret Manager; Cloud Build generates one automatically when you choose "Use a new secret".
 - Pull request triggers: the source warns that any user with read access to the repository can submit a pull request that may run a build with the pull request's changes; use manual approvals to gate pull request builds on public repositories and keep comment control enabled.
-- If `--service-account` is omitted the default Cloud Build service account is used, which is not recommended; a user-specified service account needs a Cloud Logging or Cloud Storage logs bucket (see the trigger creation page).
+- Source inconsistency: this page says the default Cloud Build service account is used if you do not define a service account, while https://docs.cloud.google.com/build/docs/securing-builds/configure-user-specified-service-accounts (retrieved 2026-12-24) says omitting it works only in projects that use the legacy Cloud Build service account; in other projects trigger creation fails with `INVALID_ARGUMENT`. A user-specified service account needs a Cloud Logging or Cloud Storage logs bucket (see the trigger creation page).
 - Adapted from the official docs: the source's inline config has only `steps`, although the trigger command passes `--service-account`. Builds with a user-specified service account need `options.logging: CLOUD_LOGGING_ONLY`, or `logsBucket` with `options.logging: GCS_ONLY` (see configure-user-specified-service-accounts.md in this skill), so the example sets `CLOUD_LOGGING_ONLY`.
 - Corrected from the official docs: the single command listing `--trigger-config=...`, `--build-config=...`, `--inline-config=...`, `--dockerfile=...`, `--tag=...` and `--branch=...` together was reduced to one valid combination.
 - Only the 2nd gen tab of the source is retained (the page also has a 1st gen tab). Cloud Build repositories (2nd gen) manage authentication tokens through Secret Manager and can post build status to the provider.
 - Cloud Build is Google Cloud's managed build service; Secret Manager is covered by `gcp-security`.
 - The source also shows Console steps.
-- Source: https://docs.cloud.google.com/build/docs/automate-builds-webhook-events (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/build/docs/automate-builds-webhook-events (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

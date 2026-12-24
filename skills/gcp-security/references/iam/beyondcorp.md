@@ -20,25 +20,25 @@ Predefined roles of `beyondcorp` (role ID, description, included permissions) an
 
 - Launch stage: Beta
 - Editor role for Cloud BeyondCorp
-- Permissions (51): `beyondcorp.appConnections.create`, `beyondcorp.appConnections.delete`, `beyondcorp.appConnections.get`, `beyondcorp.appConnections.getIamPolicy`, `beyondcorp.appConnections.list`, `beyondcorp.appConnections.listEffectiveTags`, `beyondcorp.appConnections.listTagBindings`, `beyondcorp.appConnections.update`, `beyondcorp.appConnectors.create`, `beyondcorp.appConnectors.delete`, `beyondcorp.appConnectors.get`, `beyondcorp.appConnectors.getIamPolicy`, `beyondcorp.appConnectors.list`, `beyondcorp.appConnectors.listEffectiveTags`, `beyondcorp.appConnectors.listTagBindings`, `beyondcorp.appConnectors.reportStatus`, `beyondcorp.appConnectors.update`, `beyondcorp.appGateways.create`, `beyondcorp.appGateways.delete`, `beyondcorp.appGateways.get`, `beyondcorp.appGateways.getIamPolicy`, `beyondcorp.appGateways.list`, `beyondcorp.appGateways.listEffectiveTags`, `beyondcorp.appGateways.listTagBindings`, `beyondcorp.appGateways.update`, `beyondcorp.locations.get`, `beyondcorp.locations.list`, `beyondcorp.operations.cancel`, `beyondcorp.operations.delete`, `beyondcorp.operations.get`, `beyondcorp.operations.list`, `beyondcorp.securityGateways.create`, `beyondcorp.securityGateways.delete`, `beyondcorp.securityGateways.get`, `beyondcorp.securityGateways.getIamPolicy`, `beyondcorp.securityGateways.list`, `beyondcorp.securityGateways.update`, `beyondcorp.sgApplications.create`, `beyondcorp.sgApplications.delete`, `beyondcorp.sgApplications.get`, `beyondcorp.sgApplications.getIamPolicy`, `beyondcorp.sgApplications.list`, `beyondcorp.sgApplications.update`, `beyondcorp.subscriptions.create`, `beyondcorp.subscriptions.get`, `beyondcorp.subscriptions.list`, `beyondcorp.subscriptions.terminate`, `beyondcorp.subscriptions.update`, `resourcemanager.organizations.get`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
+- Permissions (54): `beyondcorp.appConnections.create`, `beyondcorp.appConnections.delete`, `beyondcorp.appConnections.get`, `beyondcorp.appConnections.getIamPolicy`, `beyondcorp.appConnections.list`, `beyondcorp.appConnections.listEffectiveTags`, `beyondcorp.appConnections.listTagBindings`, `beyondcorp.appConnections.update`, `beyondcorp.appConnectors.create`, `beyondcorp.appConnectors.delete`, `beyondcorp.appConnectors.get`, `beyondcorp.appConnectors.getIamPolicy`, `beyondcorp.appConnectors.list`, `beyondcorp.appConnectors.listEffectiveTags`, `beyondcorp.appConnectors.listTagBindings`, `beyondcorp.appConnectors.reportStatus`, `beyondcorp.appConnectors.update`, `beyondcorp.appGateways.create`, `beyondcorp.appGateways.delete`, `beyondcorp.appGateways.get`, `beyondcorp.appGateways.getIamPolicy`, `beyondcorp.appGateways.list`, `beyondcorp.appGateways.listEffectiveTags`, `beyondcorp.appGateways.listTagBindings`, `beyondcorp.appGateways.update`, `beyondcorp.locations.get`, `beyondcorp.locations.list`, `beyondcorp.operations.cancel`, `beyondcorp.operations.delete`, `beyondcorp.operations.get`, `beyondcorp.operations.list`, `beyondcorp.securityGateways.create`, `beyondcorp.securityGateways.delete`, `beyondcorp.securityGateways.get`, `beyondcorp.securityGateways.getIamPolicy`, `beyondcorp.securityGateways.list`, `beyondcorp.securityGateways.networkAccess`, `beyondcorp.securityGateways.routeDiscovery`, `beyondcorp.securityGateways.update`, `beyondcorp.sgApplications.access`, `beyondcorp.sgApplications.create`, `beyondcorp.sgApplications.delete`, `beyondcorp.sgApplications.get`, `beyondcorp.sgApplications.getIamPolicy`, `beyondcorp.sgApplications.list`, `beyondcorp.sgApplications.update`, `beyondcorp.subscriptions.create`, `beyondcorp.subscriptions.get`, `beyondcorp.subscriptions.list`, `beyondcorp.subscriptions.terminate`, `beyondcorp.subscriptions.update`, `resourcemanager.organizations.get`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
 
 #### Cloud BeyondCorp Viewer (`roles/beyondcorp.viewer`)
 
 - Launch stage: Beta
 - Read-only access to all Cloud BeyondCorp resources.
-- Permissions (30): `beyondcorp.appConnections.get`, `beyondcorp.appConnections.getIamPolicy`, `beyondcorp.appConnections.list`, `beyondcorp.appConnections.listEffectiveTags`, `beyondcorp.appConnections.listTagBindings`, `beyondcorp.appConnectors.get`, `beyondcorp.appConnectors.getIamPolicy`, `beyondcorp.appConnectors.list`, `beyondcorp.appConnectors.listEffectiveTags`, `beyondcorp.appConnectors.listTagBindings`, `beyondcorp.appGateways.get`, `beyondcorp.appGateways.getIamPolicy`, `beyondcorp.appGateways.list`, `beyondcorp.appGateways.listEffectiveTags`, `beyondcorp.appGateways.listTagBindings`, `beyondcorp.locations.get`, `beyondcorp.locations.list`, `beyondcorp.operations.get`, `beyondcorp.operations.list`, `beyondcorp.securityGateways.get`, `beyondcorp.securityGateways.getIamPolicy`, `beyondcorp.securityGateways.list`, `beyondcorp.sgApplications.get`, `beyondcorp.sgApplications.getIamPolicy`, `beyondcorp.sgApplications.list`, `beyondcorp.subscriptions.get`, `beyondcorp.subscriptions.list`, `resourcemanager.organizations.get`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
+- Permissions (33): `beyondcorp.appConnections.get`, `beyondcorp.appConnections.getIamPolicy`, `beyondcorp.appConnections.list`, `beyondcorp.appConnections.listEffectiveTags`, `beyondcorp.appConnections.listTagBindings`, `beyondcorp.appConnectors.get`, `beyondcorp.appConnectors.getIamPolicy`, `beyondcorp.appConnectors.list`, `beyondcorp.appConnectors.listEffectiveTags`, `beyondcorp.appConnectors.listTagBindings`, `beyondcorp.appGateways.get`, `beyondcorp.appGateways.getIamPolicy`, `beyondcorp.appGateways.list`, `beyondcorp.appGateways.listEffectiveTags`, `beyondcorp.appGateways.listTagBindings`, `beyondcorp.locations.get`, `beyondcorp.locations.list`, `beyondcorp.operations.get`, `beyondcorp.operations.list`, `beyondcorp.securityGateways.get`, `beyondcorp.securityGateways.getIamPolicy`, `beyondcorp.securityGateways.list`, `beyondcorp.securityGateways.networkAccess`, `beyondcorp.securityGateways.routeDiscovery`, `beyondcorp.sgApplications.access`, `beyondcorp.sgApplications.get`, `beyondcorp.sgApplications.getIamPolicy`, `beyondcorp.sgApplications.list`, `beyondcorp.subscriptions.get`, `beyondcorp.subscriptions.list`, `resourcemanager.organizations.get`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
 
 #### Cloud BeyondCorp SecurityGateway Service Discovery User (`roles/beyondcorp.serviceDiscoveryUser`)
 
 - Launch stage: Beta
 - Security Gateway Service Discovery User
-- Permissions: none listed on the source page.
+- Permissions (1): `beyondcorp.securityGateways.routeDiscovery`
 
 #### Cloud BeyondCorp SecurityGateway Application resource User (`roles/beyondcorp.sgApplicationUser`)
 
 - Launch stage: Beta
 - Access SecurityGateway Application resource
-- Permissions: none listed on the source page.
+- Permissions (1): `beyondcorp.sgApplications.access`
 
 #### Cloud BeyondCorp Subscription Admin (`roles/beyondcorp.subscriptionAdmin`)
 
@@ -56,7 +56,7 @@ Predefined roles of `beyondcorp` (role ID, description, included permissions) an
 
 - Launch stage: Beta
 - Access Security Gateway upstreams
-- Permissions: none listed on the source page.
+- Permissions (1): `beyondcorp.securityGateways.networkAccess`
 
 ### Example: inspect a role
 
@@ -119,8 +119,11 @@ This page gives no grant command: choose the least-privileged role that covers t
 | `beyondcorp.securityGateways.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/beyondcorp.admin`, `roles/beyondcorp.editor`, `roles/beyondcorp.viewer`, `roles/iam.supportUser` |
 | `beyondcorp.securityGateways.getIamPolicy` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/beyondcorp.admin`, `roles/beyondcorp.editor`, `roles/beyondcorp.viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/iam.securityAuditor`, `roles/iam.supportUser` |
 | `beyondcorp.securityGateways.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/beyondcorp.admin`, `roles/beyondcorp.editor`, `roles/beyondcorp.viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/iam.securityAuditor`, `roles/iam.supportUser` |
+| `beyondcorp.securityGateways.networkAccess` | `roles/beyondcorp.editor`, `roles/beyondcorp.viewer`, `roles/beyondcorp.upstreamAccess` |
+| `beyondcorp.securityGateways.routeDiscovery` | `roles/beyondcorp.editor`, `roles/beyondcorp.viewer`, `roles/beyondcorp.serviceDiscoveryUser` |
 | `beyondcorp.securityGateways.setIamPolicy` | `roles/admin`, `roles/owner`, `roles/beyondcorp.admin`, `roles/iam.securityAdmin` |
 | `beyondcorp.securityGateways.update` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/beyondcorp.admin`, `roles/beyondcorp.editor` |
+| `beyondcorp.sgApplications.access` | `roles/beyondcorp.editor`, `roles/beyondcorp.viewer`, `roles/beyondcorp.sgApplicationUser` |
 | `beyondcorp.sgApplications.create` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/beyondcorp.admin`, `roles/beyondcorp.editor` |
 | `beyondcorp.sgApplications.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/beyondcorp.admin`, `roles/beyondcorp.editor` |
 | `beyondcorp.sgApplications.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/beyondcorp.admin`, `roles/beyondcorp.editor`, `roles/beyondcorp.viewer`, `roles/iam.supportUser` |
@@ -136,7 +139,7 @@ This page gives no grant command: choose the least-privileged role that covers t
 
 ## Notes
 
-- Roles and permissions of the `beyondcorp` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
+- Roles and permissions of the `beyondcorp` service from the IAM roles and permissions reference (retrieved 2026-12-23); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
 - The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/beyondcorp (CC BY 4.0; https://developers.google.com/site-policies)
 

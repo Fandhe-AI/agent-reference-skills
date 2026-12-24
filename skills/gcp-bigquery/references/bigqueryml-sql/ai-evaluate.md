@@ -12,12 +12,11 @@ reference time series based on historical data, or
 [TabFM](https://docs.cloud.google.com/bigquery/docs/tabfm-model) predicted data against
 ground truth data.
 
-For example, suppose you have
-tables that contain data about car rentals each day. The following query
-returns statistics about how well the model predicts car rentals in the current
-year based on the previous year:
+For example, suppose you have tables that contain data about car rentals each
+day. The following query returns statistics about how well the model predicts
+car rentals in the current year based on the previous year:
 
-```sql
+```googlesql
 SELECT *
 FROM
   AI.EVALUATE(
@@ -116,7 +115,9 @@ FROM
 - `MODEL`: a `STRING` value that specifies the name
   of the model to use. Supported models include `TimesFM 2.5`
   and `TimesFM 3.0` ([Preview](https://cloud.google.com/products#product-launch-stages)).
-  The default value is `TimesFM 2.5`.
+  The default value is `TimesFM 2.5`. For a comparison of TimesFM versions,
+  see
+  [Compare TimesFM versions](https://docs.cloud.google.com/bigquery/docs/timesfm-model#compare-timesfm-versions).
 
 - `ID_COLS`: an `ARRAY<STRING>` value that specifies the
   names of one or more ID columns. Each unique combination of IDs identifies a
@@ -128,7 +129,7 @@ FROM
   - `INT64`
 - `HORIZON`: an `INT64` value that specifies the number of
   forecasted time points to evaluate. The default value is `1024`. The valid
-  input range is `[1, 10,000]`.
+  input range is `[1, 10000]`.
 
 - `CONTEXT_WINDOW`: an `INT64` value that specifies the
   context window length used by BigQuery ML's built-in TimesFM model.
@@ -140,38 +141,50 @@ FROM
   | **Model name** | **Supported context window length** |
   |---|---|
   | `TimesFM 2.5` | 64, 128, 256, 512, 1024, 2048, 4096, 8192, 15360 |
-  | `TimesFM 3.0` | `n * 32` where `n` is an integer in the range `[2, 64]` |
+  | `TimesFM 3.0` | An integer in the range `[64, 14336]` |
 
-  If you don't specify a `CONTEXT_WINDOW` value when you use the
-  `TimesFM 2.5` model, the `AI.FORECAST` function
-  automatically chooses the smallest possible context window length to use that
-  is still large enough to cover the number of time series data points in your
-  input data. If you don't specify a `CONTEXT_WINDOW` value when you use the
-  `TimesFM 3.0` model, the `AI.FORECAST` function defaults to the maximum
-  supported size, `2048`. The following table shows the relationships between
-  the number of time series data points in the input data, the selected context
-  window length, and the corresponding supported TimesFM model name:
+  If you don't specify a `CONTEXT_WINDOW` value:
+  - For `TimesFM 3.0`, `AI.EVALUATE` uses all available historical data points in each time series, up to 14,336 points.
+  - For `TimesFM 2.5`, `AI.EVALUATE` automatically chooses the smallest supported length greater than or equal to the number of historical data points in each time series, up to 15,360 points. The following table shows the relationship between the number of time series data points and the selected context window length for `TimesFM 2.5`:
 
-  | **Number of time series data points** | **Context window length** | **Supported model names** |
-  |---|---|---|
-  | (`1`, `64`\] | 64 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | (`65`, `128`\] | 128 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | (`129`, `256`\] | 256 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | (`257`, `512`\] | 512 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | (`513`, `1024`\] | 1,024 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | (`1025`, `2048`\] | 2,048 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | (`2049`, `4096`\] | 4,096 | `TimesFM 2.5` |
-  | (`4097`, `8192`\] | 8,192 | `TimesFM 2.5` |
-  | (`8193`, `15360`\] | 15,360 | `TimesFM 2.5` |
-  | `15360` | 15,360 | `TimesFM 2.5` |
+  | Number of time series data points | Context window length |
+  |---|---|
+  | `[3, 64]` | 64 |
+  | `(64, 128]` | 128 |
+  | `(128, 256]` | 256 |
+  | `(256, 512]` | 512 |
+  | `(512, 1024]` | 1,024 |
+  | `(1024, 2048]` | 2,048 |
+  | `(2048, 4096]` | 4,096 |
+  | `(4096, 8192]` | 8,192 |
+  | `(8192, 15360]` | 15,360 |
+  | `> 15360` | 15,360 |
 
-  For the `TimesFM 3.0` model, 2,048 is the maximum number of
-  time series data
-  points that are passed to the model. For the `TimesFM 2.5` model, 15,360 is
-  the maximum number of time series data points that are passed to the model.
-  Any additional time series data points in the input data are ignored.
+  For the `TimesFM 3.0` model, 14,336 is the maximum number of time series
+  data points that are passed to the model. For the `TimesFM 2.5` model,
+  15,360 is the maximum number of time series data points that are passed
+  to the model. Any additional time series data points in the input data are
+  ignored.
 
 #### TabFM
+
+> [!WARNING]
+>
+> **Preview**
+>
+>
+> This product or feature is
+>
+> subject to the "Pre-GA Offerings Terms" in the General Service Terms section
+> of the [Service Specific
+> Terms](https://docs.cloud.google.com/terms/service-terms#1).
+>
+> Pre-GA products and features are available "as is" and might have limited support.
+>
+> For more information, see the
+> [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages).
+
+<br />
 
 ```googlesql
 SELECT
@@ -181,6 +194,7 @@ FROM
   { TABLE TRAINING_TABLE | (TRAINING_QUERY)  },
   { TABLE PREDICTION_TABLE | (PREDICTION_QUERY)  },
   label_col => 'LABEL_COL'
+  [, n_ensembles => NUM_ENSEMBLES]
   )
 ```
 
@@ -188,12 +202,14 @@ FROM
 
 `AI.EVALUATE` takes the following arguments:
 
-- `TRAINING_TABLE | TRAINING_QUERY`: the table or query
-  that contains the training data. The table or query result must contain a
-  column named `label` or the column that you specify in the `LABEL_COL`
-  argument. Every other column is considered a feature column. The feature and
-  label columns must be one of the following types: `STRING`, `BOOL`,
-  `INT64`, `FLOAT64`, `NUMERIC` or `BIGNUMERIC`.
+- `TRAINING_TABLE | TRAINING_QUERY`: the table or
+  query that contains the training data. All feature columns in
+  `TRAINING_TABLE` (except `label_col`) must be present in
+  `PREDICTION_TABLE` with the exact same data type. The table or query
+  result must contain a column named `label` or the column that you specify
+  in the `LABEL_COL` argument. Every other column is considered a feature
+  column. The feature and label columns must be one of the following types:
+  `STRING`, `BOOL`, `INT64`, `FLOAT64`, `NUMERIC` or `BIGNUMERIC`.
 
 - `PREDICTION_TABLE | PREDICTION_QUERY`: the table or
   query that contains the data to evaluate. The table or query result
@@ -202,9 +218,14 @@ FROM
 
 - `LABEL_COL`: a `STRING` value that specifies
   the name of the label column in the training data. You must provide this
-  argument for TabFM evaluation. If the column is of type `STRING` or `BOOL`,
-  then classification is evaluated. If the column is of type `INT64`, `FLOAT64`,
-  `NUMERIC` or `BIGNUMERIC`, then regression is evaluated.
+  argument for TabFM evaluation. If the column is of type `STRING` or
+  `BOOL`, then classification is evaluated. If the column is of type
+  `INT64`, `FLOAT64`, `NUMERIC` or `BIGNUMERIC`, then regression is
+  evaluated.
+
+- `NUM_ENSEMBLES`: an `INT64` value
+  between `1` and `32` that specifies the number of ensemble members to use
+  for evaluation. The default value is `4`.
 
 ### Output
 
@@ -251,7 +272,7 @@ The following examples show how to use the `AI.EVALUATE` function.
 The following example evaluates historical bike trips against actual bike trips
 for a single time series:
 
-```sql
+```googlesql
 WITH
   citibike_trips AS (
     SELECT EXTRACT(DATE FROM starttime) AS date, COUNT(*) AS num_trips
@@ -282,7 +303,7 @@ The result is similar to the following:
 The following example evaluates historical bike trips against actual bike trips
 for multiple time series:
 
-```sql
+```googlesql
 WITH
   citibike_trips AS (
     SELECT EXTRACT(DATE FROM starttime) AS date, usertype, COUNT(*) AS num_trips
@@ -304,10 +325,12 @@ FROM
 The following query evaluates the performance of TabFM regression to predict a
 penguin's mass:
 
-```sql
+```googlesql
 WITH prepared_data AS (
-  SELECT *, RAND() <= 0.8 AS training
-  FROM `bigquery-public-data.ml_datasets.penguins`
+  SELECT
+    *,
+    ABS(MOD(FARM_FINGERPRINT(TO_JSON_STRING(t)), 10)) < 8 AS training
+  FROM `bigquery-public-data.ml_datasets.penguins` AS t
   WHERE body_mass_g > 0
 )
 SELECT
@@ -324,11 +347,44 @@ FROM
 The result is similar to the following:
 
 ```text
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
-| mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score            | explained_variance  |
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
-| 187.47826086956516  | 57233.014492753638 | 0.0036635839277726163  | 160.0                 | 0.91107011835200613 | 0.91265547176600315 |
-+---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
+| mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score           | explained_variance |
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
+| 242.77805937500003  | 94772.03591076749  | 0.006140187282635809   | 194.39579999999978    | 0.8714974322070121 | 0.8715847148416938 |
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
+```
+
+The following query evaluates the performance of TabFM regression to predict
+a penguin's mass with the number of ensembles set to `8`:
+
+```googlesql
+WITH prepared_data AS (
+  SELECT
+    *,
+    ABS(MOD(FARM_FINGERPRINT(TO_JSON_STRING(t)), 10)) < 8 AS training
+  FROM `bigquery-public-data.ml_datasets.penguins` AS t
+  WHERE body_mass_g > 0
+)
+SELECT
+ *
+FROM
+ AI.EVALUATE(
+  # Training data
+  (SELECT * EXCEPT(training) FROM prepared_data WHERE training),
+  # Prediction data
+  (SELECT * EXCEPT(training) FROM prepared_data WHERE NOT training),
+  label_col => 'body_mass_g',
+  n_ensembles => 8);
+```
+
+The result is similar to the following:
+
+```text
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
+| mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score           | explained_variance |
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
+| 242.914665625       | 95107.59655576438  | 0.006168449487243036   | 195.37739999999985    | 0.8710424414060023 | 0.8711281386543288 |
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
 ```
 
 #### Evaluate classification prediction
@@ -336,12 +392,13 @@ The result is similar to the following:
 The following query evaluates the performance of TabFM classification to predict
 a penguin's sex:
 
-```sql
+```googlesql
 WITH prepared_data AS (
-  SELECT *, RAND() <= 0.8 AS training
-  FROM `bigquery-public-data.ml_datasets.penguins`
+  SELECT
+    *,
+    ABS(MOD(FARM_FINGERPRINT(TO_JSON_STRING(t)), 10)) < 8 AS training
+  FROM `bigquery-public-data.ml_datasets.penguins` AS t
   WHERE sex IS NOT NULL and sex != "."
-
 )
 SELECT
  *
@@ -357,11 +414,11 @@ FROM
 The result is similar to the following:
 
 ```text
-+---------------------+---------------------+----------+-------------------+
-| precision           | recall              | accuracy | f1_score          |
-+---------------------+---------------------+----------+-------------------+
-| 0.96511627906976738 | 0.95714285714285707 | 0.96     | 0.959539651141881 |
-+---------------------+---------------------+----------+-------------------+
++-----------+--------------------+--------------------+--------------------+
+| precision | recall             | accuracy           | f1_score           |
++-----------+--------------------+--------------------+--------------------+
+| 0.953125  | 0.9558823529411764 | 0.9523809523809523 | 0.9523329129886506 |
++-----------+--------------------+--------------------+--------------------+
 ```
 
 ### Locations
@@ -369,22 +426,64 @@ The result is similar to the following:
 `AI.EVALUATE` and the TimesFM and TabFM models are available in all
 [supported BigQuery ML locations](https://docs.cloud.google.com/bigquery/docs/locations#locations-for-non-remote-models).
 
+#### Data processing and residency
+
+If you use the `TimesFM 3.0` or TabFM model, inference runs on
+BigQuery-managed Tensor Processing Units (TPUs), and data
+processing and residency depend on your query location:
+
+- Queries run in the `us` multi-region or any US single region are processed in the US.
+- Queries run in the `eu` multi-region or any EU single region other than `europe-west2` (London) and `europe-west6` (Switzerland) are processed in the EU.
+- All other locations, including `europe-west2` (London) and `europe-west6` (Switzerland), have no data residency commitment, and data might be processed outside your query region.
+
+Queries that use CPU-backed models, such as `TimesFM 2.5`, process and stage
+data in the same location as the dataset that contains the data.
+
 ### Pricing
 
-`AI.EVALUATE` usage is billed at the evaluation, inspection, and prediction
-rate documented in the **BigQuery ML on-demand pricing** section
-of the [BigQuery ML pricing](https://cloud.google.com/bigquery/pricing#bigquery-ml-pricing) page.
+Pricing for `AI.EVALUATE` depends on whether you evaluate a TimesFM or TabFM
+model.
 
-During Preview, usage of `TimesFM 3.0` in BigQuery is billed in
-the following ways:
+#### TimesFM pricing
 
-- If you use Enterprise or Enterprise Plus edition, then your usage is billed in slots.
-- If you use on-demand pricing, then your usage is billed based on the number of bytes processed.
+When you use the CPU-backed `TimesFM 2.5` model, `AI.EVALUATE` uses standard
+[BigQuery compute pricing](https://cloud.google.com/bigquery/pricing#compute-pricing-models).
+You are billed for slots used under Enterprise or
+Enterprise Plus edition, or at the evaluation, inspection, and
+prediction rate in the **BigQuery ML on-demand pricing** section of the
+[BigQuery ML pricing](https://cloud.google.com/bigquery/pricing#bigquery-ml-pricing)
+page.
 
-`TimesFM 3.0` will use a token based pricing from 12/01/2026
-onwards. At that time, you will be charged for tokens consumed by the
-model in your query and BigQuery slots used or bytes processed
-for the rest of the query.
+BigQuery `TimesFM 3.0` uses token-based pricing in addition to
+standard
+[BigQuery compute pricing](https://cloud.google.com/bigquery/pricing#compute-pricing-models).
+You are charged for two components:
+
+- **`TimesFM 3.0` tokens** : tokens consumed by the `TimesFM 3.0` model in your query. For rates, see [BigQuery ML pricing](https://cloud.google.com/bigquery/pricing#bigquery-ml-pricing).
+- **BigQuery compute**: slots used under Enterprise or Enterprise Plus edition, or bytes processed under on-demand pricing, for the rest of the query.
+
+#### TabFM pricing
+
+BigQuery TabFM uses token-based pricing in addition to standard
+[BigQuery compute pricing](https://cloud.google.com/bigquery/pricing#compute-pricing-models).
+You are charged for two components:
+
+- **TabFM tokens** : tokens consumed by the TabFM model in your query. For rates, see [BigQuery ML pricing](https://cloud.google.com/bigquery/pricing#bigquery-ml-pricing).
+- **BigQuery compute**: slots used under Enterprise or Enterprise Plus edition, or bytes processed under on-demand pricing, for the rest of the query.
+
+### Limitations
+
+The following limitations apply when using `AI.EVALUATE` with the `TimesFM 3.0`
+model:
+
+- `AI.EVALUATE` with the `TimesFM 3.0` model can't be used in [Assured Workloads](https://docs.cloud.google.com/assured-workloads/docs/overview) projects.
+
+The following limitations apply when using `AI.EVALUATE` with the TabFM model:
+
+- Your training data can include up to 80,000 sampled training rows.
+- Your data can include up to 128 feature columns. If you need to use more than 128 feature columns, contact [bqml-feedback@google.com](mailto:bqml-feedback@google.com).
+- You can classify data into at most 10 different categories.
+- `AI.EVALUATE` with the TabFM model can't be used in [Assured Workloads](https://docs.cloud.google.com/assured-workloads/docs/overview) projects.
 
 ### What's next
 
@@ -395,7 +494,7 @@ for the rest of the query.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-evaluate (Markdown twin and rendered page fetched 2026-11-19).
+- Source: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-evaluate (Markdown twin and rendered page fetched 2026-12-24).
 - Converted mechanically from the official Markdown twin: headings are one level lower than on the page; indented code blocks are fenced; and the text of each code block is taken from the rendered page, because the twin shortens the dashes in result-table borders. The prose is otherwise unchanged.
 - Links to other pages of this reference point to the local files when the target heading exists here; all other links point to the official docs.
 

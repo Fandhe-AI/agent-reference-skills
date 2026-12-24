@@ -114,7 +114,9 @@ SYNOPSIS
         download-install-script --hostname=HOSTNAME --location=LOCATION
         --monitoring-point-type=MONITORING_POINT_TYPE
         --network-monitoring-provider=NETWORK_MONITORING_PROVIDER
-        --output-file=OUTPUT_FILE [--ntp-server-address=NTP_SERVER_ADDRESS]
+        --output-file=OUTPUT_FILE
+        [--cloud-deployment-type=CLOUD_DEPLOYMENT_TYPE]
+        [--ntp-server-address=NTP_SERVER_ADDRESS]
         [--ntp-server-secondary-address=NTP_SERVER_SECONDARY_ADDRESS]
         [--password=PASSWORD] [--time-zone=TIME_ZONE] [--use-dhcp]
         [--dns-server-address=DNS_SERVER_ADDRESS
@@ -143,6 +145,14 @@ DESCRIPTION
     flags like --password, --time-zone, --use-dhcp, and --static-ip-address are
     not allowed.
 
+    For --monitoring-point-type=aws-ec2, --monitoring-point-type=azure-vm, and
+    --monitoring-point-type=gce-vm, --cloud-deployment-type selects the
+    deployment format of the package: cloud-formation or terraform for aws-ec2,
+    bicep or terraform for azure-vm, and terraform for gce-vm. If not
+    specified, aws-ec2 defaults to cloud-formation, azure-vm to bicep, and
+    gce-vm to terraform. --cloud-deployment-type is not allowed for other
+    types.
+
     If --monitoring-point-type=kvm or --monitoring-point-type=vmware is
     specified, --password and --time-zone are also required. You must also
     specify either --use-dhcp for DHCP configurations or --static-ip-address
@@ -159,6 +169,17 @@ EXAMPLES
             --monitoring-point-type=container \
             --hostname=container-hostname \
             --output-file=compose.container-hostname.tar.gz \
+            --project=PROJECT_ID
+
+    To download the Terraform package for a Monitoring Point of type aws-ec2,
+    run:
+
+        $ gcloud network-management network-monitoring-providers \
+            monitoring-points download-install-script \
+            --network-monitoring-provider=NETWORK_MONITORING_PROVIDER_ID --location=global \
+            --monitoring-point-type=aws-ec2 \
+            --cloud-deployment-type=terraform --hostname=aws-hostname \
+            --output-file=terraform.aws-hostname.zip \
             --project=PROJECT_ID
 
     To download the install script for a Monitoring Point of type kvm using
@@ -187,7 +208,10 @@ EXAMPLES
 
 REQUIRED FLAGS
      --hostname=HOSTNAME
-        The hostname of the Monitoring Point (example: test-vm).
+        Hostname of the Monitoring Point (example: test-vm). Must contain only
+        ASCII letters, digits, and hyphens. For --monitoring-point-type=gce-vm,
+        must also be 1-40 characters long, start with a lowercase letter, end
+        with a lowercase letter or digit, and contain no uppercase letters.
 
      --location=LOCATION
         The location of the Network Monitoring Provider (example:, global).
@@ -203,6 +227,20 @@ REQUIRED FLAGS
         The path to save the downloaded install script.
 
 OPTIONAL FLAGS
+     --cloud-deployment-type=CLOUD_DEPLOYMENT_TYPE
+        Deployment format of the package. Allowed only for
+        --monitoring-point-type values aws-ec2 (cloud-formation or terraform),
+        azure-vm (bicep or terraform), and gce-vm (terraform). If not
+        specified, the default format of the type is used.
+        CLOUD_DEPLOYMENT_TYPE must be one of:
+
+         bicep
+            Azure Bicep package (allowed for azure-vm).
+         cloud-formation
+            AWS CloudFormation package (allowed for aws-ec2).
+         terraform
+            Terraform package (allowed for aws-ec2, azure-vm, and gce-vm).
+
      --ntp-server-address=NTP_SERVER_ADDRESS
         Primary NTP server address (IP address or FQDN). Allowed for types KVM
         and VMWARE only.
@@ -526,7 +564,9 @@ SYNOPSIS
         monitoring-points download-install-script --hostname=HOSTNAME
         --location=LOCATION --monitoring-point-type=MONITORING_POINT_TYPE
         --network-monitoring-provider=NETWORK_MONITORING_PROVIDER
-        --output-file=OUTPUT_FILE [--ntp-server-address=NTP_SERVER_ADDRESS]
+        --output-file=OUTPUT_FILE
+        [--cloud-deployment-type=CLOUD_DEPLOYMENT_TYPE]
+        [--ntp-server-address=NTP_SERVER_ADDRESS]
         [--ntp-server-secondary-address=NTP_SERVER_SECONDARY_ADDRESS]
         [--password=PASSWORD] [--time-zone=TIME_ZONE] [--use-dhcp]
         [--dns-server-address=DNS_SERVER_ADDRESS
@@ -590,11 +630,12 @@ SYNOPSIS
 | `gcloud network-management network-monitoring-providers monitoring-points describe` | `MONITORING_POINT` | POSITIONAL ARGUMENTS | ID of the monitoringPoint or fully qualified identifier for the monitoringPoint. |
 | `gcloud network-management network-monitoring-providers monitoring-points describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the monitoringPoint resource. |
 | `gcloud network-management network-monitoring-providers monitoring-points describe` | `--network-monitoring-provider=NETWORK_MONITORING_PROVIDER` | POSITIONAL ARGUMENTS | The networkMonitoringProvider id of the monitoringPoint resource. |
-| `gcloud network-management network-monitoring-providers monitoring-points download-install-script` | `--hostname=HOSTNAME` | REQUIRED FLAGS | The hostname of the Monitoring Point (example: test-vm). |
+| `gcloud network-management network-monitoring-providers monitoring-points download-install-script` | `--hostname=HOSTNAME` | REQUIRED FLAGS | Hostname of the Monitoring Point (example: test-vm). |
 | `gcloud network-management network-monitoring-providers monitoring-points download-install-script` | `--location=LOCATION` | REQUIRED FLAGS | The location of the Network Monitoring Provider (example:, global). |
 | `gcloud network-management network-monitoring-providers monitoring-points download-install-script` | `--monitoring-point-type=MONITORING_POINT_TYPE` | REQUIRED FLAGS | The type of the Monitoring Point. |
 | `gcloud network-management network-monitoring-providers monitoring-points download-install-script` | `--network-monitoring-provider=NETWORK_MONITORING_PROVIDER` | REQUIRED FLAGS | The ID of the Network Monitoring Provider. |
 | `gcloud network-management network-monitoring-providers monitoring-points download-install-script` | `--output-file=OUTPUT_FILE` | REQUIRED FLAGS | The path to save the downloaded install script. |
+| `gcloud network-management network-monitoring-providers monitoring-points download-install-script` | `--cloud-deployment-type=CLOUD_DEPLOYMENT_TYPE` | OPTIONAL FLAGS | Deployment format of the package. |
 | `gcloud network-management network-monitoring-providers monitoring-points download-install-script` | `--ntp-server-address=NTP_SERVER_ADDRESS` | OPTIONAL FLAGS | Primary NTP server address (IP address or FQDN). |
 | `gcloud network-management network-monitoring-providers monitoring-points download-install-script` | `--ntp-server-secondary-address=NTP_SERVER_SECONDARY_ADDRESS` | OPTIONAL FLAGS | Secondary NTP server address (IP address or FQDN). |
 | `gcloud network-management network-monitoring-providers monitoring-points download-install-script` | `--password=PASSWORD` | OPTIONAL FLAGS | Password for logging into the Monitoring Point. |
@@ -624,10 +665,10 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `download-install-script` / `download-recreate-install-script` / `download-server-connect-config` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`MONITORING_POINT_ID`, `NETWORK_MONITORING_PROVIDER_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-management/network-monitoring-providers/monitoring-points (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

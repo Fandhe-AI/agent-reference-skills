@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/security-ir/service/2018-05-10/security-ir-2018-05-10.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/security-ir/service/2018-05-10/security-ir-2018-05-10.json
 ---
 
 # Security Incident Response operations (security-ir)
@@ -33,7 +33,7 @@ Response (`BatchGetMemberAccountDetailsResponse`):
 | `items` | list<[GetMembershipAccountDetailItem](shapes-1.md#getmembershipaccountdetailitem)> | body | length 0..100 | The response element providing responses for requests to GetMembershipAccountDetails. |
 | `errors` | list<[GetMembershipAccountDetailError](shapes-1.md#getmembershipaccountdetailerror)> | body | length 0..100 | The response element providing error messages for requests to GetMembershipAccountDetails. |
 
-Example from the model (`smithy.api#examples` of `BatchGetMemberAccountDetails`, lines 328-345 of the model file, verbatim): Invoke BatchGetMemberAccountDetails
+Example from the model (`smithy.api#examples` of `BatchGetMemberAccountDetails`, lines 334-351 of the model file, verbatim): Invoke BatchGetMemberAccountDetails
 
 ```json
           {
@@ -58,7 +58,7 @@ Example from the model (`smithy.api#examples` of `BatchGetMemberAccountDetails`,
 
 ### `CancelMembership`
 
-- Cancels an existing membership.
+- Cancels an existing membership.<br>Note:<br>When you cancel a membership, it will be closed immediately. You will lose access to all membership features and services right away.
 - HTTP: `PUT /v1/membership/{membershipId}` (success 200)
 - CLI: `aws security-ir cancel-membership`
 - boto3: `cancel_membership` (client `security-ir`)
@@ -69,15 +69,15 @@ Request (`CancelMembershipRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `membershipId` | string | uri | yes | length 12..34; pattern `^m-[a-z0-9]{10,32}$` | Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel. |
+| `membershipId` | string | uri | yes | length 12..34; pattern `^m-[a-z0-9]{10,32}$` | The unique identifier of the membership to cancel. |
 
 Response (`CancelMembershipResponse`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
-| `membershipId` | string | body | length 12..34; pattern `^m-[a-z0-9]{10,32}$` | The response element providing responses for requests to CancelMembershipRequest. |
+| `membershipId` | string | body | length 12..34; pattern `^m-[a-z0-9]{10,32}$` | The unique identifier of the membership that was canceled. |
 
-Example from the model (`smithy.api#examples` of `CancelMembership`, lines 437-445 of the model file, verbatim): Invoke CancelMembership
+Example from the model (`smithy.api#examples` of `CancelMembership`, lines 443-451 of the model file, verbatim): Invoke CancelMembership
 
 ```json
           {
@@ -112,7 +112,7 @@ Response (`CloseCaseResponse`):
 | `caseStatus` | [CaseStatus](shapes-1.md#casestatus) | body |  | A response element providing responses for requests to CloseCase. This element responds `Closed` if successful. |
 | `closedDate` | timestamp | body |  | A response element providing responses for requests to CloseCase. This element responds with the ISO-8601 formatted timestamp of the moment when the case was closed. |
 
-Example from the model (`smithy.api#examples` of `CloseCase`, lines 881-890 of the model file, verbatim): Invoke CloseCase
+Example from the model (`smithy.api#examples` of `CloseCase`, lines 887-896 of the model file, verbatim): Invoke CloseCase
 
 ```json
           {
@@ -159,7 +159,7 @@ Response (`CreateCaseResponse`):
 |---|---|---|---|---|
 | `caseId` | string | body | length 10..32; pattern `^\d{10,32}` | A response element providing responses for requests to CreateCase. This element responds with the case ID. |
 
-Example from the model (`smithy.api#examples` of `CreateCase`, lines 1165-1205 of the model file, verbatim): Invoke CreateCase
+Example from the model (`smithy.api#examples` of `CreateCase`, lines 1171-1211 of the model file, verbatim): Invoke CreateCase
 
 ```json
           {
@@ -228,7 +228,7 @@ Response (`CreateCaseCommentResponse`):
 |---|---|---|---|---|
 | `commentId` | string | body | length 6..6; pattern `^\d{6}$` | Response element indicating the new comment ID. |
 
-Example from the model (`smithy.api#examples` of `CreateCaseComment`, lines 1233-1242 of the model file, verbatim): Invoke CreateCaseComment
+Example from the model (`smithy.api#examples` of `CreateCaseComment`, lines 1239-1248 of the model file, verbatim): Invoke CreateCaseComment
 
 ```json
           {
@@ -259,7 +259,7 @@ Request (`CreateMembershipRequest`):
 | `clientToken` | string | body | no | length 1..255 | Note:<br>The `clientToken` field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. |
 | `membershipName` | string | body | yes | length 3..50; sensitive | Required element used in combination with CreateMembership to create a name for the membership. |
 | `incidentResponseTeam` | list<[IncidentResponder](shapes-1.md#incidentresponder)> | body | yes | length 2..10 | Required element used in combination with CreateMembership to add customer incident response team members and trusted partners to the membership. |
-| `optInFeatures` | list<[OptInFeature](shapes-1.md#optinfeature)> | body | no | length 1..2 | Optional element to enable the monitoring and investigation opt-in features for the service. |
+| `optInFeatures` | list<[OptInFeature](shapes-1.md#optinfeature)> | body | no | length 1..2 | A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality. |
 | `tags` | map<string, string> | body | no | length ..200 | Optional element for customer configured tags. |
 | `coverEntireOrganization` | boolean | body | no | model default `true` | The `coverEntireOrganization` parameter is a boolean flag that determines whether the membership should be applied to the entire Amazon Web Services Organization. When set to true, the membership will be created for all accounts within the organization. When set to false, the membership will only be created for specified accounts.<br>This parameter is optional. If not specified, the default value is false.<br>- If set to true: The membership will automatically include all existing and future accounts in the Amazon Web Services Organization.<br>- If set to false: The membership will only apply to explicitly specified accounts. |
 
@@ -269,7 +269,7 @@ Response (`CreateMembershipResponse`):
 |---|---|---|---|---|
 | `membershipId` | string | body | length 12..34; pattern `^m-[a-z0-9]{10,32}$` | Response element for CreateMembership providing the newly created membership ID. |
 
-Example from the model (`smithy.api#examples` of `CreateMembership`, lines 1497-1523 of the model file, verbatim): Invoke CreateMembership
+Example from the model (`smithy.api#examples` of `CreateMembership`, lines 1504-1530 of the model file, verbatim): Invoke CreateMembership
 
 ```json
           {
@@ -341,7 +341,7 @@ Response (`GetCaseResponse`):
 | `closedDate` | timestamp | body |  | Response element for GetCase that provides the date a specified case was closed. |
 | `caseMetadata` | list<[CaseMetadataEntry](shapes-1.md#casemetadataentry)> | body | length 1..30 | Case response metadata |
 
-Example from the model (`smithy.api#examples` of `GetCase`, lines 1746-1795 of the model file, verbatim): Invoke GetCase
+Example from the model (`smithy.api#examples` of `GetCase`, lines 1753-1802 of the model file, verbatim): Invoke GetCase
 
 ```json
           {
@@ -418,7 +418,7 @@ Response (`GetCaseAttachmentDownloadUrlResponse`):
 |---|---|---|---|---|
 | `attachmentPresignedUrl` | string | body | pattern `^https?://(?:www.)?[a-zA-Z0-9@:._+~#=-]{2,256}\.[a-z]{2,6}\b(?:[-a-zA-Z0-9@:%_+.~#?&/=]{0,2048})$`; sensitive | Response element providing the Amazon S3 presigned URL to download an attachment. |
 
-Example from the model (`smithy.api#examples` of `GetCaseAttachmentDownloadUrl`, lines 1823-1832 of the model file, verbatim): Invoke GetCaseAttachmentDownloadUrl
+Example from the model (`smithy.api#examples` of `GetCaseAttachmentDownloadUrl`, lines 1830-1839 of the model file, verbatim): Invoke GetCaseAttachmentDownloadUrl
 
 ```json
           {
@@ -457,7 +457,7 @@ Response (`GetCaseAttachmentUploadUrlResponse`):
 |---|---|---|---|---|
 | `attachmentPresignedUrl` | string | body | pattern `^https?://(?:www.)?[a-zA-Z0-9@:._+~#=-]{2,256}\.[a-z]{2,6}\b(?:[-a-zA-Z0-9@:%_+.~#?&/=]{0,2048})$`; sensitive | Response element providing the Amazon S3 presigned URL to upload the attachment. |
 
-Example from the model (`smithy.api#examples` of `GetCaseAttachmentUploadUrl`, lines 1908-1918 of the model file, verbatim): Invoke GetCaseAttachmentUploadUrl
+Example from the model (`smithy.api#examples` of `GetCaseAttachmentUploadUrl`, lines 1915-1925 of the model file, verbatim): Invoke GetCaseAttachmentUploadUrl
 
 ```json
           {
@@ -475,7 +475,7 @@ Example from the model (`smithy.api#examples` of `GetCaseAttachmentUploadUrl`, l
 
 ### `GetFindingMetrics`
 
-- Returns finding-lifecycle metrics for a membership over a date range.
+- Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range.
 - HTTP: `GET /v1/membership/{membershipId}/finding-metrics` (success 200)
 - CLI: `aws security-ir get-finding-metrics`
 - boto3: `get_finding_metrics` (client `security-ir`)
@@ -486,9 +486,9 @@ Request (`GetFindingMetricsRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `membershipId` | string | uri | yes | length 12..34; pattern `^m-[a-z0-9]{10,32}$` | The membership ID to retrieve metrics for. |
-| `startDate` | timestamp | query `startDate` | yes |  | The start of the day-aligned UTC window, inclusive. |
-| `endDate` | timestamp | query `endDate` | yes |  | The end of the day-aligned UTC window, inclusive. |
+| `membershipId` | string | uri | yes | length 12..34; pattern `^m-[a-z0-9]{10,32}$` | The unique identifier of the membership to retrieve finding-lifecycle metrics for. |
+| `startDate` | timestamp | query `startDate` | yes |  | The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive. |
+| `endDate` | timestamp | query `endDate` | yes |  | The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive. |
 
 Response (`GetFindingMetricsResponse`):
 
@@ -498,15 +498,18 @@ Response (`GetFindingMetricsResponse`):
 | `findingsIngestedGuardDuty` | long | body |  | The number of findings ingested from Amazon GuardDuty during the requested date range. |
 | `findingsTriaged` | long | body |  | The number of findings triaged during the requested date range. |
 | `findingsTriagedFalsePositive` | long | body |  | The number of triaged findings that were closed as false positives during the requested date range. |
+| `totalFindingsInvestigated` | long | body |  | The total number of findings investigated during the requested date range. |
 | `findingsInvestigated` | long | body |  | The number of findings investigated during the requested date range. |
 | `findingsInvestigatedFalsePositive` | long | body |  | The number of investigated findings that were closed as false positives during the requested date range. |
 | `findingsEscalated` | long | body |  | The number of findings escalated during the requested date range. |
 | `findingsEscalatedFalsePositive` | long | body |  | The number of escalated findings that were closed as false positives during the requested date range. |
 | `findingsTruePositive` | long | body |  | The number of findings confirmed as true positives during the requested date range. |
+| `findingsTriagedInProgress` | long | body |  | The number of findings whose triage was in progress during the requested date range. |
 | `findingsInvestigatedInProgress` | long | body |  | The number of findings whose investigation was in progress during the requested date range. |
 | `findingsEscalatedInProgress` | long | body |  | The number of findings whose escalation was in progress during the requested date range. |
+| `postureFindings` | long | body |  | The number of findings triaged as posture or low-fidelity during the requested date range. |
 
-Example from the model (`smithy.api#examples` of `GetFindingMetrics`, lines 2225-2245 of the model file, verbatim): Retrieve finding-lifecycle metrics for a membership
+Example from the model (`smithy.api#examples` of `GetFindingMetrics`, lines 2232-2255 of the model file, verbatim): Retrieve finding-lifecycle metrics for a membership
 
 ```json
           {
@@ -521,6 +524,9 @@ Example from the model (`smithy.api#examples` of `GetFindingMetrics`, lines 2225
               "findingsIngestedGuardDuty": 45,
               "findingsTriaged": 165,
               "findingsTriagedFalsePositive": 30,
+              "postureFindings": 25,
+              "totalFindingsInvestigated": 100,
+              "findingsTriagedInProgress": 10,
               "findingsInvestigated": 60,
               "findingsInvestigatedFalsePositive": 12,
               "findingsEscalated": 8,
@@ -565,7 +571,7 @@ Response (`GetMembershipResponse`):
 | `optInFeatures` | list<[OptInFeature](shapes-1.md#optinfeature)> | body | length 1..2 | Response element for GetMembership that provides the if opt-in features have been enabled. |
 | `membershipAccountsConfigurations` | [MembershipAccountsConfigurations](shapes-1.md#membershipaccountsconfigurations) | body |  | The `membershipAccountsConfigurations` field contains the configuration details for member accounts within the Amazon Web Services Organizations membership structure.<br>This field returns a structure containing information about:<br>- Account configurations for member accounts<br>- Membership settings and preferences<br>- Account-level permissions and roles |
 
-Example from the model (`smithy.api#examples` of `GetMembership`, lines 2388-2423 of the model file, verbatim): Invoke GetMembership
+Example from the model (`smithy.api#examples` of `GetMembership`, lines 2428-2463 of the model file, verbatim): Invoke GetMembership
 
 ```json
           {
@@ -632,7 +638,7 @@ Response (`ListCaseEditsResponse`):
 | `items` | list<[CaseEditItem](shapes-1.md#caseedititem)> | body |  | Response element for ListCaseEdits that includes the action, event timestamp, message, and principal for the response. |
 | `total` | integer | body |  | Response element for ListCaseEdits that identifies the total number of edits. |
 
-Example from the model (`smithy.api#examples` of `ListCaseEdits`, lines 2997-3013 of the model file, verbatim): Invoke ListCaseEdits
+Example from the model (`smithy.api#examples` of `ListCaseEdits`, lines 3037-3053 of the model file, verbatim): Invoke ListCaseEdits
 
 ```json
           {
@@ -679,7 +685,7 @@ Response (`ListCasesResponse`):
 | `items` | list<[ListCasesItem](shapes-1.md#listcasesitem)> | body |  | Response element for ListCases that includes caseARN, caseID, caseStatus, closedDate, createdDate, engagementType, lastUpdatedDate, pendingAction, resolverType, and title for each response. |
 | `total` | long | body |  | Response element for ListCases providing the total number of responses. |
 
-Example from the model (`smithy.api#examples` of `ListCases`, lines 3129-3150 of the model file, verbatim): Invoke ListCases
+Example from the model (`smithy.api#examples` of `ListCases`, lines 3169-3190 of the model file, verbatim): Invoke ListCases
 
 ```json
           {
@@ -732,7 +738,7 @@ Response (`ListCommentsResponse`):
 | `items` | list<[ListCommentsItem](shapes-1.md#listcommentsitem)> | body |  | Response element for ListComments providing the body, commentID, createDate, creator, lastUpdatedBy and lastUpdatedDate for each response. |
 | `total` | integer | body |  | Response element for ListComments identifying the number of responses. |
 
-Example from the model (`smithy.api#examples` of `ListComments`, lines 3357-3371 of the model file, verbatim): Invoke ListComments
+Example from the model (`smithy.api#examples` of `ListComments`, lines 3397-3411 of the model file, verbatim): Invoke ListComments
 
 ```json
           {
@@ -754,7 +760,7 @@ Example from the model (`smithy.api#examples` of `ListComments`, lines 3357-3371
 
 ### `ListInvestigations`
 
-- Investigation performed by an agent for a security incident...
+- Lists all investigations associated with cases that the requester has access to. Investigations are performed by agents to analyze and respond to security incidents.
 - HTTP: `GET /v1/cases/{caseId}/list-investigations` (success 200)
 - CLI: `aws security-ir list-investigations`
 - boto3: `list_investigations` (client `security-ir`)
@@ -766,16 +772,16 @@ Request (`ListInvestigationsRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `nextToken` | string | query `nextToken` | no | length ..2000 | Investigation performed by an agent for a security incident request |
-| `maxResults` | integer | query `maxResults` | no | range 1..25; model default `20` | Investigation performed by an agent for a security incident request, returning max results |
-| `caseId` | string | uri | yes | length 10..32; pattern `^\d{10,32}` | Investigation performed by an agent for a security incident per caseID |
+| `nextToken` | string | query `nextToken` | no | length ..2000 | An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results. |
+| `maxResults` | integer | query `maxResults` | no | range 1..25; model default `20` | Optional element for ListInvestigations to limit the number of responses. |
+| `caseId` | string | uri | yes | length 10..32; pattern `^\d{10,32}` | Required element that specifies the unique identifier of the case for which to list investigations. |
 
 Response (`ListInvestigationsResponse`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
-| `nextToken` | string | body |  | Investigation performed by an agent for a security incident for next Token |
-| `investigationActions` | list<[InvestigationAction](shapes-1.md#investigationaction)> | body |  | Investigation performed by an agent for a security incid…Unique identifier for the specific investigation> |
+| `nextToken` | string | body |  | An optional string that, if supplied on subsequent calls to ListInvestigations, allows the API to fetch the next page of results. |
+| `investigationActions` | list<[InvestigationAction](shapes-1.md#investigationaction)> | body |  | A list of investigation actions associated with the returned investigations. Each action represents a specific step or activity performed during the investigation process. |
 
 ### `ListMemberships`
 
@@ -801,7 +807,7 @@ Response (`ListMembershipsResponse`):
 | `nextToken` | string | body |  | An optional string that, if supplied on subsequent calls to ListMemberships, allows the API to fetch the next page of results. |
 | `items` | list<[ListMembershipItem](shapes-1.md#listmembershipitem)> | body |  | Request element for ListMemberships including the accountID, membershipARN, membershipID, membershipStatus, and region for each response. |
 
-Example from the model (`smithy.api#examples` of `ListMemberships`, lines 3747-3763 of the model file, verbatim): Invoke ListMemberships
+Example from the model (`smithy.api#examples` of `ListMemberships`, lines 3787-3803 of the model file, verbatim): Invoke ListMemberships
 
 ```json
           {
@@ -846,7 +852,7 @@ Response (`ListTagsForResourceOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 3874-3885 of the model file, verbatim): Invoke ListTagsForResource
+Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 3914-3925 of the model file, verbatim): Invoke ListTagsForResource
 
 ```json
           {
@@ -865,7 +871,7 @@ Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 38
 
 ### `SendFeedback`
 
-- Send feedback based on response investigation action
+- Submits feedback about an investigation action or result. This operation allows users to provide usefulness ratings and comments to help improve the quality of investigation recommendations and actions.
 - HTTP: `POST /v1/cases/{caseId}/feedback/{resultId}/send-feedback` (success 200)
 - CLI: `aws security-ir send-feedback`
 - boto3: `send_feedback` (client `security-ir`)
@@ -875,16 +881,16 @@ Request (`SendFeedbackRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `caseId` | string | uri | yes | length 10..32; pattern `^\d{10,32}` | Send feedback based on request caseID |
-| `resultId` | string | uri | yes | pattern `^inv-[a-z0-9]{10,32}$` | Send feedback based on request result ID |
-| `usefulness` | [UsefulnessRating](shapes-1.md#usefulnessrating) | body | yes |  | Required enum value indicating user assessment of result q..... |
-| `comment` | string | body | no | length 1..1000 | Send feedback based on request comments |
+| `caseId` | string | uri | yes | length 10..32; pattern `^\d{10,32}` | Required element that specifies the unique identifier of the case for which to submit feedback. |
+| `resultId` | string | uri | yes | pattern `^inv-[a-z0-9]{10,32}$` | The unique identifier of the investigation result or action for which feedback is being provided. |
+| `usefulness` | [UsefulnessRating](shapes-1.md#usefulnessrating) | body | yes |  | A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality. |
+| `comment` | string | body | no | length 1..1000 | Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating. |
 
 Response (`SendFeedbackResponse`):
 
 (no members)
 
-Example from the model (`smithy.api#examples` of `SendFeedback`, lines 4783-4792 of the model file, verbatim): Send positive feedback for investigation result
+Example from the model (`smithy.api#examples` of `SendFeedback`, lines 4823-4832 of the model file, verbatim): Send positive feedback for investigation result
 
 ```json
           {
@@ -899,7 +905,7 @@ Example from the model (`smithy.api#examples` of `SendFeedback`, lines 4783-4792
           },
 ```
 
-Example from the model (`smithy.api#examples` of `SendFeedback`, lines 4793-4802 of the model file, verbatim): Send negative feedback with detailed comment
+Example from the model (`smithy.api#examples` of `SendFeedback`, lines 4833-4842 of the model file, verbatim): Send negative feedback with detailed comment
 
 ```json
           {
@@ -935,7 +941,7 @@ Response (`TagResourceOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `TagResource`, lines 4978-4988 of the model file, verbatim): Invoke TagResource
+Example from the model (`smithy.api#examples` of `TagResource`, lines 5019-5029 of the model file, verbatim): Invoke TagResource
 
 ```json
           {
@@ -973,7 +979,7 @@ Response (`UntagResourceOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `UntagResource`, lines 5165-5173 of the model file, verbatim): Invoke UntagResource
+Example from the model (`smithy.api#examples` of `UntagResource`, lines 5206-5214 of the model file, verbatim): Invoke UntagResource
 
 ```json
           {
@@ -1015,13 +1021,13 @@ Request (`UpdateCaseRequest`):
 | `impactedAwsRegionsToDelete` | list<[ImpactedAwsRegion](shapes-1.md#impactedawsregion)> | body | no | length 0..50 | Optional element for UpdateCase to provide content to remove regions impacted. |
 | `impactedAccountsToAdd` | list<string> | body | no | length 0..200 | Optional element for UpdateCase to provide content to add accounts impacted.<br>Note:<br>AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be `123123123` which is nine digits, and with zero-prepend would be `000123123123`. Not zero-prepending to 12 digits could result in errors. |
 | `impactedAccountsToDelete` | list<string> | body | no | length 0..200 | Optional element for UpdateCase to provide content to add accounts impacted.<br>Note:<br>AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be `123123123` which is nine digits, and with zero-prepend would be `000123123123`. Not zero-prepending to 12 digits could result in errors. |
-| `caseMetadata` | list<[CaseMetadataEntry](shapes-1.md#casemetadataentry)> | body | no | length 1..30 | Update the case request with case metadata |
+| `caseMetadata` | list<[CaseMetadataEntry](shapes-1.md#casemetadataentry)> | body | no | length 1..30 | Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes. |
 
 Response (`UpdateCaseResponse`):
 
 (no members)
 
-Example from the model (`smithy.api#examples` of `UpdateCase`, lines 5256-5315 of the model file, verbatim): Invoke UpdateCase
+Example from the model (`smithy.api#examples` of `UpdateCase`, lines 5297-5356 of the model file, verbatim): Invoke UpdateCase
 
 ```json
           {
@@ -1110,7 +1116,7 @@ Response (`UpdateCaseCommentResponse`):
 | `commentId` | string | body | length 6..6; pattern `^\d{6}$` | Response element for UpdateCaseComment providing the updated comment ID. |
 | `body` | string | body | length 1..12000; sensitive | Response element for UpdateCaseComment providing the updated comment content. |
 
-Example from the model (`smithy.api#examples` of `UpdateCaseComment`, lines 5342-5353 of the model file, verbatim): Invoke UpdateCaseComment
+Example from the model (`smithy.api#examples` of `UpdateCaseComment`, lines 5383-5394 of the model file, verbatim): Invoke UpdateCaseComment
 
 ```json
           {
@@ -1129,7 +1135,7 @@ Example from the model (`smithy.api#examples` of `UpdateCaseComment`, lines 5342
 
 ### `UpdateCaseStatus`
 
-- Updates the state transitions for a designated cases.<br>Self-managed: the following states are available for self-managed cases.<br>- Submitted → Detection and Analysis<br>- Detection and Analysis → Containment, Eradication, and Recovery<br>- Detection and Analysis → Post-incident Activities<br>- Containment, Eradication, and Recovery → Detection and Analysis<br>- Containment, Eradication, and Recovery → Post-incident Activities<br>- Post-incident Activities → Containment, Eradication, and Recovery<br>- Post-incident Activities → Detection and Analysis<br>- Any → Closed<br>AWS supported: You must use the `CloseCase` API to close.
+- Updates the state transitions for a designated cases.<br>Self-managed: the following states are available for self-managed cases.<br>- Submitted → Detection and Analysis<br>- Submitted → Post-incident Activities<br>- Submitted → Containment, Eradication, and Recovery<br>- Detection and Analysis → Containment, Eradication, and Recovery<br>- Detection and Analysis → Post-incident Activities<br>- Containment, Eradication, and Recovery → Detection and Analysis<br>- Containment, Eradication, and Recovery → Post-incident Activities<br>- Post-incident Activities → Containment, Eradication, and Recovery<br>- Post-incident Activities → Detection and Analysis<br>- Any → Closed<br>AWS supported: You must use the `CloseCase` API to close.
 - HTTP: `POST /v1/cases/{caseId}/update-case-status` (success 201)
 - CLI: `aws security-ir update-case-status`
 - boto3: `update_case_status` (client `security-ir`)
@@ -1148,7 +1154,7 @@ Response (`UpdateCaseStatusResponse`):
 |---|---|---|---|---|
 | `caseStatus` | [SelfManagedCaseStatus](shapes-1.md#selfmanagedcasestatus) | body |  | Response element for UpdateCaseStatus showing the newly configured status. |
 
-Example from the model (`smithy.api#examples` of `UpdateCaseStatus`, lines 5618-5627 of the model file, verbatim): Invoke UpdateCaseStatus
+Example from the model (`smithy.api#examples` of `UpdateCaseStatus`, lines 5659-5668 of the model file, verbatim): Invoke UpdateCaseStatus
 
 ```json
           {
@@ -1181,13 +1187,13 @@ Request (`UpdateMembershipRequest`):
 | `incidentResponseTeam` | list<[IncidentResponder](shapes-1.md#incidentresponder)> | body | no | length 2..10 | Optional element for UpdateMembership to update the membership name. |
 | `optInFeatures` | list<[OptInFeature](shapes-1.md#optinfeature)> | body | no | length 1..2 | Optional element for UpdateMembership to enable or disable opt-in features for the service. |
 | `membershipAccountsConfigurationsUpdate` | [MembershipAccountsConfigurationsUpdate](shapes-1.md#membershipaccountsconfigurationsupdate) | body | no |  | The `membershipAccountsConfigurationsUpdate` field in the `UpdateMembershipRequest` structure allows you to update the configuration settings for accounts within a membership.<br>This field is optional and contains a structure of type `MembershipAccountsConfigurationsUpdate` that specifies the updated account configurations for the membership. |
-| `undoMembershipCancellation` | boolean | body | no |  | The `undoMembershipCancellation` parameter is a boolean flag that indicates whether to reverse a previously requested membership cancellation. When set to true, this will revoke the cancellation request and maintain the membership status.<br>This parameter is optional and can be used in scenarios where you need to restore a membership that was marked for cancellation but hasn't been fully terminated yet.<br>- If set to `true`, the cancellation request will be revoked<br>- If set to `false` the service will throw a ValidationException. |
+| `undoMembershipCancellation` | boolean | body | no |  | When set to true, reverses a previous membership cancellation and restores the membership to active status. |
 
 Response (`UpdateMembershipResponse`):
 
 (no members)
 
-Example from the model (`smithy.api#examples` of `UpdateMembership`, lines 5704-5729 of the model file, verbatim): Invoke UpdateMembership
+Example from the model (`smithy.api#examples` of `UpdateMembership`, lines 5745-5770 of the model file, verbatim): Invoke UpdateMembership
 
 ```json
           {
@@ -1220,7 +1226,7 @@ Example from the model (`smithy.api#examples` of `UpdateMembership`, lines 5704-
 
 ### `UpdateResolverType`
 
-- Updates the resolver type for a case.<br>Important:<br>This is a one-way action and cannot be reversed.
+- Updates the resolver type for a case.<br>Important:<br>This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.
 - HTTP: `POST /v1/cases/{caseId}/update-resolver-type` (success 200)
 - CLI: `aws security-ir update-resolver-type`
 - boto3: `update_resolver_type` (client `security-ir`)
@@ -1231,7 +1237,7 @@ Request (`UpdateResolverTypeRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `caseId` | string | uri | yes | length 10..32; pattern `^\d{10,32}` | Required element for UpdateResolverType to identify the case to update. |
-| `resolverType` | [ResolverType](shapes-1.md#resolvertype) | body | yes |  | Required element for UpdateResolverType to identify the new resolver. |
+| `resolverType` | [ResolverType](shapes-1.md#resolvertype) | body | yes |  | Required element for UpdateResolverType to identify the new resolver.<br>Valid values are `AWS` (for AWS-supported) or `Self` (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error. |
 
 Response (`UpdateResolverTypeResponse`):
 
@@ -1239,9 +1245,9 @@ Response (`UpdateResolverTypeResponse`):
 |---|---|---|---|---|
 | `caseId` | string | body | length 10..32; pattern `^\d{10,32}` | Response element for UpdateResolver identifying the case ID being updated. |
 | `caseStatus` | [CaseStatus](shapes-1.md#casestatus) | body |  | Response element for UpdateResolver identifying the current status of the case. |
-| `resolverType` | [ResolverType](shapes-1.md#resolvertype) | body |  | Response element for UpdateResolver identifying the current resolver of the case. |
+| `resolverType` | [ResolverType](shapes-1.md#resolvertype) | body |  | Response element for UpdateResolver identifying the current resolver of the case.<br>This value will be `AWS` after a successful transition from Self-managed to AWS-supported. |
 
-Example from the model (`smithy.api#examples` of `UpdateResolverType`, lines 5828-5839 of the model file, verbatim): Invoke UpdateResolverType
+Example from the model (`smithy.api#examples` of `UpdateResolverType`, lines 5869-5880 of the model file, verbatim): Invoke UpdateResolverType
 
 ```json
           {
@@ -1260,14 +1266,14 @@ Example from the model (`smithy.api#examples` of `UpdateResolverType`, lines 582
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/security-ir/service/2018-05-10/security-ir-2018-05-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_security-ir.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/security-ir/2018-05-10/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Source inconsistency: the member `coverEntireOrganization` of `CreateMembershipRequest` has the trait `smithy.api#default` set to `true` (line 1595 of the model file; the Constraints column shows it as model default `true`), while the description of the same member (line 1596) says "This parameter is optional. If not specified, the default value is false." The table keeps both the model default and the description verbatim; because they disagree, set `coverEntireOrganization` explicitly in the request.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/security-ir/service/2018-05-10/security-ir-2018-05-10.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_security-ir.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/security-ir/2018-05-10/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source inconsistency: the member `coverEntireOrganization` of `CreateMembershipRequest` has the trait `smithy.api#default` set to `true` (line 1602 of the model file; the Constraints column shows it as model default `true`), while the description of the same member (line 1603) says "This parameter is optional. If not specified, the default value is false." The table keeps both the model default and the description verbatim; because they disagree, set `coverEntireOrganization` explicitly in the request.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Corrected from the official docs: the model documentation of `GetCaseAttachmentDownloadUrl` says "Returns a Pre-Signed URL for uploading attachments into a case."; the operation returns a URL for downloading an attachment: the model describes its request members `caseId` and `attachmentId` as "Required element for GetCaseAttachmentDownloadUrl to identify the case ID for downloading an attachment from." and "Required element for GetCaseAttachmentDownloadUrl to identify the attachment ID for downloading an attachment.", and uploading is the operation `GetCaseAttachmentUploadUrl`, whose response element `attachmentPresignedUrl` the model describes as "Response element providing the Amazon S3 presigned URL to upload the attachment."; the API Reference page repeats the model text in the operation summary. The AWS Security Incident Response API Reference (GetCaseAttachmentDownloadUrl, response element `attachmentPresignedUrl`) (https://docs.aws.amazon.com/security-ir/latest/APIReference/API_GetCaseAttachmentDownloadUrl.html, retrieved 2026-12-15) states "Response element providing the Amazon S3 presigned URL to download an attachment.". The page shows the corrected text "Returns a Pre-Signed URL for downloading attachments from a case." instead of the model text.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/security-ir/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/security-ir/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 |---|---|---|
-| out-of-scope | Out-of-scope products (70) | [out-of-scope.md](./out-of-scope.md) |
+| out-of-scope | Out-of-scope products (76) | [out-of-scope.md](./out-of-scope.md) |
 | gcp-agent-platform | Products owned by this skill (17) | [gcp-agent-platform.md](./gcp-agent-platform.md) |
 | gcp-agent-platform-ml | Products owned by this skill (2) | [gcp-agent-platform-ml.md](./gcp-agent-platform-ml.md) |
 | gcp-agent-search | Products owned by this skill (1) | [gcp-agent-search.md](./gcp-agent-search.md) |
@@ -17,7 +17,7 @@
 | gcp-databases-relational | Products owned by this skill (7) | [gcp-databases-relational.md](./gcp-databases-relational.md) |
 | gcp-devops | Products owned by this skill (17) | [gcp-devops.md](./gcp-devops.md) |
 | gcp-dialogflow | Products owned by this skill (1) | [gcp-dialogflow.md](./gcp-dialogflow.md) |
-| gcp-foundation | Products owned by this skill (45) | [gcp-foundation.md](./gcp-foundation.md) |
+| gcp-foundation | Products owned by this skill (46) | [gcp-foundation.md](./gcp-foundation.md) |
 | gcp-gemini-enterprise-cx | Products owned by this skill (3) | [gcp-gemini-enterprise-cx.md](./gcp-gemini-enterprise-cx.md) |
 | gcp-gke | Products owned by this skill (22) | [gcp-gke.md](./gcp-gke.md) |
 | gcp-hybrid-migration | Products owned by this skill (5) | [gcp-hybrid-migration.md](./gcp-hybrid-migration.md) |

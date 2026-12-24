@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Workload Identity Federation: external IdP sample classes (AWS, Azure)
 
-Sample child classes of `/GOOG/CL_AUTH_WIF_BASE` from the on-premises or any cloud edition (v1.15) documentation. Each redefines `GET_EXT_IDP_TOKEN` to fetch a security token from the IdP and fill `CV_TOKEN` and `CV_TOKEN_TYPE`. Setup steps and the client key fields are in `authentication-wif.md`.
+Sample child classes of `/GOOG/CL_AUTH_WIF_BASE` from the on-premises or any cloud edition (v1.16) documentation. Each redefines `GET_EXT_IDP_TOKEN` to fetch a security token from the IdP and fill `CV_TOKEN` and `CV_TOKEN_TYPE`. Setup steps and the client key fields are in `authentication-wif.md`.
 
 ## Signature / Usage
 
@@ -15,12 +15,12 @@ The AWS sample signs an AWS STS `GetCallerIdentity` request (AWS Signature Versi
 The block below is a fragment: it starts at the signature comment of `FETCH_DYNAMIC_AWS_CREDS` and does not include the `CLASS ZCL_AUTH_WIF_AWS IMPLEMENTATION.` statement or the `GET_EXT_IDP_TOKEN` method (where `lv_region` and the signing are done). Those parts are in the source page (https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication-wif) and are not reproduced here, so the block cannot be activated as is.
 
 ```abap
-* <SIGNATURE>---+
+* <SIGNATURE>---------------------------------------------------------------------------------------+
 * | Static Private Method ZCL_AUTH_WIF_AWS=>FETCH_DYNAMIC_AWS_CREDS
-* +---+
+* +-------------------------------------------------------------------------------------------------+
 * | [<-->] PC_AWS_CREDS                   TYPE        T_AWS_CREDS_FETCH
 * | [<-()] RV_SUCCESS                     TYPE        FLAG
-* +---</SIGNATURE>
+* +--------------------------------------------------------------------------------------</SIGNATURE>
   METHOD fetch_dynamic_aws_creds.
     DATA: lo_http       TYPE REF TO if_http_client,
           lv_imds_token TYPE string,
@@ -170,7 +170,7 @@ ENDCLASS.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication-wif (on-premises or any cloud edition v1.15; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0).
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication-wif (on-premises or any cloud edition v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 - The AWS block is a contiguous run of the source's single AWS code block (the `FETCH_DYNAMIC_AWS_CREDS` method and the closing `ENDCLASS.`); the long `GET_EXT_IDP_TOKEN` implementation (AWS SigV4 canonical request, HMAC chain, `Authorization` header, `x-goog-cloud-target-resource` header) is omitted for length. Read it in the source before using the class.
 - The AWS and Azure samples call the instance metadata endpoint `169.254.169.254` over plain `http://`; that is a link-local metadata address on the host, as the source writes it. The class returns IdP credentials and tokens, so protect the class, its transport and who may execute it.
 - In the source the AWS `lv_region` line holds a `<Populate your AWS Region>` placeholder, and the Azure URL holds `<APP_ID_URI>`; both must be replaced before activation.

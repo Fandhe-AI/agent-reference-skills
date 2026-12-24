@@ -138,13 +138,17 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 
 | Model family | Baseline limit |
 |---|---|
-| Gemini Pro, Carbon, and Argon models | 10,000,000 tokens per minute |
+| Gemini Pro, Neon, Carbon, and Argon models | 10,000,000 tokens per minute |
 | Gemini Flash, Flash-Lite, and Hydrogen models | 50,000,000 tokens per minute |
 
 ### Supported models
 
 | Model ID |
 |---|
+| `gemini-helium` |
+| `gemini-helium-cyber-permissive` |
+| `gemini-4-neon` |
+| `gemini-4-neon-cyber-permissive` |
 | `gemini-4-hydrogen` |
 | `gemini-4-carbon` |
 | `gemini-4-carbon-cyber-permissive` |
@@ -157,6 +161,7 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 | `gemini-3.5-flash-lite` |
 | `gemini-3.1-flash-lite-image` |
 | `gemini-3-pro-image` |
+| `gemini-nano-banana-3` |
 | `gemini-nano-banana-2.1` |
 | `gemini-3.1-flash-image` |
 | `gemini-3.5-flash` |
@@ -166,15 +171,16 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 | `gemini-2.5-pro` |
 | `gemini-2.5-flash` |
 | `gemini-2.5-flash-lite` |
+| `gemini-decision-2` (Preview; Decisions API only) |
 
 ## Notes
 
-- Supported locations: in general, Priority PayGo is supported on the `global`, `us`, and `eu` endpoints; however, some models (such as Gemini 2.5 models) may not support all three endpoints. Check the individual model pages linked from Google models.
-- The Priority PayGo page says limits apply immediately with no ramp-up; how that fits the ramp limit below is not settled. The limit for a family applies independently to each model in that family (as for Standard PayGo).
+- Supported locations: in general, Priority PayGo is supported on the `global`, `us`, and `eu` endpoints; however, some models (such as Gemini 2.5 models) may not support all three endpoints. Check the individual model pages linked from Google models. `gemini-helium` and `gemini-helium-cyber-permissive` are on `global` and `us` only, and `gemini-nano-banana-3` on `global` only; `gemini-decision-2` has no data residency commitment on any endpoint during Preview (model list and these limits retrieved 2026-12-24).
+- The Priority PayGo page says limits apply immediately with no ramp-up; how that fits the ramp limit below is not settled. The limit for a family applies independently to each model in that family (as for Standard PayGo). The source's limits name only the two family groups in the table; it gives no baseline for supported models outside them, such as Gemini Helium, `gemini-nano-banana-3`, and `gemini-decision-2` (checked 2026-12-24).
 - Traffic above the limit isn't automatically downgraded: when capacity is available it is served at priority and billed at Priority PayGo rates. Requests are downgraded to Standard PayGo (billed at Standard rates, traffic type `ON_DEMAND`) only when there isn't spare capacity. Adapted from the official docs: the source calls the `priority` header "Use Provisioned Throughput quota (if available) and spill over to Priority PayGo." and the `shared` + `priority` headers "Use only Priority PayGo"; the table words both as requests, because such requests can still be downgraded. Smooth traffic across each minute to reduce downgrades; contact your sales team for a higher limit.
 - Corrected from the official docs: the source's request bodies send `contents` and `parts` as single objects and the prompt with `"role": "model"` (`"contents": { "role": "model", "parts": { "text": "PROMPT_TEXT" } }`). In the Discovery document (`aiplatform.v1`), `GenerateContentRequest.contents` is an array of `Content` and `Content.parts` is an array of `Part` ("A list of Part objects that make up a single message."), and `Content.role` "Must be either 'user' or 'model'. If not set, the service will default to 'user'." The examples use arrays and `"role": "user"` for the prompt.
 - Prices are not copied; see the Agent Platform pricing page. The source also shows a Python response repr, left out here.
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo (retrieved 2026-11-21; supported models, limits and locations rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Adapted from the official docs: the source substitutes `PROMPT_TEXT` into a `$'...'` JSON body; the examples first build the body with `BODY=$(printf '%s' "$PROMPT_TEXT" | jq -Rs ...)` (which JSON-encodes standard input as one string), exit if that fails, and only then pipe `$BODY` to `curl --data-binary @-`.

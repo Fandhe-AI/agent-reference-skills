@@ -46,6 +46,7 @@ gcloud secrets create SECRET_ID \
 
 ## Related
 
+- [backup-and-restore.md](./backup-and-restore.md)
 - [creating-and-accessing-secrets.md](./creating-and-accessing-secrets.md)
 - [choosing-replication.md](./choosing-replication.md)
 - [best-practices.md](./best-practices.md)

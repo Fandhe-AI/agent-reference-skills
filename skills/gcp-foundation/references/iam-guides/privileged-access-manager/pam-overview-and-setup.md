@@ -45,7 +45,7 @@ Key permissions: `privilegedaccessmanager.locations.checkOnboardingStatus`, `ser
 | Resources | Projects, folders, organizations; scope narrower with IAM Conditions (all allow-policy condition attributes; services must support granular IAM) |
 | Roles | Predefined, custom, and Admin/Writer/Reader basic roles; legacy Owner/Editor/Viewer unsupported |
 | Identities | Cloud Identity, Workforce Identity Federation, Workload Identity Federation, agent identities |
-| Multi-level / multi-party approvals (Preview) | Up to 2 sequential levels, up to 5 approvals per level (Security Command Center Enterprise or Premium) |
+| Multi-level / multi-party approvals (Preview) | Up to 2 sequential levels, up to 5 approvals per level |
 | Scope customization (Preview) | Requesters narrow a grant to specific roles/resources |
 | Service account / agent identity approvers (Preview) | Enabled in PAM settings |
 | Inheritance (Preview) | Org/folder entitlements and grants visible and requestable from descendants |
@@ -70,10 +70,12 @@ Key permissions: `privilegedaccessmanager.locations.checkOnboardingStatus`, `ser
 - PAM uses only the organization-level service agent, even when set up for a folder or project; folder/project-level service agents are not created.
 - For Pub/Sub notifications, route Cloud Audit Logs to Pub/Sub with a Logging sink.
 - Do not include service agent roles in entitlements; be careful with roles that end in `setIamPolicy` or contain `iam.roles.update` because requesters can use them to give themselves lasting access.
+- Multi-level and multi-party approvals and scope customization (both Preview) no longer require the Security Command Center Premium or Enterprise tier, as of December 8, 2026.
 - Source: https://docs.cloud.google.com/iam/docs/pam-overview
 - Source: https://docs.cloud.google.com/iam/docs/pam-permissions-and-setup
 - Source: https://docs.cloud.google.com/iam/docs/pam-audit-entitlement-events
-- Retrieved 2026-11-14. Content CC BY 4.0.
+- Source: https://docs.cloud.google.com/iam/docs/release-notes (December 8, 2026)
+- Retrieved 2026-11-14; the Capabilities table was checked against the overview page on 2026-12-24. Content CC BY 4.0.
 
 ## Related
 

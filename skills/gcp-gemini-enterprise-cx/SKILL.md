@@ -20,7 +20,7 @@ Google Cloud (GCP) のカスタマーエクスペリエンス（コンタクト�
 
 参照本文は英語（公式ドキュメントの原語）。**製品専用の gcloud グループはこれらのプロダクトに無い**ため本スキルは gcloud のカテゴリを持たず、手順の正は REST とコンソール。API の有効化・組織ポリシー・サービス境界・認証・Cloud Run へのデプロイ・Model Armor の floor setting といった共通の gcloud コマンドは、使う手順のページに例として収録する（探索手順 2）。
 
-製品名の変更: Contact Center AI Insights → Customer Experience Insights。API 名（`contactcenterinsights`）・IAM ロール接頭辞は旧名のまま。
+製品名の変更: Contact Center AI Insights → Customer Experience Insights。API 名（`contactcenterinsights`）・IAM ロール接頭辞は旧名のまま。公式ドキュメントには Gemini Enterprise for Customer Experience と Gemini for customer experience の両表記がある。
 
 ## ディレクトリ構成
 
@@ -101,12 +101,12 @@ skills/gcp-gemini-enterprise-cx/
 | contactcenterinsights のメッセージ型 | rest-schemas/contactcenterinsights | [references/rest-schemas/contactcenterinsights/README.md](references/rest-schemas/contactcenterinsights/README.md) |
 | CX Agent Studio の概要・セットアップ・クイックスタート（weather agent） | cx-agent-studio-overview-build | [references/cx-agent-studio-overview-build/README.md](references/cx-agent-studio-overview-build/README.md) |
 | agent と agent application（root / sub-agent）・instruction・テンプレート構文・variable・callback・handoff rule | cx-agent-studio-overview-build | [references/cx-agent-studio-overview-build/README.md](references/cx-agent-studio-overview-build/README.md) |
-| guardrail・supervisor agent・Dialogflow CX の flow を再利用する flow-based agent | cx-agent-studio-overview-build | [references/cx-agent-studio-overview-build/README.md](references/cx-agent-studio-overview-build/README.md) |
-| tool の作成と種類・OpenAPI tool・MCP server への接続・Python code tool・client function tool | cx-agent-studio-tools | [references/cx-agent-studio-tools/README.md](references/cx-agent-studio-tools/README.md) |
+| guardrail（safety・sensitive words・Code rule）・supervisor agent・Dialogflow CX の flow を再利用する flow-based agent（リージョン対応） | cx-agent-studio-overview-build | [references/cx-agent-studio-overview-build/README.md](references/cx-agent-studio-overview-build/README.md) |
+| tool の作成と種類・OpenAPI tool（動的サーバー URL・custom CA 証明書）・MCP server への接続・Python code tool・client function tool | cx-agent-studio-tools | [references/cx-agent-studio-tools/README.md](references/cx-agent-studio-tools/README.md) |
 | data store tool・agent as a tool・system tool（customize_response / end_session） | cx-agent-studio-tools | [references/cx-agent-studio-tools/README.md](references/cx-agent-studio-tools/README.md) |
 | A2A Protocol・pass-through mode・リモート sub-agent のデプロイ・CX Agent Studio のリモート MCP server | cx-agent-studio-tools | [references/cx-agent-studio-tools/README.md](references/cx-agent-studio-tools/README.md) |
 | デプロイのチャネル（web widget 等）・runSession / BidiRunSession・version とリストア | cx-agent-studio-deploy-evaluate-access | [references/cx-agent-studio-deploy-evaluate-access/README.md](references/cx-agent-studio-deploy-evaluate-access/README.md) |
-| evaluation（scenario / simulation / golden test case）・IAM ロール・VPC Service Controls・CMEK（CX Agent Studio） | cx-agent-studio-deploy-evaluate-access | [references/cx-agent-studio-deploy-evaluate-access/README.md](references/cx-agent-studio-deploy-evaluate-access/README.md) |
+| evaluation（scenario / simulation / golden test case・redaction 評価）・IAM ロール・VPC Service Controls（Allowed origins・private 接続）・CMEK（CX Agent Studio） | cx-agent-studio-deploy-evaluate-access | [references/cx-agent-studio-deploy-evaluate-access/README.md](references/cx-agent-studio-deploy-evaluate-access/README.md) |
 | Customer Experience Insights の概要・API の有効化・会話データの JSON 形式 | insights-ingest-analysis | [references/insights-ingest-analysis/README.md](references/insights-ingest-analysis/README.md) |
 | 会話の ingest（UploadConversation / IngestConversations）・分析の作成・bulk analyze・analysis rule | insights-ingest-analysis | [references/insights-ingest-analysis/README.md](references/insights-ingest-analysis/README.md) |
 | summarization・topic modeling・queryMetrics（Preview） | insights-ingest-analysis | [references/insights-ingest-analysis/README.md](references/insights-ingest-analysis/README.md) |
@@ -155,9 +155,10 @@ skills/gcp-gemini-enterprise-cx/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-23（IAM roles-permissions の機械生成分）、2026-12-23（REST・スキーマの Discovery document の更新分）
+- 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-12-24（このうち最新版に合わせて本文を直したページ。各ページの `Source:` 行で示す）、2026-11-14 / 2026-12-23（IAM roles-permissions の機械生成分）、2026-12-23（REST・スキーマの Discovery document の更新分）
 - REST ページは `google-api-python-client` 同梱の Discovery document から機械生成（v2.204.1、commit `e891d4c`）
 - 機械生成は `references/rest/` `references/rest-schemas/` `references/iam/`。他の 8 カテゴリは公式ガイド由来の手書き
+- 機械生成ページの版: 各ページの版表記（Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、`references/iam/` の取得日は 2026-11-14（`contactcenteraiplatform`）と 2026-12-23 が混在する（REST・スキーマは google-api-python-client v2.204.1）。gcloud の生成ページは無く、手書きページの「gcloud 593.0.0」は借用・実測時の版
 - 製品専用の gcloud グループは無いため gcloud の機械生成ページは持たない。共通コマンドの例の一部は他の公式ページから借りる。`get-started.md` は gcloud 593.0.0 の help から借り、Notes に `Snippet taken from` で出典を記す。`cx-agent-studio-deploy-evaluate-access/vpc-service-controls.md` はコマンドの形を CX Insights の export ガイドから借り（Notes の `Adapted from the official docs`）、`--condition=None` の根拠は gcloud 593.0.0 の help。`ccai-platform-overview-setup/vpc-service-controls.md` は `gcloud access-context-manager perimeters create` の gcloud 593.0.0 help と VPC Service Controls の context-aware access ガイドから借りる（Notes の `Snippet taken from`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Adapted from the official docs:` または `Corrected from the official docs:` の行で理由を残す

@@ -5,8 +5,8 @@
 | Overview of Assured Workloads | Control packages, personnel access, key management, workload updates, violation monitoring, package renaming table | [overview.md](./overview.md) |
 | Key concepts | Assured Workloads folders and the key management project | [key-concepts.md](./key-concepts.md) |
 | Shared responsibility in Assured Workloads | Customer and Google responsibilities, fields to keep free of regulated data | [shared-responsibility.md](./shared-responsibility.md) |
-| Overview of Assured Workloads frameworks | Preview frameworks, cloud controls, rules, detective and preventive modes | [frameworks-overview.md](./frameworks-overview.md) |
-| Control packages | Regional and regulatory data boundary packages with pricing tiers | [control-packages.md](./control-packages.md) |
+| Overview of Assured Workloads frameworks | Frameworks, cloud controls, rules, detective and preventive modes | [frameworks-overview.md](./frameworks-overview.md) |
+| Control packages (data boundaries) | Regional and regulatory data boundaries with pricing tiers, including NATO and India MeitY | [control-packages.md](./control-packages.md) |
 | EU Data Boundary | EU Data Boundary supported products, endpoints, constraints and restrictions | [eu-data-boundary.md](./eu-data-boundary.md) |
 | Supporting compliance with key management | CMEK, key management project, key roles; includes data encryption background | [key-management.md](./key-management.md) |
 | Monitor an Assured Workloads folder for violations | Violation states, gcloud commands, roles, monitored constraints | [monitor-folder.md](./monitor-folder.md) |

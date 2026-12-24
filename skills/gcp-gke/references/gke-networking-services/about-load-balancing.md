@@ -36,6 +36,14 @@ status:
     - ip: 203.0.113.200
 ```
 
+### Pre-provision empty standalone NEGs
+
+By default GKE creates standalone NEGs only in zones where the cluster has nodes. In GKE 1.36.2-gke.3104000 or later, add `zones` to the Service annotation to create empty zonal `GCE_VM_IP_PORT` NEGs before any node or workload exists there:
+
+```yaml
+cloud.google.com/neg: '{"exposed_ports": {"80":{}}, "zones":["us-central1-a", "us-central1-b"]}'
+```
+
 ## Options / Props
 
 ### Kubernetes resource to load balancer type
@@ -60,6 +68,14 @@ status:
 
 Note: Gateway API supports proxy Network Load Balancers configured for TLS passthrough with SNI-based routing by using TLSRoute resources on supported GatewayClasses.
 
+### `zones` values in the `cloud.google.com/neg` annotation
+
+| Value | Zones that get a NEG |
+|---|---|
+| Omitted or `[]` | Only zones where the cluster has nodes; unused NEGs are marked `INACTIVE` |
+| `["*"]` | All zones of the cluster's region, for regional and zonal clusters |
+| List of zones | The listed zones (same region as the cluster) and any other zone where the cluster has nodes |
+
 ## Notes
 
 - Gateway: Google's implementation of the Kubernetes Gateway API; configures Layer 7 Application Load Balancers (HTTP(S)) and Layer 4 proxy Network Load Balancers (TCP proxy) with TLS passthrough and SNI-based routing. Best practice: use Gateway API.
@@ -67,12 +83,14 @@ Note: Gateway API supports proxy Network Load Balancers configured for TLS passt
 - LoadBalancer Service: creates a Layer 4 (TCP/UDP) passthrough Network Load Balancer; source and destination IPs, protocol and ports are preserved and connections are not terminated by the load balancer. External LoadBalancer Services can enable weighted load balancing.
 - Standalone NEGs: you create the load balancer components, GKE manages the NEGs. This is a proxy Network Load Balancer for TCP traffic only; traffic is terminated at the load balancing layer.
 - Container-native load balancing uses `GCE_VM_IP_PORT` NEGs to send traffic directly to Pod IPs. It is used for all GKE-managed Layer 7 load balancers (Gateway, Ingress) and standalone NEGs. LoadBalancer Services do not use it, but weighted load balancing gives a similar capability.
+- NEG pre-provisioning: `zones` applies to the NEGs of every port in `exposed_ports`. Empty NEGs count against regional project quotas. A wrongly formatted `zones` value falls back to the default behavior with a `Warning` event on the Service. With `["*"]`, newly created zones in a region can take a long time to propagate, so list zones you depend on.
 - Choose a load balancer: https://docs.cloud.google.com/load-balancing/docs/choosing-load-balancer
 - Kubernetes Gateway API / Ingress resources on GKE are not an HTTP framework router (`hono`, `fastify`) and not Cloud Load Balancing configured directly (`gcp-load-balancing`).
-- Snippet taken from https://docs.cloud.google.com/kubernetes-engine/docs/concepts/service (the source page has no code block; this is a LoadBalancer Service example).
+- The LoadBalancer Service snippet is taken from https://docs.cloud.google.com/kubernetes-engine/docs/concepts/service, because the about-load-balancing page has no code block. The `cloud.google.com/neg` annotation snippet is taken from https://docs.cloud.google.com/kubernetes-engine/docs/how-to/standalone-neg.
 - Source inconsistency: the Standalone NEGs description says "This is a proxy Network Load Balancer for TCP traffic only", while the comparison table above lists Standalone NEGs as "Yes" for the global, classic and regional external, regional internal and cross-region internal Application Load Balancers. The source does not reconcile the two; the table is the more detailed statement.
 - Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/service (snippet; retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 - Before copying the Service manifest: `clusterIP` must be an unused address inside the cluster's Service IP range (omit it to let Kubernetes choose one), `nodePort` values must be free ports in the node port range (omit them to have them allocated), and `status` is filled in by the cluster and is not part of what you apply.
+- Source: https://docs.cloud.google.com/kubernetes-engine/docs/how-to/standalone-neg (NEG pre-provisioning and its snippet only; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/about-load-balancing (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

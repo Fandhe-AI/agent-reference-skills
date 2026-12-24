@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| reCAPTCHA Enterprise API (recaptchaenterprise) | 89 schemas | [recaptchaenterprise.md](./recaptchaenterprise.md) |
+| reCAPTCHA Enterprise API (recaptchaenterprise) | 90 schemas | [recaptchaenterprise.md](./recaptchaenterprise.md) |

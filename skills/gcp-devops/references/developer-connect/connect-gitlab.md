@@ -56,6 +56,16 @@ gcloud developer-connect connections git-repository-links create REPO_NAME \
 
 `REPO_URI` example: `https://gitlab.com/my-project/test-repo.git`. List links with `gcloud developer-connect connections git-repository-links list`.
 
+### Update access tokens
+
+If the GitLab access tokens expire, the connection is suspended until you update them; the **Connection details** page shows a notification. In the Google Cloud console:
+
+1. Generate new personal, group or project access tokens (see the scopes below).
+2. On the **Connection details** page, click **Update access tokens**.
+3. Enter the `api` token in **API access token** and the `read_api` token in **Read API access token** (both required), then click **Update**.
+
+The tokens are stored in Secret Manager as the latest secret version for each.
+
 ## Options / Props
 
 ### GitLab access tokens
@@ -93,7 +103,8 @@ Personal, group or project access tokens are accepted; group and project access 
 - The source recommends a GitLab service account or a team-shared account, not a personal account, and owning the repository or having admin-level permissions on a shared one.
 - Console repository linking offers resource-name options: **Generated** or **Manual**.
 - The source also shows Console steps (omitted).
-- Source: https://docs.cloud.google.com/developer-connect/docs/connect-gitlab (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Since 2026-12-10, existing connections to GitLab Enterprise, Bitbucket Cloud and Bitbucket Data Center can also be given new tokens in the console; the field names differ for Bitbucket. Release notes: https://docs.cloud.google.com/developer-connect/docs/release-notes (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/developer-connect/docs/connect-gitlab (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -21,7 +21,7 @@ SYNOPSIS
         (--malicious-uri-filter-settings-enforcement=MALICIOUS_URI_FILTER_SETTINGS_ENFORCEMENT --rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],
           [filterType=FILTERTYPE]
           --basic-config-filter-enforcement=BASIC_CONFIG_FILTER_ENFORCEMENT
-          | --advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE --advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE --pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL --pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT)
+          | --advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE --advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE --csam-filter-settings-confidence-level=CSAM_FILTER_SETTINGS_CONFIDENCE_LEVEL --csam-filter-settings-enforcement=CSAM_FILTER_SETTINGS_ENFORCEMENT --pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL --pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT)
         [--labels=[LABELS,...]] [--request-id=REQUEST_ID]
         [--template-metadata-custom-llm-response-safety-error-code=TEMPLATE_METADATA_CUSTOM_LLM_RESPONSE_SAFETY_ERROR_CODE --template-metadata-custom-llm-response-safety-error-message=TEMPLATE_METADATA_CUSTOM_LLM_RESPONSE_SAFETY_ERROR_MESSAGE --template-metadata-custom-prompt-safety-error-code=TEMPLATE_METADATA_CUSTOM_PROMPT_SAFETY_ERROR_CODE --template-metadata-custom-prompt-safety-error-message=TEMPLATE_METADATA_CUSTOM_PROMPT_SAFETY_ERROR_MESSAGE --template-metadata-ignore-partial-invocation-failures --template-metadata-log-operations --template-metadata-log-sanitize-operations --filter-version-selector=FILTER_VERSION_SELECTOR | --filter-version-selector-alias=FILTER_VERSION_SELECTOR_ALIAS]
         [GCLOUD_WIDE_FLAG ...]
@@ -159,6 +159,33 @@ REQUIRED FLAGS
             projects/{project}/inspectTemplates/{inspect_template}
             organizations/{organization}/locations/{location}/inspectTemplates/{inspect_template}
             projects/{project}/locations/{location}/inspectTemplates/{inspect_template}
+
+       Child sexual abuse material (CSAM) filter settings.
+
+       --csam-filter-settings-confidence-level=CSAM_FILTER_SETTINGS_CONFIDENCE_LEVEL
+          Confidence level for this CSAM filter. This field is used to
+          determine the threshold for the filter. If detection confidence is
+          greater than or equal to the specified level, a positive match is
+          reported. Confidence level will only be used if the filter is
+          enabled. CSAM_FILTER_SETTINGS_CONFIDENCE_LEVEL must be one of:
+
+           high
+              Low chance of false positives.
+           low-and-above
+              Highest chance of a false positive.
+           medium-and-above
+              Some chance of false positives.
+
+       --csam-filter-settings-enforcement=CSAM_FILTER_SETTINGS_ENFORCEMENT
+          Specifies whether the CSAM filter is enabled or disabled.
+          CSAM_FILTER_SETTINGS_ENFORCEMENT must be one of:
+
+           disabled
+              Disables CSAM detection filtering for user prompts and model
+              responses.
+           enabled
+              Enables CSAM detection filtering for user prompts and model
+              responses.
 
        Prompt injection and Jailbreak Filter settings.
 
@@ -833,7 +860,7 @@ SYNOPSIS
     gcloud model-armor templates update (TEMPLATE : --location=LOCATION)
         [--request-id=REQUEST_ID]
         [--clear-filter-config
-          --malicious-uri-filter-settings-enforcement=MALICIOUS_URI_FILTER_SETTINGS_ENFORCEMENT --basic-config-filter-enforcement=BASIC_CONFIG_FILTER_ENFORCEMENT | --advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE --advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE --pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL --pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT --rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],
+          --malicious-uri-filter-settings-enforcement=MALICIOUS_URI_FILTER_SETTINGS_ENFORCEMENT --basic-config-filter-enforcement=BASIC_CONFIG_FILTER_ENFORCEMENT | --advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE --advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE --csam-filter-settings-confidence-level=CSAM_FILTER_SETTINGS_CONFIDENCE_LEVEL --csam-filter-settings-enforcement=CSAM_FILTER_SETTINGS_ENFORCEMENT --pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL --pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT --rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],
           [filterType=FILTERTYPE]
           | --add-rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],
           [filterType=FILTERTYPE] --clear-rai-settings-filters
@@ -964,6 +991,33 @@ FLAGS
           projects/{project}/inspectTemplates/{inspect_template}
           organizations/{organization}/locations/{location}/inspectTemplates/{inspect_template}
           projects/{project}/locations/{location}/inspectTemplates/{inspect_template}
+
+     Child sexual abuse material (CSAM) filter settings.
+
+     --csam-filter-settings-confidence-level=CSAM_FILTER_SETTINGS_CONFIDENCE_LEVEL
+        Confidence level for this CSAM filter. This field is used to determine
+        the threshold for the filter. If detection confidence is greater than
+        or equal to the specified level, a positive match is reported.
+        Confidence level will only be used if the filter is enabled.
+        CSAM_FILTER_SETTINGS_CONFIDENCE_LEVEL must be one of:
+
+         high
+            Low chance of false positives.
+         low-and-above
+            Highest chance of a false positive.
+         medium-and-above
+            Some chance of false positives.
+
+     --csam-filter-settings-enforcement=CSAM_FILTER_SETTINGS_ENFORCEMENT
+        Specifies whether the CSAM filter is enabled or disabled.
+        CSAM_FILTER_SETTINGS_ENFORCEMENT must be one of:
+
+         disabled
+            Disables CSAM detection filtering for user prompts and model
+            responses.
+         enabled
+            Enables CSAM detection filtering for user prompts and model
+            responses.
 
      Prompt injection and Jailbreak Filter settings.
 
@@ -1270,7 +1324,7 @@ SYNOPSIS
         (--malicious-uri-filter-settings-enforcement=MALICIOUS_URI_FILTER_SETTINGS_ENFORCEMENT --rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],
           [filterType=FILTERTYPE]
           --basic-config-filter-enforcement=BASIC_CONFIG_FILTER_ENFORCEMENT
-          | --advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE --advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE --pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL --pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT)
+          | --advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE --advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE --csam-filter-settings-confidence-level=CSAM_FILTER_SETTINGS_CONFIDENCE_LEVEL --csam-filter-settings-enforcement=CSAM_FILTER_SETTINGS_ENFORCEMENT --pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL --pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT)
         [--labels=[LABELS,...]] [--request-id=REQUEST_ID]
         [--[no-]multi-language-detection-enable
           --template-metadata-custom-llm-response-safety-error-code=TEMPLATE_METADATA_CUSTOM_LLM_RESPONSE_SAFETY_ERROR_CODE --template-metadata-custom-llm-response-safety-error-message=TEMPLATE_METADATA_CUSTOM_LLM_RESPONSE_SAFETY_ERROR_MESSAGE --template-metadata-custom-prompt-safety-error-code=TEMPLATE_METADATA_CUSTOM_PROMPT_SAFETY_ERROR_CODE --template-metadata-custom-prompt-safety-error-message=TEMPLATE_METADATA_CUSTOM_PROMPT_SAFETY_ERROR_MESSAGE --template-metadata-enforcement-type=TEMPLATE_METADATA_ENFORCEMENT_TYPE --template-metadata-ignore-partial-invocation-failures --template-metadata-log-operations --template-metadata-log-sanitize-operations --filter-version-selector=FILTER_VERSION_SELECTOR | --filter-version-selector-alias=FILTER_VERSION_SELECTOR_ALIAS]
@@ -1357,7 +1411,7 @@ SYNOPSIS
     gcloud beta model-armor templates update (TEMPLATE : --location=LOCATION)
         [--request-id=REQUEST_ID]
         [--clear-filter-config
-          --malicious-uri-filter-settings-enforcement=MALICIOUS_URI_FILTER_SETTINGS_ENFORCEMENT --basic-config-filter-enforcement=BASIC_CONFIG_FILTER_ENFORCEMENT | --advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE --advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE --pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL --pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT --rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],
+          --malicious-uri-filter-settings-enforcement=MALICIOUS_URI_FILTER_SETTINGS_ENFORCEMENT --basic-config-filter-enforcement=BASIC_CONFIG_FILTER_ENFORCEMENT | --advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE --advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE --csam-filter-settings-confidence-level=CSAM_FILTER_SETTINGS_CONFIDENCE_LEVEL --csam-filter-settings-enforcement=CSAM_FILTER_SETTINGS_ENFORCEMENT --pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL --pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT --rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],
           [filterType=FILTERTYPE]
           | --add-rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],
           [filterType=FILTERTYPE] --clear-rai-settings-filters
@@ -1381,7 +1435,7 @@ SYNOPSIS
         (--malicious-uri-filter-settings-enforcement=MALICIOUS_URI_FILTER_SETTINGS_ENFORCEMENT --rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],
           [filterType=FILTERTYPE]
           --basic-config-filter-enforcement=BASIC_CONFIG_FILTER_ENFORCEMENT
-          | --advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE --advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE --pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL --pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT)
+          | --advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE --advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE --csam-filter-settings-confidence-level=CSAM_FILTER_SETTINGS_CONFIDENCE_LEVEL --csam-filter-settings-enforcement=CSAM_FILTER_SETTINGS_ENFORCEMENT --pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL --pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT)
         [--labels=[LABELS,...]] [--request-id=REQUEST_ID]
         [--template-metadata-custom-llm-response-safety-error-code=TEMPLATE_METADATA_CUSTOM_LLM_RESPONSE_SAFETY_ERROR_CODE --template-metadata-custom-llm-response-safety-error-message=TEMPLATE_METADATA_CUSTOM_LLM_RESPONSE_SAFETY_ERROR_MESSAGE --template-metadata-custom-prompt-safety-error-code=TEMPLATE_METADATA_CUSTOM_PROMPT_SAFETY_ERROR_CODE --template-metadata-custom-prompt-safety-error-message=TEMPLATE_METADATA_CUSTOM_PROMPT_SAFETY_ERROR_MESSAGE --template-metadata-ignore-partial-invocation-failures --template-metadata-log-operations --template-metadata-log-sanitize-operations --filter-version-selector=FILTER_VERSION_SELECTOR | --filter-version-selector-alias=FILTER_VERSION_SELECTOR_ALIAS]
         [GCLOUD_WIDE_FLAG ...]
@@ -1462,7 +1516,7 @@ SYNOPSIS
     gcloud alpha model-armor templates update (TEMPLATE : --location=LOCATION)
         [--request-id=REQUEST_ID]
         [--clear-filter-config
-          --malicious-uri-filter-settings-enforcement=MALICIOUS_URI_FILTER_SETTINGS_ENFORCEMENT --basic-config-filter-enforcement=BASIC_CONFIG_FILTER_ENFORCEMENT | --advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE --advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE --pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL --pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT --rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],
+          --malicious-uri-filter-settings-enforcement=MALICIOUS_URI_FILTER_SETTINGS_ENFORCEMENT --basic-config-filter-enforcement=BASIC_CONFIG_FILTER_ENFORCEMENT | --advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE --advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE --csam-filter-settings-confidence-level=CSAM_FILTER_SETTINGS_CONFIDENCE_LEVEL --csam-filter-settings-enforcement=CSAM_FILTER_SETTINGS_ENFORCEMENT --pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL --pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT --rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],
           [filterType=FILTERTYPE]
           | --add-rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],
           [filterType=FILTERTYPE] --clear-rai-settings-filters
@@ -1486,6 +1540,8 @@ SYNOPSIS
 | `gcloud model-armor templates create` | `--basic-config-filter-enforcement=BASIC_CONFIG_FILTER_ENFORCEMENT` | REQUIRED FLAGS | Tells whether the Sensitive Data Protection basic config is enabled or disabled. |
 | `gcloud model-armor templates create` | `--advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE` | REQUIRED FLAGS | Optional Sensitive Data Protection Deidentify template resource name. |
 | `gcloud model-armor templates create` | `--advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE` | REQUIRED FLAGS | Sensitive Data Protection inspect template resource name |
+| `gcloud model-armor templates create` | `--csam-filter-settings-confidence-level=CSAM_FILTER_SETTINGS_CONFIDENCE_LEVEL` | REQUIRED FLAGS | Confidence level for this CSAM filter. |
+| `gcloud model-armor templates create` | `--csam-filter-settings-enforcement=CSAM_FILTER_SETTINGS_ENFORCEMENT` | REQUIRED FLAGS | Specifies whether the CSAM filter is enabled or disabled. |
 | `gcloud model-armor templates create` | `--pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL` | REQUIRED FLAGS | Confidence level for this filter. |
 | `gcloud model-armor templates create` | `--pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT` | REQUIRED FLAGS | Tells whether Prompt injection and Jailbreak filter is enabled or disabled. |
 | `gcloud model-armor templates create` | `--labels=[LABELS,...]` | OPTIONAL FLAGS | Labels as key value pairs. |
@@ -1529,6 +1585,8 @@ SYNOPSIS
 | `gcloud model-armor templates update` | `--basic-config-filter-enforcement=BASIC_CONFIG_FILTER_ENFORCEMENT` | FLAGS | Tells whether the Sensitive Data Protection basic config is enabled or disabled. |
 | `gcloud model-armor templates update` | `--advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE` | FLAGS | Optional Sensitive Data Protection Deidentify template resource name. |
 | `gcloud model-armor templates update` | `--advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE` | FLAGS | Sensitive Data Protection inspect template resource name |
+| `gcloud model-armor templates update` | `--csam-filter-settings-confidence-level=CSAM_FILTER_SETTINGS_CONFIDENCE_LEVEL` | FLAGS | Confidence level for this CSAM filter. |
+| `gcloud model-armor templates update` | `--csam-filter-settings-enforcement=CSAM_FILTER_SETTINGS_ENFORCEMENT` | FLAGS | Specifies whether the CSAM filter is enabled or disabled. |
 | `gcloud model-armor templates update` | `--pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL` | FLAGS | Confidence level for this filter. |
 | `gcloud model-armor templates update` | `--pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT` | FLAGS | Tells whether Prompt injection and Jailbreak filter is enabled or disabled. |
 | `gcloud model-armor templates update` | `--rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],[filterType=FILTERTYPE]` | FLAGS | Set rai\_settings\_filters to new value. |
@@ -1552,7 +1610,7 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `sanitize-model-response` / `sanitize-user-prompt` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`TEMPLATE_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: the help puts the `gcloud model-armor templates create` example on the same line as the sentence before it ("... run:        $ gcloud model-armor templates create ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
@@ -1565,7 +1623,7 @@ SYNOPSIS
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `list` example repeats `list` (`gcloud model-armor templates list list --location=us-central1`; gcloud 593.0.0: "unrecognized arguments: list"); the runnable form gives it once.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `sanitize-model-response` and `sanitize-user-prompt` examples pass `--model-response-data` and `--user-prompt-data`, which are not flags of these commands (gcloud 593.0.0: "unrecognized arguments: --model-response-data=test-model-response (did you mean '--model-response-data-text'?)" and the same for `--user-prompt-data-text`); the runnable form uses `--model-response-data-text` and `--user-prompt-data-text`.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/model-armor/templates (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
