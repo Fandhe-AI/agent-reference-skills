@@ -94,7 +94,7 @@ POST /v1/projects/my-project-id/regions/us-central1/clusters/
 - Corrected from the official docs: the `--subnet` example writes `gcloud dataproc clusters create CLUSTER_NAMEW \`; `CLUSTER_NAMEW` was changed to the `CLUSTER_NAME` placeholder used by the other examples on the page.
 - The first REST example in the source (`subnetworkUri` with unquoted `CLUSTER_NAME` and `SUBNET_NAME` and a trailing comma) is not valid JSON and is not reproduced; the REST fragment above is shown as `text` because the source truncates it with `...`. The `gcloud` examples contain `... other args ...` as in the source, so they are also shown as `text`.
 - The source also shows Console steps and tells you to use the Console "Equivalent Command Line / Equivalent REST" links.
-- If the Dataproc service agent isn't offered as a principal, you might need to create it manually (https://docs.cloud.google.com/iam/docs/create-service-agents).
+- If the Dataproc service agent isn't offered as a principal, you might need to create it manually (https://docs.cloud.google.com/iam/docs/create-service-agents, retrieved 2026-12-24).
 
 ## Related
 

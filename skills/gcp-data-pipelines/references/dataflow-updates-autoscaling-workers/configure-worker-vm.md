@@ -30,17 +30,6 @@ Hyperdisk Balanced incompatible machine type error:
 hyperdisk-balanced disk type cannot be used by MACHINE_TYPE machine type
 ```
 
-## Options / Props
-
-### Custom machine type families
-
-| Machine series | Value |
-|---|---|
-| N1 | `custom` |
-| N2 | `n2-custom` |
-| N2D | `n2d-custom` |
-| E2 | `e2-custom` |
-
 ### Auto VM Selection
 
 Auto VM Selection chooses worker machine types from a pool of compatible and available types. It is enabled when you set `min_ram` or `cpu_count` resource hints for pipeline steps that don't require accelerators; don't set a worker machine type. To restrict the machine families and set their priority, use the `auto_vm_selection_machine_families` service option:
@@ -75,6 +64,17 @@ Snippet taken from https://docs.cloud.google.com/dataflow/docs/guides/auto-vm-se
 ```text
 --additional-experiments=enable_cross_gen_auto_vm=false
 ```
+
+## Options / Props
+
+### Custom machine type families
+
+| Machine series | Value |
+|---|---|
+| N1 | `custom` |
+| N2 | `n2-custom` |
+| N2D | `n2d-custom` |
+| E2 | `e2-custom` |
 
 ## Notes
 
