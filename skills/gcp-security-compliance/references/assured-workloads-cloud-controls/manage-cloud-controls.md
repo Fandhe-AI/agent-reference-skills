@@ -44,7 +44,7 @@ has(resource.data.rotationPeriod) && duration(resource.data.rotationPeriod) < du
 
 ## Notes
 
-- The Preview label that this page carried on 2026-11-18 is gone from the source on 2026-12-24.
+- The Preview label, and the Security Command Center Premium and Enterprise tier marker on the delete task, that this page carried on 2026-11-18 are gone from the source on 2026-12-24.
 - A custom cloud control applies to only one resource type, and custom cloud controls don't support parameters.
 - Editing or deleting requires that the control is not included in a framework. Editable: name, description, rules, remediation steps, severity (not category). Only custom controls you created can be deleted; built-in controls cannot be.
 - Deleting a custom cloud control is confirmed by typing `DELETE`; try it on a disposable control first.

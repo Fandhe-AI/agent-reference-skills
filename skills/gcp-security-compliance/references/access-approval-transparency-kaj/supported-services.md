@@ -188,6 +188,7 @@ gcloud access-approval settings update --folder=FOLDER_NUMBER \
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/access-approval/settings/update (gcloud 593.0.0 help).
 - Corrected from the official docs: the help example was `gcloud access-approval settings update --folder=f1 \` / `--enrolled_services=all`. The help states that for project and folder enrollments only `all` is supported for `--enrolled_services`; a comma-separated list of services applies to organizations.
 - The source's links per service are omitted; see the official page for each service's documentation URL. Release notes: `https://docs.cloud.google.com/assured-workloads/access-approval/docs/release-notes`.
+- The source listed "Gemini Enterprise for Customer Experience" on 2026-11-18; on 2026-12-24 that name is gone and "Gemini for customer experience" is listed.
 - Source: https://docs.cloud.google.com/assured-workloads/access-approval/docs/supported-services (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

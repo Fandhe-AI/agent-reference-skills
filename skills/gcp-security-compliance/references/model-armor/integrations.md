@@ -45,7 +45,7 @@ gcloud config set api_endpoint_overrides/modelarmor "https://modelarmor.LOCATION
 | `Number of requests to ExternalProcessor per minute` (default) | 3,000 QPM per project (600 before December 17, 2026); metric `modelarmor.googleapis.com/ExternalProcessorQuotaTokens`. Also consumed by integrations that route traffic through the `ExternalProcessor` interface, such as Agent Gateway and Service Extensions |
 | Raise a quota above its default | Contact Cloud Customer Care |
 | Lower a quota | Google Cloud console |
-| Value you can apply yourself | The quotas page: "You can apply a value between 0 to 1,200 QPM per project." |
+| Value range you can apply | The quotas page: "You can apply a value between 0 to 1,200 QPM per project." |
 | Quota exceeded | HTTP `429 RESOURCE_EXHAUSTED` |
 
 ## Notes
@@ -61,6 +61,7 @@ gcloud config set api_endpoint_overrides/modelarmor "https://modelarmor.LOCATION
 - Estimating quota: peak requests per minute, number of Model Armor calls per interaction (for example prompt plus response), concurrent users, plus a 20-30% buffer. Example: 500 users per minute with two calls each needs at least 1,000 QPM; request 1,200-1,300 QPM. Model Armor quota is separate from quotas of integrating services; use client-side retries with exponential backoff.
 - Violations of a floor setting block the prompt or response and send a finding to Security Command Center (see the Security Command Center findings pages of this skill).
 - Console steps are omitted; see the source page.
+- Source inconsistency: the quotas page states the range "0 to 1,200 QPM per project" without naming a quota, directly below a table that gives 3,000 QPM for `ExternalProcessor`. For a value above a default quota, contact Cloud Customer Care.
 - On 2026-12-24 the Markdown twin of the source still showed 600 QPM for the `ExternalProcessor` quota; the rendered page, the quotas page and the release notes show 3,000 QPM.
 - Source: https://docs.cloud.google.com/model-armor/integrations (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/model-armor/quotas (retrieved 2026-12-24)
