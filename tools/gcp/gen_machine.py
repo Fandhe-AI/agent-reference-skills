@@ -3255,8 +3255,33 @@ def enum_of(p):
     return ' Values: ' + ', '.join(one(i, x) for i, x in enumerate(e)) + '.' + dflt
 
 def sig(s):
-    """スキーマの同一性判定に使う署名（フィールド名 → 型。配列要素・map 値の参照型まで含む）。"""
-    return {pn: type_of(p) + '|' + type_of(p.get('additionalProperties') or {}) for pn, p in (s.get('properties') or {}).items()}
+    """スキーマの同一性判定に使う署名（フィールド名 → 型と enum の値。配列要素・map 値の参照型まで含む）。
+    enum の値を含めないと、値だけが違う版が「same fields」にまとまり、代表の版に無い値がページから落ちる（#3806: securitycenter の
+    `MitreAttack` で v1beta1 / v1beta2 だけにある `CLOUD_STORAGE_OBJECT_DISCOVERY`）。値の並び順の違いは差とみなさない。"""
+    return {pn: type_of(p) + '|' + type_of(p.get('additionalProperties') or {}) + '|' + ','.join(sorted(enum_values(p))) for pn, p in (s.get('properties') or {}).items()}
+
+def enum_values(p):
+    """フィールド・引数の enum の値の集合（配列要素・map 値とその配列要素を含む）。"""
+    ap_ = p.get('additionalProperties') or {}
+    return {x for q in (p, p.get('items') or {}, ap_, ap_.get('items') or {}) for x in q.get('enum') or []}
+
+def param_versions(mv, shown):
+    """メソッドの引数の表に足す、版ごとの差。mv は {版: メソッド}、shown は表の元にした版。
+    戻り値は (表にある引数 → 説明の末尾に足す文, [(ほかの版だけにある引数, 定義を採った版, 末尾に足す文)])。
+    enum の値は、その引数を持つ版のうち一部にしか無いものすべて（表の元にした版だけの値も含む）に版を付ける。"""
+    ps = {v: m.get('parameters') or {} for v, m in mv.items()}; base = ps[shown]
+    def note(pn):
+        has = [v for v in ps if pn in ps[v]]; t = ''
+        if len(has) < len(ps): t += f' Only in {", ".join(has)} (not in {", ".join(v for v in ps if v not in has)}).'
+        vals = {v: enum_values(ps[v][pn]) for v in has}; en = [v for v in has if vals[v]]
+        part = {x: [v for v in has if x in vals[v]] for x in sorted(set().union(*vals.values()))}
+        part = {x: vs for x, vs in part.items() if len(vs) < len(has)}  # en ではなく has と比べる。表の元にした版に enum が無くても、ほかの版の値を落とさない
+        if part: t += ' Values only in some versions: ' + ', '.join(f'`{x}` ({", ".join(vs)})' for x, vs in part.items()) + '.'
+        if en and len(en) < len(has): t += f' No enum values in {", ".join(v for v in has if v not in en)}.'
+        return t
+    mark = {pn: note(pn) for pn in base}
+    names = dict.fromkeys(pn for v in ps for pn in ps[v] if pn not in base)
+    return mark, [(pn, next(v for v in ps if pn in ps[v]), note(pn)) for pn in names]
 
 def gen_rest():
     apis = {}
@@ -3427,9 +3452,11 @@ def gen_rest():
                                 L.append('- ' + _ol)
                 # パラメータ表はテンプレートの ## Options / Props に置く（ページ組み立て時に OPTSEP で分ける）
                 P = []
-                if m.get('parameters'):
+                assert e['mv'][e['v'][0]] is m, mid  # 表の元は最初に登録した版
+                _vmark, _vextra = param_versions(e['mv'], e['v'][0])
+                if m.get('parameters') or _vextra:
                     P += ['| Parameter | In | Type | Required | Description |', '|---|---|---|---|---|']
-                    order = m.get('parameterOrder', []) + [p for p in m['parameters'] if p not in m.get('parameterOrder', [])]
+                    order = m.get('parameterOrder', []) + [p for p in (m.get('parameters') or {}) if p not in m.get('parameterOrder', [])]
                     for pn in order:
                         p = m['parameters'][pn]
                         _pt = ''
@@ -3523,7 +3550,11 @@ def gen_rest():
                             _d1 = _d0.replace('Full resource name of parent data store.', 'Full resource name of the parent Engine (corrected from the Discovery document, which names a data store; see Notes).').replace('The data store resource name.', 'The Engine resource name (corrected from the Discovery document, which names a data store; see Notes).')
                             if _d1 != _d0: p = dict(p, description=_d1)
                             else: _pt += ' For this method `parent` is an Engine (corrected from the Discovery document, which names a data store; see Notes).'
-                        P.append(f'| `{pn}` | {p.get("location", "")} | {tcell(p)} | {'conditional' if (mid, pn) in OPT_PATH_ALT else ('yes' if nested_req(mid, pn) else req_of(p, '.' in pn))} | {(' '.join(PARAM_CORR[(mid, pn)]) if isinstance(PARAM_CORR[(mid, pn)], tuple) else PARAM_CORR[(mid, pn)] + ' (Corrected from the Discovery document; the original description is quoted in Notes.)') if (mid, pn) in PARAM_CORR else _dot_before(cell(with_flat_form(m, pn, outonly_cell(p, opt_path_desc(mid, pn, p, one_line(p.get("description"), 300))), meths, one_line(p.get("description"), 300))), _pt)}{_pt}{enum_of(p)} |')
+                        P.append(f'| `{pn}` | {p.get("location", "")} | {tcell(p)} | {'conditional' if (mid, pn) in OPT_PATH_ALT else ('yes' if nested_req(mid, pn) else req_of(p, '.' in pn))} | {(' '.join(PARAM_CORR[(mid, pn)]) if isinstance(PARAM_CORR[(mid, pn)], tuple) else PARAM_CORR[(mid, pn)] + ' (Corrected from the Discovery document; the original description is quoted in Notes.)') if (mid, pn) in PARAM_CORR else _dot_before(cell(with_flat_form(m, pn, outonly_cell(p, opt_path_desc(mid, pn, p, one_line(p.get("description"), 300))), meths, one_line(p.get("description"), 300))), _pt)}{_pt}{enum_of(p)}{_vmark.get(pn, "")} |')
+                    # 代表の版に無く、ほかの版だけにある引数（説明と型はその版の定義）
+                    for pn, _xv, _xt in _vextra:
+                        p = e['mv'][_xv]['parameters'][pn]
+                        P.append(f'| `{pn}` | {p.get("location", "")} | {tcell(p)} | {"conditional" if (mid, pn) in OPT_PATH_ALT else ("yes" if nested_req(mid, pn) else req_of(p, "." in pn))} | {cell(one_line(p.get("description"), 300))}{enum_of(p)}{_xt} |')
                 blocks.append((gk, '\n'.join(L) + (OPTSEP + '\n'.join(P) if P else '')))
         pages, _rfns = pin_pages('rest', name, blocks, lambda k, x: x.split('`', 2)[1])
         for i, pb in enumerate(pages, 1):
@@ -3533,7 +3564,7 @@ def gen_rest():
             srcs = ', '.join(src_url(name, v) for v in used)
             res_names = sorted({k for k, _ in pb})
             L = [f'---\n{fm_source([src_url(name, v) for v in used])}\n---\n', f'# {info.get("title", name)} REST API ({name})' + (f' (part {i}/{len(pages)})' if len(pages) > 1 else ''), '',
-                 '## Signature / Usage', '', f'Base URL: `{base}`. {BASE_URL_NOTE.get(name, "")}Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: {vers[0]}). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.', '']
+                 '## Signature / Usage', '', f'Base URL: `{base}`. {BASE_URL_NOTE.get(name, "")}Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: {vers[0]}). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.', '']
             # 例は分割後のこのページに載っているメソッドから選ぶ（同じリソース群でも別パートのメソッドを参照しない）
             onpage = [re.match(r'### `([^`]+)`', t).group(1) for _, t in pb]
             # 非推奨のメソッド（Notes で新規コードでの使用を避けるよう書くもの）は例に使わない
