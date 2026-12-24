@@ -256,12 +256,17 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 ### `UpcomingMaintenance`
 
 - Upcoming Maintenance notification information.
-- Version: v1 (same fields in preview, beta)
+- Version: v1 (same fields in preview)
 
 ### `UpcomingMaintenance` (alpha)
 
 - Upcoming Maintenance notification information.
 - Version: alpha
+
+### `UpcomingMaintenance` (beta)
+
+- Upcoming Maintenance notification information.
+- Version: beta
 
 ### `UpcomingMaintenanceTimeWindow`
 
@@ -346,7 +351,17 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 ### `UsableSubnetwork`
 
 - Subnetwork which the current user has compute.subnetworks.use permission on.
-- Version: v1 (same fields in preview, beta, alpha)
+- Version: v1 (same fields in preview)
+
+### `UsableSubnetwork` (alpha)
+
+- Subnetwork which the current user has compute.subnetworks.use permission on.
+- Version: alpha
+
+### `UsableSubnetwork` (beta)
+
+- Subnetwork which the current user has compute.subnetworks.use permission on.
+- Version: beta
 
 ### `UsableSubnetworkSecondaryRange`
 
@@ -561,7 +576,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `region` | string | Output only. \[Output Only\] URL of the region where the regional TargetHttpsProxy resides. This field is not applicable to global TargetHttpsProxies. |
 | `selfLink` | string | \[Output Only\] Server-defined URL for the resource. |
 | `serverTlsPolicy` | string | Optional. A URL referring to a networksecurity.ServerTlsPolicy resource that describes how the proxy should authenticate inbound traffic. serverTlsPolicy only applies to a globalTargetHttpsProxy attached toglobalForwardingRules with theloadBalancingScheme set to INTERNAL_SELF_MANAGED or EXTERNAL orEXTERNAL_MANAGED or INTERNAL_MANAGED. It also applies to a regional TargetHttpsProxy attached to regional forwardingRules with theloadBalancingScheme set to EXTERNAL_MANAGED orINTERNAL_MANAGED. For details whichServerTlsPolicy resources are accepted withINTERNAL_SELF_MANAGED and which with EXTERNAL,INTERNAL_MANAGED, EXTERNAL_MANAGEDloadBalancingScheme consult ServerTlsPolicy documentation. If left blank, communications are not encrypted. |
-| `sslCertificates` | `array<string>` | URLs to SslCertificate resources that are used to authenticate connections between users and the load balancer. At least one SSL certificate must be specified. SslCertificates do not apply when the load balancing scheme is set to INTERNAL_SELF_MANAGED. The URLs should refer to a SSL Certificate resource or Certificate Manager Certificate resource. Mixing Classic Certificates and Certificate Manager Certificates is not allowed. Certificate Manager Certificates must include the certificatemanager API namespace. Using Certificate Manager Certificates in this field is not supported by Global external Application Load Balancer or Classic Application Load Balancer, use certificate_map instead. Currently, you may specify up to 15 Classic SSL Certificates or up to 100 Certificate Manager Certificates. Certificate Manager Certificates accepted formats are: - //certificatemanager.googleapis.com/projects/{project}/locations/{location}/certificates/{resourceName}. - https://certificatemanager.{universeDomain}/v1alpha1/projects/{project}/locations/{location}/certificates/{resourceName}. |
+| `sslCertificates` | `array<string>` | URLs to SslCertificate resources that are used to authenticate connections between users and the load balancer. At least one SSL certificate must be specified. SslCertificates do not apply when the load balancing scheme is set to INTERNAL_SELF_MANAGED. The URLs should refer to a SSL Certificate resource or Certificate Manager Certificate resource. Mixing Classic Certificates and Certificate Manager Certificates is not allowed. Certificate Manager Certificates must include the certificatemanager API namespace. Using Certificate Manager Certificates in this field is not supported by Global external Application Load Balancer or Classic Application Load Balancer, use certificate_map instead. Currently, you may specify up to 15 Classic SSL Certificates or up to 100 Certificate Manager Certificates. Certificate Manager Certificates accepted formats are: - `//certificatemanager.googleapis.com/projects/{project}/locations/{location}/certificates/{resourceName}`. - `https://certificatemanager.{universeDomain}/v1alpha1/projects/{project}/locations/{location}/certificates/{resourceName}`. |
 | `sslPolicy` | string | URL of SslPolicy resource that will be associated with the TargetHttpsProxy resource. If not set, the TargetHttpsProxy resource has no SSL policy configured. |
 | `tlsEarlyData` | string enum | Specifies whether TLS 1.3 0-RTT Data ("Early Data") should be accepted for this service. Early Data allows a TLS resumption handshake to include the initial application payload (a HTTP request) alongside the handshake, reducing the effective round trips to "zero". This applies to TLS 1.3 connections over TCP (HTTP/2) as well as over UDP (QUIC/h3). This can improve application performance, especially on networks where interruptions may be common, such as on mobile. Requests with Early Data will have the "Early-Data" HTTP header set on the request, with a value of "1", to allow the backend to determine whether Early Data was included. Note: TLS Early Data may allow requests to be replayed, as the data is sent to the backend before the handshake has fully completed. Applications that allow idempotent HTTP methods to make non-idempotent changes, such as a GET request updating a database, should not accept Early Data on those requests, and reject requests with the "Early-Data: 1" HTTP header by returning a HTTP 425 (Too Early) status code, in order to remain RFC compliant. The default value is DISABLED. Values: `DISABLED`, `PERMISSIVE`, `STRICT`, `UNRESTRICTED`. |
 | `urlMap` | string | A fully-qualified or valid partial URL to the UrlMap resource that defines the mapping from URL to the BackendService. For example, the following are all valid URLs for specifying a URL map: - https://www.googleapis.compute/v1/projects/project/global/urlMaps/url-map - projects/project/global/urlMaps/url-map - global/urlMaps/url-map |
@@ -588,7 +603,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `selfLink` | string | \[Output Only\] Server-defined URL for the resource. |
 | `selfLinkWithId` | string | Output only. \[Output Only\] Server-defined URL for this resource with the resource id. |
 | `serverTlsPolicy` | string | Optional. A URL referring to a networksecurity.ServerTlsPolicy resource that describes how the proxy should authenticate inbound traffic. serverTlsPolicy only applies to a globalTargetHttpsProxy attached toglobalForwardingRules with theloadBalancingScheme set to INTERNAL_SELF_MANAGED or EXTERNAL orEXTERNAL_MANAGED or INTERNAL_MANAGED. It also applies to a regional TargetHttpsProxy attached to regional forwardingRules with theloadBalancingScheme set to EXTERNAL_MANAGED orINTERNAL_MANAGED. For details whichServerTlsPolicy resources are accepted withINTERNAL_SELF_MANAGED and which with EXTERNAL,INTERNAL_MANAGED, EXTERNAL_MANAGEDloadBalancingScheme consult ServerTlsPolicy documentation. If left blank, communications are not encrypted. |
-| `sslCertificates` | `array<string>` | URLs to SslCertificate resources that are used to authenticate connections between users and the load balancer. At least one SSL certificate must be specified. SslCertificates do not apply when the load balancing scheme is set to INTERNAL_SELF_MANAGED. The URLs should refer to a SSL Certificate resource or Certificate Manager Certificate resource. Mixing Classic Certificates and Certificate Manager Certificates is not allowed. Certificate Manager Certificates must include the certificatemanager API namespace. Using Certificate Manager Certificates in this field is not supported by Global external Application Load Balancer or Classic Application Load Balancer, use certificate_map instead. Currently, you may specify up to 15 Classic SSL Certificates or up to 100 Certificate Manager Certificates. Certificate Manager Certificates accepted formats are: - //certificatemanager.googleapis.com/projects/{project}/locations/{location}/certificates/{resourceName}. - https://certificatemanager.{universeDomain}/v1alpha1/projects/{project}/locations/{location}/certificates/{resourceName}. |
+| `sslCertificates` | `array<string>` | URLs to SslCertificate resources that are used to authenticate connections between users and the load balancer. At least one SSL certificate must be specified. SslCertificates do not apply when the load balancing scheme is set to INTERNAL_SELF_MANAGED. The URLs should refer to a SSL Certificate resource or Certificate Manager Certificate resource. Mixing Classic Certificates and Certificate Manager Certificates is not allowed. Certificate Manager Certificates must include the certificatemanager API namespace. Using Certificate Manager Certificates in this field is not supported by Global external Application Load Balancer or Classic Application Load Balancer, use certificate_map instead. Currently, you may specify up to 15 Classic SSL Certificates or up to 100 Certificate Manager Certificates. Certificate Manager Certificates accepted formats are: - `//certificatemanager.googleapis.com/projects/{project}/locations/{location}/certificates/{resourceName}`. - `https://certificatemanager.{universeDomain}/v1alpha1/projects/{project}/locations/{location}/certificates/{resourceName}`. |
 | `sslPolicy` | string | URL of SslPolicy resource that will be associated with the TargetHttpsProxy resource. If not set, the TargetHttpsProxy resource has no SSL policy configured. |
 | `tlsEarlyData` | string enum | Specifies whether TLS 1.3 0-RTT Data ("Early Data") should be accepted for this service. Early Data allows a TLS resumption handshake to include the initial application payload (a HTTP request) alongside the handshake, reducing the effective round trips to "zero". This applies to TLS 1.3 connections over TCP (HTTP/2) as well as over UDP (QUIC/h3). This can improve application performance, especially on networks where interruptions may be common, such as on mobile. Requests with Early Data will have the "Early-Data" HTTP header set on the request, with a value of "1", to allow the backend to determine whether Early Data was included. Note: TLS Early Data may allow requests to be replayed, as the data is sent to the backend before the handshake has fully completed. Applications that allow idempotent HTTP methods to make non-idempotent changes, such as a GET request updating a database, should not accept Early Data on those requests, and reject requests with the "Early-Data: 1" HTTP header by returning a HTTP 425 (Too Early) status code, in order to remain RFC compliant. The default value is DISABLED. Values: `DISABLED`, `PERMISSIVE`, `STRICT`, `UNRESTRICTED`. |
 | `urlMap` | string | A fully-qualified or valid partial URL to the UrlMap resource that defines the mapping from URL to the BackendService. For example, the following are all valid URLs for specifying a URL map: - https://www.googleapis.compute/v1/projects/project/global/urlMaps/url-map - projects/project/global/urlMaps/url-map - global/urlMaps/url-map |
@@ -614,7 +629,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `region` | string | Output only. \[Output Only\] URL of the region where the regional TargetHttpsProxy resides. This field is not applicable to global TargetHttpsProxies. |
 | `selfLink` | string | \[Output Only\] Server-defined URL for the resource. |
 | `serverTlsPolicy` | string | Optional. A URL referring to a networksecurity.ServerTlsPolicy resource that describes how the proxy should authenticate inbound traffic. serverTlsPolicy only applies to a globalTargetHttpsProxy attached toglobalForwardingRules with theloadBalancingScheme set to INTERNAL_SELF_MANAGED or EXTERNAL orEXTERNAL_MANAGED or INTERNAL_MANAGED. It also applies to a regional TargetHttpsProxy attached to regional forwardingRules with theloadBalancingScheme set to EXTERNAL_MANAGED orINTERNAL_MANAGED. For details whichServerTlsPolicy resources are accepted withINTERNAL_SELF_MANAGED and which with EXTERNAL,INTERNAL_MANAGED, EXTERNAL_MANAGEDloadBalancingScheme consult ServerTlsPolicy documentation. If left blank, communications are not encrypted. |
-| `sslCertificates` | `array<string>` | URLs to SslCertificate resources that are used to authenticate connections between users and the load balancer. At least one SSL certificate must be specified. SslCertificates do not apply when the load balancing scheme is set to INTERNAL_SELF_MANAGED. The URLs should refer to a SSL Certificate resource or Certificate Manager Certificate resource. Mixing Classic Certificates and Certificate Manager Certificates is not allowed. Certificate Manager Certificates must include the certificatemanager API namespace. Using Certificate Manager Certificates in this field is not supported by Global external Application Load Balancer or Classic Application Load Balancer, use certificate_map instead. Currently, you may specify up to 15 Classic SSL Certificates or up to 100 Certificate Manager Certificates. Certificate Manager Certificates accepted formats are: - //certificatemanager.googleapis.com/projects/{project}/locations/{location}/certificates/{resourceName}. - https://certificatemanager.{universeDomain}/v1alpha1/projects/{project}/locations/{location}/certificates/{resourceName}. |
+| `sslCertificates` | `array<string>` | URLs to SslCertificate resources that are used to authenticate connections between users and the load balancer. At least one SSL certificate must be specified. SslCertificates do not apply when the load balancing scheme is set to INTERNAL_SELF_MANAGED. The URLs should refer to a SSL Certificate resource or Certificate Manager Certificate resource. Mixing Classic Certificates and Certificate Manager Certificates is not allowed. Certificate Manager Certificates must include the certificatemanager API namespace. Using Certificate Manager Certificates in this field is not supported by Global external Application Load Balancer or Classic Application Load Balancer, use certificate_map instead. Currently, you may specify up to 15 Classic SSL Certificates or up to 100 Certificate Manager Certificates. Certificate Manager Certificates accepted formats are: - `//certificatemanager.googleapis.com/projects/{project}/locations/{location}/certificates/{resourceName}`. - `https://certificatemanager.{universeDomain}/v1alpha1/projects/{project}/locations/{location}/certificates/{resourceName}`. |
 | `sslPolicy` | string | URL of SslPolicy resource that will be associated with the TargetHttpsProxy resource. If not set, the TargetHttpsProxy resource has no SSL policy configured. |
 | `tlsEarlyData` | string enum | Specifies whether TLS 1.3 0-RTT Data ("Early Data") should be accepted for this service. Early Data allows a TLS resumption handshake to include the initial application payload (a HTTP request) alongside the handshake, reducing the effective round trips to "zero". This applies to TLS 1.3 connections over TCP (HTTP/2) as well as over UDP (QUIC/h3). This can improve application performance, especially on networks where interruptions may be common, such as on mobile. Requests with Early Data will have the "Early-Data" HTTP header set on the request, with a value of "1", to allow the backend to determine whether Early Data was included. Note: TLS Early Data may allow requests to be replayed, as the data is sent to the backend before the handshake has fully completed. Applications that allow idempotent HTTP methods to make non-idempotent changes, such as a GET request updating a database, should not accept Early Data on those requests, and reject requests with the "Early-Data: 1" HTTP header by returning a HTTP 425 (Too Early) status code, in order to remain RFC compliant. The default value is DISABLED. Values: `DISABLED`, `PERMISSIVE`, `STRICT`, `UNRESTRICTED`. |
 | `urlMap` | string | A fully-qualified or valid partial URL to the UrlMap resource that defines the mapping from URL to the BackendService. For example, the following are all valid URLs for specifying a URL map: - https://www.googleapis.compute/v1/projects/project/global/urlMaps/url-map - projects/project/global/urlMaps/url-map - global/urlMaps/url-map |
@@ -1205,6 +1220,19 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `windowEndTime` | string | The time by which the maintenance disruption will be completed. This timestamp value is in RFC3339 text format. |
 | `windowStartTime` | string | The current start time of the maintenance window. This timestamp value is in RFC3339 text format. |
 
+### `UpcomingMaintenance` (beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `canReschedule` | boolean | Indicates if the maintenance can be customer triggered. |
+| `latestWindowStartTime` | string | The latest time for the planned maintenance window to start. This timestamp value is in RFC3339 text format. |
+| `maintenanceOnShutdown` | boolean | Indicates whether the UpcomingMaintenance will be triggered on VM shutdown. |
+| `maintenanceReasons` | `array<string enum>` | The reasons for the maintenance. Only valid for vms. Values: `FAILURE_DISK`, `FAILURE_GPU`, `FAILURE_GPU_MULTIPLE_FAULTY_HOSTS_CUSTOMER_REPORTED`, `FAILURE_GPU_NVLINK_SWITCH_CUSTOMER_REPORTED`, `FAILURE_GPU_TEMPERATURE`, `FAILURE_GPU_XID`, `FAILURE_INFRA`, `FAILURE_INTERFACE`, `FAILURE_MEMORY`, `FAILURE_NETWORK`, `FAILURE_NVLINK`, `FAILURE_REDUNDANT_HARDWARE_FAULT`, `FAILURE_TPU`, `INFRASTRUCTURE_RELOCATION`, `MAINTENANCE_REASON_UNKNOWN`, `PLANNED_NETWORK_UPDATE`, `PLANNED_UPDATE`. |
+| `maintenanceStatus` | string enum | — Values: `ONGOING`, `PENDING`, `UNKNOWN`. |
+| `type` | string enum | Defines the type of maintenance. Values: `MULTIPLE`, `SCHEDULED`, `UNKNOWN_TYPE`, `UNSCHEDULED`. |
+| `windowEndTime` | string | The time by which the maintenance disruption will be completed. This timestamp value is in RFC3339 text format. |
+| `windowStartTime` | string | The current start time of the maintenance window. This timestamp value is in RFC3339 text format. |
+
 ### `UpcomingMaintenanceTimeWindow` fields
 
 | Field | Type | Description |
@@ -1363,7 +1391,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `urlMaps` | `array<UrlMap>` (definitions by version: [`UrlMap` (v1, beta, alpha)](#urlmap), [`UrlMap` (preview)](#urlmap-preview)) | A list of UrlMaps contained in this scope. |
+| `urlMaps` | `array<UrlMap>` (definitions by version: [`UrlMap` (v1, beta, alpha)](./compute-14.md#urlmap), [`UrlMap` (preview)](./compute-14.md#urlmap-preview)) | A list of UrlMaps contained in this scope. |
 | `warning` | object | Informational warning which replaces the list of backend services when the list is empty. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1376,13 +1404,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `loadBalancingSchemes` | `array<string enum>` | Specifies the load balancer type(s) this validation request is for. UseEXTERNAL_MANAGED for global external Application Load Balancers and regional external Application Load Balancers. Use EXTERNAL for classic Application Load Balancers. Use INTERNAL_MANAGED for internal Application Load Balancers. For more information, refer to Choosing a load balancer. If unspecified, the load balancing scheme will be inferred from the backend service resources this URL map references. If that can not be inferred (for example, this URL map only references backend buckets, or this Url map is for rewrites and redirects only and doesn't reference any backends),EXTERNAL will be used as the default type. If specified, the scheme(s) must not conflict with the load balancing scheme of the backend service resources this Url map references. Values: `EXTERNAL`, `EXTERNAL_MANAGED`, `LOAD_BALANCING_SCHEME_UNSPECIFIED`. |
-| `resource` | UrlMap (definitions by version: [`UrlMap` (v1, beta, alpha)](#urlmap), [`UrlMap` (preview)](#urlmap-preview)) | Content of the UrlMap to be validated. |
+| `resource` | UrlMap (definitions by version: [`UrlMap` (v1, beta, alpha)](./compute-14.md#urlmap), [`UrlMap` (preview)](./compute-14.md#urlmap-preview)) | Content of the UrlMap to be validated. |
 
 ### `UrlMapsValidateResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `result` | UrlMapValidationResult (definitions by version: [`UrlMapValidationResult` (v1, beta, alpha)](#urlmapvalidationresult), [`UrlMapValidationResult` (preview)](#urlmapvalidationresult-preview)) | — |
+| `result` | UrlMapValidationResult (definitions by version: [`UrlMapValidationResult` (v1, beta, alpha)](./compute-14.md#urlmapvalidationresult), [`UrlMapValidationResult` (preview)](./compute-14.md#urlmapvalidationresult-preview)) | — |
 
 ### `UrlRewrite` fields
 
@@ -1408,6 +1436,36 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `stackType` | string enum | The stack type for the subnet. If set to IPV4_ONLY, new VMs in the subnet are assigned IPv4 addresses only. If set toIPV4_IPV6, new VMs in the subnet can be assigned both IPv4 and IPv6 addresses. If not specified, IPV4_ONLY is used. This field can be both set at resource creation time and updated usingpatch. Values: `IPV4_IPV6`, `IPV4_ONLY`, `IPV6_ONLY`. |
 | `subnetwork` | string | Subnetwork URL. |
 
+### `UsableSubnetwork` (alpha) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `externalIpv6Prefix` | string | Output only. \[Output Only\] The external IPv6 address range that is assigned to this subnetwork. |
+| `internalIpv6Prefix` | string | Output only. \[Output Only\] The internal IPv6 address range that is assigned to this subnetwork. |
+| `ipCidrRange` | string | The range of internal addresses that are owned by this subnetwork. |
+| `ipv6AccessType` | string enum | The access type of IPv6 address this subnet holds. It's immutable and can only be specified during creation or the first time the subnet is updated into IPV4_IPV6 dual stack. Values: `EXTERNAL`, `INTERNAL`. |
+| `network` | string | Network URL. |
+| `purpose` | string enum | — Values: `AGGREGATE`, `CLOUD_EXTENSION`, `CUSTOM_HARDWARE_LINK`, `GLOBAL_MANAGED_PROXY`, `INTERNAL_HTTPS_LOAD_BALANCER`, `PEER_MIGRATION`, `PRIVATE`, `PRIVATE_NAT`, `PRIVATE_RFC_1918`, `PRIVATE_SERVICE_CONNECT`, `REGIONAL_MANAGED_PROXY`. |
+| `role` | string enum | The role of subnetwork. Currently, this field is only used when purpose is set to GLOBAL_MANAGED_PROXY orREGIONAL_MANAGED_PROXY. The value can be set toACTIVE or BACKUP. An ACTIVE subnetwork is one that is currently being used for Envoy-based load balancers in a region. A BACKUP subnetwork is one that is ready to be promoted to ACTIVE or is currently draining. This field can be updated with a patch request. Values: `ACTIVE`, `BACKUP`. |
+| `secondaryIpRanges` | `array<UsableSubnetworkSecondaryRange>` | Secondary IP ranges. |
+| `stackType` | string enum | The stack type for the subnet. If set to IPV4_ONLY, new VMs in the subnet are assigned IPv4 addresses only. If set toIPV4_IPV6, new VMs in the subnet can be assigned both IPv4 and IPv6 addresses. If not specified, IPV4_ONLY is used. This field can be both set at resource creation time and updated usingpatch. Values: `IPV4_IPV6`, `IPV4_ONLY`, `IPV6_ONLY`. |
+| `subnetwork` | string | Subnetwork URL. |
+
+### `UsableSubnetwork` (beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `externalIpv6Prefix` | string | Output only. \[Output Only\] The external IPv6 address range that is assigned to this subnetwork. |
+| `internalIpv6Prefix` | string | Output only. \[Output Only\] The internal IPv6 address range that is assigned to this subnetwork. |
+| `ipCidrRange` | string | The range of internal addresses that are owned by this subnetwork. |
+| `ipv6AccessType` | string enum | The access type of IPv6 address this subnet holds. It's immutable and can only be specified during creation or the first time the subnet is updated into IPV4_IPV6 dual stack. Values: `EXTERNAL`, `INTERNAL`. |
+| `network` | string | Network URL. |
+| `purpose` | string enum | — Values: `CUSTOM_HARDWARE_LINK`, `GLOBAL_MANAGED_PROXY`, `INTERNAL_HTTPS_LOAD_BALANCER`, `PEER_MIGRATION`, `PRIVATE`, `PRIVATE_NAT`, `PRIVATE_RFC_1918`, `PRIVATE_SERVICE_CONNECT`, `REGIONAL_MANAGED_PROXY`. |
+| `role` | string enum | The role of subnetwork. Currently, this field is only used when purpose is set to GLOBAL_MANAGED_PROXY orREGIONAL_MANAGED_PROXY. The value can be set toACTIVE or BACKUP. An ACTIVE subnetwork is one that is currently being used for Envoy-based load balancers in a region. A BACKUP subnetwork is one that is ready to be promoted to ACTIVE or is currently draining. This field can be updated with a patch request. Values: `ACTIVE`, `BACKUP`. |
+| `secondaryIpRanges` | `array<UsableSubnetworkSecondaryRange>` | Secondary IP ranges. |
+| `stackType` | string enum | The stack type for the subnet. If set to IPV4_ONLY, new VMs in the subnet are assigned IPv4 addresses only. If set toIPV4_IPV6, new VMs in the subnet can be assigned both IPv4 and IPv6 addresses. If not specified, IPV4_ONLY is used. This field can be both set at resource creation time and updated usingpatch. Values: `IPV4_IPV6`, `IPV4_ONLY`, `IPV6_ONLY`. |
+| `subnetwork` | string | Subnetwork URL. |
+
 ### `UsableSubnetworkSecondaryRange` fields
 
 | Field | Type | Description |
@@ -1420,7 +1478,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `id` | string | \[Output Only\] The unique identifier for the resource. This identifier is defined by the server. |
-| `items` | `array<UsableSubnetwork>` | \[Output\] A list of usable subnetwork URLs. |
+| `items` | `array<UsableSubnetwork>` (definitions by version: [`UsableSubnetwork` (v1, preview)](#usablesubnetwork), [`UsableSubnetwork` (beta)](#usablesubnetwork-beta), [`UsableSubnetwork` (alpha)](#usablesubnetwork-alpha)) | \[Output\] A list of usable subnetwork URLs. |
 | `kind` | string | Output only. \[Output Only\] Type of resource. Alwayscompute#usableSubnetworksAggregatedList for aggregated lists of usable subnetworks. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. In special cases listUsable may return 0 subnetworks andnextPageToken which still should be used to get the next page of results. |
 | `scopedWarnings` | `array<SubnetworksScopedWarning>` | Output only. \[Output Only\] Informational warning messages for failures encountered from scopes. |
@@ -1453,7 +1511,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `instanceName` | string | Output only. Name of the VM instance which the endpoint belongs to |
-| `interfaceNatMappings` | `array<VmEndpointNatMappingsInterfaceNatMappings>` | — |
+| `interfaceNatMappings` | `array<VmEndpointNatMappingsInterfaceNatMappings>` | Output only. |
 
 ### `VmEndpointNatMappingsInterfaceNatMappings` fields
 
@@ -1832,7 +1890,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261026) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `TargetHttpsProxy.certificateMap`, `TargetSslProxiesSetCertificateMapRequest.certificateMap`, `TargetSslProxy.certificateMap`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.

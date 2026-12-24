@@ -48,7 +48,11 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 
 ### `InstanceGroupManagerStatusAcceleratorTopology`
 
-- Version: v1 (same fields in preview, beta, alpha)
+- Version: v1 (same fields in preview, alpha)
+
+### `InstanceGroupManagerStatusAcceleratorTopology` (beta)
+
+- Version: beta
 
 ### `InstanceGroupManagerStatusAcceleratorTopologyAcceleratorTopologyStateDetails`
 
@@ -278,7 +282,15 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 
 ### `InstanceManagedByIgmErrorInstanceActionDetails`
 
-- Version: v1 (same fields in preview, beta, alpha)
+- Version: v1 (same fields in preview)
+
+### `InstanceManagedByIgmErrorInstanceActionDetails` (alpha)
+
+- Version: alpha
+
+### `InstanceManagedByIgmErrorInstanceActionDetails` (beta)
+
+- Version: beta
 
 ### `InstanceManagedByIgmErrorManagedInstanceError`
 
@@ -458,6 +470,11 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 ### `InstancesTroubleshootOperationMetadata`
 
 - \[Output Only\] Operation metadata for instances.troubleshoot.
+- Version: preview
+
+### `InstancesTroubleshootRequest`
+
+- Request message for instances.troubleshoot.
 - Version: preview
 
 ### `InstantSnapshot`
@@ -695,7 +712,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `allInstancesConfig` | InstanceGroupManagerStatusAllInstancesConfig | Output only. Status of all-instances configuration on the group. |
-| `appliedAcceleratorTopologies` | `array<InstanceGroupManagerStatusAcceleratorTopology>` | Output only. The accelerator topology applied to this MIG. Currently only one accelerator topology is supported. |
+| `appliedAcceleratorTopologies` | `array<InstanceGroupManagerStatusAcceleratorTopology>` (definitions by version: [`InstanceGroupManagerStatusAcceleratorTopology` (v1, preview, alpha)](#instancegroupmanagerstatusacceleratortopology), [`InstanceGroupManagerStatusAcceleratorTopology` (beta)](#instancegroupmanagerstatusacceleratortopology-beta)) | Output only. The accelerator topology applied to this MIG. Currently only one accelerator topology is supported. |
 | `autoscaler` | string | Output only. The URL of theAutoscaler that targets this instance group manager. |
 | `bulkInstanceOperation` | InstanceGroupManagerStatusBulkInstanceOperation | Output only. The status of bulk instance operation. |
 | `currentInstanceStatuses` | InstanceGroupManagerStatusInstanceStatusSummary | Output only. The list of instance statuses and the number of instances in this managed instance group that have the status. Currently only shown for TPU MIGs |
@@ -709,6 +726,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `acceleratorTopology` | string | Output only. Topology in the format of: "16x16", "4x4x4", etc. The value is the same as configured in the WorkloadPolicy. |
 | `state` | string enum | Output only. The state of the accelerator topology. Values: `ACTIVATING`, `ACTIVE`, `ACTIVE_DEGRADED`, `DEACTIVATING`, `FAILED`, `INCOMPLETE`, `REACTIVATING`. |
+| `stateDetails` | InstanceGroupManagerStatusAcceleratorTopologyAcceleratorTopologyStateDetails | Output only. The result of the latest accelerator topology state check. |
+
+### `InstanceGroupManagerStatusAcceleratorTopology` (beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `acceleratorTopology` | string | Output only. Topology in the format of: "16x16", "4x4x4", etc. The value is the same as configured in the WorkloadPolicy. |
+| `state` | string enum | Output only. The state of the accelerator topology. Values: `ACTIVATING`, `ACTIVE`, `DEACTIVATING`, `FAILED`, `INCOMPLETE`, `REACTIVATING`. |
 | `stateDetails` | InstanceGroupManagerStatusAcceleratorTopologyAcceleratorTopologyStateDetails | Output only. The result of the latest accelerator topology state check. |
 
 ### `InstanceGroupManagerStatusAcceleratorTopologyAcceleratorTopologyStateDetails` fields
@@ -1183,7 +1208,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `error` | InstanceManagedByIgmErrorManagedInstanceError | Output only. Contents of the error. |
-| `instanceActionDetails` | InstanceManagedByIgmErrorInstanceActionDetails | Output only. Details of the instance action that triggered this error. May be null, if the error was not caused by an action on an instance. This field is optional. |
+| `instanceActionDetails` | InstanceManagedByIgmErrorInstanceActionDetails (definitions by version: [`InstanceManagedByIgmErrorInstanceActionDetails` (v1, preview)](#instancemanagedbyigmerrorinstanceactiondetails), [`InstanceManagedByIgmErrorInstanceActionDetails` (beta)](#instancemanagedbyigmerrorinstanceactiondetails-beta), [`InstanceManagedByIgmErrorInstanceActionDetails` (alpha)](#instancemanagedbyigmerrorinstanceactiondetails-alpha)) | Output only. Details of the instance action that triggered this error. May be null, if the error was not caused by an action on an instance. This field is optional. |
 | `timestamp` | string | Output only. The time that this error occurred. This value is in RFC3339 text format. |
 
 ### `InstanceManagedByIgmErrorInstanceActionDetails` fields
@@ -1191,6 +1216,22 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `action` | string enum | Output only. Action that managed instance group was executing on the instance when the error occurred. Possible values: Values: `ABANDONING`, `CREATING`, `CREATING_WITHOUT_RETRIES`, `DELETING`, `NONE`, `RECREATING`, `REFRESHING`, `RESTARTING`, `RESUMING`, `STARTING`, `STOPPING`, `SUSPENDING`, `VERIFYING`. |
+| `instance` | string | Output only. The URL of the instance. The URL can be set even if the instance has not yet been created. |
+| `version` | ManagedInstanceVersion | Output only. Version this instance was created from, or was being created from, but the creation failed. Corresponds to one of the versions that were set on the Instance Group Manager resource at the time this instance was being created. |
+
+### `InstanceManagedByIgmErrorInstanceActionDetails` (alpha) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `action` | string enum | Output only. Action that managed instance group was executing on the instance when the error occurred. Possible values: Values: `ABANDONING`, `ADOPTING`, `CREATING`, `CREATING_ATOMICALLY`, `CREATING_WITHOUT_RETRIES`, `DELETING`, `NONE`, `QUEUING`, `RECREATING`, `REFRESHING`, `RESTARTING`, `RESTARTING_IN_PLACE`, `RESUMING`, `STARTING`, `STOPPING`, `SUSPENDING`, `VERIFYING`. |
+| `instance` | string | Output only. The URL of the instance. The URL can be set even if the instance has not yet been created. |
+| `version` | ManagedInstanceVersion | Output only. Version this instance was created from, or was being created from, but the creation failed. Corresponds to one of the versions that were set on the Instance Group Manager resource at the time this instance was being created. |
+
+### `InstanceManagedByIgmErrorInstanceActionDetails` (beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `action` | string enum | Output only. Action that managed instance group was executing on the instance when the error occurred. Possible values: Values: `ABANDONING`, `ADOPTING`, `CREATING`, `CREATING_WITHOUT_RETRIES`, `DELETING`, `NONE`, `RECREATING`, `REFRESHING`, `RESTARTING`, `RESTARTING_IN_PLACE`, `RESUMING`, `STARTING`, `STOPPING`, `SUSPENDING`, `VERIFYING`. |
 | `instance` | string | Output only. The URL of the instance. The URL can be set even if the instance has not yet been created. |
 | `version` | ManagedInstanceVersion | Output only. Version this instance was created from, or was being created from, but the creation failed. Corresponds to one of the versions that were set on the Instance Group Manager resource at the time this instance was being created. |
 
@@ -1252,7 +1293,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `networkInterfaces` | `array<NetworkInterface>` (definition for this version: [`NetworkInterface` (v1, preview)](./compute-8.md#networkinterface)) | An array of network access configurations for this interface. |
 | `networkPerformanceConfig` | NetworkPerformanceConfig (definition for this version: [`NetworkPerformanceConfig` (v1, preview, beta)](./compute-8.md#networkperformanceconfig)) | Note that for MachineImage, this is not supported yet. |
 | `privateIpv6GoogleAccess` | string enum | The private IPv6 google access type for VMs. If not specified, use INHERIT_FROM_SUBNETWORK as default. Note that for MachineImage, this is not supported yet. Values: `ENABLE_BIDIRECTIONAL_ACCESS_TO_GOOGLE`, `ENABLE_OUTBOUND_VM_ACCESS_TO_GOOGLE`, `INHERIT_FROM_SUBNETWORK`. |
-| `reservationAffinity` | ReservationAffinity | Specifies the reservations that instances can consume from. Note that for MachineImage, this is not supported yet. |
+| `reservationAffinity` | ReservationAffinity (definition for this version: [`ReservationAffinity` (v1, preview)](./compute-10.md#reservationaffinity)) | Specifies the reservations that instances can consume from. Note that for MachineImage, this is not supported yet. |
 | `resourceManagerTags` | `map<string, string>` | Input only. Resource manager tags to be bound to the instance. Tag keys and values have the same definition as resource manager tags. Keys and values can be either in numeric format, such as `tagKeys/{tag_key_id}` and `tagValues/{tag_value_id}` or in namespaced format such as `{org_id\|project_id}/{tag_key_short_name}` and `{tag_value_short_name}`. The field is ignored (both PUT & PATCH) when empty. |
 | `resourcePolicies` | `array<string>` | Resource policies (names, not URLs) applied to instances created from these properties. Note that for MachineImage, this is not supported yet. |
 | `scheduling` | Scheduling (definition for this version: [`Scheduling` (v1, preview)](./compute-12.md#scheduling)) | Specifies the scheduling options for the instances that are created from these properties. |
@@ -1269,7 +1310,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `canIpForward` | boolean | Enables instances created based on these properties to send packets with source IP addresses other than their own and receive packets with destination IP addresses other than their own. If these instances will be used as an IP gateway or it will be set as the next-hop in a Route resource, specify true. If unsure, leave this set tofalse. See theEnable IP forwarding documentation for more information. |
 | `confidentialInstanceConfig` | ConfidentialInstanceConfig (definition for this version: [`ConfidentialInstanceConfig` (v1, preview, alpha)](./compute-2.md#confidentialinstanceconfig)) | Specifies the Confidential Instance options. Note that for MachineImage, this is not supported yet. |
 | `description` | string | An optional text description for the instances that are created from these properties. |
-| `disks` | `array<AttachedDisk>` (definition for this version: [`AttachedDisk` (beta, alpha)](./compute-1.md#attacheddisk-beta)) | An array of disks that are associated with the instances that are created from these properties. |
+| `disks` | `array<AttachedDisk>` (definition for this version: [`AttachedDisk` (alpha)](./compute-1.md#attacheddisk-alpha)) | An array of disks that are associated with the instances that are created from these properties. |
 | `displayDevice` | DisplayDevice | Display Device properties to enable support for remote display products like: Teradici, VNC and TeamViewer Note that for MachineImage, this is not supported yet. |
 | `guestAccelerators` | `array<AcceleratorConfig>` | A list of guest accelerator cards' type and count to use for instances created from these properties. |
 | `identity` | string | — Deprecated (`deprecated: true` in the Discovery document; see Notes). |
@@ -1285,7 +1326,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `partnerMetadata` | `map<string, StructuredEntries>` | Partner Metadata assigned to the instance properties. A map from a subdomain (namespace) to entries map. |
 | `postKeyRevocationActionType` | string enum | PostKeyRevocationActionType of the instance. Values: `NOOP`, `POST_KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED`, `SHUTDOWN`. |
 | `privateIpv6GoogleAccess` | string enum | The private IPv6 google access type for VMs. If not specified, use INHERIT_FROM_SUBNETWORK as default. Note that for MachineImage, this is not supported yet. Values: `ENABLE_BIDIRECTIONAL_ACCESS_TO_GOOGLE`, `ENABLE_OUTBOUND_VM_ACCESS_TO_GOOGLE`, `INHERIT_FROM_SUBNETWORK`. |
-| `reservationAffinity` | ReservationAffinity | Specifies the reservations that instances can consume from. Note that for MachineImage, this is not supported yet. |
+| `reservationAffinity` | ReservationAffinity (definition for this version: [`ReservationAffinity` (beta, alpha)](./compute-10.md#reservationaffinity-beta)) | Specifies the reservations that instances can consume from. Note that for MachineImage, this is not supported yet. |
 | `resourceManagerTags` | `map<string, string>` | Input only. Resource manager tags to be bound to the instance. Tag keys and values have the same definition as resource manager tags. Keys and values can be either in numeric format, such as `tagKeys/{tag_key_id}` and `tagValues/{tag_value_id}` or in namespaced format such as `{org_id\|project_id}/{tag_key_short_name}` and `{tag_value_short_name}`. The field is ignored (both PUT & PATCH) when empty. |
 | `resourcePolicies` | `array<string>` | Resource policies (names, not URLs) applied to instances created from these properties. Note that for MachineImage, this is not supported yet. |
 | `scheduling` | Scheduling (definition for this version: [`Scheduling` (alpha)](./compute-12.md#scheduling-alpha)) | Specifies the scheduling options for the instances that are created from these properties. |
@@ -1305,7 +1346,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `canIpForward` | boolean | Enables instances created based on these properties to send packets with source IP addresses other than their own and receive packets with destination IP addresses other than their own. If these instances will be used as an IP gateway or it will be set as the next-hop in a Route resource, specify true. If unsure, leave this set tofalse. See theEnable IP forwarding documentation for more information. |
 | `confidentialInstanceConfig` | ConfidentialInstanceConfig (definition for this version: [`ConfidentialInstanceConfig` (beta)](./compute-2.md#confidentialinstanceconfig-beta)) | Specifies the Confidential Instance options. Note that for MachineImage, this is not supported yet. |
 | `description` | string | An optional text description for the instances that are created from these properties. |
-| `disks` | `array<AttachedDisk>` (definition for this version: [`AttachedDisk` (beta, alpha)](./compute-1.md#attacheddisk-beta)) | An array of disks that are associated with the instances that are created from these properties. |
+| `disks` | `array<AttachedDisk>` (definition for this version: [`AttachedDisk` (beta)](./compute-1.md#attacheddisk-beta)) | An array of disks that are associated with the instances that are created from these properties. |
 | `displayDevice` | DisplayDevice | Display Device properties to enable support for remote display products like: Teradici, VNC and TeamViewer Note that for MachineImage, this is not supported yet. |
 | `guestAccelerators` | `array<AcceleratorConfig>` | A list of guest accelerator cards' type and count to use for instances created from these properties. |
 | `keyRevocationActionType` | string enum | KeyRevocationActionType of the instance. Supported options are "STOP" and "NONE". The default value is "NONE" if it is not specified. Values: `KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED`, `NONE`, `STOP`. |
@@ -1319,7 +1360,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `partnerMetadata` | `map<string, StructuredEntries>` | Partner Metadata assigned to the instance properties. A map from a subdomain (namespace) to entries map. |
 | `postKeyRevocationActionType` | string enum | PostKeyRevocationActionType of the instance. Values: `NOOP`, `POST_KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED`, `SHUTDOWN`. |
 | `privateIpv6GoogleAccess` | string enum | The private IPv6 google access type for VMs. If not specified, use INHERIT_FROM_SUBNETWORK as default. Note that for MachineImage, this is not supported yet. Values: `ENABLE_BIDIRECTIONAL_ACCESS_TO_GOOGLE`, `ENABLE_OUTBOUND_VM_ACCESS_TO_GOOGLE`, `INHERIT_FROM_SUBNETWORK`. |
-| `reservationAffinity` | ReservationAffinity | Specifies the reservations that instances can consume from. Note that for MachineImage, this is not supported yet. |
+| `reservationAffinity` | ReservationAffinity (definition for this version: [`ReservationAffinity` (beta, alpha)](./compute-10.md#reservationaffinity-beta)) | Specifies the reservations that instances can consume from. Note that for MachineImage, this is not supported yet. |
 | `resourceManagerTags` | `map<string, string>` | Input only. Resource manager tags to be bound to the instance. Tag keys and values have the same definition as resource manager tags. Keys and values can be either in numeric format, such as `tagKeys/{tag_key_id}` and `tagValues/{tag_value_id}` or in namespaced format such as `{org_id\|project_id}/{tag_key_short_name}` and `{tag_value_short_name}`. The field is ignored (both PUT & PATCH) when empty. |
 | `resourcePolicies` | `array<string>` | Resource policies (names, not URLs) applied to instances created from these properties. Note that for MachineImage, this is not supported yet. |
 | `scheduling` | Scheduling (definition for this version: [`Scheduling` (beta)](./compute-12.md#scheduling-beta)) | Specifies the scheduling options for the instances that are created from these properties. |
@@ -1349,7 +1390,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `networkInterfaces` | `array<NetworkInterface>` (definition for this version: [`NetworkInterface` (v1, preview)](./compute-8.md#networkinterface)) | An array of network access configurations for this interface. |
 | `networkPerformanceConfig` | NetworkPerformanceConfig (definition for this version: [`NetworkPerformanceConfig` (v1, preview, beta)](./compute-8.md#networkperformanceconfig)) | Note that for MachineImage, this is not supported yet. |
 | `privateIpv6GoogleAccess` | string enum | The private IPv6 google access type for VMs. If not specified, use INHERIT_FROM_SUBNETWORK as default. Note that for MachineImage, this is not supported yet. Values: `ENABLE_BIDIRECTIONAL_ACCESS_TO_GOOGLE`, `ENABLE_OUTBOUND_VM_ACCESS_TO_GOOGLE`, `INHERIT_FROM_SUBNETWORK`. |
-| `reservationAffinity` | ReservationAffinity | Specifies the reservations that instances can consume from. Note that for MachineImage, this is not supported yet. |
+| `reservationAffinity` | ReservationAffinity (definition for this version: [`ReservationAffinity` (v1, preview)](./compute-10.md#reservationaffinity)) | Specifies the reservations that instances can consume from. Note that for MachineImage, this is not supported yet. |
 | `resourceManagerTags` | `map<string, string>` | Input only. Resource manager tags to be bound to the instance. Tag keys and values have the same definition as resource manager tags. Keys and values can be either in numeric format, such as `tagKeys/{tag_key_id}` and `tagValues/{tag_value_id}` or in namespaced format such as `{org_id\|project_id}/{tag_key_short_name}` and `{tag_value_short_name}`. The field is ignored (both PUT & PATCH) when empty. |
 | `resourcePolicies` | `array<string>` | Resource policies (names, not URLs) applied to instances created from these properties. Note that for MachineImage, this is not supported yet. |
 | `scheduling` | Scheduling (definition for this version: [`Scheduling` (v1, preview)](./compute-12.md#scheduling)) | Specifies the scheduling options for the instances that are created from these properties. |
@@ -1639,6 +1680,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `troubleshootOutput` | string | Output only. \[Output Only\] Serialized output of the troubleshooting diagnostic run. |
 
+### `InstancesTroubleshootRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `endTime` | string | Input only. Timestamp representing the end of the troubleshooting window in RFC3339 text format. If omitted, defaults to 'now'. |
+| `startTime` | string | Input only. Timestamp representing the beginning of the troubleshooting window in RFC3339 text format. If omitted, defaults to the last 12 hours. |
+
 ### `InstantSnapshot` fields
 
 | Field | Type | Description |
@@ -1721,7 +1769,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Alwayscompute#instantSnapshotGroup for InstantSnapshotGroup resources. |
 | `name` | string | Identifier. Name of the resource; provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
 | `region` | string | Output only. \[Output Only\] URL of the region where the instant snapshot group resides. You must specify this field as part of the HTTP request URL. It is not settable as a field in the request body. |
-| `resourceStatus` | InstantSnapshotGroupResourceStatus | — |
+| `resourceStatus` | InstantSnapshotGroupResourceStatus | Output only. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
 | `selfLinkWithId` | string | Output only. \[Output Only\] Server-defined URL for this resource's resource id. |
 | `sourceConsistencyGroup` | string | — |
@@ -1745,8 +1793,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `consistencyGroup` | string | — |
-| `consistencyGroupId` | string | — |
+| `consistencyGroup` | string | Output only. |
+| `consistencyGroupId` | string | Output only. |
 
 ### `InstantSnapshotList` fields
 
@@ -1780,7 +1828,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `instantSnapshots` | `array<InstantSnapshot>` (definitions by version: [`InstantSnapshot` (v1, preview, beta)](#instantsnapshot), [`InstantSnapshot` (alpha)](#instantsnapshot-alpha)) | \[Output Only\] A list of instantSnapshots contained in this scope. |
+| `instantSnapshots` | `array<InstantSnapshot>` (definitions by version: [`InstantSnapshot` (v1, preview, beta)](./compute-6.md#instantsnapshot), [`InstantSnapshot` (alpha)](./compute-6.md#instantsnapshot-alpha)) | \[Output Only\] A list of instantSnapshots contained in this scope. |
 | `warning` | object | \[Output Only\] Informational warning which replaces the list of instantSnapshots when the list is empty. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1914,7 +1962,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261026) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.

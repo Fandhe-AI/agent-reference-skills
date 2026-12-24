@@ -227,7 +227,12 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 ### `NetworkAttachmentConnectedEndpoint`
 
 - \[Output Only\] A connection connected to this network attachment.
-- Version: v1 (same fields in preview, beta, alpha)
+- Version: v1 (same fields in preview, alpha)
+
+### `NetworkAttachmentConnectedEndpoint` (beta)
+
+- \[Output Only\] A connection connected to this network attachment.
+- Version: beta
 
 ### `NetworkAttachmentList`
 
@@ -316,7 +321,12 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 ### `NetworkEndpointGroupPscData`
 
 - All data that is specifically relevant to only network endpoint groups of type PRIVATE_SERVICE_CONNECT.
-- Version: v1 (same fields in preview, beta, alpha)
+- Version: v1 (same fields in preview, beta)
+
+### `NetworkEndpointGroupPscData` (alpha)
+
+- All data that is specifically relevant to only network endpoint groups of type PRIVATE_SERVICE_CONNECT.
+- Version: alpha
 
 ### `NetworkEndpointGroupServerlessDeployment`
 
@@ -573,7 +583,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `allInstancesConfig` | ManagedInstanceAllInstancesConfig | Output only. \[Output Only\] Current all-instances configuration revision applied to this instance. |
 | `currentAction` | string enum | Output only. \[Output Only\] The current action that the managed instance group has scheduled for the instance. Possible values: - NONE The instance is running, and the managed instance group does not have any scheduled actions for this instance. - CREATING The managed instance group is creating this instance. If the group fails to create this instance, it will try again until it is successful. - CREATING_WITHOUT_RETRIES The managed instance group is attempting to create this instance only once. If the group fails to create this instance, it does not try again and the group'stargetSize value is decreased instead. - RECREATING The managed instance group is recreating this instance. - DELETING The managed instance group is permanently deleting this instance. - ABANDONING The managed instance group is abandoning this instance. The instance will be removed from the instance group and from any target pools that are associated with this group. - RESTARTING The managed instance group is restarting the instance. - REFRESHING The managed instance group is applying configuration changes to the instance without stopping it. For example, the group can update the target pool list for an instance without stopping that instance. - VERIFYING The managed instance group has created the instance and it is in the process of being verified. Values: `ABANDONING`, `ADOPTING`, `CREATING`, `CREATING_ATOMICALLY`, `CREATING_WITHOUT_RETRIES`, `DELETING`, `NONE`, `QUEUING`, `RECREATING`, `REFRESHING`, `RESTARTING`, `RESTARTING_IN_PLACE`, `RESUMING`, `STARTING`, `STOPPING`, `SUSPENDING`, `VERIFYING`. |
-| `currentActionDetails` | ManagedInstanceCurrentActionDetails | — |
+| `currentActionDetails` | ManagedInstanceCurrentActionDetails | Output only. |
 | `id` | string (uint64) | Output only. \[Output only\] The unique identifier for this resource. This field is empty when instance does not exist. |
 | `instance` | string | Output only. \[Output Only\] The URL of the instance. The URL can exist even if the instance has not yet been created. |
 | `instanceFlexibilityOverride` | ManagedInstanceInstanceFlexibilityOverride | Output only. \[Output Only\] The overrides to instance properties resulting from InstanceFlexibilityPolicy. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
@@ -622,14 +632,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `methodName` | string | — |
+| `methodName` | string | Output only. |
 | `trigger` | string enum | Output only. \[Output Only\] Details of the current action that the managed instance group has scheduled for the instance. Contains trigger for the current action, and methodName in case it was triggered by API call. Possible values for trigger: - API Any API call. - PROACTIVE_UPDATE Proactive updater scheduled an update on this managed instance. - AUTOSCALING Instance being deleted/created after a decision from the Autoscaler. - REDISTRIBUTION The regional managed instance group is moving instances between zones to restore balance. - STANDBY_REFILL The managed instance group is refilling the Standby Pool (stopped/suspended virtual machines) after scale up. - MAINTENANCE Manual maintenance. - FAILED_CREATION The managed instance group is handling failed instance creation. - INSTANCE_FAILURE The managed instance group is handling instance failure, according to the Instance Lifecycle Policy. - FAILED_HEALTH_CHECK The managed instance group is handling failed health check, according to the Instance Lifecycle Policy. - TERMINATION_TIMESTAMP Instance reached termination time, thus managed instance group stops/deletes it. - GRACEFUL_SHUTDOWN_TIMESTAMP Instance reached graceful shutdown time, thus managed instance group stops/deletes it to gracefully shut it down. Values: `API`, `AUTOSCALING`, `FAILED_CREATION`, `FAILED_HEALTH_CHECK`, `INSTANCE_FAILURE`, `MAINTENANCE`, `NONE`, `PROACTIVE_UPDATE`, `REDISTRIBUTION`, `STANDBY_REFILL`, `TERMINATION_TIMESTAMP`. |
 
 ### `ManagedInstanceInstanceFlexibilityOverride` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `disks` | `array<AttachedDisk>` (definition for this version: [`AttachedDisk` (beta, alpha)](./compute-1.md#attacheddisk-beta)) | List of disks to be attached to the instance. |
+| `disks` | `array<AttachedDisk>` (definition for this version: [`AttachedDisk` (alpha)](./compute-1.md#attacheddisk-alpha)) | List of disks to be attached to the instance. |
 | `machineType` | string | The machine type to be used for this instance. |
 | `minCpuPlatform` | string | Name of the minimum CPU platform to be used by this instance. e.g. 'Intel Ice Lake'. |
 | `provisioningModel` | string enum | The provisioning model to be used for this instance. Values: `FLEX_START`, `RESERVATION_BOUND`, `SPOT`, `STANDARD`. |
@@ -692,7 +702,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `disks` | `array<AttachedDisk>` (definition for this version: [`AttachedDisk` (beta, alpha)](./compute-1.md#attacheddisk-beta)) | List of disks to be attached to the instance. |
+| `disks` | `array<AttachedDisk>` (definitions by version: [`AttachedDisk` (beta)](./compute-1.md#attacheddisk-beta), [`AttachedDisk` (alpha)](./compute-1.md#attacheddisk-alpha)) | List of disks to be attached to the instance. |
 | `machineType` | string | Output only. The machine type to be used for this instance. |
 | `minCpuPlatform` | string | Name of the minimum CPU platform to be used by this instance. e.g. 'Intel Ice Lake'. |
 | `provisioningModel` | string enum | Output only. The provisioning model to be used for this instance. Values: `FLEX_START`, `RESERVATION_BOUND`, `SPOT`, `STANDARD`. |
@@ -753,7 +763,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `ipv4Address` | string | The IPv4 internal IP address assigned to this management interface endpoint. This address will be used by the customer to route traffic to the management interface. |
 | `ipv6Address` | string | The IPv6 internal IP address assigned to this management interface endpoint. This address will be used by the customer to route traffic to the management interface if IPv6 is supported and configured. |
 | `network` | string | The URL of the VPC network to which the management interface endpoint is attached. The customer must ensure that this network is correctly configured for routing to the accelerator domain. |
-| `state` | string enum | — Values: `ACTIVE`, `INACTIVE`, `PENDING`, `STATE_UNSPECIFIED`. |
+| `state` | string enum | Output only. Values: `ACTIVE`, `INACTIVE`, `PENDING`, `STATE_UNSPECIFIED`. |
 | `subnetwork` | string | The URL of the subnetwork from which to assign the IP address for the endpoint. The subnetwork must belong to the specified network and have available IP addresses. |
 | `type` | string enum | Required. The type of management service this interface provides. Supported types include NMX-C for partition management and gNMI for switch monitoring. Values: `TYPE_NVLINK_PARTITION_MANAGEMENT`, `TYPE_NVLINK_SWITCH_DEBUG`, `TYPE_NVLINK_SWITCH_MONITORING`, `TYPE_UNSPECIFIED`. |
 
@@ -808,7 +818,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `region` | string | Output only. \[Output only\] The URL of the region where the resource resides. You must specify this field as part of the HTTP request URL. You cannot set the region as a field in the request body. |
 | `resourcePolicies` | MultiMigResourcePolicies | Resource policies for this multi-MIG. |
 | `selfLink` | string | Output only. \[Output only\] Server-defined URL for the resource. |
-| `status` | MultiMigStatus (definitions by version: [`MultiMigStatus` (beta)](#multimigstatus), [`MultiMigStatus` (alpha)](#multimigstatus-alpha)) | — |
+| `status` | MultiMigStatus (definitions by version: [`MultiMigStatus` (beta)](#multimigstatus), [`MultiMigStatus` (alpha)](#multimigstatus-alpha)) | Output only. |
 
 ### `MultiMigMember` fields
 
@@ -1057,7 +1067,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `connectionEndpoints` | `array<NetworkAttachmentConnectedEndpoint>` | Output only. \[Output Only\] An array of connections for all the producers connected to this network attachment. |
+| `connectionEndpoints` | `array<NetworkAttachmentConnectedEndpoint>` (definitions by version: [`NetworkAttachmentConnectedEndpoint` (v1, preview, alpha)](#networkattachmentconnectedendpoint), [`NetworkAttachmentConnectedEndpoint` (beta)](#networkattachmentconnectedendpoint-beta)) | Output only. \[Output Only\] An array of connections for all the producers connected to this network attachment. |
 | `connectionPreference` | string enum | — Values: `ACCEPT_AUTOMATIC`, `ACCEPT_MANUAL`, `INVALID`. |
 | `creationTimestamp` | string | Output only. \[Output Only\] Creation timestamp inRFC3339 text format. |
 | `description` | string | An optional description of this resource. Provide this property when you create the resource. |
@@ -1079,7 +1089,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `id` | string | \[Output Only\] Unique identifier for the resource; defined by the server. |
 | `items` | `map<string, NetworkAttachmentsScopedList>` | A list of NetworkAttachmentsScopedList resources. |
-| `kind` | string | — |
+| `kind` | string | Output only. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | \[Output Only\] Server-defined URL for this resource. |
 | `warning` | object | \[Output Only\] Informational warning message. |
@@ -1102,13 +1112,26 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `subnetwork` | string | The subnetwork used to assign the IP to the producer instance network interface. |
 | `subnetworkCidrRange` | string | Output only. \[Output Only\] The CIDR range of the subnet from which the IPv4 internal IP was allocated from. |
 
+### `NetworkAttachmentConnectedEndpoint` (beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `ipAddress` | string | The IPv4 address assigned to the producer instance network interface. This value will be a range in case of Serverless. |
+| `ipv6Address` | string | The IPv6 address assigned to the producer instance network interface. This is only assigned when the stack types of both the instance network interface and the consumer subnet are IPv4_IPv6. |
+| `projectIdOrNum` | string | The project id or number of the interface to which the IP was assigned. |
+| `secondaryIpCidrRanges` | `array<string>` | Alias IP ranges from the same subnetwork. |
+| `serviceClassId` | string | The service class id of the producer service to which the IP was assigned. |
+| `status` | string enum | The status of a connected endpoint to this network attachment. Values: `ACCEPTED`, `CLOSED`, `NEEDS_ATTENTION`, `PENDING`, `REJECTED`, `STATUS_UNSPECIFIED`. |
+| `subnetwork` | string | The subnetwork used to assign the IP to the producer instance network interface. |
+| `subnetworkCidrRange` | string | Output only. \[Output Only\] The CIDR range of the subnet from which the IPv4 internal IP was allocated from. |
+
 ### `NetworkAttachmentList` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `id` | string | \[Output Only\] Unique identifier for the resource; defined by the server. |
 | `items` | `array<NetworkAttachment>` | A list of NetworkAttachment resources. |
-| `kind` | string | — |
+| `kind` | string | Output only. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | \[Output Only\] Server-defined URL for this resource. |
 | `warning` | object | \[Output Only\] Informational warning message. |
@@ -1225,7 +1248,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `name` | string | Name of the resource; provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
 | `network` | string | The URL of the network to which all network endpoints in the NEG belong. For networkEndpointType GCE_VM_IP_PORT,GCE_VM_IP_PORTMAP or NON_GCP_PRIVATE_IP_PORT, if this field is not specified, a default network will be used. This field cannot be set for NEGs with networkEndpointType set toSERVERLESS or PRIVATE_SERVICE_CONNECT and for global NEGs. For all other network endpoint types, this field is required. |
 | `networkEndpointType` | string enum | Type of network endpoints in this network endpoint group. Can be one ofGCE_VM_IP, GCE_VM_IP_PORT,NON_GCP_PRIVATE_IP_PORT, INTERNET_FQDN_PORT,INTERNET_IP_PORT, SERVERLESS,PRIVATE_SERVICE_CONNECT, GCE_VM_IP_PORTMAP. Values: `GCE_VM_IP`, `GCE_VM_IP_DEDICATED_BACKEND`, `GCE_VM_IP_PORT`, `GCE_VM_IP_PORTMAP`, `INTERNET_FQDN_PORT`, `INTERNET_IP_PORT`, `NON_GCP_PRIVATE_IP_PORT`, `PRIVATE_SERVICE_CONNECT`, `SERVERLESS`. |
-| `pscData` | NetworkEndpointGroupPscData | Optional. Only valid when networkEndpointType isPRIVATE_SERVICE_CONNECT. |
+| `pscData` | NetworkEndpointGroupPscData (definition for this version: [`NetworkEndpointGroupPscData` (v1, preview, beta)](#networkendpointgrouppscdata)) | Optional. Only valid when networkEndpointType isPRIVATE_SERVICE_CONNECT. |
 | `pscTargetService` | string | The target service url used to set up private service connection to a Google API or a PSC Producer Service Attachment. An example value is: asia-northeast3-cloudkms.googleapis.com. Optional. Only valid when networkEndpointType isPRIVATE_SERVICE_CONNECT. |
 | `region` | string | Output only. \[Output Only\] The URL of theregion where the network endpoint group is located. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
@@ -1250,7 +1273,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `name` | string | Name of the resource; provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
 | `network` | string | The URL of the network to which all network endpoints in the NEG belong. For networkEndpointType GCE_VM_IP_PORT,GCE_VM_IP_PORTMAP or NON_GCP_PRIVATE_IP_PORT, if this field is not specified, a default network will be used. This field cannot be set for NEGs with networkEndpointType set toSERVERLESS or PRIVATE_SERVICE_CONNECT and for global NEGs. For all other network endpoint types, this field is required. |
 | `networkEndpointType` | string enum | Type of network endpoints in this network endpoint group. Can be one ofGCE_VM_IP, GCE_VM_IP_PORT,NON_GCP_PRIVATE_IP_PORT, INTERNET_FQDN_PORT,INTERNET_IP_PORT, SERVERLESS,PRIVATE_SERVICE_CONNECT, GCE_VM_IP_PORTMAP. Values: `GCE_VM_IP`, `GCE_VM_IP_DEDICATED_BACKEND`, `GCE_VM_IP_PORT`, `GCE_VM_IP_PORTMAP`, `INTERNET_FQDN_PORT`, `INTERNET_IP_PORT`, `NON_GCP_PRIVATE_IP_PORT`, `PRIVATE_SERVICE_CONNECT`, `SERVERLESS`. |
-| `pscData` | NetworkEndpointGroupPscData | Optional. Only valid when networkEndpointType isPRIVATE_SERVICE_CONNECT. |
+| `pscData` | NetworkEndpointGroupPscData (definition for this version: [`NetworkEndpointGroupPscData` (alpha)](#networkendpointgrouppscdata-alpha)) | Optional. Only valid when networkEndpointType isPRIVATE_SERVICE_CONNECT. |
 | `pscTargetService` | string | The target service url used to set up private service connection to a Google API or a PSC Producer Service Attachment. An example value is: asia-northeast3-cloudkms.googleapis.com. Optional. Only valid when networkEndpointType isPRIVATE_SERVICE_CONNECT. |
 | `region` | string | Output only. \[Output Only\] The URL of theregion where the network endpoint group is located. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
@@ -1278,7 +1301,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `name` | string | Name of the resource; provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
 | `network` | string | The URL of the network to which all network endpoints in the NEG belong. For networkEndpointType GCE_VM_IP_PORT,GCE_VM_IP_PORTMAP or NON_GCP_PRIVATE_IP_PORT, if this field is not specified, a default network will be used. This field cannot be set for NEGs with networkEndpointType set toSERVERLESS or PRIVATE_SERVICE_CONNECT and for global NEGs. For all other network endpoint types, this field is required. |
 | `networkEndpointType` | string enum | Type of network endpoints in this network endpoint group. Can be one ofGCE_VM_IP, GCE_VM_IP_PORT,NON_GCP_PRIVATE_IP_PORT, INTERNET_FQDN_PORT,INTERNET_IP_PORT, SERVERLESS,PRIVATE_SERVICE_CONNECT, GCE_VM_IP_PORTMAP. Values: `GCE_VM_IP`, `GCE_VM_IP_DEDICATED_BACKEND`, `GCE_VM_IP_PORT`, `GCE_VM_IP_PORTMAP`, `INTERNET_FQDN_PORT`, `INTERNET_IP_PORT`, `NON_GCP_PRIVATE_IP_PORT`, `PRIVATE_SERVICE_CONNECT`, `SERVERLESS`. |
-| `pscData` | NetworkEndpointGroupPscData | Optional. Only valid when networkEndpointType isPRIVATE_SERVICE_CONNECT. |
+| `pscData` | NetworkEndpointGroupPscData (definition for this version: [`NetworkEndpointGroupPscData` (v1, preview, beta)](#networkendpointgrouppscdata)) | Optional. Only valid when networkEndpointType isPRIVATE_SERVICE_CONNECT. |
 | `pscTargetService` | string | The target service url used to set up private service connection to a Google API or a PSC Producer Service Attachment. An example value is: asia-northeast3-cloudkms.googleapis.com. Optional. Only valid when networkEndpointType isPRIVATE_SERVICE_CONNECT. |
 | `region` | string | Output only. \[Output Only\] The URL of theregion where the network endpoint group is located. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
@@ -1304,7 +1327,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `network` | string | The URL of the network to which all network endpoints in the NEG belong. For networkEndpointType GCE_VM_IP_PORT,GCE_VM_IP_PORTMAP or NON_GCP_PRIVATE_IP_PORT, if this field is not specified, a default network will be used. This field cannot be set for NEGs with networkEndpointType set toSERVERLESS or PRIVATE_SERVICE_CONNECT and for global NEGs. For all other network endpoint types, this field is required. |
 | `networkAttachment` | string | Optional. The URL of the network attachment that this resource belongs to.projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}. |
 | `networkEndpointType` | string enum | Type of network endpoints in this network endpoint group. Can be one ofGCE_VM_IP, GCE_VM_IP_PORT,NON_GCP_PRIVATE_IP_PORT, INTERNET_FQDN_PORT,INTERNET_IP_PORT, SERVERLESS,PRIVATE_SERVICE_CONNECT, GCE_VM_IP_PORTMAP. Values: `GCE_VM_IP`, `GCE_VM_IP_DEDICATED_BACKEND`, `GCE_VM_IP_PORT`, `GCE_VM_IP_PORTMAP`, `INTERNET_FQDN_PORT`, `INTERNET_IP_PORT`, `NON_GCP_PRIVATE_IP_PORT`, `PRIVATE_SERVICE_CONNECT`, `SERVERLESS`. |
-| `pscData` | NetworkEndpointGroupPscData | Optional. Only valid when networkEndpointType isPRIVATE_SERVICE_CONNECT. |
+| `pscData` | NetworkEndpointGroupPscData (definition for this version: [`NetworkEndpointGroupPscData` (v1, preview, beta)](#networkendpointgrouppscdata)) | Optional. Only valid when networkEndpointType isPRIVATE_SERVICE_CONNECT. |
 | `pscTargetService` | string | The target service url used to set up private service connection to a Google API or a PSC Producer Service Attachment. An example value is: asia-northeast3-cloudkms.googleapis.com. Optional. Only valid when networkEndpointType isPRIVATE_SERVICE_CONNECT. |
 | `region` | string | Output only. \[Output Only\] The URL of theregion where the network endpoint group is located. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
@@ -1386,6 +1409,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `producerPort` | integer (int32) | The psc producer port is used to connect PSC NEG with specific port on the PSC Producer side; should only be used for the PRIVATE_SERVICE_CONNECT NEG type |
 | `pscConnectionId` | string (uint64) | Output only. \[Output Only\] The PSC connection id of the PSC Network Endpoint Group Consumer. |
 | `pscConnectionStatus` | string enum | Output only. \[Output Only\] The connection status of the PSC Forwarding Rule. Values: `ACCEPTED`, `CLOSED`, `NEEDS_ATTENTION`, `PENDING`, `REJECTED`, `STATUS_UNSPECIFIED`. |
+
+### `NetworkEndpointGroupPscData` (alpha) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `consumerPscAddress` | string | Output only. \[Output Only\] Address allocated from given subnetwork for PSC. This IP address acts as a VIP for a PSC NEG, allowing it to act as an endpoint in L7 PSC-XLB. |
+| `producerPort` | integer (int32) | The psc producer port is used to connect PSC NEG with specific port on the PSC Producer side; should only be used for the PRIVATE_SERVICE_CONNECT NEG type |
+| `pscConnectionId` | string (uint64) | Output only. \[Output Only\] The PSC connection id of the PSC Network Endpoint Group Consumer. |
+| `pscConnectionStatus` | string enum | Output only. \[Output Only\] The connection status of the PSC Forwarding Rule. Values: `ACCEPTED`, `ACCEPTED_LIMITED_CAPACITY`, `CLOSED`, `NEEDS_ATTENTION`, `PENDING`, `REJECTED`, `STATUS_UNSPECIFIED`. |
 
 ### `NetworkEndpointGroupServerlessDeployment` fields
 
@@ -1617,7 +1649,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Alwayscompute#networkLocationBindingList for a list of network location bindings. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1845,7 +1877,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261026) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `NetworkPolicyTrafficClassificationRuleMatcher.destAddressGroups`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.

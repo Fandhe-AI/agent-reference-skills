@@ -237,12 +237,17 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 ### `SslPolicy`
 
 - Represents an SSL Policy resource. Use SSL policies to control SSL features, such as versions and cipher suites, that are offered by Application Load Balancers and proxy Network Load Balancers. For more information, read SSL policies overview.
-- Version: v1 (same fields in preview, beta)
+- Version: v1 (same fields in beta)
 
 ### `SslPolicy` (alpha)
 
 - Represents an SSL Policy resource. Use SSL policies to control SSL features, such as versions and cipher suites, that are offered by Application Load Balancers and proxy Network Load Balancers. For more information, read SSL policies overview.
 - Version: alpha
+
+### `SslPolicy` (preview)
+
+- Represents an SSL Policy resource. Use SSL policies to control SSL features, such as versions and cipher suites, that are offered by Application Load Balancers and proxy Network Load Balancers. For more information, read SSL policies overview.
+- Version: preview
 
 ### `SslPolicyReference`
 
@@ -732,15 +737,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `consistencyGroup` | string | — |
-| `consistencyGroupId` | string | — |
+| `consistencyGroup` | string | Output only. |
+| `consistencyGroupId` | string | Output only. |
 
 ### `SnapshotGroupSourceInstantSnapshotGroupInfo` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `instantSnapshotGroup` | string | — |
-| `instantSnapshotGroupId` | string | — |
+| `instantSnapshotGroup` | string | Output only. |
+| `instantSnapshotGroupId` | string | Output only. |
 
 ### `SnapshotList` fields
 
@@ -866,7 +871,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `canIpForward` | boolean | Enables instances created based on this machine image to send packets with source IP addresses other than their own and receive packets with destination IP addresses other than their own. If these instances will be used as an IP gateway or it will be set as the next-hop in a Route resource, specify true. If unsure, leave this set tofalse. See theEnable IP forwarding documentation for more information. |
 | `deletionProtection` | boolean | Whether the instance created from this machine image should be protected against deletion. |
 | `description` | string | An optional text description for the instances that are created from this machine image. |
-| `disks` | `array<SavedAttachedDisk>` | An array of disks that are associated with the instances that are created from this machine image. |
+| `disks` | `array<SavedAttachedDisk>` (definitions by version: [`SavedAttachedDisk` (v1, preview, beta)](./compute-12.md#savedattacheddisk), [`SavedAttachedDisk` (alpha)](./compute-12.md#savedattacheddisk-alpha)) | An array of disks that are associated with the instances that are created from this machine image. |
 | `guestAccelerators` | `array<AcceleratorConfig>` | A list of guest accelerator cards' type and count to use for instances created from this machine image. |
 | `keyRevocationActionType` | string enum | KeyRevocationActionType of the instance. Supported options are "STOP" and "NONE". The default value is "NONE" if it is not specified. Values: `KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED`, `NONE`, `STOP`. |
 | `labels` | `map<string, string>` | Labels to apply to instances that are created from this machine image. |
@@ -1015,7 +1020,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `id` | string | Output only. \[Output Only\] Unique identifier for the resource; defined by the server. |
-| `items` | `array<SslPolicy>` (definitions by version: [`SslPolicy` (v1, preview, beta)](#sslpolicy), [`SslPolicy` (alpha)](#sslpolicy-alpha)) | Output only. A list of SslPolicy resources. |
+| `items` | `array<SslPolicy>` (definitions by version: [`SslPolicy` (v1, beta)](#sslpolicy), [`SslPolicy` (preview)](#sslpolicy-preview), [`SslPolicy` (alpha)](#sslpolicy-alpha)) | Output only. A list of SslPolicy resources. |
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Alwayscompute#sslPoliciesList for lists of sslPolicies. |
 | `nextPageToken` | string | Output only. \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
@@ -1036,7 +1041,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `sslPolicies` | `array<SslPolicy>` (definitions by version: [`SslPolicy` (v1, preview, beta)](#sslpolicy), [`SslPolicy` (alpha)](#sslpolicy-alpha)) | A list of SslPolicies contained in this scope. |
+| `sslPolicies` | `array<SslPolicy>` (definitions by version: [`SslPolicy` (v1, beta)](#sslpolicy), [`SslPolicy` (preview)](#sslpolicy-preview), [`SslPolicy` (alpha)](#sslpolicy-alpha)) | A list of SslPolicies contained in this scope. |
 | `warning` | object | Informational warning which replaces the list of SSL policies when the list is empty. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1058,7 +1063,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `minTlsVersion` | string enum | The minimum version of SSL protocol that can be used by the clients to establish a connection with the load balancer. This can be one ofTLS_1_0, TLS_1_1, TLS_1_2,TLS_1_3. When set to TLS_1_3, the profile field must be set to RESTRICTED. Values: `TLS_1_0`, `TLS_1_1`, `TLS_1_2`, `TLS_1_3`. |
 | `name` | string | Name of the resource. The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
 | `postQuantumKeyExchange` | string enum | One of DEFAULT, ENABLED, orDEFERRED. Controls whether the load balancer negotiates X25519MLKEM768 key exchange when clients advertise support for it. When set to DEFAULT, or if no SSL Policy is attached to the target proxy, the load balancer disallows X25519MLKEM768 key exchange before October 2026, and allows it afterward. When set to ENABLED, the load balancer allows X25519MLKEM768 key exchange. When set toDEFERRED, the load balancer disallows X25519MLKEM768 key exchange until October 2027, and allows it afterward. Values: `DEFAULT`, `DEFERRED`, `ENABLED`. |
-| `profile` | string enum | Profile specifies the set of SSL features that can be used by the load balancer when negotiating SSL with clients. This can be one ofCOMPATIBLE, MODERN, RESTRICTED,FIPS_202205, or CUSTOM. If usingCUSTOM, the set of SSL features to enable must be specified in the customFeatures field. If using FIPS_202205, the min_tls_version field must be set to TLS_1_2. Values: `COMPATIBLE`, `CUSTOM`, `FIPS_202205`, `MODERN`, `RESTRICTED`. |
+| `profile` | string enum | Profile specifies the set of SSL features that can be used by the load balancer when negotiating SSL with clients. This can be one ofCOMPATIBLE, MODERN, RESTRICTED,FIPS_202205, or CUSTOM. If usingCUSTOM, the set of SSL features to enable must be specified in the customFeatures field. If using FIPS_202205, the min_tls_version field must be set to TLS_1_2. Values: `COMPATIBLE`, `CUSTOM`, `FIPS_202205`, `MODERN`, `RESTRICTED`. The preview schema also lists `CNSA1_2026` and `CNSA2_2026` (preview only). |
 | `region` | string | Output only. \[Output Only\] URL of the region where the regional SSL policy resides. This field is not applicable to global SSL policies. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
 | `warnings` | `array<object>` | Output only. \[Output Only\] If potential misconfigurations are detected for this SSL policy, this field will be populated with warning messages. |
@@ -1087,6 +1092,30 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
 | `selfLinkWithId` | string | Output only. \[Output Only\] Server-defined URL for this resource with the resource id. |
 | `tlsSettings` | ServerTlsSettings | Security settings for the proxy. This field is only applicable to a global backend service with the loadBalancingScheme set toINTERNAL_SELF_MANAGED. |
+| `warnings` | `array<object>` | Output only. \[Output Only\] If potential misconfigurations are detected for this SSL policy, this field will be populated with warning messages. |
+| `warnings[].code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
+| `warnings[].data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
+| `warnings[].data[].key` | string | \[Output Only\] A key that provides more detail on the warning being returned. For example, for warnings where there are no results in a list request for a particular zone, this key might be scope and the key value might be the zone name. Other examples might be a key indicating a deprecated resource and a suggested replacement, or a warning about invalid network settings (for example, if an instance attempts to perform IP forwarding but is not enabled for IP forwarding). |
+| `warnings[].data[].value` | string | \[Output Only\] A warning data value corresponding to the key. |
+| `warnings[].message` | string | \[Output Only\] A human-readable description of the warning code. |
+
+### `SslPolicy` (preview) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `creationTimestamp` | string | Output only. \[Output Only\] Creation timestamp inRFC3339 text format. |
+| `customFeatures` | `array<string>` | A list of features enabled when the selected profile is CUSTOM. The method returns the set of features that can be specified in this list. This field must be empty if the profile is notCUSTOM. |
+| `description` | string | An optional description of this resource. Provide this property when you create the resource. |
+| `enabledFeatures` | `array<string>` | Output only. \[Output Only\] The list of features enabled in the SSL policy. |
+| `fingerprint` | string (byte) | Fingerprint of this resource. A hash of the contents stored in this object. This field is used in optimistic locking. This field will be ignored when inserting a SslPolicy. An up-to-date fingerprint must be provided in order to update the SslPolicy, otherwise the request will fail with error 412 conditionNotMet. To see the latest fingerprint, make a get() request to retrieve an SslPolicy. |
+| `id` | string (uint64) | Output only. \[Output Only\] The unique identifier for the resource. This identifier is defined by the server. |
+| `kind` | string | Output only. \[Output only\] Type of the resource. Alwayscompute#sslPolicyfor SSL policies. |
+| `minTlsVersion` | string enum | The minimum version of SSL protocol that can be used by the clients to establish a connection with the load balancer. This can be one ofTLS_1_0, TLS_1_1, TLS_1_2,TLS_1_3. When set to TLS_1_3, the profile field must be set to RESTRICTED. Values: `TLS_1_0`, `TLS_1_1`, `TLS_1_2`, `TLS_1_3`. |
+| `name` | string | Name of the resource. The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
+| `postQuantumKeyExchange` | string enum | One of DEFAULT, ENABLED, orDEFERRED. Controls whether the load balancer negotiates X25519MLKEM768 key exchange when clients advertise support for it. When set to DEFAULT, or if no SSL Policy is attached to the target proxy, the load balancer disallows X25519MLKEM768 key exchange before October 2026, and allows it afterward. When set to ENABLED, the load balancer allows X25519MLKEM768 key exchange. When set toDEFERRED, the load balancer disallows X25519MLKEM768 key exchange until October 2027, and allows it afterward. Values: `DEFAULT`, `DEFERRED`, `ENABLED`. |
+| `profile` | string enum | Profile specifies the set of SSL features that can be used by the load balancer when negotiating SSL with clients. This can be one ofCOMPATIBLE, MODERN, RESTRICTED,FIPS_202205, or CUSTOM. If usingCUSTOM, the set of SSL features to enable must be specified in the customFeatures field. If using FIPS_202205, the min_tls_version field must be set to TLS_1_2. Values: `CNSA1_2026`, `CNSA2_2026`, `COMPATIBLE`, `CUSTOM`, `FIPS_202205`, `MODERN`, `RESTRICTED`. |
+| `region` | string | Output only. \[Output Only\] URL of the region where the regional SSL policy resides. This field is not applicable to global SSL policies. |
+| `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
 | `warnings` | `array<object>` | Output only. \[Output Only\] If potential misconfigurations are detected for this SSL policy, this field will be populated with warning messages. |
 | `warnings[].code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warnings[].data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1243,7 +1272,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. \[Output Only\] Type of resource. Always compute#storagePoolList for lists of storagePools. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1261,7 +1290,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. \[Output Only\] Type of resource. Alwayscompute#storagePoolListDisks for lists of disks in a storagePool. |
 | `nextPageToken` | string | Output only. \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | Output only. \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1402,7 +1431,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `storagePools` | `array<StoragePool>` (definitions by version: [`StoragePool` (v1, preview, beta)](#storagepool), [`StoragePool` (alpha)](#storagepool-alpha)) | \[Output Only\] A list of storage pool contained in this scope. |
+| `storagePools` | `array<StoragePool>` (definitions by version: [`StoragePool` (v1, preview, beta)](./compute-13.md#storagepool), [`StoragePool` (alpha)](./compute-13.md#storagepool-alpha)) | \[Output Only\] A list of storage pool contained in this scope. |
 | `warning` | object | \[Output Only\] Informational warning which replaces the list of storage pool when the list is empty. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1499,6 +1528,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `systemReservedInternalIpv6Ranges` | `array<string>` | Output only. \[Output Only\] The array of internal IPv6 network ranges reserved from the subnetwork's internal IPv6 range for system use. |
 | `utilizationDetails` | SubnetworkUtilizationDetails | Output only. \[Output Only\] The current IP utilization of all subnetwork ranges. Contains the total number of allocated and free IPs in each range. |
 | `vlans` | `array<integer (int32)>` | A repeated field indicating the VLAN IDs supported on this subnetwork. During Subnet creation, specifying vlan is valid only if enable_l2 is true. During Subnet Update, specifying vlan is allowed only for l2 enabled subnets. Restricted to only one VLAN. |
+| `zoneRestriction` | string | Immutable. URL of the zone to which the Subnetwork is restricted. This field can be set only at resource creation time and only when purpose is set toCUSTOM_HARDWARE_LINK. Use one of the following formats to specify the zone: Full resource URL, as in https://www.googleapis.com/compute/v1/projects/projectId/zones/zone Partial URL: Two options are available: projects/projectId/zones/zone zones/zone |
 
 ### `Subnetwork` (beta) fields
 
@@ -1538,6 +1568,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `systemReservedExternalIpv6Ranges` | `array<string>` | Output only. \[Output Only\] The array of external IPv6 network ranges reserved from the subnetwork's external IPv6 range for system use. |
 | `systemReservedInternalIpv6Ranges` | `array<string>` | Output only. \[Output Only\] The array of internal IPv6 network ranges reserved from the subnetwork's internal IPv6 range for system use. |
 | `utilizationDetails` | SubnetworkUtilizationDetails | Output only. \[Output Only\] The current IP utilization of all subnetwork ranges. Contains the total number of allocated and free IPs in each range. |
+| `zoneRestriction` | string | Immutable. URL of the zone to which the Subnetwork is restricted. This field can be set only at resource creation time and only when purpose is set toCUSTOM_HARDWARE_LINK. Use one of the following formats to specify the zone: Full resource URL, as in https://www.googleapis.com/compute/v1/projects/projectId/zones/zone Partial URL: Two options are available: projects/projectId/zones/zone zones/zone |
 
 ### `SubnetworkAggregatedList` fields
 
@@ -1848,7 +1879,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261026) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.

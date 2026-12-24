@@ -132,7 +132,7 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 ### `Address`
 
 - Represents an IP Address resource. Google Compute Engine has two IP Address resources: \* Global (external and internal) (https://cloud.google.com/compute/docs/reference/rest/v1/globalAddresses) \* Regional (external and internal) (https://cloud.google.com/compute/docs/reference/rest/v1/addresses) For more information, see Reserving a static external IP address.
-- Version: v1 (same fields in preview)
+- Version: v1
 
 ### `Address` (alpha)
 
@@ -143,6 +143,11 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 
 - Represents an IP Address resource. Google Compute Engine has two IP Address resources: \* Global (external and internal) (https://cloud.google.com/compute/docs/reference/rest/beta/globalAddresses) \* Regional (external and internal) (https://cloud.google.com/compute/docs/reference/rest/beta/addresses) For more information, see Reserving a static external IP address.
 - Version: beta
+
+### `Address` (preview)
+
+- Represents an IP Address resource. Google Compute Engine has two IP Address resources: \* Global (external and internal) (https://cloud.google.com/compute/docs/reference/rest/v1/globalAddresses) \* Regional (external and internal) (https://cloud.google.com/compute/docs/reference/rest/v1/addresses) For more information, see Reserving a static external IP address.
+- Version: preview
 
 ### `AddressAggregatedList`
 
@@ -205,12 +210,22 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 ### `AllocationAggregateReservation`
 
 - This reservation type is specified by total resource amounts (e.g. total count of CPUs) and can account for multiple instance SKUs. In other words, one can create instances of varying shapes against this reservation.
-- Version: v1 (same fields in preview)
+- Version: v1
+
+### `AllocationAggregateReservation` (alpha)
+
+- This reservation type is specified by total resource amounts (e.g. total count of CPUs) and can account for multiple instance SKUs. In other words, one can create instances of varying shapes against this reservation.
+- Version: alpha
 
 ### `AllocationAggregateReservation` (beta)
 
 - This reservation type is specified by total resource amounts (e.g. total count of CPUs) and can account for multiple instance SKUs. In other words, one can create instances of varying shapes against this reservation.
-- Version: beta (same fields in alpha)
+- Version: beta
+
+### `AllocationAggregateReservation` (preview)
+
+- This reservation type is specified by total resource amounts (e.g. total count of CPUs) and can account for multiple instance SKUs. In other words, one can create instances of varying shapes against this reservation.
+- Version: preview
 
 ### `AllocationAggregateReservationReservedResourceInfo`
 
@@ -256,7 +271,11 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 
 ### `AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk`
 
-- Version: v1 (same fields in preview, beta, alpha)
+- Version: v1 (same fields in preview, beta)
+
+### `AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk` (alpha)
+
+- Version: alpha
 
 ### `AllocationSpecificSKUAllocationReservedInstanceProperties`
 
@@ -282,10 +301,15 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 - An instance-attached disk resource.
 - Version: v1 (same fields in preview)
 
+### `AttachedDisk` (alpha)
+
+- An instance-attached disk resource.
+- Version: alpha
+
 ### `AttachedDisk` (beta)
 
 - An instance-attached disk resource.
-- Version: beta (same fields in alpha)
+- Version: beta
 
 ### `AttachedDiskInitializeParams`
 
@@ -407,12 +431,17 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `AutoscalingPolicyCpuUtilization`
 
 - CPU utilization policy.
-- Version: v1 (same fields in beta)
+- Version: v1
 
 ### `AutoscalingPolicyCpuUtilization` (alpha)
 
 - CPU utilization policy.
 - Version: alpha
+
+### `AutoscalingPolicyCpuUtilization` (beta)
+
+- CPU utilization policy.
+- Version: beta
 
 ### `AutoscalingPolicyCpuUtilization` (preview)
 
@@ -656,7 +685,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `creationTimestamp` | string | Output only. \[Output Only\] Creation timestamp inRFC3339 text format. |
 | `description` | string | An optional description of this resource. |
 | `id` | string (uint64) | Output only. \[Output Only\] The unique identifier for the resource. This identifier is defined by the server. |
-| `kind` | string | — |
+| `kind` | string | Output only. |
 | `managementInterfaces` | `map<string, ManagementInterface>` | Map of management interfaces. Keys must be valid RFC1035 names and at most 63 characters long. For TYPE_NVLINK_SWITCH_MONITORING interfaces, keys must match the pattern "gnmi-nvswitch-\[0-8\]" (e.g., "gnmi-nvswitch-0" through "gnmi-nvswitch-8"). For TYPE_NVLINK_SWITCH_DEBUG interfaces, keys must match the pattern "gnoi-nvswitch-\[0-8\]" (e.g., "gnoi-nvswitch-0" through "gnoi-nvswitch-8"). |
 | `name` | string | Required. The name of the resource, provided by the client when initially creating the resource. The resource name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
@@ -794,7 +823,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `externalIpv6` | string | Applies to ipv6AccessConfigs only. The first IPv6 address of the external IPv6 range associated with this instance, prefix length is stored inexternalIpv6PrefixLength in ipv6AccessConfig. To use a static external IP address, it must be unused and in the same region as the instance's zone. If not specified, Google Cloud will automatically assign an external IPv6 address from the instance's subnetwork. |
 | `externalIpv6PrefixLength` | integer (int32) | Applies to ipv6AccessConfigs only. The prefix length of the external IPv6 range. |
-| `ipCollection` | string | Reference to the source of external IPv4 addresses, like a PublicDelegatedPrefix (PDP) for BYOIP. The PDP must support enhanced IPv4 allocations. Use one of the following formats to specify a PDP when allocating an external IPv4 address using BYOIP. - Full resource URL, as inhttps://www.googleapis.com/compute/v1/projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name - Partial URL, as in - projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name - regions/region/publicDelegatedPrefixes/pdp-name |
+| `ipCollection` | string | Reference to the source of external IPv4 addresses, like a PublicDelegatedPrefix (PDP) for BYOIP. The PDP must support enhanced IPv4 allocations. Use one of the following formats to specify a PDP when allocating an external IPv4 address using BYOIP. - Full resource URL, as in `https://www.googleapis.com/compute/v1/projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}` - Partial URL, as in - `projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}` - `regions/{region}/publicDelegatedPrefixes/{pdp-name}` |
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Alwayscompute#accessConfig for access configs. |
 | `name` | string | The name of this access configuration. In accessConfigs (IPv4), the default and recommended name is External NAT, but you can use any arbitrary string, such as My external IP orNetwork Access. In ipv6AccessConfigs, the recommend name is External IPv6. |
 | `natIP` | string | Applies to accessConfigs (IPv4) only. Anexternal IP address associated with this instance. Specify an unused static external IP address available to the project or leave this field undefined to use an IP from a shared ephemeral IP address pool. If you specify a static external IP address, it must live in the same region as the zone of the instance. |
@@ -853,13 +882,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `labels` | `map<string, string>` | Labels for this resource. These can only be added or modified by thesetLabels method. Each label key/value pair must comply withRFC1035. Label values may be empty. |
 | `name` | string | Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?`. The first character must be a lowercase letter, and all following characters (except for the last character) must be a dash, lowercase letter, or digit. The last character must be a lowercase letter or digit. |
 | `network` | string | The URL of the network in which to reserve the address. This field can only be used with INTERNAL type with theVPC_PEERING purpose. |
-| `networkAttachment` | string | Optional. The URL of the network attachment that this address comes from in the following format: projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}. |
+| `networkAttachment` | string | Optional. The URL of the network attachment that this address comes from in the following format: `projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}`. |
 | `networkTier` | string enum | This signifies the networking tier used for configuring this address and can only take the following values: PREMIUM orSTANDARD. Internal IP addresses are always Premium Tier; global external IP addresses are always Premium Tier; regional external IP addresses can be either Standard or Premium Tier. If this field is not specified, it is assumed to be PREMIUM. Values: `FIXED_STANDARD`, `PREMIUM`, `STANDARD`, `STANDARD_OVERRIDES_FIXED_STANDARD`. |
 | `prefixLength` | integer (int32) | The prefix length if the resource represents an IP range. |
 | `purpose` | string enum | The purpose of this resource, which can be one of the following values: - GCE_ENDPOINT for addresses that are used by VM instances, alias IP ranges, load balancers, and similar resources. - DNS_RESOLVER for a DNS resolver address in a subnetwork for a Cloud DNS inbound forwarder IP addresses (regional internal IP address in a subnet of a VPC network) - VPC_PEERING for global internal IP addresses used for private services access allocated ranges. - NAT_AUTO for the regional external IP addresses used by Cloud NAT when allocating addresses using automatic NAT IP address allocation. - IPSEC_INTERCONNECT for addresses created from a private IP range that are reserved for a VLAN attachment in an \*HA VPN over Cloud Interconnect\* configuration. These addresses are regional resources. - `SHARED_LOADBALANCER_VIP` for an internal IP address that is assigned to multiple internal forwarding rules. - `PRIVATE_SERVICE_CONNECT` for a private network address that is used to configure Private Service Connect. Only global internal addresses can use this purpose. - `PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP0` for addresses that can only be assigned to global external Passthrough Network Load Balancer forwarding rules, as an Availability Group 0 address. - `PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP1` for addresses that can only be assigned to global external Passthrough Network Load Balancer forwarding rules, as an Availability Group 1 address. Values: `DNS_RESOLVER`, `GCE_ENDPOINT`, `IPSEC_INTERCONNECT`, `NAT_AUTO`, `PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP0`, `PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP1`, `PRIVATE_SERVICE_CONNECT`, `SERVERLESS`, `SHARED_LOADBALANCER_VIP`, `VPC_PEERING`. |
 | `region` | string | Output only. \[Output Only\] The URL of the region where a regional address resides. For regional addresses, you must specify the region as a path parameter in the HTTP request URL. \*This field is not applicable to global addresses.\* |
 | `selfLink` | string | \[Output Only\] Server-defined URL for the resource. |
-| `serviceClassId` | string | Optional. Producer Service's Service class ID for the region of this address. Can only be used with network_attachment. It is not possible to use on its own; however, network_attachment can be used without service_class_id. |
+| `serviceClassId` | string | Optional. Producer Service's Service class ID for the region of this address. Can only be used with `network_attachment`. It is not possible to use on its own; however, `network_attachment` can be used without `service_class_id`. |
 | `status` | string enum | Output only. \[Output Only\] The status of the address, which can be one ofRESERVING, RESERVED, or IN_USE. An address that is RESERVING is currently in the process of being reserved. A RESERVED address is currently reserved and available to use. An IN_USE address is currently being used by another resource and is not available. Values: `IN_USE`, `RESERVED`, `RESERVING`. |
 | `subnetwork` | string | The URL of the subnetwork in which to reserve the address. If an IP address is specified, it must be within the subnetwork's IP range. This field can only be used with INTERNAL type with aGCE_ENDPOINT or DNS_RESOLVER purpose. |
 | `users` | `array<string>` | \[Output Only\] The URLs of the resources that are using this address. |
@@ -881,7 +910,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `labels` | `map<string, string>` | Labels for this resource. These can only be added or modified by thesetLabels method. Each label key/value pair must comply withRFC1035. Label values may be empty. |
 | `name` | string | Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?`. The first character must be a lowercase letter, and all following characters (except for the last character) must be a dash, lowercase letter, or digit. The last character must be a lowercase letter or digit. |
 | `network` | string | The URL of the network in which to reserve the address. This field can only be used with INTERNAL type with theVPC_PEERING purpose. |
-| `networkAttachment` | string | Optional. The URL of the network attachment that this address comes from in the following format: projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}. |
+| `networkAttachment` | string | Optional. The URL of the network attachment that this address comes from in the following format: `projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}`. |
 | `networkTier` | string enum | This signifies the networking tier used for configuring this address and can only take the following values: PREMIUM orSTANDARD. Internal IP addresses are always Premium Tier; global external IP addresses are always Premium Tier; regional external IP addresses can be either Standard or Premium Tier. If this field is not specified, it is assumed to be PREMIUM. Values: `FIXED_STANDARD`, `PREMIUM`, `SELECT`, `STANDARD`, `STANDARD_OVERRIDES_FIXED_STANDARD`. |
 | `prefixLength` | integer (int32) | The prefix length if the resource represents an IP range. |
 | `ptrDomainName` | string | The public DNS PTR record to be configured for this external IP. |
@@ -890,7 +919,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `region` | string | Output only. \[Output Only\] The URL of the region where a regional address resides. For regional addresses, you must specify the region as a path parameter in the HTTP request URL. \*This field is not applicable to global addresses.\* |
 | `selfLink` | string | \[Output Only\] Server-defined URL for the resource. |
 | `selfLinkWithId` | string | Output only. \[Output Only\] Server-defined URL for this resource with the resource id. |
-| `serviceClassId` | string | Optional. Producer Service's Service class ID for the region of this address. Can only be used with network_attachment. It is not possible to use on its own; however, network_attachment can be used without service_class_id. |
+| `serviceClassId` | string | Optional. Producer Service's Service class ID for the region of this address. Can only be used with `network_attachment`. It is not possible to use on its own; however, `network_attachment` can be used without `service_class_id`. |
 | `status` | string enum | Output only. \[Output Only\] The status of the address, which can be one ofRESERVING, RESERVED, or IN_USE. An address that is RESERVING is currently in the process of being reserved. A RESERVED address is currently reserved and available to use. An IN_USE address is currently being used by another resource and is not available. Values: `IN_USE`, `RESERVED`, `RESERVING`. |
 | `subnetwork` | string | The URL of the subnetwork in which to reserve the address. If an IP address is specified, it must be within the subnetwork's IP range. This field can only be used with INTERNAL type with aGCE_ENDPOINT or DNS_RESOLVER purpose. |
 | `users` | `array<string>` | \[Output Only\] The URLs of the resources that are using this address. |
@@ -921,6 +950,34 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `subnetwork` | string | The URL of the subnetwork in which to reserve the address. If an IP address is specified, it must be within the subnetwork's IP range. This field can only be used with INTERNAL type with aGCE_ENDPOINT or DNS_RESOLVER purpose. |
 | `users` | `array<string>` | \[Output Only\] The URLs of the resources that are using this address. |
 
+### `Address` (preview) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `address` | string | The static IP address represented by this resource. |
+| `addressType` | string enum | The type of address to reserve, either INTERNAL orEXTERNAL. If unspecified, defaults to EXTERNAL. Values: `EXTERNAL`, `INTERNAL`, `UNSPECIFIED_TYPE`. |
+| `creationTimestamp` | string | Output only. \[Output Only\] Creation timestamp inRFC3339 text format. |
+| `description` | string | An optional description of this resource. Provide this field when you create the resource. |
+| `id` | string (uint64) | Output only. \[Output Only\] The unique identifier for the resource. This identifier is defined by the server. |
+| `ipCollection` | string | Reference to the source of IP addresses. It supports the following cases: - Case 1: PublicDelegatedPrefix (PDP) for BYOIP external addresses. If an IPv4 PDP is used, the PDP must support enhanced IPv4 allocations. If an IPv6 PDP is used, the PDP must be in EXTERNAL_IPV6_FORWARDING_RULE_CREATION mode. - Case 2: Internal Range for global internal addresses. Use one of the following formats to specify the resource: For a Public Delegated Prefix: - Full resource URL:https://www.googleapis.com/compute/v1/projects/projectId/regions/region/publicDelegatedPrefixes/pdp - Partial URL: - projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name - regions/region/publicDelegatedPrefixes/pdp-name For an Internal Range: - Full URL:https://networkconnectivity.googleapis.com/v1/projects/project/locations/global/internalRanges/internal-range - Partial URL:projects/project/locations/global/internalRanges/internal-range |
+| `ipVersion` | string enum | The IP version that will be used by this address. Valid options areIPV4 or IPV6. Values: `IPV4`, `IPV6`, `UNSPECIFIED_VERSION`. |
+| `ipv6EndpointType` | string enum | The endpoint type of this address, which should be VM or NETLB. This is used for deciding which type of endpoint this address can be used after the external IPv6 address reservation. Values: `NETLB`, `VM`. |
+| `kind` | string | Output only. \[Output Only\] Type of the resource. Always compute#address for addresses. |
+| `labelFingerprint` | string (byte) | A fingerprint for the labels being applied to this Address, which is essentially a hash of the labels set used for optimistic locking. The fingerprint is initially generated by Compute Engine and changes after every request to modify or update labels. You must always provide an up-to-date fingerprint hash in order to update or change labels, otherwise the request will fail with error412 conditionNotMet. To see the latest fingerprint, make a get() request to retrieve an Address. |
+| `labels` | `map<string, string>` | Labels for this resource. These can only be added or modified by thesetLabels method. Each label key/value pair must comply withRFC1035. Label values may be empty. |
+| `name` | string | Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?`. The first character must be a lowercase letter, and all following characters (except for the last character) must be a dash, lowercase letter, or digit. The last character must be a lowercase letter or digit. |
+| `network` | string | The URL of the network in which to reserve the address. This field can only be used with INTERNAL type with theVPC_PEERING purpose. |
+| `networkAttachment` | string | Optional. The URL of the network attachment that this address comes from in the following format: `projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}`. |
+| `networkTier` | string enum | This signifies the networking tier used for configuring this address and can only take the following values: PREMIUM orSTANDARD. Internal IP addresses are always Premium Tier; global external IP addresses are always Premium Tier; regional external IP addresses can be either Standard or Premium Tier. If this field is not specified, it is assumed to be PREMIUM. Values: `FIXED_STANDARD`, `PREMIUM`, `STANDARD`, `STANDARD_OVERRIDES_FIXED_STANDARD`. |
+| `prefixLength` | integer (int32) | The prefix length if the resource represents an IP range. |
+| `purpose` | string enum | The purpose of this resource, which can be one of the following values: - GCE_ENDPOINT for addresses that are used by VM instances, alias IP ranges, load balancers, and similar resources. - DNS_RESOLVER for a DNS resolver address in a subnetwork for a Cloud DNS inbound forwarder IP addresses (regional internal IP address in a subnet of a VPC network) - VPC_PEERING for global internal IP addresses used for private services access allocated ranges. - NAT_AUTO for the regional external IP addresses used by Cloud NAT when allocating addresses using automatic NAT IP address allocation. - IPSEC_INTERCONNECT for addresses created from a private IP range that are reserved for a VLAN attachment in an \*HA VPN over Cloud Interconnect\* configuration. These addresses are regional resources. - `SHARED_LOADBALANCER_VIP` for an internal IP address that is assigned to multiple internal forwarding rules. - `PRIVATE_SERVICE_CONNECT` for a private network address that is used to configure Private Service Connect. Only global internal addresses can use this purpose. - `PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP0` for addresses that can only be assigned to global external Passthrough Network Load Balancer forwarding rules, as an Availability Group 0 address. - `PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP1` for addresses that can only be assigned to global external Passthrough Network Load Balancer forwarding rules, as an Availability Group 1 address. Values: `DNS_RESOLVER`, `GCE_ENDPOINT`, `IPSEC_INTERCONNECT`, `NAT_AUTO`, `PRIVATE_SERVICE_CONNECT`, `SERVERLESS`, `SHARED_LOADBALANCER_VIP`, `VPC_PEERING`. |
+| `region` | string | Output only. \[Output Only\] The URL of the region where a regional address resides. For regional addresses, you must specify the region as a path parameter in the HTTP request URL. \*This field is not applicable to global addresses.\* |
+| `selfLink` | string | \[Output Only\] Server-defined URL for the resource. |
+| `serviceClassId` | string | Optional. Producer Service's Service class ID for the region of this address. Can only be used with `network_attachment`. It is not possible to use on its own; however, `network_attachment` can be used without `service_class_id`. |
+| `status` | string enum | Output only. \[Output Only\] The status of the address, which can be one ofRESERVING, RESERVED, or IN_USE. An address that is RESERVING is currently in the process of being reserved. A RESERVED address is currently reserved and available to use. An IN_USE address is currently being used by another resource and is not available. Values: `IN_USE`, `RESERVED`, `RESERVING`. |
+| `subnetwork` | string | The URL of the subnetwork in which to reserve the address. If an IP address is specified, it must be within the subnetwork's IP range. This field can only be used with INTERNAL type with aGCE_ENDPOINT or DNS_RESOLVER purpose. |
+| `users` | `array<string>` | \[Output Only\] The URLs of the resources that are using this address. |
+
 ### `AddressAggregatedList` fields
 
 | Field | Type | Description |
@@ -943,7 +1000,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `id` | string | \[Output Only\] Unique identifier for the resource; defined by the server. |
-| `items` | `array<Address>` (definitions by version: [`Address` (v1, preview)](#address), [`Address` (beta)](#address-beta), [`Address` (alpha)](#address-alpha)) | A list of Address resources. |
+| `items` | `array<Address>` (definitions by version: [`Address` (v1)](#address), [`Address` (preview)](#address-preview), [`Address` (beta)](#address-beta), [`Address` (alpha)](#address-alpha)) | A list of Address resources. |
 | `kind` | string | Output only. \[Output Only\] Type of resource. Always compute#addressList for lists of addresses. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
@@ -958,7 +1015,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `addresses` | `array<Address>` (definitions by version: [`Address` (v1, preview)](#address), [`Address` (beta)](#address-beta), [`Address` (alpha)](#address-alpha)) | \[Output Only\] A list of addresses contained in this scope. |
+| `addresses` | `array<Address>` (definitions by version: [`Address` (v1)](#address), [`Address` (preview)](#address-preview), [`Address` (beta)](#address-beta), [`Address` (alpha)](#address-alpha)) | \[Output Only\] A list of addresses contained in this scope. |
 | `warning` | object | \[Output Only\] Informational warning which replaces the list of addresses when the list is empty. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1073,6 +1130,18 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `vmFamily` | string enum | The VM family that all instances scheduled against this reservation must belong to. Values: `VM_FAMILY_CLOUD_TPU_DEVICE_CT3`, `VM_FAMILY_CLOUD_TPU_LITE_DEVICE_CT5L`, `VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT5LP`, `VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT6E`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT3P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT4P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT5P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU7X`. |
 | `workloadType` | string enum | The workload type of the instances that will target this reservation. Values: `BATCH`, `SERVING`, `UNSPECIFIED`. |
 
+### `AllocationAggregateReservation` (alpha) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `hostCount` | integer (int32) | Count of reserved hosts of specified VM family. The host has fixed number of accelerators based on the accelerator/vm-family selected. |
+| `inUseHostCount` | integer (int32) | Output only. Number of hosts currently in use. If there is one or more Instances running on the host, it is considered in use. |
+| `inUseInstanceCount` | integer (int32) | Output only. Number of instances currently in use in this reservation. |
+| `inUseResources` | `array<AllocationAggregateReservationReservedResourceInfo>` | Output only. \[Output only\] List of resources currently in use. |
+| `reservedResources` | `array<AllocationAggregateReservationReservedResourceInfo>` | List of reserved resources (CPUs, memory, accelerators). |
+| `vmFamily` | string enum | The VM family that all instances scheduled against this reservation must belong to. Values: `VM_FAMILY_CLOUD_TPU_DEVICE_CT3`, `VM_FAMILY_CLOUD_TPU_LITE_DEVICE_CT5L`, `VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT5LP`, `VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT6E`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT3P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT4P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT5P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU7`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU7X`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU8I_METAL`. |
+| `workloadType` | string enum | The workload type of the instances that will target this reservation. Values: `BATCH`, `SERVING`, `UNSPECIFIED`. |
+
 ### `AllocationAggregateReservation` (beta) fields
 
 | Field | Type | Description |
@@ -1083,6 +1152,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `inUseResources` | `array<AllocationAggregateReservationReservedResourceInfo>` | Output only. \[Output only\] List of resources currently in use. |
 | `reservedResources` | `array<AllocationAggregateReservationReservedResourceInfo>` | List of reserved resources (CPUs, memory, accelerators). |
 | `vmFamily` | string enum | The VM family that all instances scheduled against this reservation must belong to. Values: `VM_FAMILY_CLOUD_TPU_DEVICE_CT3`, `VM_FAMILY_CLOUD_TPU_LITE_DEVICE_CT5L`, `VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT5LP`, `VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT6E`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT3P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT4P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT5P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU7X`. |
+| `workloadType` | string enum | The workload type of the instances that will target this reservation. Values: `BATCH`, `SERVING`, `UNSPECIFIED`. |
+
+### `AllocationAggregateReservation` (preview) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `inUseResources` | `array<AllocationAggregateReservationReservedResourceInfo>` | Output only. \[Output only\] List of resources currently in use. |
+| `reservedResources` | `array<AllocationAggregateReservationReservedResourceInfo>` | List of reserved resources (CPUs, memory, accelerators). |
+| `vmFamily` | string enum | The VM family that all instances scheduled against this reservation must belong to. Values: `VM_FAMILY_CLOUD_TPU_DEVICE_CT3`, `VM_FAMILY_CLOUD_TPU_LITE_DEVICE_CT5L`, `VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT5LP`, `VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT6E`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT3P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT4P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT5P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU7X`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU8T`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU8T_METAL`. |
 | `workloadType` | string enum | The workload type of the instances that will target this reservation. Values: `BATCH`, `SERVING`, `UNSPECIFIED`. |
 
 ### `AllocationAggregateReservationReservedResourceInfo` fields
@@ -1161,12 +1239,19 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `diskSizeGb` | string (int64) | Specifies the size of the disk in base-2 GB. |
 | `interface` | string enum | Specifies the disk interface to use for attaching this disk, which is either SCSI or NVME. The default isSCSI. For performance characteristics of SCSI over NVMe, seeLocal SSD performance. Values: `NVME`, `SCSI`. |
 
+### `AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk` (alpha) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `diskSizeGb` | string (int64) | Specifies the size of the disk in base-2 GB. |
+| `interface` | string enum | Specifies the disk interface to use for attaching this disk, which is either SCSI or NVME. The default isSCSI. For performance characteristics of SCSI over NVMe, seeLocal SSD performance. Values: `NVDIMM`, `NVME`, `SCSI`. |
+
 ### `AllocationSpecificSKUAllocationReservedInstanceProperties` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `guestAccelerators` | `array<AcceleratorConfig>` | Specifies accelerator type and count. |
-| `localSsds` | `array<AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk>` | Specifies amount of local ssd to reserve with each instance. The type of disk is local-ssd. |
+| `localSsds` | `array<AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk>` (definition for this version: [`AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk` (v1, preview, beta)](#allocationspecificskuallocationallocatedinstancepropertiesreserveddisk)) | Specifies amount of local ssd to reserve with each instance. The type of disk is local-ssd. |
 | `locationHint` | string | An opaque location hint used to place the allocation close to other resources. This field is for use by internal tools that use the public API. |
 | `machineType` | string | Specifies type of machine (name only) which has fixed number of vCPUs and fixed amount of memory. This also includes specifying custom machine type following custom-NUMBER_OF_CPUS-AMOUNT_OF_MEMORY pattern. |
 | `minCpuPlatform` | string | Minimum cpu platform the reservation. |
@@ -1176,7 +1261,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `guestAccelerators` | `array<AcceleratorConfig>` | Specifies accelerator type and count. |
-| `localSsds` | `array<AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk>` | Specifies amount of local ssd to reserve with each instance. The type of disk is local-ssd. |
+| `localSsds` | `array<AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk>` (definitions by version: [`AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk` (v1, preview, beta)](#allocationspecificskuallocationallocatedinstancepropertiesreserveddisk), [`AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk` (alpha)](#allocationspecificskuallocationallocatedinstancepropertiesreserveddisk-alpha)) | Specifies amount of local ssd to reserve with each instance. The type of disk is local-ssd. |
 | `locationHint` | string | An opaque location hint used to place the allocation close to other resources. This field is for use by internal tools that use the public API. |
 | `machineType` | string | Specifies type of machine (name only) which has fixed number of vCPUs and fixed amount of memory. This also includes specifying custom machine type following custom-NUMBER_OF_CPUS-AMOUNT_OF_MEMORY pattern. |
 | `maintenanceFreezeDurationHours` | integer (int32) | Specifies the number of hours after reservation creation where instances using the reservation won't be scheduled for maintenance. |
@@ -1197,8 +1282,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `diskPairReplicationState` | DiskPairReplicationState | — |
-| `lastReplicationDetails` | ReplicationDetails | — |
+| `diskPairReplicationState` | DiskPairReplicationState | Output only. |
+| `lastReplicationDetails` | ReplicationDetails | Output only. |
 
 ### `AttachedDisk` fields
 
@@ -1223,6 +1308,30 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `source` | string | Specifies a valid partial or full URL to an existing Persistent Disk resource. When creating a new instance boot disk, one ofinitializeParams.sourceImage orinitializeParams.sourceSnapshot or disks.source is required. If desired, you can also attach existing non-root persistent disks using this property. This field is only applicable for persistent disks. Note that for InstanceTemplate, specify the disk name for zonal disk, and the URL for regional disk. |
 | `type` | string enum | Specifies the type of the disk, either SCRATCH orPERSISTENT. If not specified, the default isPERSISTENT. Values: `PERSISTENT`, `SCRATCH`. |
 
+### `AttachedDisk` (alpha) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `architecture` | string enum | Output only. \[Output Only\] The architecture of the attached disk. Valid values are ARM64 or X86_64. Values: `ARCHITECTURE_UNSPECIFIED`, `ARM64`, `X86_64`. |
+| `autoDelete` | boolean | Specifies whether the disk will be auto-deleted when the instance is deleted (but not when the disk is detached from the instance). |
+| `boot` | boolean | Indicates that this is a boot disk. The virtual machine will use the first partition of the disk for its root filesystem. |
+| `deviceName` | string | Specifies a unique device name of your choice that is reflected into the/dev/disk/by-id/google-\* tree of a Linux operating system running within the instance. This name can be used to reference the device for mounting, resizing, and so on, from within the instance. If not specified, the server chooses a default device name to apply to this disk, in the form persistent-disk-x, where x is a number assigned by Google Compute Engine. This field is only applicable for persistent disks. |
+| `diskEncryptionKey` | CustomerEncryptionKey | Encrypts or decrypts a disk using acustomer-supplied encryption key. If you are creating a new disk, this field encrypts the new disk using an encryption key that you provide. If you are attaching an existing disk that is already encrypted, this field decrypts the disk using the customer-supplied encryption key. If you encrypt a disk using a customer-supplied key, you must provide the same key again when you attempt to use this resource at a later time. For example, you must provide the key when you create a snapshot or an image from the disk or when you attach the disk to a virtual machine instance. If you do not provide an encryption key, then the disk will be encrypted using an automatically generated key and you do not need to provide a key to use the disk later. Note: Instance templates do not storecustomer-supplied encryption keys, so you cannot use your own keys to encrypt disks in amanaged instance group. You cannot create VMs that have disks with customer-supplied keys using the bulk insert method. |
+| `diskSizeGb` | string (int64) | The size of the disk in GB. |
+| `forceAttach` | boolean | \[Input Only\] Whether to force attach the regional disk even if it's currently attached to another instance. If you try to force attach a zonal disk to an instance, you will receive an error. |
+| `guestOsFeatures` | `array<GuestOsFeature>` | A list of features to enable on the guest operating system. Applicable only for bootable images. Read Enabling guest operating system features to see a list of available options. |
+| `index` | integer (int32) | Output only. \[Output Only\] A zero-based index to this disk, where 0 is reserved for the boot disk. If you have many disks attached to an instance, each disk would have a unique index number. |
+| `initializeParams` | AttachedDiskInitializeParams (definition for this version: [`AttachedDiskInitializeParams` (alpha)](#attacheddiskinitializeparams-alpha)) | \[Input Only\] Specifies the parameters for a new disk that will be created alongside the new instance. Use initialization parameters to create boot disks or local SSDs attached to the new instance. This property is mutually exclusive with the source property; you can only define one or the other, but not both. |
+| `interface` | string enum | Specifies the disk interface to use for attaching this disk, which is either SCSI or NVME. For most machine types, the default is SCSI. Local SSDs can use either NVME or SCSI. In certain configurations, persistent disks can use NVMe. For more information, seeAbout persistent disks. Values: `NVDIMM`, `NVME`, `SCSI`. |
+| `kind` | string | Output only. \[Output Only\] Type of the resource. Alwayscompute#attachedDisk for attached disks. |
+| `licenses` | `array<string>` | Output only. \[Output Only\] Any valid publicly visible licenses. |
+| `locked` | boolean | Output only. \[Output Only\] Whether to indicate the attached disk is locked. The locked disk is not allowed to be detached from the instance, or to be used as the source of the snapshot creation, and the image creation. The instance with at least one locked attached disk is not allow to be used as source of machine image creation, instant snapshot creation, and not allowed to be deleted with --keep-disk parameter set to true for locked disks. |
+| `mode` | string enum | The mode in which to attach this disk, either READ_WRITE orREAD_ONLY. If not specified, the default is to attach the disk in READ_WRITE mode. Values: `READ_ONLY`, `READ_WRITE`. |
+| `savedState` | string enum | Output only. For LocalSSD disks on VM Instances in STOPPED or SUSPENDED state, this field is set to PRESERVED if the LocalSSD data has been saved to a persistent location by customer request. (see the discard_local_ssd option on Stop/Suspend). Read-only in the api. Values: `DISK_SAVED_STATE_UNSPECIFIED`, `PRESERVED`. |
+| `shieldedInstanceInitialState` | InitialStateConfig | Output only. \[Output Only\] shielded vm initial state stored on disk |
+| `source` | string | Specifies a valid partial or full URL to an existing Persistent Disk resource. When creating a new instance boot disk, one ofinitializeParams.sourceImage orinitializeParams.sourceSnapshot or disks.source is required. If desired, you can also attach existing non-root persistent disks using this property. This field is only applicable for persistent disks. Note that for InstanceTemplate, specify the disk name for zonal disk, and the URL for regional disk. |
+| `type` | string enum | Specifies the type of the disk, either SCRATCH orPERSISTENT. If not specified, the default isPERSISTENT. Values: `PERSISTENT`, `SCRATCH`. |
+
 ### `AttachedDisk` (beta) fields
 
 | Field | Type | Description |
@@ -1236,7 +1345,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `forceAttach` | boolean | \[Input Only\] Whether to force attach the regional disk even if it's currently attached to another instance. If you try to force attach a zonal disk to an instance, you will receive an error. |
 | `guestOsFeatures` | `array<GuestOsFeature>` | A list of features to enable on the guest operating system. Applicable only for bootable images. Read Enabling guest operating system features to see a list of available options. |
 | `index` | integer (int32) | Output only. \[Output Only\] A zero-based index to this disk, where 0 is reserved for the boot disk. If you have many disks attached to an instance, each disk would have a unique index number. |
-| `initializeParams` | AttachedDiskInitializeParams (definitions by version: [`AttachedDiskInitializeParams` (beta)](#attacheddiskinitializeparams-beta), [`AttachedDiskInitializeParams` (alpha)](#attacheddiskinitializeparams-alpha)) | \[Input Only\] Specifies the parameters for a new disk that will be created alongside the new instance. Use initialization parameters to create boot disks or local SSDs attached to the new instance. This property is mutually exclusive with the source property; you can only define one or the other, but not both. |
+| `initializeParams` | AttachedDiskInitializeParams (definition for this version: [`AttachedDiskInitializeParams` (beta)](#attacheddiskinitializeparams-beta)) | \[Input Only\] Specifies the parameters for a new disk that will be created alongside the new instance. Use initialization parameters to create boot disks or local SSDs attached to the new instance. This property is mutually exclusive with the source property; you can only define one or the other, but not both. |
 | `interface` | string enum | Specifies the disk interface to use for attaching this disk, which is either SCSI or NVME. For most machine types, the default is SCSI. Local SSDs can use either NVME or SCSI. In certain configurations, persistent disks can use NVMe. For more information, seeAbout persistent disks. Values: `NVME`, `SCSI`. |
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Alwayscompute#attachedDisk for attached disks. |
 | `licenses` | `array<string>` | Output only. \[Output Only\] Any valid publicly visible licenses. |
@@ -1410,7 +1519,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. \[Output Only\] Type of resource. Alwayscompute#autoscalerAggregatedList for aggregated lists of autoscalers. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1458,7 +1567,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `coolDownPeriodSec` | integer (int32) | The number of seconds that your application takes to initialize on a VM instance. This is referred to as the initialization period. Specifying an accurate initialization period improves autoscaler decisions. For example, when scaling out, the autoscaler ignores data from VMs that are still initializing because those VMs might not yet represent normal usage of your application. The default initialization period is 60 seconds. Initialization periods might vary because of numerous factors. We recommend that you test how long your application takes to initialize. To do this, create a VM and time your application's startup process. |
-| `cpuUtilization` | AutoscalingPolicyCpuUtilization (definitions by version: [`AutoscalingPolicyCpuUtilization` (v1, beta)](#autoscalingpolicycpuutilization), [`AutoscalingPolicyCpuUtilization` (preview)](#autoscalingpolicycpuutilization-preview)) | Defines the CPU utilization policy that allows the autoscaler to scale based on the average CPU utilization of a managed instance group. |
+| `cpuUtilization` | AutoscalingPolicyCpuUtilization (definitions by version: [`AutoscalingPolicyCpuUtilization` (v1)](#autoscalingpolicycpuutilization), [`AutoscalingPolicyCpuUtilization` (preview)](#autoscalingpolicycpuutilization-preview)) | Defines the CPU utilization policy that allows the autoscaler to scale based on the average CPU utilization of a managed instance group. |
 | `customMetricUtilizations` | `array<AutoscalingPolicyCustomMetricUtilization>` | Configuration parameters of autoscaling based on a custom metric. |
 | `loadBalancingUtilization` | AutoscalingPolicyLoadBalancingUtilization | Configuration parameters of autoscaling based on load balancer. |
 | `maxNumReplicas` | integer (int32) | The maximum number of instances that the autoscaler can scale out to. This is required when creating or updating an autoscaler. The maximum number of replicas must not be lower than minimal number of replicas. |
@@ -1473,7 +1582,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `coolDownPeriodSec` | integer (int32) | The number of seconds that your application takes to initialize on a VM instance. This is referred to as the initialization period. Specifying an accurate initialization period improves autoscaler decisions. For example, when scaling out, the autoscaler ignores data from VMs that are still initializing because those VMs might not yet represent normal usage of your application. The default initialization period is 60 seconds. Initialization periods might vary because of numerous factors. We recommend that you test how long your application takes to initialize. To do this, create a VM and time your application's startup process. |
-| `cpuUtilization` | AutoscalingPolicyCpuUtilization (definitions by version: [`AutoscalingPolicyCpuUtilization` (v1, beta)](#autoscalingpolicycpuutilization), [`AutoscalingPolicyCpuUtilization` (alpha)](#autoscalingpolicycpuutilization-alpha)) | Defines the CPU utilization policy that allows the autoscaler to scale based on the average CPU utilization of a managed instance group. |
+| `cpuUtilization` | AutoscalingPolicyCpuUtilization (definitions by version: [`AutoscalingPolicyCpuUtilization` (beta)](#autoscalingpolicycpuutilization-beta), [`AutoscalingPolicyCpuUtilization` (alpha)](#autoscalingpolicycpuutilization-alpha)) | Defines the CPU utilization policy that allows the autoscaler to scale based on the average CPU utilization of a managed instance group. |
 | `customMetricUtilizations` | `array<AutoscalingPolicyCustomMetricUtilization>` | Configuration parameters of autoscaling based on a custom metric. |
 | `loadBalancingUtilization` | AutoscalingPolicyLoadBalancingUtilization | Configuration parameters of autoscaling based on load balancer. |
 | `maxNumReplicas` | integer (int32) | The maximum number of instances that the autoscaler can scale out to. This is required when creating or updating an autoscaler. The maximum number of replicas must not be lower than minimal number of replicas. |
@@ -1501,6 +1610,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `utilizationMax` | number (double) | The upper bound of the utilization range. Must be a float value in the range ('utilization_min', 1\]. A value of 0.0 is equivalent to leaving the field unset. |
 | `utilizationMin` | number (double) | The lower bound of the utilization range. Must be a float value in the range (0, 'utilization_max'\]. A value of 0.0 is equivalent to leaving the field unset. |
 | `utilizationRange` | UtilizationRange | Defines a target range for CPU utilization. The values of `min_utilization` and `max_utilization` must be in the range (0.0, 1.0\]. If the average CPU is between `min_utilization` and `max_utilization`, the autoscaler maintains the current size unless another configured metric requires scaling out. If the average CPU is above `max_utilization`, the autoscaler scales out until the average utilization reaches the `utilization_range.utilization_target`. If the average CPU is below `min_utilization`, the autoscaler considers scaling in until the average utilization reaches the `utilization_range.utilization_target`. Scaling in can occur only if all other configured scaling metrics also suggest scaling in. At most one of CpuUtilization.utilization_target or CpuUtilization.utilization_range can be set. |
+| `utilizationTarget` | number (double) | The target CPU utilization that the autoscaler maintains. Must be a float value in the range (0, 1\]. If not specified, the default is0.6. If the CPU level is below the target utilization, the autoscaler scales in the number of instances until it reaches the minimum number of instances you specified or until the average CPU of your instances reaches the target utilization. If the average CPU is above the target utilization, the autoscaler scales out until it reaches the maximum number of instances you specified or until the average utilization reaches the target utilization. |
+
+### `AutoscalingPolicyCpuUtilization` (beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `predictiveMethod` | string enum | Indicates whether predictive autoscaling based on CPU metric is enabled. Valid values are: \* NONE (default). No predictive method is used. The autoscaler scales the group to meet current demand based on real-time metrics. \* OPTIMIZE_AVAILABILITY. Predictive autoscaling improves availability by monitoring daily and weekly load patterns and scaling out ahead of anticipated demand. Values: `NONE`, `OPTIMIZE_AVAILABILITY`, `PREDICTIVE_METHOD_UNSPECIFIED`. |
 | `utilizationTarget` | number (double) | The target CPU utilization that the autoscaler maintains. Must be a float value in the range (0, 1\]. If not specified, the default is0.6. If the CPU level is below the target utilization, the autoscaler scales in the number of instances until it reaches the minimum number of instances you specified or until the average CPU of your instances reaches the target utilization. If the average CPU is above the target utilization, the autoscaler scales out until it reaches the maximum number of instances you specified or until the average utilization reaches the target utilization. |
 
 ### `AutoscalingPolicyCpuUtilization` (preview) fields
@@ -1740,7 +1856,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `id` | string | \[Output Only\] Unique identifier for the resource; defined by the server. |
-| `items` | `array<BackendBucket>` (definitions by version: [`BackendBucket` (v1, preview, beta)](#backendbucket), [`BackendBucket` (alpha)](#backendbucket-alpha)) | A list of BackendBucket resources. |
+| `items` | `array<BackendBucket>` (definitions by version: [`BackendBucket` (v1, preview, beta)](./compute-1.md#backendbucket), [`BackendBucket` (alpha)](./compute-1.md#backendbucket-alpha)) | A list of BackendBucket resources. |
 | `kind` | string | Output only. \[Output Only\] Type of resource. Alwayscompute#usableBackendBucketList for lists of usable backend buckets. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
@@ -1767,7 +1883,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `backendBuckets` | `array<BackendBucket>` (definitions by version: [`BackendBucket` (v1, preview, beta)](#backendbucket), [`BackendBucket` (alpha)](#backendbucket-alpha)) | A list of BackendBuckets contained in this scope. |
+| `backendBuckets` | `array<BackendBucket>` (definitions by version: [`BackendBucket` (v1, preview, beta)](./compute-1.md#backendbucket), [`BackendBucket` (alpha)](./compute-1.md#backendbucket-alpha)) | A list of BackendBuckets contained in this scope. |
 | `warning` | object | Informational warning which replaces the list of backend services when the list is empty. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1785,7 +1901,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261026) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Adapted from the Discovery document: the `AuditConfig` description embeds an "Example Policy with multiple AuditConfigs" in one line with the proto field names (`audit_configs`, `audit_log_configs`, `log_type`, `exempted_members`); this page shows it as a JSON block of a `Policy` with the REST JSON (camelCase) field names; the values are unchanged.
