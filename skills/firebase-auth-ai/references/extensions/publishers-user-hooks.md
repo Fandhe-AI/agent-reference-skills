@@ -149,6 +149,7 @@ export const yourFunctionName = functions.firestore.document("collection/{doc_id
 - Adapted: the official page mixes `import` with `require()` and `exports.`, which fails in one ES module, and its handler omits the imports. `firebase-admin` 14.7.0 has no `admin.storage()`; use `getStorage()` from `firebase-admin/storage`. In your project, set `"type": "module"` in `package.json`.
 - In a real project, the event handler belongs to the user's own functions, not to the extension; call `initializeApp()` there too.
 - `publish()` returns a promise, which the official example does not wait for. Also `await` `publishComplete()` in your function, so that the function does not end before the event is sent.
+- Like the official example, the request sends no credentials. In `firebase-functions` 7.4.1 a callable function accepts a request without an ID token, but its `auth` context is unset, so the example works only with an endpoint that allows unauthenticated calls.
 - The official example uses `node-fetch`. `firebase-admin` 14.7.0 requires Node.js 22 or later, which has a built-in `fetch`.
 - More on handlers: [custom event triggers](https://firebase.google.com/docs/functions/custom-events#handle-events). Examples: [Resize Images](https://github.com/firebase/extensions/tree/next/storage-resize-images) publishes to Eventarc after resizing; [Algolia Search](https://github.com/algolia/firestore-algolia-search/) calls a user transform function before writing to Algolia.
 

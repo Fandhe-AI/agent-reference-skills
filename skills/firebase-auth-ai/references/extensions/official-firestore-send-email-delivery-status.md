@@ -56,6 +56,7 @@ await getFirestore().collection('mail').add({
 - Source: https://firebase.google.com/docs/extensions/official/firestore-send-email (retrieved 2026-12-23; the snippet above)
 - Adapted: the official snippet calls `admin.firestore()`, which `firebase-admin` 14.7.0 does not export, and does not wait for `add()`. The snippet here uses `getFirestore()` and awaits the write.
 - In `SUCCESS` or `ERROR`, further changes to the document do not send another email. To resend with updates, set `state` to `PENDING` or `RETRY`.
+- `RETRY` is a value that you set to request another attempt; the official list of states has only the four values in the table.
 - Retries are not automatic. For recoverable failures or after fixing the document, set `delivery.state` to `RETRY`; delivery is attempted again and `attempts` increments.
 
 ## Related
