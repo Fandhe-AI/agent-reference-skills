@@ -173,7 +173,12 @@ Message types referenced by the methods listed under `references/rest/container/
 ### `BlueGreenInfo`
 
 - Information relevant to blue-green upgrade.
-- Version: v1 (same fields in v1beta1)
+- Version: v1
+
+### `BlueGreenInfo` (v1beta1)
+
+- Information relevant to blue-green upgrade.
+- Version: v1beta1
 
 ### `BlueGreenSettings`
 
@@ -919,6 +924,16 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `greenInstanceGroupUrls` | `array<string>` | The resource URLs of the \[managed instance groups\] (/compute/docs/instance-groups/creating-groups-of-managed-instances) associated with green pool. |
 | `greenPoolVersion` | string | Version of green pool. |
 | `phase` | string enum | Current blue-green upgrade phase. Values: `PHASE_UNSPECIFIED`, `UPDATE_STARTED`, `CREATING_GREEN_POOL`, `CORDONING_BLUE_POOL`, `DRAINING_BLUE_POOL`, `NODE_POOL_SOAKING`, `DELETING_BLUE_POOL`, `ROLLBACK_STARTED`. |
+
+### `BlueGreenInfo` (v1beta1) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `blueInstanceGroupUrls` | `array<string>` | The resource URLs of the \[managed instance groups\] (/compute/docs/instance-groups/creating-groups-of-managed-instances) associated with blue pool. |
+| `bluePoolDeletionStartTime` | string | Time to start deleting blue pool to complete blue-green upgrade, in RFC3339 (https://www.ietf.org/rfc/rfc3339.txt) text format. |
+| `greenInstanceGroupUrls` | `array<string>` | The resource URLs of the \[managed instance groups\] (/compute/docs/instance-groups/creating-groups-of-managed-instances) associated with green pool. |
+| `greenPoolVersion` | string | Version of green pool. |
+| `phase` | string enum | Current blue-green upgrade phase. Values: `PHASE_UNSPECIFIED`, `UPDATE_STARTED`, `CREATING_GREEN_POOL`, `CORDONING_BLUE_POOL`, `WAITING_TO_DRAIN_BLUE_POOL`, `DRAINING_BLUE_POOL`, `NODE_POOL_SOAKING`, `DELETING_BLUE_POOL`, `ROLLBACK_STARTED`. |
 
 ### `BlueGreenSettings` fields
 
