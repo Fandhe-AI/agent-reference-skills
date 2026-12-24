@@ -263,7 +263,7 @@ const { success } = await tokenLimit.limit("user_123", { rate: promptTokens });
 - **Hono**: `getConnInfo` also returns the connecting address. Behind a proxy, read the header your platform sets, and only trust it when a proxy you control sets it (same spoofing risk)
 - `Retry-After` is derived from `reset`; with a sliding window treat it as an estimate
 - In a Worker, `ctx.waitUntil(pending)` lets background work such as analytics finish after the response
-- Adapted examples: the official Hono and Cloudflare Worker examples read the JSON body with no size limit. The Hono example uses the Body Limit Middleware (https://hono.dev/docs/middleware/builtin/body-limit, fetched 2026-12-24) and the Worker example checks `Content-Length`. In the Express example, `express.json()` already limits the body to 100 KB by default (https://expressjs.com/en/api.html#express.json, fetched 2026-12-24)
+- Adapted examples: the official Hono and Cloudflare Worker examples read the JSON body with no size limit. The Hono example uses the Body Limit Middleware (https://hono.dev/docs/middleware/builtin/body-limit, fetched 2026-12-24) and the Worker example checks `Content-Length`. In the Express example, `express.json()` already limits the body to 100 KB by default (https://expressjs.com/en/5x/api/express/, fetched 2026-12-24)
 - Give each limiter its own `prefix` so counters don't mix
 - Express / Hono need the Vite `server.proxy` for `/api` in development (see the Redis Vite quickstart page)
 - Source: https://upstash.com/docs/redis/sdks/ratelimit-ts/vite (fetched 2026-12-24 from upstash/docs `1edb649b`)
