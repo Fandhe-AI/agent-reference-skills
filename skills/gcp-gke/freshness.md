@@ -4,12 +4,13 @@ SKILL.md から分けた節。
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-16（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1
+- 取得日: 2026-11-16（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin）、2026-12-24（ガイドの一部。取得し直した出典と範囲は各ページの Source 行か Notes に記載）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページを最後に生成・更新した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM reference / Discovery）。他の 20 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（EXAMPLES を足したページもある）。gcloud 593.0.0 でのパース検査のため、help の例の一部は訂正・補完してある（各ページの Notes を参照）
 - 非推奨・サポート終了（日付は references の記載どおり）:
-  - Policy Controller — 2026-11-12 に非推奨、サポート終了は 2027-12-31。GKE 1.39 以降は非対応（`config-sync-policy/policy-controller-deprecation.md`）
+  - Policy Controller — 2026-11-12 に非推奨、サポート終了は 2027-12-31。2027-01-31 以降は、まだ有効にしていない fleet host project で新規に有効化できない（有効化済みのプロジェクトは、GKE 1.38 以前のメンバークラスターで引き続き使える）。GKE 1.39 以降は非対応（`config-sync-policy/policy-controller-deprecation.md`）
   - GKE on AWS / GKE on Azure — サポート終了は 2027-03-17（`gke-multicloud/aws-deprecation-announcement.md` / `azure-deprecation-announcement.md`）。GKE attached clusters は非推奨ではない
   - Identity Service for GKE（Google Cloud 上の GKE クラスター）— 2026-07-01 に非推奨、1.37 以降は非対応（`fleet-management/identity-service-deprecation.md`）。Connect gateway と Google Distributed Cloud の GKE Identity Service は非推奨ではない
   - `gcloud container hub` は `gcloud container fleet` の旧称

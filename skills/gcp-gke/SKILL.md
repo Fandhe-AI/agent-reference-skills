@@ -67,7 +67,7 @@ skills/gcp-gke/
     gke-storage/                  # PV / PVC / StorageClass・Persistent Disk CSI・Hyperdisk・Local SSD・Filestore・Cloud Storage FUSE CSI driver・snapshot
       README.md
       <page>.md                   # 例: storage-overview.md / gce-pd-csi-driver.md / cloud-storage-fuse-csi-driver.md
-    gke-security-identity/        # IAM とロール・Kubernetes RBAC・Google Groups for RBAC・Workload Identity Federation for GKE
+    gke-security-identity/        # IAM とロール・Kubernetes RBAC・Google Groups for RBAC・Workload Identity Federation for GKE・Agent Identity
       README.md
       <page>.md                   # 例: access-control.md / iam.md / role-based-access-control.md / workload-identity.md
     gke-security-hardening/       # セキュリティ概要・ハードニング・GKE Sandbox・Binary Authorization 設定・Container Threat Detection 概要・設定スキャン
@@ -148,7 +148,7 @@ skills/gcp-gke/
 | Service（ClusterIP / NodePort / LoadBalancer）・Ingress・コンテナネイティブロードバランシング・サービスディスカバリー | gke-networking-services | [references/gke-networking-services/README.md](references/gke-networking-services/README.md) |
 | GKE Gateway API（GatewayClass・Gateway・HTTPRoute）の概念・TLS 終端 / パススルー・GCPGatewayPolicy / HealthCheckPolicy / GCPBackendPolicy・トラフィック分散・session affinity | gke-gateway | [references/gke-gateway/README.md](references/gke-gateway/README.md) |
 | PersistentVolume・StorageClass・Persistent Disk CSI・Hyperdisk・Local SSD・Filestore・Cloud Storage FUSE CSI driver・volume snapshot・attach limit | gke-storage | [references/gke-storage/README.md](references/gke-storage/README.md) |
-| GKE の IAM ロール・Kubernetes RBAC・Google Groups for RBAC・Workload Identity Federation for GKE（Pod から Google Cloud API へ認証） | gke-security-identity | [references/gke-security-identity/README.md](references/gke-security-identity/README.md) |
+| GKE の IAM ロール・Kubernetes RBAC・Google Groups for RBAC・Workload Identity Federation for GKE（Pod から Google Cloud API へ認証）・Agent Identity for GKE（エージェントの SPIFFE ID） | gke-security-identity | [references/gke-security-identity/README.md](references/gke-security-identity/README.md) |
 | GKE のセキュリティ概要・クラスターのハードニング・GKE Sandbox・Binary Authorization の GKE 設定・Container Threat Detection 概要・セキュリティ姿勢スキャン | gke-security-hardening | [references/gke-security-hardening/README.md](references/gke-security-hardening/README.md) |
 | Autopilot の Pod リソース要求・workload separation（taint / toleration）・stateless アプリのデプロイ | gke-workloads-accelerators | [references/gke-workloads-accelerators/README.md](references/gke-workloads-accelerators/README.md) |
 | GPU（共有・time-sharing・MIG）・TPU・flex-start provisioning（Dynamic Workload Scheduler） | gke-workloads-accelerators | [references/gke-workloads-accelerators/README.md](references/gke-workloads-accelerators/README.md) |
@@ -195,7 +195,7 @@ skills/gcp-gke/
 - OSS ワークロードのデプロイチュートリアル（Ray・Slurm・推論サーバーなど）・Terraform / Config Connector（`gcp-iac`）
 - Security Command Center の Container Threat Detection の how-to — 概要のみ `gke-security-hardening` に収録
 - リリースノート・セキュリティ速報・料金・SLA
-- バージョン別・レガシーのドキュメント（`service-mesh/v1.x`・`service-mesh/legacy`・版付きの `anthos/`・アーカイブ）— Cloud Service Mesh は supported-platforms の 1.29〜1.31 が対象
+- バージョン別・レガシーのドキュメント（`service-mesh/v1.x`・`service-mesh/legacy`・版付きの `anthos/`・アーカイブ）— Cloud Service Mesh は supported-platforms の 1.29〜1.32 が対象
 - GKE Multi-Cloud（`gkemulticloud`）の REST のメソッド表・メッセージスキーマ — `rest/gkemulticloud/` は無い。収録は `references/gcloud/container/`（`container aws` / `container azure` / `container attached`）と `references/iam/gkemulticloud.md`
 
 ## 鮮度・ライセンス・既知の制約
