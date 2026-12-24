@@ -9,8 +9,8 @@
 | Cloud Infrastructure Entitlement Management (CIEM) | 1 role | [ciem.md](./ciem.md) |
 | Cloud Controls Partner API | 10 roles, permission index: 14 rows | [cloudcontrolspartner.md](./cloudcontrolspartner.md) |
 | Cloud Notifications | permission index: 1 row | [cloudnotifications.md](./cloudnotifications.md) |
-| Cloud Security Compliance part 1 | 3 roles, permission index: 41 rows | [cloudsecuritycompliance-1.md](./cloudsecuritycompliance-1.md) |
-| Cloud Security Compliance part 2 | permission index: 10 rows | [cloudsecuritycompliance-2.md](./cloudsecuritycompliance-2.md) |
+| Cloud Security Compliance part 1 | 3 roles, permission index: 42 rows | [cloudsecuritycompliance-1.md](./cloudsecuritycompliance-1.md) |
+| Cloud Security Compliance part 2 | permission index: 9 rows | [cloudsecuritycompliance-2.md](./cloudsecuritycompliance-2.md) |
 | Web Security Scanner | 5 roles, permission index: 13 rows | [cloudsecurityscanner.md](./cloudsecurityscanner.md) |
 | Compliance Scanning | 1 role | [compliancescanning.md](./compliancescanning.md) |
 | Data Security Posture Management | 3 roles, permission index: 11 rows | [dspm.md](./dspm.md) |
@@ -22,8 +22,8 @@
 | Secured Landing Zone | 8 roles, permission index: 8 rows | [securedlandingzone.md](./securedlandingzone.md) |
 | Security Command Center part 1 | 29 roles | [securitycenter-1.md](./securitycenter-1.md) |
 | Security Command Center part 2 | 13 roles | [securitycenter-2.md](./securitycenter-2.md) |
-| Security Command Center part 3 | 3 roles, permission index: 1 row | [securitycenter-3.md](./securitycenter-3.md) |
-| Security Command Center part 4 | permission index: 97 rows | [securitycenter-4.md](./securitycenter-4.md) |
+| Security Command Center part 3 | 3 roles, permission index: 4 rows | [securitycenter-3.md](./securitycenter-3.md) |
+| Security Command Center part 4 | permission index: 94 rows | [securitycenter-4.md](./securitycenter-4.md) |
 | Security Center Management API | 13 roles, permission index: 37 rows | [securitycentermanagement.md](./securitycentermanagement.md) |
 | Security Posture API | 7 roles, permission index: 21 rows | [securityposture.md](./securityposture.md) |
 | Service Security Insights | 1 role, permission index: 8 rows | [servicesecurityinsights.md](./servicesecurityinsights.md) |

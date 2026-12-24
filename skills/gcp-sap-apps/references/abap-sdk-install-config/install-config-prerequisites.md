@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # ABAP SDK for Google Cloud: overview, prerequisites and network connection
 
-What the SDK provides and what must be in place before installing it, for the on-premises or any cloud edition (v1.15, SAP hosts on Compute Engine, on premises, on another cloud or elsewhere) and the SAP BTP edition (v1.1, SAP BTP, ABAP environment). Intended for SAP administrators, Google Cloud administrators and SAP and Google Cloud security professionals.
+What the SDK provides and what must be in place before installing it, for the on-premises or any cloud edition (v1.16, SAP hosts on Compute Engine, on premises, on another cloud or elsewhere) and the SAP BTP edition (v1.1, SAP BTP, ABAP environment). Intended for SAP administrators, Google Cloud administrators and SAP and Google Cloud security professionals.
 
 ## Signature / Usage
 
@@ -72,7 +72,8 @@ SAP workloads on Google Cloud use the underlying VPC network. Elsewhere, a secur
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (v1.15) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/install-config (SAP BTP edition v1.1), retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
+- Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/install-config (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0).
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/services/enable (gcloud 593.0.0 help); the source enables APIs in the console. Replace the placeholder service names with the APIs you plan to use. The source also shows console click-paths (omitted).
 - SAP Note 2798102 requires an SAP login to read; only the source's sentence is repeated here.
 - Cloud Interconnect and Cloud VPN belong to `gcp-networking`; billing and Service Usage to `gcp-foundation`.

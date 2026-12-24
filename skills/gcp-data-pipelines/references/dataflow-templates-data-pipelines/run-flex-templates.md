@@ -100,7 +100,7 @@ curl -X POST -d "@FILE_PATH" -H "Content-Type: application/json" -H "Authorizati
   - Python: `runner`, `project`, `job_name`, `template_location`, `region`
   - Go: `runner`, `project`, `job_name`, `template_location`, `region`
 - Required roles and abilities:
-  - Dataflow service account: `dataflow.serviceAgent` (assigned automatically when you first use Dataflow).
+  - Dataflow service account: `dataflow.serviceAgent` (assigned automatically when you first use Dataflow). If the staging, temporary or template bucket is in a different project than the job, also grant the service agent `service-PROJECT_NUMBER@dataflow-service-producer-prod.iam.gserviceaccount.com` Storage Object User (`roles/storage.objectUser`) on the staging and temporary buckets and Storage Object Viewer (`roles/storage.objectViewer`) on the template bucket.
   - Compute Engine service account (used by default for launcher VMs and worker VMs): Storage Object Admin (`roles/storage.objectAdmin`), Viewer (`roles/viewer`), Dataflow Worker (`roles/dataflow.worker`), read and write access to the staging bucket (for example Storage Object Admin), and read access to the Flex Template image (for example Storage Object Viewer, `roles/storage.objectViewer`).
 - During staging Dataflow writes files to the staging location and reads them to create the job graph; during execution it writes files to the temporary location.
 - For parameters containing commas, or parameters of `List` or `Map` type, use `gcloud topic escaping` syntax to change delimiters, define parameters in a YAML file with the `flags-file` flag, or supply multiple `--additional-pipeline-options` / `--additional-experiments` flags (for example resource hints).
@@ -109,8 +109,14 @@ curl -X POST -d "@FILE_PATH" -H "Content-Type: application/json" -H "Authorizati
 - Updating a job: the job name must match the running job exactly; use the Dataflow monitoring interface to verify a new job with the same name was created with status **Updated**. To update a classic template use `projects.locations.templates.launch`; for the gcloud CLI see "Update an existing pipeline". Corrected from the official docs: the source body omitted a comma after `"update": true` and had trailing commas after `"parameters"` and after the `launchParameter` object, which is invalid JSON.
 - Corrected from the official docs: the source's first REST example body placed `jobName`, `parameters` and `environment` at the top level; the Discovery document for `dataflow.v1b3` defines them inside `launchParameter` of `LaunchFlexTemplateRequest`.
 - Corrected from the official docs: the source ended the `gcloud dataflow flex-template run` example with `--additional-user-labels LABELS \` (trailing backslash).
-- Source: https://docs.cloud.google.com/dataflow/docs/guides/templates/run-flex-templates (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dataflow/docs/guides/templates/run-flex-templates (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the source's body sends `"additionalPipelineOptions": { "common_pipeline_option": "value" }`. In the `dataflow` v1b3 Discovery document, `FlexTemplateRuntimeEnvironment.additionalPipelineOptions` is `"type": "array"` with string items ("Optional. Additional pipeline option flags for the job."), and the gcloud 593.0.0 help for `gcloud dataflow flex-template run --additional-pipeline-options` gives the form `option1=value1,option2=value2`; the body sends `["common_pipeline_option=value"]`.
+
+### Launcher VM placement
+
+- Since December 15, 2026, Dataflow selects zones and machine types flexibly for the Flex Template launcher VM. If you don't set the zone, the launcher VM can be placed in any available zone in the region; if you don't set `launcherMachineType` (`launcher_machine_type`), Dataflow falls back across compatible 2nd and 4th generation machine types, including for jobs with the `enable_confidential_compute` experiment. A value that you set is used as is.
+- The pipeline options reference still says the default is typically `e2-standard-2` (retrieved 2026-12-24).
+- Source: https://docs.cloud.google.com/dataflow/docs/release-notes (retrieved 2026-12-24; December 15, 2026 entry)
 
 ## Related
 

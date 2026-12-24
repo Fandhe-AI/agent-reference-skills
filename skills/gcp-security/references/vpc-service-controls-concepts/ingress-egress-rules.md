@@ -102,7 +102,7 @@ Enable the perimeter in dry-run mode with no ingress or egress policies, collect
 |-------|----------|-------------|
 | `ingressFrom` | Required | Starts the `from` block of allowed sources and identities outside the perimeter. |
 | `identityType` | This or `identities` | `ANY_IDENTITY` (all identities, including unauthenticated requests), `ANY_USER_ACCOUNT` (all human users), `ANY_SERVICE_ACCOUNT` (all service accounts). The last two do not allow unauthenticated requests. Does not restrict by organization: `ANY_SERVICE_ACCOUNT` allows a service account from any organization. |
-| `identities` | This or `identityType` | List of service accounts, user accounts, Google groups, third-party identities, Workload Identity Federation for GKE principals (Preview), and agent identities. |
+| `identities` | This or `identityType` | List of service accounts, user accounts, Google groups, third-party identities, Workload Identity Federation for GKE principals (Preview), agent identities, and service agent principal sets. |
 | `sources` | Required | List of network origins: an access level, a Google Cloud resource (project, folder, organization, VPC network), or a Private Service Connect endpoint. `accessLevel: "*"` allows any network origin. A project, folder, or organization allows any resource under that hierarchy; a VPC network allows that network. |
 | `sources[].resource` | This or `accessLevel` | `projects/PROJECT_NUMBER`, `folders/FOLDER_NUMBER`, `organizations/ORGANIZATION_NUMBER`, or `//compute.googleapis.com/projects/PROJECT_ID/global/networks/NETWORK_NAME`. |
 | `sources[].accessLevel` | This or `resource` | Access level the access is granted to; `"*"` allows any network origin. |
@@ -122,8 +122,8 @@ Enable the perimeter in dry-run mode with no ingress or egress policies, collect
 | Field | Required | Description |
 |-------|----------|-------------|
 | `egressTo` | Required | Starts the `to` block of allowed operations on resources in projects outside the perimeter. `operations`, `serviceName`, `methodSelectors`, `method`, `permission`, `roles` work as in ingress rules. |
-| `resources` | Optional list | Projects, folders, or organizations outside the perimeter (`projects/PROJECT_NUMBER`, `folders/FOLDER_NUMBER`, `organizations/ORGANIZATION_NUMBER`); `"*"` allows egress to any Google Cloud resource. |
-| `externalResources` | Optional list | External resources used with BigQuery Omni or Lakehouse federated catalog endpoints. Only Amazon S3 `s3://BUCKET_NAME`, Azure Blob Storage (BigQuery Omni) `azure://STORAGE_ACCOUNT.blob.core.windows.net/CONTAINER_NAME`, and Azure Data Lake Storage Gen2 (Lakehouse federated catalog endpoints) `abfss://CONTAINER_NAME@STORAGE_ACCOUNT.dfs.core.windows.net`. The `azure://` and `abfss://` URIs are not interchangeable. |
+| `resources` | This or `externalResources` | List of projects, folders, or organizations outside the perimeter (`projects/PROJECT_NUMBER`, `folders/FOLDER_NUMBER`, `organizations/ORGANIZATION_NUMBER`); `"*"` allows egress to any Google Cloud resource. |
+| `externalResources` | This or `resources` | List of external resources used with BigQuery Omni or Lakehouse federated catalog endpoints. Only Amazon S3 `s3://BUCKET_NAME`, Azure Blob Storage (BigQuery Omni) `azure://STORAGE_ACCOUNT.blob.core.windows.net/CONTAINER_NAME`, and Azure Data Lake Storage Gen2 (Lakehouse federated catalog endpoints) `abfss://CONTAINER_NAME@STORAGE_ACCOUNT.dfs.core.windows.net`. The `azure://` and `abfss://` URIs are not interchangeable. |
 | `egressFrom` | Required | Starts the `from` block of sources and identities inside the perimeter. `identityType` and `identities` work as in ingress rules. |
 | `sources[].resource` | This or `accessLevel` | Projects, folders, or organizations from inside the perimeter allowed to access data outside. `"*"` is not allowed here. |
 | `sources[].accessLevel` | This or `resource` | Access levels, from the same access policy as the perimeter, that permit inside resources to reach outside resources. `"*"` allows any network origin. |
@@ -133,7 +133,11 @@ Enable the perimeter in dry-run mode with no ingress or egress policies, collect
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/vpc-service-controls/docs/ingress-egress-rules (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Service agent principal sets are GA. In an ingress rule that uses one, set the source to all sources (`accessLevel: "*"`); see [supported-identities.md](./supported-identities.md).
+- Identity group limitations: in an egress rule that uses identity groups, `egressTo.resources` cannot be `"*"`; service account principal sets (`type/ServiceAccount`) are not supported; a workload identity cannot be used to allow Apache Airflow web interface operations in Managed Airflow.
+- Source: https://docs.cloud.google.com/vpc-service-controls/docs/ingress-egress-rules (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/vpc-service-controls/docs/release-notes (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0); service agent principal sets GA, December 18, 2026
+- Source: https://docs.cloud.google.com/vpc-service-controls/docs/configure-identity-groups (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - A functional ingress rule needs `sources` (an `accessLevel`, a `resource`, a `pscEndpoint`, or `accessLevel: "*"`), `identityType` or `identities`, `resources`, and `serviceName`.
 - Evaluation: `sources` and `identityType` are evaluated as AND; `accessLevel`, `resource`, and `pscEndpoint` inside `sources` are evaluated as OR. When one of them is a specific value instead of `"*"`, both `sources` and `identityType` are evaluated. In egress rules the three source attributes are also OR.
 - Permissive values: `ANY_IDENTITY`, `accessLevel: "*"`, `serviceName: "*"`, `method: "*"`, and `resources: "*"` allow broad access. They are valid as written in the source; use them only where that breadth is intended, and prefer specific identities, services, and methods validated through dry-run mode.

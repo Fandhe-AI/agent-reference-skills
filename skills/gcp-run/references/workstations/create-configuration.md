@@ -42,6 +42,7 @@ gcloud services enable containerfilesystem.googleapis.com
 - Disabling public IP addresses without Private Google Access or Cloud NAT leaves workstation VMs without a route to Google services and image repositories.
 - With **Retain**, deleting the workstation keeps the disk (admins delete it manually); recreating the workstation attaches a new empty disk. To read the data, create a Compute Engine instance, add the disk and mount it.
 - Custom image service account: it must have permission to pull the image (or the image must be publicly accessible). Org policy prerequisites (`constraints/compute.trustedimageProjects`, `restrictPrivateServiceConnectProducer`, `disablePrivateServiceConnectCreationForConsumers`, `under:organizations/433637338589`) are the same as in [create-cluster.md](./create-cluster.md).
+- To start workstations temporarily with more resources, or to fail over when the default machine type has no capacity, add a boost configuration; see [boost-workstation.md](./boost-workstation.md).
 - For GPUs on N1 machine types, choose two zones where the GPU type is available (https://docs.cloud.google.com/workstations/docs/available-gpus).
 - The source shows only Console steps; the API fields are on https://docs.cloud.google.com/workstations/docs/customize-development-environment.
 - Source: https://docs.cloud.google.com/workstations/docs/create-configuration (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
@@ -49,6 +50,7 @@ gcloud services enable containerfilesystem.googleapis.com
 ## Related
 
 - [create-cluster.md](./create-cluster.md)
+- [boost-workstation.md](./boost-workstation.md)
 - [preconfigured-base-images.md](./preconfigured-base-images.md)
 - [customize-container-images.md](./customize-container-images.md)
 - [access-control.md](./access-control.md)

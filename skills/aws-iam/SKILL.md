@@ -96,7 +96,7 @@ skills/aws-iam/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）（版は各ページの `- Source:` 行）
-- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）。節は `list_<service>.html`（`list_iam-identity-center.html`・`list_sso-oidc.html` 等、サービス別）を使い、account-access-runtime・sso（ポータル API）は対応する節が無い。ポリシー例は IAM User Guide または IAM Identity Center User Guide の該当ページ（取得 2026-12-01、MIT-0。`coda`・`coda-access` は AWS の CodA のユーザーガイド、取得 2026-12-23）
+- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）。節は `list_<service>.html`（`list_iam-identity-center.html`・`list_sso-oidc.html` 等、サービス別）を使い、account-access-runtime・sso（ポータル API）は対応する節が無い。ポリシー例は、断りの無いものは IAM User Guide または IAM Identity Center User Guide の該当ページ（取得 2026-12-01、MIT-0。`coda`・`coda-access` は AWS の CodA のユーザーガイド、取得 2026-12-23。`identity-sync` は IAM Identity Center User Guide の service-linked role のポリシー、`rolesanywhere` は IAM Roles Anywhere User Guide の VPC エンドポイントポリシー、`signin` は AWS Sign-In User Guide、`user-subscriptions` は Amazon Q Business User Guide、いずれも取得 2026-12-24。`sso-oauth` はリソースベースのポリシー）。`greenlight`・`identitystore-auth` は公式の例が見つからず、`## Notes` に理由を記載
 - 手書きガイド: IAM User Guide (`https://docs.aws.amazon.com/IAM/latest/UserGuide/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-24、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: IAM Identity Center User Guide (`https://docs.aws.amazon.com/singlesignon/latest/userguide/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-24、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: IAM Identity Center SCIM Implementation Developer Guide (`https://docs.aws.amazon.com/singlesignon/latest/developerguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
@@ -113,6 +113,6 @@ skills/aws-iam/
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記、callout の GitHub alert 化、画像・リンク一覧の省略、関連ページへの統合、短縮、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
+改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記、callout の GitHub alert 化、画像・リンク一覧の省略、関連ページへの統合、短縮、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。`references/iam-actions/` のポリシー例は、プレースホルダーを囲む `{{` `}}` を除去、または行番号を除去（対象のページには Adapted 行を記載）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。

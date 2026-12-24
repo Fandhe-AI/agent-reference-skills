@@ -29,9 +29,9 @@ gcloud beta device-run devices list
 
 | Service | Description |
 |---|---|
-| Device Run API (AutomationJob Service) | Automated batch testing (such as instrumentation and JUnit tests). Uses a three-tiered hierarchy of Sessions, Jobs, and Executions to orchestrate device allocation, test runs, and result reporting. |
+| Device Run API (AutomationJob Service) | Automated batch testing (such as Android Instrumentation and iOS XCTests). Uses a three-tiered hierarchy of Sessions, Jobs, and Executions to orchestrate device allocation, test runs, and result reporting. |
 | Device Streaming API | Interactive connections to control physical and virtual device screens in real time and communicate over Android Debug Bridge (ADB). |
-| Agentic Workflows (Device Action Service) | An open source Developer Device Platform Agent Skill on GitHub lets AI coding agents (such as Antigravity, ChatGPT, and Claude Code) manage remote device sessions, run tests, capture screenshots, and execute shell commands. |
+| Agentic Workflows | An open source Developer Device Platform Agent Skill on GitHub lets AI coding agents (such as Antigravity, ChatGPT, and Claude Code) manage remote device sessions, run tests, capture screenshots, and execute shell commands. |
 
 ### Orchestration benefits
 
@@ -42,11 +42,11 @@ gcloud beta device-run devices list
 
 ## Notes
 
-- Status: Preview. At Preview the platform is restricted to a subset of core services and available to Android application developers; iOS support is described as "coming soon" on this page, while the Device Run pages document iOS XCTest (with `gcloud alpha`).
+- Status: Preview. At Preview the platform is restricted to a subset of core services and available to Android and iOS application developers; Device Run supports Android (physical and virtual devices) and iOS (physical Apple devices), and interactive remote streaming is for Android devices.
 - Billing: DDP is tied to Google Cloud billing and requires a paid Google Cloud account; costs are paid by the users. Pricing is not copied.
 - Migration: the overview links a Firebase Test Lab migration guide, a command and flag translation page, and a migration skill for AI agents (pages outside this category).
 - Snippet taken from https://docs.cloud.google.com/developer-device-platform/quickstart (the overview page itself has no code).
-- Source: https://docs.cloud.google.com/developer-device-platform/overview (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/developer-device-platform/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

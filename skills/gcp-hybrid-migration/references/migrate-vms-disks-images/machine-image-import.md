@@ -78,6 +78,7 @@ https://www.googleapis.com/compute/beta/projects/windows-sql-cloud/global/licens
 |---|---|---|
 | `roles/storage.objectViewer` | Default Migrate to Virtual Machines service account in the host project (`service-HOST_PROJECT_NUMBER@gcp-sa-vmmigration.iam.gserviceaccount.com`), on the bucket | Access the source image. |
 | `roles/vmmigration.admin` | User account that imports the image, in the host project | Run the import. |
+| `roles/iam.serviceAccountUser` | Both the calling principal and the Migrate to Virtual Machines service agent, on the target service account | Only if you attach a service account to the machine image. |
 | `roles/vmmigration.serviceAgent` | The same default service account, on the target project | Create the image in the target project. |
 | `roles/vmmigration.serviceAgent` and `roles/compute.serviceAgent` | When you add a CMEK, as listed in the source | Encrypt the data during and after the import (the source's description column pairs them with the Compute Engine service account and the Migrate to Virtual Machines service agent). |
 
@@ -104,7 +105,7 @@ gcloud kms keys add-iam-policy-binding KEY \
 | `labels` | Labels. |
 | `tags` | Tags to attach. |
 | `additionalLicenses` | Up to 10 additional licenses (URL format above). |
-| `service_account` | Service account on the target project; by default none. Your user on the host project needs permissions to attach it. |
+| `service_account` | Service account on the target project; by default none. To attach one, both the calling principal and the Migrate to Virtual Machines service agent need `roles/iam.serviceAccountUser` on it. |
 | `shielded_instance_config` | Optional Shielded VM. |
 | `singleRegionStorage` | `true`: `storageLocations` is a region; `false`: closest multi-region. |
 | `skipOsAdaptation` | Set it (an empty `SkipOsAdaptation` object) to skip OS adaptation. |
@@ -125,7 +126,7 @@ gcloud kms keys add-iam-policy-binding KEY \
 - Source inconsistency: the multiple-NIC rule above says "Attaching multiple network interfaces to the same VPC network is not supported", while the VM migration page (https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/migrating-vms) says "Attaching multiple network interfaces to the same VPC network is supported only if the additional network interfaces are attached to the same VPC network as the `nic0` interface." Both are kept as written.
 - gcloud command: the source writes `gcloud compute migration machine-image-imports create` and links the `gcloud migration vms machine-image-imports` reference. `gcp-compute` holds the machine-generated `gcloud compute migration` pages, Compute Engine machine images and `gcloud compute images import` (not part of Migrate to Virtual Machines); `gcp-networking` holds VPC networks.
 - Adapted from the official docs: the source's command has no `--project`, so the import resource would be created in the gcloud default project. The command passes `--project=HOST_PROJECT_ID`, as the gcloud 593.0.0 help example for `gcloud migration vms machine-image-imports create` passes `--project=my-project` with `--target-project=projects/my-project/locations/global/targetProjects/my-target-project`.
-- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/machine-image-import (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/machine-image-import (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

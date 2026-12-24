@@ -8,6 +8,25 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `codedeploy-commands-secure:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `codedeploy-commands-secure` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/codedeploy/latest/userguide/vpc-endpoints.html (lines 82-95 of its Markdown twin https://docs.aws.amazon.com/codedeploy/latest/userguide/vpc-endpoints.md, retrieved 2026-12-01, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+  "Statement": [
+    {
+      "Action": [
+        "codedeploy-commands-secure:GetDeploymentSpecification",
+        "codedeploy-commands-secure:PollHostCommand",
+        "codedeploy-commands-secure:PutHostCommandAcknowledgement",
+        "codedeploy-commands-secure:PutHostCommandComplete"
+      ],
+      "Effect": "Allow",
+      "Resource": "*"
+    }
+  ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -21,8 +40,8 @@ Use `codedeploy-commands-secure:<Action>` in the `Action` element of an IAM poli
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_codedeploy-commands-secure.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `codedeploy-commands-secure:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_codedeploy-commands-secure.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/codedeploy/latest/userguide/vpc-endpoints.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/codedeploy/latest/userguide/vpc-endpoints.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

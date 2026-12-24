@@ -2523,6 +2523,16 @@ def _readonly_get_pf(cmd, full, syn, helptext, kinds, gsyn=''):
     return c
 
 
+def _has_get_iam(page, full):
+    """`full`（set-iam-policy）と同じグループに get-iam-policy があるか（ページの見出しか help のキャッシュで確かめる）。"""
+    import os as _os
+    gfull = full.replace(' set-iam-policy', ' get-iam-policy')
+    if re.search(r'^### ' + re.escape(gfull) + r'$', page, re.M) or _prevhelp(gfull):
+        return True
+    h = _os.environ.get('HELP', '')
+    return bool(h) and _os.path.isfile(_os.path.join(h, *gfull.split()[1:]))
+
+
 def _page_get_syn(page, full):
     """ページにある、`full`（set-iam-policy）と同じグループの get-iam-policy のブロックの SYNOPSIS（無ければ ''）。"""
     gfull = full.replace(' set-iam-policy', ' get-iam-policy')
@@ -2654,11 +2664,19 @@ _IMAGE_PROJ = re.compile(r'--image-project[= ]["\']?([a-z][a-z0-9-]{4,28}[a-z0-9
 _PROJ_CTX = ['']  # 処理中の例（1 行に結合したもの）。行ごとの置換でも例全体で他プロジェクトを判定するため、_adapt_examples() が設定する
 
 
+# Google が公開イメージ・ライセンスを提供するプロジェクト。どのリソースの指定でも、利用者のプロジェクトに置き換えると指す先が無くなる
+# （2026-12-24: images create の `projects/windows-cloud/global/licenses/...` と describe-from-family の `--project=debian-cloud`）
+_PUBLIC_PROJECTS = frozenset((
+    'almalinux-cloud', 'centos-cloud', 'cos-cloud', 'debian-cloud', 'fedora-cloud', 'fedora-coreos-cloud', 'opensuse-cloud', 'oracle-linux-cloud',
+    'rhel-cloud', 'rhel-sap-cloud', 'rocky-linux-cloud', 'suse-cloud', 'suse-sap-cloud', 'ubuntu-os-cloud', 'ubuntu-os-pro-cloud',
+    'windows-cloud', 'windows-sql-cloud', 'deeplearning-platform-release', 'ml-images', 'cloud-hpc-image-public', 'google-containers'))
+
+
 def _other_projects(cmd):
     """例の中で、他のプロジェクトのリソースだけを指すプロジェクト ID の集合（_proj_sub() が置き換えない）。"""
     other = set(_OTHER_PATH.findall(cmd)) | set(_IMAGE_PROJ.findall(cmd))
     rest = _OTHER_PATH.sub('', cmd)
-    return other - (set(_PROJ_VAL.findall(rest)) | set(_PROJ_PATH.findall(rest)))
+    return (other - (set(_PROJ_VAL.findall(rest)) | set(_PROJ_PATH.findall(rest)))) | {x for x in _PUBLIC_PROJECTS if re.search(r'(?<![\w-])' + re.escape(x) + r'(?![\w-])', cmd)}
 
 
 def _proj_vals(cmd):
@@ -3619,11 +3637,13 @@ def _desc_fq(nb):
             continue
         def fix(mm):
             tok = mm.group(2)
-            new = re.sub(r'\bprojects/(?!PROJECT_ID\b|PROJECT_NUMBER\b|\{)[a-z][a-z0-9-]*/', 'projects/PROJECT_ID/', tok)
+            new = re.sub(r'\bprojects/(?!PROJECT_ID\b|PROJECT_NUMBER\b|\{)([a-z][a-z0-9-]*)/',
+                         lambda _m: _m.group(0) if _m.group(1) in _PUBLIC_PROJECTS else 'projects/PROJECT_ID/', tok)
             ids = _fq_ids(new)
             new = apply_id_replacements(new, '', [('fq',) + x for x in ids])
             if new != tok:
-                done.append((mm.group(1), ['PROJECT_ID'] + [x[2] for x in ids]))
+                proj = ['PROJECT_ID'] if new.count('projects/PROJECT_ID/') > tok.count('projects/PROJECT_ID/') else []  # 公開プロジェクトは置換していないので記録しない
+                done.append((mm.group(1), proj + [x[2] for x in ids]))
             return mm.group(1) + '=' + new
         secs[n] = re.sub(r'(?m)(?<!^     )(?<![\w-])(--[a-z][a-z0-9-]*)=(\S*projects/\S*)', fix, sec)
     return ''.join(secs), done
@@ -4658,6 +4678,8 @@ def iam_note(path, check=False):
             nb = re.sub(r'(?m)^EXAMPLES\n\s*(?=^[A-Z][A-Z /-]+\n|\Z)', '', nb).rstrip('\n')
             block = (head + 'Adapted (not in the official docs): in this help text, ' + '; '.join(parts)
                      + '; the rest of the help text is verbatim (see Notes).\n\n' + '```text\n' + nb + '\n```\n')
+            if _REMOVED_SET and not _has_get_iam(s, m.group(1)):
+                _REMOVED_SET.clear()  # get-iam-policy の無いグループには読み取りの例を置かない
             if _REMOVED_SET and not RUN_AFTER.match(s, m.end()) and not NARROW:
                 # 例が消えたページにもコード例を残す（読み取りだけで、ポリシーは変えない）
                 _pl = len(_REMOVED_SET) > 1
@@ -6334,6 +6356,15 @@ def _shape_value(helptext, flag, ph):
 _NONID_POS = ('QUERY',)
 
 
+# 更新フラグ無しで実行すると止まることを SDK のソースで確かめたコマンド（文の続き）
+MINEX_NO_PROPERTY = {
+    'gcloud compute backend-buckets update': '; without one, the command stops with "At least one property must be modified." (read in the source of Google Cloud CLI 596.0.1, `lib/surface/compute/backend_buckets/update.py`; not run).',
+    'gcloud compute backend-services update': '; without one, the command stops with "At least one property must be modified." (read in the source of Google Cloud CLI 596.0.1, `lib/surface/compute/backend_services/update.py`; not run).',
+    'gcloud compute http-health-checks update': '; without one, the command stops with "At least one property must be modified." (read in the source of Google Cloud CLI 596.0.1, `lib/surface/compute/http_health_checks/update.py`; not run).',
+    'gcloud compute https-health-checks update': '; without one, the command stops with "At least one property must be modified." (read in the source of Google Cloud CLI 596.0.1, `lib/surface/compute/https_health_checks/update.py`; not run).',
+}
+
+
 def minimal_example(full, syn, helptext):
     """SYNOPSIS の必須の位置引数・必須フラグだけで最小の例を作る。(コマンド, 選んだ選択肢, 少なくとも一方のグループから選んだもの) か None。"""
     t = ' '.join((syn or '').split())
@@ -6401,7 +6432,6 @@ def minimal_example(full, syn, helptext):
             upd, _uc = _update_pick(t, helptext)
             if not upd:
                 return 'nofield'
-            out.append(upd)
     # SYNOPSIS が必須として持つ `--project=PROJECT` は PROJECT_ID にし、一律の `--project=PROJECT_ID` を重ねない（#2197 のレビュー: entries search に二重）
     out = ['--project=PROJECT_ID' if re.fullmatch(r'--project=\[?PROJECT\]?', x) else x for x in out]
     # AGENTS.md の gcp-* 例外 (4): SYNOPSIS が必須とする引数・フラグだけを渡す。SYNOPSIS が必須としない `--project` は足さない
@@ -6502,7 +6532,7 @@ def minex(path, check=False):
         if _mv:
             what += '; ' + _mv[2]
         if upd:
-            what += f'; it also passes `{upd}`, the first update flag in the SYNOPSIS that takes a single value, as the field to change'
+            what += '; the SYNOPSIS marks every update flag as optional, so add the flag for the field you want to change before running it, since the command needs at least one'
             upds.append((m.group(1), upd))
         if path.rsplit('/', 1)[-1] in PAGE_CAUTION:
             what += ('; syntax reference only: `ml.googleapis.com` is no longer available on Google Cloud after January 31, 2025 (Caution above and '
@@ -6531,8 +6561,8 @@ def minex(path, check=False):
                    '`gcloud/ai/` pages of this skill)'
                    + ''.join(f'; for `{x}`, `{AIP_CURRENT[x][0]}`' for x in sorted(added) if x in AIP_CURRENT and _aip_current(path, x) != '`gcloud ai` (the `gcloud/ai/` pages of this skill)')
                    + '.' if path.rsplit('/', 1)[-1] in PAGE_CAUTION else '')
-                + ''.join(f' The minimal example of `{c}` also passes `{u}`, the first update flag in the SYNOPSIS that takes a single value, as the '
-                          'field to change; use the update flags on this page for other fields.' for c, u in upds)
+                + ''.join(f' The minimal example of `{c}` has no update flag, because the SYNOPSIS marks every update flag as optional: add the flag for '
+                          'the field to change (see the update flags on this page) before running it' + MINEX_NO_PROPERTY.get(c, '.') for c, u in upds)
                 + '\n')
     for c, why in skipped:
         note += (f'- No example (not in the official docs): the help of `{c}` has no EXAMPLES in any release track on this page, and '

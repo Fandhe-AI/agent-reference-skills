@@ -45,6 +45,19 @@ Text response from a webhook, from the fulfillment webhook guide:
 - Snippet taken from https://docs.cloud.google.com/dialogflow/es/docs/fulfillment-webhook
 - This page covers Dialogflow ES. Dialogflow CX is covered by the CX categories of this skill.
 
+### Built-in integration webhooks (inbound)
+
+These are requests that an integrated messaging platform or widget sends to Dialogflow ES. They are separate from the fulfillment webhook that Dialogflow calls on your service.
+
+- LINE: Dialogflow ES validates the `X-Line-Signature` header on every incoming webhook request with the LINE **Channel secret** (base64-encoded HMAC-SHA256 of the raw POST body) and rejects a missing, duplicate or invalid header with HTTP `400 Bad Request`. Keep the console's Channel secret in sync (update it and restart the integration after rotating). A proxy or gateway must forward the header unmodified and the exact raw body bytes. Don't send unsigned requests to the LINE webhook URL.
+- Workplace from Facebook (release notes, December 3, 2026): verifies the `X-Hub-Signature-256` (or deprecated `X-Hub-Signature`) HMAC header on incoming POST requests and rejects missing, duplicate or invalid signatures with HTTP `403 Forbidden`.
+- WeChat (release notes, December 7, 2026): verifies a SHA-1 signature from the `signature`, `timestamp` and `nonce` query parameters on incoming POST requests; missing parameters, timestamps outside a 5-minute window or invalid signatures fail with HTTP `400 Bad Request`. A proxy must forward these parameters unmodified.
+- Dialogflow ES Dialogflow Messenger (release notes, December 14, 2026; the Dialogflow CX Messenger has its own, different field list): the webhook strips caller-supplied session fields and non-public request and response fields, and accepts only the widget's `DetectIntentRequest` fields (`queryInput.text` with `text` and `languageCode`; `queryInput.event` with `name`, `parameters` and `languageCode`; `queryParams.timeZone`, `queryParams.geoLocation`, `queryParams.payload`). Other fields such as `queryParams.contexts` are dropped, and requests without text or event input are rejected with HTTP `400 Bad Request`.
+- Deprecated: "The legacy **Test In Slack** integration (`@dialogflow-bot`) is deprecated and no longer processes webhook messages or starts new test-bot sessions." Customer-owned Slack apps configured through the Slack Developer Console are unaffected (release notes, December 14, 2026).
+- Source: https://docs.cloud.google.com/dialogflow/es/docs/integrations/line (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dialogflow/es/docs/integrations/slack (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dialogflow/docs/release-notes (release notes, December 3, 7 and 14, 2026; retrieved 2026-12-24)
+
 ## Related
 
 - [fulfillment-webhook.md](./fulfillment-webhook.md)

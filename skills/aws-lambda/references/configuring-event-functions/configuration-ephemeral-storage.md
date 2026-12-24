@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-sto
 
 ## Signature / Usage
 
-Lambda provides ephemeral storage for functions in the `/tmp` directory. This storage is temporary and unique to each execution environment. You can control the amount of ephemeral storage allocated to your function using the **Ephemeral storage** setting. You can configure ephemeral storage between 512 MB and 10,240 MB, in 1-MB increments. All data stored in `/tmp` is encrypted at rest with a key managed by AWS.
+Lambda provides ephemeral storage for functions in the `/tmp` directory. This storage is temporary and unique to each execution environment. You can control the amount of ephemeral storage allocated to your function using the **Ephemeral storage** setting. You can configure ephemeral storage between 512 MB and 10,240 MB, in 1-MB increments. All data stored in `/tmp` is encrypted at rest with a key owned by AWS.
 
 This page describes common use cases and how to update the ephemeral storage for a Lambda function.
 
@@ -77,7 +77,7 @@ Resources:
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Distance: the template example uses the `Transform: AWS::Serverless-2016-10-31` header of AWS CloudFormation templates; CloudFormation itself is covered by the aws-cloudformation skill, and infrastructure as code on Google Cloud by gcp-iac.
 

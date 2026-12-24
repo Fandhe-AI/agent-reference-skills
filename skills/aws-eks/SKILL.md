@@ -83,13 +83,13 @@ skills/aws-eks/
 - IAM アクション（`references/iam-actions/`）と operation の IAM アクション行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_eks.html`・`list_eks-auth.html`・`list_eks-mcp.html`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `eks-auth/2023-11-26/service-2.json` と `eks/2017-11-01/service-2.json` から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の `eks-auth`・`eks` ページに載るコマンドのみ
-- ポリシー例: Amazon EKS User Guide の `https://docs.aws.amazon.com/eks/latest/userguide/security-iam-id-based-policy-examples.html`、twin の取得 2026-12-01（コードは MIT-0）
+- ポリシー例: Amazon EKS User Guide の `https://docs.aws.amazon.com/eks/latest/userguide/security-iam-id-based-policy-examples.html`（`eks.md`。twin の取得 2026-12-01）、同ガイドの `pod-id-agent-setup.html`（`eks-auth.md`）と `eks-mcp-getting-started.html`（`eks-mcp.md`。`aws iam create-policy` コマンドの一部）（いずれも取得 2026-12-24）（コードは MIT-0）
 - 手書きガイドは未収録
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/` と、operation ページ `references/api/eks-auth/operations-1.md`・`references/api/eks/operations-1.md`・`operations-2.md` の「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する（`docs.aws.amazon.com` の内容を追加収録する際も同様）
-- AWS ドキュメントのコードは MIT-0（`references/iam-actions/eks.md` のポリシー例を EKS User Guide から転記）
+- AWS ドキュメントのコードは MIT-0（`references/iam-actions/` の 3 ページのポリシー例を EKS User Guide から転記）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 

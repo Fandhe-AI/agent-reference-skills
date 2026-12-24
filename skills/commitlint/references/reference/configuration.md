@@ -35,6 +35,8 @@ commitlint resolves configuration files with cosmiconfig. Supported formats:
 }
 ```
 
+The same `commitlint` field can also be placed in `package.yaml`.
+
 ### Specified via CLI option
 
 ```bash
@@ -369,9 +371,10 @@ Shareable configs follow these rules:
 - Can be published as npm packages
 - `commitlint-config-` prefix (e.g. `commitlint-config-lerna`)
 - Scoped packages: `@scope/commitlint-config-name`
-- The prefix may be omitted when referenced in `extends` (e.g. `"lerna"` resolves to `commitlint-config-lerna`)
+- The prefix may be omitted for unscoped packages referenced in `extends` (e.g. `"lerna"` resolves to `commitlint-config-lerna`)
+- A scoped package is referenced by its full name; only a bare scope is expanded (`"@scope"` resolves to `@scope/commitlint-config`)
 
 ## Notes
 
 - As of v21.3.0, `@commitlint/load` resolves `parserPreset` by name only when it is a string; an object `parserPreset` without `parserOpts` is passed through unchanged (`load-parser-opts.ts`), and `presetConfig` is not read anywhere in `@commitlint/load` or `@commitlint/resolve-extends`. The `ParserPreset` type declares `presetConfig?: unknown` (so TypeScript configs type-check, see upstream issue #4748), but it has no effect on parsing. The `presetConfig` / semantic-release examples above are reproduced from the official docs as published. To change how commitlint parses, use `parserOpts` (inline or via a preset module).
-- Source: https://commitlint.js.org/reference/configuration (docs of v21.3.0, retrieved 2026-12-10). `presetConfig` re-checked at tag v21.3.0: still not read in `@commitlint/load` / `@commitlint/resolve-extends`.
+- Source: https://commitlint.js.org/reference/configuration (docs of v21.3.0, retrieved 2026-12-24). `presetConfig` re-checked at tag v21.3.0: still not read in `@commitlint/load` / `@commitlint/resolve-extends`.

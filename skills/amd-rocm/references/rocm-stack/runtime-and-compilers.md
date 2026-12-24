@@ -4,12 +4,10 @@ The programming interfaces and compilation tools that let application code targe
 
 ## Signature / Usage
 
-```bash
-# Port an existing CUDA source file to HIP
-hipify-perl mykernel.cu > mykernel.hip.cpp
+Convert a simple CUDA file to HIP:
 
-# Compile a HIP source file
-hipcc mykernel.hip.cpp -o mykernel
+```shell
+hipify-perl square.cu -o square.cu.hip
 ```
 
 ## Options / Props
@@ -26,9 +24,10 @@ hipcc mykernel.hip.cpp -o mykernel
 
 - ROCm Core SDK 10.2.0 (HIP 7.17.0, HIPIFY 10.2.0; LLVM 24.0.0, ROCr Runtime 1.21.0, SPIRV-LLVM-Translator 24.0.0 unchanged). 10.1.0 shipped HIP 7.16.0 / HIPIFY 10.1.0
 - 10.2.0: HIPIFY adds cuSparseLt 0.4.0 support and Cooperative Groups `reduce` / `scan` translation. The compiler moves LLVM runtime libraries to `lib/llvm/lib/x86_64-unknown-linux-gnu` (`-DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=On`); compatibility symbolic links are installed for older 10.x layouts and will be removed in the next major ROCm version
-- Source: https://rocm.docs.amd.com/en/latest/about/release-notes.html (ROCm Core SDK 10.2.0 release notes, retrieved 2026-12-10)
+- Source: https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html, https://rocm.docs.amd.com/en/docs-10.2.0/components/runtimes-and-compilers.html, https://rocm.docs.amd.com/en/docs-10.2.0/about/transition-guide-TheRock.html and https://github.com/ROCm/HIPIFY/blob/therock-10.2/docs/how-to/hipify-perl.rst
+- ROCr Runtime supports Linux only
 - Package mapping: `amdrocm-llvm` (amdclang++, hipcc, flang) and `amdrocm-runtime` (HIP, ROCR, runtime compilation / comgr); `amdrocm-hipify` (HIPIFY)
-- ROCr Runtime virtual memory management APIs (`hsa_amd_vmem_handle_create`, `hsa_amd_vmem_map`, `hsa_amd_vmem_set_access`) now support CPU memory pools in addition to GPU agents, including inter-process sharing of host-pool and device-pool handles
+- Since 10.1.0, ROCr Runtime virtual memory management APIs (`hsa_amd_vmem_handle_create`, `hsa_amd_vmem_map`, `hsa_amd_vmem_set_access`) support CPU memory pools in addition to GPU agents, including inter-process sharing of host-pool and device-pool handles. Source: https://rocm.docs.amd.com/en/docs-10.1.0/about/release-notes.html
 - WSL2 support (Technical preview): TheRock artifacts now ship `librocdxg`; the ROCr runtime auto-detects WSL2 via `/dev/dxg`, and `HSA_ENABLE_DXG_DETECTION=0` disables auto-detection (default 1). Targets Ubuntu `.deb` packages and Python wheels; in 10.1.0 profiling, debugging, and KFD-dependent tooling are not supported. 10.2.0 ROCprofiler-SDK adds a technical preview of profiling on WSL2 for RDNA 3.5 gfx1150 only (rocprofv3 counter collection and `--att`); debugging (`rocgdb`, ROCr Debug Agent) and KFD-dependent tooling remain unsupported (see `profiling-debugging-tools.md`)
 - HIP is the layer application/library code is written against; ROCr Runtime and LLVM sit underneath it and are not typically called directly by application authors
 - HIPIFY is the standard entry point for porting existing CUDA codebases; the CUDA-side language it translates from belongs to the `nvidia-cuda` skill, not this one

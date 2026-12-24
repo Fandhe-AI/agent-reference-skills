@@ -112,9 +112,9 @@ If the runtime or an extension does not respond to the `Shutdown` event within t
 **Event payload**: The `Shutdown` event contains the reason for the shutdown and the time remaining in milliseconds.
 
  The `shutdownReason` includes the following values:
-- SPINDOWN – Normal shutdown
-- TIMEOUT – Duration limit timed out
-- FAILURE – Error condition, such as an `out-of-memory` event
+- `spindown` – Normal shutdown
+- `timeout` – Duration limit timed out
+- `failure` – Error condition, such as an `out-of-memory` event
 
 ```
 {
@@ -360,7 +360,7 @@ The following example shows a Lambda function error message in which the functio
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Corrected from the official docs: the source says "samples/extensions-api.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/extensions-api.zip (HTTP 200 on 2026-12-07).
 - Adapted (not in the official docs): the source request body `'events': [ 'INVOKE', 'SHUTDOWN']` uses single quotes, which is not valid JSON; double quotes are used here.
 

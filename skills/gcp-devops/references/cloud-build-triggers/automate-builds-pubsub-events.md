@@ -25,7 +25,7 @@ Use the `gcr` topic (or create it as described in "Configuring Pub/Sub notificat
 
 Filters: `_IMAGE_TAG` != `""` and `_ACTION` == `INSERT`.
 
-Adapted (not in the official docs): the source's `\ # or --inline-config=...` and `# or --branch=...` comments break the line continuation; `--substitutions=\` followed by separately quoted fragments splits into stray arguments, so the values are joined into one single-quoted argument; the source's `_IMAGE_TAG_` (trailing underscore) does not match the filter's `_IMAGE_TAG`; and `--service-account` is added because the source omits it (a trigger without one uses the default Cloud Build service account).
+Adapted (not in the official docs): the source's `\ # or --inline-config=...` comment breaks the line continuation and is removed; `--branch=BRANCH_NAME` is used instead of the source's `--tag=TAG_NAME  # or --branch=BRANCH_NAME`; `--substitutions=\` followed by separately quoted fragments splits into stray arguments, so the values are joined into one single-quoted argument; the source's `_IMAGE_TAG_` (trailing underscore) does not match the filter's `_IMAGE_TAG`; and `--service-account` is added because the source omits it (it can be omitted only in projects that use the legacy Cloud Build service account; see Notes).
 
 ```bash
 gcloud builds triggers create pubsub \
@@ -52,7 +52,7 @@ Use the `gcs` topic (or create it as described in "Configuring Pub/Sub notificat
 
 Console filters: `_EVENT_TYPE` == `OBJECT_FINALIZE`, `_OBJECT_ID` matches `^<object-id>$`, `_BUCKET_ID` matches `^<bucket-id>$`.
 
-Adapted (not in the official docs): same continuation, substitution quoting and `--service-account` fixes as above; the `<object-id>` and `<bucket-id>` placeholders become `OBJECT_ID_REGEX` and `BUCKET_ID_REGEX`.
+Adapted (not in the official docs): same continuation, `--branch`, substitution quoting and `--service-account` changes as above; the `<object-id>` and `<bucket-id>` placeholders become `OBJECT_ID_REGEX` and `BUCKET_ID_REGEX`.
 
 ```bash
 gcloud builds triggers create pubsub \
@@ -109,10 +109,10 @@ gcloud builds triggers create pubsub \
 - The prose says the Artifact Registry example responds to a tag matching `prod`, but the filter shown only checks that `_IMAGE_TAG` is not empty and `_ACTION` is `INSERT`; add a `_IMAGE_TAG == "prod"` condition for that behaviour.
 - Pull request comment control: any user with read access to the repository can submit a pull request, which may run a build that includes the pull request's source changes with the trigger's service account. Use manual approvals to gate pull request builds on public repositories, and see the Build triggers and Cloud Build service account page for build-time privileges.
 - Corrected from the official docs: `--substitutions=\ '_IMAGE_TAG_="$(body.message.data.tag)",' \ '_ACTION="$(body.message.data.action)"'` became one single-quoted `--substitutions` value without the stray `_` and embedded double quotes.
-- Substitution values start with `_` and are upper case for user-defined variables. A trigger without `--service-account` uses the default Cloud Build service account, which is not recommended; a user-specified service account needs a logs bucket (see the trigger creation page).
+- Substitution values start with `_` and are upper case for user-defined variables. `--service-account` can be omitted only in projects that use the legacy Cloud Build service account; in projects that use the Compute Engine default service account, or that restrict the default service account by organization policy, trigger creation fails with `INVALID_ARGUMENT` (https://docs.cloud.google.com/build/docs/securing-builds/configure-user-specified-service-accounts (retrieved 2026-12-24)). A user-specified service account needs a logs bucket (see the trigger creation page).
 - Pub/Sub itself is covered by `gcp-messaging-workflows`, Artifact Registry notifications by this skill's Artifact Registry references.
 - The source also shows Console steps for both events and the 1st gen tab.
-- Source: https://docs.cloud.google.com/build/docs/automate-builds-pubsub-events (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/build/docs/automate-builds-pubsub-events (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

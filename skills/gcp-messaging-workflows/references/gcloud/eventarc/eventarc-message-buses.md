@@ -450,7 +450,7 @@ NOTES
 
 ### gcloud eventarc message-buses publish
 
-Adapted (not in the official docs): in this help text, the `publish` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MESSAGE_BUS_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `publish` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MESSAGE_BUS_ID`), also in its description; the ID of the event to publish (`1234` in `gcloud help`) is written as `EVENT_ID` in the first example and its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line, except the `--json-message` value, which stays wrapped here and is joined in the runnable form below (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -467,13 +467,13 @@ DESCRIPTION
     Publish to an Eventarc message bus.
 
 EXAMPLES
-    To publish an event to the message bus MESSAGE_BUS_ID with event id 1234,
+    To publish an event to the message bus MESSAGE_BUS_ID with event id EVENT_ID,
     event type event-provider.event.v1.eventType, event source
     //event-provider/event/source, event data { "key": "value" } and event
     attributes of attribute1=value, run:
 
         $ gcloud eventarc message-buses publish MESSAGE_BUS_ID \
-            --location=us-central1 --event-id=1234 \
+            --location=us-central1 --event-id=EVENT_ID \
             --event-type=event-provider.event.v1.eventType \
             --event-source="//event-provider/event/source" \
             --event-data='{"key": "value"}' \
@@ -489,6 +489,14 @@ EXAMPLES
          "event-provider.event.v1.eventType", "source":
          "//event-provider/event/source", "specversion": "1.0", "data":
          {"key": "value"}}' \
+            --project=PROJECT_ID
+
+    To publish a base64-encoded Avro message to the message bus MESSAGE_BUS_ID,
+    run:
+
+        $ gcloud eventarc message-buses publish MESSAGE_BUS_ID \
+            --location=us-central1 \
+            --avro-message="CARpZAYIMTIzNAxzb3VyY2UGKC8vZXhhbXBsZS5jb20vc291cmNlFnNwZWN2ZXJzaW9uBgYxLjAIdHlwZQYiY29tLmV4YW1wbGUuZXZlbnQADB57ImtleSI6InZhbHVlIn0=" \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -530,40 +538,40 @@ REQUIRED FLAGS
      Exactly one of these must be specified:
 
        --avro-message=AVRO_MESSAGE
-          An Avro message to publish to the message bus.
+          Base64-encoded Avro message to publish to the message bus.
 
        --json-message=JSON_MESSAGE
-          A JSON message to publish to the message bus.
+          JSON message to publish to the message bus.
 
        Or at least one of these can be specified:
 
          --event-data=EVENT_DATA
-            An event data. The event data of a published event.
+            Event data of the published event.
 
             This flag argument must be specified if any of the other arguments
             in this group are specified.
 
          --event-id=EVENT_ID
-            An event id. The id of a published event.
+            ID of the published event.
 
             This flag argument must be specified if any of the other arguments
             in this group are specified.
 
          --event-source=EVENT_SOURCE
-            An event source. The event source of a published event.
+            Event source of the published event.
 
             This flag argument must be specified if any of the other arguments
             in this group are specified.
 
          --event-type=EVENT_TYPE
-            An event type. The event type of a published event.
+            Event type of the published event.
 
             This flag argument must be specified if any of the other arguments
             in this group are specified.
 
          --event-attributes=[ATTRIBUTE=VALUE,...]
-            Event attributes. The event attributes of a published event.This
-            flag can be repeated to add more attributes.
+            Event attributes of the published event. This flag can be repeated
+            to add more attributes.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -585,6 +593,11 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 gcloud eventarc message-buses publish MESSAGE_BUS_ID \
     --location=us-central1 \
     --json-message='{"id": 1234, "type": "event-provider.event.v1.eventType", "source": "//event-provider/event/source", "specversion": "1.0", "data": {"key": "value"}}' \
+    --project=PROJECT_ID
+
+gcloud eventarc message-buses publish MESSAGE_BUS_ID \
+    --location=us-central1 \
+    --avro-message="CARpZAYIMTIzNAxzb3VyY2UGKC8vZXhhbXBsZS5jb20vc291cmNlFnNwZWN2ZXJzaW9uBgYxLjAIdHlwZQYiY29tLmV4YW1wbGUuZXZlbnQADB57ImtleSI6InZhbHVlIn0=" \
     --project=PROJECT_ID
 ```
 
@@ -841,13 +854,13 @@ SYNOPSIS
 | `gcloud eventarc message-buses list-enrollments` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
 | `gcloud eventarc message-buses publish` | `MESSAGE_BUS` | POSITIONAL ARGUMENTS | ID of the message bus or fully qualified identifier for the message bus. |
 | `gcloud eventarc message-buses publish` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location for the Eventarc message bus, which should be one of the supported regions. |
-| `gcloud eventarc message-buses publish` | `--avro-message=AVRO_MESSAGE` | REQUIRED FLAGS | An Avro message to publish to the message bus. |
-| `gcloud eventarc message-buses publish` | `--json-message=JSON_MESSAGE` | REQUIRED FLAGS | A JSON message to publish to the message bus. |
-| `gcloud eventarc message-buses publish` | `--event-data=EVENT_DATA` | REQUIRED FLAGS | An event data. |
-| `gcloud eventarc message-buses publish` | `--event-id=EVENT_ID` | REQUIRED FLAGS | An event id. |
-| `gcloud eventarc message-buses publish` | `--event-source=EVENT_SOURCE` | REQUIRED FLAGS | An event source. |
-| `gcloud eventarc message-buses publish` | `--event-type=EVENT_TYPE` | REQUIRED FLAGS | An event type. |
-| `gcloud eventarc message-buses publish` | `--event-attributes=[ATTRIBUTE=VALUE,...]` | REQUIRED FLAGS | Event attributes. |
+| `gcloud eventarc message-buses publish` | `--avro-message=AVRO_MESSAGE` | REQUIRED FLAGS | Base64-encoded Avro message to publish to the message bus. |
+| `gcloud eventarc message-buses publish` | `--json-message=JSON_MESSAGE` | REQUIRED FLAGS | JSON message to publish to the message bus. |
+| `gcloud eventarc message-buses publish` | `--event-data=EVENT_DATA` | REQUIRED FLAGS | Event data of the published event. |
+| `gcloud eventarc message-buses publish` | `--event-id=EVENT_ID` | REQUIRED FLAGS | ID of the published event. |
+| `gcloud eventarc message-buses publish` | `--event-source=EVENT_SOURCE` | REQUIRED FLAGS | Event source of the published event. |
+| `gcloud eventarc message-buses publish` | `--event-type=EVENT_TYPE` | REQUIRED FLAGS | Event type of the published event. |
+| `gcloud eventarc message-buses publish` | `--event-attributes=[ATTRIBUTE=VALUE,...]` | REQUIRED FLAGS | Event attributes of the published event. |
 | `gcloud eventarc message-buses update` | `MESSAGE_BUS` | POSITIONAL ARGUMENTS | ID of the message bus or fully qualified identifier for the message bus. |
 | `gcloud eventarc message-buses update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location for the Eventarc message bus, which should be one of the supported regions. |
 | `gcloud eventarc message-buses update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
@@ -860,14 +873,14 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `publish` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`MESSAGE_BUS_ID`), also in their descriptions.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `publish` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`MESSAGE_BUS_ID`), also in their descriptions. `EVENT_ID` in the first `publish` example is not an existing resource: it is the ID that you give to the event that the command publishes (`1234` in `gcloud help`).
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud eventarc message-buses update` (added: `MESSAGE_BUS_ID --location=LOCATION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - The `gcloud eventarc message-buses update` example in `gcloud help` names no field to change (it passes only the resource to change and its location); it is kept as in the help, with the placeholders above. Use the update flags on this page to change a field.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/eventarc/message-buses (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

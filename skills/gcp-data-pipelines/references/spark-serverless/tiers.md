@@ -44,6 +44,7 @@ gcloud dataproc batches submit spark \
 - Interactive sessions are automatically treated as a premium feature. They are initiated through the sessions API and charged at the premium DCU rate. For interactive sessions, enable Lightning Engine by setting `spark.dataproc.engine` to `lightningEngine`.
 - GPU support is available only in the premium tier, disabled by default, enabled through configuration flags. It uses specialized infrastructure and is covered by the premium DCU rate with no additional compute cost.
 - Premium pricing: the premium DCU rate covers Lightning Engine, Extended Memory and the infrastructure for shuffle-intensive jobs; enabling them through configuration flags incurs no additional compute cost. Prices are not copied here; see https://cloud.google.com/products/managed-service-for-apache-spark/pricing.
+- Source inconsistency: the table above lists premium Disk and Extended Memory as "Default: Disabled", while the runtime `4.0` page says that in the premium tier the driver and executors use premium compute and disk resources by default, and the `highmem` memory shape by default, so the defaults differ on `4.0` (https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0, retrieved 2026-12-24).
 - Formerly Dataproc Serverless; the `dataproc.tier` property and `dataproc` gcloud group keep the old name.
 
 ## Related

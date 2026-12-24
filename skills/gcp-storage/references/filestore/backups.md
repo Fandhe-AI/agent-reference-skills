@@ -58,10 +58,11 @@ Preserved: instance ID, tier, capacity, file share name. Not preserved: descript
 - Consistency: NFSv3 and NFSv4.1 semantics; writes acknowledged as written to stable storage (or followed by an acknowledged `COMMIT`) before the backup starts are included.
 - Cross-region backup traffic incurs network transfer charges. A per-region backup quota applies to basic SSD and basic HDD only. Backup creation and restore rate limits are in [limits.md](./limits.md).
 - Enable the 30-day introductory trial of Backup and DR Service to explore enhanced backups. See also backup limitations (https://docs.cloud.google.com/filestore/docs/backups-limitations) and restoring (https://docs.cloud.google.com/filestore/docs/restore-data).
-- Source inconsistency: the service-tiers page's tier table lists "Backups, Snapshots, Replication" as data protection for "Multishares for GKE (Enterprise)", while the backups page says Filestore multishares for GKE are not supported for standard or enhanced backups and the snapshots page says Enterprise snapshots cannot be combined with Filestore multishares. The tier name makes it ambiguous whether the table row means the Enterprise tier or the multishares feature.
+- The service-tiers page lists backups for "Multishares for GKE (Enterprise)"; its footnote limits them to single-share enterprise instances, which matches this page (multishares for GKE not supported).
 - Snippet taken from https://docs.cloud.google.com/filestore/docs/creating-instances.
 - The source's comparison row "Long-term (more than one year) backup retention" is `No` for standard backups, but standard backups do not expire: they are kept until manually deleted (see the on-demand retention row). The difference is enforcement: enhanced backups apply retention set by backup rules in a backup vault and protect backups from deletion before it ends, while standard backups have no retention enforcement and can be deleted at any time.
 - Source: https://docs.cloud.google.com/filestore/docs/backups (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/filestore/docs/service-tiers (tier table footnote; retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/filestore/docs/creating-instances (snippet; retrieved 2026-11-15)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/filestore/instances/create (`--file-share` `source-backup`, `source-backup-region`; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/filestore/instances/restore (retrieved 2026-11-14)

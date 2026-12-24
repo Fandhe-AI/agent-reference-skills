@@ -8,6 +8,29 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `emr-containers:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `emr-containers` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/setting-up-iam.html (lines 122-139 of its Markdown twin https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/setting-up-iam.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+  "Version":"2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "emr-containers:StartJobRun",
+        "emr-containers:ListJobRuns",
+        "emr-containers:DescribeJobRun",
+        "emr-containers:CancelJobRun"
+      ],
+      "Resource": [
+        "*"
+      ],
+      "Sid": "AllowEMRCONTAINERSStartjobrun"
+    }
+  ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -91,8 +114,8 @@ Use `emr-containers:<Action>` in the `Action` element of an IAM policy. The tabl
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr-containers.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (2 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `emr-containers:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr-containers.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/setting-up-iam.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/setting-up-iam.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

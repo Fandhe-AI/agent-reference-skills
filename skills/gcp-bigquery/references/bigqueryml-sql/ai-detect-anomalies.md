@@ -113,8 +113,7 @@ both the historical and target data, and you must use either the
   data points are used as the historical data. If you use this argument, then you
   can't specify the `TARGET_TABLE`, `TARGET_QUERY_STATEMENT`, or
   `TARGET_START_TIMESTAMP` arguments. The `TARGET_LAST_N_POINTS` value must be
-  in the range `[1, 10000]` for the `TimesFM 2.5` model, and
-  in the range `[1, 2048]` for the `TimesFM 3.0` model.
+  in the range `[1, 10000]`.
 
 - `TARGET_START_TIMESTAMP`: a `TIMESTAMP` value or
   expression that specifies the cutoff point for the target data. Data points
@@ -129,7 +128,8 @@ both the historical and target data, and you must use either the
 - `MODEL_NAME`: a `STRING` value that specifies the name
   of the model to use. Supported models include `TimesFM 2.5` and `TimesFM 3.0`
   ([Preview](https://cloud.google.com/products#product-launch-stages)).
-  The default value is `TimesFM 2.5`.
+  The default value is `TimesFM 2.5`. For a comparison of TimesFM versions, see
+  [Compare TimesFM versions](https://docs.cloud.google.com/bigquery/docs/timesfm-model#compare-timesfm-versions).
 
 - `ID_COLS`: an `ARRAY<STRING>` value that specifies the
   names of one or more ID columns. Each ID identifies a unique time series to
@@ -162,33 +162,26 @@ both the historical and target data, and you must use either the
   | **Model Name** | **Supported Context Window Length** |
   |---|---|
   | TimesFM 2.5 | 64, 128, 256, 512, 1024, 2048, 4096, 8192, 15360 |
-  | TimesFM 3.0 | `n * 32` where `n` is an integer in the range `[2, 64]` |
+  | TimesFM 3.0 | An integer in the range `[64, 14336]` |
 
-  If you don't specify a `CONTEXT_WINDOW` value when you use the
-  `TimesFM 2.5` model, the `AI.FORECAST` function automatically chooses the
-  smallest possible context window length to use that is still large enough to
-  cover the number of time series data points in your input data. If you don't
-  specify a `CONTEXT_WINDOW` value when you use the `TimesFM 3.0` model, the
-  `AI.FORECAST` function defaults to the maximum supported size, `2048`. The
-  following table shows the relationships between the number of
-  time series data points in the input data, the selected context window length,
-  and the corresponding supported TimesFM model name:
+  If you don't specify a `CONTEXT_WINDOW` value:
+  - For `TimesFM 3.0`, `AI.DETECT_ANOMALIES` uses all available historical data points in each time series, up to 14,336 points.
+  - For `TimesFM 2.5`, `AI.DETECT_ANOMALIES` automatically chooses the smallest supported length greater than or equal to the number of historical data points in each time series, up to 15,360 points. The following table shows the relationship between the number of time series data points and the selected context window length for `TimesFM 2.5`:
 
-  | **Number of time series data points** | **Context window length** | **Supported model names** |
-  |---|---|---|
-  | `(1, 64]` | 64 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | `(65, 128]` | 128 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | `(129, 256]` | 256 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | `(257, 512]` | 512 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | `(513, 1024]` | 1,024 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | `(1025, 2048]` | 2,048 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | `(2049, 4096]` | 4,096 | `TimesFM 2.5` |
-  | `(4097, 8192]` | 8,192 | `TimesFM 2.5` |
-  | `(8193, 15360]` | 15,360 | `TimesFM 2.5` |
-  | `15360` | 15,360 | `TimesFM 2.5` |
+  | Number of time series data points | Context window length |
+  |---|---|
+  | `[3, 64]` | 64 |
+  | `(64, 128]` | 128 |
+  | `(128, 256]` | 256 |
+  | `(256, 512]` | 512 |
+  | `(512, 1024]` | 1,024 |
+  | `(1024, 2048]` | 2,048 |
+  | `(2048, 4096]` | 4,096 |
+  | `(4096, 8192]` | 8,192 |
+  | `(8192, 15360]` | 15,360 |
+  | `> 15360` | 15,360 |
 
-  For the `TimesFM 3.0` model, 2,048 is the maximum number of
-  time series data
+  For the `TimesFM 3.0` model, 14,336 is the maximum number of time series data
   points that are passed to the model. For the `TimesFM 2.5` model, 15,360 is
   the maximum number of time series data points that are passed to the model.
   Any additional time series data points in the input data are ignored.
@@ -289,31 +282,46 @@ FROM
 
 ### Limitations
 
-Only the most recent 1,024 time points are evaluated for anomalies. If you
-need to evaluate more data points, reach out to
-[bqml-feedback@google.com](mailto:bqml-feedback@google.com).
+The following limitations apply to `AI.DETECT_ANOMALIES`:
+
+- When you use `TARGET_TABLE`, `TARGET_QUERY_STATEMENT`, or `TARGET_START_TIMESTAMP`, only the most recent 1,024 time points are evaluated for anomalies. When you use `TARGET_LAST_N_POINTS`, up to 10,000 time points can be evaluated. If you need to evaluate more data points, reach out to [bqml-feedback@google.com](mailto:bqml-feedback@google.com).
+- The `TimesFM 3.0` model can't be used in [Assured Workloads](https://docs.cloud.google.com/assured-workloads/docs/overview) projects.
 
 ### Locations
 
 `AI.DETECT_ANOMALIES` and the TimesFM model are available in all
-[supported BigQuery ML locations](https://docs.cloud.google.com/bigquery/docs/locations#bqml-loc).
+[supported BigQuery ML locations](https://docs.cloud.google.com/bigquery/docs/locations#locations-for-non-remote-models).
+
+#### Data processing and residency
+
+If you specify `model => 'TimesFM 3.0'`, inference runs on
+BigQuery-managed Tensor Processing Units (TPUs), and data
+processing and residency depend on your query location:
+
+- Queries run in the `us` multi-region or any US single region are processed in the US.
+- Queries run in the `eu` multi-region or any EU single region other than `europe-west2` (London) and `europe-west6` (Switzerland) are processed in the EU.
+- All other locations, including `europe-west2` (London) and `europe-west6` (Switzerland), have no data residency commitment, and data might be processed outside your query region.
+
+Queries that use CPU-backed models, such as `TimesFM 2.5`, process and stage
+data in the same location as the dataset that contains the data.
 
 ### Pricing
 
-`AI.DETECT_ANOMALIES` usage is billed at the evaluation, inspection, and
-prediction rate documented in the **BigQuery ML on-demand pricing**
-section of the [BigQuery ML pricing](https://docs.cloud.google.com/bigquery/pricing#bqml) page.
+When you use the CPU-backed `TimesFM 2.5` model, `AI.DETECT_ANOMALIES` uses
+standard
+[BigQuery compute pricing](https://cloud.google.com/bigquery/pricing#compute-pricing-models).
+You are billed for slots used under Enterprise or
+Enterprise Plus edition, or at the evaluation, inspection, and
+prediction rate in the **BigQuery ML on-demand pricing** section of the
+[BigQuery ML pricing](https://docs.cloud.google.com/bigquery/pricing#bqml) page.
 
-During Preview, usage of `TimesFM 3.0` in BigQuery is billed in
-the following ways:
+BigQuery `TimesFM 3.0` uses token-based pricing in addition to
+standard
+[BigQuery compute pricing](https://cloud.google.com/bigquery/pricing#compute-pricing-models).
+You are charged for two components:
 
-- If you use Enterprise or Enterprise Plus edition, then your usage is billed in slots.
-- If you use on-demand pricing, then your usage is billed based on the number of bytes processed.
-
-`TimesFM 3.0` will use a token based pricing from 12/01/2026
-onwards. At that time, you will be charged for tokens consumed by the
-model in your query and BigQuery slots used or bytes processed
-for the rest of the query.
+- **`TimesFM 3.0` tokens** : tokens consumed by the `TimesFM 3.0` model in your query. For rates, see [BigQuery ML pricing](https://cloud.google.com/bigquery/pricing#bigquery-ml-pricing).
+- **BigQuery compute**: slots used under Enterprise or Enterprise Plus edition, or bytes processed under on-demand pricing, for the rest of the query.
 
 ### What's next
 
@@ -322,8 +330,8 @@ for the rest of the query.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-detect-anomalies (Markdown twin and rendered page fetched 2026-11-19).
-- Converted mechanically from the official Markdown twin: headings are one level lower than on the page; indented code blocks are fenced; and the text of each code block is taken from the rendered page, because the twin shortens the dashes in result-table borders. The prose is otherwise unchanged.
+- Source: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-detect-anomalies (Markdown twin and rendered page fetched 2026-12-24).
+- Converted mechanically from the official Markdown twin: headings are one level lower than on the page; and the text of each code block is taken from the rendered page, because the twin shortens the dashes in result-table borders. The prose is otherwise unchanged.
 - Links to other pages of this reference point to the local files when the target heading exists here; all other links point to the official docs.
 
 ## Related

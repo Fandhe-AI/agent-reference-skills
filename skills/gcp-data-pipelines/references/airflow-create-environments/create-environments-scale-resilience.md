@@ -15,7 +15,7 @@ If you omit an argument, Managed Airflow uses the default value.
 ```bash
 gcloud composer environments create ENVIRONMENT_NAME \
     --location LOCATION \
-    --image-version composer-3-airflow-2.11.1-build.25 \
+    --image-version composer-3-airflow-3.3.1-build.16 \
     --service-account "SERVICE_ACCOUNT" \
     --environment-size ENVIRONMENT_SIZE \
     --scheduler-count SCHEDULER_COUNT \
@@ -99,7 +99,7 @@ Adapted (not in the official docs): `--triggerer-memory 0.5` is written `0.5GB` 
 ```bash
 gcloud composer environments create ENVIRONMENT_NAME \
     --location LOCATION \
-    --image-version composer-3-airflow-2.11.1-build.25 \
+    --image-version composer-3-airflow-3.3.1-build.16 \
     --service-account "SERVICE_ACCOUNT" \
     --enable-high-resilience \
     --enable-private-environment \
@@ -132,7 +132,7 @@ Adapted (not in the official docs): the field is written `resilienceMode` (the n
 ```bash
 gcloud composer environments create ENVIRONMENT_NAME \
     --location LOCATION \
-    --image-version composer-3-airflow-2.11.1-build.25 \
+    --image-version composer-3-airflow-3.3.1-build.16 \
     --service-account "SERVICE_ACCOUNT" \
     --cloud-sql-preferred-zone SQL_ZONE
 ```
@@ -211,6 +211,7 @@ Memory and disk values are a whole number followed by `KB`, `MB` or `GB` (defaul
 - Corrected from the official docs: the high resilience REST body used `"resilience_mode": "HIGH_RESILIENCE"`; the Discovery field is `resilienceMode`.
 - `ENVIRONMENT_SIZE` and the other upper-case values in the Step 4 gcloud template are placeholders; gcloud rejects them until replaced (for example `--environment-size` accepts only the listed sizes).
 - Omitted: the Console and Terraform forms, the Step 4 REST template body (its numeric placeholders are unquoted, which is not valid JSON; the filled example is shown instead), the filled-in Step 4 and Step 6 gcloud examples and the Step 5 and Step 6 REST examples (they put the service account value across several lines inside quotes).
+- Source: https://docs.cloud.google.com/composer/docs/composer-3/create-environments (retrieved 2026-12-24): image version in the create commands.
 
 ## Related
 

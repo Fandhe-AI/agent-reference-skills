@@ -4,13 +4,26 @@ Built-in complex number types and functions for single (float) and double precis
 
 ## Signature / Usage
 
+Snippet taken from https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/docs/tools/example_codes/complex_math.hip
+
 ```cpp
-hipFloatComplex a = make_hipFloatComplex(1.0f, 2.0f);
-hipFloatComplex b = make_hipFloatComplex(3.0f, -1.0f);
-hipFloatComplex p = hipCmulf(a, b);   // (ac - bd) + (bc + ad)i
-hipFloatComplex s = hipCaddf(p, a);
-float re = hipCrealf(s);
-float im = hipCimagf(s);
+__global__ void computeDFT(const float* input, hipFloatComplex* output, const int N)
+{
+    int k = blockIdx.x * blockDim.x + threadIdx.x;
+    if (k >= N) return;
+
+    hipFloatComplex sum = make_hipFloatComplex(0.0f, 0.0f);
+
+    for (int n = 0; n < N; n++)
+    {
+        float angle = -2.0f * M_PI * k * n / N;
+        hipFloatComplex w = make_hipFloatComplex(cosf(angle), sinf(angle));
+        hipFloatComplex x = make_hipFloatComplex(input[n], 0.0f);
+        sum = hipCaddf(sum, hipCmulf(x, w));
+    }
+
+    output[k] = sum;
+}
 ```
 
 ## Options / Props
@@ -43,8 +56,7 @@ Conversion: `hipFloatComplex hipComplexDoubleToFloat(hipDoubleComplex z)`, `hipD
 ## Notes
 
 - Small vector constructors for `hipComplex` / `hipFloatComplex` initialization (like `float2`, `int4`) changed. Code that relied on a single value initializing all components of a vector or complex type may need updating.
-- The official page includes a DFT kernel example (`computeDFT`) using `make_hipFloatComplex`, `hipCmulf`, and `hipCaddf`.
-- Source: `rocm.docs.amd.com/projects/HIP/en/latest/reference/complex_math_api.html` (rocm-systems `projects/hip/docs`, commit `d2fcac49fed8c335ba363c1a560fd29feb71039a`).
+- Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/reference/complex_math_api.html
 
 ## Related
 

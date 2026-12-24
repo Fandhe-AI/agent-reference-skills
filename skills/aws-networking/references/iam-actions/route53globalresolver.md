@@ -8,6 +8,43 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `route53globalresolver:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `route53globalresolver` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/security-iam-awsmanpol-route53.html (lines 576-607 of its Markdown twin https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/security-iam-awsmanpol-route53.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AmazonRoute53GlobalResolverReadOnlyAccess",
+      "Effect": "Allow",
+      "Action": [
+        "route53globalresolver:GetAccessSource",
+        "route53globalresolver:GetAccessToken",
+        "route53globalresolver:GetCoreNetworkEndpoint",
+        "route53globalresolver:GetDNSView",
+        "route53globalresolver:GetFirewallDomainList",
+        "route53globalresolver:GetFirewallRule",
+        "route53globalresolver:GetGlobalResolver",
+        "route53globalresolver:GetHostedZoneAssociation",
+        "route53globalresolver:GetManagedFirewallDomainList",
+        "route53globalresolver:ListAccessSources",
+        "route53globalresolver:ListAccessTokens",
+        "route53globalresolver:ListCoreNetworkEndpoints",
+        "route53globalresolver:ListDNSViews",
+        "route53globalresolver:ListFirewallDomainLists",
+        "route53globalresolver:ListFirewallDomains",
+        "route53globalresolver:ListFirewallRules",
+        "route53globalresolver:ListGlobalResolvers",
+        "route53globalresolver:ListHostedZoneAssociations",
+        "route53globalresolver:ListManagedFirewallDomainLists",
+        "route53globalresolver:ListSharedDNSViews"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -148,8 +185,8 @@ Use `route53globalresolver:<Action>` in the `Action` element of an IAM policy. T
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53globalresolver.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `route53globalresolver:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53globalresolver.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/security-iam-awsmanpol-route53.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/security-iam-awsmanpol-route53.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

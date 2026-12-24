@@ -113,7 +113,7 @@ Adapted (not in the official docs): added a third rule granting `admin` access (
 |---|---|
 | `INSTANCE_ID` | 1-63 chars, begins with a lowercase letter, lowercase letters/digits/dashes, ends with a letter or digit (RFC 1035 label); unique per project and zone; immutable |
 | `--tier` | Service tier; cannot be changed after creation |
-| `--performance` | `max-iops-per-tb` (scales with capacity) or `max-iops` (fixed). Required for Regional instances below 1024 GiB. Cannot be deactivated once activated; billed per purchased IOPS |
+| `--performance` | `max-iops-per-tb` (scales with capacity) or `max-iops` (fixed). Required for regional and zonal instances below 1,024 GiB. Cannot be deactivated once activated; billed per purchased IOPS |
 | `--file-share` | `name` (1-32 chars zonal/regional/enterprise, 1-16 basic; begins with a letter; letters, numbers, underscores; ends with letter or number) and `capacity` (GiB default, or TiB) |
 | `--network` | `name` (legacy networks not allowed), `connect-mode` `DIRECT_PEERING` or `PRIVATE_SERVICE_ACCESS` (required for Shared VPC; then use the fully qualified `projects/HOST_PROJECT_ID/global/networks/SHARED_VPC_NAME`), `reserved-ip-range` (with private services access, an allocated range name, not CIDR) |
 | `--kms-key` | `projects/KMS_PROJECT_ID/locations/REGION/keyRings/KEY_RING/cryptoKeys/KEY` |
@@ -124,7 +124,7 @@ Capacity by tier:
 
 | Tier | Minimum | Maximum | Step |
 |---|---|---|---|
-| Zonal | 1 TiB | 9.75 TiB | 256 GiB |
+| Zonal | 100 GiB | 10,239 GiB | 1 GiB |
 | Zonal | 10 TiB | 100 TiB | 2.5 TiB |
 | Regional | 100 GiB | 10,239 GiB | 1 GiB |
 | Regional | 10 TiB | 100 TiB | 2.5 TiB |
@@ -141,7 +141,7 @@ Reserved IP range: CIDR, valid VPC subnet range; block size `/29` for basic, `/2
 ## Notes
 
 - By default an instance grants root-level read and write access to all clients in the same project and VPC network; add IP-based rules to restrict. Non-RFC 1918 clients need explicit access rules.
-- Custom performance: IOPS-per-TiB ratio scales with capacity (the source's cumulative example: 1 TiB at 6,000 IOPS per TiB gives 6,000 IOPS; raising the ratio to 7,000 gives 7,000 IOPS; then increasing capacity to 2 TiB gives 14,000 IOPS; then lowering performance to 8,000 IOPS sets the ratio to 4,000 IOPS per TiB. Capacity alone from the initial 6,000 ratio would give 12,000 IOPS at 2 TiB); fixed IOPS must be a multiple of 1,000. Regional instances below 1024 GiB need custom performance with fixed IOPS of at least 2,000 or an IOPS per TiB ratio between 4,000 and 17,000 (computed IOPS not below 2,000). Console enables custom performance by default for regional and zonal tiers.
+- Custom performance: IOPS-per-TiB ratio scales with capacity (the source's cumulative example: 1 TiB at 6,000 IOPS per TiB gives 6,000 IOPS; raising the ratio to 7,000 gives 7,000 IOPS; then increasing capacity to 2 TiB gives 14,000 IOPS; then lowering performance to 8,000 IOPS sets the ratio to 4,000 IOPS per TiB. Capacity alone from the initial 6,000 ratio would give 12,000 IOPS at 2 TiB); fixed IOPS must be a multiple of 100 in the lower capacity range (100 GiB to 10,239 GiB) or 1,000 in the higher range (10 TiB to 100 TiB). Regional and zonal instances below 1,024 GiB need custom performance with fixed IOPS of at least 2,000 or an IOPS per TiB ratio between 4,000 and 17,000 (computed IOPS not below 2,000). Console enables custom performance by default for regional and zonal tiers.
 - Create operations for zonal, regional and enterprise instances take 15 minutes to one hour; quota is consumed at start but billing is not.
 - Console uses Private Service Connect (needs a service connection policy); gcloud/API can also use VPC Network Peering (direct peering or private services access). Shared VPC in a service project requires private services access enabled by the network admin. The network cannot be changed after creation.
 - NFS file locking may require opening Filestore ports in custom or changed-firewall networks (private services access / direct peering only).
@@ -152,7 +152,8 @@ Reserved IP range: CIDR, valid VPC subnet range; block size `/29` for basic, `/2
 - The synopsis and the `--performance` / `--network` fragments are shown as `text` because they are not runnable shell commands (the source shows the synopsis as an unlabelled block).
 - The source also shows Console steps, a REST `curl` example and links to NFSv4.1, CSI driver, Cloud Run and remote mounting. The REST sample is omitted because its JSON is not valid (missing comma after `"performanceConfig"`).
 - Filestore is managed file storage (NFS), not an object API; distinct from Cloud Storage (object) and Cloud Storage FUSE. Use the `gcp-foundation` skill for IAM and the `gcp-cli` skill for gcloud setup.
-- Source: https://docs.cloud.google.com/filestore/docs/creating-instances (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/filestore/docs/creating-instances (retrieved 2026-11-15, capacity and performance sections 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/filestore/docs/service-tiers (small capacity instance performance rules; retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/filestore/instances/create (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

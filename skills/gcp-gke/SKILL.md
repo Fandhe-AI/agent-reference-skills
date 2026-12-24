@@ -17,7 +17,7 @@ Google Cloud (GCP) の Kubernetes 系スキル。Google Kubernetes Engine（Auto
 skills/gcp-gke/
   SKILL.md
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0（取得 2026-11-14 / 2026-12-01）/ 596.0.1（取得 2026-12-23）
+    gcloud/                       # 機械生成: gcloud 593.0.0 / 596.0.1、取得 2026-11-14 / 2026-12-01 / 2026-12-23
       README.md
       container/
         README.md                 # gcloud container 1390 コマンド（clusters / node-pools / fleet / hub / backup-restore / binauthz / aws / azure / attached / vmware / bare-metal 等）
@@ -26,7 +26,7 @@ skills/gcp-gke/
       anthos/
         README.md                 # gcloud anthos 27 コマンド（apply / auth / config / create-login-config / export）
         anthos-<group>.md
-    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
+    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
       README.md
       <service>.md                # container は container-1.md〜container-5.md の 5 分割（他に gkebackup / gkehub / gkemulticloud / gkeonprem / anthos* 等、計 26 ファイル）
     rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23

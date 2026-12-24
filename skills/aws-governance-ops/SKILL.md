@@ -131,6 +131,6 @@ skills/aws-governance-ops/
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、再構成、`Snippet taken from` による転記、Markdown 表への変換（Smithy モデルの JSON AST の変換を含む）。公式例の無い operation には `Generated example (not in the official docs): ...` 行付きで要求行を生成して置いた。
+改変内容: 抜粋、再構成、`Snippet taken from` による転記、Markdown 表への変換（Smithy モデルの JSON AST の変換を含む）。公式例の無い operation には `Generated example (not in the official docs): ...` 行付きで要求行を生成して置いた。`references/iam-actions/` のポリシー例は、プレースホルダーを囲む `{{` `}}` を除去（対象のページには Adapted 行を記載）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。

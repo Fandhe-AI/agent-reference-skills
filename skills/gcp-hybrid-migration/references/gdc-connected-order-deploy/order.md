@@ -49,7 +49,7 @@ For the SKU list see the Distributed Cloud connected pricing page: https://docs.
 | Item | Description |
 |---|---|
 | Order contact | Person who manages the deployment; company representative for sales and contracting |
-| Site contact | Person responsible for the deployment site; schedules delivery, coordinates repairs and decommissioning |
+| Site contact | Person responsible for the selected deployment site |
 | Zone and network contact | Person who integrates the hardware into the networking and power infrastructure; assists with joint troubleshooting |
 | Order, site and zone identifiers | Meaningful identifiers; if you deploy one zone per site, use the site identifier as the zone identifier |
 | Deployment country | Affects billing currency and hardware availability; create a separate order for each country |
@@ -91,11 +91,9 @@ Australia, Austria, Belgium, Brazil, Canada, Chile, Denmark, Finland, France, Ge
 |---|---|
 | Draft | The order is saved as draft |
 | In review | Submitted and being reviewed by Google |
-| Accepted | Google accepted the order and relayed it for fulfillment |
-| Building Hardware | The hardware is being built and provisioned by your Google-certified SI |
-| Shipping Hardware | The hardware is being shipped to the site address |
+| Accepted | Google accepted the order |
 | Installing | The hardware is being installed at the site address |
-| In progress | Order partially complete (for example some hardware delivered and installed) |
+| In progress | Order is partially complete |
 | Completed | The order is complete |
 | Missing info | Additional information is needed from you |
 | Action required | Immediate attention required due to a critical underlying issue |
@@ -112,7 +110,7 @@ Australia, Austria, Belgium, Brazil, Canada, Chile, Denmark, Finland, France, Ge
 - Ordering hardware is a costly operation (hardware shipment and a subscription): try the flow with a test order in a disposable project first; see the Testing note on [order-api.md](./order-api.md).
 - Legacy rack hardware: "The legacy GDC connected rack hardware (also known as "Config 1" and "Config 2") has reached end-of-sale and can no longer be ordered." (https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/release-notes.md.txt, retrieved 2026-11-30). This page covers servers G1 and G2.
 - After the order, hardware is delivered and installed by your SI; lifecycle and deployment are on [machines.md](./machines.md) and [deploy.md](./deploy.md). Networks and clusters are covered by `gcp-networking`; GKE and fleet by `gcp-gke`.
-- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/order (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/order (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

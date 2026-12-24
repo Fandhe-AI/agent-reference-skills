@@ -18,4 +18,5 @@
 | gcloud filestore operations | 9 commands (alpha, beta, ga); filestore operations cancel … | [filestore-operations.md](./filestore-operations.md) |
 | gcloud filestore regions | 3 commands (alpha, beta, ga); filestore regions list … | [filestore-regions.md](./filestore-regions.md) |
 | gcloud filestore snapshots | 5 commands (alpha); alpha filestore snapshots create … | [filestore-snapshots.md](./filestore-snapshots.md) |
+| gcloud filestore volume-pools | 12 commands (beta); beta filestore volume-pools create … | [filestore-volume-pools.md](./filestore-volume-pools.md) |
 | gcloud filestore zones | 3 commands (alpha, beta, ga); filestore zones list … | [filestore-zones.md](./filestore-zones.md) |

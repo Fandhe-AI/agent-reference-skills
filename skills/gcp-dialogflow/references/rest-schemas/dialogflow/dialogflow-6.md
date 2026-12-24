@@ -923,7 +923,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `name` | string | — |
+| `name` | string | Output only. |
 | `parts` | `array<GoogleCloudDialogflowV2IntentTrainingPhrasePart>` | — |
 | `timesAddedCount` | integer (int32) | — |
 | `type` | string enum | — Values: `TYPE_UNSPECIFIED`, `EXAMPLE`, `TEMPLATE` (deprecated, see Notes). |
@@ -950,8 +950,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `answerRecord` | string | — |
-| `suggestedQuery` | GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuery | — |
+| `answerRecord` | string | Output only. |
+| `suggestedQuery` | GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuery | Output only. |
 
 ### `GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswer` fields
 
@@ -1067,7 +1067,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `doneTime` | string (google-datetime) | — |
 | `exportOperationMetadata` | GoogleCloudDialogflowV2ExportOperationMetadata | — |
 | `knowledgeBase` | string | — |
-| `state` | string enum | — Values: `STATE_UNSPECIFIED`, `PENDING`, `RUNNING`, `DONE`. |
+| `state` | string enum | Output only. Values: `STATE_UNSPECIFIED`, `PENDING`, `RUNNING`, `DONE`. |
 
 ### `GoogleCloudDialogflowV2ListAnswerRecordsResponse` fields
 
@@ -1227,15 +1227,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `content` | string | — |
-| `createTime` | string (google-datetime) | — |
+| `createTime` | string (google-datetime) | Output only. |
 | `languageCode` | string | — |
-| `messageAnnotation` | GoogleCloudDialogflowV2MessageAnnotation | — |
+| `messageAnnotation` | GoogleCloudDialogflowV2MessageAnnotation | Output only. |
 | `name` | string | — |
-| `participant` | string | — |
-| `participantRole` | string enum | — Values: `ROLE_UNSPECIFIED`, `HUMAN_AGENT`, `AUTOMATED_AGENT`, `END_USER`. |
+| `participant` | string | Output only. |
+| `participantRole` | string enum | Output only. Values: `ROLE_UNSPECIFIED`, `HUMAN_AGENT`, `AUTOMATED_AGENT`, `END_USER`. |
 | `responseMessages` | `array<GoogleCloudDialogflowV2ResponseMessage>` | — |
 | `sendTime` | string (google-datetime) | — |
-| `sentimentAnalysis` | GoogleCloudDialogflowV2SentimentAnalysisResult | — |
+| `sentimentAnalysis` | GoogleCloudDialogflowV2SentimentAnalysisResult | Output only. |
 
 ### `GoogleCloudDialogflowV2MessageAnnotation` fields
 
@@ -1306,9 +1306,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `initTime` | string (google-datetime) | — |
-| `optionsLatency` | string (google-duration) | — |
-| `probeStatus` | string enum | — Values: `PROBE_STATUS_UNSPECIFIED`, `PROBE_STATUS_SUCCESS`, `PROBE_STATUS_FAILED`. |
+| `initTime` | string (google-datetime) | Output only. |
+| `optionsLatency` | string (google-duration) | Output only. |
+| `probeStatus` | string enum | Output only. Values: `PROBE_STATUS_UNSPECIFIED`, `PROBE_STATUS_SUCCESS`, `PROBE_STATUS_FAILED`. |
 
 ### `GoogleCloudDialogflowV2QueryInput` fields
 
@@ -1552,9 +1552,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `endIndex` | integer (int32) | — |
-| `startIndex` | integer (int32) | — |
-| `text` | string | — |
+| `endIndex` | integer (int32) | Output only. |
+| `startIndex` | integer (int32) | Output only. |
+| `text` | string | Output only. |
 
 ### `GoogleCloudDialogflowV2Sentiment` fields
 
@@ -1574,7 +1574,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `queryTextSentiment` | GoogleCloudDialogflowV2Sentiment | — |
-| `status` | GoogleRpcStatus | — |
+| `status` | GoogleRpcStatus | Output only. |
 
 ### `GoogleCloudDialogflowV2ServiceLatency` fields
 
@@ -1631,26 +1631,26 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `connectionState` | string enum | — Values: `CONNECTION_STATE_UNSPECIFIED`, `CONNECTED`, `DISCONNECTED`, `AUTHENTICATION_FAILED`, `KEEPALIVE`. |
-| `enabledSipPing` | boolean | — |
-| `errorDetails` | GoogleCloudDialogflowV2SipHostnameHostnameErrorDetails | — |
+| `connectionState` | string enum | Output only. Values: `CONNECTION_STATE_UNSPECIFIED`, `CONNECTED`, `DISCONNECTED`, `AUTHENTICATION_FAILED`, `KEEPALIVE`. |
+| `enabledSipPing` | boolean | Output only. |
+| `errorDetails` | GoogleCloudDialogflowV2SipHostnameHostnameErrorDetails | Output only. |
 | `peerHostname` | string | — |
-| `peerSocketAddress` | string | — |
-| `pingInterval` | string (google-duration) | — |
-| `probeDetails` | GoogleCloudDialogflowV2ProbeDetails | — |
+| `peerSocketAddress` | string | Output only. |
+| `pingInterval` | string (google-duration) | Output only. |
+| `probeDetails` | GoogleCloudDialogflowV2ProbeDetails | Output only. |
 
 ### `GoogleCloudDialogflowV2SipHostnameHostnameErrorDetails` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `certificateState` | string enum | — Values: `HOSTNAME_CERTIFICATE_STATE_UNSPECIFIED`, `VALID`, `INVALID`, `EXPIRED`, `HOSTNAME_NOT_FOUND`, `UNAUTHENTICATED`, `TRUST_STORE_NOT_FOUND`, `HOSTNAME_INVALID_FORMAT`, `QUOTA_EXCEEDED`. |
-| `errorMessage` | string | — |
+| `certificateState` | string enum | Output only. Values: `HOSTNAME_CERTIFICATE_STATE_UNSPECIFIED`, `VALID`, `INVALID`, `EXPIRED`, `HOSTNAME_NOT_FOUND`, `UNAUTHENTICATED`, `TRUST_STORE_NOT_FOUND`, `HOSTNAME_INVALID_FORMAT`, `QUOTA_EXCEEDED`. |
+| `errorMessage` | string | Output only. |
 
 ### `GoogleCloudDialogflowV2SipTrunk` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `connections` | `array<GoogleCloudDialogflowV2Connection>` | — |
+| `connections` | `array<GoogleCloudDialogflowV2Connection>` | Output only. |
 | `displayName` | string | — |
 | `expectedHostname` | `array<string>` | — |
 | `googleRootCertFile` | string enum | — Values: `CERT_FILE_UNSPECIFIED`, `EXTERNAL_PRIVATE_CA`. |
@@ -1795,8 +1795,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `section` | string | — |
-| `summary` | string | — |
+| `section` | string | Output only. |
+| `summary` | string | Output only. |
 
 ### `GoogleCloudDialogflowV2SuggestFaqAnswersRequest` fields
 
@@ -1828,7 +1828,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `additionalSuggestedQueryResults` | `array<GoogleCloudDialogflowV2KnowledgeAssistAnswerAdditionalSuggestedQueryResult>` | — |
 | `contextSize` | integer (int32) | — |
-| `knowledgeAssistAnswer` | GoogleCloudDialogflowV2KnowledgeAssistAnswer | — |
+| `knowledgeAssistAnswer` | GoogleCloudDialogflowV2KnowledgeAssistAnswer | Output only. |
 | `latestMessage` | string | — |
 
 ### `GoogleCloudDialogflowV2SuggestSmartRepliesRequest` fields
@@ -1845,7 +1845,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `contextSize` | integer (int32) | — |
 | `latestMessage` | string | — |
-| `smartReplyAnswers` | `array<GoogleCloudDialogflowV2SmartReplyAnswer>` | — |
+| `smartReplyAnswers` | `array<GoogleCloudDialogflowV2SmartReplyAnswer>` | Output only. |
 
 ### `GoogleCloudDialogflowV2SuggestionDedupingConfig` fields
 
@@ -1894,68 +1894,68 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `conversationDetails` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetail>` | — |
-| `overallMetrics` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsOverallScoresByMetric>` | — |
-| `overallSectionTokens` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionToken>` | — |
-| `summarizationEvaluationMergedResultsUri` | string | — |
-| `summarizationEvaluationResults` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsSummarizationEvaluationResult>` | — |
+| `conversationDetails` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetail>` | Output only. |
+| `overallMetrics` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsOverallScoresByMetric>` | Output only. |
+| `overallSectionTokens` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionToken>` | Output only. |
+| `summarizationEvaluationMergedResultsUri` | string | Output only. |
+| `summarizationEvaluationResults` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsSummarizationEvaluationResult>` | Output only. |
 
 ### `GoogleCloudDialogflowV2SummarizationEvaluationMetricsAccuracyDecomposition` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `accuracyReasoning` | string | — |
-| `isAccurate` | boolean | — |
-| `point` | string | — |
+| `accuracyReasoning` | string | Output only. |
+| `isAccurate` | boolean | Output only. |
+| `point` | string | Output only. |
 
 ### `GoogleCloudDialogflowV2SummarizationEvaluationMetricsAdherenceDecomposition` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `adherenceReasoning` | string | — |
-| `isAdherent` | boolean | — |
-| `point` | string | — |
+| `adherenceReasoning` | string | Output only. |
+| `isAdherent` | boolean | Output only. |
+| `point` | string | Output only. |
 
 ### `GoogleCloudDialogflowV2SummarizationEvaluationMetricsAdherenceRubric` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `isAddressed` | boolean | — |
-| `question` | string | — |
-| `reasoning` | string | — |
+| `isAddressed` | boolean | Output only. |
+| `question` | string | Output only. |
+| `reasoning` | string | Output only. |
 
 ### `GoogleCloudDialogflowV2SummarizationEvaluationMetricsCompletenessRubric` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `isAddressed` | boolean | — |
-| `question` | string | — |
+| `isAddressed` | boolean | Output only. |
+| `question` | string | Output only. |
 
 ### `GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetail` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `messageEntries` | `array<GoogleCloudDialogflowV2MessageEntry>` | — |
-| `metricDetails` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetail>` | — |
-| `sectionTokens` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionToken>` | — |
-| `summarySections` | `array<GoogleCloudDialogflowV2SummarySuggestionSummarySection>` | — |
+| `messageEntries` | `array<GoogleCloudDialogflowV2MessageEntry>` | Output only. |
+| `metricDetails` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetail>` | Output only. |
+| `sectionTokens` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionToken>` | Output only. |
+| `summarySections` | `array<GoogleCloudDialogflowV2SummarySuggestionSummarySection>` | Output only. |
 
 ### `GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetail` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `metric` | string | — |
-| `score` | number (float) | — |
-| `sectionDetails` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetailSectionDetail>` | — |
+| `metric` | string | Output only. |
+| `score` | number (float) | Output only. |
+| `sectionDetails` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetailSectionDetail>` | Output only. |
 
 ### `GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetailSectionDetail` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `evaluationResults` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsEvaluationResult>` | — |
-| `score` | number (float) | — |
-| `section` | string | — |
-| `sectionSummary` | string | — |
+| `evaluationResults` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsEvaluationResult>` | Output only. |
+| `score` | number (float) | Output only. |
+| `section` | string | Output only. |
+| `sectionSummary` | string | Output only. |
 
 ### `GoogleCloudDialogflowV2SummarizationEvaluationMetricsDecomposition` fields
 
@@ -1976,26 +1976,26 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `metric` | string | — |
+| `metric` | string | Output only. |
 
 ### `GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionToken` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `section` | string | — |
-| `tokenCount` | string (int64) | — |
+| `section` | string | Output only. |
+| `tokenCount` | string (int64) | Output only. |
 
 ### `GoogleCloudDialogflowV2SummarizationEvaluationMetricsSummarizationEvaluationResult` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `decompositions` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsDecomposition>` | — Deprecated (`deprecated: true` in the Discovery document; see Notes). |
-| `evaluationResults` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsEvaluationResult>` | — |
-| `metric` | string | — |
-| `score` | number (float) | — |
-| `section` | string | — |
-| `sectionSummary` | string | — |
-| `sessionId` | string | — Deprecated (`deprecated: true` in the Discovery document; see Notes). |
+| `decompositions` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsDecomposition>` | Output only. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
+| `evaluationResults` | `array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsEvaluationResult>` | Output only. |
+| `metric` | string | Output only. |
+| `score` | number (float) | Output only. |
+| `section` | string | Output only. |
+| `sectionSummary` | string | Output only. |
+| `sessionId` | string | Output only. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
 
 ### `GoogleCloudDialogflowV2SummarizationSection` fields
 
@@ -2027,6 +2027,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 ## Notes
 
 - Generated from the Discovery document(s) v3, v2, v3beta1, v2beta1 of `dialogflow` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/dialogflow.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v3 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v3.json, v2 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v2.json, v3beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v3beta1.json, v2beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v2beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- `Output only.` marks a field that has `readOnly: true` in the pinned Discovery documents linked on the `Generated from` line (they give no description for these fields). The Discovery API defines `readOnly` (`JsonSchema.readOnly` in discovery.v1.json, same commit, https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discovery.v1.json) as: "The value is read-only, generated by the service. The value cannot be modified by the client. If the value is included in a POST, PUT, or PATCH request, it is ignored by the service." This is the general definition; how the Dialogflow API handles such a field in a request was not tested.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GoogleCloudDialogflowV2SummarizationEvaluationMetricsSummarizationEvaluationResult.decompositions` (v2) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.

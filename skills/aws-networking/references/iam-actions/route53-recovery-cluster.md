@@ -8,6 +8,37 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `route53-recovery-cluster:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `route53-recovery-cluster` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/r53recovery/latest/dg/security_iam_id-based-policy-examples-routing.html (lines 157-182 of its Markdown twin https://docs.aws.amazon.com/r53recovery/latest/dg/security_iam_id-based-policy-examples-routing.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "route53-recovery-cluster:GetRoutingControlState",
+                "route53-recovery-cluster:ListRoutingControls"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "route53-recovery-cluster:UpdateRoutingControlStates",
+                "route53-recovery-cluster:UpdateRoutingControlState"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "Bool": {
+                    "route53-recovery-cluster:AllowSafetyRulesOverrides": "false"
+                }
+            }
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -42,8 +73,8 @@ Use `route53-recovery-cluster:<Action>` in the `Action` element of an IAM policy
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53-recovery-cluster.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (2 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `route53-recovery-cluster:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53-recovery-cluster.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/r53recovery/latest/dg/security_iam_id-based-policy-examples-routing.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/r53recovery/latest/dg/security_iam_id-based-policy-examples-routing.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

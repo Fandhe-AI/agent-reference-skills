@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # ABAP SDK return codes, errors, exceptions and logging
 
-How the ABAP SDK for Google Cloud passes error information to the calling program (exporting parameters and the exception `/GOOG/CX_SDK`) and how its embedded logging framework is used. Applies to the on-premises or any cloud edition v1.15 and the SAP BTP edition v1.1; differences are marked.
+How the ABAP SDK for Google Cloud passes error information to the calling program (exporting parameters and the exception `/GOOG/CX_SDK`) and how its embedded logging framework is used. Applies to the on-premises or any cloud edition v1.16 and the SAP BTP edition v1.1; differences are marked.
 
 ## Signature / Usage
 
@@ -110,7 +110,7 @@ ENDTRY.
 
 ## Notes
 
-- Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/developer (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/developer (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/developer (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Edition differences: the custom log object example and the `ZGOOG` / `ZABAP_SDK` log objects are in the on-premises source only; the SAP BTP source instead names `/GOOG/LOG_OBJECT` / `/GOOG/LOG_SUBOBJECT`, says the default log configuration is created in "Configure logging" (https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/install-config#configure_logging) and points to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/troubleshooting#view_logs. The error-handling code, tables and `461` guidance are identical in both sources.
 - Corrected from the official docs: the source writes `ELSE` without a period in the `IS_SUCCESS` and `IS_STATUS_OK` examples, ends the "Capture and display" example's `DATA lv_response  TYPE string,` line with a comma before `TRY.`, and calls `lo_translate->translate_translations EXPORTING ... es_err_resp = ls_err_resp.` without `CALL METHOD` or parentheses; none of these compile, so this page uses `ELSE.`, `DATA lv_response  TYPE string.` and a parenthesized call (the same correction as `abap-sdk-getting-support-diag-info` in this skill). The "Capture and display" block calls `is_error`, while the other examples use `is_success`; this is kept verbatim. The other variables (`lo_translate`, `ls_input`, `ls_output`, `lv_ret_code`, `lv_err_text`, `ls_err_resp`, `lo_exception`) are not declared in the source.

@@ -35,7 +35,7 @@ You can view each runtime metric by the following dimensions.
 | --- | --- | 
 | Runtime | The name of the runtime, for example, companyphp8. Use the runtime name, not the runtime ARN. When you use this dimension alone, the data includes all versions and aliases of the runtime. | 
 | RuntimeVersion | The name of the runtime version, for example, v8.3.2. Data for this dimension includes invocations that use this version, no matter which alias resolved to it. | 
-| RuntimeAlias | The name of the runtime alias, for example, prod. Data for this dimension includes invocations of functions that use this alias. Invocations of functions that are pinned to a runtime version aren't included. | 
+| RuntimeAlias | The name of the runtime alias, for example, prod. Data for this dimension includes invocations of functions that use this alias. Invocations of functions that use a specific runtime version in Manual mode aren't included. | 
 
 Lambda publishes each runtime metric with the following dimension combinations:
 - `Runtime`
@@ -45,7 +45,7 @@ Lambda publishes each runtime metric with the following dimension combinations:
 
 Lambda doesn't publish the `RuntimeAlias` or `RuntimeVersion` dimension alone. Every query must include the `Runtime` dimension.
 
-Lambda doesn't count invocations of functions that are pinned to a runtime version in **Manual** mode in the `RuntimeAlias` dimension. These invocations appear only when you view a metric by `Runtime` alone, or by `Runtime` and `RuntimeVersion`.
+Lambda doesn't count invocations of functions that use a specific runtime version in **Manual** mode in the `RuntimeAlias` dimension. These invocations appear only when you view a metric by `Runtime` alone, or by `Runtime` and `RuntimeVersion`.
 
 #### Granularity
 
@@ -84,7 +84,7 @@ Lambda doesn't check whether functions use a runtime resource before you delete 
 Choose a time range that's long enough to include functions that run infrequently, for example, 14–30 days.
 
 > [!NOTE]
-> If the `RuntimeInvocations` metric is zero, no functions invoked the resource during that time range. A zero value doesn't prove that no functions are configured to use the resource. An idle function might be invoked later. In addition, the metric for an alias doesn't include functions that are pinned to a runtime version. Their invocations appear only under the runtime version. Also check with your runtime consumers.
+> If the `RuntimeInvocations` metric is zero, no functions invoked the resource during that time range. A zero value doesn't prove that no functions are configured to use the resource. An idle function might be invoked later. In addition, the metric for an alias doesn't include functions that use a specific runtime version in **Manual** mode. Their invocations appear only under the runtime version. Also check with your runtime consumers.
 
 For more information, see [Deleting and restoring runtimes](https://docs.aws.amazon.com/lambda/latest/dg/cmr-delete.html) and [Runtime lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/cmr-lifecycle.html).
 
@@ -584,7 +584,7 @@ Function invocations are data events for the `AWS::Lambda::Function` resource ty
 The `lambda:AssociateRuntimeAlias` and `lambda:AssociateRuntimeVersion` actions are permission checks only. CloudTrail doesn't log them as separate events. Instead, CloudTrail logs the function operation that uses the runtime:
 - `CreateFunction20150331` – When you create a function that uses a runtime alias.
 - `UpdateFunctionConfiguration20150331v2` – When you set or change the runtime alias of a function.
-- `PutRuntimeManagementConfig` – When you pin a function to a runtime version in **Manual** mode.
+- `PutRuntimeManagementConfig` – When you set a function to a specific runtime version in **Manual** mode.
 
 These events include the runtime configuration of the function:
 - In `CreateFunction` and `UpdateFunctionConfiguration` events, `requestParameters` and `responseElements` include a `runtimeConfig` object with the `runtimeArn` and `runtimeAlias`. The `responseElements` also include `runtimeVersionConfig`, which shows the runtime version that the alias pointed to.
@@ -674,7 +674,7 @@ Functions that use the alias pick up the new version at their next cold start. C
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-monitoring.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-monitoring.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-monitoring.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-monitoring.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Mechanical change (MD051): the in-page fragment links (`#cmr-monitoring-cloudtrail`, `#cmr-monitoring-uses-progress`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/cmr-monitoring.html#<fragment>); the wording is unchanged.
 

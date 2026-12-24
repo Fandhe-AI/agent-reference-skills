@@ -280,6 +280,15 @@ with an [edition](https://docs.cloud.google.com/bigquery/docs/editions-intro).
 Use this flag with the `--merge`, `--plan`, `--renewal_plan`, `--split`, and
 `--slots` flags.
 
+**`--capacity_commitments=CAPACITY_COMMITMENTS`**
+:   A comma-separated list of the capacity commitments to upgrade to the target
+edition. Note that this list flag is plural (`--capacity_commitments`), which
+distinguishes it from the singular, boolean `--capacity_commitment` flag used
+for standard capacity commitment updates. Requires Google Cloud CLI version
+`596.0.0` or later. For more information, see
+[Upgrade the edition of reservations or commitments](https://docs.cloud.google.com/bigquery/docs/reservations-tasks#upgrade_the_edition)
+([Preview](https://cloud.google.com/products/#product-launch-stages)).
+
 **`--clear_all_tags={true|false}`**
 :   Only available on datasets and tables. To clear all
 [tags](https://docs.cloud.google.com/bigquery/docs/tags) from a
@@ -297,7 +306,30 @@ list of column names to use for clustering. To remove the clustering, set
 <var translate="no">COLUMNS</var> to `""` (the empty string). For more information, see
 [Modify the clustering specification](https://docs.cloud.google.com/bigquery/docs/manage-clustered-tables#modifying-cluster-spec).
 
+**`--condition=CONDITION_JSON`**
+
+:   ([Preview](https://cloud.google.com/products#product-launch-stages)) When
+used with the `--reservation_assignment` flag, updates the assignment's
+[Common Expression Language (CEL)](https://cel.dev/) condition as a JSON
+string in the format
+`{"expression": "EXPRESSION", "title": "TITLE", "description": "DESCRIPTION"}`.
+To clear the condition and make the assignment unconditional, set the value to
+the empty string (`""`). Requires Google Cloud CLI version `583.0.0` or later.
+You can't combine `--condition` with its partial variant flags.
+
+To update individual condition fields instead of passing a JSON string, use
+the following partial variants (requires Google Cloud CLI version `593.0.0` or
+later):
+
+- **`--condition_expression=EXPRESSION`:** updates the boolean CEL expression that defines the matching criteria (for example, `job.labels['env'] == 'prod'`).
+- **`--condition_title=TITLE`:** updates the condition title.
+- **`--condition_description=DESCRIPTION`:** updates the condition description.
+
+For more information, see
+[Conditional assignments and precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments).
+
 **`--target_job_concurrency=CONCURRENCY`**
+
 :   When used with the
 `--reservation` flag, specifies the target number of
 queries that execute simultaneously. The default value is 0, which means
@@ -305,9 +337,11 @@ that the concurrency is automatically set based on the reservation size.
 For more information, see [Use query queues](https://docs.cloud.google.com/bigquery/docs/query-queues).
 
 **`--dataset={true|false}` or `-d={true|false}`**
+
 :   To update a dataset, set to `true`. The default value is `false`.
 
 **`--default_kms_key=KEY`**
+
 :   Specifies the default Cloud KMS
 [key resource ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption#key_resource_id)
 for encrypting table data in a dataset. The default key is used if no explicit
@@ -351,6 +385,15 @@ the destination reservation. For more information, see
 **`--display_name=DISPLAY_NAME`**
 
 :   Updates the display name for a transfer configuration.
+
+**`--edition=EDITION`**
+
+:   The BigQuery edition to upgrade the specified resources
+to---for example, `ENTERPRISE` or `ENTERPRISE_PLUS`. Requires
+Google Cloud CLI version `596.0.0` or later. For more information, see
+[Upgrade the edition of reservations or
+commitments](https://docs.cloud.google.com/bigquery/docs/reservations-tasks#upgrade_the_edition)
+([Preview](https://cloud.google.com/products/#product-launch-stages)).
 
 **`--etag=ETAG`**
 
@@ -467,6 +510,16 @@ Replace `PLAN` with one of the following:
 - `ANNUAL`
 - `THREE_YEAR`
 
+**`--precedence=PRECEDENCE`**
+
+:   ([Preview](https://cloud.google.com/products#product-launch-stages)) When
+used with the `--reservation_assignment` flag, updates the integer priority
+for the assignment to resolve ambiguity when multiple assignments match a job.
+Higher values take priority over lower values (for example, `20` applies
+before `10`). Requires Google Cloud CLI version `583.0.0` or later. For more
+information, see
+[Conditional assignments and precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments).
+
 **`--refresh_window_days=DAYS`**
 
 :   An integer that specifies an updated refresh window
@@ -505,6 +558,16 @@ values:
 
 :   Specifies whether to update a reservation assignment. The default
 value is `false`.
+
+**`--reservations=RESERVATIONS`**
+
+:   A comma-separated list of the reservations to upgrade to the target
+edition. Note that this list flag is plural (`--reservations`), which
+distinguishes it from the singular, boolean `--reservation` flag used for
+standard reservation updates. Requires Google Cloud CLI version `596.0.0` or
+later. For more information, see
+[Upgrade the edition of reservations or commitments](https://docs.cloud.google.com/bigquery/docs/reservations-tasks#upgrade_the_edition)
+([Preview](https://cloud.google.com/products/#product-launch-stages)).
 
 **`--schema={SCHEMA_FILE|SCHEMA`}**
 
@@ -728,12 +791,16 @@ until the job is finished.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference (Markdown twin and rendered page fetched 2026-11-19).
+- Source: https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference (Markdown twin and rendered page fetched 2026-12-24).
 - Converted mechanically from the official Markdown twin: headings are one level lower than on the page; definition-list bodies are un-indented by four spaces so that they are not read as code; the `:` markers of the twin are kept (GitHub Markdown has no definition lists); indented code blocks are fenced; and the text of each code block is taken from the rendered page, because the twin shortens the dashes in result-table borders. The other changes to the text and the code examples, beyond this conversion, are listed in the Notes below.
 - Links to other pages of this reference point to the local files when the target heading exists here; all other links point to the official docs.
 - The official page is split into 3 files at section boundaries; this is part 3.
 - Source inconsistency (the text above is verbatim): this page says "don't add an extension to the filename" for schema and table definition files, but the `bq load` example of the bq command-line tool reference uses `./info_schema.json`, and the Specifying a schema page (https://docs.cloud.google.com/bigquery/docs/schemas) uses `./myschema.json`.
 - Corrected from the official docs: the short form of `--recursive` is written `-r{true|false}`, without the `=` that every other `-x={true|false}` short form on this page has. It is changed to `-r={true|false}`.
+- Not in the official page above: Google Cloud CLI 596.0.0 (2026-12-15) changed `--view_udf_resource` to read a local file only when the whole flag value is a file path. Repeat the flag for multiple local files; comma-separated Cloud Storage (`gs://`) URIs are still accepted. Source: https://docs.cloud.google.com/sdk/docs/release-notes (fetched 2026-12-24).
+- Not in the official page above: Google Cloud CLI 596.0.0 (2026-12-15) added `--secret_manager_managed_params` to `bq update --transfer_config` to specify parameters stored in Secret Manager. Source: https://docs.cloud.google.com/sdk/docs/release-notes (fetched 2026-12-24).
+- Not in the official page above: from Google Cloud CLI 596.0.0 (2026-12-15), `bq update` can read the JSON of `--connection_credential`, `--connector_configuration` and `--params` from a file when the flag value is the name of a file, which keeps credentials off the command line. Source: https://docs.cloud.google.com/sdk/docs/release-notes (fetched 2026-12-24).
+- Not in the official page above: Google Cloud CLI 596.0.0 (2026-12-15) removed the deprecated `--s3_service_directory_service` flag from `bq update --connection`; use `--service_directory_service`. Source: https://docs.cloud.google.com/sdk/docs/release-notes (fetched 2026-12-24).
 
 ## Related
 
