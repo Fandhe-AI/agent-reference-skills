@@ -79,7 +79,7 @@ For functions that wait for external callbacks:
 **Solutions:**
 - Verify that `DurableConfig` is set in your SAM template
 - Ensure your function code uses durable function SDK methods (e.g., `context.wait()`)
-- Check that you're using a supported runtime (TypeScript, JavaScript, Python)
+- Check that you're using a supported runtime (Node.js (JavaScript/TypeScript), Python, Java, C# (.NET), or a container image)
 
 #### Cannot retrieve execution history
 
@@ -112,10 +112,10 @@ For more information about testing and debugging, see:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/test-and-debug-durable-functions.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/test-and-debug-durable-functions.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
-- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; links are written as absolute URLs of the official pages; trailing spaces in the code are removed; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; links are written as absolute URLs of the official pages; trailing spaces in the code are removed; the wording is unchanged except for the correction below.
 - The source writes `execution-id` and `callback-id` in the `sam local` commands in double curly braces; they are written as `<...>`.
 - Adapted from the official docs: the source example has no decorator and passes the number `10` to `context.wait()`; https://docs.aws.amazon.com/lambda/latest/dg/durable-getting-started.html (retrieved 2026-12-24) decorates the Python handler with `@durable_execution`, which provides the `DurableContext`, and calls `context.wait(Duration.from_seconds(10))`.
-- The source lists TypeScript, JavaScript, and Python as supported runtimes. https://docs.aws.amazon.com/lambda/latest/dg/durable-getting-started.html (retrieved 2026-12-24) states "Durable functions currently support Python, Node.js (JavaScript/TypeScript), and Java runtimes, as well as container images (OCI)."
+- Corrected from the official docs: the source says "Check that you're using a supported runtime (TypeScript, JavaScript, Python)"; https://docs.aws.amazon.com/lambda/latest/dg/durable-supported-runtimes.html (retrieved 2026-12-24) shows "Durable functions are available for selected managed runtimes and OCI container images for additional runtime version flexibility. You can create durable functions for Node.js, Python, Java, and C# (.NET) using managed runtimes".
 
 ## Related
 
