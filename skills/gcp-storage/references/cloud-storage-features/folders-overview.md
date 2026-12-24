@@ -25,7 +25,9 @@ folder1/folder2/folder3/.../folder50/my-data.txt
   - `Folder: deleteRecursive` deletes a non-empty folder and all its contents. It starts a long-running operation and is not atomic: on an error (such as no permission to delete an associated managed folder) it keeps deleting everything else it can, then ends with a failure status and leaves the undeleted resources in the bucket. While it runs you can read the folder and its contents but cannot write to them.
   - A folder that becomes empty because its objects were deleted is not removed with them; delete it explicitly. Exception: from August 26, 2026, an Object Lifecycle Management `Delete` rule deletes empty folders that meet all of the rule's conditions (see Notes).
 
-Recursive delete request (no request body; the folder name is URL-encoded, for example `example-folder1%2Fexample-folder2%2F`):
+Recursive delete request (no request body; the folder name is URL-encoded, for example `example-folder1%2Fexample-folder2%2F`).
+
+Snippet taken from https://docs.cloud.google.com/storage/docs/json_api/v1/folders/deleteRecursive:
 
 ```text
 POST https://storage.googleapis.com/storage/v1/b/bucket/folders/folder/deleteRecursive

@@ -13,7 +13,7 @@ Pool lifecycle states (literal values from the source):
 ```text
 CREATING -> READY
 READY -> UPDATING -> READY
-Flex Unified: DEGRADED (recovery for reasons other than a backend infrastructure change or an ONTAP upgrade)
+Flex Unified: DEGRADED (entered when the pool needs recovery for reasons other than a backend infrastructure change or an ONTAP upgrade)
 ```
 
 Snippet: literal state names from this page (the twin has no code).
