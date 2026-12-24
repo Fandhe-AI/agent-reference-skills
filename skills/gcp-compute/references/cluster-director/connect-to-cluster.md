@@ -31,7 +31,7 @@ gcloud alpha cluster-director clusters ssh my-cluster \
 | Task | Role | Permission |
 |---|---|---|
 | View clusters | Cluster Director Editor (`roles/hypercomputecluster.editor`) on project | `hypercomputecluster.clusters.list`, `hypercomputecluster.clusters.get` |
-| Connect to a node | Compute OS Login (`roles/compute.osLogin`) on project; Service Account User (`roles/iam.serviceAccountUser`) on the Compute Engine default service account | `compute.instances.osLogin`, `iam.serviceAccounts.actAs` |
+| Connect to a node | Compute OS Login (`roles/compute.osLogin`) on project; Service Account User (`roles/iam.serviceAccountUser`) on the service account attached to the node | `compute.instances.osLogin`, `iam.serviceAccounts.actAs` |
 | Node secured by IAP | IAP-Secured Tunnel User (`roles/iap.tunnelResourceAccessor`) on project | `iap.tunnelInstances.accessViaIAP` |
 
 ## Notes
@@ -42,7 +42,7 @@ gcloud alpha cluster-director clusters ssh my-cluster \
 - For SSH errors see Compute Engine "Troubleshooting SSH errors": `https://docs.cloud.google.com/compute/docs/troubleshooting/troubleshooting-ssh-errors`.
 - The Slurm controller node cannot be connected to (see [orchestration.md](./orchestration.md)).
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/cluster-director/clusters/ssh (gcloud 593.0.0 help, alpha track).
-- Source: https://docs.cloud.google.com/cluster-director/docs/manage/connect-to-cluster (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/cluster-director/docs/manage/connect-to-cluster (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -25,6 +25,7 @@ vercel inspect https://example-app.vercel.app --logs --wait
 - If deployment is queued or canceled there are no logs to display
 - Combine `--logs --wait` to stream all build logs until deployment is ready
 - Release notes (vercel@69.8.0): `vercel inspect` has a Deployment Checks section, with failed checks first, only the latest attempt of each check, and what each check blocks. `--json` includes all runs and their links in `checkRuns`, or `null` with a warning when the results are unavailable.
+- Release notes (vercel@69.9.0): `vercel inspect` reads piped stdin to the end. Input stops at 1 MiB, and the read fails if stdin stays open with no new input for 5 seconds. A failed or oversized read is reported as an error (a JSON error document with `--json` or in non-interactive runs).
 - Source: https://vercel.com/docs/cli/inspect (fetched 2026-11-14)
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
