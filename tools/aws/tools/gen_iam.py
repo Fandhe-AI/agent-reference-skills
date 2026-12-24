@@ -119,8 +119,30 @@ def brace_adapted(n):
 BRACE = re.compile(r'\{\{([^{}\n]+)\}\}')
 
 
+# 2026-12-24: 手で選んだ例（iam_twins.py --pinned の入力 pinned.tsv。picks.tsv と同じディレクトリ、無ければ空）。
+# label = 例の種類の説明（空なら従来の "a policy example"。identity-based でない例・断片・CLI コマンドの一部はここに書く）、
+# lang = fence の言語、strip = 'line-numbers' なら twin が各行の先頭に付けた行番号（" 1. "）だけを除く。
+PINNED = {}   # main() で読む
+LINE_NO = re.compile(r'^ ?\d{1,3}\. ')
+
+
+def pin(pick):
+    return PINNED.get(pick['prefix'], {})
+
+
+def number_adapted(n):
+    return (f'Adapted (not in the official docs): the Markdown twin numbers the {n} lines of this policy; only the line '
+            'numbers are removed.')
+
+
+def policy_json(pick, body):
+    """括弧やリンクを除いた例が JSON として読めることを確かめる（label のある例は断片や CLI コマンドのことがあるので対象外）。"""
+    if not pin(pick).get('label'):
+        json.loads('\n'.join(body))
+
+
 def snippet_body(pick, twin_dir):
-    """(写す行, 除いた数, 最初の原文, 種類 None | 'link' | 'brace')。"""
+    """(写す行, 除いた数, 最初の原文, 種類 None | 'link' | 'brace' | 'number')。"""
     if not pick:
         return [], 0, None, None
     L = open(os.path.join(twin_dir, pick['file']), encoding='utf-8').read().split('\n')
@@ -129,6 +151,13 @@ def snippet_body(pick, twin_dir):
     # 規則 3 と同じ正規表現で除く。picks.tsv の twin（data/iam-twins/tw/）は clean_twin.py を通していない生の twin のため、
     # 以前は 10 ページ（cloudformation / dynamodb / iam / s3 等）の fence に空白列が残っていた
     body = [POLICY_WS.sub(r'\1', ln) for ln in L[a - 1:b]]
+    if pin(pick).get('strip') == 'line-numbers':
+        nos = [LINE_NO.match(ln) for ln in body]
+        if not all(nos) or [int(m.group(0).strip()[:-1]) for m in nos] != list(range(1, len(body) + 1)):
+            raise SystemExit(f"lines of the snippet of {pick['prefix']} are not numbered 1..{len(body)}")
+        body = [LINE_NO.sub('', ln) for ln in body]
+        json.loads('\n'.join(body))
+        return body, len(body), nos[0].group(0), 'number'
     links = [m.group(0) for ln in body for m in MD_LINK.finditer(ln)]
     braces = [m.group(0) for ln in body for m in BRACE.finditer(ln)]
     if links and braces:
@@ -145,7 +174,7 @@ def snippet_body(pick, twin_dir):
         if any('`' in x for x in braces):
             raise SystemExit(f"backtick inside a {{{{ }}}} marker in the snippet of {pick['prefix']}")
         body = [BRACE.sub(r'\1', ln) for ln in body]
-        json.loads('\n'.join(body))
+        policy_json(pick, body)
         return body, len(braces), braces[0], 'brace'
     return body, 0, None, None
 
@@ -156,12 +185,13 @@ def snippet(pick, twin_dir):
     a, b = int(pick['start']), int(pick['end'])
     body, n, _, kd = snippet_body(pick, twin_dir)
     how = {'link': 'verbatim except for the Markdown link syntax removed as noted below',
-           'brace': 'verbatim except for the placeholder braces removed as noted below'}.get(kd, 'verbatim')
-    ad = {'link': link_adapted, 'brace': brace_adapted}[kd](n) if kd else None
+           'brace': 'verbatim except for the placeholder braces removed as noted below',
+           'number': 'verbatim except for the line numbers removed as noted below'}.get(kd, 'verbatim')
+    ad = {'link': link_adapted, 'brace': brace_adapted, 'number': number_adapted}[kd](n) if kd else None
     # 出典はコーディネーター指示どおり docs のページ（.html）。行番号はその Markdown twin（.md）の行で、照合はその twin で行う
     return ([f"Snippet taken from {html_of(pick['url'])} (lines {a}-{b} of its Markdown twin {pick['url']}, retrieved "
              f"{pick_date(pick)}, {how}: {origin_text(pick)}):", '']
-            + ([ad, ''] if ad else []) + ['```json'] + body + ['```', ''])
+            + ([ad, ''] if ad else []) + ['```' + (pin(pick).get('lang') or 'json')] + body + ['```', ''])
 
 
 def origin_text(pick):
@@ -171,7 +201,7 @@ def origin_text(pick):
         return (f"a policy example from the {SUCC[pick['prefix']]['successor_guide']}, the guide of the successor service "
                 'named by the service\'s own guide (see Notes)')
     return ('a policy example from the IAM User Guide' if pick.get('origin') == 'iam-ug'
-            else 'a policy example from the service\'s own documentation')
+            else f"{pin(pick).get('label') or 'a policy example'} from the service's own documentation")
 
 
 def successor_note(pick):
@@ -193,6 +223,18 @@ SUCC, SUCC_DATE = {}, {}   # iam_twins.py --successor の入力 successor.tsv �
 UNPUB = {}   # iam_twins.py --unpublished の入力 unpublished.tsv（picks.tsv と同じディレクトリ、無ければ空）。main() で読む
 
 
+NOEX_TEXT = {}   # 2026-12-24: noex-text.tsv（列 prefix / note。picks.tsv と同じディレクトリ、無ければ空）。確かめたガイドを名指しする文
+
+
+def load_noex_text(path):
+    for i, r in enumerate(csv.DictReader(open(path, encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE), 2):
+        if not r['note'].startswith('- No policy example: ') or re.search(r'\]\((?!https?://)', r['note']) or r['prefix'] in NOEX_TEXT:
+            raise SystemExit(f'noex-text.tsv:{i}: needs one "- No policy example: " note per prefix, without relative links')
+        if r['prefix'] not in NOEXT:
+            raise SystemExit(f"noex-text.tsv:{i}: {r['prefix']} is not in noex.tsv")
+        NOEX_TEXT[r['prefix']] = r['note']
+
+
 def noex_note(p):
     """fence を置かない prefix の Notes 行（2026-12-01 コーディネーター指示: 理由を英語で、場合ごとに事実どおり書く）。
     理由は iam_twins.py pick が noex.tsv に書いた kind（none / unreachable / unpublished / no-link / gated / excluded）で決まる。
@@ -200,6 +242,8 @@ def noex_note(p):
     r = NOEXT.get(p)
     if r is None:
         raise SystemExit(f'{p}: no policy example and no row in noex.tsv')
+    if p in NOEX_TEXT:
+        return NOEX_TEXT[p]
     act = f'a JSON policy example whose `Action` or `NotAction` names `{p}:`'
     ug = f"{r['iamug_pages']} pages of the IAM User Guide"
     if r['kind'] == 'none':
@@ -414,7 +458,8 @@ def gen(p, m, pages, pick, twin_dir, np_, secs=None):
     if pick:
         _, nl, first, kd = snippet_body(pick, twin_dir)
         tail.append(f"- Source: {html_of(pick['url'])} (retrieved {pick_date(pick)} as the Markdown twin {pick['url']}). "
-                    'The policy example in Signature / Usage is copied from this page '
+                    'The policy example in Signature / Usage ' + (f"({pin(pick)['label'].rstrip(',')}) " if pin(pick).get('label') else '')
+                    + 'is copied from this page '
                     + ('of the IAM User Guide' if pick.get('origin') == 'iam-ug' else successor_note(pick)
                        if pick.get('origin') == 'successor' else 'of the service\'s own documentation')
                     + (' with the change described in the next line' if nl else '')
@@ -427,6 +472,10 @@ def gen(p, m, pages, pick, twin_dir, np_, secs=None):
             tail.append(f"- Adapted from the official docs: in lines {pick['start']}-{pick['end']} the Markdown twin wraps {nl} "
                         f"placeholder value{'s' if nl != 1 else ''} of the policy example in double curly braces (for example "
                         f"`{first}`); only the braces were removed, leaving the values unchanged.")
+        elif kd == 'number':
+            tail.append(f"- Adapted from the official docs: in lines {pick['start']}-{pick['end']} the Markdown twin starts each "
+                        f"line of the policy example with a line number (for example `{first.strip()}`); only the line numbers "
+                        'were removed.')
     else:
         tail.append(noex_note(p))
     if secs and len(secs) > 1:
@@ -771,6 +820,16 @@ def main():
     picks = load_picks(picks_tsv)
     NOEXT.update({r['prefix']: r for r in csv.DictReader(
         open(os.path.join(os.path.dirname(os.path.abspath(picks_tsv)), 'noex.tsv'), encoding='utf-8'), delimiter='\t')})
+    pp = os.path.join(os.path.dirname(os.path.abspath(picks_tsv)), 'pinned.tsv')
+    if os.path.exists(pp):
+        PINNED.update({r['prefix']: r for r in csv.DictReader(open(pp, encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE)})
+        for q, r in PINNED.items():
+            k = picks.get(q) or {}
+            if (r['url'], r['start'], r['end']) != (k.get('url'), k.get('start'), k.get('end')):
+                raise SystemExit(f'{q}: pinned.tsv and picks.tsv name different examples')
+    nt = os.path.join(os.path.dirname(os.path.abspath(picks_tsv)), 'noex-text.tsv')
+    if os.path.exists(nt):
+        load_noex_text(nt)
     up = os.path.join(os.path.dirname(os.path.abspath(picks_tsv)), 'unpublished.tsv')
     if os.path.exists(up):
         UNPUB.update({r['prefix']: r for r in csv.DictReader(open(up, encoding='utf-8'), delimiter='\t')})

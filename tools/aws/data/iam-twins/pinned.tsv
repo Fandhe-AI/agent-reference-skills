@@ -1,0 +1,152 @@
+prefix	url	start	end	sha256	label	lang	strip
+acm-pca	https://docs.aws.amazon.com/privateca/latest/userguide/auth-CustManagedPolicies.md	29	38	80d9f213f1708b5f4f7c8c49d761f29808190d1d4a24057db04a70bfc6de8862			
+agent-registry	https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-record-visibility-examples.md	466	486	30889e0c37263b09200209f81d62fa7435f9f53ec1212df5949c6f21bda86adb			
+aiops	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Investigations-Security.md	47	72	98c903b839fa2fe3bea1a19610c69bcca2506d0a50cedc1e74a5f38e3ecaad79			
+airflow	https://docs.aws.amazon.com/mwaa/latest/userguide/access-policies.md	564	575	5d560f3f6609b710eef7f248379716790d5d16e335fa3cf8714263b205c7d7e1			
+airflow-serverless	https://docs.aws.amazon.com/mwaa/latest/mwaa-serverless-userguide/workflows-event-driven.md	82	96	6712fcbb0996408b80bd436b23dd854de8dc034830147135dbb4785cbd81037a			
+apigateway	https://docs.aws.amazon.com/apigateway/latest/developerguide/security_iam_id-based-policy-examples.md	83	96	c3466f09286e6414ac200393a8f22e3a46814c6e2414228d72d2e3aa311a77aa			
+apiportal	https://docs.aws.amazon.com/apigateway/latest/developerguide/apiportal-portals-access.md	44	60	075a1e531ddb7c841f6833f9312e5d13b2657d35f52eeda10307ca508e981cab			
+appconfig	https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use-additional-features-multi-account.md	103	114	cdd357bc9904c7c98af06f6647e20a4151a98017cb30a6023c95af3c1452a03a			
+application-autoscaling	https://docs.aws.amazon.com/autoscaling/application/userguide/resource-tagging-support.md	105	117	eff636d770b3a3b9ab953c71f7ac42eff3970c3a134e61df6af968937b154e5f			
+application-signals	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Service-Application-Observability-for-AWS-GitHub-Action.md	238	283	e590219310cf8e254f350125c05883e5f7497d2760cf9a5a060930dcf4e3eebd			
+application-transformation	https://docs.aws.amazon.com/microservice-extractor/latest/userguide/microservice-extractor-prerequisites.md	59	109	73a00c11dd1381cab2b03837d0f01b635d15aae9e32795cf0e74915fd5be5384			
+applicationinsights	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/security-iam-awsmanpol-appinsights.md	154	166	18d4f76ab622ac2d23d6845b1718063b5ce583d77286f32380862bad93eb6ff2			
+apprunner	https://docs.aws.amazon.com/apprunner/latest/dg/security_iam_id-based-policy-examples.md	88	100	ccd4a4dfd42e0c1682aa0f7c9ec35f170012ff548c1fbe1dd1326f1bbb4a3b47			
+appsync	https://docs.aws.amazon.com/appsync/latest/devguide/merged-api.md	433	442	822f1b37b97dd009a36af40a9f4417f8633c6ed475bc542555df28f142f2a41b			
+aps	https://docs.aws.amazon.com/prometheus/latest/userguide/AMP-onboard-ingest-metrics-OpenTelemetry.md	76	90	cf2a872696e4211a085520842875c0885812f57d81599f4bdcf59c0ffb0ba19d			
+arc-region-switch	https://docs.aws.amazon.com/r53recovery/latest/dg/security_iam_region_switch_manual_approval.md	13	24	8cda3b1f297c95727150be63b79c3054b33d26240e73fd6aba36885bbd40692d			
+arc-zonal-shift	https://docs.aws.amazon.com/r53recovery/latest/dg/security_iam_id-based-policy-examples-zonal.md	82	98	3a3db9085fbf8933f19cf61f7ad0240b89be62103e4160368a18264a5886108d			
+artifact	https://docs.aws.amazon.com/artifact/latest/ug/example-iam-policies.md	131	142	09b548b992b9dbd08037095d362d44a4450fea9863060865a49941d5b5aa446b			
+autoscaling-plans	https://docs.aws.amazon.com/autoscaling/plans/userguide/security_iam_id-based-policy-examples.md	39	54	9fe4755ca4fcc5099c45ed235c0b225c751272d2b42073fcd50e30c71a8859f1			
+aws-portal	https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-example-policies.md	78	87	3b6f0364c81f4fac7554625c13b67fc22f0361f2e629f849efd7caf251905876			
+batch	https://docs.aws.amazon.com/batch/latest/userguide/CWE_IAM_role.md	43	54	3d5adc889d2648390fa7c8af506aef7c4ea07d910410ad099e8da3c70d365416			
+bedrock	https://docs.aws.amazon.com/bedrock/latest/userguide/kb-permissions.md	508	519	65453500931c82e0cffd635bda4c60c8b988050029c9c383221ffc6d6754e37b			
+bedrock-agentcore	https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-rules-propagation.md	38	47	4df2673e5048634e90c4ecc139c3e0ceb5052a569284c0294e6fe1741f8a3ca6			
+bedrock-mantle	https://docs.aws.amazon.com/bedrock/latest/userguide/inference.md	48	63	11242e7458710c0fc75f0ccf4938ddbb8c09ab73bbae700389bdc0429828bae5			
+ce	https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-example-policies.md	856	867	f22b3cced11b06e0f4228a3d154a64d179c914a0a3e3de243784776280cc28c2			
+cleanrooms	https://docs.aws.amazon.com/clean-rooms/latest/userguide/ml-roles.md	451	476	c3056d807d4c90e20915453a548ee8dc0f11e77d3829717413f4166cd4fe4fbf			
+cleanrooms-ml	https://docs.aws.amazon.com/clean-rooms/latest/userguide/ml-behaviors.md	26	47	d3960f859c572b0c09531b77f480609cf38d7ec499ccccdc626af8c1bc48b9da	a resource-based policy example, not an identity-based policy,		
+clouddirectory	https://docs.aws.amazon.com/clouddirectory/latest/developerguide/getting_started_using_vpc_endpoints.md	49	61	4662967e82fa6aa3a8dda9f7bf54fcb8c46e711ee111a387c5ecea82dbb0fb39	a VPC endpoint policy example, not an identity-based policy,		
+codedeploy-commands-secure	https://docs.aws.amazon.com/codedeploy/latest/userguide/vpc-endpoints.md	82	95	4e496a8046b83f8cabbf675fa035526db5d0a56d4a77e3cfb9307c0be109f9e8			
+codeguru	https://docs.aws.amazon.com/codeguru/latest/profiler-ug/auth-and-access-control-iam-identity-based-access-control.md	163	179	cae8dcb2c7ec02895ed4ff17762b8414570883d8e4ccd26013028c8b2176bb08			
+codeguru-profiler	https://docs.aws.amazon.com/codeguru/latest/profiler-ug/setting-up-long.md	50	62	69be3924408c9b615adcc634430f6966452e060b4a02a8458d300646b964a827			
+codestar-notifications	https://docs.aws.amazon.com/dtconsole/latest/userguide/security_iam_id-based-policy-examples-notifications.md	241	257	2188f5c72aa7b22e90e2c3c1f05c329160db3fd036706f405c878dd152a06650			
+cognito-identity	https://docs.aws.amazon.com/cognito/latest/developerguide/vpc-interface-endpoints.md	372	390	629cc9273a6a6d42d7d863dd6b4166ed657780bd37d5d57960c220eff7c9062b			
+cognito-idp	https://docs.aws.amazon.com/cognito/latest/developerguide/vpc-interface-endpoints.md	347	365	da0eda8f2cd61b4fc71161af4bf5f0b6d7079e180b865757188cfb665a17b41f			
+cognito-sync	https://docs.aws.amazon.com/cognito/latest/developerguide/security_iam_id-based-policy-examples.md	130	142	a8c3260470a3c5947a9c2208b0afc1b056de710b8548e3c486a5085c9e3573c3			
+continuum	https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli-security.md	43	52	e4b1d0bd9adae60a76f7e8474a3c7774e8380299d6cd8664047c13619809be4b			
+controltower	https://docs.aws.amazon.com/controltower/latest/controlreference/tagging.md	24	38	41609194f72da8ff3c9f05a87fcb4e8a2cf562e1c681cf38ad130cda7b661537			
+cost-optimization-hub	https://docs.aws.amazon.com/cost-management/latest/userguide/billing-permissions-ref.md	492	505	93f7aeee8488866c31efaad2a2bc7c2c40cabd968070db3ca1b694f178a8d878			
+cur	https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-example-policies.md	491	511	1f2311feecf41d9da51673a4407961c31059cb5c741837577eb8b8a9766dc190			
+dataexchange	https://docs.aws.amazon.com/data-exchange/latest/userguide/add-data-sets.md	44	61	ce7feffb0b5cf25d6f80d173004ec7c6c96f3723f7d628a176d3a7098228a083			
+datazone	https://docs.aws.amazon.com/datazone/latest/userguide/data-portal-permissions.md	42	55	e4547864dd86132f9723df834400ba2b457616aedb6be8c63419a8293081accb			
+dax	https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cross-account-access.md	136	155	031c27b9e2f61fc9bc0f68a59f68f8ea6cfd979d9f9db03555571a35a9c7e32b			
+dlm	https://docs.aws.amazon.com/ebs/latest/userguide/dlm-prerequisites.md	19	53	13dcf0157072915a73de288ace4afd5e234abdb55eb5f8dc845edaef9674f548			
+dms	https://docs.aws.amazon.com/dms/latest/userguide/fa-resources.md	203	216	0af574a1aafbacfe42ce20bc01d834534e9a266a3cdbb31df292dd9d7326117f			
+docdb-elastic	https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-managed-policies.md	461	485	cb2ab9c04b1c1a9db8522d6d7039c7e2bb315eea9f7b91d3a580eebb67460cae			
+ds	https://docs.aws.amazon.com/directoryservice/latest/admin-guide/IAM_Auth_Access_Overview.md	78	87	60e1e2f513f51cc95f182746695df3d2eca03ff89b6d67057888dae253f6160b			
+ds-data	https://docs.aws.amazon.com/directoryservice/latest/admin-guide/iam_dsdata-condition-keys.md	121	136	deb6377deedcfdbec15b587a5cd9d94e113e5138a77aabb318a3dc6246169fd7			
+ebs	https://docs.aws.amazon.com/ebs/latest/userguide/ebsapi-permissions.md	25	43	946dc23477d1eba73f7f0234ab28b056d8d27aeab0e054840a46eeb2b8fa4fc6			
+ec2-instance-connect	https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-tutorial.md	42	55	51bc0ee624d8262c1484d2f6ae72061340b4f589e3a78baca58f47dbce2a9e55			
+ecr	https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.md	59	72	41f173b5409e02cd2e4660fb244f93b50c9df4d0badef2d51a324beae7167b13			
+ecr-public	https://docs.aws.amazon.com/AmazonECR/latest/public/public-registry-settings-iam.md	18	27	3f3d067348cf2fe2aeb76e32bb5bd1592e9a3ce81a3d7642e2996ba07c0d8bb2			
+eks-auth	https://docs.aws.amazon.com/eks/latest/userguide/pod-id-agent-setup.md	34	45	241daa50418860e789f44d5f57896fff0e350f2771e9e4d4b3bc4f0035fd9373			
+eks-mcp	https://docs.aws.amazon.com/eks/latest/userguide/eks-mcp-getting-started.md	387	389	7465af9cb7f390c1d4860ae5461fc4128b04b130dcfa2c452763d99f878281d0	part of an AWS CLI command that contains the policy as escaped JSON,	bash	
+elasticache	https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.IdentityBasedPolicies.md	125	136	384e6cd5411f27e8ca5e683da764faccd8ab2760a880fcc6677a64624e4cea43			
+elasticmapreduce	https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-auto-termination-policy.md	82	94	aacd694e0097b54cb13a4edbebc3015b9499f7e95bafd826a468557ed6307da5			
+emr-containers	https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/setting-up-iam.md	122	139	bcad0f5bdecf6ccb632ffdef1edaaa391bf703c0b0d0aef7096243255586a753			
+entityresolution	https://docs.aws.amazon.com/entityresolution/latest/userguide/security_iam_service-with-iam.md	77	80	f574e7076d3a25357e6281027329fe45659c9da165583369f6f40f6ba8d6700f	a fragment, only the `Action` element of a policy and not a complete policy,	text	
+events	https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-use-conditions.md	135	145	87d11c31c794dab63de832466b34af760c7794dbeecaa14fc579af5695738046			
+execute-api	https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-settings-method-request.md	281	292	1b84bff7c90fd54ac49c8ca38b38c7d21689052195c654375a7e46e903c5a821			
+freetier	https://docs.aws.amazon.com/cost-management/latest/userguide/ce-q-security.md	26	124	eac55dda489fe9032115cdf29d7dc716fb2230ea2e2fe67043f4c1d177dcbca8			
+globalaccelerator	https://docs.aws.amazon.com/global-accelerator/latest/dg/security_iam_id-based-policy-examples.md	97	108	37836f336626b9157adf6b39102aec4f007be160c8bcb3e79a00cc2344abdc1a			
+grafana	https://docs.aws.amazon.com/grafana/latest/userguide/security-iam-awsmanpol.md	172	182	4bc8596a0b250e2deeb04159cf6b23a46a0a827086dbba66f159412a401fb602			
+identity-sync	https://docs.aws.amazon.com/singlesignon/latest/userguide/using-service-linked-roles.md	63	220	390739a5e2bb1b031f21de65c5fe8a4e7eb61b75777adae225123a4dce7ac759	the permissions policy of a service-linked role		
+inspector-scan	https://docs.aws.amazon.com/inspector/latest/user/configure-cicd-account.md	36	46	cf4f2793355dd0ca63a3e421637c37da3cca004ba33a1dbef9cb0bbc2bb38d98			
+inspector2-telemetry	https://docs.aws.amazon.com/inspector/latest/user/inspector-azure-setup-inspector.md	81	90	1a5128383b1af63f9ffe0ecfab21532ff50d65b613ba89d22325b2778139b3d0			
+internetmonitor	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account-Setup.md	150	211	68128ea92ec63caa507a30296cc0a971573094b1cf7dd8513da8d407d38d8fe3			
+kafka	https://docs.aws.amazon.com/msk/latest/developerguide/security_iam_id-based-policy-examples-access-one-cluster.md	13	28	8d3e50b79100410cea6897bff27a311da30471abb0e578053cdab3e6c8054a42			
+kafka-cluster	https://docs.aws.amazon.com/msk/latest/developerguide/create-iam-role.md	28	53	51c82dd6b9a02a088bf6acaae5c166d81a8f07319452305ce5eb59870f0f9d57			
+kafkaconnect	https://docs.aws.amazon.com/msk/latest/developerguide/mkc-security-iam-awsmanpol.md	26	66	ae1d9252a2795f5a5994c03ff448dac5b50f992ed9b2627b8c306bc88c278e11			
+kendra-ranking	https://docs.aws.amazon.com/kendra/latest/dg/vpc-interface-endpoints.md	73	84	e52f3ee3f3c79c363bb4cb008eea89d058d7c1b4a320306559fcb3a630720688	a VPC endpoint policy example, not an identity-based policy,		
+kinesisanalytics	https://docs.aws.amazon.com/kinesisanalytics/latest/dev/using-identity-based-policies.md	236	247	851a87adc1518ea9ddff2ac98343971b8156360194a19f58bd40902eab4a34b1			
+lakeformation	https://docs.aws.amazon.com/lake-formation/latest/dg/access-control-underlying-data.md	79	88	40d69be5fae2f567fba7b671baf06729e27d02844bbc7c5307a757e9abde50fc			
+lambda	https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-security.md	29	38	54a0a2467cbc486ace4ccfd4b4a25e9766969312431e136befd120e4fc12e9c0			
+license-manager	https://docs.aws.amazon.com/license-manager/latest/userguide/identity-access-management.md	93	113	466aa610c375b53385d73fa88262bb61a2390f583a52fe77343f60fbc55a7d14			
+lightsail	https://docs.aws.amazon.com/lightsail/latest/userguide/security_iam_resource-based-policy-examples.md	120	193	1deca1b1c8529a9de2b5f5f5a904036b35601a4e07f95ee6493aedf4ef59859f			
+macie2	https://docs.aws.amazon.com/macie/latest/user/security_iam_id-based-policy-examples.md	208	222	99c4ec458c3b41b19ff1fd26c91caef3bfb038a074c970a4edda6e6d9cf577d5			
+mapcredits	https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-example-policies.md	1077	1088	c9c97c3a6e4db3ab41f977e056db3d1d4dfd77e4e81b9640fbc876a180bbc62f			
+memorydb	https://docs.aws.amazon.com/memorydb/latest/devguide/iam.identitybasedpolicies.md	127	138	38b36864ce967d1d3cd32194cd8d74f21d04acca414d422eae0be1b8662fd6a1			
+neptune-db	https://docs.aws.amazon.com/neptune/latest/userguide/iam-data-access-examples.md	111	120	b7846f7b8fa9f6869094f18fbc785718e30055a414febef2bfe2fb65b2528d31			
+neptune-graph	https://docs.aws.amazon.com/neptune-analytics/latest/userguide/security-iam-awsmanpol-graph-read-only.md	22	79	0f967efa5f6b7cae70d7b66448cc7f014674f37f6c366540d0b293a086d052b3			
+networkflowmonitor	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-and-interface-VPC.md	177	186	1a1c7d12cd182c412af65422f04bb2becceace37241eadf4b25fb76a495218d8	a VPC endpoint policy example, not an identity-based policy,		
+networkmonitor	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-NW-permissions.md	20	33	3bab1b1c35d3054b5b11861228f59d4bb54c27400f218ebec77ba7df469026b5			
+notifications-contacts	https://docs.aws.amazon.com/notifications/latest/userguide/resource-level-permissions.md	117	132	e94d1ece9b941131e9f90be5a2d004389b42f6e90675008c87634cca26302c2e			
+nova-act	https://docs.aws.amazon.com/nova-act/latest/userguide/security-iam-awsmanpol.md	33	56	6344bac751667251ba568d0846cd1e9134ba9428805eb95d151ee273c0eb617a			
+oam	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account-Setup.md	36	57	ac1539bd9c215aca30d402e9a95907952ab66a0d7fd57a27d981e7f174cd4f8a			
+observabilityadmin	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/pipeline-iam-reference.md	785	800	a9aff4a532654efd5d3bed76fd3eb7ad3222b03a65a6ef37e69cce74bf67a4a3			
+opensearch	https://docs.aws.amazon.com/opensearch-service/latest/developerguide/application-auth-iam.md	19	28	292f637c4fe788e1b014bd036ba588893a11ed133d2b632a456040d8c65266f4			
+pca-connector-ad	https://docs.aws.amazon.com/privateca/latest/userguide/connector-for-ad-getting-started-prerequisites.md	69	135	bdd4e35c7fb2c935c31fd05381e3720924e7b25db1e75001caeb06bcc4a27a0e			
+pca-connector-scep	https://docs.aws.amazon.com/privateca/latest/userguide/connector-for-scep-setting-up.md	25	73	f086107439083a3db91b28c912deeefd3a97e58e6f93f8bf0b9394014af904f0			
+pcs	https://docs.aws.amazon.com/pcs/latest/userguide/security-instance-profiles.md	35	46	90bad022f79574ce910b9a068c2841523322e5d6bf2ea782a3d488d6d5d37201			
+personalize	https://docs.aws.amazon.com/personalize/latest/dg/service-role-managed.md	56	67	319ab4898c341c714a023d8ec298e31478a529c623200c049bee6d86d3bc553e			
+pi	https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.access-control.dimensionAccess-policy.md	19	54	fdb5b05f80b05fc7ac80f2e2fc5424b1a40d41ba095205672cff8c1fadc492dd			
+pricingplanmanager	https://docs.aws.amazon.com/PricingPlanManager/latest/UserGuide/getting-started-pricingplanmanager-api.md	58	67	114fb256edc805f3424fef9df5c0ba9a857fb8b028eba1495350072d5c6a5c4e			
+qapps	https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/deploy-q-apps-iam-permissions.md	32	138	72a84f76ba259e4d1109bf96a96840644842a23cc1de342d26afa57987f70449			
+qbusiness	https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/conversation-api.md	65	75	17e9cec2a4fe7ea099169c88bd8baf44a87802e81c13503ca68227bb3b3a20b5			
+qdeveloper	https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/id-based-policy-examples-users.md	172	186	6f1d5dfb663fe50191f0c97d308db924aeb3cd5cff4a69cabc11e757ec299824			
+quicksight	https://docs.aws.amazon.com/quick/latest/userguide/monitoring-with-cloudwatch-logs.md	65	73	d83f702e5c24770c00be7dd0430bcfc595db8b439b64a7a890fa3fa62e159b45			
+ram	https://docs.aws.amazon.com/ram/latest/userguide/security-iam-policies-examples.md	31	56	cac3f3ab8f1cb3a33106552d67a19c34e00148e71f223731694c112e12808e1c			
+redshift-data	https://docs.aws.amazon.com/redshift/latest/mgmt/data-api-iam.md	159	176	4a543ba8d94508d84f1567c07b48fbb23c573d1c213bd6148cc02acfcdc365c9			
+redshift-serverless	https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-express-permissions.md	41	50	c7ae9e856869f141ed513deab64057d8cec7f5de6098119f51d9faba83221194			
+rolesanywhere	https://docs.aws.amazon.com/rolesanywhere/latest/userguide/vpc-interface-endpoints.md	46	59	8aed74ae0bdc00d459a3e93c50d0f3abb53522305071eabb487401bc281472b9	a VPC endpoint policy example, not an identity-based policy,		
+route53-recovery-cluster	https://docs.aws.amazon.com/r53recovery/latest/dg/security_iam_id-based-policy-examples-routing.md	157	182	74daec918efc6c83d57bf4f2356450c14808f4b16d8d0ebeb03b7f3d7f5db009			
+route53-recovery-control-config	https://docs.aws.amazon.com/r53recovery/latest/dg/security_iam_id-based-policy-examples-routing.md	106	140	6bc211ce3dcad7668de9398e7780a3cb6c019cc804c7becd9001b5ee0bada476			
+route53-recovery-readiness	https://docs.aws.amazon.com/r53recovery/latest/dg/security_iam_id-based-policy-examples-readiness.md	47	86	41db4abda7c7c282ac918e3eb8289f349db2c4c2f25230db8cf4b0adccf130ca			
+route53domains	https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/security-iam-awsmanpol-route53.md	225	239	a30b8437b827a8f9f7ddcb915cdc2cb111a043a2f37221d47ce32b66e25b3840			
+route53globalresolver	https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/security-iam-awsmanpol-route53.md	576	607	1b171ac06e3d965989cc4cac28523d0dfff54b59e6aa58f64a3e72077415d07d			
+route53profiles	https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/security-iam-awsmanpol-route53.md	439	464	2c087fe227fca63da6a7dbe654ae210d71ee81eba35fe9f1c87bc1b4338ef0c9			
+route53resolver	https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/security-iam-awsmanpol-route53.md	321	340	e8ff6dfaec5ce58ac92faa479d228d84f57cf78952c8a5705287bce63623ba51			
+rum	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-RUM-get-started-authorization.md	66	75	fe4b881e468e30b98ec588e26ba38db92ddad1e53ca65368c84d4f28bd64d6cc			
+s3-object-lambda	https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.md	150	163	b4b9fbd8bb83755eb64312bbc5e5927e37d6a77ae514586f940ac35f27150635	a resource-based policy example, not an identity-based policy,		
+s3files	https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-networking-policy-examples.md	40	54	1fe2973e3aaa0818e26f7ae70f44bfed180644baed723b24a2ab9b204d18b771			
+s3tables	https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-server-logs.md	104	117	16e772f7274d123f3d282c70118f916d057a0c0b0204ff75911e6f8193c34ab5			
+s3vectors	https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-metadata-filtering.md	241	251	d13567bd5be083c728f41489f91ee8ea1ce5723354caaece7972d23fe41541a9			
+sagemaker-data-science-assistant	https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam-awsmanpol-canvas.md	1390	1421	1f23f0a34dd784309d57c7dc9a809c47d6da8a429ed70b4a2a7de4c8a3bbb5b5			
+sagemaker-geospatial	https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles-start-vej-perms.md	13	36	23838a95950eaf17ec7156618ff792309db44395dc29a4f2feed86e6e9776f8a			
+sagemaker-mlflow	https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-private-link-restrict.md	22	40	bd2ef6de5559158e16187c23de58a328deb651f28096df790498618a208b3b84			
+savingsplans	https://docs.aws.amazon.com/savingsplans/latest/userguide/identity-access-management.md	61	61	f4566986eeba3436eb702bfede187fe46b5efce4deb1a153315ad112a05b2a69	a fragment, only the `Action` element of a policy and not a complete policy,	text	
+schemas	https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-resource-based-schemas.md	79	105	ed54834fad2abfe4635fbec39b055ec83e46fbd0d69c7dcca5256e30a4fbd3b3	a resource-based policy example, not an identity-based policy,		
+security-ir	https://docs.aws.amazon.com/security-ir/latest/userguide/ai-investigative-agent.md	87	101	01df0da6e07ea538d41dcce99a6bebdfa017b4ab910f5e20247af094bb2a29e0			
+securityagent	https://docs.aws.amazon.com/securityagent/latest/userguide/create-iam-role.md	382	397	97275cc6b78ed6aa9e2f085d5de40339ecb3febe05d43d06c306c071d49948b4			
+serverlessrepo	https://docs.aws.amazon.com/serverlessrepo/latest/devguide/security_iam_service-with-iam.md	122	134	dac894152b60e78911bb556887e90ebe0d823d14b124903eb9cc2210363d261a			
+servicecatalog	https://docs.aws.amazon.com/servicecatalog/latest/adminguide/security_iam_service-with-iam-id-based-policies-examples.md	190	208	e2a4252475836a0b7559177c9025e3b90e50f2131496176f04de11ef55dd3131			
+servicequotas	https://docs.aws.amazon.com/servicequotas/latest/userguide/sq_tags_access.md	15	27	47471d3e1511b9243b68880d739b0c0b8ee53f6593d2aaff3eee0651acefd4df			
+shield	https://docs.aws.amazon.com/waf/latest/developerguide/ddos-flow-logs.md	87	99	e39dd17e0e01927b85a9a54786a69f33ded0ed397ac1ef3075aa622795e30c45			
+signin	https://docs.aws.amazon.com/signin/latest/userguide/configure-oauth-glue-iceberg-rest.md	94	103	dac7b75183c5f153ec95b96d8f7b8e8871ed11868c61fb67b912a2b16ada9191			
+ssm-guiconnect	https://docs.aws.amazon.com/systems-manager/latest/userguide/fleet-manager-remote-desktop-connections.md	281	383	1ce57288b4432d28018620591a5ba9998bc213e7372c6d0e11a42fd63f75837d			
+ssm-quicksetup	https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-setting-up-console-access.md	459	529	dde61ec741055ea4445bfabbfed1e59700d4cf539f789f96a60c497d895bbd76			
+ssmmessages	https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.md	225	239	92bb481e978b584fb279957710616ece9494b9c95b78b084ad75af6f508c3e0f			
+sso-oauth	https://docs.aws.amazon.com/singlesignon/latest/userguide/iam-auth-access-using-resource-based-policies.md	50	63	fc95cf86208fb99ae3a544f32bd85d6b8a3c929af26e8e1d407f766bc70657dd	a resource-based policy example, not an identity-based policy,	json	line-numbers
+states	https://docs.aws.amazon.com/step-functions/latest/dg/auth-version-alias.md	12	21	68e01377f4ba75e5169c3fafc7b8504c9a608ff005132d1c559474d3470d37d6			
+support-console	https://docs.aws.amazon.com/awssupport/latest/user/support-interaction-perm-custom-policy.md	8	52	5232e44c95203ca3d087ecc5cfa3f0350ab63da73b21c87fda9661ea58cfa182			
+supportapp	https://docs.aws.amazon.com/awssupport/latest/user/slack-authorization-permissions.md	23	46	fac996547880f49fe6ad715aebc0565a9f69a8e1ada2e8277dbd40c73013ab41			
+supportauthz	https://docs.aws.amazon.com/awssupport/latest/user/support-authorization-getting-started.md	70	122	3f89dc6cf6a357fe93246fb298e7a7686cb67d192fc900ca681cebbebb2b8c97			
+supportplans	https://docs.aws.amazon.com/awssupport/latest/user/security-support-plans.md	77	91	91e26d444e0611c747309dee238962c052eda0565d5b64490adc15d4acb6634b			
+sustainability	https://docs.aws.amazon.com/sustainability/latest/userguide/security_iam_service-with-iam.md	75	78	46262f87c3ab19de40b13fe653b50bd89c1645bff71d132cf50c8d07bc1b8b89	a fragment, only the `Action` element of a policy and not a complete policy,	text	
+swf	https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.policies.md	77	82	04f536c1cb856a6804e4e91d6ddb41fa89032c3c0b7666eaa3633349496a135e	a fragment, only the `Condition` element of a policy and not a complete policy,	text	
+synthetics	https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_Roles.md	268	281	6f0ce279d826c013f48b0748f6c5d1b0c823d15ca27e5c1637905e4462c3a0ee			
+tag	https://docs.aws.amazon.com/tag-editor/latest/userguide/tag-policies-orgs.md	46	61	5378ed9f4ebe3cfc6a2af425b21df18751469f3d26263a9f5090cadf45f71543			
+tax	https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-example-policies.md	984	1001	b7f6b780e14481e89b7ec4d7fdc575c226199b31cd29dd7e48b11d77ebde6ba7			
+timestream-influxdb	https://docs.aws.amazon.com/timestream/latest/developerguide/timestream-for-influx-security-db-secrets.md	120	148	d7f35bdf95334956ff6d72c73b7db43cad48f6884db1ab2478a3a30683335e7c			
+transform-custom	https://docs.aws.amazon.com/transform/latest/userguide/custom-sharing-policy-examples.md	20	68	9bac8f2afb4386e78bdf978d3aebfb99adc0f336e2f5c6b5c4e56e005c01ae14			
+translate	https://docs.aws.amazon.com/translate/latest/dg/security-iam-awsmanpol.md	64	85	491c10fa6765cc1c62426f3ea755635dd4ba08c18672d5cac0c096ecfc791c26			
+trustedadvisor	https://docs.aws.amazon.com/awssupport/latest/user/security-trusted-advisor.md	144	157	9635b15e31761b9badc9a4fee02062823e007aa84ab25bf0a419812c727d9a95			
+ts	https://docs.aws.amazon.com/diagnostic-tools/latest/userguide/security_iam_id-based-policy-examples.md	60	74	097585a22ee7bc437ffb79a380fcdaf1039dd77d227cd67317a8362ca53044f6			
+user-subscriptions	https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/setting-up.md	164	199	9fda4cd0475ef4974051ab39d70a930c71be92bf777a999a83904138f9f7be70			
+verifiedpermissions	https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/security-iam-getting-started-policies.md	50	61	069f88f2e582612c6c5de2ace12cd64f695420d68ca8f51d6f286e3042ec0e4a			
+vpc-lattice	https://docs.aws.amazon.com/vpc-lattice/latest/ug/security_iam_id-based-policies.md	185	196	95e3b5d3bc92726dbb60668a72409c488caa333b3047a69859081364d827daf1			
+waf	https://docs.aws.amazon.com/waf/latest/APIReference/API_waf_PutPermissionPolicy.md	101	118	8dac88ea99c397e95650b764bef03a4e233ce4e40cecaffe5a274af28785ad90	a resource-based policy example, not an identity-based policy,		
+waf-regional	https://docs.aws.amazon.com/waf/latest/APIReference/API_waf_PutPermissionPolicy.md	101	118	8dac88ea99c397e95650b764bef03a4e233ce4e40cecaffe5a274af28785ad90	a resource-based policy example, not an identity-based policy,		
+wellarchitected	https://docs.aws.amazon.com/wellarchitected/latest/userguide/security_iam_id-based-policy-examples.md	132	144	d4f8e4e38be87feffed0baf95c142cb4aed993bce789ede8c3c7f68c2687a83f			
+workload-telemetry	https://docs.aws.amazon.com/acm/latest/userguide/acm-cert-automation-telemetry.md	292	296	b77077916e695186cc94920dc440595d7b7d8a8c60c630a6e991e4bd032d0b8c	a single policy statement, not a complete policy,	json	
