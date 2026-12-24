@@ -138,7 +138,6 @@ C4 maintenance (frequency minimum 30 days, advanced notification 7 days): `c4-*-
 ## Notes
 
 - Hyperdisk Throughput and Hyperdisk ML maximum counts above are the "Maximum number of disks" columns; capacity limits are on the Hyperdisk size and attachment limits page.
-- Source inconsistency (C4D network interfaces): the December 15, 2026 release note says "Generally available: C4D bare metal instances support the creation of up to 10 network interfaces per instance", while the VPC page on multiple network interfaces still labels this Preview.
 - Source inconsistency (C4D Hyperdisk ML): the supported disk types list Hyperdisk ML for VMs, while the disk count table gives 0 for every C4D machine type.
 - Source inconsistency (C4D bare metal disks): the bare metal page says "You can attach Hyperdisk Balanced and Hyperdisk Extreme disks to C4D bare metal instances", while the disk count table and the Hyperdisk Throughput page also give Hyperdisk Throughput for C4D bare metal.
 - Custom machine types are not available for C4D, C4A or C4 (C-series).
@@ -147,7 +146,7 @@ C4 maintenance (frequency minimum 30 days, advanced notification 7 days): `c4-*-
 - Regional availability: C4D zones are listed in the Available regions and zones table (select machine series C4D); bare metal availability is on the bare metal instances page. C4A / C4 availability is in the same regions-and-zones table.
 - Per VM Tier_1 networking: see high-bandwidth networking configuration.
 - Corrected from the official docs: the C4A "Supported disk types" lists write Hyperdisk ML as `hyperdisk-ML`; other lists on the same page use `hyperdisk-ml`, the lowercase disk type name used elsewhere in this skill, so both C4A lines use `hyperdisk-ml`.
-- Source (C4D network interfaces): https://docs.cloud.google.com/compute/docs/instances/bare-metal-instances, https://docs.cloud.google.com/vpc/docs/create-use-multiple-interfaces and https://docs.cloud.google.com/compute/docs/release-notes (retrieved 2026-12-24)
+- Source (C4D network interfaces): https://docs.cloud.google.com/compute/docs/instances/bare-metal-instances and https://docs.cloud.google.com/compute/docs/release-notes (retrieved 2026-12-24)
 - Source (C4D multi-writer mode): https://docs.cloud.google.com/compute/docs/disks/sharing-disks-between-vms (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/compute/docs/general-purpose-machines (retrieved 2026-11-17, C4D section 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 

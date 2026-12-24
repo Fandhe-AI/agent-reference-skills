@@ -68,18 +68,16 @@ Each VM holds 1, 4 or 8 chips; 4-chip and smaller slices share the same NUMA nod
 |---|---|---|---|
 | 1-chip VM | 44 | 176 | 1 |
 | 4-chip VM | 180 | 720 | 1 |
-| 8-chip VM | 360 | 1440 | 2 |
+| 8-chip VM | 180 | 1440 | 2 |
 
 ## Notes
 
 - Condition: the 8-chip (`2x4`) multi-host configuration on two `ct6e-standard-4t` VMs is supported when you provision TPUs with GKE or Compute Engine, and isn't supported with the Cloud TPU API.
 - `v6e-1` / `v6e-8` are Cloud TPU API-style names; the Compute Engine machine types are `ct6e-standard-1t`, `ct6e-standard-4t` and `ct6e-standard-8t` (see [tpu-machines.md](./tpu-machines.md)). Scope labels here (Sub-host for 1x1 and 2x2) differ from "Single-host" in [tpu-machines.md](./tpu-machines.md); both are recorded as written.
-- Source inconsistency: this page gives 360 vCPUs for the 8-chip VM, while the TPU machine types page ([tpu-machines.md](./tpu-machines.md)) gives 180 vCPUs for `ct6e-standard-8t` and notes that the VM is configured with 1 thread per core. Both are recorded as written.
 - The TPU system and `libtpu` reserve part of physical HBM; tools such as `tpu-info`, JAX and PyTorch report user-allocatable HBM: on v6e usable HBM is 31.25 GiB out of 32 GiB physical per chip.
 - Not recommended: a full-host VM (`v6e-8` with one VM) for dual networks due to performance impacts.
 - Distance line: Compute Engine / Cloud TPU VMs; GPUs and TPUs on GKE nodes are in `gcp-gke`; CUDA programming is in `nvidia-cuda`.
 - The source has no code block; the snippet above is borrowed.
-- Source (TPU machine types, `ct6e-standard-8t` vCPUs): https://docs.cloud.google.com/compute/docs/tpus/tpu-machines (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/tpu/docs/v6e (retrieved 2026-11-17, VM types table 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/compute/docs/tpus/create-tpu-vm-instance (retrieved 2026-11-17).
 
