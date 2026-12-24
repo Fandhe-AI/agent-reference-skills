@@ -2344,11 +2344,32 @@ _DASHDASH = re.compile(r'(?<!\S)--(?!\S)')
 _SCOPE_RX = re.compile(r'(?<![\w-])--(?:folder|organization|billing-account)(?:[= ]|$)')
 
 
+# resource-manager のこれらのグループは、`--project` を quota と billing のプロジェクトとして足す（QUOTA_PAGE の文面で説明する）ので、_names_org の対象にしない
+_QUOTA_GROUP = re.compile(r'gcloud (?:(?:alpha|beta) )?resource-manager (?:tags|folders|boundaries|capabilities|capability-configs|semantic-tags|org-policies)\b')
+
+
+def _names_org(cmd):
+    """例（1 行に結合済み）が、位置引数か `--parent` で組織・フォルダーの完全名（`organizations/...` / `folders/...`）を渡すか。作用先はその名前で
+    決まるので `--project=PROJECT_ID` を足さない（help の例にも無い。#4563）。ほかのフラグの値（`--endpoint=organizations/...`・`--compliance-framework=...` 等）は別のリソースを
+    指し、作用先のプロジェクトは `--project` で決まるため数えない。"""
+    if _QUOTA_GROUP.match(cmd):
+        return False
+    prev = ''
+    for t in tokens(cmd):
+        if t == '--':
+            break
+        val = prev.startswith('--') and '=' not in prev and prev != '--parent'  # `--flag value` の値かもしれないものは数えない
+        if not val and re.match(r'''(?:--parent=)?["']?(?:organizations|folders)/''', t):
+            return True
+        prev = t
+    return False
+
+
 def _add_flag(cmd, flag):
     """1 行に結合済みのコマンドにフラグを足す。単独の `--` があればその前に入れる（後ろに入れると gcloud ではなくアプリケーションの
     引数になる。#1267 の Codex P1 / Bugbot: local-run の `-- --my-arg bar` の後ろに --project=PROJECT_ID が入っていた）。"""
-    if flag.startswith('--project=') and _SCOPE_RX.search(cmd):
-        return cmd  # `--folder` / `--organization` と排他のコマンドに --project を足さない（gcloud が拒否する）
+    if flag.startswith('--project=') and (_SCOPE_RX.search(cmd) or _names_org(cmd)):
+        return cmd  # `--folder` / `--organization` と排他のコマンド（gcloud が拒否する）と、組織・フォルダーの完全名を渡す例（作用先は名前で決まる）に --project を足さない
     if flag.startswith('--project=') and _block_mode(cmd) in ('noproj', 'norewrite'):
         return cmd  # block_modes.json（収録済み main が --project を足していないグループ）
     m = _DASHDASH.search(cmd)
@@ -2366,23 +2387,17 @@ def _no_project_scope(cmd, full, syn):
         return True
     if _block_mode(full) in ('noproj', 'norewrite'):
         return True
+    if _names_org(cmd):
+        return True
     toks = tokens(cmd)
     for t in toks:
         if t == '--':
             break
         if re.match(r'--(?:organization|folder)(?:=|$)', t):
             return True
-        # 位置引数が `organizations/...` / `folders/...` の完全修飾名のとき、作用先は組織・フォルダーで、project ではない
-        # （assured workloads の `describe organizations/123/locations/.../workloads/456`。収録済み main の Notes は「--project を足さない」と書く）
-        # 収録済み main で `--project` を足していないのは assured workloads だけ（scc の `describe folders/456/assets/...` は `--project=PROJECT_ID` を足している）
-        if re.match(r'gcloud (?:(?:alpha|beta) )?assured\b', full or '') and re.match(r'''["']?(?:organizations|folders)/''', t):
-            return True
-        # 値が `organizations/...` / `folders/...` で始まる例（network-security firewall-endpoints delete の
-        # `organizations/1234/locations/us-central1-a/firewallEndpoints/ID`、`--parent=organizations/...` 等）は、作用先が組織・フォルダーで、
-        # `--project` を足すと名前の指す対象と食い違う（組織の完全修飾名に project は属性として使われない）。位置引数・`--flag=値` のどちらも対象
-        # ただし help が「このリソースは複数の型のどれか」と書き、その型に組織・フォルダー版がある（`networksecurity.organizations.locations.firewallEndpoints` と
-        # `networksecurity.projects.locations.firewallEndpoints`）ときだけ。単一の型のコマンド（scc の `describe organizations/123/...`）は、収録済み main が
-        # `--project` を足している例と足していない例が混在するため、ここでは変えない（block_modes.json の表と従来の規則に任せる）
+        # `--parent` 以外のフラグの値が `organizations/...` / `folders/...` で始まる例は、
+        # help が「このリソースは複数の型のどれか」と書き、その型に組織・フォルダー版がある（`networksecurity.organizations.locations.firewallEndpoints` と
+        # `networksecurity.projects.locations.firewallEndpoints`）ときだけ対象にする
         if (re.match(r'''(?:--[a-z][a-z0-9-]*=)?["']?(?:organizations|folders)/''', t) and 'can be one of the following types' in ' '.join(_SCOPE_CTX.get('help', '').split())
                 and re.search(r'\.(?:organizations|folders)\.', _SCOPE_CTX.get('help', ''))):
             return True
@@ -2738,6 +2753,8 @@ def _preflight_rewrite(lines, i, j, full, verb, syn, helptext, kinds):
         lines[q] = _proj_sub(lines[q])
     if not _names_project(_joined(lines, i, j)) and not _quote_blocks(lines, i, j) and not _no_project_scope(_joined(lines, i, j), _SCOPE_CTX['full'], syn):
         j = _insert_flag_lines(lines, i, j, '--project=PROJECT_ID')
+    elif not _names_project(cmd) and _names_org(cmd):
+        kinds.add('pforgname')
     reps = id_replacements(re.sub(r'/ (?=\d)', '/', _joined(lines, i, j)), full, verb, syn, helptext)
     if reps:
         lines[i:j + 1] = apply_id_replacements('\n'.join(lines[i:j + 1]), full, reps).split('\n')
@@ -2787,6 +2804,8 @@ def _mutate_rewrite(c, verb, kinds, syn=''):
     n = _proj_sub(c)
     if not _names_project(n) and not _no_project_scope(n, _SCOPE_CTX['full'], syn):
         n = _add_flag(n, '--project=PROJECT_ID')
+    elif not _names_project(n) and _names_org(n):
+        kinds.add('orgname')
     if n != c:
         kinds.add('mutate:' + verb)
         # 完全なリソース名（`projects/PROJECT_ID/...`）だけでプロジェクトを指す例（`models copy` の --source-model / --region）と、
@@ -4387,7 +4406,7 @@ def _update_nofield_fix(body, full):
             if len(_pos) >= 2:
                 i = j + 1
                 continue
-            if flags and all(f in _UPD_LOCATORS or f in _NOT_UPDATE_FIELD or _is_fallback_flag(body, f) for f in flags):
+            if (flags or _names_org(full + cmd)) and all(f in _UPD_LOCATORS or f in _NOT_UPDATE_FIELD or _is_fallback_flag(body, f) for f in flags):
                 u, _uc = _update_pick(t, body)
                 if u:
                     lines[j] = lines[j].rstrip() + ' ' + u
@@ -4888,6 +4907,7 @@ def iam_note(path, check=False):
                                 + ' the project only inside the full resource names of ' + ('their' if len(pv) > 1 else 'its') + ' arguments, so `PROJECT_ID` replaces the project in each of '
                                 'those names, `projects/PROJECT_ID/...`, instead)'))(
                      sorted({x[9:] for x in kinds if x.startswith('pathproj:')} - {x[9:] for x in kinds if x.startswith('flagproj:')}))
+                 + ('; examples that give an organization or a folder by its full name do not take it' if 'orgname' in kinds else '')
                  + ('. ' + _AIP_SYNTAX_ONLY if path.rsplit('/', 1)[-1] in PAGE_CAUTION else
                     '. Replace it and the resource IDs in the example with your values, and check the target first with the '
                     '`describe` command of the same group where it exists, with the same project, location and ID as the change.')
@@ -4970,7 +4990,7 @@ def iam_note(path, check=False):
     pf = sorted({x[10:] for x in kinds if x.startswith('preflight:')})
     if pf:
         note += ('- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the '
-                 + ' / '.join(f'`{x}`' for x in pf) + (' examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before '
+                 + ' / '.join(f'`{x}`' for x in pf) + (' examples here use `--project=PROJECT_ID` (' + ('except those that give an organization or a folder by its full name; ' if 'pforgname' in kinds else '') + 'and placeholders for resource IDs), for checking a resource before '
                                                          if 'pfproj' in kinds else ' examples here use placeholders for resource IDs, for checking a resource before ')
                  + 'a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for '
                  'that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.'
