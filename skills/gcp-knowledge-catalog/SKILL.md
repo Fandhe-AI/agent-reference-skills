@@ -91,10 +91,10 @@ skills/gcp-knowledge-catalog/
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
 1. 概念・手順 → 下記マッピング表でガイドのカテゴリを選び、その README.md から個別ページを特定して Read する（ガイド直下に README.md は無く、各カテゴリ（サブディレクトリ）に README.md がある）。全体像は `overview-setup-iam/introduction.md` と `metadata-overview.md`
-2. gcloud コマンド → `references/gcloud/README.md` からグループを選び、グループの README.md → コマンドページへ。Knowledge Catalog は `dataplex`、リネージは `datalineage`。GA のコマンドは `gcloud help` の全文、alpha・beta のコマンドは NAME と SYNOPSIS のみ（残りは `gcloud alpha|beta <command> --help`）。`dataplex` は GA と alpha、`datalineage` は GA・beta・alpha のトラックがあり、`dataplex entry-links` は alpha のみ
+2. gcloud コマンド → `references/gcloud/README.md` からグループを選び、グループの README.md → コマンドページへ。Knowledge Catalog は `dataplex`、リネージは `datalineage`。GA のコマンドは `gcloud help` の全文、alpha・beta のコマンドは NAME と SYNOPSIS（GA の無いコマンドは EXAMPLES も。残りは `gcloud alpha|beta <command> --help`）。`dataplex` は GA と alpha、`datalineage` は GA・beta・alpha のトラックがあり、`dataplex entry-links` は alpha のみ
 3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`。`<api>` は `dataplex` / `datalineage` の 2 つ
 4. IAM ロール・権限 → `references/iam/README.md` の索引から引く。ロール ID（例: `roles/dataplex.catalogAdmin`・`roles/dataplex.dataScanAdmin`・`roles/datalineage.viewer`）で `references/iam/` 配下を grep して該当ファイルを特定する（`dataplex` は 3 ファイルに分かれる）。ロールの用途の解説は `overview-setup-iam/iam-roles.md`、アクセス制御の考え方は `iam-and-access-control.md`
-5. Data Catalog の廃止・移行 → `security-monitoring-data-catalog/deprecations.md`（日付）→ `data-catalog-overview.md` → `lineage-data-catalog.md`。廃止告知がリンクする移行ガイド（`dataplex/docs/transition-to-dataplex-catalog`）は 2026-11-19 時点で `knowledge-catalog/docs/introduction` へリダイレクトされ、専用の移行手順ページは無い（`overview-setup-iam/introduction.md`）。Policy Tag Manager の API・gcloud・IAM は `gcp-bigquery`
+5. Data Catalog の廃止・移行 → `security-monitoring-data-catalog/deprecations.md`（日付）→ `data-catalog-overview.md` → `lineage-data-catalog.md`。廃止告知がリンクする移行ガイド（`dataplex/docs/transition-to-dataplex-catalog`）は `knowledge-catalog/docs/introduction` へリダイレクトされ（2026-12-24 に確認）、専用の移行手順ページは無い（リダイレクト先の内容は `overview-setup-iam/introduction.md`）。Policy Tag Manager の API・gcloud・IAM は `gcp-bigquery`
 6. 旧 Dataplex の lakes・zones・assets・tasks のコマンド・メソッドは `references/gcloud/dataplex/`（`dataplex-lakes.md` ほか）と `references/rest/dataplex/` にある（ガイドは収録していない）
 7. 収録外のガイド（enrichment の個別手順・カスタムコネクタ・料金等）は下記「対象外」
 
@@ -171,7 +171,7 @@ skills/gcp-knowledge-catalog/
 ## 鮮度・ライセンス・既知の制約
 
 - 取得日: 2026-12-24（追加・更新したページと追記。各ページの `Source:` 行が正）、他の手書きガイドは 2026-11-19（`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分。gcloud 593.0.0 / 596.0.1 の help、Discovery document、roles-permissions ページ。各ページ Notes に記載）
-- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版（版の無いものは再取得した内容）と差分が無かったページは元の表記のままにしているため、gcloud 593.0.0 と 596.0.1、IAM の取得日 2026-11-14（`datalineage`）と 2026-12-23（`dataplex`）が混在する（REST・スキーマは全ページ google-api-python-client v2.204.1）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 8 カテゴリは公式ガイド由来の手書き
 - 公式の例の一部は安全性・正しさのため修正している（フェンス直前に `Adapted (not in the official docs)` の行を置き、ページの Notes にも記載。例: `glossaries-data-products-domains/data-domains-create.md` の `getIamPolicy` / `setIamPolicy`、`data-quality-profiling/reuse-data-quality-rules.md` の heredoc）。gcloud help の例の誤りは生成ページの Notes に `Corrected from the official docs:` として残す

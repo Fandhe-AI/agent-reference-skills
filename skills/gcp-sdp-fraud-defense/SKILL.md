@@ -154,7 +154,7 @@ skills/gcp-sdp-fraud-defense/
 
 - 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin。その後に取得・確認したページの日付は各ページの本文と Notes に記載）、2026-11-14 / 2026-12-23（IAM roles-permissions。`references/iam/` の各ページの Notes の取得日）、2026-11-28 / 2026-12-23（gcloud の機械生成ページ）、2026-11-14 / 2026-12-23（REST・スキーマの Discovery document）
 - gcloud は 593.0.0 / 596.0.1 の help。`dlp` は `gcloud alpha dlp` のみ、`recaptcha` は GA と alpha。REST は `google-api-python-client` v2.202.0 / v2.204.1 同梱の Discovery document（commit `ff24987` / `e891d4c`）。`dlp` は v2、`recaptchaenterprise` は v1 のみ
-- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページを最後に生成・更新した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版（版の無いものは再取得した内容）と差分が無かったページは元の表記のままにしているため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 14 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` として元の記述を残す。公式のプレースホルダーは原文のまま残している

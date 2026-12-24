@@ -17,7 +17,9 @@
                8b 同じ行に乱数の SessionToken / 40 字の秘密鍵形を足す → exit 1、allowlisted_only False
                8c YAML の secret: <乱数> と client_secret=<乱数> → exit 1、allowlisted_only False
                8d 例外の外: secretsmanager 以外のサービスの :secret:、aws 以外のパーティション、ARN の後ろの secret: <乱数>
-                  → allowlisted_only False（scan_line の既存の pattern 除外は別、値は乱数で * を含まない）"""
+                  → allowlisted_only False（scan_line の既存の pattern 除外は別、値は乱数で * を含まない）
+  9 formats  : AWS 以外の鍵形式（secret_gate.FORMATS の全形式）→ exit 1、allowlisted_only False。同じ行や値の中に EXAMPLE が
+               あっても exit 1（例外は適用されない）。形式に似ているだけの文字列 → exit 0"""
 import os, sys, random, string, subprocess
 
 work = sys.argv[1]
@@ -70,6 +72,7 @@ cases.append(('6a EXAMPLE rule: values containing EXAMPLE', run(['--files', p6])
 p7 = w('example_lc.md', '```ini\n[default]\naws_access_key_id = ' + akid_lc + '\naws_secret_access_key = ' + sec_lc + '\n```\n')
 cases.append(('6b lowercase example is not EXAMPLE', run(['--files', p7]), 1))
 sys.path.insert(0, os.path.dirname(gate))
+sys.dont_write_bytecode = True             # tools/ に __pycache__ を作らない
 from secret_gate import allowlisted_only  # noqa: E402  自作のゲート（ダウンロード物ではない）
 for name, path, want in (('6c allowlisted_only EXAMPLE', p6, True), ('6d allowlisted_only no EXAMPLE', p1, False)):
     got = allowlisted_only(open(path).read().split('\n'))[0]
@@ -106,12 +109,40 @@ for name, text in (('8d other service :secret:', 'arn:aws:ssm:*:*:secret:' + tok
                    ('8d ARN glued to a word', 'xarn:aws:secretsmanager:*:*:secret:' + tok)):
     got = allowlisted_only([text])[0]
     cases.append((name + ' allowlisted_only', (0 if got else 1, f'allowlisted_only -> {got}'), 1))
+# 9 AWS 以外の鍵形式。見本は実行時に乱数で作る（このファイルに鍵の形の文字列を置かない）。例外は 1 つも適用されない
+an = string.ascii_letters + string.digits
+
+
+def rs(n):
+    return ''.join(rnd.choice(an) for _ in range(n))
+
+
+formats = {'github': 'gh' + 'p_' + rs(36), 'github-pat': 'github' + '_pat_' + rs(60), 'google-api': 'AI' + 'za' + rs(35),
+           'google-oauth': 'ya' + '29.' + rs(40), 'google-secret': 'GOC' + 'SPX-' + rs(28), 'slack': 'xo' + 'xb-' + rs(30),
+           'pem': '-----BEGIN RSA ' + 'PRIVATE KEY-----', 'jwt': 'ey' + 'J' + rs(20) + '.ey' + 'J' + rs(20) + '.' + rs(20),
+           'sk': 'sk' + '-' + rs(40), 'sk-prefixed': 'sk' + '-ab-c01-' + rs(16) + '-' + rs(16) + '_' + rs(8), 'url-cred': 'postgres://user:' + rs(12) + '@db.internal',
+           'url-cred-nouser': 'redis://:' + rs(12) + '@db.internal'}
+rule_of = {'github-pat': 'github', 'sk-prefixed': 'sk', 'url-cred-nouser': 'url-cred'}   # 見本の名前 -> 規則名（同じなら省く）
+assert {rule_of.get(k, k) for k in formats} == set(__import__('secret_gate').FORMATS)   # 全形式に見本がある
+for k, v in formats.items():
+    rule = rule_of.get(k, k)
+    for tag, text in (('', f'text {v} text'), (' + EXAMPLE on the line', f'EXAMPLE {v} EXAMPLE')):
+        r = run(['--files', w(f'fmt-{k}.md', text + '\n')])
+        cases.append((f'9a format {k}{tag}', r if rule in r[1] else (9, r[1]), 1))
+    cases.append((f'9b format {k} in a diff', run([], f'+++ b/x.md\n@@ -0,0 +1 @@\n+{v}\n'), 1))
+    got = allowlisted_only([f'text {v} text'])[0]
+    cases.append((f'9c allowlisted_only format {k}', (0 if got else 1, f'allowlisted_only -> {got}'), 1))
+gh_ex = 'gh' + 'p_' + rs(29) + 'EXAMPLE'
+cases.append(('9d EXAMPLE inside the value is not an exemption', run(['--files', w('fmt-ex.md', gh_ex + '\n')]), 1))
+clean = ('hyperdisk-balanced-high-availability https://example.com:443/a@b https://user@example.com/ '
+         'eyJhbGciOi... sk-learn -----BEGIN CERTIFICATE----- ghp_xxxx\n')
+cases.append(('9e near misses are clean', run(['--files', w('fmt-clean.md', clean)]), 0))
 fail = 0
 for name, (rc, out), want in cases:
     ok = rc == want
     fail += not ok
     # 出力には値が出ない（REVIEW 行は file:line と規則名だけ）ことも確かめる
-    leak = any(x in out for x in (akid, sec, akid_ex, sec_ex, akid_lc, sec_lc, tok))
+    leak = any(x in out for x in (akid, sec, akid_ex, sec_ex, akid_lc, sec_lc, tok, gh_ex, *formats.values()))
     fail += leak
     print(f'{"PASS" if ok and not leak else "FAIL"} {name}: exit {rc} (want {want}) leak={leak} :: {out[:220]}')
 print('selftest failures', fail)

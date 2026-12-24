@@ -53,7 +53,7 @@ skills/gcp-security-compliance/
     scc-overview-tiers/           # 公式ガイド由来（手書き）: SCC の概要・サービスティア・アクティベーション・アクセス制御・データ所在地・廃止告知
       README.md
       <page>.md                   # 例: service-tiers.md / deprecations.md
-    scc-findings/                 # 検出結果のクラス・重大度・状態・ライフサイクル・確認と管理・ミュート・クエリ・セキュリティマーク・issues
+    scc-findings/                 # 検出結果のクラス・重大度・状態・ライフサイクル・確認と管理・ミュート・クエリ・セキュリティマーク・issues・外部公開の検出（External Exposure）
       README.md
       <page>.md
     scc-api-notifications-export/ # API による検出結果の一覧・通知（Pub/Sub）・エクスポート

@@ -210,6 +210,37 @@ def classify_brace_adapted(before, head, adl, body):
     return 'A', 'snippet, docs twin lines with the placeholder braces removed (Adapted, stated range checked)'
 
 
+# 2026-12-24: twin が各行の先頭に行番号（" 1. "）を付ける例は、行番号だけを除いて写す。正規表現と文はここに別に書く
+NUMBER_PRE = ', verbatim except for the line numbers removed as noted below: '
+LINENO = re.compile(r'^ {0,2}(\d+)\. ')
+
+
+def number_adapted_line(n):
+    return (f'Adapted (not in the official docs): the Markdown twin numbers the {n} lines of this policy; only the line '
+            'numbers are removed.')
+
+
+def classify_number_adapted(before, head, adl, body):
+    if '/references/iam-actions/' not in CUR_PAGE:
+        return 'C', 'line-number adapted snippet outside an iam-actions page'
+    if len(before) < 4 or before[-1] != '' or before[-2] != adl or before[-3] != '' or before[-4] != head:
+        return 'C', 'line-number adapted snippet: preface / Adapted line / fence not adjacent'
+    url = re.search(r'of its Markdown twin (https://\S+?),', head)
+    ml = model_lines(url.group(1)) if url else None
+    rg = stated_range(head)
+    if ml is None or not rg:
+        return 'C', 'line-number adapted snippet: twin or line range not resolvable (fail-closed)'
+    seg = ml[rg[0] - 1:rg[1]]
+    nos = [LINENO.match(x) for x in seg]
+    if not all(nos) or [int(m.group(1)) for m in nos] != list(range(1, len(seg) + 1)):
+        return 'C', 'line-number adapted snippet: the twin lines are not numbered from 1'
+    if adl != number_adapted_line(len(seg)):
+        return 'C', 'line-number adapted snippet: Adapted line differs from the one recomputed from the twin'
+    if [TWIN_WS.sub(r'\1', x[m.end():]) for x, m in zip(seg, nos)] != body:
+        return 'C', 'line-number adapted snippet: body differs from the twin lines with the line numbers removed'
+    return 'A', 'snippet, docs twin lines with the line numbers removed (Adapted, stated range checked)'
+
+
 def classify_adapted(before, adl, body, src):
     """公式例を直した fence（2026-12-03、data/example_fixes.tsv）: 直前の Adapted 行の前が「Example from the model」の見出しで、
     その行範囲のモデルの行に example_fixes.tsv の行（Adapted の文が一致するもの）の置き換えを当てた結果が本文と一致するときだけ A。"""
@@ -218,6 +249,8 @@ def classify_adapted(before, adl, body, src):
     if head.startswith('Snippet taken from https://docs.aws.amazon.com/'):
         if BRACE_PRE in head:
             return classify_brace_adapted(before, head, adl, body)
+        if NUMBER_PRE in head:
+            return classify_number_adapted(before, head, adl, body)
         return classify_link_adapted(before, head, adl, body)
     if not head.startswith('Example from the model (`smithy.api#examples`'):
         return 'C', 'adapted fence without an Example from the model heading'
