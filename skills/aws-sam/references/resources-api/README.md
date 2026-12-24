@@ -5,6 +5,7 @@
 | ApiAuth | This section contains ApiAuth details of the AWS SAM resource and property type AWS::Serverless::Api. | [sam-property-api-apiauth.md](./sam-property-api-apiauth.md) |
 | ApiDefinition | An OpenAPI document defining the API. | [sam-property-api-apidefinition.md](./sam-property-api-apidefinition.md) |
 | ApiUsagePlan | This section contains ApiUsagePlan details related to ApiAuth for the AWS SAM resource and property type AWS::Serverless::Api. | [sam-property-api-apiusageplan.md](./sam-property-api-apiusageplan.md) |
+| AWS::Serverless::Api | This section contains details of the AWS SAM resource and property type AWS::Serverless::Api. | [sam-resource-api.md](./sam-resource-api.md) |
 | CognitoAuthorizationIdentity | This property can be used to specify an IdentitySource in an incoming request for an authorizer. | [sam-property-api-cognitoauthorizationidentity.md](./sam-property-api-cognitoauthorizationidentity.md) |
 | CognitoAuthorizer | This section contains CognitoAuthorizer details related to ApiAuth for the AWS SAM resource and property type AWS::Serverless::Api. | [sam-property-api-cognitoauthorizer.md](./sam-property-api-cognitoauthorizer.md) |
 | CorsConfiguration | Manage cross-origin resource sharing (CORS) for your API Gateway APIs. | [sam-property-api-corsconfiguration.md](./sam-property-api-corsconfiguration.md) |
