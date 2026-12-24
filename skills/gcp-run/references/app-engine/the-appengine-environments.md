@@ -49,7 +49,10 @@ env: flex
 ## Notes
 
 - Snippet taken from https://docs.cloud.google.com/appengine/docs/flexible/reference/app-yaml (`env: flex`); the environments page itself has no code block.
+- SSH debugging in the flexible environment: connections to instances that use OS Login require `iam.serviceAccounts.actAs`, for example through Service Account User (`roles/iam.serviceAccountUser`) on the service account attached to the instance. Without it, SSH fails with `Permission denied (publickey)` (https://docs.cloud.google.com/appengine/docs/flexible/debugging-an-instance).
 - Guidance for moving services from standard to flexible (Python, Java, Go, PHP) is at `https://docs.cloud.google.com/appengine/docs/flexible/migrating`.
+- Source: https://docs.cloud.google.com/appengine/docs/flexible/python/release-notes (December 14, 2026 entry, SSH failure; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/appengine/docs/flexible/debugging-an-instance (OS Login permission; retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/appengine/docs/the-appengine-environments (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

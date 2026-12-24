@@ -71,8 +71,8 @@ gcloud run worker-pools replace worker-pool.yaml
 
 ## Notes
 
-- Worker pools have no load-balanced endpoint or URL and do not autoscale. With manual scaling every requested instance is billed as active, even if idle.
-- Source inconsistency: the official pages disable a worker pool with `--instances=0` (step 4); the gcloud help for `gcloud run worker-pools update` says the `--instances` value should be a positive integer.
+- Worker pools have no load-balanced endpoint or URL. They scale manually by default; CPU autoscaling is in Preview (https://docs.cloud.google.com/run/docs/configuring/workerpools/cpu-autoscaling). With manual scaling every requested instance is billed as active, even if idle.
+- Source inconsistency: the managing page (https://docs.cloud.google.com/run/docs/managing/workerpools) disables a worker pool with `--instances=0`, while the manual scaling page now uses `gcloud beta run worker-pools update WORKER_POOL --scaling=0`; the gcloud help for `gcloud run worker-pools update` says the `--instances` value should be a positive integer.
 - Any configuration change creates a new immutable revision. A successful deployment does not mean the container is healthy; configure startup probes and liveness checks.
 - Without `--image` or `--source` the deploy command tries to deploy the current directory from source, so always pass `--image` in step 1.
 - Run the pool as a dedicated user-managed service account rather than the Compute Engine default one.
@@ -81,7 +81,8 @@ gcloud run worker-pools replace worker-pool.yaml
 - The `gcloud run` commands that omit `--region` follow the source; pass `--region=REGION` or set the `run/region` property (for example `gcloud config set run/region REGION`), otherwise gcloud prompts for a region or, in non-interactive runs, fails. `gcloud run worker-pools replace` has no `--region` flag.
 - Source: https://docs.cloud.google.com/run/docs/deploy-worker-pools (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/run/docs/workerpools/deploy-source-code (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/run/docs/configuring/workerpools/manual-scaling (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/run/docs/configuring/workerpools/cpu-autoscaling (default scaling mode and Preview status; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/run/docs/configuring/workerpools/manual-scaling (retrieved 2026-11-15, disable command 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/run/docs/configuring/vpc-direct-vpc (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

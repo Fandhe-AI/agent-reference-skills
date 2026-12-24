@@ -19,22 +19,22 @@ Google Cloud (GCP) のストレージ・データ移行・バックアップス�
 skills/gcp-storage/
   SKILL.md
   references/
-    gcloud/                          # 機械生成: gcloud 593.0.0、取得 2026-11-14 / 2026-12-01
+    gcloud/                          # 機械生成: gcloud 593.0.0（取得 2026-11-14 / 2026-12-01）/ 596.0.1（取得 2026-12-23）
       README.md
       <group>/
         README.md
         <group>-<sub>.md             # GA は gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS
                                      # 例: storage/storage-cp.md / storage/storage-sign-url.md / transfer/transfer-jobs-create.md
                                      # 大きいものは <group>-<sub>-<N>.md に分割（例: netapp/netapp-storage-pools-1.md）
-    iam/                             # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
+    iam/                             # 機械生成: IAM roles-permissions reference、取得日は各ページの Notes
       README.md
       <service>[-<N>].md             # 例: storage.md / storagetransfer.md / file.md / lustre.md / backupdr-1.md・backupdr-2.md
-    rest/                            # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+    rest/                            # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md
         <api>.md                     # 例: rest/storage/storage.md
-    rest-schemas/                    # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    rest-schemas/                    # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md
@@ -137,7 +137,7 @@ skills/gcp-storage/
 | `gcloud storage`（cp / rsync / ls / rm / buckets / objects / sign-url / hmac / managed-folders / restore）のフラグを調べたい | gcloud/storage | [references/gcloud/storage/README.md](references/gcloud/storage/README.md) |
 | `gcloud storage` の Anywhere Cache・Storage Insights・Storage Intelligence・batch operations を使いたい | gcloud/storage | [references/gcloud/storage/README.md](references/gcloud/storage/README.md) |
 | `gcloud transfer`（jobs / agent-pools / agents / operations / appliances）を使いたい | gcloud/transfer | [references/gcloud/transfer/README.md](references/gcloud/transfer/README.md) |
-| `gcloud filestore`（instances / backups / snapshots / レプリカ）を使いたい | gcloud/filestore | [references/gcloud/filestore/README.md](references/gcloud/filestore/README.md) |
+| `gcloud filestore`（instances / backups / snapshots / レプリカ / volume pools）を使いたい | gcloud/filestore | [references/gcloud/filestore/README.md](references/gcloud/filestore/README.md) |
 | `gcloud lustre`（instances / import-data / export-data / directory-policies）を使いたい | gcloud/lustre | [references/gcloud/lustre/README.md](references/gcloud/lustre/README.md) |
 | `gcloud netapp`（storage-pools / volumes / snapshots / replications / backup-vaults / active-directories）を使いたい | gcloud/netapp | [references/gcloud/netapp/README.md](references/gcloud/netapp/README.md) |
 | `gcloud backup-dr`（backup-vaults / backup-plans / backups / auto-protection / restore）を使いたい | gcloud/backup-dr | [references/gcloud/backup-dr/README.md](references/gcloud/backup-dr/README.md) |
@@ -195,9 +195,9 @@ skills/gcp-storage/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: ガイド（手書き）は 2026-11-15、機械生成のカテゴリは 2026-11-14 / 2026-12-01（gcloud 593.0.0）。`ftp` / `storagebatchoperations` の IAM ページは 2026-12-23
+- 取得日: ガイド（手書き）は 2026-11-15、機械生成のカテゴリは 2026-11-14 / 2026-12-01 / 2026-12-23（gcloud 593.0.0 / 596.0.1）。`ftp` / `storagebatchoperations` の IAM ページは 2026-12-23
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help / Discovery / IAM reference、取得 2026-11-14 / 2026-12-01。`ftp` / `storagebatchoperations` の IAM ページは 2026-12-23）。上記 15 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / Discovery / IAM reference、取得 2026-11-14 / 2026-12-01 / 2026-12-23）。上記 15 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）
 - ガイドは主要ページの要約で、公式の全ページではない。コードサンプルは Node.js / Python のみ収録（他言語は公式ページ）
 - Dell EMC Cloud OneFS・NetApp Cloud Volumes Service は IAM ロールのみ（ガイドなし）。Parallelstore は REST のみ（gcloud グループなし）、招待制の製品

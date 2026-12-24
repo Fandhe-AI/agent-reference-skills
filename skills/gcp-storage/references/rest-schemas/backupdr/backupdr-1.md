@@ -304,22 +304,12 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `ComputeInstanceBackupPlanProperties`
 
 - Properties for a compute instance backup plan.
-- Version: v1
-
-### `ComputeInstanceBackupPlanProperties` (v1beta)
-
-- Properties for a compute instance backup plan.
-- Version: v1beta
+- Version: v1 (same fields in v1beta)
 
 ### `ComputeInstanceBackupProperties`
 
 - ComputeInstanceBackupProperties represents Compute Engine instance backup properties.
-- Version: v1
-
-### `ComputeInstanceBackupProperties` (v1beta)
-
-- ComputeInstanceBackupProperties represents Compute Engine instance backup properties.
-- Version: v1beta
+- Version: v1 (same fields in v1beta)
 
 ### `ComputeInstanceDataSourceProperties`
 
@@ -399,7 +389,7 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `DiskExclusionLabels`
 
 - Message for selective disk backup exclusion labels.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DiskRestoreProperties`
 
@@ -585,7 +575,7 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `LabelKeyValPair`
 
 - Message for a label key-value pair.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ListAppliedAutoProtectionPoliciesResponse`
 
@@ -871,7 +861,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `bindingEvaluationSummary` | BindingEvaluationSummary | Output only. Summaries of the last policy application when the job has run, with one entry per resource type specified in the AutoProtectionPolicy. |
 | `createTime` | string (google-datetime) | Output only. The timestamp when the binding was created. |
 | `description` | string | Optional. A description of the binding. The description must be at most 2048 characters. |
-| `etag` | string | Optional. Output only. The etag for the binding. If this is provided on update, it must match the server's etag. |
+| `etag` | string | Output only. The etag for the binding. If this is provided on update, it must match the server's etag. |
 | `name` | string | Output only. Identifier. The resource name of the AutoProtectionPolicyBinding. Format: `projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy}/bindings/{binding}` |
 | `scope` | string | Required. Immutable. Resource Id of target container on which policy will be applied. Format: projects/{project_id} |
 | `state` | string enum | Output only. The current state of the AutoProtectionPolicyBinding. Values: `STATE_UNSPECIFIED`, `CREATING`, `ACTIVE`, `DELETION_INITIATED`. |
@@ -887,7 +877,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `backupRetentionInheritance` | string enum | Output only. Setting for how the enforced retention end time is inherited. This value is copied from this backup's BackupVault. Values: `BACKUP_RETENTION_INHERITANCE_UNSPECIFIED`, `INHERIT_VAULT_RETENTION`, `MATCH_BACKUP_EXPIRE_TIME`. `BACKUP_RETENTION_INHERITANCE_UNSPECIFIED` defaults to `INHERIT_VAULT_RETENTION`. |
 | `backupType` | string enum | Output only. Type of the backup, unspecified, scheduled or ondemand. Values: `BACKUP_TYPE_UNSPECIFIED`, `SCHEDULED`, `ON_DEMAND`, `ON_DEMAND_OPERATIONAL`. |
 | `cloudSqlInstanceBackupProperties` | CloudSqlInstanceBackupProperties | Output only. Cloud SQL specific backup properties. |
-| `computeInstanceBackupProperties` | ComputeInstanceBackupProperties (definitions by version: [`ComputeInstanceBackupProperties` (v1)](#computeinstancebackupproperties), [`ComputeInstanceBackupProperties` (v1beta)](#computeinstancebackupproperties-v1beta)) | Output only. Compute Engine specific backup properties. |
+| `computeInstanceBackupProperties` | ComputeInstanceBackupProperties | Output only. Compute Engine specific backup properties. |
 | `consistencyTime` | string (google-datetime) | Output only. The point in time when this backup was captured from the source. |
 | `createTime` | string (google-datetime) | Output only. The time when the instance was created. |
 | `description` | string | Output only. The description of the Backup instance (2048 characters or less). |
@@ -1018,7 +1008,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `backupRules` | `array<BackupRule>` (definitions by version: [`BackupRule` (v1)](#backuprule), [`BackupRule` (v1beta)](#backuprule-v1beta)) | Optional. The backup rules for this `BackupPlan`. |
 | `backupVault` | string | Required. Resource name of backup vault which will be used as storage location for backups. Format: projects/{project}/locations/{location}/backupVaults/{backupvault} |
 | `backupVaultServiceAccount` | string | Output only. The Google Cloud service account to be used by the BackupVault for taking backups. Specify the email address of the Backup Vault Service Account. |
-| `computeInstanceBackupPlanProperties` | ComputeInstanceBackupPlanProperties (definitions by version: [`ComputeInstanceBackupPlanProperties` (v1)](#computeinstancebackupplanproperties), [`ComputeInstanceBackupPlanProperties` (v1beta)](#computeinstancebackupplanproperties-v1beta)) | Optional. Defines optional properties specific to backups of compute instance-based resources, such as Compute Engine. This includes settings like whether to perform a guest flush. |
+| `computeInstanceBackupPlanProperties` | ComputeInstanceBackupPlanProperties | Optional. Defines optional properties specific to backups of compute instance-based resources, such as Compute Engine. This includes settings like whether to perform a guest flush. |
 | `createTime` | string (google-datetime) | Output only. When the `BackupPlan` was created. |
 | `description` | string | Optional. The description of the `BackupPlan` resource. The description allows for additional details about `BackupPlan` and its use cases to be provided. An example description is the following: "This is a backup plan that performs a daily backup at 6pm and retains data for 3 months". The description must be at most 2048 characters. |
 | `diskBackupPlanProperties` | DiskBackupPlanProperties | Optional. Defines optional properties specific to backups of disk-based resources, such as Compute Engine Persistent Disks. This includes settings like whether to perform a guest flush. |
@@ -1051,7 +1041,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `netappVolumeBackupPlanAssociationProperties` | NetAppVolumeBackupPlanAssociationProperties | Output only. NetApp volume backup plan association properties. |
 | `resource` | string | Required. Immutable. Resource name of workload on which the backup plan is applied. The format can either be the resource name (e.g., "projects/my-project/zones/us-central1-a/instances/my-instance") or the full resource URI (e.g., "https://www.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a/instances/my-instance"). |
 | `resourceType` | string | Required. Immutable. Resource type of workload on which backupplan is applied |
-| `rulesConfigInfo` | `array<RuleConfigInfo>` | Output only. The config info related to backup rules. |
+| `rulesConfigInfo` | `array<RuleConfigInfo>` (definitions by version: [`RuleConfigInfo` (v1)](./backupdr-2.md#ruleconfiginfo), [`RuleConfigInfo` (v1beta)](./backupdr-2.md#ruleconfiginfo-v1beta)) | Output only. The config info related to backup rules. |
 | `state` | string enum | Output only. The BackupPlanAssociation resource state. Values: `STATE_UNSPECIFIED`, `CREATING`, `ACTIVE`, `DELETING`, `INACTIVE`, `UPDATING`, `PAUSED`. |
 | `updateTime` | string (google-datetime) | Output only. The time when the instance was updated. |
 
@@ -1148,8 +1138,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `autoProtectionDetails` | AutoProtectionDetails | Output only. The auto protection details of the resource from the current binding's perspective. |
 | `lastEvaluationTime` | string (google-datetime) | Output only. The timestamp when the resource was last evaluated for protection. |
-| `name` | string | Identifier. The resource name of the `BindingMatchingResource`. Format: `projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy}/bindings/{binding}/matchingResources/{matching_resource}` |
-| `resource` | string | Required. Immutable. Resource name of the workload that matches the criteria of the binding. The format can be either a relative resource name (e.g., `projects/my-project/zones/us-central1-a/instances/my-instance`) or a schemeless full resource name (e.g., `//compute.googleapis.com/projects/my-project/zones/us-central1-a/instances/my-instance`). |
+| `name` | string | Output only. Identifier. The resource name of the `BindingMatchingResource`. Format: `projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy}/bindings/{binding}/matchingResources/{matching_resource}` |
+| `resource` | string | Output only. Resource name of the workload that matches the criteria of the binding. The format can be either a relative resource name (e.g., `projects/my-project/zones/us-central1-a/instances/my-instance`) or a schemeless full resource name (e.g., `//compute.googleapis.com/projects/my-project/zones/us-central1-a/instances/my-instance`). |
 
 ### `BindingSummary` fields
 
@@ -1219,12 +1209,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `diskExclusionLabels` | DiskExclusionLabels | Optional. Labels used to identify disks for exclusion from the backup. If a disk carries any of these labels, it will be excluded (OR logic). |
 | `guestFlush` | boolean | Optional. Indicates whether to perform a guest flush operation before taking a compute backup. When set to false, the system will create crash-consistent backups. Default value is false. |
 
-### `ComputeInstanceBackupPlanProperties` (v1beta) fields
-
-| Field | Type | Description |
-|---|---|---|
-| `guestFlush` | boolean | Optional. Indicates whether to perform a guest flush operation before taking a compute backup. When set to false, the system will create crash-consistent backups. Default value is false. |
-
 ### `ComputeInstanceBackupProperties` fields
 
 | Field | Type | Description |
@@ -1236,26 +1220,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `guestAccelerator` | `array<AcceleratorConfig>` | A list of guest accelerator cards' type and count to use for instances created from these properties. |
 | `guestFlush` | boolean | Optional. Indicates whether to perform a guest flush operation before taking a compute backup. When set to false, the system will create crash-consistent backups. Default value is false. |
 | `includedDisks` | `array<string>` | Optional. List of disks included in the backup. |
-| `keyRevocationActionType` | string enum | KeyRevocationActionType of the instance. Supported options are "STOP" and "NONE". The default value is "NONE" if it is not specified. Values: `KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED`, `NONE`, `STOP`. |
-| `labels` | `map<string, string>` | Labels to apply to instances that are created from these properties. |
-| `machineType` | string | The machine type to use for instances that are created from these properties. |
-| `metadata` | Metadata | The metadata key/value pairs to assign to instances that are created from these properties. These pairs can consist of custom metadata or predefined keys. See https://cloud.google.com/compute/docs/metadata/overview for more information. |
-| `minCpuPlatform` | string | Minimum cpu/platform to be used by instances. The instance may be scheduled on the specified or newer cpu/platform. Applicable values are the friendly names of CPU platforms, such as `minCpuPlatform: Intel Haswell` or `minCpuPlatform: Intel Sandy Bridge`. For more information, read https://cloud.google.com/compute/docs/instances/specify-min-cpu-platform. |
-| `networkInterface` | `array<NetworkInterface>` | An array of network access configurations for this interface. |
-| `scheduling` | Scheduling | Specifies the scheduling options for the instances that are created from these properties. |
-| `serviceAccount` | `array<ServiceAccount>` | A list of service accounts with specified scopes. Access tokens for these service accounts are available to the instances that are created from these properties. Use metadata queries to obtain the access tokens for these instances. |
-| `sourceInstance` | string | The source instance used to create this backup. This can be a partial or full URL to the resource. For example, the following are valid values: -https://www.googleapis.com/compute/v1/projects/project/zones/zone/instances/instance -projects/project/zones/zone/instances/instance |
-| `tags` | Tags | A list of tags to apply to the instances that are created from these properties. The tags identify valid sources or targets for network firewalls. The setTags method can modify this list of tags. Each tag within the list must comply with RFC1035 (https://www.ietf.org/rfc/rfc1035.txt). |
-
-### `ComputeInstanceBackupProperties` (v1beta) fields
-
-| Field | Type | Description |
-|---|---|---|
-| `canIpForward` | boolean | Enables instances created based on these properties to send packets with source IP addresses other than their own and receive packets with destination IP addresses other than their own. If these instances will be used as an IP gateway or it will be set as the next-hop in a Route resource, specify `true`. If unsure, leave this set to `false`. See the https://cloud.google.com/vpc/docs/using-routes#canipforward documentation for more information. |
-| `description` | string | An optional text description for the instances that are created from these properties. |
-| `disk` | `array<AttachedDisk>` | An array of disks that are associated with the instances that are created from these properties. |
-| `guestAccelerator` | `array<AcceleratorConfig>` | A list of guest accelerator cards' type and count to use for instances created from these properties. |
-| `guestFlush` | boolean | Optional. Indicates whether to perform a guest flush operation before taking a compute backup. When set to false, the system will create crash-consistent backups. Default value is false. |
 | `keyRevocationActionType` | string enum | KeyRevocationActionType of the instance. Supported options are "STOP" and "NONE". The default value is "NONE" if it is not specified. Values: `KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED`, `NONE`, `STOP`. |
 | `labels` | `map<string, string>` | Labels to apply to instances that are created from these properties. |
 | `machineType` | string | The machine type to use for instances that are created from these properties. |
@@ -1705,6 +1669,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `cloudSqlInstanceInitializationConfig` | CloudSqlInstanceInitializationConfig | Optional. The configuration for initializing a Cloud SQL instance. |
 | `requestId` | string | Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
 | `resourceType` | string | Required. The resource type to which the default service config will be applied. Examples include, "compute.googleapis.com/Instance" and "storage.googleapis.com/Bucket". |
+| `serviceAgentOnly` | boolean | Optional. If set to `true`, only provisions the Backup and DR service agent for the project and skips creating the default BackupVault and BackupPlan resources. When set to `true`, `validate_only` must also be set to `true`. |
 | `validateOnly` | boolean | Optional. If set, validates the request and returns the result, but does not actually run it. |
 
 ### `InitiateBackupRequest` fields
@@ -1763,7 +1728,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `autoProtectionPolicies` | `array<AutoProtectionPolicy>` | A list of the AutoProtectionPolicy resources found. |
 | `nextPageToken` | string | A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
-| `unreachable` | `array<string>` | Locations that could not be reached. |
+| `unreachable` | `array<string>` | Unordered list. Locations that could not be reached. |
 
 ### `ListAutoProtectionPolicyBindingsResponse` fields
 
@@ -1900,7 +1865,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta of `backupdr` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/backupdr.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261028) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/backupdr.v1.json, v1beta (revision 20261028) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/backupdr.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta of `backupdr` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/backupdr.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261111) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/backupdr.v1.json, v1beta (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/backupdr.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Adapted from the Discovery document: the `AuditConfig` description embeds an "Example Policy with multiple AuditConfigs" in one line with the proto field names (`audit_configs`, `audit_log_configs`, `log_type`, `exempted_members`); this page shows it as a JSON block of a `Policy` with the REST JSON (camelCase) field names; the values are unchanged.
 - Corrected from the Discovery document: the `AuditLogConfig` description gives the example `{ "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] }`, which is the `auditLogConfigs` array of the parent `AuditConfig` written with proto field names, not an `AuditLogConfig` value; the `AuditLogConfig` example above shows the two array elements as `AuditLogConfig` values with the REST JSON (camelCase) field names `logType` and `exemptedMembers` (a whole `AuditConfig` with the same values in REST JSON: `{ "service": "allServices", "auditLogConfigs": [ { "logType": "DATA_READ", "exemptedMembers": [ "user:jose@example.com" ] }, { "logType": "DATA_WRITE" } ] }`).
 - Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `Backup.name`, `BackupGcpResource.location`, `DataSourceGcpResource.location`, `DataSourceGcpResourceInfo.location`, `GcpResource.location`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.

@@ -41,7 +41,7 @@ curl -q --fail-with-body -X GET \
 
 ### Apps API endpoint groups
 
-Agent status, Bulk user management, Calls, Campaigns, Chats, Co-browse, Company Do Not Call list, Contact data, End users, Force agent logout, SMS, Wait times.
+Add a third party to a call, Agent status, Bulk user management, Calls, Campaigns, Chats, Company Do Not Call list, Contact data, Email sessions and messages, Emergency shutdown, End users, Force agent logout, Mid-session authentication, Queue status, Queues, Screen Share, SMS, User configuration data, Wait times.
 
 ### Manager API groupings
 
@@ -75,7 +75,7 @@ The **Credential management** section is in the CCAI Platform portal under **Set
 - There is no Discovery document for the CCAI Platform tenant APIs; the pages follow the twin as written.
 - Corrected from the official docs: `-u "YOUR_SUBDOMAIN:YOUR_API_TOKEN"` puts the API token on the command line; the page passes the user name only and lets curl prompt for it. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
 - Source inconsistency: the create steps' note says "The API key that you provide can't be retrieved later", while the credential management steps say "Enter a name, and then click **Create**. Your new token appears." (the portal generates the token and shows it once). Both are kept as written; follow the credential management steps.
-- Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/apps-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/apps-api (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/manager-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/api-credentials (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 

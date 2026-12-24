@@ -58,6 +58,7 @@ gcloud secrets versions disable 123 --secret=my-secret
 
 ## Related
 
+- [backup-and-restore.md](./backup-and-restore.md)
 - [rotation-recommendations.md](./rotation-recommendations.md)
 - [choosing-replication.md](./choosing-replication.md)
 - [overview.md](./overview.md)
