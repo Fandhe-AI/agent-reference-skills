@@ -11,7 +11,7 @@ user-invocable: false
 
 # Google Gemini API
 
-Google Gemini API (Gemini Developer API, `ai.google.dev`) のリファレンススキル。Interactions API を中心に、generateContent・Live API・Managed Agents・各種ツール・メディア生成・運用・移行を収録する。
+Google Gemini API (Gemini Developer API, `aistudio.google.com/docs`。旧 `ai.google.dev/gemini-api/docs`) のリファレンススキル。Interactions API を中心に、generateContent・Live API・Managed Agents・各種ツール・メディア生成・運用・移行を収録する。
 
 ## 対象バージョン
 
@@ -42,7 +42,7 @@ Google Gemini API (Gemini Developer API, `ai.google.dev`) のリファレンス�
 - platform-ops の batch / webhooks: `anthropic-api-core`、`openai-api-core`、`stripe`、`inngest` とは別物
 - getting-started/coding-agents の `gemini-api-dev` スキルと Gemini Docs MCP は本リポジトリのスキルでも Claude Code の Agent Skills (`anthropic-claude-code-extend`) でもない
 - Gemini CLI は `google-gemini-cli`、後継の Google Antigravity は `google-antigravity` の担当（いずれも別製品）
-- Firebase AI Logic は対象外
+- Firebase AI Logic（Web SDK `firebase/ai` から Gemini API を呼ぶ）は対象外。`firebase-auth-ai` を使う
 
 ## ディレクトリ構成
 
