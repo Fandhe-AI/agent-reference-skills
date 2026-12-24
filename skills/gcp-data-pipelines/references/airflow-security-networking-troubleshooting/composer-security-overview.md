@@ -67,6 +67,7 @@ gcloud composer environments create example-environment \
 - Managed Airflow is the new name of Cloud Composer; this is the Managed Airflow (Gen 3) page.
 - `--web-server-allow-all` in the snippet allows access to the web server from all IP addresses; the source recommends allowing only specific IP ranges to improve protection.
 - The source links to the Airflow Summit 2020 talk "Run Airflow DAGs in a secure way".
+- Source: https://docs.cloud.google.com/composer/docs/composer-3/create-environments (retrieved 2026-12-24): image version of the borrowed create command.
 
 ## Related
 

@@ -262,6 +262,7 @@ If an operator is listed as removed, it already became unavailable in one of the
 - Changes to the DAG implementation influence DAG scheduling and execution performance; the source points to the Scheduler troubleshooting and DAG troubleshooting pages.
 - The source table rows are kept as written, including oddities such as the replacement of `AutoMLDeleteDatasetOperator` being `vertex_ai.dataset.ListDatasetsOperator`, a `DeleteExperimentRunOperator` row whose replacement has the same name, and the spelling `GCSObjectsWtihPrefixExistenceSensor`.
 - Provider versions: `apache-airflow-providers-google` was upgraded to 23.0.0 and `apache-airflow-providers-cncf-kubernetes` to 11.1.0 for Airflow 3.3.1, 3.2.2 and 2.11.1 (release note December 9, 2026, https://docs.cloud.google.com/composer/docs/release-notes, retrieved 2026-12-24). See the changelogs: https://airflow.apache.org/docs/apache-airflow-providers-google/stable/changelog.html and https://airflow.apache.org/docs/apache-airflow-providers-cncf-kubernetes/stable/changelog.html. The source's operators table has no 23.0.0 rows (checked 2026-12-24).
+- Source: https://docs.cloud.google.com/composer/docs/release-notes (release note December 9, 2026; retrieved 2026-12-24)
 
 ### DAG workflow guidelines
 
