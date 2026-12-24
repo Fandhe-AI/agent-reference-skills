@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # ABAP SDK developer tools: code wizard, demo programs and custom JSON transformation
 
-Developer aids shipped with the ABAP SDK for Google Cloud: the Code wizard and the demo programs (on-premises or any cloud edition v1.15 only), the BAdIs for custom serialization / deserialization of API requests and responses (both editions), and the reserved namespace.
+Developer aids shipped with the ABAP SDK for Google Cloud: the Code wizard and the demo programs (on-premises or any cloud edition v1.16 only), the BAdIs for custom serialization / deserialization of API requests and responses (both editions), and the reserved namespace.
 
 ## Signature / Usage
 
@@ -92,7 +92,7 @@ When custom transformation is used, the SDK's default serialization and deserial
 
 ## Notes
 
-- Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/developer (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/developer (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/developer (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Edition differences: the Code wizard and the demo programs appear only in the on-premises or any cloud source; step 4 (API State `Use System-Internally (Contract C1)`) appears only in the SAP BTP source. The BAdI description is otherwise the same in both.
 - Custom BAdI code is your responsibility. The source states: "You assume the responsibility for any custom code written within the implementation of these BAdIs. We strongly recommend that you test your custom code thoroughly in a non-production environment before deploying it to production. Google Cloud does not provide support for custom features."
