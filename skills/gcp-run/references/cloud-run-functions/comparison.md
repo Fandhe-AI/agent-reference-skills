@@ -74,12 +74,11 @@ gcloud functions deploy YOUR_FUNCTION_NAME \
 - Function name rules (`YOUR_FUNCTION_NAME`): starts with a letter, followed by up to 62 letters, numbers, hyphens, or underscores, ends with a letter or number. The Cloud Run service name replaces underscores with hyphens and lowercases (`Function_1` becomes `function-1`).
 - Since August 2024, Cloud Run can deploy and manage functions created with the Cloud Functions v2 API: metadata such as runtime ID and build configs is stored in the Cloud Run service definition, which is the source of truth. Functions created with the Cloud Run Admin API cannot be modified with the Cloud Functions API.
 - Detach: v2 API functions can be detached so they are managed only through the Cloud Run Admin API (e.g. to stay within the `run.googleapis.com` boundary for Assured Workloads, or to use the Cloud Run SKU). See https://docs.cloud.google.com/functions/docs/managing.
-- Source inconsistency (corrected in the table above): the source's IAM cell lists the Service Usage Consumer role as `roles/run.serviceusage.serviceUsageConsumer`, which does not exist; the linked role page (https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage#serviceusage.serviceUsageConsumer) names it `roles/serviceusage.serviceUsageConsumer`, which the table above uses.
 - Source inconsistency: this page gives the Cloud Run functions instance size as up to 16 GiB RAM with 4 vCPU; the Cloud Run functions quotas page (https://docs.cloud.google.com/functions/quotas) gives max function memory of 32GiB for Cloud Run functions (2nd gen).
 - The source's Terraform cell shows the 1st gen resource as `cloudfunctions_function` (link text without the provider prefix); the Terraform resource type is `google_cloudfunctions_function`.
 - Container Registry is deprecated; effective March 18, 2025, it is shut down and writing images to it is unavailable (App Engine standard quotas page, https://docs.cloud.google.com/appengine/docs/standard/quotas); use Artifact Registry.
 - Upgrade path for 1st gen: https://docs.cloud.google.com/functions/1stgendocs/migrating/upgrade-gen1-functions.
-- Source: https://docs.cloud.google.com/run/docs/functions/comparison (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/run/docs/functions/comparison (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
