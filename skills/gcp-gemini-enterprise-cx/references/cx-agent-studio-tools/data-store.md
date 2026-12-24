@@ -29,13 +29,14 @@ The **Asynchronous execution** setting makes the agent continue the session whil
 
 ## Notes
 
+- Only ingestion data stores are supported; federated data stores can't be used.
 - You can use data stores from any region in a tool, regardless of the agent's region. Once you add a data store from a particular region, you can only add additional data stores from the same region to that same data store tool; create another data store tool for data stores in a different region.
 - When creating a data store tool you can select existing data stores or create a new one. Website data stores and Cloud Storage data stores can be created directly within CX Agent Studio with a simplified interface; other data stores are created from AI Applications.
 - The Text modality configuration is chosen unless the agent application is deployed to a telephony channel or the request originated from a voice session with the simulator.
 - The rewriter model, summarization model and grounding settings are described on the Dialogflow CX data store settings page (`https://docs.cloud.google.com/dialogflow/cx/docs/concept/data-store/settings`), outside this scope.
 - The source has no code example; the snippet is taken from the tools overview page for the asynchronous execution setting.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool
-- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/data-store (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/data-store (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

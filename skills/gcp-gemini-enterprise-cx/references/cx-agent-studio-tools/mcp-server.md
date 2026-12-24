@@ -113,6 +113,8 @@ gcloud model-armor floorsettings update \
 - Preview: subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms; Pre-GA features are available "as is" and might have limited support.
 - Stateless core: with MCP version 2026-07-28 MCP changes from a bidirectional, stateful protocol to a stateless one. There is no `initialize`/`initialized` handshake or `Mcp-Session-Id`; each request carries all the information it needs in HTTP headers or the `_meta` parameter. Servers can request more information through multi-round-trip requests (MRTR). Required headers include those required by the MCP specification (protocol version header, standard request headers) and custom headers the server defines, mirrored from the tool's input schema using the `x-mcp-header` property.
 - Required role on the project: MCP Tool User (`roles/mcp.toolUser`), which contains the permission `mcp.tools.call`.
+- Web applications and some desktop applications must allowlist a redirect URI when creating the client ID and secret; custom redirect URIs aren't supported.
+- IAM deny and allow policies can't control non-Google Cloud MCP servers.
 - Authentication uses OAuth 2.0 with IAM; all Google Cloud identities are supported. Create a separate identity for agents that use MCP tools so access can be controlled and monitored.
 - Workflows: use the remote MCP server for real-time changes through API calls (speed and prototyping), or use the server's `export_app` tool to download the agent, edit the files locally, and push changes back with `import_app` (scale and control).
 - Example tools advertised by the server: `list_agents()`, `create_tool(name, python_code, ...)`, `update_instruction(agent_name, new_instruction)`, `run_evaluation(dataset)`. The full tool list is on the Customer Experience Agent Studio MCP reference page.
@@ -133,7 +135,7 @@ gcloud model-armor floorsettings update \
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/model-armor/floorsettings/describe (checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http (Sending Messages to the Server; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/topic/startup (property environment variables; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
-- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/mcp-server (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/mcp-server (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

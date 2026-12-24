@@ -96,5 +96,6 @@ principalSet://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workl
 
 ## Related
 
+- [about-agent-identity.md](./about-agent-identity.md)
 - [workload-identity.md](./workload-identity.md)
 - [iam.md](./iam.md)

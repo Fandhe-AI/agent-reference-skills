@@ -3,7 +3,7 @@
 | Name | Description | Path |
 |------|-------------|------|
 | Tools in CX Agent Studio | Create, attach and test tools; available tool types; synchronous and asynchronous execution; Integration Connector tools | [tool.md](./tool.md) |
-| OpenAPI and MCP tools | Call an external API from an OpenAPI schema; session context injection; API authentication options; connect to an existing MCP server (Streamable HTTP only) | [open-api.md](./open-api.md) |
+| OpenAPI and MCP tools | Call an external API from an OpenAPI schema; session context injection; API authentication options; connect to an existing MCP server (Streamable HTTP only); dynamic server URLs, custom CA certificates | [open-api.md](./open-api.md) |
 | Python code tools | Inline Python tools, the `context` object, callbacks, state and network limits | [python.md](./python.md) |
 | Client function tools | Tools executed by the client application with toolCalls and toolResponses | [function.md](./function.md) |
 | Data store tools | AI-generated answers from website and uploaded data stores; settings | [data-store.md](./data-store.md) |

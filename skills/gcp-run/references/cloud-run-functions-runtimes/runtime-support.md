@@ -16,7 +16,7 @@ The runtime ID is used with `--base-image` when deploying from the command line 
 gcloud run deploy FUNCTION \
     --source . \
     --function FUNCTION_ENTRYPOINT \
-    --base-image nodejs24
+    --base-image nodejs26
 ```
 
 ## Options / Props
@@ -38,7 +38,7 @@ Notification: Cloud Run begins issuing notifications 90 days before a runtime re
 
 | Runtime | Runtime ID | Stacks | Deprecation | Decommission |
 | --- | --- | --- | --- | --- |
-| Node.js 26 (Preview) | `nodejs26` | google-24 (default), google-24-full | | |
+| Node.js 26 | `nodejs26` | google-24 (default), google-24-full | 2029-04-30 | 2029-10-31 |
 | Node.js 24 | `nodejs24` | google-24 (default), google-24-full | 2028-04-30 | 2028-10-31 |
 | Node.js 22 | `nodejs22` | google-22 (default), google-22-full | 2027-04-30 | 2027-10-31 |
 | Node.js 20 | `nodejs20` | google-22 (default), google-22-full | 2026-04-30 | 2026-10-30 |
@@ -54,7 +54,7 @@ Notification: Cloud Run begins issuing notifications 90 days before a runtime re
 
 | Runtime | Runtime ID | Stacks | Deprecation | Decommission |
 | --- | --- | --- | --- | --- |
-| Python 3.15 (Preview) | `python315` | google-24 (default), google-24-full | | |
+| Python 3.15 | `python315` | google-24 (default), google-24-full | 2031-10-10 | 2032-04-10 |
 | Python 3.14 | `python314` | google-24 (default), google-24-full | 2030-10-10 | 2031-04-10 |
 | Python 3.13 | `python313` | google-22 (default), google-22-full | 2029-10-10 | 2030-04-10 |
 | Python 3.12 | `python312` | google-22 (default), google-22-full | 2028-10-02 | 2029-04-02 |
@@ -74,6 +74,7 @@ Notification: Cloud Run begins issuing notifications 90 days before a runtime re
 | PHP (google-24-full: php85; google-22-full: php82-php84; google-18-full: php74, php81) | `php85`: 2029-12-31 / 2030-06-30; `php84`: 2028-12-31 / 2029-06-30; `php83`: 2027-12-31 / 2028-06-30; `php82`: 2026-12-31 / 2027-06-30; `php81`: 2025-12-31 / 2026-06-30; `php74`: 2024-01-30 / 2025-01-30 |
 | .NET (google-24: dotnet10; google-22: dotnet6, dotnet8; google-18-full: dotnet3) | `dotnet10`: 2028-11-14 / 2029-05-14; `dotnet8`: 2026-11-10 / 2027-05-10; `dotnet6`: 2024-11-12 / 2025-11-12; `dotnet3`: 2024-01-30 / 2025-01-30 |
 | OS only | `osonly24` (google-24 default): deprecation April 30, 2029, decommission not scheduled |
+| Static (Preview) | `static24` (google-24 default): deprecation and decommission not scheduled; see [static-runtime.md](./static-runtime.md) |
 
 Base image path form: `us-central1-docker.pkg.dev/serverless-runtimes/<stack>/runtimes/<runtime-id>`, e.g. `google-24/nodejs24` or `google-24-full/nodejs24`.
 
@@ -83,14 +84,16 @@ Base image path form: `us-central1-docker.pkg.dev/serverless-runtimes/<stack>/ru
 - During GA, runtime components get regular security and bug fixes and Cloud Run avoids breaking changes (announced in advance in the release notes). When a language version is no longer maintained by its community, Cloud Run also stops maintaining that runtime. Google may change a runtime's support schedule or lifecycle.
 - During the deprecation period you can generally keep creating and updating workloads on the runtime; after the decommission date you cannot create or update workloads with it, and existing workloads may be disabled.
 - Go follows the Go release policy (each major release supported until two newer majors exist), so Go dates might be postponed.
-- As of 2026-11-15, `nodejs20` (decommission 2026-10-30), `nodejs18` and older, `python39` (2026-04-05) and older, `go123` and older, `ruby32` and older, `php81` and older, `java11`, `dotnet6` and older are past their decommission date; `python310`, `go124`, `go125`, `dotnet8` are deprecated (deprecation date reached, not yet decommissioned). Use `nodejs24` / `python314` etc. for new work.
-- Source inconsistency: in the source's table the `nodejs12` base image link points to the `nodejs14` image and the `go118` google-22-full link points to `go120`; the IDs and dates above are copied as written.
+- As of 2026-12-24, `nodejs20` (decommission 2026-10-30), `nodejs18` and older, `python39` (2026-04-05) and older, `go123` and older, `ruby32` and older, `php81` and older, `java11`, `dotnet6` and older are past their decommission date; `python310`, `go124`, `go125`, `dotnet8` are deprecated (deprecation date reached, not yet decommissioned). For new work use a GA runtime that is not deprecated, such as `nodejs26` or `python315` (both GA since November 23, 2026).
+- Source inconsistency: in the source's table the `nodejs12` base image link points to the `nodejs14` image and the `go118` google-22-full link is labeled `google-22-full/go120` but points to `go118`; the IDs and dates above are copied as written.
 - The source's lifecycle diagram is not reproduced. The Cloud Functions (1st gen) runtime page differs; see the `cloud-functions-1st-gen` category.
-- Source: https://docs.cloud.google.com/run/docs/runtime-support (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/run/docs/release-notes (November 23, 2026 entries; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/run/docs/runtime-support (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/run/docs/runtimes/nodejs (gcloud `--base-image` example).
 
 ## Related
 
 - [function-runtimes.md](./function-runtimes.md)
+- [static-runtime.md](./static-runtime.md)
 - [nodejs.md](./nodejs.md)
 - [python.md](./python.md)

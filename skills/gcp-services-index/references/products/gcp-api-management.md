@@ -26,7 +26,7 @@ The first command shows the top-level help, which lists the GA command groups; t
 
 ## Notes
 
-- Product list: IAM roles-permissions service pages (357 services) as of 2026-12-23.
+- Product list: IAM roles-permissions service pages (364 services) as of 2026-12-23.
 - REST service, version list, Overview and Docs come from Discovery documents (googleapis/google-api-python-client@ff2498706a01); products without a Discovery document show "—".
 - gcloud groups from `gcloud meta list-commands` (593.0.0); the column is filled only where the group name equals the IAM service name. The full group assignment is in `references/gcloud-groups/assignment.md`.
 - Lifecycle (API Hub): Deprecated (some features only: Vertex AI Extensions in API hub, pull-based ingestion for Apigee and Apigee hybrid plugins, Apigee proxy deployment attributes; API hub continues). Dates: Vertex AI Extensions no longer supported as of September 8, 2025; pull-based ingestion for Apigee plugins no longer supported as of July 31, 2025. Source: https://docs.cloud.google.com/apigee/docs/apihub/release-notes.md.txt (retrieved 2026-11-30).
