@@ -37,7 +37,8 @@ EXAMPLES
 
 POSITIONAL ARGUMENTS
      RESERVATION
-        Name of the reservation to describe.
+        The name or URI of the existing Compute Engine reservation that
+        contains the sub-block that you want to describe.
 
 REQUIRED FLAGS
      --block-name=BLOCK_NAME
@@ -117,7 +118,8 @@ EXAMPLES
 
 POSITIONAL ARGUMENTS
      RESERVATION
-        Name of the reservation to get-version.
+        The name or URI of the existing Compute Engine reservation that
+        contains the sub-block that you want to view.
 
 REQUIRED FLAGS
      --block-name=BLOCK_NAME
@@ -128,10 +130,14 @@ REQUIRED FLAGS
 
 OPTIONAL FLAGS
      --current
-        Whether to get the current version.
+        Return the applied component versions (currentComponentVersions) for
+        the reservation sub-block. Specify either --current or --target; if you
+        set both flags, then the command returns only currentComponentVersions.
 
      --target
-        Whether to get the target version.
+        Return the target component versions (targetComponentVersions) for the
+        reservation sub-block. Specify either --current or --target; if you set
+        both flags, then the command returns only currentComponentVersions.
 
      --zone=ZONE
         Zone of the reservation to get-version. If not specified and the
@@ -202,7 +208,8 @@ EXAMPLES
 
 POSITIONAL ARGUMENTS
      RESERVATION
-        Name of the reservation to list.
+        The name or URI of the existing Compute Engine reservation that
+        contains the sub-blocks that you want to list.
 
 REQUIRED FLAGS
      --block-name=BLOCK_NAME
@@ -305,7 +312,8 @@ EXAMPLES
 
 POSITIONAL ARGUMENTS
      RESERVATION
-        Name of the reservation to perform-maintenance.
+        The name or URI of the existing Compute Engine reservation that
+        contains the sub-block on which you want to perform maintenance.
 
 REQUIRED FLAGS
      --block-name=BLOCK_NAME
@@ -778,18 +786,18 @@ SYNOPSIS
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
-| `gcloud compute reservations sub-blocks describe` | `RESERVATION` | POSITIONAL ARGUMENTS | Name of the reservation to describe. |
+| `gcloud compute reservations sub-blocks describe` | `RESERVATION` | POSITIONAL ARGUMENTS | The name or URI of the existing Compute Engine reservation that contains the sub-block that you want to describe. |
 | `gcloud compute reservations sub-blocks describe` | `--block-name=BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation block. |
 | `gcloud compute reservations sub-blocks describe` | `--sub-block-name=SUB_BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation sub block. |
 | `gcloud compute reservations sub-blocks describe` | `--full-view=FULL_VIEW` | OPTIONAL FLAGS | The view type for the reservation sub-block. Default: "SUB\_BLOCK\_VIEW\_UNSPECIFIED". |
 | `gcloud compute reservations sub-blocks describe` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the reservation to describe. |
-| `gcloud compute reservations sub-blocks get-version` | `RESERVATION` | POSITIONAL ARGUMENTS | Name of the reservation to get-version. |
+| `gcloud compute reservations sub-blocks get-version` | `RESERVATION` | POSITIONAL ARGUMENTS | The name or URI of the existing Compute Engine reservation that contains the sub-block that you want to view. |
 | `gcloud compute reservations sub-blocks get-version` | `--block-name=BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation block. |
 | `gcloud compute reservations sub-blocks get-version` | `--sub-block-name=SUB_BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation sub block. |
-| `gcloud compute reservations sub-blocks get-version` | `--current` | OPTIONAL FLAGS | Whether to get the current version. |
-| `gcloud compute reservations sub-blocks get-version` | `--target` | OPTIONAL FLAGS | Whether to get the target version. |
+| `gcloud compute reservations sub-blocks get-version` | `--current` | OPTIONAL FLAGS | Return the applied component versions (currentComponentVersions) for the reservation sub-block. |
+| `gcloud compute reservations sub-blocks get-version` | `--target` | OPTIONAL FLAGS | Return the target component versions (targetComponentVersions) for the reservation sub-block. |
 | `gcloud compute reservations sub-blocks get-version` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the reservation to get-version. |
-| `gcloud compute reservations sub-blocks list` | `RESERVATION` | POSITIONAL ARGUMENTS | Name of the reservation to list. |
+| `gcloud compute reservations sub-blocks list` | `RESERVATION` | POSITIONAL ARGUMENTS | The name or URI of the existing Compute Engine reservation that contains the sub-blocks that you want to list. |
 | `gcloud compute reservations sub-blocks list` | `--block-name=BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation block. |
 | `gcloud compute reservations sub-blocks list` | `--zone=ZONE` | FLAGS | Zone of the reservation to list. |
 | `gcloud compute reservations sub-blocks list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
@@ -797,7 +805,7 @@ SYNOPSIS
 | `gcloud compute reservations sub-blocks list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
 | `gcloud compute reservations sub-blocks list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
 | `gcloud compute reservations sub-blocks list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
-| `gcloud compute reservations sub-blocks perform-maintenance` | `RESERVATION` | POSITIONAL ARGUMENTS | Name of the reservation to perform-maintenance. |
+| `gcloud compute reservations sub-blocks perform-maintenance` | `RESERVATION` | POSITIONAL ARGUMENTS | The name or URI of the existing Compute Engine reservation that contains the sub-block on which you want to perform maintenance. |
 | `gcloud compute reservations sub-blocks perform-maintenance` | `--block-name=BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation block. |
 | `gcloud compute reservations sub-blocks perform-maintenance` | `--sub-block-name=SUB_BLOCK_NAME` | REQUIRED FLAGS | The name of the reservation sub block. |
 | `gcloud compute reservations sub-blocks perform-maintenance` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the reservation to perform-maintenance. |
@@ -821,13 +829,13 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `perform-maintenance` / `report-subblock-as-faulty` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/reservations/sub-blocks (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

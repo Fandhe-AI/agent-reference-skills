@@ -985,7 +985,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### QueriesConfig
 
 - Kind: structure
-- 
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|

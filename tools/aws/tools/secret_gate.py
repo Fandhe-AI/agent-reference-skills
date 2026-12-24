@@ -20,6 +20,9 @@ Rules:
   secret40 a 40-char run of [A-Za-z0-9/+] (not part of a longer run) containing an uppercase letter, a lowercase letter
            and a digit -- the shape of an AWS secret access key. Lowercase hex (git SHAs such as the api-models-aws pin)
            cannot match because it has no uppercase letter.
+  Other key formats (2026-12-24), anywhere on the line, reported under the names in FORMATS: github, google-api,
+           google-oauth, google-secret, slack, pem, jwt, sk (`sk-...` API keys) and url-cred (user:password@ in a URL).
+           These have NO exemption: neither the ALLOWED list, `EXAMPLE` nor the placeholder rule applies to them.
 Allowed values: ONLY the documented example values below, compared verbatim. Each was found in the AWS CLI User Guide
 Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.md (retrieved 2026-12-01, saved under
 the scratchpad as twins/md/docs.aws.amazon.com__cli__latest__userguide__cli-configure-files.md). Since 2026-12-01
@@ -52,7 +55,26 @@ PATTERN_LIKE = re.compile(r'\[|\$\{|\\|\(\?|\{\d+,|\*|\^')
 SM_ARN_PREFIX = re.compile(r'(?<![A-Za-z0-9:_-])arn:aws:secretsmanager:([a-z]{2}(-[a-z]+)+-\d|\*):(\d{12}|\*):$')
 SM_SECRET_NAME = re.compile(r'[A-Za-z0-9/_+=.@*?-]+')
 AKID = re.compile(r'(?<![A-Z0-9])(AKIA|ASIA)[A-Z0-9]{16}(?![A-Z0-9])')
+# Known key formats of other providers. No exemption applies (see module docstring).
+FORMATS = {k: re.compile(v) for k, v in {
+    'github': r'\bgh[pousr]_[A-Za-z0-9]{36,}|\bgithub_pat_[A-Za-z0-9_]{60,}',
+    'google-api': r'\bAIza[0-9A-Za-z_-]{35}',
+    'google-oauth': r'\bya29\.[0-9A-Za-z_-]{20,}',
+    'google-secret': r'\bGOCSPX-[0-9A-Za-z_-]{20,}',
+    'slack': r'\bxox[abprs]-[0-9A-Za-z-]{20,}',
+    'pem': r'-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----',
+    'jwt': r'\beyJ[0-9A-Za-z_-]{10,}\.eyJ[0-9A-Za-z_-]{10,}\.[0-9A-Za-z_-]{10,}',
+    'sk': r'\bsk-[A-Za-z0-9_-]{32,}',
+    'url-cred': r'\b[a-z][a-z0-9+.-]*://[^\s/:@<>"\'`]*:[^\s/@<>"\'`]{6,}@[A-Za-z0-9]',
+}.items()}
 S40 = re.compile(r'(?<![A-Za-z0-9/+=])[A-Za-z0-9/+]{40}(?![A-Za-z0-9/+=])')
+
+
+def format_hits(text):
+    """Yield (rule, value) for every match of FORMATS on one line. Callers must never print or store the values."""
+    for rule, rx in FORMATS.items():
+        for m in rx.finditer(text):
+            yield rule, m.group(0)
 
 
 def ok_value(v):
@@ -113,7 +135,7 @@ def secret_like(tok):
 
 def scan_line(text):
     """Return a list of (rule, allowed) for every match on one line."""
-    out = []
+    out = [(rule, False) for rule, _ in format_hits(text)]
     for m in AKID.finditer(text):
         out.append(('akid', ok_value(m.group(0))))
     for m in S40.finditer(text):
@@ -135,9 +157,10 @@ def scan_line(text):
 
 
 def matched_values(lines):
-    """Yield (rule, value) for every match of the three rules (akid / secret40 / key) on the given lines, exactly the
+    """Yield (rule, value) for every match of the rules (akid / secret40 / key / FORMATS) on the given lines, exactly the
     matches allowlisted_only looks at. For in-process counting only: callers must never print or store the values."""
     for text in lines:
+        yield from format_hits(text)
         for m in AKID.finditer(text):
             yield 'akid', m.group(0)
         for m in S40.finditer(text):
@@ -149,10 +172,13 @@ def matched_values(lines):
 
 def allowlisted_only(lines):
     """Stricter check for publishing official examples (main's decision 2026-12-01): an example is published only if
-    every match of the three rules on every line is a value on the ALLOWED list or contains EXAMPLE (ok_value). The placeholder / pattern /
+    every match of akid / secret40 / key on every line is a value on the ALLOWED list or contains EXAMPLE (ok_value)
+    and no line matches FORMATS. The placeholder / pattern /
     NOT_SECRET_TOKEN exemptions of scan_line do not count here. Returns (ok, n_matches). Values are not returned."""
     n = 0
     for text in lines:
+        for _ in format_hits(text):
+            return False, n + 1
         for m in AKID.finditer(text):
             n += 1
             if not ok_value(m.group(0)):

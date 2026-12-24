@@ -183,8 +183,11 @@ FLAGS
           + RANGE - IP range in CIDR format.
 
        --[no-]allow-cidr-routes-overlap
-          Allow/disallow this subnetwork's IP address ranges to conflict with
-          existing custom routes. Use --allow-cidr-routes-overlap to enable and
+          Allow or disallow this subnetwork's IP address ranges to overlap with
+          existing custom routes in the VPC network. When enabled, the subnet
+          can be updated even if its CIDR range conflicts with custom route
+          destination ranges. When disabled, overlapping ranges are disallowed.
+          Use --allow-cidr-routes-overlap to enable and
           --no-allow-cidr-routes-overlap to disable.
 
        --[no-]enable-flow-logs
@@ -339,7 +342,7 @@ SYNOPSIS
 | `gcloud compute networks subnets update` | `--region=REGION` | FLAGS | Region of the subnetwork to update. |
 | `gcloud compute networks subnets update` | `--stack-type=STACK_TYPE` | FLAGS | The stack type for this subnet. |
 | `gcloud compute networks subnets update` | `--add-secondary-ranges=PROPERTY=VALUE,[...]` | FLAGS | Adds secondary IP ranges to the subnetwork for use in IP aliasing. |
-| `gcloud compute networks subnets update` | `--[no-]allow-cidr-routes-overlap` | FLAGS | Allow/disallow this subnetwork's IP address ranges to conflict with existing custom routes. |
+| `gcloud compute networks subnets update` | `--[no-]allow-cidr-routes-overlap` | FLAGS | Allow or disallow this subnetwork's IP address ranges to overlap with existing custom routes in the VPC network. |
 | `gcloud compute networks subnets update` | `--[no-]enable-flow-logs` | FLAGS | Enable/disable VPC Flow Logs for this subnet. |
 | `gcloud compute networks subnets update` | `--[no-]enable-private-ip-google-access` | FLAGS | Enable/disable access to Google Cloud APIs from this subnet for instances without a public ip address. |
 | `gcloud compute networks subnets update` | `--private-ipv6-google-access-type=PRIVATE_IPV6_GOOGLE_ACCESS_TYPE` | FLAGS | The private IPv6 google access type for the VMs in this subnet. |
@@ -349,9 +352,9 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/networks/subnets/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
