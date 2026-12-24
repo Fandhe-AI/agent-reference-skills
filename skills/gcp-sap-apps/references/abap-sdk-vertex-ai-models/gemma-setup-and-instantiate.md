@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Invoke Gemma models: deployment options, RFC destinations, service map and model classes
 
-The Agent Platform SDK for ABAP (on-premises or any cloud edition v1.15) can call Gemma models in three ways: deployed on Agent Platform, deployed on Cloud Run, or accessed directly through the Gemini API. Gemma is a family of lightweight open models from Google (creative text, summarizing, question answering, interpreting images, automating tasks through function calling). This page covers prerequisites, how to find the endpoint values, the RFC destination and service map setup, and how to instantiate the two Gemma classes.
+The Agent Platform SDK for ABAP (on-premises or any cloud edition v1.16) can call Gemma models in three ways: deployed on Agent Platform, deployed on Cloud Run, or accessed directly through the Gemini API. Gemma is a family of lightweight open models from Google (creative text, summarizing, question answering, interpreting images, automating tasks through function calling). This page covers prerequisites, how to find the endpoint values, the RFC destination and service map setup, and how to instantiate the two Gemma classes.
 
 Prerequisites (install guide in category `abap-sdk-vertex-ai-setup`, https://docs.cloud.google.com/sap/docs/abap-sdk/vertex-ai-sdk/latest/install-configure-vertex-ai-sdk-abap):
 
@@ -99,12 +99,12 @@ For Gemma models accessed through Cloud Run or the Gemini API, use `/GOOG/CL_GEM
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/invoke-gemma-models (on-premises or any cloud edition v1.15; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Edition: only the on-premises or any cloud edition v1.15 twin is collected. The twin links an SAP BTP edition v1.1 page at https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/invoke-gemma-models (not collected). The RFC steps (`SM59`, `/GOOG/SDK_IMG`) are the on-premises or any cloud edition steps; the twin links https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config#create_rfc_destinations for creating RFC destinations.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/invoke-gemma-models (on-premises or any cloud edition v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Edition: on-premises or any cloud edition v1.16 only; not available in the SAP BTP edition (the SAP BTP URL redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available). The RFC steps (`SM59`, `/GOOG/SDK_IMG`) are the on-premises or any cloud edition steps; the twin links https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config#create_rfc_destinations for creating RFC destinations.
 - Omitted: the Console click-paths for finding the endpoint values and Cloud Run URL are reduced to the table above.
 - Boundary: deploying Gemma on Agent Platform (Model Garden) is covered by the gcp-agent-platform skill; Cloud Run services by the gcp-run skill; the Gemini API itself by the google-gemini-api skill.
 - Reference links in the twin: Use Gemma open models on Agent Platform https://docs.cloud.google.com/vertex-ai/generative-ai/docs/open-models/use-gemma; Run Gemma 3 on Cloud Run https://docs.cloud.google.com/run/docs/run-gemma-on-cloud-run.
-- On-premises or any cloud edition 1.16 and later: dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination. Only this point was added from the newer source; the rest of the page is as of its own retrieval date.
+- On-premises or any cloud edition 1.16 and later: dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination.
 - Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (RFC destination authorization, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 
 ## Related

@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Invoke Gemma models: requests, multimodal input, responses, demo program, pricing and quotas
 
-After instantiating `/GOOG/CL_GEMMA_ON_VERTEXAI` or `/GOOG/CL_GEMMA_ON_CLOUDRUN` (see the setup page), you send prompts with `GENERATE_CONTENT`. The method returns an instance of `/GOOG/CL_GEMMA_RESPONSE`. On-premises or any cloud edition v1.15.
+After instantiating `/GOOG/CL_GEMMA_ON_VERTEXAI` or `/GOOG/CL_GEMMA_ON_CLOUDRUN` (see the setup page), you send prompts with `GENERATE_CONTENT`. The method returns an instance of `/GOOG/CL_GEMMA_RESPONSE`. On-premises or any cloud edition v1.16.
 
 ## Signature / Usage
 
@@ -124,13 +124,13 @@ ENDTRY.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/invoke-gemma-models (on-premises or any cloud edition v1.15; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/invoke-gemma-models (on-premises or any cloud edition v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Demo program: the ABAP SDK for Google Cloud provides the demo report `/GOOG/R_DEMO_GEMMA`, with examples for both `/GOOG/CL_GEMMA_ON_VERTEXAI` and `/GOOG/CL_GEMMA_ON_CLOUDRUN`.
 - Pricing (no prices are written in the twin): Gemma on Agent Platform depends on inference endpoint usage (machine type such as `g2-standard-12`, and number and type of accelerators, such as `NVIDIA_L4`): https://cloud.google.com/vertex-ai/pricing and https://docs.cloud.google.com/vertex-ai/generative-ai/pricing. Gemma on Cloud Run depends on CPU, memory, requests and network egress (https://cloud.google.com/run/pricing), and the container likely calls the Gemini API (`generativelanguage.googleapis.com`) with its own pricing (https://ai.google.dev/pricing). Estimate with https://cloud.google.com/products/calculator.
 - Quotas and limits: Gemma on Agent Platform is subject to Agent Platform quotas (https://docs.cloud.google.com/vertex-ai/quotas: prediction requests per minute, deployed models, regional resource quotas). Gemma on Cloud Run is subject to Cloud Run quotas (https://docs.cloud.google.com/run/quotas: number of services, container instances, request concurrency) and Gemini API rate limits (https://ai.google.dev/quotas, typically requests per minute). Check the Google Cloud console for the quotas of your project.
 - Corrected from the official docs: the inline image sample passes `iv_prompt = 'PROMPT'` to `GENERATE_CONTENT`, while the other samples pass `iv_prompt_text`; the snippet above uses `iv_prompt_text`.
 - The inline image block contains the twin's own placeholder comment line `" ... code to load base64 image data into lv_image_base64 ...`; it is not elided by this page.
-- Edition: the SAP BTP edition v1.1 Gemma page (https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/invoke-gemma-models) is not collected.
+- Edition: Gemma models are not available in the SAP BTP edition (its Gemma page URL redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available).
 - Boundary: Agent Platform quotas and Gemma deployment are covered by the gcp-agent-platform skill; Cloud Run by the gcp-run skill.
 - Corrected from the official docs: the source writes `generate_content( iv_prompt_text = 'PROMPT')` without the space ABAP requires before the closing parenthesis; the space is added.
 
