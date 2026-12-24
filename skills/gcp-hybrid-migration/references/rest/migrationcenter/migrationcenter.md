@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `migrationcenter.projects.locations.assets.aggregateValues`
 
@@ -268,7 +268,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `POST https://migrationcenter.googleapis.com/v1/{+parent}/importDataFiles`
 - Creates an import data file.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `ImportDataFile`; Response: `Operation`
+- Request: [`ImportDataFile` (v1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#importdatafile), [`ImportDataFile` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#importdatafile-v1alpha1); Response: `Operation`
 
 ### `migrationcenter.projects.locations.importJobs.importDataFiles.delete`
 
@@ -284,7 +284,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+name}`
 - Gets an import data file.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ImportDataFile`
+- Request: —; Response: [`ImportDataFile` (v1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#importdatafile), [`ImportDataFile` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#importdatafile-v1alpha1)
 
 ### `migrationcenter.projects.locations.importJobs.importDataFiles.list`
 
@@ -292,7 +292,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+parent}/importDataFiles`
 - List import data files.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListImportDataFilesResponse`
+- Request: —; Response: [`ListImportDataFilesResponse`](../../rest-schemas/migrationcenter/migrationcenter-2.md#listimportdatafilesresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `migrationcenter.projects.locations.importJobs.list`
 
@@ -639,7 +639,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. Name of the resource. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/assets/{assetsId}`. |
-| `view` | query | string enum | no | View of the assets. Defaults to BASIC. Values: `ASSET_VIEW_UNSPECIFIED`, `ASSET_VIEW_BASIC`, `ASSET_VIEW_FULL`, `ASSET_VIEW_STANDARD`, `ASSET_VIEW_UI`, `ASSET_VIEW_LABELS`. |
+| `view` | query | string enum | no | View of the assets. Defaults to BASIC. Values: `ASSET_VIEW_UNSPECIFIED`, `ASSET_VIEW_BASIC`, `ASSET_VIEW_FULL`, `ASSET_VIEW_STANDARD`, `ASSET_VIEW_UI`, `ASSET_VIEW_LABELS`. Values only in some versions: `ASSET_VIEW_LABELS` (v1), `ASSET_VIEW_UI` (v1). |
 
 ### `migrationcenter.projects.locations.assets.list` parameters
 
@@ -651,7 +651,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `pageSize` | query | integer (int32) | no | Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
 | `pageToken` | query | string | no | A token identifying a page of results the server should return. In the REST JSON response the field is `nextPageToken` (`ListAssetsResponse`); pass its value as `pageToken`. |
 | `showHidden` | query | boolean | no | Optional. When this value is set to 'true,' the response will include all assets, including those that are hidden. |
-| `view` | query | string enum | no | View of the assets. Defaults to BASIC. Values: `ASSET_VIEW_UNSPECIFIED`, `ASSET_VIEW_BASIC`, `ASSET_VIEW_FULL`, `ASSET_VIEW_STANDARD`, `ASSET_VIEW_UI`, `ASSET_VIEW_LABELS`. |
+| `view` | query | string enum | no | View of the assets. Defaults to BASIC. Values: `ASSET_VIEW_UNSPECIFIED`, `ASSET_VIEW_BASIC`, `ASSET_VIEW_FULL`, `ASSET_VIEW_STANDARD`, `ASSET_VIEW_UI`, `ASSET_VIEW_LABELS`. Values only in some versions: `ASSET_VIEW_LABELS` (v1), `ASSET_VIEW_UI` (v1). |
 
 ### `migrationcenter.projects.locations.assets.patch` parameters
 

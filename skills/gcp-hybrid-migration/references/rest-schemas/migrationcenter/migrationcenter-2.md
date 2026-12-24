@@ -896,7 +896,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `importDataFiles` | `array<ImportDataFile>` | The list of import data files. |
+| `importDataFiles` | `array<ImportDataFile>` (definitions by version: [`ImportDataFile` (v1)](./migrationcenter-1.md#importdatafile), [`ImportDataFile` (v1alpha1)](./migrationcenter-1.md#importdatafile-v1alpha1)) | The list of import data files. |
 | `nextPageToken` | string | A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `unreachable` | `array<string>` | Locations that could not be reached. |
 

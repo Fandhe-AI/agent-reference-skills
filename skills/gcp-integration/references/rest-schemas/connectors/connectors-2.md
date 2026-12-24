@@ -1098,7 +1098,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `dataType` | string enum | The data type of the metadata field Values: `DATA_TYPE_UNSPECIFIED`, `INT` (deprecated, see Notes), `SMALLINT`, `DOUBLE`, `DATE`, `DATETIME` (deprecated, see Notes), `TIME`, `STRING` (deprecated, see Notes), `LONG` (deprecated, see Notes), `BOOLEAN`, `DECIMAL`, `UUID` (deprecated, see Notes), `BLOB`, `BIT`, `TINYINT`, `INTEGER`, `BIGINT`, `FLOAT`, `REAL`, `NUMERIC`, `CHAR`, `VARCHAR`, `LONGVARCHAR`, `TIMESTAMP`, `NCHAR`, `NVARCHAR`, `LONGNVARCHAR`, `NULL`, `OTHER`, `JAVA_OBJECT`, `DISTINCT`, `STRUCT`, `ARRAY`, `CLOB`, `REF`, `DATALINK`, `ROWID`, `BINARY`, `VARBINARY`, `LONGVARBINARY`, `NCLOB`, `SQLXML`, `REF_CURSOR`, `TIME_WITH_TIMEZONE`, `TIMESTAMP_WITH_TIMEZONE`. |
 | `defaultValue` | any | The following field specifies the default value of the Parameter provided by the external system if a value is not provided. |
 | `description` | string | A brief description of the metadata field. |
-| `jsonSchema` | JsonSchema | JsonSchema of the result, applicable only if parameter is of type `STRUCT` |
+| `jsonSchema` | JsonSchema (definition for this version: [`JsonSchema` (v2)](./connectors-1.md#jsonschema)) | JsonSchema of the result, applicable only if parameter is of type `STRUCT` |
 | `name` | string | Name of the metadata field. |
 | `nullable` | boolean | Specifies whether a null value is allowed. |
 
@@ -1110,7 +1110,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `defaultValue` | any | The following field specifies the default value of the Parameter provided by the external system if a value is not provided. |
 | `description` | string | A brief description of the field. |
 | `field` | string | Name of the result field. |
-| `jsonSchema` | JsonSchema | JsonSchema representation of this action's result |
+| `jsonSchema` | JsonSchema (definition for this version: [`JsonSchema` (v1)](./connectors-1.md#jsonschema-v1)) | JsonSchema representation of this action's result |
 | `nullable` | boolean | Specifies whether a null value is allowed. |
 
 ### `RoleGrant` fields
@@ -1129,10 +1129,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `action` | string | Output only. Name of the action. |
 | `description` | string | Output only. Brief Description of action |
 | `displayName` | string | Output only. Display Name of action to be shown on client side |
-| `inputJsonSchema` | JsonSchema | Output only. JsonSchema representation of this action's input metadata |
+| `inputJsonSchema` | JsonSchema (definition for this version: [`JsonSchema` (v1)](./connectors-1.md#jsonschema-v1)) | Output only. JsonSchema representation of this action's input metadata |
 | `inputParameters` | `array<InputParameter>` (definition for this version: [`InputParameter` (v1)](./connectors-1.md#inputparameter-v1)) | Output only. List of input parameter metadata for the action. |
 | `inputSchemaAsString` | string | Output only. Input schema as string. |
-| `resultJsonSchema` | JsonSchema | Output only. JsonSchema representation of this action's result metadata |
+| `resultJsonSchema` | JsonSchema (definition for this version: [`JsonSchema` (v1)](./connectors-1.md#jsonschema-v1)) | Output only. JsonSchema representation of this action's result metadata |
 | `resultMetadata` | `array<ResultMetadata>` (definition for this version: [`ResultMetadata` (v1)](#resultmetadata-v1)) | Output only. List of result field metadata. |
 | `resultSchemaAsString` | string | Output only. Result schema as string. |
 
@@ -1157,7 +1157,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `entity` | string | Output only. Name of the entity. |
 | `fields` | `array<Field>` (definition for this version: [`Field` (v1)](./connectors-1.md#field-v1)) | Output only. List of fields in the entity. |
-| `jsonSchema` | JsonSchema | Output only. JsonSchema representation of this entity's metadata |
+| `jsonSchema` | JsonSchema (definition for this version: [`JsonSchema` (v1)](./connectors-1.md#jsonschema-v1)) | Output only. JsonSchema representation of this entity's metadata |
 | `operations` | `array<string enum>` | List of operations supported by this entity Values: `OPERATION_UNSPECIFIED`, `LIST`, `GET`, `CREATE`, `UPDATE`, `DELETE`. |
 
 ### `Schedule` fields
@@ -1333,9 +1333,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `annotations` | ToolAnnotations | Annotations for the tool. |
 | `dependsOn` | `array<string>` | List of tool names that this tool depends on. |
 | `description` | string | Description of the tool. |
-| `inputSchema` | JsonSchema | JSON schema for the input parameters of the tool. |
+| `inputSchema` | JsonSchema (definition for this version: [`JsonSchema` (v2)](./connectors-1.md#jsonschema)) | JSON schema for the input parameters of the tool. |
 | `name` | string | Name of the tool. |
-| `outputSchema` | JsonSchema | JSON schema for the output of the tool. |
+| `outputSchema` | JsonSchema (definition for this version: [`JsonSchema` (v2)](./connectors-1.md#jsonschema)) | JSON schema for the output of the tool. |
 
 ### `ToolAnnotations` fields
 

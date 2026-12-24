@@ -579,7 +579,12 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `JsonSchema`
 
 - JsonSchema representation of schema metadata
-- Version: v2 (same fields in v1)
+- Version: v2
+
+### `JsonSchema` (v1)
+
+- JsonSchema representation of schema metadata
+- Version: v1
 
 ### `JwtClaims`
 
@@ -690,11 +695,11 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `description` | string | Brief Description of action |
 | `displayName` | string | Display Name of action to be shown on client side |
-| `inputJsonSchema` | JsonSchema | JsonSchema representation of this actions's input schema |
+| `inputJsonSchema` | JsonSchema (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | JsonSchema representation of this actions's input schema |
 | `inputParameters` | `array<InputParameter>` (definition for this version: [`InputParameter` (v2)](#inputparameter)) | List containing input parameter metadata. |
 | `metadata` | `map<string, map<string, any>>` | Metadata like service latency, etc. |
 | `name` | string | Name of the action. |
-| `resultJsonSchema` | JsonSchema | JsonSchema representation of this actions's result schema |
+| `resultJsonSchema` | JsonSchema (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | JsonSchema representation of this actions's result schema |
 | `resultMetadata` | `array<ResultMetadata>` (definition for this version: [`ResultMetadata` (v2)](./connectors-2.md#resultmetadata)) | List containing the metadata of result fields. |
 
 ### `AdminFilters` fields
@@ -1322,7 +1327,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `defaultSortBy` | string | — |
 | `fields` | `array<Field>` (definition for this version: [`Field` (v2)](#field)) | List containing metadata information about each field of the entity type. |
-| `jsonSchema` | JsonSchema | JsonSchema representation of this entity's schema |
+| `jsonSchema` | JsonSchema (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | JsonSchema representation of this entity's schema |
 | `metadata` | `map<string, map<string, any>>` | Metadata like service latency, etc. |
 | `name` | string | The name of the entity type. |
 | `operations` | `array<string enum>` | — Values: `OPERATION_UNSPECIFIED`, `LIST`, `GET`, `CREATE`, `UPDATE`, `DELETE`. |
@@ -1578,7 +1583,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `dataType` | string enum | The data type of the Field. Values: `DATA_TYPE_UNSPECIFIED`, `INT` (deprecated, see Notes), `SMALLINT`, `DOUBLE`, `DATE`, `DATETIME` (deprecated, see Notes), `TIME`, `STRING` (deprecated, see Notes), `LONG` (deprecated, see Notes), `BOOLEAN`, `DECIMAL`, `UUID` (deprecated, see Notes), `BLOB`, `BIT`, `TINYINT`, `INTEGER`, `BIGINT`, `FLOAT`, `REAL`, `NUMERIC`, `CHAR`, `VARCHAR`, `LONGVARCHAR`, `TIMESTAMP`, `NCHAR`, `NVARCHAR`, `LONGNVARCHAR`, `NULL`, `OTHER`, `JAVA_OBJECT`, `DISTINCT`, `STRUCT`, `ARRAY`, `CLOB`, `REF`, `DATALINK`, `ROWID`, `BINARY`, `VARBINARY`, `LONGVARBINARY`, `NCLOB`, `SQLXML`, `REF_CURSOR`, `TIME_WITH_TIMEZONE`, `TIMESTAMP_WITH_TIMEZONE`. |
 | `defaultValue` | any | The following field specifies the default value of the Field provided by the external system if a value is not provided. |
 | `description` | string | A brief description of the Field. |
-| `jsonSchema` | JsonSchema | JsonSchema of the field, applicable only if field is of type `STRUCT` |
+| `jsonSchema` | JsonSchema (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | JsonSchema of the field, applicable only if field is of type `STRUCT` |
 | `key` | boolean | The following boolean field specifies if the current Field acts as a primary key or id if the parent is of type entity. |
 | `name` | string | Name of the Field. |
 | `nullable` | boolean | Specifies whether a null value is allowed. |
@@ -1593,7 +1598,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `defaultValue` | any | The following field specifies the default value of the Field provided by the external system if a value is not provided. |
 | `description` | string | A brief description of the Field. |
 | `field` | string | Name of the Field. |
-| `jsonSchema` | JsonSchema | JsonSchema representation of this entity's schema |
+| `jsonSchema` | JsonSchema (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | JsonSchema representation of this entity's schema |
 | `key` | boolean | The following boolean field specifies if the current Field acts as a primary key or id if the parent is of type entity. |
 | `nullable` | boolean | Specifies whether a null value is allowed. |
 | `readonly` | boolean | Specifies if the Field is readonly. |
@@ -1677,7 +1682,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `dataType` | string enum | The data type of the Parameter Values: `DATA_TYPE_UNSPECIFIED`, `INT` (deprecated, see Notes), `SMALLINT`, `DOUBLE`, `DATE`, `DATETIME` (deprecated, see Notes), `TIME`, `STRING` (deprecated, see Notes), `LONG` (deprecated, see Notes), `BOOLEAN`, `DECIMAL`, `UUID` (deprecated, see Notes), `BLOB`, `BIT`, `TINYINT`, `INTEGER`, `BIGINT`, `FLOAT`, `REAL`, `NUMERIC`, `CHAR`, `VARCHAR`, `LONGVARCHAR`, `TIMESTAMP`, `NCHAR`, `NVARCHAR`, `LONGNVARCHAR`, `NULL`, `OTHER`, `JAVA_OBJECT`, `DISTINCT`, `STRUCT`, `ARRAY`, `CLOB`, `REF`, `DATALINK`, `ROWID`, `BINARY`, `VARBINARY`, `LONGVARBINARY`, `NCLOB`, `SQLXML`, `REF_CURSOR`, `TIME_WITH_TIMEZONE`, `TIMESTAMP_WITH_TIMEZONE`. |
 | `defaultValue` | any | The following field specifies the default value of the Parameter provided by the external system if a value is not provided. |
 | `description` | string | A brief description of the Parameter. |
-| `jsonSchema` | JsonSchema | JsonSchema of the parameter, applicable only if parameter is of type `STRUCT` |
+| `jsonSchema` | JsonSchema (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | JsonSchema of the parameter, applicable only if parameter is of type `STRUCT` |
 | `name` | string | Name of the Parameter. |
 | `nullable` | boolean | Specifies whether a null value is allowed. |
 
@@ -1688,7 +1693,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `dataType` | string enum | The data type of the Parameter. Values: `DATA_TYPE_UNSPECIFIED`, `DATA_TYPE_INT` (deprecated, see Notes), `DATA_TYPE_SMALLINT`, `DATA_TYPE_DOUBLE`, `DATA_TYPE_DATE`, `DATA_TYPE_DATETIME` (deprecated, see Notes), `DATA_TYPE_TIME`, `DATA_TYPE_STRING` (deprecated, see Notes), `DATA_TYPE_LONG` (deprecated, see Notes), `DATA_TYPE_BOOLEAN`, `DATA_TYPE_DECIMAL`, `DATA_TYPE_UUID` (deprecated, see Notes), `DATA_TYPE_BLOB`, `DATA_TYPE_BIT`, `DATA_TYPE_TINYINT`, `DATA_TYPE_INTEGER`, `DATA_TYPE_BIGINT`, `DATA_TYPE_FLOAT`, `DATA_TYPE_REAL`, `DATA_TYPE_NUMERIC`, `DATA_TYPE_CHAR`, `DATA_TYPE_VARCHAR`, `DATA_TYPE_LONGVARCHAR`, `DATA_TYPE_TIMESTAMP`, `DATA_TYPE_NCHAR`, `DATA_TYPE_NVARCHAR`, `DATA_TYPE_LONGNVARCHAR`, `DATA_TYPE_NULL`, `DATA_TYPE_OTHER`, `DATA_TYPE_JAVA_OBJECT`, `DATA_TYPE_DISTINCT`, `DATA_TYPE_STRUCT`, `DATA_TYPE_ARRAY`, `DATA_TYPE_CLOB`, `DATA_TYPE_REF`, `DATA_TYPE_DATALINK`, `DATA_TYPE_ROWID`, `DATA_TYPE_BINARY`, `DATA_TYPE_VARBINARY`, `DATA_TYPE_LONGVARBINARY`, `DATA_TYPE_NCLOB`, `DATA_TYPE_SQLXML`, `DATA_TYPE_REF_CURSOR`, `DATA_TYPE_TIME_WITH_TIMEZONE`, `DATA_TYPE_TIMESTAMP_WITH_TIMEZONE`. |
 | `defaultValue` | any | The following field specifies the default value of the Parameter provided by the external system if a value is not provided. |
 | `description` | string | A brief description of the Parameter. |
-| `jsonSchema` | JsonSchema | JsonSchema representation of this action's parameter |
+| `jsonSchema` | JsonSchema (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | JsonSchema representation of this action's parameter |
 | `nullable` | boolean | Specifies whether a null value is allowed. |
 | `parameter` | string | Name of the Parameter. |
 
@@ -1734,31 +1739,31 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `$comment` | string | A comment on the schema. |
-| `$defs` | `map<string, JsonSchema>` | Definitions for the schema. |
+| `$defs` | `map<string, JsonSchema>` (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | Definitions for the schema. |
 | `$id` | string | The URI defining the core schema meta-schema. |
 | `$ref` | string | A reference to another schema. |
 | `$schema` | string | The URI defining the schema. |
 | `additionalDetails` | `map<string, any>` | Additional details apart from standard json schema fields, this gives flexibility to store metadata about the schema |
-| `additionalItems` | JsonSchema | Schema for additional items. |
-| `additionalProperties` | JsonSchema | Schema for additional properties. |
-| `allOf` | `array<JsonSchema>` | Schema that must be valid against all of the sub-schemas. |
-| `anyOf` | `array<JsonSchema>` | Schema that must be valid against at least one of the sub-schemas. |
+| `additionalItems` | JsonSchema (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | Schema for additional items. |
+| `additionalProperties` | JsonSchema (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | Schema for additional properties. |
+| `allOf` | `array<JsonSchema>` (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | Schema that must be valid against all of the sub-schemas. |
+| `anyOf` | `array<JsonSchema>` (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | Schema that must be valid against at least one of the sub-schemas. |
 | `const` | any | Const value that the data must match. |
-| `contains` | JsonSchema | Schema that applies to at least one item in an array. |
+| `contains` | JsonSchema (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | Schema that applies to at least one item in an array. |
 | `contentEncoding` | string | Encoding of the content. |
 | `contentMediaType` | string | Media type of the content. |
 | `default` | any | The default value of the field or object described by this schema. |
-| `definitions` | `map<string, JsonSchema>` | Definitions for the schema. |
+| `definitions` | `map<string, JsonSchema>` (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | Definitions for the schema. |
 | `dependencies` | `map<string, any>` | Dependencies for the schema. |
 | `description` | string | A description of this schema. |
-| `else` | JsonSchema | Schema that must be valid if the "if" schema is invalid. |
+| `else` | JsonSchema (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | Schema that must be valid if the "if" schema is invalid. |
 | `enum` | `array<any>` | Possible values for an enumeration. This works in conjunction with `type` to represent types with a fixed set of legal values |
 | `examples` | `array<any>` | Examples of the value. |
 | `exclusiveMaximum` | any | Whether the maximum number value is exclusive. |
 | `exclusiveMinimum` | any | Whether the minimum number value is exclusive. |
 | `format` | string | Format of the value as per https://json-schema.org/understanding-json-schema/reference/string.html#format |
-| `if` | JsonSchema | Schema that must be valid if the "if" schema is valid. |
-| `items` | JsonSchema | Schema that applies to array values, applicable only if this is of type `array`. |
+| `if` | JsonSchema (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | Schema that must be valid if the "if" schema is valid. |
+| `items` | JsonSchema (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | Schema that applies to array values, applicable only if this is of type `array`. |
 | `jdbcType` | string enum | JDBC datatype of the field. Values: `DATA_TYPE_UNSPECIFIED`, `INT` (deprecated, see Notes), `SMALLINT`, `DOUBLE`, `DATE`, `DATETIME` (deprecated, see Notes), `TIME`, `STRING` (deprecated, see Notes), `LONG` (deprecated, see Notes), `BOOLEAN`, `DECIMAL`, `UUID` (deprecated, see Notes), `BLOB`, `BIT`, `TINYINT`, `INTEGER`, `BIGINT`, `FLOAT`, `REAL`, `NUMERIC`, `CHAR`, `VARCHAR`, `LONGVARCHAR`, `TIMESTAMP`, `NCHAR`, `NVARCHAR`, `LONGNVARCHAR`, `NULL`, `OTHER`, `JAVA_OBJECT`, `DISTINCT`, `STRUCT`, `ARRAY`, `CLOB`, `REF`, `DATALINK`, `ROWID`, `BINARY`, `VARBINARY`, `LONGVARBINARY`, `NCLOB`, `SQLXML`, `REF_CURSOR`, `TIME_WITH_TIMEZONE`, `TIMESTAMP_WITH_TIMEZONE`. |
 | `maxItems` | integer (int32) | Maximum number of items in the array field. |
 | `maxLength` | integer (int32) | Maximum length of the string field. |
@@ -1769,15 +1774,69 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `minProperties` | integer (int32) | Minimum number of properties. |
 | `minimum` | any | Minimum value of the number field. |
 | `multipleOf` | number (double) | Number must be a multiple of this value. |
-| `not` | JsonSchema | Schema that must not be valid. |
-| `oneOf` | `array<JsonSchema>` | Schema that must be valid against at least one of the sub-schemas. |
+| `not` | JsonSchema (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | Schema that must not be valid. |
+| `oneOf` | `array<JsonSchema>` (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | Schema that must be valid against at least one of the sub-schemas. |
 | `pattern` | string | Regex pattern of the string field. This is a string value that describes the regular expression that the string value should match. |
-| `patternProperties` | `map<string, JsonSchema>` | Pattern properties for the schema. |
-| `properties` | `map<string, JsonSchema>` | The child schemas, applicable only if this is of type `object`. The key is the name of the property and the value is the json schema that describes that property |
-| `propertyNames` | JsonSchema | Schema for property names. |
+| `patternProperties` | `map<string, JsonSchema>` (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | Pattern properties for the schema. |
+| `properties` | `map<string, JsonSchema>` (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | The child schemas, applicable only if this is of type `object`. The key is the name of the property and the value is the json schema that describes that property |
+| `propertyNames` | JsonSchema (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | Schema for property names. |
 | `readOnly` | boolean | Whether the value is read-only. |
 | `required` | `array<string>` | Whether this property is required. |
-| `then` | JsonSchema | Schema that must be valid if the "if" schema is valid. |
+| `then` | JsonSchema (definition for this version: [`JsonSchema` (v2)](#jsonschema)) | Schema that must be valid if the "if" schema is valid. |
+| `title` | string | A title of the schema. |
+| `type` | `array<string>` | JSON Schema Validation: A Vocabulary for Structural Validation of JSON |
+| `uniqueItems` | boolean | Whether the items in the array field are unique. |
+| `writeOnly` | boolean | Whether the value is write-only. |
+
+### `JsonSchema` (v1) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `$comment` | string | A comment on the schema. |
+| `$defs` | `map<string, JsonSchema>` (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | Definitions for the schema. |
+| `$id` | string | The URI defining the core schema meta-schema. |
+| `$ref` | string | A reference to another schema. |
+| `$schema` | string | The URI defining the schema. |
+| `additionalDetails` | `map<string, any>` | Additional details apart from standard json schema fields, this gives flexibility to store metadata about the schema |
+| `additionalItems` | JsonSchema (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | Schema for additional items. |
+| `additionalProperties` | JsonSchema (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | Schema for additional properties. |
+| `allOf` | `array<JsonSchema>` (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | Schema that must be valid against all of the sub-schemas. |
+| `anyOf` | `array<JsonSchema>` (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | Schema that must be valid against at least one of the sub-schemas. |
+| `const` | any | Const value that the data must match. |
+| `contains` | JsonSchema (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | Schema that applies to at least one item in an array. |
+| `contentEncoding` | string | Encoding of the content. |
+| `contentMediaType` | string | Media type of the content. |
+| `default` | any | The default value of the field or object described by this schema. |
+| `definitions` | `map<string, JsonSchema>` (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | Definitions for the schema. |
+| `dependencies` | `map<string, any>` | Dependencies for the schema. |
+| `description` | string | A description of this schema. |
+| `else` | JsonSchema (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | Schema that must be valid if the "if" schema is invalid. |
+| `enum` | `array<any>` | Possible values for an enumeration. This works in conjunction with `type` to represent types with a fixed set of legal values |
+| `examples` | `array<any>` | Examples of the value. |
+| `exclusiveMaximum` | any | Whether the maximum number value is exclusive. |
+| `exclusiveMinimum` | any | Whether the minimum number value is exclusive. |
+| `format` | string | Format of the value as per https://json-schema.org/understanding-json-schema/reference/string.html#format |
+| `if` | JsonSchema (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | Schema that must be valid if the "if" schema is valid. |
+| `items` | JsonSchema (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | Schema that applies to array values, applicable only if this is of type `array`. |
+| `jdbcType` | string enum | JDBC datatype of the field. Values: `DATA_TYPE_UNSPECIFIED`, `DATA_TYPE_INT` (deprecated, see Notes), `DATA_TYPE_SMALLINT`, `DATA_TYPE_DOUBLE`, `DATA_TYPE_DATE`, `DATA_TYPE_DATETIME` (deprecated, see Notes), `DATA_TYPE_TIME`, `DATA_TYPE_STRING` (deprecated, see Notes), `DATA_TYPE_LONG` (deprecated, see Notes), `DATA_TYPE_BOOLEAN`, `DATA_TYPE_DECIMAL`, `DATA_TYPE_UUID` (deprecated, see Notes), `DATA_TYPE_BLOB`, `DATA_TYPE_BIT`, `DATA_TYPE_TINYINT`, `DATA_TYPE_INTEGER`, `DATA_TYPE_BIGINT`, `DATA_TYPE_FLOAT`, `DATA_TYPE_REAL`, `DATA_TYPE_NUMERIC`, `DATA_TYPE_CHAR`, `DATA_TYPE_VARCHAR`, `DATA_TYPE_LONGVARCHAR`, `DATA_TYPE_TIMESTAMP`, `DATA_TYPE_NCHAR`, `DATA_TYPE_NVARCHAR`, `DATA_TYPE_LONGNVARCHAR`, `DATA_TYPE_NULL`, `DATA_TYPE_OTHER`, `DATA_TYPE_JAVA_OBJECT`, `DATA_TYPE_DISTINCT`, `DATA_TYPE_STRUCT`, `DATA_TYPE_ARRAY`, `DATA_TYPE_CLOB`, `DATA_TYPE_REF`, `DATA_TYPE_DATALINK`, `DATA_TYPE_ROWID`, `DATA_TYPE_BINARY`, `DATA_TYPE_VARBINARY`, `DATA_TYPE_LONGVARBINARY`, `DATA_TYPE_NCLOB`, `DATA_TYPE_SQLXML`, `DATA_TYPE_REF_CURSOR`, `DATA_TYPE_TIME_WITH_TIMEZONE`, `DATA_TYPE_TIMESTAMP_WITH_TIMEZONE`. |
+| `maxItems` | integer (int32) | Maximum number of items in the array field. |
+| `maxLength` | integer (int32) | Maximum length of the string field. |
+| `maxProperties` | integer (int32) | Maximum number of properties. |
+| `maximum` | any | Maximum value of the number field. |
+| `minItems` | integer (int32) | Minimum number of items in the array field. |
+| `minLength` | integer (int32) | Minimum length of the string field. |
+| `minProperties` | integer (int32) | Minimum number of properties. |
+| `minimum` | any | Minimum value of the number field. |
+| `multipleOf` | number (double) | Number must be a multiple of this value. |
+| `not` | JsonSchema (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | Schema that must not be valid. |
+| `oneOf` | `array<JsonSchema>` (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | Schema that must be valid against at least one of the sub-schemas. |
+| `pattern` | string | Regex pattern of the string field. This is a string value that describes the regular expression that the string value should match. |
+| `patternProperties` | `map<string, JsonSchema>` (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | Pattern properties for the schema. |
+| `properties` | `map<string, JsonSchema>` (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | The child schemas, applicable only if this is of type `object`. The key is the name of the property and the value is the json schema that describes that property |
+| `propertyNames` | JsonSchema (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | Schema for property names. |
+| `readOnly` | boolean | Whether the value is read-only. |
+| `required` | `array<string>` | Whether this property is required. |
+| `then` | JsonSchema (definition for this version: [`JsonSchema` (v1)](#jsonschema-v1)) | Schema that must be valid if the "if" schema is valid. |
 | `title` | string | A title of the schema. |
 | `type` | `array<string>` | JSON Schema Validation: A Vocabulary for Structural Validation of JSON |
 | `uniqueItems` | boolean | Whether the items in the array field are unique. |
