@@ -53,7 +53,7 @@ skills/gcp-devops/
         software-delivery-trust-<group>.md
     iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
       README.md
-      <service>.md                # artifactregistry-1/2・cloudbuild・clouddeploy・containerregistry・securesourcemanager・source・developerconnect・apphub-1/2・designcenter・saasservicemgmt・workloadmanager・progressiverollout・remotebuildexecution・apphubendpoint・appoptimize・devicerun・saasconfig
+      <service>.md                # artifactregistry-1/2・cloudbuild・clouddeploy・containerregistry・securesourcemanager・source・developerconnect・apphub-1/2・designcenter-1/2・saasservicemgmt・workloadmanager・progressiverollout・remotebuildexecution・apphubendpoint・appoptimize・devicerun・saasconfig
     rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
@@ -146,8 +146,8 @@ skills/gcp-devops/
 - `devicerun` は Developer Device Platform（Device Run）の REST API。gcloud は `device-run` グループ（`references/gcloud/device-run/`）。ガイドは `app-optimize-device-platform/` に App Optimize と同居
 - Cloud Source Repositories・Design Center・App Optimize・Software Delivery Trust・Progressive Rollout・Remote Build Execution の REST ページは無い（Discovery document を取得できた API のみ）
 
-`references/iam/` のファイル（19）: `artifactregistry-1` / `artifactregistry-2` / `containerregistry`（停止済み）/ `cloudbuild` / `clouddeploy` / `securesourcemanager` / `source`（新規顧客は利用不可）/ `developerconnect` / `apphub-1` / `apphub-2` / `designcenter` / `saasservicemgmt` / `workloadmanager` / `progressiverollout` / `remotebuildexecution` / `apphubendpoint` / `appoptimize` / `devicerun` / `saasconfig`。
+`references/iam/` のファイル（20）: `artifactregistry-1` / `artifactregistry-2` / `containerregistry`（停止済み）/ `cloudbuild` / `clouddeploy` / `securesourcemanager` / `source`（新規顧客は利用不可）/ `developerconnect` / `apphub-1` / `apphub-2` / `designcenter-1` / `designcenter-2` / `saasservicemgmt` / `workloadmanager` / `progressiverollout` / `remotebuildexecution` / `apphubendpoint` / `appoptimize` / `devicerun` / `saasconfig`。
 
-- 権限の数が多いサービスは `-1` `-2` に分割されている（Artifact Registry・App Hub）。`-2` は権限の続き
+- 権限の数が多いサービスは `-1` `-2` に分割されている（Artifact Registry・App Hub・Design Center）。`-2` は権限の続き
 - `progressiverollout` と `remotebuildexecution` は機械生成ページ（gcloud / REST / IAM のうち IAM のみ）だけで、製品のガイドは収録していない
 - `software-delivery-trust` は gcloud（alpha）の機械生成ページだけで、ガイド・REST・IAM は無い
