@@ -43,10 +43,17 @@ for ((i=first;i<=last;i++)); do
     echo "idx $i diff bytes $sz"
     [ "$sz" -lt 340000 ] || { echo "STOP: diff too large ($sz)"; exit 0; }
     gate=$(python3 -I "$R/_/tools/gcp/durable/bin-2026-12-01/secret_gate.py" < "$dif"); grc=$?
-    [ "$grc" -le 1 ] || { echo "STOP: secret_gate error rc=$grc"; exit 0; }
-    echo "$gate" | head -1
-    unk=$(echo "$gate" | sed -n 's/^  REVIEW //p' | grep -vxF -f "$D/secret-reviewed.txt" | wc -l | tr -d ' ')
-    [ "$unk" = 0 ] || { echo "STOP: $unk unreviewed secret-pattern hits (file:line only):"; echo "$gate" | sed -n 's/^  REVIEW //p' | grep -vxF -f "$D/secret-reviewed.txt"; exit 0; }
+    # 検査が正常に終わったと認めるのは、件数の 2 行がそろい、終了コードと REVIEW 行の有無が合うとき（0 = 無し、1 = あり）だけ。
+    # Python は構文エラーや未捕捉の例外でも 1 で終わるので、終了コードだけでは判断しない
+    rev=$(printf '%s\n' "$gate" | sed -n 's/^  REVIEW //p')
+    case "$grc:${rev:+review}" in 0:|1:review) ;; *) echo "STOP: secret_gate error rc=$grc"; exit 0;; esac
+    { grep -qE '^secret-pattern hits [0-9]+ non-placeholder [0-9]+$' <<< "$gate" && grep -qE '^key-format hits [0-9]+$' <<< "$gate"; } || { echo "STOP: secret_gate summary missing rc=$grc"; exit 0; }
+    printf '%s\n' "$gate" | head -2
+    if [ -n "$rev" ]; then
+      rc=0; unk=$(grep -vxF -f "$D/secret-reviewed.txt" <<< "$rev") || rc=$?
+      [ "$rc" -le 1 ] || { echo "STOP: cannot compare with secret-reviewed.txt (grep rc=$rc)"; exit 0; }
+      [ -z "$unk" ] || { echo "STOP: unreviewed secret-pattern hits (file:line only):"; printf '%s\n' "$unk"; exit 0; }
+    fi
     body="$SS/body-$sk-$i.md"
     python3 -I "$B/mkbody_hand.py" "$sk" "$P" "$i" "$body" >/dev/null || { echo "STOP: body failed"; exit 0; }
     n=$(gh pr create --repo "$REPO" --base main --head "$br" --title "feat(skills): $sk のリファレンスを追加 ($i/$N)" --body-file "$body" | grep -oE '[0-9]+$')
@@ -54,7 +61,8 @@ for ((i=first;i<=last;i++)); do
     echo "created #$n (idx $i)"
   fi
   sleep 240; "$B/prwait.sh" "$n"
-  r=$(SKILL=$sk "$B/resolve_split.sh" "$n"); echo "$r"
+  r=$(SKILL=$sk "$B/resolve_split.sh" "$n"); rc=$?; echo "$r"
+  [ "$rc" = 0 ] || { echo "STOP at #$n idx $i (resolve_split failed rc=$rc)"; exit 0; }
   if echo "$r" | grep -q '^OPEN'; then echo "STOP at #$n idx $i (open findings)"; exit 0; fi
   sleep 5
   st=$(gh pr view "$n" --repo "$REPO" --json mergeStateStatus -q .mergeStateStatus)

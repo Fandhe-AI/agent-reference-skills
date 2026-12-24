@@ -8,7 +8,7 @@ git fetch -q origin main
 git switch -q "$br"
 git rebase -q origin/main
 d="$(git diff origin/main...HEAD)" || { echo "git diff failed"; exit 1; }
-rc=0; a="$(printf '%s\n' "$d" | grep -E '^\+' | grep -vE '^\+\+\+')" || rc=$?
+rc=0; a="$(printf '%s\n' "$d" | grep -E '^\+($|[^+]|\+$|\+[^+])')" || rc=$?
 [ "$rc" -le 1 ] || { echo "grep failed $rc"; exit 1; }
 rc=0; h="$(printf '%s\n' "$a" | grep -ciE '(password|passwd|secret|client_secret|api_?key|[a-z_]*token|aws_secret_access_key|private_?key)[[:space:]]*[:=][[:space:]]*[^[:space:]]{8,}')" || rc=$?
 [ "$rc" -le 1 ] || { echo "grep failed $rc"; exit 1; }
