@@ -80,6 +80,11 @@ Message types referenced by the methods listed under `references/rest/recaptchae
 - Bot information and metadata.
 - Version: v1
 
+### `GoogleCloudRecaptchaenterpriseV1BotVerificationInfo`
+
+- Verification metadata and trust assessment for a detected bot.
+- Version: v1
+
 ### `GoogleCloudRecaptchaenterpriseV1ChallengeMetrics`
 
 - Metrics related to challenges.
@@ -92,7 +97,7 @@ Message types referenced by the methods listed under `references/rest/recaptchae
 
 ### `GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome`
 
-- An outcome that indicates that a challenge of a specified difficulty should be presented to the user.
+- Indicates that a challenge should be presented to the user.
 - Version: v1
 
 ### `GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation`
@@ -108,7 +113,7 @@ Message types referenced by the methods listed under `references/rest/recaptchae
 
 ### `GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome`
 
-- An outcome that indicates that no challenge should be presented to the user.
+- Indicates that no challenge should be presented to the user.
 - Version: v1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
@@ -590,6 +595,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `botType` | string enum | Optional. Enumerated field representing the type of bot. Values: `BOT_TYPE_UNSPECIFIED`, `AI_AGENT`, `CONTENT_SCRAPER`, `SEARCH_INDEXER`. |
 | `name` | string | Optional. Enumerated string value that indicates the identity of the bot, formatted in kebab-case. Current example values include the following: \* google-agent - AI_AGENT \* browser-base - AI_AGENT \* chat-gpt - AI_AGENT \* aws-bedrock - AI_AGENT \* cybaa-bot - AI_AGENT \* cloudflare - AI_AGENT \* payhawk - AI_AGENT \* duck-duck-go - AI_AGENT \* mediaboard - CONTENT_SCRAPER \* marker-io - AI_AGENT \* anchor-browser - AI_AGENT \* shopify - AI_AGENT \* stackscope - CONTENT_SCRAPER \* manus - AI_AGENT \* kernel-sh - AI_AGENT \* zvelo - SEARCH_INDEXER \* meta-muse - AI_AGENT \* duck-duck-bot - SEARCH_INDEXER \* my-porta - SEARCH_INDEXER \* ison-search - SEARCH_INDEXER \* rokt - SEARCH_INDEXER Ensure that your applications can handle identifier values not explicitly listed here. Deprecated values might take some time to stop showing up in responses. New values can be pushed so this list should be taken as non exhaustive. |
+| `verificationInfo` | GoogleCloudRecaptchaenterpriseV1BotVerificationInfo | Optional. Verification details and confidence tier for the bot's claimed or detected identity. |
+
+### `GoogleCloudRecaptchaenterpriseV1BotVerificationInfo` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `verificationLevel` | string enum | Optional. The verification level indicating reCAPTCHA's confidence in the bot's identity. Values: `VERIFICATION_LEVEL_UNSPECIFIED`, `SUSPECTED`, `UNDECLARED`, `SELF_IDENTIFIED`, `VERIFIED`. |
 
 ### `GoogleCloudRecaptchaenterpriseV1ChallengeMetrics` fields
 
@@ -604,9 +616,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `challenge` | GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome | Present a challenge to the user. |
+| `challenge` | GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome | Indicates that a challenge should be presented to the user. |
 | `condition` | string | Optional. A CEL condition that must be met for this rule to apply. If unspecified, the rule applies unconditionally. The following fields can be referenced in the condition: \* `score` \* `user_ip_address` \* `user_asn` \* `user_agent` \* `region_code` \* `verified_bots.name` \* `verified_bots.bot_type` Examples: \* `score < 0.5` \* `user_ip_address == "123.45.67.89"` \* `user_agent.contains("Chrome")` \* `score < 0.5 && user_ip_address == "123.45.67.89"` |
-| `noChallenge` | GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome | Do not present a challenge to the user. |
+| `noChallenge` | GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome | Indicates that no challenge should be presented to the user. |
 
 ### `GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome` fields
 
@@ -921,6 +933,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `challenge` | string enum | Output only. Challenge information for Universal, `POLICY_BASED_CHALLENGE` and `INVISIBLE` keys. Values: `CHALLENGE_UNSPECIFIED`, `NOCAPTCHA`, `PASSED`, `FAILED`. |
+| `detectedBots` | `array<GoogleCloudRecaptchaenterpriseV1Bot>` | Output only. Bots detected in the event, ordered from highest to lowest trust and confidence in the bot's identity (`VERIFIED`, `SELF_IDENTIFIED`, `UNDECLARED`, `SUSPECTED`). Empty when no bots are detected, and typically contains at most one entry unless multiple bot signatures match the event. |
 | `extendedVerdictReasons` | `array<string>` | Output only. Additional reasons contributing to the risk analysis verdict. These reasons are available to Enterprise tier projects only. Contact sales for more information. The set of reasons is subject to change. |
 | `lastChallengeType` | string enum | Output only. Type of the last challenge presented to the user for Universal, `POLICY_BASED_CHALLENGE` and `INVISIBLE` keys. The field is only set when a challenge was presented to the user. Values: `CHALLENGE_TYPE_UNSPECIFIED`, `CHALLENGE_TYPE_VISUAL`, `CHALLENGE_TYPE_AUDIO`, `CHALLENGE_TYPE_QR_CODE`. |
 | `reasons` | `array<string enum>` | Output only. Reasons contributing to the risk analysis verdict. Values: `CLASSIFICATION_REASON_UNSPECIFIED`, `AUTOMATION`, `UNEXPECTED_ENVIRONMENT`, `TOO_MUCH_TRAFFIC`, `UNEXPECTED_USAGE_PATTERNS`, `LOW_CONFIDENCE_SCORE`, `SUSPECTED_CARDING` (deprecated, see Notes), `SUSPECTED_CHARGEBACK` (deprecated, see Notes). |
@@ -953,7 +966,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` field of the request body of the next request to the same method (`page_token` is the proto field name). |
 | `relatedAccountGroupMemberships` | `array<GoogleCloudRecaptchaenterpriseV1RelatedAccountGroupMembership>` | The queried memberships. |
 
 ### `GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdict` fields
@@ -1115,7 +1128,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `recaptchaenterprise` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/recaptchaenterprise.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/recaptchaenterprise.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `recaptchaenterprise` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/recaptchaenterprise.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/recaptchaenterprise.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Added to the Discovery description: the `nextPageToken` rows of `GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupMembershipsResponse` and `GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupsResponse` end with "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; the Discovery descriptions do not say this. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
+- Added to the Discovery description: the `nextPageToken` row of `GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsResponse` ends with "In REST, pass the value as the `pageToken` field of the request body of the next request to the same method (`page_token` is the proto field name)."; the Discovery description does not say this. It restates the `pageToken` field that the request body type of the method returning this type defines in the same Discovery document.
+- Added to the Discovery description: the `GoogleCloudRecaptchaenterpriseV1Event.hashedAccountId`, `GoogleCloudRecaptchaenterpriseV1RelatedAccountGroupMembership.hashedAccountId` and `GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsRequest.hashedAccountId` rows end with a sentence that starts "REST JSON field name of the replacement" and names the REST JSON (camelCase) field of the replacement that the Discovery description names with its proto (snake_case) name; the Discovery description does not have this sentence.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
