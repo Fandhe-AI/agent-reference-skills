@@ -51,6 +51,13 @@ Replace `VERSION` with a minor version from 1.0 to 1.16 and copy the URL to the 
 - Getting started: demo clusters on Compute Engine VMs (`try/admin-user-gce-vms`), minimal infrastructure plan, quickstart for basic clusters on your hardware.
 - GDC hosted / edge (`distributed-cloud/` hardware) is out of scope; see `vmware-overview.md` for the VMware flavour.
 - The source page has no commands; the fenced block is the archived-documentation URL pattern quoted verbatim from the source.
+- Upgrading to 1.37 (1.37.0-gke.895, Kubernetes v1.37.4-gke.200, 2026-12-17) has breaking changes:
+  - `etcd` goes from 3.5 to 3.6, and an upgraded control plane can't be rolled back by reverting the binary. Back up first (`bmctl backup cluster`) and keep worker node pools at 1.36 until you verify the upgraded control plane.
+  - `kube-apiserver` and `kubelet` no longer accept `TLS_RSA_WITH_AES_128_GCM_SHA256` and `TLS_RSA_WITH_AES_256_GCM_SHA384`; move clients to ECDHE cipher suites or TLS 1.3 first.
+  - Kubernetes 1.37 stops exposing `apiserver_storage_objects`, `apiserver_cache_list_total` and some cAdvisor metrics.
+  - On RHEL nodes with SELinux enabled, `SELinuxMount` is on by default and can block shared-volume Pods with conflicting SELinux contexts in `ContainerCreating`; check for conflicts before upgrading from 1.36.
+  - Control plane node pool scaling and node replacement requests are rejected if they would lose `etcd` quorum or the target cluster's API server is unreachable.
+- Source: https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/bare-metal/docs/release-notes (1.37.0-gke.895 entry only; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/bare-metal/docs/concepts/about-bare-metal (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

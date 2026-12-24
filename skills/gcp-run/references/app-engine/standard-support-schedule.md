@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/appengine/docs/standard/lifecycle/support-
 
 # Runtime support schedule (standard environment)
 
-Key dates for App Engine standard environment language runtimes. Availability and dates might be delayed; revisit the official page. Tables below are split into runtimes not yet past end of support and runtimes already past end of support (relative to the 2026-11-15 retrieval date); do not use the latter for new deployments.
+Key dates for App Engine standard environment language runtimes. Availability and dates might be delayed; revisit the official page. Tables below are split into runtimes not yet past end of support and runtimes already past end of support (relative to the 2026-12-24 retrieval date); do not use the latter for new deployments.
 
 ## Signature / Usage
 
@@ -12,7 +12,7 @@ Key dates for App Engine standard environment language runtimes. Availability an
 runtime: python315
 ```
 
-The runtime ID in the tables below goes in the `runtime` element of `app.yaml`. `python315` is Preview.
+The runtime ID in the tables below goes in the `runtime` element of `app.yaml`. `python315` and `nodejs26` are GA since November 23, 2026.
 
 ## Options / Props
 
@@ -29,10 +29,10 @@ Columns: Runtime ID / Environment / End of support / Deprecated / Decommissioned
 | Java 25 | `java25` | Ubuntu 24.04 | Oct 2031 | — |
 | Java 21 | `java21` | Ubuntu 22.04 | Sept 2031 | — |
 | Java 17 | `java17` | Ubuntu 22.04 | Oct 2027 | — |
-| Node.js 26 (Preview) | `nodejs26` | Ubuntu 24.04 | — | — |
+| Node.js 26 | `nodejs26` | Ubuntu 24.04 | 2029-04-30 | 2030-04-30 |
 | Node.js 24 | `nodejs24` | Ubuntu 24.04 | 2028-04-30 | 2029-04-30 |
 | Node.js 22 | `nodejs22` | Ubuntu 22.04 | 2027-04-30 | 2028-04-30 |
-| Python 3.15 (Preview) | `python315` | Ubuntu 24.04 | — | — |
+| Python 3.15 | `python315` | Ubuntu 24.04 | 2031-10-10 | 2032-10-10 |
 | Python 3.14 | `python314` | Ubuntu 24.04 | 2030-10-10 | 2031-10-10 |
 | Python 3.13 | `python313` | Ubuntu 22.04 | 2029-10-10 | 2030-10-10 |
 | Python 3.12 | `python312` | Ubuntu 22.04 | 2028-10-02 | 2029-10-02 |
@@ -45,7 +45,7 @@ Columns: Runtime ID / Environment / End of support / Deprecated / Decommissioned
 | Ruby 3.4 | `ruby34` | Ubuntu 22.04 | 2028-03-31 | 2029-03-31 |
 | Ruby 3.3 | `ruby33` | Ubuntu 22.04 | 2027-03-31 | 2028-03-31 |
 
-### Past end of support (as of 2026-11-15)
+### Past end of support (as of 2026-12-24)
 
 Not recommended; you can no longer create or update apps on these runtimes. In certain cases Google may permit an organization to re-enable deployments by organization policy, but only until the runtime's Deprecated date (see [runtime-lifecycle.md](./runtime-lifecycle.md)). Decommissioned column is empty unless noted.
 
@@ -82,8 +82,10 @@ Not recommended; you can no longer create or update apps on these runtimes. In c
 - Go's release policy: each major Go release is supported until there are two newer major releases; key dates might not be available until newer versions are public.
 - First-generation runtimes (`go111`, `java8`, `python27`, `php55`) have decommission dates of 2027-01-31 and may be disabled afterwards; migrate with the second-generation migration overview.
 - Snippet taken from https://docs.cloud.google.com/appengine/docs/standard/reference/app-yaml (`runtime: python315`); the schedule page itself has no code block.
-- Rows are grouped and merged (runtimes with identical dates) by the editor from the source tables; "past end of support" is computed against the 2026-11-15 retrieval date, not stated in the source.
-- Source: https://docs.cloud.google.com/appengine/docs/standard/lifecycle/support-schedule (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Rows are grouped and merged (runtimes with identical dates) by the editor from the source tables; "past end of support" is computed against the 2026-12-24 retrieval date, not stated in the source.
+- Source: https://docs.cloud.google.com/appengine/docs/standard/python3/release-notes (November 23, 2026 entry; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/appengine/docs/standard/nodejs/release-notes (November 23, 2026 entry; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/appengine/docs/standard/lifecycle/support-schedule (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

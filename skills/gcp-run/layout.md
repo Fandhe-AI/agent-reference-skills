@@ -11,21 +11,21 @@ skills/gcp-run/
   coverage.md                     # 収録範囲・対象外（SKILL.md から分離）
   freshness.md                    # 取得日・版・ライセンス・非推奨・既知の制約（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14
+    gcloud/                       # 機械生成: gcloud 593.0.0（取得 2026-11-14 / 2026-12-01）/ 596.0.1（取得 2026-12-23）
       README.md
       <group>/
         README.md
         <group>-<sub>.md          # GA は gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS
                                   # 大きいものは <group>-<sub>-<N>.md に分割（例: tasks/tasks-queues-1.md・workstations/workstations-configs-1.md）
-    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
+    iam/                          # 機械生成: IAM roles-permissions reference、取得日は各ページの Notes
       README.md
       <service>[-<N>].md          # 大きいサービスは分割（例: run-1.md・run-2.md）。サブディレクトリなし
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md
         <api>[-<N>].md            # 大きい API は分割（例: rest/run/run-1.md・run-2.md）
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md
