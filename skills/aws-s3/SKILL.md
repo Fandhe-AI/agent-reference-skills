@@ -1,7 +1,7 @@
 ---
 name: aws-s3
 description: >
-  AWS (Amazon Web Services) の S3・S3 Control・S3 Files・S3 Tables・S3 Vectors API。型(NoSuchBucket・StorageClass・LifecycleRule)。GetObject・PutObject・ListObjectsV2・UploadPart・CreateFileSystem・CreateAccessGrant・CreateJob・PutPublicAccessBlock・CreateTable・PutVectors、IAM アクション(s3/s3-object-lambda/s3-outposts/s3express/s3files/s3files-endpoint/s3tables/s3vectors/sso/iam:PassRole)、boto3・CLI 名(s3api/s3control)。
+  AWS (Amazon Web Services) のS3・S3 Control・S3 Files・S3 Tables・S3 Vectors API。型(NoSuchBucket・StorageClass・LifecycleRule)。GetObject・PutObject・ListObjectsV2・UploadPart・CreateFileSystem・CreateAccessGrant・CreateJob・PutPublicAccessBlock・CreateTable・PutVectors、IAMアクション(s3:/s3-object-lambda:/s3-outposts:/s3express:/s3files:/s3files-endpoint:/s3tables:/s3vectors:/sso:/iam:PassRole)、boto3・CLI(s3api/s3control)
 user-invocable: false
 ---
 
