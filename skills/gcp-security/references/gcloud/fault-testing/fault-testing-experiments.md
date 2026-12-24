@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha fault-testing experiments affected-resources describe
 
+Adapted (not in the official docs): in this help text, the `describe` example adds `--project=PROJECT_ID`, for checking a resource before a change (give it the same project, location and ID as the change; Notes).
+
 Adapted (not in the official docs): in the EXAMPLES of this help text, the `describe` example is joined onto one command line (the help text has a backslash followed by spaces inside the command name, which the shell reads as an escaped space); the rest of the help text is verbatim (see Notes).
 
 ```text
@@ -27,7 +29,8 @@ EXAMPLES
     experiment test-experiment-id in location asia-east1 run
 
     $ gcloud alpha fault-testing experiments affected-resources describe test-affected-resource-id \
-        --experiment=test-experiment-id --location=asia-east1
+        --experiment=test-experiment-id --location=asia-east1 \
+        --project=PROJECT_ID
 ```
 
 ### gcloud alpha fault-testing experiments affected-resources list
