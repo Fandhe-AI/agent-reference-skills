@@ -91,6 +91,8 @@ NOTES
 
 ### gcloud compute future-reservations create
 
+Adapted (not in the official docs): in this help text, the example in the `--chip-count` description names the target project with the `PROJECT_ID` placeholder and adds the flags that the SYNOPSIS requires, with placeholders (`--tpu-version=TPU_VERSION`, `--no-auto-delete-auto-created-reservations`, `--start-time=START_TIME`, `--duration=DURATION`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute future-reservations create - create a Compute Engine
@@ -668,7 +670,7 @@ gcloud compute future-reservations list
 
 ### gcloud compute future-reservations update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FUTURE_RESERVATION_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FUTURE_RESERVATION_ID`); the example in the `--clear-accelerator` description names the target project and the existing resource with placeholders (`PROJECT_ID`, `FUTURE_RESERVATION`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute images create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SOURCE_DISK_PROJECT`, `SOURCE_IMAGE`, `SOURCE_IMAGE_FAMILY`, `SOURCE_IMAGE_PROJECT`, `SOURCE_SNAPSHOT`), also in its description; the example in the `--licenses` description names the project and the existing resources with placeholders (`PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SOURCE_DISK_PROJECT`, `SOURCE_IMAGE`, `SOURCE_IMAGE_FAMILY`, `SOURCE_IMAGE_PROJECT`, `SOURCE_SNAPSHOT`), also in its description; the example in the `--licenses` description names the project and the existing resources with placeholders (`PROJECT_ID`, `SOURCE_DISK`, `CUSTOM_LICENSE`), adds `--project=PROJECT_ID`, and its wrapped resource path is joined on one line; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

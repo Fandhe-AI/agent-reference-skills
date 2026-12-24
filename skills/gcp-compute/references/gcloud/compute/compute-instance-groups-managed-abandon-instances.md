@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute instance-groups managed abandon-instances
 
+Adapted (not in the official docs): in this help text, the example in the `--instances` description names the target project and the existing resources with placeholders (`PROJECT_ID`, `INSTANCE_GROUP`, `INSTANCE_1`, `INSTANCE_2`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute instance-groups managed abandon-instances - abandon

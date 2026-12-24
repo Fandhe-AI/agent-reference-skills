@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute health-sources create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the example in the `--health-aggregation-policy` description names the project and the existing resources with placeholders (`PROJECT_ID`); the angle-bracket placeholders in the example (`<HEALTH_SOURCE_NAME>`, `<REGION>`) are written without the brackets (`HEALTH_SOURCE_NAME`, `REGION`), because a shell reads `<` and `>` as redirections (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the resource path and the example in the `--health-aggregation-policy` description name the project and the existing resources with placeholders (`PROJECT_ID`, `BACKEND_SERVICE_NAME`, `HEALTH_AGGREGATION_POLICY`); the example also adds `--project=PROJECT_ID`, and its wrapped resource path is joined on one line; the angle-bracket placeholders in the example (`<HEALTH_SOURCE_NAME>`, `<REGION>`) are written without the brackets (`HEALTH_SOURCE_NAME`, `REGION`), because a shell reads `<` and `>` as redirections (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -504,7 +504,7 @@ NOTES
 
 ### gcloud compute health-sources update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the example in the `--health-aggregation-policy` description names the project and the existing resources with placeholders (`PROJECT_ID`); the angle-bracket placeholders in the example (`<HEALTH_SOURCE_NAME>`, `<REGION>`) are written without the brackets (`HEALTH_SOURCE_NAME`, `REGION`), because a shell reads `<` and `>` as redirections (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the resource path and the example in the `--health-aggregation-policy` description name the project and the existing resources with placeholders (`PROJECT_ID`, `HEALTH_SOURCE_NAME`, `HEALTH_AGGREGATION_POLICY`); the example also adds `--project=PROJECT_ID`, and its wrapped resource path is joined on one line; the angle-bracket placeholders in the example (`<HEALTH_SOURCE_NAME>`, `<REGION>`) are written without the brackets (`HEALTH_SOURCE_NAME`, `REGION`), because a shell reads `<` and `>` as redirections (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

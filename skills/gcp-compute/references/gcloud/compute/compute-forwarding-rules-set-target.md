@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute forwarding-rules set-target
 
+Adapted (not in the official docs): in this help text, the example in the `--target-grpc-proxy` description names the target project and the target proxy with placeholders (`PROJECT_ID`, `TARGET_GRPC_PROXY`), uses `INTERNAL_SELF_MANAGED` and adds `--address=IP_ADDRESS` (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute forwarding-rules set-target - modify a forwarding rule to
