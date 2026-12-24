@@ -45,7 +45,7 @@ gcloud cluster-director clusters create my-cluster \
 
 - Any cluster, including clusters with Arm-based A4X Max or A4X compute nodes, can use N4, N4D, C4, N2D, E2 or N2 login nodes. C4A login nodes can be paired only with A4X Max or A4X compute nodes, not with x86-based compute nodes.
 - In Slurm clusters, Cluster Director provisions and manages the controller node. You can't select or modify its machine type or boot disk.
-- Series with Hyperdisk Balanced boot disks don't support Persistent Disk boot disks (stated for C4, C4A, N4 and N4D). E2, N2 and N2D need a standalone Persistent Disk boot disk and don't support Hyperdisk boot disks or Hyperdisk storage pools.
+- C4, C4A, N4 and N4D don't support Persistent Disk boot disks. H4D requires a Hyperdisk Balanced boot disk. E2, N2 and N2D need a standalone Persistent Disk boot disk and don't support Hyperdisk boot disks or Hyperdisk storage pools.
 - Custom machine types aren't supported (stated for C4, C4A, E2, N2, N2D, N4 and N4D).
 
 In the tables below, a type name is `SERIES-MEMORY-N`, where N is the number of vCPUs (for example `c4-highmem-96`).
@@ -113,7 +113,7 @@ Intel Xeon or third-generation AMD EPYC Milan processors, selected by Compute En
 
 ### H4D (Preview, compute nodes only)
 
-Fifth-generation AMD EPYC Turin processors with Titanium offload processors, for tightly coupled HPC simulations. H4D compute nodes must be paired with x86-based login nodes (N4, N4D, C4, N2D, E2 or N2). Each instance uses all 192 physical cores of a single host server, with SMT disabled. Host-side Cloud RDMA networking offers up to 200 Gbps; standard TCP networking runs over gVNIC. Outbound data transfer to the internet is limited to 1 Gbps.
+Fifth-generation AMD EPYC Turin processors with Titanium offload processors, for tightly coupled HPC simulations. H4D compute nodes must be paired with x86-based login nodes (N4, N4D, C4, N2D, E2 or N2). Each instance uses all 192 physical cores of a single host server, with SMT disabled. Host-side Cloud RDMA networking offers up to 200 Gbps; standard TCP networking runs over gVNIC. Outbound data transfer to the internet is limited to 1 Gbps. H4D nodes run Rocky Linux 8 while login nodes always run Ubuntu LTS, so compile your applications directly on an H4D compute node (see [os-images.md](./os-images.md)).
 
 | Machine type | vCPUs | Memory (GB) | Titanium SSD | Default egress (Gbps) |
 |---|---|---|---|---|
@@ -222,9 +222,11 @@ For G4, the SSD column is Titanium SSD: 4 NVMe disks per GPU are included automa
 - Limitations per GPU series are in the Compute Engine accelerator-optimized machines page (`https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines`).
 - The CPU tables condense the source's per-family tables (standard, highmem, highcpu) into one table per series; values are unchanged. "not offered" marks a size that the source doesn't list for that family.
 - Neither source page shows commands; the snippets are borrowed from the `clusters create` help. Per the help, `quickstart` provisions "Compute: 2x a3-megagpu-8g nodes (Flex Start, max duration 7 days)", "Login Node: 1x n2-standard-16 node" and "Storage: 36TB Lustre storage (scratch disk)"; `g4-flex-start` provisions "Compute: 4x g4-standard-384 nodes (Flex Start, max duration 7 days)", the same login node, and "36TB Lustre storage (scratch disk) and 10.2TB Filestore storage". `h4d-highmem-flex-start` ("4x h4d-highmem-192 nodes") is also available. They create billable cluster resources; try them in a disposable project first and delete the cluster after testing.
-- For the machines each consumption option supports, see [choose-consumption-option.md](./choose-consumption-option.md). Default Slurm image families are in [os-images.md](./os-images.md).
+- Source inconsistency: the GPU machines page says that A3 Mega needs reserved capacity, Spot VMs or Flex-start VMs, while the consumption options page also lists A3 Mega for On-demand ("Use this option to run workloads without a reservation on A3 Mega, C4, ..."). For the machines each option supports, see [choose-consumption-option.md](./choose-consumption-option.md). Default Slurm image families are in [os-images.md](./os-images.md).
 - Compute Engine / Cluster Director VMs; GPUs and TPUs on GKE nodes are in `gcp-gke`; CUDA programming is in `nvidia-cuda`.
 - Source (gcloud snippets): https://docs.cloud.google.com/sdk/gcloud/reference/cluster-director/clusters/create (retrieved 2026-12-24)
+- Source (consumption options): https://docs.cloud.google.com/cluster-director/docs/choose-consumption-option (retrieved 2026-12-24)
+- Source (OS of H4D and login nodes): https://docs.cloud.google.com/cluster-director/docs/os-images (retrieved 2026-12-24)
 - Source (GPU machines): https://docs.cloud.google.com/cluster-director/docs/gpu-machines (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/cluster-director/docs/cpu-machines (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
