@@ -23,7 +23,7 @@ Google Cloud (GCP) のデータウェアハウス BigQuery のスキル。デー
 - Storage Write API の名称: 従来の `tabledata.insertAll` は「Storage Write API (REST)」、従来の Storage Write API は「Storage Write API (gRPC)」（`storage-write-read-api-cdc/README.md`・`write-api-intro.md`。書き込み経路の選択は `write-api-intro.md` の比較表）
 - Analytics Hub は BigQuery sharing（旧 Analytics Hub）。`sharing-analytics-hub/` のページ名には `analytics-hub-*` が残る
 - Conversational Analytics API の前身 Data QnA API は非推奨（"The Data QnA API is deprecated"、日付の記載なし。`gemini-data-agents-notebooks/conversational-analytics-api-overview.md`）
-- Data Catalog は deprecated date "February 3, 2025"・shutdown date "June 1, 2026"。ただし Policy Tag Manager（taxonomies / policy tags。列レベルのアクセス制御と動的データマスキングに使う）は非推奨ではなく、`datacatalog.googleapis.com` で引き続き提供される（`iam/datacatalog.md`・`rest/datacatalog/datacatalog.md` の Notes に出典の文言あり）。このため機械生成の `gcloud data-catalog`・`rest/datacatalog`・`iam/datacatalog.md` は本スキルに置く。Data Catalog / Knowledge Catalog のガイドは `gcp-knowledge-catalog`
+- Data Catalog は deprecated date "February 3, 2025"・shutdown date "June 1, 2026"。ただし Policy Tag Manager（taxonomies / policy tags。列レベルのアクセス制御と動的データマスキングに使う）は非推奨ではなく、`datacatalog.googleapis.com` で引き続き提供される（`iam/datacatalog.md`・`rest/datacatalog/datacatalog.md` の Notes に出典の文言あり）。このため機械生成の `gcloud data-catalog`・`rest/datacatalog`・`iam/datacatalog.md` は本スキルに置く。`gcloud data-catalog` に残るのは `taxonomies` と `crawlers`（`crawler-runs` を含む）で、`entries`・`entry-groups`・`tag-templates`・`tags`・`search` は gcloud 596.0.0 で削除され、移行先は `gcloud dataplex`。Data Catalog / Knowledge Catalog のガイドは `gcp-knowledge-catalog`
 
 ## ディレクトリ構成
 
@@ -108,7 +108,7 @@ skills/gcp-bigquery/
 
 ## 他スキルとの使い分け
 
-- `gcp-knowledge-catalog` — Knowledge Catalog（旧 Dataplex Universal Catalog）の entries・aspects・検索・glossary・data products・データ品質・データプロファイリング・データリネージ、Data Catalog の廃止と移行。`gcloud dataplex` / `datalineage` もそちら。本スキルは BigQuery 本体と、Policy Tag Manager（taxonomies / policy tags）の機械生成ページ（`gcloud data-catalog`・`rest/datacatalog`・`iam/datacatalog.md`）
+- `gcp-knowledge-catalog` — Knowledge Catalog（旧 Dataplex Universal Catalog）の entries・aspects・検索・glossary・data products・データ品質・データプロファイリング・データリネージ、Data Catalog の廃止と移行。`gcloud dataplex` / `datalineage` もそちら。本スキルは BigQuery 本体と、Policy Tag Manager（taxonomies / policy tags）の `rest/datacatalog`・`iam/datacatalog.md`、`taxonomies` と `crawlers` が残る `gcloud data-catalog` の機械生成ページ
 - `gcp-storage` — 読み込み・エクスポート・外部テーブルの対象になる Cloud Storage のバケットとオブジェクト、Storage Transfer Service。本スキルは BigQuery 側の読み込み・エクスポート・外部テーブルの手順
 - `gcp-databases-relational` — 連携クエリ（`EXTERNAL_QUERY`）の接続先になる Cloud SQL・AlloyDB・Spanner。本スキルは BigQuery 側の連携クエリと Connections API
 - `gcp-databases-nosql` — Bigtable・Firestore などの NoSQL（外部テーブル・エクスポートの対象）。本スキルは BigQuery 側
@@ -153,7 +153,8 @@ skills/gcp-bigquery/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-19（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分。gcloud 593.0.0 / 596.0.1 の help、Discovery document、roles-permissions ページ。各ページ Notes に記載。例: `rest/bigquery/bigquery.md` は Discovery document `bigquery` v2 の revision 20261107）
+- 取得日: 2026-11-19（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin。`references/bq-cli/` の 3 ページは 2026-12-24）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分。gcloud 593.0.0 / 596.0.1 の help、Discovery document、roles-permissions ページ。各ページ Notes に記載。例: `rest/bigquery/bigquery.md` は Discovery document `bigquery` v2 の revision 20261107）
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。`googlesql-syntax` `googlesql-functions` `bigqueryml-sql` `graph-gql` `information-schema` `legacy-sql` `bq-cli` `dataform-cli` の 8 グループは公式の Markdown twin から機械的に変換した。他の 22 カテゴリは公式ガイド由来の手書き
 - 機械変換した SQL・CLI リファレンスの変換規則（各ページの Notes より）: 見出しは公式ページより 1 段下げる、インデントされたコードブロックは fenced にする、各コードブロックの本文は rendered page から取る（twin は結果表の罫線のダッシュを短縮するため）、本文はそれ以外は原文のまま。罫線のダッシュは rendered page に一致するブロックがある箇所のみ復元できており、一致するブロックが無い箇所は twin の短縮のまま。一部のページには `:` で始まる定義リスト記法が残っている

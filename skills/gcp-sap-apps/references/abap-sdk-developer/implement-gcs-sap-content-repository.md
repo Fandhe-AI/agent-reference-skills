@@ -40,6 +40,8 @@ The SDK ships the SICF HTTP handler class `/GOOG/CL_CONTENT_REPO_GCS`; invoking 
 1. In SAP GUI open transaction `SICF`, go to the location where you want the node, right-click the parent node and select **New Sub-element**.
 2. Enter a name, for example `gcs_archivelink`, and double-click the new service.
 3. On the **Logon Data** tab select **Required with Logon Data** in the **Procedure** field and provide the background user `ARCHIVEUSER` and its password.
+
+   From version 1.16 these credentials don't work for certificate uploads or content server administration: requests with anonymous access or preset SICF logon data fail with `HTTP 401` for the ArchiveLink `putCert` command, **Send Certificate** in transaction `OAC0`, and transaction `CSADMIN`. Sign in explicitly with an authorized non-service dialog user for those.
 4. On the **Handler list** tab enter `/GOOG/CL_CONTENT_REPO_GCS` and save.
 
 ### Create a content repository definition (transaction `OAC0`)
@@ -88,9 +90,16 @@ All enhancement points are in the class `/GOOG/CL_CONTENT_REPO_GCS`, enhancement
 | Additional post processing in the `PROCESS_UPDATE_POST` method | `PROCESS_UPDATE_POST` | `/GOOG/POST_PROCESS_UPDATE_POST` |
 | Additional post processing after deletion | `PROCESS_DELETE` | `/GOOG/POST_PROCESS_DELETE` |
 
+### Behavior in version 1.16 and later
+
+- ArchiveLink signature verification is improved so that requests are validated consistently.
+- Document downloads through `PROCESS_GET` are always served as file attachments, not rendered inline in a browser.
+- Uploads and downloads keep accented and other non-ASCII filenames (browser downloads no longer replace them with `#`), and multipart `POST` uploads and updates no longer cause `HTTP 404` on download. Documents uploaded earlier with `PUT` need no migration.
+- With the `toOffset` parameter, `PROCESS_GET` sends an HTTP `Range` header (`bytes=FROM-TO`) to Cloud Storage instead of downloading the whole object, which speeds up partial reads such as SAP archive delete jobs with `VERI_DELE` enabled.
+
 ## Notes
 
-- Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/implement-gcs-sap-content-repository (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/implement-gcs-sap-content-repository (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/storage/buckets/add-iam-policy-binding (gcloud 593.0.0 help; the source page has no code of its own). Adapted from the help: the help's example user is replaced by the client key's service account, and a second binding adds `roles/storage.admin`, because the source requires both roles for that service account.
 - Source inconsistency: the source's enhancement-exit table describes `/GOOG/POST_PROCESS_DOC_SEARCH` as "Additional preprocessing in the `DOC_SEARCH` method", although the option name says post-processing. It is kept as the source writes it.
 - Warning from the source: "Before you start using the content repository, carefully consider your **Cloud Storage bucket** and **data file naming convention**. Don't modify these fields once the repository is in use. If you change these fields after the repository becomes active, then you lose access to your data that is already stored in the repository."
@@ -100,6 +109,7 @@ All enhancement points are in the class `/GOOG/CL_CONTENT_REPO_GCS`, enhancement
 - Community resources named by the source: if you used the standalone GitHub resource (https://github.com/GoogleCloudPlatform/abap-sdk-sample-archivelink-content-repository), migrate to the GA version described here (migration guide PDF in that repository); demos: https://www.youtube.com/watch?v=-DAt2N-q98o and https://www.youtube.com/watch?v=_VgixubN0bU.
 - Cloud Storage itself (buckets, storage classes, locations) is covered by the gcp-storage skill; Cloud KMS keys by gcp-security.
 - The source also shows the SAP GUI click-paths in more detail and an architecture diagram (omitted).
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/whats-new#version-1-16 (What's new, version 1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 
 ## Related
 

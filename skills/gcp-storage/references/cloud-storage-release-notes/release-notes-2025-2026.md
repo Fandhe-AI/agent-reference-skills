@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/storage/docs/release-notes
 
 # Cloud Storage release notes (2025-2026)
 
-Production updates to Cloud Storage dated January 2025 through November 4, 2026, one line per entry (date, entry type as labeled in the source, summary). Weekly client-library digest entries are omitted. Older notes are on the official page.
+Production updates to Cloud Storage dated January 2025 through December 18, 2026, one line per entry (date, entry type as labeled in the source, summary). Weekly client-library digest entries are omitted. Older notes are on the official page.
 
 ## Signature / Usage
 
@@ -22,6 +22,8 @@ Snippet taken from https://docs.cloud.google.com/storage/docs/insights/configure
 
 | Date | Type | Summary |
 |------|------|---------|
+| Dec 18, 2026 | Feature | Storage Insights datasets add `object_live_metadata_catalog_view`: latest object metadata at a faster refresh rate than daily snapshots, including short-lived objects |
+| Nov 20, 2026 | Feature | JSON API `folders.deleteRecursive` deletes a non-empty folder and all its contents in a single long-running operation (hierarchical namespace buckets) |
 | Nov 04, 2026 | Feature | Pause hard deletions for a bucket to get more time to restore soft-deleted objects ("Pause permanent (hard) deletions of soft-deleted objects") |
 | Oct 30, 2026 | Feature | Cloud Storage MCP server adds the `get_bucket_metadata` tool; `list_buckets`, `get_object_metadata`, and `list_objects` now return detailed metadata |
 | Oct 30, 2026 | Feature | Security and compliance findings in Storage Intelligence advisor (Preview): find buckets with objects violating default CMEK policies or enforced encryption rules and re-encrypt them |
@@ -101,7 +103,7 @@ Snippet taken from https://docs.cloud.google.com/storage/docs/insights/configure
 - The May 28, 2026 entry changes behavior: from August 26, 2026, lifecycle `Delete` removes empty folders in hierarchical namespace buckets, which is destructive; test lifecycle rules on a disposable bucket first.
 - Older notes (2024 and earlier) are at the official URL.
 - Distance: Cloud Storage is Google Cloud's object storage; distinct from Cloudflare R2 (`cloudflare-storage`) and Supabase Storage (`supabase`).
-- Source: https://docs.cloud.google.com/storage/docs/release-notes (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/storage/docs/release-notes (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/storage/docs/insights/configure-datasets (snippet)
 
 ## Related

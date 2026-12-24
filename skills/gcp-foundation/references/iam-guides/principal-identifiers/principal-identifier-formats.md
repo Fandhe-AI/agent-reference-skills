@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/iam/docs/principal-identifiers
 
 # Principal Identifier Formats
 
-The identifier format for a principal depends on the principal type and the policy type: allow policies (IAM v1), deny policies (IAM v2), Principal Access Boundary bindings (IAM v3), and access policies (Eventarc).
+The identifier format for a principal depends on the principal type and the policy type: allow policies (IAM v1), deny policies (IAM v2), Principal Access Boundary bindings (IAM v3), and Unified Access Policies (IAM v3, Preview).
 
 ## Signature / Usage
 
@@ -66,7 +66,7 @@ PROJECT_TRUST_DOMAIN/attribute.container/projects/PROJECT_NUMBER
 //cloudresourcemanager.googleapis.com/organizations/ORGANIZATION_ID
 ```
 
-Access policies (Eventarc) use the deny-policy style identifiers: `principal://goog/subject/...`, `principal://iam.googleapis.com/projects/-/serviceAccounts/...`, the service-account `principalSet`, `principalSet://goog/group/...`, `principalSet://goog/cloudIdentityCustomerId/...`, and `principalSet://goog/public:all` (only with the `DENY` action).
+Unified Access Policies (UAPs) use the deny-policy style identifiers: `principal://goog/subject/...`, `principal://iam.googleapis.com/projects/-/serviceAccounts/...`, the service-account `principalSet`, `principalSet://goog/group/...`, `principalSet://goog/cloudIdentityCustomerId/...`, and `principalSet://goog/public:all` (only in deny rules). They also accept the service-agent `principalSet` (only in deny rules), and the `principal://` and `principalSet://` identifiers of workforce identity pools, workload identity pools, and agent identities.
 
 Deleted principals (allow: `deleted:user:...?uid=UNIQUE_ID`, `deleted:serviceAccount:...?uid=UNIQUE_ID`, `deleted:group:...?uid=UNIQUE_ID`; deny: `deleted:principal://...?uid=UNIQUE_ID`):
 
@@ -84,7 +84,7 @@ deleted:principal://goog/subject/alex@example.com?uid=123456789012345678901
 - Agent identity examples include Vertex AI Agent Engine (`agents.global.org-123456789012.system.id.goog`, or `agents.global.proj-9876543210.system.id.goog` without an organization) and Gemini Enterprise.
 - `allUsers` and `allAuthenticatedUsers` (and `principalSet://goog/public:all`) make resources broadly accessible; avoid in allow policies unless intended.
 - Source: https://docs.cloud.google.com/iam/docs/principal-identifiers
-- Retrieved 2026-11-14. Text CC BY 4.0, code samples Apache 2.0.
+- Retrieved 2026-11-14; the Unified Access Policies section was checked on 2026-12-24. Text CC BY 4.0, code samples Apache 2.0.
 
 ## Related
 

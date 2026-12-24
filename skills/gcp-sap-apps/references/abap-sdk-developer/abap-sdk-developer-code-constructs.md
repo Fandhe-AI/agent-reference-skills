@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # ABAP SDK code constructs: client stub, constructor, API methods and data types
 
-How an ABAP program or class talks to a Google Cloud API through the ABAP SDK for Google Cloud (on-premises or any cloud edition v1.15 and SAP BTP edition v1.1; the text is the same unless an edition is named). Intended for SAP ABAP developers.
+How an ABAP program or class talks to a Google Cloud API through the ABAP SDK for Google Cloud (on-premises or any cloud edition v1.16 and SAP BTP edition v1.1; the text is the same unless an edition is named). Intended for SAP ABAP developers.
 
 ## Signature / Usage
 
@@ -74,6 +74,8 @@ All are optional and depend on the API method.
 | `iv_p_<name>` (`0` to `n`) | String | Path parameters | Part of the endpoint; point to specific REST API resources. |
 | `is_input` (`0` to `1`) | `TY_<CODE>` (class type) | Input structure parameters | Request body as a fully typed structure converted to JSON by the API class (no JSON handling needed). Example: type `/GOOG/CL_PUBSUB_V1=>TY_041` maps to the REST resource `Topic` and is passed as the JSON payload to `CREATE_TOPICS`. A method has at most one request body parameter; some have none. |
 
+On-premises or any cloud edition 1.16 and later: all API client stubs automatically encode spaces and special characters in the path parameters `iv_p_*` and the query parameters `iv_q_*`, `it_q_*` and `ADD_COMMON_QPARAM`. Don't encode them yourself; remove existing `cl_http_utility=>escape_url` calls before upgrading, or requests fail with double-encoding `HTTP 400` or `HTTP 404` errors. With version 1.15 and earlier, escape a Cloud Storage object name that contains spaces before passing it to `DELETE_OBJECTS` (see `troubleshooting-on-premises-or-any-cloud.md` in the install and configuration category). The What's new entry is for the on-premises or any cloud edition only.
+
 ### API method exporting parameters
 
 | Parameter name | Type | Category | Description |
@@ -114,7 +116,7 @@ The SDK provides ABAP types and related table types that map to the JSON schema 
 
 ## Notes
 
-- Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/developer (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/developer (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/developer (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the source's constructor block writes `!iv_log_subobj TYPE balsubobj OPTIONAL.    "Application log: Subobject` followed by `RAISING /goog/cx_sdk .`; the period after `OPTIONAL` ends the `METHODS` statement and leaves `RAISING` orphaned, so this page removes it. The source's `IS_SUCCESS` example writes `ELSE` without a period; this page uses `ELSE.`.
 - Edition differences: the data type `boolean` is `ABAP_BOOL` in the on-premises or any cloud source and `ABAP_BOOLEAN` in the SAP BTP source. Everything else on this page is identical in both sources.
@@ -123,6 +125,7 @@ The SDK provides ABAP types and related table types that map to the JSON schema 
 - The parameter name `es_err_resp` is a structure with the fields `error_description` and `error`; see `abap-sdk-developer-errors-and-logging` in this category.
 - The source also shows illustrations (omitted). The ABAP SDK class reference is not collected: for the on-premises or any cloud edition see https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/reference/overview, for the SAP BTP edition https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/reference/overview.
 - Google API design guide: https://docs.cloud.google.com/apis/design; the Google API Explorer (https://developers.google.com/apis-explorer) lets you try API methods without code, to study the parameters you pass to the corresponding ABAP methods.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/whats-new#version-1-16 (What's new, version 1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 
 ## Related
 
