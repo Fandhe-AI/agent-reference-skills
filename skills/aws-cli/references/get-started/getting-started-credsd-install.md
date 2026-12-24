@@ -241,10 +241,18 @@ Uninstall the daemon with one of the following methods.
 
 Uninstalling removes the service but keeps your sealed credentials and the encryption key, so reinstalling brings them back. To also delete the key when you uninstall, add the `--purge-key` option.
 
-Adapted (not in the official docs): `--storage-backend tpm` is added, because `--purge-key` requires the backend name. Name the backend that `credsd status` shows.
+Adapted (not in the official docs): `--storage-backend tpm` is added, because `--purge-key` requires the backend name. This example is for Linux; name the backend that `credsd status` shows (`tpm` or `file`).
 
 ```
 $ sudo credsd uninstall --purge-key --storage-backend tpm
+```
+
+On macOS, purge the key of a per-user install as yourself, without `sudo`.
+
+Snippet taken from https://github.com/aws/credential-daemon/blob/f499ab1408bac19407a984424500267d93c95d0f/docs/reference/commands.md
+
+```bash
+credsd uninstall --user --purge-key --storage-backend data-protection-keychain
 ```
 
 **Purging the key is permanent**  
@@ -260,8 +268,8 @@ AWS Credential Daemon doesn't delete the file that you import a secret from. For
 
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/getting-started-credsd-install.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/getting-started-credsd-install.md; retrieved 2026-12-24; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged except for the passages listed below.
-- Added from the official repository: the source page (retrieved 2026-12-24) has no steps for a Linux host without a TPM and no package name for Ubuntu, although it lists the plain archives and the `file` backend. The quoted passages and the `--storage-backend file` command are copied from https://github.com/aws/credential-daemon/blob/f499ab1408bac19407a984424500267d93c95d0f/docs/install.md (commit `f499ab140`, release v0.4.0, retrieved 2026-12-24); only line wrapping is changed.
-- Corrected from the official docs: the source says "sudo credsd uninstall --purge-key"; https://github.com/aws/credential-daemon/blob/f499ab1408bac19407a984424500267d93c95d0f/docs/reference/commands.md (retrieved 2026-12-24) says "`--purge-key` requires `--storage-backend`", and https://github.com/aws/credential-daemon/blob/f499ab1408bac19407a984424500267d93c95d0f/crates/credsd-daemon/src/install.rs returns an error without it. The example names `tpm`, the backend that the Linux procedure on this page installs.
+- Added from the official repository: the source page (retrieved 2026-12-24) has no steps for a Linux host without a TPM and no package name for Ubuntu, although it lists the plain archives and the `file` backend. The sentences that introduce them ("The `tpm` backend needs a `-tpm` archive and a TPM. ..." and "Before you use it, read the warning ...") are added here. The quoted passages and the `--storage-backend file` command are copied from https://github.com/aws/credential-daemon/blob/f499ab1408bac19407a984424500267d93c95d0f/docs/install.md (commit `f499ab140`, release v0.4.0, retrieved 2026-12-24); only line wrapping is changed.
+- Corrected from the official docs: the source says "sudo credsd uninstall --purge-key"; https://github.com/aws/credential-daemon/blob/f499ab1408bac19407a984424500267d93c95d0f/docs/reference/commands.md (retrieved 2026-12-24) says "`--purge-key` requires `--storage-backend`", and https://github.com/aws/credential-daemon/blob/f499ab1408bac19407a984424500267d93c95d0f/crates/credsd-daemon/src/install.rs returns an error without it. The example names `tpm`, the backend that the Linux procedure on this page installs. The macOS command and its introduction are added from the same commands.md, which says "A user install's data protection keychain item belongs to your login session, so purge it as yourself".
 - Source inconsistency: this page says that your "commands and programs keep working as before", but https://docs.aws.amazon.com/cli/latest/userguide/cli-authentication-credsd.html (retrieved 2026-12-24) says that "a tool built on an AWS SDK can't use a daemon-backed profile directly" during the Preview and gives a `credential_process` workaround.
 - Caution: `curl -fsSL https://raw.githubusercontent.com/aws/credential-daemon/main/KEYS | gpg --import` imports a public key, not a script; the source says to check the key fingerprint (`91AA 53FE 815B 7D0D C20D 1467 189A 6EBA E4B4 D2A4`) before relying on the signature.
 

@@ -119,7 +119,7 @@ The following table lists the availability of the updated credential refresh beh
 | [SDK for C\+\+](https://docs.aws.amazon.com/sdk-for-cpp/latest/developer-guide/) | Yes | 1.11.950 | [Announcement](https://github.com/aws/aws-sdk-cpp/issues/4044) |
 | [SDK for Go V2 (1.x)](https://docs.aws.amazon.com/sdk-for-go/v2/developer-guide/) | Yes | 1.50.0 | [Announcement](https://github.com/aws/aws-sdk-go-v2/issues/3694) |
 | [SDK for JavaScript 3.x](https://docs.aws.amazon.com/sdk-for-javascript/latest/developer-guide/) | Yes | 3.1190.0 | [Announcement](https://github.com/aws/aws-sdk-js-v3/issues/8479) |
-| [SDK for Kotlin](https://docs.aws.amazon.com/sdk-for-kotlin/latest/developer-guide/) | No |  |  |
+| [SDK for Kotlin](https://docs.aws.amazon.com/sdk-for-kotlin/latest/developer-guide/) | Yes | 1.10.0 | [Announcement](https://github.com/aws/aws-sdk-kotlin/discussions/2282) |
 | [SDK for .NET 4.x](https://docs.aws.amazon.com/sdk-for-net/latest/developer-guide/) | Yes | 4.1.23.0 | [Announcement](https://github.com/aws/aws-sdk-net/issues/4635) |
 | [SDK for PHP 3.x](https://docs.aws.amazon.com/sdk-for-php/latest/developer-guide/) | Yes | 3.414.0 | [Announcement](https://github.com/aws/aws-sdk-php/issues/3516) |
 | [SDK for Ruby 3.x](https://docs.aws.amazon.com/sdk-for-ruby/latest/developer-guide/) | Yes | 3.276.0 | [Announcement](https://github.com/aws/aws-sdk-ruby/discussions/3520) |
