@@ -73,6 +73,8 @@ Format the recommendations as a Markdown comparison table for my Slurm partition
 | Spot | Compute Engine can preempt at any time. GPU, H4D and N2 VMs run until stopped or deleted, TPU VMs until deleted. In a managed compute cluster, GPU, H4D or N2 Spot VMs can only be configured to stop (`TERMINATE`) on preemption. |
 | On-demand | Default (standard) provisioning model, without advance reservations. C4A, E2 and N2D VMs are only for login nodes in Slurm clusters. GPU and CPU VMs run until stopped or deleted, TPU VMs until deleted. |
 
+The source advises using future reservations or on-demand reservations for A3 Mega or H4D VMs, and On-demand for GPU or TPU VMs, only if you can't use other consumption options: Flex-start, Spot, calendar mode and capacity blocks give a higher chance of obtaining high-demand resources at a discounted price.
+
 For G4 VMs, a future or on-demand reservation must include 4 Local SSD disks per GPU that use the NVMe disk interface.
 
 ## Notes

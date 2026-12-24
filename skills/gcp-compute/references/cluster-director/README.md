@@ -4,7 +4,7 @@
 |------|-------------|------|
 | Cluster Director overview | Features and use cases of Cluster Director for AI, ML and HPC clusters | [overview.md](./overview.md) |
 | Cluster creation process overview | Compute, networking, storage, orchestrator and VPC Service Controls planning | [process-overview.md](./process-overview.md) |
-| Machine series | Supported CPU (C4A, N2) and GPU (A4X Max, A4X, A4, A3 Ultra, A3 Mega) machine types | [compute.md](./compute.md) |
+| Machine series | CPU (C4A, N2) and GPU (A4X Max, A4X, A4, A3 Ultra, A3 Mega) machine types as of 2026-11-17; newer series are listed in its Notes | [compute.md](./compute.md) |
 | Choose a consumption option | Capacity blocks, calendar mode, future and on-demand reservations, Flex-start, Spot and on-demand comparison | [choose-consumption-option.md](./choose-consumption-option.md) |
 | Choose an orchestrator | Slurm vs managed compute (MIG) and Slurm architecture | [orchestration.md](./orchestration.md) |
 | Create a Slurm cluster | Quickstart with three N2 VMs and sample Slurm jobs | [quickstart.md](./quickstart.md) |
