@@ -10,7 +10,7 @@
 | The AI.DETECT_ANOMALIES function | Syntax, Output, Examples, Limitations, Locations, Pricing, What's next | [ai-detect-anomalies.md](./ai-detect-anomalies.md) |
 | The AI.EMBED function | Embeddings, Input, Syntax, Output, Examples, Choose a model, Best practices, Billing and permissions, Locations, Quotas, Limitations, What's next | [ai-embed.md](./ai-embed.md) |
 | The AI.EVALUATE function | Syntax, Output, Examples, Locations, Pricing, Limitations, What's next | [ai-evaluate.md](./ai-evaluate.md) |
-| The AI.FORECAST function | Syntax, Output, Examples, Locations, Pricing, What's next | [ai-forecast.md](./ai-forecast.md) |
+| The AI.FORECAST function | Syntax, Output, Examples, Locations, Pricing, Limitations, What's next | [ai-forecast.md](./ai-forecast.md) |
 | The AI.GENERATE_BOOL function | Input, Syntax, Output, Examples, Manage inference costs, Use Agent Platform Provisioned Throughput, Related functions, Locations, Quotas and limits, What's next | [ai-generate-bool.md](./ai-generate-bool.md) |
 | The AI.GENERATE_DOUBLE function | Input, Syntax, Output, Examples, Manage inference costs, Use Agent Platform Provisioned Throughput, Locations, Quotas and limits, What's next | [ai-generate-double.md](./ai-generate-double.md) |
 | The AI.GENERATE_EMBEDDING function | Function processing, Syntax, Output, Examples, Supported text embedding models, Supported multimodal content, Known issues, Locations, Quotas, What's next | [ai-generate-embedding.md](./ai-generate-embedding.md) |
