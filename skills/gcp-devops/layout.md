@@ -67,7 +67,7 @@ skills/gcp-devops/
     artifact-registry-repositories/        # Artifact Registry の概要・リポジトリの概念・対応形式・作成・ロケーション・virtual の概要
       README.md
       <page>.md
-    artifact-registry-remote-virtual/      # remote リポジトリ（上流・認証）・virtual リポジトリ（上流ポリシー）
+    artifact-registry-remote-virtual/      # remote / connector リポジトリ（上流・認証）・virtual リポジトリ（上流ポリシー）
       README.md
       <page>.md
     artifact-registry-docker-gcr-transition/  # Docker イメージの保存・認証・push / pull・名前・管理・コピー・Container Registry からの移行

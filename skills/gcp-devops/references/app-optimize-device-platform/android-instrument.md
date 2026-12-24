@@ -202,3 +202,4 @@ gcloud beta device-run sessions cancel SESSION_ID
 - [device-run.md](./device-run.md)
 - [ios.md](./ios.md)
 - [share-storage.md](./share-storage.md)
+- [smart-sharding.md](./smart-sharding.md)

@@ -118,3 +118,4 @@ Custom upstream URIs are supported for Docker, npm, Maven and Python and must us
 - [remote-repo.md](./remote-repo.md)
 - [configure-remote-authentication.md](./configure-remote-authentication.md)
 - [virtual-repo.md](./virtual-repo.md)
+- [connector-repo.md](./connector-repo.md)
