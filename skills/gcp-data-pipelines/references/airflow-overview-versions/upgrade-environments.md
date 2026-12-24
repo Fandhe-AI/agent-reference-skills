@@ -78,6 +78,8 @@ gcloud composer environments check-upgrade example-environment \
 
 Pause all DAGs and wait for in-progress tasks to finish before upgrading.
 
+The `3.3.1-build.16` examples on this page are for environments that already run Airflow 3; in-place upgrades from Airflow 2 to Airflow 3 are not yet supported (see Notes).
+
 ```bash
 gcloud composer environments update \
   ENVIRONMENT_NAME \
