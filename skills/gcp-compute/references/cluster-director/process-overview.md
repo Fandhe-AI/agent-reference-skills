@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/cluster-director/docs/create/process-overv
 
 # Cluster creation process overview
 
-Before creating a cluster you choose an orchestrator (Slurm or managed compute) and a creation method (pre-configured template for common GPU/TPU workloads, or custom step-by-step). You then define reusable compute, network and storage resource configurations and group them in the orchestrator.
+Before creating a cluster you choose an orchestrator (Slurm or managed compute) and a creation method (pre-configured template for common GPU/TPU workloads, or custom step-by-step). You can also create a read-only cluster by importing existing compute instances, networks, and shared storage; skip the steps below in that case. You then define reusable compute, network and storage resource configurations and group them in the orchestrator.
 
 ## Signature / Usage
 
