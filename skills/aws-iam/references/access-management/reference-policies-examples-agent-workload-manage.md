@@ -73,7 +73,7 @@ For more examples, see [Control access with agent and workload identity](https:/
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_agent-workload-manage.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_agent-workload-manage.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Note: agent and workload identity is a preview release (see the source). The `iam:*WorkloadIdentity*` actions in this policy are not listed in the `iam-actions` pages of this skill, so confirm each action's resource types and condition keys in the Service Authorization Reference before narrowing `Resource`.
+- Note: agent and workload identity is a preview release (see the source). The `iam:*WorkloadIdentity*` actions in this policy are listed with their resource types and condition keys in `references/iam-actions/iam-1.md` of this skill; check them before narrowing `Resource`. `iam:ListWorkloadIdentityProviders` lists no resource type there, so it needs `*`.
 - Caution: the first statement allows create, update and delete actions on `"Resource": "*"`, and the `acm-pca` statement uses a `certificate-authority/*` wildcard; it is an intentionally broad official example, so scope `Resource` and add the `iam:WorkloadIdentityPathPrefix` condition mentioned in the source before real use.
 
 ## Related
