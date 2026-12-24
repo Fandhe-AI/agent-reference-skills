@@ -152,7 +152,7 @@ skills/gcp-foundation/
 | 権限エラー・アクセスのテスト・委任管理・監査ログ | iam-guides/iam-troubleshooting、access-testing、delegated-administration、audit-logging | [references/iam-guides/iam-troubleshooting/README.md](references/iam-guides/iam-troubleshooting/README.md)、[references/iam-guides/access-testing/README.md](references/iam-guides/access-testing/README.md)、[references/iam-guides/delegated-administration/README.md](references/iam-guides/delegated-administration/README.md)、[references/iam-guides/audit-logging/README.md](references/iam-guides/audit-logging/README.md) |
 | 組織・フォルダ・プロジェクトの階層、プロジェクトの作成・移動 | resource-hierarchy/projects-folders | [references/resource-hierarchy/projects-folders/README.md](references/resource-hierarchy/projects-folders/README.md) |
 | Organization Policy の制約・カスタム制約・dry-run | resource-hierarchy/organization-policy | [references/resource-hierarchy/organization-policy/README.md](references/resource-hierarchy/organization-policy/README.md) |
-| 組織の管理者設定・Essential Contacts | resource-hierarchy/organization-admin | [references/resource-hierarchy/organization-admin/README.md](references/resource-hierarchy/organization-admin/README.md) |
+| 組織の管理者設定・Essential Contacts・Management boundaries（複数プロジェクトの管理範囲） | resource-hierarchy/organization-admin | [references/resource-hierarchy/organization-admin/README.md](references/resource-hierarchy/organization-admin/README.md) |
 | ラベル・タグでリソースを分類したい | resource-hierarchy/labels | [references/resource-hierarchy/labels/README.md](references/resource-hierarchy/labels/README.md) |
 | API の有効化・無効化（Service Usage） | resource-hierarchy/service-usage | [references/resource-hierarchy/service-usage/README.md](references/resource-hierarchy/service-usage/README.md) |
 | クォータの確認・引き上げ（Cloud Quotas） | resource-hierarchy/quotas | [references/resource-hierarchy/quotas/README.md](references/resource-hierarchy/quotas/README.md) |
@@ -161,7 +161,7 @@ skills/gcp-foundation/
 | 予算・アラート・自動コスト制御 | billing/budgets-alerts | [references/billing/budgets-alerts/README.md](references/billing/budgets-alerts/README.md) |
 | 課金データの BigQuery エクスポート・分析クエリ | billing/export-bigquery | [references/billing/export-bigquery/README.md](references/billing/export-bigquery/README.md) |
 | コスト管理 | billing/cost-management | [references/billing/cost-management/README.md](references/billing/cost-management/README.md) |
-| Cloud Billing API・Budget API | billing/api | [references/billing/api/README.md](references/billing/api/README.md) |
+| Cloud Billing API・Budget API・Pricing API（SKU groups） | billing/api | [references/billing/api/README.md](references/billing/api/README.md) |
 | Cloud Asset Inventory の概要・アセットタイプ・クォータ | asset-support/asset-inventory-core | [references/asset-support/asset-inventory-core/README.md](references/asset-support/asset-inventory-core/README.md) |
 | アセットのフィード・エクスポート（Pub/Sub / Cloud Storage / BigQuery） | asset-support/asset-feeds-export | [references/asset-support/asset-feeds-export/README.md](references/asset-support/asset-feeds-export/README.md) |
 | アセット・IAM ポリシーの検索・SQL 分析 | asset-support/asset-analysis | [references/asset-support/asset-analysis/README.md](references/asset-support/asset-analysis/README.md) |
