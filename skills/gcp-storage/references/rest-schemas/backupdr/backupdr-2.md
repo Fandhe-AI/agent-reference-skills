@@ -233,7 +233,7 @@ version: 3
 
 ### `RestoreVerificationPlan`
 
-- A `RestoreVerificationPlan` specifies the scheduling and clean-up template for automated restore verification. It contains a `RestoreVerificationSchedule` to dictate when the verifications should run, and a `CleanupConfig` for post-verification resource deletion.
+- A `RestoreVerificationPlan` specifies the scheduling and clean-up template for automated restore verification. It contains a `schedule` to dictate when the verifications should run, and a `RestoreVerificationCleanupRule` for post-verification resource deletion.
 - Version: v1 (same fields in v1beta)
 
 ### `RestoreVerificationPlanAssociation`
@@ -244,7 +244,12 @@ version: 3
 ### `RuleConfigInfo`
 
 - Message for rules config info.
-- Version: v1 (same fields in v1beta)
+- Version: v1
+
+### `RuleConfigInfo` (v1beta)
+
+- Message for rules config info.
+- Version: v1beta
 
 ### `RunRestoreTemplateRequest`
 
@@ -751,7 +756,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `createTime` | string (google-datetime) | Output only. The time when the association was created. |
 | `description` | string | Optional. The description of the `RestoreVerificationPlanAssociation` resource. |
 | `labels` | `map<string, string>` | Optional. User-defined labels. |
-| `name` | string | Output only. Identifier. The resource name of RestoreVerificationPlanAssociation in below format Format : projects/{project}/locations/{location}/restoreVerificationPlans/{restore_verification_plan}/associations/{association} |
+| `name` | string | Output only. Identifier. The resource name of the `RestoreVerificationPlanAssociation`. Format: `projects/{project}/locations/{location}/restoreVerificationPlans/{restore_verification_plan}/associations/{association}` |
 | `resourceType` | string | Required. Immutable. The type of the Google Cloud resource (e.g., `compute.googleapis.com/Instance`, `sqladmin.googleapis.com/Instance`). |
 | `restoreTemplate` | string | Required. Immutable. The canonical name of the RestoreTemplate to trigger. |
 | `state` | string enum | Output only. The `State` for the `RestoreVerificationPlanAssociation`. Values: `STATE_UNSPECIFIED`, `CREATING`, `ACTIVE`, `DELETING`, `INACTIVE`, `UPDATING`, `ERROR`. |
@@ -762,6 +767,16 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `lastBackupError` | Status | Output only. google.rpc.Status object to store the last backup error. |
+| `lastBackupState` | string enum | Output only. The last backup state for rule. Values: `LAST_BACKUP_STATE_UNSPECIFIED`, `FIRST_BACKUP_PENDING`, `PERMISSION_DENIED`, `SUCCEEDED`, `FAILED`. |
+| `lastSuccessfulBackupConsistencyTime` | string (google-datetime) | Output only. The point in time when the last successful backup was captured from the source. |
+| `ruleId` | string | Output only. Backup Rule id fetched from backup plan. |
+
+### `RuleConfigInfo` (v1beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `dataSource` | string | Output only. The DataSource in the vault targeted by this rule. Format: projects/{project}/locations/{location}/backupVaults/{backup_vault}/dataSources/{data_source} |
 | `lastBackupError` | Status | Output only. google.rpc.Status object to store the last backup error. |
 | `lastBackupState` | string enum | Output only. The last backup state for rule. Values: `LAST_BACKUP_STATE_UNSPECIFIED`, `FIRST_BACKUP_PENDING`, `PERMISSION_DENIED`, `SUCCEEDED`, `FAILED`. |
 | `lastSuccessfulBackupConsistencyTime` | string (google-datetime) | Output only. The point in time when the last successful backup was captured from the source. |
@@ -956,7 +971,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta of `backupdr` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/backupdr.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261028) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/backupdr.v1.json, v1beta (revision 20261028) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/backupdr.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta of `backupdr` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/backupdr.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261111) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/backupdr.v1.json, v1beta (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/backupdr.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Corrected from the Discovery document: the JSON example in the `Policy` description (the `google.iam.v1` text shared by the IAM methods) has a trailing comma after the `condition.expression` value (`"expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } }`), which is not valid JSON; the same comma is in the proto comment. This page shows the example as a JSON block without that comma. The Discovery text of the YAML example has lost its line breaks and indentation, so the YAML block is taken from the proto comment (`google/iam/v1/policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/policy.proto, commit `5ce0245`, retrieved 2026-11-21).

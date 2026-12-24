@@ -39,10 +39,10 @@ export GOOGLE_WORKSPACE_CLI_LOG_FILE=/var/log/gws
 # ── Script-friendly exit code handling ───────────────────────────────────────
 gws drive files list
 EXIT=$?
-if [ $EXIT -eq 2 ]; then
+if [ "$EXIT" -eq 2 ]; then
   echo "Auth error — check GOOGLE_WORKSPACE_CLI_CREDENTIALS_FILE" >&2
   exit 1
-elif [ $EXIT -eq 1 ]; then
+elif [ "$EXIT" -eq 1 ]; then
   echo "API error — check the Google API response" >&2
   exit 1
 fi

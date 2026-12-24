@@ -16,7 +16,7 @@ Adapted (not in the official docs): the `gcurl` alias is a shell function so it 
 gcurl() { curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" "$@"; }
 ```
 
-Adapted (not in the official docs): the request is `lookupEntryLinks` with the full Entry name in the `entry` query parameter (the page's `entryGroups/@bigquery/entryLinks?filter=...` request is not a method in the Discovery document).
+Adapted (not in the official docs): the request is `lookupEntryLinks` with the full Entry name in the `entry` query parameter (the page's `entryGroups/@bigquery/entryLinks?filter=...` request passes a value that isn't a full Entry resource name; see Notes).
 
 ```bash
 gcurl -G "https://dataplex.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION:lookupEntryLinks" \
@@ -55,7 +55,7 @@ gcurl -G "https://dataplex.googleapis.com/v1/projects/PROJECT_ID/locations/LOCAT
 - The BigQuery tables and views are covered by `gcp-bigquery`; Knowledge Catalog catalogs them.
 - Source: https://docs.cloud.google.com/knowledge-catalog/docs/data-relationships (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/knowledge-catalog/docs/use-data-insights-structured-data
-- Adapted from the official docs: the page shows `gcurl -X GET ".../entryGroups/@bigquery/entryLinks?filter=entry_references.name=..."`, but `entryGroups.entryLinks` has only create/delete/get/patch and no `filter` (rest/dataplex/dataplex-1.md); `projects.locations.lookupEntryLinks` (dataplex-2.md) takes the required `entry` query parameter and `pageSize` max 10. The `gcurl` alias (from reuse-data-quality-rules) is written as a function so it works in scripts.
+- Adapted from the official docs: the page shows `gcurl -X GET ".../entryGroups/@bigquery/entryLinks?filter=entry_references.name=..."`, with a `bigquery.googleapis.com/...` entry name. `entryGroups.entryLinks.list` exists and has a `filter` (rest/dataplex/dataplex-1.md), but `entry_references.name` takes a full `projects/.../entryGroups/.../entries/...` name with project numbers (see [entry-links.md](../entries-aspects-metadata-import/entry-links.md)); `projects.locations.lookupEntryLinks` (dataplex-2.md) takes the required `entry` query parameter and `pageSize` max 10. The `gcurl` alias (from reuse-data-quality-rules) is written as a function so it works in scripts.
 
 ## Related
 

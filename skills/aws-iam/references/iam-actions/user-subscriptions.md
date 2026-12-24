@@ -8,6 +8,49 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `user-subscriptions:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `user-subscriptions` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/setting-up.html (lines 164-199 of its Markdown twin https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/setting-up.md, retrieved 2026-12-24, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 3 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Sid": "QBusinessSubscriptionPermissions",
+            "Effect": "Allow",
+            "Action": [
+                "qbusiness:UpdateSubscription",
+                "qbusiness:CreateSubscription",
+                "qbusiness:CancelSubscription",
+                "qbusiness:ListSubscriptions"
+            ],
+            "Resource": [
+                "arn:aws:qbusiness:us-east-1:111122223333:application/application-id",
+                "arn:aws:qbusiness:us-east-1:111122223333:application/application-id/subscription/subscription-id"
+            ]
+        },
+        {
+            "Sid": "QBusinessServicePermissions",
+            "Effect": "Allow",
+            "Action": [
+                "user-subscriptions:UpdateClaim",
+                "user-subscriptions:CreateClaim",
+                "organizations:DescribeOrganization",
+                "iam:CreateServiceLinkedRole",
+                "sso-directory:DescribeGroup",
+                "sso-directory:DescribeUser",
+                "sso:DescribeApplication",
+                "sso:DescribeInstance"
+            ],
+            "Resource": [
+                "*"
+            ]
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -50,7 +93,8 @@ Use `user-subscriptions:<Action>` in the `Action` element of an IAM policy. The 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_user-subscriptions.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (2 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `user-subscriptions:`.
+- Source: https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/setting-up.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/setting-up.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 164-199 the Markdown twin wraps 3 placeholder values of the policy example in double curly braces (for example `{{application-id}}`); only the braces were removed, leaving the values unchanged.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

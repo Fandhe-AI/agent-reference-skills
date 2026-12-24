@@ -107,6 +107,39 @@ imagePullSecrets:
 - name: artifact-registry
 ```
 
+### Authenticate GitHub Actions with Workload Identity Federation
+
+Set up Workload Identity Federation first, and grant the Artifact Registry role on the target repository, not on the project.
+
+Adapted (not in the official docs): the actions are pinned to the commits that `v4` and `v2` pointed to on 2026-12-24, instead of the tags.
+
+```yaml
+jobs:
+  build:
+    permissions:
+      id-token: write
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - id: 'auth'
+        name: 'Authenticate to Google Cloud'
+        uses: 'google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed' # v2
+        with:
+          create_credentials_file: true
+          workload_identity_provider: 'projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/providers/PROVIDER_ID'
+          service_account: 'SERVICE_ACCOUNT_EMAIL'
+```
+
+Then configure Docker in a later step. If the gcloud CLI is not installed on the runner, set it up first (for example with the `google-github-actions/setup-gcloud` action). Without a hostname, the command configures only legacy `gcr.io` hosts:
+
+```bash
+gcloud auth configure-docker \
+    LOCATION-docker.pkg.dev --quiet
+```
+
+Warning from the source: with `create_credentials_file: true` after `actions/checkout`, the auth action writes a `gha-creds-*.json` file into `$GITHUB_WORKSPACE`, and steps such as `docker build` can bundle it into built artifacts. Exclude it in `.dockerignore` and `.gitignore`.
+
 ## Options / Props
 
 ### Predefined roles (repositories on the `pkg.dev` domain)
@@ -151,6 +184,7 @@ imagePullSecrets:
 - Prefer predefined roles. Basic roles are highly permissive and should not be granted in production (development or test only).
 - Default service accounts may automatically get the Editor role depending on organization policy. The source strongly recommends enforcing the `iam.automaticIamGrantsForDefaultServiceAccounts` constraint (enforced by default for organizations created after May 3, 2024) and replacing Editor with less permissive roles, checked with Policy Simulator. Prefer user-provided service accounts with narrowly scoped repository-level roles over the default service accounts.
 - Third-party clients need both permissions and authentication. Prefer Workload Identity Federation (create pool and provider, grant the Artifact Registry role to the pool, optionally lengthen the OIDC token expiration, then configure the client); otherwise use a service account. Service account keys are long-lived credentials and a security risk; the source says to choose a more secure alternative whenever possible, and the `imagePullSecret` flow above uses a key file (`_json_key`): never commit the key file or secret manifest. The `kubectl create secret ... --docker-password="$(cat KEY-FILE)"` command puts the key on the command line, where it can appear in the process list and shell history; delete the key file when no longer needed. GitLab on Google Cloud uses Workload Identity Federation (see the GitLab tutorials linked in the source).
+- GitHub Actions: omit `service_account` for direct resource access, and scope the binding to an immutable ID such as `principalSet://.../attribute.repository_id/REPOSITORY_ID` (map the `repository_id` claim on the provider) rather than the whole pool. If later steps do not need Git credentials, set `persist-credentials: false` on `actions/checkout`. Access tokens passed to `docker login` expire after 60 minutes by default; the `gcloud auth configure-docker` credential helper refreshes them automatically.
 - Public access: granting Artifact Registry Reader to `allUsers` makes every artifact in the repository downloadable by anyone on the internet without authentication; `allAuthenticatedUsers` limits it to any Google Cloud account holder. Verify the artifacts are sharable and contain no credentials, personal or confidential data; cap per-user API request quotas to prevent misuse (by default projects have unlimited per-user quotas); you are charged for network data transfer on downloads. To remove public access, remove the `allUsers` principal.
 - Compute Engine: the VM needs both an IAM role and a storage access scope. The default scopes include read-only storage, so the instance can only download artifacts from repositories in the same project even with the Editor role. Stop the VM, run `set-service-account` with the scope, then restart it. For formats other than Docker use `cloud-platform`. The `--zone` flag may be needed for `set-service-account` (help: `INSTANCE_NAME [--zone=ZONE]`).
 - GKE pulls work without configuration when GKE is in the same project, nodes use the Compute Engine default service account, nodes have storage read access (default scopes or `cloud-platform`) and the GKE version is supported. Access scopes can only be set when creating a cluster or node pool and cannot be changed on existing nodes. With a user-provided service account, `cloud-platform` is granted by default; if you pass `--scopes`, include the appropriate Artifact Registry scopes. `imagePullSecrets` is needed only for unsupported GKE versions. The source's example `ServiceAccount` manifest (with a `...` elision) is omitted.
@@ -158,7 +192,7 @@ imagePullSecrets:
 - Artifact Analysis container metadata access is documented in the Artifact Analysis docs; download rules are a separate (Preview) feature, see `protect-artifacts.md`.
 - Omitted from the source: Console steps, Terraform (`google_artifact_registry_repository_iam`), and links for per-format client authentication.
 - Corrected from the official docs: the source writes `gcloud artifacts repositories remove-iam-policy-binding REPOSITORY` followed by a newline and `--location=LOCATION \` with no `\` after `REPOSITORY`; the continuation was added.
-- Source: https://docs.cloud.google.com/artifact-registry/docs/access-control (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/artifact-registry/docs/access-control (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

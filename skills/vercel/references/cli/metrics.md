@@ -91,7 +91,7 @@ vercel metrics --since 1h --data '{
 ## Notes
 
 - `vercel metrics schema` lists queryable metrics for the current team context (including custom metrics); `schema <metric-or-prefix>` shows dimensions and aggregations
-- Platform metric names start with `vercel.` and are grouped by prefix. Families listed on the docs page: Requests (`vercel.request`), Vercel Functions (`vercel.function_invocation`), Routing Middleware, External API requests, AI Gateway, Web Analytics, Speed Insights, Firewall, AI traffic, BotID, Image Optimization, Incremental Static Regeneration, Drive, Vercel Sandbox, Vercel Queues, Workflows, and Custom metrics
+- Platform metric names start with `vercel.` and are grouped by prefix. Families listed on the docs page: CDN Requests (`vercel.cdn_request`), Vercel Functions (`vercel.function_invocation`), Routing Middleware, External API requests, AI Gateway, Web Analytics, Speed Insights, Firewall, AI traffic, BotID, Image Optimization, Incremental Static Regeneration, Drive, Vercel Sandbox, Vercel Queues, Workflows, and Custom metrics
 - Custom metrics use the names passed to `metric()` in your application (e.g. `database.duration_ms`) and are filtered by attribute: `vercel metrics database.duration_ms --query 'plan:pro'`. There is no separate `database` subcommand in the docs; `database` is a custom-metric namespace used in the examples
 - Web Analytics, Speed Insights, and Tracing metrics (`vercel.span` and `vercel.rpc`) work without Observability Plus; tracing metrics follow your plan's trace retention. All other metrics require Observability Plus
 - MCP Observability metrics (prefix `vercel.rpc`): `vercel.rpc.duration_ms` (duration of MCP and RPC server spans, in milliseconds; filter with `protocol:"mcp"` and `method:"tools/call"` for MCP tool calls) and `vercel.rpc.mcp_event_delivery.duration_ms` (duration of MCP event delivery spans, in milliseconds)
@@ -102,8 +102,9 @@ vercel metrics --since 1h --data '{
 - Repeat `--query` to combine filters with `AND`, e.g. `-q 'country:US' -q 'deviceType != mobile'`. Wildcards and `=~` regex require string dimensions; bare quoted phrases and unfielded wildcard searches are unsupported. OData filter syntax is deprecated; use KQL
 - Older docs (and this page before 2026-11-14) used `--filter` / `-f`, `--prod` and `--format json`; the current official page documents `--query` / `-q`, `--environment` / `-e` and `--json` instead, and does not mention the old names (whether they still work is not confirmed in official docs)
 - `--data` details: `--project`, `--all`, or the linked project sets the query's `scope`, and `--since` and `--until` set its `timeRange`, when the query doesn't include those fields; setting the same field in both the query and an option is an error. A single query accepts up to 30 metrics, 10 formulas, and 40 outputs. Aliases use letters, numbers, and underscores; an output alias must not equal a `groupBy` dimension, `timestamp`, or `isRemainder`
-- Source: https://vercel.com/docs/cli/metrics (fetched 2026-12-10)
-- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
+- Release notes (vercel@69.7.0): CLI metrics help examples and firewall bot-management queries moved from `vercel.request.*` to `vercel.cdn_request.*`.
+- Source: https://vercel.com/docs/cli/metrics (fetched 2026-12-10; CDN Requests section re-checked 2026-12-24)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ### Query fields (`--data`)
 

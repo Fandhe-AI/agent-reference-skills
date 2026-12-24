@@ -118,6 +118,7 @@ gws workflow +file-announce --file-id FILE_ID --space spaces/AAAAxxxx --message 
 ## Notes
 
 - Write command; sends a Chat message with the Drive file reference.
+- `gws workflow` helpers ignore `--dry-run` in v0.22.5: `+file-announce` still posts the message, and `+email-to-task` still creates the task (https://github.com/googleworkspace/cli/blob/v0.22.5/crates/google-workspace-cli/src/helpers/workflows.rs).
 - File name is fetched automatically from Drive using the provided `--file-id`.
 
 ## Related

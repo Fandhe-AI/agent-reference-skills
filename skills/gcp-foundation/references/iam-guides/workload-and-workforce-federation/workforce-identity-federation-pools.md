@@ -117,6 +117,15 @@ gcloud iam workforce-pools providers undelete PROVIDER_ID \
     --location=global
 ```
 
+Attribute sync interval of an OIDC provider, for extended sessions (snippet taken from https://docs.cloud.google.com/access-context-manager/docs/extended-session-length-for-workforce-identity-federation):
+
+```bash
+gcloud iam workforce-pools providers update-oidc PROVIDER_ID \
+    --workforce-pool=WORKFORCE_POOL_NAME \
+    --location=global \
+    --attribute-sync-interval=ATTRIBUTE_SYNC_INTERVAL
+```
+
 Example mappings:
 
 Adapted (not in the official docs): a comma is added after `google.subject=assertion.oid` so entries are separated.
@@ -149,6 +158,8 @@ Example conditions: `assertion.role == 'gcp-users'`, `assertion.subject.endsWith
 | `--attribute-mapping` / `--attribute-condition` | CEL-based mapping and filtering |
 | `--jwk-json-path` | Local OIDC JWKs; otherwise `/.well-known/openid-configuration` is used |
 | `--idp-metadata-path` | SAML IdP XML metadata |
+| `--attribute-sync-interval` | How often Google Cloud syncs user attributes from the OIDC IdP during extended sessions: 1800s (30 min, the default) to 43200s (12 h) |
+| `--clear-attribute-sync-interval` | Remove the configured interval and use the default |
 | `--detailed-audit-logging` | Log IdP-received data to Logging for troubleshooting (omit or update to disable) |
 
 ## Notes
@@ -160,8 +171,11 @@ Example conditions: `assertion.role == 'gcp-users'`, `assertion.subject.endsWith
 - Up to 400 groups can be mapped using extra attributes (Microsoft Entra ID scalable groups).
 - `--client-secret-value` passes the OIDC client secret on the command line; the gcloud CLI has no file-based alternative for this flag, so run such commands where the shell history and command logs are not shared.
 - Install and update gcloud with `gcloud components update`; external IdP users must sign in to gcloud with their federated identity first.
+- The attribute sync interval applies when the OIDC provider uses token-based attribute refresh (authorization code flow with the `offline_access` scope) with extended session length. SAML providers and OIDC providers that use the implicit flow need SCIM provisioning for background refresh. REST: `PATCH` the provider with `updateMask=attributeSyncInterval`.
+- If user attributes can't be refreshed from the external IdP within 24 hours, Google Cloud terminates the extended session.
 - Source: https://docs.cloud.google.com/iam/docs/manage-workforce-identity-pools-providers
-- Retrieved 2026-11-14. Content CC BY 4.0; code samples Apache 2.0.
+- Source: https://docs.cloud.google.com/access-context-manager/docs/extended-session-length-for-workforce-identity-federation (retrieved 2026-12-24)
+- Retrieved 2026-11-14 unless noted. Content CC BY 4.0; code samples Apache 2.0.
 
 ## Related
 

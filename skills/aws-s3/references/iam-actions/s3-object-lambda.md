@@ -8,6 +8,27 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `s3-object-lambda:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `s3-object-lambda` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.html (lines 150-163 of its Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.md, retrieved 2026-12-24, verbatim except for the placeholder braces removed as noted below: a resource-based policy example, not an identity-based policy, from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 3 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
+```json
+   {
+       "Version": "2008-10-17",
+       "Statement": [
+           {
+               "Sid": "Grant account 444455556666 GetObject access",
+               "Effect": "Allow",
+               "Action": "s3-object-lambda:GetObject",
+               "Principal": {
+                   "AWS": "arn:aws:iam::444455556666:root"
+               },
+               "Resource": "your-object-lambda-access-point-arn"
+           }
+       ]
+   }
+```
+
 ## Options / Props
 
 ### Actions
@@ -58,8 +79,9 @@ Use `s3-object-lambda:<Action>` in the `Action` element of an IAM policy. The ta
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3-object-lambda.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (3 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `s3-object-lambda:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3-object-lambda.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.md). The policy example in Signature / Usage (a resource-based policy example, not an identity-based policy) is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 150-163 the Markdown twin wraps 3 placeholder values of the policy example in double curly braces (for example `{{444455556666}}`); only the braces were removed, leaving the values unchanged.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - API operations without an entry: the "API operations defined by" section of the reference has 0 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 

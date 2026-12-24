@@ -4,12 +4,25 @@ HIP exposes several memory models: explicit host/device allocations copied via `
 
 ## Signature / Usage
 
-```cpp
-// explicit device memory (see device-memory.md)
-float* d; hipMalloc(&d, size); hipMemcpy(d, h, size, hipMemcpyHostToDevice);
+Snippet taken from https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/docs/tools/example_codes/dynamic_unified_memory.hip (`HIP_CHECK` is the error-check macro defined there)
 
-// unified memory (see unified-memory.md)
-float* u; hipMallocManaged(&u, size);
+```cpp
+int *a, *b, *c;
+
+// Allocate memory for a, b and c that is accessible to both device and host codes.
+HIP_CHECK(hipMallocManaged(&a, sizeof(*a)));
+HIP_CHECK(hipMallocManaged(&b, sizeof(*b)));
+HIP_CHECK(hipMallocManaged(&c, sizeof(*c)));
+
+// Setup input values.
+*a = 1;
+*b = 2;
+
+// Launch add() kernel on GPU.
+add<<<1, 1>>>(a, b, c);
+
+// Wait for GPU to finish before accessing on host.
+HIP_CHECK(hipDeviceSynchronize());
 ```
 
 ## Options / Props
@@ -27,7 +40,8 @@ float* u; hipMallocManaged(&u, size);
 ## Notes
 
 - This is the AMD HIP API (`hip*` prefix), not the CUDA runtime API (`cuda*` prefix). HIP and CUDA are source-portable but not source-identical; see `porting-cuda-to-hip.md` and `hipify.md`. CUDA equivalents are covered by the separate `nvidia-cuda` skill.
-- Choose the narrowest model that fits the workload: explicit device memory gives the most predictable performance; unified memory trades some control for simpler code; the stream-ordered allocator is preferred over raw `hipMalloc`/`hipFree` in allocation-heavy async pipelines.
+- Unified memory shares one pointer between host and device instead of explicit copies. The stream-ordered allocator frees memory in stream order, whereas `hipFree` performs an implicit `hipDeviceSynchronize()`. Since HIP 7.0 that wait does not apply to memory allocated with `hipMallocAsync` or `hipMallocFromPoolAsync`. Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/hip-7-changes.html
+- Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/how-to/hip_runtime_api/memory_management.html
 
 ## Related
 

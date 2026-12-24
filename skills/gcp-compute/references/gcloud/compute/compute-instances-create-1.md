@@ -430,7 +430,11 @@ FLAGS
         The --csek-key-file flag is deprecated.
 
      --deletion-protection
-        Enables deletion protection for the instance.
+        Enables deletion protection for the VM instance. When enabled, prevents
+        the instance from being deleted until deletion protection is explicitly
+        disabled using gcloud compute instances update
+        --no-deletion-protection. Does not prevent the instance from being
+        stopped, restarted, or otherwise modified.
 
      --description=DESCRIPTION
         Specifies a textual description of the instances.
@@ -608,10 +612,11 @@ FLAGS
             High quality, Google-grade network tier.
 
      --ipv6-public-ptr-domain=IPV6_PUBLIC_PTR_DOMAIN
-        Assigns a custom PTR domain for the external IPv6 in the IPv6 access
-        configuration of instance. If unspecified or specified to be an empty
-        string, the default PTR record will be used. This option can only be
-        specified for the default network interface, nic0.
+        Fully qualified domain name (FQDN) assigned as the custom DNS PTR
+        record for reverse DNS resolution of the external IPv6 address in the
+        instance's IPv6 access configuration. If this flag is unspecified or
+        set to an empty string, the default PTR record is used. This option can
+        only be specified for the default network interface (nic0).
 
      --key-revocation-action-type=POLICY
         Specifies the behavior of the instance when the KMS key of one of its
@@ -740,10 +745,16 @@ FLAGS
             (https://cloud.google.com/compute/docs/startupscript).
 
      --metadata-from-file=KEY=LOCAL_FILE_PATH,[...]
-        Same as --metadata except that the value for the entry will be read
-        from a local file. A value can be read from standard input by
-        specifying ``-'' as the file path. This is useful for values that are
-        too large such as startup-script contents.
+        Comma-separated list of key-value pairs where the key is the metadata
+        entry name and the value is the path to a local file containing the
+        metadata content (for example,
+        startup-script=./startup.sh,ssh-keys=./keys.pub). If a file path
+        contains spaces, then enclose the path or the flag value in double
+        quotes (for example, "startup-script=./my script.sh"). You can also
+        read a value from standard input by specifying '-' as the file path.
+        This flag reads values directly from the local filesystem and is
+        functionally equivalent to the --metadata flag, but is suitable for
+        payloads that are too large to pass inline.
 
      --min-cpu-platform=PLATFORM
         When specified, the VM will be scheduled on host with specified CPU
@@ -810,7 +821,8 @@ FLAGS
 
          nic-type
             Specifies the Network Interface Controller (NIC) type for the
-            interface. NIC_TYPE must be one of: GVNIC, VIRTIO_NET.
+            interface. NIC_TYPE must be one of: GVNIC, IDPF, IRDMA, MRDMA,
+            VIRTIO_NET.
 
          queue-count
             Specifies the networking queue count for this interface. Both Rx
@@ -906,14 +918,15 @@ FLAGS
             is disabled by default.
 
      --network-performance-configs=[PROPERTY=VALUE,...]
-        Configures network performance settings for the instance. If this flag
-        is not specified, the instance will be created with its default network
-        performance configuration.
+        Network performance configuration settings for the instance, formatted
+        as a comma-separated list of key-value pairs. If this flag is not
+        specified, the instance is created with its default network performance
+        configuration.
 
          total-egress-bandwidth-tier
-            Total egress bandwidth is the available outbound bandwidth from a
-            VM, regardless of whether the traffic is going to internal IP or
-            external IP destinations. The following tier values are allowed:
+            Total available outbound bandwidth from a VM instance, regardless
+            of whether the traffic is routed to internal or external IP
+            destinations. The following tier values are allowed:
             [DEFAULT,TIER_1]
 
      --network-tier=NETWORK_TIER
@@ -1273,30 +1286,35 @@ FLAGS
      Custom machine type extensions.
 
      --custom-cpu=CUSTOM_CPU
-        A whole number value specifying the number of cores that are needed in
-        the custom machine type.
-
-        For some machine types, shared-core values can also be used. For
-        example, for E2 machine types, you can specify micro, small, or medium.
+        Number of vCPUs required for a custom machine type configuration. Must
+        be provided as a whole number (for example, 4) for dedicated cores, or
+        as a specific string identifier (micro, small, or medium) when
+        configuring shared-core machine families such as E2. Must be specified
+        with --custom-memory.
 
         This flag argument must be specified if any of the other arguments in
         this group are specified.
 
      --custom-memory=CUSTOM_MEMORY
-        A whole number value indicating how much memory is desired in the
-        custom machine type. A size unit should be provided (eg. 3072MB or 9GB)
-        - if no units are specified, GB is assumed.
+        Amount of memory allocated for a custom machine type instance. A size
+        unit can be provided (for example, 3072MB or 9GB). If no unit is
+        specified, GB is assumed. Must be specified with --custom-cpu.
 
         This flag argument must be specified if any of the other arguments in
         this group are specified.
 
      --custom-extensions
-        Use the extended custom machine type.
+        Enables extended custom machine types for the instance, allowing the
+        memory-to-vCPU ratio to exceed standard limitations. Must be specified
+        with --custom-cpu and --custom-memory.
 
      --custom-vm-type=CUSTOM_VM_TYPE
-        Specifies a custom machine type. The default is n1. For more
-        information about custom machine types, see:
-        https://cloud.google.com/compute/docs/general-purpose-machines#custom_machine_types
+        Base machine series used to construct a custom machine type when
+        configuring custom vCPU and memory dimensions. Accepts a string value
+        representing the machine family series (for example, n1, n2, e2, or
+        n2d). The default is n1. Must be specified with --custom-cpu and
+        --custom-memory. For more information, see Custom machine types
+        (https://cloud.google.com/compute/docs/general-purpose-machines#custom_machine_types).
 
      --image-family-scope=IMAGE_FAMILY_SCOPE
         Sets the scope for the --image-family flag. By default, when specifying
@@ -1437,8 +1455,11 @@ FLAGS
      At most one of these can be specified:
 
        --public-ptr-domain=PUBLIC_PTR_DOMAIN
-          Assigns a custom PTR domain for the external IP of the instance.
-          Mutually exclusive with no-public-ptr.
+          Fully qualified domain name (FQDN) assigned as the custom DNS PTR
+          record for reverse DNS resolution of the external IP address of the
+          instance. The domain string must be a valid DNS name (for example,
+          mail.example.com.). Must be specified with --public-ptr. Mutually
+          exclusive with --no-public-ptr.
 
        --no-public-ptr-domain
           If both this flag and --public-ptr are specified, creates a DNS PTR
@@ -1520,7 +1541,11 @@ FLAGS
           manage your Google SQL Service instances.
 
        --no-scopes
-          Create instance without scopes
+          Create the instance without default Google Cloud API access scopes.
+          When specified, the instance is configured without default access
+          scopes, preventing attached service accounts from authenticating with
+          Google Cloud APIs unless alternative credentials are provided.
+          Mutually exclusive with --scopes.
 
      At most one of these can be specified:
 
@@ -1535,7 +1560,10 @@ FLAGS
           account.
 
        --no-service-account
-          Create instance without service account
+          Create the instance without an attached service account. Applications
+          running on the VM instance do not have automatic access to Google
+          Cloud APIs. Must be specified with --no-scopes. This flag is mutually
+          exclusive with --service-account.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -1571,7 +1599,7 @@ NOTES
 | `gcloud compute instances create` | `--can-ip-forward` | FLAGS | If provided, allows the instances to send and receive packets with non-matching destination or source IP addresses. |
 | `gcloud compute instances create` | `--create-disk=[PROPERTY=VALUE,...]` | FLAGS | Creates and attaches persistent disks to the instances. |
 | `gcloud compute instances create` | `--csek-key-file=FILE` | FLAGS | (DEPRECATED) Path to a Customer-Supplied Encryption Key (CSEK) key file that maps Compute Engine resources to user managed keys to be used when creating, mounting, or taking snapshots of disks. |
-| `gcloud compute instances create` | `--deletion-protection` | FLAGS | Enables deletion protection for the instance. |
+| `gcloud compute instances create` | `--deletion-protection` | FLAGS | Enables deletion protection for the VM instance. |
 | `gcloud compute instances create` | `--description=DESCRIPTION` | FLAGS | Specifies a textual description of the instances. |
 | `gcloud compute instances create` | `--discard-local-ssds-at-termination-timestamp=DISCARD_LOCAL_SSDS_AT_TERMINATION_TIMESTAMP` | FLAGS | Required to be set to true and only allowed for VMs that have one or more local SSDs, use --instance-termination-action=STOP, and use either --max-run-duration or --termination-time. |
 | `gcloud compute instances create` | `--disk=[auto-delete=AUTO-DELETE],[boot=BOOT],[device-name=DEVICE-NAME],[force-attach=FORCE-ATTACH],[interface=INTERFACE],[mode=MODE],[name=NAME],[scope=SCOPE]` | FLAGS | Attaches an existing disk to the instances. |
@@ -1593,7 +1621,7 @@ NOTES
 | `gcloud compute instances create` | `--internal-ipv6-address=INTERNAL_IPV6_ADDRESS` | FLAGS | Assigns the given internal IPv6 address or range to the instance that is created. |
 | `gcloud compute instances create` | `--internal-ipv6-prefix-length=INTERNAL_IPV6_PREFIX_LENGTH` | FLAGS | Optional field that indicates the prefix length of the internal IPv6 address range. |
 | `gcloud compute instances create` | `--ipv6-network-tier=IPV6_NETWORK_TIER` | FLAGS | Specifies the IPv6 network tier that will be used to configure the instance network interface IPv6 access config. |
-| `gcloud compute instances create` | `--ipv6-public-ptr-domain=IPV6_PUBLIC_PTR_DOMAIN` | FLAGS | Assigns a custom PTR domain for the external IPv6 in the IPv6 access configuration of instance. |
+| `gcloud compute instances create` | `--ipv6-public-ptr-domain=IPV6_PUBLIC_PTR_DOMAIN` | FLAGS | Fully qualified domain name (FQDN) assigned as the custom DNS PTR record for reverse DNS resolution of the external IPv6 address in the instance's IPv6 access configuration. |
 | `gcloud compute instances create` | `--key-revocation-action-type=POLICY` | FLAGS | Specifies the behavior of the instance when the KMS key of one of its attached disks is revoked. |
 | `gcloud compute instances create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
 | `gcloud compute instances create` | `--local-ssd=[device-name=DEVICE-NAME],[interface=INTERFACE],[size=SIZE]` | FLAGS | Attaches a local SSD to the instances. |
@@ -1603,12 +1631,12 @@ NOTES
 | `gcloud compute instances create` | `--maintenance-policy=MAINTENANCE_POLICY` | FLAGS | Specifies the behavior of the VMs when their host machines undergo maintenance. |
 | `gcloud compute instances create` | `--max-run-duration=MAX_RUN_DURATION` | FLAGS | Limits how long this VM instance can run, specified as a duration relative to the last time when the VM began running. |
 | `gcloud compute instances create` | `--metadata=KEY=VALUE,[KEY=VALUE,...]` | FLAGS | Metadata to be made available to the guest operating system running on the instances. |
-| `gcloud compute instances create` | `--metadata-from-file=KEY=LOCAL_FILE_PATH,[...]` | FLAGS | Same as --metadata except that the value for the entry will be read from a local file. |
+| `gcloud compute instances create` | `--metadata-from-file=KEY=LOCAL_FILE_PATH,[...]` | FLAGS | Comma-separated list of key-value pairs where the key is the metadata entry name and the value is the path to a local file containing the metadata content (for example, startup-script=./startup.sh,ssh-keys=./keys.pub). |
 | `gcloud compute instances create` | `--min-cpu-platform=PLATFORM` | FLAGS | When specified, the VM will be scheduled on host with specified CPU architecture or a newer one. |
 | `gcloud compute instances create` | `--min-node-cpu=MIN_NODE_CPU` | FLAGS | Minimum number of virtual CPUs this instance will consume when running on a sole-tenant node. |
 | `gcloud compute instances create` | `--network=NETWORK` | FLAGS | Specifies the network that the VM instances are a part of. |
 | `gcloud compute instances create` | `--network-interface=[PROPERTY=VALUE,...]` | FLAGS | Adds a network interface to the instance. |
-| `gcloud compute instances create` | `--network-performance-configs=[PROPERTY=VALUE,...]` | FLAGS | Configures network performance settings for the instance. |
+| `gcloud compute instances create` | `--network-performance-configs=[PROPERTY=VALUE,...]` | FLAGS | Network performance configuration settings for the instance, formatted as a comma-separated list of key-value pairs. |
 | `gcloud compute instances create` | `--network-tier=NETWORK_TIER` | FLAGS | Specifies the network tier that will be used to configure the instance. |
 | `gcloud compute instances create` | `--node-project=NODE_PROJECT` | FLAGS | The name of the project with shared sole tenant node groups to create an instance in. |
 | `gcloud compute instances create` | `--performance-monitoring-unit=PERFORMANCE_MONITORING_UNIT` | FLAGS | The type of performance monitoring counters (PMCs) to enable in the instance. |
@@ -1646,10 +1674,10 @@ NOTES
 | `gcloud compute instances create` | `--boot-disk-kms-project=BOOT_DISK_KMS_PROJECT` | FLAGS | The Google Cloud project for the key. |
 | `gcloud compute instances create` | `--confidential-compute` | FLAGS | (DEPRECATED) The instance boots with Confidential Computing enabled. |
 | `gcloud compute instances create` | `--confidential-compute-type=CONFIDENTIAL_COMPUTE_TYPE` | FLAGS | The instance boots with Confidential Computing enabled. |
-| `gcloud compute instances create` | `--custom-cpu=CUSTOM_CPU` | FLAGS | A whole number value specifying the number of cores that are needed in the custom machine type. |
-| `gcloud compute instances create` | `--custom-memory=CUSTOM_MEMORY` | FLAGS | A whole number value indicating how much memory is desired in the custom machine type. |
-| `gcloud compute instances create` | `--custom-extensions` | FLAGS | Use the extended custom machine type. |
-| `gcloud compute instances create` | `--custom-vm-type=CUSTOM_VM_TYPE` | FLAGS | Specifies a custom machine type. |
+| `gcloud compute instances create` | `--custom-cpu=CUSTOM_CPU` | FLAGS | Number of vCPUs required for a custom machine type configuration. |
+| `gcloud compute instances create` | `--custom-memory=CUSTOM_MEMORY` | FLAGS | Amount of memory allocated for a custom machine type instance. |
+| `gcloud compute instances create` | `--custom-extensions` | FLAGS | Enables extended custom machine types for the instance, allowing the memory-to-vCPU ratio to exceed standard limitations. |
+| `gcloud compute instances create` | `--custom-vm-type=CUSTOM_VM_TYPE` | FLAGS | Base machine series used to construct a custom machine type when configuring custom vCPU and memory dimensions. |
 | `gcloud compute instances create` | `--image-family-scope=IMAGE_FAMILY_SCOPE` | FLAGS | Sets the scope for the --image-family flag. |
 | `gcloud compute instances create` | `--image-project=IMAGE_PROJECT` | FLAGS | The Google Cloud project against which all image and image family references will be resolved. |
 | `gcloud compute instances create` | `--image=IMAGE` | FLAGS | Specifies the boot image for the instances. |
@@ -1664,22 +1692,23 @@ NOTES
 | `gcloud compute instances create` | `--node-group=NODE_GROUP` | FLAGS | The name of the node group to schedule this instance on. |
 | `gcloud compute instances create` | `--public-ptr` | FLAGS | Creates a DNS PTR record for the external IP of the instance. |
 | `gcloud compute instances create` | `--no-public-ptr` | FLAGS | If provided, no DNS PTR record is created for the external IP of the instance. |
-| `gcloud compute instances create` | `--public-ptr-domain=PUBLIC_PTR_DOMAIN` | FLAGS | Assigns a custom PTR domain for the external IP of the instance. |
+| `gcloud compute instances create` | `--public-ptr-domain=PUBLIC_PTR_DOMAIN` | FLAGS | Fully qualified domain name (FQDN) assigned as the custom DNS PTR record for reverse DNS resolution of the external IP address of the instance. |
 | `gcloud compute instances create` | `--no-public-ptr-domain` | FLAGS | If both this flag and --public-ptr are specified, creates a DNS PTR record for the external IP of the instance with the PTR domain name being the DNS name of the instance. |
 | `gcloud compute instances create` | `--reservation=RESERVATION` | FLAGS | The name of the reservation, required when --reservation-affinity=specific. |
 | `gcloud compute instances create` | `--reservation-affinity=RESERVATION_AFFINITY` | FLAGS | The type of reservation for the instance. Default: "any". |
 | `gcloud compute instances create` | `--scopes=[SCOPE,...]` | FLAGS | If not provided, the instance will be assigned the default scopes, described below. |
-| `gcloud compute instances create` | `--no-scopes` | FLAGS | Create instance without scopes |
+| `gcloud compute instances create` | `--no-scopes` | FLAGS | Create the instance without default Google Cloud API access scopes. |
 | `gcloud compute instances create` | `--service-account=SERVICE_ACCOUNT` | FLAGS | A service account is an identity attached to the instance. |
-| `gcloud compute instances create` | `--no-service-account` | FLAGS | Create instance without service account |
+| `gcloud compute instances create` | `--no-service-account` | FLAGS | Create the instance without an attached service account. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute instances create --csek-key-file`: "The --csek-key-file flag is deprecated."; `gcloud compute instances create --require-csek-key-create`: "The --require-csek-key-create flag is deprecated. Enabled by default, use --no-require-csek-key-create to disable."; `gcloud compute instances create --source-machine-image-csek-key-file`: "The --source-machine-image-csek-key-file flag is deprecated."; `gcloud compute instances create --confidential-compute`: "The --confidential-compute flag will soon be deprecated. Please use --confidential-compute-type=SEV instead"; `gcloud compute instances create --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances.".
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute instances create --csek-key-file`: "The --csek-key-file flag is deprecated."; `gcloud compute instances create --require-csek-key-create`: "The --require-csek-key-create flag is deprecated. Enabled by default, use --no-require-csek-key-create to disable."; `gcloud compute instances create --source-machine-image-csek-key-file`: "The --source-machine-image-csek-key-file flag is deprecated."; `gcloud compute instances create --confidential-compute`: "The --confidential-compute flag will soon be deprecated. Please use --confidential-compute-type=SEV instead"; `gcloud compute instances create --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances.".
+- Access scopes limit only OAuth requests ("Access scopes don't apply for calls made using gRPC.", https://docs.cloud.google.com/compute/docs/access/service-accounts), so do not rely on `--no-scopes` to block API access.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instances/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

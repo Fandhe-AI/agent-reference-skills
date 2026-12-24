@@ -50,7 +50,8 @@ gcloud recaptcha keys create \
 | Global fraud report | Yes | Yes | Yes |
 | Enterprise dashboard | Yes | Yes | Yes |
 | Platform logging | Yes | Yes | Yes |
-| Customer-specific fraud report | No | No | Yes |
+| Account takeover (ATO) analytics | No | No | Yes |
+| Site-specific fraud report | No | No | Yes |
 | Attack investigation | No | No | Yes |
 | Community forum | Yes | Yes | Yes |
 | Customer support | Available from Google Cloud | Available from Google Cloud | Available from Google Cloud |
@@ -68,6 +69,7 @@ gcloud recaptcha keys create \
 - Snippet taken from https://docs.cloud.google.com/recaptcha/docs/create-key-website (the compare-tiers twin has no code).
 - Adapted from the official docs: the source line `--domains=DOMAIN_NAME \` ends with a trailing `\`, which continues the command into the next line; it is removed here (see create-key-website.md).
 - Source: https://docs.cloud.google.com/recaptcha/docs/compare-tiers (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/recaptcha/docs/compare-tiers (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the feature rows)
 
 ## Related
 

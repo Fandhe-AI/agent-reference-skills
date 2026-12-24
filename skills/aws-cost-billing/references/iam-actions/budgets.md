@@ -83,6 +83,8 @@ Snippet taken from https://docs.aws.amazon.com/cost-management/latest/userguide/
 | `DescribeBudgetActionsForBudget` | not listed | `budgets:DescribeBudgetActionsForBudget`, `aws-portal:ViewBilling` |
 | `DescribeBudgetNotificationsForAccount` | not listed | `budgets:ViewBudget`, `aws-portal:ViewBilling` |
 | `DescribeBudgetPerformanceHistory` | not listed | `budgets:ViewBudget`, `aws-portal:ViewBilling` |
+| `DescribeBudgetSpend` | not listed | `aws-portal:ViewBilling` |
+| `DescribeBudgetSpendForPrincipal` | not listed | `budgets:ViewBudget`, `aws-portal:ViewBilling` |
 | `DescribeBudgets` | not listed | `budgets:ViewBudget`, `aws-portal:ViewBilling` |
 | `DescribeNotificationsForBudget` | not listed | `budgets:ViewBudget`, `aws-portal:ViewBilling` |
 | `DescribeSubscribersForNotification` | not listed | `budgets:ViewBudget`, `aws-portal:ViewBilling` |
@@ -97,7 +99,7 @@ Snippet taken from https://docs.aws.amazon.com/cost-management/latest/userguide/
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_budgets.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_budgets.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/cost-management/latest/userguide/billing-permissions-ref.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/cost-management/latest/userguide/billing-permissions-ref.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 

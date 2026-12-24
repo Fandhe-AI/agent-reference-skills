@@ -1,6 +1,6 @@
 # Gmail Helpers
 
-Hand-crafted Gmail helper commands for sending, replying, forwarding, triaging, and monitoring email. All are prefixed with `+`.
+Hand-crafted Gmail helper commands for sending, reading, replying, forwarding, triaging, and monitoring email. All are prefixed with `+`.
 
 ## +send
 
@@ -25,7 +25,7 @@ gws gmail +send --to alice@example.com --subject "Hello" --body "Hi there"
 | `--bcc` | No | BCC email address(es), comma-separated |
 | `--html` | No | Treat `--body` as HTML content |
 | `--draft` | No | Save as draft instead of sending |
-| `--dry-run` | No | Show the request without executing it |
+| `--dry-run` | No | Show the request metadata without sending it (see Notes) |
 
 ---
 
@@ -52,7 +52,7 @@ gws gmail +reply --message-id MESSAGE_ID --body "Thanks!"
 | `--bcc` | No | BCC email address(es), comma-separated |
 | `--html` | No | Treat `--body` as HTML content |
 | `--draft` | No | Save as draft instead of sending |
-| `--dry-run` | No | Show the request without executing it |
+| `--dry-run` | No | Show the request metadata without sending it (see Notes) |
 
 ---
 
@@ -80,7 +80,7 @@ gws gmail +reply-all --message-id MESSAGE_ID --body "Noted, thanks!"
 | `--bcc` | No | BCC email address(es), comma-separated |
 | `--html` | No | Treat `--body` as HTML content |
 | `--draft` | No | Save as draft instead of sending |
-| `--dry-run` | No | Show the request without executing it |
+| `--dry-run` | No | Show the request metadata without sending it (see Notes) |
 
 ---
 
@@ -108,7 +108,33 @@ gws gmail +forward --message-id MESSAGE_ID --to bob@example.com
 | `--html` | No | Treat `--body` as HTML content |
 | `--no-original-attachments` | No | Do not include file attachments from the original message |
 | `--draft` | No | Save as draft instead of sending |
-| `--dry-run` | No | Show the request without executing it |
+| `--dry-run` | No | Show the request metadata without sending it (see Notes) |
+
+---
+
+## +read
+
+Read a message and extract its body or headers.
+
+### Usage
+
+Adapted (not in the official docs): the `jq` filter in the last command is `.body_text`, not the official `.body`.
+
+```bash
+gws gmail +read --id 18f1a2b3c4d
+gws gmail +read --id 18f1a2b3c4d --headers
+gws gmail +read --id 18f1a2b3c4d --format json | jq '.body_text'
+```
+
+### Options
+
+| Name | Required | Description |
+|------|----------|-------------|
+| `--id` | Yes | Gmail message ID to read |
+| `--headers` | No | Include headers (From, To, Cc, Subject, Date) in text output |
+| `--format` | No | Output format: `text`, `json` (default: `text`) |
+| `--html` | No | Return the HTML body in text output; prints the plain-text body if there is no HTML body |
+| `--dry-run` | No | Print placeholder content without calling the API (see Notes) |
 
 ---
 
@@ -148,7 +174,7 @@ gws gmail +watch --subscription projects/MY_PROJECT/subscriptions/MY_SUB
 
 | Name | Required | Description |
 |------|----------|-------------|
-| `--project` | No | GCP project ID for Pub/Sub resources |
+| `--project` | Yes (without `--subscription`) | GCP project ID for Pub/Sub resources; or set the `GOOGLE_WORKSPACE_PROJECT_ID` env var |
 | `--subscription` | No | Existing Pub/Sub subscription name (skips setup) |
 | `--topic` | No | Existing Pub/Sub topic with Gmail push permission already granted |
 | `--label-ids` | No | Comma-separated Gmail label IDs to filter (e.g., `INBOX,UNREAD`) |
@@ -161,6 +187,13 @@ gws gmail +watch --subscription projects/MY_PROJECT/subscriptions/MY_SUB
 
 ## Notes
 
+- For a message with no `text/plain` part, `+read` prints the Gmail `snippet` (a short excerpt), not the full text. To get the whole message, use `--html`, or `.body_html` with `--format json`. The official help says "Converts HTML-only messages to plain text automatically", but `parse_original_message` falls back to the snippet: https://github.com/googleworkspace/cli/blob/v0.22.5/crates/google-workspace-cli/src/helpers/gmail/mod.rs
+- `--headers` and `--html` have no effect with `--format json`, which always prints the whole message object. `--headers` also prints Cc, which the official help doesn't list: https://github.com/googleworkspace/cli/blob/v0.22.5/crates/google-workspace-cli/src/helpers/gmail/read.rs
+- `--dry-run` on `+send`, `+reply`, `+reply-all`, and `+forward` prints the URL and method, plus a placeholder thread ID for replies and forwards. It doesn't print the recipients, subject, message body, or attachments, so it can't be used to check them. The reply and forward helpers also use a placeholder for the original message instead of fetching it: https://github.com/googleworkspace/cli/blob/v0.22.5/crates/google-workspace-cli/src/helpers/gmail/mod.rs, https://github.com/googleworkspace/cli/blob/v0.22.5/crates/google-workspace-cli/src/helpers/gmail/reply.rs, https://github.com/googleworkspace/cli/blob/v0.22.5/crates/google-workspace-cli/src/helpers/gmail/forward.rs, https://github.com/googleworkspace/cli/blob/v0.22.5/crates/google-workspace-cli/src/executor.rs
+- `+read --dry-run` doesn't show a request. It skips authentication and the API call, and prints placeholder content (the body is `Original message body`), not the real message: https://github.com/googleworkspace/cli/blob/v0.22.5/crates/google-workspace-cli/src/helpers/gmail/read.rs
+- `+triage` and `+watch` ignore `--dry-run` in v0.22.5: they authenticate and call the APIs.
+- `+read --format json` serializes `OriginalMessage`, which has `body_text` / `body_html` and no `body` field, so the official `jq '.body'` returns `null` (https://github.com/googleworkspace/cli/blob/v0.22.5/crates/google-workspace-cli/src/helpers/gmail/mod.rs).
+- Source (`+read`): https://github.com/googleworkspace/cli/blob/v0.22.5/skills/gws-gmail-read/SKILL.md
 - Threading in `+reply` and `+reply-all` is handled automatically — no need to supply thread IDs.
 - `+triage` fetches from multiple endpoints concurrently, making it a multi-API composition helper.
 - `+watch` is a long-running process by default; use `--once` for single-pull mode.

@@ -75,7 +75,8 @@ Vercel looks for these files in project root or `src/`:
 - The `request.query` / `cookies` / `body` and `response` helpers can be opted out of via advanced Node.js configuration
 - To pin a package manager version, see corepack in the build configuration docs
 - Source: https://vercel.com/docs/functions/runtimes/node-js (fetched 2026-11-14)
-- Node.js versions (docs "Supported Node.js versions"): `24.x` (default; a new project uses the latest LTS) and `22.x`; only major versions are selectable and Vercel rolls out minor and patch updates. Select the version in Project Settings > Build and Deployment > Node.js Version
+- Node.js versions (docs "Supported Node.js versions"): `26.x` (default; a new project uses the latest LTS), `24.x`, and `22.x`; only major versions are selectable and Vercel rolls out minor and patch updates. `engines.node` in `package.json` overrides the Project Settings value. Select the version in Project Settings > Build and Deployment > Node.js Version
+- Source: https://vercel.com/docs/functions/runtimes/node-js/node-js-versions (fetched 2026-12-24)
 - Deprecated Node.js versions: team owners and members can upgrade all projects on Node.js 20 or earlier to Node.js 24 with one click in the dashboard (changelog 2026-08-13). This updates the project-settings version only; a version defined in `package.json` must be updated manually, and existing deployments are not affected. The changelog "Node.js 20 is being deprecated on October 1, 2026" is linked from the versions page
 - All Node.js APIs are supported, including file system, crypto, streams
 - `request.body` uses a JavaScript getter and is only computed on access

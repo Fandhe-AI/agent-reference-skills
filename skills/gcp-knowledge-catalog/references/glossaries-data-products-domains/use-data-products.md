@@ -25,6 +25,10 @@ curl -X POST -G \
 
 `ADDITIONAL_KEYWORDS` is optional extra criteria (for example `displayName:'My Data Product'` or `description:'sales'`); `PROJECT_ID` is the project in which the data product is created.
 
+### View data products shared with you
+
+The console's **Shared with me** page (under **Discover**, or the **Shared with me** tab of the **Data products** page) lists data products across your organization that other users created and shared with you through an access group. The list includes shared data products from the same organization and VPC Service Controls perimeter as the project selected in the console, and doesn't include data products that you created. Filter by project, region and type.
+
 ### Request access (REST)
 
 Consumers with the `dataplex.dataProducts.get` permission create a `ChangeRequest` with the custom method `:requestAccess`:
@@ -112,8 +116,12 @@ gcloud config set auth/impersonate_service_account CONSUMER_SERVICE_ACCOUNT,PROD
 - The dataplex v1 Discovery document (revision 20261106) lists `list`, `get`, `patch`, `approve`, `reject`, `delete` and IAM methods for `changeRequests` but no `listMine`; the page (retrieved 2026-11-19) documents `:listMine`.
 - Service-account access: to query BigQuery objects that require job creation, grant `roles/bigquery.jobUser` to both producer and consumer service accounts in the project where the query runs.
 - Access requests for a service account are only possible when the data product supports service accounts. After approval the requester can open assets from the **Assets** tab; BigQuery tables and views offer **Open in BigQuery**.
+- The **Shared with me** page was added by the release note of November 27, 2026.
 - Remote MCP server access is Preview ("Pre-GA Offerings Terms"); see the Knowledge Catalog remote MCP server page.
 - The source also shows Console steps and deletion of an access request in the console.
+- Checked on 2026-12-24: the Shared with me section only (from the next `Source:` URL).
+- Source: https://docs.cloud.google.com/knowledge-catalog/docs/use-data-products (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/feeds/dataplex-release-notes.xml (November 27, 2026 entry; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - The underlying BigQuery tables are covered by the gcp-bigquery skill.
 
 ## Related

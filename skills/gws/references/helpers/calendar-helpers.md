@@ -62,6 +62,7 @@ gws calendar +agenda --today --timezone America/New_York
 ## Notes
 
 - `+agenda` is a time-aware helper: date boundaries are computed in the account's configured timezone, not UTC.
+- `+agenda` ignores `--dry-run` in v0.22.5: it authenticates and reads the calendars (https://github.com/googleworkspace/cli/blob/v0.22.5/crates/google-workspace-cli/src/helpers/calendar.rs).
 - Up to five calendars are queried concurrently with rate-limiting retry logic.
 - Override account timezone with `--timezone` or its alias `--tz`.
 

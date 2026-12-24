@@ -86,16 +86,17 @@ skills/aws-containers/
 - `iam-actions/appmesh.md` のポリシー例: App Mesh User Guide `security_iam_id-based-policy-examples`、取得 2026-12-01（コードは MIT-0）
 - `iam-actions/ecs.md` のポリシー例: IAM User Guide `reference_policies_condition_examples-single-valued-context-keys`、取得 2026-12-01（コードは MIT-0）
 - `iam-actions/ecs-mcp.md` のポリシー例: Amazon ECS Developer Guide `ecs-mcp-getting-started`、取得 2026-12-01（コードは MIT-0）
+- `iam-actions/apprunner.md`・`ecr.md`・`ecr-public.md` のポリシー例: AWS App Runner Developer Guide `security_iam_id-based-policy-examples`、Amazon ECR User Guide `repository-policies`、Amazon ECR Public User Guide `public-registry-settings-iam`、取得 2026-12-24（コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `service-2.json` から導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7 または 2.44.7（ページごと）の `appmesh`・`apprunner`・`ecr`・`ecr-public`・`ecs` ページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/` と各 `operations-N.md` の `IAM actions` 行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコードは MIT-0（`iam-actions/appmesh.md`・`ecs.md`・`ecs-mcp.md` のポリシー例が該当）
+- AWS ドキュメントのコードは MIT-0（`iam-actions/` の `appmesh-preview.md` 以外の 6 ページのポリシー例が該当。`appmesh-preview.md` は公式の例が見つからず、`## Notes` に理由を記載）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: Markdown 表への変換（Smithy モデルの変換を含む）、トピック単位のページへの再構成、`Snippet taken from` による転記、抜粋。
+改変内容: Markdown 表への変換（Smithy モデルの変換を含む）、トピック単位のページへの再構成、`Snippet taken from` による転記、抜粋。`references/iam-actions/` のポリシー例は、プレースホルダーを囲む `{{` `}}` を除去（対象のページには Adapted 行を記載）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。

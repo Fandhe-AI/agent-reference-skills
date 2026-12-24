@@ -41,7 +41,7 @@ export function doSomeWork() {
 | `SuppressedError` | Error subtype with `error` (most recent) and `suppressed` properties when disposal throws after another error |
 | Decorator metadata | Decorator context gets `metadata`; read from class via `Symbol.metadata` |
 | Labeled tuple elements | Labeled and unlabeled elements can mix; labels preserved when spreading |
-| Unions of arrays | `string[] | number[]` methods (`filter`, `find`, `some`, `every`, `reduce`) callable via `(string | number)[]` |
+| Unions of arrays | `string[] \| number[]` methods (`filter`, `find`, `some`, `every`, `reduce`) callable via `(string \| number)[]` |
 | Type-only import extensions | `import type { T } from "./x.ts"` allowed regardless of `allowImportingTsExtensions` |
 
 ## Notes

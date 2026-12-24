@@ -65,6 +65,11 @@ Message types referenced by the methods listed under `references/rest/observabil
 - The response message for Operations.ListOperations.
 - Version: v1
 
+### `ListReportsResponse`
+
+- Response for listing Reports.
+- Version: v1
+
 ### `ListTraceScopesResponse`
 
 - Response for listing TraceScopes.
@@ -90,6 +95,16 @@ Message types referenced by the methods listed under `references/rest/observabil
 - Represents the metadata of the long-running operation.
 - Version: v1
 
+### `RenderingOptions`
+
+- Rendering options for the report.
+- Version: v1
+
+### `Report`
+
+- A Cloud Observability report configuration.
+- Version: v1
+
 ### `ReprovisionBucketRequest`
 
 - Request for reprovisioning a bucket, replaces configuration with that of the configured Observability settings.
@@ -100,6 +115,12 @@ Message types referenced by the methods listed under `references/rest/observabil
 
 - Message describing Scope object
 - Version: v1
+
+### `SendReportRequest`
+
+- Request for sending a Report via email.
+- Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `Settings`
 
@@ -234,6 +255,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `operations` | `array<Operation>` | A list of operations that matches the specified filter in the request. |
 | `unreachable` | `array<string>` | Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. |
 
+### `ListReportsResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `reports` | `array<Report>` | The list of reports. |
+
 ### `ListTraceScopesResponse` fields
 
 | Field | Type | Description |
@@ -279,6 +307,33 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `statusMessage` | string | Output only. Human-readable status of the operation, if any. |
 | `target` | string | Output only. Server-defined resource path for the target of the operation. |
 | `verb` | string | Output only. Name of the verb executed by the operation. |
+
+### `RenderingOptions` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `collapsibleGroupsExpanded` | boolean | Optional. Whether widgets within a collapsible group are expanded by default. |
+| `legendsIncluded` | boolean | Optional. Whether legends are included on widgets. |
+
+### `Report` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `createTime` | string (google-datetime) | Output only. When the report was created. |
+| `creatorUsername` | string | Output only. The username of the user who created the report. This may be an email or a formatted subject and identity pool identifier. The following are examples: alice.smith@example.com alice.smith@example.com (global/workforcePools/example-com-us-employees) my-workload (projects/1234/locations/global/workloadIdentityPools/example-workload-pool) This value may be empty if the creating user was deleted, or if the username is otherwise unavailable. |
+| `dashboard` | string | Required. The dashboard to render in the report. Note that dashboards are snapshotted on report creation, so changes to the dashboard after report creation will not be reflected in the report. For example: //monitoring.googleapis.com/projects/my-project/dashboards/my-dashboard |
+| `description` | string | Optional. A description of the report. Useful for documenting how the report is intended to be used. |
+| `displayName` | string | Optional. The human readable name of the report. The maximum length is 63 characters. |
+| `etag` | string | Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. |
+| `latestRunTime` | string (google-datetime) | Output only. When the report was last successfully run. |
+| `name` | string | Identifier. The resource name of the report. Format: projects/{project}/locations/{location}/reports/{report} |
+| `recipientEmails` | `array<string>` | Optional. The list of email addresses to receive the report. |
+| `renderingOptions` | RenderingOptions | Optional. Rendering options for the report. |
+| `reportType` | string enum | Optional. The type of the report. Values: `REPORT_TYPE_UNSPECIFIED`, `PNG`, `PDF`, `HTML`. |
+| `schedulingJob` | string | Optional. The associated cloud scheduling job, if this is a scheduled report. For example: cloudscheduler.googleapis.com/projects/my-project/locations/global/jobs/my-job |
+| `timeWindow` | string (google-duration) | Optional. The time window of the report data, ending at the time the report is generated. If not specified, defaults to the last 7 days. |
+| `updateTime` | string (google-datetime) | Output only. When the report was last updated. |
+| `updaterUsername` | string | Output only. The username of the user who updated the report. This may be an email or a formatted subject and identity pool identifier. The following are examples: alice.smith@example.com alice.smith@example.com (global/workforcePools/example-com-us-employees) my-workload (projects/1234/locations/global/workloadIdentityPools/example-workload-pool) This value may be empty if the updating user was deleted, or if the username is otherwise unavailable. |
 
 ### `Scope` fields
 
@@ -328,7 +383,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `observability` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/observability.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261029) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/observability.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `observability` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/observability.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261112) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/observability.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Added to the Discovery description: the `nextPageToken` rows of `ListBucketsResponse`, `ListDatasetsResponse`, `ListLinksResponse`, `ListReportsResponse`, `ListTraceScopesResponse` and `ListViewsResponse` end with "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; the Discovery descriptions do not say this. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - Source: https://observability.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 

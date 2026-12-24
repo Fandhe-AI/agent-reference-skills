@@ -6,7 +6,7 @@
 | Access Analyzer (`accessanalyzer`) | Identity and Access Management Access Analyzer helps you to set, verify, and refine your IAM policies by providing a suite of capabilities. | [accessanalyzer.md](accessanalyzer.md) |
 | Account Access Runtime (`account-access-runtime`) | Use the Account Access Runtime API to list the roles that you can access and retrieve temporary Amazon Web Services credentials for those roles. | [account-access-runtime.md](account-access-runtime.md) |
 | Account Access (`account-access`) | Account access manager enables you to manage applications and entitlements that grant IAM Identity Center principals access to IAM roles across accounts. | [account-access.md](account-access.md) |
-| AWS Account (`account`) | Operations for Amazon Web Services Account Management | [account.md](account.md) |
+| AWS Account (`account`) | Amazon Web Services Account Management provides operations to view and modify the settings of an Amazon Web Services account. | [account.md](account.md) |
 | AWS Certificate Manager Private Certificate Authority (`acm-pca`) | This is the Amazon Web Services Private Certificate Authority API Reference. | [acm-pca.md](acm-pca.md) |
 | AWS Certificate Manager (`acm`) | You can use Certificate Manager (ACM) to manage SSL/TLS certificates for your Amazon Web Services-based websites and applications. | [acm.md](acm.md) |
 | Agent Discovery (`agent-discovery`) | Agent Discovery lets you search public records for AI agents, tools, skills, and other resources that their publishers have made discoverable. | [agent-discovery.md](agent-discovery.md) |
@@ -16,6 +16,7 @@
 | Amazon Prometheus Service (`amp`) | Amazon Managed Service for Prometheus is a serverless, Prometheus-compatible monitoring service for container metrics that makes it easier to securely monitor container environments at scale. | [amp.md](amp.md) |
 | AWS Amplify (`amplify`) | Amplify enables developers to develop and deploy cloud-powered mobile and web apps. | [amplify.md](amplify.md) |
 | AmplifyBackend (`amplifybackend`) | AWS Amplify Admin API | [amplifybackend.md](amplifybackend.md) |
+| AWS Amplify Gen 3 (`amplifygen3`) | Provides API operations to create and manage Amplify Gen 3 apps, environments, deployments, custom domains, integrations, and related resources. | [amplifygen3.md](amplifygen3.md) |
 | AWS Amplify UI Builder (`amplifyuibuilder`) | The Amplify UI Builder API provides a programmatic interface for creating and configuring user interface (UI) component libraries and themes for use in your Amplify applications. | [amplifyuibuilder.md](amplifyuibuilder.md) |
 | Amazon API Gateway (`api-gateway`) | Amazon API Gateway helps developers deliver robust, secure, and scalable mobile and web application back ends. | [api-gateway.md](api-gateway.md) |
 | AmazonApiGatewayManagementApi (`apigatewaymanagementapi`) | The Amazon API Gateway Management API allows you to directly manage runtime aspects of your deployed APIs. | [apigatewaymanagementapi.md](apigatewaymanagementapi.md) |
@@ -40,6 +41,7 @@
 | ARC - Region switch (`arc-region-switch`) | Amazon Application Recovery Controller (ARC) Region switch helps you to quickly and reliably shift traffic away from an impaired Amazon Web Services Region to a healthy Region. | [arc-region-switch.md](arc-region-switch.md) |
 | AWS ARC - Zonal Shift (`arc-zonal-shift`) | Welcome to the API Reference Guide for zonal shift and zonal autoshift in Amazon Application Recovery Controller (ARC). | [arc-zonal-shift.md](arc-zonal-shift.md) |
 | AWS Artifact (`artifact`) | This reference provides descriptions of the low-level AWS Artifact Service API. | [artifact.md](artifact.md) |
+| AWS Assurance (`assurance`) | AWS Assurance is a compliance service that helps you achieve and maintain compliance with security and governance frameworks by discovering in-scope resources, running assessments against framework controls, capturing evidence, and tracking remediation tasks. | [assurance.md](assurance.md) |
 | Amazon Athena (`athena`) | Amazon Athena is an interactive query service that lets you use standard SQL to analyze data directly in Amazon S3. | [athena.md](athena.md) |
 | AWS Audit Manager (`auditmanager`) | Welcome to the Audit Manager API reference. | [auditmanager.md](auditmanager.md) |
 | AWS Auto Scaling Plans (`auto-scaling-plans`) | Use AWS Auto Scaling to create scaling plans for your applications to automatically scale your scalable AWS resources. | [auto-scaling-plans.md](auto-scaling-plans.md) |
@@ -92,6 +94,8 @@
 | Amazon CloudWatch Logs (`cloudwatch-logs`) | You can use Amazon CloudWatch Logs to monitor, store, and access your log files from EC2 instances, CloudTrail, and other sources. | [cloudwatch-logs.md](cloudwatch-logs.md) |
 | Amazon CloudWatch (`cloudwatch`) | Amazon CloudWatch enables you to publish, monitor, and manage various metrics, as well as configure alarm actions based on data from metrics. | [cloudwatch.md](cloudwatch.md) |
 | CloudWatch Omni (`cloudwatchomni`) | CloudWatch Omni is a unified observability experience built on Amazon CloudWatch. | [cloudwatchomni.md](cloudwatchomni.md) |
+| AWS IAM CODA Access (`coda-access`) | Amazon Web Services IAM CODA Access provides access to the IAM role that a capability grant has in its linked account. | [coda-access.md](coda-access.md) |
+| AWS IAM CODA (`coda`) | Amazon Web Services IAM CODA lets a service provider obtain scoped access to a customer's Amazon Web Services accounts with the customer's approval. | [coda.md](coda.md) |
 | CodeArtifact (`codeartifact`) | CodeArtifact is a fully managed artifact repository compatible with language-native package managers and build tools such as npm, Apache Maven, pip, and dotnet. | [codeartifact.md](codeartifact.md) |
 | AWS CodeBuild (`codebuild`) | CodeBuild is a fully managed build service in the cloud. | [codebuild.md](codebuild.md) |
 | Amazon CodeCatalyst (`codecatalyst`) | Welcome to the Amazon CodeCatalyst API reference. | [codecatalyst.md](codecatalyst.md) |
@@ -120,6 +124,7 @@
 | Connect Health (`connecthealth`) | Amazon Connect Health is an AI-powered healthcare service built on Amazon Connect. | [connecthealth.md](connecthealth.md) |
 | Amazon Connect Participant Service (`connectparticipant`) | Use the Connect Customer Participant Service to manage participants (for example, agents, customers, and managers listening in), and to send messages and events within a chat contact. | [connectparticipant.md](connectparticipant.md) |
 | Amazon Connect Scheduling (`connectscheduling`) | Use the Amazon Connect Scheduling API to work programmatically with Connect Customer forecasting, capacity planning, and scheduling, and to integrate these capabilities with your own systems. | [connectscheduling.md](connectscheduling.md) |
+| AWS Context (`context`) | AWS Context is a service that connects to your data where it already lives and builds an agent context that maps your business: what your terms mean, how your numbers are calculated, and which rules apply. | [context.md](context.md) |
 | AWS Continuum (`continuum`) | AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities across the source repositories and AWS resources in your environments. | [continuum.md](continuum.md) |
 | AWS Control Catalog (`controlcatalog`) | Welcome to the Control Catalog API reference. | [controlcatalog.md](controlcatalog.md) |
 | AWS Control Tower (`controltower`) | Amazon Web Services Control Tower offers application programming interface (API) operations that support programmatic interaction with these types of resources: | [controltower.md](controltower.md) |
@@ -139,7 +144,7 @@
 | AWSDeadlineCloud (`deadline`) | The Amazon Web Services Deadline Cloud API provides infrastructure and centralized management for your projects. | [deadline.md](deadline.md) |
 | Amazon Detective (`detective`) | Detective uses machine learning and purpose-built visualizations to help you to analyze and investigate security issues across your Amazon Web Services (Amazon Web Services) workloads. | [detective.md](detective.md) |
 | AWS Device Farm (`device-farm`) | Welcome to the AWS Device Farm API documentation, which contains APIs for: | [device-farm.md](device-farm.md) |
-| AWS DevOps Agent Service (`devops-agent`) | AWS DevOps Agent is your always-available operations teammate. | [devops-agent.md](devops-agent.md) |
+| AWS DevOps Agent Service (`devops-agent`) | AWS Ops Agent is your always-available operations teammate. | [devops-agent.md](devops-agent.md) |
 | Amazon DevOps Guru (`devops-guru`) | Amazon DevOps Guru is a fully managed service that helps you identify anomalous behavior in business critical operational applications. | [devops-guru.md](devops-guru.md) |
 | AWS Direct Connect (`direct-connect`) | Direct Connect links your internal network to an Direct Connect location over a standard Ethernet fiber-optic cable. | [direct-connect.md](direct-connect.md) |
 | AWS Directory Service Data (`directory-service-data`) | Amazon Web Services Directory Service Data is an extension of Directory Service. | [directory-service-data.md](directory-service-data.md) |
@@ -198,14 +203,14 @@
 | Amazon GuardDuty (`guardduty`) | Amazon GuardDuty is a continuous security monitoring service that analyzes and processes the following foundational data sources - VPC flow logs, Amazon Web Services CloudTrail management event logs, CloudTrail S3 data event logs, EKS audit logs, DNS logs, Amazon EBS volume data, runtime activity belonging to container workloads, such as Amazon EKS, Amazon ECS (including Amazon Web Services Fargate), and Amazon EC2 instances. | [guardduty.md](guardduty.md) |
 | AWS Health APIs and Notifications (`health`) | The Health API provides access to the Health information that appears in the [Health Dashboard](https://health.aws.amazon.com/health/home). | [health.md](health.md) |
 | Amazon HealthLake (`healthlake`) | This is the HealthLake API Reference. | [healthlake.md](healthlake.md) |
-| IAM Toolbox (Preview) (`iam-toolbox`) | Contains APIs to work with AWS Identity and Access Management (IAM). | [iam-toolbox.md](iam-toolbox.md) |
+| IAM Toolbox (`iam-toolbox`) | Contains APIs to work with AWS Identity and Access Management (IAM). | [iam-toolbox.md](iam-toolbox.md) |
 | AWS Identity and Access Management (`iam`) | Identity and Access Management (IAM) is a web service for securely controlling access to Amazon Web Services services. | [iam.md](iam.md) |
 | AWS SSO Identity Store (`identitystore`) | The Identity Store service used by IAM Identity Center provides a single place to retrieve all of your identities (users and groups). | [identitystore.md](identitystore.md) |
 | EC2 Image Builder (`imagebuilder`) | EC2 Image Builder automates the creation, management, and deployment of customized, secure, and up-to-date server images. | [imagebuilder.md](imagebuilder.md) |
 | Inspector Scan (`inspector-scan`) | Amazon Inspector Scan is a vulnerability discovery service that scans a provided Software Bill of Materials (SBOM) for security vulnerabilities. | [inspector-scan.md](inspector-scan.md) |
 | Amazon Inspector (`inspector`) | Amazon Inspector enables you to analyze the behavior of your AWS resources and to identify potential security issues. | [inspector.md](inspector.md) |
 | Inspector2 (`inspector2`) | Amazon Inspector is a vulnerability discovery service that automates continuous scanning for security vulnerabilities within your Amazon EC2, Amazon ECR, and Amazon Web Services Lambda environments. | [inspector2.md](inspector2.md) |
-| Interconnect (`interconnect`) | Provides managed connections between your AWS network resources and select partner network resources. | [interconnect.md](interconnect.md) |
+| Interconnect (`interconnect`) | Provides managed connections between your Amazon Web Services network resources and select partner network resources. | [interconnect.md](interconnect.md) |
 | Amazon CloudWatch Internet Monitor (`internetmonitor`) | Amazon CloudWatch Internet Monitor provides visibility into how internet issues impact the performance and availability between your applications hosted on Amazon Web Services and your end users. | [internetmonitor.md](internetmonitor.md) |
 | AWS Invoicing (`invoicing`) | You can use Amazon Web Services Invoice Configuration APIs to programmatically create, update, delete, get, and list invoice units. | [invoicing.md](invoicing.md) |
 | AWS IoT Data Plane (`iot-data-plane`) | IoT data enables secure, bi-directional communication between Internet-connected things (such as sensors, actuators, embedded devices, or smart appliances) and the Amazon Web Services cloud. | [iot-data-plane.md](iot-data-plane.md) |
@@ -311,6 +316,7 @@
 | Amazon OpenSearch Ingestion (`osis`) | Use the Amazon OpenSearch Ingestion API to create and manage ingestion pipelines. | [osis.md](osis.md) |
 | AWS Outposts (`outposts`) | Amazon Web Services Outposts is a fully managed service that extends Amazon Web Services infrastructure, APIs, and tools to customer premises. | [outposts.md](outposts.md) |
 | Partner Central Account API (`partnercentral-account`) | AWS Partner Central Account service provides APIs for managing partner accounts, connections, and profiles within the AWS Partner Network. | [partnercentral-account.md](partnercentral-account.md) |
+| Partner Central Analytics API (`partnercentral-analytics`) | Partner Central Analytics Service | [partnercentral-analytics.md](partnercentral-analytics.md) |
 | Partner Central Benefits API (`partnercentral-benefits`) | AWS Partner Central Benefits Service provides APIs for managing partner benefits, applications, and allocations within the AWS Partner Network ecosystem. | [partnercentral-benefits.md](partnercentral-benefits.md) |
 | Partner Central Channel API (`partnercentral-channel`) | AWS Partner Central Channel service for managing partner relationships, handshakes, and program management accounts. | [partnercentral-channel.md](partnercentral-channel.md) |
 | Partner Central Marketing API (`partnercentral-marketing`) | AWS Partner Central Marketing API for campaign and asset management. | [partnercentral-marketing.md](partnercentral-marketing.md) |
@@ -417,6 +423,7 @@
 | AWS Single Sign-On Admin (`sso-admin`) | IAM Identity Center is the Amazon Web Services solution for connecting your workforce users to Amazon Web Services managed applications and other Amazon Web Services resources. | [sso-admin.md](sso-admin.md) |
 | AWS SSO OIDC (`sso-oidc`) | IAM Identity Center OpenID Connect (OIDC) is a web service that enables a client (such as CLI or a native application) to register with IAM Identity Center. | [sso-oidc.md](sso-oidc.md) |
 | AWS Single Sign-On (`sso`) | AWS IAM Identity Center (successor to AWS Single Sign-On) Portal is a web service that makes it easy for you to assign user access to IAM Identity Center resources such as the AWS access portal. | [sso.md](sso.md) |
+| Startups (`startups`) | AWS Startups | [startups.md](startups.md) |
 | AWS Storage Gateway (`storage-gateway`) | Storage Gateway is the service that connects an on-premises software appliance with cloud-based storage to provide seamless and secure integration between an organization's on-premises IT environment and the Amazon Web Services storage infrastructure. | [storage-gateway.md](storage-gateway.md) |
 | AWS Security Token Service (`sts`) | Amazon Web Services provides Security Token Service (STS) as a web service that enables you to request temporary, limited-privilege credentials for users. | [sts.md](sts.md) |
 | AWS Supply Chain (`supplychain`) | AWS Supply Chain is a cloud-based application that works with your enterprise resource planning (ERP) and supply chain management systems. | [supplychain.md](supplychain.md) |

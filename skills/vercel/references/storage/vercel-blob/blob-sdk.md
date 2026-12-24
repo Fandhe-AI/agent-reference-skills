@@ -344,6 +344,8 @@ try {
 ## Notes
 
 - `@vercel/blob` 2.9.0 adds TTL: `ttlDays` on write options, `expiresAt` on results, and `setTtl()` (confirmed in the 2.9.0 type definitions; 2.8.2 has none). `expiresAt` appears on the `head()`, `copy()` and `rename()` results and, per the 2.9.0 `PutBlobResult` type, on write results; the docs page says only `head()` returns it
+- `@vercel/blob` 3.0.0 requires Node.js 22 or later (major; it now uses `@vercel/oidc` 6.0.4 so local project token refresh works with DPoP logins in the Vercel CLI). Source: https://github.com/vercel/storage/releases/tag/%40vercel%2Fblob%403.0.0 (retrieved 2026-12-24)
+- `@vercel/blob` 3.0.1 removes the `undici`, `async-retry`, `throttleit`, `is-buffer`, and `is-node-process` runtime dependencies in favor of native Web / Node 22 APIs. Source: https://github.com/vercel/storage/releases/tag/%40vercel%2Fblob%403.0.1 (retrieved 2026-12-24)
 - Source: https://vercel.com/docs/vercel-blob/using-blob-sdk (fetched 2026-11-14)
 - `handleUpload` always requires a read-write token (`BLOB_READ_WRITE_TOKEN`); OIDC is not accepted (use `handleUploadPresigned` for OIDC)
 - Conditional options: `ifMatch` (put, putImage, copy, del single URL) and `ifNoneMatch` (get) as documented in the current Blob docs

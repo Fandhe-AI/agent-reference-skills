@@ -44,7 +44,7 @@ m2vm status
 m2vm register
 ```
 
-`m2vm register` prompts for the vCenter host IP, vSphere thumbprint, vCenter username and password, a Google Cloud access token, the host project, region, source name (new or existing to overwrite), service account and an optional CMEK. The token prompt reads:
+`m2vm register` prompts for the vCenter host IP, vSphere thumbprint, vCenter username and password, a Google Cloud access token, the host project, region, source name (new or existing to overwrite), service account and an optional CMEK. The service account must belong to the host project, and the user account registering the connector must have `iam.serviceAccounts.actAs` on it (included in `roles/iam.serviceAccountUser`); you can select an existing account or let the Migrate Connector create one. The token prompt reads:
 
 ```text
 Please provide your Google Cloud User Account access token to register Migrate Connector (Note: The token is valid for 60 minutes) Enter access token:
@@ -153,7 +153,8 @@ sudo netplan apply
 - Delete a Migrate Connector: delete all source VM migrations of the source, delete the connector under **Data center connectors** in **Source Details**, **Delete Source**, then stop and delete the connector VM in vSphere. Try this in a disposable project first.
 - The `m2vm` and `ovftool.exe` commands are not in gcloud help; they are copied as the twin writes them. The access token is a credential: do not share or log it.
 - The source also shows the vSphere UI deployment steps, PuTTY key generation and connection steps and the Console steps.
-- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/migrate-connector (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- The requirements on the connector service account (it belongs to the host project, and the registering user has `iam.serviceAccounts.actAs` on it) are taken from the HTML version of the source page; the `.md.txt` twin retrieved 2026-12-24 does not contain them.
+- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/migrate-connector (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

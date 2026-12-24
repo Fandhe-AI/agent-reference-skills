@@ -29,6 +29,8 @@ SYNOPSIS
         [--replica-zones=ZONE,ZONE] [--no-require-csek-key-create]
         [--resource-manager-tags=[KEY=VALUE,...]]
         [--resource-policies=[RESOURCE_POLICY,...]] [--size=SIZE]
+        [--source-machine-image=SOURCE_MACHINE_IMAGE]
+        [--source-machine-image-disk-device-name=SOURCE_MACHINE_IMAGE_DISK_DEVICE_NAME]
         [--storage-pool=STORAGE_POOL] [--type=TYPE]
         [--image-family-scope=IMAGE_FAMILY_SCOPE
           --image-project=IMAGE_PROJECT --image=IMAGE
@@ -176,6 +178,23 @@ FLAGS
         pd-balanced disks, 100GB for pd-ssd disks, and 1000GB for pd-extreme
         will be used. For details about disk size limits, refer to:
         https://cloud.google.com/compute/docs/disks
+
+     --source-machine-image=SOURCE_MACHINE_IMAGE
+        Specifies the name, or the full or partial URI, of the source machine
+        image that contains the disk to restore, for example, my-machine-image
+        or projects/PROJECT_ID/global/machineImages/my-machine-image. You must
+        use the --source-machine-image-disk-device-name flag to specify the
+        device name of the disk within the machine image that you want to
+        restore.
+
+     --source-machine-image-disk-device-name=SOURCE_MACHINE_IMAGE_DISK_DEVICE_NAME
+        Specifies the device name of the disk within the source machine image
+        that you want to restore, for example, disk-1. To list the device name
+        and other properties of each disk within a machine image, run gcloud
+        compute machine-images describe MACHINE_IMAGE
+        --format="json(savedDisks,instanceProperties.disks)". You must use the
+        --source-machine-image flag to specify the name or URI of the source
+        machine image that contains the disk.
 
      --storage-pool=STORAGE_POOL
         Specifies the URI of the storage pool in which the disk is created.
@@ -508,6 +527,8 @@ SYNOPSIS
 | `gcloud compute disks create` | `--resource-manager-tags=[KEY=VALUE,...]` | FLAGS | A comma-separated list of Resource Manager tags to apply to the disk. |
 | `gcloud compute disks create` | `--resource-policies=[RESOURCE_POLICY,...]` | FLAGS | A list of resource policy names to be added to the disk. |
 | `gcloud compute disks create` | `--size=SIZE` | FLAGS | Size of the disks. |
+| `gcloud compute disks create` | `--source-machine-image=SOURCE_MACHINE_IMAGE` | FLAGS | Specifies the name, or the full or partial URI, of the source machine image that contains the disk to restore, for example, my-machine-image or projects/PROJECT_ID/global/machineImages/my-machine-image. |
+| `gcloud compute disks create` | `--source-machine-image-disk-device-name=SOURCE_MACHINE_IMAGE_DISK_DEVICE_NAME` | FLAGS | Specifies the device name of the disk within the source machine image that you want to restore, for example, disk-1. |
 | `gcloud compute disks create` | `--storage-pool=STORAGE_POOL` | FLAGS | Specifies the URI of the storage pool in which the disk is created. |
 | `gcloud compute disks create` | `--type=TYPE` | FLAGS | Specifies the type of disk to create. |
 | `gcloud compute disks create` | `--image-family-scope=IMAGE_FAMILY_SCOPE` | FLAGS | Sets the scope for the --image-family flag. |
@@ -531,10 +552,11 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute disks create --csek-key-file`: "The --csek-key-file flag is deprecated."; `gcloud compute disks create --require-csek-key-create`: "The --require-csek-key-create flag is deprecated. Enabled by default, use --no-require-csek-key-create to disable.".
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Corrected from the official docs: resource paths in the flag descriptions name the project `my-project`; this page writes `PROJECT_ID` there (Adapted). Replace it with your project ID.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute disks create --csek-key-file`: "The --csek-key-file flag is deprecated."; `gcloud compute disks create --require-csek-key-create`: "The --require-csek-key-create flag is deprecated. Enabled by default, use --no-require-csek-key-create to disable.".
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/disks/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

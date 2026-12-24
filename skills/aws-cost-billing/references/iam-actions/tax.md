@@ -8,6 +8,29 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `tax:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `tax` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-example-policies.html (lines 984-1001 of its Markdown twin https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-example-policies.md, retrieved 2026-12-01, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Action": [
+                "aws-portal:*",
+                "tax:GetExemptions",
+                "tax:UpdateExemptions",
+                "support:CreateCase",
+                "support:AddAttachmentsToSet"
+            ],
+            "Resource": [
+                "*"
+            ],
+            "Effect": "Allow"
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -61,8 +84,9 @@ Use `tax:<Action>` in the `Action` element of an IAM policy. The tables below li
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_taxsettings.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (2 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `tax:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_taxsettings.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-example-policies.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-example-policies.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
+- Caution about the policy example above (https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-example-policies.html): it allows `aws-portal:*` on `*`. The page states that the IAM actions of the `aws-portal` namespace reached the end of standard support in July 2023, and points to fine-grained actions as the replacement. For tax exemptions, keep the `tax:` actions and check which other actions you need.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

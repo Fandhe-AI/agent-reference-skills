@@ -23,9 +23,10 @@ function SceneController() {
 
 ## Notes
 
-- Returns `ISheet | undefined` if called outside a `SheetProvider`
+- The declared type is `ISheet | undefined`, but calling it outside a `SheetProvider` throws `No sheet found. You need to add a <SheetProvider> higher up in the tree.`
 - Imported from `@theatre/r3f`, not `@theatre/react`
 - Gives access to `sheet.sequence` for controlling playback (`.play()`, `.pause()`, `.position`)
+- Source: https://unpkg.com/@theatre/r3f@0.7.2/dist/main/SheetProvider.d.ts (fetched 2026-12-24) and https://unpkg.com/@theatre/r3f@0.7.2/dist/index.esm.js
 
 ## Related
 

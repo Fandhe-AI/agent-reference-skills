@@ -89,6 +89,10 @@ gws modelarmor +create-template \
 | `--preset` | No | Preset template type: `jailbreak` (default when neither `--preset` nor `--json` is set) |
 | `--json` | No | Custom JSON template configuration (overrides `--preset`) |
 
+## Notes
+
+- `gws modelarmor` helpers ignore `--dry-run` in v0.22.5: `+create-template` still creates the template (https://github.com/googleworkspace/cli/blob/v0.22.5/crates/google-workspace-cli/src/helpers/modelarmor.rs).
+
 ## Related
 
 - [helpers-overview.md](./helpers-overview.md)

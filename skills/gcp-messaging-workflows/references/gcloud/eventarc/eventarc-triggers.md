@@ -18,7 +18,8 @@ NAME
 
 SYNOPSIS
     gcloud eventarc triggers create (TRIGGER : --location=LOCATION)
-        --event-filters=[ATTRIBUTE=VALUE,...]
+        ([--event-filters=[ATTRIBUTE=VALUE,...]
+          : --event-filters-path-pattern=[ATTRIBUTE=PATH_PATTERN,...]])
         ([--destination-gke-cluster=DESTINATION_GKE_CLUSTER
           --destination-gke-service=DESTINATION_GKE_SERVICE
           : --destination-gke-location=DESTINATION_GKE_LOCATION
@@ -33,7 +34,6 @@ SYNOPSIS
           : --destination-workflow-location=DESTINATION_WORKFLOW_LOCATION])
         [--async] [--channel=CHANNEL]
         [--event-data-content-type=EVENT_DATA_CONTENT_TYPE]
-        [--event-filters-path-pattern=[ATTRIBUTE=PATH_PATTERN,...]]
         [--labels=[KEY=VALUE,...]] [--max-retry-attempts=MAX_RETRY_ATTEMPTS]
         [--service-account=SERVICE_ACCOUNT] [--transport-topic=TRANSPORT_TOPIC]
         [GCLOUD_WIDE_FLAG ...]
@@ -85,12 +85,24 @@ POSITIONAL ARGUMENTS
           + set the property eventarc/location.
 
 REQUIRED FLAGS
+     Flags for specifying event filters.
+
      --event-filters=[ATTRIBUTE=VALUE,...]
         The trigger's list of filters that apply to CloudEvents attributes.
         This flag can be repeated to add more filters to the list. Only events
         that match all these filters will be sent to the destination. The
         filters must include the type attribute, as well as any other
         attributes that are expected for the chosen type.
+
+        This flag argument must be specified if any of the other arguments in
+        this group are specified.
+
+     --event-filters-path-pattern=[ATTRIBUTE=PATH_PATTERN,...]
+        The trigger's list of filters in path pattern format that apply to
+        CloudEvent attributes. This flag can be repeated to add more filters to
+        the list. Only events that match all these filters will be sent to the
+        destination. Currently, path pattern format is only available for the
+        resourceName attribute for Cloud Audit Log events.
 
      Flags for specifying the destination to which events should be sent.
 
@@ -178,6 +190,8 @@ OPTIONAL FLAGS
         Return immediately, without waiting for the operation in progress to
         complete.
 
+     Flags for specifying the event source.
+
      Channel resource - The channel to use in the trigger. The channel is
      needed only if trigger is created for a third-party provider. This
      represents a Cloud resource. (NOTE) Some attributes are not given
@@ -208,13 +222,6 @@ OPTIONAL FLAGS
         default encoding is application/json. Note that for custom sources or
         third-party providers, or for direct events from Cloud Pub/Sub, this
         formatting option is not supported.
-
-     --event-filters-path-pattern=[ATTRIBUTE=PATH_PATTERN,...]
-        The trigger's list of filters in path pattern format that apply to
-        CloudEvent attributes. This flag can be repeated to add more filters to
-        the list. Only events that match all these filters will be sent to the
-        destination. Currently, path pattern format is only available for the
-        resourceName attribute for Cloud Audit Log events.
 
      --labels=[KEY=VALUE,...]
         List of label KEY=VALUE pairs to add.
@@ -499,9 +506,9 @@ NAME
 SYNOPSIS
     gcloud eventarc triggers update (TRIGGER : --location=LOCATION) [--async]
         [--event-data-content-type=EVENT_DATA_CONTENT_TYPE]
-        [--event-filters=[ATTRIBUTE=VALUE,...]]
-        [--event-filters-path-pattern=[ATTRIBUTE=PATH_PATTERN,...]]
         [--update-labels=[KEY=VALUE,...]]
+        [--event-filters=[ATTRIBUTE=VALUE,...]
+          --event-filters-path-pattern=[ATTRIBUTE=PATH_PATTERN,...]]
         [--clear-labels | --remove-labels=[KEY,...]]
         [--clear-max-retry-attempts | --max-retry-attempts=MAX_RETRY_ATTEMPTS]
         [--clear-service-account | --service-account=SERVICE_ACCOUNT]
@@ -575,6 +582,15 @@ FLAGS
         third-party providers, or for direct events from Cloud Pub/Sub, this
         formatting option is not supported.
 
+     --update-labels=[KEY=VALUE,...]
+        List of label KEY=VALUE pairs to update. If a label exists, its value
+        is modified. Otherwise, a new label is created.
+
+        Keys must start with a lowercase character and contain only hyphens
+        (-), underscores (_), lowercase characters, and numbers. Values must
+        contain only hyphens (-), underscores (_), lowercase characters, and
+        numbers.
+
      --event-filters=[ATTRIBUTE=VALUE,...]
         The trigger's list of filters that apply to CloudEvents attributes.
         This flag can be repeated to add more filters to the list. Only events
@@ -588,15 +604,6 @@ FLAGS
         the list. Only events that match all these filters will be sent to the
         destination. Currently, path pattern format is only available for the
         resourceName attribute for Cloud Audit Log events.
-
-     --update-labels=[KEY=VALUE,...]
-        List of label KEY=VALUE pairs to update. If a label exists, its value
-        is modified. Otherwise, a new label is created.
-
-        Keys must start with a lowercase character and contain only hyphens
-        (-), underscores (_), lowercase characters, and numbers. Values must
-        contain only hyphens (-), underscores (_), lowercase characters, and
-        numbers.
 
      At most one of these can be specified:
 
@@ -712,6 +719,7 @@ GCLOUD WIDE FLAGS
 | `gcloud eventarc triggers create` | `TRIGGER` | POSITIONAL ARGUMENTS | ID of the trigger or fully qualified identifier for the trigger. |
 | `gcloud eventarc triggers create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location for the Eventarc trigger, which should be either global or one of the supported regions. |
 | `gcloud eventarc triggers create` | `--event-filters=[ATTRIBUTE=VALUE,...]` | REQUIRED FLAGS | The trigger's list of filters that apply to CloudEvents attributes. |
+| `gcloud eventarc triggers create` | `--event-filters-path-pattern=[ATTRIBUTE=PATH_PATTERN,...]` | REQUIRED FLAGS | The trigger's list of filters in path pattern format that apply to CloudEvent attributes. |
 | `gcloud eventarc triggers create` | `--destination-gke-cluster=DESTINATION_GKE_CLUSTER` | REQUIRED FLAGS | Name of the GKE cluster that the destination GKE service is running in. |
 | `gcloud eventarc triggers create` | `--destination-gke-service=DESTINATION_GKE_SERVICE` | REQUIRED FLAGS | Name of the destination GKE service that receives the events for the trigger. |
 | `gcloud eventarc triggers create` | `--destination-gke-location=DESTINATION_GKE_LOCATION` | REQUIRED FLAGS | Location of the GKE cluster that the destination GKE service is running in. |
@@ -727,7 +735,6 @@ GCLOUD WIDE FLAGS
 | `gcloud eventarc triggers create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
 | `gcloud eventarc triggers create` | `--channel=CHANNEL` | OPTIONAL FLAGS | ID of the channel or fully qualified identifier for the channel. |
 | `gcloud eventarc triggers create` | `--event-data-content-type=EVENT_DATA_CONTENT_TYPE` | OPTIONAL FLAGS | Depending on the event provider, you can specify the encoding of the event data payload that will be delivered to your destination, to either be encoded in application/json or application/protobuf. |
-| `gcloud eventarc triggers create` | `--event-filters-path-pattern=[ATTRIBUTE=PATH_PATTERN,...]` | OPTIONAL FLAGS | The trigger's list of filters in path pattern format that apply to CloudEvent attributes. |
 | `gcloud eventarc triggers create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
 | `gcloud eventarc triggers create` | `--max-retry-attempts=MAX_RETRY_ATTEMPTS` | OPTIONAL FLAGS | The maximum number of delivery attempts. |
 | `gcloud eventarc triggers create` | `--service-account=SERVICE_ACCOUNT` | OPTIONAL FLAGS | The IAM service account email associated with the trigger. |
@@ -747,9 +754,9 @@ GCLOUD WIDE FLAGS
 | `gcloud eventarc triggers update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location for the Eventarc trigger, which should be either global or one of the supported regions. |
 | `gcloud eventarc triggers update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
 | `gcloud eventarc triggers update` | `--event-data-content-type=EVENT_DATA_CONTENT_TYPE` | FLAGS | Depending on the event provider, you can specify the encoding of the event data payload that will be delivered to your destination, to either be encoded in application/json or application/protobuf. |
+| `gcloud eventarc triggers update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
 | `gcloud eventarc triggers update` | `--event-filters=[ATTRIBUTE=VALUE,...]` | FLAGS | The trigger's list of filters that apply to CloudEvents attributes. |
 | `gcloud eventarc triggers update` | `--event-filters-path-pattern=[ATTRIBUTE=PATH_PATTERN,...]` | FLAGS | The trigger's list of filters in path pattern format that apply to CloudEvent attributes. |
-| `gcloud eventarc triggers update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
 | `gcloud eventarc triggers update` | `--clear-labels` | FLAGS | Remove all labels. |
 | `gcloud eventarc triggers update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
 | `gcloud eventarc triggers update` | `--clear-max-retry-attempts` | FLAGS | Clear the maximum number of delivery attempts for the trigger. |
@@ -769,12 +776,12 @@ GCLOUD WIDE FLAGS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`TRIGGER_ID`), also in their descriptions. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud eventarc triggers update` (added: `TRIGGER_ID --location=LOCATION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--location` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
-- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/eventarc/triggers (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/mpa/service/2022-07-26/mpa-2022-07-26.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/mpa/service/2022-07-26/mpa-2022-07-26.json
 ---
 
 # AWS Multi-party Approval data types (mpa)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `mpa`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/mpa/service/2022-07-26/mpa-2022-07-26.json#L466-L476 (shape `ActionCompletionStrategy`, lines 466-476 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/mpa/service/2022-07-26/mpa-2022-07-26.json#L466-L476 (shape `ActionCompletionStrategy`, lines 466-476 of the model file, verbatim):
 
 ```json
     "com.amazonaws.mpa#ActionCompletionStrategy": {
@@ -106,6 +106,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `UPDATE_FAILED_APPROVAL` |  |
 | `UPDATE_FAILED_ACTIVATION` |  |
 | `UPDATE_FAILED_VALIDATION` |  |
+| `DELETE_PENDING_LOCKING` |  |
 | `DELETE_PENDING_APPROVAL` |  |
 | `DELETE_FAILED_APPROVAL` |  |
 | `DELETE_FAILED_VALIDATION` |  |
@@ -128,6 +129,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Message` | string | yes | length ..1000 | Message for the `ConflictException` error. |
+
+### DeletionFailureDetail
+
+- Kind: structure
+- Contains details about a service that prevented an approval team from being deleted.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ServiceName` | string | no | length ..1000 | The name of the service that prevented the team from being deleted. |
 
 ### Filter
 
@@ -615,7 +625,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/mpa/service/2022-07-26/mpa-2022-07-26.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/mpa/service/2022-07-26/mpa-2022-07-26.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Mentions deprecation: members of the data type `PolicyVersion`: the model description of `Status` says "Status for the policy. For example, if the policy is attachable or deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: members of the data type `PolicyVersionSummary`: the model description of `Status` says "Status for the policy. For example, if the policy is attachable or deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 

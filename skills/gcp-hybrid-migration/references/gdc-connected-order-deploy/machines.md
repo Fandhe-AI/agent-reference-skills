@@ -76,13 +76,13 @@ GET /v1/projects/PROJECT_ID/locations/REGION/machines/MACHINE_NAME
 - Ensure upstream BGP sessions and firewalls are configured before the technician starts activation, or the process will fail to complete.
 - Distributed Cloud connected restricts direct access to the pod network. To communicate with your local network, attach workloads, especially virtual machines, to L2 VLAN subnetworks created in the zone network configuration.
 - Access: Google recommends Connect gateway as the primary cluster access method (it uses IAM); local credentials can be configured for local administration. Configure Kubernetes RBAC to grant access to other administrators or developers.
-- Storage: to enable persistent storage, apply your Symcloud Storage license obtained from Google Cloud Marketplace; you only apply the license, Google manages the storage operator and pools. Warning: "Do not manually upgrade or modify the Google-managed operator for Symcloud Storage. Doing so renders Symcloud Storage inoperable."
+- Storage: to enable persistent storage, configure Distributed Cloud connected storage (Symcloud Storage is integrated since release 1.14; see [storage.md](../gdc-connected-vms-storage/storage.md)); Google manages the Symcloud Storage operator. Warning: "Do not manually upgrade or modify the Google-managed operator for Symcloud Storage. Doing so renders Symcloud Storage inoperable."
 - The `edge-cloud container machines` commands carry no deprecation note in the gcloud 593.0.0 machine-generated pages. For legacy rack hardware (end of sale), see the note on [order.md](./order.md).
 - Corrected from the official docs: the source writes the request paths as `GET /v1/PROJECT_ID/locations/REGION?filter=...` (list, also without the `/machines` collection) and `GET /v1/PROJECT_ID/locations/REGION/machines/MACHINE_NAME` (get). In the `edgecontainer` v1 client generated into Google Cloud CLI 593.0.0 (`generated_clients/apis/edgecontainer/v1/edgecontainer_v1_client.py`) the paths are `v1/projects/{projectsId}/locations/{locationsId}/machines` (list, query parameters `filter`, `orderBy`, `pageSize`, `pageToken`) and `v1/projects/{projectsId}/locations/{locationsId}/machines/{machinesId}` (get); the requests above follow them (the same correction is on [nodepools.md](./nodepools.md) and [zones.md](./zones.md)).
 - The source also shows the Console steps (**Edge Zones** page, then click the zone and the machine).
 - Clusters, networks and subnetworks of Distributed Cloud connected are covered by `gcp-networking`, including the `gcloud edge-cloud container clusters create` reference; GKE and fleet by `gcp-gke`.
-- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/machines (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/lifecycle-overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/machines (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/lifecycle-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

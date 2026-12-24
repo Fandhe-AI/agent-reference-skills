@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 |------|-------------|------|
-| Serverless overview | Batch workloads and interactive sessions without clusters | [serverless-overview.md](./serverless-overview.md) |
+| Serverless overview | Batch workloads and interactive sessions without clusters, runtime versions, 4.0 defaults | [serverless-overview.md](./serverless-overview.md) |
 | Tiers | Standard vs premium tier, Lightning Engine, premium features | [tiers.md](./tiers.md) |
 | Run a Spark batch workload | Submit batches with gcloud and REST, flags, IAM roles, PHS | [spark-batch.md](./spark-batch.md) |
 | Spark properties | Supported Spark properties for serverless batches | [spark-properties-serverless.md](./spark-properties-serverless.md) |

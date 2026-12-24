@@ -8,6 +8,48 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `dlm:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `dlm` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/ebs/latest/userguide/dlm-prerequisites.html (lines 19-53 of its Markdown twin https://docs.aws.amazon.com/ebs/latest/userguide/dlm-prerequisites.md, retrieved 2026-12-24, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 4 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": "dlm:*",
+            "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": "iam:PassRole",
+            "Resource": [
+                "arn:aws:iam::111122223333:role/AWSDataLifecycleManagerDefaultRole",
+                "arn:aws:iam::111122223333:role/AWSDataLifecycleManagerDefaultRoleForAMIManagement",
+                "arn:aws:iam::111122223333:role/service-role/AWSDataLifecycleManagerDefaultRole",
+                "arn:aws:iam::111122223333:role/service-role/AWSDataLifecycleManagerDefaultRoleForAMIManagement"
+            ]
+        },
+        {
+            "Effect": "Allow",
+            "Action": "iam:ListRoles",
+            "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeRegions",
+                "kms:ListAliases",
+                "kms:DescribeKey"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -53,7 +95,9 @@ Use `dlm:<Action>` in the `Action` element of an IAM policy. The tables below li
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_dlm.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `dlm:`.
+- Source: https://docs.aws.amazon.com/ebs/latest/userguide/dlm-prerequisites.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/ebs/latest/userguide/dlm-prerequisites.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 19-53 the Markdown twin wraps 4 placeholder values of the policy example in double curly braces (for example `{{111122223333}}`); only the braces were removed, leaving the values unchanged.
+- Caution about the policy example above (https://docs.aws.amazon.com/ebs/latest/userguide/dlm-prerequisites.html): it allows `dlm:*` on `*`, that is, every action of the service on every resource. List only the actions you need and, for actions that support resource types (see the actions table), narrow `Resource`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

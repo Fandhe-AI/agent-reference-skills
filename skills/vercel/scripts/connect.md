@@ -90,10 +90,24 @@ vercel connect update scl_abc123 --icon ./logo.png --background-color '#1A2B3C'
 vercel connect delete scl_abc123
 ```
 
-接続中の全プロジェクトを切断してから確認なしで削除。
+接続中の全プロジェクトを切断してから確認なしで削除（人が用意したスクリプト向け）。
 
 ```sh
-vercel connect delete scl_abc123 --disconnect-all --yes
+vercel connect delete scl_abc123 --disconnect-all --confirm-name scl_abc123
+```
+
+エージェントは、先に承認オプションなしで実行してプレビューを得る（何も変更されず、終了コード 2 で止まる）。
+
+```sh
+vercel connect delete scl_abc123 --disconnect-all
+```
+
+人がプレビューを確認して承認した後、プレビューの digest を `EFFECTS_DIGEST` に設定して実行する。接続中のプロジェクトがある削除では digest が必須で、プロジェクトの一覧が変わっていると削除せずに止まる。
+
+Adapted (not in the official docs): the official `--disconnect-all` example with `--effects-digest` added, as the options table requires for agents.
+
+```sh
+vercel connect delete scl_abc123 --disconnect-all --confirm-name scl_abc123 --effects-digest "$EFFECTS_DIGEST"
 ```
 
 ## トリガーの有効化・無効化
@@ -118,6 +132,8 @@ vercel connect open scl_abc123
 
 ## Notes
 
-- `vercel@68.7.0` 以降、`connect delete` / `detach` / `revoke-tokens` は `--yes` に代えて承認 `--confirm-name <ID>`（`detach` はプロジェクトの `<NAME>`）を取る。`--yes` は人とスクリプトでは非推奨警告付きで次のメジャーまで動く。エージェントは `--yes` で実行できず、`--confirm-name` なしでは `confirmation_required`（exit 2）になる。上の `--yes` 付きの例は公式ページの記述（リリースノート https://vercel.com/docs/cli/release-notes 、取得 2026-12-10）
+- `vercel@68.7.0` 以降、`connect delete` / `detach` / `revoke-tokens` の `--yes` は非推奨。承認は `--confirm-name`（`delete` / `revoke-tokens` はコネクタ ID、`detach` はプロジェクト名）で指定し、エージェントは人の承認後にのみ渡す。プレビューに effects digest があれば `--effects-digest` も必要（`delete --disconnect-all` と `revoke-tokens --all-tokens`）
+- Adapted: the `--effects-digest` example extends the official `--disconnect-all` example
+- Source: https://vercel.com/docs/cli/release-notes (vercel@68.7.0, fetched 2026-12-24)
 - `vercel@68.3.0` で `vercel connect requests`（list / inspect / create / approve / reject / withdraw）が追加された。公式ページには未掲載で、引数はリリースノートに記載がないため例は載せない
-- Source: https://vercel.com/docs/cli/connect (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/connect (fetched 2026-12-10; delete last verified 2026-12-24)

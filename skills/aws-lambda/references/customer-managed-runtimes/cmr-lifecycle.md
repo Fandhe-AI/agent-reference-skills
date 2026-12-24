@@ -26,7 +26,7 @@ You set the lifecycle in the `ReleaseLifecycle` object. It has the following pro
 
 | Property | Description | 
 | --- | --- | 
-| `ReleaseState` | The release state of the runtime or alias. Valid values:+  `PREVIEW` – The runtime is available for early testing and feedback. <br />+  `GA` – The runtime is ready for production use. <br />+  `DEPRECATED` – The runtime is deprecated. We recommend that consumers migrate to a supported runtime or alias.  | 
+| `ReleaseState` | The release state of the runtime or alias. Valid values:<br />+  `PREVIEW` – The runtime is available for early testing and feedback. <br />+  `GA` – The runtime is ready for production use. <br />+  `DEPRECATED` – The runtime is deprecated. We recommend that consumers migrate to a supported runtime or alias.  | 
 | `DeprecationDate` | The date when the runtime or alias becomes deprecated. On and after this date, Lambda returns the `ReleaseState` as `DEPRECATED`. | 
 | `FunctionCreateBlockDate` | The date when Lambda starts to block `CreateFunction` requests that use the runtime or alias. | 
 | `FunctionUpdateBlockDate` | The date when Lambda starts to block `UpdateFunctionCode` and `UpdateFunctionConfiguration` requests for functions that use the runtime or alias. | 
@@ -49,13 +49,13 @@ The following table summarizes how block dates and deletion affect function oper
 
 **Function operations by block date and deletion status**  
 
-| Operation | On or after the function create block date | On or after the function update block date | The runtime alias or pinned runtime version is scheduled for deletion | 
+| Operation | On or after the function create block date | On or after the function update block date | The runtime alias, or the runtime version that the function uses in **Manual** mode, is scheduled for deletion | 
 | --- | --- | --- | --- | 
 | Create a function that uses the alias (CreateFunction) | Fails | Allowed | Fails | 
 | Update the function code (UpdateFunctionCode) | Allowed | Fails | Fails | 
 | Update the function configuration to specify the alias (UpdateFunctionConfiguration) | Allowed | Fails | Fails | 
 | Update other function configuration, such as memory or timeout (UpdateFunctionConfiguration) | Allowed | Fails | Fails | 
-| Pin the function to a runtime version (Manual mode) | Allowed | Allowed. Switching the function back to Auto mode fails. | Fails if the version that you pin to is scheduled for deletion. Pinning to an available version works, and you can then update the function again. | 
+| Set the function to a specific runtime version (Manual mode) | Allowed | Allowed. Switching the function back to Auto mode fails. | Fails if the version that you specify is scheduled for deletion. Specifying an available version works, and you can then update the function again. | 
 | Invoke the function | Allowed | Allowed | Depends on whether the runtime version or runtime alias is scheduled for deletion, and on the function's runtime update mode. For details, see [How deletion affects functions](https://docs.aws.amazon.com/lambda/latest/dg/cmr-delete.html#cmr-delete-function-impact). | 
 
 On or after the function update block date, you can still update the function configuration to move the function to a different alias or runtime.
@@ -391,7 +391,7 @@ In this example, you're the publisher of the `java8` runtime. You want to retire
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-lifecycle.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-lifecycle.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-lifecycle.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-lifecycle.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Mechanical change (MD051): the in-page fragment links (`#cmr-lifecycle-consumers`, `#cmr-lifecycle-deprecate-example`, `#cmr-lifecycle-levels`, `#cmr-lifecycle-set-alias`, `#cmr-lifecycle-set-runtime`, `#cmr-lifecycle-view`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/cmr-lifecycle.html#<fragment>); the wording is unchanged.
 

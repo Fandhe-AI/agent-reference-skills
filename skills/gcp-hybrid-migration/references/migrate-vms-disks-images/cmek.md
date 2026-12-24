@@ -46,13 +46,14 @@ gcurl "https://vmmigration.googleapis.com/v1alpha1/projects/HOST_PROJECT/locatio
 
 ## Notes
 
+- Instead of creating keys manually you can use Cloud KMS Autokey, which creates keys for migration sources and migrating VMs (not for virtual disk or machine image imports, which need a manually created key). Autokey creates each key in the region of the migration source and grants Cloud KMS CryptoKey Encrypter/Decrypter on it to the Migrate to Virtual Machines, Compute Engine, Cloud Storage and Secret Manager service agents; enable Autokey for the folder or project first.
 - Applies to Migrate to Virtual Machines documentation version 5.0. After setup, accessing resources is similar to Google default encryption.
 - For disk migration, if a key is set for the source, the same key is used for the target disk; if none is set for the source, no encryption type can be selected. The CMEK needs the Cloud KMS CryptoKey Encrypter/Decrypter role granted to the Compute Engine Service Agent account in use. For image and machine image imports, the roles `roles/vmmigration.serviceAgent` and `roles/compute.serviceAgent` are listed on those pages.
 - The twin has no code of its own; the snippet shows the `encryption` field only.
 - The snippet writes the query parameter as `disk_migration_job_id`; the `v1alpha1` Discovery document names it `diskMigrationJobId`.
 - Corrected from the official docs: the create URL is written `diskMigrationJobs/?disk_migration_job_id=DISK_MIGRATION_JOB`, unquoted; the `diskMigrationJobs.create` path in the `vmmigration` `v1alpha1` Discovery document (as bundled with google-api-python-client 2.202.0) is `v1alpha1/projects/{projectsId}/locations/{locationsId}/sources/{sourcesId}/diskMigrationJobs` with no trailing slash, so the slash is removed, and the URL is double-quoted so the shell does not treat `?` as a glob character.
 - Distance: `gcp-security` holds Cloud KMS / CMEK; `gcp-compute` holds Compute Engine disk encryption.
-- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/cmek (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/cmek (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/migrate-unattached-disks
 
 ## Related

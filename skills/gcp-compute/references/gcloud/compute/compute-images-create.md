@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute images create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SOURCE_DISK_PROJECT`, `SOURCE_IMAGE`, `SOURCE_IMAGE_FAMILY`, `SOURCE_IMAGE_PROJECT`, `SOURCE_SNAPSHOT`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SOURCE_DISK_PROJECT`, `SOURCE_IMAGE`, `SOURCE_IMAGE_FAMILY`, `SOURCE_IMAGE_PROJECT`, `SOURCE_SNAPSHOT`), also in its description; the example in the `--licenses` description names the project and the existing resources with placeholders (`PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -193,7 +193,19 @@ OPTIONAL FLAGS
         numbers.
 
      --licenses=[LICENSES,...]
-        Comma-separated list of URIs to license resources.
+        License resource URIs to associate with the created image. Formatted as
+        a comma-separated list, these URIs specify the billing and software
+        usage conditions applied to any virtual machine instances launched from
+        this image. Valid inputs include fully qualified compute API URIs or
+        partial resource paths, allowing the attachment of one or multiple
+        custom software licenses.
+
+        Example:
+
+            $ gcloud compute images create my-enterprise-image \
+                --source-disk=SOURCE_DISK --source-disk-zone=us-central1-a \
+                --licenses=projects/windows-cloud/global/licenses/windows-server-2022-dc,projects/PROJECT_ID/global/licenses/CUSTOM_LICENSE \
+                --project=PROJECT_ID
 
      --platform-key-file=PLATFORM_KEY_FILE
         File path that points to an X.509 certificate in DER format or raw
@@ -393,7 +405,7 @@ SYNOPSIS
 | `gcloud compute images create` | `--guest-os-features=[GUEST_OS_FEATURE,...]` | OPTIONAL FLAGS | Enables one or more features for VM instances that use the image for their boot disks. |
 | `gcloud compute images create` | `--key-exchange-key-file=[KEK_VALUE,...]` | OPTIONAL FLAGS | Comma-separated list of file paths that point to X.509 certificates in DER format or raw binary files. |
 | `gcloud compute images create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
-| `gcloud compute images create` | `--licenses=[LICENSES,...]` | OPTIONAL FLAGS | Comma-separated list of URIs to license resources. |
+| `gcloud compute images create` | `--licenses=[LICENSES,...]` | OPTIONAL FLAGS | License resource URIs to associate with the created image. |
 | `gcloud compute images create` | `--platform-key-file=PLATFORM_KEY_FILE` | OPTIONAL FLAGS | File path that points to an X.509 certificate in DER format or raw binary file. |
 | `gcloud compute images create` | `--require-csek-key-create` | OPTIONAL FLAGS | (DEPRECATED) Refuse to create images not protected by a user managed key in the key file when --csek-key-file is given. |
 | `gcloud compute images create` | `--resource-manager-tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | A comma-separated list of Resource Manager tags to apply to the image. |
@@ -409,10 +421,15 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or generic names (`source-disk-project`, `source-image`, `source-image-family`, `source-image-project`, `source-snapshot`) are written as placeholders (`SOURCE_DISK_PROJECT`, `SOURCE_IMAGE`, `SOURCE_IMAGE_FAMILY`, `SOURCE_IMAGE_PROJECT`, `SOURCE_SNAPSHOT`), also in their descriptions.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute images create --csek-key-file`: "The --csek-key-file flag is deprecated."; `gcloud compute images create --require-csek-key-create`: "The --require-csek-key-create flag is deprecated. Enabled by default, use --no-require-csek-key-create to disable.".
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Corrected from the official docs: the value examples in the `--licenses` flag descriptions name a fixed project (such as `fake-project`) and fixed numeric IDs in full resource names; this page writes the placeholders `PROJECT_ID` there (Adapted). Replace them with your values.
+- Corrected from the official docs: value examples in the flag descriptions wrap a resource path with a trailing backslash and indentation, which would split the argument; this page joins those lines (Adapted).
+- Corrected from the official docs: resource paths in the flag descriptions name the project `my-project`; this page writes `PROJECT_ID` there (Adapted). Replace it with your project ID.
+- Adapted (not in the official docs): the examples inside the flag descriptions that change resources also use `--project=PROJECT_ID`, and placeholders for existing resources; replace them with your values.
+- The `--licenses` value example names the public image project `windows-cloud`, which provides the Windows Server license; it is kept as it is (do not replace it with your project ID).
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute images create --csek-key-file`: "The --csek-key-file flag is deprecated."; `gcloud compute images create --require-csek-key-create`: "The --require-csek-key-create flag is deprecated. Enabled by default, use --no-require-csek-key-create to disable.".
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/images/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

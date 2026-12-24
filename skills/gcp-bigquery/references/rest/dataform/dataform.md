@@ -477,11 +477,12 @@ Base URL: `https://dataform.googleapis.com`. Methods are listed by `id`; the `Ve
 
 ### `dataform.projects.locations.repositories.workspaces.createLongRunning`
 
-- Versions: v1beta1
-- `POST https://dataform.googleapis.com/v1beta1/{+parent}/workspaces:createLongRunning`
+- Versions: v1, v1beta1
+- `POST https://dataform.googleapis.com/v1/{+parent}/workspaces:createLongRunning`
 - Creates a new Workspace in a given Repository asynchronously.
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`Workspace` (v1beta1)](../../rest-schemas/dataform/dataform-2.md#workspace-v1beta1); Response: `Operation`
+- Request: [`Workspace` (v1)](../../rest-schemas/dataform/dataform-2.md#workspace), [`Workspace` (v1beta1)](../../rest-schemas/dataform/dataform-2.md#workspace-v1beta1); Response: `Operation`
+- Request body fields that not every version has (Discovery documents): `depth`, `enableBranchManagement`, `originalBranch` (v1beta1 only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `shallow` (v1beta1 only; defined as `Output only` in the v1beta1 schema, so do not send it in a request body).
 
 ### `dataform.projects.locations.repositories.workspaces.delete`
 
@@ -851,7 +852,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: \* `display_name="MyFolder"` (the value of `filter`; URL-encode it in a query string) |
 | `orderBy` | query | string | no | Optional. Field to additionally sort results by. Will order Folders before Repositories, and then by `order_by` in ascending order. Supported keywords: display_name (default), create_time, last_modified_time. Examples: \* `orderBy="display_name"` \* `orderBy="display_name desc"` |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `QueryFolderContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryFolderContents`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `QueryFolderContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryFolderContents`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`QueryFolderContentsResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `dataform.projects.locations.folders.setIamPolicy` parameters
 
@@ -912,8 +913,8 @@ Authorization: Bearer ACCESS_TOKEN
 | `name` | path | string | yes | The name of the operation's parent resource. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
-| `pageToken` | query | string | no | The standard list page token. |
-| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) |
+| `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`ListOperationsResponse`); pass its value as `pageToken`. |
+| `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) The example `projects/example/locations/-` is the common `google.longrunning` text; whether this API supports `-` (reading across locations) is not documented, see Notes. |
 
 ### `dataform.projects.locations.queryUserRootContents` parameters
 
@@ -923,7 +924,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: \* `display_name="MyFolder"` (the value of `filter`; URL-encode it in a query string) |
 | `orderBy` | query | string | no | Optional. Field to additionally sort results by. Will order Folders before Repositories, and then by `order_by` in ascending order. Supported keywords: display_name (default), created_at, last_modified_at. Examples: \* `orderBy="display_name"` \* `orderBy="display_name desc"` |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `QueryUserRootContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `queryUserRootContents`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `QueryUserRootContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `queryUserRootContents`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`QueryUserRootContentsResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `dataform.projects.locations.repositories.commit` parameters
 
@@ -957,7 +958,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter for the returned list. |
 | `orderBy` | query | string | no | Optional. This field only supports ordering by `name` and `create_time`. If unspecified, the server will choose the ordering. If specified, the default order is ascending for the `name` field. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of compilation results to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `ListCompilationResults` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCompilationResults`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `ListCompilationResults` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCompilationResults`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`ListCompilationResultsResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `dataform.projects.locations.repositories.compilationResults.query` parameters
 
@@ -966,7 +967,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `name` | path | string | yes | Required. The compilation result's name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}/compilationResults/{compilationResultsId}`. |
 | `filter` | query | string | no | Optional. Optional filter for the returned list. Filtering is only currently supported on the `file_path` field. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of compilation results to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `QueryCompilationResultActions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryCompilationResultActions`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `QueryCompilationResultActions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryCompilationResultActions`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`QueryCompilationResultActionsResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `dataform.projects.locations.repositories.computeAccessTokenStatus` parameters
 
@@ -1000,7 +1001,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The repository's name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}`. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of commits to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `FetchRepositoryHistory` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchRepositoryHistory`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `FetchRepositoryHistory` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchRepositoryHistory`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`FetchRepositoryHistoryResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `dataform.projects.locations.repositories.fetchRemoteBranches` parameters
 
@@ -1029,7 +1030,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter for the returned list. |
 | `orderBy` | query | string | no | Optional. This field only supports ordering by `name`. If unspecified, the server will choose the ordering. If specified, the default order is ascending for the `name` field. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of repositories to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `ListRepositories` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRepositories`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `ListRepositories` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRepositories`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`ListRepositoriesResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `dataform.projects.locations.repositories.move` parameters
 
@@ -1051,7 +1052,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `name` | path | string | yes | Required. The repository's name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}`. |
 | `commitSha` | query | string | no | Optional. The Commit SHA for the commit to query from. If unset, the directory will be queried from HEAD. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `QueryRepositoryDirectoryContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryRepositoryDirectoryContents`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `QueryRepositoryDirectoryContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryRepositoryDirectoryContents`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`QueryRepositoryDirectoryContentsResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 | `path` | query | string | no | Optional. The directory's full path including directory name, relative to root. If left unset, the root is used. |
 
 ### `dataform.projects.locations.repositories.readFile` parameters
@@ -1087,7 +1088,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The repository in which to list release configs. Must be in the format `projects/*/locations/*/repositories/*`. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of release configs to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `ListReleaseConfigs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReleaseConfigs`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `ListReleaseConfigs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReleaseConfigs`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`ListReleaseConfigsResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `dataform.projects.locations.repositories.releaseConfigs.patch` parameters
 
@@ -1133,7 +1134,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The repository in which to list workflow configs. Must be in the format `projects/*/locations/*/repositories/*`. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of workflow configs to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `ListWorkflowConfigs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWorkflowConfigs`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `ListWorkflowConfigs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWorkflowConfigs`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`ListWorkflowConfigsResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `dataform.projects.locations.repositories.workflowConfigs.patch` parameters
 
@@ -1174,7 +1175,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter for the returned list. |
 | `orderBy` | query | string | no | Optional. This field only supports ordering by `name`. If unspecified, the server will choose the ordering. If specified, the default order is ascending for the `name` field. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of workflow invocations to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `ListWorkflowInvocations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWorkflowInvocations`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `ListWorkflowInvocations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWorkflowInvocations`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`ListWorkflowInvocationsResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `dataform.projects.locations.repositories.workflowInvocations.query` parameters
 
@@ -1182,7 +1183,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The workflow invocation's name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}/workflowInvocations/{workflowInvocationsId}`. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of workflow invocations to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `QueryWorkflowInvocationActions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryWorkflowInvocationActions`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `QueryWorkflowInvocationActions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryWorkflowInvocationActions`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`QueryWorkflowInvocationActionsResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `dataform.projects.locations.repositories.workspaces.checkout` parameters
 
@@ -1229,7 +1230,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `name` | path | string | yes | Required. The workspace resource name. Format: projects/{project}/locations/{location}/repositories/{repository}/workspaces/{workspace} |
 | `filter` | query | string enum | no | Optional. Filter for the returned list. Values: `BRANCH_FILTER_UNSPECIFIED`, `LOCAL_ONLY`, `REMOTE_ONLY`, `ALL`. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of branches to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. The maximum value is 1000; values above 1000 will be coerced to 1000. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `FetchWorkspaceBranches` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchWorkspaceBranches`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `FetchWorkspaceBranches` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchWorkspaceBranches`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`FetchWorkspaceBranchesResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `dataform.projects.locations.repositories.workspaces.fetchCurrentBranch` parameters
 
@@ -1263,7 +1264,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The workspace's name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}/workspaces/{workspacesId}`. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of commits to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `FetchWorkspaceHistory` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchWorkspaceHistory`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `FetchWorkspaceHistory` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchWorkspaceHistory`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`FetchWorkspaceHistoryResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `dataform.projects.locations.repositories.workspaces.get` parameters
 
@@ -1292,7 +1293,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter for the returned list. |
 | `orderBy` | query | string | no | Optional. This field only supports ordering by `name`. If unspecified, the server will choose the ordering. If specified, the default order is ascending for the `name` field. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of workspaces to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `ListWorkspaces` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWorkspaces`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `ListWorkspaces` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWorkspaces`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`ListWorkspacesResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `dataform.projects.locations.repositories.workspaces.makeDirectory` parameters
 
@@ -1330,7 +1331,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `workspace` | path | string | yes | Required. The workspace's name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}/workspaces/{workspacesId}`. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `QueryDirectoryContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryDirectoryContents`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `QueryDirectoryContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryDirectoryContents`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`QueryDirectoryContentsResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 | `path` | query | string | no | Optional. The directory's full path including directory name, relative to the workspace root. If left unset, the workspace root is used. |
 | `view` | query | string enum | no | Optional. Specifies the metadata to return for each directory entry. If unspecified, the default is `DIRECTORY_CONTENTS_VIEW_BASIC`. Currently the `DIRECTORY_CONTENTS_VIEW_METADATA` view is not supported by CMEK-protected workspaces. Values: `DIRECTORY_CONTENTS_VIEW_UNSPECIFIED`, `DIRECTORY_CONTENTS_VIEW_BASIC`, `DIRECTORY_CONTENTS_VIEW_METADATA`. |
 
@@ -1367,7 +1368,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `workspace` | path | string | yes | Required. The workspace's name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}/workspaces/{workspacesId}`. |
 | `filter` | query | string | no | Optional. Optional filter for the returned list in filtering format. Filtering is only currently supported on the `path` field. See https://google.aip.dev/160 for details. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of search results to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `searchFiles` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `searchFiles`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `searchFiles` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `searchFiles`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`SearchFilesResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `dataform.projects.locations.repositories.workspaces.setIamPolicy` parameters
 
@@ -1439,7 +1440,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: \* `display_name="MyFolder"` (the value of `filter`; URL-encode it in a query string) |
 | `orderBy` | query | string | no | Optional. Field to additionally sort results by. Will order Folders before Repositories, and then by `order_by` in ascending order. Supported keywords: `display_name` (default), `create_time`, last_modified_time. Examples: \* `orderBy="display_name"` \* `orderBy="display_name desc"` |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `QueryTeamFolderContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryTeamFolderContents`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `QueryTeamFolderContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryTeamFolderContents`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`QueryTeamFolderContentsResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `dataform.projects.locations.teamFolders.search` parameters
 
@@ -1449,7 +1450,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: \* `display_name="MyFolder"` (the value of `filter`; URL-encode it in a query string) |
 | `orderBy` | query | string | no | Optional. Field to additionally sort results by. Supported keywords: `display_name` (default), `create_time`, `last_modified_time`. Examples: \* `orderBy="display_name"` \* `orderBy="display_name desc"` |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of `TeamFolders` to return. The server may return fewer items than requested. If unspecified, the server will pick a default of `page_size` = 50. |
-| `pageToken` | query | string | no | Optional. Page token received from a previous `SearchTeamFolders` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `SearchTeamFolders`, with the exception of `page_size`, must match the call that provided the page token. |
+| `pageToken` | query | string | no | Optional. Page token received from a previous `SearchTeamFolders` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `SearchTeamFolders`, with the exception of `page_size`, must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`SearchTeamFoldersResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `dataform.projects.locations.teamFolders.setIamPolicy` parameters
 
@@ -1472,12 +1473,15 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `dataform` (retrieved 2026-11-14). Resources on this page: projects.
+- Generated from the Discovery document(s) v1, v1beta1 of `dataform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/dataform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261108) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/dataform.v1.json, v1beta1 (revision 20261030) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/dataform.v1beta1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/dataform/`; they are the `schemas` section of the Discovery documents in Source.
 - Corrected from the Discovery document: the description of `dataform.projects.locations.repositories.compilationResults.create` is "Creates a new CompilationResult in a given project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/repositories/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Corrected from the Discovery document: the description of `dataform.projects.locations.repositories.compilationResults.createLongRunning` is "Creates a new CompilationResult in a given project and location asynchronously.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/repositories/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
-- Regional endpoints: the Discovery document (`dataform` v1, revision 20261030) also lists 40 endpoints of the form `https://dataform.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `australia-southeast1`, `australia-southeast2`, `europe-central2`, `europe-north1`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `southamerica-east1`, `southamerica-west1`, `us-central1`, `us-east1`, `us-east4`, `us-east5`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`. The method URLs above use the global host `https://dataform.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://dataform.africa-south1.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery documents (`dataform` v1 revision 20261108, v1beta1 revision 20261030) each list 40 endpoints of the form `https://dataform.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `australia-southeast1`, `australia-southeast2`, `europe-central2`, `europe-north1`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `southamerica-east1`, `southamerica-west1`, `us-central1`, `us-east1`, `us-east4`, `us-east5`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`. The method URLs above use the global host `https://dataform.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://dataform.africa-south1.rep.googleapis.com/`) and keep the path.
+- Added to the Discovery description: the `pageToken` rows of 20 methods (`dataform.projects.locations.folders.queryFolderContents` … `dataform.projects.locations.teamFolders.search`) end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
+- Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
+- Field masks in a REST URL: the descriptions list proto field names in snake_case. In a REST URL the field mask is the JSON form, and the protobuf `field_mask.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto) says under "JSON Encoding of Field Masks": "In JSON, a field mask is encoded as a single string where paths are separated by a comma. Fields name in each path are converted to/from lower-camel naming conventions.".
 - Corrected from the Discovery document: the `filter` example of the Dataform folder and repository list methods reads `filter="display_name="MyFolder""`, which nests the same quotes; this page shows the parameter value `display_name="MyFolder"` (URL-encode it in a query string).
 - Corrected from the Discovery document: the `pageToken` descriptions of `queryUserRootContents` and `searchFiles` name the request message or an RPC name (`QueryUserRootFolderContents`, `SearchFilesRequest`) as the previous call and as the call whose parameters must match; this page names the methods (`queryUserRootContents`, `searchFiles`).
 - Source: https://dataform.googleapis.com/$discovery/rest?version=v1, https://dataform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
