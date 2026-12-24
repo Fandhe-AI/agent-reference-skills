@@ -436,8 +436,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `interconnect` | string | — |
-| `vlanTag` | integer (int32) | — |
+| `interconnect` | string | Output only. |
+| `vlanTag` | integer (int32) | Output only. |
 
 ### `WireGroup` fields
 
@@ -469,7 +469,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `name` | string | Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
 | `reconciling` | boolean | Output only. \[Output Only\] Indicates whether there are wire changes yet to be processed. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
-| `selfLinkWithId` | string | — |
+| `selfLinkWithId` | string | Output only. |
 | `serviceLevel` | WireGroupServiceLevel | Output only. Service level details determined for the wire group configuration. |
 | `topology` | WireGroupTopology | Output only. Topology details for the wire group configuration. |
 | `wireGroupProperties` | WireGroupProperties | Properties of the wire group. |
@@ -518,7 +518,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Alwayscompute#wireGroups for wire groups. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -599,7 +599,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `id` | string | \[Output Only\] Unique identifier for the resource; defined by the server. |
-| `items` | `array<Project>` (definitions by version: [`Project` (v1)](./compute-9.md#project), [`Project` (preview)](./compute-10.md#project-preview), [`Project` (beta, alpha)](./compute-9.md#project-beta)) | \[Output Only\] A list of shared VPC host project URLs. |
+| `items` | `array<Project>` (definitions by version: [`Project` (v1)](./compute-9.md#project), [`Project` (preview)](./compute-10.md#project-preview), [`Project` (beta)](./compute-9.md#project-beta), [`Project` (alpha)](./compute-9.md#project-alpha)) | \[Output Only\] A list of shared VPC host project URLs. |
 | `kind` | string | Output only. \[Output Only\] Type of resource. Always compute#xpnHostList for lists of shared VPC hosts. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
@@ -629,7 +629,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Always compute#zone for zones. |
 | `name` | string | \[Output Only\] Name of the resource. |
 | `region` | string | \[Output Only\] Full URL reference to the region which hosts the zone. |
-| `resourceStatus` | ZoneResourceStatus | — |
+| `resourceStatus` | ZoneResourceStatus | Output only. |
 | `selfLink` | string | \[Output Only\] Server-defined URL for the resource. |
 | `status` | string enum | \[Output Only\] Status of the zone, either UP orDOWN. Values: `DOWN`, `UP`. |
 | `supportsPzs` | boolean | Output only. \[Output Only\] Reserved for future use. |
@@ -681,7 +681,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261026) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.

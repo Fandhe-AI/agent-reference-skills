@@ -59,7 +59,11 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 
 ### `FutureReservationCommitmentInfo`
 
-- Version: v1 (same fields in preview, beta, alpha)
+- Version: v1 (same fields in preview, beta)
+
+### `FutureReservationCommitmentInfo` (alpha)
+
+- Version: alpha
 
 ### `FutureReservationParams`
 
@@ -135,15 +139,32 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 ### `FutureResourcesSpec`
 
 - Specification of resources to be created at some time in the future within an optionally specified set of locations, and within the specified time range.
-- Version: v1 (same fields in preview, beta, alpha)
+- Version: v1 (same fields in preview)
+
+### `FutureResourcesSpec` (beta)
+
+- Specification of resources to be created at some time in the future within an optionally specified set of locations, and within the specified time range.
+- Version: beta (same fields in alpha)
 
 ### `FutureResourcesSpecAggregateResources`
 
-- Version: v1 (same fields in preview, beta, alpha)
+- Version: v1 (same fields in beta)
+
+### `FutureResourcesSpecAggregateResources` (alpha)
+
+- Version: alpha
+
+### `FutureResourcesSpecAggregateResources` (preview)
+
+- Version: preview
 
 ### `FutureResourcesSpecLocalSsdPartition`
 
-- Version: v1 (same fields in preview, beta, alpha)
+- Version: v1 (same fields in preview, beta)
+
+### `FutureResourcesSpecLocalSsdPartition` (alpha)
+
+- Version: alpha
 
 ### `FutureResourcesSpecLocationPolicy`
 
@@ -672,7 +693,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `portRange` | string | The ports, portRange, and allPorts fields are mutually exclusive. Only packets addressed to ports in the specified range will be forwarded to the backends configured with this forwarding rule. The portRange field has the following limitations: - It requires that the forwarding rule IPProtocol be TCP, UDP, or SCTP, and - It's applicable only to the following products: external passthrough Network Load Balancers, internal and external proxy Network Load Balancers, internal and external Application Load Balancers, external protocol forwarding, and Classic VPN. - Some products have restrictions on what ports can be used. See port specifications for details. For external forwarding rules, two or more forwarding rules cannot use the same \[IPAddress, IPProtocol\] pair (specified inIPAddress, IPAddresses, IPProtocol fields) if they have overlapping portRanges. For internal forwarding rules within the same VPC network, two or more forwarding rules cannot use the same \[IPAddress, IPProtocol\] pair, and cannot have overlapping portRanges. @pattern: \\\d+(?:-\\\d+)? |
 | `ports` | `array<string>` | The ports, portRange, and allPorts fields are mutually exclusive. Only packets addressed to ports in the specified range will be forwarded to the backends configured with this forwarding rule. The ports field has the following limitations: - It requires that the forwarding rule IPProtocol be TCP, UDP, or SCTP, and - It's applicable only to the following products: internal passthrough Network Load Balancers, backend service-based external passthrough Network Load Balancers, and internal protocol forwarding. - You can specify a list of up to five ports by number, separated by commas. The ports can be contiguous or discontiguous. For external forwarding rules, two or more forwarding rules cannot use the same \[IPAddress, IPProtocol\] pair (specified inIPAddress, IPAddresses, IPProtocol fields) if they share at least one port number. For internal forwarding rules within the same VPC network, two or more forwarding rules cannot use the same \[IPAddress, IPProtocol\] pair if they share at least one port number. @pattern: \\\d+(?:-\\\d+)? |
 | `pscConnectionId` | string (uint64) | \[Output Only\] The PSC connection id of the PSC forwarding rule. |
-| `pscConnectionStatus` | string enum | — Values: `ACCEPTED`, `ACCEPTED_LIMITED_CAPACITY`, `CLOSED`, `NEEDS_ATTENTION`, `PENDING`, `REJECTED`, `STATUS_UNSPECIFIED`. |
+| `pscConnectionStatus` | string enum | Output only. Values: `ACCEPTED`, `ACCEPTED_LIMITED_CAPACITY`, `CLOSED`, `NEEDS_ATTENTION`, `PENDING`, `REJECTED`, `STATUS_UNSPECIFIED`. |
 | `region` | string | Output only. \[Output Only\] URL of the region where the regional forwarding rule resides. This field is not applicable to global forwarding rules. You must specify this field as part of the HTTP request URL. It is not settable as a field in the request body. |
 | `selfLink` | string | \[Output Only\] Server-defined URL for the resource. |
 | `selfLinkWithId` | string | Output only. \[Output Only\] Server-defined URL for this resource with the resource id. |
@@ -718,7 +739,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `portRange` | string | The ports, portRange, and allPorts fields are mutually exclusive. Only packets addressed to ports in the specified range will be forwarded to the backends configured with this forwarding rule. The portRange field has the following limitations: - It requires that the forwarding rule IPProtocol be TCP, UDP, or SCTP, and - It's applicable only to the following products: external passthrough Network Load Balancers, internal and external proxy Network Load Balancers, internal and external Application Load Balancers, external protocol forwarding, and Classic VPN. - Some products have restrictions on what ports can be used. See port specifications for details. For external forwarding rules, two or more forwarding rules cannot use the same \[IPAddress, IPProtocol\] pair (specified inIPAddress, IPAddresses, IPProtocol fields) if they have overlapping portRanges. For internal forwarding rules within the same VPC network, two or more forwarding rules cannot use the same \[IPAddress, IPProtocol\] pair, and cannot have overlapping portRanges. @pattern: \\\d+(?:-\\\d+)? |
 | `ports` | `array<string>` | The ports, portRange, and allPorts fields are mutually exclusive. Only packets addressed to ports in the specified range will be forwarded to the backends configured with this forwarding rule. The ports field has the following limitations: - It requires that the forwarding rule IPProtocol be TCP, UDP, or SCTP, and - It's applicable only to the following products: internal passthrough Network Load Balancers, backend service-based external passthrough Network Load Balancers, and internal protocol forwarding. - You can specify a list of up to five ports by number, separated by commas. The ports can be contiguous or discontiguous. For external forwarding rules, two or more forwarding rules cannot use the same \[IPAddress, IPProtocol\] pair (specified inIPAddress, IPAddresses, IPProtocol fields) if they share at least one port number. For internal forwarding rules within the same VPC network, two or more forwarding rules cannot use the same \[IPAddress, IPProtocol\] pair if they share at least one port number. @pattern: \\\d+(?:-\\\d+)? |
 | `pscConnectionId` | string (uint64) | \[Output Only\] The PSC connection id of the PSC forwarding rule. |
-| `pscConnectionStatus` | string enum | — Values: `ACCEPTED`, `CLOSED`, `NEEDS_ATTENTION`, `PENDING`, `REJECTED`, `STATUS_UNSPECIFIED`. |
+| `pscConnectionStatus` | string enum | Output only. Values: `ACCEPTED`, `CLOSED`, `NEEDS_ATTENTION`, `PENDING`, `REJECTED`, `STATUS_UNSPECIFIED`. |
 | `region` | string | Output only. \[Output Only\] URL of the region where the regional forwarding rule resides. This field is not applicable to global forwarding rules. You must specify this field as part of the HTTP request URL. It is not settable as a field in the request body. |
 | `selfLink` | string | \[Output Only\] Server-defined URL for the resource. |
 | `selfLinkWithId` | string | Output only. \[Output Only\] Server-defined URL for this resource with the resource id. |
@@ -799,12 +820,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `aggregateReservation` | AllocationAggregateReservation (definition for this version: [`AllocationAggregateReservation` (v1, preview)](./compute-1.md#allocationaggregatereservation)) | Aggregate reservation details for the future reservation. |
+| `aggregateReservation` | AllocationAggregateReservation (definitions by version: [`AllocationAggregateReservation` (v1)](./compute-1.md#allocationaggregatereservation), [`AllocationAggregateReservation` (preview)](./compute-1.md#allocationaggregatereservation-preview)) | Aggregate reservation details for the future reservation. |
 | `autoCreatedReservationsDeleteTime` | string | Future timestamp when the FR auto-created reservations will be deleted by Compute Engine. Format of this field must be a valid href="https://www.ietf.org/rfc/rfc3339.txt">RFC3339 value. |
 | `autoCreatedReservationsDuration` | Duration | Specifies the duration of auto-created reservations. It represents relative time to future reservation start_time when auto-created reservations will be automatically deleted by Compute Engine. Duration time unit is represented as a count of seconds and fractions of seconds at nanosecond resolution. |
 | `autoDeleteAutoCreatedReservations` | boolean | Setting for enabling or disabling automatic deletion for auto-created reservation. If set to true, auto-created reservations will be deleted at Future Reservation's end time (default) or at user's defined timestamp if any of the \[auto_created_reservations_delete_time, auto_created_reservations_duration\] values is specified. For keeping auto-created reservation indefinitely, this value should be set to false. |
 | `colocationResource` | string | Full or partial URL of an existing future reservation to indicate intent for reserving capacity in the same cluster as the colocation resource. |
-| `commitmentInfo` | FutureReservationCommitmentInfo | If not present, then FR will not deliver a new commitment or update an existing commitment. |
+| `commitmentInfo` | FutureReservationCommitmentInfo (definition for this version: [`FutureReservationCommitmentInfo` (v1, preview, beta)](#futurereservationcommitmentinfo)) | If not present, then FR will not deliver a new commitment or update an existing commitment. |
 | `confidentialComputeType` | string enum | — Values: `CONFIDENTIAL_COMPUTE_TYPE_BMSAI`, `CONFIDENTIAL_COMPUTE_TYPE_TDX`, `CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED`. |
 | `creationTimestamp` | string | Output only. \[Output Only\] The creation timestamp for this future reservation inRFC3339 text format. |
 | `deploymentType` | string enum | Type of the deployment requested as part of future reservation. Values: `DENSE`, `DEPLOYMENT_TYPE_UNSPECIFIED`. |
@@ -836,12 +857,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `advancedDeploymentControl` | ReservationAdvancedDeploymentControl | Advanced control for cluster management, applicable only to DENSE deployment type future reservations. |
-| `aggregateReservation` | AllocationAggregateReservation (definition for this version: [`AllocationAggregateReservation` (beta, alpha)](./compute-1.md#allocationaggregatereservation-beta)) | Aggregate reservation details for the future reservation. |
+| `aggregateReservation` | AllocationAggregateReservation (definitions by version: [`AllocationAggregateReservation` (beta)](./compute-1.md#allocationaggregatereservation-beta), [`AllocationAggregateReservation` (alpha)](./compute-1.md#allocationaggregatereservation-alpha)) | Aggregate reservation details for the future reservation. |
 | `autoCreatedReservationsDeleteTime` | string | Future timestamp when the FR auto-created reservations will be deleted by Compute Engine. Format of this field must be a valid href="https://www.ietf.org/rfc/rfc3339.txt">RFC3339 value. |
 | `autoCreatedReservationsDuration` | Duration | Specifies the duration of auto-created reservations. It represents relative time to future reservation start_time when auto-created reservations will be automatically deleted by Compute Engine. Duration time unit is represented as a count of seconds and fractions of seconds at nanosecond resolution. |
 | `autoDeleteAutoCreatedReservations` | boolean | Setting for enabling or disabling automatic deletion for auto-created reservation. If set to true, auto-created reservations will be deleted at Future Reservation's end time (default) or at user's defined timestamp if any of the \[auto_created_reservations_delete_time, auto_created_reservations_duration\] values is specified. For keeping auto-created reservation indefinitely, this value should be set to false. |
 | `colocationResource` | string | Full or partial URL of an existing future reservation to indicate intent for reserving capacity in the same cluster as the colocation resource. |
-| `commitmentInfo` | FutureReservationCommitmentInfo | If not present, then FR will not deliver a new commitment or update an existing commitment. |
+| `commitmentInfo` | FutureReservationCommitmentInfo (definitions by version: [`FutureReservationCommitmentInfo` (v1, preview, beta)](#futurereservationcommitmentinfo), [`FutureReservationCommitmentInfo` (alpha)](#futurereservationcommitmentinfo-alpha)) | If not present, then FR will not deliver a new commitment or update an existing commitment. |
 | `confidentialComputeType` | string enum | — Values: `CONFIDENTIAL_COMPUTE_TYPE_BMSAI`, `CONFIDENTIAL_COMPUTE_TYPE_TDX`, `CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED`. |
 | `creationTimestamp` | string | Output only. \[Output Only\] The creation timestamp for this future reservation inRFC3339 text format. |
 | `deploymentType` | string enum | Type of the deployment requested as part of future reservation. Values: `DENSE`, `DEPLOYMENT_TYPE_UNSPECIFIED`, `FLEXIBLE`. |
@@ -874,6 +895,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `commitmentName` | string | name of the commitment where capacity is being delivered to. |
 | `commitmentPlan` | string enum | Indicates if a Commitment needs to be created as part of FR delivery. If this field is not present, then no commitment needs to be created. Values: `INVALID`, `THIRTY_SIX_MONTH`, `TWELVE_MONTH`. |
+| `previousCommitmentTerms` | string enum | Only applicable if FR is delivering to the same reservation. If set, all parent commitments will be extended to match the end date of the plan for this commitment. Values: `EXTEND`, `PREVIOUSCOMMITMENTTERM_UNSPECIFIED`. |
+
+### `FutureReservationCommitmentInfo` (alpha) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `commitmentName` | string | name of the commitment where capacity is being delivered to. |
+| `commitmentPlan` | string enum | Indicates if a Commitment needs to be created as part of FR delivery. If this field is not present, then no commitment needs to be created. Values: `INVALID`, `SIXTY_MONTH`, `THIRTY_SIX_MONTH`, `TWELVE_MONTH`, `TWENTY_FOUR_MONTH`. |
 | `previousCommitmentTerms` | string enum | Only applicable if FR is delivering to the same reservation. If set, all parent commitments will be extended to match the end date of the plan for this commitment. Values: `EXTEND`, `PREVIOUSCOMMITMENTTERM_UNSPECIFIED`. |
 
 ### `FutureReservationParams` fields
@@ -918,7 +947,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `description` | string | Output only. \[Output Only\] The description of the FutureReservation before an amendment was requested. |
 | `existingMatchingUsageInfo` | FutureReservationStatusExistingMatchingUsageInfo | Output only. \[Output Only\] Represents the matching usage for the future reservation before an amendment was requested. |
-| `futureReservationSpecs` | FutureReservationStatusLastKnownGoodStateFutureReservationSpecs | — |
+| `futureReservationSpecs` | FutureReservationStatusLastKnownGoodStateFutureReservationSpecs | Output only. |
 | `lockTime` | string | Output only. \[Output Only\] The lock time of the FutureReservation before an amendment was requested. |
 | `namePrefix` | string | Output only. \[Output Only\] The name prefix of the Future Reservation before an amendment was requested. |
 | `procurementStatus` | string enum | Output only. \[Output Only\] The status of the last known good state for the Future Reservation. Values: `APPROVED`, `CANCELLED`, `COMMITTED`, `DECLINED`, `DRAFTING`, `FAILED`, `FAILED_PARTIALLY_FULFILLED`, `FULFILLED`, `PENDING_AMENDMENT_APPROVAL`, `PENDING_APPROVAL`, `PROCUREMENT_STATUS_UNSPECIFIED`, `PROCURING`, `PROVISIONING`. |
@@ -1034,7 +1063,16 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `deploymentType` | string enum | Indicates if the reservation allocation strategy is static (DENSE) or dynamic (STANDARD). Defaults to DENSE. Values: `DENSE`, `DEPLOYMENT_TYPE_UNSPECIFIED`. |
 | `locationPolicy` | FutureResourcesSpecLocationPolicy | Optional location policy allowing to exclude some zone(s) in which the resources must not be created. |
 | `targetResources` | FutureResourcesSpecTargetResources | Specification of the reserved resources. |
-| `timeRangeSpec` | FlexibleTimeRange (definitions by version: [`FlexibleTimeRange` (v1, preview)](./compute-3.md#flexibletimerange), [`FlexibleTimeRange` (beta, alpha)](./compute-3.md#flexibletimerange-beta)) | Specification of a time range in which the resources may be created. The time range specifies start of resource use and planned end of resource use. |
+| `timeRangeSpec` | FlexibleTimeRange (definition for this version: [`FlexibleTimeRange` (v1, preview)](./compute-3.md#flexibletimerange)) | Specification of a time range in which the resources may be created. The time range specifies start of resource use and planned end of resource use. |
+
+### `FutureResourcesSpec` (beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `deploymentType` | string enum | Indicates if the reservation allocation strategy is static (DENSE) or dynamic (STANDARD). Defaults to DENSE. Values: `DENSE`, `DEPLOYMENT_TYPE_UNSPECIFIED`, `FLEXIBLE`. |
+| `locationPolicy` | FutureResourcesSpecLocationPolicy | Optional location policy allowing to exclude some zone(s) in which the resources must not be created. |
+| `targetResources` | FutureResourcesSpecTargetResources | Specification of the reserved resources. |
+| `timeRangeSpec` | FlexibleTimeRange (definition for this version: [`FlexibleTimeRange` (beta, alpha)](./compute-3.md#flexibletimerange-beta)) | Specification of a time range in which the resources may be created. The time range specifies start of resource use and planned end of resource use. |
 
 ### `FutureResourcesSpecAggregateResources` fields
 
@@ -1044,11 +1082,34 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `vmFamily` | string enum | The VM family that all instances scheduled against this reservation must belong to. Use for TPU reservations. Values: `VM_FAMILY_CLOUD_TPU_DEVICE_CT3`, `VM_FAMILY_CLOUD_TPU_LITE_DEVICE_CT5L`, `VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT5LP`, `VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT6E`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT3P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT4P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT5P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU7X`. |
 | `workloadType` | string enum | Workload type. Use for TPU reservations. Values: `BATCH`, `SERVING`, `UNSPECIFIED`. |
 
+### `FutureResourcesSpecAggregateResources` (alpha) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `acceleratorCount` | string (int64) | Size of the request, in accelerator (chip) count. |
+| `vmFamily` | string enum | The VM family that all instances scheduled against this reservation must belong to. Use for TPU reservations. Values: `VM_FAMILY_CLOUD_TPU_DEVICE_CT3`, `VM_FAMILY_CLOUD_TPU_LITE_DEVICE_CT5L`, `VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT5LP`, `VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT6E`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT3P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT4P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT5P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU7`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU7X`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU8I_METAL`. |
+| `workloadType` | string enum | Workload type. Use for TPU reservations. Values: `BATCH`, `SERVING`, `UNSPECIFIED`. |
+
+### `FutureResourcesSpecAggregateResources` (preview) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `acceleratorCount` | string (int64) | Size of the request, in accelerator (chip) count. |
+| `vmFamily` | string enum | The VM family that all instances scheduled against this reservation must belong to. Use for TPU reservations. Values: `VM_FAMILY_CLOUD_TPU_DEVICE_CT3`, `VM_FAMILY_CLOUD_TPU_LITE_DEVICE_CT5L`, `VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT5LP`, `VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT6E`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT3P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT4P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_CT5P`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU7X`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU8T`, `VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU8T_METAL`. |
+| `workloadType` | string enum | Workload type. Use for TPU reservations. Values: `BATCH`, `SERVING`, `UNSPECIFIED`. |
+
 ### `FutureResourcesSpecLocalSsdPartition` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `diskInterface` | string enum | Disk interface. Defaults to SCSI. Values: `NVME`, `SCSI`. |
+| `diskSizeGb` | string (int64) | The size of the disk in GB. |
+
+### `FutureResourcesSpecLocalSsdPartition` (alpha) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `diskInterface` | string enum | Disk interface. Defaults to SCSI. Values: `NVDIMM`, `NVME`, `SCSI`. |
 | `diskSizeGb` | string (int64) | The size of the disk in GB. |
 
 ### `FutureResourcesSpecLocationPolicy` fields
@@ -1068,14 +1129,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `instanceCount` | string (int64) | Size of the request, in instance count. |
-| `localSsdPartitions` | `array<FutureResourcesSpecLocalSsdPartition>` | Local SSD partitions. You do not have to include SSD partitions that are built in the machine type. |
+| `localSsdPartitions` | `array<FutureResourcesSpecLocalSsdPartition>` (definitions by version: [`FutureResourcesSpecLocalSsdPartition` (v1, preview, beta)](#futureresourcesspeclocalssdpartition), [`FutureResourcesSpecLocalSsdPartition` (alpha)](#futureresourcesspeclocalssdpartition-alpha)) | Local SSD partitions. You do not have to include SSD partitions that are built in the machine type. |
 | `machineType` | string | The machine type to use for instances that will use the reservation. This field only accepts machine type names. e.g. n2-standard-4 and does not accept machine type full or partial url. e.g. projects/my-l7ilb-project/zones/us-central1-a/machineTypes/n2-standard-4. Use for GPU reservations. |
 
 ### `FutureResourcesSpecTargetResources` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `aggregateResources` | FutureResourcesSpecAggregateResources | — |
+| `aggregateResources` | FutureResourcesSpecAggregateResources (definitions by version: [`FutureResourcesSpecAggregateResources` (v1, beta)](#futureresourcesspecaggregateresources), [`FutureResourcesSpecAggregateResources` (preview)](#futureresourcesspecaggregateresources-preview), [`FutureResourcesSpecAggregateResources` (alpha)](#futureresourcesspecaggregateresources-alpha)) | — |
 | `specificSkuResources` | FutureResourcesSpecSpecificSKUResources | — |
 
 ### `GRPCHealthCheck` fields
@@ -1100,7 +1161,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `asyncReplicationStatus` | AsyncReplicationStatus | — |
-| `etag` | string | end_interface: MixerGetResponseWithEtagBuilder |
+| `etag` | string | — |
 
 ### `GetHealthOperationMetadata` fields
 
@@ -1223,7 +1284,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `description` | string | Output only. \[Output Only\] An optional textual description of the resource. |
 | `id` | string (uint64) | Output only. \[Output Only\] The unique identifier for the resource. This identifier is defined by the server. |
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Alwayscompute#globalVmExtension. |
-| `name` | string | — |
+| `name` | string | Output only. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
 | `versions` | `array<string>` | — |
 
@@ -1351,7 +1412,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `schedulingType` | string enum | The type of maintenance for the reservation. Values: `GROUPED`, `GROUP_MAINTENANCE_TYPE_UNSPECIFIED`, `INDEPENDENT`. |
 | `subblockInfraMaintenanceOngoingCount` | integer (int32) | Describes number of subblock Infrastructure that has ongoing maintenance. Here, Subblock Infrastructure Maintenance pertains to upstream hardware contained in the Subblock that is necessary for a VM Family(e.g. NVLink Domains). Not all VM Families will support this field. |
 | `subblockInfraMaintenancePendingCount` | integer (int32) | Describes number of subblock Infrastructure that has pending maintenance. Here, Subblock Infrastructure Maintenance pertains to upstream hardware contained in the Subblock that is necessary for a VM Family (e.g. NVLink Domains). Not all VM Families will support this field. |
-| `upcomingGroupMaintenance` | UpcomingMaintenance (definitions by version: [`UpcomingMaintenance` (v1, preview, beta)](./compute-14.md#upcomingmaintenance), [`UpcomingMaintenance` (alpha)](./compute-14.md#upcomingmaintenance-alpha)) | Maintenance information on this group of VMs. |
+| `upcomingGroupMaintenance` | UpcomingMaintenance (definitions by version: [`UpcomingMaintenance` (v1, preview)](./compute-14.md#upcomingmaintenance), [`UpcomingMaintenance` (beta)](./compute-14.md#upcomingmaintenance-beta), [`UpcomingMaintenance` (alpha)](./compute-14.md#upcomingmaintenance-alpha)) | Maintenance information on this group of VMs. |
 
 ### `GrpcServiceConfig` fields
 
@@ -1625,7 +1686,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `consumeReservationType` | string enum | Specifies the type of reservation from which this instance can consume resources: ANY_RESERVATION (default),SPECIFIC_RESERVATION, or NO_RESERVATION. See Consuming reserved instances for examples. Values: `ANY_RESERVATION`, `ANY_RESERVATION_THEN_FAIL`, `NO_RESERVATION`, `SPECIFIC_RESERVATION`, `SPECIFIC_THEN_ANY_RESERVATION`, `SPECIFIC_THEN_NO_RESERVATION`, `UNSPECIFIED`. |
-| `key` | string | Corresponds to the label key of a reservation resource. To target aSPECIFIC_RESERVATION by name, specifygoogleapis.com/reservation-name as the key and specify the name of your reservation as its value. |
+| `key` | string | Corresponds to the label key of a reservation resource. To target aSPECIFIC_RESERVATION by name, specifycompute.googleapis.com/reservation-name as the key and specify the name of your reservation as its value. |
 | `values` | `array<string>` | Corresponds to the label values of a reservation resource. This can be either a name to a reservation in the same project or "projects/different-project/reservations/some-reservation-name" to target a shared reservation in the same zone but in a different project. |
 
 ### `HaControllersAggregatedList` fields
@@ -1949,7 +2010,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261026) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `GlobalVmExtensionPolicyRolloutOperationRolloutInput.name`, `GlobalVmExtensionPolicyRolloutOperationRolloutStatusRolloutMetadata.rollout`, `GlobalVmExtensionPolicyRolloutOperationRolloutStatusRolloutMetadata.rolloutPlan`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.

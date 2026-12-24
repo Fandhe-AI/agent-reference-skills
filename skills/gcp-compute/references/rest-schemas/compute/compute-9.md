@@ -23,7 +23,19 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 
 ### `NetworkProfileNetworkFeatures`
 
-- Version: v1 (same fields in preview, beta, alpha)
+- Version: v1
+
+### `NetworkProfileNetworkFeatures` (alpha)
+
+- Version: alpha
+
+### `NetworkProfileNetworkFeatures` (beta)
+
+- Version: beta
+
+### `NetworkProfileNetworkFeatures` (preview)
+
+- Version: preview
 
 ### `NetworkProfileNetworkFeaturesPredefinedSubnetworkRange`
 
@@ -91,12 +103,17 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 ### `NodeGroup`
 
 - Represents a sole-tenant Node Group resource. A sole-tenant node is a physical server that is dedicated to hosting VM instances only for your specific project. Use sole-tenant nodes to keep your instances physically separated from instances in other projects, or to group your instances together on the same host hardware. For more information, readSole-tenant nodes.
-- Version: v1 (same fields in preview, beta)
+- Version: v1 (same fields in preview)
 
 ### `NodeGroup` (alpha)
 
 - Represents a sole-tenant Node Group resource. A sole-tenant node is a physical server that is dedicated to hosting VM instances only for your specific project. Use sole-tenant nodes to keep your instances physically separated from instances in other projects, or to group your instances together on the same host hardware. For more information, readSole-tenant nodes.
 - Version: alpha
+
+### `NodeGroup` (beta)
+
+- Represents a sole-tenant Node Group resource. A sole-tenant node is a physical server that is dedicated to hosting VM instances only for your specific project. Use sole-tenant nodes to keep your instances physically separated from instances in other projects, or to group your instances together on the same host hardware. For more information, readSole-tenant nodes.
+- Version: beta
 
 ### `NodeGroupAggregatedList`
 
@@ -504,10 +521,15 @@ version: 3
 - Represents a Project resource. A project is used to organize resources in a Google Cloud Platform environment. For more information, read about the Resource Hierarchy.
 - Version: v1
 
+### `Project` (alpha)
+
+- Represents a Project resource. A project is used to organize resources in a Google Cloud Platform environment. For more information, read about the Resource Hierarchy.
+- Version: alpha
+
 ### `Project` (beta)
 
 - Represents a Project resource. A project is used to organize resources in a Google Cloud Platform environment. For more information, read about the Resource Hierarchy.
-- Version: beta (same fields in alpha)
+- Version: beta
 
 ### Shape of `NetworkProfile`
 
@@ -555,7 +577,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `creationTimestamp` | string | Output only. \[Output Only\] Creation timestamp inRFC3339 text format. |
 | `description` | string | Output only. \[Output Only\] An optional description of this resource. |
-| `features` | NetworkProfileNetworkFeatures | Output only. \[Output Only\] Features supported by the network. |
+| `features` | NetworkProfileNetworkFeatures (definitions by version: [`NetworkProfileNetworkFeatures` (v1)](#networkprofilenetworkfeatures), [`NetworkProfileNetworkFeatures` (preview)](#networkprofilenetworkfeatures-preview), [`NetworkProfileNetworkFeatures` (beta)](#networkprofilenetworkfeatures-beta), [`NetworkProfileNetworkFeatures` (alpha)](#networkprofilenetworkfeatures-alpha)) | Output only. \[Output Only\] Features supported by the network. |
 | `id` | string (uint64) | Output only. \[Output Only\] The unique identifier for the resource. This identifier is defined by the server. |
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Alwayscompute#networkProfile for network profiles. |
 | `location` | NetworkProfileLocation | Output only. \[Output Only\] Location to which the network is restricted. |
@@ -614,6 +636,135 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `subnetworkStackTypes` | `array<string enum>` | Output only. Specifies which subnetwork stack types are supported. Values: `IPV4_IPV6`, `IPV4_ONLY`, `IPV6_ONLY`. |
 | `unicast` | string enum | Specifies which type of unicast is supported. Values: `UNICAST_SDN`, `UNICAST_ULL`. |
 
+### `NetworkProfileNetworkFeatures` (alpha) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `addressPurposes` | `array<string enum>` | Specifies what address purposes are supported. If empty, all address purposes are supported. Values: `APPLICATION_AND_PROXY_LOAD_BALANCERS`, `DNS_RESOLVER`, `GCE_ENDPOINT`, `IPSEC_INTERCONNECT`, `NAT_AUTO`, `PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP0`, `PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP1`, `PRIVATE_SERVICE_CONNECT`, `SERVERLESS`, `SHARED_LOADBALANCER_VIP`, `SYSTEM_MANAGED`, `VPC_PEERING`. |
+| `allowAddressCreation` | string enum | Specifies whether address creation is allowed. Values: `ADDRESS_CREATION_ALLOWED`, `ADDRESS_CREATION_BLOCKED`. |
+| `allowAliasIpRanges` | string enum | Specifies whether alias IP ranges (and secondary address ranges) are allowed. Values: `ALIAS_IP_RANGES_ALLOWED`, `ALIAS_IP_RANGES_BLOCKED`. |
+| `allowAutoModeSubnet` | string enum | Specifies whether auto mode subnet creation is allowed. Values: `AUTO_MODE_SUBNET_ALLOWED`, `AUTO_MODE_SUBNET_BLOCKED`. |
+| `allowClassDFirewalls` | string enum | Specifies whether firewalls for Class D address ranges are supported. Values: `CLASS_D_FIREWALLS_ALLOWED`, `CLASS_D_FIREWALLS_BLOCKED`. |
+| `allowCloudNat` | string enum | Specifies whether cloud NAT creation is allowed. Values: `CLOUD_NAT_ALLOWED`, `CLOUD_NAT_BLOCKED`. |
+| `allowCloudRouter` | string enum | Specifies whether cloud router creation is allowed. Values: `CLOUD_ROUTER_ALLOWED`, `CLOUD_ROUTER_BLOCKED`. |
+| `allowDefaultNicAttachment` | string enum | Specifies whether default NIC attachment is allowed. Values: `DEFAULT_NIC_ATTACHMENT_ALLOWED`, `DEFAULT_NIC_ATTACHMENT_BLOCKED`. |
+| `allowExternalIpAccess` | string enum | Specifies whether VMs are allowed to have external IP access on network interfaces connected to this VPC. Values: `EXTERNAL_IP_ACCESS_ALLOWED`, `EXTERNAL_IP_ACCESS_BLOCKED`. |
+| `allowFirewallPolicy` | string enum | Specifies whether firewall policy can be attached to the network. Values: `FIREWALL_POLICY_ALLOWED`, `FIREWALL_POLICY_BLOCKED`. |
+| `allowInterconnect` | string enum | Specifies whether Cloud Interconnect creation is allowed. Values: `INTERCONNECT_ALLOWED`, `INTERCONNECT_BLOCKED`. |
+| `allowIpForwarding` | string enum | Specifies whether IP forwarding is allowed. Values: `IP_FORWARDING_ALLOWED`, `IP_FORWARDING_BLOCKED`. |
+| `allowLoadBalancing` | string enum | Specifies whether cloud load balancing is allowed. Values: `LOAD_BALANCING_ALLOWED`, `LOAD_BALANCING_BLOCKED`. |
+| `allowMultiNicInSameNetwork` | string enum | Specifies whether multi-nic in the same network is allowed. Values: `MULTI_NIC_IN_SAME_NETWORK_ALLOWED`, `MULTI_NIC_IN_SAME_NETWORK_BLOCKED`. |
+| `allowMultiNicInSameSubnetwork` | string enum | Specifies whether multi-nic in the same subnetwork is allowed. Values: `MULTI_NIC_IN_SAME_SUBNETWORK_ALLOWED`, `MULTI_NIC_IN_SAME_SUBNETWORK_BLOCKED`. |
+| `allowMulticast` | string enum | Specifies whether multicast is allowed. Values: `MULTICAST_ALLOWED`, `MULTICAST_BLOCKED`. |
+| `allowNcc` | string enum | Specifies whether NCC is allowed. Values: `NCC_ALLOWED`, `NCC_BLOCKED`. |
+| `allowNetworkMigration` | string enum | Specifies whether VM network migration is allowed. Values: `NETWORK_MIGRATION_ALLOWED`, `NETWORK_MIGRATION_BLOCKED`. |
+| `allowPacketMirroring` | string enum | Specifies whether Packet Mirroring 1.0 is supported. Values: `PACKET_MIRRORING_ALLOWED`, `PACKET_MIRRORING_BLOCKED`. |
+| `allowPrivateGoogleAccess` | string enum | Specifies whether private Google access is allowed. Values: `PRIVATE_GOOGLE_ACCESS_ALLOWED`, `PRIVATE_GOOGLE_ACCESS_BLOCKED`. |
+| `allowPsc` | string enum | Specifies whether PSC creation is allowed. Values: `PSC_ALLOWED`, `PSC_BLOCKED`. |
+| `allowSameNetworkUnicast` | string enum | Specifies whether unicast within the same network is allowed. Values: `SAME_NETWORK_UNICAST_ALLOWED`, `SAME_NETWORK_UNICAST_BLOCKED`. |
+| `allowStaticRoutes` | string enum | Specifies whether static route creation is allowed. Values: `STATIC_ROUTES_ALLOWED`, `STATIC_ROUTES_BLOCKED`. |
+| `allowSubInterfaces` | string enum | Specifies whether sub interfaces are allowed. Values: `SUBINTERFACES_ALLOWED`, `SUBINTERFACES_BLOCKED`. |
+| `allowSubnetworkCreation` | string enum | Specifies whether subnetwork creation is allowed. Values: `SUBNETWORK_CREATION_ALLOWED`, `SUBNETWORK_CREATION_BLOCKED`. |
+| `allowVpcFirewallRules` | string enum | Specifies whether VPC firewall rules can be created under the network. Values: `VPC_FIREWALL_RULES_ALLOWED`, `VPC_FIREWALL_RULES_BLOCKED`. |
+| `allowVpcPeering` | string enum | Specifies whether VPC peering is allowed. Values: `VPC_PEERING_ALLOWED`, `VPC_PEERING_BLOCKED`. |
+| `allowVpn` | string enum | Specifies whether VPN creation is allowed. Values: `VPN_ALLOWED`, `VPN_BLOCKED`. |
+| `firewallPolicyTypes` | `array<string enum>` | — Values: `RDMA_FALCON_POLICY`, `RDMA_ROCE_POLICY`, `ULL_POLICY`, `VPC_POLICY`. |
+| `interfaceTypes` | `array<string enum>` | If set, limits the interface types that the network supports. If empty, all interface types are supported. Values: `GVNIC`, `IDPF`, `IRDMA`, `MRDMA`, `UNSPECIFIED_NIC_TYPE`, `VIRTIO_NET`. |
+| `multicast` | string enum | Specifies which type of multicast is supported. Values: `MULTICAST_SDN`, `MULTICAST_ULL`. |
+| `predefinedNetworkInternalIpv6Range` | string | Specifies a predefined internal IPv6 range for the network. |
+| `predefinedSubnetworkRanges` | `array<NetworkProfileNetworkFeaturesPredefinedSubnetworkRange>` | Predefined subnetwork ranges for the network. |
+| `subnetPurposes` | `array<string enum>` | Specifies which subnetwork purposes are supported. Values: `SUBNET_PURPOSE_CUSTOM_HARDWARE`, `SUBNET_PURPOSE_PRIVATE`. |
+| `subnetStackTypes` | `array<string enum>` | Specifies which subnetwork stack types are supported. Values: `SUBNET_STACK_TYPE_IPV4_IPV6`, `SUBNET_STACK_TYPE_IPV4_ONLY`, `SUBNET_STACK_TYPE_IPV6_ONLY`. |
+| `subnetworkPurposes` | `array<string enum>` | Output only. Specifies which subnetwork purposes are supported. Values: `AGGREGATE`, `CLOUD_EXTENSION`, `CUSTOM_HARDWARE_LINK`, `GLOBAL_MANAGED_PROXY`, `INTERNAL_HTTPS_LOAD_BALANCER`, `PEER_MIGRATION`, `PRIVATE`, `PRIVATE_NAT`, `PRIVATE_RFC_1918`, `PRIVATE_SERVICE_CONNECT`, `REGIONAL_MANAGED_PROXY`. |
+| `subnetworkStackTypes` | `array<string enum>` | Output only. Specifies which subnetwork stack types are supported. Values: `IPV4_IPV6`, `IPV4_ONLY`, `IPV6_ONLY`. |
+| `unicast` | string enum | Specifies which type of unicast is supported. Values: `UNICAST_SDN`, `UNICAST_ULL`. |
+
+### `NetworkProfileNetworkFeatures` (beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `addressPurposes` | `array<string enum>` | Specifies what address purposes are supported. If empty, all address purposes are supported. Values: `DNS_RESOLVER`, `GCE_ENDPOINT`, `IPSEC_INTERCONNECT`, `NAT_AUTO`, `PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP0`, `PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP1`, `PRIVATE_SERVICE_CONNECT`, `SERVERLESS`, `SHARED_LOADBALANCER_VIP`, `SYSTEM_MANAGED`, `VPC_PEERING`. |
+| `allowAddressCreation` | string enum | Specifies whether address creation is allowed. Values: `ADDRESS_CREATION_ALLOWED`, `ADDRESS_CREATION_BLOCKED`. |
+| `allowAliasIpRanges` | string enum | Specifies whether alias IP ranges (and secondary address ranges) are allowed. Values: `ALIAS_IP_RANGES_ALLOWED`, `ALIAS_IP_RANGES_BLOCKED`. |
+| `allowAutoModeSubnet` | string enum | Specifies whether auto mode subnet creation is allowed. Values: `AUTO_MODE_SUBNET_ALLOWED`, `AUTO_MODE_SUBNET_BLOCKED`. |
+| `allowClassDFirewalls` | string enum | Specifies whether firewalls for Class D address ranges are supported. Values: `CLASS_D_FIREWALLS_ALLOWED`, `CLASS_D_FIREWALLS_BLOCKED`. |
+| `allowCloudNat` | string enum | Specifies whether cloud NAT creation is allowed. Values: `CLOUD_NAT_ALLOWED`, `CLOUD_NAT_BLOCKED`. |
+| `allowCloudRouter` | string enum | Specifies whether cloud router creation is allowed. Values: `CLOUD_ROUTER_ALLOWED`, `CLOUD_ROUTER_BLOCKED`. |
+| `allowDefaultNicAttachment` | string enum | Specifies whether default NIC attachment is allowed. Values: `DEFAULT_NIC_ATTACHMENT_ALLOWED`, `DEFAULT_NIC_ATTACHMENT_BLOCKED`. |
+| `allowExternalIpAccess` | string enum | Specifies whether VMs are allowed to have external IP access on network interfaces connected to this VPC. Values: `EXTERNAL_IP_ACCESS_ALLOWED`, `EXTERNAL_IP_ACCESS_BLOCKED`. |
+| `allowFirewallPolicy` | string enum | Specifies whether firewall policy can be attached to the network. Values: `FIREWALL_POLICY_ALLOWED`, `FIREWALL_POLICY_BLOCKED`. |
+| `allowInterconnect` | string enum | Specifies whether Cloud Interconnect creation is allowed. Values: `INTERCONNECT_ALLOWED`, `INTERCONNECT_BLOCKED`. |
+| `allowIpForwarding` | string enum | Specifies whether IP forwarding is allowed. Values: `IP_FORWARDING_ALLOWED`, `IP_FORWARDING_BLOCKED`. |
+| `allowLoadBalancing` | string enum | Specifies whether cloud load balancing is allowed. Values: `LOAD_BALANCING_ALLOWED`, `LOAD_BALANCING_BLOCKED`. |
+| `allowMultiNicInSameNetwork` | string enum | Specifies whether multi-nic in the same network is allowed. Values: `MULTI_NIC_IN_SAME_NETWORK_ALLOWED`, `MULTI_NIC_IN_SAME_NETWORK_BLOCKED`. |
+| `allowMultiNicInSameSubnetwork` | string enum | Specifies whether multi-nic in the same subnetwork is allowed. Values: `MULTI_NIC_IN_SAME_SUBNETWORK_ALLOWED`, `MULTI_NIC_IN_SAME_SUBNETWORK_BLOCKED`. |
+| `allowMulticast` | string enum | Specifies whether multicast is allowed. Values: `MULTICAST_ALLOWED`, `MULTICAST_BLOCKED`. |
+| `allowNcc` | string enum | Specifies whether NCC is allowed. Values: `NCC_ALLOWED`, `NCC_BLOCKED`. |
+| `allowNetworkMigration` | string enum | Specifies whether VM network migration is allowed. Values: `NETWORK_MIGRATION_ALLOWED`, `NETWORK_MIGRATION_BLOCKED`. |
+| `allowPacketMirroring` | string enum | Specifies whether Packet Mirroring 1.0 is supported. Values: `PACKET_MIRRORING_ALLOWED`, `PACKET_MIRRORING_BLOCKED`. |
+| `allowPrivateGoogleAccess` | string enum | Specifies whether private Google access is allowed. Values: `PRIVATE_GOOGLE_ACCESS_ALLOWED`, `PRIVATE_GOOGLE_ACCESS_BLOCKED`. |
+| `allowPsc` | string enum | Specifies whether PSC creation is allowed. Values: `PSC_ALLOWED`, `PSC_BLOCKED`. |
+| `allowSameNetworkUnicast` | string enum | Specifies whether unicast within the same network is allowed. Values: `SAME_NETWORK_UNICAST_ALLOWED`, `SAME_NETWORK_UNICAST_BLOCKED`. |
+| `allowStaticRoutes` | string enum | Specifies whether static route creation is allowed. Values: `STATIC_ROUTES_ALLOWED`, `STATIC_ROUTES_BLOCKED`. |
+| `allowSubInterfaces` | string enum | Specifies whether sub interfaces are allowed. Values: `SUBINTERFACES_ALLOWED`, `SUBINTERFACES_BLOCKED`. |
+| `allowSubnetworkCreation` | string enum | Specifies whether subnetwork creation is allowed. Values: `SUBNETWORK_CREATION_ALLOWED`, `SUBNETWORK_CREATION_BLOCKED`. |
+| `allowVpcFirewallRules` | string enum | Specifies whether VPC firewall rules can be created under the network. Values: `VPC_FIREWALL_RULES_ALLOWED`, `VPC_FIREWALL_RULES_BLOCKED`. |
+| `allowVpcPeering` | string enum | Specifies whether VPC peering is allowed. Values: `VPC_PEERING_ALLOWED`, `VPC_PEERING_BLOCKED`. |
+| `allowVpn` | string enum | Specifies whether VPN creation is allowed. Values: `VPN_ALLOWED`, `VPN_BLOCKED`. |
+| `firewallPolicyTypes` | `array<string enum>` | — Values: `RDMA_FALCON_POLICY`, `RDMA_ROCE_POLICY`, `ULL_POLICY`, `VPC_POLICY`. |
+| `interfaceTypes` | `array<string enum>` | If set, limits the interface types that the network supports. If empty, all interface types are supported. Values: `GVNIC`, `IDPF`, `IRDMA`, `MRDMA`, `UNSPECIFIED_NIC_TYPE`, `VIRTIO_NET`. |
+| `multicast` | string enum | Specifies which type of multicast is supported. Values: `MULTICAST_SDN`, `MULTICAST_ULL`. |
+| `predefinedNetworkInternalIpv6Range` | string | Specifies a predefined internal IPv6 range for the network. |
+| `predefinedSubnetworkRanges` | `array<NetworkProfileNetworkFeaturesPredefinedSubnetworkRange>` | Predefined subnetwork ranges for the network. |
+| `subnetPurposes` | `array<string enum>` | Specifies which subnetwork purposes are supported. Values: `SUBNET_PURPOSE_CUSTOM_HARDWARE`, `SUBNET_PURPOSE_PRIVATE`. |
+| `subnetStackTypes` | `array<string enum>` | Specifies which subnetwork stack types are supported. Values: `SUBNET_STACK_TYPE_IPV4_IPV6`, `SUBNET_STACK_TYPE_IPV4_ONLY`, `SUBNET_STACK_TYPE_IPV6_ONLY`. |
+| `subnetworkPurposes` | `array<string enum>` | Output only. Specifies which subnetwork purposes are supported. Values: `CUSTOM_HARDWARE_LINK`, `GLOBAL_MANAGED_PROXY`, `INTERNAL_HTTPS_LOAD_BALANCER`, `PEER_MIGRATION`, `PRIVATE`, `PRIVATE_NAT`, `PRIVATE_RFC_1918`, `PRIVATE_SERVICE_CONNECT`, `REGIONAL_MANAGED_PROXY`. |
+| `subnetworkStackTypes` | `array<string enum>` | Output only. Specifies which subnetwork stack types are supported. Values: `IPV4_IPV6`, `IPV4_ONLY`, `IPV6_ONLY`. |
+| `unicast` | string enum | Specifies which type of unicast is supported. Values: `UNICAST_SDN`, `UNICAST_ULL`. |
+
+### `NetworkProfileNetworkFeatures` (preview) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `addressPurposes` | `array<string enum>` | Specifies what address purposes are supported. If empty, all address purposes are supported. Values: `DNS_RESOLVER`, `GCE_ENDPOINT`, `IPSEC_INTERCONNECT`, `NAT_AUTO`, `PRIVATE_SERVICE_CONNECT`, `SERVERLESS`, `SHARED_LOADBALANCER_VIP`, `VPC_PEERING`. |
+| `allowAddressCreation` | string enum | Specifies whether address creation is allowed. Values: `ADDRESS_CREATION_ALLOWED`, `ADDRESS_CREATION_BLOCKED`. |
+| `allowAliasIpRanges` | string enum | Specifies whether alias IP ranges (and secondary address ranges) are allowed. Values: `ALIAS_IP_RANGES_ALLOWED`, `ALIAS_IP_RANGES_BLOCKED`. |
+| `allowAutoModeSubnet` | string enum | Specifies whether auto mode subnet creation is allowed. Values: `AUTO_MODE_SUBNET_ALLOWED`, `AUTO_MODE_SUBNET_BLOCKED`. |
+| `allowClassDFirewalls` | string enum | Specifies whether firewalls for Class D address ranges are supported. Values: `CLASS_D_FIREWALLS_ALLOWED`, `CLASS_D_FIREWALLS_BLOCKED`. |
+| `allowCloudNat` | string enum | Specifies whether cloud NAT creation is allowed. Values: `CLOUD_NAT_ALLOWED`, `CLOUD_NAT_BLOCKED`. |
+| `allowCloudRouter` | string enum | Specifies whether cloud router creation is allowed. Values: `CLOUD_ROUTER_ALLOWED`, `CLOUD_ROUTER_BLOCKED`. |
+| `allowDefaultNicAttachment` | string enum | Specifies whether default NIC attachment is allowed. Values: `DEFAULT_NIC_ATTACHMENT_ALLOWED`, `DEFAULT_NIC_ATTACHMENT_BLOCKED`. |
+| `allowExternalIpAccess` | string enum | Specifies whether VMs are allowed to have external IP access on network interfaces connected to this VPC. Values: `EXTERNAL_IP_ACCESS_ALLOWED`, `EXTERNAL_IP_ACCESS_BLOCKED`. |
+| `allowFirewallPolicy` | string enum | Specifies whether firewall policy can be attached to the network. Values: `FIREWALL_POLICY_ALLOWED`, `FIREWALL_POLICY_BLOCKED`. |
+| `allowInterconnect` | string enum | Specifies whether Cloud Interconnect creation is allowed. Values: `INTERCONNECT_ALLOWED`, `INTERCONNECT_BLOCKED`. |
+| `allowIpForwarding` | string enum | Specifies whether IP forwarding is allowed. Values: `IP_FORWARDING_ALLOWED`, `IP_FORWARDING_BLOCKED`. |
+| `allowLoadBalancing` | string enum | Specifies whether cloud load balancing is allowed. Values: `LOAD_BALANCING_ALLOWED`, `LOAD_BALANCING_BLOCKED`. |
+| `allowMultiNicInSameNetwork` | string enum | Specifies whether multi-nic in the same network is allowed. Values: `MULTI_NIC_IN_SAME_NETWORK_ALLOWED`, `MULTI_NIC_IN_SAME_NETWORK_BLOCKED`. |
+| `allowMultiNicInSameSubnetwork` | string enum | Specifies whether multi-nic in the same subnetwork is allowed. Values: `MULTI_NIC_IN_SAME_SUBNETWORK_ALLOWED`, `MULTI_NIC_IN_SAME_SUBNETWORK_BLOCKED`. |
+| `allowMulticast` | string enum | Specifies whether multicast is allowed. Values: `MULTICAST_ALLOWED`, `MULTICAST_BLOCKED`. |
+| `allowNcc` | string enum | Specifies whether NCC is allowed. Values: `NCC_ALLOWED`, `NCC_BLOCKED`. |
+| `allowNetworkMigration` | string enum | Specifies whether VM network migration is allowed. Values: `NETWORK_MIGRATION_ALLOWED`, `NETWORK_MIGRATION_BLOCKED`. |
+| `allowPacketMirroring` | string enum | Specifies whether Packet Mirroring 1.0 is supported. Values: `PACKET_MIRRORING_ALLOWED`, `PACKET_MIRRORING_BLOCKED`. |
+| `allowPrivateGoogleAccess` | string enum | Specifies whether private Google access is allowed. Values: `PRIVATE_GOOGLE_ACCESS_ALLOWED`, `PRIVATE_GOOGLE_ACCESS_BLOCKED`. |
+| `allowPsc` | string enum | Specifies whether PSC creation is allowed. Values: `PSC_ALLOWED`, `PSC_BLOCKED`. |
+| `allowSameNetworkUnicast` | string enum | Specifies whether unicast within the same network is allowed. Values: `SAME_NETWORK_UNICAST_ALLOWED`, `SAME_NETWORK_UNICAST_BLOCKED`. |
+| `allowStaticRoutes` | string enum | Specifies whether static route creation is allowed. Values: `STATIC_ROUTES_ALLOWED`, `STATIC_ROUTES_BLOCKED`. |
+| `allowSubInterfaces` | string enum | Specifies whether sub interfaces are allowed. Values: `SUBINTERFACES_ALLOWED`, `SUBINTERFACES_BLOCKED`. |
+| `allowSubnetworkCreation` | string enum | Specifies whether subnetwork creation is allowed. Values: `SUBNETWORK_CREATION_ALLOWED`, `SUBNETWORK_CREATION_BLOCKED`. |
+| `allowVpcFirewallRules` | string enum | Specifies whether VPC firewall rules can be created under the network. Values: `VPC_FIREWALL_RULES_ALLOWED`, `VPC_FIREWALL_RULES_BLOCKED`. |
+| `allowVpcPeering` | string enum | Specifies whether VPC peering is allowed. Values: `VPC_PEERING_ALLOWED`, `VPC_PEERING_BLOCKED`. |
+| `allowVpn` | string enum | Specifies whether VPN creation is allowed. Values: `VPN_ALLOWED`, `VPN_BLOCKED`. |
+| `firewallPolicyTypes` | `array<string enum>` | — Values: `NCC_GATEWAY_POLICY`, `RDMA_ROCE_POLICY`, `ULL_POLICY`, `VPC_POLICY`. |
+| `interfaceTypes` | `array<string enum>` | If set, limits the interface types that the network supports. If empty, all interface types are supported. Values: `GVNIC`, `IDPF`, `IRDMA`, `MRDMA`, `UNSPECIFIED_NIC_TYPE`, `VIRTIO_NET`. |
+| `multicast` | string enum | Specifies which type of multicast is supported. Values: `MULTICAST_SDN`, `MULTICAST_ULL`. |
+| `predefinedNetworkInternalIpv6Range` | string | Specifies a predefined internal IPv6 range for the network. |
+| `predefinedSubnetworkRanges` | `array<NetworkProfileNetworkFeaturesPredefinedSubnetworkRange>` | Predefined subnetwork ranges for the network. |
+| `subnetPurposes` | `array<string enum>` | Specifies which subnetwork purposes are supported. Values: `SUBNET_PURPOSE_CUSTOM_HARDWARE`, `SUBNET_PURPOSE_PRIVATE`. |
+| `subnetStackTypes` | `array<string enum>` | Specifies which subnetwork stack types are supported. Values: `SUBNET_STACK_TYPE_IPV4_IPV6`, `SUBNET_STACK_TYPE_IPV4_ONLY`, `SUBNET_STACK_TYPE_IPV6_ONLY`. |
+| `subnetworkPurposes` | `array<string enum>` | Output only. Specifies which subnetwork purposes are supported. Values: `GLOBAL_MANAGED_PROXY`, `INTERNAL_HTTPS_LOAD_BALANCER`, `PEER_MIGRATION`, `PRIVATE`, `PRIVATE_NAT`, `PRIVATE_RFC_1918`, `PRIVATE_SERVICE_CONNECT`, `REGIONAL_MANAGED_PROXY`. |
+| `subnetworkStackTypes` | `array<string enum>` | Output only. Specifies which subnetwork stack types are supported. Values: `IPV4_IPV6`, `IPV4_ONLY`, `IPV6_ONLY`. |
+| `unicast` | string enum | Specifies which type of unicast is supported. Values: `UNICAST_SDN`, `UNICAST_ULL`. |
+
 ### `NetworkProfileNetworkFeaturesPredefinedSubnetworkRange` fields
 
 | Field | Type | Description |
@@ -640,7 +791,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. \[Output Only\] Type of resource. Alwayscompute#networkProfileList for network profiles. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -761,9 +912,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `name` | string | The name of the resource, provided by the client when initially creating the resource. The resource name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
 | `nodeTemplate` | string | URL of the node template to create the node group from. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
-| `shareSettings` | ShareSettings (definitions by version: [`ShareSettings` (v1, preview)](./compute-12.md#sharesettings), [`ShareSettings` (beta, alpha)](./compute-12.md#sharesettings-beta)) | Share-settings for the node group |
+| `shareSettings` | ShareSettings (definition for this version: [`ShareSettings` (v1, preview)](./compute-12.md#sharesettings)) | Share-settings for the node group |
 | `size` | integer (int32) | Output only. \[Output Only\] The total number of nodes in the node group. |
-| `status` | string enum | — Values: `CREATING`, `DELETING`, `INVALID`, `READY`. |
+| `status` | string enum | Output only. Values: `CREATING`, `DELETING`, `INVALID`, `READY`. |
 | `zone` | string | Output only. \[Output Only\] The name of the zone where the node group resides, such as us-central1-a. |
 
 ### `NodeGroup` (alpha) fields
@@ -786,7 +937,29 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `selfLinkWithId` | string | Output only. \[Output Only\] Server-defined URL for this resource with the resource id. |
 | `shareSettings` | ShareSettings (definition for this version: [`ShareSettings` (beta, alpha)](./compute-12.md#sharesettings-beta)) | Share-settings for the node group |
 | `size` | integer (int32) | Output only. \[Output Only\] The total number of nodes in the node group. |
-| `status` | string enum | — Values: `CREATING`, `DELETING`, `INVALID`, `READY`. |
+| `status` | string enum | Output only. Values: `CREATING`, `DELETING`, `INVALID`, `READY`. |
+| `zone` | string | Output only. \[Output Only\] The name of the zone where the node group resides, such as us-central1-a. |
+
+### `NodeGroup` (beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `autoscalingPolicy` | NodeGroupAutoscalingPolicy | Specifies how autoscaling should behave. |
+| `creationTimestamp` | string | Output only. \[Output Only\] Creation timestamp inRFC3339 text format. |
+| `description` | string | An optional description of this resource. Provide this property when you create the resource. |
+| `fingerprint` | string (byte) | — |
+| `id` | string (uint64) | Output only. \[Output Only\] The unique identifier for the resource. This identifier is defined by the server. |
+| `kind` | string | Output only. \[Output Only\] The type of the resource. Alwayscompute#nodeGroup for node group. |
+| `locationHint` | string | An opaque location hint used to place the Node close to other resources. This field is for use by internal tools that use the public API. The location hint here on the NodeGroup overrides any location_hint present in the NodeTemplate. |
+| `maintenanceInterval` | string enum | Specifies the frequency of planned maintenance events. The accepted values are: `AS_NEEDED` and `RECURRENT`. Values: `AS_NEEDED`, `PERIODIC`, `RECURRENT`. |
+| `maintenancePolicy` | string enum | Specifies how to handle instances when a node in the group undergoes maintenance. Set to one of: DEFAULT,RESTART_IN_PLACE, or MIGRATE_WITHIN_NODE_GROUP. The default value is DEFAULT. For more information, see Maintenance policies. Values: `DEFAULT`, `MAINTENANCE_POLICY_UNSPECIFIED`, `MIGRATE_WITHIN_NODE_GROUP`, `RESTART_IN_PLACE`. |
+| `maintenanceWindow` | NodeGroupMaintenanceWindow (definition for this version: [`NodeGroupMaintenanceWindow` (v1, preview, beta)](#nodegroupmaintenancewindow)) | — |
+| `name` | string | The name of the resource, provided by the client when initially creating the resource. The resource name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
+| `nodeTemplate` | string | URL of the node template to create the node group from. |
+| `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
+| `shareSettings` | ShareSettings (definition for this version: [`ShareSettings` (beta, alpha)](./compute-12.md#sharesettings-beta)) | Share-settings for the node group |
+| `size` | integer (int32) | Output only. \[Output Only\] The total number of nodes in the node group. |
+| `status` | string enum | Output only. Values: `CREATING`, `DELETING`, `INVALID`, `READY`. |
 | `zone` | string | Output only. \[Output Only\] The name of the zone where the node group resides, such as us-central1-a. |
 
 ### `NodeGroupAggregatedList` fields
@@ -819,7 +992,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `id` | string | \[Output Only\] Unique identifier for the resource; defined by the server. |
-| `items` | `array<NodeGroup>` (definitions by version: [`NodeGroup` (v1, preview, beta)](#nodegroup), [`NodeGroup` (alpha)](#nodegroup-alpha)) | A list of NodeGroup resources. |
+| `items` | `array<NodeGroup>` (definitions by version: [`NodeGroup` (v1, preview)](#nodegroup), [`NodeGroup` (beta)](#nodegroup-beta), [`NodeGroup` (alpha)](#nodegroup-alpha)) | A list of NodeGroup resources. |
 | `kind` | string | Output only. \[Output Only\] Type of resource.Always compute#nodeGroupList for lists of node groups. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
@@ -862,7 +1035,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `serverId` | string | Server ID associated with this node. |
 | `status` | string enum | — Values: `CREATING`, `DELETING`, `INVALID`, `READY`, `REPAIRING`. |
 | `totalResources` | InstanceConsumptionInfo | Output only. Total amount of available resources on the node. |
-| `upcomingMaintenance` | UpcomingMaintenance (definitions by version: [`UpcomingMaintenance` (v1, preview, beta)](./compute-14.md#upcomingmaintenance), [`UpcomingMaintenance` (alpha)](./compute-14.md#upcomingmaintenance-alpha)) | Output only. \[Output Only\] The information about an upcoming maintenance event. |
+| `upcomingMaintenance` | UpcomingMaintenance (definitions by version: [`UpcomingMaintenance` (v1, preview)](./compute-14.md#upcomingmaintenance), [`UpcomingMaintenance` (beta)](./compute-14.md#upcomingmaintenance-beta), [`UpcomingMaintenance` (alpha)](./compute-14.md#upcomingmaintenance-alpha)) | Output only. \[Output Only\] The information about an upcoming maintenance event. |
 
 ### `NodeGroupsAddNodesRequest` fields
 
@@ -903,7 +1076,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `nodeGroups` | `array<NodeGroup>` (definitions by version: [`NodeGroup` (v1, preview, beta)](#nodegroup), [`NodeGroup` (alpha)](#nodegroup-alpha)) | \[Output Only\] A list of node groups contained in this scope. |
+| `nodeGroups` | `array<NodeGroup>` (definitions by version: [`NodeGroup` (v1, preview)](#nodegroup), [`NodeGroup` (beta)](#nodegroup-beta), [`NodeGroup` (alpha)](#nodegroup-alpha)) | \[Output Only\] A list of node groups contained in this scope. |
 | `warning` | object | \[Output Only\] An informational warning that appears when the nodeGroup list is empty. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -940,7 +1113,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `nodeTypeFlexibility` | NodeTemplateNodeTypeFlexibility | Do not use. Instead, use the node_type property. |
 | `region` | string | Output only. \[Output Only\] The name of the region where the node template resides, such as us-central1. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
-| `serverBinding` | ServerBinding | Sets the binding properties for the physical server. Valid values include: - \*\[Default\]\* RESTART_NODE_ON_ANY_SERVER: Restarts VMs on any available physical server - RESTART_NODE_ON_MINIMAL_SERVER: Restarts VMs on the same physical server whenever possible See Sole-tenant node options for more information. |
+| `serverBinding` | ServerBinding | Sets the binding properties for the physical server. Valid values include: - \*\[Default\]\* RESTART_NODE_ON_ANY_SERVER: Restarts VMs on any available physical server - RESTART_NODE_ON_MINIMAL_SERVERS: Restarts VMs on the same physical server whenever possible See Sole-tenant node options for more information. |
 | `status` | string enum | Output only. \[Output Only\] The status of the node template. One of the following values:CREATING, READY, and DELETING. Values: `CREATING`, `DELETING`, `INVALID`, `READY`. |
 | `statusMessage` | string | Output only. \[Output Only\] An optional, human-readable explanation of the status. |
 
@@ -962,7 +1135,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `region` | string | Output only. \[Output Only\] The name of the region where the node template resides, such as us-central1. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
 | `selfLinkWithId` | string | Output only. \[Output Only\] Server-defined URL for this resource with the resource id. |
-| `serverBinding` | ServerBinding | Sets the binding properties for the physical server. Valid values include: - \*\[Default\]\* RESTART_NODE_ON_ANY_SERVER: Restarts VMs on any available physical server - RESTART_NODE_ON_MINIMAL_SERVER: Restarts VMs on the same physical server whenever possible See Sole-tenant node options for more information. |
+| `serverBinding` | ServerBinding | Sets the binding properties for the physical server. Valid values include: - \*\[Default\]\* RESTART_NODE_ON_ANY_SERVER: Restarts VMs on any available physical server - RESTART_NODE_ON_MINIMAL_SERVERS: Restarts VMs on the same physical server whenever possible See Sole-tenant node options for more information. |
 | `status` | string enum | Output only. \[Output Only\] The status of the node template. One of the following values:CREATING, READY, and DELETING. Values: `CREATING`, `DELETING`, `INVALID`, `READY`. |
 | `statusMessage` | string | Output only. \[Output Only\] An optional, human-readable explanation of the status. |
 
@@ -1375,7 +1548,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `items` | `array<Rollout>` | A list of Rollout resources. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1752,7 +1925,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `items` | `array<PreviewFeature>` | A list of PreviewFeature resources. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1817,7 +1990,28 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `id` | string (uint64) | \[Output Only\] The unique identifier for the resource. This identifier is defined by the server. This is \*not\* the project ID, and is just a unique ID used by Compute Engine to identify resources. |
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Always compute#project for projects. |
 | `name` | string | The project ID. For example: my-example-project. Use the project ID to make requests to Compute Engine. |
-| `quotas` | `array<Quota>` | \[Output Only\] Quotas assigned to this project. |
+| `quotas` | `array<Quota>` (definition for this version: [`Quota` (v1)](./compute-10.md#quota)) | \[Output Only\] Quotas assigned to this project. |
+| `selfLink` | string | \[Output Only\] Server-defined URL for the resource. |
+| `usageExportLocation` | UsageExportLocation | An optional naming prefix for daily usage reports and the Google Cloud Storage bucket where they are stored. |
+| `vmDnsSetting` | string enum | Output only. \[Output Only\] Default internal DNS setting used by VMs running in this project. Values: `GLOBAL_DEFAULT`, `UNSPECIFIED_VM_DNS_SETTING`, `ZONAL_DEFAULT`, `ZONAL_ONLY`. |
+| `xpnProjectStatus` | string enum | \[Output Only\] The role this project has in a shared VPC configuration. Currently, only projects with the host role, which is specified by the value HOST, are differentiated. Values: `HOST`, `UNSPECIFIED_XPN_PROJECT_STATUS`. |
+
+### `Project` (alpha) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `cloudArmorTier` | string enum | Output only. \[Output Only\] The Cloud Armor tier for this project. It can be one of the following values: CA_STANDARD,CA_ENTERPRISE_PAYGO. If this field is not specified, it is assumed to beCA_STANDARD. Values: `CA_ENTERPRISE_ANNUAL`, `CA_ENTERPRISE_PAYGO`, `CA_STANDARD`. |
+| `commonInstanceMetadata` | Metadata | Metadata key/value pairs available to all instances contained in this project. See Custom metadata for more information. |
+| `creationTimestamp` | string | \[Output Only\] Creation timestamp inRFC3339 text format. |
+| `defaultNetworkTier` | string enum | This signifies the default network tier used for configuring resources of the project and can only take the following values:PREMIUM, STANDARD. Initially the default network tier is PREMIUM. Values: `FIXED_STANDARD`, `PREMIUM`, `SELECT`, `STANDARD`, `STANDARD_OVERRIDES_FIXED_STANDARD`. |
+| `defaultServiceAccount` | string | \[Output Only\] Default service account used by VMs running in this project. |
+| `description` | string | An optional textual description of the resource. |
+| `enabledFeatures` | `array<string>` | An optional list of restricted features enabled for use on this project. |
+| `id` | string (uint64) | \[Output Only\] The unique identifier for the resource. This identifier is defined by the server. This is \*not\* the project ID, and is just a unique ID used by Compute Engine to identify resources. |
+| `kind` | string | Output only. \[Output Only\] Type of the resource. Always compute#project for projects. |
+| `managedProtectionTier` | string enum | Output only. \[Output Only\] The Cloud Armor Managed Protection (CAMP) tier for this project. It can be one of the following values:CA_STANDARD, CAMP_PLUS_PAYGO. If this field is not specified, it is assumed to beCA_STANDARD. Values: `CAMP_PLUS_ANNUAL`, `CAMP_PLUS_PAYGO`, `CA_STANDARD`. |
+| `name` | string | The project ID. For example: my-example-project. Use the project ID to make requests to Compute Engine. |
+| `quotas` | `array<Quota>` (definition for this version: [`Quota` (alpha)](./compute-10.md#quota-alpha)) | \[Output Only\] Quotas assigned to this project. |
 | `selfLink` | string | \[Output Only\] Server-defined URL for the resource. |
 | `usageExportLocation` | UsageExportLocation | An optional naming prefix for daily usage reports and the Google Cloud Storage bucket where they are stored. |
 | `vmDnsSetting` | string enum | Output only. \[Output Only\] Default internal DNS setting used by VMs running in this project. Values: `GLOBAL_DEFAULT`, `UNSPECIFIED_VM_DNS_SETTING`, `ZONAL_DEFAULT`, `ZONAL_ONLY`. |
@@ -1838,7 +2032,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Always compute#project for projects. |
 | `managedProtectionTier` | string enum | Output only. \[Output Only\] The Cloud Armor Managed Protection (CAMP) tier for this project. It can be one of the following values:CA_STANDARD, CAMP_PLUS_PAYGO. If this field is not specified, it is assumed to beCA_STANDARD. Values: `CAMP_PLUS_ANNUAL`, `CAMP_PLUS_PAYGO`, `CA_STANDARD`. |
 | `name` | string | The project ID. For example: my-example-project. Use the project ID to make requests to Compute Engine. |
-| `quotas` | `array<Quota>` | \[Output Only\] Quotas assigned to this project. |
+| `quotas` | `array<Quota>` (definition for this version: [`Quota` (beta)](./compute-10.md#quota-beta)) | \[Output Only\] Quotas assigned to this project. |
 | `selfLink` | string | \[Output Only\] Server-defined URL for the resource. |
 | `usageExportLocation` | UsageExportLocation | An optional naming prefix for daily usage reports and the Google Cloud Storage bucket where they are stored. |
 | `vmDnsSetting` | string enum | Output only. \[Output Only\] Default internal DNS setting used by VMs running in this project. Values: `GLOBAL_DEFAULT`, `UNSPECIFIED_VM_DNS_SETTING`, `ZONAL_DEFAULT`, `ZONAL_ONLY`. |
@@ -1846,7 +2040,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261026) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.

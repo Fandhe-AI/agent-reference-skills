@@ -570,11 +570,19 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 
 ### `RouterBgp`
 
-- Version: v1 (same fields in preview, beta, alpha)
+- Version: v1 (same fields in preview, beta)
+
+### `RouterBgp` (alpha)
+
+- Version: alpha
 
 ### `RouterBgpPeer`
 
 - Version: v1 (same fields in preview)
+
+### `RouterBgpPeer` (alpha)
+
+- Version: alpha
 
 ### Shape of `ReservationBlockBlockDetailedHealthInfo`
 
@@ -1023,7 +1031,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `instanceSchedulePolicy` | ResourcePolicyInstanceSchedulePolicy | Resource policy for scheduling instance operations. |
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Alwayscompute#resource_policies for resource policies. |
 | `name` | string | The name of the resource, provided by the client when initially creating the resource. The resource name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
-| `region` | string | — |
+| `region` | string | Output only. |
 | `resourceStatus` | ResourcePolicyResourceStatus | Output only. \[Output Only\] The system status of the resource policy. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined fully-qualified URL for this resource. |
 | `snapshotSchedulePolicy` | ResourcePolicySnapshotSchedulePolicy | Resource policy for persistent disks for creating snapshots. |
@@ -1042,7 +1050,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `instanceSchedulePolicy` | ResourcePolicyInstanceSchedulePolicy | Resource policy for scheduling instance operations. |
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Alwayscompute#resource_policies for resource policies. |
 | `name` | string | The name of the resource, provided by the client when initially creating the resource. The resource name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
-| `region` | string | — |
+| `region` | string | Output only. |
 | `resourceStatus` | ResourcePolicyResourceStatus | Output only. \[Output Only\] The system status of the resource policy. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined fully-qualified URL for this resource. |
 | `selfLinkWithId` | string | Output only. \[Output Only\] Server-defined URL for this resource with the resource id. |
@@ -1270,7 +1278,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `reservationConsumptionInfo` | ResourceStatusReservationConsumptionInfo | Output only. \[Output Only\] Reservation information that the instance is consuming from. |
 | `scheduling` | ResourceStatusScheduling (definitions by version: [`ResourceStatusScheduling` (v1, preview)](#resourcestatusscheduling), [`ResourceStatusScheduling` (beta, alpha)](#resourcestatusscheduling-beta)) | — |
 | `shutdownDetails` | ResourceStatusShutdownDetails | Output only. \[Output Only\] Details about the instance stopping state. |
-| `upcomingMaintenance` | UpcomingMaintenance (definition for this version: [`UpcomingMaintenance` (v1, preview, beta)](./compute-14.md#upcomingmaintenance)) | — |
+| `upcomingMaintenance` | UpcomingMaintenance (definitions by version: [`UpcomingMaintenance` (v1, preview)](./compute-14.md#upcomingmaintenance), [`UpcomingMaintenance` (beta)](./compute-14.md#upcomingmaintenance-beta)) | Output only. |
 
 ### `ResourceStatus` (alpha) fields
 
@@ -1287,7 +1295,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `scheduling` | ResourceStatusScheduling (definition for this version: [`ResourceStatusScheduling` (beta, alpha)](#resourcestatusscheduling-beta)) | — |
 | `serviceIntegrationStatuses` | `map<string, ResourceStatusServiceIntegrationStatus>` | \[Output Only\] Represents the status of the service integration specs defined by the user in instance.serviceIntegrationSpecs. |
 | `shutdownDetails` | ResourceStatusShutdownDetails | Output only. \[Output Only\] Details about the instance stopping state. |
-| `upcomingMaintenance` | UpcomingMaintenance (definition for this version: [`UpcomingMaintenance` (alpha)](./compute-14.md#upcomingmaintenance-alpha)) | — |
+| `upcomingMaintenance` | UpcomingMaintenance (definition for this version: [`UpcomingMaintenance` (alpha)](./compute-14.md#upcomingmaintenance-alpha)) | Output only. |
 
 ### `ResourceStatusAcceleratorStatus` fields
 
@@ -1547,7 +1555,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `items` | `array<RolloutPlan>` | A list of RolloutPlan resources. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1610,7 +1618,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `items` | `array<Rollout>` | A list of Rollout resources. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1746,7 +1754,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `bgp` | RouterBgp | BGP information specific to this router. |
+| `bgp` | RouterBgp (definition for this version: [`RouterBgp` (v1, preview, beta)](#routerbgp)) | BGP information specific to this router. |
 | `bgpPeers` | `array<RouterBgpPeer>` (definition for this version: [`RouterBgpPeer` (v1, preview)](#routerbgppeer)) | BGP information that must be configured into the routing stack to establish BGP peering. This information must specify the peer ASN and either the interface name, IP address, or peer IP address. Please refer toRFC4273. |
 | `creationTimestamp` | string | Output only. \[Output Only\] Creation timestamp inRFC3339 text format. |
 | `description` | string | An optional description of this resource. Provide this property when you create the resource. |
@@ -1756,7 +1764,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. \[Output Only\] Type of resource. Always compute#router for routers. |
 | `md5AuthenticationKeys` | `array<RouterMd5AuthenticationKey>` | Keys used for MD5 authentication. |
 | `name` | string | Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
-| `nats` | `array<RouterNat>` | A list of NAT services created in this router. |
+| `nats` | `array<RouterNat>` (definition for this version: [`RouterNat` (v1, preview, beta)](./compute-12.md#routernat)) | A list of NAT services created in this router. |
 | `nccGateway` | string | URI of the ncc_gateway to which this router associated. |
 | `network` | string | URI of the network to which this router belongs. |
 | `params` | RouterParams | Input only. \[Input Only\] Additional params passed with the request, but not persisted as part of resource payload. |
@@ -1767,8 +1775,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `bgp` | RouterBgp | BGP information specific to this router. |
-| `bgpPeers` | `array<RouterBgpPeer>` (definition for this version: [`RouterBgpPeer` (beta, alpha)](./compute-12.md#routerbgppeer-beta)) | BGP information that must be configured into the routing stack to establish BGP peering. This information must specify the peer ASN and either the interface name, IP address, or peer IP address. Please refer toRFC4273. |
+| `bgp` | RouterBgp (definition for this version: [`RouterBgp` (alpha)](#routerbgp-alpha)) | BGP information specific to this router. |
+| `bgpPeers` | `array<RouterBgpPeer>` (definition for this version: [`RouterBgpPeer` (alpha)](#routerbgppeer-alpha)) | BGP information that must be configured into the routing stack to establish BGP peering. This information must specify the peer ASN and either the interface name, IP address, or peer IP address. Please refer toRFC4273. |
 | `creationTimestamp` | string | Output only. \[Output Only\] Creation timestamp inRFC3339 text format. |
 | `description` | string | An optional description of this resource. Provide this property when you create the resource. |
 | `encryptedInterconnectRouter` | boolean | Indicates if a router is dedicated for use with encrypted VLAN attachments (interconnectAttachments). |
@@ -1778,7 +1786,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. \[Output Only\] Type of resource. Always compute#router for routers. |
 | `md5AuthenticationKeys` | `array<RouterMd5AuthenticationKey>` | Keys used for MD5 authentication. |
 | `name` | string | Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
-| `nats` | `array<RouterNat>` | A list of NAT services created in this router. |
+| `nats` | `array<RouterNat>` (definition for this version: [`RouterNat` (alpha)](./compute-12.md#routernat-alpha)) | A list of NAT services created in this router. |
 | `nccGateway` | string | URI of the ncc_gateway to which this router associated. |
 | `network` | string | URI of the network to which this router belongs. |
 | `params` | RouterParams | Input only. \[Input Only\] Additional params passed with the request, but not persisted as part of resource payload. |
@@ -1790,8 +1798,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `bgp` | RouterBgp | BGP information specific to this router. |
-| `bgpPeers` | `array<RouterBgpPeer>` (definition for this version: [`RouterBgpPeer` (beta, alpha)](./compute-12.md#routerbgppeer-beta)) | BGP information that must be configured into the routing stack to establish BGP peering. This information must specify the peer ASN and either the interface name, IP address, or peer IP address. Please refer toRFC4273. |
+| `bgp` | RouterBgp (definition for this version: [`RouterBgp` (v1, preview, beta)](#routerbgp)) | BGP information specific to this router. |
+| `bgpPeers` | `array<RouterBgpPeer>` (definition for this version: [`RouterBgpPeer` (beta)](./compute-12.md#routerbgppeer-beta)) | BGP information that must be configured into the routing stack to establish BGP peering. This information must specify the peer ASN and either the interface name, IP address, or peer IP address. Please refer toRFC4273. |
 | `creationTimestamp` | string | Output only. \[Output Only\] Creation timestamp inRFC3339 text format. |
 | `description` | string | An optional description of this resource. Provide this property when you create the resource. |
 | `encryptedInterconnectRouter` | boolean | Indicates if a router is dedicated for use with encrypted VLAN attachments (interconnectAttachments). |
@@ -1801,7 +1809,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. \[Output Only\] Type of resource. Always compute#router for routers. |
 | `md5AuthenticationKeys` | `array<RouterMd5AuthenticationKey>` | Keys used for MD5 authentication. |
 | `name` | string | Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
-| `nats` | `array<RouterNat>` | A list of NAT services created in this router. |
+| `nats` | `array<RouterNat>` (definition for this version: [`RouterNat` (v1, preview, beta)](./compute-12.md#routernat)) | A list of NAT services created in this router. |
 | `nccGateway` | string | URI of the ncc_gateway to which this router associated. |
 | `network` | string | URI of the network to which this router belongs. |
 | `params` | RouterParams | Input only. \[Input Only\] Additional params passed with the request, but not persisted as part of resource payload. |
@@ -1843,6 +1851,17 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `identifierRange` | string | Explicitly specifies a range of valid BGP Identifiers for this Router. It is provided as a link-local IPv4 range (from 169.254.0.0/16), of size at least /30, even if the BGP sessions are over IPv6. It must not overlap with any IPv4 BGP session ranges. Other vendors commonly call this "router ID". |
 | `keepaliveInterval` | integer (uint32) | The interval in seconds between BGP keepalive messages that are sent to the peer. Hold time is three times the interval at which keepalive messages are sent, and the hold time is the maximum number of seconds allowed to elapse between successive keepalive messages that BGP receives from a peer. BGP will use the smaller of either the local hold time value or the peer's hold time value as the hold time for the BGP connection between the two peers. If set, this value must be between 20 and 60. The default is 20. |
 
+### `RouterBgp` (alpha) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `advertiseMode` | string enum | User-specified flag to indicate which mode to use for advertisement. The options are DEFAULT or CUSTOM. Values: `CUSTOM`, `DEFAULT`. |
+| `advertisedGroups` | `array<string enum>` | User-specified list of prefix groups to advertise in custom mode. This field can only be populated if advertise_mode is CUSTOM and is advertised to all peers of the router. These groups will be advertised in addition to any specified prefixes. Leave this field blank to advertise no custom groups. Values: `ALL_PEER_VPC_SUBNETS`, `ALL_SUBNETS`, `ALL_VPC_SUBNETS`. |
+| `advertisedIpRanges` | `array<RouterAdvertisedIpRange>` | User-specified list of individual IP ranges to advertise in custom mode. This field can only be populated if advertise_mode is CUSTOM and is advertised to all peers of the router. These IP ranges will be advertised in addition to any specified groups. Leave this field blank to advertise no custom IP ranges. |
+| `asn` | integer (uint32) | Local BGP Autonomous System Number (ASN). Must be anRFC6996 private ASN, either 16-bit or 32-bit. The value will be fixed for this router resource. All VPN tunnels that link to this router will have the same local ASN. |
+| `identifierRange` | string | Explicitly specifies a range of valid BGP Identifiers for this Router. It is provided as a link-local IPv4 range (from 169.254.0.0/16), of size at least /30, even if the BGP sessions are over IPv6. It must not overlap with any IPv4 BGP session ranges. Other vendors commonly call this "router ID". |
+| `keepaliveInterval` | integer (uint32) | The interval in seconds between BGP keepalive messages that are sent to the peer. Hold time is three times the interval at which keepalive messages are sent, and the hold time is the maximum number of seconds allowed to elapse between successive keepalive messages that BGP receives from a peer. BGP will use the smaller of either the local hold time value or the peer's hold time value as the hold time for the BGP connection between the two peers. If set, this value must be between 20 and 60. The default is 20. |
+
 ### `RouterBgpPeer` fields
 
 | Field | Type | Description |
@@ -1872,9 +1891,39 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `peerIpv6NexthopAddress` | string | IPv6 address of the BGP interface outside Google Cloud Platform. |
 | `routerApplianceInstance` | string | URI of the VM instance that is used as third-party router appliances such as Next Gen Firewalls, Virtual Routers, or Router Appliances. The VM instance must be located in zones contained in the same region as this Cloud Router. The VM instance is the peer side of the BGP session. |
 
+### `RouterBgpPeer` (alpha) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `advertiseMode` | string enum | User-specified flag to indicate which mode to use for advertisement. Values: `CUSTOM`, `DEFAULT`. |
+| `advertisedGroups` | `array<string enum>` | User-specified list of prefix groups to advertise in custom mode, which currently supports the following option: - ALL_SUBNETS: Advertises all of the router's own VPC subnets. This excludes any routes learned for subnets that use VPC Network Peering. Note that this field can only be populated if advertise_mode is CUSTOM and overrides the list defined for the router (in the "bgp" message). These groups are advertised in addition to any specified prefixes. Leave this field blank to advertise no custom groups. Values: `ALL_PEER_VPC_SUBNETS`, `ALL_SUBNETS`, `ALL_VPC_SUBNETS`. |
+| `advertisedIpRanges` | `array<RouterAdvertisedIpRange>` | User-specified list of individual IP ranges to advertise in custom mode. This field can only be populated if advertise_mode is CUSTOM and overrides the list defined for the router (in the "bgp" message). These IP ranges are advertised in addition to any specified groups. Leave this field blank to advertise no custom IP ranges. |
+| `advertisedRoutePriority` | integer (uint32) | The priority of routes advertised to this BGP peer. Where there is more than one matching route of maximum length, the routes with the lowest priority value win. |
+| `bfd` | RouterBgpPeerBfd (definition for this version: [`RouterBgpPeerBfd` (alpha)](./compute-12.md#routerbgppeerbfd-alpha)) | BFD configuration for the BGP peering. |
+| `customLearnedIpRanges` | `array<RouterBgpPeerCustomLearnedIpRange>` | A list of user-defined custom learned route IP address ranges for a BGP session. |
+| `customLearnedRoutePriority` | integer (int32) | The user-defined custom learned route priority for a BGP session. This value is applied to all custom learned route ranges for the session. You can choose a value from `0` to `65335`. If you don't provide a value, Google Cloud assigns a priority of `100` to the ranges. |
+| `enable` | string enum | The status of the BGP peer connection. If set to FALSE, any active session with the peer is terminated and all associated routing information is removed. If set to TRUE, the peer connection can be established with routing information. The default is TRUE. Values: `FALSE`, `TRUE`. |
+| `enableIpv4` | boolean | Enable IPv4 traffic over BGP Peer. It is enabled by default if the peerIpAddress is version 4. |
+| `enableIpv6` | boolean | Enable IPv6 traffic over BGP Peer. It is enabled by default if the peerIpAddress is version 6. |
+| `exportPolicies` | `array<string>` | List of export policies applied to this peer, in the order they must be evaluated. The name must correspond to an existing policy that has ROUTE_POLICY_TYPE_EXPORT type. |
+| `importPolicies` | `array<string>` | List of import policies applied to this peer, in the order they must be evaluated. The name must correspond to an existing policy that has ROUTE_POLICY_TYPE_IMPORT type. |
+| `interfaceName` | string | Name of the interface the BGP peer is associated with. |
+| `ipAddress` | string | IP address of the interface inside Google Cloud Platform. |
+| `ipv4NexthopAddress` | string | IPv4 address of the interface inside Google Cloud Platform. |
+| `ipv6NexthopAddress` | string | IPv6 address of the interface inside Google Cloud Platform. |
+| `linkedCustomHardware` | string | The linked custom hardware resource. The URI of the custom hardware link attachment is where you will establish the BGP session from the Cloud Router. This link attachment must reside in the same subnetwork as the associated router interface. |
+| `managementType` | string enum | Output only. \[Output Only\] The resource that configures and manages this BGP peer. - MANAGED_BY_USER is the default value and can be managed by you or other users - MANAGED_BY_ATTACHMENT is a BGP peer that is configured and managed by Cloud Interconnect, specifically by an InterconnectAttachment of type PARTNER. Google automatically creates, updates, and deletes this type of BGP peer when the PARTNER InterconnectAttachment is created, updated, or deleted. Values: `MANAGED_BY_ATTACHMENT`, `MANAGED_BY_USER`. |
+| `md5AuthenticationKeyName` | string | Present if MD5 authentication is enabled for the peering. Must be the name of one of the entries in the Router.md5_authentication_keys. The field must comply with RFC1035. |
+| `name` | string | Name of this BGP peer. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
+| `peerAsn` | integer (uint32) | Peer BGP Autonomous System Number (ASN). Each BGP interface may use a different value. |
+| `peerIpAddress` | string | IP address of the BGP interface outside Google Cloud Platform. |
+| `peerIpv4NexthopAddress` | string | IPv4 address of the BGP interface outside Google Cloud Platform. |
+| `peerIpv6NexthopAddress` | string | IPv6 address of the BGP interface outside Google Cloud Platform. |
+| `routerApplianceInstance` | string | URI of the VM instance that is used as third-party router appliances such as Next Gen Firewalls, Virtual Routers, or Router Appliances. The VM instance must be located in zones contained in the same region as this Cloud Router. The VM instance is the peer side of the BGP session. |
+
 ## Notes
 
-- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261026) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Google-internal links in the Discovery descriptions (short links `go/`, `b/`, `cs/`, `google3/` and `yaqs/`, their `http://` forms such as `http://go/...`, and links to Google-internal hosts such as `*.corp.google.com` and `*.googleplex.com`, with or without a scheme) are replaced with `(internal link)`; they are not reachable outside Google.
