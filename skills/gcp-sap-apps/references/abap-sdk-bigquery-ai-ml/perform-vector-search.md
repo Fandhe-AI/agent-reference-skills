@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Perform vector similarity search (BigQuery AI and ML SDK for ABAP)
 
-The BigQuery AI and ML SDK for ABAP (on-premises or any cloud edition v1.15) performs vector search on vectorized enterprise data in BigQuery through natural language search strings, from ABAP agents or applications. It uses the BigQuery function `VECTOR_SEARCH` with vector indexes for approximate results, with BigQuery as the vector database.
+The BigQuery AI and ML SDK for ABAP (on-premises or any cloud edition v1.16) performs vector search on vectorized enterprise data in BigQuery through natural language search strings, from ABAP agents or applications. It uses the BigQuery function `VECTOR_SEARCH` with vector indexes for approximate results, with BigQuery as the vector database.
 
 ## Signature / Usage
 
@@ -72,8 +72,8 @@ DATA(ls_search_response) = lo_bq_vector_search->find_nearest_neighbors( io_query
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/perform-vector-search (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Edition: on-premises or any cloud edition v1.15 only; the SAP BTP edition v1.1 page is https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/bq-ai-ml-sdk/perform-vector-search.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/perform-vector-search (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Edition: on-premises or any cloud edition v1.16 only; not available in the SAP BTP edition (the SAP BTP URL redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available).
 - Pricing: the SDK is offered at no cost; you pay for the `CREATE VECTOR INDEX` statement and the `VECTOR_SEARCH` function at BigQuery compute pricing (https://cloud.google.com/bigquery/pricing).
 - The `TOP_K` sample value is not quoted (`iv_top_k = TOP_K`) whereas `DISTANCE_TYPE` is also unquoted and `FRACTION_LISTS_TO_SEARCH` is quoted; kept verbatim from the source.
 - `VECTOR_SEARCH` definition: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions#vector_search. BigQuery itself is covered by the gcp-bigquery skill.

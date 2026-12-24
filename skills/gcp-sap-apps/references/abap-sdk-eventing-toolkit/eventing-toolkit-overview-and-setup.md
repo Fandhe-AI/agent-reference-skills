@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Business Eventing Toolkit for SAP: overview, installation and configuration
 
-The Business Eventing Toolkit for SAP provides event-driven integration between SAP and Google Cloud: it publishes SAP events (BOR events, RAP events, change documents, IDoc events) to Google Cloud targets. It is shipped as a subpackage of the on-premises or any cloud edition of ABAP SDK for Google Cloud (v1.15) and is only available with that edition. It is intended for ABAP developers, SAP solution architects and cloud architects who know the ABAP SDK for Google Cloud and the CloudEvents notations and terminology.
+The Business Eventing Toolkit for SAP provides event-driven integration between SAP and Google Cloud: it publishes SAP events (BOR events, RAP events, change documents, IDoc events) to Google Cloud targets. It is shipped as a subpackage of the on-premises or any cloud edition of ABAP SDK for Google Cloud (v1.16) and is only available with that edition. It is intended for ABAP developers, SAP solution architects and cloud architects who know the ABAP SDK for Google Cloud and the CloudEvents notations and terminology.
 
 ## Signature / Usage
 
@@ -33,7 +33,7 @@ Publish event data programmatically to the configured targets:
 
 ### Install and prepare
 
-1. Install the latest version of the on-premises or any cloud edition of the SDK: it installs the toolkit. If you use version 1.9 or earlier, update the SDK to the latest version (Update ABAP SDK for Google Cloud, `install-config#abap-sdk-update`).
+1. Install the latest version of the on-premises or any cloud edition of the SDK: it installs the toolkit. If you use version 1.9 or earlier, update the SDK to the latest version (Update ABAP SDK for Google Cloud, `install-config#abap-sdk-update`). Before you update to version 1.16 or later, remove any `cl_http_utility=>escape_url` calls on SDK path or query parameters (the SDK now encodes them, and double encoding causes HTTP 400 or 404 errors). If you use RFC destinations, also grant `S_RFC_ADM` with `ACTVT = 03` on each configured RFC destination to the dialog and background users who call Google Cloud APIs.
 2. Enable the Google Cloud APIs of the targets you use (for example the Pub/Sub API).
 3. Reuse the SDK authentication setup: the service account in the client key configuration needs the IAM roles of the target service; note the client key for the toolkit configuration.
 
@@ -77,8 +77,9 @@ To reach other Google Cloud services or custom targets: in transaction `SE24` cr
 
 ## Notes
 
-- Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-configuration (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-configuration (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (update cautions, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-publish-events (the overview and setup pages have no code of their own).
 - Edition: the source states that the Business Eventing Toolkit for SAP is only available with the on-premises or any cloud edition of ABAP SDK for Google Cloud; only those pages are collected.
 - Source inconsistency: this page says to update the SDK if you use "version 1.9 or earlier", while the BigQuery Toolkit pages (category `abap-sdk-bigquery-toolkit`) say "version 1.8 or earlier" must update and that 1.9 installs the toolkit by default. The sources do not reconcile the two; both are kept as written.

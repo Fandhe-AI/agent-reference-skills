@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # BigQuery Toolkit for SAP: operations (dynamic chunk size, transport, validation, CSV field map)
 
-Operational tasks for the BigQuery Toolkit for SAP (on-premises or any cloud edition v1.15) that SAP administrators and developers perform to manage replication from SAP systems to BigQuery: dynamic chunk size, transporting mass transfer settings to production, viewing settings, validating replication with record counts, and editing the field map in a CSV file. Error handling flags, structure changes, enhancement exits and advanced settings are on a sibling page.
+Operational tasks for the BigQuery Toolkit for SAP (on-premises or any cloud edition v1.16) that SAP administrators and developers perform to manage replication from SAP systems to BigQuery: dynamic chunk size, transporting mass transfer settings to production, viewing settings, validating replication with record counts, and editing the field map in a CSV file. Error handling flags, structure changes, enhancement exits and advanced settings are on a sibling page.
 
 ## Signature / Usage
 
@@ -102,11 +102,11 @@ SAP_TABLE_NAME,SAP_FIELD_NAME3,BIGQUERY_DATA_TYPE,BIGQUERY_FIELD_NAME3,BIGQUERY_
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-operations (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-operations (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source writes `WHERE operation_flag = 'I' | 'D' | 'U'`, which is not valid GoogleSQL; it is replaced by `IN ('I', 'D', 'U')`.
 - The third SQL query is kept in a `text` fence because it contains the placeholder `KEY_FIELD_1, ..., KEY_FIELD_N`.
 - Source inconsistency: this page says that in the **Send Uncompressed Flag** CSV column "to enable record compression, mark the field with only an `X`"; the overview page (`bq-toolkit-for-sap-overview`) and the configuration page say that selecting **Send Uncompressed Flag** sends the field uncompressed. Both are kept as written.
-- Edition: on-premises or any cloud edition v1.15 only; SAP BTP edition v1.1 page https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/bq-toolkit-for-sap-operations.
+- Edition: on-premises or any cloud edition v1.16 only; not available in the SAP BTP edition (the SAP BTP URL redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available).
 - Transporting settings and editing configuration tables change an SAP system; validate in a QA or sandbox system first, as the source says.
 - The source also shows SAP GUI screenshots and the full click paths; they are condensed above.
 - BigQuery itself is covered by the gcp-bigquery skill.

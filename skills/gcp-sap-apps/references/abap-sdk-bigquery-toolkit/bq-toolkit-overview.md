@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # BigQuery Toolkit for SAP: overview and performance planning
 
-The BigQuery Toolkit for SAP lets you programmatically access BigQuery resources within your SAP environment using ABAP, without writing boilerplate code for table definition synchronization, data type mapping, data chunking and error handling. Unlike BigQuery Connector for SAP, which requires an SAP Landscape Transformation Replication Server, the toolkit can be used within any SAP ERP system where ABAP is supported. It uses the BigQuery streaming API, which supports append-only operations for streaming data to BigQuery. This page covers on-premises or any cloud edition v1.15 of ABAP SDK for Google Cloud.
+The BigQuery Toolkit for SAP lets you programmatically access BigQuery resources within your SAP environment using ABAP, without writing boilerplate code for table definition synchronization, data type mapping, data chunking and error handling. Unlike BigQuery Connector for SAP, which requires an SAP Landscape Transformation Replication Server, the toolkit can be used within any SAP ERP system where ABAP is supported. It uses the BigQuery streaming API, which supports append-only operations for streaming data to BigQuery. This page covers on-premises or any cloud edition v1.16 of ABAP SDK for Google Cloud.
 
 ## Signature / Usage
 
@@ -96,9 +96,9 @@ When uncompressed data is sent, empty fields retain the value they were initiali
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-replication (the overview twin has no code).
-- Edition: on-premises or any cloud edition v1.15 only. The SAP BTP edition v1.1 page is https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/bq-toolkit-for-sap-overview.
+- Edition: on-premises or any cloud edition v1.16 only; not available in the SAP BTP edition (the SAP BTP URL redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available).
 - For better performance the source recommends not selecting **Send Uncompressed Flag** at table level; if you need uncompressed data for only specific fields, select it at field level.
 - Source inconsistency: the data transfer configuration list names the table `/GOOG/BQTR_MASTER`, while the other pages of the source name the mass transfer table `/GOOG/BQTR_MASTR`.
 - BigQuery Connector for SAP (SLT based) is described in the bq-connector guides: https://docs.cloud.google.com/sap/docs/bq-connector/latest/planning. BigQuery streaming API: https://docs.cloud.google.com/bigquery/streaming-data-into-bigquery. BigQuery itself is covered by the gcp-bigquery skill.
