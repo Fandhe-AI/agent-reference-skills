@@ -58,3 +58,4 @@ $ sam remote callback heartbeat my-callback-id
 - [sam remote callback succeed](./sam-cli-command-reference-sam-remote-callback-succeed.md)
 - [sam remote callback fail](./sam-cli-command-reference-sam-remote-callback-fail.md)
 - [sam local callback heartbeat](./sam-cli-command-reference-sam-local-callback-heartbeat.md)
+- [sam remote callback](./sam-cli-command-reference-sam-remote-callback.md)
