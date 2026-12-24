@@ -289,6 +289,7 @@
 | gcloud compute interconnects groups list | 3 commands (alpha, beta, ga); compute interconnects groups list … | [compute-interconnects-groups-list.md](./compute-interconnects-groups-list.md) |
 | gcloud compute interconnects groups remove-members | 3 commands (alpha, beta, ga); compute interconnects groups remove-members … | [compute-interconnects-groups-remove-members.md](./compute-interconnects-groups-remove-members.md) |
 | gcloud compute interconnects groups set-iam-policy | 3 commands (alpha, beta, ga); compute interconnects groups set-iam-policy … | [compute-interconnects-groups-set-iam-policy.md](./compute-interconnects-groups-set-iam-policy.md) |
+| gcloud compute interconnects groups test-iam-permissions | 3 commands (alpha, beta, ga); compute interconnects groups test-iam-permissions … | [compute-interconnects-groups-test-iam-permissions.md](./compute-interconnects-groups-test-iam-permissions.md) |
 | gcloud compute interconnects groups update | 3 commands (alpha, beta, ga); compute interconnects groups update … | [compute-interconnects-groups-update.md](./compute-interconnects-groups-update.md) |
 | gcloud compute interconnects list | 3 commands (alpha, beta, ga); compute interconnects list … | [compute-interconnects-list.md](./compute-interconnects-list.md) |
 | gcloud compute interconnects locations describe | 3 commands (alpha, beta, ga); compute interconnects locations describe … | [compute-interconnects-locations-describe.md](./compute-interconnects-locations-describe.md) |

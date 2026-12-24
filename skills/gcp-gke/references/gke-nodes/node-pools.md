@@ -28,6 +28,13 @@ gcloud container node-pools list --cluster CLUSTER_NAME \
 | Multi-zonal clusters | Node pools are replicated to every zone automatically (new and deleted pools too), which consumes more regional quota |
 | Autopilot-managed node pools (in Standard) | Created by GKE for Autopilot ComputeClasses. Only manual version upgrades are allowed; no other updates, and they cannot be deleted |
 
+### Default memory and CPU reservations on nodes
+
+| Node pool version | Memory | CPU |
+|-------------------|--------|-----|
+| 1.36.6-gke.1146000 or later (1.36), 1.37.2-gke.1325000 or later (1.37 and later) | The lower of the earlier formula and `(15 MiB * MaxPodsPerNode) + BaseOverhead` (500 MiB on Container-Optimized OS, 700 MiB on Ubuntu, plus a buffer with Image streaming); another 100 MiB for Pod eviction | At most 1 vCPU for standard, non-fractional instances |
+| Earlier | Based on the total memory of the node (for example 25% of the first 4 GiB, 20% of the next 4 GiB) | Based on the total cores of the node |
+
 ### Node pool deletion behavior
 
 | Aspect | Behavior |
@@ -43,6 +50,8 @@ gcloud container node-pools list --cluster CLUSTER_NAME \
 - Deleting a node pool is destructive (nodes and running workloads are removed); try it on a disposable cluster first.
 - Pods choose a node pool indirectly through `nodeSelector` / resource requests, not through the Service configuration.
 - Snippet taken from https://docs.cloud.google.com/kubernetes-engine/docs/how-to/node-pools (the source concept page has no code).
+- After an upgrade to a version with the newer reservation formula, 10%-15% more memory can be available for workloads (GKE release notes, 2026-12-02). On Standard node pools running 1.36.6-gke.1146000 or later you can customize the reservations.
+- Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/plan-node-sizes (memory and CPU reservations only; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/node-pools (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

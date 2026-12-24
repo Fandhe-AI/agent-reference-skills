@@ -12,7 +12,7 @@ Supabase では、各環境（Local / Staging / Production）を個別のプロ�
 Local Development
   ↓ supabase db diff / migration new
 Git Repository (migrations/)
-  ↓ CI/CD (staging branch)
+  ↓ CI/CD (develop branch)
 Staging Project
   ↓ CI/CD (main branch)
 Production Project
@@ -41,7 +41,7 @@ supabase db reset
 supabase link --project-ref <staging-project-ref>
 
 # マイグレーション適用
-supabase db push
+supabase db push --remote
 ```
 
 ### 3. 本番環境へのデプロイ
@@ -51,7 +51,7 @@ supabase db push
 supabase link --project-ref <production-project-ref>
 
 # マイグレーション適用
-supabase db push
+supabase db push --remote
 ```
 
 ## プロジェクト間のマイグレーション同期
@@ -60,46 +60,76 @@ supabase db push
 
 ```
 main        → Production
-staging     → Staging
+develop     → Staging
 feature/*   → Local Development
 ```
 
 ### CI/CD 設定例
 
+Adapted (not in the official docs): `actions/checkout` and `supabase/setup-cli` are pinned to commit SHAs and the project ref variable is quoted.
+
 ```yaml
-# .github/workflows/deploy.yml
-name: Deploy
+# .github/workflows/staging.yml
+name: Deploy Migrations to Staging
+
 on:
   push:
-    branches: [main, staging]
-    paths:
-      - 'supabase/migrations/**'
+    branches:
+      - develop
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.STAGING_DB_PASSWORD }}
+      SUPABASE_PROJECT_ID: ${{ secrets.STAGING_PROJECT_ID }}
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
-      - name: Set project ref
-        id: project
-        run: |
-          if [ "${{ github.ref_name }}" = "main" ]; then
-            echo "ref=${{ secrets.PROD_PROJECT_REF }}" >> $GITHUB_OUTPUT
-            echo "password=${{ secrets.PROD_DB_PASSWORD }}" >> $GITHUB_OUTPUT
-          else
-            echo "ref=${{ secrets.STAGING_PROJECT_REF }}" >> $GITHUB_OUTPUT
-            echo "password=${{ secrets.STAGING_DB_PASSWORD }}" >> $GITHUB_OUTPUT
-          fi
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: latest
 
-      - name: Link and push
-        run: |
-          supabase link --project-ref ${{ steps.project.outputs.ref }}
-          supabase db push
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_DB_PASSWORD: ${{ steps.project.outputs.password }}
+      - run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
+      - run: supabase db push --yes --remote
+```
+
+この例は、main への push のたびに、未適用の migration を承認なしで本番へ適用する。承認を挟む場合は、先に GitHub の environment を作って Required reviewers を設定し、その名前を job の `environment:` に指定する（未作成の名前を書くと、保護ルールの無い environment が自動で作られ、承認なしで進む）。GitHub Free / Pro / Team では、Required reviewers は public リポジトリでしか使えない。
+
+Adapted (not in the official docs): `actions/checkout` and `supabase/setup-cli` are pinned to commit SHAs and the project ref variable is quoted.
+
+```yaml
+# .github/workflows/production.yml
+name: Deploy Migrations to Production
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.PRODUCTION_DB_PASSWORD }}
+      SUPABASE_PROJECT_ID: ${{ secrets.PRODUCTION_PROJECT_ID }}
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: latest
+
+      - run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
+      - run: supabase db push --yes --remote
 ```
 
 ## 環境変数管理
@@ -132,8 +162,8 @@ SUPABASE_DB_PASSWORD=<db-password>
 
 ```bash
 # Edge Functions のシークレットを環境ごとに設定
-supabase secrets set --project-ref <staging-ref> MY_SECRET=staging_value
-supabase secrets set --project-ref <prod-ref> MY_SECRET=production_value
+supabase secrets set MY_SECRET=staging_value --remote=<staging-ref>
+supabase secrets set MY_SECRET=production_value --remote=<prod-ref>
 ```
 
 ## 環境間の差異管理
@@ -162,6 +192,13 @@ const environment = Deno.env.get('ENVIRONMENT') || 'development'
 - 環境変数はバージョン管理に含めない（`.gitignore` に追加）
 - CI/CD でマイグレーションの適用を自動化する
 - 各環境のプロジェクト参照 ID とパスワードは GitHub Secrets 等で管理する
+
+## Notes
+
+- CLI v3 では `db push` はローカルが既定で、リモートには `--remote` が必要。非対話の実行では `--yes` も必要（`secrets set` を含む）
+- Source: https://supabase.com/docs/guides/deployment/managing-environments.md 、 https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）
+- Source（environment の承認）: https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments （取得日 2026-12-24）
+- Adapted workflows (staging and production): `actions/checkout` is moved from the official `@v4` to the v6.0.2 commit SHA and `supabase/setup-cli` from `@v1` to the v3.2.0 commit SHA, and the project ref variable is quoted.
 
 ## 関連
 

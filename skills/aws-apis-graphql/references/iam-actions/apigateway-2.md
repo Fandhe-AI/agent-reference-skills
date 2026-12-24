@@ -8,16 +8,55 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `apigateway:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `apigateway` from the Service Authorization Reference. This prefix is split into 2 pages; each page continues the tables of the previous one.
 
+Snippet taken from https://docs.aws.amazon.com/apigateway/latest/developerguide/security_iam_id-based-policy-examples.html (lines 83-96 of its Markdown twin https://docs.aws.amazon.com/apigateway/latest/developerguide/security_iam_id-based-policy-examples.md, retrieved 2026-12-24, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
+```json
+{
+  "Version":"2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "apigateway:GET"
+      ],
+      "Resource": [
+        "arn:aws:apigateway:us-east-1::/apis/a123456789/*"
+      ]
+    }
+  ]
+}
+```
+
 ## Options / Props
 
-### API operations and the actions they authorize (continued)
+### Condition keys (continued)
 
-#### Amazon API Gateway Management (`list_apigateway`) (continued)
+#### Amazon API Gateway Management V2 (`list_apigatewayv2`) (continued)
+
+Section of the Service Authorization Reference: https://docs.aws.amazon.com/service-authorization/latest/reference/list_apigatewayv2.html
+
+| Condition key | Description | Type |
+|---|---|---|
+| `apigateway:Resource/RoutingMode` | Filters access by routing mode of the existing domain name. Available during the UpdateDomainName and DeleteDomainName operations | String |
+| `apigateway:Resource/SecurityPolicy` | Filters access by TLS version. Available during the UpdateDomainName and DeleteDomainName operations | ArrayOfString |
+| `apigateway:Resource/Stage` | Filters access by a ProductRestEndpointPage's Amazon API Gateway Stage Name associated with the resource | String |
+| `aws:RequestTag/${TagKey}` | Filters access by the presence of tag key-value pairs in the request | String |
+| `aws:ResourceTag/${TagKey}` | Filters access by tag key-value pairs attached to the resource | String |
+| `aws:TagKeys` | Filters access by the presence of tag keys in the request | ArrayOfString |
+
+### API operations and the actions they authorize
+
+#### Amazon API Gateway Management (`list_apigateway`)
 
 Section of the Service Authorization Reference: https://docs.aws.amazon.com/service-authorization/latest/reference/list_apigateway.html
 
 | Operation | SDK client | IAM actions |
 |---|---|---|
+| `CreateApiKey` | not listed | `apigateway:POST`, `apigateway:PUT` |
+| `CreateAuthorizer` | not listed | `apigateway:POST`, `iam:PassRole` |
+| `CreateBasePathMapping` | not listed | `apigateway:POST` |
 | `CreateDeployment` | not listed | `apigateway:POST` |
 | `CreateDocumentationPart` | not listed | `apigateway:POST` |
 | `CreateDocumentationVersion` | not listed | `apigateway:POST` |
@@ -252,8 +291,9 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_apigateway.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_apigatewayv2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `apigateway:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_apigateway.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_apigatewayv2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/apigateway/latest/developerguide/security_iam_id-based-policy-examples.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/apigateway/latest/developerguide/security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 83-96 the Markdown twin wraps 1 placeholder value of the policy example in double curly braces (for example `{{us-east-1}}`); only the braces were removed, leaving the values unchanged.
 - The documentation lists this prefix in 2 sections (separate pages of the Service Authorization Reference). This page does not merge them: each table has one sub-table per section, headed by the section title and followed by the URL of its page, so an action, resource type or condition key that appears in several sections has one row per section with that section's own description, access level, resource types and condition keys.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - Other parts of this prefix: [apigateway-1.md](apigateway-1.md).

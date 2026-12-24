@@ -73,19 +73,13 @@ Memory options are determined by the Compute Engine machine type. In "Certified 
 
 ### Certified custom machine types for SAP HANA (production)
 
-SAP certifies only a subset of the custom machine types. Custom machine types follow the customization rules defined by Compute Engine (see "Create a VM with a custom machine type").
-
-| Base machine type | vCPUs | Memory (GB) | Operating system | CPU platforms |
-| --- | --- | --- | --- | --- |
-| `n1-highmem` | A number of vCPUs from 32 to 64 that is evenly divisible by 2. | 6.5 GB for each vCPU | RHEL, SUSE | Intel Broadwell |
-| `n2-highmem` (Scale up only) | On Intel Ice Lake, a number of vCPUs from 32 to 80 that is evenly divisible by 4. On Intel Cascade Lake, a number of vCPUs from 32 to 80 that is evenly divisible by 4. | Up to 8 GB per vCPU | RHEL, SUSE | Intel Ice Lake, Intel Cascade Lake |
+SAP also certifies custom machine types for production use of SAP HANA on Google Cloud. Custom machine types are subject to customization rules defined by Compute Engine, which differ by machine type (see "Create a VM with a custom machine type"). To view the certified custom machine types, go to "Certified solutions and machine types", select **SAP HANA** in the **Certified SAP solution** menu, and see the machine types that end with `custom` in their names. The certified vCPU and memory conditions are on the `sap-certifications-hana.md` page of the `sap-overview` category; the CPU platforms of `n2-highmem-custom` are on `sap-certifications-general-purpose.md`.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-planning-guide (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-planning-guide (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - SAP certifies only a subset of Compute Engine machine types; some are not available in all regions (see "Available regions & zones"). SAP also lists them in the Certified and supported SAP HANA hardware directory (`https://www.sap.com/dmc/exp/2014-09-02-hana-hardware/enEN/#/solutions?filters=iaas;ve:29`). The certified machine type table is generated from SAP certification data (see the `sap-overview` category, `sap-certifications` page, and `https://docs.cloud.google.com/sap/docs/sap-certifications#certified-solutions-and-machine-types`).
 - Compute Engine machine types, machine families and sole-tenant node documentation belong to the `gcp-compute` skill; the compute IAM roles belong to `gcp-compute`.
-- The custom-machine-type table lists RHEL / SUSE as links to the certified OS table; see `hana-os-support.md`.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/compute/sole-tenancy/node-templates/create (gcloud 593.0.0 help).
 - The source also shows deployment-architecture diagrams for sole-tenant nodes (scale-up and scale-up HA; multi-host scale-out and scale-out HA without node anti-affinity) and Console steps; they are omitted.
 - Pricing, quota and licensing statements are copied from the source; prices are not copied (see the pricing pages linked from the source).

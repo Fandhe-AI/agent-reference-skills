@@ -33,7 +33,7 @@ Each Web Function runtime follows the same deprecation cycle as the correspondin
 Lambda automatically patches managed Web Function runtimes with security updates and bug fixes. Patching applies to the underlying runtime layer and does not change your application code. Your revision's `runtime` identifier always resolves to the latest patched version of that major runtime.
 
 > [!NOTE]
-> Runtime management controls are not supported for Web Functions. You cannot pin to a specific patch version or disable automatic patching. Lambda always uses the latest patched version of the runtime that you specify.
+> Runtime management controls are not supported for Web Functions. You cannot choose a specific patch version or disable automatic patching. Lambda always uses the latest patched version of the runtime that you specify.
 > Web Functions also don't use the [Two-phase runtime version rollout](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html#runtime-management-two-phase) that applies to Lambda Event Functions. A new patched runtime version reaches your Web Function in a single rollout, and a revision never remains on an earlier patch version.
 
 For more information about how Lambda manages runtime updates, see [Understanding how Lambda manages runtime updates](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html).
@@ -50,7 +50,7 @@ Each request is bound by the revision's `timeoutSeconds` setting. For the startu
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-runtimes.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/web-functions-runtimes.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-runtimes.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/web-functions-runtimes.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Omitted: the closing section "Language-specific considerations" is a list of links to the Node.js and Python pages and is not reproduced; see Related.
 
 ## Related

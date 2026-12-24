@@ -165,7 +165,7 @@ On RHEL, on the primary host as `SID_LCadm`, test the status reported by the hoo
 
 ## Options / Props
 
-### `action_on_lost` values
+### `action_on_lost` values (SLES hook `susChkSrv`)
 
 | Value | Action when the hook identifies a lost `indexserver` |
 | --- | --- |
@@ -174,9 +174,11 @@ On RHEL, on the primary host as `SID_LCadm`, test the status reported by the hoo
 | `kill` | The hook triggers `HDB kill-<signal>` |
 | `fence` | The hook triggers `crm node fence <host>` |
 
+The RHEL guide does not list the values; its example uses `stop`.
+
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-sles and https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-rhel, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-sles and https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-rhel, retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0.
 - Merged SLES / RHEL page. SLES for SAP 15 SP6 or later uses the `susHanaSR` / `susTkOver` hooks of `SAPHanaSR-angi`; earlier SLES uses `SAPHanaSR` with `susChkSrv`. Details of `action_on_lost`: https://github.com/SUSE/SAPHanaSR/blob/main/man/susChkSrv.py.7 (the source calls it the `susCheckSrv.py` man page).
 - To implement the HA/DR provider hooks on a pre-existing SAP HANA system with near-zero downtime, see the SAP HANA operations guide: https://docs.cloud.google.com/sap/docs/sap-hana-operations-guide.
 - The sudoers procedure is the vendor-recommended approach; instead of a drop-in file you can add the required access directly to `/etc/sudoers`.

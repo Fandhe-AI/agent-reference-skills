@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Invoke Claude models: send requests
 
-The Agent Platform SDK for ABAP (on-premises or any cloud edition v1.15) provides the class `/GOOG/CL_MODEL_CLAUDE` to invoke Anthropic Claude models with text, image and document input from an SAP system. Use cases named by the source: summarizing free-form text, describing or interpreting media assets, translating between languages. Prerequisites (install guide in category `abap-sdk-vertex-ai-setup`, https://docs.cloud.google.com/sap/docs/abap-sdk/vertex-ai-sdk/latest/install-configure-vertex-ai-sdk-abap): Agent Platform API enabled; a supported Claude model enabled from the Model Garden in your Google Cloud project; the SDK installed; authentication set up; model generation parameters for Claude configured.
+The Agent Platform SDK for ABAP (on-premises or any cloud edition v1.16) provides the class `/GOOG/CL_MODEL_CLAUDE` to invoke Anthropic Claude models with text, image and document input from an SAP system. Use cases named by the source: summarizing free-form text, describing or interpreting media assets, translating between languages. Prerequisites (install guide in category `abap-sdk-vertex-ai-setup`, https://docs.cloud.google.com/sap/docs/abap-sdk/vertex-ai-sdk/latest/install-configure-vertex-ai-sdk-abap): Agent Platform API enabled; a supported Claude model enabled from the Model Garden in your Google Cloud project; the SDK installed; authentication set up; model generation parameters for Claude configured.
 
 ## Signature / Usage
 
@@ -146,8 +146,8 @@ lo_model->set_anthropic_version( 'ANTHROPIC_VERSION' ).
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/invoke-claude-models (on-premises or any cloud edition v1.15; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Edition: only the on-premises or any cloud edition v1.15 twin is collected for this page. The twin links an SAP BTP edition v1.1 page at https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/invoke-claude-models (not collected); do not assume it matches.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/invoke-claude-models (on-premises or any cloud edition v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Edition: on-premises or any cloud edition v1.16 only; not available in the SAP BTP edition (the SAP BTP URL redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available).
 - The source mentions Anthropic version documentation at https://docs.anthropic.com/en/api/claude-on-vertex-ai and the Claude model list at https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude. No model IDs or regions are written on this twin.
 - Corrected from the official docs: the "Set assistant text" sample assigns `lv_assistant_text` but passes `lv_instruction` to `set_assistant_text`; the snippet above passes `lv_assistant_text`.
 - The snippets are fragments: the twin does not declare `lv_prompt`, `lv_response` or `lv_stop_reason` in them.

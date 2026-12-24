@@ -81,7 +81,7 @@ skills/gcp-agent-platform/
     live-api/                        # 8 ページ
     model-garden-open-partner-models/   # 12 ページ
     tuning/                          # 5 ページ
-    evaluation/                      # 12 ページ
+    evaluation/                      # 13 ページ
     consumption-provisioned-throughput/ # 8 ページ
     safety-responsible-ai/           # 8 ページ
     security-iam-vpc-sc-cmek/        # 7 ページ
@@ -89,14 +89,14 @@ skills/gcp-agent-platform/
     agent-runtime-develop/           # 8 ページ
     agent-runtime-deploy-manage/     # 6 ページ
     sessions-memory-bank/            # 5 ページ
-    agent-gateway-governance/        # 6 ページ
+    agent-gateway-governance/        # 8 ページ
     agent-identity-registry/         # 8 ページ
     rag-engine/                      # 10 ページ
     vector-search-agent-retrieval/   # 6 ページ
     gemini-cloud-assist-code-assist/ # 8 ページ
 ```
 
-手書きの 22 カテゴリが合計 158 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
+手書きの 22 カテゴリが合計 161 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/` のコマンド数（リリーストラック合算）: `ai` 267 / `ai-platform` 91 / `gemini` 96 / `vector-search` 56 / `agent-identity` 100 / `agent-registry` 85 / `developer-knowledge` 9 / `mldiagnostics` 14（このほか `agent-registry` に、配下のコマンドがすべて hidden のコマンドグループの見出しが 1 件。`gcloud alpha agent-registry operations`）
 - `references/rest/` `references/rest-schemas/` の API（5）: `aiplatform`（Agent Platform API。スキーマ 3994）/ `agentregistry`（75）/ `deepreview`（29）/ `ml`（旧 AI Platform Training & Prediction。86）/ `datalabeling`（194）。各メソッドの `Versions` 行で v1 / v1beta1 等を確認する
@@ -133,7 +133,7 @@ skills/gcp-agent-platform/
 | Live API（WebSocket / SDK・音声・映像ストリーム・セッション管理・言語と音声の設定） | live-api | [references/live-api/README.md](references/live-api/README.md) |
 | Model Garden のモデル探索・オープン / パートナーモデルの呼び出しとデプロイ・Hugging Face・vLLM・モデルアクセスの制御 | model-garden-open-partner-models | [references/model-garden-open-partner-models/README.md](references/model-garden-open-partner-models/README.md) |
 | supervised tuning（SFT）・preference tuning・RLFT（reward scorer）・チェックポイント・継続チューニング・tuning データの準備・tuning ジョブの管理 | tuning | [references/tuning/README.md](references/tuning/README.md) |
-| Gen AI evaluation service（データセット・ルーブリック・agent 評価・online 評価・結果の表示） | evaluation | [references/evaluation/README.md](references/evaluation/README.md) |
+| Gen AI evaluation service（データセット・ルーブリック・agent 評価・Harbor による環境ベースの評価・online 評価・結果の表示） | evaluation | [references/evaluation/README.md](references/evaluation/README.md) |
 | Provisioned Throughput の購入と利用・pay-as-you-go（standard / priority）・429 エラーとリトライ | consumption-provisioned-throughput | [references/consumption-provisioned-throughput/README.md](references/consumption-provisioned-throughput/README.md) |
 | safety filter・責任ある AI・ブロックされた応答の処理・abuse monitoring・model observability | safety-responsible-ai | [references/safety-responsible-ai/README.md](references/safety-responsible-ai/README.md) |
 | アクセス制御・VPC Service Controls・CMEK・data residency・zero data retention・監査ログ | security-iam-vpc-sc-cmek | [references/security-iam-vpc-sc-cmek/README.md](references/security-iam-vpc-sc-cmek/README.md) |
@@ -141,7 +141,7 @@ skills/gcp-agent-platform/
 | Agent Runtime の概要・セットアップ・ADK / カスタムエージェントの開発 | agent-runtime-develop | [references/agent-runtime-develop/README.md](references/agent-runtime-develop/README.md) |
 | エージェントのデプロイ（コード / コンテナ）・設定・runtime contract・管理・呼び出し | agent-runtime-deploy-manage | [references/agent-runtime-deploy-manage/README.md](references/agent-runtime-deploy-manage/README.md) |
 | Sessions・Memory Bank・memory の生成と API 管理 | sessions-memory-bank | [references/sessions-memory-bank/README.md](references/sessions-memory-bank/README.md) |
-| Agent Gateway のセットアップと管理・semantic governance・governance 用 IAM | agent-gateway-governance | [references/agent-gateway-governance/README.md](references/agent-gateway-governance/README.md) |
+| Agent Gateway のセットアップと管理・semantic governance・CEL ポリシー・トークン管理ポリシー・governance 用 IAM | agent-gateway-governance | [references/agent-gateway-governance/README.md](references/agent-gateway-governance/README.md) |
 | Agent Identity・Agent Registry・エージェントとツールの検索・identity delegation | agent-identity-registry | [references/agent-identity-registry/README.md](references/agent-identity-registry/README.md) |
 | RAG Engine（コーパス・データ取り込み・retrieval と ranking・vector DB の選択・metadata search） | rag-engine | [references/rag-engine/README.md](references/rag-engine/README.md) |
 | Vector Search 2.0 / Agent Retrieval（collection・query・embeddings の自動生成・1.0 からの移行）、Vector Search 1.0（インデックス・インデックスエンドポイント）の概要 | vector-search-agent-retrieval | [references/vector-search-agent-retrieval/README.md](references/vector-search-agent-retrieval/README.md) |
@@ -185,9 +185,9 @@ skills/gcp-agent-platform/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-11-27 / 2026-12-23（IAM roles-permissions の機械生成ページ。手書きページが引く出典の取得日は各ページの Notes）
+- 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin。その後に取得・確認したページの日付は各ページの本文と Notes に記載）、2026-11-14 / 2026-12-23（IAM roles-permissions の機械生成ページ。手書きページが引く出典の取得日は各ページの Notes）
 - gcloud は 593.0.0 の help（版は各ページに記載。596.0.1 の分は取得 2026-12-23）、REST は `google-api-python-client` 同梱の Discovery document（v2.202.0 / v2.204.1、commit `ff24987` / `e891d4c`）
-- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版（版の無いものは再取得した内容）と差分が無かったページは元の表記のままにしているため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - SDK 名の照合に使った版（PyPI wheel）: google-genai 3.6.1、google-cloud-agentplatform 2.10.0、google-cloud-aiplatform 2.10.0、google-adk 2.15.0
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 22 カテゴリは公式ガイド由来の手書き

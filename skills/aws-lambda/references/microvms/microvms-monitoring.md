@@ -66,6 +66,9 @@ The following Lambda MicroVMs actions are logged as management events:
 - `ListMicrovms`
 - `GetMicrovm`
 - `ListManagedMicrovmImages`
+- `TagResource` (event name: `TagResource20170331v2`)
+- `UntagResource` (event name: `UntagResource20170331v2`)
+- `ListTags` (event name: `ListTags20170331`)
 
 #### Data events
 
@@ -143,7 +146,7 @@ The following example shows a CloudTrail log entry that demonstrates a data even
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/microvms-monitoring.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/microvms-monitoring.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/microvms-monitoring.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/microvms-monitoring.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The CloudTrail event example contains the AWS documentation placeholder access key `AKIAIOSFODNN7EXAMPLE`, which is not a real credential.
 - Omitted: the "Enabling data event logging" section (its introduction and the `aws cloudtrail put-event-selectors` example), because a review raised as P1 that `put-event-selectors` replaces the trail's existing event selectors, so running the example on an existing trail stops recording its other events; using it safely needs a step to retrieve and merge the current selectors, which is not in the source.
 

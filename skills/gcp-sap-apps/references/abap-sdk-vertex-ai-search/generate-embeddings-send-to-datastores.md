@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Send embeddings to Cloud Storage, BigQuery or Pub/Sub (Agent Platform SDK for ABAP)
 
-`/GOOG/CL_EMBEDDINGS_MODEL` (on-premises or any cloud edition v1.15; SAP BTP edition v1.1) pushes generated embeddings to a Cloud Storage bucket (`SEND_STRUCT_TO_GCS`), a BigQuery dataset (`SEND_STRUCT_TO_BQ`) or a Pub/Sub topic (`SEND_STRUCT_TO_PUBSUB`). Embeddings in Cloud Storage can be used to build vector indexes and perform Vector Search; embeddings in BigQuery can serve as a vector database for enterprise data; Pub/Sub can route them to a BigQuery dataset or a subscriber system, for example for custom pipelines. Each target has an individual and a collected variant. Both editions use the same code.
+`/GOOG/CL_EMBEDDINGS_MODEL` (on-premises or any cloud edition v1.16; SAP BTP edition v1.1) pushes generated embeddings to a Cloud Storage bucket (`SEND_STRUCT_TO_GCS`), a BigQuery dataset (`SEND_STRUCT_TO_BQ`) or a Pub/Sub topic (`SEND_STRUCT_TO_PUBSUB`). Embeddings in Cloud Storage can be used to build vector indexes and perform Vector Search; embeddings in BigQuery can serve as a vector database for enterprise data; Pub/Sub can route them to a BigQuery dataset or a subscriber system, for example for custom pipelines. Each target has an individual and a collected variant. Both editions use the same code.
 
 ## Signature / Usage
 
@@ -103,7 +103,7 @@ lo_embeddings_model->send_struct_to_pubsub( iv_key      = 'CLIENT_KEY'
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/generate-embeddings (on-premises or any cloud edition v1.15) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/generate-embeddings (SAP BTP edition v1.1); retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/generate-embeddings (on-premises or any cloud edition v1.16) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/generate-embeddings (SAP BTP edition v1.1); retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0.
 - Edition differences: none in code or text.
 - `lo_embeddings_model`, `ls_embedding_template`, `ls_addln_params` and the `LOOP AT ....` elision are those of the previous page; the samples reuse them without redefining. `ls_image` is defined in the first sample (Cloud Storage: individual embeddings) and reused by the BigQuery and Pub/Sub individual samples.
 - Parameter conflict: the reference architecture page data-ingestion-subsystem-sap (abap-sdk-reference-architectures) calls the same `send_struct_to_*` methods without `iv_key` / `iv_file_name`; this guide passes them. The sources do not say whether they are optional.

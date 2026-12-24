@@ -20,7 +20,7 @@ gcloud network-connectivity hubs groups list --hub=my-hub
 |---|
 | Each spoke group is a routing domain with its own route table, updated automatically as spokes are added or removed. |
 | Each spoke belongs to only one spoke group. |
-| NCC automatically accepts spokes from the same project as the hub. For VPC spokes in other projects, NCC offers automatic acceptance or spoke proposal review. |
+| NCC automatically accepts spokes from the same project as the hub. For VPC spokes, producer VPC spokes and hybrid spokes (Preview) in other projects, NCC offers automatic acceptance or spoke proposal review. |
 
 ### Topologies
 
@@ -75,7 +75,7 @@ gcloud network-connectivity hubs groups list --hub=my-hub
 - Star topology: hybrid spokes with site-to-site data transfer enabled must be in the center group.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/network-connectivity/hubs/groups/list (gcloud 593.0.0 help).
 - Clarified from the official docs: in the hybrid inspection topology the group is named `gateways`; the source lists the groups returned by `hubs groups list --hub` as "gateway groups", so the returned group is the `gateways` group.
-- Source: https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/connectivity-topologies (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/connectivity-topologies (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -37,24 +37,24 @@ Project principal set (PAB policy):
 
 Principal types and policy support:
 
-| Principal type | Single / set | Managed by | Allow | Deny | PAB |
-|---|---|---|---|---|---|
-| Google Account | Single | Google | Yes | Yes | No |
-| Service account | Single | Google | Yes | Yes | No |
-| Set of service accounts (project/folder/org) | Set | Google | Yes | Yes | No |
-| Set of service agents | Set | Google | No | Yes | No |
-| Google group | Set | Google | Yes | Yes | No |
-| Domain | Set | Google | Yes | Yes | Yes |
-| `allAuthenticatedUsers` | Set | Google | Some resources | No | No |
-| `allUsers` | Set | Both | Some resources | Yes | No |
-| Workforce pool, single | Single | Federated | Yes | Yes | No |
-| Workforce pool, set | Set | Federated | Yes | Yes | Yes |
-| Workload pool, single | Single | Federated | Yes | Yes | No |
-| Workload pool, set | Set | Federated | Yes | Yes | Yes |
-| GKE Pods | Set | Federated | Yes | No | No |
-| Agent identity | Single | Google | Yes | Yes | No |
-| Set of agent identities | Set | Google | Yes | No | Yes (project only) |
-| Resource Manager principal sets | Set | Both | No | No | Yes |
+| Principal type | Single / set | Managed by | Allow | Deny | PAB | UAP |
+|---|---|---|---|---|---|---|
+| Google Account | Single | Google | Yes | Yes | No | Yes |
+| Service account | Single | Google | Yes | Yes | No | Yes |
+| Set of service accounts (project/folder/org) | Set | Google | Yes | Yes | No | Yes |
+| Set of service agents | Set | Google | No | Yes | No | Deny rules only |
+| Google group | Set | Google | Yes | Yes | No | Yes |
+| Domain | Set | Google | Yes | Yes | Yes | Yes |
+| `allAuthenticatedUsers` | Set | Google | Some resources | No | No | No |
+| `allUsers` | Set | Both | Some resources | Yes | No | Deny rules only |
+| Workforce pool, single | Single | Federated | Yes | Yes | No | Yes |
+| Workforce pool, set | Set | Federated | Yes | Yes | Yes | Yes |
+| Workload pool, single | Single | Federated | Yes | Yes | No | Yes |
+| Workload pool, set | Set | Federated | Yes | Yes | Yes | Yes |
+| GKE Pods | Set | Federated | Yes | No | No | No |
+| Agent identity | Single | Google | Yes | Yes | No | Yes |
+| Set of agent identities | Set | Google | Yes | Yes | Yes (project only) | Yes |
+| Resource Manager principal sets | Set | Both | No | No | Yes | No |
 
 ## Notes
 
@@ -64,9 +64,12 @@ Principal types and policy support:
 - Domains are tracked by customer ID, so primary and secondary domains cannot be managed separately; a secondary domain name in an allow policy is replaced by the primary one.
 - Organizations created on or after May 3, 2024 do not allow granting roles to `allUsers` / `allAuthenticatedUsers` by default (default of the `iam.managed.allowedPolicyMembers` constraint). `allAuthenticatedUsers` excludes federated identities; use `allUsers` or the pool's all-identities identifier instead.
 - Resource Manager principal sets: project (service accounts and workload pools in the project), folder (same, for any project in the folder), organization (all domains of the customer ID, workforce pools, and service accounts and workload pools in any project).
-- Agent identities are Preview (Pre-GA terms). Grant `allUsers` only for intentionally public resources.
+- UAP: Unified Access Policies (Preview); see `policy-types-and-inheritance.md`.
+- Launch stage of agent identities: the principals page labels them Preview, while the IAM release notes (April 22, 2026) announce that "Agent Identity is generally available (GA)". Agents on Compute Engine are Preview. Grant `allUsers` only for intentionally public resources.
 - Source: https://docs.cloud.google.com/iam/docs/principals-overview
-- Retrieved 2026-11-14. Text CC BY 4.0, code samples Apache 2.0.
+- Source: https://docs.cloud.google.com/iam/docs/release-notes
+- Source: https://docs.cloud.google.com/iam/docs/agent-identity-overview
+- Retrieved 2026-11-14; the policy support table and the launch stages were checked on 2026-12-24. Text CC BY 4.0, code samples Apache 2.0.
 
 ## Related
 

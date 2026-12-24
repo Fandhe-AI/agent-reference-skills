@@ -46,6 +46,18 @@ gcloud compliance-manager frameworks create \
    --cloud-control-details='[{"name":"organizations/3589215982/locations/global/cloudControls/restrict-bucket-region","majorRevisionId":1,"parameters":[]},{"name":"organizations/3589215982/locations/global/cloudControls/enable-binary-authorization","majorRevisionId":2}]'
 ```
 
+### Update a custom framework
+
+Examples from the gcloud help (organization scope, then project scope). The only supported location is `global`.
+
+```bash
+gcloud compliance-manager frameworks update my-framework-id --organization=my-organization-id --location=global --description="New framework description"
+```
+
+```bash
+gcloud compliance-manager frameworks update my-framework-id --project=my-project-number --location=global --description="New framework description"
+```
+
 ### Deploy a framework to an existing folder
 
 ```bash
@@ -134,6 +146,7 @@ gcloud compliance-manager frameworks delete \
 | `--description` | Optional description. |
 | `--category` | Optional categories; the recommended value for a customized framework is `custom-framework`. |
 | `--cloud-control-details` | Optional list of cloud controls (`majorRevisionId`, `name`, `parameters`) or a JSON/YAML file path. `name` format: `organizations/ORGANIZATION_ID/locations/LOCATION/cloudControls/NAME`; find IDs with `gcloud compliance-manager cloud-controls list`. If omitted, add controls later in the Console. |
+| `frameworks update` flags | `--description`, `--display-name`; `--category` (replace) or `--add-category` with `--remove-category` / `--clear-category`; `--cloud-control-details` (replace) or `--add-cloud-control-details` with `--remove-cloud-control-details` / `--clear-cloud-control-details`. |
 | `--cloud-control-metadata` | List of `cloudControlDetails` plus `enforcementMode`, or a JSON/YAML file path. |
 | `enforcementMode` | `AUDIT`, `DETECTIVE`, or `PREVENTIVE`. |
 | `--framework-major-revision-id` | Version number of the framework to deploy. For updates, defaults to the latest major revision; you can't downgrade to an earlier major revision ID. |
@@ -160,6 +173,7 @@ gcloud compliance-manager frameworks delete \
 - The source's YAML files for `--cloud-control-metadata` set `parameterValue` the same way and are rejected by gcloud 593.0.0 for the same reason; they are omitted here.
 - The help EXAMPLES of `gcloud compliance-manager frameworks create` use a `--controls` flag that the command does not accept; the flag is `--cloud-control-details`.
 - REST `frameworkDeployments.patch` (an in-place update returning a long-running operation; `updateMask` optional, all fields overwritten if omitted), Console steps, Terraform, PowerShell, and the command synopses are omitted; see the source page.
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/compliance-manager/frameworks/update (`frameworks update`; retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/security-command-center/docs/compliance-manager-apply-framework (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

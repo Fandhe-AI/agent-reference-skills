@@ -13,3 +13,4 @@
 | Manage access | Roles, permissions, API enablement | [manage-access.md](./manage-access.md) |
 | Incident lifecycle | Detection through incident report | [incident-lifecycle.md](./incident-lifecycle.md) |
 | Get incident reports | Artifacts API (Preview, v1beta) | [get-incident-reports.md](./get-incident-reports.md) |
+| Agent skill and MCP server | `servicehealth-incident-correlation` skill, remote MCP endpoint, tools, roles | [agent-skills-and-mcp.md](./agent-skills-and-mcp.md) |

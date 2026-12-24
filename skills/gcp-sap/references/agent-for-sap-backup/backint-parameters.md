@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/configure-ba
 
 # Backint configuration parameters (PARAMETERS.json)
 
-Parameters of the Backint feature of Google Cloud's Agent for SAP (3.16 (latest) documentation), set in `PARAMETERS.json`. Parameters of the agent itself (metrics collection) are in the agent installation guides.
+Parameters of the Backint feature of Google Cloud's Agent for SAP (3.17 (latest) documentation), set in `PARAMETERS.json`. Parameters of the agent itself (metrics collection) are in the agent installation guides.
 
 ## Signature / Usage
 
@@ -68,7 +68,7 @@ Do not modify these unless instructed by Customer Care; defaults rarely need to 
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/configure-backint-backup-recovery (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/configure-backint-backup-recovery (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source inconsistency: the `parallel_streams` row says that if your bucket has a retention policy you "must also set `xml_multipart_upload` to `true`", and in the same row says not to enable parallel upload when the target bucket uses a retention policy (the agent exits with status `1`). The planning page says a bucket with a retention policy does not support parallel uploads. The text is kept as the source writes it; no primary source settles it, so avoid `parallel_streams` greater than `1` on a retention-policy bucket.
 - The defaults are optimized for performance for most systems; test new values in a non-production environment before editing (source caution).
 - The `metadata` and `custom_time` examples in the source show a `PARAMETERS.json` with `bucket`, the parameter and `"log_to_cloud": true`.

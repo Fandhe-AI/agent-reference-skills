@@ -1,31 +1,31 @@
 # hipcc-build
 
-hipcc invocations for HIP source compilation, AOT offload-arch targeting, and debug builds. Source: HIP/install-build
+hipcc invocations for HIP source compilation, code object generation for a target GPU, and resource usage reports. Source: rocm-examples HIP-Basic/hipify, HIP/how-to/kernel_language_cpp_support, HIP/how-to/performance_guidelines (therock-10.2)
 
 ## 基本コンパイル
 
 ```sh
-hipcc mykernel.hip.cpp -o mykernel
+hipcc main.hip -o hip_hipify
 ```
 
-`hipcc` はターゲットに応じて `clang` を呼び出すコンパイラドライバー。HIP のインクルード・ライブラリパスを自動で解決する。
+`hipcc` はコンパイラ本体ではなく、コンパイラを呼び出すドライバー。
 
-## AOT ターゲット指定コンパイル
+## ターゲット GPU を指定した code object の生成
 
 ```sh
-hipcc --offload-arch=gfx942 mykernel.hip.cpp -o mykernel
+hipcc --genco --offload-arch=gfx942 kernel.hip -o kernel.co
 ```
 
-`--offload-arch` に GPU の gfx アーキ名（例: `gfx942`、`gfx1100`）を指定し、事前コンパイル（Ahead-Of-Time）を行う。実機の gfx 名は `rocminfo` で確認する。
+`--offload-arch` に対象 GPU の gfx アーキ名（例: `gfx942`、`gfx1100`）を指定する。`kernel.hip` と `kernel.co` は入力と出力のファイル名の例。`--offload-arch` は `--genco` なしの通常のコンパイルでも使える。実機の gfx 名は `rocminfo` で確認する。
 
 ```sh
 rocminfo
 ```
 
-## デバッグビルド
+## リソース使用量の表示
 
 ```sh
-hipcc -g mykernel.hip.cpp -o mykernel
+hipcc --resource-usage kernel.hip
 ```
 
-`-g` はホスト・デバイス双方にデバッグ情報を含める。
+デバッグビルド（`-g`）は [debug.md](./debug.md) を参照。

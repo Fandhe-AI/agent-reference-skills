@@ -11,7 +11,7 @@
 | Install Deep Learning Frameworks (PyTorch / TensorFlow / JAX / DGL) | Install ROCm-enabled frameworks via Docker images or pip wheels | [install-deep-learning-frameworks.md](./install-deep-learning-frameworks.md) |
 | Install via Docker and Spack | Run ROCm workloads in containers with GPU passthrough; build from source with Spack | [install-docker-spack.md](./install-docker-spack.md) |
 | Install on Linux | Package-manager installation of ROCm Core SDK (repository, driver, meta package) | [install-linux.md](./install-linux.md) |
-| Install on Windows (HIP SDK for Windows) | Single installer bundling AMD GPU driver, HIP runtime, and HIP libraries | [install-windows.md](./install-windows.md) |
+| Install on Windows | ROCm Core SDK on Windows (pip, tarball), prerequisites, and the older HIP SDK for Windows | [install-windows.md](./install-windows.md) |
 | libhipcxx (C++ Standard Library for HIP) | Header-only C++ Standard Library for HIP, derived from libcudacxx | [libhipcxx.md](./libhipcxx.md) |
 | Math and Compute Libraries | Deep-learning kernels, BLAS, kernel primitives, and math functions in Core SDK | [math-compute-libraries.md](./math-compute-libraries.md) |
 | Media and Storage Libraries | Hardware-accelerated media decoding, vision, and direct-to-GPU storage I/O | [media-storage-libraries.md](./media-storage-libraries.md) |

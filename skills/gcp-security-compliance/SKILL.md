@@ -34,10 +34,10 @@ skills/gcp-security-compliance/
   coverage.md                     # 収録範囲・対象外（SKILL.md から分離）
   freshness.md                    # 取得日・版・ライセンス・非推奨・既知の制約（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14 / 2026-12-01
+    gcloud/                       # 機械生成: gcloud 593.0.0（取得 2026-11-14 / 2026-12-01）/ 596.0.1（取得 2026-12-23）
     iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
     scc-overview-tiers/
     scc-findings/
     scc-api-notifications-export/
@@ -89,7 +89,7 @@ skills/gcp-security-compliance/
 | REST のリクエスト・レスポンスのメッセージ型を調べたい | rest-schemas | [references/rest-schemas/README.md](references/rest-schemas/README.md) |
 | 各 API のメッセージ型 | rest-schemas/accessapproval、rest-schemas/assuredworkloads、rest-schemas/auditmanager、rest-schemas/cloudcontrolspartner、rest-schemas/securitycenter、rest-schemas/securityposture、rest-schemas/websecurityscanner | [references/rest-schemas/accessapproval/README.md](references/rest-schemas/accessapproval/README.md)、[references/rest-schemas/assuredworkloads/README.md](references/rest-schemas/assuredworkloads/README.md)、[references/rest-schemas/auditmanager/README.md](references/rest-schemas/auditmanager/README.md)、[references/rest-schemas/cloudcontrolspartner/README.md](references/rest-schemas/cloudcontrolspartner/README.md)、[references/rest-schemas/securitycenter/README.md](references/rest-schemas/securitycenter/README.md)、[references/rest-schemas/securityposture/README.md](references/rest-schemas/securityposture/README.md)、[references/rest-schemas/websecurityscanner/README.md](references/rest-schemas/websecurityscanner/README.md) |
 | SCC の概要・サービスティア（Standard / Premium / Enterprise）・アクティベーション・アクセス制御・データ所在地・廃止告知を知りたい | scc-overview-tiers | [references/scc-overview-tiers/README.md](references/scc-overview-tiers/README.md) |
-| 検出結果のクラス・重大度・状態・ライフサイクル・ミュート・クエリ・セキュリティマークを調べたい | scc-findings | [references/scc-findings/README.md](references/scc-findings/README.md) |
+| 検出結果のクラス・重大度・状態・ライフサイクル・ミュート・クエリ・セキュリティマーク、外部公開の検出（External Exposure）の有効化と設定を調べたい | scc-findings | [references/scc-findings/README.md](references/scc-findings/README.md) |
 | API で検出結果を一覧したい・Pub/Sub 通知・BigQuery 等へのエクスポートを設定したい | scc-api-notifications-export | [references/scc-api-notifications-export/README.md](references/scc-api-notifications-export/README.md) |
 | Event Threat Detection・VM Threat Detection・Cloud Run / Agent Platform Threat Detection・相関する脅威・脅威を調査したい | scc-threat-detection | [references/scc-threat-detection/README.md](references/scc-threat-detection/README.md) |
 | Security Health Analytics・カスタムモジュール・ソフトウェア脆弱性の評価を調べたい | scc-vulnerabilities-sha | [references/scc-vulnerabilities-sha/README.md](references/scc-vulnerabilities-sha/README.md) |

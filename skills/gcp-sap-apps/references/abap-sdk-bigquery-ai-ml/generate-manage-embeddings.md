@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Generate and manage embeddings (BigQuery AI and ML SDK for ABAP)
 
-The BigQuery AI and ML SDK for ABAP (on-premises or any cloud edition v1.15) generates and manages embeddings on enterprise data at source in BigQuery, so BigQuery can serve as a cost-effective vector database. Embeddings are generated with the BigQuery function `ML.GENERATE_EMBEDDING` against a remote model over an Agent Platform embedding model. You can generate and store embeddings for text and multimodal data and keep the BigQuery vector database updated with recent enterprise data.
+The BigQuery AI and ML SDK for ABAP (on-premises or any cloud edition v1.16) generates and manages embeddings on enterprise data at source in BigQuery, so BigQuery can serve as a cost-effective vector database. Embeddings are generated with the BigQuery function `ML.GENERATE_EMBEDDING` against a remote model over an Agent Platform embedding model. You can generate and store embeddings for text and multimodal data and keep the BigQuery vector database updated with recent enterprise data.
 
 ## Signature / Usage
 
@@ -112,8 +112,8 @@ DATA(lt_text_embeddings_response) = lo_bqml_embeddings_model->execute_query( io_
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/generate-manage-embeddings (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Edition: on-premises or any cloud edition v1.15 only; the SAP BTP edition v1.1 page is https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/bq-ai-ml-sdk/generate-manage-embeddings.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/generate-manage-embeddings (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Edition: on-premises or any cloud edition v1.16 only; not available in the SAP BTP edition (the SAP BTP URL redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available).
 - Pricing: the SDK is offered at no cost; you pay for BigQuery ML (data processed) and Agent Platform (calls to the service represented by the remote model). Pricing calculator https://cloud.google.com/products/calculator, BigQuery https://cloud.google.com/bigquery/pricing.
 - Source inconsistency: the source says to instantiate the class `/GOOG/CL_BQ_GENERATIVE_MODEL` for embeddings, but its sample code instantiates `/goog/cl_bq_embeddings_model`, and the following sections name `/GOOG/CL_BQ_EMBEDDINGS_MODEL`.
 - Suspected source errors left verbatim: the last two samples call `execute_query` on the embeddings model whereas the generation example uses `generate_embeddings`; the source introduces chained methods "in the class `/GOOG/CL_BQ_GENERATIVE_MODEL`".

@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Vector Search: search nearest neighbors and read the response (Agent Platform SDK for ABAP)
 
-The class `/GOOG/CL_VECTOR_SEARCH` (on-premises or any cloud edition v1.15; SAP BTP edition v1.1) queries a deployed vector index for nearest neighbors by entity ID, search string or embedding. The response class `/GOOG/CL_VECTORSEARCH_RESPONSE` is chained to the search call, so you can read the nearest neighbors, their distance and their feature vectors in a single statement. The class is instantiated with a search key configured in the Vector Search parameters.
+The class `/GOOG/CL_VECTOR_SEARCH` (on-premises or any cloud edition v1.16; SAP BTP edition v1.1) queries a deployed vector index for nearest neighbors by entity ID, search string or embedding. The response class `/GOOG/CL_VECTORSEARCH_RESPONSE` is chained to the search call, so you can read the nearest neighbors, their distance and their feature vectors in a single statement. The class is instantiated with a search key configured in the Vector Search parameters.
 
 ## Signature / Usage
 
@@ -144,7 +144,7 @@ DATA(lt_feature_vector) = lo_vectorsearch_response->get_datapoint_feature_vector
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/use-vector-search (on-premises or any cloud edition v1.15) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/use-vector-search (SAP BTP edition v1.1); retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/use-vector-search (on-premises or any cloud edition v1.16) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/use-vector-search (SAP BTP edition v1.1); retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0.
 - Edition differences: the SAP BTP twin has no "Create an RFC destination" section; the search calls and response methods are identical.
 - If the searched data point is not present in the index, Vector Search returns an error (entity ID search).
 - Source inconsistency: the text names the method `FIND_NEIGHBORS_BY_EMBEDDING`, while the sample calls `find_neighbors_by_embeddings`. Left verbatim.
@@ -154,6 +154,8 @@ DATA(lt_feature_vector) = lo_vectorsearch_response->get_datapoint_feature_vector
 - Vector Search itself is covered by the gcp-agent-platform skill. Nearest-neighbor search on a Feature Store feature view is on the feature-store-serve-and-search page of this category.
 - Install, authentication and Vector Search / model generation parameters are in the category abap-sdk-vertex-ai-setup (https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/install-configure-vertex-ai-sdk-abap).
 - Class reference not collected: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/reference/overview (BTP: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/reference/overview).
+- On-premises or any cloud edition 1.16 and later: dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (RFC destination authorization, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 
 ## Related
 

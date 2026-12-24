@@ -22,7 +22,7 @@ redis-cli --tls -a PASSWORD -h ENDPOINT -p PORT
 ```
 
 ```python
-# Python — ioredis-compatible URL
+# Python — upstash-redis (REST), credentials from environment variables
 from upstash_redis import Redis
 redis = Redis.from_env()
 ```
@@ -39,14 +39,17 @@ redis = Redis.from_env()
 
 - **TLS is always enabled** — all connections use TLS/SSL; it cannot be disabled
 - Two token types are available per database: **standard** (full privileges) and **read-only**
-- Credentials can also be passed as a query parameter: `?_token=TOKEN`
-- For ioredis / redis-py / Jedis / Go: use `rediss://:<PASSWORD>@<ENDPOINT>:<PORT>` format with `ssl=True`
+- REST API only: the token can also be passed as a query parameter: `?_token=TOKEN`
+- TCP connection string (Go, Rust, ioredis): `rediss://default:YOUR_TOKEN@YOUR_ENDPOINT:YOUR_PORT`; the token is the password (see Connect a TCP Client)
+- redis-py: pass `ssl=True` with the token as `password`. Jedis: `new Jedis(endpoint, port, true)` (the third argument turns on TLS), then `auth` with the token
 - IP allowlisting is available but has limitations in serverless environments where IPs are dynamic
 - Store credentials via environment variables or a secret management system — never hardcode them
-- ACL users can restrict access to specific commands and key patterns; available on paid plans
+- ACL users can restrict access to specific commands and key patterns
+- Source: https://upstash.com/docs/redis/howto/connect-client (fetched 2026-12-24 from upstash/docs `1edb649b`)
 
 ## Related
 
+- [Connect a TCP Client](./connect-client.md)
 - [TypeScript SDK Overview](./ts-sdk-overview.md)
 - [Python SDK Overview](./py-sdk-overview.md)
 - [REST API](./rest-api.md)

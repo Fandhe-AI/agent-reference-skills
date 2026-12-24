@@ -122,6 +122,7 @@ Deno.serve(async (req: Request) => {
 
 ## 注意点
 
+- `secrets set` / `unset` / `list` はリンク済みプロジェクトが対象。別のプロジェクトは `--remote=<ref|branch>`。非対話・agent 実行の `set` / `unset` には `--yes` が必要で、`unset` の確認は既定 No（https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md 、取得日 2026-12-24）
 - `.env.local` は `.gitignore` に追加してリポジトリにコミットしないこと
 - `Deno.env.get()` は存在しない環境変数に対して `undefined` を返す（例外は投げない）
 - シークレットの設定後、関数の再デプロイは不要（次回のリクエストから新しい値が反映される）

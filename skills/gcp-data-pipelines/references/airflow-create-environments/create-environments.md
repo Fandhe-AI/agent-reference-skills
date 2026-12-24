@@ -84,7 +84,7 @@ Adapted (not in the official docs): the request body adds the image version and 
 |------|-------------|
 | `ENVIRONMENT_NAME` | Must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens, and can't end with a hyphen. It is used to create subcomponents, so it must also be valid as a Cloud Storage bucket name. |
 | `LOCATION` | The region where the environment is located. |
-| `IMAGE_VERSION` | Name of a Managed Airflow image, for example `composer-3-airflow-2.11.1-build.25`. |
+| `IMAGE_VERSION` | Name of a Managed Airflow image, for example `composer-3-airflow-3.3.1-build.16`. |
 | `SERVICE_ACCOUNT` | The environment's service account (can't be changed later). |
 
 ### Development mode constraints
@@ -108,6 +108,7 @@ Adapted (not in the official docs): the request body adds the image version and 
 - Development mode environments must not be used in production; they can be hibernated. Terraform support for development mode isn't available yet.
 - `--enable-development-mode` appears only in the `beta` `create` help in gcloud 593.0.0; the GA `create` help has no such flag.
 - Omitted: the Console and Terraform forms, the filled-in gcloud and REST examples of the basic setup (they put the service account value across several lines inside quotes), and the development mode REST template body (the source's example body, which carries the request line, is shown instead).
+- Source: https://docs.cloud.google.com/composer/docs/composer-3/create-environments (retrieved 2026-12-24): image version example.
 
 ## Related
 

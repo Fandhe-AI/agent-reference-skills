@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Assured Workloads API (assuredworkloads) | 125 schemas | [assuredworkloads.md](./assuredworkloads.md) |
+| Assured Workloads API (assuredworkloads) | 87 schemas | [assuredworkloads.md](./assuredworkloads.md) |

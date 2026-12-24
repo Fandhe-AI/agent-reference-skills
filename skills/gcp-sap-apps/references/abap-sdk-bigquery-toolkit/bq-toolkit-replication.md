@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # BigQuery Toolkit for SAP: call the data replication method
 
-For replication of SAP data into BigQuery you use the data load class `/GOOG/CL_BQTR_DATA_LOAD` within your SAP applications such as custom ABAP programs, user exits, Business Add-Ins (BAdIs) and enhancements (on-premises or any cloud edition v1.15). Your SAP application passes the data to be replicated as input to the class.
+For replication of SAP data into BigQuery you use the data load class `/GOOG/CL_BQTR_DATA_LOAD` within your SAP applications such as custom ABAP programs, user exits, Business Add-Ins (BAdIs) and enhancements (on-premises or any cloud edition v1.16). Your SAP application passes the data to be replicated as input to the class.
 
 ## Signature / Usage
 
@@ -62,8 +62,8 @@ If all steps succeed, `ev_error_code` returns `0`; on an error it returns a non-
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-replication (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Edition: on-premises or any cloud edition v1.15 only; SAP BTP edition v1.1 page https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/bq-toolkit-for-sap-replication.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-replication (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Edition: on-premises or any cloud edition v1.16 only; not available in the SAP BTP edition (the SAP BTP URL redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available).
 - The toolkit has built-in logic to determine the operation flag (insert, update, delete) based on the CDC framework. Flag meanings and the extra columns: see the target tables page.
 - The code block in the source is an indented block; the uniform 4-space indentation was removed.
 - The toolkit loads data into BigQuery staging tables with the streaming API (append-only); `MERGE` based CDC into a target table is suggested in the source on the target tables page.

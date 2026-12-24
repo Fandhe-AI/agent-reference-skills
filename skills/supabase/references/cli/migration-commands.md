@@ -20,7 +20,7 @@ supabase migration new <name>
 
 | 引数 | 説明 |
 |------|------|
-| `name` | マイグレーション名（スネークケース推奨） |
+| `name` | マイグレーション名（スネークケース推奨）。`/` と `\` を含む名前は拒否される（3.7.0 以降） |
 
 ### 使用例
 
@@ -63,7 +63,8 @@ supabase migration up
 
 | フラグ | 説明 |
 |-------|------|
-| `--include-all` | 全マイグレーションを再適用 |
+| `--include-all` | 適用先の migration history に無い migration をすべて含める |
+| `--remote[=<ref\|branch\|url>]` | リモートを対象にする（ローカルが既定） |
 
 ### 使用例
 
@@ -71,7 +72,7 @@ supabase migration up
 # 未適用のマイグレーションを適用
 supabase migration up
 
-# 全マイグレーションを再適用
+# history テーブルに無いマイグレーションをすべて含めて適用
 supabase migration up --include-all
 ```
 
@@ -95,7 +96,8 @@ supabase migration down
 
 | フラグ | 説明 |
 |-------|------|
-| `--count <n>` | ロールバックするマイグレーション数（デフォルト: 1） |
+| `--last <n>` | 戻すマイグレーション数（デフォルト: 1） |
+| `--remote[=<ref\|branch\|url>]` | リモートを対象にする（ローカルが既定） |
 
 ### 使用例
 
@@ -104,14 +106,15 @@ supabase migration down
 supabase migration down
 
 # 直近3件をロールバック
-supabase migration down --count 3
+supabase migration down --last 3
 ```
 
 ### 注意事項
 
-- ロールバック用 SQL は自動生成されない
-- マイグレーションファイルに `-- down` セクションを記述するか、別途 down ファイルを用意する必要がある場合がある
-- ロールバック SQL がない場合はエラーになる
+- **DB の全データが失われる**。ユーザースキーマをすべて drop し、`auth` のテーブル（ユーザーなど）も空にしてから、`--last` で戻した先の version まで migration と seed を適用し直す。down 用の SQL は使わない
+- `--last` は適用済みの migration 数より小さくする。全件を戻すときは `supabase db reset` を使う
+- ローカル対象では確認が出ない。`--remote` では確認が出る（非対話では `--yes`）。リモートで実行する前に対象とバックアップを確かめる
+- Source: https://github.com/supabase/cli/blob/v3.8.0/apps/cli/src/commands/migration/down/down.handler.ts 、 https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）
 
 ## supabase migration list
 
@@ -163,18 +166,13 @@ supabase migration fetch [flags]
 
 | フラグ | 説明 |
 |-------|------|
-| `--db-url <url>` | Fetches migrations from the database specified by the connection string (must be percent-encoded). v3 で deprecated（v4 で削除）。 |
-| `--linked` | Fetches migration history from the linked project.（既定: true）v3 で deprecated（v4 で削除）。 |
-| `--local` | Fetches migration history from the local database.（既定: false）v3 で deprecated（v4 で削除）。 |
-| `--project-ref <ref>` | Project ref of the Supabase project.（TS 実装のみの上書きフラグ）v3 で deprecated（v4 で削除）。 |
+| `--remote[=<ref\|branch\|url>]` | 指定したリモート DB の履歴から取得（省略時はローカル DB） |
 
 ### Notes
 
-- v3 公式 CLI リファレンスはフラグ表を載せていない。上記 deprecated は v3 の横断的な記述（`--linked` / `--local` / `--project-ref` / `--db-url` は v4 で削除、`--remote` を使用）に基づく。v3 では `supabase pull` が `config pull` / `db pull` / `migration fetch` / `functions download` をまとめて実行する
-
-- `--project-ref` は CLI v2.121.0 のソース（`fetch.command.ts`）で "TS-only override of the linked project ref" とコメントされており、公式 CLI リファレンス（llms/cli.txt）にはフラグ表が無い
-- 公式 CLI リファレンスの記載は説明文と `supabase migration fetch [flags]` のみ
-- v3 の対象指定（ローカル / リモート、`--remote` の要否）は公式で未確認
+- 対象はローカル DB が既定。`--db-url` / `--linked` / `--local` / `--project-ref` は deprecated（v4 で削除）
+- v3 では `supabase pull` が `config pull` / `db pull` / `migration fetch` / `functions download` をまとめて実行する
+- Source: https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）。フラグは `supabase@3.8.0` の `migration fetch -h` で確認
 
 ## supabase migration repair
 
@@ -188,20 +186,20 @@ supabase migration repair
 
 | フラグ | 説明 |
 |-------|------|
-| `--remote` | リモートの履歴を修復（CLI v3） |
+| `--remote[=<ref\|branch\|url>]` | リモートの履歴を修復（ローカルが既定） |
 | `--yes` | 確認プロンプトを承認（非対話・JSON・agent 実行では必須） |
 | `--status <status>` | マイグレーションのステータスを設定（`applied`, `reverted`） |
-| `--version <version>` | 対象のマイグレーションバージョン |
+| `<version...>` | 対象のマイグレーションバージョン（位置引数） |
 | `--password <password>` | DB パスワード |
 
 ### 使用例
 
 ```bash
 # リモートのマイグレーション履歴を「適用済み」に修正
-supabase migration repair --remote --status applied --version 20240101120000
+supabase migration repair 20240101120000 --status applied --remote
 
 # リモートのマイグレーション履歴を「未適用」に修正
-supabase migration repair --remote --status reverted --version 20240103150000
+supabase migration repair 20240103150000 --status reverted --remote
 ```
 
 ### ユースケース
@@ -222,7 +220,8 @@ supabase migration squash
 | フラグ | 説明 |
 |-------|------|
 | `--version <version>` | この指定バージョンまでのマイグレーションを統合 |
-| `--password <password>` | DB パスワード |
+| `--remote[=<ref\|branch\|url>]` | リモートを対象にする（ローカルが既定）。リモートのマイグレーション履歴も更新する |
+| `--password <password>` | DB パスワード（`--remote` でプロジェクトを指定する場合のみ） |
 
 ### 使用例
 
@@ -232,6 +231,9 @@ supabase migration squash
 
 # 特定バージョンまでのマイグレーションを統合
 supabase migration squash --version 20240103150000
+
+# 統合し、リモートのマイグレーション履歴も更新
+supabase migration squash --remote
 ```
 
 ### 動作
@@ -239,13 +241,15 @@ supabase migration squash --version 20240103150000
 1. 対象マイグレーションの SQL を1つのファイルにまとめる
 2. 元のマイグレーションファイルを削除
 3. 統合後のマイグレーションファイルを生成
-4. リモートのマイグレーション履歴を更新
+4. `--remote` 指定時のみ、リモートのマイグレーション履歴を統合後のマイグレーションに置き換える（確認あり。非対話では `--yes`）。既定のローカル対象はファイルの統合のみで、リモートの履歴は `supabase migration repair --status applied --remote` で修復する
 
 ### 注意事項
 
-- 統合対象のマイグレーションが全てリモートで適用済みであること
+- `--remote` はリモートの履歴を書き換えるだけで統合後の SQL は適用しないため、統合対象がリモートで適用済みであることを事前に確認する
+- 統合結果は schema だけのダンプに相当する。`insert` / `update` / `delete`、cron ジョブ、storage バケット、vault の secret は落ちるため、新しい migration に手で戻す
 - 統合後はロールバックが難しくなる
 - チーム開発では他メンバーと調整の上で実行すること
+- Source: https://github.com/supabase/cli/blob/v3.8.0/apps/cli/docs/supabase/migration/squash.md （取得日 2026-12-24）。フラグは `supabase@3.8.0` の `migration squash -h` で確認
 
 ## マイグレーションワークフロー
 

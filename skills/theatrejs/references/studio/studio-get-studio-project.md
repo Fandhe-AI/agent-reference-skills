@@ -28,9 +28,10 @@ configObj.onValuesChange((values) => {
 
 ## Notes
 
-- The returned project is managed by Studio itself; do not call `project.ready` checks or load external state into it
-- Ideal for storing lightweight per-extension UI state that should survive page reloads (Studio serializes it alongside the user's project state)
+- Returns the Theatre.js project that contains the studio's sheets and objects. It is useful for sheets/objects that are present only when Studio is present
+- Sheet objects created by an extension persist its data across reloads
 - Combine with `studio.onSelectionChange` to build custom inspector panes that update when the user selects different objects
+- Source: https://www.theatrejs.com/docs/latest/api/studio (fetched 2026-12-24) and https://www.theatrejs.com/docs/latest/manual/authoring-extensions
 
 ## Related
 

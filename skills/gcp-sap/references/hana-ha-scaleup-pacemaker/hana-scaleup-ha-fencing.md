@@ -41,7 +41,7 @@ STONITH-"secondary-host-name" -inf: "secondary-host-name"
 
 #### RHEL
 
-RHEL images provided by Google Cloud include a `fence_gce` agent. The following steps require that the hostnames and VM instance names are the same (otherwise see the Red Hat article above). Create a fencing device for each host as root:
+RHEL images provided by Google Cloud include a `fence_gce` agent. The following steps require that the hostnames and VM instance names are the same (otherwise see [Installing and Configuring a Red Hat Enterprise Linux 7.6 (and later) High-Availability Cluster on Google Compute Cloud](https://access.redhat.com/articles/3479821)). Create a fencing device for each host as root:
 
 ```console
 # pcs stonith create primary-fence-name fence_gce \
@@ -220,7 +220,8 @@ service corosync status
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-sles and https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-rhel, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-sles and https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-rhel, retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0.
+- RHEL resource defaults: the scale-out RHEL guide (https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-config-rhel, retrieved 2026-12-24) uses `pcs resource defaults update ...` and `pcs resource op defaults update ...` for RHEL 8.0 and later, and the form without `update` for RHEL 7.6 and later; the scale-up guide used here gives only the form without `update`.
 - Merged SLES / RHEL page. Fencing, `crm configure`, `pcs`, `fence_gce -o off` (powers a VM off), cluster properties and cluster start commands change a running production SAP cluster; test them in a non-production cluster first.
 - RHEL with SBD-based fencing: the SBD page writes `ExecStartPre=/bin/sleep 120` and `TimeoutStartSec=140` into `/etc/systemd/system/corosync.service.d/override.conf` with `tee -a`, and this section's `systemctl edit corosync.service` then writes `ExecStartPre=/bin/sleep 60` into a drop-in for the same unit (the source's `service corosync status` output lists `override.conf`). Both `ExecStartPre` lines would run in sequence (180 seconds, over `TimeoutStartSec=140`); the source does not reconcile them, so this page tells RHEL SBD setups to skip the 60-second drop-in and keep the SBD page's values.
 - The RHEL fence test `fence_gce -o off -n secondary-host-name` shuts down the secondary VM: you lose connectivity to it until you restart it with `-o on`.

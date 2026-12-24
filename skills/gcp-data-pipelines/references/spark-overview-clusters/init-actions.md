@@ -162,9 +162,10 @@ gcloud dataproc jobs submit hadoop \
 - Several blocks contain `...` elisions or non-literal placeholders (`Cloud Storage URI(s) (gs://bucket/...)`), so they are shown as `text`. The REST sample's request line is in a `text` fence and its body in a `json` fence.
 - Corrected from the official docs: the source's node selection used `else if [[ "${ROLE}" == 'Driver' ]]; then` (changed to `elif`).
 - Corrected from the official docs: the stage-binaries script used `gcloud storage cp gs://my-bucket/jobs/sessionalize-logs-1.0.jar home/username`, a path relative to the working directory of the initialization action, while the later job reads `--jar=file:///home/username/sessionalize-logs-1.0.jar`. If `/home/username` does not exist on a new cluster, copying to `/home/username` would create a file with that name instead. The script here runs `mkdir -p /home/username` and copies to the full path `/home/username/sessionalize-logs-1.0.jar`.
+- Don't modify configuration files (such as `core-site.xml` or `yarn-site.xml`) or restart services in initialization actions to set properties; pass cluster properties (`--properties`, or `ClusterConfig.softwareConfig.properties`) instead. In 2.0+ images worker actions run before service daemons start, so restarting services such as NodeManager or DataNode fails.
 - The source also shows Console steps.
 - Naming: formerly Dataproc.
-- Source: https://docs.cloud.google.com/managed-spark/docs/concepts/configuring-clusters/init-actions (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/managed-spark/docs/concepts/configuring-clusters/init-actions (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source writes `gs://goog-dataproc-initialization-actions-${REGION}/...` and `--region=${REGION}` without quotes; the variables are quoted as `"${VAR}"` (in a Dockerfile `RUN` line the shell expands them the same way).
 
 ## Related

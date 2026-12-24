@@ -10,7 +10,9 @@ Standard-legacy, Standard, Premium, and Enterprise (Deprecated) service tiers. T
 
 ### Grant a required role to a service agent (organization administrator)
 
-Requires `roles/resourcemanager.organizationAdmin`; if you lack it, your organization administrator can run this command. Service agents: `service-org-ORGANIZATION_ID@security-center-api.iam.gserviceaccount.com` (role `roles/securitycenter.serviceAgent`) and `service-org-ORGANIZATION_ID@gcp-sa-ktd-hpsa.iam.gserviceaccount.com` (role `roles/containerthreatdetection.serviceAgent`).
+Requires `roles/resourcemanager.organizationAdmin`; if you lack it, your organization administrator can run this command. Service agents: `service-org-ORGANIZATION_ID@security-center-api.iam.gserviceaccount.com` (role `roles/securitycenter.serviceAgent`), `service-org-ORGANIZATION_ID@gcp-sa-ktd-hpsa.iam.gserviceaccount.com` (role `roles/containerthreatdetection.serviceAgent`) and, for External Exposure in the Premium and Enterprise tiers, `service-org-ORGANIZATION_ID@gcp-sa-ee-hpsa.iam.gserviceaccount.com` (role `roles/externalexposure.serviceAgent`).
+
+Activation also creates two Premium-only service agents that the source does not list for this command; see [Service agents created after activation](#service-agents-created-after-activation).
 
 Adapted (not in the official docs): `--member` gets the `serviceAccount:` prefix that the gcloud help requires (form `user|group|serviceAccount:email`); the source passes the bare service agent name.
 
@@ -20,7 +22,7 @@ gcloud organizations add-iam-policy-binding ORGANIZATION_ID \
     --role="IAM_ROLE"
 ```
 
-Replace `ORGANIZATION_ID` with your organization ID, `SERVICE_AGENT_NAME` with one of the two service agent names above, and `IAM_ROLE` with the role that corresponds to it.
+Replace `ORGANIZATION_ID` with your organization ID, `SERVICE_AGENT_NAME` with one of the three service agent names listed for this command, and `IAM_ROLE` with the role that corresponds to it.
 
 ## Options / Props
 
@@ -141,6 +143,7 @@ Replace `ORGANIZATION_ID` with your organization ID, `SERVICE_AGENT_NAME` with o
 | `service-org-ORGANIZATION_ID@gcp-sa-ktd-hpsa.iam.gserviceaccount.com` | `roles/containerthreatdetection.serviceAgent` | |
 | `service-org-ORGANIZATION_ID@gcp-sa-csc-hpsa.iam.gserviceaccount.com` | `roles/cloudsecuritycompliance.serviceAgent` | Premium tier only |
 | `service-org-ORGANIZATION_ID@gcp-sa-dspm-hpsa.iam.gserviceaccount.com` | `roles/dspm.serviceAgent` (used by DSPM) | Premium tier only |
+| `service-org-ORGANIZATION_ID@gcp-sa-ee-hpsa.iam.gserviceaccount.com` | `roles/externalexposure.serviceAgent` (used by External Exposure) | Premium and Enterprise tiers only |
 
 ## Notes
 
@@ -151,7 +154,7 @@ Replace `ORGANIZATION_ID` with your organization ID, `SERVICE_AGENT_NAME` with o
 - Adapted from the official docs: the source command used `--member="SERVICE_AGENT_NAME"`; it was changed to `--member="serviceAccount:SERVICE_AGENT_NAME"` to match the gcloud help.
 - The per-role permission lists in the source are omitted for size; see https://docs.cloud.google.com/iam/docs/roles-permissions/securitycenter and the `securitycentermanagement`, `cloudsecuritycompliance`, `securityposture`, `dspm`, `cloudsecurityscanner`, and `websecurityscanner` role pages. DSPM is deprecated (see [deprecations.md](./deprecations.md)); the source marks Compliance Reports Viewer, Compliance Snapshots Viewer, and Findings Workflow State Setter as Beta.
 - Enterprise tier permissions for ongoing use are on https://docs.cloud.google.com/security-command-center/docs/activate-enterprise-tier.
-- Source: https://docs.cloud.google.com/security-command-center/docs/access-control-org (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/security-command-center/docs/access-control-org (retrieved 2026-11-18, service agents 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

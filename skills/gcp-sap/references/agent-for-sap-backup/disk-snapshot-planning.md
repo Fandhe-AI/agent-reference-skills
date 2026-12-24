@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/disk-snapsho
 
 # Disk snapshot backup and recovery planning
 
-Planning guide for the disk snapshot feature of Google Cloud's Agent for SAP (3.16 (latest) documentation). It backs up and recovers SAP HANA systems running on Compute Engine instances by integrating with the SAP HANA Data snapshots feature, using standard or archive snapshots of the disks that host `/hana/data`. Availability (from the agent planning guide): generally available (GA) for scale-up systems with `/hana/data` on a single disk; Preview for scale-up systems with striped disks and for scale-out systems without host auto-failover (contact Customer Care).
+Planning guide for the disk snapshot feature of Google Cloud's Agent for SAP (3.17 (latest) documentation). It backs up and recovers SAP HANA systems running on Compute Engine instances by integrating with the SAP HANA Data snapshots feature, using standard or archive snapshots of the disks that host `/hana/data`. Availability (from the agent planning guide): generally available (GA) for scale-up systems with `/hana/data` on a single disk; Preview for scale-up systems with striped disks and for scale-out systems without host auto-failover (contact Customer Care).
 
 ## Signature / Usage
 
@@ -60,7 +60,7 @@ Permissions are set for the Google Cloud project, for the OS user that runs the 
 | Scale-up, `/hana/data` on multiple disks | Validate; connect; find the disks (skipped from agent version 3.7 if `-source-disks` is given); verify all disks belong to the same consistency group (CG); verify there is no existing snapshot based backup (unless `abandon-prepared=TRUE`); inform SAP HANA; create the SAP HANA snapshot through HDBSQL; create an instant snapshot group; convert all instant snapshots to standard or archive snapshots (standard by default, `snapshot-type=ARCHIVE` for archive); delete the instant snapshot group; inform SAP HANA of success. |
 | Scale-out except host auto-failover | Same sequence as the multiple-disk case, without the disk discovery step. |
 
-If the agent fails any step it marks the snapshot `UNSUCCESSFUL` in SAP HANA and exits; review `/var/log/google-cloud-sap-agent/hanadiskbackup.log` and re-run `hanadiskbackup`.
+If the agent fails any step it marks the snapshot `UNSUCCESSFUL` in SAP HANA and exits; review `hanadiskbackup.log` (in `/var/log/google-cloud-sap-agent/` when run as `root`; from version 3.17 in `~/.local/state/google-cloud-sap-agent/` when run as a non-root user) and re-run `hanadiskbackup`.
 
 ### Recovery steps by topology (`hanadiskrestore`)
 
@@ -68,7 +68,7 @@ If the agent fails any step it marks the snapshot `UNSUCCESSFUL` in SAP HANA and
 |----------|-------------|
 | One data disk | Validate arguments; stop SAP HANA; unmount `/hana/data`; detach the disk; create a new disk from the snapshot; attach it; rescan SAP HANA volume groups. Then recover the database manually. |
 | Striped data disks | Validate; stop SAP HANA; unmount `/hana/data`; detach the disks; remove them from the consistency group; filter the snapshots for the consistency group; create new disks; attach; add to the consistency group; rescan. Then recover the database manually. |
-| Scale-out except host auto-failover | You stop SAP HANA and unmount `/hana/data` on all nodes; the agent validates, detaches, removes from the CG, filters snapshots, creates and attaches disks and adds them to the CG; then you rescan volume groups and recover. Review `/var/log/google-cloud-sap-agent/hanadiskrestore.log` if a step fails. |
+| Scale-out except host auto-failover | You stop SAP HANA and unmount `/hana/data` on all nodes; the agent validates, detaches, removes from the CG, filters snapshots, creates and attaches disks and adds them to the CG; then you rescan volume groups and recover. Review `hanadiskrestore.log` if a step fails (in `/var/log/google-cloud-sap-agent/` as `root`; from version 3.17 in `~/.local/state/google-cloud-sap-agent/` as a non-root user). |
 
 Point-in-time recovery additionally needs SAP HANA delta and log backups (log backups by Backint or a file system backup); a timestamp in the future recovers to the most recent state. Snapshot backups of one system can recover another system (system copy / refresh).
 
@@ -88,7 +88,7 @@ Emitted to Cloud Monitoring on each `hanadiskbackup` run (controlled by `-send-m
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/disk-snapshot-backup-recovery (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0). Availability statement from https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/planning.
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/disk-snapshot-backup-recovery (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0). Availability statement from https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/planning.
 - Snippet fence tag: the source Terraform block has no language tag; it is shown as `text` because it is a fragment (a comment line precedes the resource).
 - Cost: standard snapshots are charged; estimate with the Pricing Calculator from snapshot full / delta sizes, frequency, retention, single- or multi-region redundancy and inter- / intra-region transfer. Prices are not copied.
 - Snapshots are incremental: after the first snapshot based backup, later backups are delta backups by default; no action is needed.
@@ -96,7 +96,7 @@ Emitted to Cloud Monitoring on each `hanadiskbackup` run (controlled by `-send-m
 - DR: install the agent on primary and standby hosts; run `hanadiskbackup` on the primary instance and, after promoting the standby, on the new primary; recover on the primary database instance.
 - Scale-out: up to version 3.6 of the agent the feature is not compatible with scale-out deployments; from version 3.7 it works for scale-out systems without host auto-failover. Alternatives: Backup and DR (https://docs.cloud.google.com/backup-disaster-recovery/docs/backup/back-up-sap-hana-scaleout, gcp-storage skill) or the Backint feature.
 - Best practices: combine methods (for example snapshots plus a full Backint or file system backup); run `hdbpersdiag` page consistency checks on `/hana/data` (requires downtime) and on temporary disks created from snapshots on another instance; delete old snapshots yourself because the agent does not maintain them; see https://docs.cloud.google.com/compute/docs/disks/snapshot-best-practices.
-- Logging: `hanadiskbackup.log` and `hanadiskrestore.log` in `/var/log/google-cloud-sap-agent/`; default level `info`, change with `-loglevel`.
+- Logging: `hanadiskbackup.log` and `hanadiskrestore.log` are in `/var/log/google-cloud-sap-agent/` when run as `root`; from version 3.17, when run as a non-root user (such as `SIDadm`), in `~/.local/state/google-cloud-sap-agent/`. A custom path can be set with `-log-path`; from version 3.16, a support bundle generated for a failed backup includes that custom log file. Default level `info`, change with `-loglevel`.
 - The Terraform change and the recovery steps run against a production SAP system and stop SAP HANA and the instances; try them in a non-production system first. Terraform on Google Cloud is covered by the gcp-iac skill; Compute Engine disks and snapshots by the gcp-compute skill.
 
 ## Related

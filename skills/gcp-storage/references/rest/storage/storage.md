@@ -40,19 +40,11 @@ Base URL: `https://storage.googleapis.com/storage/v1`. Methods are listed by `id
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`, `https://www.googleapis.com/auth/devstorage.full_control`, `https://www.googleapis.com/auth/devstorage.read_only`, `https://www.googleapis.com/auth/devstorage.read_write`
 - Request: —; Response: `AnywhereCaches`
 
-### `storage.anywhereCaches.pause`
-
-- Versions: v1
-- `POST https://storage.googleapis.com/storage/v1/b/{bucket}/anywhereCaches/{anywhereCacheId}/pause`
-- Pauses an Anywhere Cache instance.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/devstorage.full_control`, `https://www.googleapis.com/auth/devstorage.read_write`
-- Request: —; Response: `AnywhereCache`
-
 ### `storage.anywhereCaches.resume`
 
 - Versions: v1
 - `POST https://storage.googleapis.com/storage/v1/b/{bucket}/anywhereCaches/{anywhereCacheId}/resume`
-- Resumes a paused or disabled Anywhere Cache instance.
+- Resumes a disabled Anywhere Cache instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/devstorage.full_control`, `https://www.googleapis.com/auth/devstorage.read_write`
 - Request: —; Response: `AnywhereCache`
 
@@ -736,13 +728,6 @@ Authorization: Bearer ACCESS_TOKEN
 | `bucket` | path | string | yes | Name of the parent bucket. |
 | `pageSize` | query | integer (int32) | no | Maximum number of items to return in a single page of responses. Maximum 1000. |
 | `pageToken` | query | string | no | A previously-returned page token representing part of the larger set of results to view. In the REST JSON response the field is `nextPageToken` (`AnywhereCaches`); pass its value as `pageToken`. |
-
-### `storage.anywhereCaches.pause` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `bucket` | path | string | yes | Name of the parent bucket. |
-| `anywhereCacheId` | path | string | yes | The ID of requested Anywhere Cache instance. |
 
 ### `storage.anywhereCaches.resume` parameters
 
@@ -1539,10 +1524,10 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `storage` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/storage.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261009) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/storage.v1.json). Resources on this page: anywhereCaches, bucketAccessControls, buckets, defaultObjectAccessControls, folders, managedFolders, notifications, objectAccessControls, objects, operations, projects, rapidCaches.
+- Generated from the Discovery document(s) v1 of `storage` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/storage.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261117) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/storage.v1.json). Resources on this page: anywhereCaches, bucketAccessControls, buckets, defaultObjectAccessControls, folders, managedFolders, notifications, objectAccessControls, objects, operations, projects, rapidCaches.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/storage/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
-- Regional endpoints: the Discovery document (`storage` v1, revision 20261009) also lists 45 endpoints of the form `https://storage.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `australia-southeast1`, `australia-southeast2`, `eu`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `northamerica-south1`, `southamerica-east1`, `southamerica-west1`, `us`, `us-central1`, `us-east1`, `us-east4`, `us-east5`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`. The method URLs above use the global host `https://storage.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://storage.africa-south1.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery document (`storage` v1, revision 20261117) also lists 45 endpoints of the form `https://storage.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `australia-southeast1`, `australia-southeast2`, `eu`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `northamerica-south1`, `southamerica-east1`, `southamerica-west1`, `us`, `us-central1`, `us-east1`, `us-east4`, `us-east5`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`. The method URLs above use the global host `https://storage.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://storage.africa-south1.rep.googleapis.com/`) and keep the path.
 - Source: https://storage.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related

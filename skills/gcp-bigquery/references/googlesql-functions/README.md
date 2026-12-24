@@ -114,6 +114,8 @@
 | `FORMAT_TIME` | Formats a `TIME` value according to the specified format string. | [time_functions.md](./time_functions.md#format_time) |
 | `FORMAT_TIMESTAMP` | Formats a `TIMESTAMP` value according to the specified format string. | [timestamp_functions.md](./timestamp_functions.md#format_timestamp) |
 | `FORMAT` | Formats data and produces the results as a `STRING` value. | [string_functions-1.md](./string_functions-1.md#format) |
+| `FPE_DECRYPT` | Decrypts an `ARRAY<INT64>` value that was encrypted with NIST FF1 format-preserving encryption. | [fpe_functions.md](./fpe_functions.md#fpe_decrypt) |
+| `FPE_ENCRYPT` | Encrypts an `ARRAY<INT64>` value with NIST FF1 format-preserving encryption, keeping its length and digit range. | [fpe_functions.md](./fpe_functions.md#fpe_encrypt) |
 | `FROM_BASE32` | Converts a base32-encoded `STRING` value into a `BYTES` value. | [string_functions-1.md](./string_functions-1.md#from_base32) |
 | `FROM_BASE64` | Converts a base64-encoded `STRING` value into a `BYTES` value. | [string_functions-1.md](./string_functions-1.md#from_base64) |
 | `FROM_HEX` | Converts a hexadecimal-encoded `STRING` value into a `BYTES` value. | [string_functions-1.md](./string_functions-1.md#from_hex) |
@@ -428,6 +430,7 @@
 | Debugging functions | Function list, ERROR | [debugging_functions.md](./debugging_functions.md) |
 | DLP encryption functions | Function list, DLP_DETERMINISTIC_ENCRYPT, DLP_DETERMINISTIC_DECRYPT, DLP_KEY_CHAIN | [dlp_functions.md](./dlp_functions.md) |
 | Federated query functions | Function list, EXTERNAL_QUERY | [federated_query_functions.md](./federated_query_functions.md) |
+| FPE functions | Function list, FPE_DECRYPT, FPE_ENCRYPT, KEYS.KEYSET_CHAIN, KEYS.NEW_KEYSET, KEYS.NEW_WRAPPED_KEYSET | [fpe_functions.md](./fpe_functions.md) |
 | Function calls | Function call rules, Named arguments, Chained function calls, SAFE. prefix, Calling persistent user-defined functions (UDFs) | [functions-reference.md](./functions-reference.md) |
 | Geography functions (part 1 of 2) | Categories, Function list, S2_CELLIDFROMPOINT, S2_COVERINGCELLIDS, ST_ANGLE, ST_AREA, ST_ASBINARY, ST_ASGEOJSON, ST_ASTEXT, ST_AZIMUTH, ST_BOUNDARY, ST_BOUNDINGBOX, ST_BUFFER, ST_BUFFERWITHTOLERANCE, ST_CENTROID, ST_CENTROID_AGG, ST_CLOSESTPOINT, ST_CLUSTERDBSCAN, ST_CONTAINS, ST_CONVEXHULL, ST_COVEREDBY, ST_COVERS, ST_DIFFERENCE, ST_DIMENSION, ST_DISJOINT, ST_DISTANCE, ST_DUMP, ST_DWITHIN, ST_ENDPOINT, ST_EQUALS, ST_EXTENT, ST_EXTERIORRING, ST_GEOGFROM, ST_GEOGFROMGEOJSON, ST_GEOGFROMTEXT, ST_GEOGFROMWKB, ST_GEOGPOINT, ST_GEOGPOINTFROMGEOHASH, ST_GEOHASH, ST_GEOMETRYTYPE, ... | [geography_functions-1.md](./geography_functions-1.md) |
 | Geography functions (part 2 of 2) | ST_MAKEPOLYGONORIENTED, ST_MAXDISTANCE, ST_NPOINTS, ST_NUMGEOMETRIES, ST_NUMPOINTS, ST_PERIMETER, ST_POINTN, ST_REGIONSTATS, ST_SIMPLIFY, ST_SNAPTOGRID, ST_STARTPOINT, ST_TOUCHES, ST_UNION, ST_UNION_AGG, ST_WITHIN, ST_X, ST_Y | [geography_functions-2.md](./geography_functions-2.md) |

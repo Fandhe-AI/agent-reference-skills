@@ -8,15 +8,29 @@ Flex-start VMs use the flex-start provisioning model, which draws on Dynamic Wor
 
 ## Signature / Usage
 
-### Check availability for a Flex-start request
+### View resource availability before creating Flex-start VMs (Preview)
 
 ```bash
-gcloud compute advice capacity --region="us-central1" \
-    --provisioning-model="FLEX_START" --max-run-duration=1d \
-    --size=10 \
-    --instance-selection-machine-types="ct5lp-hightpu-4t" \
-    --target-distribution-shape="any-single-zone" \
-    --accelerator-topology="2x2"
+gcloud alpha compute advice capacity \
+    --provisioning-model=FLEX_START \
+    --max-run-duration=MAX_RUN_DURATION \
+    --instance-selection-machine-types=MACHINE_TYPES \
+    --target-distribution-shape=TARGET_DISTRIBUTION_SHAPE \
+    --size=SIZE \
+    --region=REGION
+```
+
+The output is similar to the following:
+
+```text
+recommendations:
+- scores:
+    estimatedWaitDuration: 1800s
+  shards:
+  - instanceCount: 8
+    machineType: a3-highgpu-8g
+    provisioningModel: FLEX_START
+    zone: https://compute.googleapis.com/compute/v1/projects/example-project/zones/us-central1-a
 ```
 
 ## Options / Props
@@ -41,6 +55,26 @@ gcloud compute advice capacity --region="us-central1" \
 
 To stop a pending request, delete the Flex-start VM.
 
+### Resource availability (`advice.capacity` API, Preview)
+
+| Item | Detail |
+|------|--------|
+| `estimatedWaitDuration` = `1800s` | Compute Engine expects to provision the capacity within 30 minutes (`30 min` in the console) |
+| `estimatedWaitDuration` = `999999999s` | The wait is high or unknown (`>30 min` in the console); try another location or machine type |
+| `MACHINE_TYPES` | Up to five machine types, comma-separated |
+| `MAX_RUN_DURATION` | `10m` to `7d` |
+| `TARGET_DISTRIBUTION_SHAPE` | `ANY` or `ANY_SINGLE_ZONE` (`BALANCED` isn't supported for Flex-start VMs) |
+| `SIZE` | 1 to 1000 |
+| `REGION` | To give zones instead of a region, replace `--region` with `--zones` |
+| Supported machine types | Selected GPU machine types that Flex-start VMs support; not TPU, bare metal, H4D or A4X machine types |
+| Quota | Not evaluated; verify your preemptible quota before you create VMs |
+| Local SSD | You can't view availability when you attach Local SSD disks; machine types with Local SSD attached by default are supported |
+| Console | **Capacity advisor** page |
+| REST | `POST` `advice.capacity` (v1) with the query parameter `$apiVersion=2026-12-01-preview` |
+| Permission | `compute.advice.capacity`, included in Compute Viewer (`roles/compute.viewer`) |
+
+The result is a point-in-time estimate; it doesn't reserve capacity.
+
 ### Run duration and termination
 
 - Specify the run duration and the termination action with the `instanceTerminationAction` and `maxRunDuration` fields.
@@ -55,7 +89,7 @@ Requires sufficient preemptible quota for vCPUs, memory, accelerators and Local 
 
 | Item | Detail |
 |------|--------|
-| Machine types | Any GPU machine types except A4X Max and A4X; TPU7x, TPU v6e and TPU v5p; H4D |
+| Machine types | Any GPU machine types except A4X Max and A4X; TPU7x, TPU v6e, TPU v5p and TPU v5e; H4D |
 | Host maintenance | Must stop VMs during host maintenance events |
 | Placement | Compact placement policies only for standalone VMs; spread placement policies not allowed |
 | Reservations | Cannot use reservations |
@@ -72,13 +106,13 @@ Requires sufficient preemptible quota for vCPUs, memory, accelerators and Local 
 ## Notes
 
 - After a VM is stopped you keep paying for attached disks and IP addresses; delete or detach what you no longer need. Stopping or deleting VMs is destructive; try it on a disposable resource first.
-- Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/compute/advice/capacity (gcloud 593.0.0 help). The help example uses a `ct5lp-hightpu-4t` machine type for illustration; the supported machine types for Flex-start VMs are the ones listed above.
-- Source inconsistency: `gcloud compute advice capacity --help` says "To check the availability of 10 ct5lp-hightpu-4t Flex-start VMs", and the TPU v5e page lists "4-chip VM | `ct5lp-hightpu-4t`" in its "comparison of TPU v5e VM types", while this page says "Flex-start VMs can only use the following machine types" and lists "TPU7x, TPU v6e, and TPU v5p machine types" (no TPU v5e). Use a machine type from this page's list when requesting Flex-start capacity.
+- Snippets taken from https://docs.cloud.google.com/compute/docs/instances/view-vm-availability (retrieved 2026-12-24).
+- Source inconsistency: `gcloud compute advice capacity --help` (gcloud 593.0.0) has an example "To check the availability of 10 ct5lp-hightpu-4t Flex-start VMs", while the resource availability page says "You can't view the availability of TPU machine types, bare metal instances, or H4D and A4X machine types." TPU v5e itself is supported for Flex-start VMs.
 - Compute Engine; GPUs and TPUs on GKE nodes are in `gcp-gke`. DWS and Flex-start are not the same as Spot VMs.
 - Source inconsistency: this page lists "Any GPU machine types, except A4X Max and A4X", while accelerator-optimized-a5x-a4-series.md says "A5X instances don't support the following features: Sole-tenancy, Spot VMs, Flex-start VMs". The A5X page also says A5X supports only "Future reservations for capacity blocks" and "Resource-based committed use discounts (CUDs)", so Flex-start VMs don't apply to A5X.
 - Source (Accelerator-optimized machine family: A5X, A4X Max, A4X and A4 series, cited above as `accelerator-optimized-a5x-a4-series.md`): https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines (retrieved 2026-11-17)
-- Source (TPU v5e machine types): https://docs.cloud.google.com/tpu/docs/v5e (retrieved 2026-11-17)
-- Source: https://docs.cloud.google.com/compute/docs/instances/about-flex-start-vms (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source (resource availability): https://docs.cloud.google.com/compute/docs/instances/view-vm-availability (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/compute/docs/instances/about-flex-start-vms (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

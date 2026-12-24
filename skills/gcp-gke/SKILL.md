@@ -16,8 +16,9 @@ Google Cloud (GCP) の Kubernetes 系スキル。Google Kubernetes Engine（Auto
 ```text
 skills/gcp-gke/
   SKILL.md
+  freshness.md                    # 取得日・版・ライセンス・非推奨・既知の制約（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0（取得 2026-11-14 / 2026-12-01）/ 596.0.1（取得 2026-12-23）
+    gcloud/                       # 機械生成: gcloud 593.0.0 / 596.0.1、取得 2026-11-14 / 2026-12-01 / 2026-12-23
       README.md
       container/
         README.md                 # gcloud container 1390 コマンド（clusters / node-pools / fleet / hub / backup-restore / binauthz / aws / azure / attached / vmware / bare-metal 等）
@@ -26,7 +27,7 @@ skills/gcp-gke/
       anthos/
         README.md                 # gcloud anthos 27 コマンド（apply / auth / config / create-login-config / export）
         anthos-<group>.md
-    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
+    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
       README.md
       <service>.md                # container は container-1.md〜container-5.md の 5 分割（他に gkebackup / gkehub / gkemulticloud / gkeonprem / anthos* 等、計 26 ファイル）
     rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
@@ -66,7 +67,7 @@ skills/gcp-gke/
     gke-storage/                  # PV / PVC / StorageClass・Persistent Disk CSI・Hyperdisk・Local SSD・Filestore・Cloud Storage FUSE CSI driver・snapshot
       README.md
       <page>.md                   # 例: storage-overview.md / gce-pd-csi-driver.md / cloud-storage-fuse-csi-driver.md
-    gke-security-identity/        # IAM とロール・Kubernetes RBAC・Google Groups for RBAC・Workload Identity Federation for GKE
+    gke-security-identity/        # IAM とロール・Kubernetes RBAC・Google Groups for RBAC・Workload Identity Federation for GKE・Agent Identity
       README.md
       <page>.md                   # 例: access-control.md / iam.md / role-based-access-control.md / workload-identity.md
     gke-security-hardening/       # セキュリティ概要・ハードニング・GKE Sandbox・Binary Authorization 設定・Container Threat Detection 概要・設定スキャン
@@ -147,7 +148,7 @@ skills/gcp-gke/
 | Service（ClusterIP / NodePort / LoadBalancer）・Ingress・コンテナネイティブロードバランシング・サービスディスカバリー | gke-networking-services | [references/gke-networking-services/README.md](references/gke-networking-services/README.md) |
 | GKE Gateway API（GatewayClass・Gateway・HTTPRoute）の概念・TLS 終端 / パススルー・GCPGatewayPolicy / HealthCheckPolicy / GCPBackendPolicy・トラフィック分散・session affinity | gke-gateway | [references/gke-gateway/README.md](references/gke-gateway/README.md) |
 | PersistentVolume・StorageClass・Persistent Disk CSI・Hyperdisk・Local SSD・Filestore・Cloud Storage FUSE CSI driver・volume snapshot・attach limit | gke-storage | [references/gke-storage/README.md](references/gke-storage/README.md) |
-| GKE の IAM ロール・Kubernetes RBAC・Google Groups for RBAC・Workload Identity Federation for GKE（Pod から Google Cloud API へ認証） | gke-security-identity | [references/gke-security-identity/README.md](references/gke-security-identity/README.md) |
+| GKE の IAM ロール・Kubernetes RBAC・Google Groups for RBAC・Workload Identity Federation for GKE（Pod から Google Cloud API へ認証）・Agent Identity for GKE（エージェントの SPIFFE ID） | gke-security-identity | [references/gke-security-identity/README.md](references/gke-security-identity/README.md) |
 | GKE のセキュリティ概要・クラスターのハードニング・GKE Sandbox・Binary Authorization の GKE 設定・Container Threat Detection 概要・セキュリティ姿勢スキャン | gke-security-hardening | [references/gke-security-hardening/README.md](references/gke-security-hardening/README.md) |
 | Autopilot の Pod リソース要求・workload separation（taint / toleration）・stateless アプリのデプロイ | gke-workloads-accelerators | [references/gke-workloads-accelerators/README.md](references/gke-workloads-accelerators/README.md) |
 | GPU（共有・time-sharing・MIG）・TPU・flex-start provisioning（Dynamic Workload Scheduler） | gke-workloads-accelerators | [references/gke-workloads-accelerators/README.md](references/gke-workloads-accelerators/README.md) |
@@ -194,21 +195,9 @@ skills/gcp-gke/
 - OSS ワークロードのデプロイチュートリアル（Ray・Slurm・推論サーバーなど）・Terraform / Config Connector（`gcp-iac`）
 - Security Command Center の Container Threat Detection の how-to — 概要のみ `gke-security-hardening` に収録
 - リリースノート・セキュリティ速報・料金・SLA
-- バージョン別・レガシーのドキュメント（`service-mesh/v1.x`・`service-mesh/legacy`・版付きの `anthos/`・アーカイブ）— Cloud Service Mesh は supported-platforms の 1.29〜1.31 が対象
+- バージョン別・レガシーのドキュメント（`service-mesh/v1.x`・`service-mesh/legacy`・版付きの `anthos/`・アーカイブ）— Cloud Service Mesh は supported-platforms の 1.29〜1.32 が対象
 - GKE Multi-Cloud（`gkemulticloud`）の REST のメソッド表・メッセージスキーマ — `rest/gkemulticloud/` は無い。収録は `references/gcloud/container/`（`container aws` / `container azure` / `container attached`）と `references/iam/gkemulticloud.md`
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-16（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1
-- ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM reference / Discovery）。他の 20 カテゴリは公式ガイド由来の手書き
-- gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（EXAMPLES を足したページもある）。gcloud 593.0.0 でのパース検査のため、help の例の一部は訂正・補完してある（各ページの Notes を参照）
-- 非推奨・サポート終了（日付は references の記載どおり）:
-  - Policy Controller — 2026-11-12 に非推奨、サポート終了は 2027-12-31。GKE 1.39 以降は非対応（`config-sync-policy/policy-controller-deprecation.md`）
-  - GKE on AWS / GKE on Azure — サポート終了は 2027-03-17（`gke-multicloud/aws-deprecation-announcement.md` / `azure-deprecation-announcement.md`）。GKE attached clusters は非推奨ではない
-  - Identity Service for GKE（Google Cloud 上の GKE クラスター）— 2026-07-01 に非推奨、1.37 以降は非対応（`fleet-management/identity-service-deprecation.md`）。Connect gateway と Google Distributed Cloud の GKE Identity Service は非推奨ではない
-  - `gcloud container hub` は `gcloud container fleet` の旧称
-  - Anthos の名称は GKE Enterprise / fleet / Google Distributed Cloud などへ移行済み（Anthos Service Mesh と Traffic Director は 2024-05-23 に Cloud Service Mesh へ統合）
-- Knative serving は GKE Enterprise の fleet 前提のインストール手順（`knative-install-on-gcp.md`）。既存の非 fleet インストールを上書きするため、公式の警告に従う
-- GKE のバージョン依存の機能は版・リージョン・モードで可用性が異なる。各ページの前提を確認してから当てはめる
-- GKE は頻繁に更新される。新しいバージョンのフラグ・機能は `gcloud help` と公式 reference で確認する
+取得日・版・ライセンス・非推奨 / サポート終了の日付・既知の制約を確認するときは [freshness.md](freshness.md) を読む。

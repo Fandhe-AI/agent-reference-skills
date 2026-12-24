@@ -36,8 +36,36 @@ Outside Google Cloud:
 
 - Granting a role to a Workspace email alias grants it to the primary email and reveals the primary email; you cannot grant to only the alias.
 - Service account keys are a security risk; choose more secure alternatives, and validate externally sourced keys before use.
+- Agent Identity ID tokens: an agent on Google Cloud can use its own identity (OIDC ID tokens) to authenticate to external services and to workloads hosted on Cloud Run or GKE. Generally available as of November 23, 2026; agents deployed to Compute Engine VMs are Preview.
+
+### Regional and multi-regional endpoints for Agent Identity
+
+Agent Identity and its auth manager have regional and multi-regional endpoints, for data residency and data sovereignty requirements. They are generally available in supported US regions and in the `us` and `eu` multi-regions as of December 8, 2026.
+
+```text
+https://agentidentity.LOCATION.rep.googleapis.com             (manage agent identities and auth providers)
+https://agentidentitycredentials.LOCATION.rep.googleapis.com  (retrieve credentials, handle OAuth callbacks)
+```
+
+```bash
+gcloud config set api_endpoint_overrides/agentidentity \
+    https://agentidentity.LOCATION.rep.googleapis.com/
+```
+
+- The locations `us-east7` and `us-west8` are themselves Preview.
+- TLS terminates in the endpoint's location, and a request succeeds only if the target resource is in that location. Only HTTPS is supported.
+- A resource stays in its specified location whichever endpoint created it. The global endpoint and the matching regional endpoint can both view and manage it.
+- A 3-legged OAuth auth provider gets a redirect URI on the credentials endpoint that matches the endpoint used to create it. If the hosts differ, `/oauthcallback` returns HTTP 400 with `Callback host mismatch`.
+- The organization policy constraint `constraints/gcp.restrictEndpointUsage` can block requests to the global endpoint.
+
+### Sources
+
 - Source: https://docs.cloud.google.com/iam/docs/google-identities
-- Retrieved 2026-11-14. Content CC BY 4.0.
+- Source: https://docs.cloud.google.com/iam/docs/configure-regional-endpoints (retrieved 2026-12-24; the endpoint block lists the URL formats from its text, the `gcloud` command is verbatim)
+- Source: https://docs.cloud.google.com/iam/docs/agent-identity-locations (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/iam/docs/auth-agent-own-identity-external (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/iam/docs/release-notes (November 23 and December 8, 2026)
+- Retrieved 2026-11-14 unless noted. Content CC BY 4.0; code samples Apache 2.0.
 
 ## Related
 

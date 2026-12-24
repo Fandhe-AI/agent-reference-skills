@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/overview
 
 # ABAP SDK for Google Cloud overview
 
-The ABAP SDK for Google Cloud lets you integrate Google Cloud services directly into SAP applications in ABAP, through ABAP client libraries for the full range of Google Cloud APIs. It ships built-in connectivity, security, data serialization and error handling, solutions and accelerators for Google Cloud AI and machine learning, and a code wizard that generates boilerplate code. There are two editions: the SAP BTP edition (v1.1) and the on-premises or any cloud edition (v1.15).
+The ABAP SDK for Google Cloud lets you integrate Google Cloud services directly into SAP applications in ABAP, through ABAP client libraries for the full range of Google Cloud APIs. It ships built-in connectivity, security, data serialization and error handling, solutions and accelerators for Google Cloud AI and machine learning, and a code wizard that generates boilerplate code. There are two editions: the SAP BTP edition (v1.1) and the on-premises or any cloud edition (v1.16).
 
 ## Signature / Usage
 
@@ -72,7 +72,7 @@ The code wizard (on-premises or any cloud edition, see the developer guide in th
 | Edition | Use it in | Google Cloud APIs | Installed in |
 | --- | --- | --- | --- |
 | SAP BTP edition (v1.1) | SAP S/4HANA Cloud Private Edition, SAP S/4HANA Cloud Public Edition and other cloud ABAP apps | more than 70 | SAP BTP, ABAP environment; builds extensions and integrations by SAP's side-by-side extension recommendation |
-| On-premises or any cloud edition (v1.15) | SAP S/4HANA, SAP ERP Central Component (ECC) and SAP S/4HANA Cloud Private Edition | more than 290 | your SAP host system on Compute Engine, any cloud virtual machines, RISE with S/4HANA Cloud Private edition, or on-premises instances; builds in-app extensions and integrations directly in the SAP application |
+| On-premises or any cloud edition (v1.16) | SAP S/4HANA, SAP ERP Central Component (ECC) and SAP S/4HANA Cloud Private Edition | more than 290 | your SAP host system on Compute Engine, any cloud virtual machines, RISE with S/4HANA Cloud Private edition, or on-premises instances; builds in-app extensions and integrations directly in the SAP application |
 
 ### Solutions and accelerators (on-premises or any cloud edition)
 
@@ -86,8 +86,8 @@ The code wizard (on-premises or any cloud edition, see the developer guide in th
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Snippet taken from https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/developer (on-premises or any cloud edition v1.15, section Code wizard); the block is copied unchanged.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Snippet taken from https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/developer (on-premises or any cloud edition v1.16, section Code wizard); the block is copied unchanged.
 - The source also shows feature and editions diagrams (images, omitted).
 - Release notes: SAP BTP edition https://docs.cloud.google.com/sap/docs/abap-sdk/btp/whats-new ; on-premises or any cloud edition https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/whats-new
 - Community resource named by the source: OpenAPI Generator for ABAP SDK for Google Cloud, which generates ABAP classes compatible with the SDK for custom or private APIs hosted on Google Cloud (https://github.com/GoogleCloudPlatform/openapi-generator-for-abap-sdk).

@@ -63,8 +63,10 @@ metrics:
 | Ubuntu 22.04 LTS (Jammy Jellyfish) | ubuntu-2204-lts, ubuntu-minimal-2204-lts |
 | Ubuntu 24.04 LTS (Noble Numbat) | ubuntu-2404-lts-amd64, ubuntu-minimal-2404-lts-amd64 |
 | Ubuntu 26.04 LTS (Resolute Raccoon) | ubuntu-2604-lts-amd64, ubuntu-minimal-2604-lts-amd64 |
+| Ubuntu 26.10 (Stonking Stingray) | ubuntu-2610-amd64, ubuntu-minimal-2610-amd64 |
 | SLES 12 | sles-12, sles-12-sp5-sap |
 | SLES 15 | sles-15, sles-15-sp3-sap, sles-15-sp4-sap, sles-15-sp5-sap, sles-15-sp6-sap |
+| SLES 16 | sles-16-0-x86-64, sles-16-1-x86-64, sles-sap-16-0-x86-64, sles-sap-16-1-x86-64 |
 
 ### Compute Engine Arm VMs (C4A and Tau T2A)
 
@@ -75,6 +77,7 @@ metrics:
 | Ubuntu 22.04 LTS (Jammy Jellyfish) | 2.42.0 |
 | Ubuntu 24.04 LTS (Noble Numbat) | 2.47.0 |
 | Ubuntu 26.04 LTS (Resolute Raccoon) | 2.70.0 |
+| Ubuntu 26.10 (Stonking Stingray) | 2.74.0 |
 | RHEL 9 | 2.40.0 |
 | RHEL 10 | 2.64.0 |
 | Rocky Linux 8 | 2.51.0 |
@@ -82,6 +85,7 @@ metrics:
 | Rocky Linux 10 | 2.64.0 |
 | CentOS Stream 10 | 2.64.0 |
 | SLES 15 | 2.43.0 |
+| SLES 16 | 2.74.0 |
 
 ### Windows operating systems
 
@@ -100,6 +104,8 @@ metrics:
 
 ## Notes
 
+- Logging pipelines: since version 2.66.0 the Metrics Agent service handles the default logging pipeline instead of the Logging Agent service, and since 2.72.0 it handles all supported logging pipelines. Each service keeps its own record of processed logs, so upgrading from an earlier version to 2.72.0 or later (or switching between the services) causes duplicated logs for a period. If the pipelines don't work as expected, or the duplicates cause problems, you can temporarily go back with `experimental_otel_logging: false` under `logging` > `service`; the source says that this setting will eventually be removed and asks you to report the issue to Cloud Customer Care.
+- Fleet management: besides agent policies, VM Extension Manager extension policies can install, upgrade or pin, and configure the Ops Agent at the project level, and in Preview at the folder and organization levels. They manage only version 2.58.0 or newer that an extension policy installed; they can't manage Ops Agent instances installed by other means. They support the operating systems that the Ops Agent supports, except SLES and Ubuntu. See https://docs.cloud.google.com/monitoring/agent/ops-agent/agent-vmem-policies.
 - Supported VMs are Compute Engine instances. The Ops Agent is not supported on Amazon EC2 instances or on-premises machines. For Bare Metal Solution servers see "Set up Ops Agent for Bare Metal Solution" at https://docs.cloud.google.com/bare-metal/docs/set-up-ops-agent-for-bms.
 - To use Cloud Logging on VMs with Container-Optimized OS, follow "Using Cloud Logging with Container-Optimized OS" (https://docs.cloud.google.com/container-optimized-os/docs/how-to/logging) instead.
 - `n1-standard-1` VMs are too small to run Windows and the Ops Agent; use a larger VM.
@@ -109,7 +115,11 @@ metrics:
 - The agent is supported according to the support time horizons policy (https://docs.cloud.google.com/stackdriver/docs/support-info/telemetry-agents). Collected metrics, logs and traces may be billed; see https://cloud.google.com/products/observability/pricing. Tracing via OTLP requires configuring the agent to collect traces (https://docs.cloud.google.com/trace/docs/otlp).
 - Compute Engine VMs the agent runs on are covered by `gcp-compute`.
 - Snippet taken from https://docs.cloud.google.com/stackdriver/docs/solutions/agents/ops-agent/configuration (built-in Linux configuration).
-- Source: https://docs.cloud.google.com/stackdriver/docs/solutions/agents/ops-agent (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/monitoring/agent/ops-agent/troubleshoot-run-ingest (upgraded logging pipelines; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/monitoring/agent/ops-agent/agent-vmem-policies (extension policies; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/monitoring/docs/release-notes (November 10 and 17, 2026 entries; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/stackdriver/docs/solutions/agents/ops-agent (retrieved 2026-11-18, operating systems 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: the overview still says that the Ops Agent uses Fluent Bit for logs, while the troubleshooting page says that the Metrics Agent service handles all supported logging pipelines since 2.72.0.
 - Source inconsistency: this page lists `interface` metrics without an OS restriction, while the Ops Agent configuration page (https://docs.cloud.google.com/stackdriver/docs/solutions/agents/ops-agent/configuration) marks the `interface` group of `hostmetrics` as Linux only; the feature table follows the configuration page.
 
 ## Related

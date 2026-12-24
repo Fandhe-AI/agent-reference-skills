@@ -62,6 +62,8 @@ Level: `INFO` when status is success, `WARN` when failure.
 The `record` object has the following fields:
 - `status` ([`Status`](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-logging-system-log-schema.html#web-functions-logging-system-log-schema-status)) – The outcome of the initialization phase.
 - `errorType?` (`String`) – Present when status is failure. Values such as `Runtime.ImportCodeError`, `Application.InitCodeError`, and `Runtime.InitTimeout`.
+- `revisionId` (`String`) – The revision that the environment runs.
+- `instanceId` (`String`) – The identifier of the execution environment.
 - `initializationType` ([`InitType`](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-logging-system-log-schema.html#web-functions-logging-system-log-schema-inittype)) – How Lambda initialized the environment.
 - `metrics` ([`InitReportMetrics`](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-logging-system-log-schema.html#web-functions-logging-system-log-schema-initreportmetrics)) – Metrics for the initialization phase.
 
@@ -75,6 +77,8 @@ Success example:
   "region": "us-east-1",
   "record": {
     "status": "success",
+    "revisionId": "rev-fs0fq",
+    "instanceId": "52754708-44f1-407a-a1fd-6d2a98175a45",
     "initializationType": "native-http",
     "metrics": {
       "totalDurationMs": 304.000,
@@ -96,6 +100,8 @@ Failure example, where the handler module failed to load:
   "record": {
     "status": "failure",
     "errorType": "Runtime.ImportCodeError",
+    "revisionId": "rev-fs0fq",
+    "instanceId": "52754708-44f1-407a-a1fd-6d2a98175a45",
     "initializationType": "native-http",
     "metrics": {
       "totalDurationMs": 320.000,
@@ -140,6 +146,8 @@ Level: `DEBUG`, so Lambda delivers it only when `systemLogLevel` is `DEBUG`.
 The `record` object has the following fields:
 - `requestId` (`String`) – The request ID.
 - `endpointName` (`String`) – The endpoint that served the request.
+- `revisionId` (`String`) – The revision that the environment runs.
+- `instanceId` (`String`) – The identifier of the execution environment.
 - `result` (`Integer`) – The HTTP status code returned to the client.
 - `errorType?` (`String`) – Present when Lambda failed the request. Values such as `Runtime.RequestTimeout` and `Platform.InvalidRequest`.
 - `metrics` ([`RequestCompleteMetrics`](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-logging-system-log-schema.html#web-functions-logging-system-log-schema-requestcompletemetrics)) – Metrics for the request.
@@ -155,6 +163,8 @@ Success example:
   "record": {
     "requestId": "KXH25FBDZ33GP4TQ4ARAUYSTSA",
     "endpointName": "default",
+    "revisionId": "rev-fs0fq",
+    "instanceId": "52754708-44f1-407a-a1fd-6d2a98175a45",
     "result": 200,
     "metrics": {
       "durationMs": 4.484,
@@ -175,6 +185,8 @@ Timeout example:
   "record": {
     "requestId": "5SXHGVX2GD64ND6NQVEBAY235Q",
     "endpointName": "default",
+    "revisionId": "rev-fs0fq",
+    "instanceId": "52754708-44f1-407a-a1fd-6d2a98175a45",
     "result": 504,
     "errorType": "Runtime.RequestTimeout",
     "metrics": {
@@ -193,6 +205,7 @@ Level: `INFO`
 
 The `record` object has the following fields:
 - `startTime` (`String`) – The start of the summary window (RFC 3339).
+- `revisionId` (`String`) – The revision that the environment runs.
 - `instanceId` (`String`) – The identifier of the execution environment.
 - `metrics` ([`InvokeSummaryMetrics`](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-logging-system-log-schema.html#web-functions-logging-system-log-schema-invokesummarymetrics)) – Metrics for the window.
 
@@ -204,6 +217,7 @@ The `record` object has the following fields:
   "region": "us-east-1",
   "record": {
     "startTime": "2026-09-25T11:12:31.144547426Z",
+    "revisionId": "rev-fs0fq",
     "instanceId": "52754708-44f1-407a-a1fd-6d2a98175a45",
     "metrics": {
       "requests": 4,
@@ -224,6 +238,7 @@ Level: `INFO` when status is success, `WARN` when failure.
 The `record` object has the following fields:
 - `status` ([`Status`](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-logging-system-log-schema.html#web-functions-logging-system-log-schema-status)) – The outcome of the serving period.
 - `errorType?` (`String`) – Present when status is failure. Values such as `Runtime.Exit`, `Runtime.ExitError`, and `Runtime.OutOfMemory`.
+- `revisionId` (`String`) – The revision that the environment runs.
 - `instanceId` (`String`) – The identifier of the execution environment.
 - `metrics` ([`InvokeReportMetrics`](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-logging-system-log-schema.html#web-functions-logging-system-log-schema-invokereportmetrics)) – Metrics for the serving period.
 
@@ -239,6 +254,7 @@ Success example:
   "region": "us-east-1",
   "record": {
     "status": "success",
+    "revisionId": "rev-fs0fq",
     "instanceId": "52754708-44f1-407a-a1fd-6d2a98175a45",
     "metrics": {
       "totalCpuTimeMs": 973.000,
@@ -262,6 +278,7 @@ Failure example:
   "record": {
     "status": "failure",
     "errorType": "Runtime.OutOfMemory",
+    "revisionId": "rev-fs0fq",
     "instanceId": "52754708-44f1-407a-a1fd-6d2a98175a45",
     "metrics": {
       "totalCpuTimeMs": 973.000,
@@ -310,6 +327,8 @@ Level: `INFO` when status is success, `WARN` when failure.
 The `record` object has the following fields:
 - `status` ([`Status`](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-logging-system-log-schema.html#web-functions-logging-system-log-schema-status)) – The outcome of the shutdown phase.
 - `errorType?` (`String`) – Present when status is failure. Values such as `Runtime.SpinDownTimeout` and `Runtime.ExitError`.
+- `revisionId` (`String`) – The revision that the environment runs.
+- `instanceId` (`String`) – The identifier of the execution environment.
 - `metrics` ([`SpinDownReportMetrics`](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-logging-system-log-schema.html#web-functions-logging-system-log-schema-spindownreportmetrics)) – Metrics for the shutdown phase.
 
 Success example:
@@ -322,6 +341,8 @@ Success example:
   "region": "us-east-1",
   "record": {
     "status": "success",
+    "revisionId": "rev-fs0fq",
+    "instanceId": "52754708-44f1-407a-a1fd-6d2a98175a45",
     "metrics": {
       "totalDurationMs": 21.000,
       "totalCpuTimeMs": 8.000,
@@ -342,6 +363,8 @@ Failure example:
   "record": {
     "status": "failure",
     "errorType": "Runtime.SpinDownTimeout",
+    "revisionId": "rev-fs0fq",
+    "instanceId": "52754708-44f1-407a-a1fd-6d2a98175a45",
     "metrics": {
       "totalDurationMs": 1021.000,
       "totalCpuTimeMs": 8.000,
@@ -452,7 +475,7 @@ String enum that describes the outcome of a phase: `success` or `failure`. When 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-logging-system-log-schema.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/web-functions-logging-system-log-schema.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-logging-system-log-schema.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/web-functions-logging-system-log-schema.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 
 ## Related
 

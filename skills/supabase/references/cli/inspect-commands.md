@@ -2,7 +2,7 @@
 
 ## Signature / Usage
 
-`supabase inspect db` コマンド群は、データベースのパフォーマンスや状態を診断するためのツール。リンク済みのリモートプロジェクトに対して実行する。
+`supabase inspect db` コマンド群は、データベースのパフォーマンスや状態を診断するためのツール。ローカル DB が既定で、リンク済みプロジェクトは `--remote`、別の DB は `--remote=<ref|branch|url>` で指定する。下記の各例はローカル DB が対象。
 
 ## supabase inspect db サブコマンド一覧
 
@@ -25,14 +25,14 @@
 | `role-configs` | ロールの設定（deprecated: `role-stats` を使用） |
 | `seq-scans` | シーケンシャルスキャンの多いテーブル（deprecated: `index-stats` を使用） |
 | `table-stats` | テーブルサイズ・インデックスサイズ・推定行数の統合表示 |
-| `table-index-sizes` | テーブルとインデックスのサイズ（deprecated: `table-stats` を使用、v3 で削除） |
 | `table-record-counts` | テーブルのレコード数（deprecated: `table-stats` を使用） |
 | `table-sizes` | テーブルサイズ（deprecated: `table-stats` を使用） |
-| `total-index-size` | インデックスの合計サイズ（v3 で削除済み: `index-stats` を使用） |
-| `total-table-sizes` | テーブルの合計サイズ（v3 で削除済み: `table-stats` を使用） |
 | `traffic-profile` | ブロック I/O に基づくテーブルの読み書き比率 |
 | `unused-indexes` | 未使用インデックス（deprecated: `index-stats` を使用） |
 | `vacuum-stats` | VACUUM 統計 |
+| `collation-drift` | collation の版ずれの影響を受けるインデックス |
+| `toast-sizes` | TOAST テーブルのサイズと dead chunk 数 |
+| `xid-age` | ユーザーテーブルの XID age |
 
 ## 各コマンドの詳細
 
@@ -341,20 +341,16 @@ supabase inspect report --output-dir ./reports
 ### deprecated 詳細（セクションなしのコマンド）
 
 - `role-configs`（deprecated: `role-stats` を使用）
-- `table-index-sizes`（deprecated: `table-stats` を使用、removed in v3）
-- `total-index-size`（deprecated: `index-stats` を使用、removed in v3）
-- `total-table-sizes`（deprecated: `table-stats` を使用、removed in v3）
 
 ## Notes
 
-- CLI v2.121.0 時点で、以下は deprecated。公式 CLI リファレンス（llms/cli.txt）にも掲載されなくなった
+- 以下は deprecated（CLI 3.8.0 の `inspect db -h`、取得日 2026-12-24）
   - `cache-hit` -> `db-stats`
-  - `index-sizes` / `index-usage` / `seq-scans` / `unused-indexes` / `total-index-size` -> `index-stats`
+  - `index-sizes` / `index-usage` / `seq-scans` / `unused-indexes` -> `index-stats`
   - `role-connections` / `role-configs` -> `role-stats`
-  - `table-sizes` / `table-record-counts` / `table-index-sizes` / `total-table-sizes` -> `table-stats`
-- `table-index-sizes` / `total-index-size` / `total-table-sizes` は「removed in v3」（コマンド定義の説明文より）
-- CLI v3.0.0 で `table-index-sizes` / `total-index-size` / `total-table-sizes` は実際に削除された（check 時に確認）。`index-stats` / `table-stats` を使う
-- 旧一覧の `total-table-size` は v2.121.0 のコマンド名では `total-table-sizes`
+  - `table-sizes` / `table-record-counts` -> `table-stats`
+- `table-index-sizes` / `total-index-size` / `total-table-sizes` は v3.0.0 で削除された。代わりに `table-stats` / `index-stats` を使う
+- Source: https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）
 
 ## 共通フラグ
 
@@ -362,10 +358,9 @@ supabase inspect report --output-dir ./reports
 
 | フラグ | 説明 |
 |-------|------|
-| `--remote` | リモートデータベースに対して実行（CLI v3。ローカルが既定。`--remote=<url>` で DB URL 指定。v3 公式 CLI リファレンスの inspect 個別記載は未確認） |
-| `--linked` | リンク済みプロジェクトに対して実行。v3 で deprecated（v4 で削除）、`--remote` を使用 |
-| `--db-url <url>` | DB 接続URLを直接指定。v3 で deprecated（v4 で削除）、`--remote=<url>` を使用 |
-| `--password <password>` | DB パスワード |
+| `--remote[=<ref\|branch\|url>]` | リモート DB に対して実行（ローカルが既定） |
+
+`--linked` / `--db-url` は deprecated（v4 で削除）。`--remote` を使う。
 
 ## Related
 

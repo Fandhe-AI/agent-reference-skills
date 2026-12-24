@@ -25,7 +25,7 @@ API access: Compute Engine recommends allowing all access scopes to all Cloud AP
 
 ### Install the agent on Linux
 
-Connect by SSH and run the command for your OS. The source recommends installing version 3.16 (latest) of the agent, but every command block below contains `VERSION_NUMBER`: you must replace it with a real version before you run the block (for example `3.1-606637668`, or the version you want from the list at https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/operations#list_all_available_versions_of_the_agent). The source gives no command that installs the latest version without a version number. Downgrade steps: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/operations#agent4sap-downgrade.
+Connect by SSH and run the command for your OS. The source recommends installing version 3.17 (latest) of the agent, but every command block below contains `VERSION_NUMBER`: you must replace it with a real version before you run the block (for example `3.1-606637668`, or the version you want from the list at https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/operations#list_all_available_versions_of_the_agent). The source gives no command that installs the latest version without a version number. Downgrade steps: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/operations#agent4sap-downgrade.
 
 RHEL:
 
@@ -101,14 +101,14 @@ If the agent isn't running, restart it (https://docs.cloud.google.com/sap/docs/a
 
 - Corrected from the official docs: the source lists the permission `workloadmanager.insights.writer`; the published Google Cloud IAM page for Workload Manager lists `workloadmanager.insights.write` (and `roles/workloadmanager.insightWriter`). The list above uses `workloadmanager.insights.write`.
 - Corrected from the official docs: the source lists only Compute Viewer, Monitoring Viewer and Workload Manager Insights Writer, but then requires the permission `monitoring.timeSeries.create` "to write them to Cloud Monitoring"; none of those three roles grants it. The Monitoring Metric Writer role (`roles/monitoring.metricWriter`) is added, as the Agent for SAP planning and monitoring pages of this skill list it (`agent-planning-access.md`, `configure-agent-health-metrics.md`: "Write the collected metrics to Cloud Monitoring: `roles/monitoring.metricWriter`; permission `monitoring.timeSeries.create`"). Monitoring roles belong to `gcp-observability`.
-- The source's "(Recommended) To install version 3.16 (latest) of the agent" and "To install a specific version of the agent" tabs show the same commands with `VERSION_NUMBER`; they are shown once. The source gives no unversioned "latest" install command.
+- The source's "(Recommended) To install version 3.17 (latest) of the agent" and "To install a specific version of the agent" tabs show the same commands with `VERSION_NUMBER`; they are shown once. The source gives no unversioned "latest" install command.
 - Agent versions: "[September 02, 2025] Support for version 2 of Google Cloud's Agent for SAP ended on July 31, 2025." and "[September 13, 2024] Version 1 of Google Cloud's Agent for SAP has reached the end of support." (https://docs.cloud.google.com/sap/docs/release-notes, retrieved 2026-11-30).
 - `Get-Service`, the `googet` repository URL (`/yuck/repos/`) and the `yum` / `zypper` repository URLs are kept exactly as the source writes them.
 - Troubleshooting: for 3-tier communication problems create a firewall rule that allows traffic between VMs on your subnetwork; for SSH problems open port `22` on the network (see SSH from the browser known issues, https://docs.cloud.google.com/compute/docs/ssh-in-browser#known_issues); for the agent see the troubleshooting guide (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/troubleshooting).
 - Evaluate your SAP NetWeaver workload with Workload Manager: it scans SAP NetWeaver workloads against best practices from SAP, Google Cloud and OS vendors (https://docs.cloud.google.com/workload-manager/docs/reference/best-practices, https://docs.cloud.google.com/workload-manager/docs/create-evaluation). Workload Manager and its IAM roles are covered by the `gcp-devops` skill; `roles/compute.viewer` by `gcp-compute`; `roles/monitoring.viewer` by `gcp-observability`.
 - Windows version of the agent install differs: it connects through RDP and installs with `googet`; the Windows guide has no `systemctl` step.
-- Source: https://docs.cloud.google.com/sap/docs/netweaver-deployment-linux-manual (Linux, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/netweaver-deployment-windows-manual (Windows, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/netweaver-deployment-linux-manual (Linux, retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/netweaver-deployment-windows-manual (Windows, retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

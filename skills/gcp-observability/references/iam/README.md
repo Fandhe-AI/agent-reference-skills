@@ -13,6 +13,6 @@
 | Cloud Monitoring part 1 | 31 roles, permission index: 60 rows | [monitoring-1.md](./monitoring-1.md) |
 | Cloud Monitoring part 2 | permission index: 9 rows | [monitoring-2.md](./monitoring-2.md) |
 | Google Cloud Observability | 7 roles, permission index: 43 rows | [observability.md](./observability.md) |
-| Personalized Service Health | 2 roles, permission index: 11 rows | [servicehealth.md](./servicehealth.md) |
+| Personalized Service Health | 2 roles, permission index: 13 rows | [servicehealth.md](./servicehealth.md) |
 | Telemetry API | 11 roles, permission index: 6 rows | [telemetry.md](./telemetry.md) |
 | Telemetry Management | 2 roles, permission index: 12 rows | [telemetrymanagement.md](./telemetrymanagement.md) |

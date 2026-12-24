@@ -235,6 +235,7 @@ If the agent is not running, restart it (Agent for SAP operations guide). To ver
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/sap-ibm-db2-deployment-guide-tf (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: the guide lists `network_tags` as a String, but `variables.tf` of the official `sap_db2` module (https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sap_db2/sap_db2_module.zip, checked 2026-12-24) declares it as `list(string)`, so write `network_tags = ["TAG"]`.
 - Source inconsistency: the `db2_log_size` and `db2_log_ssd` rows name the transaction log directory `/db2/DBSID/logdir`, while the planning guide, the manual deployment guide and this page's own `df` output use `/db2/DBSID/log_dir`; the argument table is kept verbatim.
 - Corrected from the official docs: the example block shows `source = https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sap_db2/sap_db2_module.zip` without quotes, which is not valid HCL.
 - Source inconsistency: in the quota-error step the source ends "increase any of your quotas that do not meet the IBM Db2 requirements that are listed in the" with no target; see the IBM Db2 for SAP planning guide (https://docs.cloud.google.com/sap/docs/sap-ibm-db2-planning-guide).

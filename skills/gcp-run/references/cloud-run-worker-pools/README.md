@@ -8,3 +8,4 @@
 | managing-workerpools | List, describe, disable, delete worker pools | [managing-workerpools.md](./managing-workerpools.md) |
 | managing-workerpool-revisions | List, describe, delete revisions | [managing-workerpool-revisions.md](./managing-workerpool-revisions.md) |
 | manual-scaling | Manual instance count and billing | [manual-scaling.md](./manual-scaling.md) |
+| cpu-autoscaling | CPU autoscaling (Preview): targets, instance limits, calculation | [cpu-autoscaling.md](./cpu-autoscaling.md) |

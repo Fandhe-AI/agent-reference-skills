@@ -99,7 +99,7 @@ To reach private resources (for example an Amazon Aurora database or Amazon Elas
 **Guest logs** – MicroVM logs go to CloudWatch Logs:
 
 ```bash
-aws logs tail /aws/lambda/microvms/cursor-pool-worker --follow
+aws logs tail /aws/lambda-microvms/cursor-pool-worker --follow
 ```
 
 **Controller logs** – The controller Lambda function logs to `/aws/lambda/cursor-lambda-workers-controller`.
@@ -135,7 +135,7 @@ aws lambda-microvms list-microvms --image-identifier cursor-pool-worker
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/microvms-integrations-cursor-self-hosted-machines.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/microvms-integrations-cursor-self-hosted-machines.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/microvms-integrations-cursor-self-hosted-machines.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/microvms-integrations-cursor-self-hosted-machines.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Caution: `deploy.sh`, `spawn.sh`, and the other scripts come from the third-party reference repository `anysphere/aws-lambda-workers`; read them before you run them. `deploy.sh` builds and deploys a CloudFormation stack in your account.
 - Caution: the example `aws ssm put-parameter ... --value` passes the service-account key on the command line, where it can be recorded in shell history. `YOUR_SERVICE_ACCOUNT_KEY` is a placeholder; avoid leaving a real key in shell history or in logs.
 

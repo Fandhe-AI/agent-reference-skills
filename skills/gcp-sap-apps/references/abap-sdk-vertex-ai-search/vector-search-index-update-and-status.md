@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Vector Search: update a vector index and check operation status (Agent Platform SDK for ABAP)
 
-To return relevant Vector Search results, keep the index updated with the latest enterprise data (on-premises or any cloud edition v1.15; SAP BTP edition v1.1). A batch index is updated with `PATCH_TREE_AH_INDEX`; a stream index is updated with `UPSERT_DATAPOINTS` and `REMOVE_DATAPOINTS` of `/GOOG/CL_VECTOR_INDEX`. Creating a vector index or index endpoint, deploying an index to an index endpoint and updating a batch vector index run as long-running operations (LRO). The class `/GOOG/CL_VECTORINDEX_RESPONSE` exposes the LRO ID, the resource ID and error messages; the SDK chains it to the requests of `/GOOG/CL_VECTOR_INDEX`, so you can read the response in a single statement.
+To return relevant Vector Search results, keep the index updated with the latest enterprise data (on-premises or any cloud edition v1.16; SAP BTP edition v1.1). A batch index is updated with `PATCH_TREE_AH_INDEX`; a stream index is updated with `UPSERT_DATAPOINTS` and `REMOVE_DATAPOINTS` of `/GOOG/CL_VECTOR_INDEX`. Creating a vector index or index endpoint, deploying an index to an index endpoint and updating a batch vector index run as long-running operations (LRO). The class `/GOOG/CL_VECTORINDEX_RESPONSE` exposes the LRO ID, the resource ID and error messages; the SDK chains it to the requests of `/GOOG/CL_VECTOR_INDEX`, so you can read the response in a single statement.
 
 ## Signature / Usage
 
@@ -157,7 +157,7 @@ ENDIF.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/use-vector-search (on-premises or any cloud edition v1.15) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/use-vector-search (SAP BTP edition v1.1); retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/use-vector-search (on-premises or any cloud edition v1.16) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/use-vector-search (SAP BTP edition v1.1); retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0.
 - Edition differences: only the error-handling sample differs (on-premises uses `cl_demo_output=>display`, SAP BTP uses `out->write`); the `/GOOG/CL_STORAGE_V1` reference link points to each edition's own copy.
 - Upsert and removal of data points from a stream index "are executed in real time and don't return any long-running operation ID."
 - With `IS_COMPLETE_OVERWRITE` set to `ABAP_TRUE` the index is completely overwritten with the data in the given bucket; test index updates on a non-production index first.

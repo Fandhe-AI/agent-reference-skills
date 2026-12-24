@@ -60,10 +60,10 @@ skills/gcp-databases-relational/
     cloud-sql-operations/         # メンテナンス・import / export・ロギング・モニタリング・System insights・Cloud SQL Studio・トラブルシューティング
       README.md
       <page>.md                   # 例: maintenance.md / import-export-sql.md / logging.md / troubleshooting.md
-    cloud-sql-mysql/              # Cloud SQL for MySQL 固有: 機能・ユーザー・IAM 認証・レプリケーション・マイナーバージョンアップグレード
+    cloud-sql-mysql/              # Cloud SQL for MySQL 固有: 機能・ユーザー・IAM 認証・レプリケーション・マイナー更新・blue-green・XtraBackup 移行
       README.md
       <page>.md                   # 例: features.md / users.md / replication.md / upgrade-minor-db-version.md
-    cloud-sql-sqlserver/          # Cloud SQL for SQL Server 固有: エディション・Managed AD・TDE・HA・CDC・tempdb
+    cloud-sql-sqlserver/          # Cloud SQL for SQL Server 固有: エディション・Managed AD・CMAD・MSDTC・TDE・HA・CDC・tempdb
       README.md
       <page>.md                   # 例: editions-intro.md / ad.md / about-tde.md / enable-cdc.md
     alloydb-overview/             # AlloyDB の概要・マシンタイプ・バージョン・クォータ・クラスター / インスタンス作成・設定
@@ -78,9 +78,9 @@ skills/gcp-databases-relational/
     spanner-overview/             # Spanner のインスタンス・構成・コンピュート容量・エディション・レプリケーション・TrueTime・autoscaling・クォータ・PostgreSQL インターフェース
       README.md
       <page>.md                   # 例: instances.md / instance-configurations.md / compute-capacity.md / true-time-external-consistency.md
-    spanner-schema/               # スキーマとデータモデル・スキーマ設計・主キー・スキーマ更新・外部キー
+    spanner-schema/               # スキーマとデータモデル・スキーマ設計・主キー・スキーマ更新・外部キー・SQL UDF・remote functions
       README.md
-      <page>.md                   # 例: schema-and-data-model.md / schema-design.md / primary-keys-overview.md
+      <page>.md                   # 例: schema-and-data-model.md / schema-design.md / user-defined-functions.md / remote-functions.md
     spanner-transactions/         # トランザクション・timestamp bounds・DML と mutation の違い・エラーコード
       README.md
       <page>.md                   # 例: transactions.md / timestamp-bounds.md / dml-versus-mutations.md
@@ -96,9 +96,9 @@ skills/gcp-databases-relational/
     spanner-operations/           # バックアップ・PITR・fine-grained access control・change streams 概要・emulator・PGAdapter・Query insights
       README.md
       <page>.md                   # 例: backup.md / pitr.md / fgac-about.md / configure-fgac.md / pgadapter.md
-    database-migration/           # Database Migration Service（PostgreSQL → Cloud SQL）: ソース準備・接続方式・移行ジョブ・promote・制限
+    database-migration/           # Database Migration Service（PostgreSQL → Cloud SQL）: ソース準備・接続方式・移行ジョブ・quick-start・promote・制限
       README.md
-      <page>.md                   # 例: overview.md / configure-source-database.md / create-migration-job.md / promote-migration.md
+      <page>.md                   # 例: overview.md / quick-start-migrations.md / create-migration-job.md / promote-migration.md
     database-center-insights/     # Database Center（フリート横断のヘルス）・Query insights
       README.md
       <page>.md                   # database-center.md / query-insights.md
@@ -154,22 +154,22 @@ skills/gcp-databases-relational/
 | Cloud SQL のバックアップ（標準 / 拡張）・PITR・復元（別インスタンス / 別プロジェクト / 削除済み） | cloud-sql-backup-recovery | [references/cloud-sql-backup-recovery/README.md](references/cloud-sql-backup-recovery/README.md) |
 | Cloud SQL の PITR を有効化（`--enable-point-in-time-recovery`・`--retained-transaction-log-days`、作成時のフラグ） | cloud-sql-instances、cloud-sql-backup-recovery | [references/cloud-sql-instances/create-instance.md](references/cloud-sql-instances/create-instance.md)、[references/cloud-sql-backup-recovery/pitr.md](references/cloud-sql-backup-recovery/pitr.md) |
 | メンテナンスウィンドウ・SQL ダンプの import / export・ログ・モニタリング・System insights・Cloud SQL Studio・トラブルシューティング | cloud-sql-operations | [references/cloud-sql-operations/README.md](references/cloud-sql-operations/README.md) |
-| Cloud SQL for MySQL 固有の機能・ユーザー・IAM 認証・レプリケーション（binary log）・マイナーバージョン更新 | cloud-sql-mysql | [references/cloud-sql-mysql/README.md](references/cloud-sql-mysql/README.md) |
-| Cloud SQL for SQL Server 固有のエディション・Managed AD（Windows 認証）・TDE・HA・CDC・tempdb | cloud-sql-sqlserver | [references/cloud-sql-sqlserver/README.md](references/cloud-sql-sqlserver/README.md) |
+| Cloud SQL for MySQL 固有の機能・ユーザー・IAM 認証・レプリケーション（binary log）・マイナーバージョン更新・blue-green deployments・XtraBackup 物理ファイル移行 | cloud-sql-mysql | [references/cloud-sql-mysql/README.md](references/cloud-sql-mysql/README.md) |
+| Cloud SQL for SQL Server 固有のエディション・Managed AD / CMAD（Windows 認証）・MSDTC・TDE・HA・CDC・tempdb | cloud-sql-sqlserver | [references/cloud-sql-sqlserver/README.md](references/cloud-sql-sqlserver/README.md) |
 | AlloyDB の概要・アーキテクチャ・マシンタイプ・バージョン・クォータ・クラスター / primary / read pool の作成と設定 | alloydb-overview | [references/alloydb-overview/README.md](references/alloydb-overview/README.md) |
 | AlloyDB への接続（private services access / PSC）・Auth Proxy・Language Connectors・IAM 認証 | alloydb-connect-security | [references/alloydb-connect-security/README.md](references/alloydb-connect-security/README.md) |
 | AlloyDB の IAM database authentication の設定（`alloydb.iam_authentication` フラグ・`roles/alloydb.databaseUser`・`gcloud alloydb users create --type=IAM_BASED` / `IAM_GROUP`・`GRANT`） | alloydb-connect-security | [references/alloydb-connect-security/manage-iam-auth.md](references/alloydb-connect-security/manage-iam-auth.md) |
 | AlloyDB のバックアップ・PITR 復元・クロスリージョンレプリケーション・フェイルオーバー・メンテナンス・database flags・columnar engine | alloydb-operations | [references/alloydb-operations/README.md](references/alloydb-operations/README.md) |
 | Spanner のインスタンス・構成（regional / multi-region）・コンピュート容量・エディション・TrueTime・autoscaling・クォータ | spanner-overview | [references/spanner-overview/README.md](references/spanner-overview/README.md) |
 | Spanner の GoogleSQL / PostgreSQL 方言の選択・PostgreSQL インターフェース・gcloud によるクイックスタート | spanner-overview | [references/spanner-overview/README.md](references/spanner-overview/README.md) |
-| Spanner のスキーマ設計（interleaving・主キー・ホットスポット回避）・スキーマ更新・外部キー | spanner-schema | [references/spanner-schema/README.md](references/spanner-schema/README.md) |
+| Spanner のスキーマ設計（interleaving・主キー・ホットスポット回避）・スキーマ更新・外部キー・SQL UDF・remote functions | spanner-schema | [references/spanner-schema/README.md](references/spanner-schema/README.md) |
 | Spanner のトランザクション（read-write / read-only / partitioned DML）・timestamp bounds・DML と mutation の違い・エラーコード | spanner-transactions | [references/spanner-transactions/README.md](references/spanner-transactions/README.md) |
-| Spanner の Partitioned DML・DML / SQL のベストプラクティス・クエリ実行プラン・分離レベル | spanner-dml-queries | [references/spanner-dml-queries/README.md](references/spanner-dml-queries/README.md) |
+| Spanner の Partitioned DML・DML / SQL のベストプラクティス・クエリ実行プラン・分離レベル（database 既定の分離レベル / read lock mode を含む） | spanner-dml-queries | [references/spanner-dml-queries/README.md](references/spanner-dml-queries/README.md) |
 | Spanner のセカンダリインデックス・change streams のパーティション / レコード / クエリ | spanner-indexes-change-streams | [references/spanner-indexes-change-streams/README.md](references/spanner-indexes-change-streams/README.md) |
 | Node.js / Python から Spanner を使うチュートリアル（Client・execute_sql・Snapshot・トランザクション） | spanner-clients | [references/spanner-clients/README.md](references/spanner-clients/README.md) |
 | Spanner のバックアップ・PITR・fine-grained access control・change streams 概要・emulator・PGAdapter・Query insights（introspection） | spanner-operations | [references/spanner-operations/README.md](references/spanner-operations/README.md) |
 | Spanner の fine-grained access control の設定（`roles/spanner.fineGrainedAccessUser`・条件付き `roles/spanner.databaseRoleUser`・`CREATE ROLE` / `GRANT`・`--database-role`） | spanner-operations | [references/spanner-operations/configure-fgac.md](references/spanner-operations/configure-fgac.md) |
-| Database Migration Service で PostgreSQL を Cloud SQL へ移行（ソース準備・接続方式・移行ジョブ・promote・制限） | database-migration | [references/database-migration/README.md](references/database-migration/README.md) |
+| Database Migration Service で PostgreSQL を Cloud SQL へ移行（ソース準備・接続方式・移行ジョブ・quick-start 移行・promote・制限） | database-migration | [references/database-migration/README.md](references/database-migration/README.md) |
 | Database Center のフリート横断ヘルス・Cloud SQL / AlloyDB の Query insights | database-center-insights | [references/database-center-insights/README.md](references/database-center-insights/README.md) |
 
 ## 他スキルとの使い分け
@@ -200,7 +200,8 @@ skills/gcp-databases-relational/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-16（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1
+- 取得日: 2026-11-16 / 2026-12-24（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。twin が無いか古いページは rendered HTML。原文全体を照合したページだけ日付を 2026-12-24 に更新したため混在する。部分的な追記は別の Source 行に取得日を記す）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版（版の無いものは再取得した内容）と差分が無かったページは元の表記のままにしているため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM reference / Discovery、取得 2026-11-14 / 2026-12-01 / 2026-12-23）。他の 22 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）

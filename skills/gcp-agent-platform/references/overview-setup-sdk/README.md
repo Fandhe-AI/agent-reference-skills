@@ -11,5 +11,5 @@
 | Set up ADC | Application default credentials for Gemini | [gcp-auth.md](./gcp-auth.md) |
 | API keys | Express mode and standard API keys | [api-keys.md](./api-keys.md) |
 | Migrate from Gemini Developer API | Differences, APIs to enable, migration steps | [migrate-google-ai.md](./migrate-google-ai.md) |
-| Get started with Gemini 4 | First request, long decodes, migration from Gemini 3 | [get-started-with-gemini-4.md](./get-started-with-gemini-4.md) |
+| Get started with the latest Gemini models | Gemini Helium and Gemini 4: first request, thinking levels, long decodes, migration from Gemini 3 | [get-started-with-gemini-4.md](./get-started-with-gemini-4.md) |
 | Authenticate to Agent Platform | ADC, gcloud, REST, impersonation, service accounts | [authentication.md](./authentication.md) |

@@ -8,6 +8,169 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `identity-sync:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `identity-sync` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/using-service-linked-roles.html (lines 63-220 of its Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/using-service-linked-roles.md, retrieved 2026-12-24, verbatim: the permissions policy of a service-linked role from the service's own documentation):
+
+```json
+{
+   "Version":"2012-10-17",
+   "Statement":[
+      {
+         "Sid":"IAMRoleProvisioningActions",
+         "Effect":"Allow",
+         "Action":[
+            "iam:AttachRolePolicy",
+            "iam:CreateRole",
+            "iam:DeleteRolePermissionsBoundary",
+            "iam:PutRolePermissionsBoundary",
+            "iam:PutRolePolicy",
+            "iam:UpdateRole",
+            "iam:UpdateRoleDescription",
+            "iam:UpdateAssumeRolePolicy"
+         ],
+         "Resource":[
+            "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*"
+         ],
+         "Condition":{
+            "StringNotEquals":{
+               "aws:PrincipalOrgMasterAccountId":"${aws:PrincipalAccount}"
+            }
+         }
+      },
+      {
+         "Sid":"IAMRoleReadActions",
+         "Effect":"Allow",
+         "Action":[
+            "iam:GetRole",
+            "iam:ListRoles"
+         ],
+         "Resource":[
+            "*"
+         ]
+      },
+      {
+         "Sid":"IAMRoleCleanupActions",
+         "Effect":"Allow",
+         "Action":[
+            "iam:DeleteRole",
+            "iam:DeleteRolePolicy",
+            "iam:DetachRolePolicy",
+            "iam:ListRolePolicies",
+            "iam:ListAttachedRolePolicies"
+         ],
+         "Resource":[
+            "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*"
+         ]
+      },
+      {
+         "Sid":"IAMSLRCleanupActions",
+         "Effect":"Allow",
+         "Action":[
+            "iam:DeleteServiceLinkedRole",
+            "iam:GetServiceLinkedRoleDeletionStatus",
+            "iam:DeleteRole",
+            "iam:GetRole"
+         ],
+         "Resource":[
+            "arn:aws:iam::*:role/aws-service-role/sso.amazonaws.com/AWSServiceRoleForSSO"
+         ]
+      },
+      {
+        "Sid": "IAMSAMLProviderCreationAction",
+        "Effect": "Allow",
+        "Action": [
+          "iam:CreateSAMLProvider"
+      ],
+      "Resource": [
+         "arn:aws:iam::*:saml-provider/AWSSSO_*"
+       ],
+      "Condition": {
+         "StringNotEquals": {
+            "aws:PrincipalOrgMasterAccountId": "${aws:PrincipalAccount}"
+          }
+        }
+      },
+      {
+        "Sid": "IAMSAMLProviderUpdateAction",
+        "Effect": "Allow",
+        "Action": [
+          "iam:UpdateSAMLProvider"
+        ],
+        "Resource": [
+           "arn:aws:iam::*:saml-provider/AWSSSO_*"
+        ]
+      }, 
+      {
+         "Sid":"IAMSAMLProviderCleanupActions",
+         "Effect":"Allow",
+         "Action":[
+            "iam:DeleteSAMLProvider",
+            "iam:GetSAMLProvider"
+         ],
+         "Resource":[
+            "arn:aws:iam::*:saml-provider/AWSSSO_*"
+         ]
+      },
+      {
+         "Effect":"Allow",
+         "Action":[
+            "organizations:DescribeAccount",
+            "organizations:DescribeOrganization",
+            "organizations:ListAccounts",
+            "organizations:ListAWSServiceAccessForOrganization",
+            "organizations:ListDelegatedAdministrators"
+         ],
+         "Resource":[
+            "*"
+         ]
+      },
+      {
+         "Sid":"AllowUnauthAppForDirectory",
+         "Effect":"Allow",
+         "Action":[
+            "ds:UnauthorizeApplication"
+         ],
+         "Resource":[
+            "*"
+         ]
+      },
+      {
+         "Sid":"AllowDescribeForDirectory",
+         "Effect":"Allow",
+         "Action":[
+            "ds:DescribeDirectories",
+            "ds:DescribeTrusts"
+         ],
+         "Resource":[
+            "*"
+         ]
+      },
+      {
+         "Sid":"AllowDescribeAndListOperationsOnIdentitySource",
+         "Effect":"Allow",
+         "Action":[
+            "identitystore:DescribeUser",
+            "identitystore:DescribeGroup",
+            "identitystore:ListGroups",
+            "identitystore:ListUsers"
+         ],
+         "Resource":[
+            "*"
+         ]
+      },
+      {
+         "Sid":"AllowDeleteSyncProfile",
+         "Effect":"Allow",
+         "Action":[
+            "identity-sync:DeleteSyncProfile"
+         ],
+         "Resource":[
+            "arn:aws:identity-sync:*:*:profile/*"
+         ]
+      }
+   ]    
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -37,8 +200,8 @@ Use `identity-sync:<Action>` in the `Action` element of an IAM policy. The table
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_identity-sync.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (3 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `identity-sync:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_identity-sync.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/using-service-linked-roles.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/using-service-linked-roles.md). The policy example in Signature / Usage (the permissions policy of a service-linked role) is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

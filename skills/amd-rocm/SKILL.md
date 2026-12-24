@@ -15,9 +15,9 @@ AMD ROCm — Instinct/Radeon GPU 上で汎用並列計算を行うためのソ�
 HIP プログラミングモデル・ランタイム API によるカーネル記述、rocBLAS/MIOpen/RCCL 等のライブラリ、
 CDNA/RDNA アーキテクチャ向けチューニングをカバーする。
 
-対象: ROCm Core SDK 10.2.0（TheRock, 2026-11-18）/ HIP 7.17.0（10.1.0 = HIP 7.16.0 からの更新）。
+対象: ROCm Core SDK 10.2.0（TheRock, 2026-11-18）/ HIP 7.17.0。
 
-未追従: 10.2.0 の release notes・install / compatibility matrix / AI ecosystem / PyTorch install / HIP 環境変数・deprecated API の各ページは再照合済み。`references/hip/` の他ページ、`references/gpu-arch/`、libhipcxx / hipThreads の個別ページは 10.1.0（HIP 7.16.0）時点の記述のままで、7.17.0 の release notes 差分のみを該当ページの `## Notes` に追記している。
+照合範囲: 全ページを 10.2.0（タグ `therock-10.2` / docs-10.2.0）の公式文書・ヘッダー・サンプルと照合済み。GPU 実機では実行していない。次は一部だけの照合: `references/hip/` の `hipify`（API 対応表の中身）・`performance-guidelines`（理論編）・`compilers-clr`・`runtime-api-overview`、`references/gpu-arch/isa-documentation`（Vega / GCN3 の ISA 文書）、`references/rocm-stack/` の `libhipcxx`・`threading-libraries`（個別 API ページ）と、ライブラリ・ツール各ページにある 10.0 / 10.1 の履歴記述。
 
 ## ディレクトリ構成
 
@@ -114,7 +114,7 @@ skills/amd-rocm/
     hip-graph-stream-capture.md
     hip-graph-explicit-nodes.md
     cooperative-groups-reduction.md
-    warp-shuffle-reduction.md
+    warp-shuffle.md
     multi-gpu-peer-to-peer.md
     occupancy-tuning.md
     hipify-cuda-to-hip.md
@@ -154,7 +154,7 @@ HIP は CUDA API と 1:1 に近い命名を持つため（`hipMalloc` ↔ `cudaM
 |--------|---------|------------|
 | ROCm スタック全体像・Core SDK と Extras の違い・TheRock ビルドシステムを知りたい | rocm-stack | [references/rocm-stack/README.md](references/rocm-stack/README.md) |
 | rocBLAS/MIOpen/RCCL 等の数値計算・通信ライブラリ、hipThreads（GPU threading）・libhipcxx、メディア/ビジョン（RPP）、プロファイリング/監視ツール（rocprofv3, amd-smi）を調べたい | rocm-stack | [references/rocm-stack/README.md](references/rocm-stack/README.md) |
-| Linux/Windows へのインストール手順（TheRock amdrocm パッケージ、pip / tarball / runfile）・PyTorch/JAX 導入（TensorFlow 2.19.1 は削除）・GPU/OS 互換性を知りたい | rocm-stack | [references/rocm-stack/README.md](references/rocm-stack/README.md) |
+| Linux/Windows へのインストール手順（TheRock amdrocm パッケージ、pip / tarball / runfile）・PyTorch/JAX/TensorFlow 導入・GPU/OS 互換性を知りたい | rocm-stack | [references/rocm-stack/README.md](references/rocm-stack/README.md) |
 | HIP プログラミングモデル・カーネル記述・C++ 言語拡張・HIPRTC ランタイムコンパイルを調べたい | hip | [references/hip/README.md](references/hip/README.md) |
 | HIP ランタイム API（デバイス/ストリーム/イベント/メモリ管理、HIP Graph、Cooperative Groups）を調べたい | hip | [references/hip/README.md](references/hip/README.md) |
 | HIP 実行コンテキスト（hipGreenCtxCreate, CU パーティショニング）・複素数数学 API・低精度 fp8/fp6/fp4 型・CDNA デバイストポロジ（XCD/XCC）を調べたい | hip | [references/hip/README.md](references/hip/README.md) |

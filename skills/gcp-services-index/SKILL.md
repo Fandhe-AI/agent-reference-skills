@@ -24,9 +24,9 @@ Google Cloud (GCP) 全プロダクトの索引スキル。プロダクト名か�
 
 ## 対象バージョン・出典
 
-- 取得時点: 2026-11-14（プロダクト一覧とロール数は 2026-12-23）
-- gcloud: 593.0.0
-- プロダクト一覧: IAM roles-permissions の 357 サービス
+- 取得時点: 2026-11-14（プロダクト一覧とロール数は 2026-12-23。終了・非推奨の情報は製品ごとに異なり、取得日は `references/lifecycle/shutdown-and-deprecated.md` の Notes に記載）
+- gcloud: 593.0.0（グループとコマンド数。595.0.0 / 596.0.0 での削除と、gsutil の同梱終了は `references/gcloud-groups/assignment.md` の Notes に記載）
+- プロダクト一覧: IAM roles-permissions の 364 サービス
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 
 ## 他スキルとの使い分け
@@ -44,11 +44,12 @@ Google Cloud (GCP) 全プロダクトの索引スキル。プロダクト名か�
 次は対象外。Firebase は本スキルでは扱わない。
 
 - Firebase
-- Maps Platform
+- Maps Platform（Roads Management Insights・Navigation Connect を含む）
+- Google Health API（Fitbit Web API の後継。Cloud Healthcare API とは別）・Flow（IAM サービス `flow`）
 - Workspace API
 - Looker / Data Studio
 - Google SecOps / Chronicle
-- 業界別 API（Healthcare / Life Sciences / Financial Services）
+- 業界別 API（Healthcare / Life Sciences / Financial Services / Universal Ledger）
 - Marketplace
 - 認定試験・Cloud Skills Boost
 
@@ -127,6 +128,6 @@ skills/gcp-services-index/
 | プロダクト名から担当スキルを知りたい | lookup | [references/lookup/README.md](references/lookup/README.md) |
 | 担当スキルごとのプロダクト一覧を見たい | products | [references/products/README.md](references/products/README.md) |
 | 収録対象外のプロダクトか確認したい | products | [references/products/README.md](references/products/README.md) |
-| gcloud グループの担当スキルを知りたい | gcloud-groups | [references/gcloud-groups/README.md](references/gcloud-groups/README.md) |
+| gcloud グループの担当スキル・削除されたコマンドを知りたい | gcloud-groups | [references/gcloud-groups/README.md](references/gcloud-groups/README.md) |
 | 旧名・改称前の名前から現行名を引きたい | renames | [references/renames/README.md](references/renames/README.md) |
-| 製品が終了済み・廃止予定か知りたい | lifecycle | [references/lifecycle/README.md](references/lifecycle/README.md) |
+| 製品が終了済み・廃止予定か、ライセンスや認証方式の変更があるか知りたい | lifecycle | [references/lifecycle/README.md](references/lifecycle/README.md) |

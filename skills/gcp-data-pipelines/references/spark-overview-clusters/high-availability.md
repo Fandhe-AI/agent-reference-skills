@@ -35,6 +35,12 @@ REST: use `clusters.create` with `masterConfig.numInstances` set to `3`.
 - Naming: formerly Dataproc.
 - Source: https://docs.cloud.google.com/managed-spark/docs/concepts/configuring-clusters/high-availability (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
+### ZooKeeper AdminServer defaults in newer cluster images
+
+- On cluster images `2.2.93`, `2.3.42`, `3.0.8` and `4.0.3`, for HA clusters and clusters with the `ZOOKEEPER` optional component, `admin.serverAddress` binds to `127.0.0.1` (remote `:38080` monitoring is disabled), and `/commands/snapshot` (`admin.snapshot.enabled=false`) and `/commands/restore` (`admin.restore.enabled=false`) are disabled by default in `zoo.cfg`.
+- You can override these defaults at cluster creation with `zookeeper:admin.*` properties; `clusters.patch` doesn't update `zookeeper:*` properties on a running cluster. Re-enabling snapshot or restore requires explicit `digest`, `ip` or mTLS `x509` ACLs (`cdrwa`) added alongside the existing ACLs on `/` (or `super` credentials).
+- Source: https://docs.cloud.google.com/managed-spark/docs/release-notes (retrieved 2026-12-24; December 16, 2026 entry)
+
 ## Related
 
 - [create-cluster.md](./create-cluster.md)

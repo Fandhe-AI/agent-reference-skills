@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/troubleshoot
 
 # Troubleshooting Google Cloud's Agent for SAP: Backint, disk snapshots, metrics, quota
 
-Resolutions for issues with version 3.16 (latest) of Google Cloud's Agent for SAP that involve SAP HANA monitoring metrics, the Backint feature, disk snapshot based backup and recovery, and Compute Engine quotas. Installation, permission, and startup issues are in troubleshooting.md.
+Resolutions for issues with version 3.17 (latest) of Google Cloud's Agent for SAP that involve SAP HANA monitoring metrics, the Backint feature, disk snapshot based backup and recovery, and Compute Engine quotas. Installation, permission, and startup issues are in troubleshooting.md.
 
 ## Signature / Usage
 
@@ -44,6 +44,20 @@ Possible causes: a temporary connectivity issue, missing permissions of the agen
 - The parameters in the Backint configuration file `PARAMETERS.json` and in the SAP HANA `global.ini` file must be correct.
 
 You can test bucket access with the agent's built-in self-diagnosis (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/backint-backup-recovery#self_diagnostics).
+
+When you test bucket access from the command line as the SAP HANA administrator user (`SID_LCadm`), use the `gcloud storage` CLI instead of `gsutil`. On systems with legacy Python or Java environments, `gsutil` under `SID_LCadm` might fail with `AssertionError: SRE module mismatch` because of conflicting Python runtime module versions.
+
+```text
+gcloud storage ls gs://BUCKET_NAME
+```
+
+### Issue: Backup fails with `java.lang.ClassNotFoundException: com.google.cloud.partners.sap.backint.Main`
+
+Cause: SAP HANA is attempting to run the unsupported, deprecated standalone Java-based Cloud Storage Backint agent (version 1.0.x) instead of Google Cloud's Agent for SAP. This typically happens after files in the legacy `backint-gcs` directory are modified or removed, or when SAP HANA backup configuration parameters still reference the legacy agent. Resolution:
+
+1. Upgrade from the legacy Backint agent to Google Cloud's Agent for SAP (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/operations#upgrade_from_backint) and enable the Backint feature.
+2. Ensure that the Backint parameter files in the SAP HANA `global.ini` file point to the agent's `parameters.json` (`/usr/sap/SID/SYS/global/hdb/opt/backint/backint-gcs/parameters.json`) and that `/usr/sap/SID/SYS/global/hdb/opt/hdbbackint` is symlinked to the wrapper script `/usr/sap/SID/SYS/global/hdb/opt/backint/backint-gcs/backint`.
+3. Verify bucket access and configuration with the Backint validation command (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/configure-backint-backup-recovery#validate-requirements).
 
 ### Issue: Backint backup fails with Write Pipe Channel error when using Workload Identity Federation
 
@@ -147,7 +161,7 @@ Quotas: 'Filtered list cost overhead' and `Filtered list cost overhead per minut
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/troubleshooting (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/troubleshooting (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the source writes the `gcloud compute snapshots list` command as two lines, `gcloud compute snapshots list` and `  --filter="sourceDisk:projects/PROJECT_ID/zones/ZONE_ID/disks/DISK_NAME"`, without a `\` continuation.
 - Source inconsistency: the error text shown for the missing monitoring views contains `name \"MEM_USED\": ... unsupported"}` with unbalanced quoting; it is kept as the source writes it.
 - Destructive or production-affecting steps, run as root against a production SAP system: `dmsetup remove_all`, `vgchange -ay`, `mount -av`, `xfs_freeze -u`, `BACKUP DATA FOR FULL SYSTEM CLOSE SNAPSHOT ... UNSUCCESSFUL`, and restarting the host instance. Keep the source's order and try them in a non-production system first. `GRANT MONITORING` / `GRANT CATALOG READ` give the user read access to SAP HANA monitoring views.

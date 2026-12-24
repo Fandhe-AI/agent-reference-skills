@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Get Gemini insights on BigQuery data (BigQuery AI and ML SDK for ABAP)
 
-The BigQuery AI and ML SDK for ABAP (on-premises or any cloud edition v1.15) lets ABAP agents or applications run Gemini queries on enterprise data stored in BigQuery and bring back the results: insights from text data and from image or video data. Queries run through the BigQuery function `ML.GENERATE_TEXT` against a remote model over an Agent Platform Gemini model, using the ABAP class `/GOOG/CL_BQ_GENERATIVE_MODEL`.
+The BigQuery AI and ML SDK for ABAP (on-premises or any cloud edition v1.16) lets ABAP agents or applications run Gemini queries on enterprise data stored in BigQuery and bring back the results: insights from text data and from image or video data. Queries run through the BigQuery function `ML.GENERATE_TEXT` against a remote model over an Agent Platform Gemini model, using the ABAP class `/GOOG/CL_BQ_GENERATIVE_MODEL`.
 
 ## Signature / Usage
 
@@ -205,8 +205,8 @@ Only one response table is populated based on the generation parameter set in th
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/get-gemini-insights (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Edition: on-premises or any cloud edition v1.15 only; the SAP BTP edition v1.1 page is https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/bq-ai-ml-sdk/get-gemini-insights.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/get-gemini-insights (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Edition: on-premises or any cloud edition v1.16 only; not available in the SAP BTP edition (the SAP BTP URL redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available).
 - Pricing: the SDK is offered at no cost; you pay for BigQuery ML (data processed in BigQuery) and for Agent Platform calls made by the remote model. Cost estimate: https://cloud.google.com/products/calculator.
 - Source inconsistency: the prose names the parameter `GROUNDING_WITH_GOOGLE_SEARCH` while the SQL sample and the method parameter use `ground_with_google_search` / `IV_GROUND_WITH_GOOGLE_SEARCH`.
 - Suspected source error left verbatim: the `GET_RESPONSE_TABLE` example calls `lo_bq_model_response`, a variable not declared elsewhere on the page.

@@ -1,0 +1,76 @@
+"""gen_machine.py の自己テスト: 版ごとの差（enum の値だけの差・片方の版だけの引数）がページから落ちないか。
+v1・v1beta1・v1alpha1 の小さな Discovery を作って生成し、出力を確かめる。書き込みは一時ディレクトリだけ。
+使い方: python3 -I selftest_gen_versions.py <復元した data ディレクトリ> [--gen <gen_machine.py のあるディレクトリ>]
+data は README の手順で復元したもの（生成器が読み込み時に `data/discovery/notebooks.v1.json` や `data/cmds.txt` などの実物を参照するため。読むだけで変えない）。
+--gen に直す前の生成器を渡すと、失敗することを確かめられる。
+"""
+import json, os, shutil, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if len(sys.argv) < 2 or sys.argv[1].startswith('-'): sys.exit(__doc__)
+DATA = os.path.abspath(sys.argv[1])
+GEN = os.path.abspath(sys.argv[sys.argv.index('--gen') + 1]) if '--gen' in sys.argv else HERE
+API = 'servicedirectory'  # gcp-networking の API 名を借りる（中身は架空）
+
+
+def doc(ver, color, tags, params):
+    parent = {'type': 'string', 'location': 'path', 'required': True, 'pattern': '^projects/[^/]+$', 'description': 'Required. The parent.'}
+    prop = lambda e: {'type': 'string', 'enum': e, 'enumDescriptions': [''] * len(e), 'description': 'A value.'}
+    return {
+        'id': f'{API}:{ver}', 'name': API, 'version': ver, 'revision': '20260101', 'title': 'Test API', 'documentationLink': 'https://example.com/',
+        'rootUrl': f'https://{API}.googleapis.com/', 'servicePath': '', 'baseUrl': f'https://{API}.googleapis.com/',
+        'schemas': {
+            'Paint': {'id': 'Paint', 'type': 'object', 'properties': {'color': prop(color), 'tags': {'type': 'array', 'items': prop(tags)}}},
+            'Same': {'id': 'Same', 'type': 'object', 'properties': {'kind': prop(['A', 'B'] if ver == 'v1' else ['B', 'A'])}}},
+        'resources': {'projects': {'resources': {'paints': {'methods': {'list': {
+            'id': f'{API}.projects.paints.list', 'path': f'{ver}/{{+parent}}/paints', 'flatPath': f'{ver}/projects/{{projectsId}}/paints', 'httpMethod': 'GET',
+            'description': 'Lists paints.', 'parameterOrder': ['parent'], 'parameters': dict({'parent': parent}, **params), 'response': {'$ref': 'Paint'},
+            'scopes': ['https://www.googleapis.com/auth/cloud-platform']}}}}}}}
+
+
+def main():
+    with tempfile.TemporaryDirectory(prefix='gen-versions-') as tmp:
+        sys.exit(check(tmp))
+
+
+def check(tmp):
+    g = os.path.join(tmp, 'gen'); os.makedirs(g)
+    for f in os.listdir(GEN):
+        if f.endswith(('.py', '.json')): shutil.copy(os.path.join(GEN, f), g)
+    d = os.path.join(g, 'data', 'discovery'); os.makedirs(d); disc = os.path.join(DATA, 'discovery')
+    for f in os.listdir(DATA):
+        if f != 'discovery': os.symlink(os.path.join(DATA, f), os.path.join(g, 'data', f))
+    for f in os.listdir(disc):
+        if f.endswith('.json') and f.rsplit('.', 2)[0] != API: os.symlink(os.path.join(disc, f), os.path.join(d, f))
+    S = lambda **k: dict({'type': 'string', 'location': 'query', 'description': 'A query value.'}, **k)
+    view = lambda e: S(enum=e, enumDescriptions=[''] * len(e))
+    json.dump(doc('v1', ['RED'], ['X'], {'onlyStable': S(), 'level': S(), 'view': view(['BASIC', 'OLD_STABLE'])}), open(os.path.join(d, f'{API}.v1.json'), 'w'))
+    json.dump(doc('v1beta1', ['RED', 'BLUE_BETA'], ['X', 'Y_BETA'], {'onlyBeta': S(), 'level': view(['L_BETA']), 'view': view(['BASIC', 'FULL_BETA']), 'mode': S()}), open(os.path.join(d, f'{API}.v1beta1.json'), 'w'))
+    json.dump(doc('v1alpha1', ['RED', 'BLUE_BETA'], ['X', 'Y_BETA'], {'onlyBeta': S(), 'level': view(['L_BETA']), 'view': view(['BASIC', 'FULL_BETA']), 'mode': view(['M_ALPHA'])}), open(os.path.join(d, f'{API}.v1alpha1.json'), 'w'))
+    r = subprocess.run([sys.executable, '-I', os.path.join(g, 'gen_machine.py'), 'gcp-networking', os.path.join(tmp, 'out'), '--only', 'rest', '--apis', API],
+                       capture_output=True, text=True, env=dict(os.environ, HELP=tmp))
+    if r.returncode: sys.exit('生成に失敗: ' + r.stderr[-1500:])
+    ref = os.path.join(tmp, 'out', 'gcp-networking', 'references')
+    read = lambda k: open(os.path.join(ref, k, API, f'{API}.md'), encoding='utf-8').read()
+    rest, sch = read('rest'), read('rest-schemas')
+    row = lambda pn: next((l for l in rest.split('\n') if l.startswith(f'| `{pn}` |')), '')
+    checks = [
+        ('enum の値だけが違う型の、v1beta1 だけの値が出る', '`BLUE_BETA`' in sch and '`Y_BETA`' in sch),
+        ('値だけが違う型は版ごとの定義に分かれる', '`Paint` (v1beta1)' in sch),
+        ('値の並び順だけが違う型は分けない', '`Same` (v1beta1)' not in sch and '### `Same`' in sch),
+        ('v1beta1 だけにある引数が版つきで出る', 'Only in v1beta1, v1alpha1 (not in v1).' in row('onlyBeta')),
+        ('v1 だけにある引数に版の印が付く', 'Only in v1 (not in v1beta1, v1alpha1).' in row('onlyStable')),
+        ('引数の enum の、v1beta1 だけの値が版つきで出る', '`FULL_BETA` (v1beta1, v1alpha1)' in row('view')),
+        ('引数の enum の、v1 だけの値に版の印が付く', '`OLD_STABLE` (v1)' in row('view')),
+        ('全部の版にある値に印を付けない', '`BASIC`' in row('view') and '`BASIC` (' not in row('view')),
+        ('v1 に無い引数の enum の、v1alpha1 だけの値が版つきで出る', '`M_ALPHA` (v1alpha1)' in row('mode')),
+        ('v1 に enum が無い引数の、ほかの版の値が版つきで出る', '`L_BETA` (v1beta1, v1alpha1)' in row('level') and 'No enum values in v1.' in row('level')),
+        ('全部の版にある引数に印を付けない', row('parent') != '' and 'Only in' not in row('parent'))]
+    bad = [n for n, ok in checks if not ok]
+    for n, ok in checks: print('ok  ' if ok else 'FAIL', n)
+    print(f'{len(checks) - len(bad)}/{len(checks)} 件成功')
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    main()

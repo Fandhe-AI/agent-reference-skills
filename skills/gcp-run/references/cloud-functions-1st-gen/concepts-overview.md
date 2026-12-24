@@ -26,7 +26,7 @@ Snippet taken from https://docs.cloud.google.com/functions/1stgendocs/deploy.
 
 | Function version | Where to read |
 | --- | --- |
-| Cloud Run functions | https://docs.cloud.google.com/run/docs/functions-with-run; deploy: https://docs.cloud.google.com/run/docs/deploy-functions; for `gcloud functions` commands or the Cloud Functions v2 API for backward compatibility: https://docs.cloud.google.com/run/docs/functions/comparison#v2-deploy (the 1st gen copy of the page links https://docs.cloud.google.com/functions/docs/deploy instead) |
+| Cloud Run functions | https://docs.cloud.google.com/run/docs/functions-with-run; deploy: https://docs.cloud.google.com/run/docs/deploy-functions; for `gcloud functions` commands or the Cloud Functions v2 API for backward compatibility: https://docs.cloud.google.com/run/docs/functions/comparison#v2-deploy (the 1st gen copy of the page links https://docs.cloud.google.com/functions/docs/deploy, which redirects to the comparison guide) |
 | Cloud Run functions (1st gen) | https://docs.cloud.google.com/functions/1stgendocs/deploy |
 | Comparison of the two | https://docs.cloud.google.com/run/docs/functions/comparison |
 

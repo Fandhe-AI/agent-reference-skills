@@ -29,7 +29,7 @@ Any application, agent, or process that accesses Google Cloud resources from a B
 The agent is required for SAP support of SAP NetWeaver systems on Bare Metal Solution servers; it gathers data from Cloud Monitoring and the server and provides it to the SAP Host Agent. It is packaged with all RHEL "for SAP" images and with SLES 15 SP4 for SAP and later versions. OS versions certified for NetWeaver on Bare Metal Solution are in the planning guide (https://docs.cloud.google.com/sap/docs/netweaver-on-bms-planning#netweaver-cert-table-oss).
 
 1. Connect to your Bare Metal Solution server by SSH.
-2. Install the agent with the command for your OS. To install version 3.16 (latest, recommended) or a specific version, the commands are the same: replace `VERSION_NUMBER` with the agent version to install, such as `3.1-606637668` (all versions: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/operations#list_all_available_versions_of_the_agent). Both blocks of the source ("To install version 3.16 (latest)" and "To install a specific version") are identical per OS.
+2. Install the agent with the command for your OS. To install version 3.17 (latest, recommended) or a specific version, the commands are the same: replace `VERSION_NUMBER` with the agent version to install, such as `3.1-606637668` (all versions: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/operations#list_all_available_versions_of_the_agent). Both blocks of the source ("To install version 3.17 (latest)" and "To install a specific version") are identical per OS.
 
    RHEL:
 
@@ -119,8 +119,8 @@ In your SAP system enter transaction `ST06` and check the fields in the overview
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/netweaver-on-bms-deployment (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Version: Google Cloud's Agent for SAP version 3.16 (latest) as the source states; the source's agent version example `3.1-606637668` is copied as written.
+- Source: https://docs.cloud.google.com/sap/docs/netweaver-on-bms-deployment (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Version: Google Cloud's Agent for SAP version 3.17 (latest) as the source states; the source's agent version example `3.1-606637668` is copied as written.
 - The RHEL repository definition sets `gpgcheck=1` and `repo_gpgcheck=0`, copied as the source writes it.
 - Restarting the Bare Metal Solution server: stop all applications and databases that run on it first (https://docs.cloud.google.com/bare-metal/docs/bms-maintenance#operate_a_server).
 - Getting support: gather the diagnostic information and contact Cloud Customer Care (https://docs.cloud.google.com/sap/docs/getting-support-diag-info-sap-bms, not collected in this skill); contact and support requirements as in the planning page (https://docs.cloud.google.com/sap/docs/getting-support, [SAP Note 2456406 - SAP on Google Cloud Platform: Support Prerequisites](https://launchpad.support.sap.com/#/notes/2456406), an SAP user account is required). SAP transfers infrastructure issues to `BC-OP-LNX-GOOGLE` or `BC-OP-NT-GOOGLE`.

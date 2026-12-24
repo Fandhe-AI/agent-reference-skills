@@ -36,13 +36,14 @@ HPA objects can also be created with the `kubectl autoscale` command.
 
 ## Notes
 
-- Percentage utilization targets require resource requests on every container of every Pod in the workload; otherwise HPA takes no action for that metric.
+- Percentage utilization targets require resource requests; otherwise HPA takes no action for that metric. In GKE 1.37.2-gke.1325000 or later, set the request at the Pod level or on every container of every Pod. In earlier versions, set it on every container.
+- If a Pod sets both a Pod-level and container-level requests for a resource, HPA uses the Pod-level request for `Resource` metrics; `ContainerResource` metrics always use the target container's request. A Pod-level request larger than the sum of the container requests lowers the utilization, so HPA might scale out later or to fewer replicas, and might not scale out at all if the loaded containers have limits below the Pod-level request.
 - Do not use HPA with the standard vertical Pod autoscaler on CPU or memory, unless using HPA rightsizing with VPA (Preview) or multidimensional Pod autoscaling. Using them on other metrics is fine.
 - Configure HPA on the Deployment, not on its ReplicaSet or Replication Controller. DaemonSets cannot be autoscaled.
 - Metric names cannot contain uppercase letters or `/`; a metric adapter such as `prometheus-adapter` may rename them.
 - Custom metric stack latency above about 50 ms and multiple metrics lengthen the recalculation period.
 - Snippet commands are inline commands from the source page; the source has no manifest.
-- Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler (retrieved 2026-11-16; per-Pod resources section rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

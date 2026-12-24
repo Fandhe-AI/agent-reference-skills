@@ -119,7 +119,7 @@ gcloud RESOURCE_TYPE add-iam-policy-binding RESOURCE_ID \
 | Tier | Steps |
 |---|---|
 | Standard | Activate SCC Standard if needed; check **Risk Overview** > **AI Security**. |
-| Premium | Activate SCC Premium if needed; if activated earlier, **Settings** > **Manage Settings** on the AI Protection card; enable sensitive data discovery; check **Risk Overview** > **AI Security**. |
+| Premium | Activate SCC Premium if needed; if activated earlier, **Settings** > **Manage Settings** on the AI Protection card; enable sensitive data discovery (automatic for new organization-level activations); check **Risk Overview** > **AI Security**. |
 | Enterprise (Deprecated) | Activate SCC Enterprise if needed; in the **SCC Setup Guide** expand **Review security capabilities**, click **Set up** on the **AI protection** panel; enable discovery from the **Data security** panel (**Sensitive data discovery** card) or the **Enable discovery** page. |
 
 ## Notes
@@ -133,10 +133,11 @@ gcloud RESOURCE_TYPE add-iam-policy-binding RESOURCE_ID \
 - Source placeholder: `--RESOURCE_TYPE=RESOURCE_ID` stands for `--organization=ORG_ID` or `--project=PROJECT_ID` (the `gcloud iam roles create` help documents both flags).
 - Security Center Admin and Model Armor Admin are broad roles; grant the least needed.
 - The source also shows Console steps for creating and granting roles; omitted here.
-- Source: https://docs.cloud.google.com/iam/docs/roles-permissions/securitycenter (role ID `roles/securitycenter.findingsViewer`, used for the correction above).
+- Source: https://docs.cloud.google.com/iam/docs/roles-permissions/securitycenter (role ID `roles/securitycenter.findingsViewer`, used for the correction above; retrieved 2026-12-24)
 - Inconsistency kept from the source: the AI Discovery service is tiered Premium and Enterprise (Deprecated) in the overview, while the Enterprise onboarding enables it automatically here.
-- Source: https://docs.cloud.google.com/security-command-center/docs/ai-protection-overview (tiers of Compliance Manager and Model Armor in the table above).
-- Source: https://docs.cloud.google.com/security-command-center/docs/configure-ai-protection (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/security-command-center/docs/ai-protection-overview (tiers of Compliance Manager and Model Armor in the table above; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/security-command-center/docs/configure-ai-protection (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/security-command-center/docs/activate-sensitive-data-discovery (automatic discovery; retrieved 2026-12-24)
 
 ## Related
 

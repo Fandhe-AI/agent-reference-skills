@@ -43,6 +43,7 @@ const results = await index.query({
 
 ## Notes
 
+- Redis Search is a feature of Upstash Redis. It is not the same product as Upstash Search, a separate standalone search database that no longer accepts new databases; for new projects use Redis Search
 - Indexing is **automatic and asynchronous** — once an index is created, all matching write operations are tracked
 - Create index once (typically at app startup or migration); re-creating throws an error
 - Supports JSON, Hash, String, and Stream data types (searchable Redis streams added September 2026: individual stream entries are searched by their field values)
@@ -54,7 +55,7 @@ const results = await index.query({
 - Since `@upstash/redis` 1.41.0 (October 2026) Search also covers hybrid search: `HYBRID` fields (`s.hybrid()`) searched by meaning with the `$ann` retriever and merged with full-text results by `$rrf` (see Hybrid Search and Retrievers pages)
 - `s` is exported from `@upstash/redis` itself (`import { Redis, s } from "@upstash/redis"`), as in the official Search pages; earlier versions of this page imported it from `@upstash/redis/search`, which the official docs do not use
 - Official feature list: works with JSON, hashes, strings and streams; auto-synchronization of writes; type-safe JSON query syntax (boolean operators, fuzzy, phrase, regex); hybrid search; Tantivy-based performance
-- Source: https://upstash.com/docs/redis/search/introduction (fetched 2026-11-14; no version pin on the site)
+- Source: https://upstash.com/docs/redis/search/introduction (fetched 2026-12-24 from upstash/docs `1edb649b`)
 
 ## Related
 

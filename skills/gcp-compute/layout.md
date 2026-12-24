@@ -47,7 +47,7 @@ skills/gcp-compute/
     compute-machine-families/     # 汎用マシンファミリー（C4 / N4 / C3 / N2 / E2 / N1 / Tau 等、カスタムマシンタイプ）・アクセラレータ最適化マシン（A4 / A3 / A2 / G4 / G2 等）
       README.md
       <page>.md
-    compute-instances/            # インスタンス作成の方法と構成オプション・インスタンステンプレートの作成
+    compute-instances/            # インスタンス作成の方法と構成オプション・インスタンステンプレートの作成・HA controller（Preview）
       README.md
       <page>.md                   # 例: instance-creation-overview.md / create-instance-templates.md
     compute-instance-lifecycle/   # インスタンスの停止と再起動・削除

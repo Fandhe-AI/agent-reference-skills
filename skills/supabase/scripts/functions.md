@@ -39,10 +39,12 @@ supabase functions serve --inspect-mode brk
 ## 特定の Edge Function をデプロイ
 
 ```sh
-supabase functions deploy <function-name>   # v3: 非対話・agent 実行では --yes が必要
+supabase functions deploy <function-name>
 ```
 
 ## 全 Edge Functions をデプロイ
+
+非対話・agent 実行では `--yes` が必要。別のプロジェクトは `--remote=<ref|branch>` で指定する。
 
 ```sh
 supabase functions deploy

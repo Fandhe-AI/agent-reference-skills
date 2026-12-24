@@ -120,6 +120,25 @@ gcloud design-center spaces application-templates delete APPLICATION_TEMPLATE \
 --space=SPACE
 ```
 
+### Variable aliases in composite templates (Preview)
+
+Components of a composite template can contain the same variable name; the value a developer specifies is then used for every instance. Map a component's variable to a unique alias (gcloud only, `--composition-type=COMPOSITE`). The variable must be exposed as a template input variable, can be aliased once per component, and variables that share an alias need compatible types.
+
+Snippet taken from https://docs.cloud.google.com/application-design-center/docs/design-composite-templates
+
+```bash
+gcloud design-center spaces application-templates components create \
+    COMPONENT \
+    --project=PROJECT \
+    --location=LOCATION \
+    --space=SPACE \
+    --application-template=APPLICATION_TEMPLATE \
+    --shared-template-revision-uri=SHARED_TEMPLATE_URI \
+    --input-variable-aliases=variable=VARIABLE_NAME,alias=ALIAS_NAME
+```
+
+On an existing component, `components update` takes `--add-input-variable-aliases`, `--remove-input-variable-aliases`, `--clear-input-variable-aliases` or `--input-variable-aliases` (replaces all aliases).
+
 ## Options / Props
 
 ### Required roles
@@ -159,6 +178,7 @@ gcloud design-center spaces application-templates delete APPLICATION_TEMPLATE \
 
 ## Notes
 
+- Variable aliases are Preview (2026-11-16 release note); source: https://docs.cloud.google.com/application-design-center/docs/design-composite-templates (HTML page, retrieved 2026-12-24).
 - Deleting a template is irreversible; try it on a disposable project or template first.
 - Component project selection (console): the project must be inside the app-enabled folder and must not be a management project.
 - Variables are exposed in generated `variables.tf` and `outputs.tf`; in a composite template an output of one standard template (for example a database name) can be an input of another.
@@ -167,7 +187,7 @@ gcloud design-center spaces application-templates delete APPLICATION_TEMPLATE \
 - Security frameworks (Preview): running assessments at design time is optional but recommended because assessments are enforced before deployment. With Security Command Center Standard tier templates are validated against the Security Essentials framework; with Premium or Enterprise you can create and attach additional frameworks (folder-level or single-project boundary).
 - Generated Terraform can be edited in the console Code view (validated automatically, View diff, Save code changes).
 - The source also shows the design canvas and Console steps, omitted here.
-- Source: https://docs.cloud.google.com/application-design-center/docs/design-application-templates (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-design-center/docs/design-application-templates (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

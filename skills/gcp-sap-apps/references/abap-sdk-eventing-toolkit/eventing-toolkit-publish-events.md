@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Publish events through the Business Eventing Toolkit for SAP
 
-Publish event data from ABAP code to the Google Cloud targets configured in the Business Eventing Toolkit for SAP (on-premises or any cloud edition v1.15): Pub/Sub, Cloud Run functions, Firebase Cloud Messaging (FCM) and Integration Connectors. The target service is derived from the configured target Google Cloud services.
+Publish event data from ABAP code to the Google Cloud targets configured in the Business Eventing Toolkit for SAP (on-premises or any cloud edition v1.16): Pub/Sub, Cloud Run functions, Firebase Cloud Messaging (FCM) and Integration Connectors. The target service is derived from the configured target Google Cloud services.
 
 ## Signature / Usage
 
@@ -100,17 +100,19 @@ Common prerequisites: the target API is enabled, a client key for authentication
 
 ## Notes
 
-- Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-publish-events (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source (Pub/Sub target): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-publish-events-pubsub (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source (Cloud Run functions target): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-publish-events-cloud-functions (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source (FCM target): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-publish-events-fcm (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source (Integration Connectors target): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-publish-events-integration-connectors (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-publish-events (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source (Pub/Sub target): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-publish-events-pubsub (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source (Cloud Run functions target): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-publish-events-cloud-functions (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source (FCM target): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-publish-events-fcm (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source (Integration Connectors target): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-publish-events-integration-connectors (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - The four target pages carry the same code block; it is kept once, with the irregular indentation of its last lines as in the source. The Pub/Sub, Cloud Run functions, FCM and Integration Connectors pages differ only in prerequisites; the source's per-target prerequisites also repeat links to enabling APIs and authentication.
 - Source inconsistency: the publish-events page shows `publish_event` with `/goog/cl_publisher_base=>tt_messages` and `et_return`; the four target pages show `publish_event` with `/goog/if_ce_publisher=>tt_messages`, `ev_ret_code` and `ev_err_text`, and describe it as "call the `publish()` method". Both are kept as written, each labeled by its source page.
 - Source inconsistency: the page header of the Integration Connectors source links the SAP BTP / on-premises editions of the FCM page (`...publish-events-fcm`) instead of its own URL; the URL used here is the page's own address.
 - Corrected from the official docs: the source's override example writes `( name = 'my_ext_attr1' value = 'my_ext_value1')`; ABAP requires a blank before a closing parenthesis, so this page writes `'my_ext_value1' )`.
-- Corrected from the official docs: the FCM row of the source names "Firebase Cloud Messaging API Admin (`roles/firebasenotifications.admin`)". In the IAM roles reference (https://docs.cloud.google.com/iam/docs/roles-permissions/firebasecloudmessaging, retrieved 2026-11-14) Firebase Cloud Messaging API Admin is `roles/firebasecloudmessaging.admin`, which contains `cloudmessaging.messages.create` (used by FCM HTTP v1 sends), while `roles/firebasenotifications.admin` is "Firebase Cloud Messaging Admin" with `firebasenotifications.*` permissions only. Both are admin roles; grant the role only to the dedicated client-key service account. IAM roles are covered by the owning skill (Firebase is not covered by a gcp-* skill).
+- Corrected from the official docs: the FCM row of the source names "Firebase Cloud Messaging API Admin (`roles/firebasenotifications.admin`)". In the IAM roles reference (https://docs.cloud.google.com/iam/docs/roles-permissions/firebasecloudmessaging, retrieved 2026-12-24) Firebase Cloud Messaging API Admin is `roles/firebasecloudmessaging.admin`, which contains `cloudmessaging.messages.create` (used by FCM HTTP v1 sends), while `roles/firebasenotifications.admin` is "Firebase Cloud Messaging Admin (Deprecated)" and does not contain `cloudmessaging.messages.create`. Both are admin roles; grant the role only to the dedicated client-key service account. IAM roles are covered by the owning skill (Firebase is not covered by a gcp-* skill).
 - The toolkit's configuration (targets, event keys, CloudEvent attributes) is in `eventing-toolkit-overview-and-setup.md`; the SDK's service mapping and RFC destinations are in the category `abap-sdk-install-config` of this skill (https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config#service_mapping_config, https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config#create_rfc_destinations).
+- On-premises or any cloud edition 1.16 and later: dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (RFC destination authorization, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 
 ## Related
 

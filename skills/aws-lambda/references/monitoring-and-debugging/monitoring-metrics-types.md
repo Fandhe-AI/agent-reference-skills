@@ -36,7 +36,7 @@ Deployment metrics provide information about Lambda Event Function deployment ev
 
 ### Performance metrics
 
-Performance metrics provide performance details about a single Event Function invocation. For example, the `Duration` metric indicates the amount of time in milliseconds that your Event Function spends processing an event. To get a sense of how fast your Event Function processes events, view these metrics with the `Average` or `Max` statistic.
+Performance metrics provide performance details about a single Event Function invocation. For example, the `Duration` metric indicates the amount of time in milliseconds that your Event Function spends processing an event. To get a sense of how fast your Event Function processes events, view these metrics with the `Average` or `Maximum` statistic.
 - `Duration` – The amount of time that your Event Function code spends processing an event. The billed duration for an invocation is the value of `Duration` rounded up to the nearest millisecond; for an invocation with a cold start, the billed duration also includes the cold start time. `Duration` does not include cold start time.
 - `PostRuntimeExtensionsDuration` – The cumulative amount of time that the runtime spends running code for extensions after the Event Function code has completed.
 - `IteratorAge` – For DynamoDB, Kinesis, and Amazon DocumentDB event sources, the age of the last record in the event in milliseconds. This metric measures the time between when a stream receives the record and when the event source mapping sends the event to the Event Function.
@@ -46,7 +46,7 @@ Performance metrics provide performance details about a single Event Function in
 
 ### Concurrency metrics
 
-Lambda reports concurrency metrics as an aggregate count of the number of instances processing events across an Event Function, version, alias, or AWS Region. To see how close you are to hitting [concurrency limits](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html#concurrency-quotas), view these metrics with the `Max` statistic.
+Lambda reports concurrency metrics as an aggregate count of the number of instances processing events across an Event Function, version, alias, or AWS Region. To see how close you are to hitting [concurrency limits](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html#concurrency-quotas), view these metrics with the `Maximum` statistic.
 - `ConcurrentExecutions` – The number of Event Function instances that are processing events. If this number reaches your [concurrent executions quota](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#compute-and-storage) for the Region, or the [reserved concurrency](https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html) limit on the Event Function, then Lambda throttles additional invocation requests.
 - `ProvisionedConcurrentExecutions` – The number of Event Function instances that are processing events using [provisioned concurrency](https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html). For each invocation of an alias or version with provisioned concurrency, Lambda emits the current count. If your Event Function is inactive or not receiving requests, Lambda doesn't emit this metric.
 - `ProvisionedConcurrencyUtilization` – For a version or alias, the value of `ProvisionedConcurrentExecutions` divided by the total amount of provisioned concurrency configured. For example, if you configure a provisioned concurrency of 10 for your Event Function, and your `ProvisionedConcurrentExecutions` is 7, then your `ProvisionedConcurrencyUtilization` is 0.7.
@@ -164,7 +164,7 @@ For more information about these metrics and how to use them, see [Monitoring cu
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "** Enable metrics**"; the space just inside the emphasis marker was removed (MD037).
 - Omitted: the **Topics** list (links to the sections of this page).

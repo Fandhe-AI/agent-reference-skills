@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Authenticate with API keys (SAP SSF or Secret Manager)
 
-For the few Google Cloud APIs that authenticate with API keys (for example Google Maps Platform), the on-premises or any cloud edition (v1.15) of ABAP SDK for Google Cloud can keep the key encrypted in SAP Secure Store and Forward (SSF) or in Secret Manager. Regardless of where the SAP system is hosted, API keys work as long as the target API supports them; check the API's own authentication documentation.
+For the few Google Cloud APIs that authenticate with API keys (for example Google Maps Platform), the on-premises or any cloud edition (v1.16) of ABAP SDK for Google Cloud can keep the key encrypted in SAP Secure Store and Forward (SSF) or in Secret Manager. Regardless of where the SAP system is hosted, API keys work as long as the target API supports them; check the API's own authentication documentation.
 
 ## Signature / Usage
 
@@ -49,6 +49,10 @@ Secret Manager gives central management, automated rotation policies, and CMEK a
 
 4. Validate retrieval: **Utilities > Validate API key retrieval (Using Secret Manager)**, enter the client key name, **Execute**. Then **Utilities > Validate Authentication Configuration** for both options.
 
+### RFC destination authorization (both options)
+
+Version 1.16 and later: dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination.
+
 ## Options / Props
 
 ### Client key fields
@@ -68,10 +72,11 @@ Secret Manager gives central management, automated rotation policies, and CMEK a
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication-api-keys (on-premises or any cloud edition v1.15; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0).
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication-api-keys (on-premises or any cloud edition v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/services/api-keys/create (gcloud 593.0.0 help); `bar.googleapis.com` is the help's placeholder service. The source creates the key in the console; it also shows console click-paths for Secret Manager (omitted).
 - Protection of the key: SSF stores it encrypted locally with the SAP Cryptographic Library; Secret Manager keeps it in a secret outside the SAP system. An unrestricted API key can be used against any API it is enabled for.
 - Secret Manager and API key administration belong to `gcp-security` and `gcp-foundation`.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (RFC destination authorization, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 
 ## Related
 

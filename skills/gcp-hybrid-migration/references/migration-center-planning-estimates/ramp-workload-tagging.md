@@ -107,13 +107,15 @@ The source presents the main tools that Google Cloud professional service teams 
 
 ## Notes
 
+- Eligible spend only: "Pre-existing spend is ineligible for RaMP incentives. You cannot transfer pre-existing spend to a RaMP workload to earn incentives." Google might withhold incentives based on reasonably suspected ineligible spend or improper tagging.
 - Permissive: the roles that can bind the tag include `Owner` and `Editor` (as the source lists them); `Tag User` or a custom role with `resourcemanager.hierarchyNodes.createTagBinding` grants less.
 - Flags checked against the gcloud 593.0.0 help for `gcloud resource-manager tags bindings create` (`--parent` and `--tag-value` are required) and `gcloud resource-manager tags bindings list` (`--parent` is required). The Terraform block is the source's (indentation removed).
 - Source inconsistency: the source's tools table repeats the Migrate to Virtual Machines row three times and the VMware HCX row twice, and has a truncated "Lift and shift" row; they are given once here.
 - The source also shows the Workloads page in the Cloud Billing console and diagrams; tag binding itself can also be done in the console.
 - Execution, tools, Database Migration Service, Storage Transfer Service, Transfer Appliance and image import are covered by other skills: Database Migration Service and Cloud SQL / AlloyDB in `gcp-databases-relational`; Storage Transfer Service and Transfer Appliance in `gcp-storage`; Image Import in `gcp-compute`; Datastream in `gcp-data-pipelines`; VMware HCX in `gcp-vmware-engine`; Cloud Build, Artifact Registry and Cloud Deploy in `gcp-devops`; resource tags in general in `gcp-foundation`.
 - Adapted from the official docs: the source writes the gcloud `--parent` as `//cloudresourcemanager.googleapis.com/projects/PROJECT_ID`, while its Terraform example writes `projects/PROJECT_NUMBER`. The gcloud help for `gcloud resource-manager tags bindings create` ("Full resource name of the resource to attach to the tagValue", example `--parent=//cloudresourcemanager.googleapis.com/projects/1234`, `gcp-foundation`) and the Cloud Resource Manager v3 Discovery document (`TagBinding.parent`, "E.g. `//cloudresourcemanager.googleapis.com/projects/123`") use the project number, so the gcloud examples use `PROJECT_NUMBER`. Whether the project ID is also accepted is not confirmed.
-- Source: https://docs.cloud.google.com/migration-center/docs/ramp-workload-tagging (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- The "Eligible spend only" statement is taken from the HTML version of the tagging page; the `.md.txt` twin retrieved 2026-12-24 does not contain it.
+- Source: https://docs.cloud.google.com/migration-center/docs/ramp-workload-tagging (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/migration-center/docs/migration-execution (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/migration-center/docs/migration-modernization-tools (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

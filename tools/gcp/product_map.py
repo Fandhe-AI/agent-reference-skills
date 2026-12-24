@@ -99,3 +99,8 @@ a('gcp-databases-relational','mcptoolbox')
 a('gcp-networking','cloudnumberregistry serviceextensions')
 a('gcp-devops','appoptimize apphubendpoint devicerun saasconfig')
 a('gcp-observability','apptopology telemetrymanagement firebasetelemetry firebasetelemetryadmin')
+
+# 対象外（2026-12-24、理由は gen_index.py の OUT_REASON）: Maps Platform・Google Health API・Google Flow・業界別 API・docs の無いサービス
+a('OUT','roads navigationconnect health flow universalledger automotivecustomdata')
+# 職務別の定義済みロール（`roles/iam.*`）の一覧。製品ではないが iam と同じ担当に置く（ロール定義のページは未収録）
+a('gcp-foundation','jobfunctions')

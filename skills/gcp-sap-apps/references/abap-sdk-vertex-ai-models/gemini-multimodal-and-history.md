@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Invoke Gemini models: multimodal input, response MIME type and schema, token counting, content history
 
-Gemini models accept text, image, video, documents, or a combination. With `/GOOG/CL_GENERATIVE_MODEL` you pass input either as raw data or as Cloud Storage URIs of file objects. This page also covers response MIME type, response schema, `COUNT_TOKENS` and `ADD_CONTENT_HISTORY`. Applies to the on-premises or any cloud edition v1.15 and the SAP BTP edition v1.1 except where marked.
+Gemini models accept text, image, video, documents, or a combination. With `/GOOG/CL_GENERATIVE_MODEL` you pass input either as raw data or as Cloud Storage URIs of file objects. This page also covers response MIME type, response schema, `COUNT_TOKENS` and `ADD_CONTENT_HISTORY`. Applies to the on-premises or any cloud edition v1.16 and the SAP BTP edition v1.1 except where marked.
 
 ## Signature / Usage
 
@@ -54,7 +54,7 @@ If not set, the model takes `text/plain` as the response MIME type.
 lo_model->set_response_mime_type( iv_mime_type = 'RESPONSE_MIME_TYPE' ).
 ```
 
-### Set response schema (on-premises or any cloud edition v1.15)
+### Set response schema (on-premises or any cloud edition v1.16)
 
 With controlled generation, the generated output adheres to a specific schema. `RESPONSE_SCHEMA` is a reference to your ABAP structure following the format described in the Agent Platform "Supported schema fields" documentation.
 
@@ -77,7 +77,7 @@ DATA(lv_total_billable_characters) = lo_model->count_tokens(
                                             )->get_total_billable_characters( ).
 ```
 
-### Add content history (on-premises or any cloud edition v1.15)
+### Add content history (on-premises or any cloud edition v1.16)
 
 `ADD_CONTENT_HISTORY` passes the history of a conversation; Gemini uses it as context for responding to input prompts.
 
@@ -152,9 +152,9 @@ Set these fields in `LS_CONTENT_HISTORY` to pass raw files, Cloud Storage file U
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/invoke-gemini-models (on-premises or any cloud edition v1.15; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/invoke-gemini-models (SAP BTP edition v1.1; retrieved 2026-11-30)
-- Edition differences: the SAP BTP edition v1.1 twin documents raw data, Cloud Storage objects, response MIME type and `COUNT_TOKENS`; it does not document the response schema or `ADD_CONTENT_HISTORY` (documented on the on-premises or any cloud edition v1.15 twin only).
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/invoke-gemini-models (on-premises or any cloud edition v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/invoke-gemini-models (SAP BTP edition v1.1; retrieved 2026-12-24)
+- Edition differences: the SAP BTP edition v1.1 twin documents raw data, Cloud Storage objects, response MIME type and `COUNT_TOKENS`; it does not document the response schema or `ADD_CONTENT_HISTORY` (documented on the on-premises or any cloud edition v1.16 twin only).
 - Default MIME type: the twin says "By default, the MIME type is set to `application/pdf`" for `SET_FILE_DATA` / `SET_INLINE_DATA`. The Claude page has a different default (`image/jpeg`).
 - The source describes the Cloud Storage input only through the SDK; the Cloud Storage service itself is covered by the gcp-storage skill. Agent Platform itself (multimodal limits, supported models, schema fields) is covered by the gcp-agent-platform skill.
 - Class reference index is not linked from this twin and is not collected.

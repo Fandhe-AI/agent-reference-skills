@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agent/service/2023-06-05/bedrock-agent-2023-06-05.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agent/service/2023-06-05/bedrock-agent-2023-06-05.json
 ---
 
 # Agents for Amazon Bedrock data types (bedrock-agent) (part 3/3)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `bedrock-agent`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agent/service/2023-06-05/bedrock-agent-2023-06-05.json#L20063-L20069 (shape `UnspecifiedFlowValidationDetails`, lines 20063-20069 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agent/service/2023-06-05/bedrock-agent-2023-06-05.json#L20141-L20147 (shape `UnspecifiedFlowValidationDetails`, lines 20141-20147 of the model file, verbatim):
 
 ```json
     "com.amazonaws.bedrockagent#UnspecifiedFlowValidationDetails": {
@@ -307,6 +307,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `updatedAt` | timestamp | yes |  | The time the knowledge base was last updated. |
 | `failureReasons` | list<string> | no | length ..2048 | A list of reasons that the API operation on the knowledge base failed. |
 | `metadataConfigurations` | list<[MetadataConfiguration](shapes-2.md#metadataconfiguration)> | no | length ..30 | The custom metadata field configurations of the knowledge base. Each configuration specifies whether its field is searchable (`ENABLED` or `DISABLED`).<br>If the update fails, the knowledge base status becomes `UPDATE_UNSUCCESSFUL`, the field configurations revert to their previous values, and `failureReasons` describes the cause. You can retry the update from `UPDATE_UNSUCCESSFUL`. |
+| `userContextModeForRetrieval` | [UserContextModeForRetrieval](shapes-3.md#usercontextmodeforretrieval) | no |  | The end-user identity that your knowledge base uses to filter retrieval results by document access controls. |
+| `trustedIdentitySources` | list<[TrustedIdentitySource](shapes-3.md#trustedidentitysource)> | no | length ..5 | The identity sources that your knowledge base trusts for identity-enhanced sessions, in addition to identity sources in your account. |
 
 ### KnowledgeBaseConfiguration
 
@@ -636,6 +638,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `lambdaArn` | string | yes | length ..2048; pattern `^arn:(aws[a-zA-Z-]*)?:lambda:[a-z]{2}(-gov)?-[a-z]+-\d{1}:\d{12}:function:[a-zA-Z0-9-_\.]+(:(\$LATEST\|[a-zA-Z0-9-_]+))?$` | The function's ARN identifier. |
 
+### TrustedIdentitySource
+
+- Kind: union
+- An identity source that you want a knowledge base to trust for identity-enhanced sessions. Specify exactly one of `identityStoreArn` or `identityProviderArn`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `identityStoreArn` | string | no | length 62..256; pattern `^arn:aws(-[a-z]{1,5}){0,3}:identitystore::[0-9]{12}:identitystore/(d-[0-9a-f]{10}\|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$` | The Amazon Resource Name (ARN) of an AWS IAM Identity Center identity store. The knowledge base trusts sessions whose user comes from this identity store. |
+| `identityProviderArn` | string | no | length 20..512; pattern `^arn:aws(-cn\|-us-gov\|-eusc\|-iso(-[b-f])?)?:iam::[0-9]{12}:(saml\|oidc)-provider/.+$` | The Amazon Resource Name (ARN) of an AWS Identity and Access Management (IAM) Security Assertion Markup Language (SAML) or OpenID Connect (OIDC) identity provider. The knowledge base trusts sessions that are federated through this identity provider. |
+
 ### Type
 
 - Kind: enum
@@ -756,6 +768,17 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `seedUrls` | list<[SeedUrl](shapes-2.md#seedurl)> | no | length 1..100 | One or more seed or starting point URLs. |
+
+### UserContextModeForRetrieval
+
+- Kind: enum
+- Specifies the end-user identity that a knowledge base uses to filter retrieval results by document access controls. Valid values:<br>- `API_INPUT_ONLY` – The knowledge base uses only the user context in the request. This is the default.<br>- `IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT` – The knowledge base uses the user identity from a trusted identity-enhanced session. If you also include a user context in the request, it must match the session identity. Otherwise, the request fails with a validation error. If you don't make the request with an identity-enhanced session, the knowledge base uses the user context in the request.<br>- `IDENTITY_ENHANCED_SESSION` – The knowledge base uses only the user identity from a trusted identity-enhanced session and ignores any user context in the request.
+
+| Value | Description |
+|---|---|
+| `API_INPUT_ONLY` |  |
+| `IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT` |  |
+| `IDENTITY_ENHANCED_SESSION` |  |
 
 ### ValidationException
 
@@ -1007,7 +1030,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Availability: the model description of the service `AmazonBedrockAgentBuildTimeLambda` says "Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no longer open to new customers. For capabilities similar to Bedrock Agents Classic, explore Amazon Bedrock AgentCore. Existing customers can continue to use the service as normal. For more information, see [Amazon Bedrock Agents Classic availability change](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html).".
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agent/service/2023-06-05/bedrock-agent-2023-06-05.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agent/service/2023-06-05/bedrock-agent-2023-06-05.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `BedrockEmbeddingModelConfiguration`: `audio` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use Managed Knowledge Base's modelConfiguration field. https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html", since "2026-09-01"); `video` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use Managed Knowledge Base's modelConfiguration field. https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html", since "2026-09-01").
 
 ## Related
