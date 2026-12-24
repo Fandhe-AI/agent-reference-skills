@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Invoke Claude models: receive the response and code samples
 
-Responses from Claude are processed by the class `/GOOG/CL_RESPONSE_CLAUDE`. The SDK chains the response to the requests made through the methods of `/GOOG/CL_MODEL_CLAUDE`, so you can read it in a single statement without variables for intermediate results. On-premises or any cloud edition v1.15.
+Responses from Claude are processed by the class `/GOOG/CL_RESPONSE_CLAUDE`. The SDK chains the response to the requests made through the methods of `/GOOG/CL_MODEL_CLAUDE`, so you can read it in a single statement without variables for intermediate results. On-premises or any cloud edition v1.16.
 
 ## Signature / Usage
 
@@ -94,12 +94,12 @@ ENDTRY.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/invoke-claude-models (on-premises or any cloud edition v1.15; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/invoke-claude-models (on-premises or any cloud edition v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source inconsistency: the default `MIME_TYPE` is `image/jpeg` in the request section ("Set raw data") and `application/pdf` in the multimodal sample's placeholder list. Both are kept as the twin writes them.
 - Corrected from the official docs: the "Get total token count" sample assigns the result to `lv_stop_reason` (the same name as the stop-reason sample); renamed `lv_total_token_count` above.
 - Omitted blocks: the twin's "Text-based generation" sample (the same code without `set_inline_data`; `MODEL_KEY`, `PROMPT` and `SYSTEM_INSTRUCTIONS` are the model key, text prompt and system instructions) and its "Find number of tokens" sample (`count_tokens( lv_prompt )->get_total_tokens( )`; the twin says there is no cost for the count-tokens endpoint).
 - Source error left out: the twin's `GET_STOP_REASON` code block has the stray line `Replace PROMPT with your text prompt.` inside the fence; only the two valid code lines are kept.
-- The edition SAP BTP v1.1 page is not collected (https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/invoke-claude-models).
+- Edition: Claude models are not available in the SAP BTP edition (its Claude page URL redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available).
 - Boundary: Claude on Agent Platform is covered by the gcp-agent-platform skill; the Claude API itself is the topic of the anthropic-* skills (for example anthropic-api-core).
 
 ## Related

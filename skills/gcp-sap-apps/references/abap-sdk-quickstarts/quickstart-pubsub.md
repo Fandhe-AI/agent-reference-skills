@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Quickstart: publish messages to Pub/Sub
 
-Create an ABAP program (on-premises or any cloud edition v1.15) or an ABAP class (SAP BTP edition v1.1) that publishes a "Hello World!" message to a Pub/Sub topic by using the Pub/Sub API, through the client stub `/GOOG/CL_PUBSUB_V1`.
+Create an ABAP program (on-premises or any cloud edition v1.16) or an ABAP class (SAP BTP edition v1.1) that publishes a "Hello World!" message to a Pub/Sub topic by using the Pub/Sub API, through the client stub `/GOOG/CL_PUBSUB_V1`.
 
 ## Signature / Usage
 
@@ -142,8 +142,8 @@ In the Google Cloud console go to **Pub/Sub**, select the subscription `SAMPLE_S
 
 ## Notes
 
-- Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart-pubsub (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/quickstart-pubsub (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart-pubsub (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/quickstart-pubsub (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Both code blocks omit the Apache 2.0 license-header comment shown by the source; the remaining lines are copied with the common indentation removed. The source also shows SAP GUI / ADT click-paths (omitted).
 - Source inconsistency: the SAP BTP edition source tells you to create the class `ZGOOG_CL_QS_PUBSUB`, but its code defines `zcl_qs_publish_messages`.
 - `roles/pubsub.publisher` belongs to Pub/Sub, covered by the gcp-messaging-workflows skill; Pub/Sub itself is not described here.

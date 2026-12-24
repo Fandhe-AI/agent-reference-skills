@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Feature Store: serve features and search nearest neighbors (Agent Platform SDK for ABAP)
 
-With a `/GOOG/CL_FEATURE_STORE` instance (on-premises or any cloud edition v1.15; SAP BTP edition v1.1; see the sync page), the SDK serves feature values from an online store for real-time applications such as product recommendations, and searches approximate nearest neighbors by entity ID or embedding. Serving depends on the online serving type of the online store: Bigtable online serving, Optimized online serving with a public endpoint, or Optimized online serving with a Private Service Connect endpoint. Nearest-neighbor search is for online stores created for optimized online serving; Feature Store then generates a public endpoint domain name for the online store.
+With a `/GOOG/CL_FEATURE_STORE` instance (on-premises or any cloud edition v1.16; SAP BTP edition v1.1; see the sync page), the SDK serves feature values from an online store for real-time applications such as product recommendations, and searches approximate nearest neighbors by entity ID or embedding. Serving depends on the online serving type of the online store: Bigtable online serving, Optimized online serving with a public endpoint, or Optimized online serving with a Private Service Connect endpoint. Nearest-neighbor search is for online stores created for optimized online serving; Feature Store then generates a public endpoint domain name for the online store.
 
 ## Signature / Usage
 
@@ -136,7 +136,7 @@ DATA(lt_neighbours) = lo_client->search_using_entity(
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/use-feature-store (on-premises or any cloud edition v1.15) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/use-feature-store (SAP BTP edition v1.1); retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/use-feature-store (on-premises or any cloud edition v1.16) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/use-feature-store (SAP BTP edition v1.1); retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0.
 - Edition differences: the ABAP calls are identical. Only the endpoint lookup and connection setup differ (SAP GUI utility + RFC destination on-premises; class `ZCL_GET_FEATURE_STORE_PUB_EP` + communication system / arrangement / map on SAP BTP).
 - Source inconsistency (SAP BTP): the step that creates the client key says to add a communication map entry for `aiplatform:v1`, while the verification table that follows requires `authentication`, `aiplatform:v1` and `apiinvoker:v1` (the latter for the public endpoint). The step text names the scenario `/GOOG/COM_SDK_SRV` for the WIF arrangement, while the table lists `/GOOG/SDK_COM_WIF` for `authentication`. Both left verbatim.
 - In the endpoint-format block, `LOCATION_ID` is the region where your online store is located and `PROJECT_ID` is the project ID of the Google Cloud project where it is located.
@@ -146,7 +146,7 @@ DATA(lt_neighbours) = lo_client->search_using_entity(
 - Search for nearest neighbors on a vector index (rather than a feature view) is on the vector search query page of this category.
 - Class reference not collected: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/reference/overview (BTP: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/reference/overview).
 - Lifecycle: Optimized online serving is deprecated. The Feature Store documentation says: "Beginning on May 17, 2026, no new features will be added and only critical patches will be provided. On February 17, 2027, the capability will be fully sunset and APIs will no longer be available" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/online-serving-types, retrieved 2026-11-28; covered by the gcp-agent-platform-ml skill). Serve feature values from Bigtable online serving instead, and use Vector Search for embeddings search.
-- On-premises or any cloud edition 1.16 and later: dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination. Only this point was added from the newer source; the rest of the page is as of its own retrieval date.
+- On-premises or any cloud edition 1.16 and later: dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination.
 - Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (RFC destination authorization, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 
 ## Related

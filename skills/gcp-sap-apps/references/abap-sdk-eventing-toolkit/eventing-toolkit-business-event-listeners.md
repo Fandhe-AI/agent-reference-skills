@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Business Eventing Toolkit: listeners for business object (BOR) and RAP events
 
-Configure listeners that publish SAP business object (BOR) events and RAP events to Google Cloud through the Business Eventing Toolkit for SAP (on-premises or any cloud edition v1.15). A listener is mapped to an Event Key from the target services configuration.
+Configure listeners that publish SAP business object (BOR) events and RAP events to Google Cloud through the Business Eventing Toolkit for SAP (on-premises or any cloud edition v1.16). A listener is mapped to an Event Key from the target services configuration.
 
 ## Signature / Usage
 
@@ -175,7 +175,7 @@ Replace `CLASS_NAME` (name of the class, for example `ZCL_PRODUCT_EXT`), `RAP_EN
 
 ## Notes
 
-- Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-configuration (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-configuration (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source inconsistency: in the RAP "Replace the following" list the source gives `ZCL_PRODUCT_EXT` as an example of `RAP_ENTITY_NAME`, while the class definition step uses `R_PRODUCT` as the RAP entity example and `ZCL_PRODUCT_EXT` as the class name; the list above follows the class definition step.
 - The three code blocks of the RAP and PO samples are copied with the common indentation removed; the irregular indentation inside is the source's own. In the RAP class definition the source indents the first lines deeper than the `CLASS ... IMPLEMENTATION.` line.
 - The default payload example uses the attribute names `EVENT_OBJECT` / `EVENT_NAME` and the CloudEvent-configured example uses `eventObjectType` / `eventName`; both are shown as the source writes them.
