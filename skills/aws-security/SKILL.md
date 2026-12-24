@@ -95,7 +95,7 @@ skills/aws-security/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - `docs.aws.amazon.com` の本文由来の内容（`references/iam-actions/` と `IAM actions` 行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコードは MIT-0（`iam-actions/` のうち `inspector`・`pca-connector-ad` 以外の全ページのポリシー例。各サービスのガイドと IAM User Guide の Markdown twin。取得日は 2026-12-01・2026-12-17・2026-12-24 のいずれかで、各ページの Notes の `Source:` 行に記載。`waf`・`waf-regional` はリソースベースのポリシー。`inspector`・`pca-connector-ad` は例を載せず、`## Notes` に理由を記載）。`references/api/` の fence は Smithy モデル由来で Apache-2.0
+- AWS ドキュメントのコードは MIT-0（`iam-actions/` のうち `inspector` 以外の全ページのポリシー例。各サービスのガイドと IAM User Guide、`waf`・`waf-regional` は AWS WAF Classic の API Reference（`PutPermissionPolicy`）の Markdown twin。取得日は 2026-12-01・2026-12-17・2026-12-24 のいずれかで、各ページの Notes の `Source:` 行に記載。`waf`・`waf-regional` はリソースベースのポリシー。`inspector` は例を載せず、`## Notes` に理由を記載）。`references/api/` の fence は Smithy モデル由来で Apache-2.0
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
