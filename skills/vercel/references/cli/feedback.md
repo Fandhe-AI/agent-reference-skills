@@ -54,8 +54,9 @@ Recommended optional fields:
 - The whole submission, including metadata, must fit within 1 MiB. With telemetry enabled the CLI includes locally known metadata and preserves your named fields; with telemetry disabled it sends only your feedback
 - Global options accepted: `--cwd`, `--debug`, `--global-config`, `--help`, `--local-config`, `--no-color`, `--non-interactive`, `--scope`, `--token`, `--version`
 - Release notes (vercel@66.0.0, Major): when the native binary can't be installed, downloaded or started and no fix works, the error suggests installing `vercel@65.16.0` (the last release that falls back to the JS CLI) and then running `vercel feedback` to report what machine it's on
+- Release notes (vercel@69.9.0): when an agent runs `vercel feedback`, the CLI first asks the API if the signed-in user is a verified Vercel employee. For an employee, it sends nothing and tells the agent to show the person the full feedback first.
 - Source: https://vercel.com/docs/cli/feedback (fetched 2026-12-10)
-- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 

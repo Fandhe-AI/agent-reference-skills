@@ -26,6 +26,7 @@ vercel integration resource claim my-stripe-sandbox
 vercel integration resource inspect my-database --json
 vercel integration resource token acme-database/my-database
 vercel integration resource token acme-database/my-database --role readonly
+vercel integration resource token acme-database/my-database --claims branch=feature-1
 vercel integration resource token acme-database/my-database --project my-project
 vercel integration resource token acme-database/my-database --json
 vercel integration list --scope my-team
@@ -164,6 +165,7 @@ Argument: `<resource>` — a resource ID, `<product-alias>/<resource-name>`, or 
 | Name | Shorthand | Description |
 |------|-----------|-------------|
 | `--role` | | One of the roles the resource defines; defaults to the resource's default role |
+| `--claims <KEY=VALUE>` | | A claim to set on the token, if the resource's provider lets you; repeat it to set more than one. Can't be used with `--project` |
 | `--project` | `-p` | Get the token that this project's Development environment receives, instead of a token as you (project name or ID; the resource must be connected to that environment) |
 | `--json` | | Output `token`, `tokenType`, `expiresIn` (seconds until it expires), and `expiresAt` (milliseconds since the epoch) |
 
@@ -206,6 +208,7 @@ Argument: `<resource-name>`. Option: `--json` (output as JSON).
 - Release notes (vercel@69.1.0): `vercel integration add` and `vercel install` take `--credential-types` (`static`, `oidc`, or both) for integrations that offer the choice; `vercel integration resource secrets rotate <resource>` rotates a resource's secrets, and `resource inspect` shows its credential types and pending changes.
 - Release notes (vercel@69.8.0): `resource token` no longer accepts a name or provider resource ID without a product alias, because they can repeat across products. This supersedes the earlier forms: a bare name or ID (68.7.0, when the command was added) and a bare provider resource ID (69.6.0).
 - Release notes (vercel@69.5.0): `vercel integration` and `vercel integration resource` resolve the linked project's team scope, matching `vercel whoami` and `vercel deploy`.
+- Release notes (vercel@69.9.0): `resource token` takes `--claims KEY=VALUE` to set claims on the token, for example to connect to one branch of a database. The resource's provider decides which claims you can set; if you set one it doesn't allow, the command shows the claims you can set. It works only when you get the token as yourself.
 - Source: https://vercel.com/docs/cli/integration (fetched 2026-12-10; `add` options, `remove`, and `resource` sections re-checked 2026-12-24, `--prefix` re-checked 2026-12-24)
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
