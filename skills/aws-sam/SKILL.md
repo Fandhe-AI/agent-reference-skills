@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-sam
 
-AWS (Amazon Web Services) の AWS SAM と AWS Serverless Application Repository のスキル。**収録しているのは AWS SAM のテンプレート仕様、`AWS::Serverless::Function` とそのプロパティ型、`AWS::Serverless::Api`・`AWS::Serverless::HttpApi`・`AWS::Serverless::WebSocketApi` とそのプロパティ型、`AWS::Serverless::StateMachine`・`AWS::Serverless::GraphQLApi` とそのプロパティ型、その他の `AWS::Serverless::*` のプロパティ型の一部と `Application`・`CapacityProvider` 本体、開発ガイド（作成・ビルド、テスト・デバッグ、デプロイ、監視、公開、Terraform、リファレンス）、`serverlessapplicationrepository` の operation とデータ型、`serverlessrepo:` の IAM アクション**。
+AWS (Amazon Web Services) の AWS SAM と AWS Serverless Application Repository のスキル。**収録しているのは AWS SAM のテンプレート仕様、`AWS::Serverless::Function` とそのプロパティ型、`AWS::Serverless::Api`・`AWS::Serverless::HttpApi`・`AWS::Serverless::WebSocketApi` とそのプロパティ型、`AWS::Serverless::StateMachine`・`AWS::Serverless::GraphQLApi` とそのプロパティ型、その他の `AWS::Serverless::*`（`Application`・`CapacityProvider`・`Connector`・`LayerVersion`・`MicrovmImage`・`NetworkConnector`・`SimpleTable`・`WebFunction`）の本体とプロパティ型、開発ガイド（作成・ビルド、テスト・デバッグ、デプロイ、監視、公開、Terraform、リファレンス）、`serverlessapplicationrepository` の operation とデータ型、`serverlessrepo:` の IAM アクション**。
 
 - 収録済み: テンプレート仕様（`references/template-specification/`、23 ページ）。テンプレートの構成、`Globals`、組み込み関数、`AWS::LanguageExtensions`、リソース属性、API Gateway 拡張、生成される CloudFormation リソース
 - 収録済み: `AWS::Serverless::Function` のプロパティ型と `AWS::Serverless::Function` 本体（`references/resources-function/`、44 ページ = プロパティ型 43 + 本体 1）: `AcceleratorConfig`・`AlexaSkill`・`Api`・`ApiFunctionAuth`・`CapacityProviderConfig`・`CloudWatchEvent`・`CloudWatchLogs`・`Cognito`・`DeadLetterConfig`（`EventBridgeRule` 用）・`DeadLetterConfig`（`Schedule`・`ScheduleV2` 用）・`DeadLetterQueue`・`DeploymentPreference`・`DocumentDB`・`DurableConfig`・`DynamoDB`・`EventBridgeRule`・`EventInvokeConfiguration`・`EventInvokeDestinationConfiguration`・`EventSource`・`FunctionCode`・`FunctionScalingConfig`・`FunctionUrlConfig`・`Hooks`・`HttpApi`・`HttpApiFunctionAuth`・`IoTRule`・`Kinesis`・`MQ`・`MSK`・`OnFailure`・`OnSuccess`・`RequestModel`・`RequestParameter`・`ResourcePolicyStatement`・`RuntimeConfig`・`S3`・`Schedule`・`ScheduleV2`・`SelfManagedKafka`・`SNS`・`SQS`・`SqsSubscriptionObject`・`Target`
@@ -16,7 +16,7 @@ AWS (Amazon Web Services) の AWS SAM と AWS Serverless Application Repository 
 - 収録済み: `AWS::Serverless::WebSocketApi` 本体とプロパティ型（`references/resources-websocketapi/`、5 ページ = プロパティ型 4 + 本体 1）: `Route53Configuration`・`RouteConfiguration`・`WebSocketApiAuth`・`WebSocketApiDomainConfiguration`
 - 収録済み: `AWS::Serverless::StateMachine` 本体とプロパティ型（`references/resources-statemachine/`、13 ページ = プロパティ型 12 + 本体 1）: `Api`・`ApiStateMachineAuth`・`CloudWatchEvent`・`DeadLetterConfig`（`EventBridgeRule` 用）・`DeadLetterConfig`（`Schedule`・`ScheduleV2` 用）・`EventBridgeRule`・`EventSource`・`ResourcePolicyStatement`・`Schedule`・`ScheduleV2`・`Target`（`EventBridgeRule` 用）・`Target`（`Schedule` 用）
 - 収録済み: `AWS::Serverless::GraphQLApi` 本体とプロパティ型（`references/resources-graphqlapi/`、11 ページ = プロパティ型 10 + 本体 1）: `ApiKeys`・`Auth`・`AuthProvider`・`DataSource`・`DynamoDb`・`Lambda`・`Function`・`Runtime`（`Function` 用）・`Resolver`・`Runtime`（`Resolver` 用）
-- 収録済み: その他のリソース（`references/resources-other/`、17 ページ = プロパティ型 15 + 本体 2）。本体とプロパティ型: `Application`（`ApplicationLocationObject`）・`CapacityProvider`（`InstanceRequirements`・`ManagedResourceTags`・`ScalingConfig`・`VpcConfig`）。プロパティ型のみ: `Connector`（`ResourceReference`・`SourceReference`）・`LayerVersion`（`LayerContent`）・`NetworkConnector`（`ElasticIpConfiguration`・`VpcConfig`）・`SimpleTable`（`PrimaryKeyObject`・`ProvisionedThroughputObject`）・`WebFunction`（`CodeUri`・`ReplicaRegions`・`RevisionWeights`）
+- 収録済み: その他のリソース（`references/resources-other/`、23 ページ = プロパティ型 15 + 本体 8）。本体とプロパティ型: `Application`（`ApplicationLocationObject`）・`CapacityProvider`（`InstanceRequirements`・`ManagedResourceTags`・`ScalingConfig`・`VpcConfig`）・`Connector`（`ResourceReference`・`SourceReference`）・`LayerVersion`（`LayerContent`）・`NetworkConnector`（`ElasticIpConfiguration`・`VpcConfig`）・`SimpleTable`（`PrimaryKeyObject`・`ProvisionedThroughputObject`）・`WebFunction`（`CodeUri`・`ReplicaRegions`・`RevisionWeights`）。本体のみ（プロパティ型ページは無い）: `MicrovmImage`
 - 収録済み: 開発ガイドの作成・ビルド（`references/develop/`、37 ページ）。アプリの作成、ビルド（esbuild・.NET Native AOT・Rust・Python uv・カスタムランタイム・レイヤー）、リソース定義、権限とコネクター、API のアクセス制御、ネストアプリ、EventBridge Scheduler、Step Functions、コード署名、Lambda Managed Instances、テンプレートの検証
 - 収録済み: 開発ガイドのテスト（`references/test-and-debug/`、14 ページ）とデバッグ（`references/debug/`、4 ページ）。`sam local`、`sam remote invoke`・`sam remote test-event`、結合テストの自動化、durable functions・customer-managed runtime のテスト、ローカルデバッグ、CloudFormation Linter
 - 収録済み: 開発ガイドのデプロイ（`references/deploy/`、17 ページ）。`sam deploy`・`sam sync`、CI/CD パイプライン（CodePipeline・Bitbucket・Jenkins・GitLab・GitHub Actions・OIDC）
@@ -24,7 +24,7 @@ AWS (Amazon Web Services) の AWS SAM と AWS Serverless Application Repository 
 - 収録済み: 開発ガイドのリファレンス（`references/reference/`、12 ページ）。CLI 設定ファイル、CLI のバージョン管理、認証情報、コネクターリファレンス、イメージリポジトリ、段階的デプロイ、テレメトリ、トラブルシューティング、Docker・Finch、重要な注記
 - 収録済み: `serverlessapplicationrepository` の全 operation（14 件、`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
 - 収録済み: IAM アクション（`references/iam-actions/serverlessrepo.md`）
-- 未収録: AWS SAM CLI のコマンドリファレンス、`AWS::Serverless::Connector`・`LayerVersion`・`MicrovmImage`・`NetworkConnector`・`SimpleTable`・`WebFunction` の本体、開発ガイドのうち概要（What is AWS SAM）・はじめに（前提条件・SAM CLI のインストールとインストーラーの検証・Hello World チュートリアル・Lambda からの移行）・AWS SAM CLI の章（設定・主要コマンド・ローカルテストの案内）・サンプルアプリケーション・ポリシーテンプレート・Terraform リファレンスと、一部の章の案内ページ
+- 未収録: AWS SAM CLI のコマンドリファレンス、開発ガイドのうち概要（What is AWS SAM）・はじめに（前提条件・SAM CLI のインストールとインストーラーの検証・Hello World チュートリアル・Lambda からの移行）・AWS SAM CLI の章（設定・主要コマンド・ローカルテストの案内）・サンプルアプリケーション・ポリシーテンプレート・Terraform リファレンスと、一部の章の案内ページ
 
 参照本文は英語。`template-specification/`・`resources-function/`・`resources-api/`・`resources-httpapi/`・`resources-websocketapi/`・`resources-statemachine/`・`resources-graphqlapi/`・`resources-other/`・`develop/`・`test-and-debug/`・`debug/`・`deploy/`・`monitoring/`・`publishing/`・`terraform/`・`reference/` は AWS SAM Developer Guide の転記、`api/` と `iam-actions/` は Smithy モデル・Service Authorization Reference からの生成物。
 
@@ -42,7 +42,7 @@ skills/aws-sam/
     resources-websocketapi/       # 手書き: README.md + WebSocketApi 本体とプロパティ型 5 ページ
     resources-statemachine/       # 手書き: README.md + StateMachine 本体とプロパティ型 13 ページ
     resources-graphqlapi/         # 手書き: README.md + GraphQLApi 本体とプロパティ型 11 ページ
-    resources-other/              # 手書き: README.md + その他のリソース 17 ページ
+    resources-other/              # 手書き: README.md + その他のリソース 23 ページ
     develop/                      # 手書き: README.md + 作成・ビルド 37 ページ
     test-and-debug/               # 手書き: README.md + テスト 14 ページ
     debug/                        # 手書き: README.md + デバッグ 4 ページ
@@ -63,7 +63,7 @@ skills/aws-sam/
 ## 探索手順
 
 1. 下記マッピング表でタスクに対応する README を探す
-2. テンプレートの書き方・生成されるリソース → `references/template-specification/README.md`、`AWS::Serverless::Function` とそのプロパティ → `references/resources-function/README.md`、`AWS::Serverless::Api` とそのプロパティ → `references/resources-api/README.md`、`AWS::Serverless::HttpApi` → `references/resources-httpapi/README.md`、`AWS::Serverless::WebSocketApi` → `references/resources-websocketapi/README.md`、`AWS::Serverless::StateMachine` とそのプロパティ → `references/resources-statemachine/README.md`、`AWS::Serverless::GraphQLApi` → `references/resources-graphqlapi/README.md`、`Application`・`CapacityProvider`・`Connector`・`LayerVersion`・`NetworkConnector`・`SimpleTable`・`WebFunction` → `references/resources-other/README.md`、開発ガイドの手順（作成・ビルド・テスト・デバッグ・デプロイ・監視・公開・Terraform・リファレンス） → 下記マッピング表の各 README
+2. テンプレートの書き方・生成されるリソース → `references/template-specification/README.md`、`AWS::Serverless::Function` とそのプロパティ → `references/resources-function/README.md`、`AWS::Serverless::Api` とそのプロパティ → `references/resources-api/README.md`、`AWS::Serverless::HttpApi` → `references/resources-httpapi/README.md`、`AWS::Serverless::WebSocketApi` → `references/resources-websocketapi/README.md`、`AWS::Serverless::StateMachine` とそのプロパティ → `references/resources-statemachine/README.md`、`AWS::Serverless::GraphQLApi` → `references/resources-graphqlapi/README.md`、`Application`・`CapacityProvider`・`Connector`・`LayerVersion`・`MicrovmImage`・`NetworkConnector`・`SimpleTable`・`WebFunction` → `references/resources-other/README.md`、開発ガイドの手順（作成・ビルド・テスト・デバッグ・デプロイ・監視・公開・Terraform・リファレンス） → 下記マッピング表の各 README
 3. operation → `references/api/serverlessapplicationrepository/README.md` で名前を探し、リンク先の `operations-1.md` の見出しを開く
 4. データ型・エラー型 → 同 README の Data types 行から `shapes-1.md` へ。型は `### <型名>` 見出しで引ける
 5. IAM アクション・リソース型・condition key → `references/iam-actions/README.md` から `serverlessrepo.md` へ
@@ -79,7 +79,7 @@ skills/aws-sam/
 | `AWS::Serverless::WebSocketApi` 本体の全プロパティと戻り値、ルートの設定、認可、カスタムドメインと Route 53 | resources-websocketapi | [resources-websocketapi](references/resources-websocketapi/README.md) |
 | `AWS::Serverless::StateMachine` 本体の全プロパティと戻り値、ステートマシンのイベントソース（API・EventBridge ルール・スケジュール）、API の認可とリソースポリシー、デッドレター、スケジュールのターゲット | resources-statemachine | [resources-statemachine](references/resources-statemachine/README.md) |
 | `AWS::Serverless::GraphQLApi`（AWS AppSync）の全プロパティ、認可、API キー、データソース、関数、リゾルバー | resources-graphqlapi | [resources-graphqlapi](references/resources-graphqlapi/README.md) |
-| ネストアプリ（`Application`）、キャパシティープロバイダー（`CapacityProvider`）の本体、コネクター・レイヤー・ネットワークコネクター・SimpleTable・Web Function のプロパティ型 | resources-other | [resources-other](references/resources-other/README.md) |
+| ネストアプリ（`Application`）、キャパシティープロバイダー（`CapacityProvider`）、権限コネクター（`Connector`）、レイヤー（`LayerVersion`）、MicroVM イメージ（`MicrovmImage`）、ネットワークコネクター（`NetworkConnector`）、`SimpleTable`、Web Function（`WebFunction`）の本体とプロパティ型 | resources-other | [resources-other](references/resources-other/README.md) |
 | `sam init`・`sam build`・`sam validate`、Lambda 関数とレイヤーのビルド、権限とコネクターの定義、API のアクセス制御、ネストアプリ、EventBridge Scheduler、Step Functions、コード署名、Lambda Managed Instances | develop | [develop](references/develop/README.md) |
 | `sam local invoke` / `start-api` / `start-lambda` / `generate-event`、`sam remote invoke` / `test-event`、結合テストの自動化、durable functions・customer-managed runtime のテスト | test-and-debug | [test-and-debug](references/test-and-debug/README.md) |
 | ローカルでのステップ実行デバッグ、デバッグ引数、CloudFormation Linter による検証 | debug | [debug](references/debug/README.md) |
