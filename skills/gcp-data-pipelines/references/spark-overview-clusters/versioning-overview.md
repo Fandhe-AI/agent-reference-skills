@@ -102,6 +102,18 @@ gcloud compute images describe --project=PROJECT_NAME IMAGE_NAME
 | debian9 | Debian 9 | July 10, 2020 |
 | deb8 | Debian 8 | October 26, 2018 |
 
+### Supported image versions
+
+From the image version list (retrieved 2026-12-24). Debian image names are shown; Ubuntu and Rocky Linux variants of the same minor version have the same dates.
+
+| Image version | Released on | Supported until | Available until |
+|---|---|---|---|
+| `4.0-debian13` | 2026/11/19 | 2028/11/30 | 2030/11/30 |
+| `3.0-debian13` | 2026/07/15 | 2028/07/15 | 2030/07/15 |
+| `2.3-debian12` | 2025/06/09 | 2027/06/09 | 2029/06/09 |
+| `2.2-debian12` | 2023/12/08 | 2027/03/31 | 2027/12/31 |
+| `2.1-debian11` | 2022/12/12 | 2026/03/31 | 2026/12/31 |
+
 ## Notes
 
 - Image version format: `version_major.version_minor.version_sub_minor-os_distribution`.
@@ -115,6 +127,20 @@ gcloud compute images describe --project=PROJECT_NAME IMAGE_NAME
 - The REST example's request line is in its own `text` fence; its body uses `...` for elided instance group settings, so it is also shown as `text`.
 - Naming: formerly Dataproc image versions.
 - Source: https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/overview (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+
+### Cluster image releases (November and December 2026)
+
+These are cluster image versions, not serverless runtime versions (both use numbers such as `2.2.93`).
+
+- Cluster image `4.0` is generally available since November 19, 2026, with Spark 4.2.0, Java 25 (Java 21 is included for backward compatibility) and Python 3.13. Apache Hudi isn't supported, and BigQuery Metastore, BigLake Metastore and Dataproc Metastore with Hive 4.2 aren't supported. The image list notes that Lightning Engine on `4.0` is preview.
+- New subminor cluster images: `3.0.7` and `4.0.2` (announced December 10, 2026); `2.2.93`, `2.3.42`, `3.0.8` and `4.0.3` (December 16, 2026).
+- Cluster images `2.2.93`, `2.3.42`, `3.0.8` and `4.0.3` aren't default: the default image aliases still resolve to `2.2.90`, `2.3.39`, `3.0.7` and `4.0.2`. Specify the exact subminor image version (for example `2.3.42-debian12`) to use them.
+- Cluster images `2.2.91`, `2.2.92`, `2.3.40` and `2.3.41` were rolled back (announced December 13, 2026).
+- Cluster images `2.2.93` and `2.3.42` remove the standalone `/usr/local/bin/python3.9`. If you keep a custom copy of the Hue initialization action `hue.sh`, update it before upgrading. They also upgrade JupyterLab to `4.5.11` and Jupyter Server to `2.21.2`, so third-party JupyterLab 3 and `jupyter_server` 1.x extensions might need updates.
+- Other compatibility changes in these images are noted on [cluster-properties.md](./cluster-properties.md) (Docker on YARN), [high-availability.md](./high-availability.md) (ZooKeeper AdminServer) and [bigquery.md](../spark-connectors-bigquery/bigquery.md) (query pushdown). Per-image package tables: https://docs.cloud.google.com/managed-spark/docs/release-notes/image-library-upgrades
+- Source: https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-4.0 (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/managed-spark/docs/release-notes (retrieved 2026-12-24; entries of November 19 and December 10, 13 and 16, 2026)
 
 ## Related
 
