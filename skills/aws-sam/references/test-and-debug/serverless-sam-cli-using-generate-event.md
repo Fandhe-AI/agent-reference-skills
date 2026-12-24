@@ -36,6 +36,7 @@ sam local generate-event s3 delete
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-generate-event.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-generate-event.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Mechanical change: heading levels are shifted under the template sections; the wording is unchanged.
+- For the supported services, the options, and examples of generated events, see [Introduction to testing with sam local generate-event](./using-sam-cli-local-generate-event.md).
 
 ## Related
 
