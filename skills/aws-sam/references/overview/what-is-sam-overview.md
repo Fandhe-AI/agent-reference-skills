@@ -391,5 +391,5 @@ If this is your first time using AWS SAM, see [Getting started with AWS SAM](htt
 - [README](./README.md)
 - [What is the AWS Serverless Application Model (AWS SAM)?](./what-is-sam.md)
 - [Serverless concepts for AWS Serverless Application Model](./what-is-concepts.md)
-- [AWS SAM CLI](../sam-cli-usage/using-sam-cli.md)
+- [AWS SAM CLI](../sam-cli-usage/using-sam-cli.md)
 - [AWS SAM template anatomy](../template-specification/sam-specification-template-anatomy.md)

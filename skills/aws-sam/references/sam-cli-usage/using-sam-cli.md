@@ -2,7 +2,7 @@
 source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli.html
 ---
 
-# AWS SAM CLI
+# AWS SAM CLI
 
 ## Signature / Usage
 
@@ -73,6 +73,6 @@ Configuring SAM deploy
 ## Related
 
 - [README](./README.md)
-- [Configuring the AWS SAM CLI](./using-sam-cli-configure.md)
-- [AWS SAM CLI core commands](./using-sam-cli-corecommands.md)
-- [Local testing with AWS SAM CLI](./using-sam-cli-local-testing.md)
+- [Configuring the AWS SAM CLI](./using-sam-cli-configure.md)
+- [AWS SAM CLI core commands](./using-sam-cli-corecommands.md)
+- [Local testing with AWS SAM CLI](./using-sam-cli-local-testing.md)

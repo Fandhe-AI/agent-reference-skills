@@ -760,5 +760,5 @@ To continue learning about AWS SAM, see the following resources:
 
 - [README](./README.md)
 - [AWS SAM prerequisites](./prerequisites.md)
-- [Install the AWS SAM CLI](./install-sam-cli.md)
+- [Install the AWS SAM CLI](./install-sam-cli.md)
 - [AWS SAM CLI troubleshooting](../reference/sam-cli-troubleshooting.md)

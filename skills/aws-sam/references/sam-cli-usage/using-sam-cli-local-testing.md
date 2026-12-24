@@ -2,7 +2,7 @@
 source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-testing.html
 ---
 
-# Local testing with AWS SAM CLI
+# Local testing with AWS SAM CLI
 
 ## Signature / Usage
 
@@ -57,5 +57,5 @@ To set up your environment and learn about all available features, see [Terrafor
 ## Related
 
 - [README](./README.md)
-- [AWS SAM CLI](./using-sam-cli.md)
+- [AWS SAM CLI](./using-sam-cli.md)
 - [Getting started with Terraform support for AWS SAM CLI](../terraform/gs-terraform-support.md)

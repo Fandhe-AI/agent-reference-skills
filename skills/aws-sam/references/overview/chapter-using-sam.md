@@ -43,5 +43,5 @@ For more details on these tools, see the following chapters:
 ## Related
 
 - [README](./README.md)
-- [AWS SAM CLI](../sam-cli-usage/using-sam-cli.md)
+- [AWS SAM CLI](../sam-cli-usage/using-sam-cli.md)
 - [How AWS SAM works](./what-is-sam-overview.md)

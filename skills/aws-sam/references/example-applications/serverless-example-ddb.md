@@ -117,4 +117,4 @@ To continue learning about AWS SAM, see the following resources:
 
 - [README](./README.md)
 - [Process Amazon S3 events with AWS SAM](./serverless-example-s3.md)
-- [Install the AWS SAM CLI](../getting-started/install-sam-cli.md)
+- [Install the AWS SAM CLI](../getting-started/install-sam-cli.md)

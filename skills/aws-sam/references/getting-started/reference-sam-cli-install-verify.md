@@ -2,7 +2,7 @@
 source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/reference-sam-cli-install-verify.html
 ---
 
-# Optional: Verify the integrity of the AWS SAM CLI installer
+# Optional: Verify the integrity of the AWS SAM CLI installer
 
 ## Signature / Usage
 
@@ -543,4 +543,4 @@ $ shasum -a 256 ~/Downloads/aws-sam-cli-macos-x86_64.pkg
 ## Related
 
 - [README](./README.md)
-- [Install the AWS SAM CLI](./install-sam-cli.md)
+- [Install the AWS SAM CLI](./install-sam-cli.md)

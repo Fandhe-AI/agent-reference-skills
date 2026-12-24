@@ -2,7 +2,7 @@
 source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-configure.html
 ---
 
-# Configuring the AWS SAM CLI
+# Configuring the AWS SAM CLI
 
 ## Signature / Usage
 
@@ -246,5 +246,5 @@ For quick setup instructions, see [Step 2: Use the AWS CLI to configure AWS cred
 ## Related
 
 - [README](./README.md)
-- [AWS SAM CLI](./using-sam-cli.md)
+- [AWS SAM CLI](./using-sam-cli.md)
 - [AWS SAM CLI configuration file](../reference/serverless-sam-cli-config.md)

@@ -110,4 +110,4 @@ For information about configuring your AWS credentials in VS Code, see [Setting 
 ## Related
 
 - [README](./README.md)
-- [Install the AWS SAM CLI](./install-sam-cli.md)
+- [Install the AWS SAM CLI](./install-sam-cli.md)

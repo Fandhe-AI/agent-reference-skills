@@ -37,4 +37,4 @@ To continue learning about AWS SAM, see the following resources:
 
 - [README](./README.md)
 - [Tutorial: Deploy a Hello World application with AWS SAM](./serverless-getting-started-hello-world.md)
-- [AWS SAM CLI](../sam-cli-usage/using-sam-cli.md)
+- [AWS SAM CLI](../sam-cli-usage/using-sam-cli.md)

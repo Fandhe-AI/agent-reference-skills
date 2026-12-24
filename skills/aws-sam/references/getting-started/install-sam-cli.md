@@ -2,7 +2,7 @@
 source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html
 ---
 
-# Install the AWS SAM CLI
+# Install the AWS SAM CLI
 
 ## Signature / Usage
 
@@ -11,7 +11,7 @@ Install the latest release of the AWS Serverless Application Model Command Line 
 For information on managing a currently installed version of the AWS SAM CLI, including how to upgrade, uninstall, or manage nightly builds, see [Managing AWS SAM CLI versions](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/manage-sam-cli-versions.html).
 
 > [!NOTE]
-> **Is this your first time installing the AWS SAM CLI?**
+> **Is this your first time installing the AWS SAM CLI?**
 >
 > Complete all [prerequisites](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/prerequisites.html) in the previous section before moving forward. This includes:
 >
@@ -423,6 +423,6 @@ To learn more about the AWS SAM CLI and to begin building your own serverless ap
 
 - [README](./README.md)
 - [AWS SAM prerequisites](./prerequisites.md)
-- [Optional: Verify the integrity of the AWS SAM CLI installer](./reference-sam-cli-install-verify.md)
+- [Optional: Verify the integrity of the AWS SAM CLI installer](./reference-sam-cli-install-verify.md)
 - [Tutorial: Deploy a Hello World application with AWS SAM](./serverless-getting-started-hello-world.md)
 - [Managing AWS SAM CLI versions](../reference/manage-sam-cli-versions.md)

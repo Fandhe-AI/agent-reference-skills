@@ -2,7 +2,7 @@
 source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-corecommands.html
 ---
 
-# AWS SAM CLI core commands
+# AWS SAM CLI core commands
 
 ## Signature / Usage
 
@@ -35,5 +35,5 @@ $ sam build
 ## Related
 
 - [README](./README.md)
-- [AWS SAM CLI](./using-sam-cli.md)
+- [AWS SAM CLI](./using-sam-cli.md)
 - [sam build](../sam-cli-command-reference/sam-cli-command-reference-sam-build.md)

@@ -53,4 +53,4 @@ To continue learning about AWS SAM, see the following resources:
 
 - [README](./README.md)
 - [Process DynamoDB events with AWS SAM](./serverless-example-ddb.md)
-- [Install the AWS SAM CLI](../getting-started/install-sam-cli.md)
+- [Install the AWS SAM CLI](../getting-started/install-sam-cli.md)
