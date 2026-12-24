@@ -62,6 +62,7 @@
 | vercel monitors | Manage monitors (the rules that decide when Vercel alerts your team) from the terminal. Replaces the deprecated `vercel alerts rules` command tree. | [monitors.md](./monitors.md) |
 | vercel networking | Manage AWS PrivateLink endpoints for a project or a Secure Compute network (`vercel networking privatelink`). | [networking.md](./networking.md) |
 | vercel oauth-apps | Register Vercel Apps (OAuth) and manage team installations: register new apps, review installation requests, install with permissions, uninstall. | [oauth-apps.md](./oauth-apps.md) |
+| Vercel CLI OIDC for CI/CD | Exchange a CI/CD provider's OIDC token for a short-lived Vercel CLI access token instead of a stored token. | [oidc.md](./oidc.md) |
 | vercel oidc-policies | Hidden command: list, inspect, create, update, and delete a team's OIDC policies for Vercel CLI, Turborepo CLI, and Vercel Container Registry. | [oidc-policies.md](./oidc-policies.md) |
 | vercel open | Open the current linked project in the Vercel Dashboard in the default browser. | [open.md](./open.md) |
 | vercel organizations | Create and manage organizations (several Vercel teams under one billing team) and their child teams. | [organizations.md](./organizations.md) |
