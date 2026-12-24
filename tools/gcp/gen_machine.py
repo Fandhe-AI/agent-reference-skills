@@ -689,22 +689,21 @@ def ex_enum_default(p):
     if not x.endswith('_UNSPECIFIED'): return None
     m = _ENUM_DEF_RE.search((p.get('enumDescriptions') or [''])[0] or '') or _ENUM_DEF_RE.search(p.get('description') or '')
     return (x, m.group(1)) if m and m.group(1) in EX_ENUM_AVOID and m.group(1) in p['enum'] else None
-def ex_enum_avoided(p):
-    """ex_value が EX_ENUM_AVOID のために飛ばした列挙値（無ければ None）。"""
-    if p.get('type') != 'string' or not p.get('enum'):
-        return None
-    v = ex_value(p)
-    return next((x for x in p['enum'] if x in EX_ENUM_AVOID and x != v), None)
 def ex_enum_why(pn, p):
-    """EX_ENUM_AVOID のために値を飛ばしたとき、例の fence の直前の行に足す文（飛ばしていなければ空）。"""
-    x = ex_enum_avoided(p)
-    if not x: return ''
+    """EX_ENUM_AVOID のために先頭から値を飛ばしたとき、例の fence の直前の行に足す文。飛ばしていなければ空。
+    避けられる値が無く、上書きになる値のまま出すときは、その旨を書く。"""
+    if p.get('type') != 'string' or not p.get('enum'): return ''
     v, d = ex_value(p), ex_enum_default(p)
-    first = f'`{d[0]}`, which defaults to `{d[1]}`, or ' if d and v != d[0] else ''
-    return f' `{pn}` takes `{v}` rather than {first}`{x}`, {EX_ENUM_AVOID[x]}; check the default in the table before you omit the field.'
+    if v in EX_ENUM_AVOID or (d and v == d[0]):
+        w = f'`{v}`, {EX_ENUM_AVOID[v]}' if v in EX_ENUM_AVOID else f'`{v}`, which defaults to `{d[1]}`, {EX_ENUM_AVOID[d[1]]}'
+        return f' `{pn}` takes {w}, because the enum has no value that avoids this.'
+    skip = p['enum'][:p['enum'].index(v)]
+    if not skip: return ''
+    say = [f'`{x}`, {EX_ENUM_AVOID[x]}' if x in EX_ENUM_AVOID else f'`{x}`, which defaults to `{d[1]}`' + ('' if d[1] in skip else f', {EX_ENUM_AVOID[d[1]]}') for x in skip]
+    return f' `{pn}` takes `{v}` rather than {", or ".join(say)}; check the default in the table before you omit the field.'
 
 def ex_value(p, depth=0):
-    """スキーマ表の型に適合する最小の値（空文字列・0・false・空の配列 / オブジェクト。enum は最初の値、日付・時刻は空文字列。AGENTS.md の gcp-* 例外 (1)）。"""
+    """スキーマ表の型に適合する最小の値（空文字列・0・false・空の配列 / オブジェクト。enum は最初の値（上書きになる値は避ける）、日付・時刻は空文字列。AGENTS.md の gcp-* 例外 (1)）。"""
     t = p.get('type'); f = p.get('format')
     if p.get('$ref'): return {}
     if t == 'array': return []
@@ -716,8 +715,8 @@ def ex_value(p, depth=0):
     if t == 'any': return None
     if t == 'string':
         if p.get('enum'):
-            # AGENTS.md の gcp-* 例外 (1): 値は型から決める（enum は先頭値）。UNSPECIFIED や非推奨の値を飛ばして別の値を選ばない
-            # 上書きになる値（EX_ENUM_AVOID）と、既定がその値になる先頭の `*_UNSPECIFIED` だけは避ける（安全性の訂正）
+            # AGENTS.md の gcp-* 例外 (1): 値は型から決める（enum は先頭値）。UNSPECIFIED や非推奨の値というだけでは飛ばさない
+            # 上書きになる値（EX_ENUM_AVOID）と、既定がその値になる先頭の `*_UNSPECIFIED` だけは避ける（安全性の訂正）。避けられる値が無ければ先頭値のまま（ex_enum_why が注記する）
             _d = ex_enum_default(p)
             return next((x for x in p['enum'] if x not in EX_ENUM_AVOID and not (_d and x == _d[0])), p['enum'][0])
         if _pos and f in ('int64', 'uint64'): return '1'
