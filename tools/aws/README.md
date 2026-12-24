@@ -102,7 +102,7 @@ git show 368886548afa9300d2cafa498559ab10bf788c9d:skills/aws-iam/LICENSE.md | se
 | `tools/unit_tree.py` | 機械生成の unit（PR 1 本分）を worktree に組み立てて検査する（`build` / `check`） | 生成物 → worktree |
 | `tools/guide_inventory.py` → `guide_fetch.py` → `guide_scope_v2.py` / `guide_scope_v3.py` → `guide_units.py` → `guide_check_unit.py` | 手書きガイドの棚卸し・取得・範囲決め・unit 分割・出力の機械照合（`decisions-guides.md`・`brief-guides.md`） | 手書きガイドのカテゴリ |
 | `tools/guide_w2.py` | 波 2・3 の手書きガイドの入力を 1 スキルずつ作る（`inventory` → `fetch` → `html` → `dochist` → `clean` → `rows`。書き込み先は `data/guides/w2/<skill>/` と `data/guides/pages/<skill>/` に限る） | 波 2・3 のスキルの手書きガイド |
-| `tools/secret_gate.py` | 差分（stdin）または Markdown（`--files` / `--root`）の秘密情報パターン検査。値は表示しない | 全差分 |
+| `tools/secret_gate.py` | 差分（stdin）または Markdown（`--files` / `--root`）の秘密情報パターン検査。値は表示しない。AWS 以外の鍵形式（`FORMATS`: GitHub・Google・Slack・PEM・JWT・`sk-`・URL 内の認証情報）は例外なしで報告する。手書きガイドの公式例（PEM の見出し行、プロキシの `username:password@`）も当たるため、該当行を確かめる。自己テストは `secret_gate_selftest.py <新しいディレクトリ>` | 全差分 |
 
 使い方は各ツールの docstring（`python3 -I -c "import ast; print(ast.get_docstring(ast.parse(open('tools/<name>.py').read())))"`）と `phase0-B.md`・`decisions-guides.md` を参照する。
 
@@ -194,7 +194,7 @@ cat "$W/checks/exits.txt"
 
 - `tools/unit_tree.py` は既定で `out/`（`units-v11/`・`gen38/`・`cli-waiters-v12/`）の生成物と unit 一覧を前提にし（`--units` / `--gen` で別の一覧・生成物を渡せる）、`tools/plan_units.py` は `out/` の生成物を引数に取る。`out/` は保管していないため、再生成した生成物から unit 一覧を作り直してから使う
 - `tools/run_checks.sh` の `base` / `prev` 引数は比較の基準になる過去の生成物（`out/base13-reference` など）を前提にする。保管していないため、初回は main の `skills/aws-*` の写しなどを基準に渡す
-- `tools/secret_gate.py` をこのファイル自身に通すと、`NOT_SECRET_TOKEN = {...` の行（48 行目）が鍵名の規則に 1 件当たる（誤検出）。`tools/azure/` の同じ扱いで、利用者の判断で許容している
+- `tools/secret_gate.py` をこのファイル自身に通すと、`NOT_SECRET_TOKEN = {...` の行（51 行目）が鍵名の規則に 1 件当たる（誤検出）。`tools/azure/` の同じ扱いで、利用者の判断で許容している
 - 試行 PR のメモ `trial-prep.md`・`trial-rounds.md` は上記のとおり収録していない。`tools/gen_ops.py`・`tools/unit_tree.py`・`tools/fence_audit.py`・`tools/cli_ref_list.py`・`tools/make_trial_tree.py` と指示書（`brief-*.md`）にはこれらへの参照が残る
 - `tools/secret_gate.py` は未定義のオプションを受けると stdin モードへ流れ、標準入力が空なら未検査のまま終了コード 0 になる。`--root` に複数のパスを渡しても最初のパスしか検査しない（docstring の「不正な引数は exit 2」と食い違う）
 - `tools/fetch_twins.sh` は出力ディレクトリ `$out` を `bash -c` の文字列へ直接埋め込むため、`"`・`$`・`` ` `` を含むパスを渡すと子シェルで評価される。`curl` の URL の前に `--` が無い。manifest の取得日の列は環境変数 `RETRIEVED` で渡し、省略すると `2026-12-01` になる（再取得では必ず渡す）
