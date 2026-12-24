@@ -108,12 +108,14 @@ gcloud dataflow flex-template build gs://BUCKET_NAME/TEMPLATE_FILE_NAME \
 
 ### Dockerfile for a custom Flex Template image (Python)
 
+Adapted (not in the official docs): the Apache Beam SDK image is `apache/beam_python3.11_sdk:2.78.0` instead of `apache/beam_python3.10_sdk:2.78.0`, which doesn't exist (see Notes).
+
 ```text
 # Flex Template base image. Used here to get the launcher binary.
 FROM gcr.io/dataflow-templates-base/IMAGE_NAME:TAG as template_launcher
 
 # Apache Beam SDK image. This is the base image for the pipeline job.
-FROM apache/beam_python3.10_sdk:2.78.0
+FROM apache/beam_python3.11_sdk:2.78.0
 
 # Customize the image for your pipeline.
 # [...]
@@ -262,7 +264,7 @@ gcloud dataflow flex-template build gs://example-bucket/custom-pipeline-private-
 - Source: https://docs.cloud.google.com/dataflow/docs/guides/templates/configuring-flex-templates (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source writes `-r $FLEX_TEMPLATE_PYTHON_REQUIREMENTS_FILE` (both `RUN` lines) and `gcloud dataflow flex-template run $JOB_NAME --region=$REGION --template-file-gcs-location=$TEMPLATE_PATH --parameters=sdk_container_image=$CUSTOM_CONTAINER_IMAGE` without quotes; the variables are quoted as `"${VAR}"` (in a Dockerfile `RUN` line the shell expands them the same way).
 - The base images `gcr.io/dataflow-templates-base/...` are Google-owned `gcr.io` images. Container Registry is shut down: "Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable." "`gcr.io` URLs hosted on Artifact Registry, including Google-owned images with `gcr.io` URLs, are not affected by the shutdown." (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr, retrieved 2026-11-19, as recorded in the gcp-devops skill, which covers Artifact Registry and the transition). The Flex Template image itself goes to Artifact Registry, as in the build commands above.
-- Source inconsistency: the Dockerfile example uses the `apache/beam_python3.10_sdk:2.78.0` image, while the Beam runtime support page lists Python 3.10 only for Apache Beam 2.73.0 through 2.77.0 (https://docs.cloud.google.com/dataflow/docs/support/beam-runtime-support, retrieved 2026-12-24). The example is kept verbatim.
+- Corrected from the official docs: the Dockerfile example uses the `apache/beam_python3.10_sdk:2.78.0` image, but the Beam runtime support page lists only Python 3.11 to 3.14 for Apache Beam 2.78.0 (https://docs.cloud.google.com/dataflow/docs/support/beam-runtime-support, retrieved 2026-12-24), and Docker Hub has no `2.78.0` tag for `apache/beam_python3.10_sdk` (checked 2026-12-24). The example here uses `apache/beam_python3.11_sdk:2.78.0`, which exists; use the image for your pipeline's Python and Beam versions.
 
 ### Build in a private Cloud Build worker pool
 

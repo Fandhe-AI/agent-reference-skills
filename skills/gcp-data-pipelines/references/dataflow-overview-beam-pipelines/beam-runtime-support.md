@@ -67,6 +67,7 @@ https://raw.githubusercontent.com/apache/beam/vBEAM_SDK_VERSION/sdks/go.mod
 ## Notes
 
 - The Go SDK recommendation is to use the latest version of Go. Go is compiled ahead of time to machine code and does not rely on a virtual machine or interpreter.
+- Apache Beam 2.78.0 doesn't support Python 3.10; 2.77.0 is the last listed release that does.
 - Python 2 appears in the older rows of the Python table as written in the source; the Python quickstart states: "Dataflow no longer supports pipelines using Python 2." (https://docs.cloud.google.com/dataflow/docs/guides/create-pipeline-python, retrieved 2026-11-28).
 - Versions are copied exactly as the source writes them.
 - Snippet is the `go.mod` URL pattern shown in the source.

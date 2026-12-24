@@ -236,8 +236,7 @@ Snippet taken from https://docs.cloud.google.com/dataflow/docs/guides/setting-pi
 
 ### Launcher VM placement
 
-- Since December 15, 2026, Dataflow selects zones and machine types flexibly for the Flex Template launcher VM. If you don't set the zone, the launcher VM can be placed in any available zone in the region; if you don't set `launcherMachineType` (`launcher_machine_type`), Dataflow falls back across compatible 2nd and 4th generation machine types, including for jobs with the `enable_confidential_compute` experiment. A value that you set is used as is.
-- The pipeline options reference still says the default is typically `e2-standard-2` (retrieved 2026-12-24).
+- The pipeline options reference says the default `launcherMachineType` is typically `e2-standard-2` (retrieved 2026-12-24). Since December 15, 2026, Dataflow falls back across compatible machine types when it isn't set; see "Launcher VM placement" in [run-flex-templates.md](../dataflow-templates-data-pipelines/run-flex-templates.md).
 - Source: https://docs.cloud.google.com/dataflow/docs/release-notes (retrieved 2026-12-24; December 15, 2026 entry)
 
 ## Related
