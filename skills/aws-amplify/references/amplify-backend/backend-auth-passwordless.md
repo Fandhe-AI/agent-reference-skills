@@ -136,7 +136,7 @@ For the email limits, see [Quotas](https://docs.aws.amazon.com/amplify/latest/us
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/backend-auth-passwordless.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/backend-auth-passwordless.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
-- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; the wording is unchanged.
 
 ## Related
 

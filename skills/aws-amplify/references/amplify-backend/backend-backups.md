@@ -139,7 +139,7 @@ For more information about which branch each deployment uses, see [Environments]
 - Adapted (not in the official docs): the `db dump` output is written to `$HOME/amplify-db-dump/`, a folder outside your repository, instead of the current directory, because the file holds your data.
 - Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-database-connect.html (retrieved 2026-12-24): the note about `setval` lines in a `--data-only` dump is added to the step that loads the file.
 - Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/multi-environments.html (retrieved 2026-12-24): the warning that deleting a branch is permanent is added before the `branch delete` command.
-- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; in-page links are written as absolute URLs of the source page; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; in-page links are written as absolute URLs of the source page; the wording is unchanged.
 
 ## Related
 

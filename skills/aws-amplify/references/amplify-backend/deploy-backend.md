@@ -57,7 +57,7 @@ For more information about backend pricing, see [Pricing and spend limits](https
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/deploy-backend.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/deploy-backend.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
-- Snippet taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-add-remove.html (retrieved 2026-12-24): the source page has no code, so the `aws amplifygen3 local init --type fullstack` command is borrowed.
+- Snippet taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-add-remove.html (retrieved 2026-12-24): the source page has no code, so the `aws amplifygen3 local init --type fullstack` command is borrowed: this page says that you describe the backend as files in your repository, and the command writes those files.
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; the wording is unchanged.
 
 ## Related

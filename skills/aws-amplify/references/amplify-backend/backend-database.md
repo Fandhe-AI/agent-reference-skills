@@ -46,9 +46,9 @@ Use the following pages to work with the database:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/backend-database.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/backend-database.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
-- Snippet taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-database-connect.html (retrieved 2026-12-24): the source page has no code, so the `aws amplifygen3 db query` command is borrowed.
+- Snippet taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-database-connect.html (retrieved 2026-12-24): the source page has no code, so the `aws amplifygen3 db query` command is borrowed: this page says that you can connect to the database with PostgreSQL clients and tools, and the command runs SQL on it.
 - Mechanical change (MD037): spaces just inside emphasis markers (`** text **`) were removed; the wording is unchanged.
-- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; links are written as absolute URLs of the official pages; the wording is unchanged.
 
 ## Related
 

@@ -87,9 +87,9 @@ The managed sign-in page is off by default, and you turn it on in your auth sett
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/backend-auth.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/backend-auth.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
-- Snippet taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-auth-password.html (retrieved 2026-12-24): the source page has no code, so the `amplify.jsonc` example with `emailAndPassword` is borrowed.
+- Snippet taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-auth-password.html (retrieved 2026-12-24): the source page has no code, so the `amplify.jsonc` example with `emailAndPassword` is borrowed: this page says to keep `emailAndPassword` enabled in an `auth` block that you write.
 - Mechanical change (MD037): spaces just inside emphasis markers (`** text **`) were removed; the wording is unchanged.
-- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; links are written as absolute URLs of the official pages; the wording is unchanged.
 
 ## Related
 

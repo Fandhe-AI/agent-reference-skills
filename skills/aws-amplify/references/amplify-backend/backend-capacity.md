@@ -95,7 +95,7 @@ Amplify refuses the resume while a branch is over its storage limit, or while th
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/backend-capacity.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/backend-capacity.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
-- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; in-page links are written as absolute URLs of the source page; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; links are written as absolute URLs of the official pages; in-page links are written as absolute URLs of the source page; the wording is unchanged.
 
 ## Related
 

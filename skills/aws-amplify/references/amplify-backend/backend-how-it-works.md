@@ -79,8 +79,8 @@ To add a backend to your app or remove one, see [Add or remove a backend](https:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/backend-how-it-works.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/backend-how-it-works.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
-- Snippet taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-database-connect.html (retrieved 2026-12-24): the source page has no code, so the `createClient` example that uses the publishable key is borrowed.
-- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; the wording is unchanged.
+- Snippet taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-database-connect.html (retrieved 2026-12-24): the source page has no code, so the `createClient` example that uses the publishable key is borrowed: this page says that `createClient` connects to the backend with the backend URL and the publishable key.
+- Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; the wording is unchanged.
 
 ## Related
 

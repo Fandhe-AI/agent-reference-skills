@@ -106,7 +106,7 @@ For other migration errors, see [Tables and migrations](https://docs.aws.amazon.
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/backend-extensions.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/backend-extensions.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
 - Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-data.html (retrieved 2026-12-24): the warning about destructive SQL is added before the `drop column` and `drop extension` statements.
-- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; in-page links are written as absolute URLs of the source page; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; links are written as absolute URLs of the official pages; in-page links are written as absolute URLs of the source page; the wording is unchanged.
 
 ## Related
 
