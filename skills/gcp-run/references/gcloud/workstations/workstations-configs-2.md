@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud workstations configs update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder, and adds `--cluster=CLUSTER`, `--region=REGION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder, and adds `--cluster=CLUSTER`, `--region=REGION`, which the SYNOPSIS requires; the examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`CONFIG_ID --cluster=CLUSTER_ID --region=REGION --project=PROJECT_ID`) and join the lines that `gcloud help` wraps inside an argument; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -130,9 +130,12 @@ FLAGS
 
         Example:
 
-            $ gcloud workstations configs update \
-                --allowed-ports=first=9000,last=9090
-            $ gcloud workstations configs update --allowed-ports=first=80,last=80
+            $ gcloud workstations configs update CONFIG_ID \
+                --allowed-ports=first=9000,last=9090 --cluster=CLUSTER_ID \
+                --region=REGION --project=PROJECT_ID
+            $ gcloud workstations configs update CONFIG_ID \
+                --allowed-ports=first=80,last=80 --cluster=CLUSTER_ID \
+                --region=REGION --project=PROJECT_ID
 
         Sets allowed_ports value.
 
@@ -222,23 +225,30 @@ FLAGS
 
         Example:
 
-            $ gcloud workstations configs update --container-args=arg_1,arg_2
+            $ gcloud workstations configs update CONFIG_ID \
+                --container-args=arg_1,arg_2 \
+                --cluster=CLUSTER_ID --region=REGION \
+                --project=PROJECT_ID
 
      --container-command=[CONTAINER_COMMAND,...]
         If set, overrides the default ENTRYPOINT specified by the image.
 
         Example:
 
-            $ gcloud workstations configs update \
-                --container-command=executable,parameter_1,parameter_2
+            $ gcloud workstations configs update CONFIG_ID \
+                --container-command=executable,parameter_1,parameter_2 \
+                --cluster=CLUSTER_ID --region=REGION \
+                --project=PROJECT_ID
 
      --container-env=[CONTAINER_ENV,...]
         Environment variables passed to the container.
 
         Example:
 
-            $ gcloud workstations configs update \
-                --container-env=key1=value1,key2=value2
+            $ gcloud workstations configs update CONFIG_ID \
+                --container-env=key1=value1,key2=value2 \
+                --cluster=CLUSTER_ID --region=REGION \
+                --project=PROJECT_ID
 
      --container-run-as-user=CONTAINER_RUN_AS_USER
         If set, overrides the USER specified in the image with the given uid.
@@ -310,8 +320,10 @@ FLAGS
 
         Example:
 
-            $ gcloud workstations configs update \
-                --instance-metadata=key1=value1,key2=value2
+            $ gcloud workstations configs update CONFIG_ID \
+                --instance-metadata=key1=value1,key2=value2 \
+                --cluster=CLUSTER_ID --region=REGION \
+                --project=PROJECT_ID
 
      --labels=[LABELS,...]
         Labels that are applied to the configuration and propagated to the
@@ -319,8 +331,10 @@ FLAGS
 
         Example:
 
-            $ gcloud workstations configs update \
-                --labels=label1=value1,label2=value2
+            $ gcloud workstations configs update CONFIG_ID \
+                --labels=label1=value1,label2=value2 \
+                --cluster=CLUSTER_ID --region=REGION \
+                --project=PROJECT_ID
 
      --machine-type=MACHINE_TYPE
         Machine type determines the specifications of the Compute Engine
@@ -340,7 +354,10 @@ FLAGS
 
         Example:
 
-            $ gcloud workstations configs update --network-tags=tag_1,tag_2
+            $ gcloud workstations configs update CONFIG_ID \
+                --network-tags=tag_1,tag_2 \
+                --cluster=CLUSTER_ID --region=REGION \
+                --project=PROJECT_ID
 
      --pool-size=POOL_SIZE
         Number of instances to pool for faster Workstation startup.
@@ -379,8 +396,10 @@ FLAGS
 
         Example:
 
-            $ gcloud workstations configs update \
-                --startup-script-uri=gs://{bucket-name}/{object-name}
+            $ gcloud workstations configs update CONFIG_ID \
+                --startup-script-uri=gs://{bucket-name}/{object-name} \
+                --cluster=CLUSTER_ID --region=REGION \
+                --project=PROJECT_ID
 
      --vm-tags=[VM_TAGS,...]
         Resource manager tags to be bound to the instance. Tag keys and values
@@ -389,9 +408,10 @@ FLAGS
 
         Example:
 
-            $ gcloud workstations configs update \
-                --vm-tags=tagKeys/key1=tagValues/value1,tagKeys/key2=tagValues/\
-            value2
+            $ gcloud workstations configs update CONFIG_ID \
+                --vm-tags=tagKeys/key1=tagValues/value1,tagKeys/key2=tagValues/value2 \
+                --cluster=CLUSTER_ID --region=REGION \
+                --project=PROJECT_ID
 
      Accelerator settings
 
@@ -912,7 +932,7 @@ SYNOPSIS
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--cluster` / `--region` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--cluster=CLUSTER`, `--region=REGION`.
-- Adapted (not in the official docs): the examples inside the flag descriptions that change resources add the arguments that the SYNOPSIS requires and `--project=PROJECT_ID`, use placeholders for existing resources, and are written without a line break inside an argument; replace the placeholders with your values.
+- Adapted: the example commands inside the flag descriptions are part of the official `gcloud help` text; those that change resources add here (not in the official docs) the arguments that the SYNOPSIS requires and `--project=PROJECT_ID`, use placeholders for existing resources, and are written without a line break inside an argument; replace the placeholders with your values.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
