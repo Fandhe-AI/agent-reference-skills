@@ -136,6 +136,7 @@ On task timeout: `SIGTERM`, then `SIGKILL` after 10 seconds; CPU is allocated an
 - Source inconsistency: this page says "Worker pools don't automatically scale" (scale manually; the overview page points to the separate CREMA autoscaler, https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run); the resource model page lists "built-in autoscaling based on CPU utilization or Pub/Sub message backlog" for worker pools (https://docs.cloud.google.com/run/docs/resource-model), and CPU autoscaling is in Preview since November 18, 2026 (https://docs.cloud.google.com/run/docs/configuring/workerpools/cpu-autoscaling).
 - Source inconsistency: this page sets a file descriptor limit of 25000 per process and says second-generation `/proc/sys/fs/file-max` uses the default of about 10% of memory; the quotas page lists "Files opened" (`/proc/sys/fs/file-max`) as 25000 per container instance (https://docs.cloud.google.com/run/quotas).
 - Source: https://docs.cloud.google.com/run/docs/container-contract (retrieved 2026-11-15, worker pool scaling statement 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/run/docs/configuring/workerpools/cpu-autoscaling (Preview status; retrieved 2026-12-24)
 
 ## Related
 

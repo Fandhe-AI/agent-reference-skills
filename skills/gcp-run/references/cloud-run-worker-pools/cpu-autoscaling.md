@@ -88,7 +88,7 @@ gcloud beta run worker-pools update WORKER_POOL \
 | Mode | `--scaling=auto` | `scalingMode: automatic` | `scalingMode` = `AUTOMATIC` | manual, 1 instance | `auto`, or an instance count for manual scaling |
 | CPU target | `--scaling-cpu-target` | `scaling-cpu-target` | `cpuScaling.cpuUtilization` | 60% | `0.1` to `0.90` |
 | Minimum instances | `--min` | `minScale` | `minInstanceCount` | 1 | 1 or greater |
-| Maximum instances | `--max` | `maxScale` | `maxInstanceCount` | 100 | |
+| Maximum instances | `--max` | `maxScale` | `maxInstanceCount` | 100 | — |
 
 | Role | Scope |
 | --- | --- |
