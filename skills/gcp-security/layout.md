@@ -68,7 +68,7 @@ skills/gcp-security/
     kms-cmek-autokey/             # CMEK・推奨事項・CMEK 対応サービス・Autokey
       README.md
       <page>.md
-    secret-manager/               # Secret Manager: 概要・ベストプラクティス・レプリケーション・ローテーション・regional secrets
+    secret-manager/               # Secret Manager: 概要・ベストプラクティス・レプリケーション・ローテーション・regional secrets・バックアップと復元（Preview）
       README.md
       <page>.md
     parameter-manager/            # Parameter Manager: 概要・環境準備・パラメータの作成・テンプレート
@@ -92,7 +92,7 @@ skills/gcp-security/
     chrome-enterprise-premium/    # Chrome Enterprise Premium・証明書ベースのアクセス（CBA）・Endpoint Verification
       README.md
       <page>.md
-    access-context-manager/       # アクセスレベル・アクセスポリシー・スコープ付きポリシー・アクセスバインディング
+    access-context-manager/       # アクセスレベル・アクセスポリシー・スコープ付きポリシー・アクセスバインディング・Workforce Identity Federation の拡張セッション
       README.md
       <page>.md
     vpc-service-controls-concepts/  # VPC-SC の概要・サービス境界・上り / 下りルール・restricted VIP・割り当て
