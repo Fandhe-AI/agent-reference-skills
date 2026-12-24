@@ -24,7 +24,7 @@ Deploy and configure a performance-optimized high-availability (HA) cluster for 
 - If you use VPC internal DNS, the `vmDnsSetting` project metadata variable must be `GlobalOnly` or `ZonalPreferred` to resolve node names across zones. The default is `ZonalOnly`.
 - An NFS solution, such as managed Filestore, shares the SAP HANA `/hana/shared` and `/hanabackup` volumes among the hosts of the scale-out system. The primary and secondary sites must have their own dedicated NFS paths to avoid overwriting data; to use a single Filestore instance, configure distinct sub-directories as the mount path.
 
-To avoid unintentionally exposing VMs to the internet: use a NAT gateway; create firewall rules that block all external access you don't require; specify a network tag for each VM (Terraform: `network_tags = "TAG"`); create the VMs without an external IP (Terraform: `public_ip = false`).
+To avoid unintentionally exposing VMs to the internet: use a NAT gateway; create firewall rules that block all external access you don't require; specify a network tag for each VM (Terraform: `network_tags = ["TAG"]`); create the VMs without an external IP (Terraform: `public_ip = false`).
 
 ### Network, NAT gateway and firewall rules
 
@@ -52,6 +52,7 @@ To automate repetitive steps with bash scripts, create a file `nodes.txt` with o
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-ha-manual-config-sles (SLES) and https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-config-rhel (RHEL), retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Corrected from the official docs: the source writes `network_tags = "TAG"`, but `variables.tf` of the official module (https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sap_hana/sap_hana_module.zip, checked 2026-12-24) declares `network_tags` as `list(string)`.
 - Merged SLES / RHEL page set. SLES guide: "performance-optimized" SLES HA cluster; RHEL guide: "manually configure" RHEL HA cluster with an internal passthrough Network Load Balancer managing the virtual IP (VIP). The two guides share the text of this page.
 - Source inconsistency: the guide says "Two sites configured for synchronous replication" but later says "The SAP HANA systems use asynchronous system replication" (Terraform deployment step) while `hdbnsutil -sr_register` uses `--replicationMode=syncmem`.
 - For a scale-out system with standby hosts for SAP HANA automatic host failover, the source points to https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-tf-deployment-guide. For SAP HANA without a Linux HA cluster or standby node host: https://docs.cloud.google.com/sap/docs/sap-hana-deployment-guide-tf (scale-up) and https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-deployment-tf (multi-host scale-out).

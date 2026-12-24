@@ -164,6 +164,7 @@ terraform apply
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/sap-ase-deployment-linux-tf (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: the guide lists `network_tags` as a String, but `variables.tf` of the official `sap_ase` module (https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sap_ase/sap_ase_module.zip, checked 2026-12-24) declares it as `list(string)`, so write `network_tags = ["TAG"]`.
 - Corrected from the official docs: the example block shows `source = https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sap_ase/sap_ase_module.zip` without quotes, which is not valid HCL; the `#...` / `# ...` lines are the source's own elisions.
 - Compute Engine instances typically need internet access to download Google Cloud's Agent for SAP; with SAP-certified Linux images they also need it to register the license and reach OS vendor repositories. A NAT gateway with VM network tags supports this without external IPs.
 - An implied firewall rule blocks incoming connections from outside the VPC network; depending on IT policy you may restrict connectivity to the database host with firewall rules. If the `default` VPC is used, additional default rules apply such as `default-allow-internal`.
