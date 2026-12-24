@@ -24,7 +24,7 @@ AWS (Amazon Web Services) の AWS SAM と AWS Serverless Application Repository 
 - 収録済み: 開発ガイドのリファレンス（`references/reference/`、12 ページ）。CLI 設定ファイル、CLI のバージョン管理、認証情報、コネクターリファレンス、イメージリポジトリ、段階的デプロイ、テレメトリ、トラブルシューティング、Docker・Finch、重要な注記
 - 収録済み: `serverlessapplicationrepository` の全 operation（14 件、`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
 - 収録済み: IAM アクション（`references/iam-actions/serverlessrepo.md`）
-- 未収録: AWS SAM CLI のコマンドリファレンス、`AWS::Serverless::Connector`・`LayerVersion`・`MicrovmImage`・`NetworkConnector`・`SimpleTable`・`WebFunction` の本体、開発ガイドのうち概要（What is AWS SAM）・はじめに（SAM CLI のインストール・Hello World チュートリアル・Lambda からの移行）・サンプルアプリケーション・ポリシーテンプレート・Terraform リファレンスと、一部の章の案内ページ
+- 未収録: AWS SAM CLI のコマンドリファレンス、`AWS::Serverless::Connector`・`LayerVersion`・`MicrovmImage`・`NetworkConnector`・`SimpleTable`・`WebFunction` の本体、開発ガイドのうち概要（What is AWS SAM）・はじめに（前提条件・SAM CLI のインストールとインストーラーの検証・Hello World チュートリアル・Lambda からの移行）・AWS SAM CLI の章（設定・主要コマンド・ローカルテストの案内）・サンプルアプリケーション・ポリシーテンプレート・Terraform リファレンスと、一部の章の案内ページ
 
 参照本文は英語。`template-specification/`・`resources-function/`・`resources-api/`・`resources-httpapi/`・`resources-websocketapi/`・`resources-statemachine/`・`resources-graphqlapi/`・`resources-other/`・`develop/`・`test-and-debug/`・`debug/`・`deploy/`・`monitoring/`・`publishing/`・`terraform/`・`reference/` は AWS SAM Developer Guide の転記、`api/` と `iam-actions/` は Smithy モデル・Service Authorization Reference からの生成物。
 
