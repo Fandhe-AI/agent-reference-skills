@@ -111,6 +111,16 @@ Fandhe-AI/actions の reusable workflow を `@latest` で呼び出す wrapper）
   from the SYNOPSIS (the help has no EXAMPLES); ...` の行を置き（既存ページの書式に揃える。公式 help に無い例である旨を行が明示する）、SYNOPSIS が必須とする引数・フラグだけをプレースホルダーで渡す。
   いずれも値・資格情報・秘密・本文は入れない。範囲外の生成は、メンテナーのローカルツール `_/tools/gcp/check_gcp_skills.py`（`.gitignore` 対象で CI には無い）で検出する。
   範囲を超える生成（値・本文の作り込み等）は P0、無関係なページからの借用は P1 のまま
+- **gcloud の help 本文は CI が公式の help と照合する**（2026-12-24 のユーザー判断）: `gcp-*` の `references/gcloud/**` を変える PR では、
+  必須チェック「Skill tests (node:test)」の中の `.github/scripts/gcloud-help-check/check.py` が、ページに書いた版の公式 gcloud から生成した
+  help と、help の囲み（`text` の fence で 1 行目が `NAME`）を照合し、原文に無い差があれば失敗する。このチェックが成功した head では、
+  次の範囲の文について、原文との不一致を具体的に示せない「公式に無い」「捏造」という指摘を P0 / P1 にしない。
+  - 範囲: その PR で変わった囲みと、出典の版が変わったページの全部の囲みの、本文だけ
+  - 範囲外（従来どおり指摘する）: 変わっていない囲み（件数を出すだけで落とさない）、囲みの外（導入文・`Adapted` などの注記・表・bash の例・
+    Notes）、検査が認めた差とその理由、`exceptions.tsv` の行、gcloud 以外のページ、手書きのページ
+  - 公式の help との食い違いを具体的に示した指摘は、範囲内でも有効とする
+  - この検査（`check.py`・`versions.json`・`exceptions.tsv`・`ci.yml` のこの検査の部分）を変える PR では、その PR 自身の結果を
+    指摘しない根拠にしない
 - **言語規約（P1）**: description・エージェント定義は日本語、リファレンス本文は
   出典公式ドキュメントの言語（通常は英語。fandhe-frontend / fandhe-backend は日本語）
 - **キーワード衝突の棲み分け（P1）**: 同名 API を持つスキル間（ark-ui / chakra-ui /
