@@ -19,7 +19,7 @@ Google Cloud (GCP) のストレージ・データ移行・バックアップス�
 skills/gcp-storage/
   SKILL.md
   references/
-    gcloud/                          # 機械生成: gcloud 593.0.0（取得 2026-11-14 / 2026-12-01）/ 596.0.1（取得 2026-12-23）
+    gcloud/                          # 機械生成: gcloud 593.0.0 / 596.0.1、取得 2026-11-14 / 2026-12-01 / 2026-12-23
       README.md
       <group>/
         README.md
