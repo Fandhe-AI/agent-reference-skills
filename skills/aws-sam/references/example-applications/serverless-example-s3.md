@@ -63,57 +63,6 @@ Before you can test this application locally, you must use the AWS SAM CLI to cr
        --s3-bucket bucketname
    ```
 
-   You specify the new template file, `packaged.yaml`, when you deploy the application in the next step.
-
-### Step 3: Deploy the application
-
-(Added, not in the official docs: see "Deprecated" under Notes about the runtime of the sample application before you run these steps.)
-
-Now that you've created the deployment package, you use it to deploy the application to the AWS Cloud. You then test the application by invoking it in the AWS Cloud.
-
-**To deploy the serverless application to the AWS Cloud**
-- In the AWS SAM CLI, use the `deploy` command to deploy all of the resources that you defined in the template.
-
-  Adapted (not in the official docs): the source Markdown twin wraps 1 placeholder value in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
-
-  ```
-  sam deploy \
-      --template-file packaged.yaml \
-      --stack-name aws-sam-ocr \
-      --capabilities CAPABILITY_IAM \
-      --region us-east-1
-  ```
-
-  In the command, the `--capabilities` parameter allows CloudFormation to create an IAM role.
-
-  CloudFormation creates the AWS resources that are defined in the template. You can access the names of these resources in the CloudFormation console.
-
-**To test the serverless application in the AWS Cloud**
-
-1. Upload an image to the Amazon S3 bucket that you created for this sample application.
-
-1. Open the DynamoDB console and find the table that was created. See the table for results returned by Amazon Rekognition.
-
-1. Verify that the DynamoDB table contains new records that contain text that Amazon Rekognition found in the uploaded image.
-
-### Step 4: Test the application locally
-
-Before you can test the application locally, you must first retrieve the names of the AWS resources that were created by CloudFormation.
-- Retrieve the Amazon S3 key name and bucket name from CloudFormation. Modify the `SampleEvent.json` file by replacing the values for the object key, bucket name, and bucket ARN.
-- Retrieve the DynamoDB table name. This name is used for the following `sam local invoke` command.
-
-Use the AWS SAM CLI to generate a sample Amazon S3 event and invoke the Lambda function:
-
-Adapted (not in the official docs): the source Markdown twin wraps 1 placeholder value in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
-
-```
-TABLE_NAME=Table name obtained from CloudFormation console sam local invoke --event SampleEvent.json
-```
-
-The `TABLE_NAME=` portion sets the DynamoDB table name. The `--event` parameter specifies the file that contains the test event message to pass to the Lambda function.
-
-You can now verify that the expected DynamoDB records were created, based on the results returned by Amazon Rekognition.
-
 ### Next steps
 
 To continue learning about AWS SAM, see the following resources:
@@ -123,9 +72,10 @@ To continue learning about AWS SAM, see the following resources:
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-example-s3.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-example-s3.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Mechanical change: heading levels are shifted under the template sections; the source anchor tags are removed; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; line breaks inside callouts are written as separate paragraphs; links are written as absolute URLs of the official pages; non-breaking spaces are written as spaces; apart from the changes noted below, the wording is unchanged.
-- Adapted from the official docs: the source Markdown twin wraps 4 placeholder values in the code on this page in double curly braces; only the braces were removed, leaving the values unchanged.
+- Adapted from the official docs: the source Markdown twin wraps 2 placeholder values in the code on this page in double curly braces; only the braces were removed, leaving the values unchanged.
+- Omitted: the sentence in Step 2 that refers to deploying the application in the next step, "Step 3: Deploy the application" (including the test of the application in the AWS Cloud), and "Step 4: Test the application locally", which needs the names of the resources that the deployment creates. The sample application that `sam init` downloads declares a runtime for which Lambda blocks function creation (see "Deprecated").
 - Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Python 3.6 |  python3.6  | Amazon Linux |  Jul 18, 2022  |  Jul 18, 2022  |  Aug 29, 2022  |" in its "Deprecated runtimes" table; the `template.yaml` of the sample application that `sam init` downloads declares `Runtime: python3.6` (https://github.com/aws-samples/cookiecutter-aws-sam-s3-rekognition-dynamodb-python, retrieved 2026-12-24).
-- The sample repository https://github.com/aws-samples/cookiecutter-aws-sam-s3-rekognition-dynamodb-python is archived; its last push was on 2023-03-24 (retrieved 2026-12-24). Deploying the sample was not tried for this page.
+- The sample repository https://github.com/aws-samples/cookiecutter-aws-sam-s3-rekognition-dynamodb-python is archived; its last push was on 2023-03-24 (retrieved 2026-12-24).
 
 ## Related
 

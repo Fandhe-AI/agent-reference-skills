@@ -69,7 +69,6 @@ Configuring SAM deploy
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Mechanical change: heading levels are shifted under the template sections; the source anchor tags are removed; the **Topics** link lists are omitted; list markers `+` are written as `-` followed by one space; links are written as absolute URLs of the official pages; the replaceable text outside the code blocks, which the source Markdown twin marks with double curly braces, is written in italics; non-breaking spaces are written as spaces; apart from the changes noted below, the wording is unchanged.
 - Adapted from the official docs: the source Markdown twin wraps 10 placeholder values in the code on this page in double curly braces; only the braces were removed, leaving the values unchanged.
-- `ENTER` and `y` in the example interaction and the text below it are values that you provide, and `template.yaml` is a file name that you replace.
 
 ## Related
 

@@ -538,7 +538,7 @@ $ shasum -a 256 ~/Downloads/aws-sam-cli-macos-x86_64.pkg
 - Mechanical change: heading levels are shifted under the template sections; the source anchor tags are removed; the **Topics** link lists are omitted; list markers `+` are written as `-` followed by one space; the double curly braces around placeholders outside the code blocks are removed; spaces just inside link texts are removed; non-breaking spaces are written as spaces; trailing spaces in the code are removed; the wording is unchanged.
 - Adapted from the official docs: the source Markdown twin wraps 17 placeholder values in the code on this page in double curly braces; only the braces were removed, leaving the values unchanged.
 - The key blocks are OpenPGP public keys, published for verifying AWS SAM CLI releases; they are not secrets.
-- The source shows the signer public key as expiring on 2027-05-19 (`[expires: 2027-05-19]`). Check the current key and fingerprint on the official page before verifying a release.
+- The source shows the signer public key as expiring on 2027-05-19 (`[expires: 2027-05-19]`).
 
 ## Related
 
