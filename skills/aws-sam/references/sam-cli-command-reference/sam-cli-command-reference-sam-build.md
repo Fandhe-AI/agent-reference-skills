@@ -75,6 +75,7 @@ For a detailed example and in-depth walkthrough on using the `sam build` subcomm
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-build.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-build.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Mechanical change: heading levels are shifted under the template sections; the source anchor tags are removed; links are written as absolute URLs of the official pages; the option definition list is written as a table, with paragraphs and list items separated by `<br>` and `|` escaped; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; term labels are written as their own paragraphs; spaces at the start or end of code spans are removed; non-breaking spaces are written as spaces; the wording is unchanged.
 - Adapted from the official docs: the source Markdown twin wraps 16 placeholder values in the code on this page in double curly braces; only the braces were removed, leaving the values unchanged.
+- Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Python 3.8 |  python3.8  | Amazon Linux 2 |  Oct 14, 2024  |  Jul 29, 2027  |  Aug 31, 2027  |" in its "Deprecated runtimes" table; `python3.8` is used in the `--build-image` examples on this page.
 
 ## Related
 
