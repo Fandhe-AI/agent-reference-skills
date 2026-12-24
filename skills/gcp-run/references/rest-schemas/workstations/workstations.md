@@ -129,12 +129,7 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `GceHyperdiskBalancedHighAvailability`
 
 - A Persistent Directory backed by a Compute Engine Hyperdisk Balanced High Availability Disk (https://cloud.google.com/compute/docs/disks/hd-types/hyperdisk-balanced-ha). This is a high-availability block storage solution that offers a balance between performance and cost for most general-purpose workloads.
-- Version: v1
-
-### `GceHyperdiskBalancedHighAvailability` (v1beta)
-
-- A Persistent Directory backed by a Compute Engine Hyperdisk Balanced High Availability Disk (https://cloud.google.com/compute/docs/disks/hd-types/hyperdisk-balanced-ha). This is a high-availability block storage solution that offers a balance between performance and cost for most general-purpose workloads.
-- Version: v1beta
+- Version: v1 (same fields in v1beta)
 
 ### `GceInstance`
 
@@ -473,6 +468,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `accelerators` | `array<Accelerator>` | Optional. A list of the type and count of accelerator cards attached to the boost instance. Defaults to `none`. |
 | `bootDiskSizeGb` | integer (int32) | Optional. The size of the boot disk for the VM in gigabytes (GB). The minimum boot disk size is `30` GB. Defaults to `50` GB. |
+| `enableAutomaticFailover` | boolean | Optional. Indicates if this boost config is eligible for automatic failover when the service cannot provision the default VM type. Defaults to `false`. |
 | `enableNestedVirtualization` | boolean | Optional. Whether to enable nested virtualization on boosted Cloud Workstations VMs running using this boost configuration. Defaults to false. Nested virtualization lets you run virtual machine (VM) instances inside your workstation. Before enabling nested virtualization, consider the following important considerations. Cloud Workstations instances are subject to the same restrictions as Compute Engine instances (https://cloud.google.com/compute/docs/instances/nested-virtualization/overview#restrictions): \* \*\*Organization policy\*\*: projects, folders, or organizations may be restricted from creating nested VMs if the \*\*Disable VM nested virtualization\*\* constraint is enforced in the organization policy. For more information, see the Compute Engine section, Checking whether nested virtualization is allowed (https://cloud.google.com/compute/docs/instances/nested-virtualization/managing-constraint#checking_whether_nested_virtualization_is_allowed). \* \*\*Performance\*\*: nested VMs might experience a 10% or greater decrease in performance for workloads that are CPU-bound and possibly greater than a 10% decrease for workloads that are input/output bound. \* \*\*Machine Type\*\*: nested virtualization can only be enabled on boost configurations that specify a machine_type in the N1 or N2 machine series. |
 | `id` | string | Required. The ID to be used for the boost configuration. |
 | `machineType` | string | Optional. The type of machine that boosted VM instances will use—for example, `e2-standard-4`. For more information about machine types that Cloud Workstations supports, see the list of available machine types (https://cloud.google.com/workstations/docs/available-machine-types). Defaults to `e2-standard-4`. |
@@ -551,16 +547,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `enableConfidentialCompute` | boolean | Optional. Whether the instance has confidential compute enabled. |
 
 ### `GceHyperdiskBalancedHighAvailability` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `archiveTimeout` | string (google-duration) | Optional. Number of seconds to wait after initially creating or subsequently shutting down the workstation before converting its disk into a snapshot. This generally saves costs at the expense of greater startup time on next workstation start, as the service will need to create a disk from the archival snapshot. A value of `"0s"` indicates that the disk will never be archived. |
-| `maxSizeGb` | integer (int32) | Optional. Maximum size in GB to which this persistent directory can be resized. Defaults to `0`, which indicates no maximum limit is enforced by this configuration. Resizing is still subject to the quotas and limits of the underlying disk type. |
-| `reclaimPolicy` | string enum | Optional. Whether the persistent disk should be deleted when the workstation is deleted. Valid values are `DELETE` and `RETAIN`. Defaults to `DELETE`. Values: `RECLAIM_POLICY_UNSPECIFIED`, `DELETE`, `RETAIN`. |
-| `sizeGb` | integer (int32) | Optional. The GB capacity of a persistent home directory for each workstation created with this configuration. Must be empty if source_snapshot is set. Valid values are `10`, `50`, `100`, `200`, `500`, or `1000`. Defaults to `200`. |
-| `sourceSnapshot` | string | Optional. Name of the snapshot to use as the source for the disk. If set, size_gb must be empty. Must be formatted as ext4 file system with no partitions. |
-
-### `GceHyperdiskBalancedHighAvailability` (v1beta) fields
 
 | Field | Type | Description |
 |---|---|---|
@@ -783,7 +769,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `gceHd` | GceHyperdiskBalancedHighAvailability (definitions by version: [`GceHyperdiskBalancedHighAvailability` (v1)](#gcehyperdiskbalancedhighavailability), [`GceHyperdiskBalancedHighAvailability` (v1beta)](#gcehyperdiskbalancedhighavailability-v1beta)) | A PersistentDirectory backed by a Compute Engine hyperdisk high availability disk. |
+| `gceHd` | GceHyperdiskBalancedHighAvailability | A PersistentDirectory backed by a Compute Engine hyperdisk high availability disk. |
 | `gcePd` | GceRegionalPersistentDisk | A PersistentDirectory backed by a Compute Engine persistent disk. |
 | `mountPath` | string | Optional. Location of this directory in the running workstation. |
 
@@ -952,6 +938,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `annotations` | `map<string, string>` | Optional. Client-specified annotations. |
 | `conditions` | `array<Status>` | Output only. Status conditions describing the workstation cluster's current state. |
+| `consoleBaseUrl` | string | Optional. Specifies a custom base URL for the Google Cloud Console. This field is intended to be user-configurable to support data residency for Cloud Workstations users. This will be used generally for user journeys where users need to go to the Cloud Console from Code OSS. When the Auth and Launch URLs are unset, this will be used as the base URL for those endpoints if set. |
 | `controlPlaneIp` | string | Output only. The private IP address of the control plane for this workstation cluster. Workstation VMs need access to this IP address to work with the service, so make sure that your firewall rules allow egress from the workstation VMs to this address. |
 | `createTime` | string (google-datetime) | Output only. Time when this workstation cluster was created. |
 | `degraded` | boolean | Output only. Whether this workstation cluster is in degraded mode, in which case it may require user action to restore full functionality. The conditions field contains detailed information about the status of the cluster. |
@@ -1078,7 +1065,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta of `workstations` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/workstations.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260923) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/workstations.v1.json, v1beta (revision 20261014) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/workstations.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta of `workstations` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/workstations.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261116) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/workstations.v1.json, v1beta (revision 20261014) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/workstations.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Adapted from the Discovery document: the `AuditConfig` description embeds an "Example Policy with multiple AuditConfigs" in one line with the proto field names (`audit_configs`, `audit_log_configs`, `log_type`, `exempted_members`); this page shows it as a JSON block of a `Policy` with the REST JSON (camelCase) field names; the values are unchanged.
 - Corrected from the Discovery document: the JSON example in the `Policy` description (the `google.iam.v1` text shared by the IAM methods) has a trailing comma after the `condition.expression` value (`"expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } }`), which is not valid JSON; the same comma is in the proto comment. This page shows the example as a JSON block without that comma. The Discovery text of the YAML example has lost its line breaks and indentation, so the YAML block is taken from the proto comment (`google/iam/v1/policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/policy.proto, commit `5ce0245`, retrieved 2026-11-21).
