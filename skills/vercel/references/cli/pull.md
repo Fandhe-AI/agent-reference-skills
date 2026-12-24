@@ -5,6 +5,7 @@ Sync environment variables and project settings to a local cache under `.vercel/
 ## Signature / Usage
 
 ```bash
+vercel pull [project-path]
 vercel pull
 vercel pull --environment=preview
 vercel pull --environment=preview --git-branch=feature-branch
@@ -26,6 +27,7 @@ vercel pull --json
 
 ## Notes
 
+- `[project-path]` is the directory to save the settings in; the default is the current directory
 - Only needed if using `vercel build` or `vercel dev`; not needed otherwise
 - To export env vars to a file (e.g. `.env`), use `vercel env pull` instead
 - Cache location: `.vercel/.env.$target.local`

@@ -193,7 +193,7 @@ At least one setting option is required; omitted settings are unchanged. Default
 - Project arguments accept project name or ID (e.g. `my-app` or `prj_abc123`); defaults to linked project when omitted
 - `inspect` shows details for a project by name and defaults to the linked project. `rename <name> <new-name>` renames an existing project
 - `protection`: for project-priced Pro teams, disabling Password Protection stops future charges for that project: `vercel project protection disable [name] --password --scope my-team`
-- `priority` (docs page): enabling Priority requires a Pro or Enterprise team outside a Pro trial. On Hobby, the CLI directs you to `vercel buy pro --scope my-team` first; after upgrading, rerun your original Priority command with the same project and team scope
+- `priority` (docs page): buying Priority requires a Pro or Enterprise team outside a Pro trial. On Hobby, upgrade with `vercel buy pro --scope my-team` first, then rerun `vercel project buy priority` with the same project and team scope
 - `members add|remove`: invite a person first with `vercel teams invite` if they are not yet a confirmed team member
 - `access-groups [name]`: `[name]` is the project (name or ID), not an access group
 - `speed-insights`: the JSON `enabled` field reports the project's Plus status; data collection can continue when it is `false`. To stop automatic collection from new visits, remove Speed Insights instrumentation and redeploy. `--json` only changes the output format; the confirmation comes first
