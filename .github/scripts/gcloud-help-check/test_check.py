@@ -6,7 +6,7 @@ import os, subprocess, sys, tempfile, unittest
 CHECK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'check.py')
 PATH = 'skills/gcp-demo/references/gcloud/demo/demo-things.md'
 ADAPTED = ('Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` '
-           'placeholder and the existing resources with placeholders (`THING_ID`); the rest of the help text is verbatim (see Notes).')
+            'placeholder and the existing resources with placeholders (`THING_ID`); the rest of the help text is verbatim (see Notes).')
 HELP = '''NAME
     gcloud demo things delete - delete a thing
 
@@ -24,7 +24,7 @@ EXAMPLES
             --zone=us-central1-a
 
 FLAGS
-     --force
+    --force
         Delete without checks. Contact test-user@gmail.com for details.
 '''
 BETA = '''NAME
@@ -104,7 +104,7 @@ class Check(unittest.TestCase):
         b = POLICY.replace('    To set the policy, run:\n\n        $ gcloud demo things set-iam-policy my-thing policy.json\n\n', '')
         self.expect(0, page(extra=section('demo things set-iam-policy', b, 'Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole policy.')))
     def test_old_block_is_reported_only(self):
-        self.commit(PATH, page(HELP + '     An old difference.\n')); self.commit(PATH, page(HELP + '     An old difference.\n') + '\nnew note\n')
+        self.commit(PATH, page(HELP + '    An old difference.\n')); self.commit(PATH, page(HELP + '    An old difference.\n') + '\nnew note\n')
         self.assertEqual(self.check(), 0, self.out); self.assertIn('そのうち既存の差 1', self.out)
 
     # 落ちるもの: 原文との差
@@ -124,7 +124,7 @@ class Check(unittest.TestCase):
     def test_note_claims_anything(self): self.expect(1, page(HELP.replace('must own', 'may own'), 'Adapted (not in the official docs): in this help text, `must` is written as `may` and other sentences are changed.'))
     def test_word_to_upper_case(self): self.expect(1, page(OK.replace('must own', 'PROJECT_ID own'), ADAPTED))
     def test_undeclared_placeholder(self): self.expect(1, page(OK.replace('THING_ID', 'OTHER_ID'), ADAPTED))
-    def test_flag_replaced_by_placeholder(self): self.expect(1, page(OK.replace('     --force\n', '     PROJECT_ID\n'), ADAPTED))
+    def test_flag_replaced_by_placeholder(self): self.expect(1, page(OK.replace('    --force\n', '    PROJECT_ID\n'), ADAPTED))
     def test_real_value_changed(self): self.expect(1, page(OK.replace('us-central1-a', 'us-east1-b'), ADAPTED))
     def test_bare_flag_added(self): self.expect(1, page(OK.replace('--project=PROJECT_ID', '--project=PROJECT_ID --force'), ADAPTED))
     def test_example_removed_elsewhere(self):
@@ -148,7 +148,7 @@ class Check(unittest.TestCase):
     def test_bad_base(self): self.commit(PATH, page()); self.assertEqual(self.check('no-such-ref'), 2, self.out)
     def test_no_help(self): self.commit(PATH, page()); self.assertEqual(self.check(versions=('593.0.0',)), 2, self.out)
     def test_version_change_rechecks_old_block(self):
-        self.commit(PATH, page(HELP + '     An old difference.\n', version='593.0.0')); self.expect(1, page(HELP + '     An old difference.\n'))
+        self.commit(PATH, page(HELP + '    An old difference.\n', version='593.0.0')); self.expect(1, page(HELP + '    An old difference.\n'))
     def test_help_like_fence(self): self.expect(2, page(extra='```text\nThis command is safe.\n```\n\n'))
     def test_odd_name(self): self.expect(2, page(), PATH.replace('demo-things', 'demo things'))
     def test_odd_file(self): self.expect(2, 'x', 'skills/gcp-demo/references/gcloud/demo/demo.markdown')

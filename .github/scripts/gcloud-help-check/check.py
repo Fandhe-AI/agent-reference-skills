@@ -232,11 +232,11 @@ def generate(ver, spec, cmds, tmp):
     out = os.path.join(tmp, 'help-' + ver); home = os.path.join(tmp, 'home-' + ver); cfg = os.path.join(tmp, 'cfg-' + ver)
     for d in (out, home, cfg): os.mkdir(d)
     env = {'PATH': '/usr/bin:/bin', 'HOME': home, 'CLOUDSDK_CONFIG': cfg, 'CLOUDSDK_CORE_DISABLE_PROMPTS': '1', 'CLOUDSDK_CORE_DISABLE_USAGE_REPORTING': 'true',
-           'CLOUDSDK_COMPONENT_MANAGER_DISABLE_UPDATE_CHECK': '1', 'CLOUDSDK_SURVEY_DISABLE_PROMPTS': '1', 'CLOUDSDK_CORE_CHECK_GCE_METADATA': 'false'}
+            'CLOUDSDK_COMPONENT_MANAGER_DISABLE_UPDATE_CHECK': '1', 'CLOUDSDK_SURVEY_DISABLE_PROMPTS': '1', 'CLOUDSDK_CORE_CHECK_GCE_METADATA': 'false'}
     env['CLOUDSDK_PYTHON'] = os.path.join(sdk, 'platform/bundledpythonunix/bin/python3') if sys.platform == 'linux' else sys.executable
     # コマンド名は blocks() の正規表現で英小文字・数字・ハイフンだけに絞ってある。シェルは使わない
     q = subprocess.run([os.path.join(sdk, 'bin/gcloud'), 'meta', 'generate-help-docs', '--help-text-dir=' + out, *sorted('gcloud.' + c.replace(' ', '.') for c in cmds)],
-                       env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=480)
+                        env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=480)
     if q.returncode: raise Broken(f'gcloud {ver} の help の生成に失敗: {q.stderr[-800:]}')
     return out
 
