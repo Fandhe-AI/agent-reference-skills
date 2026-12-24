@@ -124,6 +124,7 @@ For how to install the AWS SAM CLI, see [Install the AWS SAM CLI](https://docs.a
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-docker.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-docker.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists are omitted; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; non-breaking spaces are written as spaces; a space just inside a link text is removed; the wording is unchanged.
+- The command in the note about `arm64` functions is reproduced as in the source: it runs the third-party image `multiarch/qemu-user-static` with `--privileged`, without a tag or digest.
 
 ## Related
 

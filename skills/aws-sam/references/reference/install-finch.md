@@ -232,6 +232,8 @@ For more information about using AWS SAM CLI with containers, see [Default build
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-finch.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-finch.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists are omitted; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; non-breaking spaces are written as spaces; the wording is unchanged.
+- The `Remove` command of `PlistBuddy` is reproduced as in the source. The help text of `PlistBuddy` lists `Delete` but not `Remove`; run against a test property list on macOS 27.2.1, `Remove` deleted the entry with exit code 0.
+- The command for cross-platform emulation is reproduced as in the source: it runs the third-party image `tonistiigi/binfmt` with `--privileged` and `sudo`, using the tag `master` instead of a digest.
 
 ## Related
 
