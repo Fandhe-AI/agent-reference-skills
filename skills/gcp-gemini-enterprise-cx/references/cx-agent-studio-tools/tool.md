@@ -68,7 +68,8 @@ Supported connector types: AlloyDB, Asana, Azure AD (Entra ID), BigQuery, Box, C
 | Service Now tools | Connect your agent to a Service Now instance. |
 | SharePoint tools | Connect your agent to a SharePoint instance. |
 | System tools | Built-in tools that can be used by the agent to perform common tasks. |
-| Widget tools | Flexible widget tools to create rich user interactions. |
+
+To create interactive UI components for agent responses, configure Widgets under **Build** in the CX Agent Studio console.
 
 ## Notes
 
@@ -77,8 +78,8 @@ Supported connector types: AlloyDB, Asana, Azure AD (Entra ID), BigQuery, Box, C
 - After directly testing a tool you can also test it with Preview agent.
 - Execution type is set in the **Advanced** tab of tool configuration. Synchronous (blocking): the agent does not generate any response until the tool response is available; these tools should ideally have low latency (less than 5 seconds). Asynchronous (non-blocking): the agent proceeds with a "pending" response and keeps talking to the user; ideally used for tools with 5-60 second response latencies.
 - Best practices: write semantically meaningful tool names and high quality descriptions. For asynchronous tools, instruct the agent that the tool is asynchronous and initially returns a pending response, how to respond when it returns "pending", when the actual response is available, and when the tool returns an error.
-- The source shows Console click-paths only; the Confluence, File search, Google Maps, Google Search, Jira, Salesforce, Service Now, SharePoint and Widget tool pages are outside this scope.
-- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- The source shows Console click-paths only; the Confluence, File search, Google Maps, Google Search, Jira, Salesforce, Service Now, SharePoint tool pages and the Widgets page are outside this scope.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Integration Connector tools: connections must be in the same location as your agent in order to use them to create a connector tool.
 - Integration Connector actions, entity CRUD operations: each Connection has entities that correspond to objects of the data source (BigQuery: tables; Salesforce: objects such as Order or Case), with Create (creates an entity with specified field values), List (filter-based search of entity instances), Update (filter-based method for altering entity field values), Delete (deletes an entity) and Get (retrieves a single entity using the entityId). The Get operation can only fetch a single record from an entity that has a primary key; it is often more practical to use List with a `filterClause`.
 - Integration Connector actions, connector-specific actions: many connectors support an `ExecuteCustomQuery` action that runs a SQL query against the data source, where entities can be referenced as tables; additional actions differ per connector type (for example the BigQuery and Salesforce connector actions).
