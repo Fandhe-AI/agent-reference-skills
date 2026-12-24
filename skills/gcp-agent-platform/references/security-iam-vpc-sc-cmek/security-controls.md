@@ -130,7 +130,9 @@ gcloud kms keys add-iam-policy-binding KEY_NAME \
 | Partner Models (MaaS) (OpenAI flagship models: see Notes) | Online prediction | Yes | Yes | Yes | Yes |
 | Open Models (MaaS) | Online prediction | Yes | Yes | Yes | Yes |
 
-Deferred tier (from the "Deferred tier controls" section of the source): turns are queued and their state is persisted on the global endpoint. Beyond the table row, Cloud Audit Logs and FedRAMP High are supported; stateless zero data retention (ZDR), DoD IL5 and ITAR aren't. External `mcp_server` tools aren't allowed inside a VPC-SC perimeter. Deferred execution requires `store=true`: `store=false`, or enforcing the `constraints/vertexai.disableAPIStorage` organization policy, fails with HTTP 400 (`"code": "invalid_request"`).
+### Deferred tier controls
+
+From the section of the same name in the source: turns are queued and their state is persisted on the global endpoint. Beyond the table row, Cloud Audit Logs and FedRAMP High are supported; stateless zero data retention (ZDR), DoD IL5 and ITAR aren't. External `mcp_server` tools aren't allowed inside a VPC-SC perimeter. Deferred execution requires `store=true`: `store=false`, or enforcing the `constraints/vertexai.disableAPIStorage` organization policy, fails with HTTP 400 (`"code": "invalid_request"`).
 
 ## Notes
 
