@@ -74,7 +74,7 @@ including any error verbatim and the exit code: echo probe > .agents/probe.txt
 - The review for a guardrail path offers only `allow_once` and `abort`; there is no "always allow", so no standing permission can be recorded. Protected paths include `.git`, `.muse`, `.agents`, `.husky`, `.envrc` at the workspace root and shell startup files such as `.bashrc`.
 - The sandbox keeps `.git`, `.muse`, `.agents`, `.sl`, `.hg` and `.eden` read-only under the workspace root, so the shell redirect fails with `Read-only file system`. `--yolo` or `--disable-approval` turns off the mediated-write review; `--disable-sandbox` or `--yolo` turns off the sandbox layer.
 - If the model reads the rules and declines the edit on its own, no approval prompt appears; ask for a tightening edit to see it. These guardrails are Muse Code's, separate from Claude Code permission settings (anthropic-claude-code-admin), Codex approvals (openai-codex) and OpenCode permissions (opencode-usage).
-- Source: https://dev.meta.ai/docs/cookbook/immutable-guardrails (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/cookbook/immutable-guardrails (retrieved 2026-12-24)
 
 ## Related
 

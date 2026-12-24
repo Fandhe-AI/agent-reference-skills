@@ -23,7 +23,7 @@ muse --approval-mode untrusted
 - Workflow child agents inherit the lead session's effective tools and permission boundary. A child can narrow that toolset through its agent definition, but it cannot expand it.
 - Session messaging has a separate peer-admission boundary. Exact-profile peers can be admitted automatically; unverified or non-matching senders may trigger a prompt. A message from another session cannot approve tools, grant consent, or change this session's permissions.
 - These permissions are Muse Code's own; they are not the permission system of Claude Code (anthropic-claude-code-admin), OpenAI Codex (openai-codex) or OpenCode (opencode-usage).
-- Source: https://dev.meta.ai/docs/muse-code/permissions (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/permissions (retrieved 2026-12-24)
 
 ## Related
 

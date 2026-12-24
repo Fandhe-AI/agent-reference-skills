@@ -28,7 +28,7 @@ muse --approval-judge off
 
 Modes: `proxy-only` (default), `restricted`, `unrestricted`.
 
-### Trust the workspace for a run
+### Trust the workspace at launch (loads its skills and rules)
 
 `--trust-workspace`
 
@@ -60,7 +60,7 @@ wc -l report.log && echo cleaning && rm -rf report.log
 
 `permissions.default_profile`
 
-Set it in `~/.config/muse/settings.json`. Profiles: Ask me, Auto-review (default), Unrestricted, Read-only.
+Set it in your settings file (`~/.config/muse/settings.json` by default). Profiles: Ask me, Auto-review (default), Unrestricted, Read-only.
 
 `MUSE_PERMISSION_PROFILE_FAIL_OPEN=1`
 
@@ -72,7 +72,8 @@ Runs a profile with unenforceable filesystem rules read-only instead of refusing
 - On Linux the sandbox needs a working bubblewrap; on macOS it uses Seatbelt; on Windows it may show a UAC prompt on first initialization.
 - The earlier network mode name `enabled` still works but is deprecated; use `unrestricted`.
 - These permissions and sandbox belong to Muse Code and differ from Claude Code permissions, OpenAI Codex approvals and sandbox, and OpenCode permissions.
-- Source: https://dev.meta.ai/docs/muse-code/permissions (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/permissions (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

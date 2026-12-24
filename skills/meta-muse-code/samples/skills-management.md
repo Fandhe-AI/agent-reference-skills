@@ -22,7 +22,7 @@ muse skills import --from claude    # or: --from codex
 - Sources: built-in, user (`$XDG_CONFIG_HOME/muse/skills`, `~/.agents/skills`), project (`<repo>/.agents/skills/<skill-id>/SKILL.md`) and plugin. Foreign roots such as `~/.claude/skills` are also discovered by default.
 - Built-in slash skills include `/plan`, `/grill`, `/taste` and `/threejs`; `/migrate` imports Claude Code or Codex memory notes and MCP servers, while `muse skills import` imports skills.
 - These are Muse Code's skills, discovered alongside but managed separately from Claude Code skills (anthropic-claude-code-extend), Codex skills (openai-codex) and OpenCode skills (opencode-usage).
-- Source: https://dev.meta.ai/docs/muse-code/extending (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/extending (retrieved 2026-12-24)
 
 ## Related
 

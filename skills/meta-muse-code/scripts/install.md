@@ -54,7 +54,7 @@ npm install @muse-code/sdk
 - The official one-liners are `curl -fsSL https://dev.meta.ai/install.sh | bash` (macOS and Linux) and `irm https://dev.meta.ai/install.ps1 | iex` (Windows). They are replaced above by download, inspect, run.
 - On Windows the sandbox may show a UAC prompt the first time it initializes. Normal use does not require administrator.
 - Muse Code is Meta's coding agent; it is a different product from Claude Code (anthropic-claude-code-* skills), OpenAI Codex (openai-codex) and OpenCode (opencode-usage).
-- Source: https://dev.meta.ai/docs/muse-code (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code (retrieved 2026-12-24)
 
 ## Related
 

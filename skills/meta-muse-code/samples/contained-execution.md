@@ -56,7 +56,7 @@ error verbatim: curl -sS --max-time 8 https://example.com
 - The managed profile makes the workspace and temp roots writable and the rest read-only (`Read-only file system`), protects `.git/` even inside the workspace, and restricts egress (the `curl` call ends in a proxy `502`).
 - Every denial is recorded in the session event log. Expected output for each boundary is shown in the recipe screenshots and captured text only; results depend on the sandbox policy, not the model.
 - This is Muse Code's sandbox, separate from Claude Code sandboxing (anthropic-claude-code-admin), the Codex sandbox (openai-codex) and OpenCode permissions (opencode-usage).
-- Source: https://dev.meta.ai/docs/cookbook/contained-execution (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/cookbook/contained-execution (retrieved 2026-12-24)
 
 ## Related
 

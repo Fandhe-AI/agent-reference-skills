@@ -84,7 +84,7 @@ done
 - `muse --approval-mode untrusted` holds every stage with no matching allow rule; this recipe uses the default on-request mode. Launching with `--yolo` disables approval and the sandbox, so no `shell_command` review records appear.
 - The mode and trust-scope basics are in the existing approval sample; this page adds the walkthrough and the event-log read-back. Muse Code approvals are separate from Claude Code permissions (anthropic-claude-code-admin), Codex approvals (openai-codex) and OpenCode permissions (opencode-usage).
 - Adapted from the official docs: the recipe assigns `F=~/.local/share/muse/sessions/$(date +%Y/%m/%d)/*/session.jsonl` and passes `$F` unquoted, which breaks on a home path with spaces and does not glob in zsh; the examples loop over the glob and quote each path.
-- Source: https://dev.meta.ai/docs/cookbook/staged-approvals (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/cookbook/staged-approvals (retrieved 2026-12-24)
 
 ## Related
 

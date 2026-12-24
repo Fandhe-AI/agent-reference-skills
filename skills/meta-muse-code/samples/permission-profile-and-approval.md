@@ -30,7 +30,7 @@ wc -l report.log && echo cleaning && rm -rf report.log
 - In the example, `wc -l` and `echo` pass automatically while `rm -rf report.log` holds at stage 3 of 3. If you reject it, nothing runs.
 - Permission profiles (Ask me, Auto-review, Unrestricted, Read-only) set the starting posture via `permissions.default_profile`; Unrestricted equals `--yolo`.
 - Trust choices: allow once, always allow in this workspace, or reject. A deny rule overrides any allow rule; interpreter prefixes such as `python` cannot be saved as a broad allow. Muse Code permissions are separate from Claude Code permissions (anthropic-claude-code-admin) and Codex approvals (openai-codex).
-- Source: https://dev.meta.ai/docs/muse-code/permissions (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/permissions (retrieved 2026-12-24)
 
 ## Related
 

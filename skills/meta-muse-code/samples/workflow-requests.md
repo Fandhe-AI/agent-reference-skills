@@ -42,7 +42,7 @@ then summarize the commits for review.
 - Give each child a bounded responsibility and define the final deliverable. A workflow may call up to 1,000 child tasks; the local active-child limit is capped at 16.
 - Worktree isolation requires a Git repository and is never a silent fallback. Keep read-only children in the shared workspace.
 - Monitor with `/workflows` (cancel with C, open result with R). The Workflows setting (`auto`, `explicit`, `off`) is under `/settings` > Tools. These are not Claude Code subagents or routines (anthropic-claude-code-extend).
-- Source: https://dev.meta.ai/docs/muse-code/workflows (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/workflows (retrieved 2026-12-24)
 
 ## Related
 

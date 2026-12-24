@@ -21,7 +21,7 @@ muse init --dry-run  # show what it would write, change nothing
 - Your machine-wide user rules always load. Project rules load only after you trust the workspace (see [Trust scopes](./trust-scopes.md)). On an untrusted checkout, Muse Code ignores project `AGENTS.md` and `CLAUDE.md` until you trust it.
 - Conservative by default: Muse Code won't commit, amend, or push your work unless you ask it to in the session, it keeps scratch files outside your checkout, and it reverts incidental edits it didn't need. The end of a task is not a request to commit.
 - Muse Code reads `CLAUDE.md` as an instruction file, but it is a separate product from Claude Code (anthropic-claude-code* skills), OpenAI Codex (openai-codex) and OpenCode (opencode-usage).
-- Source: https://dev.meta.ai/docs/muse-code/configuration (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/configuration (retrieved 2026-12-24)
 
 ## Related
 

@@ -25,8 +25,10 @@ When a stage holds, you choose how much trust to grant. The first time you open 
 - Prefix rules apply by specificity. A deny rule always overrides an allow rule, whatever the specificity.
 - You cannot save an interpreter prefix such as `python`, `bash`, or `node` as a broad allow, because everything after the interpreter is arbitrary code.
 - When you trust a workspace, Muse Code loads its project-local skills, rules, and hooks. Muse Code remembers this trust for each workspace root.
-- The `--trust-workspace` flag is listed in the source as a launch flag for permissions and sandbox; its exact behavior is not described beyond that.
-- Source: https://dev.meta.ai/docs/muse-code/permissions (retrieved 2026-12-07)
+- The configuration page lists `--trust-workspace` as a permissions and sandbox launch flag. The changelog (1.4.4) says it only decides whether the workspace's skills and rules load. Whether the flag also saves the trust for later runs is not stated.
+- Source: https://dev.meta.ai/docs/muse-code/permissions (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/configuration (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-24)
 
 ## Related
 

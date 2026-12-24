@@ -19,7 +19,7 @@ muse init --dry-run  # show what it would write, change nothing
 
 ### Turn off data sent to Meta
 
-Save this as `~/.config/muse/settings.json`. It turns off web search, web fetch, telemetry, feedback reports and Contributor mode.
+Save this as `~/.config/muse/settings.json`, or as `$XDG_CONFIG_HOME/muse/settings.json` when `XDG_CONFIG_HOME` is set. It turns off web search, web fetch, telemetry, feedback reports and Contributor mode.
 
 ```json
 {
@@ -54,6 +54,14 @@ Removes both web search and web fetch for one run.
 
 Set to `1` (on) or `0` (off) for a run; `--contributor-mode` wins if both are set.
 
+### Start with a separate settings and data directory
+
+```bash
+XDG_CONFIG_HOME="$HOME/.config/muse-gcp" XDG_DATA_HOME="$HOME/.local/share/muse-gcp" muse
+```
+
+Use this to send model requests to Muse models in your own cloud account. The settings file for it is in [cloud-providers-gcp.md](../references/getting-started/cloud-providers-gcp.md) (Google Cloud) or [cloud-providers-azure.md](../references/getting-started/cloud-providers-azure.md) (Azure).
+
 ### Local memory layout
 
 ```
@@ -68,7 +76,9 @@ Set to `1` (on) or `0` (off) for a run; `--contributor-mode` wins if both are se
 - Instruction files are discovered per directory in the order `AGENTS.md`, `CLAUDE.md`, `.agents/AGENTS.md`, `.claude/CLAUDE.md`; project rules load only after the workspace is trusted.
 - `session_retention_days` deletes old saved sessions (macOS and Linux only); `-c session_retention_days=N` sets it for one run.
 - Muse Code settings and memory are separate from Claude Code, OpenAI Codex and OpenCode configuration even though `CLAUDE.md` is read as a fallback.
-- Source: https://dev.meta.ai/docs/muse-code/configuration (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/configuration (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/subscriptions (retrieved 2026-12-24)
+- Source: https://dev.meta.ai/docs/muse-code/cloud-providers/gcp (retrieved 2026-12-24)
 
 ## Related
 

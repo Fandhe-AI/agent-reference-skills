@@ -41,7 +41,7 @@ Headless-only flags (`muse exec …`), as listed in the source:
 - `muse exec` accepts both approval flags. They configure the policy before the run starts. A headless run has no interactive UI for answering a human approval prompt, so choose a policy that can complete unattended or expect the held action to remain unresolved.
 - Both `muse --no-session-log` and `muse exec --no-session-log` run without retained session state, which disables resume and the other retained-session features. Generated inline workflow scripts then use process-lifetime temporary storage, which cannot support retained recovery.
 - Set `MUSE_TRANSPORT_TRACE=1` to print raw provider request and response lines to stderr while debugging model calls. Credentials are scrubbed from the output.
-- Source: https://dev.meta.ai/docs/muse-code/configuration (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/configuration (retrieved 2026-12-24)
 
 ## Related
 

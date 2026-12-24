@@ -30,7 +30,7 @@ Keep an index in `MEMORY.md` and one Markdown file per topic:
 - Muse Code reads committed project memory into the model's context even in an **untrusted** workspace. Skills, rules, and hooks differ: they load only after you trust it. Treat a repo's `MEMORY.md` as a prompt-injection surface, and review it on checkouts you don't control.
 - Recall: at the start of a session, Muse Code injects an *index* of your memory: `MEMORY.md` plus a list of the other Markdown files (their paths, not their contents), up to 48 files. The agent reads individual files on demand, and a background observer can insert a relevant note into a turn before the agent answers.
 - This is Muse Code's own memory, separate from Claude Code memory (anthropic-claude-code* skills), OpenAI Codex (openai-codex) and OpenCode (opencode-usage).
-- Source: https://dev.meta.ai/docs/muse-code/configuration (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/configuration (retrieved 2026-12-24)
 
 ## Related
 

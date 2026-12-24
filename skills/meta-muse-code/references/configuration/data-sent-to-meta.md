@@ -42,7 +42,7 @@ Besides its model requests, Muse Code can send data to Meta through web search, 
 - **Telemetry** sends usage events to Meta. You can't turn it off in `/settings`, so set `telemetry.enabled` to `false` in the file.
 - **Feedback reports** from `/feedback` and `/bug` list what they'll include before anything is sent. Nothing leaves your computer until you confirm. Bug and bad-result reports can attach a redacted record of the whole session. Set `tui.feedback_enabled` to `false` to turn off both commands.
 - If `settings.json` is missing, Muse Code uses the defaults, so web search, web fetch and telemetry are on. Put the file on every computer and CI runner that should run with them off.
-- Source: https://dev.meta.ai/docs/muse-code/configuration (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/configuration (retrieved 2026-12-24)
 
 ## Related
 

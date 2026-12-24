@@ -54,10 +54,10 @@ muse resume --last
 ## Notes
 
 - The log is one append-only `session.jsonl` per session under a date-stamped path (`~/.local/share/muse/sessions/YYYY/MM/DD/<session-id>/session.jsonl`). A piped or redirected export is non-interactive and takes the most recent session.
-- `muse resume` opens an interactive picker and needs a TTY; for scripts use `muse resume --last` or `muse resume <session-uuid>`. A resumed effect with an intent record but no terminal record is reported as unknown instead of retried.
+- `muse resume` opens an interactive picker and needs a TTY; for scripts use `muse resume --last` or `muse resume <session-uuid>`. In CI, use `muse exec --session-id <uuid> "Continue the task."` instead: https://dev.meta.ai/docs/muse-code/extending#headless says `muse resume` opens the interactive UI and is not a headless surface, while this recipe offers the two `muse resume` forms for non-interactive resume (see [Headless and CI](../references/extending/headless-and-ci.md)). A resumed effect with an intent record but no terminal record is reported as unknown instead of retried.
 - Quit with `/quit` before exporting so the log has an orderly `session.end`; a mid-session export reads `session_terminated_abnormally: true`. `--yolo` leaves no `approval.review` records to walk.
 - The recipe's `artifacts/build_ledger.py` and `build_approval_chain.py` helpers and its `ledger_migration/` sample live in the cookbook repository and are not reproduced here.
-- Source: https://dev.meta.ai/docs/cookbook/audit-agent-sessions (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/cookbook/audit-agent-sessions (retrieved 2026-12-24)
 
 ## Related
 

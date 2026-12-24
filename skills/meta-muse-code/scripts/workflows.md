@@ -44,7 +44,7 @@ Run the saved review-change workflow against my current changes.
 - `--overwrite` is needed when saving over a workflow with the same name at the same scope.
 - Workflow names: lowercase letters, digits, periods, underscores, hyphens; up to 64 characters.
 - These workflows are Muse Code's own and unrelated to Claude Code routines, OpenAI Codex or OpenCode features.
-- Source: https://dev.meta.ai/docs/muse-code/workflows (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/workflows (retrieved 2026-12-24)
 
 ## Related
 
