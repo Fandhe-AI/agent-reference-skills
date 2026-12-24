@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Generate text, image and video embeddings (Agent Platform SDK for ABAP)
 
-The Agent Platform SDK for ABAP (on-premises or any cloud edition v1.15; SAP BTP edition v1.1) invokes Agent Platform embedding models from ABAP application logic through the class `/GOOG/CL_EMBEDDINGS_MODEL`. Embeddings are numerical vectors that capture how text, images or videos are related. Common text-embedding use cases listed by the source: semantic search, classification, clustering, outlier detection and conversational interfaces. The same text and code apply to both editions.
+The Agent Platform SDK for ABAP (on-premises or any cloud edition v1.16; SAP BTP edition v1.1) invokes Agent Platform embedding models from ABAP application logic through the class `/GOOG/CL_EMBEDDINGS_MODEL`. Embeddings are numerical vectors that capture how text, images or videos are related. Common text-embedding use cases listed by the source: semantic search, classification, clustering, outlier detection and conversational interfaces. The same text and code apply to both editions.
 
 ## Signature / Usage
 
@@ -135,7 +135,7 @@ DATA(lt_embeddings) = lo_embeddings_model->get_vector_by_table( ).
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/generate-embeddings (on-premises or any cloud edition v1.15) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/generate-embeddings (SAP BTP edition v1.1); retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/generate-embeddings (on-premises or any cloud edition v1.16) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/generate-embeddings (SAP BTP edition v1.1); retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0.
 - Edition differences: none in text or code; only the links to the install and configure guide point to each edition's own copy.
 - The source says the video method is `GET_VIDEO_EMBEDDINGS` while its sample calls `gen_video_embeddings`. Source inconsistency left verbatim.
 - For video, "the `GET_VECTOR` method returns the embeddings only for the first segment of the video."

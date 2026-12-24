@@ -124,8 +124,8 @@ If you have more than one field, or a nested structure or table, to pass as the 
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/use-function-calling (SAP BTP edition v1.1; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Edition: the OData variant is documented only on the BTP twin. The on-premises or any cloud edition v1.15 twin documents SAP function modules, Claude, Gemma, thought signatures and chaining instead.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/use-function-calling (SAP BTP edition v1.1; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Edition: the OData variant is documented only on the BTP twin. The on-premises or any cloud edition v1.16 twin documents SAP function modules, Claude, Gemma, thought signatures and chaining instead.
 - Source inconsistency: the placeholder list names `ENTITY_TYPE`, while the sample uses `<z*_mpc_ext>=>gc_ENTITY_NAME`; the `<ABAP logic to formulate OData function response>` line is a placeholder in the twin's block, not elided by this page. The twin's block sits in a 4-backtick fence with a stray inner fence line after `ENDTRY.`; the range here ends at `ENDTRY.` and removes the 3-space indent.
 - Omitted: the Console / ADT click-path detail beyond the settings kept above.
 - The OData service runs in the backend SAP system with the SDK-supplied `ContextParameters`; validate parameter values in the `CREATE_DEEP_ENTITY` logic before reading SAP data.

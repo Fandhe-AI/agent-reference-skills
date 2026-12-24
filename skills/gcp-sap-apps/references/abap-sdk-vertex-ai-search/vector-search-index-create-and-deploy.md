@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Vector Search: create a vector index, create an index endpoint and deploy (Agent Platform SDK for ABAP)
 
-The Agent Platform SDK for ABAP (on-premises or any cloud edition v1.15; SAP BTP edition v1.1) provides classes and methods to build and query Agent Platform Vector Search applications in ABAP. The class `/GOOG/CL_VECTOR_INDEX` creates a vector index, creates an index endpoint and deploys the index to it. Benefits listed by the source for SAP enterprise data: improved search relevance across structured and unstructured data, search of unstructured data (product data, customer data, reviews, support tickets, internal documents), recommendation and conversational tools, identifying data patterns, and retrieval-augmented generation (RAG) with generative AI models.
+The Agent Platform SDK for ABAP (on-premises or any cloud edition v1.16; SAP BTP edition v1.1) provides classes and methods to build and query Agent Platform Vector Search applications in ABAP. The class `/GOOG/CL_VECTOR_INDEX` creates a vector index, creates an index endpoint and deploys the index to it. Benefits listed by the source for SAP enterprise data: improved search relevance across structured and unstructured data, search of unstructured data (product data, customer data, reviews, support tickets, internal documents), recommendation and conversational tools, identifying data patterns, and retrieval-augmented generation (RAG) with generative AI models.
 
 ## Signature / Usage
 
@@ -123,7 +123,7 @@ lo_vector_index->deploy_index( iv_deployed_index_id    = 'DEPLOYMENT_ID'
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/use-vector-search (on-premises or any cloud edition v1.15) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/use-vector-search (SAP BTP edition v1.1); retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/use-vector-search (on-premises or any cloud edition v1.16) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/use-vector-search (SAP BTP edition v1.1); retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0.
 - Edition differences: none in this part; the install and configure links point to each edition's own copy.
 - `ENABLE_PUBLIC_ENDPOINT` set to `ABAP_TRUE` makes the deployed index reachable through a public endpoint; the source does not describe further access controls.
 - These calls create and deploy cloud resources (index, index endpoint, replicas); try them in a disposable project first.

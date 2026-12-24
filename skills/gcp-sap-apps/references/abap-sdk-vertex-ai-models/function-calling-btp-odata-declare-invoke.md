@@ -138,7 +138,7 @@ ENDTRY.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/use-function-calling (SAP BTP edition v1.1; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/use-function-calling (SAP BTP edition v1.1; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - The Console / ADT click-paths are reduced to the settings above. The communication system selected in the communication arrangement is the one the twin says you created "in the previous step"; the twin does not show its creation steps.
 - Source inconsistency: the twin's "Automatically invoke an OData service" section refers to defining "your function module" by the schema in "Create an SAP function module"; for OData use the schema on `function-calling-btp-odata-service.md`.
 - Corrected from the official docs: the sample declares `lo_model` but calls `lo_model_key`, and the `get_function_call` snippet uses `lo_model_key`; both use `lo_model` above.

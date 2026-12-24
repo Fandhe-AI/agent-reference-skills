@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Invoke Gemini models: instantiate, prompt, system instructions, safety, generation config, thinking
 
-The Agent Platform SDK for ABAP provides the class `/GOOG/CL_GENERATIVE_MODEL` to invoke Gemini models with text and multimodal prompts (text, image, video, audio, documents) from an SAP system. This page covers the on-premises or any cloud edition v1.15 and the SAP BTP edition v1.1 (the twin pages are the same unless the Notes table says otherwise). Use cases named by the source: summarizing free-form text, describing or interpreting media assets, translating between languages. No ML expertise, dataset or model training is needed.
+The Agent Platform SDK for ABAP provides the class `/GOOG/CL_GENERATIVE_MODEL` to invoke Gemini models with text and multimodal prompts (text, image, video, audio, documents) from an SAP system. This page covers the on-premises or any cloud edition v1.16 and the SAP BTP edition v1.1 (the twin pages are the same unless the Notes table says otherwise). Use cases named by the source: summarizing free-form text, describing or interpreting media assets, translating between languages. No ML expertise, dataset or model training is needed.
 
 Prerequisites (each links to the Agent Platform SDK for ABAP install guide, category `abap-sdk-vertex-ai-setup`, https://docs.cloud.google.com/sap/docs/abap-sdk/vertex-ai-sdk/latest/install-configure-vertex-ai-sdk-abap):
 
@@ -80,7 +80,7 @@ lo_model->set_generation_config( iv_response_mime_type = 'RESPONSE_MIME_TYPE'
                                 iv_thinking_level     = 'THINKING_LEVEL' ).
 ```
 
-### Control randomness of model's output (on-premises or any cloud edition v1.15)
+### Control randomness of model's output (on-premises or any cloud edition v1.16)
 
 Set the `seed` parameter to encourage the same response for identical requests. This is a best-effort result and is not guaranteed; changing other parameters, such as temperature, still causes the output to vary.
 
@@ -90,7 +90,7 @@ Adapted (not in the official docs): ABAP needs a space between a method call's p
 lo_model->set_generation_config( iv_seed = SEED_VALUE ).
 ```
 
-### Set thinking configuration for the model (on-premises or any cloud edition v1.15)
+### Set thinking configuration for the model (on-premises or any cloud edition v1.16)
 
 The thinking configuration only works with supported Gemini models (see the Agent Platform thinking documentation: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/thinking#supported-models).
 
@@ -146,11 +146,11 @@ lo_model->set_generation_config( iv_thinking_level = 'THINKING_LEVEL' ).
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/invoke-gemini-models (on-premises or any cloud edition v1.15; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/invoke-gemini-models (SAP BTP edition v1.1; retrieved 2026-11-30)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/invoke-gemini-models (on-premises or any cloud edition v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/invoke-gemini-models (SAP BTP edition v1.1; retrieved 2026-12-24)
 - Edition differences on this page:
 
-| Item | SAP BTP edition v1.1 | On-premises or any cloud edition v1.15 |
+| Item | SAP BTP edition v1.1 | On-premises or any cloud edition v1.16 |
 | --- | --- | --- |
 | `SET_GENERATION_CONFIG` parameters | `iv_response_mime_type` to `iv_frequency_penalty` only | Adds `iv_include_thoughts`, `iv_thinking_budget`, `iv_thinking_level` and `iv_seed` |
 | Seed, thinking configuration | Not on the BTP twin | Documented |

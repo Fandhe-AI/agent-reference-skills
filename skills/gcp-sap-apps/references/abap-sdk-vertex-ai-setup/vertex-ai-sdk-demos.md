@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Generative AI demo programs for SAP (Agent Platform SDK for ABAP)
 
-The Agent Platform SDK for ABAP ships demo programs that let you practice with Google's generative AI services and reuse their code as a starting point. The demos are available only with the on-premises or any cloud edition of ABAP SDK for Google Cloud (v1.15); they are not available with the SAP BTP edition. This page covers the demo overview and the four demos: generate text content, generate multimodal content, generate text embeddings and generate multimodal embeddings. Vector Search and Agent Platform Feature Store demos also exist within the SDK.
+The Agent Platform SDK for ABAP ships demo programs that let you practice with Google's generative AI services and reuse their code as a starting point. The demos are available only with the on-premises or any cloud edition of ABAP SDK for Google Cloud (v1.16); they are not available with the SAP BTP edition. This page covers the demo overview and the four demos: generate text content, generate multimodal content, generate text embeddings and generate multimodal embeddings. Vector Search and Agent Platform Feature Store demos also exist within the SDK.
 
 ## Signature / Usage
 
@@ -50,12 +50,12 @@ The demo twins show no code, and the demo programs' own source is not published 
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/demos/demos-overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/demos/generate-text-content (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/demos/generate-multimodal-content (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/demos/generate-text-embeddings (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/demos/generate-multimodal-embeddings (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Merged page: five demo twins with no code of their own are one page here. The BTP URLs listed in the twins' edition switcher (for example https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/demos/demos-overview) carry the same note that demo programs are not available with the SAP BTP edition.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/demos/demos-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/demos/generate-text-content (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/demos/generate-multimodal-content (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/demos/generate-text-embeddings (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/demos/generate-multimodal-embeddings (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Merged page: five demo twins with no code of their own are one page here. The BTP URLs listed in the twins' edition switcher redirect to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available.
 - The demo pages link their prerequisites to the edition-less path `https://docs.cloud.google.com/sap/docs/abap-sdk/vertex-ai-sdk/latest/install-configure-vertex-ai-sdk-abap`; on this page they point to install-configure-on-premises-or-any-cloud.md. The embeddings demos also name the output area **Response from LLM**, as written in the source.
 - The demos call Agent Platform and bill like any other call (Gemini on Agent Platform and embeddings are pay-as-you-go; see vertex-ai-sdk-overview.md). Agent Platform itself is covered by the gcp-agent-platform skill.
 - Model invocation methods and parameters are in the abap-sdk-vertex-ai-models category (https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/invoke-gemini-models); embeddings, Vector Search and Feature Store are in abap-sdk-vertex-ai-search (https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/generate-embeddings).

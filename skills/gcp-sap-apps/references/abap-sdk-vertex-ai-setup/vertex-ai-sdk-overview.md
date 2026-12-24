@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/vertex-ai-sdk-overview
 
 # Agent Platform SDK for ABAP: overview and generative AI capabilities
 
-The Agent Platform SDK for ABAP (formerly Vertex AI SDK for ABAP) lets ABAP programs call the Gemini Enterprise Agent Platform with ready-to-use ABAP classes and AI-centric data types, without custom API integration logic. It is built on the ABAP SDK for Google Cloud and ships with both the on-premises or any cloud edition (v1.15) and the SAP BTP edition (v1.1).
+The Agent Platform SDK for ABAP (formerly Vertex AI SDK for ABAP) lets ABAP programs call the Gemini Enterprise Agent Platform with ready-to-use ABAP classes and AI-centric data types, without custom API integration logic. It is built on the ABAP SDK for Google Cloud and ships with both the on-premises or any cloud edition (v1.16) and the SAP BTP edition (v1.1).
 
 ## Signature / Usage
 
@@ -39,12 +39,12 @@ out->write( |Exception occurred, reason: { lv_err_msg }| ).
 
 | Edition | Supported models and services |
 | --- | --- |
-| On-premises or any cloud edition (v1.15) | Gemini models, Embeddings, Vector Search, Feature Store; Anthropic Claude models (offered on Agent Platform as Model as a Service (MaaS)); Gemma models |
+| On-premises or any cloud edition (v1.16) | Gemini models, Embeddings, Vector Search, Feature Store; Anthropic Claude models (offered on Agent Platform as Model as a Service (MaaS)); Gemma models |
 | SAP BTP edition (v1.1) | Gemini models, Embeddings, Vector Search, Feature Store |
 
 ### Capabilities by edition
 
-| Capability | On-premises or any cloud edition v1.15 | SAP BTP edition v1.1 |
+| Capability | On-premises or any cloud edition v1.16 | SAP BTP edition v1.1 |
 | --- | --- | --- |
 | Invoke the Gemini models (text, image, video, audio, documents) | Yes | Yes |
 | Invoke the Gemma models (text, image, video, audio, documents) | Yes | Not listed |
@@ -52,7 +52,7 @@ out->write( |Exception occurred, reason: { lv_err_msg }| ).
 | Generate embeddings (search, classification, clustering, outlier detection) | Yes | Yes |
 | Use Agent Platform Vector Search | Yes | Yes |
 | Use Agent Platform Feature Store (sync online store with BigQuery feature data, serve features, search an online store by entity or embedding) | Yes | Yes |
-| SAP function calling | "Use SAP function calling with Agent Platform hosted models" (Gemini and Claude) | "Use SAP function calling with Gemini" |
+| SAP function calling | "Use SAP function calling with Agent Platform hosted models" (the overview names Gemini and Claude; the function calling guide also covers Gemma, without chaining) | "Use SAP function calling with Gemini" |
 
 ### Pricing
 
@@ -65,10 +65,10 @@ out->write( |Exception occurred, reason: { lv_err_msg }| ).
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/vertex-ai-sdk-overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/vertex-ai-for-sap-overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/vertex-ai-for-sap-overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Merged page: the SDK overview and the two edition-specific "Generative AI on Agent Platform for SAP" pages (on-premises v1.15 and SAP BTP v1.1) are one page here.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/vertex-ai-sdk-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/vertex-ai-for-sap-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/vertex-ai-for-sap-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Merged page: the SDK overview and the two edition-specific "Generative AI on Agent Platform for SAP" pages (on-premises v1.16 and SAP BTP v1.1) are one page here.
 - Snippet taken from https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/quick-prototyping-with-gemini (lines 220-225 of the sample class; the overview twins have no code).
 - Names: the overview says "Agent Platform SDK for ABAP" (formerly "Vertex AI SDK for ABAP"). The SAP BTP Fiori apps and the quick-prototyping demo text still say "Vertex AI SDK" and the on-premises IMG nodes say "Agent Platform SDK"; names are copied as the twins write them.
 - Capability details are in other categories of this skill: abap-sdk-vertex-ai-models (Gemini, Claude, Gemma, function calling) at https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/invoke-gemini-models and abap-sdk-vertex-ai-search (embeddings, Feature Store, Vector Search) at https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/generate-embeddings (SAP BTP: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/invoke-gemini-models).
