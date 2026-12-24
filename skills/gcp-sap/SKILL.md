@@ -28,7 +28,7 @@ Google Cloud (GCP) 上で SAP を動かす基盤側（Basis）のスキル。収
 - **認定マシンタイプの表は公式の対話型表のデータから生成した**。`sap-overview/sap-certifications.md` の Notes に、データ元の JSON と取得日（2026-12-01）がある。認定の最終判断は公式の表で確認する
 - **Deployment Manager のガイドは収録していない**。Terraform 版のガイドのみ。NetWeaver HA の共有ストレージ（NFS / Filestore）の手順は Deployment Manager 版にしか無く、Notes に公式 URL を置いている
 - **Agent for SAP は 3.x が現行**（2026-12-24 時点の公式の latest は 3.17、2026-12-15 GA、セキュリティ更新を含む）。旧版（v1 / v2）と旧エージェントは下記のとおり終了・非推奨
-- **版表記と取得日は、各ページを最後に照合した時点を示す。** 「(latest)」はその時点の公式表記。取得日が 2026-11-30 のページには、2026-12-24 に原文の差分なしを確かめて日付を据え置いたものと、再照合していないものがある
+- **版表記と取得日は、各ページの本文か出典の日付を最後に更新した時点を示す。** 「(latest)」はその時点の公式表記。取得日が 2026-11-30 のページには、2026-12-24 に原文の差分なしを確かめて日付を据え置いたものと、再照合していないものがある
 - **3.17 で Linux の既定の出力・ログ先が変わった**。`supportbundle` / `performancediagnostics` の出力は `/tmp/google-cloud-sap-agent/` から、`root` は `/var/lib/google-cloud-sap-agent/bundles/`、非 root は `~/.local/state/google-cloud-sap-agent/bundles/` へ。非 root（`SIDadm` 等）の one-time コマンドのログは `~/.local/state/google-cloud-sap-agent/`（`root` は `/var/log/google-cloud-sap-agent/` のまま）。3.16 以前を使う環境はパスを読み替える
 
 ## 非推奨・終了（原文のまま、範囲を限る）
@@ -199,7 +199,7 @@ skills/gcp-sap/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-30（ガイド。2026-12-24 に Agent for SAP・NetWeaver・Bare Metal・チェックリスト・運用サポート等を再照合し、照合したページの出典の日付を更新。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）
+- 取得日: 2026-11-30（ガイド。2026-12-24 に Agent for SAP・NetWeaver・Bare Metal・チェックリスト・運用サポート等を再照合し、更新したページの出典の日付を変更。差分の無かったページは日付を据え置き。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）
 - 認定マシンタイプの JSON（`sap_certification_data.json`）: 取得 2026-12-01
 - gcloud の help の版: 593.0.0（本スキルに機械生成ページは無く、help 由来の例は各ページの出典に従う）
 - 版: Agent for SAP 3.x（2026-12-24 時点の latest は 3.17）。HANA・NetWeaver の対応版は各ページ（`hana-os-support`・`netweaver-os-support`）が正
