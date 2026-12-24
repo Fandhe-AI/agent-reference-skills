@@ -132,8 +132,9 @@ A successful initial run logs that it creates the `/hana/tmpfs*` directories and
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-tf-deployment-guide (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-with-standby-nodes-manual-config-sles (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-tf-deployment-guide (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-with-standby-nodes-manual-config-sles (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: the `[persistence]` example uses `/hana/data` and `/hana/log`, but the storage manager configuration in the same manual guide uses `/hana/data/HS4` and `/hana/log/HS4`. Keep the `basepath_datavolumes` and `basepath_logvolumes` values your system already uses and add only `basepath_persistent_memory_volumes`.
 - The Terraform guide notes that deployments with the `sap_hana` or `sap_hana_ha` modules version `202309280828` or later, or the `manual_sap_hana_scaleup_ha` module, enable fast restart automatically; it does not name the `sap_hana_scaleout` module, and the `sap_hana_scaleout` arguments on the arguments page have no fast-restart option.
 - Source inconsistency: the Terraform guide runs the automation script with SAP HANA running (initial deployment, more NUMA nodes), while the manual SLES guide stops SAP HANA as `SID_LCadm` before the script and starts it afterwards; the body above keeps both and does not reconcile them.
 - Corrected from the official docs: the manual SLES guide stops SAP HANA as `SID_LCadm` first, then lists `ALTER TABLE TABLE_OR_PARTITION_NAME persistent memory ON immediate CASCADE` as step 7 and "As the `SID_LCadm` user, start the SAP HANA database" only as step 8, so the SQL would run against a stopped database. The Terraform guide says "Restart SAP HANA after modifying the `global.ini` file" before the same statement. This page starts SAP HANA before the SQL statement in both cases (source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-with-standby-nodes-manual-config-sles, retrieved 2026-12-01).

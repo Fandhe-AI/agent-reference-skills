@@ -94,7 +94,8 @@ Arguments of the `sap_hana_scaleout` module as the Terraform guide lists them. T
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-tf-deployment-guide (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-tf-deployment-guide (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: `variables.tf` of the official `sap_hana_scaleout` module (https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sap_hana_scaleout/sap_hana_scaleout_module.zip, checked 2026-12-24) names the single-disk variable `use_single_data_log_disk` ("By default two separate disk for data and logs will be made"), not `use_single_shared_data_log_disk`, has no `sap_hana_double_volume_size` variable, and declares `network_tags` as `list(string)`, so write `network_tags = ["TAG"]`. The table keeps the names and types of the guide; check the `variables.tf` of your module version.
 - Source inconsistency: the prose says each host runs on an `n2-highmem-32` VM, but the example sets `machine_type = "n1-highmem-32"`; the example is kept as written.
 - The example passwords are temporary placeholders (`TempPa55word`); use the `_secret` arguments. `public_ip` defaults to `true`.
 - Terraform creates real VMs and disks that incur cost; try it in a disposable project first.

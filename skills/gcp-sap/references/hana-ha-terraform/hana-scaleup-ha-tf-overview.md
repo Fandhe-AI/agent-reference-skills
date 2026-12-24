@@ -49,11 +49,12 @@ $ wget https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/
 | Firewall rules | HA clusters for SAP HANA need at least two: one allowing the Compute Engine health check to reach the cluster nodes and one allowing the nodes to communicate with each other. |
 | Non-shared VPC | Create the node-to-node rule yourself; the Terraform configuration file creates the health check rule (modifiable after deployment). |
 | Shared VPC | A network administrator creates both rules in the host project. |
-| VM exposure | Use a NAT gateway, block external access you do not need, set `network_tags = "TAG"` and `public_ip = false` in the provided Terraform configuration file (the guide's own example files write the tags as a list, `network_tags = [ "hana-ha-ntwk-tag" ]`; see the deploy page). |
+| VM exposure | Use a NAT gateway, block external access you do not need, set `network_tags = ["TAG"]` and `public_ip = false` in the provided Terraform configuration file. |
 
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/sap-hana-ha-tf-deployment (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source writes `network_tags = "TAG"`, but `variables.tf` of the official module (https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sap_hana_ha/sap_hana_ha_module.zip, checked 2026-12-24) declares `network_tags` as `list(string)`.
 - Source inconsistency: this guide writes `GlobalOnly` as an accepted `vmDnsSetting` value, while the scale-out guide (https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-ha-tf-deployment) writes `GlobalDefault`. The Compute Engine `Project` resource (published gcp-compute skill, `rest-schemas/compute`) documents `vmDnsSetting` as an output-only field with the values `GLOBAL_DEFAULT`, `UNSPECIFIED_VM_DNS_SETTING`, `ZONAL_DEFAULT` and `ZONAL_ONLY`, so `GlobalOnly` is not a Compute Engine value there. This page keeps the source's text; confirm the accepted project metadata value in the Cloud DNS / Compute Engine internal DNS documentation before you set it.
 - The guide is intended for advanced SAP HANA users familiar with Linux high-availability configurations for SAP HANA.
 - For a scale-out system with standby hosts and SAP HANA automatic host failover, the source points to https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-tf-deployment-guide; for a system without a Linux HA cluster or standby hosts it points to https://docs.cloud.google.com/sap/docs/sap-hana-deployment-guide-tf.
