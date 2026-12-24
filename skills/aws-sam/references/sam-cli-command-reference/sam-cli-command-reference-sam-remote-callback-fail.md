@@ -74,3 +74,4 @@ $ sam remote callback fail my-callback-id --error-message 'Task failed' --error-
 - [sam remote callback succeed](./sam-cli-command-reference-sam-remote-callback-succeed.md)
 - [sam remote callback heartbeat](./sam-cli-command-reference-sam-remote-callback-heartbeat.md)
 - [sam local callback fail](./sam-cli-command-reference-sam-local-callback-fail.md)
+- [sam remote callback](./sam-cli-command-reference-sam-remote-callback.md)

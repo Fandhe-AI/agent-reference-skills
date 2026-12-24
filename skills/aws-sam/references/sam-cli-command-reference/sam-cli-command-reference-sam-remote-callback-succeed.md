@@ -65,3 +65,4 @@ $ sam remote callback succeed my-callback-id --result 'Task completed successful
 - [sam remote callback fail](./sam-cli-command-reference-sam-remote-callback-fail.md)
 - [sam remote callback heartbeat](./sam-cli-command-reference-sam-remote-callback-heartbeat.md)
 - [sam local callback succeed](./sam-cli-command-reference-sam-local-callback-succeed.md)
+- [sam remote callback](./sam-cli-command-reference-sam-remote-callback.md)
