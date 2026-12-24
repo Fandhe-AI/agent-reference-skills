@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""差分の追加行の秘密情報パターン一致を、値を出力せず形だけで分類する。説明できない形が 1 件でもあれば exit 3（fail-closed）。"""
+"""標準入力の追加行（secret_gate.py --added-lines の出力）の秘密情報パターン一致を、値を出力せず形だけで分類する。説明できない形が 1 件でもあれば exit 3（fail-closed）。"""
 import collections
 import re
 import sys
 
 RX = re.compile(r'(password|passwd|secret|client_secret|api_?key|[a-z_]*token|aws_secret_access_key|private_?key)\s*[:=]\s*(\S{8,})', re.I)
 c = collections.Counter()
-for ln in open(sys.argv[1], encoding='utf-8'):
-    if not ln.startswith('+') or ln.startswith('+++'):
-        continue
+if len(sys.argv) > 1: sys.exit('secret_shapes: 差分のファイルは受け取らない。secret_gate.py --added-lines の出力を標準入力で渡す')
+for ln in sys.stdin:
     for _k, v in RX.findall(ln):
         u = v.lstrip('"\'`')
         if u.startswith('$('):

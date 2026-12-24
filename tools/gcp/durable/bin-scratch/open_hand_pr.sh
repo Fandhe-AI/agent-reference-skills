@@ -30,16 +30,14 @@ echo "diff bytes $sz"
 
 diff_txt="$SS/open-$sk-$i.diff"
 git diff --diff-filter=ACMR "origin/main...origin/$br" > "$diff_txt" || { echo "scan failed: git diff"; exit 1; }
-rc=0; added=$(grep -E '^\+' "$diff_txt") || rc=$?
-[ "$rc" -le 1 ] || { echo "scan failed: grep added rc=$rc"; exit 1; }
-rc=0; added=$(printf '%s\n' "$added" | grep -vE '^\+\+\+') || rc=$?
-[ "$rc" -le 1 ] || { echo "scan failed: grep header rc=$rc"; exit 1; }
+# 追加行の抜き出しは secret_gate.py の読み方に任せる（`++` で始まる行を見出しと取り違えないため）
+added=$(python3 -I "$B/secret_gate.py" --added-lines < "$diff_txt") || { echo "scan failed: added lines"; exit 1; }
 rc=0; hits=$(printf '%s\n' "$added" | grep -ciE '(password|passwd|secret|client_secret|api_?key|[a-z_]*token|aws_secret_access_key|private_?key)[[:space:]]*[:=][[:space:]]*[^[:space:]]{8,}') || rc=$?
 [ "$rc" -le 1 ] || { echo "scan failed: grep pattern rc=$rc"; exit 1; }
 echo "secret-pattern hits $hits (grep rc=$rc)"
 if [ "$hits" != 0 ]; then
   # 手書きページは TOKEN=$(...) の形が必ず一致するので、値を出さずに形で分類し、説明できない形があれば止める
-  python3 -I "$B/secret_shapes.py" "$diff_txt" || { echo "STOP: unexplained secret-pattern hit; PR not created"; exit 1; }
+  python3 -I "$B/secret_shapes.py" <<< "$added" || { echo "STOP: unexplained secret-pattern hit; PR not created"; exit 1; }
 fi
 
 N=$(python3 -I -c 'import json,sys;print(len(json.load(open(sys.argv[1]))))' "$P")
