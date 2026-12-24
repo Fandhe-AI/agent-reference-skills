@@ -89,6 +89,7 @@ def after_model_guardrail_callback(
 
 ### Safety
 
+- Checks agent responses (output) only; it does not screen user input.
 - Categories, all on by default and individually switchable: **Hate speech**, **Dangerous content**, **Profanity and sexually explicit content**, **Insults and harassment**. **Outcomes** is shared by all enabled categories (default **Generate a response**); **Restore defaults** re-enables all four.
 - Turning off all safety categories disables built-in Responsible AI output filtering. Keep all applicable categories on in production unless compliance requirements justify disabling one.
 - At most one Safety guardrail per agent application (or per agent through the API). The API (`ModelSafety`) also allows per-category `HarmBlockThreshold` values.

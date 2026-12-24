@@ -73,7 +73,7 @@ Supported connector types: AlloyDB, Asana, Azure AD (Entra ID), BigQuery, Box, C
 
 - To create a tool: click the tool icon on the right side of the agent builder, select a tool type, provide the requested information, use snake case for the tool name. Tool descriptions are supplied to agent models.
 - To use a tool in an agent: hover over an agent, click **Add tool**, select a tool, and describe how the tool should be used in your agent instructions.
-- Interactive UI components for agent responses are configured as Widgets under **Build** in the CX Agent Studio console, not as a tool type.
+- Interactive UI components for agent responses are configured as Widgets under **Build** in the CX Agent Studio console.
 - After directly testing a tool you can also test it with Preview agent.
 - The model extracts argument values from the conversation using the tool's parameter schema and descriptions, so give parameters clear names and descriptions. Supply session data with `$context` variables, `context.variables` or `before_tool_callback` instead of having the model copy it (see [variable.md](../cx-agent-studio-overview-build/variable.md)).
 - Execution type is set in the **Advanced** tab of tool configuration. Synchronous (blocking): the agent does not generate any response until the tool response is available; these tools should ideally have low latency (less than 5 seconds). Asynchronous (non-blocking): the agent proceeds with a "pending" response and keeps talking to the user; ideally used for tools with 5-60 second response latencies.
