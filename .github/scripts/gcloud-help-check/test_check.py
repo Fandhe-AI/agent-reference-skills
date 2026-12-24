@@ -130,6 +130,38 @@ class Check(unittest.TestCase):
     def test_flag_replaced_by_placeholder(self): self.expect(1, page(OK.replace('    --force\n', '    PROJECT_ID\n'), ADAPTED))
     def test_real_value_changed(self): self.expect(1, page(OK.replace('us-central1-a', 'us-east1-b'), ADAPTED))
     def test_bare_flag_added(self): self.expect(1, page(OK.replace('--project=PROJECT_ID', '--project=PROJECT_ID --force'), ADAPTED))
+    def test_command_word_replaced(self):
+        for w in ('gcloud', 'demo', 'things', 'delete'):
+            with self.subTest(w): self.expect(1, page(OK.replace('$ gcloud demo things delete ', '$ gcloud demo things delete '.replace(w, 'PROJECT_ID')), ADAPTED))
+    def test_command_word_replaced_other_command(self):  # 一覧に無いコマンドでも、グループの直後の語は守る
+        h = HELP.replace('$ gcloud demo things delete my-thing', '$ gcloud demo things create my-thing'); write(os.path.join(self.help, 'demo/things/delete'), h)
+        o = OK.replace('$ gcloud demo things delete THING_ID', '$ gcloud demo things create THING_ID')
+        self.expect(0, page(o, ADAPTED)); self.expect(1, page(o.replace('things create', 'things PROJECT_ID'), ADAPTED))
+    def test_command_word_in_prose_replaced(self):
+        h = HELP.replace('Delete a thing.', 'Delete a thing. See gcloud demo things delete my-thing.'); write(os.path.join(self.help, 'demo/things/delete'), h)
+        o = OK.replace('Delete a thing.', 'Delete a thing. See gcloud demo things delete THING_ID.')
+        self.expect(1, page(o.replace('See gcloud demo things delete', 'See gcloud demo things PROJECT_ID'), ADAPTED))
+    def test_argument_inside_command(self): self.expect(1, page(OK.replace('$ gcloud demo things', '$ gcloud demo THING_ID things'), ADAPTED.replace('THING_ID', 'THING_ID`, `THING')))
+    def test_two_examples(self):  # 次の例の `$` の前(前の例の末尾)にはフラグを足せる
+        x = '\n        $ gcloud demo things delete my-thing\n'; h = HELP.replace('\nFLAGS\n', x + '\nFLAGS\n').replace('            --zone=us-central1-a\n', '            --zone=us-central1-a\n' + x); write(os.path.join(self.help, 'demo/things/delete'), h)
+        o = h.replace('my-thing', 'THING_ID').replace('things delete THING_ID\n', 'things delete THING_ID --project=PROJECT_ID\n'); self.expect(0, page(o, ADAPTED))
+    def test_separator_in_quotes(self):  # 引用符の中の && や ; は区切りではない
+        h = HELP.replace('--zone=us-central1-a', '--zone=us-central1-a --filter="a && b; c"'); write(os.path.join(self.help, 'demo/things/delete'), h)
+        self.expect(0, page(h.replace('my-thing', 'THING_ID').replace('b; c"', 'b; c" --project=PROJECT_ID'), ADAPTED))
+    def test_piped_program(self):
+        h = HELP.replace('--zone=us-central1-a', '--zone=us-central1-a | sort -u'); write(os.path.join(self.help, 'demo/things/delete'), h); o = h.replace('my-thing', 'THING_ID')
+        self.expect(0, page(o.replace(' | sort', ' --project=PROJECT_ID | sort'), ADAPTED)); self.expect(1, page(o.replace('sort', 'PROJECT_ID'), ADAPTED))
+    def test_other_program(self):
+        h = HELP.replace('To delete my-thing, run:\n', 'To delete my-thing, run:\n\n        $ kubectl delete pod my-pod\n'); write(os.path.join(self.help, 'demo/things/delete'), h)
+        o = OK.replace('To delete THING_ID, run:\n', 'To delete THING_ID, run:\n\n        $ kubectl delete pod THING_ID\n')
+        self.expect(0, page(o, ADAPTED)); self.expect(1, page(o.replace('kubectl delete', 'kubectl PROJECT_ID'), ADAPTED)); self.expect(1, page(o.replace('kubectl delete', 'PROJECT_ID delete'), ADAPTED))
+    def test_prose_value_not_in_example(self):
+        h = HELP.replace('Delete a thing.', 'Delete a thing within 30 days.'); write(os.path.join(self.help, 'demo/things/delete'), h)
+        self.expect(1, page(OK.replace('Delete a thing.', 'Delete a thing within PROJECT_ID days.'), ADAPTED))
+    def test_example_word_is_not_synopsis(self):  # 抜粋の help で、EXAMPLES の大文字の語を引数として足せない
+        b = BETA.replace('\nDESCRIPTION\n    List things.\n', '\nEXAMPLES\n    Set MODE first:\n\n        $ gcloud beta demo things list\n'); write(os.path.join(self.help, 'beta/demo/things/list'), b)
+        n = ADAPTED.replace('THING_ID', 'MODE')
+        self.expect(0, page(extra=section('beta demo things list', b))); self.expect(1, page(extra=section('beta demo things list', b.replace('things list\n', 'things list MODE\n'), n)))
     def test_example_removed_elsewhere(self):
         b = HELP.replace('    To delete my-thing, run:\n\n        $ gcloud demo things delete my-thing \\\n            --zone=us-central1-a\n\n', '')
         self.expect(1, page(b, 'Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole policy.'))
@@ -153,6 +185,10 @@ class Check(unittest.TestCase):
     def test_version_change_rechecks_old_block(self):
         self.commit(PATH, page(HELP + '    An old difference.\n', version='593.0.0')); self.expect(1, page(HELP + '    An old difference.\n'))
     def test_help_like_fence(self): self.expect(2, page(extra='```text\nThis command is safe.\n```\n\n'))
+    def test_no_block_at_all(self): self.expect(1, '# Demo\n\n- Text taken verbatim from `x` of Google Cloud CLI 596.0.1.\n'); self.assertIn('help の囲み', self.out)
+    def test_broken_base_page(self):  # base 側が壊れていても、直す PR は照合できる
+        self.commit(PATH, page().replace('```text\nNAME', '```\nNAME')); self.expect(0, page())
+        self.commit(PATH, page().replace('```text\nNAME', '```\nNAME')); self.expect(1, page(HELP.replace('must own', 'may own')))
     def test_odd_name(self): self.expect(2, page(), PATH.replace('demo-things', 'demo things'))
     def test_odd_file(self): self.expect(2, 'x', 'skills/gcp-demo/references/gcloud/demo/demo.markdown')
 
