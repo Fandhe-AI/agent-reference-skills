@@ -138,7 +138,7 @@ gcloud beta service-health impacts describe IMPACT_ID \
 - Adapted from the official docs: the request URLs ended with `&page_token={page_token}`; the literal `{page_token}` placeholder was removed from the three list requests.
 - Corrected from the official docs: the organization-impacts filter read `events:organizations%2FORGANIZATION_ID%2Flocations%2Fglobal%2FEVENT_ID`, which drops the `organizationEvents` collection; the same page's response lists each impact's `events` as `organizations/ORGANIZATION_ID/locations/global/organizationEvents/EVENT_ID` (the project filter `events:projects/PROJECT_ID/locations/global/events/EVENT_ID` likewise uses the full event name), so the filter uses `...%2Fglobal%2ForganizationEvents%2FEVENT_ID`.
 - The source also shows PowerShell forms, the `PERMISSION_DENIED` response bodies, all response samples (with trailing commas in the source; the event fields are in the table above), and the single-impact curl and response. Organization events: see `organization-events.md`.
-- Source: https://docs.cloud.google.com/iam/docs/roles-permissions/servicehealth (role permissions; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/iam/docs/roles-permissions/servicehealth (role permissions; `roles/servicehealth.viewer` includes `servicehealth.impacts.get` and `servicehealth.impacts.list`; retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/service-health/docs/list-events (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

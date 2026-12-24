@@ -96,7 +96,7 @@ gcloud services enable servicehealth.googleapis.com \
 - Corrected from the official docs: the project-creation step wrote `gcloud projects config set project PROJECT_ID`, and the grant used `--member {USER|GROUP|SERVICE_ACCOUNT}`.
 - The source also shows the console route to enable the API.
 - `roles/servicehealth.viewer` also includes `servicehealth.artifacts.get` and `servicehealth.artifacts.list` (needed for incident reports), which the custom-role examples above omit. Check the role with `gcloud iam roles describe roles/servicehealth.viewer` before copying the permission list.
-- Source: https://docs.cloud.google.com/iam/docs/roles-permissions/servicehealth (role permissions; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/iam/docs/roles-permissions/servicehealth (role permissions; `roles/servicehealth.viewer` includes `servicehealth.impacts.get` and `servicehealth.impacts.list`; retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/service-health/docs/manage-access (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
