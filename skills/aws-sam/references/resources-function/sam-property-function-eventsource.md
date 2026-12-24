@@ -71,3 +71,6 @@ ApiEvent:
 - [S3](./sam-property-function-s3.md)
 - [Schedule](./sam-property-function-schedule.md)
 - [ScheduleV2](./sam-property-function-schedulev2.md)
+- [SelfManagedKafka](./sam-property-function-selfmanagedkafka.md)
+- [SNS](./sam-property-function-sns.md)
+- [SQS](./sam-property-function-sqs.md)

@@ -108,3 +108,4 @@ Resources:
 
 - [resources-function](./README.md)
 - [DeadLetterConfig (Schedule / ScheduleV2)](./sam-property-function-scheduledeadletterconfig.md)
+- [AWS::Serverless::Function](./sam-resource-function.md)

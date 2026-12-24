@@ -84,3 +84,5 @@ EBRule:
 
 - [resources-function](./README.md)
 - [DeadLetterConfig (EventBridgeRule)](./sam-property-function-deadletterconfig.md)
+- [Target](./sam-property-function-target.md)
+- [AWS::Serverless::Function](./sam-resource-function.md)
