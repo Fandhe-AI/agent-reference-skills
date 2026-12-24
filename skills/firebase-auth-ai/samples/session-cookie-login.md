@@ -109,6 +109,8 @@ app.post('/sessionLogout', (req, res) => {
 
 - Source: https://firebase.google.com/docs/auth/admin/manage-cookies (retrieved 2026-12-23)
 - The sign-out example revokes all sessions of the user, on every device.
+- If verification or revocation fails, it still redirects to `/login`. Log the error in `catch`, and retry if revocation is required.
+- `serveContentForUser` is your own function. If it is not defined, the protected route redirects to `/login` even when the cookie is valid.
 - Adapted: the official example calls `toString()` on the body fields without checking them, so a request without them throws and returns a 500 error.
 - The examples expect a JSON request body and a CSRF token that your login page sets in both the body and the `csrfToken` cookie.
 - For sensitive applications, also require a recent sign-in before creating the cookie; see the reference page.

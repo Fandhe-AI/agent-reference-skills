@@ -10,22 +10,31 @@ Identify the signed-in user on your own backend: send the client's ID token over
 
 ### Get the ID token on the client
 
-Adapted (not in the official docs): replaced the namespaced `firebase.auth().currentUser` with the modular `getAuth().currentUser`.
+Adapted (not in the official docs): replaced the namespaced `firebase.auth().currentUser` with the modular `getAuth().currentUser`, and added a check for `null`.
 
 ```javascript
 import { getAuth } from "firebase/auth";
 
-getAuth().currentUser.getIdToken(/* forceRefresh */ true).then(function(idToken) {
-  // Send token to your backend via HTTPS
-  // ...
-}).catch(function(error) {
-  // Handle error
-});
+const user = getAuth().currentUser;
+if (user) {
+  user.getIdToken(/* forceRefresh */ true).then(function(idToken) {
+    // Send token to your backend via HTTPS
+    // ...
+  }).catch(function(error) {
+    // Handle error
+  });
+}
 ```
 
 ### Verify on the server
 
+`getAuth` here is the Admin SDK function from `firebase-admin/auth`, not the one from `firebase/auth` above.
+
+Adapted (not in the official docs): the import is added. Call `initializeApp()` from `firebase-admin/app` once before this code runs.
+
 ```javascript
+import { getAuth } from "firebase-admin/auth";
+
 // idToken comes from the client app
 getAuth()
   .verifyIdToken(idToken)
@@ -60,7 +69,7 @@ getAuth()
 - Verification needs a project ID: the `projectId` app option, the service account `project_id`, or the `GOOGLE_CLOUD_PROJECT` environment variable. Initialize the Admin SDK with a service account.
 - Security Rules for Realtime Database and Cloud Storage can cover many cases without verifying tokens yourself.
 - Adapted: the official Web tab uses the namespaced `firebase.auth()` API; `firebase` 13.5.1 provides it only through the compat packages, so the modular function is used.
-- The client example assumes that sign-in has completed. `currentUser` is `null` before that, and also while the Auth object is initializing; see [Manage users](./web-manage-users.md).
+- `currentUser` is `null` until the sign-in completes, and also while the Auth object is initializing, so the client example sends nothing in those cases. To wait for the user, use an `onAuthStateChanged` observer; see [Manage users](./web-manage-users.md).
 
 ## Related
 

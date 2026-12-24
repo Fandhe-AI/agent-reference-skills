@@ -180,6 +180,7 @@ To verify with a third-party JWT library:
 - Session cookies cannot be used with other Firebase services; enforce permissions server side after verifying them.
 - Verification needs a project ID: a service account credential, the app option, or the `GCLOUD_PROJECT` environment variable.
 - `serveContentForUser` and `serveContentForAdmin` are your own functions.
+- If verification or revocation fails, the sign-out example that revokes sessions still redirects to `/login`. Log the error in `catch`, and retry if revocation is required.
 - The official client snippet uses the namespaced API and treats the sign-in result as a `User`, so it is described in prose here instead of copied.
 
 ## Related

@@ -8,7 +8,7 @@ The Gemini models that the Firebase AI Logic SDKs can call from mobile and web a
 
 ## Signature / Usage
 
-Pass the model name when you create the model instance. `firebaseApp` is your initialized Firebase app.
+Pass the model name when you create the model instance. `firebaseApp` is your initialized Firebase app, and the functions and classes are imported from `firebase/ai`.
 
 Snippet taken from <https://firebase.google.com/docs/ai-logic/get-started>
 

@@ -70,7 +70,7 @@ Register it under `lifecycleEvents` for any of `onInstall`, `onUpdate`, `onConfi
 
 If the work does not fit in one invocation, split it and enqueue the next subtask with the Admin SDK's [`TaskQueue.enqueue()`](https://firebase.google.com/docs/reference/admin/node/firebase-admin.functions.taskqueue#taskqueueenqueue). Declare the function as above.
 
-Adapted (not in the official docs): `exports.backfilldata` is written as `export const backfilldata`, the `functions` import and `DOCS_PER_BACKFILL` are added, and `.orderBy(FieldPath.documentId()).offset(offset)` replaces `.startAt(offset)`.
+Adapted (not in the official docs): `exports.backfilldata` is written as `export const backfilldata`, the `functions` import and `DOCS_PER_BACKFILL` are added, `data?.offset` replaces `data["offset"]`, and `.orderBy(FieldPath.documentId()).offset(offset)` replaces `.startAt(offset)`.
 
 ```javascript
 import { FieldPath, getFirestore } from "firebase-admin/firestore";
@@ -85,7 +85,7 @@ export const backfilldata = functions.tasks.taskQueue().onDispatch(async (data) 
   // so an undefined offset indicates we're on our first invocation and should
   // start at offset 0. On subsequent invocations, we'll pass an explicit
   // offset.
-  const offset = data["offset"] ?? 0;
+  const offset = data?.offset ?? 0;
 
   // Get a batch of documents, beginning at the offset.
   const snapshot = await getFirestore()
@@ -132,26 +132,42 @@ import { getExtensions } from "firebase-admin/extensions";
 await getExtensions().runtime().setProcessingState(processingState, message);
 ```
 
+The following calls are alternatives: use only the one that matches the result. The variables in the messages are your own values.
+
 Adapted (not in the official docs): the calls are awaited.
+
+The task succeeded:
 
 ```javascript
 await getExtensions().runtime().setProcessingState(
   "PROCESSING_COMPLETE",
   `Backfill complete. Successfully processed ${numSuccess} documents.`
 );
+```
 
+The task partially succeeded:
+
+```javascript
 await getExtensions().runtime().setProcessingState(
   "PROCESSING_WARNING",
   `Backfill complete. ${numSuccess} documents processed successfully.`
     + ` ${numFailed} documents failed to process. ${listOfErrors}.`
     + ` ${instructionsToFixTheProblem}`
 );
+```
 
+The task failed, but the extension is still usable:
+
+```javascript
 await getExtensions().runtime().setProcessingState(
   "PROCESSING_FAILED",
   `Backfill failed. ${errorMsg} ${optionalInstructionsToFixTheProblem}.`
 );
+```
 
+Clear the status:
+
+```javascript
 await getExtensions().runtime().setProcessingState("NONE");
 ```
 
@@ -216,6 +232,7 @@ Do not pass `retryConfig` or `rateLimits` to `taskQueue()` in an extension: they
 - Adapted: the official examples use `functions.tasks` and `DOCS_PER_BACKFILL` without importing or defining them. `200` is only a sample value. Call `initializeApp()` from `firebase-admin/app` once before the functions run.
 - Adapted: the parameters page defines option `value` as a string and says to quote it to prevent type conversions. Environment variables are strings, so `!process.env.DO_BACKFILL` is false for `"false"` and the early exit never runs. `firebase-functions` 7.4.1 reads Boolean parameters as `process.env[name] === "true"`.
 - In the long-task example, `processed.length` only shows whether the batch was full; `Promise.allSettled()` also returns the failed items. To report the result, count the items whose `status` is `"rejected"`, and use `PROCESSING_WARNING` or `PROCESSING_FAILED` if there are any.
+- Adapted: the official long-task example reads `data["offset"]`, which throws if `data` is `undefined`. The official comment says that a lifecycle event passes no data, so optional chaining is used.
 - Adapted: `startAt()` takes field values, not a number of documents to skip. Without `orderBy()`, `firebase-admin` 14.7.0 throws "Too many cursor values specified". Firestore still reads and bills the documents that `offset()` skips, so for large collections pass the last document ID and use `startAfter()`.
 - Adapted: the official snippets use an undefined `runtime` and mix `exports.` with `import` (the get-started tutorial uses ES modules).
 - Examples that backfill data: [`storage-resize-images`](https://github.com/Firebase/extensions/blob/master/storage-resize-images/functions/src/index.ts), [`firestore-bigquery-export`](https://github.com/Firebase/extensions/blob/master/firestore-bigquery-export/functions/src/index.ts), [`firestore-translate-text`](https://github.com/Firebase/extensions/blob/master/firestore-translate-text/functions/src/index.ts).
