@@ -36,6 +36,8 @@ for svc, skill in P.items():
     title = m.group(1) if m else svc
     if svc == 'generativelanguage':  # gcp-* が持つのは IAM ページだけ。API 本体は google-gemini-api スキル
         title = 'Gemini API (IAM roles only; for the API itself use the google-gemini-api skill)'
+    if svc == 'jobfunctions':  # 製品のページではなく、見出しの文が他のページと違う
+        title = 'Predefined roles for job functions (role definitions not included)'
     roles = set(re.findall(r'#### [^|]*?\(`(roles/[A-Za-z0-9_.\-/]+)`\)', t))
     prefixes = sorted({r.split('/')[1].split('.')[0] for r in roles})
     nroles = len(roles)
@@ -75,6 +77,13 @@ OUT_REASON = {
  'endpointsportal': 'deprecated on March 21, 2022 and shut down on March 21, 2023 (the `endpointsportal` row of `../lifecycle/shutdown-and-deprecated.md`); the IAM page has only the Endpoints Portal Service Agent role. Cloud Endpoints itself (OpenAPI / gRPC with ESP / ESPv2) is in `gcp-api-management`',
  'rapidmigrationassessment': 'reached end of sale on July 30, 2024 and was shut down on June 30, 2025 (the `rapidmigrationassessment` row of `../lifecycle/shutdown-and-deprecated.md`); Migration Center, which continues, is in `gcp-hybrid-migration`',
  'marketplacesolutions': 'the gcloud group is `mps`; there are no docs (`https://docs.cloud.google.com/marketplace-solutions/docs`, `ibm-power/docs` and `power-systems/docs` return 404, checked 2026-11-30); gcloud 593.0.0 has only `gcloud alpha mps`, whose subgroups are hidden, and all IAM roles are Beta',
+ # 2026-12-24 に加えた IAM のサービスページ（所在は同日に確認）
+ 'roads': 'the docs are on the Google Maps Platform side (https://developers.google.com/maps/documentation/roads-management-insights/overview , checked 2026-12-24), and Google Maps Platform is outside the scope of the gcp-* skills',
+ 'navigationconnect': 'the docs are on the Google Maps Platform side (https://developers.google.com/maps/documentation/navigation/connect/overview , checked 2026-12-24), and Google Maps Platform is outside the scope of the gcp-* skills',
+ 'health': 'the Google Health API is the next generation of the Fitbit Web API, and its docs are on Google for Developers (https://developers.google.com/health , checked 2026-12-24), not in the Google Cloud docs; it is not the Cloud Healthcare API (`healthcare`)',
+ 'flow': 'there are no Google Cloud docs (`https://docs.cloud.google.com/flow/docs` returns 404, checked 2026-12-24); the description of `roles/flow.editor` on the IAM page refers to "Flow generated media"',
+ 'universalledger': 'an industry-specific API for financial institutions (under "Industry solutions" in the Google Cloud docs, https://docs.cloud.google.com/universal-ledger , checked 2026-12-24), and industry-specific APIs are outside the scope of the gcp-* skills',
+ 'automotivecustomdata': 'there are no docs (`https://docs.cloud.google.com/automotive-custom-data/docs` returns 404, checked 2026-12-24), and the IAM page has only the Automotive Custom Data Service Agent role',
 }
 # IAM のサービスページを持たない対象外の項目（gcloud グループ・docs のまとまり）。out-of-scope.md の Notes に出す（apimig の選定、2026-11-30）
 EXTRA_OUT = [
@@ -86,7 +95,9 @@ _ro = [k for k in OUT_REASON if P.get(k) != 'OUT']
 if _ro: raise SystemExit(f'OUT_REASON: not OUT in product_map: {_ro}')
 # Discovery の documentationLink が別製品のトップを指すもの（URL, Notes 行）
 DOCS_FIX = {'datalineage': ('https://docs.cloud.google.com/knowledge-catalog/docs/about-data-lineage',
-            'Docs (Data Lineage API): the Discovery document gives `https://cloud.google.com/data-catalog`, the top page of Data Catalog; the Docs column links the data lineage overview of Knowledge Catalog instead (retrieved 2026-11-21).')}
+            'Docs (Data Lineage API): the Discovery document gives `https://cloud.google.com/data-catalog`, the top page of Data Catalog; the Docs column links the data lineage overview of Knowledge Catalog instead (retrieved 2026-11-21).'),
+ 'jobfunctions': ('https://docs.cloud.google.com/iam/docs/job-functions/roles-for-job-functions',
+            'Predefined roles for job functions (`jobfunctions`) is not a product but a list of 9 `roles/iam.*` roles, such as `roles/iam.dataScientist` and `roles/iam.securityAuditor`. `gcp-foundation` covers how to choose roles, but not the definitions of these roles: see https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions . The Docs column links the page that describes which role suits which job (checked 2026-12-24).')}
 # 状態の表示。範囲の限定（scope）があれば括弧で添える（例: Data Catalog は検索・カタログ機能のみ停止）
 def life_label(x): return LABEL[x['status']] + (f' ({x["scope"]})' if x.get('scope') else '')
 def status(skill): return '対象外' if skill == 'OUT' else ('収録済み' if skill in PUBLISHED else STATUS)
@@ -131,6 +142,7 @@ for skill, svcs in sorted(cats.items()):
           *[f'- Out-of-scope reason ({prod[v]["title"]}, `{v}`): {OUT_REASON[v]}.' for v in sorted(svcs, key=lambda s: prod[s]['title'].lower()) if skill == 'OUT' and v in OUT_REASON],
           *[f'- Out-of-scope reason ({n}): {r}.' for n, r in EXTRA_OUT if skill == 'OUT'],
           *[f'- Lifecycle ({prod[v]["title"]}): {life_label(LIFE[v])}. Dates: {LIFE[v]["dates"]}.' + (f' Successor: {LIFE[v]["successor"]}.' if LIFE[v].get("successor") else '') + f' Source: {LIFE[v]["url"]} (retrieved {LIFE[v].get("retrieved", DATE)}).' for v in svcs if v in LIFE],
+          *(['- Licensing change (Google Cloud VMware Engine): effective June 30, 2027, a Bring Your Own License (BYOL) model is mandatory; see the Notes of `../lifecycle/shutdown-and-deprecated.md`. Source: https://docs.cloud.google.com/vmware-engine/docs/service-announcements (retrieved 2026-12-24).'] if skill == 'gcp-vmware-engine' else []),
           f'- Lifecycle information covers only products confirmed against official pages as of {DATE}' + ''.join(f' ({prod[v]["title"]}: {LIFE[v]["retrieved"]})' for v in sorted(svcs) if v in LIFE and LIFE[v].get('retrieved')) + ' (see `../lifecycle/shutdown-and-deprecated.md`); a product without a Lifecycle entry is not confirmed to be available. Check the official product page before use.',
           f'- Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved {IAM_DATE}; content licensed under CC BY 4.0, code samples under Apache 2.0, https://developers.google.com/site-policies).',
           '', '## Related', '', '- [assignment.md](../gcloud-groups/assignment.md)', '- [renamed-products.md](../renames/renamed-products.md)', '']
@@ -185,7 +197,11 @@ for g in sorted(gc): L.append(f'| `{g}` | {"対象外" if M[g]=="OUT" else "`"+M
 L += ['', '```bash', 'gcloud meta list-commands | awk \'{print $2}\' | sort -u', '```', '', '## Notes', '',
       f'- Counts are the numbers of commands listed by `gcloud meta list-commands` ({GCLOUD}, {DATE}); `alpha` / `beta` are command tracks counted per group.',
       '- The standalone `bq` and `gsutil` programs are separate CLIs, not part of gcloud; `bq` is owned by `gcp-bigquery`, and `gcloud storage` (which replaces `gsutil`) is owned by `gcp-storage`. The `bq` row above is the `gcloud bq` group inside gcloud, which is a different thing from the standalone `bq` program.',
-      f'- Source: https://docs.cloud.google.com/sdk/gcloud/reference (retrieved {DATE})', '', '## Related', '', '- [products/README.md](../products/README.md)', '']
+      '- Later removals, not reflected in the counts above. gcloud 595.0.0 (2026-12-08) removed `gcloud notebooks runtimes`, `gcloud notebooks instances` and `gcloud notebooks environments`; use `gcloud workbench instances` instead. Only `gcloud notebooks locations` remains in the group, and the alpha and beta `notebooks` groups are marked deprecated.',
+      '- gcloud 596.0.0 (2026-12-15) removed the `entries`, `entry-groups`, `tag-templates`, `tags` and `search` commands of `gcloud data-catalog`; use `gcloud dataplex` (`entries`, `entry-groups`, `aspect-types`) instead. `taxonomies` remains in all tracks, and `crawlers` and `crawler-runs` remain in alpha.',
+      '- gcloud 595.0.0 also deprecated `gcloud container fleet policycontroller` (and its `gcloud container hub` alias); see the `anthospolicycontroller` row of `../lifecycle/shutdown-and-deprecated.md`.',
+      '- After March 2027, `gsutil` will no longer be included in the default Google Cloud CLI installation package. Migrate to `gcloud storage`, or install `gsutil` separately from PyPI (https://docs.cloud.google.com/storage/docs/gsutil, retrieved 2026-12-24).',
+      f'- Source: https://docs.cloud.google.com/sdk/gcloud/reference (retrieved {DATE}); removals and deprecations: https://docs.cloud.google.com/sdk/docs/release-notes (retrieved 2026-12-24)', '', '## Related', '', '- [products/README.md](../products/README.md)', '']
 w('references/gcloud-groups/assignment.md', '\n'.join(L))
 w('references/gcloud-groups/README.md', '# gcloud groups\n\n| Name | Description | Path |\n|---|---|---|\n| assignment | Owner skill of every gcloud group | [assignment.md](./assignment.md) |\n')
 # lifecycle
@@ -196,6 +212,9 @@ for svc, x in sorted(LIFE.items()):
 L += ['| `deploymentmanager` | Cloud Deployment Manager | Deprecated | support ended 2026-04-01; new users blocked from 2026-06-30; shutdown on or after 2027-06-30 | Infrastructure Manager | `gcp-iac` | https://docs.cloud.google.com/deployment-manager/docs/deprecations |', '',
       '```bash', 'grep -i "<product>" references/lifecycle/shutdown-and-deprecated.md', '```', '', '## Notes', '',
       f'- Confirmed against official pages on {DATE}' + ''.join(f' ({ltitle(v)}: {x["retrieved"]})' for v, x in sorted(LIFE.items()) if x.get('retrieved')) + '; each entry cites the page that states the dates. A date that has already passed is shown as stated by the page.',
+      '- Google Cloud VMware Engine continues and is not listed as deprecated, but its licensing changes: effective June 30, 2027, it transitions to a mandatory Bring Your Own License (BYOL) model. Existing on-demand (pay-as-you-go) nodes need a valid customer-managed VMware Cloud Foundation (VCF) license key before July 1, 2027, and license-included committed use discounts need valid license keys when each commitment expires. License-included VCF usage cannot be added after October 15, 2025 (https://docs.cloud.google.com/vmware-engine/docs/service-announcements, retrieved 2026-12-24).',
+      '- `gsutil` is a CLI, not a product with an IAM service id, so it has no row: after March 2027 it is no longer part of the Google Cloud CLI installation package and is distributed only through PyPI (https://docs.cloud.google.com/storage/docs/gsutil, retrieved 2026-12-24).',
+      '- gcloud commands of the shut-down features were also removed: see the Notes of `../gcloud-groups/assignment.md` for `notebooks` (595.0.0) and `data-catalog` (596.0.0).',
       '- Not exhaustive: products whose lifecycle could not be confirmed are not listed here and are not claimed to be available.',
       '- Source: https://docs.cloud.google.com/terms/deprecation', '', '## Related', '', '- [products/README.md](../products/README.md)', '']
 w('references/lifecycle/shutdown-and-deprecated.md', '\n'.join(L))

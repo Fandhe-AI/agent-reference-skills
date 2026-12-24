@@ -404,12 +404,12 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 
 ### `ListWorkforcePoolProviderScimTenantsResponse`
 
-- Gemini Enterprise only. Response message for ListWorkforcePoolProviderScimTenants.
+- Gemini Enterprise and Looker only. Response message for ListWorkforcePoolProviderScimTenants.
 - Version: v1
 
 ### `ListWorkforcePoolProviderScimTokensResponse`
 
-- Gemini Enterprise only. Response message for ListWorkforcePoolProviderScimTokens.
+- Gemini Enterprise and Looker only. Response message for ListWorkforcePoolProviderScimTokens.
 - Version: v1
 
 ### `ListWorkforcePoolProvidersResponse`
@@ -715,7 +715,7 @@ version: 3
 
 ### `UndeleteWorkforcePoolProviderScimTenantRequest`
 
-- Gemini Enterprise only. Request message for UndeleteWorkforcePoolProviderScimTenant.
+- Gemini Enterprise and Looker only. Request message for UndeleteWorkforcePoolProviderScimTenant.
 - Version: v1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
@@ -783,12 +783,12 @@ version: 3
 
 ### `WorkforcePoolProviderScimTenant`
 
-- Gemini Enterprise only. Represents a SCIM tenant. Used for provisioning and managing identity data (such as Users and Groups) in cross-domain environments.
+- Gemini Enterprise and Looker only. Represents a SCIM tenant. Used for provisioning and managing identity data (such as Users and Groups) in cross-domain environments.
 - Version: v1
 
 ### `WorkforcePoolProviderScimToken`
 
-- Gemini Enterprise only. Represents a token for the WorkforcePoolProviderScimTenant. Used for authenticating SCIM provisioning requests.
+- Gemini Enterprise and Looker only. Represents a token for the WorkforcePoolProviderScimTenant. Used for authenticating SCIM provisioning requests.
 - Version: v1
 
 ### `WorkloadIdentityPool`
@@ -1352,15 +1352,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | Optional. Gemini Enterprise only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
-| `workforcePoolProviderScimTenants` | `array<WorkforcePoolProviderScimTenant>` | Output only. Gemini Enterprise only. A list of SCIM tenants. |
+| `nextPageToken` | string | Optional. Gemini Enterprise and Looker only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `workforcePoolProviderScimTenants` | `array<WorkforcePoolProviderScimTenant>` | Output only. Gemini Enterprise and Looker only. A list of SCIM tenants. |
 
 ### `ListWorkforcePoolProviderScimTokensResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | Optional. Gemini Enterprise only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
-| `workforcePoolProviderScimTokens` | `array<WorkforcePoolProviderScimToken>` | Output only. Gemini Enterprise only. A list of SCIM tokens. |
+| `nextPageToken` | string | Optional. Gemini Enterprise and Looker only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `workforcePoolProviderScimTokens` | `array<WorkforcePoolProviderScimToken>` | Output only. Gemini Enterprise and Looker only. A list of SCIM tokens. |
 
 ### `ListWorkforcePoolProvidersResponse` fields
 
@@ -1540,7 +1540,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | To retrieve the next page of results, set `QueryGrantableRolesRequest.page_token` to this value. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `nextPageToken` | string | To retrieve the next page of results, set `QueryGrantableRolesRequest.page_token` to this value. In REST, pass the value as the `pageToken` field of the request body of the next request to the same method (`page_token` is the proto field name). |
 | `roles` | `array<Role>` | The list of matching roles. |
 
 ### `QueryTestablePermissionsRequest` fields
@@ -1555,7 +1555,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | To retrieve the next page of results, set `QueryTestableRolesRequest.page_token` to this value. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `nextPageToken` | string | To retrieve the next page of results, set `QueryTestableRolesRequest.page_token` to this value. In REST, pass the value as the `pageToken` field of the request body of the next request to the same method (`page_token` is the proto field name). |
 | `permissions` | `array<Permission>` | The Permissions testable on the requested resource. |
 
 ### `ReconciliationOperationMetadata` fields
@@ -1737,6 +1737,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `attributeCondition` | string | Optional. A Common Expression Language (https://opensource.google/projects/cel) expression, in plain text, to restrict what otherwise valid authentication credentials issued by the provider should not be accepted. The expression must output a boolean representing whether to allow the federation. The following keywords may be referenced in the expressions: \* `assertion`: JSON representing the authentication credential issued by the provider. \* `google`: The Google attributes mapped from the assertion in the `attribute_mappings`. `google.profile_photo`, `google.display_name` and `google.posix_username` are not supported. \* `attribute`: The custom attributes mapped from the assertion in the `attribute_mappings`. The maximum length of the attribute condition expression is 4096 characters. If unspecified, all valid authentication credentials will be accepted. The following example shows how to only allow credentials with a mapped `google.groups` value of `admins`: "'admins' in google.groups" |
 | `attributeMapping` | `map<string, string>` | Required. Maps attributes from the authentication credentials issued by an external identity provider to Google Cloud attributes, such as `subject` and `segment`. Each key must be a string specifying the Google Cloud IAM attribute to map to. The following keys are supported: \* `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. \* `google.groups`: Groups the authenticating user belongs to. You can grant groups access to resources using an IAM `principalSet` binding; access applies to all members of the group. \* `google.display_name`: The name of the authenticated user. This is an optional field and the mapped display name cannot exceed 100 bytes. If not set, `google.subject` will be displayed instead. This attribute cannot be referenced in IAM bindings. \* `google.profile_photo`: The URL that specifies the authenticated user's thumbnail photo. This is an optional field. When set, the image will be visible as the user's profile picture. If not set, a generic user icon will be displayed instead. This attribute cannot be referenced in IAM bindings. \* `google.posix_username`: The Linux username used by OS Login. This is an optional field and the mapped POSIX username cannot exceed 32 characters. The key must match the regex `^a-zA-Z0-9._{0,31}$`. This attribute cannot be referenced in IAM bindings. You can also provide custom attributes by specifying `attribute.{custom_attribute}`, where {custom_attribute} is the name of the custom attribute to be mapped. You can define a maximum of 50 custom attributes. The maximum length of a mapped attribute key is 100 characters, and the key may only contain the characters `[a-z0-9_]`. You can reference these attributes in IAM policies to define fine-grained access for a workforce pool to Google Cloud resources. For example: \* `google.subject`: `principal://iam.googleapis.com/locations/global/workforcePools/{pool}/subject/{value}` \* `google.groups`: `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool}/group/{value}` \* `attribute.{custom_attribute}`: `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool}/attribute.{custom_attribute}/{value}` Each value must be a Common Expression Language (https://opensource.google/projects/cel) function that maps an identity provider credential to the normalized attribute specified by the corresponding map key. You can use the `assertion` keyword in the expression to access a JSON representation of the authentication credential issued by the provider. The maximum length of an attribute mapping expression is 2048 characters. When evaluated, the total size of all mapped attributes must not exceed 16 KB. For OIDC providers, you must supply a custom mapping that includes the `google.subject` attribute. For example, the following maps the `sub` claim of the incoming credential to the `subject` attribute on a Google token: {"google.subject": "assertion.sub"} |
+| `attributeSyncInterval` | string (google-duration) | Optional. An interval that determines how often user attributes are synced from the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the Google Cloud session length policy is configured. When Google Cloud session length policy is configured and `attribute_sync_interval` is not configured, attributes are synced after a default interval of 30 minutes (1800s). |
 | `description` | string | Optional. A description of the provider. Cannot exceed 256 characters. |
 | `detailedAuditLogging` | boolean | Optional. If true, populates additional debug information in Cloud Audit Logs for this provider. Logged attribute mappings and values can be found in `sts.googleapis.com` data access logs. Default value is false. |
 | `disabled` | boolean | Optional. Disables the workforce pool provider. You cannot use a disabled provider to exchange tokens. However, existing tokens still grant access. |
@@ -1747,7 +1748,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `name` | string | Identifier. The resource name of the provider. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` |
 | `oidc` | GoogleIamAdminV1WorkforcePoolProviderOidc | An OpenID Connect 1.0 identity provider configuration. |
 | `saml` | GoogleIamAdminV1WorkforcePoolProviderSaml | A SAML identity provider configuration. |
-| `scimUsage` | string enum | Optional. Gemini Enterprise only. Specifies whether the workforce identity pool provider uses SCIM-managed groups instead of the `google.groups` attribute mapping for authorization checks. The `scim_usage` and `extended_attributes_oauth2_client` fields are mutually exclusive. A request that enables both fields on the same workforce identity pool provider will produce an error. Values: `SCIM_USAGE_UNSPECIFIED`, `ENABLED_FOR_GROUPS`, `ENABLED_FOR_USERS_GROUPS`. |
+| `scimUsage` | string enum | Optional. Gemini Enterprise and Looker only. Specifies whether the workforce identity pool provider uses SCIM-managed groups, or users and groups. The `scim_usage` and `extended_attributes_oauth2_client` fields are mutually exclusive. A request that enables both fields on the same workforce identity pool provider will produce an error. Values: `SCIM_USAGE_UNSPECIFIED`, `ENABLED_FOR_GROUPS`, `ENABLED_FOR_USERS_GROUPS`. |
 | `state` | string enum | Output only. The state of the provider. Values: `STATE_UNSPECIFIED`, `ACTIVE`, `DELETED`. |
 | `vendorType` | string enum | Optional. The vendor type of the third-party identity provider. Values: `VENDOR_TYPE_UNSPECIFIED`, `ENTRA_ID`, `OKTA`, `PING_FEDERATE`, `ADFS`, `KEYCLOAK`, `FORGE_ROCK`, `JUMP_CLOUD`, `ONE_LOGIN`, `GENERIC`. |
 
@@ -1765,23 +1766,23 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `baseUri` | string | Output only. Gemini Enterprise only. Represents the base URI as defined in RFC 7644, Section 1.3 (https://datatracker.ietf.org/doc/html/rfc7644#section-1.3). Clients must use this as the root address for managing resources under the tenant. Format: https://iamscim.googleapis.com/{version}/{tenant_id}/ |
-| `claimMapping` | `map<string, string>` | Required. Immutable. Gemini Enterprise only. Maps SCIM attributes to Google attributes. This mapping is used to associate the attributes synced via SCIM with the Google Cloud attributes used in IAM policies for Workforce Identity Federation. SCIM-managed user and group attributes are mapped to `google.subject` and `google.group` respectively. Each key must be a string specifying the Google Cloud IAM attribute to map to. The supported keys are as follows: \* `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. \* `google.group`: Group the authenticating user belongs to. You can grant group access to resources using an IAM `principalSet` binding; access applies to all members of the group. Each value must be a Common Expression Language (https://opensource.google/projects/cel) expression that maps SCIM user or group attribute to the normalized attribute specified by the corresponding map key. Example: To map the SCIM user's `externalId` to `google.subject` and the SCIM group's `externalId` to `google.group`: { "google.subject": "user.externalId", "google.group": "group.externalId" } |
-| `description` | string | Optional. Gemini Enterprise only. The description of the SCIM tenant. Cannot exceed 256 characters. |
-| `displayName` | string | Optional. Gemini Enterprise only. The display name of the SCIM tenant. Cannot exceed 32 characters. |
-| `name` | string | Identifier. Gemini Enterprise only. The resource name of the SCIM Tenant. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}` |
-| `purgeTime` | string (google-datetime) | Output only. Gemini Enterprise only. The timestamp that represents the time when the SCIM tenant is purged. |
+| `baseUri` | string | Output only. Gemini Enterprise and Looker only. Represents the base URI as defined in RFC 7644, Section 1.3 (https://datatracker.ietf.org/doc/html/rfc7644#section-1.3). Clients must use this as the root address for managing resources under the tenant. Format: https://iamscim.googleapis.com/{version}/{tenant_id}/ |
+| `claimMapping` | `map<string, string>` | Required. Immutable. Gemini Enterprise and Looker only. Maps SCIM attributes to Google attributes. This mapping is used to associate the attributes synced via SCIM with the Google Cloud attributes used in IAM policies for Workforce Identity Federation. SCIM-managed user and group attributes are mapped to `google.subject` and `google.group` respectively. Each key must be a string specifying the Google Cloud IAM attribute to map to. The supported keys are as follows: \* `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. \* `google.group`: Group the authenticating user belongs to. You can grant group access to resources using an IAM `principalSet` binding; access applies to all members of the group. Each value must be a Common Expression Language (https://opensource.google/projects/cel) expression that maps SCIM user or group attribute to the normalized attribute specified by the corresponding map key. Example: To map the SCIM user's `externalId` to `google.subject` and the SCIM group's `externalId` to `google.group`: { "google.subject": "user.externalId", "google.group": "group.externalId" } |
+| `description` | string | Optional. Gemini Enterprise and Looker only. The description of the SCIM tenant. Cannot exceed 256 characters. |
+| `displayName` | string | Optional. Gemini Enterprise and Looker only. The display name of the SCIM tenant. Cannot exceed 32 characters. |
+| `name` | string | Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Tenant. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}` |
+| `purgeTime` | string (google-datetime) | Output only. Gemini Enterprise and Looker only. The timestamp that represents the time when the SCIM tenant is purged. |
 | `serviceAgent` | string | Output only. Service Agent created by SCIM Tenant API. SCIM tokens created under this tenant will be attached to this service agent. |
-| `state` | string enum | Output only. Gemini Enterprise only. The state of the tenant. Values: `STATE_UNSPECIFIED`, `ACTIVE`, `DELETED`. |
+| `state` | string enum | Output only. Gemini Enterprise and Looker only. The state of the tenant. Values: `STATE_UNSPECIFIED`, `ACTIVE`, `DELETED`. |
 
 ### `WorkforcePoolProviderScimToken` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `displayName` | string | Optional. Gemini Enterprise only. The display name of the SCIM token. Cannot exceed 32 characters. |
-| `name` | string | Identifier. Gemini Enterprise only. The resource name of the SCIM Token. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}/tokens/{token}` |
-| `securityToken` | string | Output only. Gemini Enterprise only. The token string. Provide this to the IdP for authentication. Will be set only during creation. |
-| `state` | string enum | Output only. Gemini Enterprise only. The state of the token. Values: `STATE_UNSPECIFIED`, `ACTIVE`, `DELETED`. |
+| `displayName` | string | Optional. Gemini Enterprise and Looker only. The display name of the SCIM token. Cannot exceed 32 characters. |
+| `name` | string | Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Token. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}/tokens/{token}` |
+| `securityToken` | string | Output only. Gemini Enterprise and Looker only. The token string. Provide this to the IdP for authentication. Will be set only during creation. |
+| `state` | string enum | Output only. Gemini Enterprise and Looker only. The state of the token. Values: `STATE_UNSPECIFIED`, `ACTIVE`, `DELETED`. |
 
 ### `WorkloadIdentityPool` fields
 
@@ -1854,8 +1855,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v2, v1, v2beta of `iam` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/iam.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v2 (revision 20250502) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/iam.v2.json, v1 (revision 20261023) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/iam.v1.json, v2beta (revision 20250502) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/iam.v2beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Added to the Discovery description: the `nextPageToken` rows of 16 types (`ListAttestationRulesResponse` … `QueryTestablePermissionsResponse`) end with "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; the Discovery descriptions do not say this. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
+- Generated from the Discovery document(s) v2, v1, v2beta of `iam` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/iam.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v2 (revision 20250502) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/iam.v2.json, v1 (revision 20261125) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/iam.v1.json, v2beta (revision 20250502) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/iam.v2beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Added to the Discovery description: the `nextPageToken` rows of 14 types (`ListAttestationRulesResponse` … `ListWorkloadIdentityPoolsResponse`) end with "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; the Discovery descriptions do not say this. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
+- Added to the Discovery description: the `nextPageToken` rows of `QueryGrantableRolesResponse` and `QueryTestablePermissionsResponse` end with "In REST, pass the value as the `pageToken` field of the request body of the next request to the same method (`page_token` is the proto field name)."; the Discovery descriptions do not say this. It restates the `pageToken` field that the request body type of the method returning this type defines in the same Discovery document.
+- Added to the Discovery description: the `CloudControl2SharedOperationsReconciliationOperationMetadata.deleteResource` and `ReconciliationOperationMetadata.deleteResource` rows end with a sentence that starts "REST JSON field name of the replacement" and names the REST JSON (camelCase) field of the replacement that the Discovery description names with its proto (snake_case) name; the Discovery description does not have this sentence.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Adapted from the Discovery document: the `AuditConfig` description embeds an "Example Policy with multiple AuditConfigs" in one line with the proto field names (`audit_configs`, `audit_log_configs`, `log_type`, `exempted_members`); this page shows it as a JSON block of a `Policy` with the REST JSON (camelCase) field names; the values are unchanged.

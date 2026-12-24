@@ -50,7 +50,7 @@ privatePoolV1Config:
 | Field | Required | Description |
 |---|---|---|
 | `networkConfig` | Optional | Specify only if you peer your VPC network with the service producer network |
-| `networkConfig.egressOption` | Optional | Set to `NO_PUBLIC_EGRESS` when creating the pool within a VPC Service Controls perimeter. If omitted, public egress is enabled. Enum values in the Cloud Build API: `EGRESS_OPTION_UNSPECIFIED`, `NO_PUBLIC_EGRESS`, `PUBLIC_EGRESS` |
+| `networkConfig.egressOption` | Optional | Set to `NO_PUBLIC_EGRESS` when creating the pool within a VPC Service Controls perimeter. If omitted, public egress is enabled (`PUBLIC_EGRESS`): each worker gets an ephemeral external IP address that you cannot add to an allowlist. With `NO_PUBLIC_EGRESS`, workers cannot reach the internet unless you export a custom route to a NAT or proxy VM that you own; Cloud NAT and egress firewall rules in your VPC network do not apply to workers. Enum values in the Cloud Build API: `EGRESS_OPTION_UNSPECIFIED`, `NO_PUBLIC_EGRESS`, `PUBLIC_EGRESS` |
 | `networkConfig.peeredNetwork` | Required if `networkConfig` is present | Network resource URL of the VPC network peered to the service producer network: `projects/NETWORK_PROJECT_ID/global/networks/NETWORK_NAME`. If not specified, Cloud Build uses the service producer network by default |
 | `networkConfig.peeredNetworkIpRange` | Optional | Internal IP range for VMs within the peered network's allocated range, CIDR `'STARTING_IP/SUBNET_PREFIX_SIZE'`. If it cannot be allocated within the private connection range (size limits or invalid starting IP) the pool cannot be created |
 | `workerConfig` | Required | Configuration options for your private pool |
@@ -90,7 +90,7 @@ privatePoolV1Config:
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/build/docs/private-pools/private-pool-config-file-schema (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/build/docs/private-pools/private-pool-config-file-schema (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Larger prefix numbers mean smaller subnets: `/24` allows 256 IPs (eight host bits), `/29` leaves eight possible IPs (three bits).
 - The default machine type is `e2-medium` per this schema page; the create page's gcloud placeholder text says `e2-standard-2` when `--worker-machine-type` is left blank. The gcloud 593.0.0 help examples use `e2-standard-2`. Set `machineType` explicitly if the default matters.
 - The source machine-type table is laid out in three side-by-side columns (`e2`, `n2d`, `c3`); the region table has five columns. Both are regrouped above without changing any value.

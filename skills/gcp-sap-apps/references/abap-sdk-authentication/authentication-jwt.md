@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Authenticate with JSON Web Tokens (JWT)
 
-Authentication for the on-premises or any cloud edition (v1.15) of ABAP SDK for Google Cloud when the SAP system runs on premises, on another cloud provider, outside Google Cloud, or is managed by SAP through SAP RISE. The SDK uses Google-signed JWTs to obtain access tokens; the signing key is a P12 service account key imported into transaction `STRUST`.
+Authentication for the on-premises or any cloud edition (v1.16) of ABAP SDK for Google Cloud when the SAP system runs on premises, on another cloud provider, outside Google Cloud, or is managed by SAP through SAP RISE. The SDK uses Google-signed JWTs to obtain access tokens; the signing key is a P12 service account key imported into transaction `STRUST`.
 
 ## Signature / Usage
 
@@ -65,6 +65,8 @@ Enable the IAM Service Account Credentials API plus the other supported APIs you
 | **Google Cloud Key Name** | `pubsub.googleapis.com` | `ZGOOG_PUBSUB_V1` |
 | **Google Cloud Key Name** | `bigquery:v2` | `ZGOOG_BIGQUERY_V2` |
 
+Version 1.16 and later: dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination.
+
 ### 5. Validate
 
 **ABAP SDK for Google Cloud > Utilities > Validate Authentication Configuration**, enter the client key name, **Execute**. A green check in **Result** means the configuration is complete.
@@ -87,7 +89,7 @@ Enable the IAM Service Account Credentials API plus the other supported APIs you
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication-jwt (on-premises or any cloud edition v1.15; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0).
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication-jwt (on-premises or any cloud edition v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 - Service account keys are a security risk if not managed correctly (source note). Choose a more secure alternative where possible; if you must use a key, you are responsible for its security (see "Best practices for managing service account keys"). Key creation may be disabled by organization policy ("Managing secure-by-default organization resources"). A key obtained from an external source must be validated before use ("Security requirements for externally sourced credentials"). Workload Identity Federation avoids keys: see `authentication-wif.md`.
 - The `STRUST` import sets up signing for the first service account only; the second one is the identity used for API access, named in the client key.
 - Sample RFC destinations must be copied to your own `Z` destinations; the source states you must create your own from the sample RFC destinations as templates.
@@ -95,6 +97,7 @@ Enable the IAM Service Account Credentials API plus the other supported APIs you
 - The same RFC destination and service-mapping pattern applies to every method; destination creation steps are in the install and configuration category (RFC destinations).
 - The source also shows the console click-paths for service account and key creation (omitted).
 - IAM, service accounts and organization policies belong to `gcp-foundation`.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (RFC destination authorization, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 
 ## Related
 

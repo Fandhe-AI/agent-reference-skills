@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GoogleSQL / INFORMATION_SCHEMA / bq CLI / Dataform CLI のリファレンスを Markdown twin から機械変換する。
 
-使い方: python3 -I gen_sqlref.py <twin_dir> <html_dir> <out_skill_dir> [--only <name,...>] [--fetched YYYY-MM-DD]
+使い方: python3 -I gen_sqlref.py <twin_dir> <html_dir> <out_skill_dir> [--only <name,...>] [--fetched YYYY-MM-DD] [--write <file>] [--existing <references dir>]
   twin_dir: fetch_guides.sh の出力（<path を __ で連結>.md）
   html_dir: 同名の .html（docs.cloud.google.com のレンダリング済みページ。結果表の罫線の照合用）
   out_skill_dir: 例 _/tools/gcp/out/gcp-bigquery（references/<group>/ に書く）
@@ -72,8 +72,12 @@ SQL_FIXES = [
      '- Corrected from the official docs: the "Handle inference errors" example selects `t.by` with the aggregate `AI.AGG` but has no `GROUP BY`, which GoogleSQL rejects; `GROUP BY t.by;` is added as in the page\'s other `AI.AGG` examples.'),
     ('bigqueryml-sql/ai-forecast.md',
      "covariate because the day of the week is known in advance.\n\n```sql\nWITH data AS (\n  SELECT\n    DATE(starttime) AS dt,\n    -- Set target columns to NULL for future dates to be forecasted.\n    IF(MIN(starttime) < '2016-06-01', COUNTIF(usertype = 'Subscriber'), NULL) AS subscriber_trips,\n    IF(MIN(starttime) < '2016-06-01', COUNTIF(usertype = 'Customer'), NULL) AS casual_trips,\n    -- Define the past covariate on historical dates and assign it to NULL for future dates.\n    IF(MIN(starttime) < '2016-06-01', AVG(tripduration / 60.0), NULL) AS avg_duration_min,\n    -- Define the future covariate on historical and future dates.\n    IF(EXTRACT(DAYOFWEEK FROM MIN(starttime)) IN (1, 7), 1.0, 0.0) AS is_weekend\n  FROM `bigquery-public-data.new_york.citibike_trips`\n  WHERE starttime >= '2016-01-01' AND starttime < '2016-06-08'\n  GROUP BY dt\n)\nSELECT\n  FORMAT_DATE('%Y-%m-%d', dt) AS trip_date,\n  subscriber_trips.value AS total_subscriber_trips,\n  casual_trips.value AS total_casual_trips\nFROM\n  AI.FORECAST(\n    TABLE data,\n    MODEL => 'TimesFM 3.0',\n    TIMESTAMP_COL => 'dt',\n    TARGET_COLS => ['subscriber_trips', 'casual_trips'],\n    PAST_COVARIATE_COLS => ['avg_duration_min'],\n    FUTURE_COVARIATE_COLS => ['is_weekend']\n  );",
-     "covariate because the day of the week is known in advance.\n\nAdapted (not in the official docs): `horizon => 7` is added, because the future covariate `is_weekend` covers only 2016-06-01 to 2016-06-07 and the default horizon is 10.\n\n```sql\nWITH data AS (\n  SELECT\n    DATE(starttime) AS dt,\n    -- Set target columns to NULL for future dates to be forecasted.\n    IF(MIN(starttime) < '2016-06-01', COUNTIF(usertype = 'Subscriber'), NULL) AS subscriber_trips,\n    IF(MIN(starttime) < '2016-06-01', COUNTIF(usertype = 'Customer'), NULL) AS casual_trips,\n    -- Define the past covariate on historical dates and assign it to NULL for future dates.\n    IF(MIN(starttime) < '2016-06-01', AVG(tripduration / 60.0), NULL) AS avg_duration_min,\n    -- Define the future covariate on historical and future dates.\n    IF(EXTRACT(DAYOFWEEK FROM MIN(starttime)) IN (1, 7), 1.0, 0.0) AS is_weekend\n  FROM `bigquery-public-data.new_york.citibike_trips`\n  WHERE starttime >= '2016-01-01' AND starttime < '2016-06-08'\n  GROUP BY dt\n)\nSELECT\n  FORMAT_DATE('%Y-%m-%d', dt) AS trip_date,\n  subscriber_trips.value AS total_subscriber_trips,\n  casual_trips.value AS total_casual_trips\nFROM\n  AI.FORECAST(\n    TABLE data,\n    MODEL => 'TimesFM 3.0',\n    TIMESTAMP_COL => 'dt',\n    TARGET_COLS => ['subscriber_trips', 'casual_trips'],\n    PAST_COVARIATE_COLS => ['avg_duration_min'],\n    FUTURE_COVARIATE_COLS => ['is_weekend'],\n    horizon => 7\n  );",
-     '- Corrected from the official docs: the multivariate example with past and future covariates gives `is_weekend` only for 2016-06-01 to 2016-06-07 and omits `HORIZON` (default `10`), although all input columns must span `CONTEXT_WINDOW` + `HORIZON`; `horizon => 7` is added, which also matches the seven rows of the example result.'),
+     "covariate because the day of the week is known in advance.\n\nAdapted (not in the official docs): `horizon => 7` is added, because the dates to forecast, for which the future covariate `is_weekend` must have values, run only from 2016-06-01 to 2016-06-07 in the input, and the default horizon is 10.\n\n```sql\nWITH data AS (\n  SELECT\n    DATE(starttime) AS dt,\n    -- Set target columns to NULL for future dates to be forecasted.\n    IF(MIN(starttime) < '2016-06-01', COUNTIF(usertype = 'Subscriber'), NULL) AS subscriber_trips,\n    IF(MIN(starttime) < '2016-06-01', COUNTIF(usertype = 'Customer'), NULL) AS casual_trips,\n    -- Define the past covariate on historical dates and assign it to NULL for future dates.\n    IF(MIN(starttime) < '2016-06-01', AVG(tripduration / 60.0), NULL) AS avg_duration_min,\n    -- Define the future covariate on historical and future dates.\n    IF(EXTRACT(DAYOFWEEK FROM MIN(starttime)) IN (1, 7), 1.0, 0.0) AS is_weekend\n  FROM `bigquery-public-data.new_york.citibike_trips`\n  WHERE starttime >= '2016-01-01' AND starttime < '2016-06-08'\n  GROUP BY dt\n)\nSELECT\n  FORMAT_DATE('%Y-%m-%d', dt) AS trip_date,\n  subscriber_trips.value AS total_subscriber_trips,\n  casual_trips.value AS total_casual_trips\nFROM\n  AI.FORECAST(\n    TABLE data,\n    MODEL => 'TimesFM 3.0',\n    TIMESTAMP_COL => 'dt',\n    TARGET_COLS => ['subscriber_trips', 'casual_trips'],\n    PAST_COVARIATE_COLS => ['avg_duration_min'],\n    FUTURE_COVARIATE_COLS => ['is_weekend'],\n    horizon => 7\n  );",
+     '- Corrected from the official docs: the multivariate example with past and future covariates has input rows for the dates to forecast (with `is_weekend`) only from 2016-06-01 to 2016-06-07 and omits `HORIZON` (default `10`), although all input columns must span `CONTEXT_WINDOW` + `HORIZON`; `horizon => 7` is added, which also matches the seven rows of the example result.'),
+    ('bigqueryml-sql/ai-forecast.md',
+     "covariate column and forecast daily bike trips:\n\n```sql\nWITH\n  raw_data AS (\n    SELECT\n      DATE(starttime) AS dt,\n      -- Set the target column to NULL for future dates to be forecasted.\n      IF(MIN(starttime) < '2016-06-01', COUNT(*), NULL) AS num_trips,\n      FORMAT_DATE('%A', DATE(MIN(starttime))) AS day_of_week\n    FROM `bigquery-public-data.new_york.citibike_trips`\n    WHERE starttime >= '2016-01-01' AND starttime < '2016-06-08'\n    GROUP BY dt\n  ),\n  encoded_data AS (\n    SELECT\n      dt,\n      num_trips,\n      -- Encode the categorical STRING column to INT64 across all rows.\n      ML.LABEL_ENCODER(day_of_week) OVER () AS day_of_week_encoded\n    FROM raw_data\n  )\nSELECT\n  FORMAT_DATE('%Y-%m-%d', dt) AS trip_date,\n  num_trips.value AS forecast_trips,\n  num_trips.prediction_interval_lower_bound AS trips_lb,\n  num_trips.prediction_interval_upper_bound AS trips_ub\nFROM\n  AI.FORECAST(\n    TABLE encoded_data,\n    model => 'TimesFM 3.0',\n    timestamp_col => 'dt',\n    target_cols => ['num_trips'],\n    future_covariate_cols => ['day_of_week_encoded']\n  );",
+     "covariate column and forecast daily bike trips:\n\nAdapted (not in the official docs): `horizon => 7` is added, because the dates to forecast, for which the future covariate `day_of_week_encoded` must have values, run only from 2016-06-01 to 2016-06-07 in the input, and the default horizon is 10.\n\n```sql\nWITH\n  raw_data AS (\n    SELECT\n      DATE(starttime) AS dt,\n      -- Set the target column to NULL for future dates to be forecasted.\n      IF(MIN(starttime) < '2016-06-01', COUNT(*), NULL) AS num_trips,\n      FORMAT_DATE('%A', DATE(MIN(starttime))) AS day_of_week\n    FROM `bigquery-public-data.new_york.citibike_trips`\n    WHERE starttime >= '2016-01-01' AND starttime < '2016-06-08'\n    GROUP BY dt\n  ),\n  encoded_data AS (\n    SELECT\n      dt,\n      num_trips,\n      -- Encode the categorical STRING column to INT64 across all rows.\n      ML.LABEL_ENCODER(day_of_week) OVER () AS day_of_week_encoded\n    FROM raw_data\n  )\nSELECT\n  FORMAT_DATE('%Y-%m-%d', dt) AS trip_date,\n  num_trips.value AS forecast_trips,\n  num_trips.prediction_interval_lower_bound AS trips_lb,\n  num_trips.prediction_interval_upper_bound AS trips_ub\nFROM\n  AI.FORECAST(\n    TABLE encoded_data,\n    model => 'TimesFM 3.0',\n    timestamp_col => 'dt',\n    target_cols => ['num_trips'],\n    future_covariate_cols => ['day_of_week_encoded'],\n    horizon => 7\n  );",
+     '- Corrected from the official docs: the categorical covariate example has input rows for the dates to forecast (with `day_of_week_encoded`) only from 2016-06-01 to 2016-06-07 and omits `HORIZON` (default `10`), although all input columns must span `CONTEXT_WINDOW` + `HORIZON`; `horizon => 7` is added, which also matches the seven rows of the example result.'),
     ('bigqueryml-sql/ai-generate-text.md',
      "```googlesql\nSELECT\n  uri,\n  result\nFROM\n  AI.GENERATE_TEXT(\n    MODEL\n      `mydataset.dog_identifier_model`,\n    TABLE `mydataset.dogs`\n      STRUCT(\n        'What is the breed of the dog?' AS PROMPT,\n        .01 AS TEMPERATURE,\n        [STRUCT('HARM_CATEGORY_HATE_SPEECH' AS category,\n          'BLOCK_LOW_AND_ABOVE' AS threshold),\n        STRUCT('HARM_CATEGORY_DANGEROUS_CONTENT' AS category,\n          'BLOCK_MEDIUM_AND_ABOVE' AS threshold)] AS safety_settings));\n",
      "Adapted (not in the official docs): a comma is added between the `TABLE` argument and the `STRUCT` argument.\n\n```googlesql\nSELECT\n  uri,\n  result\nFROM\n  AI.GENERATE_TEXT(\n    MODEL\n      `mydataset.dog_identifier_model`,\n    TABLE `mydataset.dogs`,\n      STRUCT(\n        'What is the breed of the dog?' AS PROMPT,\n        .01 AS TEMPERATURE,\n        [STRUCT('HARM_CATEGORY_HATE_SPEECH' AS category,\n          'BLOCK_LOW_AND_ABOVE' AS threshold),\n        STRUCT('HARM_CATEGORY_DANGEROUS_CONTENT' AS category,\n          'BLOCK_MEDIUM_AND_ABOVE' AS threshold)] AS safety_settings));\n",
@@ -1707,6 +1711,14 @@ SQL_FIXES = [
      'Given an identical `keyset` and `plaintext`, this function returns the same\nciphertext each time',
      'Given an identical `keyset`, `plaintext` and `additional_data`, this function returns the same\nciphertext each time',
      '- Corrected from the official docs: the `DETERMINISTIC_ENCRYPT` description says the same ciphertext is returned for an identical `keyset` and `plaintext`. The same description says that `additional_data` binds the ciphertext to its context and must be passed again to decrypt it, so `additional_data` must also be identical; it is added to the condition.'),
+    ('googlesql-functions/fpe_functions.md',
+     'plaintext `favorite_animal` using the first_level_keyset provided. You can see\nthat the ciphertext for `favorite_animal` is the same for customers 2 and 3\nsince their plaintext `favorite_animal` is the same.\n',
+     'plaintext `favorite_animal` using the first_level_keyset provided. The\nciphertext is the same only when the keyset, the plaintext, and\n`additional_data` are all identical. This example passes `customer_id` as\n`additional_data`, so the ciphertexts for customers 2 and 3 differ although\ntheir plaintext `favorite_animal` is the same.\n\nAdapted (not in the official docs): the input table `daead.RawCustomerData`, which this page never creates, is changed to `aead.RawCustomerData`, the table created at the start of this example.\n',
+     "- Corrected from the official docs: the text before the `daead.EncryptedCustomerData` example says the ciphertext is the same for customers 2 and 3 because their plaintext is the same. The example passes each row's `customer_id` as `additional_data`, which is bound to the ciphertext, and customers 2 and 3 have different IDs, so their ciphertexts differ; the sentence is changed accordingly."),
+    ('googlesql-functions/fpe_functions.md',
+     '  daead.RawCustomerData;',
+     '  aead.RawCustomerData;',
+     '- Corrected from the official docs: the `DETERMINISTIC_ENCRYPT` example reads `daead.RawCustomerData`, which no step on this page creates; the input is changed to `aead.RawCustomerData`, the table that the first statement of this example creates.'),
     ('googlesql-functions/aead_encryption_functions.md',
      None,
      None,
@@ -2736,6 +2748,68 @@ only to legacy SQL queries.''',
 
 def is_present(group, fname):
     return PRESENT is None or f'{group}/{fname}' in PRESENT
+
+
+# twin が古く描画ページと食い違うブロックの差し替え（形式は SQL_FIXES と同じ。SQL_FIXES の末尾に足す）
+STALE_TWIN_FIXES = [
+    ('bigqueryml-sql/ai-predict.md',
+     '```text\n+---+---+---+---+---+---+\n| mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score            | explained_variance  |\n+---+---+---+---+---+---+\n| 158.33734939759032  | 46334.843373493975 | 0.0027285838904596953  | 104.0                 | 0.91609072642998024 | 0.91803270745448851 |\n+---+---+---+---+---+---+\n```',
+     '```text\n+---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+\n| mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score           | explained_variance |\n+---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+\n| 242.77805937500003  | 94772.03591076749  | 0.006140187282635809   | 194.39579999999978    | 0.8714974322070121 | 0.8715847148416938 |\n+---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+\n```',
+     '- Corrected from the official docs (Markdown twin): the twin is out of date for the result table of the `ML.METRICS` example; it shows the values that belong to a query that splits the data with `RAND()`, while the query on the rendered page splits it with `FARM_FINGERPRINT`. The table is taken from the rendered page.'),
+]
+SQL_FIXES += STALE_TWIN_FIXES
+REPLACED_UNMATCHED_PAGES = {f[0] for f in STALE_TWIN_FIXES}  # 変換の Note の文言を変えるページ
+
+
+# 部分更新: --write <file>（"<group>/<file>.md" を 1 行ずつ）のページだけを書く（README は書かない）。
+# 入力は全ページを読んでリンク解決に使い、SQL_FIXES は書くページにだけ当てる。
+# --existing <references dir>（--write では必須）: 書かないページへのリンクは実在する見出しだけをローカルに残し、
+# 既存ページのフェンス名に合わせる（全ページの生成でも有効）
+def option_value(name):
+    """オプションの値。無ければ None、値が欠けていれば使い方を示して終了する。"""
+    if name not in args:
+        return None
+    i = args.index(name) + 1
+    if i >= len(args) or not args[i] or args[i].startswith('--'):
+        sys.exit(f'{name} の値がありません\n\n{__doc__}')
+    return args[i]
+
+
+def read_names(fp):
+    if not os.path.isfile(fp):
+        sys.exit(f'--write のファイルがありません: {fp}')
+    with open(fp, encoding='utf-8') as f:
+        return set(f.read().split())
+
+
+_write_list = option_value('--write')
+WRITE = read_names(_write_list) if _write_list else None
+EXISTING = option_value('--existing')
+if WRITE is not None and EXISTING is None:
+    sys.exit('--write には --existing <references dir> が必要です（無いと、書かないページへのリンクがすべて公式 URL になる）')
+if EXISTING is not None and not os.path.isdir(EXISTING):
+    sys.exit(f'--existing のディレクトリがありません: {EXISTING}')
+
+
+def existing_text(group, fname):
+    fp = os.path.join(EXISTING or '', group, fname)
+    if not EXISTING or not os.path.isfile(fp):
+        return None
+    with open(fp, encoding='utf-8') as f:
+        return f.read()
+
+
+def is_linkable(group, fname, anchor):
+    """ローカルリンクにしてよいか。"""
+    if not is_present(group, fname):
+        return False
+    if WRITE is None or f'{group}/{fname}' in WRITE:
+        return True
+    text = existing_text(group, fname)
+    if text is None:
+        return False
+    seen = {}
+    return not anchor or anchor in {slug(tx, seen) for _, tx in headings_of(text.split('\n'))}
 # 索引・案内だけのページ（本文に固有の内容が無い）。functions-all は googlesql-functions/README.md の行になる
 SKIP = {'bigquery/docs/reference/standard-sql/functions-all',
         'bigquery/docs/reference/standard-sql/window-functions',
@@ -3391,8 +3465,8 @@ def main():
                     return m.group(0)
             else:
                 tf = b['files'][0][0]
-            back = rev is not None and not is_present(b['group'], tf)
-            if not back and not is_present(b['group'], tf):
+            back = rev is not None and not is_linkable(b['group'], tf, a)
+            if not back and not is_linkable(b['group'], tf, a):
                 return m.group(0)
             if p == here_path and tf == here_file:
                 return '](#' + a + ')' if a else m.group(0)
@@ -3414,7 +3488,7 @@ def main():
                 return rev[m.group(0)][0]
             g, fn, a = m.group(2) or here_group, m.group(3), m.group(4)
             pp = fidx.get((g, fn))
-            if pp is None or is_present(g, fn):
+            if pp is None or is_linkable(g, fn, a or ''):
                 return m.group(0)
             if a:
                 oa = next((k for k, v in built[pp]['alias'].items() if v == (fn, a)), a)
@@ -3422,21 +3496,42 @@ def main():
             return '](' + BASE + pp + ')'
         return loc_re.sub(rep, text)
 
+    if WRITE is not None:
+        unknown = sorted(WRITE - {f'{bb["group"]}/{fn}' for bb in built.values() for fn, _ in bb['files']})
+        if unknown:
+            sys.exit('--write に、入力から生成されないページがあります: ' + ', '.join(unknown))
+
     for path, b in built.items():
         d = os.path.join(OUT, 'references', b['group'])
         os.makedirs(d, exist_ok=True)
         n = len(b['files'])
         for i, (fname, pl) in enumerate(b['files'], 1):
             text = '\n'.join(pl).rstrip('\n')
+            if WRITE is not None and f'{b["group"]}/{fname}' not in WRITE:
+                continue
             # コード内はリンク置換しない
             segs = re.split(r'(^\s*(?:`{3,}|~{3,})[^\n]*\n.*?^\s*(?:`{3,}|~{3,})\s*$)', text, flags=re.S | re.M)
             rev = {}
             text = ''.join(s if k % 2 else relink(s, path, fname, rev) for k, s in enumerate(segs))
+            old_page = existing_text(b['group'], fname)
+
+            def normalize(s):
+                # 既存ページの fence 名を保つ
+                if old_page is not None and '```googlesql' not in old_page:
+                    s = re.sub(r'^([ \t]*`{3,})googlesql$', r'\1sql', s, flags=re.M)
+                # twin はコード表記の中に <var> を残す
+                # 左から順にバッククォートを対にする（隣のコード表記との間の </var> は消さない）
+                return re.sub(r'`[^`\n]*`', lambda m: re.sub(r'</?var>', '', m.group(0)), s)
+            if EXISTING is not None:  # 全ページの生成でも、--existing を付ければ部分更新と同じ表記になる
+                text = normalize(text)
             fixnotes = []
             edited = f'{b["group"]}/{fname}' in STD_PREFIX_PAGES  # 公式の本文・コードを書き換えたページ
             for fp, old, new, note in SQL_FIXES:
                 if fp == f'{b["group"]}/{fname}':
                     if old is not None:  # None は Notes の追記のみ
+                        # 本文を正規化したときは、正規化の前の表記で書かれた項目も同じ正規化で照合する
+                        if EXISTING is not None and text.count(old) != 1:
+                            old, new = normalize(old), normalize(new)
                         assert text.count(old) == 1, (fp, old)
                         text = text.replace(old, new)
                         edited = True
@@ -3444,7 +3539,7 @@ def main():
                         fixnotes.append(note)
             if f'{b["group"]}/{fname}' in STD_PREFIX_PAGES:
                 text = std_prefix(text)
-            if PRESENT is not None:
+            if PRESENT is not None or WRITE is not None:
                 segs = re.split(r'(^\s*(?:`{3,}|~{3,})[^\n]*\n.*?^\s*(?:`{3,}|~{3,})\s*$)', text, flags=re.S | re.M)
                 text = ''.join(s if k % 2 else unrelink(s, rev, b['group']) for k, s in enumerate(segs))
             segs = re.split(r'(^\s*(?:`{3,}|~{3,})[^\n]*\n.*?^\s*(?:`{3,}|~{3,})\s*$)', text, flags=re.S | re.M)
@@ -3465,12 +3560,16 @@ def main():
                 notes.append('- The official page has no code example; the snippet is taken verbatim from a related '
                              f'page of the same reference ({BORROW[path][0]}).')
             notes += fixnotes
+            if f'{b["group"]}/{fname}' in REPLACED_UNMATCHED_PAGES:  # 差し替えたブロックは「twin のまま」ではない
+                kept = 'has no matching block on the rendered page and is kept as in the twin'
+                assert notes[1].count(kept) == 1, (fname, notes[1])  # 文言が変わったら誤った注記を残さず止める
+                notes[1] = notes[1].replace(kept, 'is replaced as described in the Notes below')
             if ld:
                 notes.append(f'- `{ld}` is disabled for this file because a verbatim string in the official text '
                              'is a false positive for that rule.')
             rel = ['- [Index of this directory](./README.md)']
             for j, (fn2, _) in enumerate(b['files'], 1):
-                if j != i and is_present(b['group'], fn2):
+                if j != i and is_linkable(b['group'], fn2, ''):
                     rel.append(f'- [{b["title"]} (part {j} of {n})](./{fn2})')
             out = (f'---\nsource: {BASE}{path}\n---\n\n{lint}# {h1}\n\n## Signature / Usage\n\n{text}\n\n'
                    f'## Notes\n\n' + '\n'.join(notes) + '\n\n## Related\n\n' + '\n'.join(rel) + '\n')
@@ -3483,7 +3582,7 @@ def main():
           'bigqueryml-sql': 'BigQuery ML SQL', 'graph-gql': 'BigQuery Graph (GQL)',
           'information-schema': 'INFORMATION_SCHEMA views', 'bq-cli': 'bq command-line tool',
           'dataform-cli': 'Dataform CLI and Dataform core', 'legacy-sql': 'Legacy SQL'}
-    for g, items in sorted(groups.items()):
+    for g, items in sorted(groups.items() if WRITE is None else []):
         rows = []
         for path, b in sorted(items, key=lambda x: x[1]['files'][0][0]):
             n = len(b['files'])

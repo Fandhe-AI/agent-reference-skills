@@ -237,7 +237,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `anywhereCacheId` | string | The ID of the Anywhere cache instance. |
 | `bucket` | string | The name of the bucket containing this cache instance. |
 | `createTime` | string (date-time) | The creation time of the cache instance in RFC 3339 format. |
-| `id` | string | The ID of the resource, including the project number, bucket name and anywhere cache ID. |
+| `id` | string | The ID of the resource, including the bucket name and Anywhere Cache ID, in the format {bucket}/{anywhereCacheId}. For example, example-bucket/us-east1-b. |
 | `ingestOnWrite` | boolean | Specifies whether objects are ingested into the cache upon write. |
 | `kind` | string | The kind of item this is. For Anywhere Cache, this is always storage#anywhereCache. |
 | `pendingUpdate` | boolean | True if the cache instance has an active Update long-running operation. |
@@ -406,6 +406,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | The kind of item this is. For storage layout, this is always storage#storageLayout. |
 | `location` | string | The location of the bucket. |
 | `locationType` | string | The type of the bucket location. |
+| `rapidCacheInfo` | object | The Rapid Cache configuration for the bucket. |
+| `rapidCacheInfo.cacheType` | string | The type of cache in the bucket. Set to `rapid-cache` or `rapid-cache-ultra`, only if there is a cache present. |
 
 ### `Buckets` fields
 
@@ -624,6 +626,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `timeFinalized` | string (date-time) | The time when the object was finalized. |
 | `timeStorageClassUpdated` | string (date-time) | The time at which the object's storage class was last changed. When the object is initially created, it will be set to timeCreated. |
 | `updated` | string (date-time) | The modification time of the object metadata in RFC 3339 format. Set initially to object creation time and then updated whenever any metadata of the object changes. This includes changes made by a requester, such as modifying custom metadata, as well as changes made by Cloud Storage on behalf of a requester, such as changing the storage class based on an Object Lifecycle Configuration. |
+| `zonalAvailabilityInfo` | object | Information about the object's availability in Rapid Cache Ultra (RCU) zonal caches. This field will only populate once the object is loaded into the cache. |
+| `zonalAvailabilityInfo.availableZones` | `array<string>` | A list of zones where the object has a zonal copy. The zone names are expected to be in lower-dash case format (e.g., 'us-central1-a'). |
 
 ### `ObjectAccessControl` fields
 
@@ -703,7 +707,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `bucket` | string | The name of the bucket containing this cache instance. |
 | `cacheType` | string | The type of Rapid Cache this represents. Valid values include: "rapid-cache" and "rapid-cache-ultra". |
 | `createTime` | string (date-time) | The creation time of the cache instance in RFC 3339 format. |
-| `id` | string | The ID of the resource, including the project number, bucket name and rapid cache ID. |
+| `id` | string | The ID of the resource, including the bucket name and Rapid Cache ID, in the format {bucket}/{rapidCacheId}. For example, example-bucket/us-east1-b. |
 | `ingestOnWrite` | boolean | Specifies whether objects are ingested into the cache upon write. |
 | `kind` | string | The kind of item this is. For Rapid Cache, this is always storage#rapidCache. |
 | `pendingUpdate` | boolean | True if the cache instance has an active Update long-running operation. |
@@ -772,7 +776,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `storage` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/storage.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261009) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/storage.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `storage` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/storage.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261117) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/storage.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.
 - Corrected from the official docs (the Discovery text above is verbatim): the `ServiceAccount` type is described as "A subscription to receive Google PubSub notifications", its `email_address` as "The ID of the notification" and its `kind` as `storage#notification`; these texts are copied from `Notification`. `ServiceAccount` is the response of `storage.projects.serviceAccount.get` ("Get the email address of this project's Google Cloud Storage service account"): `email_address` is that service account's email address, and `kind` is `storage#serviceAccount` (the field default in Discovery).
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.

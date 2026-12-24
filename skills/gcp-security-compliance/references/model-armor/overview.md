@@ -94,10 +94,11 @@ export TEMPLATE_CONFIG='{
 | Malicious URL detection | Scans only the first 256 URLs found in a prompt or response. |
 | Prompt injection and jailbreak input | Fewer than three words returns `NO_MATCH_FOUND`. |
 | CSAM filter, floor settings | Enabled by default at `High` (floor settings are global resources). |
-| CSAM filter, templates | Enabled by default at `High` in regions that support CSAM detection or when data residency compliance is disabled; disabled by default in regions without support when data residency compliance is enabled (cannot create or update a template with CSAM enabled unless data residency compliance is disabled in the template). CSAM is configurable only through the API, not the console. |
-| Document size | 4 MB; larger files are skipped. Files smaller than 69 bytes are rejected with `InvalidDocumentInputException`. |
+| CSAM filter, configuration | Enable or disable it and set its confidence level in templates and floor settings with the API, or with the gcloud flags `--csam-filter-settings-enforcement` (`enabled` / `disabled`) and `--csam-filter-settings-confidence-level`; not available in the console. |
+| CSAM filter, templates | Enabled by default at `High` in regions that support CSAM detection or when data residency compliance is disabled; disabled by default in regions without support when data residency compliance is enabled (cannot create or update a template with CSAM enabled unless data residency compliance is disabled in the template). |
+| Document size | 4 MB; larger files are skipped (`EXECUTION_SKIPPED`). Files smaller than 69 bytes are rejected with `InvalidDocumentInputException`. |
 | Document types | PDF; CSV; TXT; DOCX, DOCM, DOTX, DOTM; PPTX, PPTM, POTX, POTM, POT; XLSX, XLSM, XLTX, XLTM. |
-| Image screening (Preview) | JPEG, PNG, BMP only; 4 MB or smaller; one image per request; not images embedded in files; not images combined with text in `SanitizeUserPrompt` / `SanitizeModelResponse`; only the `us` and `eu` multi-regions (otherwise `invocation_result` is `FAILURE`). |
+| Image screening | Standalone BMP, GIF, JPEG, PNG and TIFF, 4 MB or smaller, one image per request, not combined with text in `SanitizeUserPrompt` / `SanitizeModelResponse`. Images embedded in supported rich text documents: at most 5 per document, otherwise the whole document is skipped. Only the `us` and `eu` multi-regions (otherwise `invocationResult` is `FAILURE`). GA since November 10, 2026. |
 | Tested languages | Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish (responsible AI and prompt injection filters; other languages vary in quality). |
 | Data in transit | TLS 1.2 and later. |
 | Tokens | About 4 characters per token; tokens are used for pricing and filter limit enforcement. |
@@ -108,7 +109,7 @@ export TEMPLATE_CONFIG='{
 |---|
 | Each prompt and response is inspected independently as a single-turn request; no conversation history. |
 | Encoded content (Base64, hexadecimal, URL encoding, ciphertext) is not decoded or inspected. |
-| Audio and video are not supported; prompts combining text and images in one request are not supported. |
+| Audio and video are not supported; standalone prompts combining text and images in one request are not supported (enable both modalities to screen a document that contains both). |
 
 ## Notes
 
@@ -121,7 +122,11 @@ export TEMPLATE_CONFIG='{
 - Model Armor is stateless and keeps content in memory only; content is stored only if Cloud Logging is enabled. Processing stays in the chosen geography (such as `US` or `EU`). Only active filters transmit data.
 - Pricing: standalone or as part of Security Command Center; skipped data is not charged. See https://cloud.google.com/security/products/model-armor#pricing and https://cloud.google.com/security-command-center/pricing#model-armor-in-security-command-center.
 - The overview page itself has no code; Snippet taken from https://docs.cloud.google.com/model-armor/model-armor-vertex-integration
-- Source: https://docs.cloud.google.com/model-armor/overview (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- The source page says the CSAM filter can be configured "only by using the Model Armor API"; the gcloud reference for `model-armor templates create` / `update` and `floorsettings update` lists the two CSAM flags.
+- Source: https://docs.cloud.google.com/model-armor/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/model-armor/screen-images (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/model-armor/release-notes (November 5 and 10, 2026 entries; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/model-armor/templates/create, https://docs.cloud.google.com/sdk/gcloud/reference/model-armor/templates/update and https://docs.cloud.google.com/sdk/gcloud/reference/model-armor/floorsettings/update (CSAM flags; retrieved 2026-12-24)
 
 ## Related
 

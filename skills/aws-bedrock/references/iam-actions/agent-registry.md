@@ -8,6 +8,32 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `agent-registry:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `agent-registry` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-record-visibility-examples.html (lines 466-486 of its Markdown twin https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-record-visibility-examples.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "agent-registry:SearchDiscoverableRegistryRecords",
+        "agent-registry:ListDiscoverableRegistryRecords",
+        "agent-registry:InvokeRegistryMcp"
+      ],
+      "Resource": "arn:aws:agent-registry:us-east-1:111122223333:registry/<registryId>",
+      "Condition": {"StringEquals": {"aws:ResourceTag/team": "${aws:PrincipalTag/team}"}}
+    },
+    {
+      "Effect": "Allow",
+      "Action": "agent-registry:GetDiscoverableRegistryRecord",
+      "Resource": "arn:aws:agent-registry:us-east-1:111122223333:registry/<registryId>/record/*",
+      "Condition": {"StringEquals": {"aws:ResourceTag/team": "${aws:PrincipalTag/team}"}}
+    }
+  ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -34,9 +60,11 @@ Use `agent-registry:<Action>` in the `Action` element of an IAM policy. The tabl
 | `agent-registry:ListRegistries` | Grants permission to list existing registries | List | not listed | not listed |
 | `agent-registry:ListRegistryRecords` | Grants permission to list existing registry records in a registry | List | registry\* | `aws:ResourceTag/${TagKey}` |
 | `agent-registry:ListTagsForResource` | Grants permission to list tags for an Agent Registry resource | List | publisher, registry, registry-record | `aws:ResourceTag/${TagKey}` |
+| `agent-registry:QuarantineRegisteredWorkload` | Grants permission to quarantine the workload that a registry record describes, denying its invocation until the quarantine is lifted | Write | registry-record\* | `aws:ResourceTag/${TagKey}` |
 | `agent-registry:SearchDiscoverableRegistryRecords` | Grants permission to search for registry records | Read | registry\* | `aws:ResourceTag/${TagKey}` |
 | `agent-registry:SubmitRegistryRecordForApproval` | Grants permission to submit a registry record for approval | Write | registry-record\* | `aws:ResourceTag/${TagKey}` |
 | `agent-registry:TagResource` | Grants permission to tag an Agent Registry resource | Tagging, Write | publisher, registry, registry-record | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
+| `agent-registry:UnquarantineRegisteredWorkload` | Grants permission to lift the quarantine on the workload that a registry record describes, restoring its invocation | Write | registry-record\* | `aws:ResourceTag/${TagKey}` |
 | `agent-registry:UntagResource` | Grants permission to untag an Agent Registry resource | Tagging, Write | publisher, registry, registry-record | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `agent-registry:UpdatePublisherAssociationApprovalStatus` | Grants permission to approve or reject a registry record's publisher association | Write | registry-record\* | `aws:ResourceTag/${TagKey}` |
 | `agent-registry:UpdateRegistry` | Grants permission to update an existing registry | Write | registry\* | `aws:ResourceTag/${TagKey}` |
@@ -45,6 +73,7 @@ Use `agent-registry:<Action>` in the `Action` element of an IAM policy. The tabl
 | `agent-registry:ValidatePublisher` | Grants permission to start domain verification for a publisher | Write | publisher\* | `aws:ResourceTag/${TagKey}` |
 | `agent-registry:DeleteResourcePolicy` | Grants permission to delete the resource-based policy from a specified resource | Write | publisher, registry | `aws:ResourceTag/${TagKey}` |
 | `agent-registry:GetResourcePolicy` | Grants permission to retrieve the resource-based policy for a specified resource | Read | publisher, registry | `aws:ResourceTag/${TagKey}` |
+| `agent-registry:PutRecordVisibilityConfiguration` | Grants permission to set, replace, or remove a registry's record visibility configuration through CreateRegistry or UpdateRegistry | Permissions management, Write | registry\* | `aws:ResourceTag/${TagKey}` |
 | `agent-registry:PutResourcePolicy` | Grants permission to set a resource-based policy for a specified resource | Write | publisher, registry | `aws:ResourceTag/${TagKey}` |
 
 ### Resource types
@@ -74,8 +103,8 @@ Use `agent-registry:<Action>` in the `Action` element of an IAM policy. The tabl
 | `SearchDiscoverableRegistryRecords` | `agent-registry` | `agent-registry:SearchDiscoverableRegistryRecords` |
 | `AssociatePublisher` | `agent-registry-control` | `agent-registry:AssociatePublisher` |
 | `CreatePublisher` | `agent-registry-control` | `agent-registry:CreatePublisher`, `agent-registry:TagResource` |
-| `CreateRegistry` | `agent-registry-control` | `agent-registry:CreateRegistry`, `agent-registry:TagResource` |
-| `CreateRegistryRecord` | `agent-registry-control` | `agent-registry:CreateRegistryRecord`, `agent-registry:TagResource`, `bedrock-agentcore:GetResourceOauth2Token`, `bedrock-agentcore:GetWorkloadAccessToken`, `iam:PassRole` |
+| `CreateRegistry` | `agent-registry-control` | `agent-registry:CreateRegistry`, `agent-registry:PutRecordVisibilityConfiguration`, `agent-registry:TagResource` |
+| `CreateRegistryRecord` | `agent-registry-control` | `agent-registry:CreateRegistryRecord`, `agent-registry:TagResource`, `iam:PassRole` |
 | `DeletePublisher` | `agent-registry-control` | `agent-registry:DeletePublisher` |
 | `DeleteRegistry` | `agent-registry-control` | `agent-registry:DeleteRegistry` |
 | `DeleteRegistryRecord` | `agent-registry-control` | `agent-registry:DeleteRegistryRecord` |
@@ -88,19 +117,21 @@ Use `agent-registry:<Action>` in the `Action` element of an IAM policy. The tabl
 | `ListRegistries` | `agent-registry-control` | `agent-registry:ListRegistries` |
 | `ListRegistryRecords` | `agent-registry-control` | `agent-registry:ListRegistryRecords` |
 | `ListTagsForResource` | `agent-registry-control` | `agent-registry:ListTagsForResource` |
+| `QuarantineRegisteredWorkload` | `agent-registry-control` | `agent-registry:QuarantineRegisteredWorkload` |
 | `SubmitRegistryRecordForApproval` | `agent-registry-control` | `agent-registry:SubmitRegistryRecordForApproval` |
 | `TagResource` | `agent-registry-control` | `agent-registry:TagResource` |
+| `UnquarantineRegisteredWorkload` | `agent-registry-control` | `agent-registry:UnquarantineRegisteredWorkload` |
 | `UntagResource` | `agent-registry-control` | `agent-registry:UntagResource` |
 | `UpdatePublisherAssociationApprovalStatus` | `agent-registry-control` | `agent-registry:UpdatePublisherAssociationApprovalStatus` |
-| `UpdateRegistry` | `agent-registry-control` | `agent-registry:UpdateRegistry` |
-| `UpdateRegistryRecord` | `agent-registry-control` | `agent-registry:UpdateRegistryRecord`, `bedrock-agentcore:GetResourceOauth2Token`, `bedrock-agentcore:GetWorkloadAccessToken`, `iam:PassRole` |
+| `UpdateRegistry` | `agent-registry-control` | `agent-registry:PutRecordVisibilityConfiguration`, `agent-registry:UpdateRegistry` |
+| `UpdateRegistryRecord` | `agent-registry-control` | `agent-registry:UpdateRegistryRecord`, `iam:PassRole` |
 | `UpdateRegistryRecordStatus` | `agent-registry-control` | `agent-registry:UpdateRegistryRecordStatus` |
 | `ValidatePublisher` | `agent-registry-control` | `agent-registry:ValidatePublisher` |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_agent-registry.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: the IAM page of the service's own guide linked from the Service Authorization Reference could not be retrieved as a Markdown twin, and none of the 655 pages of the IAM User Guide searched (Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `agent-registry:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_agent-registry.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-record-visibility-examples.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-record-visibility-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

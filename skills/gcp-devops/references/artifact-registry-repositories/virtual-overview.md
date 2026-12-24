@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/artifact-registry/docs/repositories/virtua
 
 # Virtual repository overview
 
-A virtual repository is a single endpoint that serves same-format artifacts from one or more upstream repositories. It simplifies client configuration, enables safer dependency resolution and helps prevent dependency confusion attacks. Artifact Registry quotas and limits apply to virtual repositories.
+A virtual repository is a single endpoint that serves same-format artifacts from one or more upstream repositories. It simplifies client configuration, enables safer dependency resolution and helps mitigate dependency confusion attacks. Artifact Registry quotas and limits apply to virtual repositories.
 
 ## Signature / Usage
 
@@ -27,6 +27,9 @@ gcloud artifacts repositories create virtual-repo \
 2. Create a standard repository for your private packages.
 3. Create a virtual repository that prioritizes your standard repository if a version of the same package exists in both.
 4. Configure package managers and other tools to read from the virtual repository only, so client logic is not involved in repository selection.
+5. Use lock files with cryptographic hash or signature verification, rather than pinning versions in requests alone, to pin both direct and transitive dependencies and verify artifact integrity.
+
+Virtual repository priority alone does not prevent a client from choosing a higher (possibly malicious) version from a public upstream when you do not specify a version.
 
 ## Options / Props
 
@@ -58,11 +61,11 @@ gcloud artifacts repositories create virtual-repo \
 ## Notes
 
 - If a client such as Python `pip` is configured to search both PyPI and a virtual repository, a package can be downloaded directly from PyPI because `pip` always picks the latest version regardless of source. Configure `pip` to search only the virtual repository so priorities (including a remote repository proxying PyPI) apply.
+- Source inconsistency: this overview names only standard or remote repositories as upstream types, while the create-virtual-repositories page (`virtual-repo.md` in the remote-virtual category) and `repositories.md` say an upstream can be a standard, remote or virtual repository, and the connector repository overview (https://docs.cloud.google.com/artifact-registry/docs/repositories/connector-overview, retrieved 2026-12-24; connector mode is generally available since 2026-12-08) describes virtual repositories in front of connector repositories.
 - Snippet taken from https://docs.cloud.google.com/artifact-registry/docs/repositories/virtual-repo. The upstream policy file format is described on that page.
-- Source inconsistency: this overview names standard or remote repositories as upstream types, while the create-virtual-repositories page (`virtual-repo.md` in the remote-virtual category) and `repositories.md` state that an upstream can be a standard, remote or virtual repository.
-- Other modes: standard (default; upload directly), remote (caches after first download), connector (Preview; proxies without caching, for full auditability or no-caching policies).
+- Other modes: standard (default; upload directly), remote (caches after first download), connector (generally available since 2026-12-08; proxies without caching, for full auditability or no-caching policies).
 - Grant the Artifact Registry service account access to the upstream repositories explicitly when setting up virtual repositories (see the access-control section of the repositories page).
-- Source: https://docs.cloud.google.com/artifact-registry/docs/repositories/virtual-overview (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/artifact-registry/docs/repositories/virtual-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

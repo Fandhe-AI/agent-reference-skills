@@ -10,6 +10,6 @@
 | VPC accessible services | Limit services reachable from VPC networks inside a perimeter; service patterns | [vpc-accessible-services.md](./vpc-accessible-services.md) |
 | Private connectivity | Private Google Access, restricted VIP ranges, VPC and on-premises examples | [private-connectivity.md](./private-connectivity.md) |
 | Restricted VIP services | Services supported by restricted.googleapis.com with support stages | [restricted-vip-services.md](./restricted-vip-services.md) |
-| Supported identities | Identity formats for ingress and egress rules, deleted principals | [supported-identities.md](./supported-identities.md) |
+| Supported identities | Identity formats for ingress and egress rules, service agent principal sets, deleted principals | [supported-identities.md](./supported-identities.md) |
 | Access level design | Allowlist design by IP, identity, and device; enforcement rollout | [access-level-design.md](./access-level-design.md) |
 | Quotas and limits | Perimeter, access policy, and organization limits | [quotas.md](./quotas.md) |

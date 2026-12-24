@@ -4,7 +4,7 @@ SKILL.md から分けた節。原文のまま置いている。
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-18（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分: gcloud 593.0.0 の help・IAM roles-permissions reference・Discovery document）
+- 取得日: 2026-11-18（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分: gcloud 593.0.0 / 596.0.1 の help・IAM roles-permissions reference・Discovery document）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（Discovery は `google-api-python-client` 同梱の `main` 時点、commit SHA は未記録）。他の 17 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）。`web-security-scanner` は alpha のみ、`workspace-key-access` は beta のみ

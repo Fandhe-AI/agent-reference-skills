@@ -72,7 +72,7 @@ INSTANCE_ID-PROJECT_NUMBER.LOCATION.sourcemanager.dev
 | Item | Value |
 |------|-------|
 | `INSTANCE_ID` | Permanent ID. Lowercase letters, numbers and hyphens only; must start with a letter; cannot be changed after creation. |
-| `LOCATION` | Region of the instance (see the Locations page of the official docs). |
+| `LOCATION` | Region of the instance (see the Locations page of the official docs): `us-central1`, `northamerica-northeast1`, `us-east1`, `us-west2`, `asia-east1`, `asia-northeast1`, `asia-northeast3`, `australia-southeast1`, `europe-west2`, `europe-west4`, `me-west1`, `me-central2`. |
 | CMEK key location | Must be in the same location as the instance; may be in a different project. |
 | Time to create | Up to 60 minutes. |
 | Instance creation role | `roles/securesourcemanager.instanceOwner` on the project (the basic `roles/owner` also contains the permissions; not for production). |
@@ -81,6 +81,7 @@ INSTANCE_ID-PROJECT_NUMBER.LOCATION.sourcemanager.dev
 
 ## Notes
 
+- Locations: https://docs.cloud.google.com/secure-source-manager/docs/locations (HTML page, retrieved 2026-12-24; its `.md.txt` copy did not yet list `us-west2`).
 - Domain-scoped projects are not supported: if the project ID contains a colon (`:`), create a new project first.
 - Secure Source Manager roles do not appear in the Google Cloud console until granted to a principal at least once (see [grant-iam-roles.md](./grant-iam-roles.md)).
 - Do not store sensitive data in instance IDs or label key-value pairs; they are not encrypted with CMEK.
@@ -90,7 +91,7 @@ INSTANCE_ID-PROJECT_NUMBER.LOCATION.sourcemanager.dev
 - The `gcloud source-manager instances create` help (gcloud 593.0.0) also lists `--enable-workforce-identity-federation`, `--is-private` with `--ca-pool` / `--psc-allowed-projects`, custom hostname flags and `--async` / `--max-wait`; the source page does not use them.
 - The source also shows Terraform (`google_secure_source_manager_instance`) and the Console web interface.
 - CMEK keys are in Cloud KMS (`gcp-security`); service agents and IAM are in `gcp-foundation`.
-- Source: https://docs.cloud.google.com/secure-source-manager/docs/create-instance (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/secure-source-manager/docs/create-instance (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

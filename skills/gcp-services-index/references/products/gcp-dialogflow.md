@@ -20,7 +20,7 @@ The command shows the top-level help, which lists the GA command groups. Every t
 
 ## Notes
 
-- Product list: IAM roles-permissions service pages (357 services) as of 2026-12-23.
+- Product list: IAM roles-permissions service pages (364 services) as of 2026-12-23.
 - REST service, version list, Overview and Docs come from Discovery documents (googleapis/google-api-python-client@ff2498706a01); products without a Discovery document show "—".
 - gcloud groups from `gcloud meta list-commands` (593.0.0); the column is filled only where the group name equals the IAM service name. The full group assignment is in `references/gcloud-groups/assignment.md`.
 - Lifecycle (Dialogflow): Deprecated (some features only: the Dialogflow CX console, gemini-2.5-flash / gemini-2.5-flash-lite in generative features, Legacy Dialogflow Messenger, and the Agent Assist features Article suggestion, FAQ assist and Smart compose; Dialogflow ES / CX and Agent Assist continue). Dates: Dialogflow CX console "will be deprecated on **October 31, 2025**" (then routed to the Conversational Agents console); gemini-2.5-flash and gemini-2.5-flash-lite "will be deprecated by Dec 23, 2026"; Agent Assist Article suggestion and FAQ assist: no new conversation profiles August 21, 2025, deprecated April 1, 2026, shutdown April 1, 2026; Smart compose "will be permanently removed in October 2025". Successor: Conversational Agents console (for the CX console); newer Gemini models such as gemini-3.1-flash-lite (for generative features); the new Dialogflow CX Messenger (for Legacy Dialogflow Messenger); Generative smart reply (for Smart compose). Source: https://docs.cloud.google.com/dialogflow/docs/release-notes.md.txt (retrieved 2026-11-28).

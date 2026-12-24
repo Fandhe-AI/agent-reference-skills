@@ -1,7 +1,7 @@
 ---
 name: gcp-vmware-engine
 description: >
-  Google Cloud (GCP) の Google Cloud VMware Engine (GCVE)。private cloud・stretched / 単一ノード・ve1 / ve2 node types・VMware Engine network・network policy・VPC peering・DNS binding・NFS datastore・vSAN 暗号化・vTPM・DR (SRM / JetStream)・HCX・VMware solution (VCF BYOL)、gcloud vmware、REST vmwareengine、IAM。移行全般は gcp-hybrid-migration
+  Google Cloud (GCP) の Google Cloud VMware Engine (GCVE)。private cloud・stretched / 単一ノード・ve1 / ve2 node types・VCF ライセンス (BYOL 必須化)・VMware Engine network・network policy・VPC peering・DNS binding・NFS datastore・vSAN 暗号化・vTPM・DR (SRM / JetStream)・HCX・VMware solution (VCF BYOL)、gcloud vmware、REST vmwareengine、IAM。移行全般は gcp-hybrid-migration
 user-invocable: false
 ---
 
@@ -16,7 +16,7 @@ Google Cloud (GCP) の Google Cloud VMware Engine のスキル。収録範囲は
 - DNS・インターネットアクセス・NFS datastore
 - ワークロード移行（HCX、NSX Layer 2 stretch）・監視（syslog、Cloud Monitoring agent、Google SecOps）・カスタム組織ポリシー・ベストプラクティス
 - セキュリティ・DR・ブループリント（vSAN 暗号化、vTPM、SRM、JetStream、Architecture Center のブループリント、高度なネットワークセキュリティ）
-- VMware solution（BYOL の VCF をベアメタルノード上に構築する構成。アーキテクチャ・ノードネットワーク・容量・Terraform デプロイ）
+- VMware solution（VCF を利用者自身がベアメタルノード上に構築・運用するセルフマネージドの構成。BYOL。アーキテクチャ・ノードネットワーク・容量・Terraform デプロイ）
 
 機械生成の層として、gcloud `vmware` グループ、REST `vmwareengine` API、メッセージスキーマ、IAM ロール・権限（`vmwareengine`、2 ファイル）を収録する。
 
@@ -26,7 +26,8 @@ Google Cloud (GCP) の Google Cloud VMware Engine のスキル。収録範囲は
 
 ## 重要な注意
 
-- **VMware Engine（マネージドサービス）と VMware solution（BYOL の VCF）は別の構成**。後者は `references/vmware-solution-vcf/` に分けてあり、モデルの違いは `overview.md` の比較で確認する
+- **VMware Engine（マネージドサービス）と VMware solution（セルフマネージドの VCF）は別の構成**（VCF のライセンスはどちらも BYOL）。後者は `references/vmware-solution-vcf/` に分けてあり、モデルの違いは `overview.md` の比較で確認する
+- **2027-06-30 から VMware Engine も VCF の BYOL が必須**（2026-11-24 の告知）。新規の容量は 2025-11-01 からすでに BYOL のみ（2025-10-15 以前に購入した新規ノード分の CUD を除く）で、オンデマンドのクォータは告知時点の使用量までに制限された。期限・node type ごとの必要ライセンス数・不足時の扱いは `vmware-engine-private-clouds/vcf-license-management.md` を確認する。ライセンス込みの CUD は原則として新規販売を終了している
 - **ve1 と ve2 の node types を取り違えない**。`node-types.md` でリージョン・課金を確認する
 - **VMware Engine network は standard（global）と legacy（regional）で挙動が異なる**（DNS を含む）。`vmware-engine-networking/` の各ページで前提を確認する
 - **Preview 機能がある**（capacity allocations / placement groups、JetStream DR 等）。各ページの表記を確認する
@@ -62,7 +63,7 @@ skills/gcp-vmware-engine/
       README.md
       vmwareengine-1.md vmwareengine-2.md
     vmware-engine-overview-concepts/        # 11 ページ
-    vmware-engine-private-clouds/           # 6 ページ
+    vmware-engine-private-clouds/           # 7 ページ
     vmware-engine-private-cloud-operations/ # 9 ページ
     vmware-engine-networking/               # 9 ページ
     vmware-engine-dns-internet-nfs/         # 6 ページ
@@ -71,7 +72,7 @@ skills/gcp-vmware-engine/
     vmware-solution-vcf/                    # 8 ページ
 ```
 
-手書きの 8 カテゴリが合計 65 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
+手書きの 8 カテゴリが合計 66 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/vmware/` は `gcloud vmware` の 88 コマンド（リリーストラック合算）。ファイルは `vmware-<group>.md`（announcements / datastores / dns-bind-permission / locations / network-peerings / network-policies / networks / node-types / operations / private-clouds-* / private-connections）
 - `references/rest/` `references/rest-schemas/` は `vmwareengine` API の 1 本
@@ -99,13 +100,13 @@ skills/gcp-vmware-engine/
 | VMware Engine API のメッセージ型・enum を調べたい | rest-schemas | [references/rest-schemas/README.md](references/rest-schemas/README.md) |
 | VMware Engine の IAM ロール・権限を調べたい | iam | [references/iam/README.md](references/iam/README.md) |
 | 概要・Oracle ワークロードのサポート・node types（ve1 / ve2）・ESXi / vCenter / vSAN / NSX / HCX のバージョン・権限モデル・責任分担・可用性・メンテナンス・VLAN / subnet・VPN gateway | vmware-engine-overview-concepts | [references/vmware-engine-overview-concepts/README.md](references/vmware-engine-overview-concepts/README.md) |
-| private cloud の作成・単一ノード・ノードやクラスタの追加削除・capacity allocations・autoscale・CIDR / ファイアウォールポート要件 | vmware-engine-private-clouds | [references/vmware-engine-private-clouds/README.md](references/vmware-engine-private-clouds/README.md) |
+| private cloud の作成・単一ノード・ノードやクラスタの追加削除・capacity allocations・VCF ライセンス（BYOL 必須化の期限・必要数・キーの登録）・autoscale・CIDR / ファイアウォールポート要件 | vmware-engine-private-clouds | [references/vmware-engine-private-clouds/README.md](references/vmware-engine-private-clouds/README.md) |
 | private cloud の削除と復元・stretched private cloud・solution user・vCenter / NSX Manager のアクセス・identity source・ve1 ハードウェアからの移行・Update center・既知の問題 | vmware-engine-private-cloud-operations | [references/vmware-engine-private-cloud-operations/README.md](references/vmware-engine-private-cloud-operations/README.md) |
 | VMware Engine network・private connections・VPC peering・network policy・外部アクセスルール・外部 IP・subnet・オンプレミス接続 | vmware-engine-networking | [references/vmware-engine-networking/README.md](references/vmware-engine-networking/README.md) |
 | ワークロードのインターネットアクセス・DNS binding・Management DNS・オンプレミス DNS・NFS datastore | vmware-engine-dns-internet-nfs | [references/vmware-engine-dns-internet-nfs/README.md](references/vmware-engine-dns-internet-nfs/README.md) |
 | VMware VM の移行（HCX）・NSX Layer 2 stretch・syslog 転送・Cloud Monitoring agent・Google SecOps・カスタム制約・ネットワーク / 移行 / コンピュート / コストのベストプラクティス | vmware-engine-workloads-monitoring | [references/vmware-engine-workloads-monitoring/README.md](references/vmware-engine-workloads-monitoring/README.md) |
 | セキュリティのベストプラクティス・vSAN 暗号化（GMEK / CMEK / 外部 KMS）・vTPM・SRM / JetStream による DR・ブループリント・NGFW / DDoS / SSL オフロード | vmware-engine-security-dr-blueprints | [references/vmware-engine-security-dr-blueprints/README.md](references/vmware-engine-security-dr-blueprints/README.md) |
-| VMware solution（BYOL の VCF）の概要・アーキテクチャ・ノードネットワーク・容量管理・コンソール / Terraform デプロイ・VCF appliance 追加・既知の問題 | vmware-solution-vcf | [references/vmware-solution-vcf/README.md](references/vmware-solution-vcf/README.md) |
+| VMware solution（セルフマネージドの VCF、BYOL）の概要・アーキテクチャ・ノードネットワーク・容量管理・コンソール / Terraform デプロイ・VCF appliance 追加・既知の問題 | vmware-solution-vcf | [references/vmware-solution-vcf/README.md](references/vmware-solution-vcf/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -143,7 +144,7 @@ skills/gcp-vmware-engine/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-30（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions）
+- 取得日: 2026-12-24（VCF ライセンスと BYOL 必須化に関する記述。各ページの `Source:` 行が正）、他のガイドは 2026-11-30（`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions）
 - gcloud は 593.0.0 の help（グループ `vmware`、2026-11-30 生成）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 8 カテゴリは公式ガイド由来の手書き

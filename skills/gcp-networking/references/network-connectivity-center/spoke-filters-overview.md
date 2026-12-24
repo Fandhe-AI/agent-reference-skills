@@ -29,18 +29,18 @@ gcloud network-connectivity spokes \
 
 | Filter | gcloud flag | API field | Limit and rules |
 |---|---|---|---|
-| Include export ranges | `--include-export-ranges` | `includeExportRanges` | Up to 16 unique, nonoverlapping CIDRs (none may match or contain another). IPv4 or IPv6 (Preview); Router appliance spokes IPv4 only. |
-| Exclude export ranges | `--exclude-export-ranges` | `excludeExportRanges` | Up to 16 nonoverlapping CIDRs, each fully contained by include export ranges (or defaults). No keywords. Default empty. |
-| Include import ranges | `--include-import-ranges` | `includeImportRanges` | Up to 16 nonoverlapping CIDRs; IPv4 or IPv6 (Preview); Router appliance IPv4 only. |
-| Exclude import ranges | `--exclude-import-ranges` | `excludeImportRanges` | Up to 16 nonoverlapping CIDRs, each fully contained by include import ranges. No keywords. Default empty. |
+| Include export ranges | `--include-export-ranges` | `includeExportRanges` | Up to 16 (VPC and producer VPC spokes) or 32 (hybrid spokes) unique, nonoverlapping CIDRs (none may match or contain another). IPv4 or IPv6; Router appliance spokes IPv4 only. |
+| Exclude export ranges | `--exclude-export-ranges` | `excludeExportRanges` | Up to 16 (VPC and producer VPC spokes) or 32 (hybrid spokes) unique, nonoverlapping CIDRs, each fully contained by include export ranges (or defaults). IPv4 or IPv6; Router appliance spokes IPv4 only. No keywords. Default empty. |
+| Include import ranges | `--include-import-ranges` | `includeImportRanges` | Up to 32 unique, nonoverlapping CIDRs; IPv4 or IPv6; Router appliance spokes IPv4 only. |
+| Exclude import ranges | `--exclude-import-ranges` | `excludeImportRanges` | Up to 32 unique, nonoverlapping CIDRs, each fully contained by include import ranges. IPv4 or IPv6; Router appliance spokes IPv4 only. No keywords. Default empty. |
 
 ### Keywords for include ranges
 
 | Keyword | Meaning | Where |
 |---|---|---|
 | `ALL_PRIVATE_IPV4_RANGES` | All private IPv4 addresses from subnet ranges exported by a VPC spoke | Export, VPC spoke only |
-| `ALL_IPV4_RANGES` | All IPv4 (`0.0.0.0/0`) | VPC or hybrid spoke; import and export |
-| `ALL_IPV6_RANGES` | All IPv6 (`::/0`) | VPC or hybrid spoke except Router appliance; import and export |
+| `ALL_IPV4_RANGES` | All IPv4 (`0.0.0.0/0`) | Export: VPC or hybrid spoke; import: hybrid spoke only |
+| `ALL_IPV6_RANGES` | All IPv6 (`::/0`) | Export: VPC or hybrid spoke; import: hybrid spoke only; not Router appliance spokes |
 
 ### Defaults
 
@@ -65,7 +65,7 @@ gcloud network-connectivity spokes \
 
 | Technique | Notes |
 |---|---|
-| Import filters plus Cloud Router subnet route advertisement | IPv4 only (import filters support IPv4 only here). Set include import ranges (for example `[ALL_IPV4_RANGES]`) and configure subnet range advertisement on BGP sessions. Regional dynamic routing: only same-region ranges advertised, MED = base priority. Global: all regions; other-region MED = base priority plus inter-regional cost. Import filters can't control advertisement of local subnet ranges. |
+| Import filters plus Cloud Router subnet route advertisement | IPv4 subnet ranges only (see Notes). Set include import ranges (for example `[ALL_IPV4_RANGES]`) and configure subnet range advertisement on BGP sessions. Regional dynamic routing: only same-region ranges advertised, MED = base priority. Global: all regions; other-region MED = base priority plus inter-regional cost. Import filters can't control advertisement of local subnet ranges. |
 | Cloud Router custom advertisements | IPv4 and IPv6 prefixes. Dynamic routing mode doesn't affect them; MED = base priority. A custom advertisement exactly matching an advertised subnet route is ignored. |
 
 ## Notes
@@ -76,9 +76,9 @@ gcloud network-connectivity spokes \
 - Transit dynamic route re-advertisement: Requires all hybrid spokes in the same routing VPC network (site-to-site data transfer prerequisite), site-to-site data transfer enabled on both sending and receiving hybrid spokes, and appropriate import filters on the receiver. Regional routing mode: same-region transit routes re-advertised; global: all regions (MED adds an inter-regional cost for other regions). Cloud Router advertisement mode does not control re-advertisement; only data transfer, export filters and import filters do.
 - The borrowed example only changes the spoke description; the filter flags are set with the same `update` command. Changing filters changes which routes the hub exchanges, so try them on a disposable hub first.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/network-connectivity/spokes/linked-interconnect-attachments/update (gcloud 593.0.0 help); the filter flags above are listed in the same command's synopsis.
-- IPv6 filter ranges are Preview.
-- Source inconsistency: this page gives up to 16 CIDRs for each of the include and exclude export and import ranges without distinguishing spoke types, but the NCC quotas page (https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/quotas, retrieved 2026-11-17) lists 16 "include or exclude export CIDR ranges per VPC or producer VPC spoke" and 32 "include or exclude export or import CIDR ranges per hybrid spoke". Check the quota for the spoke type you use.
-- Source: https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/spoke-filters-overview (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- IPv6 launch stage: the NCC release notes (https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/release-notes, retrieved 2026-12-24) say on 2026-12-18 that "IPv6 dynamic routes support for hybrid spokes' include and exclude spoke filters is generally available", and on 2025-08-25 that "IPv4 and IPv6 address range filtering for VPC spokes is available in GA". Source inconsistency: the export filter rules on this page still say "CIDRs can be IPv4 or IPv6 (Preview)", while its import filter rules carry no Preview label.
+- Source inconsistency: for import filters plus Cloud Router subnet route advertisement, this page says "This technique only supports IPv4 subnet ranges because import filters only support IPv4 ranges", but the same page says import filters "support IPv4 and IPv6 address ranges (except for Router appliance spokes, which support only IPv4 address ranges)". Safe reading: import filters accept IPv6, and this advertisement technique covers IPv4 subnet ranges only; use Cloud Router custom advertisements for IPv6 prefixes.
+- Source: https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/spoke-filters-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -48,16 +48,18 @@ gcloud compute networks vpc-access connectors describe CONNECTOR_NAME \
 --region REGION
 ```
 
-### Attach to a service or job
+### Attach to a service, job or worker pool
 
 ```bash
 gcloud run deploy SERVICE --image IMAGE_URL --vpc-connector CONNECTOR_NAME
 gcloud run services update SERVICE --vpc-connector CONNECTOR_NAME
 gcloud run jobs create JOB --image IMAGE_URL --vpc-connector CONNECTOR_NAME
 gcloud run jobs update JOB --vpc-connector CONNECTOR_NAME
+gcloud run worker-pools deploy WORKER_POOL --image IMAGE_URL --vpc-connector CONNECTOR_NAME
+gcloud run worker-pools update WORKER_POOL --vpc-connector CONNECTOR_NAME
 ```
 
-Use `--clear-vpc-connector` on `gcloud run services update` / `gcloud run jobs update` to disconnect.
+Use `--clear-vpc-connector` on `gcloud run services update` / `gcloud run jobs update` / `gcloud run worker-pools update` to disconnect.
 
 ```yaml
 apiVersion: serving.knative.dev/v1
@@ -72,7 +74,7 @@ spec:
       name: REVISION
 ```
 
-A new `REVISION` name must start with `SERVICE-`, contain only lowercase letters, numbers and `-`, not end with `-`, and not exceed 63 characters. Apply with `gcloud run services replace service.yaml`. Worker pool connectors are Preview and configured with Terraform (`vpc_access { connector, egress = "ALL_TRAFFIC" }`).
+A new `REVISION` name must start with `SERVICE-`, contain only lowercase letters, numbers and `-`, not end with `-`, and not exceed 63 characters. Apply with `gcloud run services replace service.yaml`. Worker pools use the same `run.googleapis.com/vpc-access-connector` annotation under `spec.template.metadata.annotations`, applied with `gcloud run worker-pools replace worker-pool.yaml`.
 
 ### Egress setting
 
@@ -222,7 +224,9 @@ Use `all-traffic` when sending to privately used external IP ranges, a Private S
 - Corrected from the official docs: the source command reads `--range IP_RANGE` followed directly by `--min-instances MIN \` with no continuation backslash; a `\` was added after `--range IP_RANGE`.
 - The source also shows Console, Terraform, and job YAML forms.
 - The revision name in the template (`spec.template.metadata.name`, `REVISION` in the YAML above) must be new and unique for each change, or remove the line; revision names are immutable, so reusing an existing revision name with a changed configuration is rejected.
-- Source: https://docs.cloud.google.com/run/docs/configuring/vpc-connectors (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Connectors for worker pools are GA since December 18, 2026 (Preview on 2026-11-15). They support only egress; for ingress to worker pools use Direct VPC, which supports L4 ingress.
+- Source: https://docs.cloud.google.com/run/docs/release-notes (December 18, 2026 entry; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/run/docs/configuring/vpc-connectors (retrieved 2026-11-15, worker pools 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

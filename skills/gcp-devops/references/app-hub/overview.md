@@ -57,7 +57,7 @@ gcloud apphub applications create APPLICATION_NAME \
 |---|---|---|
 | Registration type | Preview | Output-only, for services: `EXCLUSIVE` (register to a single application) or `SHARED` (register to multiple applications; a shared service). |
 | Functional type | Preview | Output-only: known function of a service or workload. Example: an AI agent deployed through Vertex AI Agent Engine is classified `AGENT`. |
-| Extended metadata | Preview | Schema-driven key-value field with type-specific data. Example: `AGENT` workloads can carry `apphub.googleapis.com/AgentProperties` (compatible with the A2A Agent Card). |
+| Extended metadata | Preview | Schema-driven key-value field with type-specific data. Services and workloads can carry `apphub.googleapis.com/AgentProperties` for AI agents (compatible with the A2A Agent Card), `apphub.googleapis.com/McpServer` for Model Context Protocol (MCP) servers, or provider metadata for Agent Registry. |
 | Identity | Preview | Output-only: service account or managed workload identity name. |
 
 ### Attributes (mutable, user-defined)
@@ -81,10 +81,10 @@ gcloud apphub applications create APPLICATION_NAME \
 - Registering at once is limited to 10 services and workloads at a time.
 - You cannot set or modify attributes for shared services.
 - Location choice affects which services and workloads you can register and data residency; it cannot be changed after the application is created (see global-regional-applications.md).
-- Application metadata ingestion of supported resources' `Service` metadata is always on; the ingested metadata is accessible only when you explicitly enable App Hub.
+- Application metadata ingestion of supported resources' `Service` metadata is always on (https://docs.cloud.google.com/app-hub/docs/supported-resources); the ingested metadata is accessible only when you explicitly enable App Hub.
 - Cloud Hub, Gemini Cloud Assist and Google Cloud Observability application monitoring use the App Hub data model.
 - Console and Terraform forms of application creation are omitted; see register-resources.md.
-- Source: https://docs.cloud.google.com/app-hub/docs/overview (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/app-hub/docs/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

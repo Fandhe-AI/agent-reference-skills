@@ -24,7 +24,7 @@ The first command shows the top-level help, which lists the GA command groups; t
 
 ## Notes
 
-- Product list: IAM roles-permissions service pages (357 services) as of 2026-12-23.
+- Product list: IAM roles-permissions service pages (364 services) as of 2026-12-23.
 - REST service, version list, Overview and Docs come from Discovery documents (googleapis/google-api-python-client@ff2498706a01); products without a Discovery document show "—".
 - gcloud groups from `gcloud meta list-commands` (593.0.0); the column is filled only where the group name equals the IAM service name. The full group assignment is in `references/gcloud-groups/assignment.md`.
 - Deprecation (Cloud Deployment Manager): Deployment Manager is being retired: support ended 2026-04-01, new users cannot use it from 2026-06-30, and the service shuts down on or after 2027-06-30 (extended support ends at the latest 2027-03-31). The successor is Infrastructure Manager (`infra-manager`, `config.googleapis.com`). Source: https://docs.cloud.google.com/deployment-manager/docs/deprecations (retrieved 2026-11-14).

@@ -15,7 +15,7 @@ The source page has no code block. This is the source's environment creation com
 ```bash
 gcloud composer environments create ENVIRONMENT_NAME \
     --location LOCATION \
-    --image-version composer-3-airflow-2.11.1-build.25 \
+    --image-version composer-3-airflow-3.3.1-build.16 \
     --service-account "SERVICE_ACCOUNT" \
     --environment-size ENVIRONMENT_SIZE \
     --scheduler-count SCHEDULER_COUNT \
@@ -77,6 +77,7 @@ gcloud composer environments create ENVIRONMENT_NAME \
 - Environment size is different from environment presets: the size determines only the performance parameters of the managed infrastructure of the environment.
 - The source links to separate pages for selecting optimal parameters (Optimize environment performance and costs) and for changing them (Scale environments). Pricing is on https://docs.cloud.google.com/composer/pricing.
 - Naming: Managed Service for Apache Airflow was formerly Cloud Composer.
+- Source: https://docs.cloud.google.com/composer/docs/composer-3/create-environments (retrieved 2026-12-24): image version of the borrowed create command.
 
 ## Related
 

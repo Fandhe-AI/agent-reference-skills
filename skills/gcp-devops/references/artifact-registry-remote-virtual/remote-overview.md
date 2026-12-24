@@ -104,11 +104,13 @@ Custom upstream URIs are supported for Docker, npm, Maven and Python and must us
 ## Notes
 
 - Artifact Registry repositories (format Docker, npm, Maven or Python) in standard mode can also be used as upstreams of a remote repository.
+- Connector repository limits (connector-overview page): Docker format only; upstream sources require basic authentication and must be internet accessible; Artifact Analysis is not supported; custom upstream URIs support at most one path segment.
+- Connector overview: https://docs.cloud.google.com/artifact-registry/docs/repositories/connector-overview (retrieved 2026-12-24)
 - Upstream authentication: remote repositories support basic authentication to upstream sources for supported formats (see `configure-remote-authentication.md`).
 - VPC Service Controls: if Artifact Registry is in a service perimeter, access to upstream sources outside the perimeter is denied by default; see `remote-repo.md` for the `gcloud artifacts vpcsc-config` commands.
-- Other repository modes: standard (default; upload private packages directly), connector (Preview; proxies the upstream without caching, so all requests go to the upstream; useful for full auditability or policies against caching), and virtual (a single access point for multiple upstream repositories, including remote and standard ones).
+- Other repository modes: standard (default; upload private packages directly), connector (generally available since 2026-12-08; proxies the upstream without caching, so all requests go to the upstream; useful for full auditability or policies against caching), and virtual (a single access point for multiple upstream repositories, including remote and standard ones).
 - Artifact Registry hosts private npm / PyPI-compatible repositories; npm / pip themselves behave as upstream documents them. Image building and Dockerfiles are in `docker`; this skill covers storing and pulling images in Artifact Registry.
-- Source: https://docs.cloud.google.com/artifact-registry/docs/repositories/remote-overview (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/artifact-registry/docs/repositories/remote-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/artifact-registry/docs/repositories/remote-repo (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

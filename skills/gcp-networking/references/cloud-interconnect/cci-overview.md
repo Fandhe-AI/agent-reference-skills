@@ -44,7 +44,7 @@ gcloud compute interconnects create example-cc-interconnect \
 
 | Aspect | Cross-Cloud Interconnect | Partner Cross-Cloud Interconnect (managed cloud partners) |
 |---|---|---|
-| Providers | OCI, AWS, Azure, Alibaba | Providers like AWS |
+| Providers | OCI, AWS, Azure, Alibaba | Providers such as AWS and Azure (Preview) |
 | Physical provisioning, ports | Required | Not required |
 | Increments | 10 Gbps or 100 Gbps | Pre-approved speeds from 1 Gbps to 100 Gbps |
 | Provisioning time | 1-4 weeks | Minutes |
@@ -70,7 +70,7 @@ gcloud compute interconnects create example-cc-interconnect \
 - The SLA covers Google Cloud's infrastructure up to the handoff to the other provider and requires at least two edge availability domains.
 - Site-to-site data transfer through Network Connectivity Center spokes is supported only in certain locations.
 - Connections are available only in supported locations per provider (AWS, Azure, OCI, Alibaba Cloud pages).
-- Source: https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview (retrieved 2026-11-17, comparison with managed cloud partners rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/compute/interconnects/create (gcloud 593.0.0 help).
 
 ## Related

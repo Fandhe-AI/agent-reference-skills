@@ -99,8 +99,8 @@ Update the application to use it, then redeploy with `--replace`:
 
 | Task | Required roles |
 |---|---|
-| Deploy an application and apply template revisions | Application Admin (`roles/designcenter.applicationAdmin`) or Application Operator (`roles/designcenter.applicationOperator`) |
-| Automatically create a service account during deployment | Project IAM Admin (`roles/resourcemanager.projectIamAdmin`) |
+| Deploy an application and apply template revisions | Application Admin (`roles/designcenter.applicationAdmin`) or Application Operator (`roles/designcenter.applicationOperator`), on the app-enabled folder or management project |
+| Automatically create a service account during deployment | Service Account Admin (`roles/iam.serviceAccountAdmin`) on the management project, and Project IAM Admin (`roles/resourcemanager.projectIamAdmin`) on the management project and each deployment project |
 
 ### Placeholders
 
@@ -116,13 +116,13 @@ Update the application to use it, then redeploy with `--replace`:
 
 - Deploying creates Google Cloud resources and you begin to incur charges. For an application you plan to delete later, deploy to the `TEST`, `DEVELOPMENT` or `STAGING` Environment, and try it on a disposable project first.
 - To update an existing application, add `--replace` to the deploy commands. If you modified an application's components outside App Design Center, those changes are not retained on redeploy; revise the template (then apply the revision) or revise the application instead.
-- Use an existing service account whose roles are granted as described in "Grant roles to your service account" (`https://docs.cloud.google.com/application-design-center/docs/grant-roles-service-account`), or let the deployment create one (requires `roles/resourcemanager.projectIamAdmin` to assign the deployment roles).
+- Use an existing service account whose roles are granted as described in "Grant roles to your service account" (`https://docs.cloud.google.com/application-design-center/docs/grant-roles-service-account`), or let the deployment create one (requires `roles/iam.serviceAccountAdmin` on the management project, and `roles/resourcemanager.projectIamAdmin` on the management project and each deployment project).
 - Source inconsistency: the source names `roles/designcenter.applicationOperator`, which is not listed in the generated Application Design Center IAM reference (`roles/designcenter.applicationAdmin`, `roles/designcenter.admin`, `roles/designcenter.user` and `roles/designcenter.applicationEditor` are); the role name is kept as the source writes it.
 - The deploy output operation is tracked with `design-center operations describe`; a failed operation must be checked there and in the Deployments panel (View logs) rather than assumed successful.
 - Troubleshoot Deployment (Preview): analyzes errors and suggests documentation, configuration changes (Update Application) or gcloud commands (Run command in Cloud Shell).
 - Application details show last update time, revision date, region, source template, service account, outputs such as service URIs, deployment status and links to logs, plus a link to App Hub.
 - The source also shows Console steps, omitted here.
-- Source: https://docs.cloud.google.com/application-design-center/docs/deploy-applications (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-design-center/docs/deploy-applications (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -128,7 +128,7 @@ Base URL: `https://backupdr.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://backupdr.googleapis.com/v1/{+parent}/backupPlanAssociations`
 - Create a BackupPlanAssociation
 - Scopes: `https://www.googleapis.com/auth/cloud-backupdr`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: `BackupPlanAssociation`; Response: `Operation`
+- Request: [`BackupPlanAssociation`](../../rest-schemas/backupdr/backupdr-1.md#backupplanassociation) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
 
 ### `backupdr.projects.locations.backupPlanAssociations.delete`
 
@@ -144,7 +144,7 @@ Base URL: `https://backupdr.googleapis.com`. Methods are listed by `id`; the `Ve
 - `GET https://backupdr.googleapis.com/v1/{+parent}/backupPlanAssociations:fetchForResourceType`
 - List BackupPlanAssociations for a given resource type.
 - Scopes: `https://www.googleapis.com/auth/cloud-backupdr`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `FetchBackupPlanAssociationsForResourceTypeResponse`
+- Request: —; Response: [`FetchBackupPlanAssociationsForResourceTypeResponse`](../../rest-schemas/backupdr/backupdr-1.md#fetchbackupplanassociationsforresourcetyperesponse) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `backupdr.projects.locations.backupPlanAssociations.get`
 
@@ -152,7 +152,7 @@ Base URL: `https://backupdr.googleapis.com`. Methods are listed by `id`; the `Ve
 - `GET https://backupdr.googleapis.com/v1/{+name}`
 - Gets details of a single BackupPlanAssociation.
 - Scopes: `https://www.googleapis.com/auth/cloud-backupdr`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `BackupPlanAssociation`
+- Request: —; Response: [`BackupPlanAssociation`](../../rest-schemas/backupdr/backupdr-1.md#backupplanassociation) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `backupdr.projects.locations.backupPlanAssociations.list`
 
@@ -160,7 +160,7 @@ Base URL: `https://backupdr.googleapis.com`. Methods are listed by `id`; the `Ve
 - `GET https://backupdr.googleapis.com/v1/{+parent}/backupPlanAssociations`
 - Lists BackupPlanAssociations in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-backupdr`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListBackupPlanAssociationsResponse`
+- Request: —; Response: [`ListBackupPlanAssociationsResponse`](../../rest-schemas/backupdr/backupdr-1.md#listbackupplanassociationsresponse) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `backupdr.projects.locations.backupPlanAssociations.patch`
 
@@ -168,7 +168,7 @@ Base URL: `https://backupdr.googleapis.com`. Methods are listed by `id`; the `Ve
 - `PATCH https://backupdr.googleapis.com/v1/{+name}`
 - Update a BackupPlanAssociation.
 - Scopes: `https://www.googleapis.com/auth/cloud-backupdr`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: `BackupPlanAssociation`; Response: `Operation`
+- Request: [`BackupPlanAssociation`](../../rest-schemas/backupdr/backupdr-1.md#backupplanassociation) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
 
 ### `backupdr.projects.locations.backupPlanAssociations.triggerBackup`
 
@@ -264,7 +264,7 @@ Base URL: `https://backupdr.googleapis.com`. Methods are listed by `id`; the `Ve
 - `GET https://backupdr.googleapis.com/v1/{+parent}/backups:fetchForResourceType`
 - Fetch Backups for a given resource type.
 - Scopes: `https://www.googleapis.com/auth/cloud-backupdr`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`FetchBackupsForResourceTypeResponse`](../../rest-schemas/backupdr/backupdr-1.md#fetchbackupsforresourcetyperesponse) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: `FetchBackupsForResourceTypeResponse`
 
 ### `backupdr.projects.locations.backupVaults.dataSources.backups.get`
 
@@ -272,7 +272,7 @@ Base URL: `https://backupdr.googleapis.com`. Methods are listed by `id`; the `Ve
 - `GET https://backupdr.googleapis.com/v1/{+name}`
 - Gets details of a Backup.
 - Scopes: `https://www.googleapis.com/auth/cloud-backupdr`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`Backup`](../../rest-schemas/backupdr/backupdr-1.md#backup) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: `Backup`
 
 ### `backupdr.projects.locations.backupVaults.dataSources.backups.list`
 
@@ -280,7 +280,7 @@ Base URL: `https://backupdr.googleapis.com`. Methods are listed by `id`; the `Ve
 - `GET https://backupdr.googleapis.com/v1/{+parent}/backups`
 - Lists Backups in the parent `projects/{projectsId}/locations/{locationsId}/backupVaults/{backupVaultsId}/dataSources/{dataSourcesId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-backupdr`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListBackupsResponse`](../../rest-schemas/backupdr/backupdr-1.md#listbackupsresponse) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: `ListBackupsResponse`
 
 ### `backupdr.projects.locations.backupVaults.dataSources.backups.patch`
 
@@ -288,7 +288,7 @@ Base URL: `https://backupdr.googleapis.com`. Methods are listed by `id`; the `Ve
 - `PATCH https://backupdr.googleapis.com/v1/{+name}`
 - Updates the settings of a Backup.
 - Scopes: `https://www.googleapis.com/auth/cloud-backupdr`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`Backup`](../../rest-schemas/backupdr/backupdr-1.md#backup) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
+- Request: `Backup`; Response: `Operation`
 
 ### `backupdr.projects.locations.backupVaults.dataSources.backups.restore`
 
@@ -599,7 +599,7 @@ Base URL: `https://backupdr.googleapis.com`. Methods are listed by `id`; the `Ve
 
 - Versions: v1, v1beta
 - `GET https://backupdr.googleapis.com/v1/{+parent}/executions`
-- Lists RestoreTemplateExecutions in the parent `projects/{projectsId}/locations/{locationsId}/restoreTemplates/{restoreTemplatesId}`, location and restore template. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- Lists RestoreTemplateExecutions in the parent `projects/{projectsId}/locations/{locationsId}/restoreTemplates/{restoreTemplatesId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-backupdr`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListRestoreTemplateExecutionsResponse`
 
@@ -840,7 +840,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The name of the policy to delete. Format: projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/autoProtectionPolicies/{autoProtectionPoliciesId}`. |
-| `etag` | query | string | no | The current etag of the autoprotectionpolicy. If an etag is provided and does not match the current etag of the connection, deletion will be blocked. |
+| `etag` | query | string | no | Optional. The current etag of the autoprotectionpolicy. If an etag is provided and does not match the current etag of the connection, deletion will be blocked. |
 | `requestId` | query | string | no | Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
 
 ### `backupdr.projects.locations.autoProtectionPolicies.get` parameters
@@ -854,7 +854,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The project and location for which to retrieve the list of policies. Format: projects/{project}/locations/{location} |
-| `filter` | query | string | no | Optional. A filter expression that filters resources listed in the response. The following fields are filterable: |
+| `filter` | query | string | no | Optional. A filter expression that filters resources listed in the response. Filtering follows AIP-160 (https://google.aip.dev/160). The following fields are filterable: \* `name` \* `description` \* `state` \* `create_time` \* `update_time` \* `backup_plan_details.resource_type` \* `backup_plan_details.backup_plan` \* `criteria.matching_conditions.label_condition.key` \* `criteria.matching_conditions.label_condition.values` \* `binding_summary.project_count` \* `policy_evaluation_summary.matching_resource_count` \* `policy_evaluation_summary.protected_resource_count` \* `policy_evaluation_summary.failed_resource_count` Note: `backup_plan_details` and `criteria.matching_conditions` are repeated fields, so filters on their subfields must use the `:` (has) operator rather than `=` (for example, `backup_plan_details.resource_type:"compute.googleapis.com/Disk"` or `criteria.matching_conditions.label_condition.key:"env"`). Examples: \* `state:ACTIVE` \* `backup_plan_details.resource_type:"compute.googleapis.com/Disk"` \* `criteria.matching_conditions.label_condition.key:"env"` \* `policy_evaluation_summary.protected_resource_count>0` |
 | `orderBy` | query | string | no | Optional. An expression that sorts the results in the response. The following fields are sortable: |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of policies to return in a single page. If unspecified, a server-default value will be used. |
 | `pageToken` | query | string | no | Optional. A page token, received from a previous `ListAutoProtectionPolicies` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListAutoProtectionPoliciesResponse`); pass its value as `pageToken`. |
@@ -1465,7 +1465,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta of `backupdr` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/backupdr.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261028) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/backupdr.v1.json, v1beta (revision 20261028) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/backupdr.v1beta.json). Resources on this page: folders, organizations, projects.
+- Generated from the Discovery document(s) v1, v1beta of `backupdr` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/backupdr.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261111) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/backupdr.v1.json, v1beta (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/backupdr.v1beta.json). Resources on this page: folders, organizations, projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/backupdr/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `backupdr.projects.locations.autoProtectionPolicies.bindings.create` is "Creates a new AutoProtectionPolicyBinding in a given project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/autoProtectionPolicies/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
@@ -1480,7 +1480,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the description of `parent` in `backupdr.projects.locations.backupVaults.dataSources.list` gives the resource name format `projects/{project_id}/locations/{location}`, but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/backupVaults/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `name` in `backupdr.projects.locations.getTrial` gives the resource name format `projects/{project}/locations/{location}`, but the path pattern of `name` is `^projects/[^/]+/locations/[^/]+/trial$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `parent` in `backupdr.projects.locations.managementServers.msComplianceMetadata` gives the resource name format `projects/{project_id}/locations/{location}`, but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/managementServers$`; a value must match the pattern to reach the route.
-- Regional endpoints: the Discovery documents (`backupdr` v1 revision 20261028, v1beta revision 20261028) each list 47 endpoints of the form `https://backupdr.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `australia-southeast1`, `australia-southeast2`, `eu`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `northamerica-south1`, `southamerica-east1`, `southamerica-west1`, `us`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`. The method URLs above use the global host `https://backupdr.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://backupdr.africa-south1.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery documents (`backupdr` v1 revision 20261111, v1beta revision 20261130) each list 47 endpoints of the form `https://backupdr.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `australia-southeast1`, `australia-southeast2`, `eu`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `northamerica-south1`, `southamerica-east1`, `southamerica-west1`, `us`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`. The method URLs above use the global host `https://backupdr.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://backupdr.africa-south1.rep.googleapis.com/`) and keep the path.
 - Corrected from the official docs (the Discovery text above is verbatim): the `parent` descriptions of `backupVaults.dataSources.list` and `backupVaults.dataSources.backups.list` give the format `projects/{project_id}/locations/{location}`, but the Discovery path patterns require the backup vault (`projects/{project_id}/locations/{location}/backupVaults/{backup_vault}`) and, for `backups.list`, the data source (`.../backupVaults/{backup_vault}/dataSources/{data_source}`); the `-` wildcard that the descriptions mention stands for `{location}` in those longer paths.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
 - Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose resource-name format is that of another route of the API; the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.

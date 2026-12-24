@@ -63,7 +63,7 @@ gcloud backup-dr backup-plans create BACKUP_PLAN_NAME \
   --resource-type=RESOURCE_TYPE \
   --project=PROJECT_ID \
   --backup-vault=BACKUPVAULT_NAME \
-  --backup-rule=rule-id=RULE_NAME,recurrence=RECURRENCE,hourly-frequency=HOURS,time-zone=TIME_ZONE,backup-window-start=START_TIME,backup-window-end=END_TIME,retention-days=BACKUP_RETENTION
+  --backup-rule=rule-id=RULE_NAME,recurrence=RECURRENCE,hourly-frequency=HOURS,time-zone=TIME_ZONE,backup-window-start=START_TIME,backup-window-end=END_TIME,retention-days=BACKUP_RETENTION,backup-labels="BACKUP_LABELS"
 ```
 
 Compute Engine instance, every six hours, kept 11 days:
@@ -203,19 +203,20 @@ gcloud backup-dr backup-vaults delete BACKUPVAULT_NAME \
 | `ACCESS_RESTRICTION` | `within-project`, `within-org`, `unrestricted`, `within-org-but-unrestricted-for-ba` |
 | `RESOURCE_TYPE` | `compute.googleapis.com/Instance`, `compute.googleapis.com/Disk`, `alloydb.googleapis.com/Cluster`, `file.googleapis.com/Instance` and others listed in the source |
 | `retention-days` | Must be equal to or greater than the vault's enforced minimum retention |
+| `BACKUP_LABELS` | Optional labels for the backups of the rule, separated by semicolons (`env=prod;team=storage`); keep the quotes; up to 32 per rule |
 | `--kms-key` | CMEK key; only at vault creation |
 
 ## Notes
 
 - Destructive and irreversible: the vault minimum enforced retention lock cannot be removed once effective, backup vaults cannot be deleted before their backups expire, and plan, association and vault deletes are destructive. Try everything on disposable resources first.
 - Roles: Backup and DR Backup Vault Admin (`roles/backupdr.backupvaultAdmin`) for vaults and Backup and DR User V2 (`roles/backupdr.userv2`) for plans. Grants and the vault service agent are covered by the `gcp-foundation` skill.
-- Source inconsistency: the source says the hourly minimum is six hours; gcloud 593.0.0 help states `hourly-frequency` must be between 4 and 23.
+- Source inconsistency: the backup plan creation page says the hourly minimum is six hours; the backup plans overview (https://docs.cloud.google.com/backup-disaster-recovery/docs/cloud-console/backup-plan, retrieved 2026-12-24) lists 1 to 23 (6 to 23 for Cloud SQL); gcloud help states `hourly-frequency` must be between 4 and 23.
 - The vault must be in the same project as the backup plan. The 30-day trial bills backups retained past the trial.
 - Backup and DR vaults are distinct from the NetApp Volumes backup vault (see lustre-netapp.md).
 - Corrected from the official docs: the vault update line `update BACKUPVAULT_NAME\` lacked a space before the continuation; the rendered plan blocks lost their `\` continuations; the association example lacked the required `--resource-type` flag.
 - Corrected from the official docs: the source runs `gcloud compute instances describe VM_NAME --zone=VM_ZONE ...`, `gcloud backup-dr backup-plan-associations create ...` and `gcloud compute instances delete RESTORED_VM_NAME --zone=TARGET_ZONE` without `--project`, so they act on the gcloud default project; `--project=VM_PROJECT_ID`, `--project=PROJECT_ID` (the backup plan project) and `--project=TARGET_PROJECT_ID` (the restore target) were added. Deleting by name in the wrong project can remove an unrelated VM.
 - Source: https://docs.cloud.google.com/backup-disaster-recovery/docs/cloud-console/backup-vault-create (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/backup-disaster-recovery/docs/cloud-console/backup-plan-create (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/backup-disaster-recovery/docs/cloud-console/backup-plan-create (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/backup-disaster-recovery/docs/quickstarts/gce-instances-backup-vault (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/backup-dr/backup-vaults/create (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
 

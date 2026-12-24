@@ -1148,8 +1148,8 @@ Creates a connection. The following flags are supported:
 
 **`--iam_role_id=ROLE_ID`**
 
-:   For BigQuery Omni on AWS, specifies an IAM role that
-allows access to the resource.
+:   For BigQuery Omni on AWS, specifies an
+IAM role that allows access to the resource.
 
 Use the following format:
 `"arn:aws:iam::AWS_ACCOUNT_ID:role/POLICY_NAME"`,
@@ -1340,7 +1340,29 @@ the following:
 - `ORGANIZATION`
 - `PROJECT`
 
+**`--condition=CONDITION_JSON`**
+
+:   ([Preview](https://cloud.google.com/products#product-launch-stages))
+Specifies a [Common Expression Language (CEL)](https://cel.dev/) condition as
+a JSON string in the format
+`{"expression": "EXPRESSION", "title": "TITLE", "description": "DESCRIPTION"}`
+that evaluates to a boolean value to match jobs for the assignment. Requires
+Google Cloud CLI version `583.0.0` or later. You can't combine `--condition`
+with its partial variant flags.
+
+To specify individual condition fields instead of a JSON string, use the
+following partial variants (requires Google Cloud CLI version `593.0.0` or
+later):
+
+- **`--condition_expression=EXPRESSION`:** specifies the boolean CEL expression that defines the matching criteria (for example, `job.labels['env'] == 'prod'`).
+- **`--condition_title=TITLE`:** specifies an optional title for the condition.
+- **`--condition_description=DESCRIPTION`:** specifies an optional description for the condition.
+
+For more information, see
+[Conditional assignments and precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments).
+
 **`--job_type=JOB_TYPE`**
+
 :   Specifies the type of job to assign to the reservation. One of the following:
 
 - `QUERY`
@@ -1349,12 +1371,24 @@ the following:
 - `BACKGROUND`
 
 **`--location=LOCATION`**
+
 :   Specifies the location of the reservation.
 
+**`--precedence=PRECEDENCE`**
+
+:   ([Preview](https://cloud.google.com/products#product-launch-stages))
+Specifies an integer priority for the assignment to resolve ambiguity when
+multiple assignments match a job. Higher values take priority over lower
+values (for example, `20` applies before `10`). The default value is `0`.
+Requires Google Cloud CLI version `583.0.0` or later. For more information, see
+[Conditional assignments and precedence](https://docs.cloud.google.com/bigquery/docs/reservations-assignments#conditional-assignments).
+
 **`--project_id=PROJECT_ID`**
+
 :   Specifies the project that owns the reservation.
 
 **`--reservation_id=RESERVATION_ID`**
+
 :   Specifies the ID of the reservation.
 
 For more
@@ -2448,7 +2482,7 @@ For more information, see the
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference (Markdown twin and rendered page fetched 2026-11-19).
+- Source: https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference (Markdown twin and rendered page fetched 2026-12-24).
 - Converted mechanically from the official Markdown twin: headings are one level lower than on the page; definition-list bodies are un-indented by four spaces so that they are not read as code; the `:` markers of the twin are kept (GitHub Markdown has no definition lists); indented code blocks are fenced; and the text of each code block is taken from the rendered page, because the twin shortens the dashes in result-table borders. The other changes to the text and the code examples, beyond this conversion, are listed in the Notes below.
 - Links to other pages of this reference point to the local files when the target heading exists here; all other links point to the official docs.
 - The official page is split into 3 files at section boundaries; this is part 2.
@@ -2459,6 +2493,10 @@ For more information, see the
 - Corrected from the official docs: the short form of `--table` is written `--t`. The same flag is `-t` in the `bq head`, `bq set-iam-policy` and `bq rm` sections of this reference, so it is changed to `-t`.
 - Caution: the `--start_time` and `--end_time` text says timestamps use RFC3339 UTC "Zulu", but the example passes `2020-12-19T16:39:57-08:00`, which has a UTC offset rather than `Z`. The official text is kept as published.
 - Caution: the `CUSTOM` hive partitioning prefixes are shown as `gs://bucket/path_to_table/{dt:DATE}/{country:STRING}/{id:INTEGER}`, while the sample path above them is `gs://bucket/path_to_table/dt=2019-06-01/country=USA/id=7/file.avro` (with the `dt=`, `country=` and `id=` keys). The official text is kept as published.
+- Not in the official page above: Google Cloud CLI 596.0.0 (2026-12-15) changed `--udf_resource` and `--view_udf_resource` to read a local file only when the whole flag value is a file path. Repeat the flag for multiple local files; comma-separated Cloud Storage (`gs://`) URIs are still accepted. Source: https://docs.cloud.google.com/sdk/docs/release-notes (fetched 2026-12-24).
+- Not in the official page above: Google Cloud CLI 596.0.0 (2026-12-15) added `--secret_manager_managed_params` to `bq mk --transfer_config` to specify parameters stored in Secret Manager. Source: https://docs.cloud.google.com/sdk/docs/release-notes (fetched 2026-12-24).
+- Not in the official page above: from Google Cloud CLI 596.0.0 (2026-12-15), `bq mk` can read the JSON of `--connection_credential`, `--connector_configuration` and `--params` from a file when the flag value is the name of a file, which keeps credentials off the command line. Source: https://docs.cloud.google.com/sdk/docs/release-notes (fetched 2026-12-24).
+- Not in the official page above: Google Cloud CLI 596.0.0 (2026-12-15) removed the deprecated `--s3_service_directory_service` flag from `bq mk --connection`; use `--service_directory_service`. Source: https://docs.cloud.google.com/sdk/docs/release-notes (fetched 2026-12-24).
 
 ## Related
 

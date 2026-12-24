@@ -135,16 +135,17 @@ Worker pool names: 49 characters or fewer, unique per region and project, not eq
 ## Notes
 
 - Destructive commands on this page: `worker-pools delete` and `revisions delete`; `worker-pools update --instances=0` disables the pool. Try each on a disposable worker pool first.
-- Source inconsistency: the official pages disable a worker pool with `--instances=0`; the gcloud help for `gcloud run worker-pools update` says the `--instances` value should be a positive integer.
+- Source inconsistency: the managing page (https://docs.cloud.google.com/run/docs/managing/workerpools) disables a worker pool with `--instances=0`, while the manual scaling page now uses `gcloud beta run worker-pools update WORKER_POOL --scaling=0`; the gcloud help for `gcloud run worker-pools update` says the `--instances` value should be a positive integer.
 - Adapted from the official docs: the "different region" deploy command had no `--image`, so it would start a source deploy; `--image IMAGE_URL` was added.
 - Corrected from the official docs: multi-line `describe`, `revisions list` and `revisions delete` commands lacked `\` continuations, and both `revisions describe` commands passed `--worker-pool=WORKER_POOL`, which `revisions describe` does not accept (`revisions list` and `revisions delete` do).
-- Worker pools have no load-balanced endpoint or URL and do not support autoscaling. A successful deployment does not mean the container is healthy; configure startup probes and liveness checks and watch the logs.
+- Worker pools have no load-balanced endpoint or URL. They scale manually by default; CPU autoscaling is in Preview (https://docs.cloud.google.com/run/docs/configuring/workerpools/cpu-autoscaling). A successful deployment does not mean the container is healthy; configure startup probes and liveness checks and watch the logs.
 - YAML, REST and Console variants are omitted; see the official pages.
 - Cloud Run is Google Cloud's serverless container platform, distinct from Cloudflare Workers (`cloudflare-workers`), Vercel Functions (`vercel`), and HTTP frameworks (`hono`, `fastify`) that only run inside the container.
 - Command group reference: https://docs.cloud.google.com/sdk/gcloud/reference/run/worker-pools
 - Source: https://docs.cloud.google.com/run/docs/deploy-worker-pools (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/run/docs/managing/workerpools (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/run/docs/configuring/workerpools/manual-scaling (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/run/docs/configuring/workerpools/cpu-autoscaling (default scaling mode and Preview status; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/run/docs/configuring/workerpools/manual-scaling (retrieved 2026-11-15, disable command 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/run/docs/managing/workerpool-revisions (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/run/docs/securing/managing-access (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 

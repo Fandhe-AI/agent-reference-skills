@@ -18,16 +18,18 @@ gcloud services enable composer.googleapis.com
 
 Creates `example-environment` in `us-central1` with a Managed Airflow (Gen 3) image. Replace `ENVIRONMENT_SERVICE_ACCOUNT` with the service account you created for the environment.
 
+Adapted (not in the official docs): the image is `composer-3-airflow-2.11.1-build.33` (the source uses `composer-3-airflow-3.3.1-build.16`), because the DAG and the `dags list-runs` command below are for Airflow 2.
+
 ```bash
 gcloud composer environments create example-environment \
     --location us-central1 \
-    --image-version composer-3-airflow-2.11.1-build.27 \
+    --image-version composer-3-airflow-2.11.1-build.33 \
     --service-account ENVIRONMENT_SERVICE_ACCOUNT
 ```
 
 ### Create a DAG file (`quickstart.py`)
 
-This is an Airflow 2 example: it uses `schedule_interval`, which Airflow 3 removed (see Notes). The environment created above uses `composer-3-airflow-2.11.1-build.27` (Airflow 2).
+This is an Airflow 2 example: it uses `schedule_interval`, which Airflow 3 removed (see Notes). The environment created above uses `composer-3-airflow-2.11.1-build.33` (Airflow 2).
 
 ```python
 import datetime
@@ -131,7 +133,8 @@ labels.workflow=composer_quickstart \
 - Source inconsistencies: the prose says the DAG is named `composer_sample_dag` while the code and commands use `composer_quickstart`; the example output lists the DAG file as `dag-quickstart-af2.py` while the file you upload is `quickstart.py`; and the `RUN_ID` replacement text refers to the output of `tasks states-for-dag-run`, which is not shown on the page, while the `run_id` value (for example `2024-02-17T15:38:38.969307+00:00`) appears in the `dags list-runs` output. The code is kept as written.
 - Permissive: the source names the Owner role (`roles/owner`) as one way to have the `serviceusage.services.enable` permission; Owner is a basic role on the whole project, and the source also names the Service Usage Admin role (`roles/serviceusage.serviceUsageAdmin`) for this permission.
 - Clean up: delete the environment (the source shows the Console path), then delete its bucket separately, because deleting the environment does not delete the bucket (for example `us-central1-example-environ-c1616fe8-bucket`). Alternatively delete the project. Try this in a disposable project first.
-- Version note: the source uses `composer-3-airflow-2.11.1-build.27`, a Gen 3 image; check the current image list at https://docs.cloud.google.com/composer/docs/composer-versions.
+- Adapted from the official docs: the source creates the environment with `composer-3-airflow-3.3.1-build.16` (retrieved 2026-12-24) but still passes `schedule_interval` in the DAG and `--dag-id` to `dags list-runs`, both removed in Airflow 3. The command here uses `composer-3-airflow-2.11.1-build.33`, the latest Airflow 2 build in the December 17, 2026 release note (https://docs.cloud.google.com/composer/docs/release-notes); check the current image list at https://docs.cloud.google.com/composer/docs/composer-versions.
+- Source: https://docs.cloud.google.com/composer/docs/composer-3/run-apache-airflow-dag-gcloud (retrieved 2026-12-24): image version of the create command.
 - The source also shows Console steps, example command output, and links to a Console quickstart and Terraform environment creation.
 - Naming: Managed Service for Apache Airflow was formerly Cloud Composer; the gcloud group stays `composer`.
 

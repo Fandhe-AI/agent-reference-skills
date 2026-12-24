@@ -305,6 +305,9 @@ Example 2: the scheduled query is set to run `every day 23:00` Pacific Time (lat
 - Source: https://docs.cloud.google.com/iam/docs/service-account-permissions (retrieved 2026-11-15) — the Service Account User role and where it is granted; the scheduling-queries page only links to the IAM docs for this.
 - Adapted from the official docs: both `bq update` blocks lacked the `\` after `--params=...` ("--params='parameters'" followed by "--transfer_config"); it was added. The templates keep the source's lowercase placeholders.
 - Pub/Sub topics for notifications are in `gcp-messaging-workflows`.
+- Console navigation: the **Pipelines & Connections** page (generally available) replaces the separate **Scheduled queries** and **Scheduling** pages; on the scheduling-queries page, open it and select the **Pipelines** tab (the page still says to use **Scheduled queries** if your menu doesn't have this option).
+- Source: https://docs.cloud.google.com/bigquery/docs/scheduling-queries (retrieved 2026-12-24; console navigation only)
+- Source: https://docs.cloud.google.com/bigquery/docs/release-notes (retrieved 2026-12-24)
 
 ## Related
 

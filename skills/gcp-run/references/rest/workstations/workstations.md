@@ -66,7 +66,7 @@ Base URL: `https://workstations.googleapis.com`. Methods are listed by `id`; the
 - Creates a new workstation cluster.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`WorkstationCluster` (v1)](../../rest-schemas/workstations/workstations.md#workstationcluster), [`WorkstationCluster` (v1beta)](../../rest-schemas/workstations/workstations.md#workstationcluster-v1beta); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `consoleBaseUrl`, `satisfiesPzi`, `satisfiesPzs` (v1beta only). Send only the fields of the version you call.
+- Output-only response fields that not every version has (Discovery documents): `satisfiesPzi`, `satisfiesPzs` (v1beta only; defined as `Output only` in the v1beta schema, so do not send them in a request body).
 
 ### `workstations.projects.locations.workstationClusters.delete`
 
@@ -99,7 +99,7 @@ Base URL: `https://workstations.googleapis.com`. Methods are listed by `id`; the
 - Updates an existing workstation cluster.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`WorkstationCluster` (v1)](../../rest-schemas/workstations/workstations.md#workstationcluster), [`WorkstationCluster` (v1beta)](../../rest-schemas/workstations/workstations.md#workstationcluster-v1beta); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `consoleBaseUrl`, `satisfiesPzi`, `satisfiesPzs` (v1beta only). Send only the fields of the version you call.
+- Output-only response fields that not every version has (Discovery documents): `satisfiesPzi`, `satisfiesPzs` (v1beta only; defined as `Output only` in the v1beta schema, so do not send them in a request body).
 
 ### `workstations.projects.locations.workstationClusters.workstationConfigs.create`
 
@@ -108,7 +108,7 @@ Base URL: `https://workstations.googleapis.com`. Methods are listed by `id`; the
 - Creates a new workstation configuration.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`WorkstationConfig` (v1)](../../rest-schemas/workstations/workstations.md#workstationconfig), [`WorkstationConfig` (v1beta)](../../rest-schemas/workstations/workstations.md#workstationconfig-v1beta); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `enablePushingCredentials`, `httpOptions`, `satisfiesPzi`, `satisfiesPzs` (v1beta only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `enablePushingCredentials`, `httpOptions` (v1beta only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `satisfiesPzi`, `satisfiesPzs` (v1beta only; defined as `Output only` in the v1beta schema, so do not send them in a request body).
 
 ### `workstations.projects.locations.workstationClusters.workstationConfigs.delete`
 
@@ -157,7 +157,7 @@ Base URL: `https://workstations.googleapis.com`. Methods are listed by `id`; the
 - Updates an existing workstation configuration.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`WorkstationConfig` (v1)](../../rest-schemas/workstations/workstations.md#workstationconfig), [`WorkstationConfig` (v1beta)](../../rest-schemas/workstations/workstations.md#workstationconfig-v1beta); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `enablePushingCredentials`, `httpOptions`, `satisfiesPzi`, `satisfiesPzs` (v1beta only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `enablePushingCredentials`, `httpOptions` (v1beta only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `satisfiesPzi`, `satisfiesPzs` (v1beta only; defined as `Output only` in the v1beta schema, so do not send them in a request body).
 
 ### `workstations.projects.locations.workstationClusters.workstationConfigs.setIamPolicy`
 
@@ -182,7 +182,7 @@ Base URL: `https://workstations.googleapis.com`. Methods are listed by `id`; the
 - Creates a new workstation.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Workstation` (v1)](../../rest-schemas/workstations/workstations.md#workstation), [`Workstation` (v1beta)](../../rest-schemas/workstations/workstations.md#workstation-v1beta); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `boostConfigs`, `conditions`, `degraded`, `satisfiesPzi`, `satisfiesPzs` (v1beta only). Send only the fields of the version you call.
+- Output-only response fields that not every version has (Discovery documents): `boostConfigs`, `conditions`, `degraded`, `satisfiesPzi`, `satisfiesPzs` (v1beta only; defined as `Output only` in the v1beta schema, so do not send them in a request body).
 
 ### `workstations.projects.locations.workstationClusters.workstationConfigs.workstations.delete`
 
@@ -239,7 +239,7 @@ Base URL: `https://workstations.googleapis.com`. Methods are listed by `id`; the
 - Updates an existing workstation.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Workstation` (v1)](../../rest-schemas/workstations/workstations.md#workstation), [`Workstation` (v1beta)](../../rest-schemas/workstations/workstations.md#workstation-v1beta); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `boostConfigs`, `conditions`, `degraded`, `satisfiesPzi`, `satisfiesPzs` (v1beta only). Send only the fields of the version you call.
+- Output-only response fields that not every version has (Discovery documents): `boostConfigs`, `conditions`, `degraded`, `satisfiesPzi`, `satisfiesPzs` (v1beta only; defined as `Output only` in the v1beta schema, so do not send them in a request body).
 
 ### `workstations.projects.locations.workstationClusters.workstationConfigs.workstations.pushCredentials`
 
@@ -553,10 +553,10 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta of `workstations` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/workstations.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260923) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/workstations.v1.json, v1beta (revision 20261014) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/workstations.v1beta.json). Resources on this page: projects.
+- Generated from the Discovery document(s) v1, v1beta of `workstations` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/workstations.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261116) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/workstations.v1.json, v1beta (revision 20261014) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/workstations.v1beta.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/workstations/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
-- Regional endpoints: the Discovery documents (`workstations` v1 revision 20260923, v1beta revision 20261014) each list 8 endpoints of the form `https://workstations.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `asia-south1`, `europe-west6`, `us-central1`, `us-east1`, `us-east4`, `us-east5`, `us-west1`, `us-west4`. The method URLs above use the global host `https://workstations.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://workstations.asia-south1.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery documents (`workstations` v1 revision 20261116, v1beta revision 20261014) each list 8 endpoints of the form `https://workstations.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `asia-south1`, `europe-west6`, `us-central1`, `us-east1`, `us-east4`, `us-east5`, `us-west1`, `us-west4`. The method URLs above use the global host `https://workstations.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://workstations.asia-south1.rep.googleapis.com/`) and keep the path.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
 - Source: https://workstations.googleapis.com/$discovery/rest?version=v1, https://workstations.googleapis.com/$discovery/rest?version=v1beta (https://developers.google.com/discovery)
 

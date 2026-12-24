@@ -13,6 +13,7 @@ Once an agent application has been built and tested, you can deploy agent applic
 - Web widget: a configurable, ready to use web interface widget.
 - Platform connections:
   - AudioCodes: connect to your AudioCodes platform.
+  - Dialpad: connect to your Dialpad voice calls.
   - Five9: connect to your Five9 voice calls.
   - Google Contact Center as a Service (CCaaS): connect to a Google Cloud Contact Center as a Service instance in voice mode.
   - Google Telephony Platform: connect to a new Google Telephony Platform phone number.
@@ -43,8 +44,8 @@ POST https://ces.googleapis.com/v1/projects/PROJECT_ID/locations/REGION_ID/apps/
 ## Notes
 
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/deploy/api-access (the `runSession` request line, shown there for API access deployments).
-- The per-channel pages (web widget, AudioCodes, Five9, CCaaS, Google Telephony Platform, SecureCo, Twilio, WhatsApp and Instagram, traffic split, migrate to a new model) are separate documentation pages that are not part of this page.
-- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/deploy (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- The per-channel pages (web widget, AudioCodes, Dialpad, Five9, CCaaS, Google Telephony Platform, SecureCo, Twilio, WhatsApp and Instagram, traffic split, migrate to a new model) are separate documentation pages that are not part of this page.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/deploy (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
