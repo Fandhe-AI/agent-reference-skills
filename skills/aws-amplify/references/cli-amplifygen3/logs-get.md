@@ -8,9 +8,9 @@ source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/logs/get.ht
 
 ### Description
 
-Print the logs of an environment, or the deployment log of one deployment. Choose which logs with –log-type; runtime logs are the default.
+Print the logs of an environment, or the deployment log of one deployment. Choose which logs with `--log-type`; runtime logs are the default.
 
-Runtime, access, firewall and database logs cover the whole environment, from the last hour by default. The deployment log covers one deployment, the newest by default, even if its build failed; pick another with –active or –deployment-id. It holds the deployment’s build output and, for an app with a backend, its migration lines, prefixed [migrate]. The whole log is shown by default. With –deployment-id, database logs show only that deployment’s migration lines, from when it started until 2 minutes after it ended. Database logs can be narrowed to one branch with –branch-arn. Pass –follow to keep printing new lines as they arrive; for the deployment log, it stops when the deployment ends, and for database logs with –deployment-id, 2 minutes after it ends. In CI or when run by an agent, –follow stops after 1 minute (2 minutes for database logs) unless you pass –timeout.
+Runtime, access, firewall and database logs cover the whole environment, from the last hour by default. The deployment log covers one deployment, the newest by default, even if its build failed; pick another with `--active` or `--deployment-id`. It holds the deployment’s build output and, for an app with a backend, its migration lines, prefixed [migrate]. The whole log is shown by default. With `--deployment-id`, database logs show only that deployment’s migration lines, from when it started until 2 minutes after it ended. Database logs can be narrowed to one branch with `--branch-arn`. Pass `--follow` to keep printing new lines as they arrive; for the deployment log, it stops when the deployment ends, and for database logs with `--deployment-id`, 2 minutes after it ends. In CI or when run by an agent, `--follow` stops after 1 minute (2 minutes for database logs) unless you pass `--timeout`.
 
 A new environment has no runtime, access, or firewall logs until it serves its first request; the command says so and exits successfully. A static site never has runtime logs, since only server code writes them, and an app with no backend has no database logs. Access logs include the backend’s requests. Access and firewall logs can be sampled, so they may not include every request; check the rates with `aws amplifygen3 logs-config get`.
 
@@ -72,34 +72,34 @@ Which logs to show: ‘runtime’ (the default) for what your app writes while i
 > - `database`
 
 `--start-time` (string)
-Start of the time range, for example “3 hours ago”, “yesterday” (midnight UTC), or 2026-04-30T12:00:00Z. Defaults to 1 hour ago, or to the start of the build with –log-type deployment. Cannot be used with –since.
+Start of the time range, for example “3 hours ago”, “yesterday” (midnight UTC), or 2026-04-30T12:00:00Z. Defaults to 1 hour ago, or to the start of the build with `--log-type` deployment. Cannot be used with `--since`.
 
 `--since` (string)
-Start the time range this long ago, for example 30m, 3h, or 7d. Units are s, m, h, d, and w. Cannot be used with –start-time.
+Start the time range this long ago, for example 30m, 3h, or 7d. Units are s, m, h, d, and w. Cannot be used with `--start-time`.
 
 `--end-time` (string)
-End of the time range, in the same formats as –start-time. Defaults to now.
+End of the time range, in the same formats as `--start-time`. Defaults to now.
 
 `--filter` (string)
 Only show lines that match this CloudWatch Logs filter pattern, for example ERROR.
 
 `--branch-arn` (string)
-Show only the lines of this branch (`arn:aws:amplifygen3:<region>:<account>:app/<app>/environment/<env>/branch/<name>`). Requires `--log-type database`. The app and environment are read from the ARN, and –env is ignored. `aws amplifygen3 branch get --name <branch> --env <env>` shows a branch’s ARN, and `aws amplifygen3 branch list --env <env> --output json` lists them.
+Show only the lines of this branch (`arn:aws:amplifygen3:<region>:<account>:app/<app>/environment/<env>/branch/<name>`). Requires `--log-type database`. The app and environment are read from the ARN, and `--env` is ignored. `aws amplifygen3 branch get --name <branch> --env <env>` shows a branch’s ARN, and `aws amplifygen3 branch list --env <env> --output json` lists them.
 
 `--follow` (boolean)
-Keep running and print new lines as they arrive, until you press Ctrl+C. With –log-type deployment, it stops when the deployment ends; with –deployment-id and –log-type database, 2 minutes after the deployment ends. In CI or when run by an agent, it stops after 60 seconds (2 minutes with –log-type database) unless you pass –timeout. Shorthand: -f.
+Keep running and print new lines as they arrive, until you press Ctrl+C. With `--log-type` deployment, it stops when the deployment ends; with `--deployment-id` and `--log-type` database, 2 minutes after the deployment ends. In CI or when run by an agent, it stops after 60 seconds (2 minutes with `--log-type` database) unless you pass `--timeout`. Shorthand: -f.
 
 `--timeout` (string)
-How long –follow runs before it stops, for example 30s, 5m, or 1h. Defaults to no limit in a terminal (30m with –log-type deployment, and with –log-type database and –deployment-id) and, in CI or when run by an agent, 60s (2m with –log-type database). Has no effect without –follow.
+How long `--follow` runs before it stops, for example 30s, 5m, or 1h. Defaults to no limit in a terminal (30m with `--log-type` deployment, and with `--log-type` database and `--deployment-id`) and, in CI or when run by an agent, 60s (2m with `--log-type` database). Has no effect without `--follow`.
 
 `--latest` (boolean)
-Use the newest deployment, even if it is still building or failed. This is the default. Use only one of –latest, –active, and –deployment-id.
+Use the newest deployment, even if it is still building or failed. This is the default. Use only one of `--latest`, `--active`, and `--deployment-id`.
 
 `--active` (boolean)
-Use the environment’s active deployment. This picks which deployment log –log-type deployment shows. Runtime, access, firewall, and database logs cover the whole environment, so –active does not narrow them, and each line is shown once even when traffic is split between deployments.
+Use the environment’s active deployment. This picks which deployment log `--log-type` deployment shows. Runtime, access, firewall, and database logs cover the whole environment, so `--active` does not narrow them, and each line is shown once even when traffic is split between deployments.
 
 `--deployment-id` (string)
-Use this deployment. If it belongs to a different environment than –env, the command warns and uses that environment. With –log-type database, shows only this deployment’s migration lines. Shorthand: -d.
+Use this deployment. If it belongs to a different environment than `--env`, the command warns and uses that environment. With `--log-type` database, shows only this deployment’s migration lines. Shorthand: -d.
 
 ### Examples
 
@@ -179,6 +179,7 @@ environment. Check it with `aws amplifygen3 logs-config get`.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/logs/get.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/logs/get.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
 - The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
 
 ## Related
 

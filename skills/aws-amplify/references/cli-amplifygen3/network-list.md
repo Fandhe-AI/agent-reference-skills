@@ -8,7 +8,7 @@ source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/lis
 
 ### Description
 
-List the network connectors in your AWS account and Region, with each connector’s name and status. Pass –show-attachments to also show how many environments use each connector. For one connector’s full details, run `aws amplifygen3 network get`.
+List the network connectors in your AWS account and Region, with each connector’s name and status. Pass `--show-attachments` to also show how many environments use each connector. For one connector’s full details, run `aws amplifygen3 network get`.
 
 ### Synopsis
 
@@ -47,6 +47,7 @@ Add a column with the number of environments each connector is attached to. Off 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/list.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/list.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section is omitted because it is the same on every command page.
 - The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
 
 ## Related
 

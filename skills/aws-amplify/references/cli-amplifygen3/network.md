@@ -36,6 +36,7 @@ network
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/index.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/index.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The links under `### Available Commands` are rewritten to the files of this skill.
+- The description says `network edit` changes only the subnets and security groups, but the [network edit](./network-edit.md) page also documents `--operator-role-arn`, so the operator role can be changed as well.
 
 ## Related
 

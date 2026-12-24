@@ -10,7 +10,7 @@ source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/cre
 
 Create a network connector for one of your VPCs. You give the subnets and security groups to use, all in the same VPC, and an IAM role that Amplify assumes to set up network interfaces in those subnets. Any of these you leave out are prompted for; in CI (CI=true) the command fails instead.
 
-Creation takes a while: the connector starts in CREATING. Pass –watch to wait until it is ACTIVE or CREATE_FAILED. The connector name and VPC are immutable – delete the connector and recreate it to change either. Attach the connector to an environment with `aws amplifygen3 network connect`; it applies on the next deploy of that environment, and deployments already running are unaffected.
+Creation takes a while: the connector starts in CREATING. Pass `--watch` to wait until it is ACTIVE or CREATE_FAILED. The connector name and VPC are immutable – delete the connector and recreate it to change either. Attach the connector to an environment with `aws amplifygen3 network connect`; it applies on the next deploy of that environment, and deployments already running are unaffected.
 
 ### Synopsis
 
@@ -60,10 +60,10 @@ ID of a security group in the same VPC as the subnets, for example sg-0abc1234. 
 ARN of an IAM role in your account that Amplify assumes to create network interfaces in the subnets, for example arn:aws:iam::123456789012:role/MyOperatorRole. The role’s trust policy must let network-connectors.amplifygen3.amazonaws.com call sts:AssumeRole.
 
 `--watch` (boolean)
-Wait until the connector is ACTIVE or CREATE_FAILED, instead of returning while it is still CREATING. In CI or when run by an agent, the wait stops after 60 seconds unless you pass –timeout; the command then reports that the connector is still being created.
+Wait until the connector is ACTIVE or CREATE_FAILED, instead of returning while it is still CREATING. In CI or when run by an agent, the wait stops after 60 seconds unless you pass `--timeout`; the command then reports that the connector is still being created.
 
 `--timeout` (string)
-How long –watch waits before it stops, for example 30s, 5m, or 1h. Defaults to 10m in a terminal and 60s in CI or when run by an agent. Has no effect without –watch.
+How long `--watch` waits before it stops, for example 30s, 5m, or 1h. Defaults to 10m in a terminal and 60s in CI or when run by an agent. Has no effect without `--watch`.
 
 `--tags` (map)
 
@@ -91,6 +91,7 @@ JSON Syntax:
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/create.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/create.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section is omitted because it is the same on every command page.
 - The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
 
 ## Related
 

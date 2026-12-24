@@ -8,7 +8,7 @@ source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/var/list.ht
 
 ### Description
 
-List the environment variables of an environment, sorted by name. Secrets are shown as `******`; their values cannot be revealed, including with –output. A variable scoped to the build, the runtime or the backend shows its scope after the value. Variables provided by integrations are left out unless you pass –all, which also names the integration each one comes from.
+List the environment variables of an environment, sorted by name. Secrets are shown as `******`; their values cannot be revealed, including with `--output`. A variable scoped to the build, the runtime or the backend shows its scope after the value. Variables provided by integrations are left out unless you pass `--all`, which also names the integration each one comes from.
 
 ### Synopsis
 
@@ -100,6 +100,7 @@ LOG_LEVEL=info
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/var/list.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/var/list.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
 - The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
 
 ## Related
 

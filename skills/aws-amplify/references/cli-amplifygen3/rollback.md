@@ -10,7 +10,7 @@ source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/rollback.ht
 
 Switch an environment back to its previous successful deployment. The environment URL moves from the active deployment to the newest successful deployment created before it. Newer deployments are skipped, such as a cancelled canary, so a rollback never moves forward. Nothing is rebuilt, and the change reaches all visitors in about 5 to 10 seconds. Each deployment’s own URL is not affected.
 
-Pass –id to roll back only if that deployment is still the active one, which is useful in scripts. If the environment has no active deployment, or –id names a deployment that is not the active one, the command makes no change and exits 0. If –id names no deployment of the environment, the command fails with a not-found error. If no successful deployment is older than the active one, it fails. To switch to a specific deployment instead, use `aws amplifygen3 deployment promote`.
+Pass `--id` to roll back only if that deployment is still the active one, which is useful in scripts. If the environment has no active deployment, or `--id` names a deployment that is not the active one, the command makes no change and exits 0. If `--id` names no deployment of the environment, the command fails with a not-found error. If no successful deployment is older than the active one, it fails. To switch to a specific deployment instead, use `aws amplifygen3 deployment promote`.
 
 While a gradual rollout is in progress the command fails (exit 251): run `aws amplifygen3 deployment abort` instead, which stops the rollout and sends all traffic back to the previous deployment.
 
@@ -53,10 +53,10 @@ Environment to roll back. Defaults to preview. Shorthand: -e.
 Roll back only if this deployment is the environment’s active deployment; otherwise the command makes no change. The ID must name a deployment of the environment, or the command fails with a not-found error. Find IDs with `aws amplifygen3 deployment list`.
 
 `--app` (string)
-App name. If omitted, the name is read from the config file (amplify.jsonc by default, see –config), then package.json in the current directory, then the current directory name. Shorthand: -a.
+App name. If omitted, the name is read from the config file (amplify.jsonc by default, see `--config`), then package.json in the current directory, then the current directory name. Shorthand: -a.
 
 `--config` (string)
-Path to the configuration file to read the app name from when –app is not passed. Defaults to amplify.jsonc in the current directory. Shorthand: -c.
+Path to the configuration file to read the app name from when `--app` is not passed. Defaults to amplify.jsonc in the current directory. Shorthand: -c.
 
 ### Examples
 
@@ -112,3 +112,4 @@ To move to a particular earlier deployment instead of the previous one, use
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/rollback.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/rollback.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
 - The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.

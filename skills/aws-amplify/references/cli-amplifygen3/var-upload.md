@@ -10,7 +10,7 @@ source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/var/upload.
 
 Upload the variables in a local dotenv file to an environment. Variables in the file are added, or replace ones with the same name; variables in the environment that are not in the file are kept. Variables with the same name as one provided by an integration are skipped, and the command lists them. Every variable needs a value; the command fails on an empty one.
 
-You choose which variables to store as secrets, either in a prompt or with –secrets. In CI (CI=true), where it cannot prompt, you must pass –secrets.
+You choose which variables to store as secrets, either in a prompt or with `--secrets`. In CI (CI=true), where it cannot prompt, you must pass `--secrets`.
 
 With several environments, every environment is read before any is written, so one that cannot be read stops the command before anything changes. One secret selection applies to all of them, and each environment gets its own result line.
 
@@ -156,6 +156,7 @@ To write an environment’s variables back out to a local dotenv file, use
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/var/upload.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/var/upload.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
 - The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
 
 ## Related
 

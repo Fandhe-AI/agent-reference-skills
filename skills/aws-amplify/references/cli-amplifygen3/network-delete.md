@@ -10,7 +10,7 @@ source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/del
 
 Delete a network connector, after asking for confirmation. Deletion takes a while: the connector enters DELETING. Deleting a connector that does not exist does nothing. A connector that is still attached to environments cannot be deleted; the command lists those environments, and you detach it from each with `aws amplifygen3 network disconnect`.
 
-The command asks y/N before deleting. Pass –yes to skip the prompt; it is required in a headless session such as CI (CI=true), where there is no prompt to answer.
+The command asks y/N before deleting. Pass `--yes` to skip the prompt; it is required in a headless session such as CI (CI=true), where there is no prompt to answer.
 
 ### Synopsis
 
@@ -53,6 +53,7 @@ Skip the confirmation prompt and delete the network connector immediately. Requi
 - Source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/delete.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/network/delete.md; AWS CLI v2 command reference 2.44.8; retrieved 2026-12-24)
 - The Global Options section is omitted because it is the same on every command page.
 - The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
 
 ## Related
 

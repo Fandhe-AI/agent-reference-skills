@@ -8,7 +8,7 @@ source: https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/var/set.htm
 
 ### Description
 
-Set one environment variable, replacing it if it already exists. Pass –secret to store it as a secret: the value is then read from a hidden prompt, or from standard input when piped, so it never appears in your shell history. Repeat -e to set the variable in several environments at once.
+Set one environment variable, replacing it if it already exists. Pass `--secret` to store it as a secret: the value is then read from a hidden prompt, or from standard input when piped, so it never appears in your shell history. Repeat -e to set the variable in several environments at once.
 
 A variable with the same name as one provided by an integration cannot be set, because its value comes from the integration.
 
@@ -54,13 +54,13 @@ key <value>
 Name of the variable. Starts with a letter and contains only letters, digits, and underscores, up to 128 characters.
 
 `value` (string)
-Value of the variable, up to 4096 characters. Leave it out with –secret; the value is then read from a hidden prompt or from standard input.
+Value of the variable, up to 4096 characters. Leave it out with `--secret`; the value is then read from a hidden prompt or from standard input.
 
 `--secret` (boolean)
-Store the variable as a secret. Its value is read from a hidden prompt, or from standard input when piped, and is never displayed after it is stored. Same as –type SENSITIVE.
+Store the variable as a secret. Its value is read from a hidden prompt, or from standard input when piped, and is never displayed after it is stored. Same as `--type` SENSITIVE.
 
 `--type` (string)
-‘PLAINTEXT’ (the default) or ‘SENSITIVE’. ‘SENSITIVE’ is the same as –secret.
+‘PLAINTEXT’ (the default) or ‘SENSITIVE’. ‘SENSITIVE’ is the same as `--secret`.
 
 > - `PLAINTEXT`
 > - `SENSITIVE`
@@ -69,7 +69,7 @@ Store the variable as a secret. Its value is read from a hidden prompt, or from 
 Note to store with the variable, up to 1024 characters.
 
 `--scope` (string)
-Where the variable is delivered. A new variable defaults to ‘ALL’ (the build and the runtime). ‘BACKEND’ sends it only to the app’s backend, never to the build or the runtime, which is what an auth config needs to reference it as ${env:NAME} (with –secret). Left out, an existing variable keeps the scope it already has.
+Where the variable is delivered. A new variable defaults to ‘ALL’ (the build and the runtime). ‘BACKEND’ sends it only to the app’s backend, never to the build or the runtime, which is what an auth config needs to reference it as ${env:NAME} (with `--secret`). Left out, an existing variable keeps the scope it already has.
 
 > - `ALL`
 > - `BACKEND`
@@ -161,6 +161,7 @@ staging
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
 - The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
 - The piped example is adapted: the official command is `printf 'hunter2' | ...`, which records the value in the shell history when a real value replaces the sample. The adapted commands were not run.
+- Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
 
 ## Related
 
