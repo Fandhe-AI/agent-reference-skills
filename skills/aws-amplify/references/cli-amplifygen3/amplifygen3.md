@@ -53,7 +53,6 @@ amplifygen3
 
 ## Related
 
-- [amplifygen3](./amplifygen3.md)
 - [access-control](./access-control.md)
 - [app](./app.md)
 - [backend](./backend.md)
