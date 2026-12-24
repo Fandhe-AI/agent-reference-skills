@@ -1,13 +1,13 @@
 ---
 name: aws-sam
 description: >
-  AWS (Amazon Web Services) の AWS SAM テンプレート仕様(Globals・LanguageExtensions・Fn::ForEach・AWS::Serverless::Function/Api/HttpApi/WebSocketApi/StateMachine/GraphQLApi・生成リソース)、Serverless Application Repository(serverlessapplicationrepository、serverlessrepo) の operation・データ型・IAM アクション。サーバーレスアプリ公開・共有・デプロイ。CreateApplication・ListApplications・CreateCloudFormationChangeSet・PutApplicationPolicy・UnshareApplication
+  AWS (Amazon Web Services) の AWS SAM テンプレート仕様(Globals・LanguageExtensions・Fn::ForEach・ポリシーテンプレート・AWS::Serverless::Function/Api/HttpApi/WebSocketApi/StateMachine/GraphQLApi・生成リソース)、Serverless Application Repository(serverlessapplicationrepository、serverlessrepo) operation・型・IAM アクション。アプリ公開・共有・デプロイ。CreateApplication・ListApplications・CreateCloudFormationChangeSet・PutApplicationPolicy・UnshareApplication
 user-invocable: false
 ---
 
 # aws-sam
 
-AWS (Amazon Web Services) の AWS SAM と AWS Serverless Application Repository のスキル。**収録しているのは AWS SAM のテンプレート仕様、`AWS::Serverless::Function` とそのプロパティ型、`AWS::Serverless::Api`・`AWS::Serverless::HttpApi`・`AWS::Serverless::WebSocketApi` とそのプロパティ型、`AWS::Serverless::StateMachine`・`AWS::Serverless::GraphQLApi` とそのプロパティ型、その他の `AWS::Serverless::*`（`Application`・`CapacityProvider`・`Connector`・`LayerVersion`・`MicrovmImage`・`NetworkConnector`・`SimpleTable`・`WebFunction`）の本体とプロパティ型、開発ガイド（作成・ビルド、テスト・デバッグ、デプロイ、監視、公開、Terraform、リファレンス）、`serverlessapplicationrepository` の operation とデータ型、`serverlessrepo:` の IAM アクション**。
+AWS (Amazon Web Services) の AWS SAM と AWS Serverless Application Repository のスキル。**収録しているのは AWS SAM のテンプレート仕様、`AWS::Serverless::Function` とそのプロパティ型、`AWS::Serverless::Api`・`AWS::Serverless::HttpApi`・`AWS::Serverless::WebSocketApi` とそのプロパティ型、`AWS::Serverless::StateMachine`・`AWS::Serverless::GraphQLApi` とそのプロパティ型、その他の `AWS::Serverless::*`（`Application`・`CapacityProvider`・`Connector`・`LayerVersion`・`MicrovmImage`・`NetworkConnector`・`SimpleTable`・`WebFunction`）の本体とプロパティ型、開発ガイド（作成・ビルド、テスト・デバッグ、デプロイ、監視、公開、Terraform、リファレンス）、ポリシーテンプレート、`serverlessapplicationrepository` の operation とデータ型、`serverlessrepo:` の IAM アクション**。
 
 - 収録済み: テンプレート仕様（`references/template-specification/`、23 ページ）。テンプレートの構成、`Globals`、組み込み関数、`AWS::LanguageExtensions`、リソース属性、API Gateway 拡張、生成される CloudFormation リソース
 - 収録済み: `AWS::Serverless::Function` のプロパティ型と `AWS::Serverless::Function` 本体（`references/resources-function/`、44 ページ = プロパティ型 43 + 本体 1）: `AcceleratorConfig`・`AlexaSkill`・`Api`・`ApiFunctionAuth`・`CapacityProviderConfig`・`CloudWatchEvent`・`CloudWatchLogs`・`Cognito`・`DeadLetterConfig`（`EventBridgeRule` 用）・`DeadLetterConfig`（`Schedule`・`ScheduleV2` 用）・`DeadLetterQueue`・`DeploymentPreference`・`DocumentDB`・`DurableConfig`・`DynamoDB`・`EventBridgeRule`・`EventInvokeConfiguration`・`EventInvokeDestinationConfiguration`・`EventSource`・`FunctionCode`・`FunctionScalingConfig`・`FunctionUrlConfig`・`Hooks`・`HttpApi`・`HttpApiFunctionAuth`・`IoTRule`・`Kinesis`・`MQ`・`MSK`・`OnFailure`・`OnSuccess`・`RequestModel`・`RequestParameter`・`ResourcePolicyStatement`・`RuntimeConfig`・`S3`・`Schedule`・`ScheduleV2`・`SelfManagedKafka`・`SNS`・`SQS`・`SqsSubscriptionObject`・`Target`
@@ -22,11 +22,12 @@ AWS (Amazon Web Services) の AWS SAM と AWS Serverless Application Repository 
 - 収録済み: 開発ガイドのデプロイ（`references/deploy/`、17 ページ）。`sam deploy`・`sam sync`、CI/CD パイプライン（CodePipeline・Bitbucket・Jenkins・GitLab・GitHub Actions・OIDC）
 - 収録済み: 開発ガイドの監視（`references/monitoring/`、2 ページ: Application Insights・ログ）、公開（`references/publishing/`、2 ページ: `sam publish`・`Metadata` セクション）、Terraform サポート（`references/terraform/`、5 ページ）
 - 収録済み: 開発ガイドのリファレンス（`references/reference/`、12 ページ）。CLI 設定ファイル、CLI のバージョン管理、認証情報、コネクターリファレンス、イメージリポジトリ、段階的デプロイ、テレメトリ、トラブルシューティング、Docker・Finch、重要な注記
+- 収録済み: ポリシーテンプレート（`references/policy-templates/`、2 ページ）。`Policies` に書く構文・例・テンプレート一覧表・エラー対処と、78 テンプレートの定義
 - 収録済み: `serverlessapplicationrepository` の全 operation（14 件、`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
 - 収録済み: IAM アクション（`references/iam-actions/serverlessrepo.md`）
-- 未収録: AWS SAM CLI のコマンドリファレンス、開発ガイドのうち概要（What is AWS SAM）・はじめに（前提条件・SAM CLI のインストールとインストーラーの検証・Hello World チュートリアル・Lambda からの移行）・AWS SAM CLI の章（設定・主要コマンド・ローカルテストの案内）・サンプルアプリケーション・ポリシーテンプレート・Terraform リファレンスと、一部の章の案内ページ
+- 未収録: AWS SAM CLI のコマンドリファレンス、開発ガイドのうち概要（What is AWS SAM）・はじめに（前提条件・SAM CLI のインストールとインストーラーの検証・Hello World チュートリアル・Lambda からの移行）・AWS SAM CLI の章（設定・主要コマンド・ローカルテストの案内）・サンプルアプリケーション・Terraform リファレンスと、一部の章の案内ページ
 
-参照本文は英語。`template-specification/`・`resources-function/`・`resources-api/`・`resources-httpapi/`・`resources-websocketapi/`・`resources-statemachine/`・`resources-graphqlapi/`・`resources-other/`・`develop/`・`test-and-debug/`・`debug/`・`deploy/`・`monitoring/`・`publishing/`・`terraform/`・`reference/` は AWS SAM Developer Guide の転記、`api/` と `iam-actions/` は Smithy モデル・Service Authorization Reference からの生成物。
+参照本文は英語。`template-specification/`・`resources-function/`・`resources-api/`・`resources-httpapi/`・`resources-websocketapi/`・`resources-statemachine/`・`resources-graphqlapi/`・`resources-other/`・`develop/`・`test-and-debug/`・`debug/`・`deploy/`・`monitoring/`・`publishing/`・`terraform/`・`reference/`・`policy-templates/` は AWS SAM Developer Guide の転記、`api/` と `iam-actions/` は Smithy モデル・Service Authorization Reference からの生成物。
 
 ## ディレクトリ構成
 
@@ -51,6 +52,7 @@ skills/aws-sam/
     publishing/                   # 手書き: README.md + 公開 2 ページ
     terraform/                    # 手書き: README.md + Terraform サポート 5 ページ
     reference/                    # 手書き: README.md + リファレンス 12 ページ
+    policy-templates/             # 手書き: README.md + ポリシーテンプレート 2 ページ
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
       serverlessapplicationrepository/  # README.md + operations-1.md + shapes-1.md
@@ -63,7 +65,7 @@ skills/aws-sam/
 ## 探索手順
 
 1. 下記マッピング表でタスクに対応する README を探す
-2. テンプレートの書き方・生成されるリソース → `references/template-specification/README.md`、`AWS::Serverless::Function` とそのプロパティ → `references/resources-function/README.md`、`AWS::Serverless::Api` とそのプロパティ → `references/resources-api/README.md`、`AWS::Serverless::HttpApi` → `references/resources-httpapi/README.md`、`AWS::Serverless::WebSocketApi` → `references/resources-websocketapi/README.md`、`AWS::Serverless::StateMachine` とそのプロパティ → `references/resources-statemachine/README.md`、`AWS::Serverless::GraphQLApi` → `references/resources-graphqlapi/README.md`、`Application`・`CapacityProvider`・`Connector`・`LayerVersion`・`MicrovmImage`・`NetworkConnector`・`SimpleTable`・`WebFunction` → `references/resources-other/README.md`、開発ガイドの手順（作成・ビルド・テスト・デバッグ・デプロイ・監視・公開・Terraform・リファレンス） → 下記マッピング表の各 README
+2. テンプレートの書き方・生成されるリソース → `references/template-specification/README.md`、`AWS::Serverless::Function` とそのプロパティ → `references/resources-function/README.md`、`AWS::Serverless::Api` とそのプロパティ → `references/resources-api/README.md`、`AWS::Serverless::HttpApi` → `references/resources-httpapi/README.md`、`AWS::Serverless::WebSocketApi` → `references/resources-websocketapi/README.md`、`AWS::Serverless::StateMachine` とそのプロパティ → `references/resources-statemachine/README.md`、`AWS::Serverless::GraphQLApi` → `references/resources-graphqlapi/README.md`、`Application`・`CapacityProvider`・`Connector`・`LayerVersion`・`MicrovmImage`・`NetworkConnector`・`SimpleTable`・`WebFunction` → `references/resources-other/README.md`、SAM ポリシーテンプレート → `references/policy-templates/README.md`（個別の定義は一覧ページが長いので `grep -n '^### '` で名前を探して該当節だけ読む）、開発ガイドの手順（作成・ビルド・テスト・デバッグ・デプロイ・監視・公開・Terraform・リファレンス） → 下記マッピング表の各 README
 3. operation → `references/api/serverlessapplicationrepository/README.md` で名前を探し、リンク先の `operations-1.md` の見出しを開く
 4. データ型・エラー型 → 同 README の Data types 行から `shapes-1.md` へ。型は `### <型名>` 見出しで引ける
 5. IAM アクション・リソース型・condition key → `references/iam-actions/README.md` から `serverlessrepo.md` へ
@@ -88,6 +90,7 @@ skills/aws-sam/
 | `sam publish` によるアプリの公開、`Metadata` セクションのプロパティ | publishing | [publishing](references/publishing/README.md) |
 | Terraform プロジェクトのローカルテスト・デバッグ、Serverless.tf、`sam metadata` リソース | terraform | [terraform](references/terraform/README.md) |
 | CLI 設定ファイル、CLI のバージョン管理、認証情報、コネクターの対応表と IAM ポリシー、イメージリポジトリ、段階的デプロイ、テレメトリ、トラブルシューティング、Docker・Finch | reference | [reference](references/reference/README.md) |
+| `Policies` に書く SAM ポリシーテンプレート、`SQSPollerPolicy`・`DynamoDBCrudPolicy`・`S3ReadPolicy` などの権限とプレースホルダー、"Must specify valid parameter values" エラー | policy-templates | [policy-templates](references/policy-templates/README.md) |
 | 収録モデルの索引 | api | [api](references/api/README.md) |
 | CreateApplication / CreateApplicationVersion / CreateCloudFormationChangeSet / CreateCloudFormationTemplate / DeleteApplication / GetApplication / GetApplicationPolicy / GetCloudFormationTemplate / ListApplicationDependencies / ListApplicationVersions / ListApplications / PutApplicationPolicy / UnshareApplication / UpdateApplication の入出力・エラー、データ型 | api (serverlessapplicationrepository) | [serverlessapplicationrepository](references/api/serverlessapplicationrepository/README.md) |
 | `serverlessrepo:` の IAM アクションのアクセスレベル・リソース型・ARN・condition key、operation との対応 | iam-actions | [iam-actions](references/iam-actions/README.md) |
@@ -110,11 +113,11 @@ skills/aws-sam/
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/template-specification/`、`references/resources-function/`、`references/resources-api/`、`references/resources-httpapi/`、`references/resources-websocketapi/`、`references/resources-statemachine/`、`references/resources-graphqlapi/`、`references/resources-other/`、`references/develop/`、`references/test-and-debug/`、`references/debug/`、`references/deploy/`、`references/monitoring/`、`references/publishing/`、`references/terraform/`、`references/reference/`、`references/iam-actions/`、`references/api/` ページの「IAM actions」行）は `docs.aws.amazon.com` 由来で CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントの本文由来の内容（`references/template-specification/`、`references/resources-function/`、`references/resources-api/`、`references/resources-httpapi/`、`references/resources-websocketapi/`、`references/resources-statemachine/`、`references/resources-graphqlapi/`、`references/resources-other/`、`references/develop/`、`references/test-and-debug/`、`references/debug/`、`references/deploy/`、`references/monitoring/`、`references/publishing/`、`references/terraform/`、`references/reference/`、`references/policy-templates/`、`references/iam-actions/`、`references/api/` ページの「IAM actions」行）は `docs.aws.amazon.com` 由来で CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
 - AWS ドキュメントのコード（手書きガイドのコード例）は MIT-0。本スキルの機械生成ページにはポリシー例を含まない
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、ページへの再構成、`Snippet taken from` による転記、callout の GitHub alert 化、Markdown twin がプレースホルダーに付けた二重波括弧の除去、Markdown twin がコードブロックに付けたリンクと余分な空白の除去、公式の誤りの訂正（`Corrected from the official docs`、根拠は各ページの `## Notes`）、動かないコード例の省略、リンク一覧の省略、Markdown 表への変換（Smithy モデルの変換を含む）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
+改変内容: 抜粋、ページへの再構成、`Snippet taken from` による転記、callout の GitHub alert 化、Markdown twin がプレースホルダーに付けた二重波括弧の除去、Markdown twin がコードブロックに付けたリンク・表示用の行番号・余分な空白の除去、公式の誤りの訂正（`Corrected from the official docs`、根拠は各ページの `## Notes`）、動かないコード例の省略、リンク一覧の省略、Markdown 表への変換（Smithy モデルの変換を含む）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
