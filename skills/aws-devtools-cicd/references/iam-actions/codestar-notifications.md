@@ -8,6 +8,28 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `codestar-notifications:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `codestar-notifications` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/dtconsole/latest/userguide/security_iam_id-based-policy-examples-notifications.html (lines 241-257 of its Markdown twin https://docs.aws.amazon.com/dtconsole/latest/userguide/security_iam_id-based-policy-examples-notifications.md, retrieved 2026-12-01, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version":"2012-10-17",
+    "Id": "CodeNotificationforReadOnly",
+    "Statement": [
+        {
+            "Sid": "ReadsAccess",
+            "Effect": "Allow",
+            "Action": [
+                "codestar-notifications:DescribeNotificationRule",
+                "codestar-notifications:ListNotificationRules",
+                "codestar-notifications:ListTargets",
+                "codestar-notifications:ListEventTypes"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -63,8 +85,8 @@ Use `codestar-notifications:<Action>` in the `Action` element of an IAM policy. 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_codestar-notifications.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `codestar-notifications:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_codestar-notifications.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/dtconsole/latest/userguide/security_iam_id-based-policy-examples-notifications.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/dtconsole/latest/userguide/security_iam_id-based-policy-examples-notifications.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

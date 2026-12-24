@@ -43,7 +43,7 @@ Source examples for a 66 GB instance: Hyperdisk Balanced threshold `MAX(5, (66 *
 | Instance ID | N | Lowercase letters, numbers, hyphens; must start with a letter; `project-ID:instance-ID` total length 98 characters or less |
 | Region | N | See region availability by edition |
 | Zone | Y | Depends on region; moving zones causes downtime scaling with disk size |
-| Database version | N | Enterprise Plus: `POSTGRES_18` (default), `POSTGRES_17`, `POSTGRES_16`, `POSTGRES_15`, `POSTGRES_14`, `POSTGRES_13`, `POSTGRES_12`. Enterprise: the same plus `POSTGRES_11`, `POSTGRES_10`, `POSTGRES_9_6` |
+| Database version | N | Enterprise Plus: `POSTGRES_19` (Preview), `POSTGRES_18` (default), `POSTGRES_17`, `POSTGRES_16`, `POSTGRES_15`, `POSTGRES_14`, `POSTGRES_13`, `POSTGRES_12`. Enterprise: the same plus `POSTGRES_11`, `POSTGRES_10`, `POSTGRES_9_6` |
 | SSL mode | Y | `ALLOW_UNENCRYPTED_AND_ENCRYPTED` (default; client certificate not verified), `ENCRYPTED_ONLY`, `TRUSTED_CLIENT_CERTIFICATE_REQUIRED`; set `requireSsl` to a compatible value or unset it |
 | Server CA mode | Y | `GOOGLE_MANAGED_INTERNAL_CA` (default), `GOOGLE_MANAGED_CAS_CA` (Auth Proxy 2.13.0+), `CUSTOMER_MANAGED_CAS_CA` (Auth Proxy 2.14.3+; CA pool in the same region) |
 | Automatic server certificate rotation | Y | `AUTOMATIC_ROTATION_DURING_MAINTENANCE` to enable; only with the two CAS CA modes; rotates up to 180 days before expiry; disabled by default |
@@ -91,7 +91,6 @@ Source examples for a 66 GB instance: Hyperdisk Balanced threshold `MAX(5, (66 *
 - Source inconsistency: the settings table marks Database version as not modifiable after creation, while https://docs.cloud.google.com/sql/docs/postgres/upgrade-major-db-version-inplace upgrades the major version in place with `gcloud sql instances patch INSTANCE_NAME --database-version=DATABASE_VERSION` (optionally `--include-replicas-for-major-version-upgrade`), after a `gcloud sql instances pre-check-major-version-upgrade` check. Back up first and try an upgrade on a disposable instance or a clone.
 - Source inconsistency: this page says the private path is available only with a private IP and an authorized network, while https://docs.cloud.google.com/sql/docs/postgres/create-instance and https://docs.cloud.google.com/sql/docs/postgres/configure-private-ip make `--enable-google-private-path` valid with `--no-assign-ip` and `--network` (private IP only, no public IP and so no authorized networks).
 - Source inconsistency: this page gives the default number of retained automated backups as 7 for every instance; https://docs.cloud.google.com/sql/docs/postgres/backup-recovery/backup-options (`cloud-sql-backup-recovery/backup-options.md`) gives 7 for Enterprise and 15 for Enterprise Plus.
-- Source inconsistency: the settings table lists `POSTGRES_18` as the default database version, but the Database version description says to accept the default "PostgreSQL 16".
 - Source inconsistency: the table says to disable automatic certificate rotation by setting `serverCertificationRotationMode` to `NO_AUTOMATIC_ROTATION_DURING_MAINTENANCE`, while the gcloud flag is `--server-certificate-rotation-mode` with `NO_AUTOMATIC_ROTATION` (see create-instance).
 - Source inconsistency: the table lists "Data Api Access" (Activated or deactivated) and "Data API access" (Allowed or disallowed, default) as two rows for the same setting.
 - `db-f1-micro` and `db-g1-small` are shared-core, excluded from the Cloud SQL SLA, and meant for test and development only. A machine with insufficient vCPUs or too little storage without automatic increases can lose SLA coverage.
@@ -103,6 +102,7 @@ Source examples for a 66 GB instance: Hyperdisk Balanced threshold `MAX(5, (66 *
 - Managed PostgreSQL on Google Cloud; distinct from Supabase Postgres (`supabase`), Cloudflare D1 / Hyperdrive (`cloudflare-storage`), and the Node.js client `mssql` / ORM `drizzle`.
 - The source also shows only prose and the table for the other settings; no Console, Terraform or REST samples.
 - Source: https://docs.cloud.google.com/sql/docs/postgres/instance-settings (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sql/docs/postgres/instance-settings (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the Database version values)
 - Source: https://docs.cloud.google.com/sql/docs/postgres/upgrade-major-db-version-inplace (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/sql/docs/postgres/backup-recovery/backup-options (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 

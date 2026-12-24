@@ -11,7 +11,7 @@ skills/gcp-observability/
   coverage.md                     # 収録範囲・対象外（SKILL.md から分離）
   freshness.md                    # 取得日・版・ライセンス・非推奨・既知の制約（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14 / 2026-12-01
+    gcloud/                       # 機械生成: gcloud 593.0.0 / 596.0.1、取得 2026-11-14 / 2026-12-01 / 2026-12-23
       README.md
       app-topology/               # domains・locations・resources-graph
         README.md
@@ -37,17 +37,17 @@ skills/gcp-observability/
     iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
       README.md
       <service>.md                # clouddebugger / cloudprofiler / cloudtrace / errorreporting / logging / monitoring-1 / monitoring-2 / observability / servicehealth / telemetry / apptopology / firebasetelemetry / firebasetelemetryadmin / telemetrymanagement
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # clouderrorreporting / cloudprofiler / cloudtrace / logging / monitoring / observability
         <api>.md
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # rest/ と同じ 6 API
         <api>.md
-    observability-overview/       # Google Cloud Observability の概要・scopes・非推奨一覧・Application Monitoring・App Topology
+    observability-overview/       # Google Cloud Observability の概要・集約（centralized observability）・scopes・非推奨一覧・Application Monitoring・App Topology
       README.md
       <page>.md                   # 例: deprecations.md
     logging-concepts/             # Cloud Logging の概要・LogEntry・構造化ログ・保存・リージョン・IAM・トレース相関
@@ -71,7 +71,7 @@ skills/gcp-observability/
     observability-storage-analytics/  # observability bucket・CMEK・Observability Analytics の SQL・analytics views
       README.md
       <page>.md
-    monitoring-concepts-metrics/  # Cloud Monitoring の概要・metric model・kind と type・metrics scope・IAM・user-defined metrics
+    monitoring-concepts-metrics/  # Cloud Monitoring の概要・metric model・kind と type・metrics scope（management project との自動同期は Preview）・IAM・user-defined metrics
       README.md
       <page>.md
     monitoring-alerting-policies/ # alerting policies の概念・Console / API での作成・ドキュメントと変数
@@ -110,7 +110,7 @@ skills/gcp-observability/
     profiler-error-reporting/     # Cloud Profiler（Go / Node.js / Python）と Error Reporting（グルーピング・収集・Node.js / Python）
       README.md
       <page>.md
-    service-health/               # Personalized Service Health: イベント・影響・組織ビュー・アラート・ログ・インシデントレポート
+    service-health/               # Personalized Service Health: イベント・影響・組織ビュー・アラート・ログ・インシデントレポート・agent skill と MCP server
       README.md
       <page>.md
 ```

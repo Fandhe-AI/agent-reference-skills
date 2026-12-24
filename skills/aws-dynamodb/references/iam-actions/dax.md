@@ -8,6 +8,33 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `dax:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `dax` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cross-account-access.html (lines 136-155 of its Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cross-account-access.md, retrieved 2026-12-24, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 3 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
+```json
+   {
+       "Version":"2012-10-17",
+       "Statement": [
+           {
+               "Effect": "Allow",
+               "Action": [
+                   "dax:GetItem",
+                   "dax:BatchGetItem",
+                   "dax:Query",
+                   "dax:Scan",
+                   "dax:PutItem",
+                   "dax:UpdateItem",
+                   "dax:DeleteItem",
+                   "dax:BatchWriteItem",
+                   "dax:ConditionCheckItem"
+               ],
+               "Resource": "arn:aws:dax:us-east-1:111122223333:cache/dax-cluster-name"
+           }
+       ]
+   }
+```
+
 ## Options / Props
 
 ### Actions
@@ -85,8 +112,9 @@ Use `dax:<Action>` in the `Action` element of an IAM policy. The tables below li
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_dax.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: the IAM page of the service's own guide linked from the Service Authorization Reference could not be retrieved as a Markdown twin, and none of the 655 pages of the IAM User Guide searched (Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `dax:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_dax.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cross-account-access.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cross-account-access.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 136-155 the Markdown twin wraps 3 placeholder values of the policy example in double curly braces (for example `{{us-east-1}}`); only the braces were removed, leaving the values unchanged.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

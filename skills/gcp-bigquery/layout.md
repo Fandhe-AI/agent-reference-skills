@@ -86,10 +86,10 @@ skills/gcp-bigquery/
     data-transfer-scheduled-queries/  # Data Transfer Service・スケジュールされたクエリ
       README.md
       <page>.md
-    export-continuous-queries/    # エクスポート・Pub/Sub へのエクスポート・continuous queries
+    export-continuous-queries/    # エクスポート・Pub/Sub へのエクスポート・continuous queries・stream-to-table join
       README.md
       <page>.md
-    external-tables-federated-queries/  # 外部テーブル・連携クエリ・Connections API
+    external-tables-federated-queries/  # 外部テーブル・連携クエリ・Connections API・cross-cloud connections
       README.md
       <page>.md
     lakehouse-iceberg-omni/       # Lakehouse（旧 BigLake）・Iceberg managed tables・カタログ・BigQuery Omni
@@ -104,13 +104,13 @@ skills/gcp-bigquery/
     access-control-iam/           # IAM・データセットのアクセス制御・承認済みビュー / データセット・IAM Conditions
       README.md
       <page>.md
-    row-column-security-masking/  # 行レベル・列レベルのセキュリティ・policy tag・データマスキング
+    row-column-security-masking/  # 行レベル・列レベルのセキュリティ・policy tag・データマスキング・FPE
       README.md
       <page>.md
     encryption-vpc-sc-audit-monitoring/  # 暗号化・CMEK・VPC Service Controls・監査ログ・モニタリング
       README.md
       <page>.md
-    workload-cost-management/     # エディション・スロット・予約・費用のベストプラクティス・カスタム quota
+    workload-cost-management/     # エディション・スロット・予約・条件付き割り当て・費用のベストプラクティス・カスタム quota
       README.md
       <page>.md
     migration-sql-translation/    # 移行の概要・SQL 変換（バッチ・インタラクティブ）
@@ -119,13 +119,13 @@ skills/gcp-bigquery/
     bigquery-ml/                  # BigQuery ML の概要・CREATE MODEL・リモートモデル・推論・ハイパーパラメータ調整
       README.md
       <page>.md
-    generative-ai-vector-search/  # 生成 AI・テキスト生成・ベクトル検索・ベクトルインデックス
+    generative-ai-vector-search/  # 生成 AI・テキスト生成・ベクトル検索・ベクトルインデックス・AI index
       README.md
       <page>.md
     gemini-data-agents-notebooks/ # Gemini in BigQuery・data canvas・data agents・Conversational Analytics API・DataFrames
       README.md
       <page>.md
-    dataform/                     # Dataform の概要・SQLX・テーブル作成・依存関係
+    dataform/                     # Dataform の概要・SQLX・テーブル作成・依存関係・パイプラインの property graph
       README.md
       <page>.md
 ```

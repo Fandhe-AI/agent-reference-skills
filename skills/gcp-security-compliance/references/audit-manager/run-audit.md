@@ -33,7 +33,13 @@ gcloud audit-manager audit-reports generate \
     --gcs-uri=BUCKET_URI
 ```
 
-Response:
+To also export the report in PDF, add `--report-export-formats=pdf` (example from the gcloud help):
+
+```bash
+gcloud audit-manager audit-reports generate --project=123 --location=us-central1 --compliance-framework=organizations/456/locations/global/frameworks/builtin-nist-800-53-revision5 --report-format=odf --report-export-formats=pdf --gcs-uri=gs://testbucketauditmanager
+```
+
+Response of the first command:
 
 ```text
 done: false
@@ -96,7 +102,8 @@ gcloud audit-manager audit-schedules update \
 
 | Placeholder | Description |
 |---|---|
-| `AUDIT_REPORT_FORMAT` | Report format; only ODF is supported. gcloud `--report-format`: `odf` (the only choice in gcloud 593.0.0). REST `reportFormat`: `AUDIT_REPORT_FORMAT_ODF` |
+| `AUDIT_REPORT_FORMAT` | Report format; only ODF is supported. gcloud `--report-format`: `odf` (the only choice in gcloud 593.0.0). REST: `AUDIT_SCOPE_REPORT_FORMAT_ODF` for the scope report, `AUDIT_REPORT_FORMAT_ODF` for the audit report |
+| `--report-export-formats` | Optional; additional export formats besides the ODF report, for `audit-reports generate` and `audit-schedules create`. Only `pdf` is supported. In the console, select **PDF** in the **Choose storage bucket** step |
 | `OUTPUT_DIRECTORY`, `OUTPUT_FILENAME` | Where `audit-scopes generate` writes the scope report (for example `reports`, `scopeReport`; no file extension in the filename) |
 | `BUCKET_URI` | Cloud Storage bucket, for example `gs://testbucketauditmanager` |
 | `AUDIT_SCHEDULE_ID` | ID of the schedule, for example `my-schedule-id` |
@@ -120,10 +127,12 @@ gcloud audit-manager audit-schedules update \
 - You can pause, resume, and stop recurring audits. To change a schedule, delete the existing scheduled audit and create a new one. Setting the state to `deleted` stops and deletes the schedule; this is irreversible, so try it on a disposable schedule first.
 - The `audit-reports generate` response is a long-running operation: `name` identifies it (use it to track progress) and `done` is `false` until the assessment completes. Track it with the operation-status page ([audit-status.md](./audit-status.md)); the `done: false` response alone does not mean success.
 - Parameter overrides: the gcloud 593.0.0 help adds `--parameter-overrides` to `audit-scopes generate`, `audit-reports generate`, and `audit-schedules create` for parameterized cloud controls. For schedules, overrides apply to every run and can't be changed after creation.
-- Source inconsistency: the source gives `AUDIT_REPORT_FORMAT_ODF` as the `AUDIT_REPORT_FORMAT` value for `audit-scopes generate` and `audit-reports generate`, and `odf` for `audit-schedules create`. gcloud 593.0.0 rejects `AUDIT_REPORT_FORMAT_ODF` (`Invalid choice ... Valid choices are [odf]`); `AUDIT_REPORT_FORMAT_ODF` is the REST enum value.
-- REST examples are omitted. Source inconsistency: the source's REST paths `auditScopesReport:generate` and `auditReport:generate` and its `destination.gcs_uri` body field differ from the Audit Manager v1 Discovery document (`auditScopeReports:generate`, `auditReports:generate`, top-level `gcsUri`); schedules use `auditSchedules` (create, list, get, patch with `updateMask=state`).
+- REST examples are omitted. The methods are `auditScopeReports:generate` and `auditReports:generate`; schedules use `auditSchedules` (create, list, get, patch with `updateMask=state`). Source inconsistency: the source's `auditReports:generate` body has `destination.gcs_uri`, while the Audit Manager v1 Discovery document has a top-level `gcsUri`.
 - PowerShell / cmd.exe variants, list / describe / update responses, and Console steps are omitted; see the source page.
-- Source: https://docs.cloud.google.com/audit-manager/docs/run-audit (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Regional endpoints: the gcloud reference documents `--endpoint-mode=regional-preferred` for `audit-reports generate`; to make it the default, run `gcloud config set regional/endpoint_mode regional-preferred`.
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/audit-manager/audit-reports/generate (PDF export and regional endpoints; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/sdk/docs/release-notes (`--report-export-formats`; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/audit-manager/docs/run-audit (retrieved 2026-11-18, PDF export, report format values and REST methods 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -22,7 +22,7 @@ The first command shows the top-level help, which lists the GA command groups; t
 
 ## Notes
 
-- Product list: IAM roles-permissions service pages (357 services) as of 2026-12-23.
+- Product list: IAM roles-permissions service pages (364 services) as of 2026-12-23.
 - REST service, version list, Overview and Docs come from Discovery documents (googleapis/google-api-python-client@ff2498706a01); products without a Discovery document show "—".
 - gcloud groups from `gcloud meta list-commands` (593.0.0); the column is filled only where the group name equals the IAM service name. The full group assignment is in `references/gcloud-groups/assignment.md`.
 - Docs (Data Lineage API): the Discovery document gives `https://cloud.google.com/data-catalog`, the top page of Data Catalog; the Docs column links the data lineage overview of Knowledge Catalog instead (retrieved 2026-11-21).

@@ -282,99 +282,99 @@ Base URL: `https://file.googleapis.com`. Methods are listed by `id`; the `Versio
 
 ### `file.projects.locations.volumePools.create`
 
-- Versions: v1beta1
-- `POST https://file.googleapis.com/v1beta1/{+parent}/volumePools`
+- Versions: v1, v1beta1
+- `POST https://file.googleapis.com/v1/{+parent}/volumePools`
 - Creates a volume pool.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `VolumePool`; Response: `Operation`
 
 ### `file.projects.locations.volumePools.delete`
 
-- Versions: v1beta1
-- `DELETE https://file.googleapis.com/v1beta1/{+name}`
+- Versions: v1, v1beta1
+- `DELETE https://file.googleapis.com/v1/{+name}`
 - Deletes a volume pool.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
 
 ### `file.projects.locations.volumePools.get`
 
-- Versions: v1beta1
-- `GET https://file.googleapis.com/v1beta1/{+name}`
+- Versions: v1, v1beta1
+- `GET https://file.googleapis.com/v1/{+name}`
 - Gets the details of a specific volume pool.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `VolumePool`
 
 ### `file.projects.locations.volumePools.list`
 
-- Versions: v1beta1
-- `GET https://file.googleapis.com/v1beta1/{+parent}/volumePools`
+- Versions: v1, v1beta1
+- `GET https://file.googleapis.com/v1/{+parent}/volumePools`
 - Lists all volume pools in a project for either a specified location or for all locations.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListVolumePoolsResponse`
 
 ### `file.projects.locations.volumePools.patch`
 
-- Versions: v1beta1
-- `PATCH https://file.googleapis.com/v1beta1/{+name}`
+- Versions: v1, v1beta1
+- `PATCH https://file.googleapis.com/v1/{+name}`
 - Updates the settings of a specific volume pool.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `VolumePool`; Response: `Operation`
 
 ### `file.projects.locations.volumePools.volumes.create`
 
-- Versions: v1beta1
-- `POST https://file.googleapis.com/v1beta1/{+parent}/volumes`
+- Versions: v1, v1beta1
+- `POST https://file.googleapis.com/v1/{+parent}/volumes`
 - Creates a volume.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `Volume`; Response: `Volume`
+- Request: [`Volume`](../../rest-schemas/file/file.md#volume) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: [`Volume`](../../rest-schemas/file/file.md#volume) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `file.projects.locations.volumePools.volumes.createFromSource`
 
-- Versions: v1beta1
-- `POST https://file.googleapis.com/v1beta1/{+parent}/volumes:createFromSource`
+- Versions: v1, v1beta1
+- `POST https://file.googleapis.com/v1/{+parent}/volumes:createFromSource`
 - Creates a volume in a volume pool from an existing data source (such as a Filestore backup).
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `CreateFromSourceRequest`; Response: `Operation`
+- Request: [`CreateFromSourceRequest`](../../rest-schemas/file/file.md#createfromsourcerequest) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
 
 ### `file.projects.locations.volumePools.volumes.delete`
 
-- Versions: v1beta1
-- `DELETE https://file.googleapis.com/v1beta1/{+name}`
+- Versions: v1, v1beta1
+- `DELETE https://file.googleapis.com/v1/{+name}`
 - Deletes a volume.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Empty`
 
 ### `file.projects.locations.volumePools.volumes.get`
 
-- Versions: v1beta1
-- `GET https://file.googleapis.com/v1beta1/{+name}`
+- Versions: v1, v1beta1
+- `GET https://file.googleapis.com/v1/{+name}`
 - Gets the details of a specific volume.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `Volume`
+- Request: —; Response: [`Volume`](../../rest-schemas/file/file.md#volume) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `file.projects.locations.volumePools.volumes.list`
 
-- Versions: v1beta1
-- `GET https://file.googleapis.com/v1beta1/{+parent}/volumes`
+- Versions: v1, v1beta1
+- `GET https://file.googleapis.com/v1/{+parent}/volumes`
 - Lists all volumes for a specified volume pool.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListVolumesResponse`
+- Request: —; Response: [`ListVolumesResponse`](../../rest-schemas/file/file.md#listvolumesresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `file.projects.locations.volumePools.volumes.patch`
 
-- Versions: v1beta1
-- `PATCH https://file.googleapis.com/v1beta1/{+name}`
+- Versions: v1, v1beta1
+- `PATCH https://file.googleapis.com/v1/{+name}`
 - Updates the settings of a specific volume.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `Volume`; Response: `Volume`
+- Request: [`Volume`](../../rest-schemas/file/file.md#volume) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: [`Volume`](../../rest-schemas/file/file.md#volume) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `file.projects.locations.volumePools.volumes.unfreeze`
 
-- Versions: v1beta1
-- `POST https://file.googleapis.com/v1beta1/{+name}:unfreeze`
+- Versions: v1, v1beta1
+- `POST https://file.googleapis.com/v1/{+name}:unfreeze`
 - Unfreezes a volume.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `UnfreezeVolumeRequest`; Response: `Operation`
+- Request: [`UnfreezeVolumeRequest`](../../rest-schemas/file/file.md#unfreezevolumerequest) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
 
 ### Example request
 
@@ -514,7 +514,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The share resource name, in the format `projects/{project_id}/locations/{location}/instances/{instance_id}/shares/{share_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/instances/{instancesId}/shares/{sharesId}`. |
+| `name` | path | string | yes | Required. The share resource name, in the format `projects/{project_id}/locations/{location}/instances/{instance_id}/shares/{share_id}` |
 
 ### `file.projects.locations.instances.shares.list` parameters
 
@@ -530,7 +530,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. The resource name of the share, in the format `projects/{project_id}/locations/{location_id}/instances/{instance_id}/shares/{share_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/instances/{instancesId}/shares/{sharesId}`. |
+| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. The resource name of the share, in the format `projects/{project_id}/locations/{location_id}/instances/{instance_id}/shares/{share_id}`. |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. Mask of fields to update. At least one path must be supplied in this field. The elements of the repeated paths field may only include these fields: \* "description" \* "capacity_gb" \* "labels" \* "nfs_export_options" |
 
 ### `file.projects.locations.instances.snapshots.create` parameters
@@ -707,12 +707,12 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `file` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/file.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260819) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/file.v1.json, v1beta1 (revision 20261029) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/file.v1beta1.json). Resources on this page: projects.
+- Generated from the Discovery document(s) v1, v1beta1 of `file` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/file.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261109) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/file.v1.json, v1beta1 (revision 20261029) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/file.v1beta1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/file/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `file.projects.locations.instances.snapshots.list` is "Lists all snapshots in a project for either a specified location or for all locations.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/instances/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `file.projects.locations.backups.patch`, `name` in `file.projects.locations.instances.patch`, `name` in `file.projects.locations.instances.shares.patch`, `name` in `file.projects.locations.instances.snapshots.patch`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".
-- Regional endpoints: the Discovery documents (`file` v1 revision 20260819, v1beta1 revision 20261029) each list 47 endpoints of the form `https://file.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west15`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `northamerica-south1`, `southamerica-east1`, `southamerica-west1`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`. The method URLs above use the global host `https://file.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://file.africa-south1.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery documents (`file` v1 revision 20261109, v1beta1 revision 20261029) each list 47 endpoints of the form `https://file.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west15`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `northamerica-south1`, `southamerica-east1`, `southamerica-west1`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`. The method URLs above use the global host `https://file.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://file.africa-south1.rep.googleapis.com/`) and keep the path.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
 - Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose resource-name format is that of another route of the API; the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
 - Source: https://file.googleapis.com/$discovery/rest?version=v1, https://file.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)

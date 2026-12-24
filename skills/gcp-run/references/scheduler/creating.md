@@ -31,7 +31,7 @@ gcloud scheduler jobs create http my-http-job \
 
 ### Create: Pub/Sub target
 
-The topic must already exist in the project; messages are published as a Google API service account.
+The topic must already exist in the project; Cloud Scheduler publishes messages with its service agent, which needs `roles/cloudscheduler.serviceAgent` (see [http-target-auth.md](./http-target-auth.md)).
 
 Adapted (not in the official docs): adds `--message-body=MESSAGE_BODY`, which gcloud requires (one of `--attributes` / `--message-body` / `--message-body-from-file`).
 
@@ -154,7 +154,8 @@ gcloud scheduler jobs delete MY_JOB --location=LOCATION
 - Corrected from the official docs: the generic form `gcloud scheduler jobs create pubsub JOB --location=LOCATION --schedule=SCHEDULE --topic=TOPIC` has no message flag, and gcloud requires at least one of `--attributes`, `--message-body` or `--message-body-from-file`; `--message-body=MESSAGE_BODY` was added.
 - Adapted from the official docs: `gcloud scheduler jobs create http my-http-job ...`, `gcloud scheduler jobs create pubsub myjob ...` and the three separate commands `gcloud scheduler jobs pause MY_JOB`, `gcloud scheduler jobs resume MY_JOB` and `gcloud scheduler jobs delete MY_JOB` had no `--location`; `--location=LOCATION` was added (gcloud: "By default, uses the location of the current project's App Engine app if there is an associated app"). Without it, `delete` can act on a same-named job in the App Engine region.
 - The source also shows Console steps; the gcloud flags for retry settings and for authentication are covered in the linked pages.
-- Source: https://docs.cloud.google.com/scheduler/docs/creating (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/scheduler/docs/deprecations (Pub/Sub authentication with the service agent; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/scheduler/docs/creating (retrieved 2026-11-15, service agent statement 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

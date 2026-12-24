@@ -163,6 +163,8 @@ Nullable columns use unions with the Avro `NULL` type.
 - Corrected from the official docs: the source writes the role as `bigquery.readSessionUser`; the IAM role ID is `roles/bigquery.readSessionUser`.
 - The read-session rows are as the source writes them ("on the table or higher" for `bigquery.readsessions.getData` / `.update`). The IAM role reference says `roles/bigquery.readSessionUser`, which holds all three `bigquery.readsessions.*` permissions, "can only be granted on Resource Manager resources (projects, folders, and organizations)". The table-access row is added because the role holds no permission on table data; the source names no table-side permission for the Storage Read API, so `roles/bigquery.dataViewer` / `bigquery.tables.getData` is given as an example of table read access, not as a documented exact requirement.
 - Source: https://docs.cloud.google.com/bigquery/docs/reference/storage (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Deprecated: the BigQuery Storage API `v1beta1` is shut down on August 31, 2027, and calls to it then fail with `NOT_FOUND`. Since November 20, 2026, access is restricted to projects with recorded active usage between March 1 and August 31, 2026. Migrate to `v1`, which is backward-compatible with `v1beta1`.
+- Source: https://docs.cloud.google.com/bigquery/docs/release-notes (retrieved 2026-12-24)
 
 ## Related
 

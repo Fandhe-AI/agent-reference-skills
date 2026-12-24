@@ -23,7 +23,7 @@ To avoid reprocessing successfully processed messages in a failed batch, you can
 > [!NOTE]
 > The [Batch Processor utility](https://docs.aws.amazon.com/powertools/python/latest/utilities/batch/) from Powertools for AWS Lambda handles all of the partial batch response logic automatically. This utility simplifies implementing batch processing patterns and reduces the custom code needed to handle batch item failures correctly. It is available for Python, Java, Typescript, and .NET.
 
-When `ReportBatchItemFailures` is activated, Lambda doesn't [scale down message polling](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html#services-sqs-backoff-strategy) when function invocations fail. If you expect some messages to fail—and you don't want those failures to impact the message processing rate—use `ReportBatchItemFailures`.
+When you activate `ReportBatchItemFailures` and your function returns a response, Lambda doesn't apply [backoff](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html#services-sqs-backoff-strategy), even if the response reports failed messages in `batchItemFailures`. If your function throws an exception or times out, Lambda still backs off. If you expect some messages to fail—and you don't want those failures to impact the message processing rate—return them in `batchItemFailures` instead of throwing an exception.
 
 > [!NOTE]
 > Keep the following in mind when using partial batch responses:  
@@ -265,7 +265,7 @@ export const handler = async (event: SQSEvent, context: Context) => {
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Mechanical change (MD051): the in-page fragment links (`#services-sqs-backoff-strategy`, `#services-sqs-batchfailurereporting`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html#<fragment>); the wording is unchanged.
 

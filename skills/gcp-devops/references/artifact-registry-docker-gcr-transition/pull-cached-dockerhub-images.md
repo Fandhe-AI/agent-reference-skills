@@ -83,6 +83,7 @@ Registry Mirrors:
 
 ## Notes
 
+- Only obtain cached images on `mirror.gcr.io` by configuring the Docker daemon.
 - Pull order after configuration: the daemon checks the Artifact Registry cache (and any other configured mirrors, in order); if the image is not found it fetches from the canonical repository on Docker Hub.
 - Pulling cached images does not count against Docker Hub rate limits, but there is no guarantee an image stays cached for an extended period. Artifact Registry adds frequently requested images and periodically removes images no longer requested.
 - To authenticate to Docker Hub for images not cached on `mirror.gcr.io`, use Artifact Registry remote repositories, which support Docker Hub authentication. The source recommends authenticating even for public images because it raises the download rate limit.
@@ -91,7 +92,7 @@ Registry Mirrors:
 - `mirror.gcr.io` is hosted on Artifact Registry; no action is needed unless you use it inside a VPC Service Controls perimeter (see the transition page).
 - This is the Docker daemon configuration; image building and the Docker CLI are covered by the `docker` skill.
 - The source also shows the Docker UI steps.
-- Source: https://docs.cloud.google.com/artifact-registry/docs/pull-cached-dockerhub-images (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/artifact-registry/docs/pull-cached-dockerhub-images (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

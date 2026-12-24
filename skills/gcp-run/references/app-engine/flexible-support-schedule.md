@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/appengine/docs/flexible/lifecycle/support-
 
 # Runtime support schedule (flexible environment)
 
-Key dates for App Engine flexible environment language runtimes. Availability and dates might be delayed. Tables below are split into runtimes not yet past end of support and runtimes already past end of support (relative to the 2026-11-15 retrieval date); do not use the latter for new deployments.
+Key dates for App Engine flexible environment language runtimes. Availability and dates might be delayed. Tables below are split into runtimes not yet past end of support and runtimes already past end of support (relative to the 2026-12-24 retrieval date); do not use the latter for new deployments.
 
 ## Signature / Usage
 
@@ -14,7 +14,7 @@ runtime_config:
   runtime_version: "3.15"
 ```
 
-Flexible runtimes are selected by runtime version (the Runtime Version column), for example through `runtime_config` for Python. `3.15` is Preview.
+Flexible runtimes are selected by runtime version (the Runtime Version column), for example through `runtime_config` for Python. Python `3.15` and Node.js `26` are GA since November 23, 2026.
 
 ## Options / Props
 
@@ -29,10 +29,10 @@ Flexible runtimes are selected by runtime version (the Runtime Version column), 
 | Java 25 | `25` | Ubuntu 24.04 | Oct 2031 | — |
 | Java 21 | `21` | Ubuntu 22.04 | Sept 2031 | — |
 | Java 17 | `17` | Ubuntu 22.04 | Oct 2027 | — |
-| Node.js 26 (Preview) | `26` | Ubuntu 24.04 | — | — |
+| Node.js 26 | `26` | Ubuntu 24.04 | 2029-04-30 | 2030-04-30 |
 | Node.js 24 | `24` | Ubuntu 24.04 | 2028-04-30 | 2029-04-30 |
 | Node.js 22 | `22` | Ubuntu 22.04 | 2027-04-30 | 2028-04-30 |
-| Python 3.15 (Preview) | `3.15` | Ubuntu 24.04 | — | — |
+| Python 3.15 | `3.15` | Ubuntu 24.04 | 2031-10-10 | 2032-10-10 |
 | Python 3.14 | `3.14` | Ubuntu 24.04 | 2030-10-10 | 2031-10-10 |
 | Python 3.13 | `3.13` | Ubuntu 22.04 | 2029-10-10 | 2030-10-10 |
 | Python 3.12 | `3.12` | Ubuntu 22.04 | 2028-10-02 | 2029-10-02 |
@@ -46,7 +46,7 @@ Flexible runtimes are selected by runtime version (the Runtime Version column), 
 | Ruby 3.3 | `3.3` | Ubuntu 22.04 | 2027-03-31 | 2028-03-31 |
 | .NET 10 | `10` | Ubuntu 24.04 | 2028-11-14 | 2029-11-14 |
 
-### Past end of support (as of 2026-11-15)
+### Past end of support (as of 2026-12-24)
 
 Not recommended. Decommissioned/Decommission column is empty for all rows in the source.
 
@@ -81,8 +81,10 @@ Not recommended. Decommissioned/Decommission column is empty for all rows in the
 
 - Go's release policy: each major Go release is supported until there are two newer major releases; key dates might not be available until newer versions are public.
 - Snippet taken from https://docs.cloud.google.com/appengine/docs/flexible/reference/app-yaml (`runtime_config`); the schedule page itself has no code block.
-- Rows are grouped and merged (versions with identical dates) by the editor from the source tables; "past end of support" is computed against the 2026-11-15 retrieval date, not stated in the source.
-- Source: https://docs.cloud.google.com/appengine/docs/flexible/lifecycle/support-schedule (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Rows are grouped and merged (versions with identical dates) by the editor from the source tables; "past end of support" is computed against the 2026-12-24 retrieval date, not stated in the source.
+- Source: https://docs.cloud.google.com/appengine/docs/flexible/python/release-notes (November 23, 2026 entry; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/appengine/docs/flexible/nodejs/release-notes (November 23, 2026 entry; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/appengine/docs/flexible/lifecycle/support-schedule (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

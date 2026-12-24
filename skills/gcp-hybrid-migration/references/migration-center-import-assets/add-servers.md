@@ -53,7 +53,7 @@ ipAddress
 |--------|---------|
 | Success | The discovery client pinged and authenticated to the server correctly. |
 | Already listed | The server was already added to your inventory during a previous scan. |
-| Authentication failed | The discovery client was able to ping the server, but couldn't authenticate using the credentials provided. |
+| Authentication failed | The discovery client was able to ping the server, but couldn't authenticate using the credentials provided. For Linux servers, this status can also appear if a previously scanned server's SSH host key changed, such as after a VM rebuild or IP address reuse (see [troubleshoot-discovery-client.md](../migration-center-planning-estimates/troubleshoot-discovery-client.md)). |
 | Pending validation | For an IP addresses list, the server status before the discovery client completed the attempts to find a credentials match. |
 
 ### Default schedule
@@ -70,7 +70,7 @@ ipAddress
 - Manual server entry (**Servers** tab > **Add information manually**): enter the credentials, server name, IP address and OS type, then **Test connection** and **Save**. Optional opt-out schedules (**Schedules for opting out of scanning**) pick days and two-hour time slots when collection shouldn't run; the same schedule can be reused, and **Configure schedule** applies one to existing servers. This helps avoid extra load at peak times or skewed performance data.
 - Add vCenter (**Discovery** tab > **vCenter** > **Add vCenter**): credentials, vCenter URL (for example `https://172.0.0.1` or `http://172.0.0.1`; with an `http://` URL the vCenter credentials are sent without TLS, so use `https://`), optional inventory path (for example `MyDataCenter/vm`) to reduce scope, optional guest credentials for Linux and Windows machines, a choice to allow HTTPS access using self-signed, less secure certificates, and a choice to turn on performance data collection. Allowing self-signed certificates weakens certificate validation.
 - The source also shows the full Console click-paths for each step.
-- Source: https://docs.cloud.google.com/migration-center/docs/add-servers (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/migration-center/docs/add-servers (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/migration-center/docs/create-and-manage-credentials (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

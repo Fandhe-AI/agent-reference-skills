@@ -2,8 +2,9 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Backup and Disaster Recovery part 1 | 21 roles, permission index: 46 rows | [backupdr-1.md](./backupdr-1.md) |
-| Backup and Disaster Recovery part 2 | permission index: 120 rows | [backupdr-2.md](./backupdr-2.md) |
+| Backup and Disaster Recovery part 1 | 21 roles, permission index: 10 rows | [backupdr-1.md](./backupdr-1.md) |
+| Backup and Disaster Recovery part 2 | permission index: 187 rows | [backupdr-2.md](./backupdr-2.md) |
+| Backup and Disaster Recovery part 3 | permission index: 21 rows | [backupdr-3.md](./backupdr-3.md) |
 | Dell EMC Cloud OneFS | 3 roles, permission index: 11 rows | [dellemccloudonefs.md](./dellemccloudonefs.md) |
 | Filestore | 4 roles, permission index: 32 rows | [file.md](./file.md) |
 | Cloud FTP | 2 roles, permission index: 18 rows | [ftp.md](./ftp.md) |

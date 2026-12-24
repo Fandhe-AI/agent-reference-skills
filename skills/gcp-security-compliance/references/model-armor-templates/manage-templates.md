@@ -16,7 +16,7 @@ Templates must be managed through a regional or multi-regional endpoint, `modela
 gcloud services enable modelarmor.googleapis.com
 ```
 
-Only needed when you use the gcloud CLI with a region or multi-region other than the default `us` multi-region:
+Only needed when you use the gcloud CLI; replace `LOCATION` with the region or multi-region where you want to use Model Armor:
 
 ```bash
 gcloud config set api_endpoint_overrides/modelarmor "https://modelarmor.LOCATION.rep.googleapis.com/"
@@ -169,7 +169,7 @@ gcloud model-armor templates delete TEMPLATE_ID --project=PROJECT_ID --location=
 | Malicious URL detection | Identifies URLs designed to harm users or systems (phishing, malware downloads, other cyberattacks) |
 | Prompt injection and jailbreak detection | Recommended confidence level is High to minimize false positives; rare false positives may still occur |
 | Sensitive Data Protection | Basic (predefined infoTypes) or Advanced (Sensitive Data Protection inspect template, optional de-identify template) |
-| CSAM detection | Detects references to child sexual abuse material; see the overview for default behavior, confidence levels, and regional data residency requirements |
+| CSAM detection | Detects references to child sexual abuse material; see the overview for default behavior, confidence levels, and regional data residency requirements. gcloud flags: `--csam-filter-settings-enforcement`, `--csam-filter-settings-confidence-level` |
 
 ### Confidence levels
 
@@ -226,8 +226,11 @@ gcloud model-armor templates delete TEMPLATE_ID --project=PROJECT_ID --location=
 - Confidence levels: Apply to Responsible AI safety filters, prompt injection and jailbreak detection, and CSAM detection. If you don't specify a level in the console, it is High by default.
 - Sensitive Data Protection Advanced mode: If the SDP template is in a different project, the Model Armor service agent must be granted DLP User (`roles/dlp.user`) and DLP Reader (`roles/dlp.reader`) for that project. Only infoTypes specified in both the inspect and de-identify templates are de-identified.
 - Corrected from the official docs: the metadata table lists `multiLanguageDetection` as a Boolean. In the Model Armor v1 Discovery document (revision 20261111, https://modelarmor.googleapis.com/$discovery/rest?version=v1) `TemplateMetadata.multiLanguageDetection` is a `MultiLanguageDetection` object whose required Boolean field `enableMultiLanguageDetection` turns detection on.
-- Source: https://docs.cloud.google.com/model-armor/manage-templates (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/model-armor/manage-templates (retrieved 2026-11-18, endpoint override 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/model-armor/configure-data-residency (floor settings; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/model-armor/templates/create and https://docs.cloud.google.com/sdk/gcloud/reference/model-armor/floorsettings/update (CSAM and data residency flags; retrieved 2026-12-24)
 - Data residency: by default a template strictly enforces data residency compliance, and any Model Armor feature not hosted in the jurisdiction covering the template's region is disabled. Disabling it (clear **Enforce data residency** in the console, or set `data_residency_compliant` to `false`) allows cross-jurisdictional routing of in-use and in-transit data and can affect your data residency compliance; data at rest stays compliant. It enables all features except image modality, which stays restricted to the `us` and `eu` multi-regions. Try it on a disposable template first.
+- Project-level floor settings also enforce data residency by default (GA since December 7, 2026): while `floorSettingMetadata.dataResidencyCompliant` is `true`, every template created or updated in that project must set `dataResidencyCompliant` to `true`; pre-existing templates set to `false` aren't retroactively blocked. The field applies only at the project level. To change it, use `gcloud model-armor floorsettings update --full-uri=FULL_URI` with `--data-residency-compliant` or `--no-data-residency-compliant`.
 - The managed Organization Policy constraint `constraints/modelarmor.managed.requireTemplateDataResidencyCompliance` ("Require Model Armor Template Data Residency Compliance") is enforced by default; while enforced, creating or updating a template with `data_residency_compliant` set to `false` fails. Existing templates and sanitize requests are unaffected unless you update a template while `data_residency_compliant` remains `false`. To disable the constraint, ask an Organization Policy Administrator (`roles/orgpolicy.policyAdmin`).
 - `INSPECT_ONLY` is permissive: Model Armor inspects violations but does not block them. Use it for observing results only; the default is `INSPECT_AND_BLOCK`.
 - `--template-metadata-ignore-partial-invocation-failures` ("If true, partial detector failures should be ignored" in the gcloud help) means a detector that fails is skipped, so screening can pass content that a failed detector would have checked. Keep it only when that trade-off is intended.

@@ -32,7 +32,7 @@ for f in glob.glob(f'{data}/discovery/*.json'):
     if skill_for_api(os.path.basename(f).split('.')[0]) == skill: walk_ids(json.load(open(f)), ids)
 miss['rest'] = sorted(i for i in ids if i not in text)
 for svc, s in P.items():
-    if s != skill: continue
+    if s != skill or svc == 'jobfunctions': continue  # jobfunctions のページは生成しない（gen_machine.py の gen_iam）
     for r in set(re.findall(r'#### [^|]*?\(`(roles/[A-Za-z0-9_.\-/]+)`\)', open(f'{data}/iam_pages/{svc}.md.txt', encoding='utf-8', errors='replace').read())):
         if r not in text: miss['iam'].append(r)
 for k, v in miss.items(): print(f'{k} missing={len(v)}', v[:5])

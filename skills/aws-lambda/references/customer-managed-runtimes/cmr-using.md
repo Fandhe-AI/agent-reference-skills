@@ -27,13 +27,13 @@ If your function runs on Lambda Managed Instances, the `Compatibility` object of
 
 You also need the following IAM permissions:
 - `lambda:AssociateRuntimeAlias` on the runtime alias ARN. You need this permission to create or update a function that uses the alias.
-- `lambda:AssociateRuntimeVersion` on the runtime version ARN. You need this permission only to pin your function to a specific runtime version.
+- `lambda:AssociateRuntimeVersion` on the runtime version ARN. You need this permission only to set your function to a specific runtime version.
 - The usual permissions to create and update functions, such as `lambda:CreateFunction`, `lambda:UpdateFunctionConfiguration`, `lambda:PutRuntimeManagementConfig`, and `iam:PassRole`.
 
 If the runtime is in your own account, an identity-based policy that grants these permissions is enough. If the runtime is in another account, the runtime's resource-based policy must also allow your account to use it. For examples of both policies, see [Grant consumers permission to use a shared runtime](https://docs.aws.amazon.com/lambda/latest/dg/cmr-permissions.html#cmr-permissions-consumer-policy) and [Sharing and controlling access to customer-managed runtimes](https://docs.aws.amazon.com/lambda/latest/dg/cmr-permissions.html).
 
 > [!NOTE]
-> When you use a runtime from another account, AWS CloudTrail also delivers a copy of some events to the runtime publisher's account. This applies to requests that reference the runtime, such as creating a function that uses it, changing its runtime alias, or pinning a runtime version. It also applies when Lambda denies these requests. The publisher's copy always shows your account ID. For requests that Lambda allows, it also shows the function ARN. It doesn't show the principal that made the request. For more information, see [Logging customer-managed runtime API calls with CloudTrail](https://docs.aws.amazon.com/lambda/latest/dg/cmr-monitoring.html#cmr-monitoring-cloudtrail).  
+> When you use a runtime from another account, AWS CloudTrail also delivers a copy of some events to the runtime publisher's account. This applies to requests that reference the runtime, such as creating a function that uses it, changing its runtime alias, or setting a specific runtime version. It also applies when Lambda denies these requests. The publisher's copy always shows your account ID. For requests that Lambda allows, it also shows the function ARN. It doesn't show the principal that made the request. For more information, see [Logging customer-managed runtime API calls with CloudTrail](https://docs.aws.amazon.com/lambda/latest/dg/cmr-monitoring.html#cmr-monitoring-cloudtrail).  
 > The runtime publisher can also see aggregate runtime metrics, such as invocations and errors, for all functions that use the runtime. These metrics don't include function names or account IDs. For more information, see [Monitoring customer-managed runtimes](https://docs.aws.amazon.com/lambda/latest/dg/cmr-monitoring.html).
 
 You don't need access to the publisher's images in Amazon Elastic Container Registry (Amazon ECR). Lambda manages the runtime contents for you.
@@ -111,7 +111,7 @@ You deploy your function code as a .zip file archive, the same way as with a Lam
 When you create a function or update its configuration, Lambda checks the runtime configuration. The request fails in any of the following cases:
 - The runtime ARN or alias name isn't in a valid format.
 - The runtime or the runtime alias doesn't exist.
-- You don't have permission to use the runtime alias, or the runtime version that you pin to.
+- You don't have permission to use the runtime alias, or the runtime version that you specify.
 - Your function's architecture isn't one of the architectures that the alias declares.
 - Your function's Lambda Managed Instances configuration doesn't match what the alias allows.
 - You create a function on or after the alias's function create block date.
@@ -119,7 +119,7 @@ When you create a function or update its configuration, Lambda checks the runtim
 
 For more information about alias compatibility, see [Alias compatibility](https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.html#cmr-aliases-compatibility). For more information about block dates, see [Runtime lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/cmr-lifecycle.html).
 
-Lambda checks your permissions only when you create a function, change its runtime configuration, or pin it to a runtime version. Lambda doesn't check them when you update the function code or other settings, or when it invokes your function. If the publisher later removes your access, your existing function keeps running and keeps receiving alias updates.
+Lambda checks your permissions only when you create a function, change its runtime configuration, or set it to a specific runtime version. Lambda doesn't check them when you update the function code or other settings, or when it invokes your function. If the publisher later removes your access, your existing function keeps running and keeps receiving alias updates.
 
 ### How runtime updates reach your function
 
@@ -143,7 +143,7 @@ The runtime update mode determines when Lambda resolves your function's runtime 
 | --- | --- | --- | 
 | Auto (default) | At each cold start. | For most functions. Your function receives runtime updates, including security patches, as soon as the publisher releases them. | 
 | Function update | When you create or update the function. This includes calls to CreateFunction, UpdateFunctionCode, and UpdateFunctionConfiguration. | To pick up runtime updates only when you deploy your function. You can then test runtime updates together with your code changes. | 
-| Manual | Never. Lambda ignores the alias and uses the runtime version that you pin your function to. | To roll back a runtime update that breaks your function, or to freeze the runtime version for a short time. | 
+| Manual | Never. Lambda ignores the alias and uses the runtime version that you specify. | To roll back a runtime update that breaks your function, or to freeze the runtime version for a short time. | 
 
 With **Function update** mode, your function's runtime version changes only when you deploy. You're responsible for updating your function regularly so that it picks up security patches.
 
@@ -151,11 +151,11 @@ In **Auto** mode, published function versions follow the runtime alias, the same
 
 In **Function update** mode, each published function version keeps the runtime version that it used when you published it. To roll back code, configuration, and runtime version together, shift traffic to an earlier published version. For more information, see [Roll back a runtime version using published function versions](https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-configure-settings.html#runtime-management-rollback-published).
 
-You can set the runtime management configuration separately for each published function version. For example, if a published version uses **Auto** mode and a runtime update breaks it, you can set **Manual** mode on that version. This pins the version to an earlier runtime version. For instructions, see [Pin your function to a runtime version](https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html#cmr-using-pin).
+You can set the runtime management configuration separately for each published function version. For example, if a published version uses **Auto** mode and a runtime update breaks it, you can set **Manual** mode on that version. In **Manual** mode, the version uses an earlier runtime version that you specify. For instructions, see [Set your function to a specific runtime version](https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html#cmr-using-pin).
 
 With **Manual** mode, your function still specifies a runtime alias, but Lambda doesn't use it to choose the runtime version. Your function doesn't receive any runtime updates, including security patches. We recommend that you use **Manual** mode only temporarily. When the publisher fixes the issue, return your function to **Auto** mode.
 
-The runtime version that you pin to must support your function's architecture. To pin a function, you need the `lambda:AssociateRuntimeVersion` permission on the runtime version ARN. For instructions, see [Pin your function to a runtime version](https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html#cmr-using-pin).
+The runtime version that you specify must support your function's architecture. To set a function to a specific runtime version, you need the `lambda:AssociateRuntimeVersion` permission on the runtime version ARN. For instructions, see [Set your function to a specific runtime version](https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html#cmr-using-pin).
 
 For more information about responsibilities in each mode, see [Managing Lambda runtime updates](https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-configure-settings.html).
 
@@ -372,18 +372,18 @@ Note the following when you use these commands:
 - The command lists functions in one Region of your AWS account. Repeat the command for each Region where you have functions.
 - The command returns only functions in your own account. A runtime publisher can't list functions in runtime consumer accounts. Instead, publishers can use runtime metrics to see how much a runtime is used. For more information, see [Check usage before you delete or deprecate](https://docs.aws.amazon.com/lambda/latest/dg/cmr-monitoring.html#cmr-monitoring-uses-usage).
 
-### Pin your function to a runtime version
+### Set your function to a specific runtime version
 
-If a runtime update breaks your function, roll back by pinning your function to an earlier runtime version. To do this, use the **Manual** runtime update mode. You can also ask the runtime publisher to roll back the alias. For more information, see [Roll back a runtime update](https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.html#cmr-aliases-rollback).
+If a runtime update breaks your function, roll back by setting your function to an earlier runtime version. To do this, use the **Manual** runtime update mode. You can also ask the runtime publisher to roll back the alias. For more information, see [Roll back a runtime update](https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.html#cmr-aliases-rollback).
 
-Before you pin your function, make sure that you have the following:
-- The ARN of the runtime version to pin to. To find the version that your function used before the update, check earlier `INIT_START` log lines, or ask the runtime publisher.
+Before you set your function to a specific runtime version, make sure that you have the following:
+- The ARN of the runtime version to use. To find the version that your function used before the update, check earlier `INIT_START` log lines, or ask the runtime publisher.
 - The `lambda:AssociateRuntimeVersion` permission on the runtime version ARN.
 - The `lambda:PutRuntimeManagementConfig` permission.
 
-The steps to pin a function are the same as for functions that use Lambda-managed runtimes. Set the runtime update mode to **Manual**, and specify the full runtime version ARN. For a customer-managed runtime, the runtime version ARN has the format `arn:aws:lambda:us-east-1:123456789012:runtime/companyphp8/version/v8.3.1`. The version must belong to the same runtime, and it must support your function's architecture. For instructions, see [Configuring the runtime update mode](https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-configure-settings.html#runtime-management-configure-settings-procedures).
+The steps to set a function to a specific runtime version are the same as for functions that use Lambda-managed runtimes. Set the runtime update mode to **Manual**, and specify the full runtime version ARN. For a customer-managed runtime, the runtime version ARN has the format `arn:aws:lambda:us-east-1:123456789012:runtime/companyphp8/version/v8.3.1`. The version must belong to the same runtime, and it must support your function's architecture. For instructions, see [Configuring the runtime update mode](https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-configure-settings.html#runtime-management-configure-settings-procedures).
 
-New execution environments use the pinned version. To return your function to automatic runtime updates, set the runtime update mode to **Auto**. Your function then uses the version that its alias points to, starting at its next cold start.
+New execution environments use the version that you specified. To return your function to automatic runtime updates, set the runtime update mode to **Auto**. Your function then uses the version that its alias points to, starting at its next cold start.
 
 ### Use Function update mode
 
@@ -485,7 +485,7 @@ AWS Support can help you determine whether the runtime or Lambda is the cause of
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Mechanical change (MD051): the in-page fragment links (`#cmr-using-before`, `#cmr-using-before-guidance`, `#cmr-using-check-lifecycle`, `#cmr-using-controls`, `#cmr-using-lifecycle`, `#cmr-using-pin`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html#<fragment>); the wording is unchanged.
 

@@ -15,7 +15,7 @@ Adapted (not in the official docs): adds `--image-version` and `--service-accoun
 ```bash
 gcloud composer environments create example-environment \
   --location us-central1 \
-  --image-version composer-3-airflow-2.11.1-build.25 \
+  --image-version composer-3-airflow-3.3.1-build.16 \
   --service-account "example-account@example-project.iam.gserviceaccount.com" \
   --enable-private-environment \
   --web-server-allow-all \
@@ -63,10 +63,11 @@ gcloud composer environments create example-environment \
 
 - Source: https://docs.cloud.google.com/composer/docs/composer-3/composer-security-overview (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/composer/docs/composer-3/configure-vpc-sc
-- Corrected from the official docs: the create command (taken from the VPC Service Controls guide) is `gcloud composer environments create example-environment --location us-central1 --enable-private-environment --web-server-allow-all --enable-private-builds-only`, without `--image-version` and `--service-account`. The Managed Airflow (Gen 3) environment creation page says "You must specify an image version for Managed Airflow (Gen 3). By default, Cloud Composer API uses the default image for Managed Airflow (Gen 2)." and "You can't change the service account of your environment later." (https://docs.cloud.google.com/composer/docs/composer-3/create-environments, retrieved 2026-11-28). The command here adds `--image-version composer-3-airflow-2.11.1-build.25` and `--service-account "example-account@example-project.iam.gserviceaccount.com"`, the values of that page's filled-in examples.
+- Corrected from the official docs: the create command (taken from the VPC Service Controls guide) is `gcloud composer environments create example-environment --location us-central1 --enable-private-environment --web-server-allow-all --enable-private-builds-only`, without `--image-version` and `--service-account`. The Managed Airflow (Gen 3) environment creation page says "You must specify an image version for Managed Airflow (Gen 3). By default, Cloud Composer API uses the default image for Managed Airflow (Gen 2)." and "You can't change the service account of your environment later." (https://docs.cloud.google.com/composer/docs/composer-3/create-environments, retrieved 2026-12-24). The command here adds `--image-version composer-3-airflow-3.3.1-build.16` and `--service-account "example-account@example-project.iam.gserviceaccount.com"`, the values of that page's filled-in examples.
 - Managed Airflow is the new name of Cloud Composer; this is the Managed Airflow (Gen 3) page.
 - `--web-server-allow-all` in the snippet allows access to the web server from all IP addresses; the source recommends allowing only specific IP ranges to improve protection.
 - The source links to the Airflow Summit 2020 talk "Run Airflow DAGs in a secure way".
+- Source: https://docs.cloud.google.com/composer/docs/composer-3/create-environments (retrieved 2026-12-24): image version of the borrowed create command.
 
 ## Related
 

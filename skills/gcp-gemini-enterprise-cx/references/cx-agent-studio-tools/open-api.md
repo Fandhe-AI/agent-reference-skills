@@ -133,6 +133,41 @@ Use the `x-ces-session-context` extension field within the parameter definition.
 
 Not in the official docs: do not store an end user's credential (such as the token for the **Bearer token** option in Notes) in an agent variable. The source's variable page (variable.md in cx-agent-studio-overview-build) says of dynamic variables: "when they are updated, their new values are appended as `state update` events to the conversation history." The official docs do not say that a variable holding a token is excluded from this. If an API needs per-user credentials, use the **OAuth** option in Notes instead; the official docs do not say whether that option authenticates each end user separately, so stop and check this with the API owner before you rely on it.
 
+### Dynamic server URLs
+
+Agent variables (`$context.variables.VARIABLE_NAME`) and built-in session context variables such as `$context.project_id` can replace segments of `servers.url` and `paths` at runtime. **Do not populate URL variables from end-user input or model-generated values**: CX Agent Studio substitutes them into the request URL and attaches the tool's authentication credentials without checking the host against an allowlist. Set them only from trusted configuration or a validated allowlist (SSRF and credential leakage). The official example, which resolves to `https://staging.api.example.com/v1/pets` when `api_host` is `staging.api.example.com` and `api_version` is `v1`:
+
+```yaml
+openapi: 3.0.0
+info:
+  title: Pets API
+  version: 1.0.0
+servers:
+  - url: 'https://$context.variables.api_host/$context.variables.api_version'
+paths:
+  /pets:
+    get:
+      summary: List all pets
+      operationId: listPets
+      responses:
+        '200':
+          description: OK
+```
+
+- Store full hostnames and path segments in variables: dots and hyphens are parsed as part of the variable name, so don't append a suffix after a reference (`$context.variables.env.example.com`); follow it with `/` or `:`.
+- Initialize every referenced variable before the tool runs; an unset custom variable stays as the literal token in the URL.
+- OpenAPI tools support only one `url` under `servers`.
+
+### Custom CA certificates
+
+HTTPS endpoints are verified against Google's default trust store. For certificates from other CAs (often needed for internal servers behind Service Directory), upload them in **Custom TLS certificate authorities** or set `tlsConfig.caCerts`; uploaded certificates override the default trust store for that tool, and several can be uploaded for rotation. The server certificate needs a SAN matching the API hostname. Each CA certificate must be binary DER (`.der` or `.cer`, 1 MB or smaller); the console checks only the extension, so a renamed PEM file saves but fails at TLS handshake. Convert PEM to DER (`CERT_NAME` is the file name without extension):
+
+```bash
+openssl x509 -in CERT_NAME.pem \
+    -outform der \
+    -out CERT_NAME.der
+```
+
 ### Secret Manager authentication steps
 
 1. Create your secret if you don't have one already.
@@ -171,7 +206,6 @@ Custom headers are included in HTTP requests to the MCP server (tool list reques
 - OAuth: provide the OAuth information for the service; for a Google service, configure OAuth for the service first.
 - API key: provide the key name, request location (header or query string) and API key (supplied via a Secret Manager secret version). Only global Secret Manager is supported; regional secrets are unsupported. Not in the official docs: prefer the header when the target API accepts it; if the API requires the query string, the key ends up in the request URL, so make sure that URL logging on the target API and on any proxy in between masks or omits it.
 - Bearer token (source): "You can configure bearer token authentication to pass a bearer token stored in a session context variable in the `Authorization` header of the OpenAPI tool request. This option is useful when the agent needs to pass a token collected from the end user to another API." Specify the variable as `$context.variables.VARIABLE_NAME`. Not in the official docs: see the credential stop condition under "Injecting session context variables".
-- The source's page text calls the token generator "Dialogflow CX" once in the service account section; the principal that needs `roles/iam.serviceAccountTokenCreator` is the Customer Engagement Suite service agent.
 - Try new tools against a disposable project first; OpenAPI tools can call create/update operations of the target API.
 - Adapted from the official docs: the source schema sets `servers: - url: 'https://api.pet-service-example.com/v1'`; it was replaced with `https://YOUR_API_HOST/v1`. Use your own API server there: the tool sends the `X-SESSION` header (filled from `$context.session_id`) and the optional `X-OWNER` header to it.
 - Corrected from the official docs: the source schema writes `200:` (unquoted) under `responses` of `GET /pets/{petId}`, which PyYAML 6.0.2 `safe_load` reads as the integer key `200`; the OpenAPI 3.0.0 Responses Object requires status codes in quotation marks, so the page writes `'200':` like the source's `'200'` and `'201'` keys on the other operations.
@@ -181,7 +215,7 @@ Custom headers are included in HTTP requests to the MCP server (tool list reques
 - Source: https://spec.openapis.org/oas/v3.0.0.html (Responses Object, Patterned Fields; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/iam/docs/manage-access-service-accounts (single service account vs project-level access; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/variable#dynamic (`state update` events, quoted in the credential stop condition; retrieved 2026-11-21; CC BY 4.0)
-- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/open-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/open-api (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - MCP limitation: CX Agent Studio only supports StreamableHttpTransport-based servers; SSE transport servers are not supported.
 - MCP servers: build your own with the official MCP SDKs or other reliable third-party SDKs such as FastMCP, then deploy it to a hosting service such as Cloud Run or Compute Engine. Alternatively use a prebuilt server such as a Google Cloud MCP server.
 - MCP custom headers: if a header variable does not contain a value and there is no default value at runtime, the header is not included in requests.

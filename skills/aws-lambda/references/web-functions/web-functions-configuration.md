@@ -95,7 +95,7 @@ Tags have the following requirements:
 
 ### Using the metadata endpoint
 
-The Lambda metadata endpoint is a local HTTP API within the execution environment. It returns metadata in a simple JSON format, including the Availability Zone (AZ) ID where the environment is running. Use it to route to same-AZ resources such as Amazon ElastiCache and Amazon RDS for lower latency. You can also use it to implement AZ-aware resilience patterns.
+The Lambda metadata endpoint is a local HTTP API within the execution environment. It returns metadata in a simple JSON format, including the Availability Zone (AZ) ID where the environment is running and the ID of the execution environment. Use the AZ ID to route to same-AZ resources such as Amazon ElastiCache and Amazon RDS for lower latency. You can also use it to implement AZ-aware resilience patterns.
 
 > [!NOTE]
 > A Web Function runs a persistent web server rather than a per-invocation handler. Read the metadata endpoint once at application startup and cache the value, or read it per request if you need it in request context. Don't assume a fresh per-invocation handler. For a multi-Region Web Function, the endpoint reports the AZ within the AWS Region that is serving the request.
@@ -146,11 +146,21 @@ RESPONSE=$(curl -s -H "Authorization: Bearer ${AWS_LAMBDA_METADATA_TOKEN}" "$MET
 AZ_ID=$(echo "$RESPONSE" | jq -r '.AvailabilityZoneID')
 ```
 
-The endpoint returns `application/json`. For example: `{"AvailabilityZoneID": "use1-az1"}`.
+The endpoint returns `application/json`. The following example shows the response:
+
+```json
+{
+  "AvailabilityZoneID": "use1-az1",
+  "ExecutionEnvironmentID": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+}
+```
+
+- `AvailabilityZoneID` – The ID of the Availability Zone where the execution environment is running.
+- `ExecutionEnvironmentID` – The ID of the execution environment where the Web Function is running.
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-configuration.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/web-functions-configuration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-configuration.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/web-functions-configuration.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Corrected from the official docs: the source says "By default, Lambda loads"; https://docs.aws.amazon.com/lambda/latest/dg/web-functions-python.html (retrieved 2026-12-02) states that "Lambda loads `main:app` by default and manages the HTTP server for your application" and that the application "doesn't start an HTTP server or read `AWS_LAMBDA_HTTP_ENDPOINT`", so the `index.js` entry file and the self-started HTTP server apply to Node.js runtimes only.
 - Corrected from the official docs: the source says "Web Functions. It contains"; https://docs.aws.amazon.com/lambda/latest/dg/web-functions-python.html (retrieved 2026-12-02) states that "Lambda loads `main:app` by default and manages the HTTP server for your application" and that the application "doesn't start an HTTP server or read `AWS_LAMBDA_HTTP_ENDPOINT`", so the `index.js` entry file and the self-started HTTP server apply to Node.js runtimes only.
 - Corrected from the official docs: the source says "By default, the runtime loads `index.js` at the root of your deployment package"; https://docs.aws.amazon.com/lambda/latest/dg/web-functions-python.html (retrieved 2026-12-02) states that "Lambda loads `main:app` by default and manages the HTTP server for your application" and that the application "doesn't start an HTTP server or read `AWS_LAMBDA_HTTP_ENDPOINT`", so the `index.js` entry file and the self-started HTTP server apply to Node.js runtimes only.

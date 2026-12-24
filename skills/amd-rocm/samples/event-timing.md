@@ -2,50 +2,67 @@
 
 Bracket device work with `hipEvent_t` records and measure elapsed time with `hipEventElapsedTime`, synchronizing on the stop event before reading the result.
 
+Creating the events and timing a host-to-device copy:
+
 ```cpp
-#include <hip/hip_runtime.h>
-#include <iostream>
-#include <vector>
+  // HIP events has to be initialized using hipEventCreate.
+  hipEvent_t start, stop;
+  HIP_CHECK(hipEventCreate(&start));
+  HIP_CHECK(hipEventCreate(&stop));
 
-int main()
-{
-    constexpr unsigned int width      = 1024;
-    constexpr unsigned int size       = width * width;
-    constexpr std::size_t  size_bytes = sizeof(float) * size;
+  // Record the start event.
+  HIP_CHECK(hipEventRecord(start, hipStreamDefault));
 
-    std::vector<float> h_matrix(size);
-    float* d_matrix{};
-    hipMalloc(&d_matrix, size_bytes);
+  // Memory transfer from host to device
+  HIP_CHECK(
+      hipMemcpy(d_matrix, h_matrix.data(), size_bytes, hipMemcpyHostToDevice));
 
-    hipEvent_t start, stop;
-    hipEventCreate(&start);
-    hipEventCreate(&stop);
+  // Record and synchronize with the stop event.
+  HIP_CHECK(hipEventRecord(stop, hipStreamDefault));
+  HIP_CHECK(hipEventSynchronize(stop));
 
-    // Record the start event on the default stream before the operation
-    // whose duration is being measured.
-    hipEventRecord(start, hipStreamDefault);
-    hipMemcpy(d_matrix, h_matrix.data(), size_bytes, hipMemcpyHostToDevice);
-    hipEventRecord(stop, hipStreamDefault);
+  // Calculate and print the elapsed time between the start and the stop event.
+  float elapsed_ms{};
+  HIP_CHECK(hipEventElapsedTime(&elapsed_ms, start, stop));
+  std::cout << "hipMemcpyHostToDevice time = " << elapsed_ms << " ms"
+            << std::endl;
+```
 
-    // hipEventElapsedTime requires the stop event to have already
-    // completed; hipEventSynchronize blocks until it has.
-    hipEventSynchronize(stop);
+Timing the kernel with the same events:
 
-    float elapsed_ms{};
-    hipEventElapsedTime(&elapsed_ms, start, stop);
-    std::cout << "hipMemcpyHostToDevice time = " << elapsed_ms << " ms" << std::endl;
+```cpp
+  // Record the start event.
+  HIP_CHECK(hipEventRecord(start, hipStreamDefault));
 
-    hipEventDestroy(start);
-    hipEventDestroy(stop);
-    hipFree(d_matrix);
-    return 0;
-}
+  // Lauching kernel from host.
+  matrix_transpose_kernel<<<
+      dim3(width / threads_per_block_x, width / threads_per_block_y),
+      dim3(threads_per_block_x, threads_per_block_y), 0, hipStreamDefault>>>(
+      d_transposed_matrix, d_matrix, width);
+
+  // Record and synchronize with the stop event.
+  HIP_CHECK(hipEventRecord(stop, hipStreamDefault));
+  HIP_CHECK(hipEventSynchronize(stop));
+
+  // Calculate and print the elapsed time between the start and the stop event.
+  HIP_CHECK(hipEventElapsedTime(&elapsed_ms, start, stop));
+  std::cout << "Kernel execution time      = " << elapsed_ms << " ms"
+            << std::endl;
+```
+
+Releasing the events:
+
+```cpp
+  HIP_CHECK(hipEventDestroy(start));
+  HIP_CHECK(hipEventDestroy(stop));
 ```
 
 ## Notes
 
-- `hipEventRecord` only marks a point in a stream's execution order; it does not itself block the host — `hipEventSynchronize(stop)` (or a device sync) is required before `hipEventElapsedTime` can safely read a valid duration.
-- Calling `hipEventElapsedTime` before the stop event has completed produces undefined results; always synchronize on the later event first.
-- Events measure device-side elapsed time between two points in a stream, which differs from host-side wall-clock timing and is unaffected by host-side scheduling jitter.
-- This is the HIP API (`hipEvent_t`, `hipEventElapsedTime`) for AMD GPUs, not the CUDA API of the same shape; the CUDA equivalent (`cudaEvent_t`) is covered inline by the separate nvidia-cuda skill's `stream-overlap.md`.
-- Derived from the official ROCm/rocm-examples sample "HIP-Basic/events" (MIT License), tag `therock-7.14`.
+- The excerpts are verbatim. They leave out the includes, input setup, and result validation of the full file, and `HIP_CHECK` comes from the repository's `Common/` directory, so they do not compile on their own.
+- `hipEventRecord` does not wait for the stream. Call `hipEventSynchronize(stop)` before `hipEventElapsedTime`.
+- `hipEventElapsedTime` returns `hipErrorNotReady` if the timestamp of either event has not been recorded yet, and `hipErrorInvalidHandle` if `hipEventRecord` was never called on one of them. The result is in milliseconds with a resolution of about 1 us.
+- An event recorded in the NULL stream blocks until all commands on all other streams complete and then records its timestamp. An event in a non-NULL stream records its timestamp when it reaches the head of that stream.
+- This is the HIP API (`hipEvent_t`) for AMD GPUs, not the CUDA API of the same shape (`cudaEvent_t`), which belongs to the separate nvidia-cuda skill.
+- Source: <https://github.com/ROCm/rocm-examples/blob/therock-10.2/HIP-Basic/events/main.hip> (MIT License)
+- Source: <https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/include/hip/hip_runtime_api.h>

@@ -76,6 +76,51 @@ try (JobsV1Beta3Client jobsClient = JobsV1Beta3Client.create()) {
 }
 ```
 
+### Read the worker service account of a job (Python and Go client libraries)
+
+```python
+from google.cloud import dataflow_v1beta3
+
+client = dataflow_v1beta3.JobsV1Beta3Client()
+request = dataflow_v1beta3.GetJobRequest(
+    project_id="PROJECT_ID",
+    location="REGION",
+    job_id="JOB_ID",
+    view=dataflow_v1beta3.JobView.JOB_VIEW_DESCRIPTION,
+)
+job = client.get_job(request=request)
+print(job.environment.service_account_email)
+```
+
+```go
+import (
+        "context"
+
+        dataflow "cloud.google.com/go/dataflow/apiv1beta3"
+        dataflowpb "cloud.google.com/go/dataflow/apiv1beta3/dataflowpb"
+)
+
+ctx := context.Background()
+client, err := dataflow.NewJobsV1Beta3Client(ctx)
+if err != nil {
+        // Handle error.
+}
+defer client.Close()
+
+req := &dataflowpb.GetJobRequest{
+        ProjectId: "PROJECT_ID",
+        Location:  "REGION",
+        JobId:     "JOB_ID",
+        View:      dataflowpb.JobView_JOB_VIEW_DESCRIPTION,
+}
+job, err := client.GetJob(ctx, req)
+if err != nil {
+        // Handle error.
+}
+serviceAccountEmail := job.GetEnvironment().GetServiceAccountEmail()
+_ = serviceAccountEmail
+```
+
 ### Add roles
 
 Adapted (not in the official docs): added the missing closing quote after `EMAIL_ADDRESS` so the shell parses the command.
@@ -153,7 +198,7 @@ gcloud storage buckets list --project=PROJECT_ID
 - Cloud Storage temporary data locations:
   - `--stagingLocation`, `--tempLocation`: Java
   - `--staging_location`, `--temp_location`: Python, Go
-- Source: https://docs.cloud.google.com/dataflow/docs/concepts/security-and-permissions (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dataflow/docs/concepts/security-and-permissions (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: `--member="user:EMAIL_ADDRESS --role=roles/iam.serviceAccountUser` (unclosed quote) became `--member="user:EMAIL_ADDRESS" --role=roles/iam.serviceAccountUser`; `--project= PROJECT_ID` became `--project=PROJECT_ID`.
 - Permissive default: workers use the Compute Engine default service account, which depending on organization policy may be granted the Editor role automatically. The source strongly recommends enforcing `iam.automaticIamGrantsForDefaultServiceAccounts` and replacing Editor with less permissive roles (check the effect with Policy Simulator first). The Add roles example binds roles to the Compute Engine default service account only as an example; a user-managed service account is recommended.
 - Permissive role: the source says that for the worker service account to create or examine a job it must have `roles/dataflow.admin`. Dataflow Admin includes job create / cancel / update, snapshot, Cloud Storage object create and Cloud KMS key handle permissions (see access-control.md); grant it to a worker service account only when the workers must create or examine jobs.
@@ -173,7 +218,7 @@ gcloud storage buckets list --project=PROJECT_ID
 - Data locality: always specify a region; the default is `us-central1`. Core processing happens only in that region; sources and sinks may be in other regions. With Shuffle or Streaming Engine do not set the zone options; Dataflow auto-selects the zone, and data stays in the specified region.
 - Temporary data is encrypted at rest and does not persist after evaluation. By default worker VMs and their persistent disks are deleted when a job ends (success or failure). Cloud Logging is a global service. Telemetry and metrics are encrypted at rest and governed by project read permissions.
 - Recommended practice: use the security mechanisms of the underlying sources and sinks; do not mix trust levels in one project.
-- The source also shows Console steps, Python and Go client library examples (left out here: the Markdown twin replaced identifiers in those code blocks with documentation URLs), and the Go option form.
+- The source also shows Console steps and the Go option form.
 - The source links client library `GetJob` samples in more languages (https://docs.cloud.google.com/dataflow/docs/samples/dataflow-v1beta3-generated-JobsV1Beta3-GetJob-sync); that page was not retrieved.
 
 ## Related

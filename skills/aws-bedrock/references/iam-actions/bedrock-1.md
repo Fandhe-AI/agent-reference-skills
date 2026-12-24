@@ -8,6 +8,23 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `bedrock` from the Service Authorization Reference. This prefix is split into 2 pages; each page continues the tables of the previous one.
 
+Snippet taken from https://docs.aws.amazon.com/bedrock/latest/userguide/kb-permissions.html (lines 508-519 of its Markdown twin https://docs.aws.amazon.com/bedrock/latest/userguide/kb-permissions.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+			"Effect": "Allow",
+			"Action": [
+				"bedrock:RetrieveAndGenerate"
+			],
+			"Resource": "*"
+		}
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -16,6 +33,10 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 |---|---|---|---|---|
 | `bedrock:AgenticRetrieveStream` | Grants permission to perform agentic retrieve with streaming from retrievers | Read | not listed | not listed |
 | `bedrock:ApplyGuardrail` | Grants permission to apply a guardrail | Read | guardrail\*, guardrail-profile | `aws:ResourceTag/${TagKey}` |
+| `bedrock:ArchiveAnthropicAgent` | Grants permission to archive an Anthropic managed agent | Write | anthropic-agent\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:ArchiveAnthropicMemoryStore` | Grants permission to archive a memory store | Write | anthropic-memory-store\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:ArchiveAnthropicSession` | Grants permission to archive an Anthropic managed agent session | Write | anthropic-session\* | `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsCreatorRoleArn` |
+| `bedrock:ArchiveAnthropicSessionThread` | Grants permission to archive a thread of an Anthropic managed agent session | Write | anthropic-session\* | `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsCreatorRoleArn` |
 | `bedrock:ArchiveProject` | Grants permission to archive a Bedrock project | Write | project\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:AssociateAgentCollaborator` | Grants permission to associate another existing agent as a collaborator to an existing agent | Write | agent\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:AssociateAgentKnowledgeBase` | Grants permission to associate a knowledge base with an agent | Write | agent\*, knowledge-base\* | `aws:ResourceTag/${TagKey}` |
@@ -31,6 +52,12 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `bedrock:CreateAgent` | Grants permission to create a new agent and a test agent alias pointing to the DRAFT agent version | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys` |
 | `bedrock:CreateAgentActionGroup` | Grants permission to create a new action group in an existing agent | Write | agent\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `bedrock:CreateAgentAlias` | Grants permission to create a new alias for an agent | Write | agent\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
+| `bedrock:CreateAnthropicAgent` | Grants permission to create an Anthropic managed agent | Write | agentcore-gateway, anthropic-agent\*, inference-profile\*, s3-object | `aws:RequestTag/${TagKey}`, `aws:TagKeys`, `aws:ResourceTag/${TagKey}` |
+| `bedrock:CreateAnthropicMemory` | Grants permission to create a memory in a memory store | Write | anthropic-memory-store\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:CreateAnthropicMemoryStore` | Grants permission to create a memory store in a project | Write | anthropic-memory-store\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
+| `bedrock:CreateAnthropicSession` | Grants permission to create an Anthropic managed agent session from an agent, with its environment, memory stores and overrides | Write | agentcore-gateway, agentcore-runtime\*, anthropic-agent\*, anthropic-memory-store, anthropic-self-hosted\*, anthropic-session\*, inference-profile, s3-object | `aws:RequestTag/${TagKey}`, `aws:TagKeys`, `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsOverrideMcpServers`, `bedrock:AnthropicAgentsOverrideModel`, `bedrock:AnthropicAgentsOverrideSkills`, `bedrock:AnthropicAgentsOverrideSystem`, `bedrock:AnthropicAgentsOverrideTools`, `bedrock:AnthropicMemoryStoreAccess`, `bedrock:AnthropicAgentsCreatorRoleArn` |
+| `bedrock:CreateAnthropicSessionAttachment` | Grants permission to attach a self-hosted tool runner to an Anthropic managed agent session and get the activation it starts with | Write | anthropic-session\* | `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsCreatorRoleArn` |
+| `bedrock:CreateAnthropicSessionConnection` | Grants permission to connect a tool runner to an Anthropic managed agent session, to run the session's tool calls | Write | anthropic-session\* | `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsCreatorRoleArn` |
 | `bedrock:CreateAutomatedReasoningPolicy` | Grants permission to create a new automated reasoning policy | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys` |
 | `bedrock:CreateAutomatedReasoningPolicyTestCase` | Grants permission to create a test case for an automated reasoning policy | Write | automated-reasoning-policy\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:CreateAutomatedReasoningPolicyVersion` | Grants permission to create a new automated reasoning policy version | Write | automated-reasoning-policy\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
@@ -66,12 +93,16 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `bedrock:CreateRetrievalInstruction` | Grants permission to create a retrieval instruction | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys` |
 | `bedrock:CreateRetrievalInstructionVersion` | Grants permission to create a version of a retrieval instruction | Write | retrieval-instruction\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:CreateSession` | Grants permission to create a new session | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys` |
+| `bedrock:CreateSmartRouter` | Grants permission to create a Bedrock smart router | Write | application-inference-profile\*, foundation-model\*, inference-profile\*, smart-router\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `bedrock:DeleteAccountDataRetentionStorage` | Grants permission to delete the data retention storage configuration for an account | Write | not listed | not listed |
 | `bedrock:DeleteAgent` | Grants permission to delete an Agent that you created earlier | Write | agent\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:DeleteAgentActionGroup` | Grants permission to delete an actionGroup that you created earlier | Write | agent\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:DeleteAgentAlias` | Grants permission to delete an AgentAlias that you created earlier | Write | agent-alias\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:DeleteAgentMemory` | Grants permission to delete existing memory for an alias | Write | agent-alias\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:DeleteAgentVersion` | Grants permission to delete an Agent Version that you created earlier | Write | agent\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:DeleteAnthropicMemory` | Grants permission to delete a memory in a memory store | Write | anthropic-memory-store\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:DeleteAnthropicMemoryStore` | Grants permission to delete a memory store | Write | anthropic-memory-store\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:DeleteAnthropicSession` | Grants permission to delete an Anthropic managed agent session | Write | anthropic-session\* | `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsCreatorRoleArn` |
 | `bedrock:DeleteAutomatedReasoningPolicy` | Grants permission to delete an automated reasoning policy or its version | Write | automated-reasoning-policy\*, automated-reasoning-policy-version\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:DeleteAutomatedReasoningPolicyBuildWorkflow` | Grants permission to delete a build workflow for an automated reasoning policy | Write | automated-reasoning-policy\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:DeleteAutomatedReasoningPolicyTestCase` | Grants permission to delete a test case for an automated reasoning policy | Write | automated-reasoning-policy\* | `aws:ResourceTag/${TagKey}` |
@@ -102,6 +133,7 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `bedrock:DeleteProvisionedModelThroughput` | Grants permission to delete a provisioned model throughput that you created earlier | Write | provisioned-model\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:DeleteRetrievalInstruction` | Grants permission to delete a retrieval instruction | Write | retrieval-instruction\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:DeleteSession` | Grants permission to delete a Session that you created earlier | Write | session\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:DeleteSmartRouter` | Grants permission to delete a Bedrock smart router | Write | smart-router\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:DeregisterMarketplaceModelEndpoint` | Grants permission to deregister a marketplace model endpoint to make it unusable in Bedrock Marketplace | Write | bedrock-marketplace-model-endpoint\* | not listed |
 | `bedrock:DetectGeneratedContent` | Grants permission to detect if the provided content is generated using Amazon Bedrock | Read | foundation-model\* | not listed |
 | `bedrock:DisassociateAgentCollaborator` | Grants permission to diassociate a collaborator that you associated earlier | Write | agent\* | `aws:ResourceTag/${TagKey}` |
@@ -119,6 +151,20 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `bedrock:GetAgentKnowledgeBase` | Grants permission to describe a knowledge base associated with an agent | Read | agent\*, knowledge-base\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:GetAgentMemory` | Grants permission to retrieve existing memory for an alias | Read | agent-alias\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:GetAgentVersion` | Grants permission to retrieve an existing version of an agent | Read | agent\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:GetAnthropicAgent` | Grants permission to get an Anthropic managed agent | Read | anthropic-agent\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:GetAnthropicEncryptionConfiguration` | Grants permission to get the encryption configuration of a project for Anthropic managed agents: its customer managed KMS key and key role | Read | anthropic-encryption-configuration\* | not listed |
+| `bedrock:GetAnthropicMemories` | Grants permission to read the memories in a memory store | Read | anthropic-memory-store\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:GetAnthropicMemory` | Grants permission to get a memory in a memory store | Read | anthropic-memory-store\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:GetAnthropicMemoryStore` | Grants permission to get a memory store | Read | anthropic-memory-store\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:GetAnthropicMemoryVersion` | Grants permission to get a memory version in a memory store | Read | anthropic-memory-store\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:GetAnthropicMemoryVersions` | Grants permission to read the memory versions in a memory store | Read | anthropic-memory-store\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:GetAnthropicSession` | Grants permission to get an Anthropic managed agent session | Read | anthropic-session\* | `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsCreatorRoleArn` |
+| `bedrock:GetAnthropicSessionEvents` | Grants permission to read the events of an Anthropic managed agent session | Read | anthropic-session\* | `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsCreatorRoleArn` |
+| `bedrock:GetAnthropicSessionEventsWithResponseStream` | Grants permission to stream the events of an Anthropic managed agent session | Read | anthropic-session\* | `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsCreatorRoleArn` |
+| `bedrock:GetAnthropicSessionThread` | Grants permission to get a thread of an Anthropic managed agent session | Read | anthropic-session\* | `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsCreatorRoleArn` |
+| `bedrock:GetAnthropicSessionThreadEvents` | Grants permission to read the events of a thread of an Anthropic managed agent session | Read | anthropic-session\* | `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsCreatorRoleArn` |
+| `bedrock:GetAnthropicSessionThreadEventsWithResponseStream` | Grants permission to stream the events of a thread of an Anthropic managed agent session | Read | anthropic-session\* | `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsCreatorRoleArn` |
+| `bedrock:GetAnthropicSessionThreads` | Grants permission to read the threads of an Anthropic managed agent session | Read | anthropic-session\* | `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsCreatorRoleArn` |
 | `bedrock:GetAsyncInvoke` | Grants permission to get the properties associated with an asynchronous invocation that you have submitted | Read | async-invoke\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:GetAutomatedReasoningPolicy` | Grants permission to retrieve an automated reasoning policy or its version | Read | automated-reasoning-policy\*, automated-reasoning-policy-version\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:GetAutomatedReasoningPolicyAnnotations` | Grants permission to retrieve annotations for a build workflow for an automated reasoning policy | Read | automated-reasoning-policy\* | `aws:ResourceTag/${TagKey}` |
@@ -171,6 +217,7 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `bedrock:GetProvisionedModelThroughput` | Grants permission to retrieve a provisioned model throughput | Read | provisioned-model\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:GetRetrievalInstruction` | Grants permission to retrieve a retrieval instruction | Read | retrieval-instruction\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:GetSession` | Grants permission to retrieve an existing session | Read | session\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:GetSmartRouter` | Grants permission to get the properties associated with a Bedrock smart router | Read | smart-router\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:GetTrustedAccessProgram` | Grants permission to get a trusted access program | Read | project, trusted-access-program\* | `aws:ResourceTag/${TagKey}`, `bedrock:Provider` |
 | `bedrock:GetTrustedAccessProgramAccountEnrollment` | Grants permission to get trusted access program enrollment for an account | Read | trusted-access-program\* | `bedrock:Provider` |
 | `bedrock:GetTrustedAccessProgramOrganizationEnrollment` | Grants permission to get trusted access program enrollment for an organization | Read | trusted-access-program\* | `bedrock:Provider` |
@@ -185,8 +232,8 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `bedrock:InvokeFlow` | Grants permission to invoke a prompt flow with user input | Read | flow-alias\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:InvokeGuardrailChecks` | Grants permission to invoke guardrail checks | Read | not listed | not listed |
 | `bedrock:InvokeInlineAgent` | Grants permission to send user input (text-only) to the inline agent for Bedrock | Read | not listed | `bedrock:InlineAgentName` |
-| `bedrock:InvokeModel` | Grants permission to invoke the specified Bedrock model to run inference using the input provided in the request body | Read | application-inference-profile\*, async-invoke\*, bedrock-marketplace-model-endpoint\*, custom-model-deployment\*, default-prompt-router\*, foundation-model\*, imported-model\*, inference-profile\*, project, prompt-router\*, provisioned-model\*, system-tool\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `bedrock:GuardrailIdentifier`, `bedrock:InferenceProfileArn`, `bedrock:ModelArn`, `bedrock:ProjectArn`, `bedrock:PromptRouterArn`, `bedrock:ServiceTier` |
-| `bedrock:InvokeModelWithResponseStream` | Grants permission to invoke the specified Bedrock model to run inference using the input provided in the request body with streaming response | Read | application-inference-profile\*, bedrock-marketplace-model-endpoint\*, custom-model-deployment\*, default-prompt-router\*, foundation-model\*, imported-model\*, inference-profile\*, project, prompt-router\*, provisioned-model\*, system-tool\* | `aws:ResourceTag/${TagKey}`, `bedrock:GuardrailIdentifier`, `bedrock:InferenceProfileArn`, `bedrock:ModelArn`, `bedrock:ProjectArn`, `bedrock:PromptRouterArn`, `bedrock:ServiceTier` |
+| `bedrock:InvokeModel` | Grants permission to invoke the specified Bedrock model to run inference using the input provided in the request body | Read | application-inference-profile\*, async-invoke\*, bedrock-marketplace-model-endpoint\*, custom-model-deployment\*, default-prompt-router\*, foundation-model\*, imported-model\*, inference-profile\*, project, prompt-router\*, provisioned-model\*, smart-router\*, system-tool\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `bedrock:GuardrailIdentifier`, `bedrock:InferenceProfileArn`, `bedrock:ModelArn`, `bedrock:ProjectArn`, `bedrock:PromptRouterArn`, `bedrock:ServiceTier`, `bedrock:SmartRouterArn` |
+| `bedrock:InvokeModelWithResponseStream` | Grants permission to invoke the specified Bedrock model to run inference using the input provided in the request body with streaming response | Read | application-inference-profile\*, bedrock-marketplace-model-endpoint\*, custom-model-deployment\*, default-prompt-router\*, foundation-model\*, imported-model\*, inference-profile\*, project, prompt-router\*, provisioned-model\*, smart-router\*, system-tool\* | `aws:ResourceTag/${TagKey}`, `bedrock:GuardrailIdentifier`, `bedrock:InferenceProfileArn`, `bedrock:ModelArn`, `bedrock:ProjectArn`, `bedrock:PromptRouterArn`, `bedrock:ServiceTier`, `bedrock:SmartRouterArn` |
 | `bedrock:InvokeTool` | Grants permission to invoke the specified Bedrock tool to run inference | Read | system-tool\* | not listed |
 | `bedrock:ListAdvancedPromptOptimizationJobs` | Grants permission to list the advanced prompt optimization jobs in your account | List | not listed | not listed |
 | `bedrock:ListAgentActionGroups` | Grants permission to list action groups in an agent | List | agent\* | `aws:ResourceTag/${TagKey}` |
@@ -195,6 +242,10 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `bedrock:ListAgentKnowledgeBases` | Grants permission to list knowledge bases associated with an agent | List | agent\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:ListAgentVersions` | Grants permission to list existing versions of an agent | List | agent\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:ListAgents` | Grants permission to list existing agents | List | not listed | not listed |
+| `bedrock:ListAnthropicAgentVersions` | Grants permission to list the versions of an Anthropic managed agent | List | anthropic-agent\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:ListAnthropicAgents` | Grants permission to list the Anthropic managed agents in a project | List | project\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:ListAnthropicMemoryStores` | Grants permission to list the memory stores in a project | List | project\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:ListAnthropicSessions` | Grants permission to list the Anthropic managed agent sessions in a project | List | project\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:ListAsyncInvokes` | Grants permission to get a list of asynchronous invocations that you have submitted | List | not listed | not listed |
 | `bedrock:ListAutomatedReasoningPolicies` | Grants permission to list automated reasoning policies or its versions | List | automated-reasoning-policy | `aws:ResourceTag/${TagKey}` |
 | `bedrock:ListAutomatedReasoningPolicyBuildWorkflows` | Grants permission to list build workflows for an automated reasoning policy | List | automated-reasoning-policy\* | `aws:ResourceTag/${TagKey}` |
@@ -238,13 +289,15 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `bedrock:ListRetrievalInstructionVersions` | Grants permission to list the versions of a retrieval instruction | List | retrieval-instruction\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:ListRetrievalInstructions` | Grants permission to list retrieval instructions | List | not listed | not listed |
 | `bedrock:ListSessions` | Grants permission to list existing sessions | List | not listed | not listed |
-| `bedrock:ListTagsForResource` | Grants permission to list tags for a Bedrock resource | Read | advanced-prompt-optimization-job\*, agent\*, agent-alias\*, application-inference-profile\*, async-invoke\*, automated-reasoning-policy\*, automated-reasoning-policy-version\*, blueprint\*, blueprint-optimization-invocation\*, custom-model\*, custom-model-deployment\*, data-automation-invocation-job\*, data-automation-library\*, data-automation-library-ingestion-job\*, data-automation-project\*, evaluation-job\*, flow\*, flow-alias\*, guardrail\*, imported-model\*, knowledge-base\*, model-copy-job\*, model-customization-job\*, model-evaluation-job\*, model-import-job\*, model-invocation-job\*, project\*, prompt\*, prompt-router\*, prompt-version\*, provisioned-model\*, retrieval-instruction\*, session\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:ListSmartRouters` | Grants permission to list Bedrock smart routers that you can use | List | not listed | not listed |
+| `bedrock:ListTagsForResource` | Grants permission to list tags for a Bedrock resource | Read | advanced-prompt-optimization-job\*, agent\*, agent-alias\*, anthropic-agent\*, anthropic-memory-store\*, anthropic-session\*, application-inference-profile\*, async-invoke\*, automated-reasoning-policy\*, automated-reasoning-policy-version\*, blueprint\*, blueprint-optimization-invocation\*, custom-model\*, custom-model-deployment\*, data-automation-invocation-job\*, data-automation-library\*, data-automation-library-ingestion-job\*, data-automation-project\*, evaluation-job\*, flow\*, flow-alias\*, guardrail\*, imported-model\*, knowledge-base\*, model-copy-job\*, model-customization-job\*, model-evaluation-job\*, model-import-job\*, model-invocation-job\*, project\*, prompt\*, prompt-router\*, prompt-version\*, provisioned-model\*, retrieval-instruction\*, session\*, smart-router\* | `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsCreatorRoleArn` |
 | `bedrock:ListTrustedAccessPrograms` | Grants permission to list trusted access programs | List | project, trusted-access-program\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:OptimizePrompt` | Grants permission to optimize a prompt with user input | Read | not listed | not listed |
 | `bedrock:PrepareAgent` | Grants permission to prepare an existing agent to receive runtime requests | Write | agent\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:PrepareFlow` | Grants permission to apply the latest changes made to a prompt flow, so that they are reflected at runtime | Write | flow\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:PutAccountDataRetention` | Sets the account-wide data retention mode for Amazon Bedrock | Write | not listed | `bedrock:DataRetentionMode` |
 | `bedrock:PutAccountDataRetentionStorage` | Grants permission to set the data retention storage configuration for an account | Write | not listed | not listed |
+| `bedrock:PutAnthropicEncryptionConfiguration` | Grants permission to set or switch the customer managed KMS key and key role of a project for Anthropic managed agents | Write | anthropic-encryption-configuration\* | not listed |
 | `bedrock:PutEnforcedGuardrailConfiguration` | Grants permission to set account-level enforced guardrail configuration | Write | not listed | not listed |
 | `bedrock:PutFoundationModelEntitlement` | Grants permission to put entitlement to access a serverless foundation model. Do not use to restrict model access | Write | not listed | not listed |
 | `bedrock:PutInvocationStep` | Grants permission to put an invocation step into an invocation in session | Write | session\* | `aws:ResourceTag/${TagKey}` |
@@ -255,10 +308,12 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `bedrock:PutTrustedAccessProgramOrganizationEnrollment` | Grants permission to set trusted access program enrollment preferences for an organization | Write | trusted-access-program\* | `bedrock:Provider`, `bedrock:TrustedAccessProgramOptIn` |
 | `bedrock:PutTrustedAccessProgramProjectEnrollment` | Grants permission to set trusted access program enrollment preferences for a project | Write | project\*, trusted-access-program\* | `aws:ResourceTag/${TagKey}`, `bedrock:Provider`, `bedrock:TrustedAccessProgramOptIn` |
 | `bedrock:PutUseCaseForModelAccess` | Grants permission to put a use case for model access | Write | not listed | not listed |
+| `bedrock:RedactAnthropicMemoryVersion` | Grants permission to redact a memory version in a memory store | Write | anthropic-memory-store\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:RegisterMarketplaceModelEndpoint` | Grants permission to register a sagemaker endpoint as a marketplace model endpoint | Write | bedrock-marketplace-model-endpoint\* | not listed |
 | `bedrock:Rerank` | Grants permission to rank documents based on user input | Write | not listed | not listed |
 | `bedrock:Retrieve` | Grants permission to retrieve ingested data from a knowledge base | Read | knowledge-base\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:RetrieveAndGenerate` | Grants permission to send user input to perform retrieval and generation | Write | not listed | not listed |
+| `bedrock:SendAnthropicSessionEvents` | Grants permission to send events, such as a message or a tool result, to an Anthropic managed agent session | Write | anthropic-session\* | `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsCreatorRoleArn` |
 | `bedrock:StartAutomatedReasoningPolicyBuildWorkflow` | Grants permission to start a build workflow for an automated reasoning policy | Write | automated-reasoning-policy\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:StartAutomatedReasoningPolicyTestWorkflow` | Grants permission to start a test workflow for an automated reasoning policy | Write | automated-reasoning-policy\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:StartFlowExecution` | Grants permission to start an execution of a flow alias | Write | flow\*, flow-alias\* | `aws:ResourceTag/${TagKey}` |
@@ -272,84 +327,24 @@ Use `bedrock:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `bedrock:StopIngestionJob` | Grants permission to stop an ingestion job | Write | knowledge-base\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:StopModelCustomizationJob` | Grants permission to stop a Bedrock model customization job while in progress | Write | model-customization-job\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:StopModelInvocationJob` | Grants permission to stop a model invocation job that you started earlier | Write | model-invocation-job\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:TagResource` | Grants permission to Tag a Bedrock resource | Tagging, Write | advanced-prompt-optimization-job, agent, agent-alias, application-inference-profile, async-invoke, automated-reasoning-policy, automated-reasoning-policy-version, blueprint, blueprint-optimization-invocation, custom-model, custom-model-deployment, data-automation-invocation-job, data-automation-library, data-automation-library-ingestion-job, data-automation-project, evaluation-job, flow, flow-alias, guardrail, imported-model, knowledge-base, model-copy-job, model-customization-job, model-evaluation-job, model-import-job, model-invocation-job, project, prompt, prompt-router, prompt-version, provisioned-model, retrieval-instruction, session | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
-| `bedrock:UntagResource` | Grants permission to Untag a Bedrock resource | Tagging, Write | advanced-prompt-optimization-job, agent, agent-alias, application-inference-profile, async-invoke, automated-reasoning-policy, automated-reasoning-policy-version, blueprint, blueprint-optimization-invocation, custom-model, custom-model-deployment, data-automation-invocation-job, data-automation-library, data-automation-library-ingestion-job, data-automation-project, evaluation-job, flow, flow-alias, guardrail, imported-model, knowledge-base, model-copy-job, model-customization-job, model-evaluation-job, model-import-job, model-invocation-job, project, prompt, prompt-router, prompt-version, provisioned-model, retrieval-instruction, session | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
+| `bedrock:TagResource` | Grants permission to Tag a Bedrock resource | Tagging, Write | advanced-prompt-optimization-job, agent, agent-alias, anthropic-agent, anthropic-memory-store, anthropic-session, application-inference-profile, async-invoke, automated-reasoning-policy, automated-reasoning-policy-version, blueprint, blueprint-optimization-invocation, custom-model, custom-model-deployment, data-automation-invocation-job, data-automation-library, data-automation-library-ingestion-job, data-automation-project, evaluation-job, flow, flow-alias, guardrail, imported-model, knowledge-base, model-copy-job, model-customization-job, model-evaluation-job, model-import-job, model-invocation-job, project, prompt, prompt-router, prompt-version, provisioned-model, retrieval-instruction, session, smart-router | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `bedrock:AnthropicAgentsCreatorRoleArn` |
+| `bedrock:UntagResource` | Grants permission to Untag a Bedrock resource | Tagging, Write | advanced-prompt-optimization-job, agent, agent-alias, anthropic-agent, anthropic-memory-store, anthropic-session, application-inference-profile, async-invoke, automated-reasoning-policy, automated-reasoning-policy-version, blueprint, blueprint-optimization-invocation, custom-model, custom-model-deployment, data-automation-invocation-job, data-automation-library, data-automation-library-ingestion-job, data-automation-project, evaluation-job, flow, flow-alias, guardrail, imported-model, knowledge-base, model-copy-job, model-customization-job, model-evaluation-job, model-import-job, model-invocation-job, project, prompt, prompt-router, prompt-version, provisioned-model, retrieval-instruction, session, smart-router | `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `bedrock:AnthropicAgentsCreatorRoleArn` |
 | `bedrock:UpdateAgent` | Grants permission to update an existing agent | Write | agent\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:UpdateAgentActionGroup` | Grants permission to update an existing action group | Write | agent\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:UpdateAgentAlias` | Grants permission to update an existing alias | Write | agent-alias\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:UpdateAgentCollaborator` | Grants permission to update an existing collaborator | Write | agent\* | `aws:ResourceTag/${TagKey}` |
 | `bedrock:UpdateAgentKnowledgeBase` | Grants permission to update a knowledge base associated with an agent | Write | agent\*, knowledge-base\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:UpdateAutomatedReasoningPolicy` | Grants permission to update an automated reasoning policy | Write | automated-reasoning-policy\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:UpdateAutomatedReasoningPolicyAnnotations` | Grants permission to update annotations for a build workflow for an automated reasoning policy | Write | automated-reasoning-policy\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:UpdateAutomatedReasoningPolicyTestCase` | Grants permission to update a test case for automated reasoning policy | Write | automated-reasoning-policy\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:UpdateBlueprint` | Grants permission to update a blueprint for data automation | Write | blueprint\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:UpdateCustomModelDeployment` | Grants permission to update an existing custom model deployment with a new custom model | Write | custom-model\*, custom-model-deployment\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:UpdateDataAutomationLibrary` | Grants permission to update a Data Automation Library | Write | data-automation-library\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:UpdateDataAutomationProject` | Grants permission to update a data automation project | Write | blueprint, data-automation-project\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:UpdateDataSource` | Grants permission to update a data source | Write | knowledge-base\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:UpdateFlow` | Grants permission to update a prompt flow | Write | flow\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:UpdateFlowAlias` | Grants permission to update the configuration of an alias of a prompt flow | Write | flow-alias\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:UpdateGuardrail` | Grants permission to update a guardrail | Write | automated-reasoning-policy, automated-reasoning-policy-version, guardrail\*, guardrail-profile | `aws:ResourceTag/${TagKey}` |
-| `bedrock:UpdateKnowledgeBase` | Grants permission to update a knowledge base | Write | knowledge-base\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:UpdateMarketplaceModelEndpoint` | Grants permission to update a marketplace model endpoint | Write | bedrock-marketplace-model-endpoint\* | not listed |
-| `bedrock:UpdateProject` | Grants permission to update a Bedrock project | Write | project\* | `aws:ResourceTag/${TagKey}`, `bedrock:DataRetentionMode` |
-| `bedrock:UpdatePrompt` | Grants permission to update a prompt | Write | prompt\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:UpdateProvisionedModelThroughput` | Grants permission to update a provisioned model throughput that you created earlier | Write | custom-model\*, foundation-model\*, provisioned-model\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:UpdateRetrievalInstruction` | Grants permission to update a retrieval instruction | Write | retrieval-instruction\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:UpdateSession` | Grants permission to update an existing session | Write | session\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:ValidateFlowDefinition` | Grants permission to validate prompt flow definitions | Read | not listed | not listed |
-| `bedrock:AllowVendedLogDeliveryForResource` | Grants permission to configure vended log delivery for a knowledge base or project | Permissions management, Write | knowledge-base, project | `aws:ResourceTag/${TagKey}` |
-| `bedrock:AssociateThirdPartyKnowledgeBase` | Grants permission to use 3rd party platform to store knowledge data | Write | not listed | `bedrock:ThirdPartyKnowledgeBaseCredentialsSecretArn` |
-| `bedrock:DeleteResourcePolicy` | Deletes a previously created Bedrock resource policy | Write | custom-model, guardrail, guardrail-profile, knowledge-base | `aws:ResourceTag/${TagKey}` |
-| `bedrock:GetBlueprintRecommendation` | Grants permission to retrieve blueprint recommendation | Read | not listed | not listed |
-| `bedrock:GetResourcePolicy` | Gets the resource policy document for a Bedrock resource | Read | custom-model, guardrail, guardrail-profile, knowledge-base | `aws:ResourceTag/${TagKey}` |
-| `bedrock:InvokeAutomatedReasoningPolicy` | Grants permission to invoke an Automated Reasoning policy | Read | automated-reasoning-policy\*, automated-reasoning-policy-version\* | `aws:ResourceTag/${TagKey}` |
-| `bedrock:InvokeBlueprintRecommendationAsync` | Grants permission to invoke blueprint recommendations asynchronously | Write | data-automation-profile\* | not listed |
-| `bedrock:InvokeBuilder` | Grants permission to use the conversational builder which aids in building supported bedrock resources | Write | not listed | not listed |
-| `bedrock:PutResourcePolicy` | Adds a resource policy for a Bedrock resource | Write | custom-model, guardrail, guardrail-profile, knowledge-base | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
-| `bedrock:RenderPrompt` | Grants permission to render an existing prompt or its version | Read | prompt\*, prompt-version\* | `aws:ResourceTag/${TagKey}` |
-
-### Resource types
-
-| Resource type | ARN | Condition keys |
-|---|---|---|
-| `advanced-prompt-optimization-job` | `arn:${Partition}:bedrock:${Region}:${Account}:advanced-prompt-optimization-job/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
-| `agent` | `arn:${Partition}:bedrock:${Region}:${Account}:agent/${AgentId}` | `aws:ResourceTag/${TagKey}` |
-| `agent-alias` | `arn:${Partition}:bedrock:${Region}:${Account}:agent-alias/${AgentId}/${AgentAliasId}` | `aws:ResourceTag/${TagKey}` |
-| `application-inference-profile` | `arn:${Partition}:bedrock:${Region}:${Account}:application-inference-profile/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
-| `async-invoke` | `arn:${Partition}:bedrock:${Region}:${Account}:async-invoke/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
-| `automated-reasoning-policy` | `arn:${Partition}:bedrock:${Region}:${Account}:automated-reasoning-policy/${AutomatedReasoningPolicyId}` | `aws:ResourceTag/${TagKey}` |
-| `automated-reasoning-policy-version` | `arn:${Partition}:bedrock:${Region}:${Account}:automated-reasoning-policy/${AutomatedReasoningPolicyId}:${AutomatedReasoningPolicyVersion}` | `aws:ResourceTag/${TagKey}` |
-| `bedrock-marketplace-model-endpoint` | `arn:${Partition}:bedrock:${Region}:${Account}:marketplace/model-endpoint/all-access` | not listed |
-| `blueprint` | `arn:${Partition}:bedrock:${Region}:${Account}:blueprint/${BlueprintId}` | `aws:ResourceTag/${TagKey}` |
-| `blueprint-optimization-invocation` | `arn:${Partition}:bedrock:${Region}:${Account}:blueprint-optimization-invocation/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
-| `custom-model` | `arn:${Partition}:bedrock:${Region}:${Account}:custom-model/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
-| `custom-model-deployment` | `arn:${Partition}:bedrock:${Region}:${Account}:custom-model-deployment/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
-| `data-automation-invocation-job` | `arn:${Partition}:bedrock:${Region}:${Account}:data-automation-invocation/${JobId}` | `aws:ResourceTag/${TagKey}` |
-| `data-automation-library` | `arn:${Partition}:bedrock:${Region}:${Account}:data-automation-library/${DataAutomationLibraryId}` | `aws:ResourceTag/${TagKey}` |
-| `data-automation-library-ingestion-job` | `arn:${Partition}:bedrock:${Region}:${Account}:data-automation-library-ingestion-job/${IngestionJobId}` | `aws:ResourceTag/${TagKey}` |
-| `data-automation-profile` | `arn:${Partition}:bedrock:${Region}:${Account}:data-automation-profile/${ProfileId}` | not listed |
-| `data-automation-project` | `arn:${Partition}:bedrock:${Region}:${Account}:data-automation-project/${ProjectId}` | `aws:ResourceTag/${TagKey}` |
-| `default-prompt-router` | `arn:${Partition}:bedrock:${Region}:${Account}:default-prompt-router/${ResourceId}` | not listed |
-| `evaluation-job` | `arn:${Partition}:bedrock:${Region}:${Account}:evaluation-job/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
-| `flow` | `arn:${Partition}:bedrock:${Region}:${Account}:flow/${FlowId}` | `aws:ResourceTag/${TagKey}` |
-| `flow-alias` | `arn:${Partition}:bedrock:${Region}:${Account}:flow/${FlowId}/alias/${FlowAliasId}` | `aws:ResourceTag/${TagKey}` |
-| `flow-execution` | `arn:${Partition}:bedrock:${Region}:${Account}:flow/${FlowId}/alias/${FlowAliasId}/execution/${FlowExecutionId}` | not listed |
-| `foundation-model` | `arn:${Partition}:bedrock:${Region}::foundation-model/${ResourceId}` | not listed |
-| `guardrail` | `arn:${Partition}:bedrock:${Region}:${Account}:guardrail/${GuardrailId}` | `aws:ResourceTag/${TagKey}` |
-| `guardrail-profile` | `arn:${Partition}:bedrock:${Region}:${Account}:guardrail-profile/${ResourceId}` | not listed |
-| `imported-model` | `arn:${Partition}:bedrock:${Region}:${Account}:imported-model/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
-| `inference-profile` | `arn:${Partition}:bedrock:${Region}:${Account}:inference-profile/${ResourceId}` | not listed |
-| `knowledge-base` | `arn:${Partition}:bedrock:${Region}:${Account}:knowledge-base/${KnowledgeBaseId}` | `aws:ResourceTag/${TagKey}` |
-| `model-copy-job` | `arn:${Partition}:bedrock:${Region}:${Account}:model-copy-job/${ResourceId}` | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateAnthropicAgent` | Grants permission to update an Anthropic managed agent | Write | agentcore-gateway, anthropic-agent\*, inference-profile, s3-object | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateAnthropicMemory` | Grants permission to update or rename a memory in a memory store | Write | anthropic-memory-store\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateAnthropicMemoryStore` | Grants permission to update a memory store | Write | anthropic-memory-store\* | `aws:ResourceTag/${TagKey}` |
+| `bedrock:UpdateAnthropicSession` | Grants permission to update an Anthropic managed agent session | Write | agentcore-gateway, anthropic-agent\*, anthropic-session\* | `aws:ResourceTag/${TagKey}`, `bedrock:AnthropicAgentsOverrideMcpServers`, `bedrock:AnthropicAgentsOverrideSkills`, `bedrock:AnthropicAgentsOverrideTools`, `bedrock:AnthropicAgentsCreatorRoleArn` |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" below. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `bedrock:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" below. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-permissions.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/bedrock/latest/userguide/kb-permissions.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - Checked against the actions table: the "API operations defined by" entry of the reference lists same-named operations of several APIs under one item. For the rows of `DeleteResourcePolicy` (SDK client `bedrock-agent`), `GetResourcePolicy` (SDK client `bedrock-agent`), `PutResourcePolicy` (SDK client `bedrock-agent`), the entry lists actions whose own entries in the actions table link to an operation of another API. Those actions are left out of these rows, the other actions of the entry are kept, and actions whose entries in the actions table link to this API's operation are added (the same mapping as the API reference pages generated from the service models). "not listed" in these rows means that no action remains.
-- API operations without an entry: the "API operations defined by" section of the reference has 293 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 - Other parts of this prefix: [bedrock-2.md](bedrock-2.md).
 
 ## Related

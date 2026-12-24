@@ -111,10 +111,10 @@ skills/aws-databases-other/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行と `references/iam-actions/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコードは MIT-0（`references/iam-actions/` の `cassandra.md`・`odb.md`・`sdb.md`・`timestream.md` のポリシー例。転記元は Amazon Keyspaces・Oracle Database@AWS・SimpleDB・Timestream の各ガイド）。ほかの 8 ページには `No policy example` の記載
+- AWS ドキュメントのコードは MIT-0（`references/iam-actions/` の 12 ページすべてのポリシー例。転記元は各サービスのガイドで、各ページの Notes の `Source:` 行に記載。`clouddirectory.md` は VPC エンドポイントポリシー）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（`smithy.api#examples` の例を含む。NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、再構成、`Snippet taken from` による転記（shapes に Smithy JSON の行範囲を引用）、Markdown 表への変換（Smithy JSON AST の変換と、`smithy.api#documentation` の HTML の Markdown 化を含む）。
+改変内容: 抜粋、再構成、`Snippet taken from` による転記（shapes に Smithy JSON の行範囲を引用）、Markdown 表への変換（Smithy JSON AST の変換と、`smithy.api#documentation` の HTML の Markdown 化を含む）。`references/iam-actions/` のポリシー例は、プレースホルダーを囲む `{{` `}}` を除去（対象のページには Adapted 行を記載）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
