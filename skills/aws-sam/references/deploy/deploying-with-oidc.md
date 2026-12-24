@@ -99,5 +99,6 @@ For more information on using OIDC with AWS SAM pipeline, see [sam pipeline boot
 
 ## Related
 
+- [README](./README.md)
 - [Introduction to using sam sync to sync to AWS Cloud](./using-sam-cli-sync.md)
 - [Setting up AWS credentials](../reference/serverless-getting-started-set-up-credentials.md)
