@@ -17,6 +17,8 @@ Google Cloud (GCP) のネットワーク系スキル。VPC（ネットワーク�
 
 各ディレクトリの内容・機械生成ページのファイル名の規則・担当する gcloud グループ / REST API / IAM サービスの一覧を調べるときは [layout.md](layout.md)（ツリー全体）を読む。カテゴリ単位の短いツリー（各 `references/<カテゴリ>/README.md` が索引）を次に示す。
 
+収録数: gcloud 12 グループ・REST 10 API・IAM 15 サービス（18 ファイル）・手書きのガイド 20 カテゴリ。
+
 ```text
 skills/gcp-networking/
   SKILL.md

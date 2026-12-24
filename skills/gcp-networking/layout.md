@@ -1,6 +1,6 @@
 # gcp-networking: ディレクトリ構成
 
-SKILL.md から分けた節。内容は元のまま。相対リンクは SKILL.md と同じ階層を基準にしている。
+SKILL.md から分けた節。内容は元のまま（ツリーに layout.md の行だけを足した）。相対リンクは SKILL.md と同じ階層を基準にしている。
 
 ## ディレクトリ構成
 
@@ -91,7 +91,7 @@ skills/gcp-networking/
     network-connectivity-center/  # Network Connectivity Center: 製品の選び方・hub と spoke・VPC spokes・トポロジー・spoke フィルター・router appliance・NCC Gateway・クォータ
       README.md
       <page>.md
-    private-service-connect/      # Private Service Connect: endpoint・published services・network attachments・interfaces・アーキテクチャ・設定
+    private-service-connect/      # Private Service Connect: endpoint・published services・network attachments・アーキテクチャ・設定
       README.md
       <page>.md
     private-access/               # プライベートアクセスの選択肢・Private Google Access・private services access・Serverless VPC Access
