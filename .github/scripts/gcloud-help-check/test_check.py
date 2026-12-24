@@ -70,6 +70,8 @@ def page(body=HELP, note='', version='596.0.1', extra=''):
 
 
 class Check(unittest.TestCase):
+    exc = None
+
     def setUp(self):
         t = tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup); self.d = t.name; self.repo = os.path.join(self.d, 'repo'); self.help = os.path.join(self.d, 'help')
         for p, b in (('demo/things/delete', HELP), ('beta/demo/things/list', BETA), ('demo/things/set-iam-policy', POLICY)):
@@ -83,7 +85,9 @@ class Check(unittest.TestCase):
         write(os.path.join(self.repo, path), text); self.git('add', '-A'); self.git('commit', '-qm', 'x')
 
     def check(self, base='HEAD^1', versions=('593.0.0', '596.0.1')):
-        q = subprocess.run([sys.executable, '-I', CHECK, '--base', base, *(f'--help-dir={v}={self.help}' for v in versions)], cwd=self.repo, capture_output=True, text=True)
+        if self.exc is not None: write(os.path.join(self.d, 'exc.tsv'), self.exc)
+        q = subprocess.run([sys.executable, '-I', CHECK, '--base', base, *(f'--help-dir={v}={self.help}' for v in versions),
+                            *([] if self.exc is None else ['--exceptions', os.path.join(self.d, 'exc.tsv')])], cwd=self.repo, capture_output=True, text=True)
         self.out = q.stdout + q.stderr; return q.returncode
 
     def expect(self, code, text, path=PATH):
@@ -129,6 +133,15 @@ class Check(unittest.TestCase):
     def test_policy_description_removed(self):
         self.expect(1, page(extra=section('demo things set-iam-policy', POLICY.replace('    Set the policy.\n', ''), 'Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole policy.')))
 
+    # 例外の一覧(完全一致で、版・コマンド・Adapted 行がそろったときだけ効く)
+    ROW = '596.0.1\tdemo things delete\tmust own the thing\tmust own the thing and its parts\t理由\n'
+    FIXED = OK.replace('must own the thing', 'must own the thing and its parts')
+    def test_exception(self): self.exc = self.ROW; self.expect(0, page(self.FIXED, ADAPTED)); self.assertIn('exceptions.tsv', self.out)
+    def test_exception_needs_note(self): self.exc = self.ROW; self.expect(1, page(HELP.replace('must own the thing', 'must own the thing and its parts')))
+    def test_exception_other_version(self): self.exc = self.ROW.replace('596.0.1', '593.0.0'); self.expect(1, page(self.FIXED, ADAPTED))
+    def test_exception_other_command(self): self.exc = self.ROW.replace('things delete', 'things list'); self.expect(1, page(self.FIXED, ADAPTED))
+    def test_exception_broken_row(self): self.exc = self.ROW.replace('\t理由', ''); self.expect(2, page(self.FIXED, ADAPTED))
+
     # 判定できないときは失敗にする
     def test_no_version(self): self.expect(2, page().replace('Google Cloud CLI', 'gcloud'))
     def test_unlisted_version(self): self.expect(2, page(version='1.2.3'))
@@ -136,6 +149,8 @@ class Check(unittest.TestCase):
     def test_no_help(self): self.commit(PATH, page()); self.assertEqual(self.check(versions=('593.0.0',)), 2, self.out)
     def test_version_change_rechecks_old_block(self):
         self.commit(PATH, page(HELP + '     An old difference.\n', version='593.0.0')); self.expect(1, page(HELP + '     An old difference.\n'))
+    def test_help_like_fence(self): self.expect(2, page(extra='```text\nThis command is safe.\n```\n\n'))
+    def test_odd_name(self): self.expect(2, page(), PATH.replace('demo-things', 'demo things'))
     def test_odd_file(self): self.expect(2, 'x', 'skills/gcp-demo/references/gcloud/demo/demo.markdown')
 
 

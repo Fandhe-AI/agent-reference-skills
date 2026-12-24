@@ -4,6 +4,8 @@
 使い方(リポジトリのルートで): python3 -I .github/scripts/gcloud-help-check/check.py --base HEAD^1
   --base <ref>        この ref から HEAD までに変わったページを調べる
   --help-dir <v>=<d>  取得と生成をせず、生成済みの help を使う(手元の確認とテスト用。CI では使わない)
+  --exceptions <tsv>  例外の一覧を差し替える(テスト用。CI では使わない)
+この検査か ci.yml を変えたときは、対象のページが無くても、取得と生成が動くことを 3 コマンドで確かめる。
 終了コード: 0 = 一致(対象なしを含む) / 1 = 原文に無い差がある / 2 = 検査そのものの失敗
 
 照合するもの
@@ -33,10 +35,10 @@
 
 gcloud は公式の配布アーカイブ(本体と alpha / beta の部品)を取得し、versions.json の SHA-256 と一致したときだけ使う。隔離した HOME と
 CLOUDSDK_CONFIG で `gcloud meta generate-help-docs` だけを実行し、認証と API の呼び出しはしない。"""
-import argparse, collections, difflib, hashlib, json, os, re, subprocess, sys, tarfile, tempfile, urllib.request
+import argparse, collections, difflib, hashlib, json, os, re, shutil, subprocess, sys, tarfile, tempfile, time, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAGE = re.compile(r'skills/gcp-[a-z0-9-]+/references/gcloud/(?:[^/]+/)*[^/]+\.md')
+PAGE = re.compile(r'skills/gcp-[a-z0-9-]+/references/gcloud/(?:[A-Za-z0-9._-]+/)*[A-Za-z0-9._-]+\.md')
 VERSION = re.compile(r'^- Text taken verbatim .*Google Cloud CLI (\d+\.\d+\.\d+)', re.M)
 NOTE = re.compile(r'(?:- )?(?:Adapted|Corrected|Note|Incomplete)\b')
 FENCE = re.compile(r'^```text\nNAME\n(.*?)^```', re.S | re.M)
@@ -46,6 +48,7 @@ PRE = ('alpha', 'beta')
 ADAPTED = 'Adapted (not in the official docs): in this help text, '
 FIRST = 'Adapted (not in the official docs): the EXAMPLES section at the end of this help text is the first example from the help of '
 OFFICIAL = ('https://storage.googleapis.com/cloud-sdk-release/', 'https://dl.google.com/dl/cloudsdk/channels/rapid/')
+SMOKE = ('compute networks list', 'beta compute networks list', 'alpha compute networks list')
 REMOVED = re.compile(r'`set-iam-policy` examples? (?:is|are) removed')
 
 
@@ -147,6 +150,8 @@ def blocks(t, f):
     # 囲みの種類や 1 行目を変えて照合から外す書き方を許さない
     if len(re.findall(r'(?m)^NAME[ \t]*$', t)) != len(out) or len(re.findall(r'(?m)^### gcloud .*$', t.split('\n## Options / Props')[0])) != len(out):
         raise Broken(f'{f}: 見出し(### gcloud ...)・NAME の行・help の囲みの数が合わない')
+    if len(re.findall(r'(?m)^```(?!bash$|json$|yaml$|$)', t.split('\n## Options / Props')[0])) != len(out):
+        raise Broken(f'{f}: help の囲み以外に、bash・json・yaml でない囲みがある(help のように見える文を照合の外に置けない)')
     return out
 
 
@@ -201,6 +206,16 @@ def check_page(f, t, old, ver, helpdir, exc, st, log):
     return ng
 
 
+def fetch(url, path):
+    for n in range(3):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r, open(path, 'wb') as o: shutil.copyfileobj(r, o)
+            return
+        except OSError as e:
+            print(f'取得に失敗({n + 1}/3): {type(e).__name__}: {e}'); time.sleep(5 * (n + 1))
+    raise Broken(f'取得できない: {url}')
+
+
 def generate(ver, spec, cmds, tmp):
     """公式アーカイブを取得して検証し、必要なコマンドの help だけを生成する"""
     root = os.path.join(tmp, 'sdk-' + ver); sdk = os.path.join(root, 'google-cloud-sdk')
@@ -208,8 +223,9 @@ def generate(ver, spec, cmds, tmp):
         # 先頭は本体(google-cloud-sdk/ を含む)、残りは alpha / beta の部品(google-cloud-sdk/ の中身)
         if not x['url'].startswith(OFFICIAL): raise Broken(f'versions.json の {ver}: 公式の配布元でない')
         arc = os.path.join(tmp, f'{ver}-{n}.tar.gz'); h = hashlib.sha256()
-        with urllib.request.urlopen(x['url'], timeout=120) as r, open(arc, 'wb') as o:
-            while (y := r.read(1 << 20)): h.update(y); o.write(y)
+        fetch(x['url'], arc)
+        with open(arc, 'rb') as r:
+            while (y := r.read(1 << 20)): h.update(y)
         if h.hexdigest() != x['sha256']: raise Broken(f'gcloud {ver}: SHA-256 が versions.json と一致しない({x["url"]})')
         with tarfile.open(arc) as t:  # 同梱の Python は Linux 用。大文字小文字を区別しない環境では展開もできない
             t.extractall(sdk if n else root, members=[m for m in t if sys.platform == 'linux' or '/bundledpythonunix/' not in m.name], filter='data')
@@ -217,7 +233,7 @@ def generate(ver, spec, cmds, tmp):
     for d in (out, home, cfg): os.mkdir(d)
     env = {'PATH': '/usr/bin:/bin', 'HOME': home, 'CLOUDSDK_CONFIG': cfg, 'CLOUDSDK_CORE_DISABLE_PROMPTS': '1', 'CLOUDSDK_CORE_DISABLE_USAGE_REPORTING': 'true',
            'CLOUDSDK_COMPONENT_MANAGER_DISABLE_UPDATE_CHECK': '1', 'CLOUDSDK_SURVEY_DISABLE_PROMPTS': '1', 'CLOUDSDK_CORE_CHECK_GCE_METADATA': 'false'}
-    if sys.platform != 'linux': env['CLOUDSDK_PYTHON'] = sys.executable
+    env['CLOUDSDK_PYTHON'] = os.path.join(sdk, 'platform/bundledpythonunix/bin/python3') if sys.platform == 'linux' else sys.executable
     # コマンド名は blocks() の正規表現で英小文字・数字・ハイフンだけに絞ってある。シェルは使わない
     q = subprocess.run([os.path.join(sdk, 'bin/gcloud'), 'meta', 'generate-help-docs', '--help-text-dir=' + out, *sorted('gcloud.' + c.replace(' ', '.') for c in cmds)],
                        env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=480)
@@ -231,15 +247,27 @@ def git(*a):
     return q.stdout.decode('utf-8')
 
 
-def run(base, helpdirs):
+def smoke(known, tmp):
+    """取得・検証・生成が動くことを、版ごとに GA・beta・alpha の 1 コマンドで確かめる"""
+    for v in sorted(known):
+        d = generate(v, known[v], SMOKE, tmp)
+        for c in SMOKE:
+            p = os.path.join(d, *c.split())
+            if not os.path.isfile(p) or f'gcloud {c} - ' not in ' '.join(open(p, encoding='utf-8').read().split()): raise Broken(f'gcloud {v}: {c} の help を生成できない')
+        print(f'gcloud {v}: 取得・SHA-256 の検証・help の生成を確認({", ".join(SMOKE)})')
+
+
+def run(base, helpdirs, excfile):
     git('rev-parse', '--verify', '--quiet', base + '^{commit}')
     changed = [x for x in git('diff', '--name-only', '--no-renames', '-z', '--diff-filter=d', base, 'HEAD').split('\0') if x]
     pages = [f for f in changed if PAGE.fullmatch(f) and not f.endswith('/README.md')]
     odd = [f for f in changed if re.match(r'skills/gcp-[^/]+/references/gcloud/', f) and f not in pages and not f.endswith('/README.md')]
-    if odd: raise Broken(f'gcloud のディレクトリに .md でないファイルがある: {odd[:3]}')
+    if odd: raise Broken(f'gcloud のディレクトリに、名前の形が違うファイルか .md でないファイルがある: {odd[:3]!r}')
     print(f'変わったファイル {len(changed)}、対象の gcloud ページ {len(pages)}')
+    known = json.load(open(os.path.join(HERE, 'versions.json'), encoding='utf-8')); exc = load_exceptions(excfile)
+    if not helpdirs and any(f.startswith('.github/scripts/gcloud-help-check/') or f == '.github/workflows/ci.yml' for f in changed):
+        with tempfile.TemporaryDirectory() as tmp: smoke(known, tmp)
     if not pages: return 0
-    known = json.load(open(os.path.join(HERE, 'versions.json'), encoding='utf-8')); exc = load_exceptions(os.path.join(HERE, 'exceptions.tsv'))
     old = set(git('ls-tree', '-r', '-z', '--name-only', base, '--', 'skills').split('\0'))
     text = {f: git('show', 'HEAD:' + f) for f in pages}; ver = {f: page_version(text[f], f, known) for f in pages}
     st = collections.Counter(); log = []; ng = 0
@@ -259,8 +287,8 @@ def run(base, helpdirs):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--base', required=True); ap.add_argument('--help-dir', action='append', default=[]); a = ap.parse_args()
-    try: return run(a.base, dict(x.split('=', 1) for x in a.help_dir))
+    ap = argparse.ArgumentParser(); ap.add_argument('--base', required=True); ap.add_argument('--help-dir', action='append', default=[]); ap.add_argument('--exceptions', default=os.path.join(HERE, 'exceptions.tsv')); a = ap.parse_args()
+    try: return run(a.base, dict(x.split('=', 1) for x in a.help_dir), a.exceptions)
     except Exception as e:  # 判定できないときは必ず失敗にする
         print(f'::error::検査に失敗: {type(e).__name__}: {e}'); return 2
 
