@@ -4,10 +4,10 @@ SKILL.md から分けた節。原文のまま置いている。「上記 21 カ�
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-15（ガイド）、2026-11-14（機械生成分）、gcloud 593.0.0
+- 取得日: 2026-11-15（ガイド）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help / IAM reference / Discovery、取得 2026-11-14）。上記 21 カテゴリは公式ガイド由来の手書き
-- gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS のみ。`gcloud run instances` は alpha / beta のみ、`gcloud tasks` の pull-task 系コマンドは alpha のみ
+- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM reference / Discovery、取得 2026-11-14 / 2026-12-01 / 2026-12-23）。上記 21 カテゴリは公式ガイド由来の手書き
+- gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）。`gcloud run instances` は alpha / beta のみ、`gcloud tasks` の pull-task 系コマンドは alpha のみ
 - 料金ページは Markdown 取得ができないため未収録。公式料金ページを確認する — Cloud Run / Cloud Run functions: https://cloud.google.com/run/pricing 、App Engine: https://cloud.google.com/appengine/pricing 、Cloud Scheduler: https://cloud.google.com/scheduler/pricing 、Cloud Tasks: https://cloud.google.com/tasks/pricing 、Cloud Workstations: https://cloud.google.com/workstations/pricing
 - Cloud Run functions は旧 Cloud Functions（2nd gen）の改称で、Cloud Run functions (1st gen) が旧 Cloud Functions (1st gen)。1st gen は `cloud-functions-1st-gen/` に分離して収録
 - App Engine はレガシー扱いで、概要・環境比較・`app.yaml`・ランタイムサポート・standard のクォータ・Cloud Run への移行に絞って収録
