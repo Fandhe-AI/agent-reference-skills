@@ -101,9 +101,9 @@ This page gives no grant command: choose the least-privileged role that covers t
 | `iap.tunnelZones.setIamPolicy` | `roles/admin`, `roles/owner`, `roles/iam.securityAdmin`, `roles/iap.admin` |
 | `iap.tunnelinstances.remediate` | `roles/admin`, `roles/owner`, `roles/iap.admin`, `roles/iap.remediatorUser` |
 | `iap.web.getIamPolicy` | `roles/admin`, `roles/owner`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/iap.admin`, `roles/iam.securityAuditor`, `roles/wiz.cloudInventoryViewer` |
-| `iap.web.getSettings` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iap.admin`, `roles/iap.editor`, `roles/iap.viewer`, `roles/iam.supportUser`, `roles/iap.settingsAdmin` |
+| `iap.web.getSettings` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iap.admin`, `roles/iap.editor`, `roles/iap.viewer`, `roles/iam.supportUser`, `roles/iap.settingsAdmin` (+1 service agent role) |
 | `iap.web.setIamPolicy` | `roles/admin`, `roles/owner`, `roles/iam.securityAdmin`, `roles/iap.admin` |
-| `iap.web.updateSettings` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/iap.admin`, `roles/iap.editor`, `roles/iap.settingsAdmin` |
+| `iap.web.updateSettings` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/iap.admin`, `roles/iap.editor`, `roles/iap.settingsAdmin` (+1 service agent role) |
 | `iap.webServiceVersions.accessViaIAP` | `roles/iap.httpsResourceAccessor` |
 | `iap.webServiceVersions.egressViaIAP` | `roles/iap.egressor` |
 | `iap.webServiceVersions.getIamPolicy` | `roles/admin`, `roles/owner`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/iap.admin`, `roles/iam.securityAuditor` |
@@ -122,7 +122,7 @@ This page gives no grant command: choose the least-privileged role that covers t
 
 ## Notes
 
-- Roles and permissions of the `iap` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
+- Roles and permissions of the `iap` service from the IAM roles and permissions reference (retrieved 2026-12-23); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
 - The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/iap (CC BY 4.0; https://developers.google.com/site-policies)
 
