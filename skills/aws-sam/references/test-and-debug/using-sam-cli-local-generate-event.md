@@ -270,6 +270,7 @@ For a demo of using `sam local`, see [AWS SAM for local development. Testing AWS
 - Adapted from the official docs: the source Markdown twin wraps 15 placeholder values in the code on this page in double curly braces; only the braces were removed, leaving the values unchanged except for the space below.
 - Adapted from the official docs: the source writes `s3 put--bucket sam-s3-demo-bucket`; a later command on the same page writes `s3 put --bucket`.
 - Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Node.js 18 |  nodejs18.x  | Amazon Linux 2 |  Sep 1, 2025  |  Jul 29, 2027  |  Aug 31, 2027  |" in its "Deprecated runtimes" table; `nodejs18.x` is used in one example on this page.
+- For a short overview of the command, see [Generate sample event payloads with AWS SAM](./serverless-sam-cli-using-generate-event.md).
 
 ## Related
 

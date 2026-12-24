@@ -61,12 +61,13 @@ Resources:
 
 The following makefile contains the build target and commands that will be executed. Note that the `CodeUri` property is set to `hello_world`, so the makefile must be located in the root of the `hello_world` subdirectory, and the filename must be `Makefile`.
 
+Adapted (not in the official docs): the last line of the recipe, which deletes the `bin` directory of the artifacts directory, is omitted.
+
 ```
 build-HelloWorldFunction:
 	cp *.py $(ARTIFACTS_DIR)
 	cp requirements.txt $(ARTIFACTS_DIR)
 	python -m pip install -r requirements.txt -t $(ARTIFACTS_DIR)
-	rm -rf $(ARTIFACTS_DIR)/bin
 ```
 
 ## Notes
@@ -74,6 +75,7 @@ build-HelloWorldFunction:
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/building-custom-runtimes.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/building-custom-runtimes.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; the wording is unchanged.
 - The source writes the logical ID placeholder in `build-...` in double curly braces; it is written as `<...>`.
+- Omitted: the last line of the recipe in Example 2, a recursive forced delete of the `bin` directory under `$(ARTIFACTS_DIR)`, because the variable is neither quoted nor checked, so that an empty value would make the target `/bin`. Without the line, the `bin` directory that `pip` can create stays in the artifacts.
 - Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| OS-only Runtime |  provided  | Amazon Linux |  Jan 8, 2024  |  Feb 8, 2024  |  Aug 31, 2027  |" in its "Deprecated runtimes" table; `provided` is used in the text and the first example on this page.
 
 ## Related

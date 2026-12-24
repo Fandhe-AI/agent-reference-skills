@@ -126,6 +126,7 @@ For a hands-on example of invoking functions locally, see [Module 2 - Run locall
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-invoke.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-invoke.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; spaces just inside link texts are removed; the wording is unchanged.
 - Adapted from the official docs: in the example with one object for each resource, the source has a comma after the last member of the `MyFunction1` object; RFC 8259 (https://www.rfc-editor.org/rfc/rfc8259, retrieved 2026-12-24) defines an object as `begin-object [ member *( value-separator member ) ] end-object`, which allows no trailing comma.
+- For the options, best practices, and examples of the command, see [Introduction to testing with sam local invoke](./using-sam-cli-local-invoke.md).
 
 ## Related
 

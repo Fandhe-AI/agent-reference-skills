@@ -129,6 +129,7 @@ If your application includes layers, for information about how to debug issues w
 - Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Python 3.9 |  python3.9  | Amazon Linux 2 |  Dec 15, 2025  |  Jul 29, 2027  |  Aug 31, 2027  |" in its "Deprecated runtimes" table; `python3.9` is used in one example on this page.
 - The Node.js example on this page has a callback-based handler. https://docs.aws.amazon.com/lambda/latest/dg/nodejs-handler.html (retrieved 2026-12-24) states "Callback-based function handlers are only supported up to Node.js 22."
 - For `--env-vars`, https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-local-start-api.html (retrieved 2026-12-24) states "The JSON or `.env` file that contains values for the Lambda function's environment variables. The file format is automatically detected."
+- For the options, Lambda authorizers, and best practices of the command, see [Introduction to testing with sam local start-api](./using-sam-cli-local-start-api.md).
 
 ## Related
 

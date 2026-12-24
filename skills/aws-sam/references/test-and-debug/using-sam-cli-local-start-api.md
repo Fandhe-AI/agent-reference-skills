@@ -217,6 +217,7 @@ For a list of all `sam local start-api` options, see [sam local start-api](https
 - Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Python 3.8 |  python3.8  | Amazon Linux 2 |  Oct 14, 2024  |  Jul 29, 2027  |  Aug 31, 2027  |" in its "Deprecated runtimes" table; `python3.8` is used in the examples on this page.
 - Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Python 3.9 |  python3.9  | Amazon Linux 2 |  Dec 15, 2025  |  Jul 29, 2027  |  Aug 31, 2027  |" in its "Deprecated runtimes" table; one example output on this page has the image `public.ecr.aws/lambda/python:3.9-rapid-x86_64`.
 - For `--container-host-interface`, https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-local-start-api.html (retrieved 2026-12-24) states "The default value is `127.0.0.1`. Use `0.0.0.0` to bind to all interfaces."
+- For the environment variable file and layers, see [Locally run API Gateway with AWS SAM](./serverless-sam-cli-using-start-api.md).
 
 ## Related
 
