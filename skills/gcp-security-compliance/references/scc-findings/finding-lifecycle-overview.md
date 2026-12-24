@@ -57,12 +57,14 @@ gcloud scc findings set-mute 789 --project=projects/123 \
 ## Notes
 
 - If you set `INACTIVE` manually and the detection service manages the state, it might reset to `ACTIVE` until it detects that the condition is resolved. This applies to findings whose state can still be changed manually; Security Health Analytics and VM Manager vulnerability and misconfiguration findings can no longer be changed manually.
-- Muting a finding and annotating it with security marks don't change `event_time`. For vulnerability and misconfiguration findings, Security Command Center updates `event_time` every 30 days if no change has occurred, so the finding is returned by queries for recent `ACTIVE` findings. Services might not update `event_time` on every scan.
+- Muting a finding and annotating it with security marks don't change `event_time`. For vulnerability and misconfiguration findings, if an `ACTIVE` finding stays unchanged across repeated scans, Security Command Center suppresses timestamp-only updates for 28 days after the last published update, then refreshes `event_time` to the latest scan time (this can take up to 30 days), so the finding keeps appearing in 30-day queries for active findings. Services might not update `event_time` on every scan.
+- Update throttle: each finding ID accepts at most 1 update every 15 seconds from finding sources; more frequent update requests are throttled (announced December 12, 2026).
 - The mute state (`MUTED` or `UNMUTED`) is independent of the finding state; you can mute an `ACTIVE` finding. You can't mute `SCC error` findings. Muted findings remain in Security Command Center and can be queried.
 - Muting hides findings from the default dashboards and the default findings query; it does not remediate anything. Try it on a test finding first and unmute with `--mute=UNMUTED` if needed.
 - The Security Command Center Enterprise service tier will shut down on May 21, 2027; organizations on it move to Premium on or after that date.
 - Snippets taken from https://docs.cloud.google.com/sdk/gcloud/reference/scc/findings/update and https://docs.cloud.google.com/sdk/gcloud/reference/scc/findings/set-mute (gcloud 593.0.0 help). With no `--location`, the help says the request goes to the SCC V1 API; pass `--location` to use the V2 API.
-- Source: https://docs.cloud.google.com/security-command-center/docs/finding-lifecycle-overview (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/security-command-center/docs/finding-lifecycle-overview (retrieved 2026-11-18, periodic refresh 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/security-command-center/quotas and https://docs.cloud.google.com/security-command-center/docs/concepts-scan-latency-overview (finding update throttle; retrieved 2026-12-24)
 
 ## Related
 

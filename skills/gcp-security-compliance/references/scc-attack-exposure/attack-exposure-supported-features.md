@@ -43,7 +43,7 @@ Attack path simulations can set priority values automatically from Sensitive Dat
 | Source | Categories |
 |------|------|
 | Risk Engine | Toxic combination and chokepoint findings |
-| External Exposure (Preview) | `EXTERNALLY_EXPOSED_VM_INSTANCE` (Compute Engine or GKE resources with a direct public IP that allows host OS access) |
+| External Exposure | `EXTERNALLY_EXPOSED_VM_INSTANCE` (Compute Engine, GKE, Managed Service for Apache Spark, or Agent Platform Workbench instances with a direct public IP address that allows host access) |
 | Vulnerability Assessment for Google Cloud | `GCE OS vulnerability`, `GCE Software vulnerability`, `GKE OS vulnerability`, `GKE Software vulnerability` |
 | GKE Security Posture | `GKE runtime OS vulnerability` |
 | Mandiant Attack Surface Management | `Software vulnerability` |
@@ -54,7 +54,7 @@ Attack path simulations can set priority values automatically from Sensitive Dat
 
 | Services |
 |------|
-| Artifact Registry, BigQuery, Cloud Build, Cloud Run, Cloud Run functions, Managed Service for Apache Spark, Cloud Key Management Service, Cloud Load Balancing, Cloud NAT, Cloud Router, Cloud SQL, Cloud Storage, Compute Engine, Google Kubernetes Engine, Identity and Access Management, Resource Manager, Gemini Enterprise Agent Platform, Virtual Private Cloud (including subnets, firewall configurations and service control perimeters) |
+| API keys, Artifact Registry, BigQuery, Cloud Build, Cloud Run, Cloud Run functions, Managed Service for Apache Spark, Cloud Key Management Service, Cloud Load Balancing, Cloud NAT, Cloud Router, Cloud SQL, Cloud Storage, Compute Engine, Google Kubernetes Engine, Identity and Access Management, Resource Manager, Gemini Enterprise Agent Platform, Virtual Private Cloud (including subnets, firewall configurations, Private Service Connect and service control perimeters) |
 
 ### Google Cloud resource types for high-value sets
 
@@ -92,7 +92,9 @@ Attack path simulations can set priority values automatically from Sensitive Dat
 - Attack exposure scores can be used in the Google Cloud console, the Security Operations console or the Security Command Center API; toxic combination case scores and attack paths are in the Security Operations console only. Resource value configurations can also be created through the REST resource `organizations.resourceValueConfigs` (https://docs.cloud.google.com/security-command-center/docs/reference/rest/v1/organizations.resourceValueConfigs).
 - Changes to attack exposure scores cannot trigger Pub/Sub notifications; findings sent to Pub/Sub at creation do not include a score because they are sent before it is calculated.
 - Simulations for each cloud platform run independently; before the first resource value configuration for a provider exists, a provider-specific default high-value set applies. Azure connection: https://docs.cloud.google.com/security-command-center/docs/connect-scc-to-azure.
-- Source: https://docs.cloud.google.com/security-command-center/docs/attack-exposure-supported-features (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- External Exposure has been GA since December 10, 2026. The release notes for December 11, 2026 add that Risk Engine calculates exposure scores for External Exposure and software vulnerability findings identified in Cloud Run resources; the source page's category list still names only `EXTERNALLY_EXPOSED_VM_INSTANCE`.
+- Source: https://docs.cloud.google.com/security-command-center/docs/release-notes (December 10 and 11, 2026 entries; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/security-command-center/docs/attack-exposure-supported-features (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
