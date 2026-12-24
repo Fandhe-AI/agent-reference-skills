@@ -23,3 +23,25 @@
 | Passkeys | Your users can sign in with a passkey and confirm it with their device’s PIN, fingerprint or face. | [backend-auth-passkeys.md](./backend-auth-passkeys.md) |
 | Two-step verification | A user who turns on two-step verification enters a second code after they sign in with a password, an email link or an email code. | [backend-auth-two-step.md](./backend-auth-two-step.md) |
 | Managed sign-in page | Amplify backend auth can serve a managed sign-in page under `<backend URL>/auth/ui/`, with sign-in, sign-up and password reset. | [backend-auth-managed-sign-in.md](./backend-auth-managed-sign-in.md) |
+| Auth configuration | The settings for Amplify backend auth are the `auth` object in the `backend` block of `amplify.jsonc`. | [backend-auth-config.md](./backend-auth-config.md) |
+| Auth emails | The Amplify backend sends auth emails to your users, such as email verification links and password reset links. | [backend-auth-email.md](./backend-auth-email.md) |
+| Manage users | Amplify backend auth stores your users in the `auth."user"` table. | [backend-users.md](./backend-users.md) |
+| Data API | Each Amplify backend includes a data API, an HTTPS API that reads and writes the tables in your database and calls its database functions. | [backend-data-api.md](./backend-data-api.md) |
+| Read data | Your AWS Amplify app reads the rows of your tables through the Amplify backend data API, with the client SDK or with HTTP requests. | [backend-data-api-query.md](./backend-data-api-query.md) |
+| Write data | Your AWS Amplify app inserts, updates, upserts and deletes the rows of your tables through the Amplify backend data API, with the client SDK or with HTTP requests. | [backend-data-api-write.md](./backend-data-api-write.md) |
+| Call the data API over HTTP | You can call the Amplify backend data API of your AWS Amplify app with HTTP requests from other languages and tools, such as Python, Go or `curl`. | [backend-data-api-http.md](./backend-data-api-http.md) |
+| Call database functions | Your AWS Amplify app calls the functions in your `public` schema through the Amplify backend data API, with `rpc` from the client SDK or over HTTP. | [backend-data-api-rpc.md](./backend-data-api-rpc.md) |
+| API keys and roles | Every request that your AWS Amplify app sends to the Amplify backend data API runs as one of three PostgreSQL roles: `anon`, `authenticated` or `service_role`. | [backend-keys.md](./backend-keys.md) |
+| Generate TypeScript types | The AWS Amplify CLI writes a TypeScript `Database` type from the tables, views and functions in your Amplify backend database. | [backend-types.md](./backend-types.md) |
+| Data API errors | When your AWS Amplify app calls the Amplify backend data API and the request fails, the client SDK returns an `error` object with a `code` and doesn’t throw. | [backend-data-api-errors.md](./backend-data-api-errors.md) |
+| Develop locally | You can run your Amplify backend on your computer while you build your app. | [backend-local.md](./backend-local.md) |
+| Local development workflow | Develop on your computer first, and deploy when the change works. | [backend-local-workflow.md](./backend-local-workflow.md) |
+| Local database | The local backend runs a PostgreSQL database on your computer for your Amplify backend. | [backend-local-database.md](./backend-local-database.md) |
+| Local console | The local console is a web page for your local AWS Amplify backend. | [backend-local-console.md](./backend-local-console.md) |
+| Local auth and emails | The local AWS Amplify backend runs auth on your computer with the `backend.auth` settings in your `amplify.jsonc` file, the same settings that a deployment sends to an environment. | [backend-local-auth.md](./backend-local-auth.md) |
+| Docker and Finch | `aws amplifygen3 local run` runs your local AWS Amplify backend in containers on your computer, with Docker or Finch. | [backend-local-runtimes.md](./backend-local-runtimes.md) |
+| Server-side logic | Server-side logic is code that runs on a server, where your users can’t read or change it. | [backend-server-logic.md](./backend-server-logic.md) |
+| Add server code to your app | Server code in your AWS Amplify app, such as a Next.js route handler, deploys with your app. | [backend-server-code.md](./backend-server-code.md) |
+| Connect an AWS Lambda function | An AWS Lambda function calls the Amplify backend of your AWS Amplify app with the same backend client SDK as your app. | [backend-lambda.md](./backend-lambda.md) |
+| Deploy functions with your app | Deploy one copy of each AWS Lambda function for each environment of your AWS Amplify app, such as `preview` and `production`. | [backend-lambda-deploy.md](./backend-lambda-deploy.md) |
+| Run a function on a schedule | To run a job at a set rate, such as a nightly report or a cleanup of old rows, invoke an AWS Lambda function from Amazon EventBridge Scheduler. | [backend-lambda-schedule.md](./backend-lambda-schedule.md) |
